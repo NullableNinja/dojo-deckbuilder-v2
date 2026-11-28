@@ -1,8 +1,11 @@
 {
   "totalSlots": 646,
+  "retainedFighters": 41,
   "individuallyDesigned": 12,
-  "remaining": 634,
-  "userReviewedCards": 0,
+  "remaining": 593,
+  "userReviewedCards": null,
+  "individuallyApproved": 0,
+  "feedback": "User rejected the initial generic effects. Mechanics revision 0.2 awaits feedback; no individual card approval is inferred.",
   "implementedInRuntime": 0,
   "slots": [
     {
@@ -136,7 +139,7 @@
       "sourceName": "Auntie Parry",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -226,7 +229,7 @@
       "sourceName": "Baron von Backflip",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -406,7 +409,7 @@
       "sourceName": "Blurred Monk",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -478,7 +481,7 @@
       "sourceName": "Boo-Fu",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -901,7 +904,7 @@
       "sourceName": "Coach Karen",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -1009,7 +1012,7 @@
       "sourceName": "Coupon Carl, Black Belt in Fine Print",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -1063,7 +1066,7 @@
       "sourceName": "Crash Test Dummy",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -1099,7 +1102,7 @@
       "sourceName": "Custodian Kwon",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -1189,7 +1192,7 @@
       "sourceName": "Disco Dojo Dan",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -1288,7 +1291,7 @@
       "sourceName": "Doodle Bopper",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -1405,7 +1408,7 @@
       "sourceName": "El Pollo Rojo",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -1756,7 +1759,7 @@
       "sourceName": "Flaming Monk Dude Broski",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -2035,7 +2038,7 @@
       "sourceName": "Glitterpunch",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -2044,7 +2047,7 @@
       "sourceName": "Gramma Uppercut",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -2215,7 +2218,7 @@
       "sourceName": "Honorable Trash Panda",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -2305,7 +2308,7 @@
       "sourceName": "Ink Fist",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -2413,7 +2416,7 @@
       "sourceName": "Janitor Joe",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -2494,7 +2497,7 @@
       "sourceName": "Karatesaurus",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -2620,7 +2623,7 @@
       "sourceName": "Knuckleton the Brawler",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -2719,7 +2722,7 @@
       "sourceName": "Late Bell Lee",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -2782,7 +2785,7 @@
       "sourceName": "Librarian Lin",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -2962,7 +2965,7 @@
       "sourceName": "Margo Two-Forms",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -2980,7 +2983,7 @@
       "sourceName": "Master Bento Blitz",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -2989,7 +2992,7 @@
       "sourceName": "Master Mimen",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -3052,7 +3055,7 @@
       "sourceName": "Miss Direction",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -3106,7 +3109,7 @@
       "sourceName": "Mr. Clip",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -3466,7 +3469,7 @@
       "sourceName": "Paper Crane",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -3763,7 +3766,7 @@
       "sourceName": "Punchline Pete",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -4024,7 +4027,7 @@
       "sourceName": "Ronin Reroll",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -4222,7 +4225,7 @@
       "sourceName": "Sensei Ducktape",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -4258,7 +4261,7 @@
       "sourceName": "Sentry Bobby",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -4357,7 +4360,7 @@
       "sourceName": "Sir Kixalot",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -4420,7 +4423,7 @@
       "sourceName": "Some guy named Steve",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -4771,7 +4774,7 @@
       "sourceName": "The Belt Collector",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -4807,7 +4810,7 @@
       "sourceName": "The Nerfhammer",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -4816,7 +4819,7 @@
       "sourceName": "The Rebooter",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -4852,7 +4855,7 @@
       "sourceName": "Three Squirrels in One Gi",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -4942,7 +4945,7 @@
       "sourceName": "Tia Three Gates",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -5149,7 +5152,7 @@
       "sourceName": "Venue Val",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -5203,7 +5206,7 @@
       "sourceName": "Wavey Davey",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },
@@ -5266,7 +5269,7 @@
       "sourceName": "Whirlwind Wynn",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "not yet designed",
+      "designStatus": "retained; locked to canonical source per user instruction",
       "prototypeId": null,
       "redesignedName": null
     },

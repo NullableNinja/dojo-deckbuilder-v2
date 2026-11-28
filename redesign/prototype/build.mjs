@@ -12,14 +12,16 @@ const sources = [...canonical.cards.map(c => ({ id: c.catalogId, sourceName: c.n
 if (new Set(sources.map(s => s.id)).size !== 646) throw new Error('646-slot uniqueness gate failed.');
 const ledger = sources.map(s => {
   const c = cards.find(c => c.sourceCatalogId === s.id);
-  return { ...s, designStatus: c ? 'prototype drafted; awaiting user discussion' : 'not yet designed', prototypeId: c?.id ?? null, redesignedName: c?.name ?? null };
+  return { ...s, designStatus: s.family === 'Fighter' ? 'retained; locked to canonical source per user instruction' : c ? 'prototype drafted; awaiting user discussion' : 'not yet designed', prototypeId: c?.id ?? null, redesignedName: c?.name ?? null };
 });
+const retainedFighters = ledger.filter(s => s.family === 'Fighter').length;
+const remaining = 646 - cards.length - retainedFighters;
 const write = (name, data) => fs.writeFileSync(path.join(dir, name), data, 'utf8');
-write('prototype.json', JSON.stringify({ version: 'Paper-Fu redesign prototype 0.1', direction, status: 'Twelve tabletop design drafts; not integrated into the production runtime.', cards }, null, 2) + '\n');
-write('../coverage.json', JSON.stringify({ totalSlots: 646, individuallyDesigned: cards.length, remaining: 646 - cards.length, userReviewedCards: 0, implementedInRuntime: 0, slots: ledger }, null, 2) + '\n');
+write('prototype.json', JSON.stringify({ version: 'Paper-Fu redesign prototype 0.2', direction, status: 'Twelve identity-driven tabletop design drafts; not integrated into the production runtime.', cards }, null, 2) + '\n');
+write('../coverage.json', JSON.stringify({ totalSlots: 646, retainedFighters, individuallyDesigned: cards.length, remaining, userReviewedCards: null, individuallyApproved: 0, feedback: 'User rejected the initial generic effects. Mechanics revision 0.2 awaits feedback; no individual card approval is inferred.', implementedInRuntime: 0, slots: ledger }, null, 2) + '\n');
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const stat = c => c.power != null ? `${c.power} Power` : c.guard != null ? `${c.guard} Guard` : c.armor != null ? `+${c.armor} Armor` : c.attackBonus != null ? `+${c.attackBonus} Power` : c.slot ?? (c.type === 'Learned Combo' ? 'Learned' : 'Setup');
+const stat = c => c.power != null ? `${c.powerLabel??c.power} Power` : c.guard != null ? `${c.guard} Guard` : c.armor != null ? `+${c.armor} Armor` : c.attackBonus != null ? `+${c.attackBonus} Power` : c.slot ?? (c.type === 'Learned Combo' ? 'Learned' : 'Setup');
 const detail = c => [c.zone, c.hands ? `${c.hands} Hands` : null, c.slot].filter(Boolean).join(' · ');
 const artPath = c => c.artFile && fs.existsSync(path.join(dir, 'art', c.artFile)) ? `art/${c.artFile}` : null;
 const cardHtml = c => `<article class="pf-card" data-id="${c.id}" aria-label="${esc(c.name)} playable card" style="--family:${['Attack', 'Weapon'].includes(c.type) ? '#9e3f30' : ['Defense', 'Armor'].includes(c.type) ? '#345e77' : '#49694a'}">
@@ -50,11 +52,19 @@ document.getElementById('print').addEventListener('click',()=>window.print());ch
 </script></body></html>`;
 const materialCss = fs.readFileSync(new URL('./material-frame.css', import.meta.url), 'utf8');
 const currentDocument = document
+  .replace('Is discarding a Defense to fund a stronger Attack or purchase a tempting, uncomfortable choice?', 'Does taking the first small Hit feel like a real alternative to blocking Priority Stamp and facing resubmission?')
+  .replace('Can Mid Armor earn meaningful blocks while leaving zone changes, Guard, and Piercing useful?', 'Is filing two usable cards worth the larger Mid protection, and do other zones and armor-seam attacks provide counterplay?')
+  .replace('Does setting up a Kata and two different-zone Attacks feel satisfying enough to justify the Combo?', 'Does sending two same-zone Attacks and then escalating to a new zone earn a satisfying, answerable Combo finish?')
+  .replace('Use Quick Duel: 25 HP each; two identical neutral test fighters with ATK 2, DEF 1, Speed 3. Flip for the first referee. The low DEF is a deliberate test fixture, not a new Character design.', 'Use Quick Duel with the existing Ink Fist and Honorable Trash Panda fighter cards. Both start at 25 HP; retain their printed stats and abilities. Flip for the first referee. The existing fighters remain unchanged.')
+  .replace('Twelve original tabletop drafts · 646-card rebuild in progress', 'Twelve mechanics drafts · 41 existing fighters retained')
+  .replace('<nav class="navigator"', '<p class="quiet" style="margin-top:18px;font-size:13px">The prior visual frame is superseded. <a href="fighter-study.html">Review the current fighter-led art and frame proposals.</a></p><nav class="navigator"')
+  .replace('Three cards have illustration studies; the other nine use text study faces so their actual rules can be tested immediately.', 'Priority Stamp has an Ink Fist-referenced illustration study. The other eleven use text study faces; their visuals need the same fighter-led revision.')
+  .replace('Characters, all starters, Locations, status families, Reaction Items, Bosses, and the remaining card slots still need redesign. The full ledger reports exactly twelve drafts and 634 undesigned slots.', 'The 41 existing fighters are retained. Starters, Locations, status families, Reaction Items, Bosses, and the remaining nonfighter slots still need redesign. The full ledger reports twelve drafts, 41 retained fighters, and 593 undesigned slots.')
   .replaceAll('#9e3f30', '#e94c45')
   .replaceAll('#345e77', '#008f9b')
   .replaceAll('#49694a', '#358e67')
   .replace('The main paragraph is the rule; small text is a reminder.', 'The main paragraph is the rule; reminder rulings appear beside the selected card.')
   .replace("['Timing ruling',c.ruling]", "['Reminder',c.reminder],['Timing ruling',c.ruling]");
 write('prototype.html', currentDocument.replace('</style>', materialCss + '</style>'));
-write('CARD-DESIGNS.md', `# Paper-Fu prototype 0.1: twelve original card designs\n\nDirection: ${direction.core} ${direction.freedom}\n\nTwelve drafted; 634 remaining. These are tabletop drafts, not implemented runtime cards.\n\n` + cards.map(c => `## ${c.id}: ${c.name}\n\n${c.type} | Buy ${c.cost} | Focus ${c.focus ?? '—'} | ${stat(c)} | ${detail(c) || '—'} | ${c.timing}\n\n${c.rules}\n\nReminder: ${c.reminder}\n\n*“${c.flavor}”*\n\n- Decision: ${c.decision}\n- Counterplay: ${c.weakness}\n- Example: ${c.example}\n- Ruling: ${c.ruling}\n- Art brief: ${c.artBrief}\n- Coverage slot: ${c.sourceCatalogId}\n`).join('\n'));
-console.log(JSON.stringify({drafts:cards.length,remaining:646-cards.length,artStudies:cards.filter(artPath).length,outputs:['prototype.html','prototype.json','CARD-DESIGNS.md','../coverage.json']},null,2));
+write('CARD-DESIGNS.md', `# Paper-Fu prototype 0.2: twelve identity-driven card designs\n\nDirection: ${direction.core} ${direction.freedom}\n\nTwelve drafted; 41 fighters retained; ${remaining} remaining. These are tabletop drafts, not implemented runtime cards.\n\n` + cards.map(c => `## ${c.id}: ${c.name}\n\n${c.type} | Buy ${c.cost} | Focus ${c.focus ?? '—'} | ${stat(c)} | ${detail(c) || '—'} | ${c.timing}\n\n${c.rules}\n\nReminder: ${c.reminder}\n\n*“${c.flavor}”*\n\n- Decision: ${c.decision}\n- Counterplay: ${c.weakness}\n- Example: ${c.example}\n- Ruling: ${c.ruling}\n- Art brief: ${c.artBrief}\n- Coverage slot: ${c.sourceCatalogId}\n`).join('\n'));
+console.log(JSON.stringify({drafts:cards.length,retainedFighters,remaining,artStudies:cards.filter(artPath).length,outputs:['prototype.html','prototype.json','CARD-DESIGNS.md','../coverage.json']},null,2));

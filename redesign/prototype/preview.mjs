@@ -8,10 +8,12 @@ import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const dir=path.dirname(fileURLToPath(import.meta.url));
+const fighterStudy=process.argv.includes('--fighter-study');
+const pageName=fighterStudy?'fighter-study.html':'prototype.html';
 const profile=await fs.mkdtemp(path.join(os.tmpdir(),'paperfu-prototype-preview-'));
 const browser=spawn(process.env.PAPERFU_BROWSER || 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',[
   '--headless=new','--disable-gpu','--no-first-run','--disable-extensions','--hide-scrollbars',
-  `--user-data-dir=${profile}`,'--remote-debugging-port=0',pathToFileURL(path.join(dir,'prototype.html')).href,
+  `--user-data-dir=${profile}`,'--remote-debugging-port=0',pathToFileURL(path.join(dir,pageName)).href,
 ],{windowsHide:true,stdio:'ignore'});
 let ws;
 try{
@@ -21,7 +23,7 @@ try{
   }
   if(!port)throw new Error('Isolated preview browser did not start.');
   const targets=await fetch(`http://127.0.0.1:${port}/json/list`).then(r=>r.json());
-  const target=targets.find(t=>t.type==='page'&&t.url.includes('prototype.html'));
+  const target=targets.find(t=>t.type==='page'&&t.url.includes(pageName));
   if(!target)throw new Error('Prototype page not found.');
   ws=new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',reject,{once:true});});
@@ -30,7 +32,25 @@ try{
   const send=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});ws.send(JSON.stringify({id:n,method,params}));});
   const evaluate=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw new Error(JSON.stringify(r.exceptionDetails));return r.result.value;};
   await send('Page.enable');
-  await evaluate('Promise.all(Array.from(document.images).map(i=>i.decode().catch(()=>{})))');
+  await evaluate('Promise.all(Array.from(document.images).filter(i=>i.loading!=="lazy").map(i=>i.decode().catch(()=>{})))');
+  if(fighterStudy){
+    const checks=[];
+    for(const width of [1140,736,375,320]){
+      await send('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:false});
+      checks.push(await evaluate(`(()=>({width:${width},pageOverflow:document.documentElement.scrollWidth>innerWidth,cards:Array.from(document.querySelectorAll('.study-card .sheet-front')).map(c=>({overflow:c.scrollHeight>c.clientHeight,height:c.clientHeight,content:c.scrollHeight})),missingImages:Array.from(document.querySelectorAll('.comparison img')).filter(i=>!i.complete||!i.naturalWidth).length}))()`));
+    }
+    await send('Emulation.setEmulatedMedia',{media:'print'});
+    const printChecks=await evaluate(`Array.from(document.querySelectorAll('.study-card .sheet-front')).map(c=>({overflow:c.scrollHeight>c.clientHeight,height:c.clientHeight,content:c.scrollHeight}))`);
+    await send('Emulation.setEmulatedMedia',{media:'screen'});
+    await send('Emulation.setDeviceMetricsOverride',{width:1140,height:1000,deviceScaleFactor:1,mobile:false});
+    const clip=await evaluate(`(()=>{const r=document.getElementById('comparison').getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height+12,scale:1}})()`);
+    const shot=await send('Page.captureScreenshot',{format:'png',clip,captureBeyondViewport:true});
+    await fs.writeFile(path.join(dir,'fighter-study-preview.png'),Buffer.from(shot.data,'base64'));
+    const pass=checks.every(c=>!c.pageOverflow&&!c.missingImages&&c.cards.every(x=>!x.overflow))&&printChecks.every(c=>!c.overflow);
+    await fs.writeFile(path.join(dir,'fighter-study-checks.json'),JSON.stringify({pass,screen:checks,print:printChecks},null,2)+'\n');
+    console.log(JSON.stringify({pass,screen:checks,print:printChecks,preview:'redesign/prototype/fighter-study-preview.png'},null,2));
+    if(!pass)process.exitCode=1;
+  }else{
   const checks=[];
   for(const width of [1140,736,375,320]){
     await send('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:false});
@@ -52,4 +72,12 @@ try{
   await fs.writeFile(path.join(dir,'render-checks.json'),JSON.stringify(report,null,2)+'\n');
   console.log(JSON.stringify({pass:report.pass,screenChecks:checks.length,printChecks:printChecks.length,failures:checks.filter(c=>c.pageOverflow||c.cardOverflow||c.missingImages),printFailures:printChecks.filter(c=>c.overflow),preview:path.join(dir,'card-face-preview.png')},null,2));
   if(!report.pass)process.exitCode=1;
-}finally{if(ws)ws.close();browser.kill();}
+  }
+}finally{
+  if(ws?.readyState===WebSocket.OPEN){
+    ws.send(JSON.stringify({id:999999,method:'Browser.close'}));
+    await delay(250);
+    ws.close();
+  }
+  browser.kill();
+}

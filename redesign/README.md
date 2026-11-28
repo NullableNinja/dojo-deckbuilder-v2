@@ -12,15 +12,19 @@ On November 28, 2026, the user chose:
 
 The complete scope remains 646 unique card slots: 597 canonical cards and 49 candidate slots. The 26 former retunes overlap the 597 and are now part of the full redesign. A source slot tracks coverage, not an obligation to retain its old name, effect, or numbers. Candidate slots may be cut through an explicit design decision. No slot counts as designed merely because it appears in an inventory.
 
+The user subsequently fixed the existing fighter roster: all 41 fighters stay. Their identities, source artwork, stats, and abilities are retained, with record/asset hashes in `fighter-lock.json`. The coverage ledger now separates 41 retained fighters, 12 nonfighter drafts, and 593 nonfighter slots still to design. Retention is not counted as a new card design.
+
 The earlier proposal's restriction against new card frames is superseded by the user's request to recreate the cards and establish a new layout.
 
 ## First design session
 
 `prototype/` contains 12 individually authored designs, with complete tabletop rules, numeric values, limitations, flavor, art direction, and worked examples. All are design drafts for discussion. Costs and power are initial hypotheses pending playtesting.
 
-Run `node redesign/prototype/build.mjs` to generate the readable prototype, JSON, and the honest 646-slot coverage ledger. Run `node redesign/prototype/check.mjs` to check completeness and worked examples. These are separate from the production generator because the user is reviewing a new design before integration.
+Mechanics revision 0.2 replaces the initial effects after the user said they felt generic and did not express the card identities. Each prop now drives a concrete mechanism: resubmitting a blocked stamp, collecting matching packets, filing real cards as armor, copying Focus, returning printed attack power, or borrowing a hand with a caffeine crash. All twelve rules remain proposals for discussion; no match-balance or runtime approval is inferred.
 
-The first batch covers three Attacks, two Defenses, two Katas, one Weapon, one Armor, one Gear, one Consumable, and one learned Combo. Characters, Locations, Reaction Items, starters, status engines, and Boss materials still require their own redesign sessions. The prototype uses the current core rules and temporary starter fixtures to expose card decisions immediately.
+Run `node redesign/prototype/fighter-study.mjs` to build the existing-fighter reference/lock and two new frame studies. Run `node redesign/prototype/build.mjs` to generate the readable mechanics prototype, JSON, and 646-slot coverage ledger. Run `node redesign/prototype/check.mjs` to check completeness, retained fighter records and assets, and worked examples. These are separate from the production generator because the user is reviewing a new design before integration.
+
+The first batch covers three Attacks, two Defenses, two Katas, one Weapon, one Armor, one Gear, one Consumable, and one learned Combo. Locations, Reaction Items, starters, status engines, and Boss materials still require their own redesign sessions. Fighters are retained. The prototype uses the current core rules and temporary starter fixtures to expose card decisions immediately.
 
 ## What completion means
 

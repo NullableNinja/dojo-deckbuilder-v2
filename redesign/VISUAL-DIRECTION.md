@@ -1,30 +1,30 @@
-# Paper-Fu visual direction: Material meets paper-cut RPG
+# Paper-Fu visual direction: the existing fighters lead
 
 User direction, November 28, 2026: “google material design meets paper mario,” with the absurdity of Boss Monster, Munchkin, Disgaea, Killer Bunnies, and Exploding Kittens, including heavy drop shadows.
 
-This supersedes the rejected hand-drawn ink/wash/sepia studies. The three original files remain as archived iterations; the active card faces use the `*-material-v2.png` studies.
+The user subsequently found the Material/cartoon studies closer but still incorrect, and specified that the existing fighters stay. The canonical fighter cards and their matching cutout assets are now the primary visual authority. Earlier ink/wash and generic-clerk Material studies are archived iterations, not approved directions.
 
 ## Shape, depth, and color
 
 - Build from simple, crisp Material-style geometry, clear hierarchy, consistent spacing, and readable sans-serif typography.
-- Characters are expressive paper cutouts with oversized heads, hands, shoes, and props. Thick smooth dark contours and ivory sticker-cut edges make silhouettes readable at card size.
-- Layer cardstock planes into small theatrical dioramas. Strong down-right cast shadows, contact shadows between layers, and raised panels establish physical elevation.
+- Preserve the established fighter identities, silhouettes, faces, costumes, proportions, and paper construction. Reference the actual source images when drawing new technique scenes; do not replace this cast with generic office clerks.
+- Layer cardstock planes with tactile restrained surface texture and subtle edge relief matching the fighters. Strong soft cast shadows and contact shadows between layers establish physical elevation.
 - Shadows are a deliberate central feature of this project. General minimal-interface recommendations against drop shadows do not apply to these card faces.
-- Use saturated teal, coral, sunflower yellow, warm ivory, and charcoal. Each scene uses two dominant colors and an accent; card family color provides a stable cue.
-- Keep color faces clean. Avoid sepia wash, distressed parchment, sketch hatching, and realistic rendering. Paper depth comes from layer separation and shadow.
+- Derive palette from the library: warm ivory, brick red, navy, charcoal, manila/yellow, muted blue, restrained green and purple. Keep each fighter's established colors. Material hierarchy does not require an all-teal interface palette.
+- The existing paper/felt texture and modeled paper layers are useful reference. Avoid the prior ink-wash look, giant white sticker rims, and thick black extrusion around every panel. Dimensional shadows should support the paper construction.
 
 ## Comedy and cast
 
 The references describe an energetic and absurd comic range. Office objects become ludicrously powerful equipment; serious martial-arts commitment meets petty administrative stakes. Exaggerated faces and a visible physical joke carry the scene even before its title is read.
 
-Use original characters, silhouettes, and scenes. The cast can include eccentric clerks, overconfident martial artists, and ridiculous office creatures as each card warrants. References are not a request to import existing game characters. Scenes need distinct compositions and punchlines across the library.
+The fixed cast consists of the 41 existing fighters, including Ink Fist, Paper Crane, Honorable Trash Panda, Glitterpunch, and Three Squirrels in One Gi. New card scenes can use these fighters performing absurd techniques or handling equipment while preserving recognizable identity. Their existing artwork and definitions remain unchanged. Scenes need distinct compositions and punchlines across the library.
 
 ## Frame prototype
 
-The current face combines a bold sans-serif title, a raised yellow BUY badge, family-color type/timing strip, broad art window, raised stat/zone bar, clean white rules sheet, and compact Focus footer. A heavy external shadow and smaller panel shadows support the cut-paper theme.
+The current comparison is `prototype/fighter-study.html`: the unchanged existing Ink Fist card beside two proposals, Field dossier and Material folio. Both use one new illustration referenced directly to Ink Fist's actual artwork. Field dossier follows the existing filing-sheet/side-tab grammar; Material folio uses simpler surface hierarchy and soft elevation. A larger integrated art area and three compact Power/Zone/Focus cells replace the prior small art window and large empty rules panel. Both frames remain drafts.
 
 Rules remain editable typeset text. Do not bake generated text into art. Reminder rulings sit in the interactive notes rather than competing with the main rule on the face. Focus generation and buying cost remain separate.
 
 ## Current review state
 
-This is the user's chosen direction with three new illustration studies and a revised frame awaiting feedback. Mechanics are unchanged from prototype 0.1. The earlier artwork has been rejected; these studies have not yet been approved as the final style for the entire library.
+The existing fighters are fixed. The two frame proposals and one new Ink Fist technique illustration await feedback. The user clarified that both layout and gameplay were wrong, specifically that the effects felt generic and did not express the card identities. Mechanics revision 0.2 now rewrites all twelve rules around their props or jokes. They remain tabletop design proposals requiring match testing and user review, with no change to existing fighter mechanics.
