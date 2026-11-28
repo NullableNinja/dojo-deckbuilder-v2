@@ -46,6 +46,11 @@ try{
     const clip=await evaluate(`(()=>{const r=document.getElementById('comparison').getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height+12,scale:1}})()`);
     const shot=await send('Page.captureScreenshot',{format:'png',clip,captureBeyondViewport:true});
     await fs.writeFile(path.join(dir,'fighter-study-preview.png'),Buffer.from(shot.data,'base64'));
+    const hybridClip=await evaluate(`(()=>{const c=document.querySelector('.study-card.hybrid');if(!c)return null;const r=c.getBoundingClientRect();return {x:r.x-16,y:r.y-10,width:r.width+40,height:r.height+40,scale:1}})()`);
+    if(hybridClip){
+      const cardShot=await send('Page.captureScreenshot',{format:'png',clip:hybridClip,captureBeyondViewport:true});
+      await fs.writeFile(path.join(dir,'hybrid-card-preview.png'),Buffer.from(cardShot.data,'base64'));
+    }
     const pass=checks.every(c=>!c.pageOverflow&&!c.missingImages&&c.cards.every(x=>!x.overflow))&&printChecks.every(c=>!c.overflow);
     await fs.writeFile(path.join(dir,'fighter-study-checks.json'),JSON.stringify({pass,screen:checks,print:printChecks},null,2)+'\n');
     console.log(JSON.stringify({pass,screen:checks,print:printChecks,preview:'redesign/prototype/fighter-study-preview.png'},null,2));

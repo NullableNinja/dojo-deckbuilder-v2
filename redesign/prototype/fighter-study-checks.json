@@ -7,13 +7,8 @@
       "cards": [
         {
           "overflow": false,
-          "height": 446,
-          "content": 446
-        },
-        {
-          "overflow": false,
-          "height": 448,
-          "content": 448
+          "height": 488,
+          "content": 488
         }
       ],
       "missingImages": 0
@@ -24,13 +19,8 @@
       "cards": [
         {
           "overflow": false,
-          "height": 414,
-          "content": 414
-        },
-        {
-          "overflow": false,
-          "height": 416,
-          "content": 416
+          "height": 488,
+          "content": 488
         }
       ],
       "missingImages": 0
@@ -41,13 +31,8 @@
       "cards": [
         {
           "overflow": false,
-          "height": 446,
-          "content": 446
-        },
-        {
-          "overflow": false,
-          "height": 448,
-          "content": 448
+          "height": 439,
+          "content": 439
         }
       ],
       "missingImages": 0
@@ -58,13 +43,8 @@
       "cards": [
         {
           "overflow": false,
-          "height": 446,
-          "content": 446
-        },
-        {
-          "overflow": false,
-          "height": 448,
-          "content": 448
+          "height": 362,
+          "content": 362
         }
       ],
       "missingImages": 0
@@ -73,13 +53,8 @@
   "print": [
     {
       "overflow": false,
-      "height": 313,
-      "content": 313
-    },
-    {
-      "overflow": false,
-      "height": 315,
-      "content": 315
+      "height": 331,
+      "content": 331
     }
   ]
 }
