@@ -1,12 +1,13 @@
 {
   "pass": true,
-  "revision": "0.2 identity-driven mechanics draft",
+  "revision": "0.3 illustrated inspection set",
   "drafts": 12,
+  "illustrations": 12,
   "retainedFighters": 41,
   "retainedFighterAssets": 82,
   "illustrationOnlyCast": 4,
   "remaining": 593,
-  "completeness": "12/12 have individual rules, decisions, counterplay, flavor, illustration-cast art briefs, examples and rulings.",
+  "completeness": "12/12 have individual rules, decisions, counterplay, flavor, finished illustrations, examples and rulings.",
   "workedExamples": [
     {
       "id": "PF-P01",

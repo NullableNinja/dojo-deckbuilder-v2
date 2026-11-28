@@ -35,12 +35,18 @@ for (const c of cards) {
   assert.ok(Number.isInteger(c.cost) && c.cost > 0);
   assert.ok(c.focus === null || Number.isInteger(c.focus) && c.focus >= 0);
   assert.ok(c.tags.length > 1 && c.archetypes.length > 1);
+  assert.ok(c.triggerLabel?.length && c.limitLabel?.length,`${c.id} needs visible timing and limit labels`);
+  assert.ok(fs.existsSync(new URL('art/'+c.artFile,import.meta.url)),`${c.id} illustration missing`);
+  const png=fs.readFileSync(new URL('art/'+c.artFile,import.meta.url));
+  assert.equal(png.subarray(1,4).toString(),'PNG',`${c.id} illustration must be a valid PNG`);
+  assert.ok(png.readUInt32BE(16)>=1024&&png.readUInt32BE(20)>=1024,`${c.id} needs a high-resolution illustration`);
   const t = c.exampleCheck;
   const actual = resolve(t);
   assert.equal(actual,t.expected,`${c.id} example arithmetic`);
   examples.push({id:c.id,kind:t.kind,expected:t.expected,actual,pass:true});
 }
 const coverage = JSON.parse(fs.readFileSync(new URL('../coverage.json',import.meta.url),'utf8'));
+assert.equal(new Set(cards.map(c=>c.artFile)).size,12,'Every prototype needs its own illustration');
 assert.equal(coverage.slots.length,646);
 assert.equal(coverage.individuallyDesigned,12);
 assert.equal(coverage.retainedFighters,41);
@@ -82,6 +88,6 @@ assert.equal(coffeeHand(8,1),7,'Blue Belt cleanup is reduced from eight');
 assert.equal(coffeeHand(7,9),0,'Cleanup hand cannot be negative');
 assert.throws(()=>filedDefense({def:4,baseArmor:1,filed:3}),'A third file must be rejected');
 assert.equal(resolve({kind:'severance',retiredFocus:2}),3,'Retiring a valuable card pays its actual severance');
-const report = {pass:true,revision:'0.2 identity-driven mechanics draft',drafts:12,retainedFighters:41,retainedFighterAssets:82,illustrationOnlyCast:4,remaining:593,completeness:'12/12 have individual rules, decisions, counterplay, flavor, illustration-cast art briefs, examples and rulings.',workedExamples:examples,boundaryCases:9,scope:'Checks cover narrow tabletop resolution models, retained fighter records and artwork, separate illustration-cast assignments, source coverage and arithmetic. They are not application-runtime implementation, completed matches or balance certification.'};
+const report = {pass:true,revision:'0.3 illustrated inspection set',drafts:12,illustrations:12,retainedFighters:41,retainedFighterAssets:82,illustrationOnlyCast:4,remaining:593,completeness:'12/12 have individual rules, decisions, counterplay, flavor, finished illustrations, examples and rulings.',workedExamples:examples,boundaryCases:9,scope:'Checks cover narrow tabletop resolution models, retained fighter records and artwork, separate illustration-cast assignments, source coverage and arithmetic. They are not application-runtime implementation, completed matches or balance certification.'};
 fs.writeFileSync(fileURLToPath(new URL('checks.json',import.meta.url)),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(report,null,2));

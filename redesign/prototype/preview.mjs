@@ -9,6 +9,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 
 const dir=path.dirname(fileURLToPath(import.meta.url));
 const fighterStudy=process.argv.includes('--fighter-study');
+if(!fighterStudy){await import('./render-review-set.mjs');process.exit(0);}
 const pageName=fighterStudy?'fighter-study.html':'prototype.html';
 const profile=await fs.mkdtemp(path.join(os.tmpdir(),'paperfu-prototype-preview-'));
 const browser=spawn(process.env.PAPERFU_BROWSER || 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',[
