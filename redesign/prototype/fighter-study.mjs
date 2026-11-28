@@ -49,5 +49,5 @@ const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta nam
   <details class="roster"><summary>Inspect the existing 41 fighters</summary><div class="roster-grid">${fighters.map(f=>`<figure><img loading="lazy" src="../../app/assets/fighters/${path.basename(f.image)}" alt="${esc(f.name)} — existing fighter artwork"><figcaption>${esc(f.name)}</figcaption></figure>`).join('')}</div></details>
   <p class="links"><a href="prototype.html">Twelve-card mechanics draft</a> · <a href="../VISUAL-DIRECTION.md">Current art direction</a></p>
 </main></body></html>`;
-fs.writeFileSync(path.join(dir,'fighter-study.html'),html);
+fs.writeFileSync(path.join(dir,'fighter-study.html'),html.replace(/[ \t]+$/gm,''));
 console.log(JSON.stringify({retainedFighters:41,originalAssetHashes:lock.fighters.reduce((n,f)=>n+f.assets.length,0),newIllustrations:1,frameProposals:2,page:'redesign/prototype/fighter-study.html'},null,2));
