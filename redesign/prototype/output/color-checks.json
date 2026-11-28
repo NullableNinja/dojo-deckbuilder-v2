@@ -1,0 +1,98 @@
+{
+  "scope": "Computed foreground/background color contrast for card-face text only. Does not certify font size, usability, printing, color-vision distinguishability or comprehensive accessibility.",
+  "threshold": 4.5,
+  "cards": [
+    {
+      "id": "PF-P01",
+      "type": "Attack",
+      "tint": "rgb(246, 223, 213)",
+      "minimum": 4.808072020507169,
+      "failures": []
+    },
+    {
+      "id": "PF-P02",
+      "type": "Attack",
+      "tint": "rgb(246, 223, 213)",
+      "minimum": 4.808072020507169,
+      "failures": []
+    },
+    {
+      "id": "PF-P03",
+      "type": "Attack",
+      "tint": "rgb(246, 223, 213)",
+      "minimum": 4.808072020507169,
+      "failures": []
+    },
+    {
+      "id": "PF-P04",
+      "type": "Defense",
+      "tint": "rgb(223, 234, 242)",
+      "minimum": 4.808072020507169,
+      "failures": []
+    },
+    {
+      "id": "PF-P05",
+      "type": "Defense",
+      "tint": "rgb(223, 234, 242)",
+      "minimum": 4.808072020507169,
+      "failures": []
+    },
+    {
+      "id": "PF-P06",
+      "type": "Kata",
+      "tint": "rgb(227, 235, 217)",
+      "minimum": 4.808072020507169,
+      "failures": []
+    },
+    {
+      "id": "PF-P07",
+      "type": "Kata",
+      "tint": "rgb(227, 235, 217)",
+      "minimum": 5.349675327780482,
+      "failures": []
+    },
+    {
+      "id": "PF-P08",
+      "type": "Weapon",
+      "tint": "rgb(243, 229, 195)",
+      "minimum": 5.304895601339244,
+      "failures": []
+    },
+    {
+      "id": "PF-P09",
+      "type": "Armor",
+      "tint": "rgb(220, 229, 233)",
+      "minimum": 4.808072020507169,
+      "failures": []
+    },
+    {
+      "id": "PF-P10",
+      "type": "Gear",
+      "tint": "rgb(231, 230, 216)",
+      "minimum": 5.349675327780482,
+      "failures": []
+    },
+    {
+      "id": "PF-P11",
+      "type": "Consumable",
+      "tint": "rgb(246, 225, 207)",
+      "minimum": 5.349675327780482,
+      "failures": []
+    },
+    {
+      "id": "PF-P12",
+      "type": "Learned Combo",
+      "tint": "rgb(233, 224, 239)",
+      "minimum": 5.304895601339244,
+      "failures": []
+    }
+  ],
+  "pass": true,
+  "finishSwitch": {
+    "works": true,
+    "before": "rgb(246, 223, 213)",
+    "ivory": "rgb(255, 245, 220)",
+    "stored": true,
+    "reload": true
+  }
+}

@@ -25,6 +25,10 @@ The current study is `prototype/fighter-study.html`: the liked merged frame, now
 
 Keep the art large and integrated rather than boxed into a small window. Paper shadows are substantial, with separate elevation for the title sheet, stat cells, and rules sheet. Use a few paper details, such as the small folded title corner, rather than recreating every legacy clip, tape strip, distressed edge, or tilted frame.
 
+The user requested category color across more of the face to improve quick recognition. The twelve-card gallery now proposes softly tinted paper, a narrow saturated edge and matching backing/fold, with the light title and rules sheets preserved. Attack uses coral red, defensive cards blue/slate, Kata sage, Weapon ochre, Gear olive, Consumable peach and learned Combo lavender. Related equipment shares the existing family hues; actual type names remain explicit across the top and on the side tab. The gallery's Card finish control compares this proposal with ivory paper without changing artwork or gameplay.
+
+Color is an additional cue. Never make players infer type solely from a hue: keep horizontal type names and labeled tabs, and maintain readable foreground/background contrast on body text, stat labels and tabs. Darker tab/label tones and stat backgrounds support those combinations. This is a visual refinement for review, not a claim of comprehensive low-vision accessibility or user testing. References: [W3C Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) and [Contrast Minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
+
 Rules remain editable typeset text. Do not bake generated text into art. Reminder rulings sit in the interactive notes rather than competing with the main rule on the face. Focus generation and buying cost remain separate.
 
 ## Current review state

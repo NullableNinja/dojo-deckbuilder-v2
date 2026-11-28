@@ -8,6 +8,8 @@ Open `prototype.html` through the local preview. Choose **Inspect card** to read
 
 The set covers three Attacks, two Defenses, two Katas, one Weapon, one Armor, one Gear, one Consumable and one learned Combo. Alice, Bob, the paper dummy and the anonymous forms are illustration performers only. The fighters in worked examples are actual retained playable fighters, with their canonical stats and abilities.
 
+Use **Card finish** to compare Category tint with Ivory paper. The type is also written horizontally across the top and on the side tab. The PDF uses category tints; **Print cards** prints the selected finish. Neither option changes any card rules or existing review notes.
+
 ## Tabletop setup
 
 1. Print `output/pdf/paper-fu-prototypes-review-01.pdf` at **100% / actual size**, with no fit-to-page scaling. Cut the twelve front rectangles at 63 x 88 mm and sleeve them with opaque-backed cards. Cut off the decorative offset shadow. Use tokens for copies, filed cards and the coffee penalty.

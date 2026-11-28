@@ -7,6 +7,8 @@ main.library { max-width:1240px; padding:28px 28px 60px; }
 .review-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
 .review-actions button,.review-actions a,.inspect-button,.dialog-actions button { border:1px solid #c3c3b6; border-radius:5px; padding:8px 11px; font:600 12px 'Segoe UI',Arial,sans-serif; background:#fffaf0; color:#29453d; text-decoration:none; cursor:pointer; }
 .review-actions .primary { background:#347d70; color:#fff8e6; border-color:#347d70; }
+.finish-control { display:flex; align-items:center; gap:7px; font-size:12px; color:#455448; }
+.finish-control select { padding:7px 8px; border:1px solid #b2b9a9; border-radius:5px; background:#fffaf0; color:#29453d; font:600 12px 'Segoe UI',Arial,sans-serif; }
 .set-status { margin:0 0 25px; padding:12px 0; border-top:1px solid #cecebf; border-bottom:1px solid #cecebf; color:#647063; font-size:11px; display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
 .set-status strong { color:#2e5448; font-weight:700; }
 .review-grid { display:grid; grid-template-columns:repeat(3,minmax(0,362px)); gap:31px 28px; justify-content:center; }
@@ -16,8 +18,24 @@ main.library { max-width:1240px; padding:28px 28px 60px; }
 .review-entry-footer strong { font-weight:500; }
 .inspect-button { padding:7px 11px; background:transparent; }
 .card-heading::before,.family-tab { background:var(--card-family,#bd5b48); }
-.stats .utility { background:#9a8459; }
-.stats .combo { background:#82728f; }
+.sheet-front { background:var(--card-tint,#fff5dc); border-color:var(--card-family,#9a9e8b); box-shadow:inset 0 0 0 1.5px var(--card-family,#9a9e8b),0 2px 3px #373a2e28; }
+.sheet-back,.card-heading::after { background:var(--card-back,#d6c7a6); }
+.family-tab { background:var(--card-ink,#8c382c); }
+.series { color:#525b50; font-size:8px; letter-spacing:1.1px; }
+.quote { color:#625443; }
+.study-card footer>span { color:#525b50; }
+.focus-value strong { color:#205f54; }
+.rule-sheet h3 { color:var(--card-ink,#8c382c); }
+.rule-sheet h3 span { color:#626556; }
+.stats .buy { background:#267368; }
+.stats .power { background:#a84c3d; }
+.stats .zone { background:#4e7484; }
+.stats .utility { background:#7b633d; }
+.stats .combo { background:#6d587c; }
+.stats small { opacity:1; }
+[data-card-finish="ivory"] .sheet-front { background:#fff5dc; border-color:#9a9e8b; box-shadow:0 2px 3px #373a2e28; }
+[data-card-finish="ivory"] .sheet-back { background:#d6c7a6; }
+[data-card-finish="ivory"] .card-heading::after { background:#e6d4a7; }
 .stats .word-value { font-size:14px; white-space:nowrap; }
 .long-title .card-heading h2 { font-size:20.5px; letter-spacing:-.6px; }
 .long-rule .rule-sheet p { font-size:11px; line-height:1.4; }
@@ -62,6 +80,7 @@ dialog::backdrop { background:#15271f99; }
   .print-page:last-child { break-after:auto; }
   .print-page .study-card { margin:0; width:63mm; height:88mm; break-inside:avoid; }
   .print-page .family-tab { left:0; }
+  .series { font-size:5pt; letter-spacing:.6px; }
   .stats .word-value { font-size:8pt; }
   .stats .zone .word-value { font-size:7pt; }
   .long-title .card-heading h2 { font-size:12pt; }

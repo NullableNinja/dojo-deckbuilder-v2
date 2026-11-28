@@ -9,6 +9,14 @@
   const dialog=document.getElementById('card-detail');
   const el=id=>document.getElementById(id);
   const labels={unreviewed:'Not reviewed',keep:'Keep',revise:'Revise',cut:'Set aside'};
+  const finishKey='paper-fu-prototype-card-finish';
+  const finish=el('card-finish');
+  try { finish.value=localStorage.getItem(finishKey)==='ivory'?'ivory':'tinted'; } catch {}
+  document.documentElement.dataset.cardFinish=finish.value;
+  finish.addEventListener('change',()=>{
+    document.documentElement.dataset.cardFinish=finish.value;
+    try { localStorage.setItem(finishKey,finish.value); } catch {}
+  });
   function refreshSummary(){
     const done=cards.filter(c=>reviews[c.id]?.verdict&&reviews[c.id].verdict!=='unreviewed').length;
     el('review-progress').textContent=`${done} of 12 reviewed`;
