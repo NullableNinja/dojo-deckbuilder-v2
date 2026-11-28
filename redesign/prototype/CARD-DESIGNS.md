@@ -18,7 +18,7 @@ Reminder: Choose and pay before the Reaction Window. The discard is not refunded
 - Counterplay: High Armor and a held Defense still work. Discarding a needed Defense can leave you open afterward.
 - Example: With ATK 2, paying the discard makes Attack Power 6. Against DEF 1 and Guard 2, it deals 3 damage. Without the discard it deals 1.
 - Ruling: The bonus applies to this strike only. No Focus is gained for the discarded card.
-- Art brief: A clerk in rolled sleeves drives an oversized wooden approval stamp forward in a short, technically sound punching stance. A padded practice head receives a red stamp-shaped impact burst. Scattered forms follow the fist; a service-counter bell establishes the office. Black dip-pen contours, rust-red ink, warm paper grain, readable wrist and grip, no letters or printed card frame.
+- Art brief: A furious tiny office clerk karate-punches an enormous coral approval stamp into the shocked paper face of a form-stack practice dummy. Teal tie, oversized fist, angular impact burst, flying forms, one tiny service bell. Crisp Material shapes, thick smooth contours, ivory sticker edges, layered cardstock, saturated teal/coral/yellow, exaggerated eyebrows and mouth, heavy down-right drop shadows. Original cartoon cast, no lettering or card frame.
 - Coverage slot: DDB-ATK-CORE-001
 
 ## PF-P02: Margin Cutter
@@ -35,7 +35,7 @@ Reminder: Piercing ignores Armor only. Character DEF and Defense cards still app
 - Counterplay: Against an unarmored fighter this is a plain power-2 Low Attack. Guard remains a complete answer.
 - Example: ATK 2 plus power 2 meets DEF 1, Low Armor 3, and Guard 1. Piercing removes 2 Armor: damage is 1. You then draw 1 and discard 1.
 - Ruling: The filter triggers even if the strike is Blocked, provided positive Armor was actually ignored.
-- Art brief: An office martial artist sweeps low, extending a rigid manila folder along the outside edge of a padded shin guard. The folder slips into the visible seam between protective plates; neither the armor nor the leg shatters. Low camera, one clear sweeping leg, filing-room floor, ink motion arcs, restrained ledger-green and red accents, hand-drawn on warm paper, no text or gore.
+- Art brief: An impish clerk with giant glasses and an enormous shoe slides into a low sweep, driving a huge yellow folder through the gap in a shocked paper dummy's chunky teal shin armor. Three flying file tabs supply the punchline. Flat saturated shapes, thick contours, ivory sticker-cut edges, layered office backdrop, strong down-right shadows, clean Material geometry, no lettering or gore.
 - Coverage slot: DDB-ATK-CORE-002
 
 ## PF-P03: Follow-up Memo
@@ -52,7 +52,7 @@ Reminder: Only your first Flow Attack each turn draws a card, after it resolves.
 - Counterplay: Low base power loses to passive DEF. Additional copies do not bypass the shared Flow draw limit.
 - Example: After an earlier Attack, ATK 2 plus power 1 plus its bonus 1 gives 4. Against DEF 1 and Guard 1 it deals 2, then draws 1 if Flow is unused.
 - Ruling: An earlier Attack counts whether it Hit or was Blocked. A canceled play that never became a legal Attack does not count.
-- Art brief: A clerk turns smoothly from a stamping punch into a compact elbow aimed at a torso-height training pad, a folded memo held along the forearm. One curved black motion line links the previous position to the elbow; blue routing tabs trail behind. Open-plan office reduced to two desks, clear human anatomy, pen and wash on paper, no typography.
+- Art brief: A smug little clerk with an oversized elbow swings a folded memo into a wide-eyed torso-height paper target. Two stacked cutout poses and a curling ivory document strip sell the follow-through. Teal office shapes, coral impact sliver, bold smooth contours and ivory cut edges, exaggerated office slapstick, heavy offset shadows on every paper layer, no letters.
 - Coverage slot: DDB-ATK-CORE-003
 
 ## PF-P04: Triplicate Parry
@@ -69,7 +69,7 @@ Reminder: Protects High or Mid. This effect does not require a Block. Defense Pr
 - Counterplay: It cannot cover Low, and the draw needs an Attack still in hand. Drawing does not erase damage already taken.
 - Example: A 5-power High strike meets your DEF 1 and Guard 2: take 2. Afterward discard an Attack and draw 2; with 4 cards before defending you finish with 4.
 - Ruling: Resolve the optional exchange before choosing a Reversal. You must actually discard an Attack to draw.
-- Art brief: A poised defender fans three carbon-copy forms against an incoming padded baton, redirecting it above the shoulder. The free hand is already sorting a second form. Clear high-line parry, quiet torso silhouette, charcoal and muted office blue on fibrous stock, no letters or numeric diagrams.
+- Art brief: A deadpan squat clerk fans three gigantic carbon-copy sheets to deflect a red padded baton above their shoulder, while an absurdly tiny extra hand-stamp waits at the desk. Three clearly separated ivory/teal paper layers cast heavy shadows. Strong simple guard silhouette, sticker-cut character rim, flat geometric office backdrop, expressive eyebrows, no text.
 - Coverage slot: DDB-DEF-CORE-001
 
 ## PF-P05: Return to Sender
@@ -86,7 +86,7 @@ Reminder: The normal once-per-round Reversal limit applies. You still need an At
 - Counterplay: Guard 1 usually needs Armor or Tempo help. It grants no extra Reversal when yours is already spent.
 - Example: DEF 1, matching Armor 2, and Guard 1 Block a 4-power Attack. Your power-2 Reversal with ATK 2 becomes power 6 before the opponent defends.
 - Ruling: The +2 applies only to the immediate legal Reversal, not a stored Attack later in the round. Reversals generate no printed Focus.
-- Art brief: A martial-arts clerk folds a stiff return envelope around an incoming practice glove, twisting the wrist outward while preparing a counterpunch. Composition reads as catch-and-return rather than a magic shield. One red routing arrow without text, service desk in the distance, thick-to-thin ink and restrained wash.
+- Art brief: A mischievous clerk traps a huge incoming red practice glove in an oversized ivory return envelope, swiveling to send it back. A broad coral paper arrow loops around the action. Round exaggerated face, chunky hands, smooth dark contours, teal counter, raised envelope flaps and heavy directional shadows; clean paper-cut Material diorama, no words.
 - Coverage slot: DDB-DEF-CORE-002
 
 ## PF-P06: Collate and Conquer
@@ -103,7 +103,7 @@ Reminder: Draw and discard as many as possible. The bonus requires an actual Jun
 - Counterplay: It costs a card of hand size and adds no lasting draw advantage. A hand with no Attack can waste the bonus.
 - Example: With 5 cards including this, play it, draw 2, discard 2: finish with 4. If one discard is Junk, a power-2 Attack with ATK 2 becomes power 5.
 - Ruling: Discarding two Junk still grants only one +1 bonus. Each copy affects the next Attack it names, under the core modifier priority rules.
-- Art brief: A clerk kneels in a precise kata stance between two in-trays, guiding sheets into two clean streams with open palms. One crumpled form tumbles toward the reject tray while a sharp clean form points forward. Floor-level office ritual, green ledger wash, expressive ink, no labels or pseudo-text.
+- Art brief: A tiny intense clerk performs an absurdly grand kata between two giant in-trays, conducting two streams of ivory sheets with huge flat palms. A crumpled sheet has a guilty cartoon face as it tumbles into the reject tray. Saturated teal and yellow flat geometry, sticker-cut silhouettes, visibly stacked paper, pronounced down-right drop shadows, no labels.
 - Coverage slot: DDB-KAT-CORE-001
 
 ## PF-P07: Exit Interview
@@ -120,7 +120,7 @@ Reminder: Destroyed cards go to the public Destroyed pile. You cannot destroy a 
 - Counterplay: It cannot strip strong cards or an opponent's deck. Once Junk is gone, it is only a modest filter.
 - Example: With 5 cards including this and a Bad Habit, play it, destroy the Junk, draw 1: finish with 4 cards and one fewer card in your total deck.
 - Ruling: Destroying Junk does not also use the once-per-turn Bad Habit discard-for-Focus action and grants no Focus from that rule.
-- Art brief: A patient HR martial artist uses an open-palm movement to guide a crumpled form through an exit slot in a tiny office shredder. Clean paperwork remains in the other hand. The shredder is ordinary, not a monster; the choreography supplies the joke. Sparse office corner, green and sepia wash, crisp ink, no text.
+- Art brief: An unreasonably cheerful little HR martial artist ceremonially escorts a sheepish crumpled form toward a chunky teal shredder with an ivory mouth-like slot. One hand gives a tiny formal farewell. Broad geometric color blocks, original exaggerated cartoon faces, ivory cutout rims, raised paper strips with heavy cast shadows, coral/yellow accents, no lettering.
 - Coverage slot: DDB-KAT-CORE-002
 
 ## PF-P08: Desktop Guillotine
@@ -137,7 +137,7 @@ Reminder: Two Hands. +1 Attack Power to your Attacks while equipped. Exhausting 
 - Counterplay: Both Hands are occupied. A well-timed Defense or cancel still consumes the burst and leaves further Attacks prohibited.
 - Example: A power-2 Attack with ATK 2 gains the passive +1 and burst +2: power 7. Against DEF 1, Armor 2, Guard 2, Piercing 1 leaves 3 damage.
 - Ruling: A first Attack already played without the burst closes this turn's burst opportunity. It cannot be activated on an off-turn Reversal.
-- Art brief: An office martial artist braces a closed desktop paper trimmer as a two-handed striking implement, with one hand on its handle and the other gripping the base safely away from the blade. Heavy downward stance toward a binder practice target, restrained red accent and black speed strokes. The paper trimmer must read clearly as office equipment; no gore, open blade near fingers, branding, or text.
+- Art brief: A tiny furious clerk hefts a hilariously huge closed desktop paper trimmer in both oversized hands, preparing one extravagant downward blow onto a padded binder target. Clear two-handed grip and office-trimmer silhouette, compressed cartoon stance, coral impact geometry, teal and ivory raised cardstock layers, thick smooth contours, strong offset shadows, no gore or logos.
 - Coverage slot: DDB-WPN-CORE-001
 
 ## PF-P09: Personnel File Fortress
@@ -154,7 +154,7 @@ Reminder: Chest. +2 DEF against Mid Attacks. Piercing reduces the Armor contribu
 - Counterplay: High and Low are exposed. It needs a Defense in hand to gain its extra Guard; Piercing still attacks its passive protection.
 - Example: Against a 6-power Mid strike: DEF 1 + Armor 2 + a Guard-2 Defense + the exhaust bonus 1 = 6, so it Blocks. Without the activation, take 1.
 - Ruling: The extra Guard lasts for this Defense only. Readying occurs at the owner's Initiate; a Scene Change does not ready it.
-- Art brief: A braced clerk wears an enormous accordioned personnel folder strapped across the chest, with layered manila files fanning into a compact shield as a mid-height practice strike arrives. Head and legs remain visibly unprotected. Office-blue bindings and red tabs, heavy black brush outlines, warm rough paper, unmistakable defensive stance, no file labels or lettering.
+- Art brief: A squat wildly confident clerk tanks a giant red padded fist with ludicrous accordion-folder chest armor. Yellow and ivory files compress into a fan under broad teal straps; tiny head and legs stay exposed, huge karate palms frame the silhouette, three loose tabs spring free. Crisp Material geometry, ivory sticker edges, original comic proportions, heavy contact and drop shadows between every cardstock layer, no labels.
 - Coverage slot: DDB-DEQ-CORE-001
 
 ## PF-P10: Carbon Copy Clip
@@ -171,7 +171,7 @@ Reminder: Accessory. The discard and exhaust are costs. The once-per-Yell limit 
 - Counterplay: The Accessory slot is exclusive. It gives no additional draw without a discard and cannot repeatedly activate through ready loops.
 - Example: Start your Yell with 4 cards and this equipped. Discard a Defense and draw 1: stay at 4 cards, gain 1 explicit Focus, and exhaust the Clip.
 - Ruling: Discarding the Defense is not Defense Practice; its printed Focus and rules text do not resolve. The card expressly grants only 1 Focus.
-- Art brief: Close view of a clerk's hand holding a large binder clip like a precise hand-training tool, clamping a blue guard diagram and releasing a clean carbon copy into the other hand. Strong readable clip silhouette, quiet workbench with a single in-tray, black hatching and muted blue, no printed symbols or text.
+- Art brief: Oversized cartoon hands compress an enormous teal binder clip that spits out a perfectly pristine ivory carbon copy while its original sheet looks comically exhausted. Clean raised geometric shapes, charcoal smooth contours, yellow handle accent, office-counter diorama with thick offset paper shadows, ivory sticker rims, no printed symbols or words.
 - Coverage slot: DDB-GEA-CORE-001
 
 ## PF-P11: Emergency Coffee
@@ -188,7 +188,7 @@ Reminder: One use. Speed may enable Tempo, but it does not rearrange this round'
 - Counterplay: It is permanently spent, gives no Focus, and cannot refresh Tempo after Tempo has already been used.
 - Example: With 4 cards including this, play it, draw 2, discard 1: finish with 4. Speed 3 becomes 4, permitting unused Tempo against a Speed-3 opponent.
 - Ruling: The Speed bonus follows the fighter who received it if that fighter later tags out; it expires at the next global Honor.
-- Art brief: A clerk in a low running stance catches a tiny takeaway coffee with both feet lifting off the office carpet; the spill traces one clean motion arc without obscuring the grip. A clock silhouette and a stack of unfinished forms provide context. Yellow-brown wash, expressive pen strokes and paper grain, no logos or readable clock numbers.
+- Art brief: A frazzled tiny clerk rockets off the office carpet clutching an absurdly small espresso cup, huge eyes wide, tie streaming horizontally. A raised yellow coffee-splash arc and oversized ivory deadline pile complete the gag. Flat teal/coral/ivory geometry, bold sticker-cut silhouette, strongly separated cardstock planes and heavy drop shadows, no logos or numbers.
 - Coverage slot: DDB-CON-CORE-001
 
 ## PF-P12: Per My Last Elbow
@@ -205,5 +205,5 @@ Reminder: Learned; never enters your hand. Neither opening step needs to Hit. Fl
 - Counterplay: It needs three separate cards and a legal final Attack. Spending Flow earlier forfeits the final step's draw; Guard still works.
 - Example: After a Kata and a High Attack, a Mid power-1 Follow-up Memo gets its +1 follow-up bonus, Piercing 2, and Flow. With ATK 2 versus DEF 1 and Mid Armor 2, it deals 3 before any Defense.
 - Ruling: Declare the Combo before the final Reaction Window. A second granted Flow or Piercing 2 does not create a second Flow draw or Piercing 4; use the strongest single Piercing value.
-- Art brief: One martial artist shown in a continuous three-position ink gesture: collating forms, striking a high practice pad, then turning an elbow into a mid-height pad held on the same stand. A ribbon of attached documents links the sequence. Final elbow is the dominant silhouette, office partition background, red and blue spot wash, no speech bubbles or letters.
+- Art brief: Three linked paper-cut poses of one smug clerk: ceremoniously sorting forms, punching a High pad, then delivering a gigantic elbow to the Mid pad on the same wide-eyed office dummy. A curling ivory attachment strip links the poses; the final elbow dominates. Flat teal/coral/yellow Material shapes, thick contours and ivory rims, heavy cast shadows separating each pose, no words.
 - Coverage slot: DDB-CMB-CORE-001

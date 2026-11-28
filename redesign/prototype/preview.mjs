@@ -45,7 +45,7 @@ try{
   await send('Emulation.setDeviceMetricsOverride',{width:1140,height:950,deviceScaleFactor:1,mobile:false});
   await evaluate(`(()=>{const w=document.getElementById('workshop');w.classList.add('gallery-view');const g=document.querySelector('.gallery');const copy=[0,1,8].map(i=>{const d=document.createElement('div');d.innerHTML=faces[i];return d.firstElementChild;});g.replaceChildren(...copy);})()`);
   await evaluate('Promise.all(Array.from(document.images).map(i=>i.decode().catch(()=>{})))');
-  const clip=await evaluate(`(()=>{const r=document.querySelector('.gallery').getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,scale:1}})()`);
+  const clip=await evaluate(`(()=>{const r=document.querySelector('.gallery').getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height+14,scale:1}})()`);
   const shot=await send('Page.captureScreenshot',{format:'png',clip,captureBeyondViewport:true});
   await fs.writeFile(path.join(dir,'card-face-preview.png'),Buffer.from(shot.data,'base64'));
   const report={pass:checks.every(c=>!c.pageOverflow&&!c.cardOverflow&&!c.missingImages)&&printChecks.every(c=>!c.overflow),screen:checks,print:printChecks};

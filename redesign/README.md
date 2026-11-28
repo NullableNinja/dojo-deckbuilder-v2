@@ -7,7 +7,7 @@ This is the active design project. The earlier `review/paper-fu-v1.7/` directory
 On November 28, 2026, the user chose:
 
 - Keep the core turn/combat rules; freely redesign card effects, costs, and archetypes.
-- Hand-drawn martial-arts action with absurd office props, ink, and paper textures.
+- Initial visual selection: hand-drawn martial-arts action. After viewing the studies, the user rejected that look and specified Google Material Design meets Paper Mario, heavy drop shadows, and the absurdity of Boss Monster, Munchkin, Disgaea, Killer Bunnies, and Exploding Kittens. See `VISUAL-DIRECTION.md` for the current direction.
 - Establish a playable 12-card prototype showing the game's range and card layout first.
 
 The complete scope remains 646 unique card slots: 597 canonical cards and 49 candidate slots. The 26 former retunes overlap the 597 and are now part of the full redesign. A source slot tracks coverage, not an obligation to retain its old name, effect, or numbers. Candidate slots may be cut through an explicit design decision. No slot counts as designed merely because it appears in an inventory.

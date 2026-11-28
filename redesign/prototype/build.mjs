@@ -48,7 +48,13 @@ for(const b of root.querySelectorAll('[data-index]'))b.addEventListener('click',
 document.getElementById('view-all').addEventListener('click',e=>{const all=root.classList.toggle('gallery-view');e.target.textContent=all?'Return to card study':'View all fronts';});
 document.getElementById('print').addEventListener('click',()=>window.print());choose(0);
 </script></body></html>`;
-const fitRules = '.pf-art{object-fit:contain;background:#edd2ab}@media print{.pf-art,.pf-text-edition{height:21mm}}';
-write('prototype.html', document.replace('</style>', fitRules + '</style>'));
+const materialCss = fs.readFileSync(new URL('./material-frame.css', import.meta.url), 'utf8');
+const currentDocument = document
+  .replaceAll('#9e3f30', '#e94c45')
+  .replaceAll('#345e77', '#008f9b')
+  .replaceAll('#49694a', '#358e67')
+  .replace('The main paragraph is the rule; small text is a reminder.', 'The main paragraph is the rule; reminder rulings appear beside the selected card.')
+  .replace("['Timing ruling',c.ruling]", "['Reminder',c.reminder],['Timing ruling',c.ruling]");
+write('prototype.html', currentDocument.replace('</style>', materialCss + '</style>'));
 write('CARD-DESIGNS.md', `# Paper-Fu prototype 0.1: twelve original card designs\n\nDirection: ${direction.core} ${direction.freedom}\n\nTwelve drafted; 634 remaining. These are tabletop drafts, not implemented runtime cards.\n\n` + cards.map(c => `## ${c.id}: ${c.name}\n\n${c.type} | Buy ${c.cost} | Focus ${c.focus ?? '—'} | ${stat(c)} | ${detail(c) || '—'} | ${c.timing}\n\n${c.rules}\n\nReminder: ${c.reminder}\n\n*“${c.flavor}”*\n\n- Decision: ${c.decision}\n- Counterplay: ${c.weakness}\n- Example: ${c.example}\n- Ruling: ${c.ruling}\n- Art brief: ${c.artBrief}\n- Coverage slot: ${c.sourceCatalogId}\n`).join('\n'));
 console.log(JSON.stringify({drafts:cards.length,remaining:646-cards.length,artStudies:cards.filter(artPath).length,outputs:['prototype.html','prototype.json','CARD-DESIGNS.md','../coverage.json']},null,2));
