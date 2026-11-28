@@ -1,0 +1,93 @@
+{
+  "pass": true,
+  "drafts": 12,
+  "remaining": 634,
+  "completeness": "12/12 have individual rules, decisions, counterplay, flavor, art briefs, examples and rulings.",
+  "workedExamples": [
+    {
+      "id": "PF-P01",
+      "kind": "attack",
+      "expected": 3,
+      "actual": 3,
+      "pass": true
+    },
+    {
+      "id": "PF-P02",
+      "kind": "attack",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "id": "PF-P03",
+      "kind": "attack",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "id": "PF-P04",
+      "kind": "hand",
+      "expected": 4,
+      "actual": 4,
+      "pass": true
+    },
+    {
+      "id": "PF-P05",
+      "kind": "attack",
+      "expected": 3,
+      "actual": 3,
+      "pass": true
+    },
+    {
+      "id": "PF-P06",
+      "kind": "hand",
+      "expected": 4,
+      "actual": 4,
+      "pass": true
+    },
+    {
+      "id": "PF-P07",
+      "kind": "hand",
+      "expected": 4,
+      "actual": 4,
+      "pass": true
+    },
+    {
+      "id": "PF-P08",
+      "kind": "attack",
+      "expected": 3,
+      "actual": 3,
+      "pass": true
+    },
+    {
+      "id": "PF-P09",
+      "kind": "attack",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "PF-P10",
+      "kind": "hand",
+      "expected": 4,
+      "actual": 4,
+      "pass": true
+    },
+    {
+      "id": "PF-P11",
+      "kind": "hand",
+      "expected": 4,
+      "actual": 4,
+      "pass": true
+    },
+    {
+      "id": "PF-P12",
+      "kind": "attack",
+      "expected": 3,
+      "actual": 3,
+      "pass": true
+    }
+  ],
+  "scope": "Checks cover draft completeness, source coverage and arithmetic only; no application-runtime or match-balance certification is claimed."
+}

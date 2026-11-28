@@ -1,0 +1,29 @@
+# Paper-Fu: complete card redesign
+
+This is the active design project. The earlier `review/paper-fu-v1.7/` directory is a source audit and worklist reconciliation, not the redesigned game.
+
+## Direction chosen with the designer
+
+On November 28, 2026, the user chose:
+
+- Keep the core turn/combat rules; freely redesign card effects, costs, and archetypes.
+- Hand-drawn martial-arts action with absurd office props, ink, and paper textures.
+- Establish a playable 12-card prototype showing the game's range and card layout first.
+
+The complete scope remains 646 unique card slots: 597 canonical cards and 49 candidate slots. The 26 former retunes overlap the 597 and are now part of the full redesign. A source slot tracks coverage, not an obligation to retain its old name, effect, or numbers. Candidate slots may be cut through an explicit design decision. No slot counts as designed merely because it appears in an inventory.
+
+The earlier proposal's restriction against new card frames is superseded by the user's request to recreate the cards and establish a new layout.
+
+## First design session
+
+`prototype/` contains 12 individually authored designs, with complete tabletop rules, numeric values, limitations, flavor, art direction, and worked examples. All are design drafts for discussion. Costs and power are initial hypotheses pending playtesting.
+
+Run `node redesign/prototype/build.mjs` to generate the readable prototype, JSON, and the honest 646-slot coverage ledger. Run `node redesign/prototype/check.mjs` to check completeness and worked examples. These are separate from the production generator because the user is reviewing a new design before integration.
+
+The first batch covers three Attacks, two Defenses, two Katas, one Weapon, one Armor, one Gear, one Consumable, and one learned Combo. Characters, Locations, Reaction Items, starters, status engines, and Boss materials still require their own redesign sessions. The prototype uses the current core rules and temporary starter fixtures to expose card decisions immediately.
+
+## What completion means
+
+Each surviving slot needs an individually authored identity and playable rule, explicit timing and numbers, archetype purpose, a meaningful limitation or counterplay, flavor, a specific art brief, and a review disposition. Implementation then needs matching structured effects, appropriate tests, readable rendered cards, and scenario playtests. Repeated text, renamed old cards, generic briefs, and an inventory alone do not satisfy completion.
+
+Next discussion: decide whether the first batch is at the right level of complexity and whether the art and frame feel like Paper-Fu. That feedback guides the starter curriculum and subsequent batches across all remaining slots.
