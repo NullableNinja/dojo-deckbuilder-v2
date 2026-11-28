@@ -1,0 +1,373 @@
+{
+  "schemaVersion": "paper-fu-v1.7/simulation-report@1",
+  "status": "proxy simulations only; no combat win rates or production balance claims",
+  "seedFamily": 1701,
+  "trialsPerMarketProxy": 5000,
+  "population": {
+    "canonicalMarket": 392,
+    "proposalMarketAdditions": 42,
+    "candidateLocations": 3,
+    "candidateCombos": 4,
+    "retunes": 26
+  },
+  "results": [
+    {
+      "id": "S01",
+      "mode": "proxy",
+      "metric": "Fortress and anti-Armor visibility",
+      "current": {
+        "population": 392,
+        "target": 81,
+        "trials": 5000,
+        "turns": 6,
+        "probabilitySeenByTurn": 1,
+        "medianFirstSeenTurn": 1,
+        "p90FirstSeenTurn": 2
+      },
+      "proposal": {
+        "population": 434,
+        "target": 86,
+        "trials": 5000,
+        "turns": 6,
+        "probabilitySeenByTurn": 0.9998,
+        "medianFirstSeenTurn": 1,
+        "p90FirstSeenTurn": 2
+      },
+      "counterplay": {
+        "population": 434,
+        "target": 19,
+        "trials": 5000,
+        "turns": 6,
+        "probabilitySeenByTurn": 0.8436,
+        "medianFirstSeenTurn": 2,
+        "p90FirstSeenTurn": 5
+      },
+      "limitation": "Market visibility proxy; not a combat win-rate simulation."
+    },
+    {
+      "id": "S02",
+      "mode": "proxy",
+      "metric": "Draw and cycle visibility",
+      "current": {
+        "population": 392,
+        "target": 99,
+        "trials": 5000,
+        "turns": 6,
+        "probabilitySeenByTurn": 1,
+        "medianFirstSeenTurn": 1,
+        "p90FirstSeenTurn": 2
+      },
+      "proposal": {
+        "population": 434,
+        "target": 117,
+        "trials": 5000,
+        "turns": 6,
+        "probabilitySeenByTurn": 1,
+        "medianFirstSeenTurn": 1,
+        "p90FirstSeenTurn": 2
+      },
+      "limitation": "Treats any visible support card as access and does not model hand quality."
+    },
+    {
+      "id": "S03",
+      "mode": "proxy",
+      "metric": "Status package visibility",
+      "current": {
+        "population": 392,
+        "target": 0,
+        "trials": 5000,
+        "turns": 6,
+        "probabilitySeenByTurn": 0,
+        "medianFirstSeenTurn": null,
+        "p90FirstSeenTurn": null
+      },
+      "proposal": {
+        "population": 434,
+        "target": 22,
+        "trials": 5000,
+        "turns": 6,
+        "probabilitySeenByTurn": 0.89,
+        "medianFirstSeenTurn": 2,
+        "p90FirstSeenTurn": 5
+      },
+      "limitation": "Status effects are not implemented in the canonical engine."
+    },
+    {
+      "id": "S04",
+      "mode": "proxy",
+      "metric": "Combo reveal visibility",
+      "current": {
+        "population": 55,
+        "target": 55,
+        "trials": 5000,
+        "turns": 6,
+        "probabilitySeenByTurn": 1,
+        "medianFirstSeenTurn": 1,
+        "p90FirstSeenTurn": 1
+      },
+      "proposal": {
+        "population": 59,
+        "target": 59,
+        "trials": 5000,
+        "turns": 6,
+        "probabilitySeenByTurn": 1,
+        "medianFirstSeenTurn": 1,
+        "p90FirstSeenTurn": 1
+      },
+      "limitation": "Does not model Combo requirements, learning costs, or interaction."
+    },
+    {
+      "id": "S05",
+      "mode": "proxy",
+      "metric": "Narrow support family visible by turn 6",
+      "current": {
+        "population": 392,
+        "target": 185,
+        "trials": 5000,
+        "turns": 6,
+        "probabilitySeenByTurn": 1,
+        "medianFirstSeenTurn": 1,
+        "p90FirstSeenTurn": 1
+      },
+      "proposal": {
+        "population": 434,
+        "target": 207,
+        "trials": 5000,
+        "turns": 6,
+        "probabilitySeenByTurn": 1,
+        "medianFirstSeenTurn": 1,
+        "p90FirstSeenTurn": 1
+      },
+      "limitation": "A row visibility estimate, not the full persistent-row and Market Mercy rules."
+    },
+    {
+      "id": "S06",
+      "mode": "proxy",
+      "metric": "Deck-thin access",
+      "current": {
+        "population": 392,
+        "target": 53,
+        "trials": 5000,
+        "turns": 6,
+        "probabilitySeenByTurn": 0.9966,
+        "medianFirstSeenTurn": 1,
+        "p90FirstSeenTurn": 3
+      },
+      "proposal": {
+        "population": 434,
+        "target": 56,
+        "trials": 5000,
+        "turns": 6,
+        "probabilitySeenByTurn": 0.9968,
+        "medianFirstSeenTurn": 1,
+        "p90FirstSeenTurn": 3
+      },
+      "limitation": "Does not simulate starter draw order or actual Junk destruction."
+    },
+    {
+      "id": "S07",
+      "mode": "proxy",
+      "metric": "Flow support visibility",
+      "current": {
+        "population": 392,
+        "target": 67,
+        "trials": 5000,
+        "turns": 6,
+        "probabilitySeenByTurn": 1,
+        "medianFirstSeenTurn": 1,
+        "p90FirstSeenTurn": 2
+      },
+      "proposal": {
+        "population": 434,
+        "target": 80,
+        "trials": 5000,
+        "turns": 6,
+        "probabilitySeenByTurn": 1,
+        "medianFirstSeenTurn": 1,
+        "p90FirstSeenTurn": 2
+      },
+      "limitation": "No equipment state or Flow resolution is modeled."
+    },
+    {
+      "id": "S08",
+      "mode": "proxy",
+      "metric": "Red Tape visibility",
+      "current": {
+        "population": 392,
+        "target": 0,
+        "trials": 5000,
+        "turns": 6,
+        "probabilitySeenByTurn": 0,
+        "medianFirstSeenTurn": null,
+        "p90FirstSeenTurn": null
+      },
+      "proposal": {
+        "population": 434,
+        "target": 3,
+        "trials": 5000,
+        "turns": 6,
+        "probabilitySeenByTurn": 0.246,
+        "medianFirstSeenTurn": 3,
+        "p90FirstSeenTurn": 6
+      },
+      "limitation": "Cost tax and Combo learning are not modeled."
+    },
+    {
+      "id": "S09",
+      "mode": "proxy",
+      "metric": "Barrier visibility",
+      "current": {
+        "population": 392,
+        "target": 0,
+        "trials": 5000,
+        "turns": 6,
+        "probabilitySeenByTurn": 0,
+        "medianFirstSeenTurn": null,
+        "p90FirstSeenTurn": null
+      },
+      "proposal": {
+        "population": 434,
+        "target": 4,
+        "trials": 5000,
+        "turns": 6,
+        "probabilitySeenByTurn": 0.3288,
+        "medianFirstSeenTurn": 3,
+        "p90FirstSeenTurn": 6
+      },
+      "limitation": "No damage pipeline is modeled."
+    },
+    {
+      "id": "S10",
+      "mode": "proxy",
+      "metric": "Reaction Item visibility",
+      "current": {
+        "population": 392,
+        "target": 12,
+        "trials": 5000,
+        "turns": 6,
+        "probabilitySeenByTurn": 0.7296,
+        "medianFirstSeenTurn": 3,
+        "p90FirstSeenTurn": 5
+      },
+      "proposal": {
+        "population": 434,
+        "target": 15,
+        "trials": 5000,
+        "turns": 6,
+        "probabilitySeenByTurn": 0.7714,
+        "medianFirstSeenTurn": 2,
+        "p90FirstSeenTurn": 5
+      },
+      "limitation": "Reaction stack ordering requires engine certification."
+    },
+    {
+      "id": "S11",
+      "mode": "proxy",
+      "metric": "Two-status package visibility",
+      "current": {
+        "population": 392,
+        "target": 0,
+        "trials": 5000,
+        "turns": 6,
+        "probabilitySeenByTurn": 0,
+        "medianFirstSeenTurn": null,
+        "p90FirstSeenTurn": null
+      },
+      "proposal": {
+        "population": 434,
+        "target": 3,
+        "trials": 5000,
+        "turns": 6,
+        "probabilitySeenByTurn": 0.2544,
+        "medianFirstSeenTurn": 3,
+        "p90FirstSeenTurn": 6
+      },
+      "limitation": "Visibility of two status references is not proof of a lock or of a legal sequence."
+    },
+    {
+      "id": "S12",
+      "mode": "proxy",
+      "metric": "Rush Order visibility",
+      "current": {
+        "population": 392,
+        "target": 0,
+        "trials": 5000,
+        "turns": 6,
+        "probabilitySeenByTurn": 0,
+        "medianFirstSeenTurn": null,
+        "p90FirstSeenTurn": null
+      },
+      "proposal": {
+        "population": 434,
+        "target": 2,
+        "trials": 5000,
+        "turns": 6,
+        "probabilitySeenByTurn": 0.1904,
+        "medianFirstSeenTurn": 3,
+        "p90FirstSeenTurn": 6
+      },
+      "limitation": "Speed order and duration are not modeled."
+    },
+    {
+      "id": "S13",
+      "mode": "proxy",
+      "metric": "Location deck coverage",
+      "current": {
+        "population": 53,
+        "target": 53,
+        "trials": 5000,
+        "turns": 3,
+        "probabilitySeenByTurn": 1,
+        "medianFirstSeenTurn": 1,
+        "p90FirstSeenTurn": 1
+      },
+      "proposal": {
+        "population": 56,
+        "target": 56,
+        "trials": 5000,
+        "turns": 3,
+        "probabilitySeenByTurn": 1,
+        "medianFirstSeenTurn": 1,
+        "p90FirstSeenTurn": 1
+      },
+      "limitation": "Location On Reveal, Ongoing, and Scene Change timing are not simulated."
+    },
+    {
+      "id": "S14",
+      "mode": "proxy",
+      "metric": "Defense Equipment visibility",
+      "current": {
+        "population": 392,
+        "target": 46,
+        "trials": 5000,
+        "turns": 6,
+        "probabilitySeenByTurn": 0.9964,
+        "medianFirstSeenTurn": 1,
+        "p90FirstSeenTurn": 3
+      },
+      "proposal": {
+        "population": 434,
+        "target": 49,
+        "trials": 5000,
+        "turns": 6,
+        "probabilitySeenByTurn": 0.994,
+        "medianFirstSeenTurn": 1,
+        "p90FirstSeenTurn": 3
+      },
+      "limitation": "Slots and replacement decisions are not modeled."
+    },
+    {
+      "id": "S15",
+      "mode": "static",
+      "metric": "Candidate brief coverage",
+      "candidates": 49,
+      "artBriefs": 49,
+      "limitation": "Readability requires human visual review after assets exist."
+    }
+  ],
+  "interpretation": [
+    "These tests estimate access to a target family in seven-card random rows over six turns.",
+    "They intentionally do not claim combat balance because the proposed statuses and cards are not wired into the engine.",
+    "Use the results to prioritize playtest setup, not to approve or reject a card."
+  ]
+}

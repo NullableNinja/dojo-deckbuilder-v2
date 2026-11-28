@@ -1,0 +1,126 @@
+{
+  "schemaVersion": "paper-fu-v1.7/scenario-matrix@1",
+  "status": "review plan; combat outcomes are unverified until the experimental package is wired into the engine",
+  "scenarios": [
+    {
+      "id": "S01",
+      "name": "Starter versus Fortress",
+      "archetypes": ["neutral pressure", "Fortress"],
+      "question": "Can a pressure deck create a credible line against passive all-zone defense?",
+      "method": "Run the normal engine with existing cards, then repeat with the 12 Fortress retunes applied in a disposable experimental data set.",
+      "passCriteria": "Fortress survives longer, but the pressure player has at least two credible lines that do not depend on one exact anti-armor card."
+    },
+    {
+      "id": "S02",
+      "name": "Draw and cycle versus Pressure",
+      "archetypes": ["Draw and deck-thin support", "Pressure"],
+      "question": "Does added selection improve consistency without becoming free hand advantage?",
+      "method": "Compare deck size, hand quality proxy, first meaningful Attack turn, and purchases at turns 4, 8, and 12.",
+      "passCriteria": "Draw and cycle is more consistent by turn 6 while paying a visible cost through discards, Focus, Speed, or damage."
+    },
+    {
+      "id": "S03",
+      "name": "Status pressure versus tank",
+      "archetypes": ["Paperwork status pressure", "Fortress"],
+      "question": "Can statuses pressure a tank without creating a lock?",
+      "method": "Use Scorch, Paper Cut, Wet Floor, and Dog-Eared against three Defense Equipment cards and one Defense per attack.",
+      "passCriteria": "Status pressure matters, but the tank has at least one timing or removal answer each round."
+    },
+    {
+      "id": "S04",
+      "name": "Combo versus Control",
+      "archetypes": ["status or draw Combos", "Red Tape and Denied control"],
+      "question": "Can a Combo deck complete a line through interaction?",
+      "method": "Track first Combo learned, completed requirements, Denied uses, and turns with a meaningful alternative action.",
+      "passCriteria": "Combo completion is common enough to feel intentional and Control does not erase the entire turn with one card."
+    },
+    {
+      "id": "S05",
+      "name": "Market access stress test",
+      "archetypes": ["all"],
+      "question": "Does the mixed seven-card Market create non-games for narrow plans?",
+      "method": "Run 100 market sequences under current rules and 100 with two support slots or the bounded browse alternative.",
+      "passCriteria": "The access aid reduces games with no support card by turn 6 without making the row deterministic."
+    },
+    {
+      "id": "S06",
+      "name": "Deck-thin cold start",
+      "archetypes": ["Deck-Thin", "neutral"],
+      "question": "How quickly can a player reach a meaningful cleaned deck?",
+      "method": "Measure the first Junk destroyed, remaining Junk at turns 4 and 8, and whether the player loses all early combat agency.",
+      "passCriteria": "Cleanup is a decision with a cost and usually becomes visible during turns 5 to 8."
+    },
+    {
+      "id": "S07",
+      "name": "Flow beside Dojo Door",
+      "archetypes": ["Flow", "two-hand Fortress"],
+      "question": "Does the Dojo Door restriction create a real build tradeoff?",
+      "method": "Compare Flow draw and Attack count with the proposed no-Flow wording while the Door is equipped.",
+      "passCriteria": "The Door remains powerful but cannot also be the safest unrestricted Flow engine."
+    },
+    {
+      "id": "S08",
+      "name": "Red Tape and Combo learning",
+      "archetypes": ["Control", "Combo"],
+      "question": "Does Red Tape tax the Combo plan without making learning impossible?",
+      "method": "Track Focus spent, declined Combo reveals, and learned Combos across 12 turns.",
+      "passCriteria": "Red Tape changes purchase timing and sequencing; it does not make the Combo Deck irrelevant."
+    },
+    {
+      "id": "S09",
+      "name": "Barrier against direct damage",
+      "archetypes": ["Barrier", "Scorch and Ink Blot"],
+      "question": "Is Barrier a Hit shield rather than a second Armor system?",
+      "method": "Compare Hit damage absorbed with Honor and status damage under the proposed Barrier timing.",
+      "passCriteria": "Barrier protects against Hits only and never hides status damage or creates uncapped prevention."
+    },
+    {
+      "id": "S10",
+      "name": "Reaction timing",
+      "archetypes": ["Reaction Item", "Attack"],
+      "question": "Do Burn After Reading, Rubber Stamp of Refusal, and Unfiled Appeal use distinct reaction choices?",
+      "method": "Exercise declare, Reaction Window, Block, denial, and forced-discard sequences in a traceable scripted match.",
+      "passCriteria": "Each Reaction opens and resolves in one known window and does not depend on an unprinted global interrupt."
+    },
+    {
+      "id": "S11",
+      "name": "Status overlap budget",
+      "archetypes": ["Laminated", "Stapled", "Static Shock", "Denied"],
+      "question": "Can a player still make meaningful choices when multiple statuses overlap?",
+      "method": "Apply statuses in every order across two turns and log legal Attack, Defense, Equipment, and Tempo actions.",
+      "passCriteria": "No combination blocks every meaningful lane for more than one turn."
+    },
+    {
+      "id": "S12",
+      "name": "Rush Order burst",
+      "archetypes": ["Rush Order", "Tempo"],
+      "question": "Does Rush Order reward a planned burst rather than create permanent Speed dominance?",
+      "method": "Compare Speed order, extra draw use, and Rush Order-ending attacks over two rounds.",
+      "passCriteria": "The burst is visible and useful, but the buff ends on schedule and has a clear counter window."
+    },
+    {
+      "id": "S13",
+      "name": "Location timing",
+      "archetypes": ["Server Room", "Break Room Sink", "Archive Basement"],
+      "question": "Do the three new Locations change priorities without rewriting core timing?",
+      "method": "Run each Location through one complete Honor, Yell, Ascend, Hide cycle with its On Reveal, Ongoing, and Scene Change trigger.",
+      "passCriteria": "Each Location has one readable hook, one meaningful decision, and no hidden phase."
+    },
+    {
+      "id": "S14",
+      "name": "Equipment slot pressure",
+      "archetypes": ["Bureaucratic Wall", "Accordion Folder", "Expense Report Buckler"],
+      "question": "Do the three new defensive items compete for hands and slots?",
+      "method": "Track legal equips, replaced items, printed Focus Value, and attacks lost to occupied hands.",
+      "passCriteria": "Defense Equipment is strong because of a choice, not because every slot is free value."
+    },
+    {
+      "id": "S15",
+      "name": "Readability and art promise",
+      "archetypes": ["all 49 candidates"],
+      "question": "Can a player identify the card's action, status, and timing from the face?",
+      "method": "Blind review of text and art briefs at thumbnail, normal card, and rules-reference zoom.",
+      "passCriteria": "A reviewer can state the primary action and timing without relying on hidden implementation notes."
+    }
+  ]
+}
