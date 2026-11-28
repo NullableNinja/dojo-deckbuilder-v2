@@ -3,6 +3,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { cards } from './cards.mjs';
+import { illustrationCast } from './illustration-cast.mjs';
 
 const dir=path.dirname(fileURLToPath(import.meta.url));
 const root=path.resolve(dir,'../..');
@@ -15,7 +16,7 @@ const assets=c=>{
   const file=path.basename(c.image);
   return [`app/assets/cards/characters/${file}`,`app/assets/fighters/${file}`].map(p=>({path:p,sha256:hash(fs.readFileSync(path.join(root,p)))}));
 };
-const lock={status:'Retain existing fighters per user instruction, 2026-11-28',count:41,scope:'Names, identities, existing artwork, stats and abilities remain canonical. New technique illustrations may show these fighters without replacing their source assets.',fighters:fighters.map(c=>({catalogId:c.catalogId,name:c.name,canonicalRecordSha256:hash(JSON.stringify(c)),stats:c.stats,rulesText:c.rulesText,assets:assets(c)}))};
+const lock={status:'Retain existing fighters per user instruction, 2026-11-28',count:41,scope:'Names, identities, existing artwork, stats and abilities remain canonical. Other card illustrations use a separate generic cast rather than the playable fighters.',fighters:fighters.map(c=>({catalogId:c.catalogId,name:c.name,canonicalRecordSha256:hash(JSON.stringify(c)),stats:c.stats,rulesText:c.rulesText,assets:assets(c)}))};
 const lockFile=path.join(root,'redesign/fighter-lock.json');
 if(fs.existsSync(lockFile)){
   const previous=JSON.parse(fs.readFileSync(lockFile,'utf8'));
@@ -28,21 +29,23 @@ fs.writeFileSync(lockFile,JSON.stringify(lock,null,2)+'\n');
 
 const c=cards[0];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const art='art/priority-stamp-ink-fist-v3.png';
-if(!fs.existsSync(path.join(dir,art)))throw new Error('Missing fighter-referenced technique illustration.');
+const art='art/'+c.artFile;
+if(!fs.existsSync(path.join(dir,art)))throw new Error('Missing generic-cast technique illustration.');
+fs.writeFileSync(path.join(dir,'illustration-cast.json'),JSON.stringify(illustrationCast,null,2)+'\n');
 const face=()=>`<article class="study-card hybrid" aria-label="Merged Paper-Fu frame proposal: Priority Stamp">
   <div class="sheet-back" aria-hidden="true"></div><div class="sheet-front">
   <header class="card-heading"><span class="series">PAPER-FU · TECHNIQUE</span><h2>${esc(c.name)}</h2></header>
   <div class="family-tab">ATTACK</div>
   <p class="quote">“${esc(c.flavor)}”</p>
-  <div class="art-stage"><img src="${art}" alt="Ink Fist, retaining his navy gi and ink-covered fists, striking paperwork with a red approval stamp"></div>
+  <div class="art-stage"><img src="${art}" alt="Alice, a recurring card-only performer, stamps the paper training dummy with an oversized red approval stamp"></div>
   <div class="stats"><div class="buy"><span>BUY<small>FOCUS</small></span><strong>${c.cost}</strong></div><div class="power"><span>POWER</span><strong>${c.power}</strong></div><div class="zone"><span>ZONE</span><strong>${esc(c.zone)}</strong></div></div>
   <section class="rule-sheet"><h3>IF BLOCKED <span>RESUBMIT ONCE</span></h3><p>${esc(c.rules)}</p></section>
   <footer><span>${esc(c.tags.join(' · '))}<br>PF-P01 · DRAFT</span><span class="focus-value"><small>WHEN PLAYED</small><strong>FOCUS +${c.focus}</strong></span></footer>
   </div></article>`;
-const style=fs.readFileSync(new URL('./hybrid-frame.css',import.meta.url),'utf8');
-const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paper-Fu — merged frame study</title><style>${style}</style></head><body><main><header class="page-heading"><p>DOJO DECKBUILDER · DESIGN SESSION</p><h1>One merged paper language.</h1><div>The layered character and filing-sheet personality meet a clearer Material-style hierarchy. The existing library supplies selected cues rather than the entire template.</div></header>
-  <section class="comparison" id="comparison" aria-label="One merged card-frame proposal"><figure><figcaption><strong>Paper-Fu hybrid</strong><span>One revised direction · existing Ink Fist identity</span></figcaption>${face()}</figure><aside class="blend-notes"><p class="label">WHAT IS MERGED</p><h2>Paper character. Clear structure. Real depth.</h2><dl><dt>From Field dossier</dt><dd>The warm filing-sheet body, small category tab, tactile character and stacked paper backing.</dd><dt>From Material folio</dt><dd>Consistent spacing, quiet rounded surfaces, readable type and separate levels of shadow.</dd><dt>Selected library cues</dt><dd>The title underline, short flavor ribbon and three-part purchase / power / zone rail. Purchase cost returns to the rail; generated Focus stays distinct in the footer.</dd></dl><p class="preserved">All 41 fighters and the twelve revision-0.2 rules are unchanged. This is a frame proposal for discussion.</p></aside></section>
+const style=fs.readFileSync(new URL('./hybrid-frame.css',import.meta.url),'utf8')+'\n'+fs.readFileSync(new URL('./illustration-cast.css',import.meta.url),'utf8');
+const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paper-Fu — illustration cast</title><style>${style}</style></head><body><main><header class="page-heading"><p>DOJO DECKBUILDER · DESIGN SESSION</p><h1>Same frame. A cast just for the cards.</h1><div>Alice and Bob carry the expressive action, with a paper dummy for impacts and an anonymous form for clear diagrams. These are illustration performers, separate from the playable fighters.</div></header>
+  <section class="comparison" id="comparison" aria-label="Hybrid card frame with illustration-only cast"><figure><figcaption><strong>Priority Stamp</strong><span>The same hybrid frame · Alice and the paper dummy</span></figcaption>${face()}</figure><aside class="blend-notes"><p class="label">A RECURRING ILLUSTRATION CAST</p><h2>Alice and Bob, with room for the joke.</h2><dl><dt>Expressive action</dt><dd>The two human trainees rotate through attacks, defenses, equipment mishaps and reaction scenes. Neither is always the winner or the victim.</dd><dt>Clear demonstrations</dt><dd>The paper dummy carries impacts and hazards. The anonymous form keeps Kata and Combo body lines easy to read.</dd><dt>Object-first cards</dt><dd>Weapons, tools and consumables can stand alone when a person would only distract. Add hands or a performer when the use or punchline needs it.</dd></dl><p class="preserved">The hybrid frame, all 41 playable fighters and the twelve revision-0.2 rules are unchanged. Alice Reed and Robert “Bob” Ledger are working full-name suggestions.</p></aside></section>
+  <section class="cast-study" id="cast-study"><h2>The card-only cast</h2><p>First character studies for discussion. Alice and Bob’s first names carry the subtle security nod; the full names below are proposals. No cast member adds a card to the game catalog or grants an ability.</p><div class="cast-grid">${illustrationCast.actors.map(a=>`<figure><img src="${esc(a.file)}" alt="${esc(a.identity)}"><figcaption>${esc(a.name)}<span>${esc(a.formalName??a.kind)}</span></figcaption><p class="role">${esc(a.role)}</p></figure>`).join('')}</div></section>
   <section class="mechanics-study"><h2>Twelve revised rules — the joke does the work</h2><dl>${cards.map(c=>`<div><dt>${esc(c.name)} <span>${esc(c.type)} · Acquire ${c.cost} · Focus ${c.focus??'—'}</span></dt><dd><p>${esc(c.rules)}</p><p class="purpose">${esc(c.decision)}</p></dd></div>`).join('')}</dl></section>
   <details class="roster"><summary>Inspect the existing 41 fighters</summary><div class="roster-grid">${fighters.map(f=>`<figure><img loading="lazy" src="../../app/assets/fighters/${path.basename(f.image)}" alt="${esc(f.name)} — existing fighter artwork"><figcaption>${esc(f.name)}</figcaption></figure>`).join('')}</div></details>
   <p class="links"><a href="prototype.html">Twelve-card mechanics draft</a> · <a href="../VISUAL-DIRECTION.md">Current art direction</a></p>

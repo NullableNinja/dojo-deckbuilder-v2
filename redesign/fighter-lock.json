@@ -1,7 +1,7 @@
 {
   "status": "Retain existing fighters per user instruction, 2026-11-28",
   "count": 41,
-  "scope": "Names, identities, existing artwork, stats and abilities remain canonical. New technique illustrations may show these fighters without replacing their source assets.",
+  "scope": "Names, identities, existing artwork, stats and abilities remain canonical. Other card illustrations use a separate generic cast rather than the playable fighters.",
   "fighters": [
     {
       "catalogId": "DDB-CHR-CORE-001",

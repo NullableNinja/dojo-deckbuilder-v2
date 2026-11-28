@@ -37,7 +37,7 @@ try{
     const checks=[];
     for(const width of [1140,736,375,320]){
       await send('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:false});
-      checks.push(await evaluate(`(()=>({width:${width},pageOverflow:document.documentElement.scrollWidth>innerWidth,cards:Array.from(document.querySelectorAll('.study-card .sheet-front')).map(c=>({overflow:c.scrollHeight>c.clientHeight,height:c.clientHeight,content:c.scrollHeight})),missingImages:Array.from(document.querySelectorAll('.comparison img')).filter(i=>!i.complete||!i.naturalWidth).length}))()`));
+      checks.push(await evaluate(`(()=>({width:${width},pageOverflow:document.documentElement.scrollWidth>innerWidth,cards:Array.from(document.querySelectorAll('.study-card .sheet-front')).map(c=>({overflow:c.scrollHeight>c.clientHeight,height:c.clientHeight,content:c.scrollHeight})),missingImages:Array.from(document.querySelectorAll('.comparison img, .cast-study img')).filter(i=>!i.complete||!i.naturalWidth).length}))()`));
     }
     await send('Emulation.setEmulatedMedia',{media:'print'});
     const printChecks=await evaluate(`Array.from(document.querySelectorAll('.study-card .sheet-front')).map(c=>({overflow:c.scrollHeight>c.clientHeight,height:c.clientHeight,content:c.scrollHeight}))`);
@@ -50,6 +50,11 @@ try{
     if(hybridClip){
       const cardShot=await send('Page.captureScreenshot',{format:'png',clip:hybridClip,captureBeyondViewport:true});
       await fs.writeFile(path.join(dir,'hybrid-card-preview.png'),Buffer.from(cardShot.data,'base64'));
+    }
+    const castClip=await evaluate(`(()=>{const c=document.getElementById('cast-study');if(!c)return null;const r=c.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height+10,scale:1}})()`);
+    if(castClip){
+      const castShot=await send('Page.captureScreenshot',{format:'png',clip:castClip,captureBeyondViewport:true});
+      await fs.writeFile(path.join(dir,'cast-sheet-preview.png'),Buffer.from(castShot.data,'base64'));
     }
     const pass=checks.every(c=>!c.pageOverflow&&!c.missingImages&&c.cards.every(x=>!x.overflow))&&printChecks.every(c=>!c.overflow);
     await fs.writeFile(path.join(dir,'fighter-study-checks.json'),JSON.stringify({pass,screen:checks,print:printChecks},null,2)+'\n');

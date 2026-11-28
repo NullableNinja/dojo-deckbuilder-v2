@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { cards } from './cards.mjs';
+import { illustrationCast } from './illustration-cast.mjs';
 
 assert.equal(cards.length, 12);
 for (const key of ['id','name','sourceCatalogId']) assert.equal(new Set(cards.map(c => c[key])).size, 12, `${key} must be unique`);
@@ -58,7 +59,19 @@ for(const f of lock.fighters){
   assert.equal(coverage.slots.find(s=>s.id===f.catalogId)?.designStatus,'retained; locked to canonical source per user instruction');
   for(const a of f.assets)assert.equal(digest(fs.readFileSync(new URL('../../'+a.path,import.meta.url))),a.sha256,`${f.name} source asset changed`);
 }
-for(const c of cards)assert.ok(lock.fighters.some(f=>f.catalogId===c.artReferenceCatalogId),`${c.id} needs an existing fighter reference`);
+const castIds=new Set(illustrationCast.actors.map(a=>a.id));
+assert.equal(castIds.size,4);
+for(const a of illustrationCast.actors){
+  assert.ok(fs.existsSync(new URL(a.file,import.meta.url)),`${a.name} master image missing`);
+  assert.ok(!canonical.cards.some(c=>c.catalogId===a.id),'Illustration performer must not be a catalog card');
+}
+for(const c of cards){
+  assert.ok(['scene','instruction','object'].includes(c.artMode));
+  assert.ok(Array.isArray(c.artCastIds));
+  if(c.artMode!=='object')assert.ok(c.artCastIds.length>0,`${c.id} needs an illustration performer`);
+  for(const id of c.artCastIds)assert.ok(castIds.has(id),`${c.id} has an unknown illustration performer`);
+  assert.equal(c.artReferenceCatalogId,undefined,`${c.id} must not cast a playable fighter`);
+}
 for(const [id,stat,value] of [['DDB-CHR-CORE-016','ATK',3],['DDB-CHR-CORE-015','DEF',4],['DDB-CHR-CORE-027','ATK',2],['DDB-CHR-CORE-001','DEF',4],['DDB-CHR-CORE-035','ATK',4]])assert.equal(Number(canonical.cards.find(c=>c.catalogId===id).stats[stat]),value,'Worked examples must use actual retained fighter stats');
 assert.equal(resubmit({printed:2,atk:3,def:4,firstGuard:0,secondGuard:0}),1,'A first Hit prevents resubmission');
 assert.equal(resubmit({printed:2,atk:3,def:4,firstGuard:2,secondGuard:3}),0,'A second Defense can stop resubmission');
@@ -69,6 +82,6 @@ assert.equal(coffeeHand(8,1),7,'Blue Belt cleanup is reduced from eight');
 assert.equal(coffeeHand(7,9),0,'Cleanup hand cannot be negative');
 assert.throws(()=>filedDefense({def:4,baseArmor:1,filed:3}),'A third file must be rejected');
 assert.equal(resolve({kind:'severance',retiredFocus:2}),3,'Retiring a valuable card pays its actual severance');
-const report = {pass:true,revision:'0.2 identity-driven mechanics draft',drafts:12,retainedFighters:41,retainedFighterAssets:82,remaining:593,completeness:'12/12 have individual rules, decisions, counterplay, flavor, existing-fighter art briefs, examples and rulings.',workedExamples:examples,boundaryCases:9,scope:'Checks cover narrow tabletop resolution models, retained fighter records and artwork, source coverage and arithmetic. They are not application-runtime implementation, completed matches or balance certification.'};
+const report = {pass:true,revision:'0.2 identity-driven mechanics draft',drafts:12,retainedFighters:41,retainedFighterAssets:82,illustrationOnlyCast:4,remaining:593,completeness:'12/12 have individual rules, decisions, counterplay, flavor, illustration-cast art briefs, examples and rulings.',workedExamples:examples,boundaryCases:9,scope:'Checks cover narrow tabletop resolution models, retained fighter records and artwork, separate illustration-cast assignments, source coverage and arithmetic. They are not application-runtime implementation, completed matches or balance certification.'};
 fs.writeFileSync(fileURLToPath(new URL('checks.json',import.meta.url)),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(report,null,2));

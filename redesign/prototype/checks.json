@@ -4,8 +4,9 @@
   "drafts": 12,
   "retainedFighters": 41,
   "retainedFighterAssets": 82,
+  "illustrationOnlyCast": 4,
   "remaining": 593,
-  "completeness": "12/12 have individual rules, decisions, counterplay, flavor, existing-fighter art briefs, examples and rulings.",
+  "completeness": "12/12 have individual rules, decisions, counterplay, flavor, illustration-cast art briefs, examples and rulings.",
   "workedExamples": [
     {
       "id": "PF-P01",
@@ -93,5 +94,5 @@
     }
   ],
   "boundaryCases": 9,
-  "scope": "Checks cover narrow tabletop resolution models, retained fighter records and artwork, source coverage and arithmetic. They are not application-runtime implementation, completed matches or balance certification."
+  "scope": "Checks cover narrow tabletop resolution models, retained fighter records and artwork, separate illustration-cast assignments, source coverage and arithmetic. They are not application-runtime implementation, completed matches or balance certification."
 }

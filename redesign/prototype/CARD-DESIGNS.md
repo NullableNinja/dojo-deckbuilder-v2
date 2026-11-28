@@ -18,7 +18,7 @@ Reminder: The second strike opens its own Reaction Window. It is not another car
 - Counterplay: Both strikes must stay High. Passive protection applies twice; a defender may choose to take the small first Hit rather than trigger the repeat.
 - Example: Ink Fist has ATK 3. Power 2 makes a 5-power strike. Trash Panda's DEF 4 plus High Guard 2 Blocks it. Resubmission is power 6; with no second Defense or Armor it deals 2.
 - Ruling: Only one Attack card was played. Each strike may trigger normal Hit/Block effects, but the pair grants at most the original card's normal Attack XP. An immediate Reversal after the first Block resolves before resubmission; if its original target is no longer legal, the repeat is lost.
-- Art brief: Use the existing Ink Fist as the identity and material reference: preserve his black beard, torn navy gi, black belt, and ink-covered fists. Show a forceful punch driving a large brick-red rubber stamp into a small floating paperwork stack. Tangible cut-paper layers and strong contact shadows match his actual asset. Warm cream, navy and brick red; no new clerk, white sticker rim, or added card text.
+- Art brief: Alice, the illustration-only trainee in an ivory/slate-teal gi and rust sash, crouches into a straight punch with a large brick-red rubber stamp. Its face meets the paper dummy’s upper form-stack head; three blank sheets fly and its paper eyes tilt in alarm. Preserve the cast masters’ faces and material construction. Warm tactile paper, strong soft contact shadows, no playable fighter, aura, text or frame.
 - Coverage slot: DDB-ATK-CORE-001
 
 ## PF-P02: Margin Cutter
@@ -35,7 +35,7 @@ Reminder: Other Armor, Character DEF and Defense cards still apply. The chosen A
 - Counterplay: Multiple matching pieces still protect the remaining seams. Guard and Character DEF are untouched.
 - Example: Paper Crane has ATK 2. Power 2 gives 4 against Ink Fist's DEF 3 and a matching Armor card worth 3. Ignore that one card: deal 1 before any Defense.
 - Ruling: Choose the piece at declaration. Ignore its Armor DEF, not a separately granted Guard bonus or an unrelated triggered ability. If it leaves play, the permission does not move to another piece.
-- Art brief: Use the existing Paper Crane: preserve the ivory origami anatomy, red headband and black belt from its fighter asset. A low sweeping origami leg leads a stiff manila folder into a seam in a padded shin guard. Keep the crane silhouette legible and the armor intact. Layered paper folds, natural edge shadows, warm ivory and restrained red/blue; no generic human clerk or text.
+- Art brief: Bob, the stocky card-only trainee in a brick-red gi and navy trousers, sweeps low while guiding a rigid manila folder into the seam of one removable protective panel on the paper dummy. Keep the folder edge, armor seam and sweeping leg distinct. The armor stays intact. Use the established Bob and dummy masters, warm layered paper and contact shadows; no roster fighter or text.
 - Coverage slot: DDB-ATK-CORE-002
 
 ## PF-P03: Follow-up Memo
@@ -52,7 +52,7 @@ Reminder: Requires that earlier Attack. Copy the printed number, not its final c
 - Counterplay: It cannot open a turn, change opponents, copy another Memo, copy a payoff, or repeat a transient buff. It generates no Focus.
 - Example: Ink Fist follows Basic Jab with a Memo: copy its printed power 2 and High zone, then add his ATK 3. Against Trash Panda's DEF 4, it deals 1 before a Defense.
 - Ruling: The copied source must be a different Attack card still identifiable in this turn's public record. A Blocked source is valid. Copied tags and effects are not inherited; this card retains Hand and its other printed tags.
-- Art brief: Use the existing Punchline Pete identity, proportions, costume and paper construction from his fighter asset. Show a compact turning elbow carrying a folded memo into a torso-height practice pad, with one trailing document strip connecting the setup and follow-through. Warm ivory, brick red and his established costume colors, tangible layer shadows, one clear visual gag, no new character or typography.
+- Art brief: Alice repeats a compact strike at the same height against a pad held by Bob, with a folded memo attached to the lead forearm. One translucent paper after-pose and a trailing attachment strip show the repeated message. Alice is earnest; Bob looks increasingly unimpressed. Preserve both cast masters, warm paper relief and strong contact shadows; no roster fighter or lettering.
 - Coverage slot: DDB-ATK-CORE-003
 
 ## PF-P04: Triplicate Parry
@@ -69,7 +69,7 @@ Reminder: The first defense uses printed Guard 2. The two copies grant Guard 1 e
 - Counterplay: Low Attacks bypass all three sheets. The copies expire at your next Initiate and cannot be saved indefinitely.
 - Example: Auntie Parry has DEF 4. Against a High strike of 7, printed Guard 2 leaves 1 damage. A later High 5 is stopped by a copy; a later Mid 6 deals 1 through the last copy.
 - Ruling: Each eligible later Attack automatically consumes one copy before the Reaction Window; its +1 Guard adds to any legal Defense played. Copies grant no Defense XP or new Reversal entitlement by themselves. Defense Practice creates no copies.
-- Art brief: Use Auntie Parry exactly as established by her fighter asset. She fans three carbon-copy forms to redirect a padded baton above her shoulder, already sorting the spare copy with her free hand. Preserve her face, body proportions, costume and stance language. Three separated cream paper planes with weighty soft contact shadows, restrained blue accent and warm card ground, no added sticker rim or lettering.
+- Art brief: Bob fans three carbon-copy forms against a padded practice strike from Alice. The first sheet meets the strike and the other two are clearly held in reserve. Preserve Bob’s broad silhouette and Alice’s lean outline and slate-teal sleeves. Three separated paper planes and heavy soft layer shadows communicate the three-use joke; no playable fighter or labels.
 - Coverage slot: DDB-DEF-CORE-001
 
 ## PF-P05: Return to Sender
@@ -86,7 +86,7 @@ Reminder: Return the sender's printed package, not Character ATK, Weapon bonuses
 - Counterplay: Guard 1 needs help against large attacks. A low-printed-power attack boosted by ATK or Weapons sends very little back.
 - Example: Trash Panda's DEF 4 plus Guard 1 Blocks Ink Fist's Basic Jab: printed power 2 + ATK 3 = 5. Return to Sender deals 2 direct damage to Ink Fist.
 - Ruling: Resolve this counter before the normal optional Reversal. It opens no new Attack or Defense window. A copied Power value on Follow-up Memo counts as its substituted printed Power for this combat; no numeric printed Power otherwise means 0.
-- Art brief: Use the existing Miss Direction as the character reference, preserving her exact identity and costume. She catches a practice glove with the stiff flap of a return envelope and turns it back along one curved paper routing arrow. Her recognizable expression carries the joke. Tactile ivory and brick-red paper, grounded layer shadows, quiet backdrop; no new clerk or written routing labels.
+- Art brief: Alice catches Bob’s padded practice glove with the stiff flap of an oversized return envelope, twisting it back toward him. Alice’s calm expression contrasts with Bob’s startled raised eyebrow. A single curved paper arrow can clarify direction. Use the recurring human masters, ivory/manila layers and brick-red accents, strong soft shadows, no text or playable fighter.
 - Coverage slot: DDB-DEF-CORE-002
 
 ## PF-P06: Collate and Conquer
@@ -103,7 +103,7 @@ Reminder: Collect a matching set. Inspect only cards currently in the deck; this
 - Counterplay: A mixed or nearly empty deck may provide only one useful card or none. Equipment and Junk cannot join the packet.
 - Example: With 5 cards including this, inspect Attack, Junk, Attack, Defense. Collect the two Attacks and discard the other two: finish with 6 cards. Trash Panda can replace a qualifying Junk discard with destruction under its existing ability.
 - Ruling: Putting inspected cards in hand is not a draw trigger. Starter Attacks, Guards and drills count as Attack, Defense and Kata respectively, following their actual play function. Resolve existing discard-trigger abilities normally.
-- Art brief: Use the existing Librarian Lin fighter asset as the identity and material authority. Lin performs a precise two-handed kata between two in-trays, separating useful forms from a single crumpled sheet. Preserve the established face and costume; make the filing choreography exaggeratedly solemn. Cream/manila paper layers, dark green and muted yellow accents, strong soft shadows between sheets, no text.
+- Art brief: The anonymous pale paper form performs a precise two-handed kata between in-trays, gathering two matching packets while letting a mismatched crumpled sheet fall away. Keep its head featureless and the body line easy to read. Distinct sheet shapes carry the sorting instruction without text. Ivory/manila paper, slate-gray joints and strong separated layer shadows.
 - Coverage slot: DDB-KAT-CORE-001
 
 ## PF-P07: Exit Interview
@@ -120,7 +120,7 @@ Reminder: The departing card receives severance. A missing or nonnumeric Focus V
 - Counterplay: You permanently lose the retired card and spend two hand cards on the interview. There is no replacement draw.
 - Example: Retire a Bad Habit with printed Focus Value 0: gain 1 Focus and remove it permanently. Retiring a Focus-2 card instead gives 3 Focus but loses that reusable card.
 - Ruling: The destroy is a cost paid before gaining Focus. It is not a discard and does not trigger Bad Habit's discard-for-Focus rule or Trash Panda's discard replacement.
-- Art brief: Use Honorable Trash Panda, preserving the gray raccoon mask, ringed tail, white gi and black belt from the existing fighter. The panda solemnly bows a crumpled form toward an ordinary little shredder while keeping an immaculate form in the other paw. Distinct raccoon silhouette and calm face, tactile layered manila and ivory paper with grounded drop shadows, no new costume or lettering.
+- Art brief: Bob solemnly escorts a worn-out blank form toward an ordinary small shredder, offering it a tiny severance envelope with the other hand. His overly formal bow supplies the joke. Keep Bob’s established red gi, ivory sash and chestnut hair. Tactile warm paper layers, quiet navy/green office-prop accents, strong shadows, no living roster fighter or written labels.
 - Coverage slot: DDB-KAT-CORE-002
 
 ## PF-P08: Desktop Guillotine
@@ -137,7 +137,7 @@ Reminder: Two Hands. +1 Attack Power to your Attacks while equipped. Exhausting 
 - Counterplay: It occupies both Hands and consumes a card. Character DEF and Guard are not cut; light or absent Armor gives little benefit.
 - Example: The Nerfhammer has ATK 4. A power-2 Attack plus the Weapon's +1 gives 7. Against Ink Fist's DEF 3, Armor totaling 5 and Guard 1, cutting Armor to 2 leaves 1 damage.
 - Ruling: Calculate matching Armor after any individually ignored piece, halve it once, then apply Piercing. The permission expires after the next Attack or turn end. Its once-per-Yell limit survives ready effects.
-- Art brief: Use the existing Nerfhammer: retain the brown beard, horned helmet, red tunic and stocky silhouette. In place of his hammer for this technique scene, he braces a closed desktop paper trimmer in both hands over a padded binder target. The absurd office object remains unmistakable, grip safely clear of the blade. Warm cream, brick red, brown and navy paper layers, strong contact shadows, no logos or gore.
+- Art brief: Hero view of a hefty desktop paper trimmer cutting a layered armor-like binder stack into two halves. Only the anonymous paper form’s two hands are needed to demonstrate the safe two-handed grip. Keep the implement unmistakably office equipment and the hands clear of the blade. Warm manila, brick red and charcoal relief, strong contact shadows, no human face, logos or gore.
 - Coverage slot: DDB-WPN-CORE-001
 
 ## PF-P09: Personnel File Fortress
@@ -154,7 +154,7 @@ Reminder: Chest. Base Mid Armor DEF 1. Filed cards cannot be played. Discard the
 - Counterplay: It protects Mid only, costs up to two hand options, and remains vulnerable to armor bypass. Files expire at the next Initiate.
 - Example: Trash Panda files two cards. Its DEF 4 plus base Armor 1 plus two files gives Mid Defense 7 before a Defense card. High and Low still use DEF 4 without this Armor.
 - Ruling: File only once per Initiate, after equipping and before Yell; newly equipped armor may file cards. The two-file cap is total, not per activation. Stored cards stay with their owner and are not hand or equipped cards. At the next Initiate, discarding filed Junk can trigger Trash Panda's existing once-per-round ability.
-- Art brief: Use the existing Honorable Trash Panda in the same white gi and black belt, recognizable gray mask and ringed tail. An oversized accordion personnel file strapped across the torso compresses against a red padded practice strike; the head and legs stay exposed. Keep the panda's calm serious expression. Warm manila and ivory layers, understated blue bindings, deep paper-contact shadows, no generic clerk or file labels.
+- Art brief: Bob wears an absurd accordion personnel file across his torso, visibly stuffing two blank forms into its pockets as Alice’s padded practice fist strikes it. Keep head and legs unprotected, Bob’s face smug, and his red gi/ivory sash identifiable. The two inserted sheets add literal bulk. Warm manila, restrained blue bindings and heavy paper-contact shadows; no roster fighter or labels.
 - Coverage slot: DDB-DEQ-CORE-001
 
 ## PF-P10: Carbon Copy Clip
@@ -171,7 +171,7 @@ Reminder: Accessory. Copy only the Focus contribution, not the Kata's rule or an
 - Counterplay: The Accessory slot is exclusive. It needs a Kata actually played from hand, and a Focus-0 Kata yields nothing.
 - Example: Breathing Drill generates its printed 1 Focus, then Carbon Copy Clip adds another 1. The drill's next-Attack bonus is not copied.
 - Ruling: The once-per-Yell limit remains after readying. Only a legally played Kata from hand qualifies; Defense Practice and a resolved copy of an effect do not.
-- Art brief: Use Mr. Clip's existing fighter design as the identity authority. Show his established hands carefully operating an outsized binder clip that releases one pristine carbon copy while clamping a battered guard form. Make the tool the focal silhouette without obscuring his recognizable features. Tactile cream/blue paper planes, restrained yellow metal-handle accent, deep soft cast shadows, no written symbols.
+- Art brief: Object-first hero shot of an oversized binder clip clamping a drill form and producing one clean matching carbon copy. Align the duplicate sheets so copying is readable without a person. Tactile ivory/slate-blue paper, restrained warm metal handle, deep soft contact shadows, simple silhouette and no faces, labels or printed symbols.
 - Coverage slot: DDB-GEA-CORE-001
 
 ## PF-P11: Emergency Coffee
@@ -188,7 +188,7 @@ Reminder: Borrow alertness now; pay for the crash at cleanup. At Blue Belt, the 
 - Counterplay: It is one use and grants no Focus. Failing to finish the exchange leaves fewer cards for the next round's defense.
 - Example: With 4 cards including this, play it and draw 3: hold 6 cards. At Hide, draw 6 rather than the normal 7. Two Coffees would reduce that normal hand to 5.
 - Ruling: Only the normal cleanup hand draw is reduced, to a minimum of 0; separate set-aside returns are unaffected. Crash obligations belong to the player, persist through tagging, and end at this turn's Hide.
-- Art brief: Use the existing Wavey Davey identity and costume without inventing a replacement office worker. Davey jolts into an unexpectedly sharp martial stance over an absurdly tiny espresso, with one restrained splash arc and a looming stack of overdue forms. Preserve his characteristic face and silhouette. Warm paper relief, coffee-brown and yellow accents, strong contact shadows, no coffee branding or text.
+- Art brief: Alice jolts into a sharp ready stance over an absurdly tiny espresso. A pale paper after-pose of the same Alice slumps beside an empty cup, quietly foreshadowing the crash. Preserve her ivory/slate-teal gi, rust sash, curled puff and adult face across both poses. Warm coffee/manila accents, layered paper depth and heavy soft shadows, no roster fighter or branding.
 - Coverage slot: DDB-CON-CORE-001
 
 ## PF-P12: Per My Last Elbow
@@ -205,5 +205,5 @@ Reminder: All three must be separate Attack card plays during your Yell. The ope
 - Counterplay: It needs three Attack cards, two matching zones, one opponent, and a legal zone change. The defender can reserve Armor and Guard for the telegraphed finish.
 - Example: Ink Fist plays two High Attacks, then Basic Shin Kick Low. Power 2 + ATK 3 = 5. Against Trash Panda's DEF 4 and Low Armor 2, ignoring 3 Character DEF leaves 2 damage before a Defense.
 - Ruling: Other legal actions may occur between steps under the core Combo rule. Announce the modifier with the third Attack. Priority Stamp's resubmission is a strike, not a second card play, so it cannot supply both opening steps.
-- Art brief: Use Punchline Pete's existing fighter design across three linked poses: two increasingly impatient strikes to the same High practice pad, then an exaggerated elbow into the Mid pad on the same stand. Preserve his face and costume across the sequence. One attached-paper ribbon links the actions and the final elbow dominates. Warm ivory/navy/brick-red layer construction and heavy soft cast shadows matching the roster, no words.
+- Art brief: The anonymous paper form appears in three clear linked poses: two strikes to the same upper part of the paper dummy, then an exaggerated elbow to its accordion torso. A single attachment ribbon connects the sequence. Keep the form faceless so height and order read immediately. The final elbow dominates; warm paper relief, navy/brick-red spot accents and heavy cast shadows, no words.
 - Coverage slot: DDB-CMB-CORE-001
