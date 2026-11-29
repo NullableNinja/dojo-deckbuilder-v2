@@ -33,4 +33,4 @@ Rules remain editable typeset text. Do not bake generated text into art. Reminde
 
 ## Current review state
 
-The existing fighters are fixed and the merged frame is liked. The illustration-only cast concepts and working full names await feedback. Mechanics revision 0.2 rewrites all twelve rules around their props or jokes and is unchanged in this cast revision. These remain tabletop proposals requiring match testing and user review.
+The user approved the tinted presentation as precisely the target, including the existing hybrid frame, paper depth and card-only cast. Use that presentation for the full category sequence. The first category is all 83 Attacks, including the three inspected prototype Attacks and twelve v1.7 candidates. Full names for Alice and Bob remain working suggestions. Individual category mechanics and numerical balance still require inspection and match testing.

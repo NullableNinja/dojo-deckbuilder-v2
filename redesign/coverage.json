@@ -1,11 +1,11 @@
 {
   "totalSlots": 646,
   "retainedFighters": 41,
-  "individuallyDesigned": 12,
-  "remaining": 593,
+  "individuallyDesigned": 92,
+  "remaining": 513,
   "userReviewedCards": null,
   "individuallyApproved": 0,
-  "feedback": "Twelve illustrated inspection prototypes requested. Deployment is deferred until the user reviews individual cards.",
+  "feedback": "Tinted presentation approved. Full 83-card Attack category requested with original/rebuilt comparisons; individual category inspection precedes the next category or deployment.",
   "implementedInRuntime": 0,
   "slots": [
     {
@@ -13,7 +13,7 @@
       "sourceName": "Accordion-Folder Guard",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "prototype drafted; awaiting user discussion",
+      "designStatus": "drafted; awaiting category review",
       "prototypeId": "PF-P04",
       "redesignedName": "Triplicate Parry"
     },
@@ -22,7 +22,7 @@
       "sourceName": "Advanced Snack Accounting",
       "family": "Kata",
       "origin": "canonical",
-      "designStatus": "prototype drafted; awaiting user discussion",
+      "designStatus": "drafted; awaiting category review",
       "prototypeId": "PF-P06",
       "redesignedName": "Collate and Conquer"
     },
@@ -31,7 +31,7 @@
       "sourceName": "After-Action Huddle",
       "family": "Kata",
       "origin": "canonical",
-      "designStatus": "prototype drafted; awaiting user discussion",
+      "designStatus": "drafted; awaiting category review",
       "prototypeId": "PF-P07",
       "redesignedName": "Exit Interview"
     },
@@ -40,7 +40,7 @@
       "sourceName": "After-Hours Counterform",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "prototype drafted; awaiting user discussion",
+      "designStatus": "drafted; awaiting category review",
       "prototypeId": "PF-P05",
       "redesignedName": "Return to Sender"
     },
@@ -58,7 +58,7 @@
       "sourceName": "Aftermarket Uppercut",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "prototype drafted; awaiting user discussion",
+      "designStatus": "drafted; awaiting category review",
       "prototypeId": "PF-P01",
       "redesignedName": "Priority Stamp"
     },
@@ -67,7 +67,7 @@
       "sourceName": "Air Horn",
       "family": "Consumable",
       "origin": "canonical",
-      "designStatus": "prototype drafted; awaiting user discussion",
+      "designStatus": "drafted; awaiting category review",
       "prototypeId": "PF-P11",
       "redesignedName": "Emergency Coffee"
     },
@@ -76,7 +76,7 @@
       "sourceName": "Aisle-Seven Sweep",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "prototype drafted; awaiting user discussion",
+      "designStatus": "drafted; awaiting category review",
       "prototypeId": "PF-P02",
       "redesignedName": "Margin Cutter"
     },
@@ -85,7 +85,7 @@
       "sourceName": "Aisle-Three Ambush",
       "family": "Learned Combo",
       "origin": "canonical",
-      "designStatus": "prototype drafted; awaiting user discussion",
+      "designStatus": "drafted; awaiting category review",
       "prototypeId": "PF-P12",
       "redesignedName": "Per My Last Elbow"
     },
@@ -94,7 +94,7 @@
       "sourceName": "Ankle Invoice",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "prototype drafted; awaiting user discussion",
+      "designStatus": "drafted; awaiting category review",
       "prototypeId": "PF-P03",
       "redesignedName": "Follow-up Memo"
     },
@@ -148,9 +148,9 @@
       "sourceName": "Axe Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A004",
+      "redesignedName": "Redundancy Axe Kick"
     },
     {
       "id": "DDB-LOC-CORE-003",
@@ -166,27 +166,27 @@
       "sourceName": "Back Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A005",
+      "redesignedName": "Out-of-Office Back Kick"
     },
     {
       "id": "DDB-ATK-CORE-006",
       "sourceName": "Backfist",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A006",
+      "redesignedName": "Blind-Copy Backfist"
     },
     {
       "id": "DDB-ATK-CORE-007",
       "sourceName": "Backleg Side, Turning Side",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A007",
+      "redesignedName": "Swivel-Chair Side Kick"
     },
     {
       "id": "DDB-LOC-CORE-004",
@@ -238,7 +238,7 @@
       "sourceName": "Baseball Bat",
       "family": "Weapon",
       "origin": "canonical",
-      "designStatus": "prototype drafted; awaiting user discussion",
+      "designStatus": "drafted; awaiting category review",
       "prototypeId": "PF-P08",
       "redesignedName": "Desktop Guillotine"
     },
@@ -283,7 +283,7 @@
       "sourceName": "Battery-Powered Incense Fan",
       "family": "Gear",
       "origin": "canonical",
-      "designStatus": "prototype drafted; awaiting user discussion",
+      "designStatus": "drafted; awaiting category review",
       "prototypeId": "PF-P10",
       "redesignedName": "Carbon Copy Clip"
     },
@@ -445,7 +445,7 @@
       "sourceName": "Body Shield",
       "family": "Defense Equipment",
       "origin": "canonical",
-      "designStatus": "prototype drafted; awaiting user discussion",
+      "designStatus": "drafted; awaiting category review",
       "prototypeId": "PF-P09",
       "redesignedName": "Personnel File Fortress"
     },
@@ -634,9 +634,9 @@
       "sourceName": "Budget-Cut Backfist",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A008",
+      "redesignedName": "Budget-Cut Backfist"
     },
     {
       "id": "DDB-DEF-CORE-006",
@@ -769,9 +769,9 @@
       "sourceName": "Centerline Breaker",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A009",
+      "redesignedName": "Three-Hole Breach"
     },
     {
       "id": "DDB-BAT-CORE-004",
@@ -787,9 +787,9 @@
       "sourceName": "Certified Palm Stamp",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A010",
+      "redesignedName": "Notarized Palm"
     },
     {
       "id": "DDB-WPN-CORE-009",
@@ -1030,18 +1030,18 @@
       "sourceName": "Courtesy-Counter Knee",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A011",
+      "redesignedName": "Service-Desk Knee"
     },
     {
       "id": "DDB-ATK-CORE-012",
       "sourceName": "Courtesy-Notice Knee",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A012",
+      "redesignedName": "Final Notice Knee"
     },
     {
       "id": "DDB-STA-CORE-007",
@@ -1129,18 +1129,18 @@
       "sourceName": "Defensive Front Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A013",
+      "redesignedName": "Doorstop Front Kick"
     },
     {
       "id": "DDB-ATK-CORE-014",
       "sourceName": "Defensive Side Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A014",
+      "redesignedName": "Reply-All Side Kick"
     },
     {
       "id": "DDB-BAT-CORE-007",
@@ -1201,9 +1201,9 @@
       "sourceName": "Discount Dim Mak",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A015",
+      "redesignedName": "Discount Dim Mak"
     },
     {
       "id": "DDB-LOC-CORE-013",
@@ -1309,9 +1309,9 @@
       "sourceName": "Double Punch",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A016",
+      "redesignedName": "Two-Factor Punch"
     },
     {
       "id": "DDB-DEF-CORE-013",
@@ -1336,9 +1336,9 @@
       "sourceName": "Dragon Tail Sweep",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A017",
+      "redesignedName": "Cable-Management Sweep"
     },
     {
       "id": "DDB-BAT-CORE-008",
@@ -1534,9 +1534,9 @@
       "sourceName": "Emotional Support Headbutt",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A018",
+      "redesignedName": "Emotional Support Headbutt"
     },
     {
       "id": "DDB-DEQ-CORE-013",
@@ -1597,9 +1597,9 @@
       "sourceName": "Escalator Dropkick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A019",
+      "redesignedName": "Upward Mobility Dropkick"
     },
     {
       "id": "DDB-WPN-CORE-019",
@@ -1732,18 +1732,18 @@
       "sourceName": "Fire-Drill Feint",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A020",
+      "redesignedName": "Fire-Drill Feint"
     },
     {
       "id": "DDB-ATK-CORE-021",
       "sourceName": "Fire-Exit Flying Elbow",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A021",
+      "redesignedName": "Emergency Exit Elbow"
     },
     {
       "id": "DDB-KAT-CORE-019",
@@ -1786,27 +1786,27 @@
       "sourceName": "Flying Front Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A022",
+      "redesignedName": "Air-Mail Front Kick"
     },
     {
       "id": "DDB-ATK-CORE-023",
       "sourceName": "Flying Knee",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A023",
+      "redesignedName": "Ceiling-Tile Knee"
     },
     {
       "id": "DDB-ATK-CORE-024",
       "sourceName": "Flying Spin Crescent Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A024",
+      "redesignedName": "Revolving-Door Crescent"
     },
     {
       "id": "DDB-CON-CORE-021",
@@ -1966,18 +1966,18 @@
       "sourceName": "Front Jab",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A025",
+      "redesignedName": "First Draft Jab"
     },
     {
       "id": "DDB-ATK-CORE-026",
       "sourceName": "Front Ridgehand",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A026",
+      "redesignedName": "Folder-Tab Ridgehand"
     },
     {
       "id": "DDB-WPN-CORE-025",
@@ -2101,9 +2101,9 @@
       "sourceName": "Hammerfist",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A027",
+      "redesignedName": "Stapler Hammerfist"
     },
     {
       "id": "DDB-WPN-CORE-029",
@@ -2164,9 +2164,9 @@
       "sourceName": "Helmet Check",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A028",
+      "redesignedName": "Helmet Check"
     },
     {
       "id": "DDB-DEQ-CORE-018",
@@ -2227,18 +2227,18 @@
       "sourceName": "Hook Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A029",
+      "redesignedName": "Binder-Ring Hook Kick"
     },
     {
       "id": "DDB-ATK-CORE-030",
       "sourceName": "Hook Punch",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A030",
+      "redesignedName": "Callback Hook"
     },
     {
       "id": "DDB-WPN-CORE-030",
@@ -2254,9 +2254,9 @@
       "sourceName": "Horizontal Elbow",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A031",
+      "redesignedName": "Desk-Clearing Elbow"
     },
     {
       "id": "DDB-BAT-CORE-012",
@@ -2344,9 +2344,9 @@
       "sourceName": "Inside Crescent Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A032",
+      "redesignedName": "In-Tray Crescent"
     },
     {
       "id": "DDB-DEF-CORE-022",
@@ -2587,9 +2587,9 @@
       "sourceName": "Knee Strike",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A033",
+      "redesignedName": "Under-Desk Knee"
     },
     {
       "id": "DDB-BAT-CORE-014",
@@ -2614,9 +2614,9 @@
       "sourceName": "Knifehand Strike",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A034",
+      "redesignedName": "Letter-Opener Chop"
     },
     {
       "id": "DDB-CHR-CORE-019",
@@ -2794,18 +2794,18 @@
       "sourceName": "Liver Shot",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A035",
+      "redesignedName": "Expense-Report Body Shot"
     },
     {
       "id": "DDB-ATK-CORE-036",
       "sourceName": "Loading-Dock Lunge",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A036",
+      "redesignedName": "Loading-Dock Lunge"
     },
     {
       "id": "DDB-KAT-CORE-034",
@@ -2938,9 +2938,9 @@
       "sourceName": "Mall Ninja Flying Side Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A037",
+      "redesignedName": "Mall Ninja Flying Side Kick"
     },
     {
       "id": "DDB-CON-CORE-034",
@@ -3379,9 +3379,9 @@
       "sourceName": "Outside Crescent Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A038",
+      "redesignedName": "Out-Tray Crescent"
     },
     {
       "id": "DDB-CON-CORE-039",
@@ -3397,9 +3397,9 @@
       "sourceName": "Overhand Right",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A039",
+      "redesignedName": "Overhead Allocation"
     },
     {
       "id": "DDB-CON-CORE-040",
@@ -3415,9 +3415,9 @@
       "sourceName": "Overtime Open-Palm",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A040",
+      "redesignedName": "Overtime Open-Palm"
     },
     {
       "id": "DDB-DEQ-CORE-031",
@@ -3451,9 +3451,9 @@
       "sourceName": "Palm Heel Strike",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A041",
+      "redesignedName": "Severance Palm"
     },
     {
       "id": "DDB-CMB-CORE-031",
@@ -3694,9 +3694,9 @@
       "sourceName": "Pop-up Roundhouse Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A042",
+      "redesignedName": "Pop-Up Roundhouse"
     },
     {
       "id": "DDB-RIT-CORE-009",
@@ -3757,9 +3757,9 @@
       "sourceName": "Punch-Clock Uppercut",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A043",
+      "redesignedName": "Punch-Clock Uppercut"
     },
     {
       "id": "DDB-CHR-CORE-028",
@@ -3793,9 +3793,9 @@
       "sourceName": "Question Mark Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A044",
+      "redesignedName": "Clarification Kick"
     },
     {
       "id": "DDB-CMB-CORE-037",
@@ -3829,18 +3829,18 @@
       "sourceName": "Rear Hand Punch",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A045",
+      "redesignedName": "Carbon-Back Straight"
     },
     {
       "id": "DDB-ATK-CORE-046",
       "sourceName": "Rear Thrust Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A046",
+      "redesignedName": "Return-Address Thrust"
     },
     {
       "id": "DDB-DEF-CORE-034",
@@ -3865,9 +3865,9 @@
       "sourceName": "Receipt-Roll Jab",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A047",
+      "redesignedName": "Receipt-Roll Jab"
     },
     {
       "id": "DDB-WPN-CORE-050",
@@ -3928,9 +3928,9 @@
       "sourceName": "Refundable Elbow",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A048",
+      "redesignedName": "Refundable Elbow"
     },
     {
       "id": "DDB-GEA-CORE-020",
@@ -3955,9 +3955,9 @@
       "sourceName": "Reverse Punch",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A049",
+      "redesignedName": "Reverse-Charge Punch"
     },
     {
       "id": "DDB-BAT-CORE-018",
@@ -4072,9 +4072,9 @@
       "sourceName": "Roundhouse Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A050",
+      "redesignedName": "Circular Memo Kick"
     },
     {
       "id": "DDB-CON-CORE-046",
@@ -4171,9 +4171,9 @@
       "sourceName": "Second Opinion Straight",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A051",
+      "redesignedName": "Second Opinion Straight"
     },
     {
       "id": "DDB-KAT-CORE-051",
@@ -4351,9 +4351,9 @@
       "sourceName": "Side Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A052",
+      "redesignedName": "Partition Side Kick"
     },
     {
       "id": "DDB-CHR-CORE-032",
@@ -4414,9 +4414,9 @@
       "sourceName": "Snap Front Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A053",
+      "redesignedName": "Rubber-Band Snap Kick"
     },
     {
       "id": "DDB-CHR-CORE-033",
@@ -4468,27 +4468,27 @@
       "sourceName": "Spinning Backfist",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A054",
+      "redesignedName": "Pivot-Table Backfist"
     },
     {
       "id": "DDB-ATK-CORE-055",
       "sourceName": "Spinning Elbow",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A055",
+      "redesignedName": "Office-Chair Elbow"
     },
     {
       "id": "DDB-ATK-CORE-056",
       "sourceName": "Spinning Hook Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A056",
+      "redesignedName": "Lanyard Hook Kick"
     },
     {
       "id": "DDB-CON-CORE-053",
@@ -4585,18 +4585,18 @@
       "sourceName": "Superman Punch",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A057",
+      "redesignedName": "Executive Fly-In"
     },
     {
       "id": "DDB-ATK-CORE-058",
       "sourceName": "Swan Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A058",
+      "redesignedName": "Letterhead Swan Kick"
     },
     {
       "id": "DDB-KAT-CORE-056",
@@ -4657,9 +4657,9 @@
       "sourceName": "Switching Axe Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A059",
+      "redesignedName": "Change-Order Axe Kick"
     },
     {
       "id": "DDB-WPN-CORE-059",
@@ -4711,9 +4711,9 @@
       "sourceName": "Teep (Push Kick)",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A060",
+      "redesignedName": "Do-Not-Disturb Teep"
     },
     {
       "id": "DDB-KAT-CORE-057",
@@ -4783,9 +4783,9 @@
       "sourceName": "The Blitz",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A061",
+      "redesignedName": "Inbox Blitz"
     },
     {
       "id": "DDB-LOC-CORE-046",
@@ -4864,9 +4864,9 @@
       "sourceName": "Three-Gate Tour",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A062",
+      "redesignedName": "Three-Gate Tour"
     },
     {
       "id": "DDB-GEA-CORE-022",
@@ -4927,9 +4927,9 @@
       "sourceName": "Three-Stamp Roundhouse",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A063",
+      "redesignedName": "Three-Stamp Roundhouse"
     },
     {
       "id": "DDB-BAT-CORE-020",
@@ -4981,18 +4981,18 @@
       "sourceName": "Tornado Crescent Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A064",
+      "redesignedName": "Shredder-Vortex Crescent"
     },
     {
       "id": "DDB-ATK-CORE-065",
       "sourceName": "Tornado Round Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A065",
+      "redesignedName": "Paper-Storm Round Kick"
     },
     {
       "id": "DDB-LOC-CORE-047",
@@ -5044,27 +5044,27 @@
       "sourceName": "Triple Round Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A066",
+      "redesignedName": "Three-Copy Round Kick"
     },
     {
       "id": "DDB-ATK-CORE-067",
       "sourceName": "Turning Side Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A067",
+      "redesignedName": "Turn-the-Page Side Kick"
     },
     {
       "id": "DDB-ATK-CORE-068",
       "sourceName": "Turnstile Side Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A068",
+      "redesignedName": "Turnstile Side Kick"
     },
     {
       "id": "DDB-CMB-CORE-051",
@@ -5116,18 +5116,18 @@
       "sourceName": "Uppercut",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A069",
+      "redesignedName": "Staple-Lifter Uppercut"
     },
     {
       "id": "DDB-ATK-CORE-070",
       "sourceName": "Upward Elbow",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A070",
+      "redesignedName": "Raised-Exception Elbow"
     },
     {
       "id": "DDB-LOC-CORE-051",
@@ -5251,9 +5251,9 @@
       "sourceName": "Wheel Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-A071",
+      "redesignedName": "Caster-Wheel Kick"
     },
     {
       "id": "DDB-WPN-CORE-064",
@@ -5395,9 +5395,9 @@
       "sourceName": "Toaster Uppercut",
       "family": "Attack",
       "origin": "worklist candidate",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-AP001",
+      "redesignedName": "Toaster Uppercut"
     },
     {
       "id": "DDB-RIT-PPR-001",
@@ -5449,18 +5449,18 @@
       "sourceName": "Cold Storage Kick",
       "family": "Attack",
       "origin": "worklist candidate",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-AP002",
+      "redesignedName": "Cold Storage Kick"
     },
     {
       "id": "DDB-ATK-PPR-003",
       "sourceName": "Laminate Ripper",
       "family": "Attack",
       "origin": "worklist candidate",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-AP003",
+      "redesignedName": "Laminate Ripper"
     },
     {
       "id": "DDB-GEA-PPR-001",
@@ -5512,18 +5512,18 @@
       "sourceName": "Appeal Rejected",
       "family": "Attack",
       "origin": "worklist candidate",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-AP004",
+      "redesignedName": "Appeal Rejected"
     },
     {
       "id": "DDB-ATK-PPR-005",
       "sourceName": "Sharp Memo",
       "family": "Attack",
       "origin": "worklist candidate",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-AP005",
+      "redesignedName": "Sharp Memo"
     },
     {
       "id": "DDB-WPN-PPR-002",
@@ -5557,9 +5557,9 @@
       "sourceName": "Slip Sweep",
       "family": "Attack",
       "origin": "worklist candidate",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-AP006",
+      "redesignedName": "Slip Sweep"
     },
     {
       "id": "DDB-DEF-PPR-002",
@@ -5593,9 +5593,9 @@
       "sourceName": "Photocopier Jam",
       "family": "Attack",
       "origin": "worklist candidate",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-AP007",
+      "redesignedName": "Photocopier Jam"
     },
     {
       "id": "DDB-CON-PPR-006",
@@ -5611,27 +5611,27 @@
       "sourceName": "Overnight Delivery Kick",
       "family": "Attack",
       "origin": "worklist candidate",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-AP008",
+      "redesignedName": "Overnight Delivery Kick"
     },
     {
       "id": "DDB-ATK-PPR-009",
       "sourceName": "Crumple Zone",
       "family": "Attack",
       "origin": "worklist candidate",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-AP009",
+      "redesignedName": "Crumple Zone"
     },
     {
       "id": "DDB-ATK-PPR-010",
       "sourceName": "Paper Shredder",
       "family": "Attack",
       "origin": "worklist candidate",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-AP010",
+      "redesignedName": "Paper Shredder"
     },
     {
       "id": "DDB-WPN-PPR-003",
@@ -5746,9 +5746,9 @@
       "sourceName": "Footnote Feint",
       "family": "Attack",
       "origin": "worklist candidate",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-AP011",
+      "redesignedName": "Footnote Feint"
     },
     {
       "id": "DDB-KAT-PPR-005",
@@ -5791,9 +5791,9 @@
       "sourceName": "Recycling Kick",
       "family": "Attack",
       "origin": "worklist candidate",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-AP012",
+      "redesignedName": "Recycling Kick"
     },
     {
       "id": "DDB-RIT-PPR-003",

@@ -1,0 +1,2319 @@
+{
+  "newPngs": [
+    {
+      "id": "DDB-ATK-CORE-001",
+      "file": "output/rebuilt/DDB-ATK-CORE-001__priority-stamp__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-002",
+      "file": "output/rebuilt/DDB-ATK-CORE-002__margin-cutter__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-003",
+      "file": "output/rebuilt/DDB-ATK-CORE-003__follow-up-memo__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 207.28125
+    },
+    {
+      "id": "DDB-ATK-CORE-004",
+      "file": "output/rebuilt/DDB-ATK-CORE-004__redundancy-axe-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-005",
+      "file": "output/rebuilt/DDB-ATK-CORE-005__out-of-office-back-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    {
+      "id": "DDB-ATK-CORE-006",
+      "file": "output/rebuilt/DDB-ATK-CORE-006__blind-copy-backfist__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-007",
+      "file": "output/rebuilt/DDB-ATK-CORE-007__swivel-chair-side-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    {
+      "id": "DDB-ATK-CORE-008",
+      "file": "output/rebuilt/DDB-ATK-CORE-008__budget-cut-backfist__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-009",
+      "file": "output/rebuilt/DDB-ATK-CORE-009__three-hole-breach__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-010",
+      "file": "output/rebuilt/DDB-ATK-CORE-010__notarized-palm__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-011",
+      "file": "output/rebuilt/DDB-ATK-CORE-011__service-desk-knee__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-012",
+      "file": "output/rebuilt/DDB-ATK-CORE-012__final-notice-knee__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 207.28125
+    },
+    {
+      "id": "DDB-ATK-CORE-013",
+      "file": "output/rebuilt/DDB-ATK-CORE-013__doorstop-front-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-014",
+      "file": "output/rebuilt/DDB-ATK-CORE-014__reply-all-side-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-015",
+      "file": "output/rebuilt/DDB-ATK-CORE-015__discount-dim-mak__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-016",
+      "file": "output/rebuilt/DDB-ATK-CORE-016__two-factor-punch__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-017",
+      "file": "output/rebuilt/DDB-ATK-CORE-017__cable-management-sweep__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 245.34375
+    },
+    {
+      "id": "DDB-ATK-CORE-018",
+      "file": "output/rebuilt/DDB-ATK-CORE-018__emotional-support-headbutt__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 245.34375
+    },
+    {
+      "id": "DDB-ATK-CORE-019",
+      "file": "output/rebuilt/DDB-ATK-CORE-019__upward-mobility-dropkick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    {
+      "id": "DDB-ATK-CORE-020",
+      "file": "output/rebuilt/DDB-ATK-CORE-020__fire-drill-feint__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-021",
+      "file": "output/rebuilt/DDB-ATK-CORE-021__emergency-exit-elbow__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-022",
+      "file": "output/rebuilt/DDB-ATK-CORE-022__air-mail-front-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-023",
+      "file": "output/rebuilt/DDB-ATK-CORE-023__ceiling-tile-knee__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-024",
+      "file": "output/rebuilt/DDB-ATK-CORE-024__revolving-door-crescent__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    {
+      "id": "DDB-ATK-CORE-025",
+      "file": "output/rebuilt/DDB-ATK-CORE-025__first-draft-jab__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-026",
+      "file": "output/rebuilt/DDB-ATK-CORE-026__folder-tab-ridgehand__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-027",
+      "file": "output/rebuilt/DDB-ATK-CORE-027__stapler-hammerfist__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-028",
+      "file": "output/rebuilt/DDB-ATK-CORE-028__helmet-check__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-029",
+      "file": "output/rebuilt/DDB-ATK-CORE-029__binder-ring-hook-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 245.34375
+    },
+    {
+      "id": "DDB-ATK-CORE-030",
+      "file": "output/rebuilt/DDB-ATK-CORE-030__callback-hook__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-031",
+      "file": "output/rebuilt/DDB-ATK-CORE-031__desk-clearing-elbow__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-032",
+      "file": "output/rebuilt/DDB-ATK-CORE-032__in-tray-crescent__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-033",
+      "file": "output/rebuilt/DDB-ATK-CORE-033__under-desk-knee__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-034",
+      "file": "output/rebuilt/DDB-ATK-CORE-034__letter-opener-chop__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-035",
+      "file": "output/rebuilt/DDB-ATK-CORE-035__expense-report-body-shot__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 245.34375
+    },
+    {
+      "id": "DDB-ATK-CORE-036",
+      "file": "output/rebuilt/DDB-ATK-CORE-036__loading-dock-lunge__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-037",
+      "file": "output/rebuilt/DDB-ATK-CORE-037__mall-ninja-flying-side-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    {
+      "id": "DDB-ATK-CORE-038",
+      "file": "output/rebuilt/DDB-ATK-CORE-038__out-tray-crescent__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-039",
+      "file": "output/rebuilt/DDB-ATK-CORE-039__overhead-allocation__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-040",
+      "file": "output/rebuilt/DDB-ATK-CORE-040__overtime-open-palm__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-041",
+      "file": "output/rebuilt/DDB-ATK-CORE-041__severance-palm__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-042",
+      "file": "output/rebuilt/DDB-ATK-CORE-042__pop-up-roundhouse__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-043",
+      "file": "output/rebuilt/DDB-ATK-CORE-043__punch-clock-uppercut__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-044",
+      "file": "output/rebuilt/DDB-ATK-CORE-044__clarification-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-045",
+      "file": "output/rebuilt/DDB-ATK-CORE-045__carbon-back-straight__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-046",
+      "file": "output/rebuilt/DDB-ATK-CORE-046__return-address-thrust__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 245.34375
+    },
+    {
+      "id": "DDB-ATK-CORE-047",
+      "file": "output/rebuilt/DDB-ATK-CORE-047__receipt-roll-jab__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-048",
+      "file": "output/rebuilt/DDB-ATK-CORE-048__refundable-elbow__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-049",
+      "file": "output/rebuilt/DDB-ATK-CORE-049__reverse-charge-punch__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-050",
+      "file": "output/rebuilt/DDB-ATK-CORE-050__circular-memo-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-051",
+      "file": "output/rebuilt/DDB-ATK-CORE-051__second-opinion-straight__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    {
+      "id": "DDB-ATK-CORE-052",
+      "file": "output/rebuilt/DDB-ATK-CORE-052__partition-side-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-053",
+      "file": "output/rebuilt/DDB-ATK-CORE-053__rubber-band-snap-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 245.34375
+    },
+    {
+      "id": "DDB-ATK-CORE-054",
+      "file": "output/rebuilt/DDB-ATK-CORE-054__pivot-table-backfist__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-055",
+      "file": "output/rebuilt/DDB-ATK-CORE-055__office-chair-elbow__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-056",
+      "file": "output/rebuilt/DDB-ATK-CORE-056__lanyard-hook-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-057",
+      "file": "output/rebuilt/DDB-ATK-CORE-057__executive-fly-in__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-058",
+      "file": "output/rebuilt/DDB-ATK-CORE-058__letterhead-swan-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-059",
+      "file": "output/rebuilt/DDB-ATK-CORE-059__change-order-axe-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    {
+      "id": "DDB-ATK-CORE-060",
+      "file": "output/rebuilt/DDB-ATK-CORE-060__do-not-disturb-teep__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-061",
+      "file": "output/rebuilt/DDB-ATK-CORE-061__inbox-blitz__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 207.28125
+    },
+    {
+      "id": "DDB-ATK-CORE-062",
+      "file": "output/rebuilt/DDB-ATK-CORE-062__three-gate-tour__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-063",
+      "file": "output/rebuilt/DDB-ATK-CORE-063__three-stamp-roundhouse__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 245.34375
+    },
+    {
+      "id": "DDB-ATK-CORE-064",
+      "file": "output/rebuilt/DDB-ATK-CORE-064__shredder-vortex-crescent__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    {
+      "id": "DDB-ATK-CORE-065",
+      "file": "output/rebuilt/DDB-ATK-CORE-065__paper-storm-round-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    {
+      "id": "DDB-ATK-CORE-066",
+      "file": "output/rebuilt/DDB-ATK-CORE-066__three-copy-round-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 211.875
+    },
+    {
+      "id": "DDB-ATK-CORE-067",
+      "file": "output/rebuilt/DDB-ATK-CORE-067__turn-the-page-side-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 245.34375
+    },
+    {
+      "id": "DDB-ATK-CORE-068",
+      "file": "output/rebuilt/DDB-ATK-CORE-068__turnstile-side-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-069",
+      "file": "output/rebuilt/DDB-ATK-CORE-069__staple-lifter-uppercut__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    {
+      "id": "DDB-ATK-CORE-070",
+      "file": "output/rebuilt/DDB-ATK-CORE-070__raised-exception-elbow__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    {
+      "id": "DDB-ATK-CORE-071",
+      "file": "output/rebuilt/DDB-ATK-CORE-071__caster-wheel-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-PPR-001",
+      "file": "output/rebuilt/DDB-ATK-PPR-001__toaster-uppercut__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-PPR-002",
+      "file": "output/rebuilt/DDB-ATK-PPR-002__cold-storage-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-PPR-003",
+      "file": "output/rebuilt/DDB-ATK-PPR-003__laminate-ripper__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-PPR-004",
+      "file": "output/rebuilt/DDB-ATK-PPR-004__appeal-rejected__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-PPR-005",
+      "file": "output/rebuilt/DDB-ATK-PPR-005__sharp-memo__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-PPR-006",
+      "file": "output/rebuilt/DDB-ATK-PPR-006__slip-sweep__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-PPR-007",
+      "file": "output/rebuilt/DDB-ATK-PPR-007__photocopier-jam__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-PPR-008",
+      "file": "output/rebuilt/DDB-ATK-PPR-008__overnight-delivery-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 245.34375
+    },
+    {
+      "id": "DDB-ATK-PPR-009",
+      "file": "output/rebuilt/DDB-ATK-PPR-009__crumple-zone__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-PPR-010",
+      "file": "output/rebuilt/DDB-ATK-PPR-010__paper-shredder__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-PPR-011",
+      "file": "output/rebuilt/DDB-ATK-PPR-011__footnote-feint__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-PPR-012",
+      "file": "output/rebuilt/DDB-ATK-PPR-012__recycling-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    }
+  ],
+  "draftPngs": [
+    {
+      "id": "DDB-ATK-PPR-001",
+      "file": "output/worklist-drafts/DDB-ATK-PPR-001__toaster-uppercut__worklist-draft.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": null
+    },
+    {
+      "id": "DDB-ATK-PPR-002",
+      "file": "output/worklist-drafts/DDB-ATK-PPR-002__cold-storage-kick__worklist-draft.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": null
+    },
+    {
+      "id": "DDB-ATK-PPR-003",
+      "file": "output/worklist-drafts/DDB-ATK-PPR-003__laminate-ripper__worklist-draft.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": null
+    },
+    {
+      "id": "DDB-ATK-PPR-004",
+      "file": "output/worklist-drafts/DDB-ATK-PPR-004__appeal-rejected__worklist-draft.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": null
+    },
+    {
+      "id": "DDB-ATK-PPR-005",
+      "file": "output/worklist-drafts/DDB-ATK-PPR-005__sharp-memo__worklist-draft.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": null
+    },
+    {
+      "id": "DDB-ATK-PPR-006",
+      "file": "output/worklist-drafts/DDB-ATK-PPR-006__slip-sweep__worklist-draft.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": null
+    },
+    {
+      "id": "DDB-ATK-PPR-007",
+      "file": "output/worklist-drafts/DDB-ATK-PPR-007__photocopier-jam__worklist-draft.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": null
+    },
+    {
+      "id": "DDB-ATK-PPR-008",
+      "file": "output/worklist-drafts/DDB-ATK-PPR-008__overnight-delivery-kick__worklist-draft.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": null
+    },
+    {
+      "id": "DDB-ATK-PPR-009",
+      "file": "output/worklist-drafts/DDB-ATK-PPR-009__crumple-zone__worklist-draft.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": null
+    },
+    {
+      "id": "DDB-ATK-PPR-010",
+      "file": "output/worklist-drafts/DDB-ATK-PPR-010__paper-shredder__worklist-draft.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": null
+    },
+    {
+      "id": "DDB-ATK-PPR-011",
+      "file": "output/worklist-drafts/DDB-ATK-PPR-011__footnote-feint__worklist-draft.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": null
+    },
+    {
+      "id": "DDB-ATK-PPR-012",
+      "file": "output/worklist-drafts/DDB-ATK-PPR-012__recycling-kick__worklist-draft.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": null
+    }
+  ],
+  "comparisonPngs": [
+    {
+      "id": "DDB-ATK-CORE-001",
+      "file": "output/comparisons/DDB-ATK-CORE-001__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-002",
+      "file": "output/comparisons/DDB-ATK-CORE-002__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-003",
+      "file": "output/comparisons/DDB-ATK-CORE-003__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 207.28125
+    },
+    {
+      "id": "DDB-ATK-CORE-004",
+      "file": "output/comparisons/DDB-ATK-CORE-004__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-005",
+      "file": "output/comparisons/DDB-ATK-CORE-005__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    },
+    {
+      "id": "DDB-ATK-CORE-006",
+      "file": "output/comparisons/DDB-ATK-CORE-006__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-007",
+      "file": "output/comparisons/DDB-ATK-CORE-007__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    },
+    {
+      "id": "DDB-ATK-CORE-008",
+      "file": "output/comparisons/DDB-ATK-CORE-008__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-009",
+      "file": "output/comparisons/DDB-ATK-CORE-009__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-010",
+      "file": "output/comparisons/DDB-ATK-CORE-010__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-011",
+      "file": "output/comparisons/DDB-ATK-CORE-011__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-012",
+      "file": "output/comparisons/DDB-ATK-CORE-012__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 207.28125
+    },
+    {
+      "id": "DDB-ATK-CORE-013",
+      "file": "output/comparisons/DDB-ATK-CORE-013__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-014",
+      "file": "output/comparisons/DDB-ATK-CORE-014__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-015",
+      "file": "output/comparisons/DDB-ATK-CORE-015__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-016",
+      "file": "output/comparisons/DDB-ATK-CORE-016__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-017",
+      "file": "output/comparisons/DDB-ATK-CORE-017__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 245.34375
+    },
+    {
+      "id": "DDB-ATK-CORE-018",
+      "file": "output/comparisons/DDB-ATK-CORE-018__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 245.34375
+    },
+    {
+      "id": "DDB-ATK-CORE-019",
+      "file": "output/comparisons/DDB-ATK-CORE-019__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    },
+    {
+      "id": "DDB-ATK-CORE-020",
+      "file": "output/comparisons/DDB-ATK-CORE-020__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-021",
+      "file": "output/comparisons/DDB-ATK-CORE-021__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-022",
+      "file": "output/comparisons/DDB-ATK-CORE-022__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-023",
+      "file": "output/comparisons/DDB-ATK-CORE-023__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-024",
+      "file": "output/comparisons/DDB-ATK-CORE-024__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    },
+    {
+      "id": "DDB-ATK-CORE-025",
+      "file": "output/comparisons/DDB-ATK-CORE-025__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-026",
+      "file": "output/comparisons/DDB-ATK-CORE-026__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-027",
+      "file": "output/comparisons/DDB-ATK-CORE-027__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-028",
+      "file": "output/comparisons/DDB-ATK-CORE-028__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-029",
+      "file": "output/comparisons/DDB-ATK-CORE-029__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 245.34375
+    },
+    {
+      "id": "DDB-ATK-CORE-030",
+      "file": "output/comparisons/DDB-ATK-CORE-030__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-031",
+      "file": "output/comparisons/DDB-ATK-CORE-031__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-032",
+      "file": "output/comparisons/DDB-ATK-CORE-032__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-033",
+      "file": "output/comparisons/DDB-ATK-CORE-033__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-034",
+      "file": "output/comparisons/DDB-ATK-CORE-034__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-035",
+      "file": "output/comparisons/DDB-ATK-CORE-035__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 245.34375
+    },
+    {
+      "id": "DDB-ATK-CORE-036",
+      "file": "output/comparisons/DDB-ATK-CORE-036__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-037",
+      "file": "output/comparisons/DDB-ATK-CORE-037__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    },
+    {
+      "id": "DDB-ATK-CORE-038",
+      "file": "output/comparisons/DDB-ATK-CORE-038__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-039",
+      "file": "output/comparisons/DDB-ATK-CORE-039__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-040",
+      "file": "output/comparisons/DDB-ATK-CORE-040__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-041",
+      "file": "output/comparisons/DDB-ATK-CORE-041__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-042",
+      "file": "output/comparisons/DDB-ATK-CORE-042__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-043",
+      "file": "output/comparisons/DDB-ATK-CORE-043__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-044",
+      "file": "output/comparisons/DDB-ATK-CORE-044__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-045",
+      "file": "output/comparisons/DDB-ATK-CORE-045__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-046",
+      "file": "output/comparisons/DDB-ATK-CORE-046__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 245.34375
+    },
+    {
+      "id": "DDB-ATK-CORE-047",
+      "file": "output/comparisons/DDB-ATK-CORE-047__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-048",
+      "file": "output/comparisons/DDB-ATK-CORE-048__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-049",
+      "file": "output/comparisons/DDB-ATK-CORE-049__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-050",
+      "file": "output/comparisons/DDB-ATK-CORE-050__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-051",
+      "file": "output/comparisons/DDB-ATK-CORE-051__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    },
+    {
+      "id": "DDB-ATK-CORE-052",
+      "file": "output/comparisons/DDB-ATK-CORE-052__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-053",
+      "file": "output/comparisons/DDB-ATK-CORE-053__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 245.34375
+    },
+    {
+      "id": "DDB-ATK-CORE-054",
+      "file": "output/comparisons/DDB-ATK-CORE-054__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-055",
+      "file": "output/comparisons/DDB-ATK-CORE-055__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-056",
+      "file": "output/comparisons/DDB-ATK-CORE-056__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-057",
+      "file": "output/comparisons/DDB-ATK-CORE-057__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-058",
+      "file": "output/comparisons/DDB-ATK-CORE-058__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-059",
+      "file": "output/comparisons/DDB-ATK-CORE-059__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    },
+    {
+      "id": "DDB-ATK-CORE-060",
+      "file": "output/comparisons/DDB-ATK-CORE-060__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-061",
+      "file": "output/comparisons/DDB-ATK-CORE-061__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 207.28125
+    },
+    {
+      "id": "DDB-ATK-CORE-062",
+      "file": "output/comparisons/DDB-ATK-CORE-062__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-CORE-063",
+      "file": "output/comparisons/DDB-ATK-CORE-063__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 245.34375
+    },
+    {
+      "id": "DDB-ATK-CORE-064",
+      "file": "output/comparisons/DDB-ATK-CORE-064__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    },
+    {
+      "id": "DDB-ATK-CORE-065",
+      "file": "output/comparisons/DDB-ATK-CORE-065__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    },
+    {
+      "id": "DDB-ATK-CORE-066",
+      "file": "output/comparisons/DDB-ATK-CORE-066__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 211.875
+    },
+    {
+      "id": "DDB-ATK-CORE-067",
+      "file": "output/comparisons/DDB-ATK-CORE-067__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 245.34375
+    },
+    {
+      "id": "DDB-ATK-CORE-068",
+      "file": "output/comparisons/DDB-ATK-CORE-068__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-CORE-069",
+      "file": "output/comparisons/DDB-ATK-CORE-069__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    },
+    {
+      "id": "DDB-ATK-CORE-070",
+      "file": "output/comparisons/DDB-ATK-CORE-070__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    },
+    {
+      "id": "DDB-ATK-CORE-071",
+      "file": "output/comparisons/DDB-ATK-CORE-071__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-PPR-001",
+      "file": "output/comparisons/DDB-ATK-PPR-001__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-PPR-002",
+      "file": "output/comparisons/DDB-ATK-PPR-002__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-PPR-003",
+      "file": "output/comparisons/DDB-ATK-PPR-003__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-PPR-004",
+      "file": "output/comparisons/DDB-ATK-PPR-004__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-PPR-005",
+      "file": "output/comparisons/DDB-ATK-PPR-005__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-PPR-006",
+      "file": "output/comparisons/DDB-ATK-PPR-006__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-PPR-007",
+      "file": "output/comparisons/DDB-ATK-PPR-007__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-PPR-008",
+      "file": "output/comparisons/DDB-ATK-PPR-008__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 245.34375
+    },
+    {
+      "id": "DDB-ATK-PPR-009",
+      "file": "output/comparisons/DDB-ATK-PPR-009__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    },
+    {
+      "id": "DDB-ATK-PPR-010",
+      "file": "output/comparisons/DDB-ATK-PPR-010__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-PPR-011",
+      "file": "output/comparisons/DDB-ATK-PPR-011__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    },
+    {
+      "id": "DDB-ATK-PPR-012",
+      "file": "output/comparisons/DDB-ATK-PPR-012__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
+  ],
+  "layouts": [
+    {
+      "width": 1240,
+      "mode": "new",
+      "uniqueCards": 83,
+      "failures": []
+    },
+    {
+      "width": 1140,
+      "mode": "new",
+      "uniqueCards": 83,
+      "failures": []
+    },
+    {
+      "width": 736,
+      "mode": "new",
+      "uniqueCards": 83,
+      "failures": []
+    },
+    {
+      "width": 375,
+      "mode": "new",
+      "uniqueCards": 83,
+      "failures": []
+    },
+    {
+      "width": 320,
+      "mode": "new",
+      "uniqueCards": 83,
+      "failures": []
+    },
+    {
+      "width": 1240,
+      "mode": "pairs",
+      "uniqueCards": 83,
+      "failures": []
+    },
+    {
+      "width": 375,
+      "mode": "pairs",
+      "uniqueCards": 83,
+      "failures": []
+    }
+  ],
+  "dialogs": [
+    {
+      "index": 0,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 1,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 2,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 3,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 4,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 5,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 6,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 7,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 8,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 9,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 10,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 11,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 12,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 13,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 14,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 15,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 16,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 17,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 18,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 19,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 20,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 21,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 22,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 23,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 24,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 25,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 26,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 27,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 28,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 29,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 30,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 31,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 32,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 33,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 34,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 35,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 36,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 37,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 38,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 39,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 40,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 41,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 42,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 43,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 44,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 45,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 46,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 47,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 48,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 49,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 50,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 51,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 52,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 53,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 54,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 55,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 56,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 57,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 58,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 59,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 60,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 61,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 62,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 63,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 64,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 65,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 66,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 67,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 68,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 69,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 70,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 71,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 72,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 73,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 74,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 75,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 76,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 77,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 78,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 79,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 80,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 81,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 82,
+      "width": 1140,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 0,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 1,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 2,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 3,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 4,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 5,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 6,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 7,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 8,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 9,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 10,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 11,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 12,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 13,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 14,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 15,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 16,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 17,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 18,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 19,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 20,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 21,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 22,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 23,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 24,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 25,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 26,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 27,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 28,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 29,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 30,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 31,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 32,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 33,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 34,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 35,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 36,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 37,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 38,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 39,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 40,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 41,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 42,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 43,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 44,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 45,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 46,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 47,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 48,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 49,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 50,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 51,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 52,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 53,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 54,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 55,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 56,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 57,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 58,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 59,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 60,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 61,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 62,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 63,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 64,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 65,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 66,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 67,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 68,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 69,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 70,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 71,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 72,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 73,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 74,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 75,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 76,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 77,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 78,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 79,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 80,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 81,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    },
+    {
+      "index": 82,
+      "width": 375,
+      "open": true,
+      "overflow": false
+    }
+  ],
+  "feedback": {
+    "save": true,
+    "reload": true,
+    "export": true
+  },
+  "contacts": [
+    "output/contact-sheets/contact-01.png",
+    "output/contact-sheets/contact-02.png",
+    "output/contact-sheets/contact-03.png",
+    "output/contact-sheets/contact-04.png",
+    "output/contact-sheets/contact-05.png",
+    "output/contact-sheets/contact-06.png",
+    "output/contact-sheets/contact-07.png",
+    "output/contact-sheets/contact-08.png",
+    "output/contact-sheets/contact-09.png",
+    "output/contact-sheets/contact-10.png"
+  ],
+  "filters": {
+    "candidate": true,
+    "existing": true,
+    "lookup": true
+  },
+  "pass": true
+}

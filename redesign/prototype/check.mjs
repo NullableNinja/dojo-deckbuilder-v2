@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { cards } from './cards.mjs';
+import { attacks as attackDrafts } from '../attacks/designs.mjs';
 import { illustrationCast } from './illustration-cast.mjs';
 
 assert.equal(cards.length, 12);
@@ -48,9 +49,10 @@ for (const c of cards) {
 const coverage = JSON.parse(fs.readFileSync(new URL('../coverage.json',import.meta.url),'utf8'));
 assert.equal(new Set(cards.map(c=>c.artFile)).size,12,'Every prototype needs its own illustration');
 assert.equal(coverage.slots.length,646);
-assert.equal(coverage.individuallyDesigned,12);
+const totalDesigned=new Set([...cards,...attackDrafts].map(c=>c.sourceCatalogId)).size;
+assert.equal(coverage.individuallyDesigned,totalDesigned);
 assert.equal(coverage.retainedFighters,41);
-assert.equal(coverage.remaining,593);
+assert.equal(coverage.remaining,646-41-totalDesigned);
 assert.equal(coverage.userReviewedCards,null);
 assert.equal(coverage.individuallyApproved,0);
 assert.equal(coverage.implementedInRuntime,0);
@@ -88,6 +90,6 @@ assert.equal(coffeeHand(8,1),7,'Blue Belt cleanup is reduced from eight');
 assert.equal(coffeeHand(7,9),0,'Cleanup hand cannot be negative');
 assert.throws(()=>filedDefense({def:4,baseArmor:1,filed:3}),'A third file must be rejected');
 assert.equal(resolve({kind:'severance',retiredFocus:2}),3,'Retiring a valuable card pays its actual severance');
-const report = {pass:true,revision:'0.3 illustrated inspection set',drafts:12,illustrations:12,retainedFighters:41,retainedFighterAssets:82,illustrationOnlyCast:4,remaining:593,completeness:'12/12 have individual rules, decisions, counterplay, flavor, finished illustrations, examples and rulings.',workedExamples:examples,boundaryCases:9,scope:'Checks cover narrow tabletop resolution models, retained fighter records and artwork, separate illustration-cast assignments, source coverage and arithmetic. They are not application-runtime implementation, completed matches or balance certification.'};
+const report = {pass:true,revision:'0.3 illustrated inspection set',drafts:12,illustrations:12,libraryDrafts:totalDesigned,retainedFighters:41,retainedFighterAssets:82,illustrationOnlyCast:4,remaining:coverage.remaining,completeness:'12/12 have individual rules, decisions, counterplay, flavor, finished illustrations, examples and rulings.',workedExamples:examples,boundaryCases:9,scope:'Checks cover narrow tabletop resolution models, retained fighter records and artwork, separate illustration-cast assignments, source coverage and arithmetic. They are not application-runtime implementation, completed matches or balance certification.'};
 fs.writeFileSync(fileURLToPath(new URL('checks.json',import.meta.url)),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(report,null,2));

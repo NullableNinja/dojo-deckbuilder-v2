@@ -1,0 +1,177 @@
+{
+  "pass": true,
+  "mode": "data, illustration presence and narrow tabletop examples",
+  "designs": 83,
+  "canonical": 71,
+  "candidates": 12,
+  "retunes": 4,
+  "retainedFighters": 41,
+  "retainedFighterAssets": 82,
+  "scenarios": [
+    {
+      "name": "01 Normal protection",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "02 Margin Cutter ignores one piece only",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "03 Redundancy cuts Guard separately",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "04 Dim Mak caps before Barrier",
+      "pass": true,
+      "actual": {
+        "damage": 0,
+        "hit": false,
+        "barrier": 1,
+        "consumeVulnerability": false
+      },
+      "expected": {
+        "damage": 0,
+        "hit": false,
+        "barrier": 1,
+        "consumeVulnerability": false
+      }
+    },
+    {
+      "name": "05 Three-Copy separate protection",
+      "pass": true,
+      "actual": 3,
+      "expected": 3
+    },
+    {
+      "name": "06 Upward Mobility replaces Tempo bonus",
+      "pass": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "name": "07 Feint retains committed Guard",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "08 Clock tokens consumed by plays, not repeats",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "09 First Draft edits a five-card opening",
+      "pass": true,
+      "actual": 5,
+      "expected": 5
+    },
+    {
+      "name": "10 Laminate next-Attack penalty remains legal",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "11 Shock jolt and Paper Cut are bounded",
+      "pass": true,
+      "actual": {
+        "shock": 24,
+        "cutTwoAttacks": 22
+      },
+      "expected": {
+        "shock": 24,
+        "cutTwoAttacks": 22
+      }
+    },
+    {
+      "name": "12 Jam stops when Tempo Defense blocks",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "13 Shredder spends Dog-Eared, no double bonus",
+      "pass": true,
+      "actual": 3,
+      "expected": 3
+    },
+    {
+      "name": "14 Ripper spends Laminate, no tear bonus",
+      "pass": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "name": "15 Full Barrier absorption preserves vulnerability",
+      "pass": true,
+      "actual": {
+        "damage": 0,
+        "hit": false,
+        "barrier": 0,
+        "consumeVulnerability": false
+      },
+      "expected": {
+        "damage": 0,
+        "hit": false,
+        "barrier": 0,
+        "consumeVulnerability": false
+      }
+    },
+    {
+      "name": "16 Multi-strikes are not three Combo plays",
+      "pass": true,
+      "actual": {
+        "blitzPlays": 3,
+        "threeCopyPlays": 1
+      },
+      "expected": {
+        "blitzPlays": 3,
+        "threeCopyPlays": 1
+      }
+    },
+    {
+      "name": "17 Scorch cap and two-tick total",
+      "pass": true,
+      "actual": 6,
+      "expected": 6
+    },
+    {
+      "name": "18 Shared Flow draw limit",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "19 Footnote excludes inspection selections",
+      "pass": true,
+      "actual": [
+        2,
+        0
+      ],
+      "expected": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "20 Denied only reduces printed gain",
+      "pass": true,
+      "actual": {
+        "printed": 0,
+        "otherBonus": 2
+      },
+      "expected": {
+        "printed": 0,
+        "otherBonus": 2
+      }
+    }
+  ],
+  "scope": "Individually written rules, provenance, coverage, examples and boundaries. These are not executed application effects, complete matches or balance certification."
+}
