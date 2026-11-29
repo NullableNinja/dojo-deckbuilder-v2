@@ -1,0 +1,596 @@
+{
+  "pass": true,
+  "illustrations": 53,
+  "newlyGenerated": 49,
+  "approvedPrototypeReuses": 2,
+  "provisionalCandidateReuses": 2,
+  "pendingFreshIllustrationIds": [
+    "DDB-DEF-PPR-002",
+    "DDB-DEF-PPR-003"
+  ],
+  "images": [
+    {
+      "id": "DDB-DEF-CORE-001",
+      "file": "art/001-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-002",
+      "file": "art/002-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-003",
+      "file": "art/003-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-004",
+      "file": "art/004-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-005",
+      "file": "art/005-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-006",
+      "file": "art/006-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-007",
+      "file": "art/007-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-008",
+      "file": "art/008-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-009",
+      "file": "art/009-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-010",
+      "file": "art/010-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-011",
+      "file": "art/011-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-012",
+      "file": "art/012-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-013",
+      "file": "art/013-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-014",
+      "file": "art/014-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-015",
+      "file": "art/015-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-016",
+      "file": "art/016-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-017",
+      "file": "art/017-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-018",
+      "file": "art/018-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-019",
+      "file": "art/019-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-020",
+      "file": "art/020-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-021",
+      "file": "art/021-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-022",
+      "file": "art/022-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-023",
+      "file": "art/023-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-024",
+      "file": "art/024-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-025",
+      "file": "art/025-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-026",
+      "file": "art/026-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-027",
+      "file": "art/027-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-028",
+      "file": "art/028-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-029",
+      "file": "art/029-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-030",
+      "file": "art/030-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-031",
+      "file": "art/031-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-032",
+      "file": "art/032-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-033",
+      "file": "art/033-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-034",
+      "file": "art/034-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-035",
+      "file": "art/035-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-036",
+      "file": "art/036-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-037",
+      "file": "art/037-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-038",
+      "file": "art/038-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-039",
+      "file": "art/039-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-040",
+      "file": "art/040-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-041",
+      "file": "art/041-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-042",
+      "file": "art/042-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-043",
+      "file": "art/043-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-044",
+      "file": "art/044-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-045",
+      "file": "art/045-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-046",
+      "file": "art/046-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-047",
+      "file": "art/047-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-048",
+      "file": "art/048-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-049",
+      "file": "art/049-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-CORE-050",
+      "file": "art/050-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-PPR-001",
+      "file": "art/p001-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": false
+    },
+    {
+      "id": "DDB-DEF-PPR-002",
+      "file": "art/p002-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": true
+    },
+    {
+      "id": "DDB-DEF-PPR-003",
+      "file": "art/p003-art-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provisionalReuse": true
+    }
+  ]
+}

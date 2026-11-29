@@ -1,6 +1,6 @@
 # Paper-Fu prototype review 01
 
-Twelve illustrated tabletop proposals. Retain 41 fighters; 593 other slots remain undesigned. Review and match testing precede any production implementation.
+Twelve illustrated tabletop proposals. Across the library, retain 41 fighters; 462 other slots remain undesigned. Review and match testing precede any production implementation.
 
 ## PF-P01 — Priority Stamp
 

@@ -37,6 +37,6 @@ export const cardFront = c => {
   <div class="art-stage"><img src="art/${escapeHtml(c.artFile)}" alt="${escapeHtml(c.artBrief)}" decoding="async"></div>
   <div class="stats">${stats.map(t=>`<div class="${t.role}"><span>${t.label}${t.small?`<small>${t.small}</small>`:''}</span><strong class="${String(t.value).length>5?'word-value':''}">${escapeHtml(t.value)}</strong></div>`).join('')}</div>
   <section class="rule-sheet"><h3>${escapeHtml(c.triggerLabel)} <span>${escapeHtml(c.limitLabel)}</span></h3><p>${escapeHtml(c.rules)}</p></section>
-  <footer><span>${escapeHtml(c.tags.join(' · '))}<br>${c.id} · REVIEW 01</span><span class="focus-value"><small>${c.focus===null?'LEARNED AREA':['Weapon','Armor','Gear'].includes(c.type)?'ON EQUIP':'WHEN PLAYED'}</small><strong>${c.focus===null?'NO FOCUS VALUE':'FOCUS +'+c.focus}</strong></span></footer>
+  <footer><span>${escapeHtml(c.tags.join(' · '))}<br>${c.id} · ${c.artReused?'REUSED ART':'REVIEW 01'}</span><span class="focus-value"><small>${c.focus===null?'LEARNED AREA':['Weapon','Armor','Gear'].includes(c.type)?'ON EQUIP':'WHEN PLAYED'}</small><strong>${c.focus===null?'NO FOCUS VALUE':'FOCUS +'+c.focus}</strong></span></footer>
   </div></article>`;
 };

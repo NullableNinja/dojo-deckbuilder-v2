@@ -34,3 +34,5 @@ Rules remain editable typeset text. Do not bake generated text into art. Reminde
 ## Current review state
 
 The user approved the tinted presentation as precisely the target, including the existing hybrid frame, paper depth and card-only cast. Use that presentation for the full category sequence. The first category is all 83 Attacks, including the three inspected prototype Attacks and twelve v1.7 candidates. Full names for Alice and Bob remain working suggestions. Individual category mechanics and numerical balance still require inspection and match testing.
+
+The user subsequently liked the completed 83-card Attack batch and requested Defense next. All 53 Defense designs use the same tinted blue/slate frame and approved cast. The combined review list contains 136 cards. Two candidate illustrations are explicitly marked as provisional approved-art reuses because the built-in daily image limit stopped their fresh illustrations; this does not imply a change of visual direction.

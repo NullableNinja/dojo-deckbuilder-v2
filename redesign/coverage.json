@@ -1,11 +1,18 @@
 {
   "totalSlots": 646,
   "retainedFighters": 41,
-  "individuallyDesigned": 92,
-  "remaining": 513,
+  "individuallyDesigned": 143,
+  "remaining": 462,
+  "pendingFreshIllustrationIds": [
+    "DDB-DEF-PPR-002",
+    "DDB-DEF-PPR-003"
+  ],
+  "userReviewedCategories": [
+    "Attack"
+  ],
   "userReviewedCards": null,
   "individuallyApproved": 0,
-  "feedback": "Tinted presentation approved. Full 83-card Attack category requested with original/rebuilt comparisons; individual category inspection precedes the next category or deployment.",
+  "feedback": "User liked the Attack batch and requested Defense next. The combined list contains 83 Attacks and 53 Defenses. Defense category inspection, match testing and implementation remain pending; no production deployment is inferred.",
   "implementedInRuntime": 0,
   "slots": [
     {
@@ -391,9 +398,9 @@
       "sourceName": "Blue Belt Inventory Audit",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D003",
+      "redesignedName": "Asset-Register Brace"
     },
     {
       "id": "DDB-CMB-CORE-006",
@@ -436,9 +443,9 @@
       "sourceName": "Bob and Weave",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D004",
+      "redesignedName": "Bob and Weave"
     },
     {
       "id": "DDB-DEQ-CORE-001",
@@ -472,9 +479,9 @@
       "sourceName": "Bong Sao",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D005",
+      "redesignedName": "Carbon-Wing Bong Sao"
     },
     {
       "id": "DDB-CHR-CORE-004",
@@ -643,9 +650,9 @@
       "sourceName": "Bus-Shelter Slip",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D006",
+      "redesignedName": "Last-Bus Sidestep"
     },
     {
       "id": "DDB-WPN-CORE-008",
@@ -670,9 +677,9 @@
       "sourceName": "Calculated Flinch",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D007",
+      "redesignedName": "Calculated Flinch"
     },
     {
       "id": "DDB-BPR-CORE-002",
@@ -724,9 +731,9 @@
       "sourceName": "Catch and Sweep",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D008",
+      "redesignedName": "Catch-and-File Sweep"
     },
     {
       "id": "DDB-CMB-CORE-011",
@@ -868,9 +875,9 @@
       "sourceName": "Clipboard Cover",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D009",
+      "redesignedName": "Clipboard Cover"
     },
     {
       "id": "DDB-CMB-CORE-012",
@@ -1084,9 +1091,9 @@
       "sourceName": "Cross Block (X-Block)",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D010",
+      "redesignedName": "Crossed-Out X-Block"
     },
     {
       "id": "DDB-CMB-CORE-014",
@@ -1228,9 +1235,9 @@
       "sourceName": "Do Not Enter Stance",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D011",
+      "redesignedName": "Do-Not-Enter Stance"
     },
     {
       "id": "DDB-CON-CORE-011",
@@ -1300,9 +1307,9 @@
       "sourceName": "Double Forearm Guard",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D012",
+      "redesignedName": "Two-Forearm Filing"
     },
     {
       "id": "DDB-ATK-CORE-016",
@@ -1318,9 +1325,9 @@
       "sourceName": "Downward Block (Gedan Barai)",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D013",
+      "redesignedName": "Desk-Sweep Down Block"
     },
     {
       "id": "DDB-WPN-CORE-015",
@@ -1507,9 +1514,9 @@
       "sourceName": "Emergency Turtling",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D014",
+      "redesignedName": "Emergency Cubicle"
     },
     {
       "id": "DDB-GEA-CORE-008",
@@ -1615,9 +1622,9 @@
       "sourceName": "Evade and Pivot",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D015",
+      "redesignedName": "Pivot-Table Evade"
     },
     {
       "id": "DDB-WPN-CORE-020",
@@ -1696,9 +1703,9 @@
       "sourceName": "Final-Notice Shell",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D016",
+      "redesignedName": "Final-Notice Shell"
     },
     {
       "id": "DDB-CON-CORE-020",
@@ -1831,9 +1838,9 @@
       "sourceName": "Folding Screen",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D017",
+      "redesignedName": "Folding-Screen Guard"
     },
     {
       "id": "DDB-KAT-CORE-020",
@@ -1885,9 +1892,9 @@
       "sourceName": "Forearm Frame",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D018",
+      "redesignedName": "Desktop Forearm Frame"
     },
     {
       "id": "DDB-DEQ-CORE-016",
@@ -1921,9 +1928,9 @@
       "sourceName": "Form-Triplicate Parry",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D019",
+      "redesignedName": "Duplicate-Receipt Parry"
     },
     {
       "id": "DDB-KAT-CORE-024",
@@ -2209,9 +2216,9 @@
       "sourceName": "Hip Escape (Shrimp)",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D020",
+      "redesignedName": "Shrimp Under the Desk"
     },
     {
       "id": "DDB-CHR-CORE-015",
@@ -2335,9 +2342,9 @@
       "sourceName": "Inside Block (Uchi Uke)",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D021",
+      "redesignedName": "Internal-Mail Block"
     },
     {
       "id": "DDB-ATK-CORE-032",
@@ -2353,9 +2360,9 @@
       "sourceName": "Inspection-Grade Head Tilt",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D022",
+      "redesignedName": "Inspection-Grade Tilt"
     },
     {
       "id": "DDB-DEQ-CORE-020",
@@ -2407,9 +2414,9 @@
       "sourceName": "Jam the Kick",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D023",
+      "redesignedName": "Kick-Jam Doorstop"
     },
     {
       "id": "DDB-CHR-CORE-017",
@@ -2578,9 +2585,9 @@
       "sourceName": "Knee Shield",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D024",
+      "redesignedName": "Knee-High Privacy Screen"
     },
     {
       "id": "DDB-ATK-CORE-033",
@@ -2605,9 +2612,9 @@
       "sourceName": "Knife-Hand Block (Shuto Uke)",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D025",
+      "redesignedName": "Letter-Opener Block"
     },
     {
       "id": "DDB-ATK-CORE-034",
@@ -2839,9 +2846,9 @@
       "sourceName": "Long Guard",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D026",
+      "redesignedName": "Long-Reach Desk Guard"
     },
     {
       "id": "DDB-BPR-CORE-006",
@@ -2902,9 +2909,9 @@
       "sourceName": "Lunch-Tray Cover",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D027",
+      "redesignedName": "Lunch-Tray Lid"
     },
     {
       "id": "DDB-BPR-CORE-007",
@@ -3271,9 +3278,9 @@
       "sourceName": "Not the Face!",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D028",
+      "redesignedName": "Not the Face!"
     },
     {
       "id": "DDB-CMB-CORE-029",
@@ -3316,9 +3323,9 @@
       "sourceName": "Office-Chair Rollaway",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D029",
+      "redesignedName": "Office-Chair Rollaway"
     },
     {
       "id": "DDB-RIT-CORE-006",
@@ -3370,9 +3377,9 @@
       "sourceName": "Outside Block (Soto Uke)",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D030",
+      "redesignedName": "Outgoing-Mail Block"
     },
     {
       "id": "DDB-ATK-CORE-038",
@@ -3442,9 +3449,9 @@
       "sourceName": "Pak Sao",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D031",
+      "redesignedName": "Palm-Receipt Parry"
     },
     {
       "id": "DDB-ATK-CORE-041",
@@ -3523,9 +3530,9 @@
       "sourceName": "Parry",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D032",
+      "redesignedName": "Rubber-Stamp Parry"
     },
     {
       "id": "DDB-DEQ-CORE-032",
@@ -3550,9 +3557,9 @@
       "sourceName": "Permit-Pending Posture",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D033",
+      "redesignedName": "Permit-Pending Posture"
     },
     {
       "id": "DDB-CMB-CORE-033",
@@ -3847,9 +3854,9 @@
       "sourceName": "Receipt-Check Guard",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D034",
+      "redesignedName": "Receipt-Check Guard"
     },
     {
       "id": "DDB-CON-CORE-045",
@@ -3973,9 +3980,9 @@
       "sourceName": "Rising Block (Age Uke)",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D035",
+      "redesignedName": "Top-Shelf Rising Block"
     },
     {
       "id": "DDB-BST-CORE-003",
@@ -4018,9 +4025,9 @@
       "sourceName": "Rolling-Chair Retreat",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D036",
+      "redesignedName": "Rolling-Chair Retreat"
     },
     {
       "id": "DDB-CHR-CORE-029",
@@ -4153,9 +4160,9 @@
       "sourceName": "Seatbelt Block",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D037",
+      "redesignedName": "Quick-Release Guard"
     },
     {
       "id": "DDB-CON-CORE-047",
@@ -4234,9 +4241,9 @@
       "sourceName": "Sensei Said Hands Up",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D038",
+      "redesignedName": "Hands-Up Roll Call"
     },
     {
       "id": "DDB-CON-CORE-048",
@@ -4288,18 +4295,18 @@
       "sourceName": "Shell Guard",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D039",
+      "redesignedName": "In-Tray Shell Guard"
     },
     {
       "id": "DDB-DEF-CORE-040",
       "sourceName": "Shin Check",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D040",
+      "redesignedName": "Shin-Splint Check"
     },
     {
       "id": "DDB-DEQ-CORE-038",
@@ -4333,9 +4340,9 @@
       "sourceName": "Shoulder Roll",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D041",
+      "redesignedName": "Liability Shoulder Roll"
     },
     {
       "id": "DDB-WPN-CORE-057",
@@ -4387,9 +4394,9 @@
       "sourceName": "Slip",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D042",
+      "redesignedName": "Out-of-Office Slip"
     },
     {
       "id": "DDB-CON-CORE-049",
@@ -4504,9 +4511,9 @@
       "sourceName": "Sprawl",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D043",
+      "redesignedName": "Sprawl on the Backlog"
     },
     {
       "id": "DDB-WPN-CORE-058",
@@ -4522,9 +4529,9 @@
       "sourceName": "Step Back",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D044",
+      "redesignedName": "Step-Back Revision"
     },
     {
       "id": "DDB-CMB-CORE-043",
@@ -4621,9 +4628,9 @@
       "sourceName": "Swan Wing Guard",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D045",
+      "redesignedName": "Expense-Account Wing"
     },
     {
       "id": "DDB-CON-CORE-054",
@@ -4684,9 +4691,9 @@
       "sourceName": "Tan Sao",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D046",
+      "redesignedName": "Palm-Up Paperwork"
     },
     {
       "id": "DDB-WPN-CORE-060",
@@ -4702,9 +4709,9 @@
       "sourceName": "Technical Stand-Up",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D047",
+      "redesignedName": "Stand-Up Reassessment"
     },
     {
       "id": "DDB-ATK-CORE-060",
@@ -4765,9 +4772,9 @@
       "sourceName": "The Ancient Art of No, You",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D048",
+      "redesignedName": "Department of No, You"
     },
     {
       "id": "DDB-CHR-CORE-034",
@@ -5080,9 +5087,9 @@
       "sourceName": "Two-Handrail Tuck",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D049",
+      "redesignedName": "Two-Handrail Tuck"
     },
     {
       "id": "DDB-DEQ-CORE-045",
@@ -5296,9 +5303,9 @@
       "sourceName": "Witness Protection Stance",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-D050",
+      "redesignedName": "Witness-Protection Posture"
     },
     {
       "id": "DDB-RIT-CORE-011",
@@ -5476,9 +5483,9 @@
       "sourceName": "Pinning Stance",
       "family": "Defense",
       "origin": "worklist candidate",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-DP001",
+      "redesignedName": "Pinning Stance"
     },
     {
       "id": "DDB-CON-PPR-003",
@@ -5566,9 +5573,9 @@
       "sourceName": "File in Triplicate",
       "family": "Defense",
       "origin": "worklist candidate",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-DP002",
+      "redesignedName": "File in Triplicate"
     },
     {
       "id": "DDB-DEQ-PPR-002",
@@ -5737,9 +5744,9 @@
       "sourceName": "Carbon Copy",
       "family": "Defense",
       "origin": "worklist candidate",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "drafted; awaiting category review",
+      "prototypeId": "PF-DP003",
+      "redesignedName": "Carbon Copy"
     },
     {
       "id": "DDB-ATK-PPR-011",

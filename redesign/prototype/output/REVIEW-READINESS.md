@@ -15,6 +15,6 @@ Verified November 28, 2026. Ready for visual inspection, rules discussion and co
 
 Not yet verified: full-match balance, acquisition rates, archetype win rates, status-engine completeness, runtime behavior of these proposed effects, or compatibility across the entire redesigned library. No match simulations of these unimplemented cards were run. Costs, power and interaction choices remain hypotheses for review.
 
-No production integration, deployment, merge or push was performed. The review branch is `paper-fu-card-rebuild-v1.7`. This twelve-card milestone is now joined by the full 83-card Attack category, overlapping three prototypes: 92 distinct nonfighter slots are drafted, forty-one fighters are retained and 513 other source slots still require design. This report does not confer individual mechanics approval.
+No production integration, deployment, merge or push was performed. The review branch is `paper-fu-card-rebuild-v1.7`. This twelve-card milestone is now joined by the full 83-card Attack and 53-card Defense categories, overlapping five prototypes: 143 distinct nonfighter slots are drafted, forty-one fighters are retained and 462 other source slots still require design. This report does not confer individual mechanics approval.
 
 Evidence: `../checks.json`, `render-checks.json`, `color-checks.json`, `pdf-checks.json`, `tint-comparison.png`, `../review-manifest.json`, `../art/review-set-generation-manifest.json`, `../../fighter-lock.json`.
