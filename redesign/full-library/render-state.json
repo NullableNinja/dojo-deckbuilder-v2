@@ -1,0 +1,1288 @@
+{
+  "DDB-ATK-CORE-001": {
+    "fingerprint": "0552c826a1571cea310673f5825b1b61b91190bbb6f73b0aabae010df428100d",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-002": {
+    "fingerprint": "ff4f5bcb2ff7b8a1e663157098736c7394565214829fa20520da065fa3c5b626",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-003": {
+    "fingerprint": "545e2a1940d0ef575ea387aed0139b8efd6c3795922510d48d25dd79e96ce3f1",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-004": {
+    "fingerprint": "b5d42b3baf7935d97930ca329135423e1b3ce1b957e2554a54fd306efcef635a",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-005": {
+    "fingerprint": "f0dde9b69b7c2a734f4dd0ce734307db8ea34ed3fe3b4e31fe0c1d521f9bf233",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-006": {
+    "fingerprint": "567f94b0638de3065051d31b5d77746aa61fed8e8dbb87b8adc92281388fd847",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-007": {
+    "fingerprint": "a7440c37d7fb2bb3115bfc6bb41f5a43210c3df99d33312a05e3714fefb40082",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-008": {
+    "fingerprint": "f54a7f2e696e74505586875f25ff8b79358d54c39e95b968d1087965a6eadaea",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-009": {
+    "fingerprint": "dcbd76b0c2c7ad9cb5cf647941a4185d27840b20fb96c9d89f1e604c67430f35",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-010": {
+    "fingerprint": "503c76a93a7be9522e034c59863c6c51513d274d0bbff316e0872e31909de41e",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-011": {
+    "fingerprint": "49ae7e3c4af59b5fca6af4cd9d9a1c3bb24fe357e5d613a790cf0cf97d3b6638",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-012": {
+    "fingerprint": "a1b3078efe4f6794fd71dc00630d48c2f727f00989577a468b47ebc992b28af1",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-013": {
+    "fingerprint": "9bb6dd47b12ca63ef58fa64b02819a613b99bc23f4bd8259e9eeab7a0cd569e5",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-014": {
+    "fingerprint": "ee54a4e83e2aa6e310771c5270892155e492e1fa8dcdf1b5c834db3441bfb41f",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-015": {
+    "fingerprint": "e607881805269d2c3de88bb0cb49ae7bdeadc4acdc88b462212653c24238f465",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-016": {
+    "fingerprint": "cdbe2ad541df495db84a46dfa31d83834e1f0a39f10a9b9735571e4cec529c18",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-017": {
+    "fingerprint": "7faa3240c18a996bb237607c5204caf8fc2d900ac7c6440d53484ed91221e9e6",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-018": {
+    "fingerprint": "65a5e4560172ad8cba2347d09e6af26ba75453339175daa343bdaa719e8eb939",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-019": {
+    "fingerprint": "4a6b0386f2991ffee95595b0e6309b31bb98e44d86e5c4003e3d5a80670d402a",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-020": {
+    "fingerprint": "e1da33eef6cdef07f99a83b5d826444143d5c5986a61e69196c50e602c0973e4",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-021": {
+    "fingerprint": "a5dd7013e7e4565eeac1f6e021b3f1f6107e23036b7d6f3fede70b3bab7f4723",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-022": {
+    "fingerprint": "42dde3735d487e43c9cb29f0bc7ad3a2c4eeea2183df9138f6f11a186b00ea33",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-023": {
+    "fingerprint": "2e93244e8d76020d777629509ae4d47479365a0e1b504216c0cf7e462a0b738e",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-024": {
+    "fingerprint": "5f43ce8b5e580b422e8b645e1b5fa3213c819e25ca95d60fee46e18b53043c91",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-025": {
+    "fingerprint": "75fbd8a5e24491ab8765fc804016c8d58d881635e93ac53bad3b43e816f6cf57",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-026": {
+    "fingerprint": "5ad7befa7fc769b839fd9ee7a09e340ac37613a8ec6337095536a9bb176ceeae",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-027": {
+    "fingerprint": "65c66197230a67481744c9b32877fe7312c47bc64d0bf599b716c8bb864e1c94",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-028": {
+    "fingerprint": "92669a5a65b4915ea0fe2f2fe738fc2b7dd47a414f27561236d20484fb8943b1",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-029": {
+    "fingerprint": "257fe46008621aa3658f38f6e82311fc55caa45ab1630994cff148f4cc3d79b8",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-030": {
+    "fingerprint": "8b87c2c5ad063ea3afd2a3cbe469db956a26ca7f6afcd69a9422572653a84172",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-031": {
+    "fingerprint": "47ac1219fa9c08a9014b8a0e3c341d56198236d099ff0c7c3deaa519633df763",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-032": {
+    "fingerprint": "ade38dea0017828a10d09f1225072f2bbd39de19a6636cf5a93d9d2896e1383e",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-033": {
+    "fingerprint": "64f5382f6986da5ddbbaed295072d34bd0e5ac3a8c904e36ed6fcb43660162f1",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-034": {
+    "fingerprint": "e1cded21c4ae3863e9e80b5ac76c0941f198c6831b4c755a3a53d0a13365a5fa",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-035": {
+    "fingerprint": "7bfe79f95d0b150dd93ccdc6e92b3b864c6da70428a0495ee7479ea8eef047d0",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-036": {
+    "fingerprint": "e4bb8b096306f9497c7483e75ccf6101f9bac305c02c50d6fe7bfca6d47b1837",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-037": {
+    "fingerprint": "09f99c028b6eecf501088746a4fcaa7c45b5ef940119c4cdf85e62f27aab53b6",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-038": {
+    "fingerprint": "9b53568d1cf429c5286484d863114f0ac3414efabd2bb79821906df0bc277c95",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-039": {
+    "fingerprint": "f37ed4cc28b0a5f1c0b28b4fb5ce03086ececbae25bf835f11399f4fd71f7130",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-040": {
+    "fingerprint": "b8535de002322da5c586fbe67988ebb355aa81ce03badd4a73237e02bd4d0a11",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-041": {
+    "fingerprint": "578d33763ac2627901cf356eabeb6b553b4672c58e96fb78ed9b836f5fd002e2",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-042": {
+    "fingerprint": "af0113e644354a8edf149d4060471bfe761fb0b8527994bcb7952749d22fd2d8",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-043": {
+    "fingerprint": "5dc3f78820d511145e39d25cd7f391ec7c91c441842fe1a1ca1e174ffe919a88",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-044": {
+    "fingerprint": "f83596e9539c71dad95924d96d665e01cfab98f5a49d7d843d6e8d319893f462",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-045": {
+    "fingerprint": "76096810bfb3e8ed6c4e314a20602ae6e6611d3a28c31e5fb0eaa1d4c0574ff1",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-046": {
+    "fingerprint": "ce9dadfd5c4f70c16a11b23eea0bcbc6593e139cb4f6235650709614fcea24cb",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-047": {
+    "fingerprint": "5bb13d51943f270ee1c72d650a553726be576fd7ac366716fb030c34040e3720",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-048": {
+    "fingerprint": "678b73af2f052c4cd3fcb369b929ca5b67d129ac3b0a4c840d28e02290b0647e",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-049": {
+    "fingerprint": "2dd1c29647ff98799bdbc23cb24cd5d3828904c09869596d159f88d8d57d28e9",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-050": {
+    "fingerprint": "4bf6d6eb9afe74e9ad0422327cb0aa2f3436b88bfe5088536f5abaf7957c500f",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-051": {
+    "fingerprint": "5436cf61780ac5370ee3c3a0831aaf5d20160e71bfac784dc245e4ced3ef920b",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-052": {
+    "fingerprint": "afa9a176357fc6c56fe7e7e4098782f42ded55b75960319c400861973b9ca8e6",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-053": {
+    "fingerprint": "8a6af924c9a4dae71660fc903348b5d60740ec0a4dfdc0476854ab42b8857a69",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-054": {
+    "fingerprint": "7f04c6feb6fdddc46bb4046ebb4a9d2c6d94198c988f56196fda7a637aec35d6",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-055": {
+    "fingerprint": "3c1cbe135a1e2725c3f767d8d0308efe91ee3603903081f2178feb46467851f7",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-056": {
+    "fingerprint": "ad1e8afbd401fd96547a87e7161bc97fa8e5b89674dcaa88ae96c943370eefe3",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-057": {
+    "fingerprint": "dd86de349243a2c811e547dd5027c90edf20e1c0947012124e2acb624450200b",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-058": {
+    "fingerprint": "1d609264e1e8115cc0eff826c2b14616696164f0d63bd83b9c886e05f4671668",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-059": {
+    "fingerprint": "6e016b778ee5961c730881d97ee20c62cca2cfc7659363e8751e9432d9c7424c",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-060": {
+    "fingerprint": "03891d38fb131e75206b53aaca0a8ebd246374a1fa7ac84ef00f5cd39a7f1328",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-061": {
+    "fingerprint": "ed658258ce70e9ea0a6afb14314be1e8c100f6ed3c0275006233cd821fa12cd8",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-062": {
+    "fingerprint": "1a30b23e4bb762ab105399babe61efdb604b243ec2ba09b2fcb3a2b1ea7900e3",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-063": {
+    "fingerprint": "280c4c58b279fab68f94edf21fe0d1cc92884244790f44809851ec5e946974f3",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-064": {
+    "fingerprint": "05848769654c449bdb2ef3c1b01e5b1efd93b3f9254ca679ab7fa394e75528e7",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-065": {
+    "fingerprint": "c3bb36be94f4ac428675fe43ea79d226e572ca354bfd9cba13fb17f3843fed47",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-066": {
+    "fingerprint": "23de78097ba5cff9ccee8c9983681d5aac4c64c2e53ad708fd7e5c1427ac9c71",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-067": {
+    "fingerprint": "e8541dc2b029e038703838e3e639b7fa5b7c1d22ad68532525b5550f07f7a14f",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-068": {
+    "fingerprint": "34cbddd8615e01ed863d98d54768f5d2447094b74a4ba597a8a73e278bdc9ada",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-069": {
+    "fingerprint": "92d9301401ebfca4895359b7c97bee6d2d30d754e0c1601faa1bb4d12f2711e8",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-070": {
+    "fingerprint": "7d2b40738d2a545cf45fda04910de7038113b8d8aee6a33ea056e6fcde10b4cf",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-CORE-071": {
+    "fingerprint": "97f1dc27b71f962300373614668055b8bfa5e0d6f0b04cd86252aebece99c200",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-PPR-001": {
+    "fingerprint": "4fcb43816568117929b6c68ebecd50a62875b542d6b2e1a240ed7e0045a4d005",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-PPR-002": {
+    "fingerprint": "14266fe0e0819eae7f5ca57bc6ac74870e92a3e35b3ecfd034b26d9b2e32fc0e",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-PPR-003": {
+    "fingerprint": "8e2694541271f27792c5ae9a37d633883e579c85b75c8118bad08586ddbb6b10",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-PPR-004": {
+    "fingerprint": "4a968618769332a8114a64f4e0e840c6df67c0845b75f82bb9f1b24156edcb01",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-PPR-005": {
+    "fingerprint": "8d459b51b2e452391578cf924911d652ab2768bce7120a0bc3c474b524cf649a",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-PPR-006": {
+    "fingerprint": "2c464229f2e9268d2d223886715a66a5d5e383643b9846a25a0171661a792b79",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-PPR-007": {
+    "fingerprint": "a004b1ce528c99adc1856e70d1ea2282d6ce5cc696baf61a0fd4c07ce25f6a3e",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-PPR-008": {
+    "fingerprint": "d3bef98ca210532fdaf13e79cccf9fa71627fa482be1535e72a85db5a135b215",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-PPR-009": {
+    "fingerprint": "b309fdf805a9347d59ab61d4e7379e41fcc7d5a9e3bb73333ccc7bc26fb12e00",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-PPR-010": {
+    "fingerprint": "b68d331e33d7118ccca7d567e16c7a40446eda46ca36ca97cc006a0a8581a5a7",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-PPR-011": {
+    "fingerprint": "8370b602f3e2ec51b40022e2387868a13756f120351ffed315913d108de04151",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-ATK-PPR-012": {
+    "fingerprint": "ddd620e05effb2fec605dce76d709b93ec32d2120a4234d0d3fe1dfb03752a53",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-001": {
+    "fingerprint": "56d9eb0bbd7190cfd3cbe8c0fe54ed4950de42a1c728f8c4d9fe7201be318da6",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-002": {
+    "fingerprint": "44112044b913cf68e42eaf327f47352194894d8fc6489b8df42525887e1521cc",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-003": {
+    "fingerprint": "ccb50bf3bd782cf3f83759e4ae1727c9e49eb0c12b2afa53649b779495a7729e",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-004": {
+    "fingerprint": "d9eeeef79fe57aeeb27502644f106973f5b50d0e90ae37305e91eac7e22d2da4",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-005": {
+    "fingerprint": "e765e5874db4e66ade4116ee14f1da9aad341dce1f85df431f7d9df1110980b2",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-006": {
+    "fingerprint": "eece2b9fb36396e2efb83b5e0b917a93f5373d77dcef5702e2e1437c274783df",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-007": {
+    "fingerprint": "26f12d0b91b945d2ba9051d4ab10efd98041ef47d34a7d352edde69d888a7765",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-008": {
+    "fingerprint": "ed752a28be0fa9b10938f53dafeed89aa6339893719603953421d0e77f1d3467",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-009": {
+    "fingerprint": "1c2c24bddc7564535384c17f7af9026eb7211a0d2f74d7793aa5b610b19aef8d",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-010": {
+    "fingerprint": "914bfb35842c1ff0825227972bdd48cc1c3775bc0926098a73798222ed59a511",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-011": {
+    "fingerprint": "cb4e8bb2752fa7e549536c884401774ae897aec53d76e38deacea74055f82d1f",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-012": {
+    "fingerprint": "78ade83911c407c49617c4ac6b11c4d4fbe1cecb1b10ab7f881f40f9c316f8d7",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-013": {
+    "fingerprint": "c543330bcb0ee9611068b6a8a927bda1aa6f0d4a88a79e5796e7c2b8f139452a",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-014": {
+    "fingerprint": "df0a85f8e746d780b1efce618873ea868e7b8ea9367af4893654635bdc4ee8c7",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-015": {
+    "fingerprint": "ff354ff11060e42098bcfa1325acac7bbc3bdeb0f3fe8d02f6994eabf43fdf15",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-016": {
+    "fingerprint": "0799ad581ede1470bce8db1338ba93d6d993cc05916b21fe621b517fb9bbf07a",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-017": {
+    "fingerprint": "1c1bfc9bd134c438b530ba1580894dfab9dc363196feb58d052b379b0acdfd38",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-018": {
+    "fingerprint": "62f3ee0ad3718e1c0083bd17d0d081b95f9c4e89dd4bf43f89302df5b7c42f9b",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-019": {
+    "fingerprint": "fe61c688bd59ab4a452ea8df8b5539431ca4df5e2e2156848092935699942a39",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-020": {
+    "fingerprint": "e961940be8481b2764475d76e5315daee00b76e39657f72fcbd063ce4a60666e",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-021": {
+    "fingerprint": "6f1b808d260fa930bc52d76f617f1dad9ee7aeda28eecf3b1c1c73b730141303",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-022": {
+    "fingerprint": "9de7c06845ff8e08d9a7b581bc66d22241e4b55edde03169b4b45222a794c9fd",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-023": {
+    "fingerprint": "98af30a4b191ef09cd562a0f0d5ef6c1fffd96d0d542be14ea289380a87e1ab7",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-024": {
+    "fingerprint": "8b619d6ed1cc8a5407c30930744fecf355921d9006325d7a3b7e8058d17564a2",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-025": {
+    "fingerprint": "c814b3f4bd79feeec01489fdde8c08b1a97be115c157d1e5a230acc8b1ec7e78",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-026": {
+    "fingerprint": "aedc586684eb36cdba7ca2fe36d173fb750331b450407ff257a739e7fd0deb45",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-027": {
+    "fingerprint": "cbd66f14debd1199cab1d09490cd31e39492fce2e147f7573561597678a9067a",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-028": {
+    "fingerprint": "bbcb4397b2bb52858201cd7599dfe80784c2764dafa53b14cd75e5a26d06a9b9",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-029": {
+    "fingerprint": "4318745ff3907aae60b5bb6b60da84aadd1d9f85faa415faa32cdbe22b571901",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-030": {
+    "fingerprint": "d29702631f59174ab9d115bda081eb0f9914fb0944a57e483c73ed84a309aa9e",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-031": {
+    "fingerprint": "607f5c85e84ebaa7ecf6eafbd4b805ac9604e1177a9504c1d4b04319158937f0",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-032": {
+    "fingerprint": "82ede124457c292f7503dad4d8689f6a07def3f3dc69aaea017ef96650f5a62c",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-033": {
+    "fingerprint": "8af89a0feb6866f8439043e086f4b7a962e41819711bc7a434897197149cfe4e",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-034": {
+    "fingerprint": "4ffd209b8524e8f963882a9e6150926c3ff7180c909c3ca0a18be1661d4c8c62",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-035": {
+    "fingerprint": "dad84085abc4c832192d7987dda0897bae90ffce0a9d40660c9e031d6a15c755",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-036": {
+    "fingerprint": "c0de5b81545858b9cdf3050933cc52c2f67a2f7cd5860729e4e5a5e02c808f6a",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-037": {
+    "fingerprint": "67fecc2053c518422d0bfa052e01b075eab66e53edc9fc7f3061958ac1b4a737",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-038": {
+    "fingerprint": "219b6ae6f705cfc4a17914d0185f3ed4575980df245c151e1c307d9d789e9a48",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-039": {
+    "fingerprint": "d742a9b3f6d9025e0a497a644fe6abf6125e0ca210ef1163b1842ebdd1ac7b08",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-040": {
+    "fingerprint": "85340df7d6333adf6d7aba736a3103dd02fcdff9cfad4fefd6160a2beb0b2f68",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-041": {
+    "fingerprint": "0cc04f46a4b79177dfcec4e2f217fbe0dfa5104bedaa7f7a85b1ed271e45dadc",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-042": {
+    "fingerprint": "4b2ef93ca074253034ba47dc518a0571305150fbb7869a733a578256fba65f2c",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-043": {
+    "fingerprint": "47bd53cfc1f8202533f7a40304bc2f0b734ea5603f2896761bf8f72323ef8348",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-044": {
+    "fingerprint": "f3fff693ad8a9eb0c36af4309594ce13ba6d2ab21eaeae7df6099a2e030dfd9f",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-045": {
+    "fingerprint": "554162f23166cd58658eee91dc2c1bf3a5cfe8a2fea978e058f8bd44b2716ee4",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-046": {
+    "fingerprint": "6167ec802bf1034e21ec85ef8bf42beca0f8a266e4cb303b4d269b7808ede89d",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-047": {
+    "fingerprint": "567f42b6d4c973579c7824e54a0385a9d5baf232d80154db7be8bd2c29b30a4e",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-048": {
+    "fingerprint": "8a008f082d1e2fff7b36d08eeee80481a5e9af919abcff2982c003c947666ad4",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-049": {
+    "fingerprint": "4640b53bb91beef342568696289f2b2116da9988fcfe3de52ce777c40d5270ac",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-CORE-050": {
+    "fingerprint": "017521b4b81037c0fb5be87ae95fc0ae40a41b33f7539d2eb939c383fd2c7aba",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-PPR-001": {
+    "fingerprint": "27e063df31aaeb0cd6042163714f6c2f126513c9ff1fe975a990368e9dc950e0",
+    "inheritedFromVerifiedCategoryExport": true
+  },
+  "DDB-DEF-PPR-002": {
+    "fingerprint": "aed89252e0db20c7768a50aee165f61e68f5a7822ed389cad700f38fe606d893",
+    "front": {
+      "file": "output/rebuilt/DDB-DEF-PPR-002__file-in-triplicate__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEF-PPR-002__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
+  },
+  "DDB-DEF-PPR-003": {
+    "fingerprint": "6866be47e3d02fece2a339d56d2fe8ede2c113f891ee1e1ef76a2393da4b8a0a",
+    "front": {
+      "file": "output/rebuilt/DDB-DEF-PPR-003__carbon-copy__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEF-PPR-003__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
+  },
+  "DDB-KAT-CORE-001": {
+    "fingerprint": "b03419688de02db3001fa91f076e5f32becd5f316103521fb4ea3740b6d3babb",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-001__collate-and-conquer__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-001__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
+  },
+  "DDB-KAT-CORE-002": {
+    "fingerprint": "31c636811f7cccc80c4bbb596cfd893b7619b8c43c8b9b51d6c052f0d7b9ea85",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-002__exit-interview__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-002__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    }
+  },
+  "DDB-WPN-CORE-001": {
+    "fingerprint": "c405b1d827052d8836b8fae30decb93efc3fb1ca92f1453e0d7956e34963f1ae",
+    "front": {
+      "file": "output/rebuilt/DDB-WPN-CORE-001__desktop-guillotine__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-WPN-CORE-001__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
+  },
+  "DDB-DEQ-CORE-001": {
+    "fingerprint": "28cba1e82a9fda5ad92bd8b4d1b10f9090d637e62409bcbc1238612c06bd6e7e",
+    "front": {
+      "file": "output/rebuilt/DDB-DEQ-CORE-001__personnel-file-fortress__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEQ-CORE-001__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
+  },
+  "DDB-GEA-CORE-001": {
+    "fingerprint": "8ca917e52d3597a0bd038dd0f0dab32ee133e450ca4da77f00bc3402ca6de0cd",
+    "front": {
+      "file": "output/rebuilt/DDB-GEA-CORE-001__carbon-copy-clip__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-GEA-CORE-001__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
+  },
+  "DDB-CON-CORE-001": {
+    "fingerprint": "3f15c623d911283985a47d392952dc2175dedd481e6b493465d42d0a9449ee6e",
+    "front": {
+      "file": "output/rebuilt/DDB-CON-CORE-001__emergency-coffee__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CON-CORE-001__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
+  },
+  "DDB-CMB-CORE-001": {
+    "fingerprint": "96827167ea005e6ea57f18115f60b98185952d5417e1b1781a4f36fbd7f2d5e4",
+    "front": {
+      "file": "output/rebuilt/DDB-CMB-CORE-001__per-my-last-elbow__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 207.28125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CMB-CORE-001__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 207.28125
+    }
+  },
+  "DDB-CHR-CORE-001": {
+    "fingerprint": "7a0b2e368928f90b8bda1f6d06df1beeedeb81e0ab562328576f4dade52e4bcb",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-001__auntie-parry__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-001__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
+  },
+  "DDB-CHR-CORE-002": {
+    "fingerprint": "ac97a89dd5a541dcf40f256d0c35fdb3846972bcef47e5d9a4142ba202dac33b",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-002__baron-von-backflip__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 190.546875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-002__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 190.546875
+    }
+  },
+  "DDB-CHR-CORE-003": {
+    "fingerprint": "b3412e9da6d2f70641cfc980fd04a91c30fa80fdb88b7185eed14000136b3fe0",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-003__blurred-monk__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 197.265625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-003__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 197.265625
+    }
+  },
+  "DDB-CHR-CORE-004": {
+    "fingerprint": "7f6b7285b1b06184dfa3c136f26c56999ad8dabb93151433b0170c23880b8c67",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-004__boo-fu__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 197.265625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-004__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 197.265625
+    }
+  },
+  "DDB-CHR-CORE-005": {
+    "fingerprint": "1b680856b410fb259feada855856898f649be79ffdc7f88dc542aeea366bef2f",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-005__coach-karen__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 197.265625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-005__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 197.265625
+    }
+  },
+  "DDB-CHR-CORE-006": {
+    "fingerprint": "8d6b21bb272be0e13c5fa4cd2de94536cae4136f9d2a35166b1ec48b95589885",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-006__coupon-carl-black-belt-in-fine-print__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 207.703125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-006__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 207.703125
+    }
+  },
+  "DDB-CHR-CORE-007": {
+    "fingerprint": "7b18f14d6aecde19da36974c17d84098309b2d0bd94bc2f2b067e2c52e66a2c3",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-007__crash-test-dummy__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 207.28125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-007__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 207.28125
+    }
+  },
+  "DDB-CHR-CORE-008": {
+    "fingerprint": "bf346c7fd833a61a8861562994977d9fff997c695aaf1671676fa2f9b8d40539",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-008__custodian-kwon__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-008__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
+  },
+  "DDB-CHR-CORE-009": {
+    "fingerprint": "c9567ed588b6e3087754cc31111a6ee7b098fc550ab4094f4c10fb4bb47b7169",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-009__disco-dojo-dan__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 197.265625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-009__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 197.265625
+    }
+  },
+  "DDB-CHR-CORE-010": {
+    "fingerprint": "d6dc0e80eea4588e8106d7b3521dbd41eb2167ae691fc1b587b97847eab363c0",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-010__doodle-bopper__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 190.546875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-010__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 190.546875
+    }
+  },
+  "DDB-CHR-CORE-011": {
+    "fingerprint": "87ab7ea810adb0616e005eeda2fb63eed54b5c0d881802e907a6d3a22c0996ca",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-011__el-pollo-rojo__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-011__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
+  },
+  "DDB-CHR-CORE-012": {
+    "fingerprint": "68e97956ad542fafe62017445d21270481258273127dd6d93f62abf603517903",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-012__flaming-monk-dude-broski__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 201.859375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-012__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 201.859375
+    }
+  },
+  "DDB-CHR-CORE-013": {
+    "fingerprint": "99ff441d21f521eacf4d5e84f6e3109c210dd3c95691678aefbc50f3d1f7f6a0",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-013__glitterpunch__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 207.28125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-013__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 207.28125
+    }
+  },
+  "DDB-CHR-CORE-014": {
+    "fingerprint": "c8122f42d2acb73aacf45014f4368b3f9685635434821832c62580d38c662d4c",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-014__gramma-uppercut__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-014__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    }
+  },
+  "DDB-CHR-CORE-015": {
+    "fingerprint": "410a0a4d4d73ef23040b67f4220ba33dba9eca89089b49c914427d234a0d6f30",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-015__honorable-trash-panda__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 195.140625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-015__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 195.140625
+    }
+  },
+  "DDB-CHR-CORE-016": {
+    "fingerprint": "a66ca66dfd103329c165c8755bfacc5143db0872241b00d4188532e32bd9db1b",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-016__ink-fist__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 212.65625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-016__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 212.65625
+    }
+  },
+  "DDB-CHR-CORE-017": {
+    "fingerprint": "49f0b70c0ba5773002d5312fde9ffd3de862f12bb7e4b18b928799ce876c1cf1",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-017__janitor-joe__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 197.265625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-017__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 197.265625
+    }
+  },
+  "DDB-CHR-CORE-018": {
+    "fingerprint": "bfff3fb0c6cde1c8bedfc46fba0f776174fad0c505ff56c2025bde53962b848b",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-018__karatesaurus__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 197.265625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-018__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 197.265625
+    }
+  },
+  "DDB-CHR-CORE-019": {
+    "fingerprint": "66123791ca85bebb9bf813a5642a1624d8f9f758804f226b932777d638ded1df",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-019__knuckleton-the-brawler__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 245.34375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-019__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 245.34375
+    }
+  },
+  "DDB-CHR-CORE-020": {
+    "fingerprint": "f6c8297b88e151c02421859d71270441a1cc9b40035fffbbb5298e3a198a6592",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-020__late-bell-lee__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-020__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    }
+  },
+  "DDB-CHR-CORE-021": {
+    "fingerprint": "2c477966dcb595704639217ed0a3ab8306cf7ae09f2a098fcc11d038698e061f",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-021__librarian-lin__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 207.28125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-021__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 207.28125
+    }
+  },
+  "DDB-CHR-CORE-022": {
+    "fingerprint": "b68c2c704e9dad084f864ad446be971a64eab9cd3aee5ff7db40ab6ea5975ab5",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-022__margo-two-forms__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-022__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
+  },
+  "DDB-CHR-CORE-023": {
+    "fingerprint": "44067ee39ca3d97c40f84979ee8d8ac520eb4ee3d885759d6f3aad2af74d70e6",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-023__master-bento-blitz__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-023__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    }
+  },
+  "DDB-CHR-CORE-024": {
+    "fingerprint": "bbb8941cd21047f9b85d63e18ff2878afd2d8826fe4977876891b6dd3f007517",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-024__master-mimen__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 181.875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-024__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 181.875
+    }
+  },
+  "DDB-CHR-CORE-025": {
+    "fingerprint": "1e4073b81b9f5c4517e2911a3416fcdbaf40d245131a995bf047f8e7380a2a38",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-025__miss-direction__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 207.28125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-025__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 207.28125
+    }
+  },
+  "DDB-CHR-CORE-026": {
+    "fingerprint": "295d58ad4b2143b4d43b5493ded5b432de738a88c0ed324adb078643688acc66",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-026__mr-clip__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-026__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
+  },
+  "DDB-CHR-CORE-027": {
+    "fingerprint": "e961d02e49d1da0791fc53d3672e546e9843c4f609fb86731e976c4d340de9cc",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-027__paper-crane__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 197.265625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-027__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 197.265625
+    }
+  },
+  "DDB-CHR-CORE-028": {
+    "fingerprint": "2e2a94bf1fd091d35f41fb8c33544cd5cb0720f8a2f57b86d1ac967efc71e1f3",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-028__punchline-pete__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 207.28125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-028__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 207.28125
+    }
+  },
+  "DDB-CHR-CORE-029": {
+    "fingerprint": "ce421289b071e12406e867a7cd25da78816799b4b50b27daae24d3379904f91d",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-029__ronin-reroll__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-029__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
+  },
+  "DDB-CHR-CORE-030": {
+    "fingerprint": "312e3fa290e2aec16ba7ea5dcc2615b1f0f875f61543d3f2bdecd850fc83414a",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-030__sensei-ducktape__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-030__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
+  },
+  "DDB-CHR-CORE-031": {
+    "fingerprint": "b2495686bd11d4a493120c142132a3b0dbb01b540b61d2de09885f9593001115",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-031__sentry-bobby__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 207.28125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-031__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 207.28125
+    }
+  },
+  "DDB-CHR-CORE-032": {
+    "fingerprint": "cbba8880b31a5769e60195a95b32ef4fce899ee952ebf6f8f51771c05d33042f",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-032__sir-kixalot__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-032__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    }
+  },
+  "DDB-CHR-CORE-033": {
+    "fingerprint": "3fbfcf289b5d2379d063bdcf400662a8db11297433d4d357215313a57296d9e3",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-033__some-guy-named-steve__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-033__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    }
+  },
+  "DDB-CHR-CORE-034": {
+    "fingerprint": "b6c797dc301a3317f723e9358fdba0cea3a4b8600c99dacc7abb7b8499cb9723",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-034__the-belt-collector__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 207.28125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-034__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 207.28125
+    }
+  },
+  "DDB-CHR-CORE-035": {
+    "fingerprint": "8cb24866618f3f980928f49f7c36b16413d2e3fe1cc06fa60cbf23d6ad01c101",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-035__the-nerfhammer__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 185.578125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-035__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 185.578125
+    }
+  },
+  "DDB-CHR-CORE-036": {
+    "fingerprint": "cc9a7e7f9f97a080869965080524294ca6ffb3b6ece35fbcaa74109c12ee0eec",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-036__the-rebooter__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 197.265625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-036__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 197.265625
+    }
+  },
+  "DDB-CHR-CORE-037": {
+    "fingerprint": "c6a1083b9289cd7f896f0aeb48d93e647da0e93ad26bb65faef5fc9145275cd0",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-037__three-squirrels-in-one-gi__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 245.34375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-037__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 245.34375
+    }
+  },
+  "DDB-CHR-CORE-038": {
+    "fingerprint": "c9f51ccade8b4473c4c3c7585c1c96b581b58b8c56a370689dd94ba460b05a69",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-038__tia-three-gates__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-038__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
+  },
+  "DDB-CHR-CORE-039": {
+    "fingerprint": "c5dde2ff80481e8aecbdd4e86b3f222484a923acc9d68aa59cf08c67922b9bec",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-039__venue-val__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 229.0625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-039__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 229.0625
+    }
+  },
+  "DDB-CHR-CORE-040": {
+    "fingerprint": "3ca243de35cc07ff8c4c0ad2742547ca3644c5e1838b34d6d88dd8fc3f792f54",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-040__wavey-davey__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-040__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    }
+  },
+  "DDB-CHR-CORE-041": {
+    "fingerprint": "1e286382cc31827f15dcf34fa2c1be953f5bf9943c273e9256db1ce01ba190c5",
+    "front": {
+      "file": "output/rebuilt/DDB-CHR-CORE-041__whirlwind-wynn__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CHR-CORE-041__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    }
+  }
+}

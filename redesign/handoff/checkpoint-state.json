@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "phase": "continuation",
+  "catchupBaseline": 184,
+  "lastCheckpointCompletedCount": 184,
+  "sequence": 1,
+  "lastCheckpointAt": "2026-11-30T18:59:14.386Z",
+  "currentCompleteForReview": 184,
+  "additionalSinceCheckpoint": 0,
+  "nextCheckpointAt": 284,
+  "latestCounts": {
+    "authored": 576,
+    "unauthored": 70,
+    "compatibleJson": 576,
+    "independentArtwork": 192,
+    "renderedFronts": 184,
+    "completeForReview": 184,
+    "pendingArt": 384,
+    "additionalArtWithoutFront": 8
+  },
+  "ledgerSha256": "a12aa78144f08ea797086baa05c4e052f348b46e9961f6494ba8486d35c20c33",
+  "latestCheckpoint": "checkpoint-001-catchup-complete.md"
+}

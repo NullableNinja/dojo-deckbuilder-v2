@@ -1,0 +1,110 @@
+{
+  "version": "Paper-Fu full-library review 03",
+  "category": "Consumable",
+  "label": "Consumables",
+  "expected": 71,
+  "total": 1,
+  "existing": 1,
+  "candidates": 0,
+  "retunesIncluded": 0,
+  "completedArtwork": 1,
+  "pendingFreshIllustrations": 0,
+  "artifactStatus": "Work in progress; authored designs shown separately from missing illustrations and unexported PNGs",
+  "canonical": {
+    "remote": "https://github.com/NullableNinja/dojo-deckbuilder.git",
+    "count": 597,
+    "version": "v2.3 — definitive Core catalog",
+    "cardsSha256": "3c1ad654d2c96cc3b4f24d49fb1a7b371a404ee18bf8e3fd390c60aeff327935",
+    "rulesVersion": "v2.3 — Official Rules",
+    "rulesSha256": "21d9ac04e026a8877c668a86c4b3978108944b93befe5905179a87991b53ad70"
+  },
+  "workbook": {
+    "file": "C:/Users/Thoma/Downloads/v1.7-card-worklist.xlsx",
+    "sha256": "30bf0d8dceb57517fda53c698f3c6c50d35d5944b73ce016e0b2731a6ce173b1",
+    "candidateTotal": 49,
+    "retuneTotal": 26
+  },
+  "productionDeployed": false,
+  "runtimeImplemented": false,
+  "cards": [
+    {
+      "index": 0,
+      "id": "DDB-CON-CORE-001",
+      "origin": "existing",
+      "category": "Consumable",
+      "folder": "consumables",
+      "baseline": {
+        "name": "Air Horn",
+        "cost": 5,
+        "focus": 1,
+        "stats": {
+          "Value": "—"
+        },
+        "zone": "—",
+        "timing": "Reaction",
+        "rules": "Reaction — cancel one Reaction card just played.",
+        "flavor": "The Department recognizes one volume: procedurally deafening.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-P11",
+        "sourceCatalogId": "DDB-CON-CORE-001",
+        "name": "Emergency Coffee",
+        "type": "Consumable",
+        "cost": 3,
+        "focus": 0,
+        "timing": "Yell",
+        "zone": null,
+        "tags": [
+          "Consumable",
+          "Draw",
+          "Crash"
+        ],
+        "archetypes": [
+          "Burst Draw",
+          "Combo Setup"
+        ],
+        "triggerLabel": "YELL",
+        "limitLabel": "ONE USE · THEN CRASH",
+        "rules": "Draw 3 cards. Set this beside your deck. During this turn's Hide, draw 1 fewer card for your new hand, then return this to the box.",
+        "reminder": "Borrow alertness now; pay for the crash at cleanup. At Blue Belt, the normal eight-card hand becomes seven.",
+        "flavor": "Not approved for human consumption. Approved for this deadline.",
+        "decision": "Borrow cards from your next hand to finish a big turn now. The physical coffee card beside your deck is the crash reminder.",
+        "weakness": "It is one use and grants no Focus. Failing to finish the exchange leaves fewer cards for the next round's defense.",
+        "artCastIds": [
+          "ILL-ALICE"
+        ],
+        "artMode": "scene",
+        "artBrief": "Alice jolts into a sharp ready stance over an absurdly tiny espresso. A pale paper after-pose of the same Alice slumps beside an empty cup, quietly foreshadowing the crash. Preserve her ivory/slate-teal gi, rust sash, curled puff and adult face across both poses. Warm coffee/manila accents, layered paper depth and heavy soft shadows, no roster fighter or branding.",
+        "artFile": "emergency-coffee-review-v1.png",
+        "example": "With 4 cards including this, play it and draw 3: hold 6 cards. At Hide, draw 6 rather than the normal 7. Two Coffees would reduce that normal hand to 5.",
+        "ruling": "Only the normal cleanup hand draw is reduced, to a minimum of 0; separate set-aside returns are unaffected. Crash obligations belong to the player, persist through tagging, and end at this turn's Hide.",
+        "exampleCheck": {
+          "kind": "coffee",
+          "initial": 4,
+          "normalHand": 7,
+          "coffees": 1,
+          "expected": 6,
+          "expectedNextHand": 6
+        },
+        "approvedPrototype": true,
+        "prototypeArtFile": "emergency-coffee-review-v1.png",
+        "sourceCategory": "Consumable"
+      },
+      "originalImage": "app/assets/cards/consumables/ddb-con-core-001_air-horn.webp",
+      "originalImageSha256": "493d0c29b27f07f4ab36daf7854d690b589929c0aadd1b0e5c7826f82a54d91d",
+      "oldPng": "output/originals/DDB-CON-CORE-001__air-horn__original.png",
+      "newPng": "output/rebuilt/DDB-CON-CORE-001__emergency-coffee__new.png",
+      "comparisonPng": "output/comparisons/DDB-CON-CORE-001__comparison.png",
+      "retune": null,
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Consumables",
+      "pngReady": true,
+      "renderFingerprint": "3f15c623d911283985a47d392952dc2175dedd481e6b493465d42d0a9449ee6e",
+      "baselineReady": true
+    }
+  ],
+  "pngReady": 1
+}

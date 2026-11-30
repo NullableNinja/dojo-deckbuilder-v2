@@ -3,24 +3,21 @@
   "retainedFighters": 41,
   "individuallyDesigned": 143,
   "remaining": 462,
-  "pendingFreshIllustrationIds": [
-    "DDB-DEF-PPR-002",
-    "DDB-DEF-PPR-003"
-  ],
-  "userReviewedCategories": [
-    "Attack"
-  ],
-  "userReviewedCards": null,
-  "individuallyApproved": 0,
-  "feedback": "User liked the Attack batch and requested Defense next. The combined list contains 83 Attacks and 53 Defenses. Defense category inspection, match testing and implementation remain pending; no production deployment is inferred.",
+  "pendingFreshIllustrationIds": [],
   "implementedInRuntime": 0,
+  "userAuthorizedAllRemaining": true,
+  "userReviewedCategories": [
+    "Attack",
+    "Defense"
+  ],
+  "feedback": "Continue every remaining category without approval pauses; included image allowance only; parallel design helpers authorized. Fresh artwork and complete PNG/QA evidence still govern completion.",
   "slots": [
     {
       "id": "DDB-DEF-CORE-001",
       "sourceName": "Accordion-Folder Guard",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-P04",
       "redesignedName": "Triplicate Parry"
     },
@@ -29,7 +26,7 @@
       "sourceName": "Advanced Snack Accounting",
       "family": "Kata",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-P06",
       "redesignedName": "Collate and Conquer"
     },
@@ -38,7 +35,7 @@
       "sourceName": "After-Action Huddle",
       "family": "Kata",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-P07",
       "redesignedName": "Exit Interview"
     },
@@ -47,7 +44,7 @@
       "sourceName": "After-Hours Counterform",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-P05",
       "redesignedName": "Return to Sender"
     },
@@ -65,7 +62,7 @@
       "sourceName": "Aftermarket Uppercut",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-P01",
       "redesignedName": "Priority Stamp"
     },
@@ -74,7 +71,7 @@
       "sourceName": "Air Horn",
       "family": "Consumable",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-P11",
       "redesignedName": "Emergency Coffee"
     },
@@ -83,7 +80,7 @@
       "sourceName": "Aisle-Seven Sweep",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-P02",
       "redesignedName": "Margin Cutter"
     },
@@ -92,7 +89,7 @@
       "sourceName": "Aisle-Three Ambush",
       "family": "Learned Combo",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-P12",
       "redesignedName": "Per My Last Elbow"
     },
@@ -101,7 +98,7 @@
       "sourceName": "Ankle Invoice",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-P03",
       "redesignedName": "Follow-up Memo"
     },
@@ -146,16 +143,16 @@
       "sourceName": "Auntie Parry",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F001",
+      "redesignedName": "Auntie Parry"
     },
     {
       "id": "DDB-ATK-CORE-004",
       "sourceName": "Axe Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A004",
       "redesignedName": "Redundancy Axe Kick"
     },
@@ -173,7 +170,7 @@
       "sourceName": "Back Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A005",
       "redesignedName": "Out-of-Office Back Kick"
     },
@@ -182,7 +179,7 @@
       "sourceName": "Backfist",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A006",
       "redesignedName": "Blind-Copy Backfist"
     },
@@ -191,7 +188,7 @@
       "sourceName": "Backleg Side, Turning Side",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A007",
       "redesignedName": "Swivel-Chair Side Kick"
     },
@@ -236,16 +233,16 @@
       "sourceName": "Baron von Backflip",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F002",
+      "redesignedName": "Baron von Backflip"
     },
     {
       "id": "DDB-WPN-CORE-001",
       "sourceName": "Baseball Bat",
       "family": "Weapon",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-P08",
       "redesignedName": "Desktop Guillotine"
     },
@@ -290,7 +287,7 @@
       "sourceName": "Battery-Powered Incense Fan",
       "family": "Gear",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-P10",
       "redesignedName": "Carbon Copy Clip"
     },
@@ -398,7 +395,7 @@
       "sourceName": "Blue Belt Inventory Audit",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D003",
       "redesignedName": "Asset-Register Brace"
     },
@@ -416,9 +413,9 @@
       "sourceName": "Blurred Monk",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F003",
+      "redesignedName": "Blurred Monk"
     },
     {
       "id": "DDB-WPN-CORE-002",
@@ -443,7 +440,7 @@
       "sourceName": "Bob and Weave",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D004",
       "redesignedName": "Bob and Weave"
     },
@@ -452,7 +449,7 @@
       "sourceName": "Body Shield",
       "family": "Defense Equipment",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-P09",
       "redesignedName": "Personnel File Fortress"
     },
@@ -479,7 +476,7 @@
       "sourceName": "Bong Sao",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D005",
       "redesignedName": "Carbon-Wing Bong Sao"
     },
@@ -488,9 +485,9 @@
       "sourceName": "Boo-Fu",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F004",
+      "redesignedName": "Boo-Fu"
     },
     {
       "id": "DDB-CON-CORE-004",
@@ -641,7 +638,7 @@
       "sourceName": "Budget-Cut Backfist",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A008",
       "redesignedName": "Budget-Cut Backfist"
     },
@@ -650,7 +647,7 @@
       "sourceName": "Bus-Shelter Slip",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D006",
       "redesignedName": "Last-Bus Sidestep"
     },
@@ -677,7 +674,7 @@
       "sourceName": "Calculated Flinch",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D007",
       "redesignedName": "Calculated Flinch"
     },
@@ -731,7 +728,7 @@
       "sourceName": "Catch and Sweep",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D008",
       "redesignedName": "Catch-and-File Sweep"
     },
@@ -776,7 +773,7 @@
       "sourceName": "Centerline Breaker",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A009",
       "redesignedName": "Three-Hole Breach"
     },
@@ -794,7 +791,7 @@
       "sourceName": "Certified Palm Stamp",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A010",
       "redesignedName": "Notarized Palm"
     },
@@ -875,7 +872,7 @@
       "sourceName": "Clipboard Cover",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D009",
       "redesignedName": "Clipboard Cover"
     },
@@ -911,9 +908,9 @@
       "sourceName": "Coach Karen",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F005",
+      "redesignedName": "Coach Karen"
     },
     {
       "id": "DDB-BAT-CORE-005",
@@ -1019,9 +1016,9 @@
       "sourceName": "Coupon Carl, Black Belt in Fine Print",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F006",
+      "redesignedName": "Coupon Carl, Black Belt in Fine Print"
     },
     {
       "id": "DDB-KAT-CORE-013",
@@ -1037,7 +1034,7 @@
       "sourceName": "Courtesy-Counter Knee",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A011",
       "redesignedName": "Service-Desk Knee"
     },
@@ -1046,7 +1043,7 @@
       "sourceName": "Courtesy-Notice Knee",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A012",
       "redesignedName": "Final Notice Knee"
     },
@@ -1073,9 +1070,9 @@
       "sourceName": "Crash Test Dummy",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F007",
+      "redesignedName": "Crash Test Dummy"
     },
     {
       "id": "DDB-BAT-CORE-006",
@@ -1091,7 +1088,7 @@
       "sourceName": "Cross Block (X-Block)",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D010",
       "redesignedName": "Crossed-Out X-Block"
     },
@@ -1109,9 +1106,9 @@
       "sourceName": "Custodian Kwon",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F008",
+      "redesignedName": "Custodian Kwon"
     },
     {
       "id": "DDB-WPN-CORE-012",
@@ -1136,7 +1133,7 @@
       "sourceName": "Defensive Front Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A013",
       "redesignedName": "Doorstop Front Kick"
     },
@@ -1145,7 +1142,7 @@
       "sourceName": "Defensive Side Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A014",
       "redesignedName": "Reply-All Side Kick"
     },
@@ -1199,16 +1196,16 @@
       "sourceName": "Disco Dojo Dan",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F009",
+      "redesignedName": "Disco Dojo Dan"
     },
     {
       "id": "DDB-ATK-CORE-015",
       "sourceName": "Discount Dim Mak",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A015",
       "redesignedName": "Discount Dim Mak"
     },
@@ -1235,7 +1232,7 @@
       "sourceName": "Do Not Enter Stance",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D011",
       "redesignedName": "Do-Not-Enter Stance"
     },
@@ -1298,16 +1295,16 @@
       "sourceName": "Doodle Bopper",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F010",
+      "redesignedName": "Doodle Bopper"
     },
     {
       "id": "DDB-DEF-CORE-012",
       "sourceName": "Double Forearm Guard",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D012",
       "redesignedName": "Two-Forearm Filing"
     },
@@ -1316,7 +1313,7 @@
       "sourceName": "Double Punch",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A016",
       "redesignedName": "Two-Factor Punch"
     },
@@ -1325,7 +1322,7 @@
       "sourceName": "Downward Block (Gedan Barai)",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D013",
       "redesignedName": "Desk-Sweep Down Block"
     },
@@ -1343,7 +1340,7 @@
       "sourceName": "Dragon Tail Sweep",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A017",
       "redesignedName": "Cable-Management Sweep"
     },
@@ -1415,9 +1412,9 @@
       "sourceName": "El Pollo Rojo",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F011",
+      "redesignedName": "El Pollo Rojo"
     },
     {
       "id": "DDB-CON-CORE-013",
@@ -1514,7 +1511,7 @@
       "sourceName": "Emergency Turtling",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D014",
       "redesignedName": "Emergency Cubicle"
     },
@@ -1541,7 +1538,7 @@
       "sourceName": "Emotional Support Headbutt",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A018",
       "redesignedName": "Emotional Support Headbutt"
     },
@@ -1604,7 +1601,7 @@
       "sourceName": "Escalator Dropkick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A019",
       "redesignedName": "Upward Mobility Dropkick"
     },
@@ -1622,7 +1619,7 @@
       "sourceName": "Evade and Pivot",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D015",
       "redesignedName": "Pivot-Table Evade"
     },
@@ -1703,7 +1700,7 @@
       "sourceName": "Final-Notice Shell",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D016",
       "redesignedName": "Final-Notice Shell"
     },
@@ -1739,7 +1736,7 @@
       "sourceName": "Fire-Drill Feint",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A020",
       "redesignedName": "Fire-Drill Feint"
     },
@@ -1748,7 +1745,7 @@
       "sourceName": "Fire-Exit Flying Elbow",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A021",
       "redesignedName": "Emergency Exit Elbow"
     },
@@ -1766,9 +1763,9 @@
       "sourceName": "Flaming Monk Dude Broski",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F012",
+      "redesignedName": "Flaming Monk Dude Broski"
     },
     {
       "id": "DDB-CMB-CORE-016",
@@ -1793,7 +1790,7 @@
       "sourceName": "Flying Front Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A022",
       "redesignedName": "Air-Mail Front Kick"
     },
@@ -1802,7 +1799,7 @@
       "sourceName": "Flying Knee",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A023",
       "redesignedName": "Ceiling-Tile Knee"
     },
@@ -1811,7 +1808,7 @@
       "sourceName": "Flying Spin Crescent Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A024",
       "redesignedName": "Revolving-Door Crescent"
     },
@@ -1838,7 +1835,7 @@
       "sourceName": "Folding Screen",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D017",
       "redesignedName": "Folding-Screen Guard"
     },
@@ -1892,7 +1889,7 @@
       "sourceName": "Forearm Frame",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D018",
       "redesignedName": "Desktop Forearm Frame"
     },
@@ -1928,7 +1925,7 @@
       "sourceName": "Form-Triplicate Parry",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D019",
       "redesignedName": "Duplicate-Receipt Parry"
     },
@@ -1973,7 +1970,7 @@
       "sourceName": "Front Jab",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A025",
       "redesignedName": "First Draft Jab"
     },
@@ -1982,7 +1979,7 @@
       "sourceName": "Front Ridgehand",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A026",
       "redesignedName": "Folder-Tab Ridgehand"
     },
@@ -2045,18 +2042,18 @@
       "sourceName": "Glitterpunch",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F013",
+      "redesignedName": "Glitterpunch"
     },
     {
       "id": "DDB-CHR-CORE-014",
       "sourceName": "Gramma Uppercut",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F014",
+      "redesignedName": "Gramma Uppercut"
     },
     {
       "id": "DDB-WPN-CORE-028",
@@ -2108,7 +2105,7 @@
       "sourceName": "Hammerfist",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A027",
       "redesignedName": "Stapler Hammerfist"
     },
@@ -2171,7 +2168,7 @@
       "sourceName": "Helmet Check",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A028",
       "redesignedName": "Helmet Check"
     },
@@ -2216,7 +2213,7 @@
       "sourceName": "Hip Escape (Shrimp)",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D020",
       "redesignedName": "Shrimp Under the Desk"
     },
@@ -2225,16 +2222,16 @@
       "sourceName": "Honorable Trash Panda",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F015",
+      "redesignedName": "Honorable Trash Panda"
     },
     {
       "id": "DDB-ATK-CORE-029",
       "sourceName": "Hook Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A029",
       "redesignedName": "Binder-Ring Hook Kick"
     },
@@ -2243,7 +2240,7 @@
       "sourceName": "Hook Punch",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A030",
       "redesignedName": "Callback Hook"
     },
@@ -2261,7 +2258,7 @@
       "sourceName": "Horizontal Elbow",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A031",
       "redesignedName": "Desk-Clearing Elbow"
     },
@@ -2315,9 +2312,9 @@
       "sourceName": "Ink Fist",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F016",
+      "redesignedName": "Ink Fist"
     },
     {
       "id": "DDB-CMB-CORE-023",
@@ -2342,7 +2339,7 @@
       "sourceName": "Inside Block (Uchi Uke)",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D021",
       "redesignedName": "Internal-Mail Block"
     },
@@ -2351,7 +2348,7 @@
       "sourceName": "Inside Crescent Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A032",
       "redesignedName": "In-Tray Crescent"
     },
@@ -2360,7 +2357,7 @@
       "sourceName": "Inspection-Grade Head Tilt",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D022",
       "redesignedName": "Inspection-Grade Tilt"
     },
@@ -2414,7 +2411,7 @@
       "sourceName": "Jam the Kick",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D023",
       "redesignedName": "Kick-Jam Doorstop"
     },
@@ -2423,9 +2420,9 @@
       "sourceName": "Janitor Joe",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F017",
+      "redesignedName": "Janitor Joe"
     },
     {
       "id": "DDB-WPN-CORE-031",
@@ -2504,9 +2501,9 @@
       "sourceName": "Karatesaurus",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F018",
+      "redesignedName": "Karatesaurus"
     },
     {
       "id": "DDB-KAT-CORE-030",
@@ -2585,7 +2582,7 @@
       "sourceName": "Knee Shield",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D024",
       "redesignedName": "Knee-High Privacy Screen"
     },
@@ -2594,7 +2591,7 @@
       "sourceName": "Knee Strike",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A033",
       "redesignedName": "Under-Desk Knee"
     },
@@ -2612,7 +2609,7 @@
       "sourceName": "Knife-Hand Block (Shuto Uke)",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D025",
       "redesignedName": "Letter-Opener Block"
     },
@@ -2621,7 +2618,7 @@
       "sourceName": "Knifehand Strike",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A034",
       "redesignedName": "Letter-Opener Chop"
     },
@@ -2630,9 +2627,9 @@
       "sourceName": "Knuckleton the Brawler",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F019",
+      "redesignedName": "Knuckleton the Brawler"
     },
     {
       "id": "DDB-CON-CORE-029",
@@ -2729,9 +2726,9 @@
       "sourceName": "Late Bell Lee",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F020",
+      "redesignedName": "Late Bell Lee"
     },
     {
       "id": "DDB-GEA-CORE-011",
@@ -2792,16 +2789,16 @@
       "sourceName": "Librarian Lin",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F021",
+      "redesignedName": "Librarian Lin"
     },
     {
       "id": "DDB-ATK-CORE-035",
       "sourceName": "Liver Shot",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A035",
       "redesignedName": "Expense-Report Body Shot"
     },
@@ -2810,7 +2807,7 @@
       "sourceName": "Loading-Dock Lunge",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A036",
       "redesignedName": "Loading-Dock Lunge"
     },
@@ -2846,7 +2843,7 @@
       "sourceName": "Long Guard",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D026",
       "redesignedName": "Long-Reach Desk Guard"
     },
@@ -2909,7 +2906,7 @@
       "sourceName": "Lunch-Tray Cover",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D027",
       "redesignedName": "Lunch-Tray Lid"
     },
@@ -2945,7 +2942,7 @@
       "sourceName": "Mall Ninja Flying Side Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A037",
       "redesignedName": "Mall Ninja Flying Side Kick"
     },
@@ -2972,9 +2969,9 @@
       "sourceName": "Margo Two-Forms",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F022",
+      "redesignedName": "Margo Two-Forms"
     },
     {
       "id": "DDB-GEA-CORE-012",
@@ -2990,18 +2987,18 @@
       "sourceName": "Master Bento Blitz",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F023",
+      "redesignedName": "Master Bento Blitz"
     },
     {
       "id": "DDB-CHR-CORE-024",
       "sourceName": "Master Mimen",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F024",
+      "redesignedName": "Master Mimen"
     },
     {
       "id": "DDB-CMB-CORE-027",
@@ -3062,9 +3059,9 @@
       "sourceName": "Miss Direction",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F025",
+      "redesignedName": "Miss Direction"
     },
     {
       "id": "DDB-WPN-CORE-042",
@@ -3116,9 +3113,9 @@
       "sourceName": "Mr. Clip",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F026",
+      "redesignedName": "Mr. Clip"
     },
     {
       "id": "DDB-LOC-CORE-030",
@@ -3278,7 +3275,7 @@
       "sourceName": "Not the Face!",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D028",
       "redesignedName": "Not the Face!"
     },
@@ -3323,7 +3320,7 @@
       "sourceName": "Office-Chair Rollaway",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D029",
       "redesignedName": "Office-Chair Rollaway"
     },
@@ -3377,7 +3374,7 @@
       "sourceName": "Outside Block (Soto Uke)",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D030",
       "redesignedName": "Outgoing-Mail Block"
     },
@@ -3386,7 +3383,7 @@
       "sourceName": "Outside Crescent Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A038",
       "redesignedName": "Out-Tray Crescent"
     },
@@ -3404,7 +3401,7 @@
       "sourceName": "Overhand Right",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A039",
       "redesignedName": "Overhead Allocation"
     },
@@ -3422,7 +3419,7 @@
       "sourceName": "Overtime Open-Palm",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A040",
       "redesignedName": "Overtime Open-Palm"
     },
@@ -3449,7 +3446,7 @@
       "sourceName": "Pak Sao",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D031",
       "redesignedName": "Palm-Receipt Parry"
     },
@@ -3458,7 +3455,7 @@
       "sourceName": "Palm Heel Strike",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A041",
       "redesignedName": "Severance Palm"
     },
@@ -3476,9 +3473,9 @@
       "sourceName": "Paper Crane",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F027",
+      "redesignedName": "Paper Crane"
     },
     {
       "id": "DDB-CMB-CORE-032",
@@ -3530,7 +3527,7 @@
       "sourceName": "Parry",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D032",
       "redesignedName": "Rubber-Stamp Parry"
     },
@@ -3557,7 +3554,7 @@
       "sourceName": "Permit-Pending Posture",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D033",
       "redesignedName": "Permit-Pending Posture"
     },
@@ -3701,7 +3698,7 @@
       "sourceName": "Pop-up Roundhouse Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A042",
       "redesignedName": "Pop-Up Roundhouse"
     },
@@ -3764,7 +3761,7 @@
       "sourceName": "Punch-Clock Uppercut",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A043",
       "redesignedName": "Punch-Clock Uppercut"
     },
@@ -3773,9 +3770,9 @@
       "sourceName": "Punchline Pete",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F028",
+      "redesignedName": "Punchline Pete"
     },
     {
       "id": "DDB-CMB-CORE-036",
@@ -3800,7 +3797,7 @@
       "sourceName": "Question Mark Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A044",
       "redesignedName": "Clarification Kick"
     },
@@ -3836,7 +3833,7 @@
       "sourceName": "Rear Hand Punch",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A045",
       "redesignedName": "Carbon-Back Straight"
     },
@@ -3845,7 +3842,7 @@
       "sourceName": "Rear Thrust Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A046",
       "redesignedName": "Return-Address Thrust"
     },
@@ -3854,7 +3851,7 @@
       "sourceName": "Receipt-Check Guard",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D034",
       "redesignedName": "Receipt-Check Guard"
     },
@@ -3872,7 +3869,7 @@
       "sourceName": "Receipt-Roll Jab",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A047",
       "redesignedName": "Receipt-Roll Jab"
     },
@@ -3935,7 +3932,7 @@
       "sourceName": "Refundable Elbow",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A048",
       "redesignedName": "Refundable Elbow"
     },
@@ -3962,7 +3959,7 @@
       "sourceName": "Reverse Punch",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A049",
       "redesignedName": "Reverse-Charge Punch"
     },
@@ -3980,7 +3977,7 @@
       "sourceName": "Rising Block (Age Uke)",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D035",
       "redesignedName": "Top-Shelf Rising Block"
     },
@@ -4025,7 +4022,7 @@
       "sourceName": "Rolling-Chair Retreat",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D036",
       "redesignedName": "Rolling-Chair Retreat"
     },
@@ -4034,9 +4031,9 @@
       "sourceName": "Ronin Reroll",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F029",
+      "redesignedName": "Ronin Reroll"
     },
     {
       "id": "DDB-LOC-CORE-042",
@@ -4079,7 +4076,7 @@
       "sourceName": "Roundhouse Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A050",
       "redesignedName": "Circular Memo Kick"
     },
@@ -4160,7 +4157,7 @@
       "sourceName": "Seatbelt Block",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D037",
       "redesignedName": "Quick-Release Guard"
     },
@@ -4178,7 +4175,7 @@
       "sourceName": "Second Opinion Straight",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A051",
       "redesignedName": "Second Opinion Straight"
     },
@@ -4232,16 +4229,16 @@
       "sourceName": "Sensei Ducktape",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F030",
+      "redesignedName": "Sensei Ducktape"
     },
     {
       "id": "DDB-DEF-CORE-038",
       "sourceName": "Sensei Said Hands Up",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D038",
       "redesignedName": "Hands-Up Roll Call"
     },
@@ -4268,9 +4265,9 @@
       "sourceName": "Sentry Bobby",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F031",
+      "redesignedName": "Sentry Bobby"
     },
     {
       "id": "DDB-KAT-CORE-055",
@@ -4295,7 +4292,7 @@
       "sourceName": "Shell Guard",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D039",
       "redesignedName": "In-Tray Shell Guard"
     },
@@ -4304,7 +4301,7 @@
       "sourceName": "Shin Check",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D040",
       "redesignedName": "Shin-Splint Check"
     },
@@ -4340,7 +4337,7 @@
       "sourceName": "Shoulder Roll",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D041",
       "redesignedName": "Liability Shoulder Roll"
     },
@@ -4358,7 +4355,7 @@
       "sourceName": "Side Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A052",
       "redesignedName": "Partition Side Kick"
     },
@@ -4367,9 +4364,9 @@
       "sourceName": "Sir Kixalot",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F032",
+      "redesignedName": "Sir Kixalot"
     },
     {
       "id": "DDB-BPR-CORE-008",
@@ -4394,7 +4391,7 @@
       "sourceName": "Slip",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D042",
       "redesignedName": "Out-of-Office Slip"
     },
@@ -4421,7 +4418,7 @@
       "sourceName": "Snap Front Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A053",
       "redesignedName": "Rubber-Band Snap Kick"
     },
@@ -4430,9 +4427,9 @@
       "sourceName": "Some guy named Steve",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F033",
+      "redesignedName": "Some guy named Steve"
     },
     {
       "id": "DDB-CON-CORE-050",
@@ -4475,7 +4472,7 @@
       "sourceName": "Spinning Backfist",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A054",
       "redesignedName": "Pivot-Table Backfist"
     },
@@ -4484,7 +4481,7 @@
       "sourceName": "Spinning Elbow",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A055",
       "redesignedName": "Office-Chair Elbow"
     },
@@ -4493,7 +4490,7 @@
       "sourceName": "Spinning Hook Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A056",
       "redesignedName": "Lanyard Hook Kick"
     },
@@ -4511,7 +4508,7 @@
       "sourceName": "Sprawl",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D043",
       "redesignedName": "Sprawl on the Backlog"
     },
@@ -4529,7 +4526,7 @@
       "sourceName": "Step Back",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D044",
       "redesignedName": "Step-Back Revision"
     },
@@ -4592,7 +4589,7 @@
       "sourceName": "Superman Punch",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A057",
       "redesignedName": "Executive Fly-In"
     },
@@ -4601,7 +4598,7 @@
       "sourceName": "Swan Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A058",
       "redesignedName": "Letterhead Swan Kick"
     },
@@ -4628,7 +4625,7 @@
       "sourceName": "Swan Wing Guard",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D045",
       "redesignedName": "Expense-Account Wing"
     },
@@ -4664,7 +4661,7 @@
       "sourceName": "Switching Axe Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A059",
       "redesignedName": "Change-Order Axe Kick"
     },
@@ -4691,7 +4688,7 @@
       "sourceName": "Tan Sao",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D046",
       "redesignedName": "Palm-Up Paperwork"
     },
@@ -4709,7 +4706,7 @@
       "sourceName": "Technical Stand-Up",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D047",
       "redesignedName": "Stand-Up Reassessment"
     },
@@ -4718,7 +4715,7 @@
       "sourceName": "Teep (Push Kick)",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A060",
       "redesignedName": "Do-Not-Disturb Teep"
     },
@@ -4772,7 +4769,7 @@
       "sourceName": "The Ancient Art of No, You",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D048",
       "redesignedName": "Department of No, You"
     },
@@ -4781,16 +4778,16 @@
       "sourceName": "The Belt Collector",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F034",
+      "redesignedName": "The Belt Collector"
     },
     {
       "id": "DDB-ATK-CORE-061",
       "sourceName": "The Blitz",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A061",
       "redesignedName": "Inbox Blitz"
     },
@@ -4817,18 +4814,18 @@
       "sourceName": "The Nerfhammer",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F035",
+      "redesignedName": "The Nerfhammer"
     },
     {
       "id": "DDB-CHR-CORE-036",
       "sourceName": "The Rebooter",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F036",
+      "redesignedName": "The Rebooter"
     },
     {
       "id": "DDB-BPR-CORE-010",
@@ -4862,16 +4859,16 @@
       "sourceName": "Three Squirrels in One Gi",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F037",
+      "redesignedName": "Three Squirrels in One Gi"
     },
     {
       "id": "DDB-ATK-CORE-062",
       "sourceName": "Three-Gate Tour",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A062",
       "redesignedName": "Three-Gate Tour"
     },
@@ -4934,7 +4931,7 @@
       "sourceName": "Three-Stamp Roundhouse",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A063",
       "redesignedName": "Three-Stamp Roundhouse"
     },
@@ -4952,9 +4949,9 @@
       "sourceName": "Tia Three Gates",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F038",
+      "redesignedName": "Tia Three Gates"
     },
     {
       "id": "DDB-CON-CORE-056",
@@ -4988,7 +4985,7 @@
       "sourceName": "Tornado Crescent Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A064",
       "redesignedName": "Shredder-Vortex Crescent"
     },
@@ -4997,7 +4994,7 @@
       "sourceName": "Tornado Round Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A065",
       "redesignedName": "Paper-Storm Round Kick"
     },
@@ -5051,7 +5048,7 @@
       "sourceName": "Triple Round Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A066",
       "redesignedName": "Three-Copy Round Kick"
     },
@@ -5060,7 +5057,7 @@
       "sourceName": "Turning Side Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A067",
       "redesignedName": "Turn-the-Page Side Kick"
     },
@@ -5069,7 +5066,7 @@
       "sourceName": "Turnstile Side Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A068",
       "redesignedName": "Turnstile Side Kick"
     },
@@ -5087,7 +5084,7 @@
       "sourceName": "Two-Handrail Tuck",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D049",
       "redesignedName": "Two-Handrail Tuck"
     },
@@ -5123,7 +5120,7 @@
       "sourceName": "Uppercut",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A069",
       "redesignedName": "Staple-Lifter Uppercut"
     },
@@ -5132,7 +5129,7 @@
       "sourceName": "Upward Elbow",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A070",
       "redesignedName": "Raised-Exception Elbow"
     },
@@ -5159,9 +5156,9 @@
       "sourceName": "Venue Val",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F039",
+      "redesignedName": "Venue Val"
     },
     {
       "id": "DDB-CON-CORE-057",
@@ -5213,9 +5210,9 @@
       "sourceName": "Wavey Davey",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F040",
+      "redesignedName": "Wavey Davey"
     },
     {
       "id": "DDB-KAT-CORE-061",
@@ -5258,7 +5255,7 @@
       "sourceName": "Wheel Kick",
       "family": "Attack",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-A071",
       "redesignedName": "Caster-Wheel Kick"
     },
@@ -5276,9 +5273,9 @@
       "sourceName": "Whirlwind Wynn",
       "family": "Fighter",
       "origin": "canonical",
-      "designStatus": "retained; locked to canonical source per user instruction",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F041",
+      "redesignedName": "Whirlwind Wynn"
     },
     {
       "id": "DDB-STA-CORE-011",
@@ -5303,7 +5300,7 @@
       "sourceName": "Witness Protection Stance",
       "family": "Defense",
       "origin": "canonical",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-D050",
       "redesignedName": "Witness-Protection Posture"
     },
@@ -5402,7 +5399,7 @@
       "sourceName": "Toaster Uppercut",
       "family": "Attack",
       "origin": "worklist candidate",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-AP001",
       "redesignedName": "Toaster Uppercut"
     },
@@ -5456,7 +5453,7 @@
       "sourceName": "Cold Storage Kick",
       "family": "Attack",
       "origin": "worklist candidate",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-AP002",
       "redesignedName": "Cold Storage Kick"
     },
@@ -5465,7 +5462,7 @@
       "sourceName": "Laminate Ripper",
       "family": "Attack",
       "origin": "worklist candidate",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-AP003",
       "redesignedName": "Laminate Ripper"
     },
@@ -5483,7 +5480,7 @@
       "sourceName": "Pinning Stance",
       "family": "Defense",
       "origin": "worklist candidate",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-DP001",
       "redesignedName": "Pinning Stance"
     },
@@ -5519,7 +5516,7 @@
       "sourceName": "Appeal Rejected",
       "family": "Attack",
       "origin": "worklist candidate",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-AP004",
       "redesignedName": "Appeal Rejected"
     },
@@ -5528,7 +5525,7 @@
       "sourceName": "Sharp Memo",
       "family": "Attack",
       "origin": "worklist candidate",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-AP005",
       "redesignedName": "Sharp Memo"
     },
@@ -5564,7 +5561,7 @@
       "sourceName": "Slip Sweep",
       "family": "Attack",
       "origin": "worklist candidate",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-AP006",
       "redesignedName": "Slip Sweep"
     },
@@ -5573,7 +5570,7 @@
       "sourceName": "File in Triplicate",
       "family": "Defense",
       "origin": "worklist candidate",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-DP002",
       "redesignedName": "File in Triplicate"
     },
@@ -5600,7 +5597,7 @@
       "sourceName": "Photocopier Jam",
       "family": "Attack",
       "origin": "worklist candidate",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-AP007",
       "redesignedName": "Photocopier Jam"
     },
@@ -5618,7 +5615,7 @@
       "sourceName": "Overnight Delivery Kick",
       "family": "Attack",
       "origin": "worklist candidate",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-AP008",
       "redesignedName": "Overnight Delivery Kick"
     },
@@ -5627,7 +5624,7 @@
       "sourceName": "Crumple Zone",
       "family": "Attack",
       "origin": "worklist candidate",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-AP009",
       "redesignedName": "Crumple Zone"
     },
@@ -5636,7 +5633,7 @@
       "sourceName": "Paper Shredder",
       "family": "Attack",
       "origin": "worklist candidate",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-AP010",
       "redesignedName": "Paper Shredder"
     },
@@ -5744,7 +5741,7 @@
       "sourceName": "Carbon Copy",
       "family": "Defense",
       "origin": "worklist candidate",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-DP003",
       "redesignedName": "Carbon Copy"
     },
@@ -5753,7 +5750,7 @@
       "sourceName": "Footnote Feint",
       "family": "Attack",
       "origin": "worklist candidate",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-AP011",
       "redesignedName": "Footnote Feint"
     },
@@ -5798,7 +5795,7 @@
       "sourceName": "Recycling Kick",
       "family": "Attack",
       "origin": "worklist candidate",
-      "designStatus": "drafted; awaiting category review",
+      "designStatus": "individually authored proposal",
       "prototypeId": "PF-AP012",
       "redesignedName": "Recycling Kick"
     },

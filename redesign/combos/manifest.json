@@ -1,0 +1,116 @@
+{
+  "version": "Paper-Fu full-library review 03",
+  "category": "Learned Combo",
+  "label": "Learned Combos",
+  "expected": 59,
+  "total": 1,
+  "existing": 1,
+  "candidates": 0,
+  "retunesIncluded": 0,
+  "completedArtwork": 1,
+  "pendingFreshIllustrations": 0,
+  "artifactStatus": "Work in progress; authored designs shown separately from missing illustrations and unexported PNGs",
+  "canonical": {
+    "remote": "https://github.com/NullableNinja/dojo-deckbuilder.git",
+    "count": 597,
+    "version": "v2.3 — definitive Core catalog",
+    "cardsSha256": "3c1ad654d2c96cc3b4f24d49fb1a7b371a404ee18bf8e3fd390c60aeff327935",
+    "rulesVersion": "v2.3 — Official Rules",
+    "rulesSha256": "21d9ac04e026a8877c668a86c4b3978108944b93befe5905179a87991b53ad70"
+  },
+  "workbook": {
+    "file": "C:/Users/Thoma/Downloads/v1.7-card-worklist.xlsx",
+    "sha256": "30bf0d8dceb57517fda53c698f3c6c50d35d5944b73ce016e0b2731a6ce173b1",
+    "candidateTotal": 49,
+    "retuneTotal": 26
+  },
+  "productionDeployed": false,
+  "runtimeImplemented": false,
+  "cards": [
+    {
+      "index": 0,
+      "id": "DDB-CMB-CORE-001",
+      "origin": "existing",
+      "category": "Learned Combo",
+      "folder": "combos",
+      "baseline": {
+        "name": "Aisle-Three Ambush",
+        "cost": 5,
+        "focus": "—",
+        "stats": {
+          "Value": "—"
+        },
+        "zone": "—",
+        "timing": "Combo",
+        "rules": "Requirement: Play a Kata, then make an Attack in a different zone than your previous Attack this turn. Payoff: That Attack gets +2 Attack Power.",
+        "flavor": "The sale begins at nine. The ambush begins when somebody says 'price check.'",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-P12",
+        "sourceCatalogId": "DDB-CMB-CORE-001",
+        "name": "Per My Last Elbow",
+        "type": "Learned Combo",
+        "cost": 4,
+        "focus": null,
+        "timing": "Modifier · once per turn",
+        "zone": null,
+        "tags": [
+          "Combo",
+          "Zone",
+          "Attack Sequence"
+        ],
+        "archetypes": [
+          "Combo",
+          "Anti-Tank",
+          "Pressure"
+        ],
+        "triggerLabel": "MODIFIER",
+        "limitLabel": "ONCE PER TURN",
+        "rules": "Sequence: Play two Attacks in the same zone against one opponent, then a third against them in a different zone. Modifier: The third ignores up to 3 Character DEF. Limit: Once per turn.",
+        "reminder": "All three must be separate Attack card plays during your Yell. The opening Attacks need not Hit. Armor and Guard still apply.",
+        "flavor": "Please see the attached follow-through.",
+        "decision": "Send the same request twice, then escalate somewhere else. Telegraph two attacks in one zone to earn a fighter-defense bypass on the third.",
+        "weakness": "It needs three Attack card plays, two matching zones, one opponent, and a legal zone change. The defender can reserve Armor and Guard for the telegraphed finish.",
+        "artCastIds": [
+          "ILL-FORM",
+          "ILL-DUMMY"
+        ],
+        "artMode": "instruction",
+        "artBrief": "The anonymous paper form appears in three clear linked poses: two strikes to the same upper part of the paper dummy, then an exaggerated elbow to its accordion torso. A single attachment ribbon connects the sequence. Keep the form faceless so height and order read immediately. The final elbow dominates; warm paper relief, navy/brick-red spot accents and heavy cast shadows, no words.",
+        "artFile": "per-my-last-elbow-review-v1.png",
+        "example": "Ink Fist plays two High Attacks, then Basic Shin Kick Low. Power 2 + ATK 3 = 5. Against Trash Panda's DEF 4 and Low Armor 2, ignoring 3 Character DEF leaves 2 damage before a Defense.",
+        "ruling": "Other legal actions may occur between steps under the core Combo rule. Announce the modifier with the third Attack. Priority Stamp's resubmission is a strike, not a second card play, so it cannot supply both opening steps.",
+        "exampleCheck": {
+          "kind": "attack",
+          "printed": 2,
+          "atk": 3,
+          "bonus": 0,
+          "def": 4,
+          "defBypass": 3,
+          "guard": 0,
+          "armor": 2,
+          "piercing": 0,
+          "expected": 2
+        },
+        "approvedPrototype": true,
+        "prototypeArtFile": "per-my-last-elbow-review-v1.png",
+        "sourceCategory": "Learned Combo"
+      },
+      "originalImage": "app/assets/cards/combos/ddb-cmb-core-001_aisle-three-ambush.webp",
+      "originalImageSha256": "945372beb8769f6985b529decb3f54e2eb4f0c72755079759e9b74168f44555e",
+      "oldPng": "output/originals/DDB-CMB-CORE-001__aisle-three-ambush__original.png",
+      "newPng": "output/rebuilt/DDB-CMB-CORE-001__per-my-last-elbow__new.png",
+      "comparisonPng": "output/comparisons/DDB-CMB-CORE-001__comparison.png",
+      "retune": null,
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Learned Combos",
+      "pngReady": true,
+      "renderFingerprint": "96827167ea005e6ea57f18115f60b98185952d5417e1b1781a4f36fbd7f2d5e4",
+      "baselineReady": true
+    }
+  ],
+  "pngReady": 1
+}

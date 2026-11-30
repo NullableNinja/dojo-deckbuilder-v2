@@ -1,0 +1,3 @@
+# Review provenance and integrity reports refer to exact file bytes.
+# Preserve those bytes across Windows/macOS/Linux checkouts.
+* -text

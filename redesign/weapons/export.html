@@ -1,0 +1,266 @@
+<!doctype html><html lang="en" data-card-finish="tinted"><meta charset="utf-8"><title>Weapons PNG export</title><style>* { box-sizing: border-box; }
+body { margin: 0; color: #263b36; background: #e9e8e1; font-family: 'Segoe UI', Arial, sans-serif; }
+main { max-width: 1080px; margin: auto; padding: 30px 28px 48px; }
+.page-heading { max-width: 780px; margin-bottom: 28px; }
+.page-heading > p { margin: 0 0 9px; color: #a15443; font-size: 10px; font-weight: 700; letter-spacing: 1.9px; }
+.page-heading h1 { margin: 0 0 10px; font-size: 29px; line-height: 1.15; letter-spacing: -.7px; }
+.page-heading > div { color: #626c63; font-size: 14px; line-height: 1.6; }
+.comparison { display: grid; grid-template-columns: 390px minmax(0, 1fr); gap: 48px; align-items: center; padding: 12px 20px 38px; }
+figure { margin: 0; min-width: 0; }
+.comparison > figure { display: flex; flex-direction: column; align-items: center; }
+.comparison figcaption { width: 350px; max-width: 100%; margin-bottom: 19px; }
+.comparison figcaption strong { display: block; font-size: 15px; }
+.comparison figcaption span { display: block; margin-top: 4px; color: #687368; font-size: 11px; }
+.study-card { position: relative; width: 350px; max-width: 100%; height: 490px; isolation: isolate; }
+.sheet-back { position: absolute; inset: 5px -5px -6px 5px; background: #d6c7a6; border-radius: 9px; transform: rotate(1.1deg); box-shadow: 5px 10px 7px #34322842, 9px 17px 25px #3432282b; }
+.sheet-front { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; padding: 12px 13px 9px; background: #fff5dc; border: 1px solid #9a9e8b; border-radius: 9px; box-shadow: 0 2px 3px #373a2e28; }
+.card-heading { position: relative; z-index: 3; flex-shrink: 0; padding: 11px 13px 12px; margin: -3px -5px 0; background: #fffae9; border-radius: 4px 12px 4px 4px; box-shadow: 0 3px 2px #6e604c28, 0 5px 9px #5c50351c; }
+.card-heading::before { content: ''; position: absolute; left: 12px; right: 12px; bottom: 5px; height: 3px; border-radius: 1px; background: #bd5b48; opacity: .82; }
+.card-heading::after { content: ''; position: absolute; right: 0; top: 0; width: 13px; height: 13px; border-radius: 0 10px 0 3px; background: #e6d4a7; box-shadow: -2px 2px 2px #584f3424; }
+.series { display: block; margin-bottom: 5px; color: #7c7966; font-size: 6.5px; font-weight: 700; letter-spacing: 1.4px; }
+.card-heading h2 { margin: 0; color: #243f38; font-family: 'Trebuchet MS', 'Segoe UI', Arial, sans-serif; font-size: 25px; font-weight: 900; line-height: 1.02; letter-spacing: -.8px; text-transform: uppercase; }
+.quote { flex-shrink: 0; margin: 8px 4px 0; color: #766958; font: italic 9px/1.3 Georgia, serif; text-align: center; }
+.family-tab { position: absolute; z-index: 4; top: 107px; left: -9px; display: flex; align-items: center; justify-content: center; width: 23px; height: 70px; color: #fff7e4; background: #bd5b48; border-radius: 2px 0 0 2px; font-size: 9px; font-weight: 800; letter-spacing: 1.3px; writing-mode: vertical-rl; transform: rotate(180deg); box-shadow: -3px -3px 5px #42352936; }
+.art-stage { position: relative; flex: 1; min-height: 0; margin: 1px -4px 0; }
+.art-stage img { position: absolute; width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(3px 5px 2px #36332320); }
+.stats { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 6px; position: relative; z-index: 2; flex-shrink: 0; margin-top: 1px; }
+.stats > div { min-height: 36px; display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 7px 9px; color: #fff9e9; border-radius: 4px; box-shadow: 0 3px 2px #4c493c38, 1px 5px 6px #4c493c1b; }
+.stats .buy { background: #348d80; }
+.stats .power { background: #bd5b48; }
+.stats .zone { background: #668f9f; }
+.stats span { display: flex; flex-direction: column; font-size: 6.6px; font-weight: 800; letter-spacing: .7px; line-height: 1.3; }
+.stats small { font-size: 5.5px; font-weight: 400; letter-spacing: .5px; opacity: .9; }
+.stats strong { font-size: 22px; font-family: 'Trebuchet MS', Arial, sans-serif; font-weight: 800; line-height: 1; }
+.stats .zone strong { font-size: 16px; letter-spacing: .1px; }
+.rule-sheet { flex-shrink: 0; margin-top: 9px; padding: 9px 10px 10px; background: #fffcf2; border-radius: 4px; box-shadow: 0 2px 2px #6e604c28; }
+.rule-sheet h3 { display: flex; justify-content: space-between; align-items: center; gap: 7px; margin: 0 0 7px; color: #a65240; font-size: 7px; font-weight: 800; letter-spacing: 1px; }
+.rule-sheet h3 span { color: #858676; font-size: 6px; font-weight: 400; letter-spacing: .6px; }
+.rule-sheet p { margin: 0; font-size: 11.7px; line-height: 1.43; color: #293d36; }
+.study-card footer { flex-shrink: 0; display: flex; justify-content: space-between; align-items: end; gap: 8px; margin: 8px 1px 0; }
+.study-card footer > span { color: #7a7d6e; font-size: 6px; line-height: 1.4; }
+.study-card footer .focus-value { display: flex; flex-direction: column; align-items: end; gap: 1px; white-space: nowrap; }
+.focus-value small { font-size: 5px; letter-spacing: .7px; }
+.focus-value strong { color: #26786a; font-size: 9px; font-weight: 800; }
+.blend-notes { max-width: 430px; padding-top: 25px; }
+.blend-notes .label { margin: 0 0 12px; font-size: 10px; color: #a15443; font-weight: 700; letter-spacing: 1.3px; }
+.blend-notes h2 { font-family: 'Trebuchet MS', Arial, sans-serif; margin: 0 0 20px; font-size: 24px; line-height: 1.15; letter-spacing: -.6px; }
+.blend-notes dl { margin: 0; }
+.blend-notes dt { margin-top: 17px; font-weight: 700; font-size: 13px; }
+.blend-notes dd { margin: 5px 0 0; color: #697267; font-size: 12px; line-height: 1.6; }
+.blend-notes .preserved { font-size: 11px; color: #788071; margin: 22px 0 0; padding-top: 14px; border-top: 1px solid #cfcebf; }
+.mechanics-study { margin-top: 18px; border-top: 1px solid #cfcebf; padding-top: 24px; }
+.mechanics-study > h2 { margin: 0 0 20px; font-size: 18px; }
+.mechanics-study dl { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 36px; margin: 0; }
+.mechanics-study dt { font-size: 14px; font-weight: 700; }
+.mechanics-study dt span { display: block; margin-top: 4px; font-size: 10px; font-weight: 400; color: #70766a; }
+.mechanics-study dd { margin: 7px 0 0; }
+.mechanics-study dd p { margin: 0; font-size: 12px; line-height: 1.55; max-width: 66ch; }
+.mechanics-study dd .purpose { font-size: 11px; color: #70766a; margin-top: 7px; }
+.roster { margin-top: 30px; padding: 15px 0; border-top: 1px solid #cfcebf; }
+.roster summary { font-size: 13px; cursor: pointer; font-weight: 700; }
+.roster-grid { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 22px 16px; margin-top: 22px; }
+.roster-grid img { display: block; width: 100%; height: 160px; object-fit: contain; }
+.roster-grid figcaption { font-size: 10px; line-height: 1.4; text-align: center; margin-top: 6px; }
+.links { margin: 20px 0 0; font-size: 11px; }
+.links a { color: #7e4d3d; }
+a:focus-visible, summary:focus-visible { outline: 2px solid #b95545; outline-offset: 3px; }
+@media (max-width: 850px) {
+  .comparison { grid-template-columns: 1fr; gap: 23px; padding-left: 10px; padding-right: 10px; }
+  .blend-notes { max-width: 540px; padding-top: 0; margin: auto; }
+  .blend-notes h2 { font-size: 22px; }
+  .roster-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
+@media (max-width: 600px) {
+  main { padding: 24px 20px 35px; }
+  .page-heading h1 { font-size: 25px; }
+  .mechanics-study dl { grid-template-columns: 1fr; }
+  .roster-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .roster-grid img { height: 145px; }
+}
+@media (max-width: 409px) {
+  .study-card { width: 100%; height: calc((100vw - 60px)*1.4); }
+  .sheet-front { padding: 10px 11px 8px; }
+  .card-heading { padding: 9px 10px 11px; }
+  .card-heading h2 { font-size: 22px; }
+  .series { font-size: 5.8px; margin-bottom: 4px; }
+  .quote { font-size: 8px; margin-top: 7px; }
+  .family-tab { top: 97px; width: 20px; height: 61px; font-size: 8px; }
+  .stats { gap: 5px; }
+  .stats > div { padding: 6px; min-height: 32px; }
+  .stats strong { font-size: 20px; }
+  .stats .zone strong { font-size: 14px; }
+  .stats span { font-size: 5.8px; }
+  .rule-sheet { padding: 8px; margin-top: 8px; }
+  .rule-sheet p { font-size: 11px; line-height: 1.4; }
+  .study-card footer { margin-top: 6px; }
+}
+@media print {
+  @page { size: A4; margin: 10mm; }
+  body { background: #fff; }
+  main { padding: 0; }
+  .page-heading, .blend-notes, .comparison figcaption, .mechanics-study, .roster, .links { display: none; }
+  .comparison { display: block; padding: 0; }
+  .study-card { width: 63mm; height: 88mm; margin: 4mm; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .sheet-back { inset: 1mm -1mm -1.3mm 1mm; border-radius: 1.6mm; box-shadow: 1mm 2mm 1.5mm #34322842, 2mm 3mm 4mm #3432282b; }
+  .sheet-front { padding: 2mm 2.2mm 1.5mm; border-radius: 1.6mm; }
+  .card-heading { padding: 2mm 2mm 2.3mm; margin: -.5mm -.7mm 0; border-radius: 1mm 2.2mm 1mm 1mm; }
+  .card-heading::before { left: 2mm; right: 2mm; bottom: 1mm; height: .6mm; }
+  .card-heading::after { width: 2.5mm; height: 2.5mm; }
+  .series { font-size: 4pt; letter-spacing: .7px; margin-bottom: 1mm; }
+  .card-heading h2 { font-size: 14pt; letter-spacing: -.4px; }
+  .quote { margin-top: 1.4mm; font-size: 5.5pt; }
+  .family-tab { left: -1.5mm; top: 19mm; width: 4mm; height: 12.5mm; font-size: 5.5pt; letter-spacing: .7px; }
+  .stats { gap: 1mm; }
+  .stats > div { padding: 1.3mm 1.4mm; min-height: 6.5mm; border-radius: .8mm; }
+  .stats span { font-size: 4pt; letter-spacing: .3px; }
+  .stats small { font-size: 3.6pt; }
+  .stats strong { font-size: 13pt; }
+  .stats .zone strong { font-size: 9pt; }
+  .rule-sheet { margin-top: 1.7mm; padding: 1.6mm; border-radius: .8mm; }
+  .rule-sheet h3 { font-size: 4.7pt; margin-bottom: 1.2mm; letter-spacing: .5px; }
+  .rule-sheet h3 span { font-size: 4pt; letter-spacing: .3px; }
+  .rule-sheet p { font-size: 7.5pt; line-height: 1.4; }
+  .study-card footer { margin-top: 1.3mm; }
+  .study-card footer > span { font-size: 3.8pt; }
+  .focus-value small { font-size: 3.3pt; }
+  .focus-value strong { font-size: 5.7pt; }
+}
+
+body { background:#e9e8e1; }
+main.library { max-width:1240px; padding:28px 28px 60px; }
+.library .page-heading { display:flex; max-width:none; gap:25px; justify-content:space-between; align-items:end; margin-bottom:24px; }
+.library .page-heading h1 { margin:7px 0 8px; font-size:32px; }
+.library .intro { max-width:68ch; color:#697267; font-size:13px; line-height:1.6; }
+.library .eyebrow { margin:0; font-size:10px; letter-spacing:1.6px; font-weight:700; color:#a15443; }
+.review-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.review-actions button,.review-actions a,.inspect-button,.dialog-actions button { border:1px solid #c3c3b6; border-radius:5px; padding:8px 11px; font:600 12px 'Segoe UI',Arial,sans-serif; background:#fffaf0; color:#29453d; text-decoration:none; cursor:pointer; }
+.review-actions .primary { background:#347d70; color:#fff8e6; border-color:#347d70; }
+.finish-control { display:flex; align-items:center; gap:7px; font-size:12px; color:#455448; }
+.finish-control select { padding:7px 8px; border:1px solid #b2b9a9; border-radius:5px; background:#fffaf0; color:#29453d; font:600 12px 'Segoe UI',Arial,sans-serif; }
+.set-status { margin:0 0 25px; padding:12px 0; border-top:1px solid #cecebf; border-bottom:1px solid #cecebf; color:#647063; font-size:11px; display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
+.set-status strong { color:#2e5448; font-weight:700; }
+.review-grid { display:grid; grid-template-columns:repeat(3,minmax(0,362px)); gap:31px 28px; justify-content:center; }
+.review-entry { min-width:0; padding:0 6px; }
+.review-entry>.study-card { width:100%; height:490px; }
+.review-entry-footer { display:flex; justify-content:space-between; align-items:center; margin:20px 0 0; gap:10px; font-size:11px; color:#718071; }
+.review-entry-footer strong { font-weight:500; }
+.inspect-button { padding:7px 11px; background:transparent; }
+.card-heading::before,.family-tab { background:var(--card-family,#bd5b48); }
+.sheet-front { background:var(--card-tint,#fff5dc); border-color:var(--card-family,#9a9e8b); box-shadow:inset 0 0 0 1.5px var(--card-family,#9a9e8b),0 2px 3px #373a2e28; }
+.sheet-back,.card-heading::after { background:var(--card-back,#d6c7a6); }
+.family-tab { background:var(--card-ink,#8c382c); }
+.series { color:#525b50; font-size:8px; letter-spacing:1.1px; }
+.quote { color:#625443; }
+.study-card footer>span { color:#525b50; }
+.focus-value strong { color:#205f54; }
+.rule-sheet h3 { color:var(--card-ink,#8c382c); }
+.rule-sheet h3 span { color:#626556; }
+.stats .buy { background:#267368; }
+.stats .power { background:#a84c3d; }
+.stats .zone { background:#4e7484; }
+.stats .utility { background:#7b633d; }
+.stats .combo { background:#6d587c; }
+.stats small { opacity:1; }
+[data-card-finish="ivory"] .sheet-front { background:#fff5dc; border-color:#9a9e8b; box-shadow:0 2px 3px #373a2e28; }
+[data-card-finish="ivory"] .sheet-back { background:#d6c7a6; }
+[data-card-finish="ivory"] .card-heading::after { background:#e6d4a7; }
+.stats .word-value { font-size:14px; white-space:nowrap; }
+.long-title .card-heading h2 { font-size:20.5px; letter-spacing:-.6px; }
+.long-rule .rule-sheet p { font-size:11px; line-height:1.4; }
+.stats .zone .word-value { font-size:12px; }
+.review-footer { margin-top:34px; border-top:1px solid #cecebf; padding-top:20px; font-size:12px; line-height:1.6; color:#697267; }
+.review-footer a { color:#347d70; }
+.print-pages { display:none; }
+dialog { width:1000px; max-width:calc(100vw - 32px); max-height:calc(100vh - 30px); padding:26px; border:1px solid #b1b5a5; border-radius:9px; background:#eeeade; color:#263b36; }
+dialog::backdrop { background:#15271f99; }
+.dialog-toolbar { display:flex; justify-content:space-between; gap:12px; align-items:center; margin-bottom:24px; }
+.dialog-toolbar p { margin:0; font-size:11px; letter-spacing:.5px; color:#718071; }
+.dialog-actions { display:flex; gap:7px; }
+.dialog-layout { display:grid; grid-template-columns:370px minmax(0,1fr); gap:28px; align-items:start; }
+#detail-card { display:flex; justify-content:center; padding:0 8px 15px; }
+.detail-notes h2 { margin:0 0 6px; font:700 24px/1.1 'Trebuchet MS',Arial,sans-serif; }
+.detail-family { color:#9c5745; font-size:11px; letter-spacing:.8px; margin:0 0 20px; }
+.detail-notes h3 { margin:18px 0 5px; font-size:12px; }
+.detail-notes p { margin:0; font-size:12px; line-height:1.6; }
+.detail-notes details { margin-top:18px; font-size:12px; }
+.detail-notes summary { cursor:pointer; color:#477464; font-weight:600; }
+.detail-notes details p { margin-top:8px; }
+.feedback-form { margin-top:22px; padding-top:18px; border-top:1px solid #c8cbbb; }
+.feedback-form label { display:block; margin-bottom:7px; font-size:12px; font-weight:600; }
+.feedback-form select,.feedback-form textarea { width:100%; font:13px/1.5 'Segoe UI',Arial,sans-serif; color:#263b36; background:#fffdf4; border:1px solid #bcc4b4; border-radius:4px; padding:8px; }
+.feedback-form textarea { margin-top:0; resize:vertical; min-height:90px; }
+.feedback-form .notes-label { margin-top:15px; }
+.feedback-help { margin-top:7px!important; color:#74816f; font-size:10px!important; }
+:focus-visible { outline:2px solid #367d70; outline-offset:3px; }
+.contact-mode .page-heading,.contact-mode .set-status,.contact-mode .review-footer,.contact-mode .review-entry-footer { display:none; }
+.contact-mode .review-grid { gap:28px; }
+@media(max-width:1160px) { .review-grid { grid-template-columns:repeat(2,minmax(0,362px)); gap:30px 32px; } }
+@media(max-width:850px) { .library .page-heading { align-items:start; flex-direction:column; gap:18px; } .dialog-layout { grid-template-columns:1fr; } #detail-card { padding-bottom:20px; } .detail-notes { max-width:580px; margin:auto; width:100%; } }
+@media(max-width:760px) { main.library { padding:24px 20px 40px; } .review-grid { grid-template-columns:minmax(0,364px); gap:31px; } .library .page-heading h1 { font-size:28px; } .review-entry { padding:0 7px; } }
+@media(max-width:409px) { .review-entry>.study-card { height:calc((100vw - 54px)*1.4); } .stats .word-value { font-size:12px; } .long-title .card-heading h2 { font-size:18px; } .long-rule .rule-sheet p { font-size:10.5px; line-height:1.35; } dialog { padding:18px 14px; } .dialog-actions button { padding:7px; } }
+@media print {
+  @page { size:A4; margin:6mm; }
+  body { background:#fff; }
+  main.library { max-width:none; padding:0; }
+  .page-heading,.set-status,.review-grid,.review-footer,dialog { display:none!important; }
+  .print-pages { display:block; }
+  .print-page { display:grid; grid-template-columns:repeat(3,63mm); gap:4mm; justify-content:start; break-after:page; }
+  .print-page:last-child { break-after:auto; }
+  .print-page .study-card { margin:0; width:63mm; height:88mm; break-inside:avoid; }
+  .print-page .family-tab { left:0; }
+  .series { font-size:5pt; letter-spacing:.6px; }
+  .stats .word-value { font-size:8pt; }
+  .stats .zone .word-value { font-size:7pt; }
+  .long-title .card-heading h2 { font-size:12pt; }
+  .long-rule .rule-sheet p { font-size:7.1pt; line-height:1.35; }
+}
+
+.category-controls { display:flex; flex-wrap:wrap; gap:15px; margin:0 0 20px; }
+.category-controls label { display:flex; flex-direction:column; gap:6px; font-size:12px; color:#455448; }
+.category-controls label:first-child { flex:1; min-width:220px; }
+.category-controls input,.category-controls select { border:1px solid #b2b9a9; border-radius:5px; padding:9px 10px; background:#fffaf0; color:#29453d; font:13px 'Segoe UI',sans-serif; }
+.entry-heading { margin:0 0 14px; font-size:11px; font-weight:600; color:#525f50; }
+.entry-heading small { display:block; font-size:10px; font-weight:400; margin-top:4px; }
+.review-entry-footer { margin-top:19px; }
+.review-grid.pair-mode { grid-template-columns:minmax(0,800px); gap:38px; }
+.pair-faces { display:grid; grid-template-columns:repeat(2,minmax(0,350px)); gap:32px; justify-content:center; }
+.pair-faces figure { min-width:0; }
+.pair-faces figcaption { min-height:30px; margin:0 0 12px; color:#515d50; font-size:11px; }
+.pair-faces .study-card { width:100%; }
+.original-thumb { display:block; width:350px; max-width:100%; height:490px; object-fit:contain; }
+.pagination { display:flex; justify-content:center; align-items:center; gap:18px; margin:35px 0; font-size:12px; color:#455448; }
+.pagination button,.detail-downloads a { border:1px solid #b2b9a9; border-radius:5px; background:#fffaf0; color:#29453d; padding:8px 10px; font:600 12px 'Segoe UI',sans-serif; text-decoration:none; }
+.pagination button:disabled { opacity:.5; }
+.source-notes { margin-top:25px; color:#525f50; font-size:12px; line-height:1.6; }
+.source-notes summary { cursor:pointer; font-weight:600; }
+.detail-notes p { font-size:14px; }
+.detail-downloads { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+.worklist-face { width:350px; max-width:100%; height:490px; padding:20px; display:flex; flex-direction:column; background:#f2eee1; border:2px dashed #7b7867; border-radius:9px; color:#293d36; }
+.worklist-face .draft-label { margin:0 0 12px; font-size:9px; letter-spacing:.8px; font-weight:700; }
+.worklist-face h2 { margin:0; font-size:22px; line-height:1.1; }
+.baseline-id { margin:10px 0; font-size:9px; color:#525b50; }
+.no-legacy-art { flex:1; min-height:60px; display:flex; flex-direction:column; justify-content:center; gap:8px; margin:12px 0; text-align:center; color:#5e6658; background:#e5e3d6; border-radius:5px; }
+.no-legacy-art strong { font-size:17px; }.no-legacy-art span { font-size:11px; }
+.baseline-stats { display:flex; justify-content:space-between; gap:8px; font-size:12px; }
+.baseline-stats span { display:flex; flex-direction:column; gap:3px; }.baseline-stats b { font-size:17px; }
+.baseline-rules { font-size:13px; line-height:1.45; margin:17px 0 12px; }
+.baseline-flavor { font:italic 11px/1.4 Georgia,serif; margin:0 0 10px; }
+.worklist-face footer { margin-top:auto; font-size:9px; color:#525b50; }
+.empty-results { grid-column:1/-1; padding:35px; text-align:center; color:#525b50; }
+.contact-mode .category-controls,.contact-mode .pagination,.contact-mode .source-notes { display:none; }
+.export-body { margin:0; background:#e9e8e1; }
+#export-root { width:max-content; }
+.png-stage { width:382px; height:524px; padding:8px 16px 26px; }
+.png-stage>.study-card { width:350px; height:490px; max-width:none; }
+.png-stage>.worklist-face { width:350px; height:490px; max-width:none; }
+.comparison-stage { width:834px; padding:20px 24px 30px; }
+.comparison-stage>h1 { font:600 15px 'Segoe UI',sans-serif; margin:0 0 20px; }
+.comparison-faces { display:grid; grid-template-columns:repeat(2,382px); gap:22px; }
+.comparison-faces figcaption { height:30px; font:600 11px/1.4 'Segoe UI',sans-serif; color:#455448; padding:0 16px; }
+.old-stage { width:382px; height:524px; padding:8px 16px 26px; display:flex; align-items:center; justify-content:center; }
+.original-export { display:block; width:350px; height:490px; object-fit:contain; }
+@media(max-width:760px){.pair-faces{grid-template-columns:minmax(0,350px);gap:26px}.review-grid.pair-mode{grid-template-columns:minmax(0,364px)}.category-controls label{flex:1;min-width:140px}.pagination{gap:10px}.worklist-face{height:490px}}
+@media(max-width:409px){.pair-faces .study-card{height:calc((100vw - 54px)*1.4)}.original-thumb{height:auto}.category-controls label:first-child{min-width:100%}}
+
+.pending-art{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;color:#617165;text-align:center}.pending-art strong{font:600 16px Segoe UI,sans-serif}.pending-art small{font:11px Segoe UI,sans-serif}.source-badge{display:block;margin-top:5px;color:#714f32}.category-jumps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.category-jumps a{padding:8px 11px;border:1px solid #b2b9a9;border-radius:6px;background:#fffaf0;color:#29453d;font-size:12px;text-decoration:none}.category-jumps a[aria-current=true]{background:#365a73;color:white}.stats strong.word-value{overflow-wrap:anywhere}</style><body class="export-body"><div id="export-root"></div><script>window.CATEGORY_ROWS=[{"index":0,"id":"DDB-WPN-CORE-001","origin":"existing","category":"Weapon","folder":"weapons","baseline":{"name":"Baseball Bat","cost":7,"focus":1,"stats":{"Attack Bonus":"3","Hands":"2"},"zone":"—","timing":"Equip","rules":"Your first Attack each turn gets +1 Attack Power.","flavor":"Reclassified from sports equipment after the third parking-lot demonstration.","row":null,"workbookTestVersionNote":null},"card":{"id":"PF-P08","sourceCatalogId":"DDB-WPN-CORE-001","name":"Desktop Guillotine","type":"Weapon","cost":5,"focus":1,"timing":"Initiate · Equip","zone":null,"hands":2,"attackBonus":1,"tags":["Weapon","Improvised","Exhaust"],"archetypes":["Heavy Strike","Anti-Tank"],"triggerLabel":"YELL","limitLabel":"ONCE PER TURN","rules":"Once during your Yell, exhaust this Weapon and discard 1 card: your next Attack this turn treats the defender's total Armor DEF as half its value, rounded down.","reminder":"Two Hands. +1 Attack Power to your Attacks while equipped. Exhausting does not turn off that printed bonus.","flavor":"Cuts paperwork. Also the meeting short.","decision":"Feed a sheet into the cutter to slice an entire armor stack in half for one strike. Decide whether that cut is worth a card now.","weakness":"It occupies both Hands and consumes a card. Character DEF and Guard are not cut; light or absent Armor gives little benefit.","artCastIds":["ILL-FORM"],"artMode":"object","artBrief":"Hero view of a hefty desktop paper trimmer cutting a layered armor-like binder stack into two halves. Only the anonymous paper form’s two hands are needed to demonstrate the safe two-handed grip. Keep the implement unmistakably office equipment and the hands clear of the blade. Warm manila, brick red and charcoal relief, strong contact shadows, no human face, logos or gore.","artFile":"desktop-guillotine-review-v1.png","example":"The Nerfhammer has ATK 4. A power-2 Attack plus the Weapon's +1 gives 7. Against Ink Fist's DEF 3, Armor totaling 5 and Guard 1, cutting Armor to 2 leaves 1 damage.","ruling":"Calculate matching Armor after any individually ignored piece, halve it once, then apply Piercing. The permission expires after the next Attack or turn end. Its once-per-Yell limit survives ready effects.","exampleCheck":{"kind":"halve","printed":2,"atk":4,"bonus":1,"def":3,"guard":1,"armor":5,"expected":1},"approvedPrototype":true,"prototypeArtFile":"desktop-guillotine-review-v1.png","sourceCategory":"Weapon"},"originalImage":"app/assets/cards/weapons/ddb-wpn-core-001_baseball-bat.webp","originalImageSha256":"fa93103d3604d95c40b9ce8141c7629d71843af95cffa8389c01acfdd0e78cfe","oldPng":"output/originals/DDB-WPN-CORE-001__baseball-bat__original.png","newPng":"output/rebuilt/DDB-WPN-CORE-001__desktop-guillotine__new.png","comparisonPng":"output/comparisons/DDB-WPN-CORE-001__comparison.png","retune":null,"artReady":true,"baselineNote":"Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.","categoryLabel":"Weapons","pngReady":true,"renderFingerprint":"c405b1d827052d8836b8fae30decb93efc3fb1ca92f1453e0d7956e34963f1ae","baselineReady":true}];window.CATEGORY_FACES=["\u003carticle class=\"study-card hybrid\" data-card-id=\"PF-P08\" data-card-type=\"Weapon\" aria-label=\"Desktop Guillotine Weapon prototype card\" style=\"--card-family:#b18b40;--card-tint:#f3e5c3;--card-back:#d8bd81;--card-ink:#74531c\">\n  \u003cdiv class=\"sheet-back\" aria-hidden=\"true\">\u003c/div>\u003cdiv class=\"sheet-front\">\n  \u003cheader class=\"card-heading\">\u003cspan class=\"series\">PAPER-FU · WEAPON\u003c/span>\u003ch2>Desktop Guillotine\u003c/h2>\u003c/header>\n  \u003cdiv class=\"family-tab\">WEAPON\u003c/div>\n  \u003cp class=\"quote\">“Cuts paperwork. Also the meeting short.”\u003c/p>\n  \u003cdiv class=\"art-stage\">\u003cimg src=\"art/desktop-guillotine-review-v1.png\" alt=\"Hero view of a hefty desktop paper trimmer cutting a layered armor-like binder stack into two halves. Only the anonymous paper form’s two hands are needed to demonstrate the safe two-handed grip. Keep the implement unmistakably office equipment and the hands clear of the blade. Warm manila, brick red and charcoal relief, strong contact shadows, no human face, logos or gore.\" decoding=\"async\">\u003c/div>\n  \u003cdiv class=\"stats\">\u003cdiv class=\"buy\">\u003cspan>BUY\u003csmall>FOCUS\u003c/small>\u003c/span>\u003cstrong class=\"\">5\u003c/strong>\u003c/div>\u003cdiv class=\"power\">\u003cspan>ATK BONUS\u003c/span>\u003cstrong class=\"\">+1\u003c/strong>\u003c/div>\u003cdiv class=\"utility\">\u003cspan>HANDS\u003c/span>\u003cstrong class=\"\">2\u003c/strong>\u003c/div>\u003c/div>\n  \u003csection class=\"rule-sheet\">\u003ch3>YELL \u003cspan>ONCE PER TURN\u003c/span>\u003c/h3>\u003cp>Once during your Yell, exhaust this Weapon and discard 1 card: your next Attack this turn treats the defender&#39;s total Armor DEF as half its value, rounded down.\u003c/p>\u003c/section>\n  \u003cfooter>\u003cspan>Weapon · Improvised · Exhaust\u003cbr>PF-P08 · REVIEW 01\u003c/span>\u003cspan class=\"focus-value\">\u003csmall>ON EQUIP\u003c/small>\u003cstrong>FOCUS +1\u003c/strong>\u003c/span>\u003c/footer>\n  \u003c/div>\u003c/article>"];window.DRAFT_FACES=[null];
+ window.showExport=(i,mode)=>{const r=CATEGORY_ROWS[i],original=r.origin==='existing'?'<img class="original-export" src="'+r.oldPng+'" alt="Original legacy card">':DRAFT_FACES[i];document.getElementById('export-root').innerHTML=mode==='new'?'<div class="png-stage">'+CATEGORY_FACES[i]+'</div>':mode==='baseline'?'<div class="png-stage">'+DRAFT_FACES[i]+'</div>':'<section class="comparison-stage"><h1>'+r.id+' · '+(i+1)+' / '+69+'</h1><div class="comparison-faces"><figure><figcaption>'+(r.origin==='existing'?'ORIGINAL CARD ART':'ORIGINAL WORKBOOK DRAFT')+'</figcaption><div class="old-stage">'+original+'</div></figure><figure><figcaption>REBUILT · '+r.card.name+'</figcaption><div class="png-stage">'+CATEGORY_FACES[i]+'</div></figure></div></section>';};window.exportReady=true;</script></body></html>

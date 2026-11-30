@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { cards, direction } from './cards.mjs';
 import { attacks as attackDrafts } from '../attacks/designs.mjs';
 import { defenses as defenseDrafts } from '../defenses/designs.mjs';
+import { designs as fullLibraryDesigns } from '../full-library/source.mjs';
 import { cardFront, escapeHtml as esc } from './card-face.mjs';
 
 const dir=path.dirname(fileURLToPath(import.meta.url));
@@ -16,12 +17,12 @@ if(cards.length!==12||new Set(cards.map(c=>c.id)).size!==12)throw new Error('Exp
 for(const c of cards){if(!c.artFile||!fs.existsSync(path.join(dir,'art',c.artFile)))throw new Error(c.id+' illustration is incomplete');}
 const sources=[...canonical.cards.map(c=>({id:c.catalogId,sourceName:c.name,family:c.subtype,origin:'canonical'})),...candidates.map(c=>({id:c.id,sourceName:c.name,family:c.subtype,origin:'worklist candidate'}))];
 if(new Set(sources.map(s=>s.id)).size!==646)throw new Error('646-slot uniqueness gate failed.');
-const allDesigns=[...new Map([...cards,...attackDrafts,...defenseDrafts].map(c=>[c.sourceCatalogId,c])).values()];
+const allDesigns=(await fullLibraryDesigns()).filter(c=>!c.retained);
 const slots=sources.map(s=>{const c=allDesigns.find(c=>c.sourceCatalogId===s.id);return {...s,designStatus:s.family==='Fighter'?'retained; locked to canonical source per user instruction':c?'drafted; awaiting category review':'not yet designed',prototypeId:c?.id??null,redesignedName:c?.name??null};});
 const retainedFighters=slots.filter(s=>s.family==='Fighter').length;
 const remaining=646-retainedFighters-allDesigns.length;
 const write=(name,text)=>fs.writeFileSync(path.join(dir,name),text.replace(/[ \t]+$/gm,'').trimEnd()+'\n','utf8');
-write('../coverage.json',JSON.stringify({totalSlots:646,retainedFighters,individuallyDesigned:allDesigns.length,remaining,pendingFreshIllustrationIds:allDesigns.filter(c=>c.artReused).map(c=>c.sourceCatalogId),userReviewedCategories:['Attack'],userReviewedCards:null,individuallyApproved:0,feedback:'User liked the Attack batch and requested Defense next. The combined list contains 83 Attacks and 53 Defenses. Defense category inspection, match testing and implementation remain pending; no production deployment is inferred.',implementedInRuntime:0,slots},null,2));
+write('../coverage.json',JSON.stringify({totalSlots:646,retainedFighters,individuallyDesigned:allDesigns.length,remaining,pendingFreshIllustrationIds:allDesigns.filter(c=>c.artReused).map(c=>c.sourceCatalogId),userAuthorizedAllRemaining:true,userReviewedCategories:['Attack','Defense'],userReviewedCards:null,individuallyApproved:0,feedback:'User liked the Attack batch and requested Defense next. The combined list contains 83 Attacks and 53 Defenses. Defense category inspection, match testing and implementation remain pending; no production deployment is inferred.',implementedInRuntime:0,slots},null,2));
 write('prototype.json',JSON.stringify({version:'Paper-Fu prototype review 01 / 0.3',direction,status:'Twelve illustrated tabletop prototypes for inspection. No production deployment or runtime integration.',cards},null,2));
 const faces=cards.map(cardFront);
 const css=['hybrid-frame.css','review-set.css'].map(f=>fs.readFileSync(path.join(dir,f),'utf8')).join('\n');

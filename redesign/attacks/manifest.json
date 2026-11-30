@@ -1,7 +1,7 @@
 {
-  "version": "Paper-Fu Attack review 01",
+  "version": "Paper-Fu full-library review 03",
   "category": "Attack",
-  "artifactStatus": "artwork complete; export/QA reports govern readiness",
+  "artifactStatus": "All category designs and illustration files present; render/QA evidence governs readiness",
   "completedArtwork": 83,
   "total": 83,
   "existing": 71,
@@ -32,15 +32,21 @@
       "index": 0,
       "id": "DDB-ATK-CORE-001",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Aftermarket Uppercut",
         "cost": 4,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "High",
+        "timing": "Turn",
         "rules": "If you bought a card during your last Ascend, this Attack may be declared as Mid instead.",
         "flavor": "Installed after purchase. Warranty immediately voided.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-P01",
@@ -88,7 +94,8 @@
           "secondGuard": 0,
           "expected": 2
         },
-        "approvedPrototype": true
+        "approvedPrototype": true,
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-001_aftermarket-uppercut.webp",
       "originalImageSha256": "8a4fcbe700f4c93ab6cec747047e8a9811097938b6d5c5e6deeb62c0b5d4e819",
@@ -96,21 +103,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-001__priority-stamp__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-001__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "0552c826a1571cea310673f5825b1b61b91190bbb6f73b0aabae010df428100d",
+      "baselineReady": true
     },
     {
       "index": 1,
       "id": "DDB-ATK-CORE-002",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Aisle-Seven Sweep",
         "cost": 5,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "Low",
+        "timing": "Turn",
         "rules": "If the target has exhausted Equipment, this Attack gains Piercing 1. If it Hits, you may ready one Equipment card you control.",
         "flavor": "Clean-up on aisle seven. Bring a mop and somebody who can block low.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-P02",
@@ -161,7 +179,8 @@
           "piercing": 0,
           "expected": 1
         },
-        "approvedPrototype": true
+        "approvedPrototype": true,
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-002_aisle-seven-sweep.webp",
       "originalImageSha256": "3238ed17cd2343e89fb472e85cb5347fbae50e22f153d4b8914031113b0e86fb",
@@ -169,21 +188,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-002__margin-cutter__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-002__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "ff4f5bcb2ff7b8a1e663157098736c7394565214829fa20520da065fa3c5b626",
+      "baselineReady": true
     },
     {
       "index": 2,
       "id": "DDB-ATK-CORE-003",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Ankle Invoice",
         "cost": 5,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "Low",
+        "timing": "Turn",
         "rules": "On Hit, choose one matching Armor or Gear card on the target. It provides 2 less DEF until end of turn.",
         "flavor": "Payment is due at the knees.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-P03",
@@ -232,7 +262,8 @@
           "piercing": 0,
           "expected": 1
         },
-        "approvedPrototype": true
+        "approvedPrototype": true,
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-003_ankle-invoice.webp",
       "originalImageSha256": "09eff196b7b75a38c6b57e267e858aeaa7ae59f6bdf00d5f2edaaf7a75e80447",
@@ -260,21 +291,32 @@
         "proposalStatus": "retune candidate",
         "reviewDisposition": "carry to playtest; not approved"
       },
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "545e2a1940d0ef575ea387aed0139b8efd6c3795922510d48d25dd79e96ce3f1",
+      "baselineReady": true
     },
     {
       "index": 3,
       "id": "DDB-ATK-CORE-004",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Axe Kick",
         "cost": 6,
         "focus": 1,
-        "power": 4,
+        "stats": {
+          "Attack Power": "4"
+        },
         "zone": "Low",
+        "timing": "Turn",
         "rules": "If the defender plays a Defense card, this Attack gets +1 Attack Power after Defense is built.",
         "flavor": "What goes up must come down aggressively.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A004",
@@ -311,7 +353,8 @@
         "example": "Power 3 + ATK 3 = 6. Against DEF 4, Armor 2 and Guard 1, cut Armor to 0: deal 1; cutting Guard would still leave 0.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "004-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-004_axe-kick.webp",
       "originalImageSha256": "343d1c28f07eab8dce5910a2c6ae4fc1833f288ee82f1c1d386e4ea5286c2c2e",
@@ -319,21 +362,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-004__redundancy-axe-kick__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-004__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "b5d42b3baf7935d97930ca329135423e1b3ce1b957e2554a54fd306efcef635a",
+      "baselineReady": true
     },
     {
       "index": 4,
       "id": "DDB-ATK-CORE-005",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Back Kick",
         "cost": 7,
         "focus": 1,
-        "power": 4,
+        "stats": {
+          "Attack Power": "4"
+        },
         "zone": "Low",
+        "timing": "Turn",
         "rules": "If this is your first Attack this turn, it gets +2 Attack Power. After it resolves, your next Attack this turn gains Flow.",
         "flavor": "I can hit you without even looking at you.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A005",
@@ -370,7 +424,8 @@
         "example": "Store Basic Jab. After drawing the normal seven at Hide, add that Jab to finish with eight; Coffee would instead make six plus the stored Jab.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "005-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-005_back-kick.webp",
       "originalImageSha256": "68c8ec81cb1ac076a57bb6bb70f750becea9cb108cb1ae8a4c5d0c3f7fa45393",
@@ -378,21 +433,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-005__out-of-office-back-kick__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-005__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "f0dde9b69b7c2a734f4dd0ce734307db8ea34ed3fe3b4e31fe0c1d521f9bf233",
+      "baselineReady": true
     },
     {
       "index": 5,
       "id": "DDB-ATK-CORE-006",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Backfist",
         "cost": 4,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "High",
+        "timing": "Turn",
         "rules": "If you played a Defense since your last turn, this Attack gets +1 Attack Power.",
         "flavor": "Focus is the key to success",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A006",
@@ -429,7 +495,8 @@
         "example": "Put High Guard from discard on top of the deck, then this on top. Your next two draws are Backfist then High Guard; the draw count is unchanged.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "006-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-006_backfist.webp",
       "originalImageSha256": "bf099e2b434ac146c0fee9c5a60b8c0ae490da75ae118406572f6877a1d50a50",
@@ -437,21 +504,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-006__blind-copy-backfist__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-006__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "567f94b0638de3065051d31b5d77746aa61fed8e8dbb87b8adc92281388fd847",
+      "baselineReady": true
     },
     {
       "index": 6,
       "id": "DDB-ATK-CORE-007",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Backleg Side, Turning Side",
         "cost": 5,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "Low",
+        "timing": "Turn",
         "rules": "On Hit, the target's next Attack this round gets −1 Attack Power.",
         "flavor": "Train hard, fight easy",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A007",
@@ -489,7 +567,8 @@
         "example": "Follow a Low Swivel-Chair Side Kick with a High Power-2 Attack at ATK 3: total 7 before the defender's protection.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "007-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-007_backleg-side-turning-side.webp",
       "originalImageSha256": "c71f470a49ecbe0a772d69330a9f38fcf3f81d79adce65c21e8f33c5a744d52b",
@@ -497,21 +576,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-007__swivel-chair-side-kick__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-007__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "a7440c37d7fb2bb3115bfc6bb41f5a43210c3df99d33312a05e3714fefb40082",
+      "baselineReady": true
     },
     {
       "index": 7,
       "id": "DDB-ATK-CORE-008",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Budget-Cut Backfist",
         "cost": 3,
         "focus": 1,
-        "power": 2,
+        "stats": {
+          "Attack Power": "2"
+        },
         "zone": "High",
+        "timing": "Turn",
         "rules": "If you spent Focus on a card earlier this turn, gain 1 Focus after this resolves.",
         "flavor": "The budget was reduced. The fist remained fully funded.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A008",
@@ -548,7 +638,8 @@
         "example": "At ATK 3 against DEF 4, total 6 deals 2. Take the budget cut: total 5 deals 1 and generates 1 Focus.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "008-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-008_budget-cut-backfist.webp",
       "originalImageSha256": "0097db12e447497b94d0f05eabe188b027d643154072c4389f7b91276065cf20",
@@ -556,21 +647,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-008__budget-cut-backfist__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-008__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "f54a7f2e696e74505586875f25ff8b79358d54c39e95b968d1087965a6eadaea",
+      "baselineReady": true
     },
     {
       "index": 8,
       "id": "DDB-ATK-CORE-009",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Centerline Breaker",
         "cost": 6,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "Mid",
+        "timing": "Turn",
         "rules": "If the target has matching Armor, this Attack gains Piercing 2.",
         "flavor": "The armor was rated for impacts. This is paperwork.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A009",
@@ -608,7 +710,8 @@
         "example": "Power 2 + ATK 3 = 5 against DEF 4 and Armor 3. Ignore all three Armor for 1 damage before Barrier; remove one remaining Barrier afterward.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "009-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-009_centerline-breaker.webp",
       "originalImageSha256": "478abe5a7e461254e0cc213ea36d0acda0daff7db9674366df2481bc47dc17ba",
@@ -636,21 +739,32 @@
         "proposalStatus": "retune candidate",
         "reviewDisposition": "carry to playtest; not approved"
       },
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "dcbd76b0c2c7ad9cb5cf647941a4185d27840b20fb96c9d89f1e604c67430f35",
+      "baselineReady": true
     },
     {
       "index": 9,
       "id": "DDB-ATK-CORE-010",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Certified Palm Stamp",
         "cost": 4,
         "focus": 1,
-        "power": 2,
+        "stats": {
+          "Attack Power": "2"
+        },
         "zone": "High",
+        "timing": "Turn",
         "rules": "If you completed a Belt Exam task this round, this Attack gets +2 Attack Power. If it is your first normal Attack this turn and it Hits, gain 1 Focus.",
         "flavor": "Approved, denied, and delivered directly to the forehead.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A010",
@@ -688,7 +802,8 @@
         "example": "Reveal High Guard. Power 2 becomes 4; ATK 3 gives total 7. The guard remains in hand for a later incoming Attack.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "010-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-010_certified-palm-stamp.webp",
       "originalImageSha256": "e9310a7037b5908ab8617f85b9e85a9cae9d7b491d4b9538f0dbc80729be3b29",
@@ -696,21 +811,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-010__notarized-palm__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-010__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "503c76a93a7be9522e034c59863c6c51513d274d0bbff316e0872e31909de41e",
+      "baselineReady": true
     },
     {
       "index": 10,
       "id": "DDB-ATK-CORE-011",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Courtesy-Counter Knee",
         "cost": 4,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "Mid",
+        "timing": "Turn",
         "rules": "If you Blocked since your last turn, this Attack gets +1 Attack Power.",
         "flavor": "Thank you for waiting. Your knee is now being processed.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A011",
@@ -748,7 +874,8 @@
         "example": "Block Bob with High Guard, then destroy that guard from your discard when declaring this Attack against Bob; draw one after the knee resolves.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "011-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-011_courtesy-counter-knee.webp",
       "originalImageSha256": "f88499bbe2a7d7e35f8414286b5092e29f328c730d5559d37279c6b13523aeb0",
@@ -756,21 +883,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-011__service-desk-knee__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-011__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "49ae7e3c4af59b5fca6af4cd9d9a1c3bb24fe357e5d613a790cf0cf97d3b6638",
+      "baselineReady": true
     },
     {
       "index": 11,
       "id": "DDB-ATK-CORE-012",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Courtesy-Notice Knee",
         "cost": 5,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "Mid",
+        "timing": "Turn",
         "rules": "On Hit, choose one: the target's next Item this round costs 1 more Focus; or the target's next Defense this round gets −1 Guard.",
         "flavor": "This notice is nonbinding, except for the knee-shaped part.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A012",
@@ -808,7 +946,8 @@
         "example": "A Guard-2 Defense under notice gives Guard 1 unless its player discards another hand card; the notice is then gone.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "012-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-012_courtesy-notice-knee.webp",
       "originalImageSha256": "6c43b8d41e5a4e7e3af14740bb94f42208a26a53fad70ddf552b3fa00abacc2f",
@@ -816,21 +955,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-012__final-notice-knee__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-012__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "a1b3078efe4f6794fd71dc00630d48c2f727f00989577a468b47ebc992b28af1",
+      "baselineReady": true
     },
     {
       "index": 12,
       "id": "DDB-ATK-CORE-013",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Defensive Front Kick",
         "cost": 6,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "Low",
+        "timing": "Reaction / Turn",
         "rules": "Reaction — after a Mid or Low Attack targeting you resolves, you may play this card against that attacker. If played this way, it gets +1 Attack Power.",
         "flavor": "Speed is nothing without precision",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A013",
@@ -868,7 +1018,8 @@
         "example": "High Guard Blocks. Use the once-per-round Reversal for this kick, then return High Guard to hand; it can defend a later incoming strike.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "013-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-013_defensive-front-kick.webp",
       "originalImageSha256": "c0f719c73b14306c1fe524822276a464fbf9db31f0e00980757a9f3ee05ce665",
@@ -876,21 +1027,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-013__doorstop-front-kick__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-013__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "9bb6dd47b12ca63ef58fa64b02819a613b99bc23f4bd8259e9eeab7a0cd569e5",
+      "baselineReady": true
     },
     {
       "index": 13,
       "id": "DDB-ATK-CORE-014",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Defensive Side Kick",
         "cost": 5,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "Low",
+        "timing": "Turn",
         "rules": "If you Blocked an Attack this round, this Attack gets +2 Attack Power.",
         "flavor": "Courage is the foundation of skill",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A014",
@@ -927,7 +1089,8 @@
         "example": "In a three-player match, Hit one opponent for 2 and deal 1 direct damage to the other opposing active fighter.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "014-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-014_defensive-side-kick.webp",
       "originalImageSha256": "f6e3917b621a7cfbc1d61a58014ab09c1a7ca0838d5cf8644501af31ed684658",
@@ -935,21 +1098,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-014__reply-all-side-kick__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-014__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "ee54a4e83e2aa6e310771c5270892155e492e1fa8dcdf1b5c834db3441bfb41f",
+      "baselineReady": true
     },
     {
       "index": 14,
       "id": "DDB-ATK-CORE-015",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Discount Dim Mak",
         "cost": 5,
         "focus": 2,
-        "power": 2,
+        "stats": {
+          "Attack Power": "2"
+        },
         "zone": "Any",
+        "timing": "Turn",
         "rules": "On Hit, choose one: the target loses Tempo for this round; or gain 1 Focus.",
         "flavor": "Five-point palm technique? Best I can do is three.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A015",
@@ -987,7 +1161,8 @@
         "example": "Power 1 + ATK 3 = 4 against DEF 4. Ignore three DEF and calculate 3 damage, then cap it at 2; Guard 2 would instead leave 1.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "015-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-015_discount-dim-mak.webp",
       "originalImageSha256": "f79fc31502a44335264a53cabad3dd0026c0364da4ccd911f98f76683cbe8cd7",
@@ -995,21 +1170,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-015__discount-dim-mak__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-015__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "e607881805269d2c3de88bb0cb49ae7bdeadc4acdc88b462212653c24238f465",
+      "baselineReady": true
     },
     {
       "index": 15,
       "id": "DDB-ATK-CORE-016",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Double Punch",
         "cost": 5,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "Mid",
+        "timing": "Turn",
         "rules": "For Combo requirements, this card counts as two consecutive Punch steps. It awards normal Attack XP only once.",
         "flavor": "Fall down seven times, stand up eight",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A016",
@@ -1048,7 +1234,8 @@
         "example": "Reveal Basic Jab and High Guard: printed Power 2 becomes 6. ATK 3 makes 9; DEF 4 plus Guard 2 leaves 3 damage.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "016-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-016_double-punch.webp",
       "originalImageSha256": "2954e656ae16bc7283665eee99f9eef6b1baa1b5ddd68bcbbb8472897829ba98",
@@ -1056,21 +1243,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-016__two-factor-punch__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-016__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "cdbe2ad541df495db84a46dfa31d83834e1f0a39f10a9b9735571e4cec529c18",
+      "baselineReady": true
     },
     {
       "index": 16,
       "id": "DDB-ATK-CORE-017",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Dragon Tail Sweep",
         "cost": 5,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "Low",
+        "timing": "Turn",
         "rules": "On Hit, the target gets -2 Speed next round.",
         "flavor": "Everybody has a plan until the floor attacks.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A017",
@@ -1108,7 +1306,8 @@
         "example": "Exhaust a ready reactive shield before the window. Its printed Armor DEF stays active, but it cannot pay an exhaust cost until readied.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "017-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-017_dragon-tail-sweep.webp",
       "originalImageSha256": "d3c9201250ee4633a5ec51b60773cbf466127bc5a885c89bf9da63ec24512bbd",
@@ -1116,21 +1315,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-017__cable-management-sweep__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-017__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "7faa3240c18a996bb237607c5204caf8fc2d900ac7c6440d53484ed91221e9e6",
+      "baselineReady": true
     },
     {
       "index": 17,
       "id": "DDB-ATK-CORE-018",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Emotional Support Headbutt",
         "cost": 7,
         "focus": 1,
-        "power": 4,
+        "stats": {
+          "Attack Power": "4"
+        },
         "zone": "High",
+        "timing": "Turn",
         "rules": "If you have fewer cards in hand than the target, this Attack gets +2 Attack Power.",
         "flavor": "You are supported. They are concussed.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A018",
@@ -1169,7 +1379,8 @@
         "example": "At 20/25 HP, a Block restores you to 22. If the strike instead deals 1 damage, your HP stays 20.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "018-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-018_emotional-support-headbutt.webp",
       "originalImageSha256": "b022b45f9329340cdac7f6126577eab5e73f6b042e6c35f8c090b92db0a21cc4",
@@ -1177,21 +1388,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-018__emotional-support-headbutt__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-018__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "65a5e4560172ad8cba2347d09e6af26ba75453339175daa343bdaa719e8eb939",
+      "baselineReady": true
     },
     {
       "index": 18,
       "id": "DDB-ATK-CORE-019",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Escalator Dropkick",
         "cost": 5,
         "focus": 1,
-        "power": 4,
+        "stats": {
+          "Attack Power": "4"
+        },
         "zone": "Low",
+        "timing": "Turn",
         "rules": "If your Speed changed this round, this Attack gets Piercing 1.",
         "flavor": "Please hold the rail and abandon dignity.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A019",
@@ -1230,7 +1452,8 @@
         "example": "Power 2 + ATK 3 + Tempo 3 = 8. DEF 4 and Guard 2 leave 2 damage; protection totaling 8 Blocks and requires the discard.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "019-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-019_escalator-dropkick.webp",
       "originalImageSha256": "baa9ddedd1505979428e318588b11ae2b66e7d96bce1e4fe175399a0fa147105",
@@ -1238,21 +1461,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-019__upward-mobility-dropkick__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-019__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "4a6b0386f2991ffee95595b0e6309b31bb98e44d86e5c4003e3d5a80670d402a",
+      "baselineReady": true
     },
     {
       "index": 19,
       "id": "DDB-ATK-CORE-020",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Fire-Drill Feint",
         "cost": 5,
         "focus": 1,
-        "power": 2,
+        "stats": {
+          "Attack Power": "2"
+        },
         "zone": "Any",
+        "timing": "Turn",
         "rules": "Choose High, Mid, or Low when declared. If the defender commits a Defense that would Block this Attack, you may discard 1 card to change this Attack to one of the other two zones before Defense resolves.",
         "flavor": "The alarm is a distraction. The other distraction is your elbow.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A020",
@@ -1290,7 +1524,8 @@
         "example": "Declare High into Head Armor 3. Discard one card and change to Mid with no Armor; the played Guard 2 still applies to the new calculation.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "020-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-020_fire-drill-feint.webp",
       "originalImageSha256": "2dfd97f2be3c2bc2ae010b7d047cc17136e3f792292a6b14c4fc72c36506645c",
@@ -1298,21 +1533,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-020__fire-drill-feint__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-020__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "e1da33eef6cdef07f99a83b5d826444143d5c5986a61e69196c50e602c0973e4",
+      "baselineReady": true
     },
     {
       "index": 20,
       "id": "DDB-ATK-CORE-021",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Fire-Exit Flying Elbow",
         "cost": 5,
         "focus": 1,
-        "power": 4,
+        "stats": {
+          "Attack Power": "4"
+        },
         "zone": "Mid",
+        "timing": "Turn",
         "rules": "If a non-Honor Scene Change occurred this round, draw 1 card, then discard 1 card after this resolves.",
         "flavor": "Alarmed, illuminated, and somehow still locked.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A021",
@@ -1349,7 +1595,8 @@
         "example": "Hit under a Location that favors the defender, then replace it and resolve the new Location's On Reveal. Do not award another round of survival XP.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "021-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-021_fire-exit-flying-elbow.webp",
       "originalImageSha256": "2a8568019856705666434c504abf3049125399b1e6e9dc2ffdc9f9214e72fe5f",
@@ -1357,21 +1604,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-021__emergency-exit-elbow__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-021__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "a5dd7013e7e4565eeac1f6e021b3f1f6107e23036b7d6f3fede70b3bab7f4723",
+      "baselineReady": true
     },
     {
       "index": 21,
       "id": "DDB-ATK-CORE-022",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Flying Front Kick",
         "cost": 4,
         "focus": 1,
-        "power": 2,
+        "stats": {
+          "Attack Power": "2"
+        },
         "zone": "Mid",
+        "timing": "Turn",
         "rules": "If this is the second Attack you played this turn, it gets +1 Attack Power. After it resolves, gain 1 Focus.",
         "flavor": "Fight for your dreams, or be defeated by them",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A022",
@@ -1409,7 +1667,8 @@
         "example": "Set aside one card from a nonempty deck. Draw the normal seven at Hide and then add it: eight total. An empty deck sets aside nothing.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "022-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-022_flying-front-kick.webp",
       "originalImageSha256": "6deb85e49851096d5ae3174f566064d4c29fd01bf473df0159770f76ef6204d4",
@@ -1417,21 +1676,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-022__air-mail-front-kick__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-022__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "42dde3735d487e43c9cb29f0bc7ad3a2c4eeea2183df9138f6f11a186b00ea33",
+      "baselineReady": true
     },
     {
       "index": 22,
       "id": "DDB-ATK-CORE-023",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Flying Knee",
         "cost": 7,
         "focus": 1,
-        "power": 5,
+        "stats": {
+          "Attack Power": "5"
+        },
         "zone": "Mid",
+        "timing": "Turn",
         "rules": "On Hit, draw 1 card.",
         "flavor": "Gravity is just another opponent.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A023",
@@ -1469,7 +1739,8 @@
         "example": "Power 5 + ATK 3 against DEF 4 deals 4: draw two and destroy this. Guard 1 reduces damage to 3, so neither follow-up happens.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "023-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-023_flying-knee.webp",
       "originalImageSha256": "2661739a63447472ddd32166f28ba2cfa0eb3e77d09a3b70e81e0c29df668ac7",
@@ -1477,21 +1748,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-023__ceiling-tile-knee__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-023__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "2e93244e8d76020d777629509ae4d47479365a0e1b504216c0cf7e462a0b738e",
+      "baselineReady": true
     },
     {
       "index": 23,
       "id": "DDB-ATK-CORE-024",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Flying Spin Crescent Kick",
         "cost": 5,
         "focus": 1,
-        "power": 2,
+        "stats": {
+          "Attack Power": "2"
+        },
         "zone": "Any",
+        "timing": "Turn",
         "rules": "Choose its zone when declared. If you played a Jump or Spin Attack earlier this turn, draw 1 card after this resolves.",
         "flavor": "Train like you fight",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A024",
@@ -1529,7 +1811,8 @@
         "example": "Declare this High. Your next normally High Attack may instead declare Mid or Low, but cannot use High under this permission.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "024-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-024_flying-spin-crescent-kick.webp",
       "originalImageSha256": "d3e8b19da89cabc39aedd14f9c2c437f8b17525942403c1052bf59522c84895f",
@@ -1537,21 +1820,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-024__revolving-door-crescent__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-024__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "5f43ce8b5e580b422e8b645e1b5fa3213c819e25ca95d60fee46e18b53043c91",
+      "baselineReady": true
     },
     {
       "index": 24,
       "id": "DDB-ATK-CORE-025",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Front Jab",
         "cost": 4,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "High",
+        "timing": "Turn",
         "rules": "If this is your first Attack this turn, draw 1 card, then discard 1 card.",
         "flavor": "Master yourself before you master others",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A025",
@@ -1588,7 +1882,8 @@
         "example": "Open with this and four other hand cards: draw two and bottom-deck one, leaving five cards. As a later Attack it replaces no cards.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "025-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-025_front-jab.webp",
       "originalImageSha256": "16b209dc6e1887e394a5cf9100c7b4d8782c69756f94303e3b1be082a0aa6dbd",
@@ -1619,21 +1914,32 @@
         "proposalStatus": "retune candidate",
         "reviewDisposition": "carry to playtest; not approved"
       },
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "75fbd8a5e24491ab8765fc804016c8d58d881635e93ac53bad3b43e816f6cf57",
+      "baselineReady": true
     },
     {
       "index": 25,
       "id": "DDB-ATK-CORE-026",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Front Ridgehand",
         "cost": 4,
         "focus": 1,
-        "power": 2,
+        "stats": {
+          "Attack Power": "2"
+        },
         "zone": "High",
+        "timing": "Turn",
         "rules": "On Hit, the target's matching Armor provides 1 less DEF against your next Attack this turn.",
         "flavor": "Pain is temporary, pride is forever",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A026",
@@ -1671,7 +1977,8 @@
         "example": "Hit Mid and mark a Mid Armor worth 2. The next Mid Attack against that opponent ignores that 2, while Character DEF and Guard stay normal.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "026-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-026_front-ridgehand.webp",
       "originalImageSha256": "3a9cf063085834ca0ab1ae0ea3edb69319f6a530e8b2f37750d85a701910f882",
@@ -1679,21 +1986,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-026__folder-tab-ridgehand__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-026__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "5ad7befa7fc769b839fd9ee7a09e340ac37613a8ec6337095536a9bb176ceeae",
+      "baselineReady": true
     },
     {
       "index": 26,
       "id": "DDB-ATK-CORE-027",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Hammerfist",
         "cost": 5,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "Mid",
+        "timing": "Turn",
         "rules": "If the target has matching Armor, this Attack gets +1 Attack Power and gains Piercing 1.",
         "flavor": "When in doubt, become the hammer.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A027",
@@ -1731,7 +2049,8 @@
         "example": "A stapled opponent wants to play a fixed High Attack: discard another card to remove the staple, then declare High normally.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "027-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-027_hammerfist.webp",
       "originalImageSha256": "eb2217e6d2a7644e8eb5cd3821de57b20c1daaac9cfab7ab7c5ebe4c04421fd9",
@@ -1739,21 +2058,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-027__stapler-hammerfist__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-027__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "65c66197230a67481744c9b32877fe7312c47bc64d0bf599b716c8bb864e1c94",
+      "baselineReady": true
     },
     {
       "index": 27,
       "id": "DDB-ATK-CORE-028",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Helmet Check",
         "cost": 5,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "High",
+        "timing": "Turn",
         "rules": "If the target has matching Armor, this Attack ignores up to 2 DEF from Equipment.",
         "flavor": "Protective equipment has entered the negotiation.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A028",
@@ -1791,7 +2121,8 @@
         "example": "The defender has Head Armor 3 but no Defense to show: ignore those three Armor DEF. A Gear bonus or Armor in another applicable slot still works.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "028-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-028_helmet-check.webp",
       "originalImageSha256": "28ba2d37d392077ae6490d95fce0c7c3857c21c5ecbd67d0cf78329df1b05290",
@@ -1799,21 +2130,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-028__helmet-check__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-028__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "92669a5a65b4915ea0fe2f2fe738fc2b7dd47a414f27561236d20484fb8943b1",
+      "baselineReady": true
     },
     {
       "index": 28,
       "id": "DDB-ATK-CORE-029",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Hook Kick",
         "cost": 5,
         "focus": 1,
-        "power": 2,
+        "stats": {
+          "Attack Power": "2"
+        },
         "zone": "Low",
+        "timing": "Turn",
         "rules": "If you played another Low Attack earlier this turn, this Attack gets +2 Attack Power.",
         "flavor": "Be relentless in pursuit of greatness",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A029",
@@ -1850,7 +2192,8 @@
         "example": "Hit a fighter wearing Carbon Copy Clip and return the Clip to hand. Its passive or exhaust abilities are unavailable until it is legally equipped again.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "029-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-029_hook-kick.webp",
       "originalImageSha256": "242ecd3e519df8619b03d7722e6235c9d250e78b2e0ae167ab3c0ffdc0c9660a",
@@ -1858,21 +2201,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-029__binder-ring-hook-kick__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-029__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "257fe46008621aa3658f38f6e82311fc55caa45ab1630994cff148f4cc3d79b8",
+      "baselineReady": true
     },
     {
       "index": 29,
       "id": "DDB-ATK-CORE-030",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Hook Punch",
         "cost": 6,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "Mid",
+        "timing": "Turn",
         "rules": "If your previous Attack this turn was Blocked, this Attack gets +2 Attack Power.",
         "flavor": "Pain is weakness leaving the body",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A030",
@@ -1910,7 +2264,8 @@
         "example": "Basic Jab is Blocked and stays in play. Callback Hook Hits: return that Jab to hand; playing it again is a new Attack card play.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "030-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-030_hook-punch.webp",
       "originalImageSha256": "3710cecdf63d965c34c2b91e482550a6e89c8408b051e43da778c0ebe25d7d2a",
@@ -1918,21 +2273,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-030__callback-hook__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-030__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "8b87c2c5ad063ea3afd2a3cbe469db956a26ca7f6afcd69a9422572653a84172",
+      "baselineReady": true
     },
     {
       "index": 30,
       "id": "DDB-ATK-CORE-031",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Horizontal Elbow",
         "cost": 7,
         "focus": 1,
-        "power": 4,
+        "stats": {
+          "Attack Power": "4"
+        },
         "zone": "Mid",
+        "timing": "Turn",
         "rules": "If your previous card this turn was an Item or Consumable, this Attack gets +2 Attack Power.",
         "flavor": "Personal space has been revoked.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A031",
@@ -1970,7 +2336,8 @@
         "example": "Discard four remaining cards: gain the capped +3, making Power 5. At ATK 3 versus DEF 4 and Guard 2, deal 2.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "031-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-031_horizontal-elbow.webp",
       "originalImageSha256": "5e617f10bdff6573dd32c3edfb2426a6e5867f23c5fdaf3f53c1ad0b3dbb00ec",
@@ -1978,21 +2345,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-031__desk-clearing-elbow__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-031__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "47ac1219fa9c08a9014b8a0e3c341d56198236d099ff0c7c3deaa519633df763",
+      "baselineReady": true
     },
     {
       "index": 31,
       "id": "DDB-ATK-CORE-032",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Inside Crescent Kick",
         "cost": 5,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "High",
+        "timing": "Turn",
         "rules": "After this Attack resolves, you may discard 1 card to draw 1 card.",
         "flavor": "Adapt or be defeated",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A032",
@@ -2029,7 +2407,8 @@
         "example": "Inspect Attack, Kata, Junk; take the Kata and choose the order of the other two. With no Kata, all inspected cards stay on top.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "032-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-032_inside-crescent-kick.webp",
       "originalImageSha256": "d39d2a7b851d1ed53cebef1b50d9206b58261199278c6d35247d557d7565dd5a",
@@ -2037,21 +2416,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-032__in-tray-crescent__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-032__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "ade38dea0017828a10d09f1225072f2bbd39de19a6636cf5a93d9d2896e1383e",
+      "baselineReady": true
     },
     {
       "index": 32,
       "id": "DDB-ATK-CORE-033",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Knee Strike",
         "cost": 6,
         "focus": 1,
-        "power": 4,
+        "stats": {
+          "Attack Power": "4"
+        },
         "zone": "Low",
+        "timing": "Turn",
         "rules": "If the target has two or more permanent Equipment cards equipped, this Attack gets +1 Attack Power and gains Piercing 1.",
         "flavor": "The shortest path between two points is apparently your kneecap.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A033",
@@ -2089,7 +2479,8 @@
         "example": "Power 3 + ATK 3 versus DEF 4 and Armor 2 still deals 0 even when Unblockable; no Defense card is needed to stop it.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "033-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-033_knee-strike.webp",
       "originalImageSha256": "8f152d15d8bebfa3cd6e91b5002ce6f4be246d8f511cc1560f1247077f731141",
@@ -2097,21 +2488,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-033__under-desk-knee__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-033__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "64f5382f6986da5ddbbaed295072d34bd0e5ac3a8c904e36ed6fcb43660162f1",
+      "baselineReady": true
     },
     {
       "index": 33,
       "id": "DDB-ATK-CORE-034",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Knifehand Strike",
         "cost": 4,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "Mid",
+        "timing": "Turn",
         "rules": "On Hit, choose one matching Armor or Gear card on the target. It provides 1 less DEF until end of turn.",
         "flavor": "The hand is empty. The warranty is void.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A034",
@@ -2149,7 +2551,8 @@
         "example": "Remove two Barrier: Power 2 + ATK 3 - modifier 2 = total 3. DEF 4 Blocks the chop, but both Barrier stacks are gone and printed Power remains 2.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "034-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-034_knifehand-strike.webp",
       "originalImageSha256": "53b8825c414a8ce638b93b5f0b10b52f970d271e30c8769b095b1b0646c1b50a",
@@ -2157,21 +2560,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-034__letter-opener-chop__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-034__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "e1cded21c4ae3863e9e80b5ac76c0941f198c6831b4c755a3a53d0a13365a5fa",
+      "baselineReady": true
     },
     {
       "index": 34,
       "id": "DDB-ATK-CORE-035",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Liver Shot",
         "cost": 6,
         "focus": 1,
-        "power": 4,
+        "stats": {
+          "Attack Power": "4"
+        },
         "zone": "Mid",
+        "timing": "Turn",
         "rules": "On Hit, the target's next Attack this round gets −2 Attack Power.",
         "flavor": "The body keeps receipts.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A035",
@@ -2209,7 +2623,8 @@
         "example": "Hit a fighter with a Weapon, Armor and Gear: gain the capped 2 Focus. Against only one equipped card gain 1.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "035-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-035_liver-shot.webp",
       "originalImageSha256": "60e6cc707dd336b6739881a419d93d9af956d807a5104d2ac96ff9f6aa4a9213",
@@ -2217,21 +2632,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-035__expense-report-body-shot__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-035__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "7bfe79f95d0b150dd93ccdc6e92b3b864c6da70428a0495ee7479ea8eef047d0",
+      "baselineReady": true
     },
     {
       "index": 35,
       "id": "DDB-ATK-CORE-036",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Loading-Dock Lunge",
         "cost": 4,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "Mid",
+        "timing": "Turn",
         "rules": "If you have a Weapon equipped, this Attack gains Flow.",
         "flavor": "Freight comes in. Poor decisions go out.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A036",
@@ -2269,7 +2695,8 @@
         "example": "Discard Desktop Guillotine with printed +1 ATK: Power 2 + ATK 3 + shipment 1 = 6. Draw one after combat; do not gain its on-equip Focus.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "036-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-036_loading-dock-lunge.webp",
       "originalImageSha256": "caab35329bfaa2240e739c425987b30221ee1c17c524674152cb65786583245b",
@@ -2277,21 +2704,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-036__loading-dock-lunge__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-036__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "e4bb8b096306f9497c7483e75ccf6101f9bac305c02c50d6fe7bfca6d47b1837",
+      "baselineReady": true
     },
     {
       "index": 36,
       "id": "DDB-ATK-CORE-037",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Mall Ninja Flying Side Kick",
         "cost": 7,
         "focus": 1,
-        "power": 4,
+        "stats": {
+          "Attack Power": "4"
+        },
         "zone": "Low",
+        "timing": "Turn",
         "rules": "If you have an Improvised Weapon equipped, this Attack gets +2 Attack Power.",
         "flavor": "The kiosk never saw it coming.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A037",
@@ -2330,7 +2768,8 @@
         "example": "Exhaust an equipped +1 Weapon: Power 3 + ATK 3 + passive 1 + burst 2 = 9. Its other exhaust ability is then unavailable until readied.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "037-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-037_mall-ninja-flying-side-kick.webp",
       "originalImageSha256": "b9a3d25e8bfd743590e48a980b225310149fa7553594bf4bd9072509a7349560",
@@ -2338,21 +2777,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-037__mall-ninja-flying-side-kick__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-037__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "09f99c028b6eecf501088746a4fcaa7c45b5ef940119c4cdf85e62f27aab53b6",
+      "baselineReady": true
     },
     {
       "index": 37,
       "id": "DDB-ATK-CORE-038",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Outside Crescent Kick",
         "cost": 5,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "Mid",
+        "timing": "Turn",
         "rules": "On Hit, the target gets -1 Speed next round.",
         "flavor": "Fight with honor, win with respect",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A038",
@@ -2389,7 +2839,8 @@
         "example": "After the kick, discard Basic Jab from hand and return Breathing Drill from discard. Your hand size stays the same, but you can play the drill.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "038-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-038_outside-crescent-kick.webp",
       "originalImageSha256": "eb42c75ec0b4943a5fca169c86f2928e87f1872779b012869e6d6592c4a5b976",
@@ -2397,21 +2848,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-038__out-tray-crescent__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-038__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "9b53568d1cf429c5286484d863114f0ac3414efabd2bb79821906df0bc277c95",
+      "baselineReady": true
     },
     {
       "index": 38,
       "id": "DDB-ATK-CORE-039",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Overhand Right",
         "cost": 7,
         "focus": 1,
-        "power": 4,
+        "stats": {
+          "Attack Power": "4"
+        },
         "zone": "High",
+        "timing": "Turn",
         "rules": "If the defender plays no Defense card, this Attack gets +2 Attack Power.",
         "flavor": "Special delivery.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A039",
@@ -2449,7 +2911,8 @@
         "example": "Spend two Focus: Power 4 + ATK 3 + allocation 2 = 9. DEF 4 and Guard 2 leave 3 damage; those two Focus cannot also buy a card.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "039-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-039_overhand-right.webp",
       "originalImageSha256": "ba45a7667826e1316897311e4576965dd352705b09f7797b31d7718201ab5209",
@@ -2457,21 +2920,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-039__overhead-allocation__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-039__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "f37ed4cc28b0a5f1c0b28b4fb5ce03086ececbae25bf835f11399f4fd71f7130",
+      "baselineReady": true
     },
     {
       "index": 39,
       "id": "DDB-ATK-CORE-040",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Overtime Open-Palm",
         "cost": 6,
         "focus": 1,
-        "power": 5,
+        "stats": {
+          "Attack Power": "5"
+        },
         "zone": "High",
+        "timing": "Turn",
         "rules": "If you generated at least 5 Focus this turn, this Attack gets +1 Attack Power.",
         "flavor": "The shift ends when the palm says it ends.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A040",
@@ -2509,7 +2983,8 @@
         "example": "Play this as your last hand card, then draw a Kata and an Attack. You may use the Kata this Yell, but must hold or discard the Attack.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "040-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-040_overtime-open-palm.webp",
       "originalImageSha256": "1ca607c5ede2aaee3b1cc57cbfaaeb7d543fc4428a98513646b3316bd722af94",
@@ -2517,21 +2992,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-040__overtime-open-palm__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-040__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "b8535de002322da5c586fbe67988ebb355aa81ce03badd4a73237e02bd4d0a11",
+      "baselineReady": true
     },
     {
       "index": 40,
       "id": "DDB-ATK-CORE-041",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Palm Heel Strike",
         "cost": 4,
         "focus": 2,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "High",
+        "timing": "Turn",
         "rules": "On Hit, gain 1 Focus. Once per turn.",
         "flavor": "Open hand. Closed case.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A041",
@@ -2569,7 +3055,8 @@
         "example": "Destroy Bad Habit: Power 2 becomes 4. ATK 3 gives 7 against DEF 4 for 3 damage before guards or Armor.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "041-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-041_palm-heel-strike.webp",
       "originalImageSha256": "559605de63bfc033d434730354e0579986ca5dc8f9820c4fbfdc3e064ac0368c",
@@ -2577,21 +3064,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-041__severance-palm__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-041__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "578d33763ac2627901cf356eabeb6b553b4672c58e96fb78ed9b836f5fd002e2",
+      "baselineReady": true
     },
     {
       "index": 41,
       "id": "DDB-ATK-CORE-042",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Pop-up Roundhouse Kick",
         "cost": 5,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "Mid",
+        "timing": "Turn",
         "rules": "On Hit, draw 1 card, then discard 1 card.",
         "flavor": "Victory belongs to the most resilient",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A042",
@@ -2629,7 +3127,8 @@
         "example": "The roundhouse is Blocked. Put it on top of the deck; the next normal draw takes this Attack instead of an unknown card.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "042-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-042_pop-up-roundhouse-kick.webp",
       "originalImageSha256": "72be112a46defcf5c984bb2d55fad84ff63b2e9abd27e03c1c1c3198211603ab",
@@ -2637,21 +3136,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-042__pop-up-roundhouse__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-042__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "af0113e644354a8edf149d4060471bfe761fb0b8527994bcb7952749d22fd2d8",
+      "baselineReady": true
     },
     {
       "index": 42,
       "id": "DDB-ATK-CORE-043",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Punch-Clock Uppercut",
         "cost": 6,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "High",
+        "timing": "Turn",
         "rules": "If the card you played immediately before this was a Kata or Item, this Attack gets +1 Attack Power. If it Hits after you played an Item, the target gets −1 Speed until the next Honor Phase.",
         "flavor": "Clock in. Clock out. Clock somebody directly upward.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A043",
@@ -2688,7 +3198,8 @@
         "example": "After the uppercut, two later Power-2 Attacks each become Power 3. A Priority Stamp repeat does not spend a second clock token.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "043-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-043_punch-clock-uppercut.webp",
       "originalImageSha256": "a5f1414a3af6ab0db75c0fd7bd5003bf0796b0e46309924ab8ed210e26f52c56",
@@ -2696,21 +3207,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-043__punch-clock-uppercut__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-043__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "5dc3f78820d511145e39d25cd7f391ec7c91c441842fe1a1ca1e174ffe919a88",
+      "baselineReady": true
     },
     {
       "index": 43,
       "id": "DDB-ATK-CORE-044",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Question Mark Kick",
         "cost": 6,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "Any",
+        "timing": "Turn",
         "rules": "After you declare a zone but before a Defense card is played, you may change this Attack to a different zone.",
         "flavor": "Surprise has entered the chat.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A044",
@@ -2748,7 +3270,8 @@
         "example": "The target refuses to show a Defense. This gains Flow; if it is your first resolved Flow Attack this turn, draw one after combat.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "044-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-044_question-mark-kick.webp",
       "originalImageSha256": "cb98c2b4568d5ccdd8d7a9646266cbfd54ad10da8fd0488ac7e68bd4920abb97",
@@ -2756,21 +3279,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-044__clarification-kick__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-044__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "f83596e9539c71dad95924d96d665e01cfab98f5a49d7d843d6e8d319893f462",
+      "baselineReady": true
     },
     {
       "index": 44,
       "id": "DDB-ATK-CORE-045",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Rear Hand Punch",
         "cost": 5,
         "focus": 1,
-        "power": 4,
+        "stats": {
+          "Attack Power": "4"
+        },
         "zone": "Mid",
+        "timing": "Turn",
         "rules": "If you played a Punch earlier this turn, this Attack gets +1 Attack Power.",
         "flavor": "Strength is built with discipline.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A045",
@@ -2808,7 +3342,8 @@
         "example": "Place a printed Power-5 Attack on the deck. This Mid strike uses Power 5; that heavy Attack is still the next draw, with its own rules unused.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "045-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-045_rear-hand-punch.webp",
       "originalImageSha256": "d8e8f165ada1f943c94ff46a27bbdafd7784769f1ba0cd107f12992dd14df673",
@@ -2816,21 +3351,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-045__carbon-back-straight__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-045__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "76096810bfb3e8ed6c4e314a20602ae6e6611d3a28c31e5fb0eaa1d4c0574ff1",
+      "baselineReady": true
     },
     {
       "index": 45,
       "id": "DDB-ATK-CORE-046",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Rear Thrust Kick",
         "cost": 6,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "Low",
+        "timing": "Turn",
         "rules": "If you were Hit since your last turn, this Attack gets +2 Attack Power.",
         "flavor": "A true warrior never stops learning",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A046",
@@ -2868,7 +3414,8 @@
         "example": "Hit and move one Bad Habit from the opponent's discard onto their deck. Their next draw takes that Bad Habit unless another effect changes the order.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "046-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-046_rear-thrust-kick.webp",
       "originalImageSha256": "cdfc241db61f391ff228a8f7f4a1c2571406d892c1afaf5a269afdcb939ae6e3",
@@ -2876,21 +3423,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-046__return-address-thrust__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-046__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "ce9dadfd5c4f70c16a11b23eea0bcbc6593e139cb4f6235650709614fcea24cb",
+      "baselineReady": true
     },
     {
       "index": 46,
       "id": "DDB-ATK-CORE-047",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Receipt-Roll Jab",
         "cost": 2,
         "focus": 1,
-        "power": 1,
+        "stats": {
+          "Attack Power": "1"
+        },
         "zone": "High",
+        "timing": "Turn",
         "rules": "If this is your first Attack this turn and it Hits, gain 1 Focus.",
         "flavor": "A small charge, itemized at knuckle level.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A047",
@@ -2927,7 +3485,8 @@
         "example": "With a +1 Weapon, Power 1 + ATK 3 + Weapon 1 beats DEF 4 for 1. Bottom-deck Bad Habit for one extra Focus.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "047-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-047_receipt-roll-jab.webp",
       "originalImageSha256": "22d048c55623d88a82ca9cb02394ea16acf781840e449bc0cbbe7d31a5750bd7",
@@ -2935,21 +3494,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-047__receipt-roll-jab__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-047__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "5bb13d51943f270ee1c72d650a553726be576fd7ac366716fb030c34040e3720",
+      "baselineReady": true
     },
     {
       "index": 47,
       "id": "DDB-ATK-CORE-048",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Refundable Elbow",
         "cost": 5,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "Mid",
+        "timing": "Turn",
         "rules": "If played as a Reversal, this Attack gets +2 Attack Power. If it Hits, the target's next Attack this round gets −1 Attack Power.",
         "flavor": "The receipt says ‘all impacts final.’",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A048",
@@ -2987,7 +3557,8 @@
         "example": "Pay one Focus: Power 2 becomes 4. If defense totals at least 7 against ATK 3, it Blocks and returns the deposit; a Hit does not.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "048-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-048_refundable-elbow.webp",
       "originalImageSha256": "52b980a879f54cef26598d68257d7a2ef3a31e961e03eecbee05c87c7454b0bc",
@@ -2995,21 +3566,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-048__refundable-elbow__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-048__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "678b73af2f052c4cd3fcb369b929ca5b67d129ac3b0a4c840d28e02290b0647e",
+      "baselineReady": true
     },
     {
       "index": 48,
       "id": "DDB-ATK-CORE-049",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Reverse Punch",
         "cost": 6,
         "focus": 1,
-        "power": 4,
+        "stats": {
+          "Attack Power": "4"
+        },
         "zone": "Mid",
+        "timing": "Turn",
         "rules": "If you played a Kata this turn, this Attack gets +2 Attack Power.",
         "flavor": "Hips first. Regret later.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A049",
@@ -3047,7 +3629,8 @@
         "example": "Your printed ATK is 2 and the target's is 4. Power 2 uses their 4 for total 6; ignore your equipped Weapon's bonus.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "049-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-049_reverse-punch.webp",
       "originalImageSha256": "e326b083fa4f1c0c3a7a434cf65eeaa18c78dccb01a85cb63c11c1393db2b581",
@@ -3055,21 +3638,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-049__reverse-charge-punch__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-049__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "2dd1c29647ff98799bdbc23cb24cd5d3828904c09869596d159f88d8d57d28e9",
+      "baselineReady": true
     },
     {
       "index": 49,
       "id": "DDB-ATK-CORE-050",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Roundhouse Kick",
         "cost": 4,
         "focus": 1,
-        "power": 2,
+        "stats": {
+          "Attack Power": "2"
+        },
         "zone": "Any",
+        "timing": "Turn",
         "rules": "If you declare a different zone than your previous Attack this turn, this Attack gets +1 Attack Power.",
         "flavor": "The true warrior fights within",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A050",
@@ -3107,7 +3701,8 @@
         "example": "Bottom-deck a played Breathing Drill, then draw one. If the deck was empty, that draw takes the returned drill; the once-per-turn limit prevents looping.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "050-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-050_roundhouse-kick.webp",
       "originalImageSha256": "383a8484a099d9013c3346de2a3320a14efc4edd1ad3561ac6384721f6279381",
@@ -3115,21 +3710,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-050__circular-memo-kick__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-050__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "4bf6d6eb9afe74e9ad0422327cb0aa2f3436b88bfe5088536f5abaf7957c500f",
+      "baselineReady": true
     },
     {
       "index": 50,
       "id": "DDB-ATK-CORE-051",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Second Opinion Straight",
         "cost": 4,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "Mid",
+        "timing": "Turn",
         "rules": "If this is your second normal Attack this turn, it gets +1 Attack Power. If it Hits, gain 1 Focus.",
         "flavor": "The first opinion was aggressive. The second brought a clipboard.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A051",
@@ -3166,7 +3772,8 @@
         "example": "Hit and inspect Attack plus Junk. Take the Attack and bottom-deck the Junk. If Blocked, inspect neither.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "051-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-051_second-opinion-straight.webp",
       "originalImageSha256": "afdc4710186f477212825688b15c84988974f75cbb206e6da83609be6367cd25",
@@ -3174,21 +3781,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-051__second-opinion-straight__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-051__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "5436cf61780ac5370ee3c3a0831aaf5d20160e71bfac784dc245e4ced3ef920b",
+      "baselineReady": true
     },
     {
       "index": 51,
       "id": "DDB-ATK-CORE-052",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Side Kick",
         "cost": 7,
         "focus": 1,
-        "power": 4,
+        "stats": {
+          "Attack Power": "4"
+        },
         "zone": "Low",
+        "timing": "Turn",
         "rules": "If this is your only Attack this turn, it gets +2 Attack Power.",
         "flavor": "Fear limits, courage frees",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A052",
@@ -3225,7 +3843,8 @@
         "example": "Finish with the kick. Your next incoming strike sees DEF 4 become 6. If you play another Attack first, the extra DEF is lost.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "052-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-052_side-kick.webp",
       "originalImageSha256": "b4050b5b17d2bf817993b84c990db1d3b6b75396fd7c0b32a834b9424786d71e",
@@ -3233,21 +3852,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-052__partition-side-kick__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-052__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "afa9a176357fc6c56fe7e7e4098782f42ded55b75960319c400861973b9ca8e6",
+      "baselineReady": true
     },
     {
       "index": 52,
       "id": "DDB-ATK-CORE-053",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Snap Front Kick",
         "cost": 5,
         "focus": 1,
-        "power": 4,
+        "stats": {
+          "Attack Power": "4"
+        },
         "zone": "Low",
+        "timing": "Turn",
         "rules": "On Hit, your next Attack this turn gains Flow. Once per turn.",
         "flavor": "Success is not final, failure is not fatal",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A053",
@@ -3284,7 +3914,8 @@
         "example": "Start with six cards and declare this: five remain, so Power becomes 3. Start with five: four remain, so Power stays 1 and it gains Flow.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "053-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-053_snap-front-kick.webp",
       "originalImageSha256": "8893579780f2dda37d34b26432cd1186eb11d585dd98c5c16c8d242dc8de53c5",
@@ -3292,21 +3923,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-053__rubber-band-snap-kick__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-053__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "8a6af924c9a4dae71660fc903348b5d60740ec0a4dfdc0476854ab42b8857a69",
+      "baselineReady": true
     },
     {
       "index": 53,
       "id": "DDB-ATK-CORE-054",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Spinning Backfist",
         "cost": 4,
         "focus": 1,
-        "power": 2,
+        "stats": {
+          "Attack Power": "2"
+        },
         "zone": "High",
+        "timing": "Turn",
         "rules": "If you attacked a different zone earlier this turn, your next Attack this turn gains Flow.",
         "flavor": "True power comes from within",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A054",
@@ -3344,7 +3986,8 @@
         "example": "Inspect a Kata, trade a hand-held Junk for it, and leave that Junk on top. Hand size stays constant and the next draw is known.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "054-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-054_spinning-backfist.webp",
       "originalImageSha256": "aafd66892f1baba843056c302a947a7993803487cb1fefdd0c40ef03067772e9",
@@ -3352,21 +3995,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-054__pivot-table-backfist__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-054__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "7f04c6feb6fdddc46bb4046ebb4a9d2c6d94198c988f56196fda7a637aec35d6",
+      "baselineReady": true
     },
     {
       "index": 54,
       "id": "DDB-ATK-CORE-055",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Spinning Elbow",
         "cost": 6,
         "focus": 1,
-        "power": 4,
+        "stats": {
+          "Attack Power": "4"
+        },
         "zone": "High",
+        "timing": "Turn",
         "rules": "If your previous Attack this turn Hit, draw 1 card, then discard 1 card after this resolves.",
         "flavor": "If you get dizzy, pretend it was tactical.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A055",
@@ -3404,7 +4058,8 @@
         "example": "Exhaust ready Carbon Copy Clip to choose Mid and gain Flow. Its Focus-copy activation is unavailable until it readies.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "055-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-055_spinning-elbow.webp",
       "originalImageSha256": "c13a908e4dd5fa94e757f95c52e98140d58d4baf5d2fff17fafbd7ea89c69e1e",
@@ -3412,21 +4067,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-055__office-chair-elbow__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-055__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "3c1cbe135a1e2725c3f767d8d0308efe91ee3603903081f2178feb46467851f7",
+      "baselineReady": true
     },
     {
       "index": 55,
       "id": "DDB-ATK-CORE-056",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Spinning Hook Kick",
         "cost": 6,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "Low",
+        "timing": "Turn",
         "rules": "If this follows a Mid or High Attack, it gets +2 Attack Power.",
         "flavor": "Your mind is the most dangerous weapon",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A056",
@@ -3463,7 +4129,8 @@
         "example": "Your total is 5 versus DEF 4 and Guard 1. Their Tempo raises defense to 6, but your +2 raises attack to 7 for 1 damage.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "056-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-056_spinning-hook-kick.webp",
       "originalImageSha256": "10dbd114f4d4bc6ee9de41e3c92b6e33025b12beeda5aba1ed2d577d5a717452",
@@ -3471,21 +4138,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-056__lanyard-hook-kick__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-056__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "ad1e8afbd401fd96547a87e7161bc97fa8e5b89674dcaa88ae96c943370eefe3",
+      "baselineReady": true
     },
     {
       "index": 56,
       "id": "DDB-ATK-CORE-057",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Superman Punch",
         "cost": 7,
         "focus": 1,
-        "power": 4,
+        "stats": {
+          "Attack Power": "4"
+        },
         "zone": "High",
+        "timing": "Turn",
         "rules": "If you played a Kata before this Attack, it gets +2 Attack Power. If it Hits, draw 1 card, then discard 1 card.",
         "flavor": "Up, up, and absolutely unnecessary.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A057",
@@ -3523,7 +4201,8 @@
         "example": "As the opening Attack, Power 5 becomes 2. After one earlier Attack play it stays 5; ATK 3 against DEF 4 then deals 4 before protection.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "057-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-057_superman-punch.webp",
       "originalImageSha256": "b5b1720cef4b664e609b6518ab6b72dd85d8a4e9438043eada2e1c816dd97b4f",
@@ -3531,21 +4210,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-057__executive-fly-in__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-057__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "dd86de349243a2c811e547dd5027c90edf20e1c0947012124e2acb624450200b",
+      "baselineReady": true
     },
     {
       "index": 57,
       "id": "DDB-ATK-CORE-058",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Swan Kick",
         "cost": 6,
         "focus": 1,
-        "power": 4,
+        "stats": {
+          "Attack Power": "4"
+        },
         "zone": "Low",
+        "timing": "Turn",
         "rules": "On Hit, your next Attack this turn may be declared as Any zone.",
         "flavor": "Elegant. Majestic. Extremely litigious.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A058",
@@ -3582,7 +4272,8 @@
         "example": "Follow a High Attack with this declared Low: gain Flow. Follow a Mid Attack and choose Low: no Flow is gained.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "058-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-058_swan-kick.webp",
       "originalImageSha256": "88de235257f37d15b1ae79b788d3ed1badccf041d6ec61e1d3307dbcbde8590e",
@@ -3590,21 +4281,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-058__letterhead-swan-kick__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-058__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "1d609264e1e8115cc0eff826c2b14616696164f0d63bd83b9c886e05f4671668",
+      "baselineReady": true
     },
     {
       "index": 58,
       "id": "DDB-ATK-CORE-059",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Switching Axe Kick",
         "cost": 6,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "High",
+        "timing": "Turn",
         "rules": "You may discard 1 card as an additional cost. If you do, this Attack gets +2 Attack Power.",
         "flavor": "In every defeat, there's a lesson",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A059",
@@ -3641,7 +4343,8 @@
         "example": "Against Head Armor 3 and no Low Armor, shift to Low and lose 1 Power. The net protection trade improves damage by 2 before other modifiers.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "059-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-059_switching-axe-kick.webp",
       "originalImageSha256": "34ab0d274b4c32ceee5b135ca907927c022e1d2146b5b2d23f1a3784e362a27c",
@@ -3649,21 +4352,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-059__change-order-axe-kick__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-059__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "6e016b778ee5961c730881d97ee20c62cca2cfc7659363e8751e9432d9c7424c",
+      "baselineReady": true
     },
     {
       "index": 59,
       "id": "DDB-ATK-CORE-060",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Teep (Push Kick)",
         "cost": 4,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "Low",
+        "timing": "Turn",
         "rules": "On Hit, the target's next Attack this round gets −1 Attack Power.",
         "flavor": "Nope. Back over there.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A060",
@@ -3700,7 +4414,8 @@
         "example": "The target normally adds +2 from Weapons. Its next Power-3 Attack at ATK 3 uses total 6 instead of 8; after that play the restriction is gone.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "060-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-060_teep-push-kick.webp",
       "originalImageSha256": "dfc3b1d263ab9440ac212a9f0c54de99b01f1044d0b3a0485f7e95e0845c3f9f",
@@ -3708,21 +4423,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-060__do-not-disturb-teep__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-060__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "03891d38fb131e75206b53aaca0a8ebd246374a1fa7ac84ef00f5cd39a7f1328",
+      "baselineReady": true
     },
     {
       "index": 60,
       "id": "DDB-ATK-CORE-061",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "The Blitz",
         "cost": 5,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "Mid",
+        "timing": "Turn",
         "rules": "After this Attack resolves, your next Attack this turn gains Flow.",
         "flavor": "A warrior's strength is in their heart",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A061",
@@ -3760,7 +4486,8 @@
         "example": "Commit two Attacks. Blitz uses Power 4, then the committed cards play normally. These are three card plays for Combos, not three copies of Blitz.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "061-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-061_the-blitz.webp",
       "originalImageSha256": "9fd6e3639df54198983a77c0f01b42ff0410c9ec0abbad30099d6906d799b6f8",
@@ -3768,21 +4495,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-061__inbox-blitz__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-061__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "ed658258ce70e9ea0a6afb14314be1e8c100f6ed3c0275006233cd821fa12cd8",
+      "baselineReady": true
     },
     {
       "index": 61,
       "id": "DDB-ATK-CORE-062",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Three-Gate Tour",
         "cost": 3,
         "focus": 1,
-        "power": 2,
+        "stats": {
+          "Attack Power": "2"
+        },
         "zone": "Any",
+        "timing": "Turn",
         "rules": "When you play this Attack, declare High, Mid, or Low for it. If it is the third different zone you have attacked while working on your Yellow Belt Exam, draw 1 card, then discard 1 card.",
         "flavor": "The official tour includes all exits, all entrances, and one accidental kick.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A062",
@@ -3819,7 +4557,8 @@
         "example": "Play High, then Mid, then this Low: draw one and optionally destroy one discarded Bad Habit. High, High, Low does not qualify.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "062-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-062_three-gate-tour.webp",
       "originalImageSha256": "56ca54df224d7dbd95b99f09ef258d089d31f5320029e24d1591b0971a647060",
@@ -3827,21 +4566,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-062__three-gate-tour__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-062__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "1a30b23e4bb762ab105399babe61efdb604b243ec2ba09b2fcb3a2b1ea7900e3",
+      "baselineReady": true
     },
     {
       "index": 62,
       "id": "DDB-ATK-CORE-063",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Three-Stamp Roundhouse",
         "cost": 5,
         "focus": 1,
-        "power": 4,
+        "stats": {
+          "Attack Power": "4"
+        },
         "zone": "High",
+        "timing": "Turn",
         "rules": "If this completes a requirement of your active Belt Exam, gain 1 Focus after it resolves.",
         "flavor": "Approved, approved, and aggressively approved.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A063",
@@ -3879,7 +4629,8 @@
         "example": "An earlier Punch, earlier Kick and played Breathing Drill authorize Power 5. Without an earlier Kick, this stays Power 2 even though it is itself a Kick.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "063-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-063_three-stamp-roundhouse.webp",
       "originalImageSha256": "49766e0a6b7fa01b52339518e27ee10d3bf3342652e7443d0368e054bc7a4aa2",
@@ -3887,21 +4638,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-063__three-stamp-roundhouse__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-063__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "280c4c58b279fab68f94edf21fe0d1cc92884244790f44809851ec5e946974f3",
+      "baselineReady": true
     },
     {
       "index": 63,
       "id": "DDB-ATK-CORE-064",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Tornado Crescent Kick",
         "cost": 6,
         "focus": 2,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "High",
+        "timing": "Turn",
         "rules": "On Hit, choose one: gain 1 Focus; or draw 1 card, then discard 1 card.",
         "flavor": "Every challenge is an opportunity to grow",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A064",
@@ -3939,7 +4701,8 @@
         "example": "Discard two normal cards: Power 2 becomes 4 and this gains Flow. After the first Flow Attack resolves, draw one under the normal once-per-turn rule.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "064-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-064_tornado-crescent-kick.webp",
       "originalImageSha256": "b9cc02f7540be1a0eda5324889c344903431bc89ba45e1d793311c8af547d14c",
@@ -3947,21 +4710,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-064__shredder-vortex-crescent__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-064__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "05848769654c449bdb2ef3c1b01e5b1efd93b3f9254ca679ab7fa394e75528e7",
+      "baselineReady": true
     },
     {
       "index": 64,
       "id": "DDB-ATK-CORE-065",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Tornado Round Kick",
         "cost": 7,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "Mid",
+        "timing": "Turn",
         "rules": "If you played a Kata this turn, this Attack gets +2 Attack Power.",
         "flavor": "The way is the goal",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A065",
@@ -3998,7 +4772,8 @@
         "example": "Discard Attack, Junk, Attack: gain +2, making Power 4. With only one deck card, discard only that card and do not reshuffle to reach three.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "065-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-065_tornado-round-kick.webp",
       "originalImageSha256": "4f6118652d48d406343c81bcaf027f8babe2cbd42361fe56b6b175dc6197ce51",
@@ -4006,21 +4781,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-065__paper-storm-round-kick__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-065__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "c3bb36be94f4ac428675fe43ea79d226e572ca354bfd9cba13fb17f3843fed47",
+      "baselineReady": true
     },
     {
       "index": 65,
       "id": "DDB-ATK-CORE-066",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Triple Round Kick",
         "cost": 5,
         "focus": 1,
-        "power": 2,
+        "stats": {
+          "Attack Power": "2"
+        },
         "zone": "Any",
+        "timing": "Turn",
         "rules": "If you already attacked two different zones this turn, this Attack gets +2 Attack Power.",
         "flavor": "Control your mind, control your fate",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A066",
@@ -4057,7 +4843,8 @@
         "example": "At ATK 3 with Weapon +1, each Power-1 strike is total 5. Against DEF 4 and no Armor or guards, the three zones deal 1 each, for 3 total and one Attack XP.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "066-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-066_triple-round-kick.webp",
       "originalImageSha256": "0c308f4128200dac9b4846a5c648f1906137552bba74455640359cbd68076c7d",
@@ -4065,21 +4852,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-066__three-copy-round-kick__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-066__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "23de78097ba5cff9ccee8c9983681d5aac4c64c2e53ad708fd7e5c1427ac9c71",
+      "baselineReady": true
     },
     {
       "index": 66,
       "id": "DDB-ATK-CORE-067",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Turning Side Kick",
         "cost": 5,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "Mid",
+        "timing": "Turn",
         "rules": "If this Attack targets a different zone than your previous Attack this turn, draw 1 card, then discard 1 card.",
         "flavor": "Victory isn't always about defeating others",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A067",
@@ -4116,7 +4914,8 @@
         "example": "Hit Mid, then refile a Head Armor to Mid. A following High Attack ignores that piece because it now protects Mid, while another Mid Attack must count it.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "067-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-067_turning-side-kick.webp",
       "originalImageSha256": "8a7930f1fa98e01e563cf4e4d1da53100b11834271c29384a9b10fa9cb029dc2",
@@ -4124,21 +4923,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-067__turn-the-page-side-kick__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-067__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "e8541dc2b029e038703838e3e639b7fa5b7c1d22ad68532525b5550f07f7a14f",
+      "baselineReady": true
     },
     {
       "index": 67,
       "id": "DDB-ATK-CORE-068",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Turnstile Side Kick",
         "cost": 3,
         "focus": 1,
-        "power": 2,
+        "stats": {
+          "Attack Power": "2"
+        },
         "zone": "Mid",
+        "timing": "Turn",
         "rules": "If you have Tempo, this Attack gets +1 Attack Power.",
         "flavor": "Exact change only. Exact stance optional.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A068",
@@ -4175,7 +4985,8 @@
         "example": "As the faster fighter, spend Tempo: Power 2 + ATK 3 + Tempo 1 = 6, then draw one after combat. Without Tempo, no card is drawn.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "068-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-068_turnstile-side-kick.webp",
       "originalImageSha256": "589eb760d9b0aba6f0c15239afea54b2db23c4223ba627e56597e72dc5b3a4ee",
@@ -4183,21 +4994,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-068__turnstile-side-kick__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-068__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "34cbddd8615e01ed863d98d54768f5d2447094b74a4ba597a8a73e278bdc9ada",
+      "baselineReady": true
     },
     {
       "index": 68,
       "id": "DDB-ATK-CORE-069",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Uppercut",
         "cost": 6,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "High",
+        "timing": "Turn",
         "rules": "If the target has already used Tempo this round, this Attack gets +2 Attack Power.",
         "flavor": "The fight is won before the first strike",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A069",
@@ -4234,7 +5056,8 @@
         "example": "With Static Shock, commit this card, remove the status before declaring, and use Power 4 without suffering its first-play jolt.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "069-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-069_uppercut.webp",
       "originalImageSha256": "bb85b5f741c34b6d33d13f2408d873697780f55a66ec2b6ab3d9e9afb050e0b4",
@@ -4262,21 +5085,32 @@
         "proposalStatus": "retune candidate",
         "reviewDisposition": "carry to playtest; not approved"
       },
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "92d9301401ebfca4895359b7c97bee6d2d30d754e0c1601faa1bb4d12f2711e8",
+      "baselineReady": true
     },
     {
       "index": 69,
       "id": "DDB-ATK-CORE-070",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Upward Elbow",
         "cost": 6,
         "focus": 1,
-        "power": 3,
+        "stats": {
+          "Attack Power": "3"
+        },
         "zone": "High",
+        "timing": "Turn",
         "rules": "If the target's Speed is higher than yours, this Attack gets +2 Attack Power.",
         "flavor": "Elevator going up.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A070",
@@ -4313,7 +5147,8 @@
         "example": "Against a faster defender, discard one: Power 3 becomes 5. Their Guard still works, but they cannot add the usual +1 Guard from Tempo to this strike.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "070-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-070_upward-elbow.webp",
       "originalImageSha256": "29def399cd785b85fb8778ced2564c809b0bb83b555ce4120a7a08f29a9a99fc",
@@ -4321,21 +5156,32 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-070__raised-exception-elbow__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-070__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "7d2b40738d2a545cf45fda04910de7038113b8d8aee6a33ea056e6fcde10b4cf",
+      "baselineReady": true
     },
     {
       "index": 70,
       "id": "DDB-ATK-CORE-071",
       "origin": "existing",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Wheel Kick",
         "cost": 7,
         "focus": 1,
-        "power": 4,
+        "stats": {
+          "Attack Power": "4"
+        },
         "zone": "High",
+        "timing": "Turn",
         "rules": "If you played a Spin Attack earlier this turn, this Attack gets +2 Attack Power.",
         "flavor": "Please keep arms and legs inside the tornado.",
-        "row": null
+        "row": null,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-A071",
@@ -4373,7 +5219,8 @@
         "example": "Earlier attacks used Low, Mid, Low: two different zones give +2, making Power 4. Earlier High as well raises it to the capped Power 5.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "071-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-071_wheel-kick.webp",
       "originalImageSha256": "8957c1b774be27b73b8deeeb90302c37c564d12567884433e9203943d5a75ee0",
@@ -4381,21 +5228,29 @@
       "newPng": "output/rebuilt/DDB-ATK-CORE-071__caster-wheel-kick__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-CORE-071__comparison.png",
       "retune": null,
-      "baselineNote": "Unmodified legacy card art converted to PNG. Baked wording/version can predate the governing v2.3 text shown separately."
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "97f1dc27b71f962300373614668055b8bfa5e0d6f0b04cd86252aebece99c200",
+      "baselineReady": true
     },
     {
       "index": 71,
       "id": "DDB-ATK-PPR-001",
       "origin": "candidate",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Toaster Uppercut",
         "cost": 4,
         "focus": 1,
-        "power": 4,
+        "stats": "Attack Power 4",
         "zone": "High",
         "rules": "On Hit, Scorch the target ×1. If they were already Scorched, Scorch them ×2 instead.",
         "flavor": "Golden brown on both sides.",
-        "row": 2
+        "row": 2,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-AP001",
@@ -4432,7 +5287,8 @@
         "example": "Remove one Scorch: Power 2 becomes 4. If the strike Hits, apply one fresh Scorch; if Blocked, the spent stack is not returned.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "p001-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": null,
       "originalImageSha256": null,
@@ -4440,21 +5296,29 @@
       "newPng": "output/rebuilt/DDB-ATK-PPR-001__toaster-uppercut__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-PPR-001__comparison.png",
       "retune": null,
-      "baselineNote": "Typeset reference from the original workbook draft; no original artwork exists. Not a canonical card."
+      "artReady": true,
+      "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "4fcb43816568117929b6c68ebecd50a62875b542d6b2e1a240ed7e0045a4d005",
+      "baselineReady": true
     },
     {
       "index": 72,
       "id": "DDB-ATK-PPR-002",
       "origin": "candidate",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Cold Storage Kick",
         "cost": 4,
         "focus": 1,
-        "power": 3,
+        "stats": "Attack Power 3",
         "zone": "Low",
         "rules": "If this Hits a target with Wet Floor, remove their Wet Floor and Laminate them.",
         "flavor": "Slip, then seal.",
-        "row": 8
+        "row": 8,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-AP002",
@@ -4491,7 +5355,8 @@
         "example": "Hit a Wet Floor target, remove Wet Floor and apply Laminate. Its next Attack can still be declared, but gets -2 Power before Laminate ends.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "p002-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": null,
       "originalImageSha256": null,
@@ -4499,21 +5364,29 @@
       "newPng": "output/rebuilt/DDB-ATK-PPR-002__cold-storage-kick__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-PPR-002__comparison.png",
       "retune": null,
-      "baselineNote": "Typeset reference from the original workbook draft; no original artwork exists. Not a canonical card."
+      "artReady": true,
+      "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "14266fe0e0819eae7f5ca57bc6ac74870e92a3e35b3ecfd034b26d9b2e32fc0e",
+      "baselineReady": true
     },
     {
       "index": 73,
       "id": "DDB-ATK-PPR-003",
       "origin": "candidate",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Laminate Ripper",
         "cost": 3,
         "focus": 1,
-        "power": 3,
+        "stats": "Attack Power 3",
         "zone": "Mid",
         "rules": "+1 Attack Power against a Laminated target (the tear's +2 still applies).",
         "flavor": "Peel here.",
-        "row": 9
+        "row": 9,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-AP003",
@@ -4551,7 +5424,8 @@
         "example": "Remove Laminate: Power 2 becomes 5. ATK 3 versus DEF 4 and Guard 2 deals 2; do not add the pouch's separate +1 tear damage.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "p003-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": null,
       "originalImageSha256": null,
@@ -4559,21 +5433,29 @@
       "newPng": "output/rebuilt/DDB-ATK-PPR-003__laminate-ripper__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-PPR-003__comparison.png",
       "retune": null,
-      "baselineNote": "Typeset reference from the original workbook draft; no original artwork exists. Not a canonical card."
+      "artReady": true,
+      "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "8e2694541271f27792c5ae9a37d633883e579c85b75c8118bad08586ddbb6b10",
+      "baselineReady": true
     },
     {
       "index": 74,
       "id": "DDB-ATK-PPR-004",
       "origin": "candidate",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Appeal Rejected",
         "cost": 4,
         "focus": 1,
-        "power": 3,
+        "stats": "Attack Power 3",
         "zone": "High",
         "rules": "If this Hits a fighter who Blocked one of your Attacks this round, Deny them.",
         "flavor": "Your objection has been noted and shredded.",
-        "row": 15
+        "row": 15,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-AP004",
@@ -4611,7 +5493,8 @@
         "example": "An earlier Jab was Blocked. This appeal is also Blocked, but applies Denied; the opponent's next printed Focus-1 gain becomes zero.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "p004-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": null,
       "originalImageSha256": null,
@@ -4619,21 +5502,29 @@
       "newPng": "output/rebuilt/DDB-ATK-PPR-004__appeal-rejected__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-PPR-004__comparison.png",
       "retune": null,
-      "baselineNote": "Typeset reference from the original workbook draft; no original artwork exists. Not a canonical card."
+      "artReady": true,
+      "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "4a968618769332a8114a64f4e0e840c6df67c0845b75f82bb9f1b24156edcb01",
+      "baselineReady": true
     },
     {
       "index": 75,
       "id": "DDB-ATK-PPR-005",
       "origin": "candidate",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Sharp Memo",
         "cost": 2,
         "focus": 1,
-        "power": 2,
+        "stats": "Attack Power 2",
         "zone": "Mid",
         "rules": "On Hit, Paper Cut the target ×1.",
         "flavor": "Fresh off the printer.",
-        "row": 16
+        "row": 16,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-AP005",
@@ -4671,7 +5562,8 @@
         "example": "Apply one Paper Cut on a Hit. The target's next Attack declaration costs 1 HP, consumes that stack, and otherwise proceeds normally if the fighter remains conscious.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "p005-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": null,
       "originalImageSha256": null,
@@ -4679,21 +5571,29 @@
       "newPng": "output/rebuilt/DDB-ATK-PPR-005__sharp-memo__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-PPR-005__comparison.png",
       "retune": null,
-      "baselineNote": "Typeset reference from the original workbook draft; no original artwork exists. Not a canonical card."
+      "artReady": true,
+      "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "8d459b51b2e452391578cf924911d652ab2768bce7120a0bc3c474b524cf649a",
+      "baselineReady": true
     },
     {
       "index": 76,
       "id": "DDB-ATK-PPR-006",
       "origin": "candidate",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Slip Sweep",
         "cost": 3,
         "focus": 1,
-        "power": 2,
+        "stats": "Attack Power 2",
         "zone": "Low",
         "rules": "+2 Attack Power against a target with Wet Floor. If this Hits, the target loses Tempo.",
         "flavor": "Physics did most of the work.",
-        "row": 20
+        "row": 20,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-AP006",
@@ -4730,7 +5630,8 @@
         "example": "Against an already Wet Floor target, Hit and remove the spill to give the next Attack Flow. Against a dry target, a Hit applies Wet Floor instead.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "p006-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": null,
       "originalImageSha256": null,
@@ -4738,21 +5639,29 @@
       "newPng": "output/rebuilt/DDB-ATK-PPR-006__slip-sweep__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-PPR-006__comparison.png",
       "retune": null,
-      "baselineNote": "Typeset reference from the original workbook draft; no original artwork exists. Not a canonical card."
+      "artReady": true,
+      "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "2c464229f2e9268d2d223886715a66a5d5e383643b9846a25a0171661a792b79",
+      "baselineReady": true
     },
     {
       "index": 77,
       "id": "DDB-ATK-PPR-007",
       "origin": "candidate",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Photocopier Jam",
         "cost": 4,
         "focus": 1,
-        "power": 3,
+        "stats": "Attack Power 3",
         "zone": "Mid",
         "rules": "If this Hits a target with Tempo, Shock them and they lose their Tempo.",
         "flavor": "PC LOAD LETTER.",
-        "row": 24
+        "row": 24,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-AP007",
@@ -4790,7 +5699,8 @@
         "example": "Hit a defender who kept Tempo: consume that Tempo and apply Static Shock. If they already spent it on a legal Defense, the strike applies neither rider.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "p007-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": null,
       "originalImageSha256": null,
@@ -4798,21 +5708,29 @@
       "newPng": "output/rebuilt/DDB-ATK-PPR-007__photocopier-jam__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-PPR-007__comparison.png",
       "retune": null,
-      "baselineNote": "Typeset reference from the original workbook draft; no original artwork exists. Not a canonical card."
+      "artReady": true,
+      "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "a004b1ce528c99adc1856e70d1ea2282d6ce5cc696baf61a0fd4c07ce25f6a3e",
+      "baselineReady": true
     },
     {
       "index": 78,
       "id": "DDB-ATK-PPR-008",
       "origin": "candidate",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Overnight Delivery Kick",
         "cost": 4,
         "focus": 1,
-        "power": 3,
+        "stats": "Attack Power 3",
         "zone": "High",
         "rules": "If you have Rush Order, this gets +1 Attack Power. If it Hits, draw 1 card, then your Rush Order ends.",
         "flavor": "Signed for on arrival.",
-        "row": 26
+        "row": 26,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-AP008",
@@ -4849,7 +5767,8 @@
         "example": "Hit while Rushed, end that status and draw two now. If its next-Initiate bonus had not happened, it is no longer waiting for you.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "p008-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": null,
       "originalImageSha256": null,
@@ -4857,21 +5776,29 @@
       "newPng": "output/rebuilt/DDB-ATK-PPR-008__overnight-delivery-kick__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-PPR-008__comparison.png",
       "retune": null,
-      "baselineNote": "Typeset reference from the original workbook draft; no original artwork exists. Not a canonical card."
+      "artReady": true,
+      "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "d3bef98ca210532fdaf13e79cccf9fa71627fa482be1535e72a85db5a135b215",
+      "baselineReady": true
     },
     {
       "index": 79,
       "id": "DDB-ATK-PPR-009",
       "origin": "candidate",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Crumple Zone",
         "cost": 3,
         "focus": 1,
-        "power": 3,
+        "stats": "Attack Power 3",
         "zone": "Low",
         "rules": "On Hit, Dog-Ear the target ×1. If they were already Dog-Eared, draw 1 card, then discard 1 card.",
         "flavor": "Soft paper folds first.",
-        "row": 27
+        "row": 27,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-AP009",
@@ -4909,7 +5836,8 @@
         "example": "Hit, then discard another card to apply two stacks. The next qualifying Hit gets +2 damage and consumes both; a completely Blocked strike consumes neither.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "p009-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": null,
       "originalImageSha256": null,
@@ -4917,21 +5845,29 @@
       "newPng": "output/rebuilt/DDB-ATK-PPR-009__crumple-zone__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-PPR-009__comparison.png",
       "retune": null,
-      "baselineNote": "Typeset reference from the original workbook draft; no original artwork exists. Not a canonical card."
+      "artReady": true,
+      "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "b309fdf805a9347d59ab61d4e7379e41fcc7d5a9e3bb73333ccc7bc26fb12e00",
+      "baselineReady": true
     },
     {
       "index": 80,
       "id": "DDB-ATK-PPR-010",
       "origin": "candidate",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Paper Shredder",
         "cost": 6,
         "focus": 1,
-        "power": 4,
+        "stats": "Attack Power 4",
         "zone": "Mid",
         "rules": "+1 Attack Power per Dog-Eared stack on the target (up to +2). If this Hits a Dog-Eared target, Paper Cut them ×1 and remove 1 Dog-Eared.",
         "flavor": "Cross-cut, for your safety.",
-        "row": 28
+        "row": 28,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-AP010",
@@ -4969,7 +5905,8 @@
         "example": "Cash two Dog-Eared for +4: Power 2 becomes 6. ATK 3 against DEF 4 and Guard 2 deals 3, then applies one Paper Cut.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "p010-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": null,
       "originalImageSha256": null,
@@ -4977,21 +5914,29 @@
       "newPng": "output/rebuilt/DDB-ATK-PPR-010__paper-shredder__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-PPR-010__comparison.png",
       "retune": null,
-      "baselineNote": "Typeset reference from the original workbook draft; no original artwork exists. Not a canonical card."
+      "artReady": true,
+      "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "b68d331e33d7118ccca7d567e16c7a40446eda46ca36ca97cc006a0a8581a5a7",
+      "baselineReady": true
     },
     {
       "index": 81,
       "id": "DDB-ATK-PPR-011",
       "origin": "candidate",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Footnote Feint",
         "cost": 3,
         "focus": 1,
-        "power": 2,
+        "stats": "Attack Power 2",
         "zone": "Mid",
         "rules": "If you drew a card earlier this turn (not counting Initiate), this gets +2 Attack Power. If it Hits, you may discard 1 card to draw 1 card.",
         "flavor": "The real argument was in the footnote.",
-        "row": 41
+        "row": 41,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-AP011",
@@ -5029,7 +5974,8 @@
         "example": "Reveal a Focus-2 card drawn by Coffee earlier this Yell: Power 1 becomes 3. A Kata selected by Collate and Conquer cannot supply the citation.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "p011-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": null,
       "originalImageSha256": null,
@@ -5037,21 +5983,29 @@
       "newPng": "output/rebuilt/DDB-ATK-PPR-011__footnote-feint__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-PPR-011__comparison.png",
       "retune": null,
-      "baselineNote": "Typeset reference from the original workbook draft; no original artwork exists. Not a canonical card."
+      "artReady": true,
+      "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "8370b602f3e2ec51b40022e2387868a13756f120351ffed315913d108de04151",
+      "baselineReady": true
     },
     {
       "index": 82,
       "id": "DDB-ATK-PPR-012",
       "origin": "candidate",
+      "category": "Attack",
+      "folder": "attacks",
       "baseline": {
         "name": "Recycling Kick",
         "cost": 3,
         "focus": 1,
-        "power": 2,
+        "stats": "Attack Power 2",
         "zone": "Low",
         "rules": "If you discarded a card this turn, this gains Flow. If it Hits, you may put 1 card from your discard pile on the bottom of your deck.",
         "flavor": "Nothing is wasted, especially not the kick you regret.",
-        "row": 46
+        "row": 46,
+        "workbookTestVersionNote": null
       },
       "card": {
         "id": "PF-AP012",
@@ -5087,7 +6041,8 @@
         "example": "Recycle Bad Habit to gain Flow, or recycle a Defense to raise Power 2 to 3. The chosen card goes under the entire existing deck.",
         "reminder": "Use the v2.3 combat formula, one Defense per strike, normal Reversal timing and once-per-turn Flow. Printed Focus is gained only on your own turn. Read the card-specific ruling and the included status reference.",
         "artFile": "p012-art-v1.png",
-        "reviewStatus": "Individually authored proposal; category review pending"
+        "reviewStatus": "Individually authored proposal; category review pending",
+        "sourceCategory": "Attack"
       },
       "originalImage": null,
       "originalImageSha256": null,
@@ -5095,7 +6050,16 @@
       "newPng": "output/rebuilt/DDB-ATK-PPR-012__recycling-kick__new.png",
       "comparisonPng": "output/comparisons/DDB-ATK-PPR-012__comparison.png",
       "retune": null,
-      "baselineNote": "Typeset reference from the original workbook draft; no original artwork exists. Not a canonical card."
+      "artReady": true,
+      "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
+      "categoryLabel": "Attacks",
+      "pngReady": true,
+      "renderFingerprint": "ddd620e05effb2fec605dce76d709b93ec32d2120a4234d0d3fe1dfb03752a53",
+      "baselineReady": true
     }
-  ]
+  ],
+  "label": "Attacks",
+  "expected": 83,
+  "pendingFreshIllustrations": 0,
+  "pngReady": 83
 }

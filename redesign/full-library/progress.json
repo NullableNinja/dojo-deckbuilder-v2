@@ -1,0 +1,107 @@
+{
+  "version": 4,
+  "totalSlots": 646,
+  "authoredCards": 184,
+  "savedDraftModels": 576,
+  "remainingUnauthored": 70,
+  "completeForReview": 184,
+  "designedNonfighters": 143,
+  "retainedFighters": 41,
+  "remainingDesigns": 462,
+  "readyPngCards": 184,
+  "pendingIllustrations": [],
+  "categories": [
+    {
+      "sourceCategory": "Attack",
+      "folder": "attacks",
+      "label": "Attacks",
+      "expected": 83,
+      "assetFolder": "attacks",
+      "designed": 83,
+      "artReady": 83,
+      "pngReady": 83
+    },
+    {
+      "sourceCategory": "Defense",
+      "folder": "defenses",
+      "label": "Defenses",
+      "expected": 53,
+      "assetFolder": "defenses",
+      "designed": 53,
+      "artReady": 53,
+      "pngReady": 53
+    },
+    {
+      "sourceCategory": "Kata",
+      "folder": "katas",
+      "label": "Katas",
+      "expected": 68,
+      "assetFolder": "katas",
+      "designed": 2,
+      "artReady": 2,
+      "pngReady": 2
+    },
+    {
+      "sourceCategory": "Weapon",
+      "folder": "weapons",
+      "label": "Weapons",
+      "expected": 69,
+      "assetFolder": "weapons",
+      "designed": 1,
+      "artReady": 1,
+      "pngReady": 1
+    },
+    {
+      "sourceCategory": "Defense Equipment",
+      "folder": "armor",
+      "label": "Armor & Shields",
+      "expected": 49,
+      "assetFolder": "defense-equipment",
+      "designed": 1,
+      "artReady": 1,
+      "pngReady": 1
+    },
+    {
+      "sourceCategory": "Gear",
+      "folder": "gear",
+      "label": "Gear",
+      "expected": 26,
+      "assetFolder": "gear",
+      "designed": 1,
+      "artReady": 1,
+      "pngReady": 1
+    },
+    {
+      "sourceCategory": "Consumable",
+      "folder": "consumables",
+      "label": "Consumables",
+      "expected": 71,
+      "assetFolder": "consumables",
+      "designed": 1,
+      "artReady": 1,
+      "pngReady": 1
+    },
+    {
+      "sourceCategory": "Learned Combo",
+      "folder": "combos",
+      "label": "Learned Combos",
+      "expected": 59,
+      "assetFolder": "combos",
+      "designed": 1,
+      "artReady": 1,
+      "pngReady": 1
+    },
+    {
+      "sourceCategory": "Fighter",
+      "folder": "fighters",
+      "label": "Retained Fighters",
+      "expected": 41,
+      "assetFolder": "characters",
+      "designed": 41,
+      "artReady": 41,
+      "pngReady": 41
+    }
+  ],
+  "productionDeployed": false,
+  "runtimeImplemented": false
+}

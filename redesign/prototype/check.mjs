@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { cards } from './cards.mjs';
 import { attacks as attackDrafts } from '../attacks/designs.mjs';
 import { defenses as defenseDrafts } from '../defenses/designs.mjs';
+import { designs as fullLibraryDesigns } from '../full-library/source.mjs';
 import { illustrationCast } from './illustration-cast.mjs';
 
 assert.equal(cards.length, 12);
@@ -50,7 +51,7 @@ for (const c of cards) {
 const coverage = JSON.parse(fs.readFileSync(new URL('../coverage.json',import.meta.url),'utf8'));
 assert.equal(new Set(cards.map(c=>c.artFile)).size,12,'Every prototype needs its own illustration');
 assert.equal(coverage.slots.length,646);
-const totalDesigned=new Set([...cards,...attackDrafts,...defenseDrafts].map(c=>c.sourceCatalogId)).size;
+const totalDesigned=(await fullLibraryDesigns()).filter(c=>!c.retained).length;
 assert.equal(coverage.individuallyDesigned,totalDesigned);
 assert.equal(coverage.retainedFighters,41);
 assert.equal(coverage.remaining,646-41-totalDesigned);

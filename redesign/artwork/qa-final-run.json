@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "phase": "final-export-with-corrected-jobs-and-path-bases",
+  "returnCode": 0,
+  "stdoutAndStderr": [
+    "{\"verified\": 16, \"available\": 192}",
+    "{\"verified\": 32, \"available\": 192}",
+    "{\"verified\": 48, \"available\": 192}",
+    "{\"verified\": 64, \"available\": 192}",
+    "{\"verified\": 80, \"available\": 192}",
+    "{\"verified\": 96, \"available\": 192}",
+    "{\"verified\": 112, \"available\": 192}",
+    "{\"verified\": 128, \"available\": 192}",
+    "{\"verified\": 144, \"available\": 192}",
+    "{\"verified\": 160, \"available\": 192}",
+    "{\"verified\": 176, \"available\": 192}",
+    "{\"verified\": 192, \"available\": 192}",
+    "{\"pass\": true, \"totalJobs\": 192, \"availableCount\": 192, \"exportedCount\": 192, \"retainedCount\": 41, \"unresizedCount\": 192, \"downsampledCount\": 0, \"missingCount\": 0, \"pngsWrittenThisRun\": 0, \"metadataFilesWrittenThisRun\": 2, \"staleOwnedPngsRemoved\": [], \"manifest\": \"redesign/artwork/manifest.json\", \"checks\": \"redesign/full-library/artwork-checks.json\"}"
+  ],
+  "exporterSha256": "57414a26579b22156cd166a4e6812ebf20235d9bbfc90742e4387951e97a3236"
+}

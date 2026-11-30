@@ -1,0 +1,1937 @@
+{
+  "canvas": {
+    "width": 1536,
+    "height": 1152,
+    "mode": "RGBA",
+    "background": "transparent",
+    "policy": "contain without cropping or upscaling; keep raw originals"
+  },
+  "pathBases": {
+    "source": "repository root",
+    "output": "repository root",
+    "cardPng": "redesign directory",
+    "imageUrl": "archive/web root with artwork/ mounted"
+  },
+  "jobs": [
+    {
+      "catalogId": "DDB-ATK-CORE-001",
+      "name": "Priority Stamp",
+      "category": "Attack",
+      "source": "redesign/attacks/art/001-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-001.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-001.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-001__priority-stamp__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-002",
+      "name": "Margin Cutter",
+      "category": "Attack",
+      "source": "redesign/attacks/art/002-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-002.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-002.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-002__margin-cutter__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-003",
+      "name": "Follow-up Memo",
+      "category": "Attack",
+      "source": "redesign/attacks/art/003-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-003.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-003.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-003__follow-up-memo__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-004",
+      "name": "Redundancy Axe Kick",
+      "category": "Attack",
+      "source": "redesign/attacks/art/004-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-004.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-004.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-004__redundancy-axe-kick__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-005",
+      "name": "Out-of-Office Back Kick",
+      "category": "Attack",
+      "source": "redesign/attacks/art/005-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-005.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-005.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-005__out-of-office-back-kick__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-006",
+      "name": "Blind-Copy Backfist",
+      "category": "Attack",
+      "source": "redesign/attacks/art/006-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-006.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-006.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-006__blind-copy-backfist__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-007",
+      "name": "Swivel-Chair Side Kick",
+      "category": "Attack",
+      "source": "redesign/attacks/art/007-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-007.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-007.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-007__swivel-chair-side-kick__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-008",
+      "name": "Budget-Cut Backfist",
+      "category": "Attack",
+      "source": "redesign/attacks/art/008-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-008.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-008.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-008__budget-cut-backfist__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-009",
+      "name": "Three-Hole Breach",
+      "category": "Attack",
+      "source": "redesign/attacks/art/009-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-009.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-009.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-009__three-hole-breach__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-010",
+      "name": "Notarized Palm",
+      "category": "Attack",
+      "source": "redesign/attacks/art/010-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-010.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-010.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-010__notarized-palm__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-011",
+      "name": "Service-Desk Knee",
+      "category": "Attack",
+      "source": "redesign/attacks/art/011-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-011.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-011.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-011__service-desk-knee__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-012",
+      "name": "Final Notice Knee",
+      "category": "Attack",
+      "source": "redesign/attacks/art/012-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-012.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-012.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-012__final-notice-knee__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-013",
+      "name": "Doorstop Front Kick",
+      "category": "Attack",
+      "source": "redesign/attacks/art/013-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-013.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-013.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-013__doorstop-front-kick__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-014",
+      "name": "Reply-All Side Kick",
+      "category": "Attack",
+      "source": "redesign/attacks/art/014-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-014.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-014.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-014__reply-all-side-kick__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-015",
+      "name": "Discount Dim Mak",
+      "category": "Attack",
+      "source": "redesign/attacks/art/015-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-015.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-015.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-015__discount-dim-mak__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-016",
+      "name": "Two-Factor Punch",
+      "category": "Attack",
+      "source": "redesign/attacks/art/016-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-016.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-016.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-016__two-factor-punch__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-017",
+      "name": "Cable-Management Sweep",
+      "category": "Attack",
+      "source": "redesign/attacks/art/017-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-017.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-017.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-017__cable-management-sweep__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-018",
+      "name": "Emotional Support Headbutt",
+      "category": "Attack",
+      "source": "redesign/attacks/art/018-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-018.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-018.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-018__emotional-support-headbutt__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-019",
+      "name": "Upward Mobility Dropkick",
+      "category": "Attack",
+      "source": "redesign/attacks/art/019-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-019.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-019.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-019__upward-mobility-dropkick__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-020",
+      "name": "Fire-Drill Feint",
+      "category": "Attack",
+      "source": "redesign/attacks/art/020-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-020.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-020.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-020__fire-drill-feint__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-021",
+      "name": "Emergency Exit Elbow",
+      "category": "Attack",
+      "source": "redesign/attacks/art/021-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-021.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-021.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-021__emergency-exit-elbow__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-022",
+      "name": "Air-Mail Front Kick",
+      "category": "Attack",
+      "source": "redesign/attacks/art/022-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-022.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-022.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-022__air-mail-front-kick__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-023",
+      "name": "Ceiling-Tile Knee",
+      "category": "Attack",
+      "source": "redesign/attacks/art/023-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-023.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-023.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-023__ceiling-tile-knee__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-024",
+      "name": "Revolving-Door Crescent",
+      "category": "Attack",
+      "source": "redesign/attacks/art/024-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-024.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-024.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-024__revolving-door-crescent__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-025",
+      "name": "First Draft Jab",
+      "category": "Attack",
+      "source": "redesign/attacks/art/025-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-025.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-025.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-025__first-draft-jab__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-026",
+      "name": "Folder-Tab Ridgehand",
+      "category": "Attack",
+      "source": "redesign/attacks/art/026-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-026.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-026.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-026__folder-tab-ridgehand__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-027",
+      "name": "Stapler Hammerfist",
+      "category": "Attack",
+      "source": "redesign/attacks/art/027-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-027.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-027.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-027__stapler-hammerfist__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-028",
+      "name": "Helmet Check",
+      "category": "Attack",
+      "source": "redesign/attacks/art/028-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-028.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-028.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-028__helmet-check__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-029",
+      "name": "Binder-Ring Hook Kick",
+      "category": "Attack",
+      "source": "redesign/attacks/art/029-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-029.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-029.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-029__binder-ring-hook-kick__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-030",
+      "name": "Callback Hook",
+      "category": "Attack",
+      "source": "redesign/attacks/art/030-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-030.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-030.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-030__callback-hook__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-031",
+      "name": "Desk-Clearing Elbow",
+      "category": "Attack",
+      "source": "redesign/attacks/art/031-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-031.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-031.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-031__desk-clearing-elbow__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-032",
+      "name": "In-Tray Crescent",
+      "category": "Attack",
+      "source": "redesign/attacks/art/032-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-032.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-032.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-032__in-tray-crescent__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-033",
+      "name": "Under-Desk Knee",
+      "category": "Attack",
+      "source": "redesign/attacks/art/033-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-033.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-033.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-033__under-desk-knee__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-034",
+      "name": "Letter-Opener Chop",
+      "category": "Attack",
+      "source": "redesign/attacks/art/034-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-034.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-034.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-034__letter-opener-chop__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-035",
+      "name": "Expense-Report Body Shot",
+      "category": "Attack",
+      "source": "redesign/attacks/art/035-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-035.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-035.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-035__expense-report-body-shot__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-036",
+      "name": "Loading-Dock Lunge",
+      "category": "Attack",
+      "source": "redesign/attacks/art/036-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-036.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-036.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-036__loading-dock-lunge__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-037",
+      "name": "Mall Ninja Flying Side Kick",
+      "category": "Attack",
+      "source": "redesign/attacks/art/037-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-037.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-037.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-037__mall-ninja-flying-side-kick__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-038",
+      "name": "Out-Tray Crescent",
+      "category": "Attack",
+      "source": "redesign/attacks/art/038-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-038.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-038.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-038__out-tray-crescent__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-039",
+      "name": "Overhead Allocation",
+      "category": "Attack",
+      "source": "redesign/attacks/art/039-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-039.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-039.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-039__overhead-allocation__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-040",
+      "name": "Overtime Open-Palm",
+      "category": "Attack",
+      "source": "redesign/attacks/art/040-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-040.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-040.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-040__overtime-open-palm__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-041",
+      "name": "Severance Palm",
+      "category": "Attack",
+      "source": "redesign/attacks/art/041-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-041.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-041.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-041__severance-palm__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-042",
+      "name": "Pop-Up Roundhouse",
+      "category": "Attack",
+      "source": "redesign/attacks/art/042-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-042.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-042.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-042__pop-up-roundhouse__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-043",
+      "name": "Punch-Clock Uppercut",
+      "category": "Attack",
+      "source": "redesign/attacks/art/043-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-043.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-043.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-043__punch-clock-uppercut__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-044",
+      "name": "Clarification Kick",
+      "category": "Attack",
+      "source": "redesign/attacks/art/044-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-044.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-044.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-044__clarification-kick__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-045",
+      "name": "Carbon-Back Straight",
+      "category": "Attack",
+      "source": "redesign/attacks/art/045-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-045.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-045.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-045__carbon-back-straight__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-046",
+      "name": "Return-Address Thrust",
+      "category": "Attack",
+      "source": "redesign/attacks/art/046-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-046.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-046.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-046__return-address-thrust__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-047",
+      "name": "Receipt-Roll Jab",
+      "category": "Attack",
+      "source": "redesign/attacks/art/047-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-047.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-047.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-047__receipt-roll-jab__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-048",
+      "name": "Refundable Elbow",
+      "category": "Attack",
+      "source": "redesign/attacks/art/048-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-048.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-048.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-048__refundable-elbow__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-049",
+      "name": "Reverse-Charge Punch",
+      "category": "Attack",
+      "source": "redesign/attacks/art/049-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-049.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-049.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-049__reverse-charge-punch__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-050",
+      "name": "Circular Memo Kick",
+      "category": "Attack",
+      "source": "redesign/attacks/art/050-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-050.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-050.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-050__circular-memo-kick__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-051",
+      "name": "Second Opinion Straight",
+      "category": "Attack",
+      "source": "redesign/attacks/art/051-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-051.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-051.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-051__second-opinion-straight__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-052",
+      "name": "Partition Side Kick",
+      "category": "Attack",
+      "source": "redesign/attacks/art/052-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-052.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-052.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-052__partition-side-kick__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-053",
+      "name": "Rubber-Band Snap Kick",
+      "category": "Attack",
+      "source": "redesign/attacks/art/053-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-053.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-053.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-053__rubber-band-snap-kick__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-054",
+      "name": "Pivot-Table Backfist",
+      "category": "Attack",
+      "source": "redesign/attacks/art/054-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-054.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-054.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-054__pivot-table-backfist__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-055",
+      "name": "Office-Chair Elbow",
+      "category": "Attack",
+      "source": "redesign/attacks/art/055-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-055.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-055.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-055__office-chair-elbow__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-056",
+      "name": "Lanyard Hook Kick",
+      "category": "Attack",
+      "source": "redesign/attacks/art/056-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-056.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-056.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-056__lanyard-hook-kick__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-057",
+      "name": "Executive Fly-In",
+      "category": "Attack",
+      "source": "redesign/attacks/art/057-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-057.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-057.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-057__executive-fly-in__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-058",
+      "name": "Letterhead Swan Kick",
+      "category": "Attack",
+      "source": "redesign/attacks/art/058-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-058.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-058.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-058__letterhead-swan-kick__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-059",
+      "name": "Change-Order Axe Kick",
+      "category": "Attack",
+      "source": "redesign/attacks/art/059-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-059.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-059.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-059__change-order-axe-kick__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-060",
+      "name": "Do-Not-Disturb Teep",
+      "category": "Attack",
+      "source": "redesign/attacks/art/060-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-060.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-060.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-060__do-not-disturb-teep__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-061",
+      "name": "Inbox Blitz",
+      "category": "Attack",
+      "source": "redesign/attacks/art/061-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-061.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-061.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-061__inbox-blitz__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-062",
+      "name": "Three-Gate Tour",
+      "category": "Attack",
+      "source": "redesign/attacks/art/062-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-062.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-062.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-062__three-gate-tour__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-063",
+      "name": "Three-Stamp Roundhouse",
+      "category": "Attack",
+      "source": "redesign/attacks/art/063-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-063.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-063.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-063__three-stamp-roundhouse__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-064",
+      "name": "Shredder-Vortex Crescent",
+      "category": "Attack",
+      "source": "redesign/attacks/art/064-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-064.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-064.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-064__shredder-vortex-crescent__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-065",
+      "name": "Paper-Storm Round Kick",
+      "category": "Attack",
+      "source": "redesign/attacks/art/065-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-065.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-065.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-065__paper-storm-round-kick__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-066",
+      "name": "Three-Copy Round Kick",
+      "category": "Attack",
+      "source": "redesign/attacks/art/066-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-066.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-066.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-066__three-copy-round-kick__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-067",
+      "name": "Turn-the-Page Side Kick",
+      "category": "Attack",
+      "source": "redesign/attacks/art/067-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-067.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-067.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-067__turn-the-page-side-kick__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-068",
+      "name": "Turnstile Side Kick",
+      "category": "Attack",
+      "source": "redesign/attacks/art/068-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-068.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-068.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-068__turnstile-side-kick__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-069",
+      "name": "Staple-Lifter Uppercut",
+      "category": "Attack",
+      "source": "redesign/attacks/art/069-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-069.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-069.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-069__staple-lifter-uppercut__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-070",
+      "name": "Raised-Exception Elbow",
+      "category": "Attack",
+      "source": "redesign/attacks/art/070-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-070.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-070.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-070__raised-exception-elbow__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-071",
+      "name": "Caster-Wheel Kick",
+      "category": "Attack",
+      "source": "redesign/attacks/art/071-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-CORE-071.png",
+      "imageUrl": "/artwork/DDB-ATK-CORE-071.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-071__caster-wheel-kick__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-001",
+      "name": "Toaster Uppercut",
+      "category": "Attack",
+      "source": "redesign/attacks/art/p001-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-PPR-001.png",
+      "imageUrl": "/artwork/DDB-ATK-PPR-001.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-001__toaster-uppercut__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-002",
+      "name": "Cold Storage Kick",
+      "category": "Attack",
+      "source": "redesign/attacks/art/p002-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-PPR-002.png",
+      "imageUrl": "/artwork/DDB-ATK-PPR-002.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-002__cold-storage-kick__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-003",
+      "name": "Laminate Ripper",
+      "category": "Attack",
+      "source": "redesign/attacks/art/p003-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-PPR-003.png",
+      "imageUrl": "/artwork/DDB-ATK-PPR-003.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-003__laminate-ripper__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-004",
+      "name": "Appeal Rejected",
+      "category": "Attack",
+      "source": "redesign/attacks/art/p004-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-PPR-004.png",
+      "imageUrl": "/artwork/DDB-ATK-PPR-004.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-004__appeal-rejected__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-005",
+      "name": "Sharp Memo",
+      "category": "Attack",
+      "source": "redesign/attacks/art/p005-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-PPR-005.png",
+      "imageUrl": "/artwork/DDB-ATK-PPR-005.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-005__sharp-memo__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-006",
+      "name": "Slip Sweep",
+      "category": "Attack",
+      "source": "redesign/attacks/art/p006-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-PPR-006.png",
+      "imageUrl": "/artwork/DDB-ATK-PPR-006.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-006__slip-sweep__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-007",
+      "name": "Photocopier Jam",
+      "category": "Attack",
+      "source": "redesign/attacks/art/p007-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-PPR-007.png",
+      "imageUrl": "/artwork/DDB-ATK-PPR-007.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-007__photocopier-jam__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-008",
+      "name": "Overnight Delivery Kick",
+      "category": "Attack",
+      "source": "redesign/attacks/art/p008-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-PPR-008.png",
+      "imageUrl": "/artwork/DDB-ATK-PPR-008.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-008__overnight-delivery-kick__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-009",
+      "name": "Crumple Zone",
+      "category": "Attack",
+      "source": "redesign/attacks/art/p009-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-PPR-009.png",
+      "imageUrl": "/artwork/DDB-ATK-PPR-009.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-009__crumple-zone__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-010",
+      "name": "Paper Shredder",
+      "category": "Attack",
+      "source": "redesign/attacks/art/p010-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-PPR-010.png",
+      "imageUrl": "/artwork/DDB-ATK-PPR-010.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-010__paper-shredder__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-011",
+      "name": "Footnote Feint",
+      "category": "Attack",
+      "source": "redesign/attacks/art/p011-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-PPR-011.png",
+      "imageUrl": "/artwork/DDB-ATK-PPR-011.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-011__footnote-feint__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-012",
+      "name": "Recycling Kick",
+      "category": "Attack",
+      "source": "redesign/attacks/art/p012-art-v1.png",
+      "output": "redesign/artwork/DDB-ATK-PPR-012.png",
+      "imageUrl": "/artwork/DDB-ATK-PPR-012.png",
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-012__recycling-kick__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-001",
+      "name": "Auntie Parry",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-001__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-001.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-001.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-001__auntie-parry__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-002",
+      "name": "Baron von Backflip",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-002__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-002.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-002.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-002__baron-von-backflip__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-003",
+      "name": "Blurred Monk",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-003__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-003.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-003.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-003__blurred-monk__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-004",
+      "name": "Boo-Fu",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-004__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-004.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-004.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-004__boo-fu__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-005",
+      "name": "Coach Karen",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-005__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-005.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-005.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-005__coach-karen__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-006",
+      "name": "Coupon Carl, Black Belt in Fine Print",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-006__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-006.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-006.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-006__coupon-carl-black-belt-in-fine-print__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-007",
+      "name": "Crash Test Dummy",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-007__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-007.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-007.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-007__crash-test-dummy__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-008",
+      "name": "Custodian Kwon",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-008__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-008.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-008.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-008__custodian-kwon__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-009",
+      "name": "Disco Dojo Dan",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-009__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-009.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-009.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-009__disco-dojo-dan__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-010",
+      "name": "Doodle Bopper",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-010__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-010.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-010.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-010__doodle-bopper__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-011",
+      "name": "El Pollo Rojo",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-011__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-011.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-011.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-011__el-pollo-rojo__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-012",
+      "name": "Flaming Monk Dude Broski",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-012__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-012.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-012.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-012__flaming-monk-dude-broski__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-013",
+      "name": "Glitterpunch",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-013__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-013.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-013.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-013__glitterpunch__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-014",
+      "name": "Gramma Uppercut",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-014__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-014.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-014.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-014__gramma-uppercut__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-015",
+      "name": "Honorable Trash Panda",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-015__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-015.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-015.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-015__honorable-trash-panda__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-016",
+      "name": "Ink Fist",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-016__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-016.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-016.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-016__ink-fist__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-017",
+      "name": "Janitor Joe",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-017__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-017.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-017.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-017__janitor-joe__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-018",
+      "name": "Karatesaurus",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-018__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-018.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-018.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-018__karatesaurus__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-019",
+      "name": "Knuckleton the Brawler",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-019__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-019.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-019.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-019__knuckleton-the-brawler__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-020",
+      "name": "Late Bell Lee",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-020__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-020.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-020.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-020__late-bell-lee__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-021",
+      "name": "Librarian Lin",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-021__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-021.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-021.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-021__librarian-lin__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-022",
+      "name": "Margo Two-Forms",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-022__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-022.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-022.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-022__margo-two-forms__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-023",
+      "name": "Master Bento Blitz",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-023__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-023.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-023.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-023__master-bento-blitz__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-024",
+      "name": "Master Mimen",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-024__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-024.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-024.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-024__master-mimen__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-025",
+      "name": "Miss Direction",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-025__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-025.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-025.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-025__miss-direction__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-026",
+      "name": "Mr. Clip",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-026__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-026.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-026.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-026__mr-clip__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-027",
+      "name": "Paper Crane",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-027__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-027.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-027.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-027__paper-crane__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-028",
+      "name": "Punchline Pete",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-028__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-028.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-028.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-028__punchline-pete__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-029",
+      "name": "Ronin Reroll",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-029__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-029.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-029.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-029__ronin-reroll__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-030",
+      "name": "Sensei Ducktape",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-030__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-030.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-030.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-030__sensei-ducktape__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-031",
+      "name": "Sentry Bobby",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-031__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-031.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-031.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-031__sentry-bobby__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-032",
+      "name": "Sir Kixalot",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-032__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-032.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-032.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-032__sir-kixalot__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-033",
+      "name": "Some guy named Steve",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-033__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-033.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-033.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-033__some-guy-named-steve__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-034",
+      "name": "The Belt Collector",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-034__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-034.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-034.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-034__the-belt-collector__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-035",
+      "name": "The Nerfhammer",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-035__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-035.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-035.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-035__the-nerfhammer__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-036",
+      "name": "The Rebooter",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-036__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-036.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-036.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-036__the-rebooter__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-037",
+      "name": "Three Squirrels in One Gi",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-037__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-037.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-037.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-037__three-squirrels-in-one-gi__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-038",
+      "name": "Tia Three Gates",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-038__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-038.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-038.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-038__tia-three-gates__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-039",
+      "name": "Venue Val",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-039__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-039.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-039.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-039__venue-val__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-040",
+      "name": "Wavey Davey",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-040__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-040.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-040.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-040__wavey-davey__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-041",
+      "name": "Whirlwind Wynn",
+      "category": "Fighter",
+      "source": "redesign/fighters/art/ddb-chr-core-041__portrait.png",
+      "output": "redesign/artwork/DDB-CHR-CORE-041.png",
+      "imageUrl": "/artwork/DDB-CHR-CORE-041.png",
+      "cardPng": "fighters/output/rebuilt/DDB-CHR-CORE-041__whirlwind-wynn__new.png",
+      "retained": true
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-001",
+      "name": "Per My Last Elbow",
+      "category": "Learned Combo",
+      "source": "redesign/combos/art/per-my-last-elbow-review-v1.png",
+      "output": "redesign/artwork/DDB-CMB-CORE-001.png",
+      "imageUrl": "/artwork/DDB-CMB-CORE-001.png",
+      "cardPng": "combos/output/rebuilt/DDB-CMB-CORE-001__per-my-last-elbow__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-001",
+      "name": "Emergency Coffee",
+      "category": "Consumable",
+      "source": "redesign/consumables/art/emergency-coffee-review-v1.png",
+      "output": "redesign/artwork/DDB-CON-CORE-001.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-001.png",
+      "cardPng": "consumables/output/rebuilt/DDB-CON-CORE-001__emergency-coffee__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-001",
+      "name": "Triplicate Parry",
+      "category": "Defense",
+      "source": "redesign/defenses/art/001-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-001.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-001.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-001__triplicate-parry__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-002",
+      "name": "Return to Sender",
+      "category": "Defense",
+      "source": "redesign/defenses/art/002-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-002.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-002.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-002__return-to-sender__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-003",
+      "name": "Asset-Register Brace",
+      "category": "Defense",
+      "source": "redesign/defenses/art/003-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-003.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-003.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-003__asset-register-brace__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-004",
+      "name": "Bob and Weave",
+      "category": "Defense",
+      "source": "redesign/defenses/art/004-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-004.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-004.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-004__bob-and-weave__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-005",
+      "name": "Carbon-Wing Bong Sao",
+      "category": "Defense",
+      "source": "redesign/defenses/art/005-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-005.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-005.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-005__carbon-wing-bong-sao__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-006",
+      "name": "Last-Bus Sidestep",
+      "category": "Defense",
+      "source": "redesign/defenses/art/006-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-006.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-006.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-006__last-bus-sidestep__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-007",
+      "name": "Calculated Flinch",
+      "category": "Defense",
+      "source": "redesign/defenses/art/007-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-007.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-007.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-007__calculated-flinch__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-008",
+      "name": "Catch-and-File Sweep",
+      "category": "Defense",
+      "source": "redesign/defenses/art/008-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-008.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-008.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-008__catch-and-file-sweep__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-009",
+      "name": "Clipboard Cover",
+      "category": "Defense",
+      "source": "redesign/defenses/art/009-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-009.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-009.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-009__clipboard-cover__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-010",
+      "name": "Crossed-Out X-Block",
+      "category": "Defense",
+      "source": "redesign/defenses/art/010-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-010.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-010.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-010__crossed-out-x-block__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-011",
+      "name": "Do-Not-Enter Stance",
+      "category": "Defense",
+      "source": "redesign/defenses/art/011-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-011.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-011.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-011__do-not-enter-stance__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-012",
+      "name": "Two-Forearm Filing",
+      "category": "Defense",
+      "source": "redesign/defenses/art/012-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-012.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-012.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-012__two-forearm-filing__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-013",
+      "name": "Desk-Sweep Down Block",
+      "category": "Defense",
+      "source": "redesign/defenses/art/013-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-013.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-013.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-013__desk-sweep-down-block__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-014",
+      "name": "Emergency Cubicle",
+      "category": "Defense",
+      "source": "redesign/defenses/art/014-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-014.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-014.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-014__emergency-cubicle__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-015",
+      "name": "Pivot-Table Evade",
+      "category": "Defense",
+      "source": "redesign/defenses/art/015-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-015.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-015.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-015__pivot-table-evade__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-016",
+      "name": "Final-Notice Shell",
+      "category": "Defense",
+      "source": "redesign/defenses/art/016-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-016.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-016.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-016__final-notice-shell__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-017",
+      "name": "Folding-Screen Guard",
+      "category": "Defense",
+      "source": "redesign/defenses/art/017-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-017.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-017.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-017__folding-screen-guard__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-018",
+      "name": "Desktop Forearm Frame",
+      "category": "Defense",
+      "source": "redesign/defenses/art/018-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-018.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-018.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-018__desktop-forearm-frame__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-019",
+      "name": "Duplicate-Receipt Parry",
+      "category": "Defense",
+      "source": "redesign/defenses/art/019-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-019.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-019.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-019__duplicate-receipt-parry__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-020",
+      "name": "Shrimp Under the Desk",
+      "category": "Defense",
+      "source": "redesign/defenses/art/020-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-020.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-020.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-020__shrimp-under-the-desk__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-021",
+      "name": "Internal-Mail Block",
+      "category": "Defense",
+      "source": "redesign/defenses/art/021-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-021.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-021.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-021__internal-mail-block__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-022",
+      "name": "Inspection-Grade Tilt",
+      "category": "Defense",
+      "source": "redesign/defenses/art/022-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-022.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-022.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-022__inspection-grade-tilt__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-023",
+      "name": "Kick-Jam Doorstop",
+      "category": "Defense",
+      "source": "redesign/defenses/art/023-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-023.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-023.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-023__kick-jam-doorstop__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-024",
+      "name": "Knee-High Privacy Screen",
+      "category": "Defense",
+      "source": "redesign/defenses/art/024-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-024.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-024.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-024__knee-high-privacy-screen__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-025",
+      "name": "Letter-Opener Block",
+      "category": "Defense",
+      "source": "redesign/defenses/art/025-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-025.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-025.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-025__letter-opener-block__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-026",
+      "name": "Long-Reach Desk Guard",
+      "category": "Defense",
+      "source": "redesign/defenses/art/026-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-026.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-026.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-026__long-reach-desk-guard__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-027",
+      "name": "Lunch-Tray Lid",
+      "category": "Defense",
+      "source": "redesign/defenses/art/027-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-027.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-027.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-027__lunch-tray-lid__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-028",
+      "name": "Not the Face!",
+      "category": "Defense",
+      "source": "redesign/defenses/art/028-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-028.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-028.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-028__not-the-face__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-029",
+      "name": "Office-Chair Rollaway",
+      "category": "Defense",
+      "source": "redesign/defenses/art/029-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-029.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-029.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-029__office-chair-rollaway__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-030",
+      "name": "Outgoing-Mail Block",
+      "category": "Defense",
+      "source": "redesign/defenses/art/030-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-030.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-030.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-030__outgoing-mail-block__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-031",
+      "name": "Palm-Receipt Parry",
+      "category": "Defense",
+      "source": "redesign/defenses/art/031-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-031.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-031.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-031__palm-receipt-parry__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-032",
+      "name": "Rubber-Stamp Parry",
+      "category": "Defense",
+      "source": "redesign/defenses/art/032-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-032.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-032.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-032__rubber-stamp-parry__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-033",
+      "name": "Permit-Pending Posture",
+      "category": "Defense",
+      "source": "redesign/defenses/art/033-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-033.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-033.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-033__permit-pending-posture__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-034",
+      "name": "Receipt-Check Guard",
+      "category": "Defense",
+      "source": "redesign/defenses/art/034-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-034.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-034.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-034__receipt-check-guard__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-035",
+      "name": "Top-Shelf Rising Block",
+      "category": "Defense",
+      "source": "redesign/defenses/art/035-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-035.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-035.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-035__top-shelf-rising-block__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-036",
+      "name": "Rolling-Chair Retreat",
+      "category": "Defense",
+      "source": "redesign/defenses/art/036-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-036.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-036.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-036__rolling-chair-retreat__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-037",
+      "name": "Quick-Release Guard",
+      "category": "Defense",
+      "source": "redesign/defenses/art/037-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-037.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-037.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-037__quick-release-guard__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-038",
+      "name": "Hands-Up Roll Call",
+      "category": "Defense",
+      "source": "redesign/defenses/art/038-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-038.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-038.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-038__hands-up-roll-call__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-039",
+      "name": "In-Tray Shell Guard",
+      "category": "Defense",
+      "source": "redesign/defenses/art/039-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-039.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-039.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-039__in-tray-shell-guard__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-040",
+      "name": "Shin-Splint Check",
+      "category": "Defense",
+      "source": "redesign/defenses/art/040-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-040.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-040.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-040__shin-splint-check__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-041",
+      "name": "Liability Shoulder Roll",
+      "category": "Defense",
+      "source": "redesign/defenses/art/041-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-041.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-041.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-041__liability-shoulder-roll__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-042",
+      "name": "Out-of-Office Slip",
+      "category": "Defense",
+      "source": "redesign/defenses/art/042-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-042.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-042.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-042__out-of-office-slip__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-043",
+      "name": "Sprawl on the Backlog",
+      "category": "Defense",
+      "source": "redesign/defenses/art/043-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-043.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-043.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-043__sprawl-on-the-backlog__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-044",
+      "name": "Step-Back Revision",
+      "category": "Defense",
+      "source": "redesign/defenses/art/044-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-044.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-044.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-044__step-back-revision__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-045",
+      "name": "Expense-Account Wing",
+      "category": "Defense",
+      "source": "redesign/defenses/art/045-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-045.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-045.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-045__expense-account-wing__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-046",
+      "name": "Palm-Up Paperwork",
+      "category": "Defense",
+      "source": "redesign/defenses/art/046-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-046.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-046.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-046__palm-up-paperwork__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-047",
+      "name": "Stand-Up Reassessment",
+      "category": "Defense",
+      "source": "redesign/defenses/art/047-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-047.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-047.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-047__stand-up-reassessment__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-048",
+      "name": "Department of No, You",
+      "category": "Defense",
+      "source": "redesign/defenses/art/048-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-048.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-048.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-048__department-of-no-you__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-049",
+      "name": "Two-Handrail Tuck",
+      "category": "Defense",
+      "source": "redesign/defenses/art/049-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-049.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-049.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-049__two-handrail-tuck__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-050",
+      "name": "Witness-Protection Posture",
+      "category": "Defense",
+      "source": "redesign/defenses/art/050-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-CORE-050.png",
+      "imageUrl": "/artwork/DDB-DEF-CORE-050.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-050__witness-protection-posture__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-PPR-001",
+      "name": "Pinning Stance",
+      "category": "Defense",
+      "source": "redesign/defenses/art/p001-art-v1.png",
+      "output": "redesign/artwork/DDB-DEF-PPR-001.png",
+      "imageUrl": "/artwork/DDB-DEF-PPR-001.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-PPR-001__pinning-stance__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-PPR-002",
+      "name": "File in Triplicate",
+      "category": "Defense",
+      "source": "redesign/defenses/art/p002-art-v2.png",
+      "output": "redesign/artwork/DDB-DEF-PPR-002.png",
+      "imageUrl": "/artwork/DDB-DEF-PPR-002.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-PPR-002__file-in-triplicate__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEF-PPR-003",
+      "name": "Carbon Copy",
+      "category": "Defense",
+      "source": "redesign/defenses/art/p003-art-v2.png",
+      "output": "redesign/artwork/DDB-DEF-PPR-003.png",
+      "imageUrl": "/artwork/DDB-DEF-PPR-003.png",
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-PPR-003__carbon-copy__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-001",
+      "name": "Personnel File Fortress",
+      "category": "Defense Equipment",
+      "source": "redesign/armor/art/personnel-file-fortress-review-v1.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-001.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-001.png",
+      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-001__personnel-file-fortress__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-001",
+      "name": "Carbon Copy Clip",
+      "category": "Gear",
+      "source": "redesign/gear/art/carbon-copy-clip-review-v1.png",
+      "output": "redesign/artwork/DDB-GEA-CORE-001.png",
+      "imageUrl": "/artwork/DDB-GEA-CORE-001.png",
+      "cardPng": "gear/output/rebuilt/DDB-GEA-CORE-001__carbon-copy-clip__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-001",
+      "name": "Collate and Conquer",
+      "category": "Kata",
+      "source": "redesign/katas/art/collate-conquer-review-v1.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-001.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-001.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-001__collate-and-conquer__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-002",
+      "name": "Exit Interview",
+      "category": "Kata",
+      "source": "redesign/katas/art/exit-interview-review-v1.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-002.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-002.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-002__exit-interview__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-003",
+      "name": "Fortress Evacuation Drill",
+      "category": "Kata",
+      "source": "redesign/full-library/art/ddb-kat-core-003__art-v1.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-003.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-003.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-004",
+      "name": "Capital Expenditure Hearing",
+      "category": "Kata",
+      "source": "redesign/full-library/art/ddb-kat-core-004__art-v1.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-004.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-004.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-005",
+      "name": "Lunchbox Breathing",
+      "category": "Kata",
+      "source": "redesign/full-library/art/ddb-kat-core-005__art-v1.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-005.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-005.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-006",
+      "name": "Water-Cooler Sidestep",
+      "category": "Kata",
+      "source": "redesign/full-library/art/ddb-kat-core-006__art-v1.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-006.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-006.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-007",
+      "name": "Bellows in the Breakroom",
+      "category": "Kata",
+      "source": "redesign/full-library/art/ddb-kat-core-007__art-v1.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-007.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-007.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-008",
+      "name": "Syncopated Paper Jam",
+      "category": "Kata",
+      "source": "redesign/full-library/art/ddb-kat-core-008__art-v1.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-008.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-008.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-009",
+      "name": "Night-Shift Listening Form",
+      "category": "Kata",
+      "source": "redesign/full-library/art/ddb-kat-core-009__art-v1.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-009.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-009.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-010",
+      "name": "Desktop Spring Cleaning",
+      "category": "Kata",
+      "source": "redesign/full-library/art/ddb-kat-core-010__art-v1.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-010.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-010.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-001",
+      "name": "Desktop Guillotine",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/desktop-guillotine-review-v1.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-001.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-001.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-001__desktop-guillotine__new.png",
+      "retained": false
+    }
+  ]
+}

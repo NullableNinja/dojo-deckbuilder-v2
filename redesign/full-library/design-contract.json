@@ -1,0 +1,118 @@
+{
+  "version": "Paper-Fu full library continuation 03",
+  "repository": "C:\\Users\\Thoma\\OneDrive\\Web Design\\Dojo Deckbuilder Paper-Fu v1.7 Review",
+  "branch": "paper-fu-card-rebuild-v1.7",
+  "source": {
+    "cards": "content/cards.json",
+    "exactCount": 597,
+    "version": "v2.3",
+    "rules": "content/rules.json",
+    "candidates": "review/paper-fu-v1.7/new-cards.json",
+    "retunes": "review/paper-fu-v1.7/retunes.json",
+    "scope": 646
+  },
+  "hardRules": [
+    "Do not edit content/, app/, existing Attacks/Defenses, fighter records/assets, shared renderer/build scripts or another worker's files. Do not commit, push, merge or deploy. Do not invoke image generation; the parent manages the included allowance.",
+    "Individually DESIGN every assigned source slot. Do not template effect rotations, merely rename old cards, write generic decisions/art briefs, or count an inventory as design. All 49 candidate slots are included unless parent explicitly cuts one. Retunes overlap canonical slots, never add slots.",
+    "Retain existing prototype cards assigned to your categories exactly (import and use fromPrototype); do not redesign them again. Canonical subtype Defense Equipment renders as Armor, but keep sourceCategory Defense Equipment.",
+    "Preserve H.I.Y.A.H., current-Speed Tempo once/round, one Defense/strike, once/round normal Reversal that cannot chain, Flow draw after the first actual Flow Attack per turn, two Hands and body/Accessory slot limits. No arbitrary card discard for Focus. Printed Focus only on own-turn legal plays/Equips or one Defense Practice. Practice resolves no rules and is not a play.",
+    "Match final actual HP loss for Hit/Block. Character DEF, matching Armor DEF, Defense-card Guard and separate ongoing Guard are distinct. Piercing ignores Armor only. Strike caps before Barrier; direct/status HP loss bypasses Armor/Guard/Barrier. Finish the current KO-causing effect including after-hit text before replacement.",
+    "Costs pay before effects; paid costs not refunded. Draw, inspect/select, return, discard, destroy and bottom-deck are different. Inspect only available cards, actual draws use normal reshuffle. Consumables normally return to supply after use, not Destroyed, unless explicitly Destroy. Reaction Items follow their printed discard/destroy. Reimburse is a Weapon keyword, not a status.",
+    "Permanent Equipment enters ready and readies at Initiate. Exhaustion does not remove passive stats. Weapons have two total Hands shared with shields; body Head/Chest/Arms/Legs/Feet slots and one Accessory. Equip outside Initiate only with explicit card permission. Equipment and statuses stay on their fighter when tagging.",
+    "Combos: at most two known, one learn attempt per Ascend; they are not hand-card plays and give no printed Focus. Explicit Once/turn or Once/round, same-turn/same-opponent sequences unless specified. Modifier before legal final step; Aftermath after actual full sequence. Never grant blanket free extra Reversals or infinite draws.",
+    "Locations never reset the round, initiative, Tempo or survival XP during an ordinary Scene Change. Boss effects must be deterministic with no Boss hand/deck/Focus/Equipment/player-only choices. Preserve core Boss Stage scaffold and fixed starter composition. User's 41 fighters are locked; do not author changes to them.",
+    "Powerful Fortress protection must pay cards/slots/tempo/offense or have zone/timing answers. Support actual draw/cycling, combos, aggro, tempo, equipment, status, counter/control and anti-tank. Keep effects bounded and trackable, explicit duration, consume timing, and stacking/shared-copy limits.",
+    "Read existing Attack/Defense designs and shared status definitions for compatibility. Do not change the ten established status meanings. New bounded Ink Blot/Red Tape/Reimburse meanings below govern later proposals.",
+    "Every new rules block <=260 characters preferred (<=320 for a necessary combo/profile). Concise timing/edge detail belongs in ruling, not omitted mechanics. No fabricated numerical rules hidden only in examples. Use actual card identity and prop to drive a memorable mechanism.",
+    "Approved style: tinted hybrid Material geometry + tactile paper/felt RPG depth, heavy soft shadows, absurd office martial arts, matching legacy material cues. Separate illustration-only Alice (ivory/slate-teal/rust, curly puff), Bob (brick-red/navy/ivory, stocky chestnut), square paper dummy (no human limbs), featureless anonymous paper form. No playable-fighter likeness on technique/item scenes. Object-first equipment welcome. Specific distinct compositions and visual jokes. No lettering, UI or frame in generated art."
+  ],
+  "statusReference": "redesign/defenses/status-reference.json",
+  "newBoundedStatuses": {
+    "Ink Blot": "Maximum 2 stacks. Until end of affected controller's next turn or next actual HP recovery. The next positive HP recovery is reduced by the stack count, minimum 0, then remove all Ink Blot even if recovery became 0. No separate Honor damage or blanket healing prohibition.",
+    "Red Tape": "Maximum 2 stacks. Until end of affected controller's next turn or next paid Market purchase/Combo learning. After other discounts, that one acquisition costs +1 Focus per stack; remove all after actual payment. Declining/unaffordable purchases consume none. Never cancels card plays or changes the single Combo-attempt limit.",
+    "Reimburse": "Weapon keyword; shared once per round per player across all Reimburse sources. After your actual Attack Hit deals at least 2 HP, recover 1 HP, capped at Max HP. No benefit from direct damage, a Block, or mere pre-Barrier damage."
+  },
+  "output": {
+    "module": "Assigned .mjs under redesign/full-library/designs/; export const designs=[...]. Import {draft,fromPrototype} from '../design-kit.mjs'; import {cards as prototypes} from '../../prototype/cards.mjs'.",
+    "required": [
+      "sourceCatalogId",
+      "name",
+      "type",
+      "cost (number or null)",
+      "focus (number or null)",
+      "timing",
+      "rules",
+      "flavor",
+      "triggerLabel",
+      "limitLabel",
+      "rail (exactly two stat cells for normal buyable cards; label/value/role)",
+      "tags",
+      "archetypes",
+      "decision",
+      "weakness",
+      "ruling",
+      "example",
+      "artBrief",
+      "artMode",
+      "artCastIds"
+    ],
+    "optional": [
+      "slot",
+      "hands",
+      "armor",
+      "attackBonus",
+      "power",
+      "guard",
+      "zone",
+      "comboTiming",
+      "fullRail (all stat cells, replaces default Buy+rail)",
+      "footerLabel",
+      "footerValue",
+      "mechanicallyRetainedCore",
+      "stageStats",
+      "bossStats",
+      "starterCount",
+      "sourceCategory"
+    ],
+    "factory": "draft takes ONE object, derives stable review id and artFile from sourceCatalogId, adds standard reminder/review status only. All meaningful gameplay/identity fields must be explicitly authored. fromPrototype(c) keeps the original prototype with approvedPrototype:true and art source.",
+    "renderTypes": [
+      "Kata",
+      "Weapon",
+      "Armor",
+      "Gear",
+      "Consumable",
+      "Reaction Item",
+      "Learned Combo",
+      "Location",
+      "Attack",
+      "Defense",
+      "Junk",
+      "Boss Profile",
+      "Boss Stage",
+      "Boss Attack",
+      "Boss Defense",
+      "Boss Technique"
+    ],
+    "artCastIds": [
+      "ILL-ALICE",
+      "ILL-BOB",
+      "ILL-DUMMY",
+      "ILL-FORM"
+    ],
+    "artModes": [
+      "scene",
+      "instruction",
+      "object",
+      "location",
+      "boss-profile"
+    ],
+    "railRoles": [
+      "buy",
+      "power",
+      "zone",
+      "utility",
+      "combo"
+    ],
+    "doneEvidence": "Report assigned membership count, files edited, prototype reuse count, notable balance hypotheses and unresolved questions. Parse/import your module and verify exactly all assigned canonical and candidate source IDs with no duplicates. Do not claim playtest or image completion."
+  }
+}

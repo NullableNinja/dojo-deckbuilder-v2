@@ -1,0 +1,11 @@
+{
+  "id": "DDB-DEF-PPR-002",
+  "file": "p002-art-v2.png",
+  "prompt": "Use case: compositing / identity-preserve. Finished isolated illustration for approved Paper-Fu cards. Use supplied references only for the specifically listed actors' identities and paper materials. Tactile layered cut cardstock/felt paper with fine matte texture, softly beveled edges, shallow relief, strong soft cast shadows and contact shadows. Clear Material geometry and playful paper-RPG silhouettes; restrained ivory, manila, slate teal, brick red, navy, blue-gray and charcoal. Landscape 4:3 composition on genuine transparency, comfortable crop margins, readable martial-arts action and a single physical office joke at small card scale. No background scene, card frame, writing, words, digits, logos, watermark, playable fighter, magic aura, thick black outline, white sticker rim, glossy plastic, photorealism, extra people, ghost people, spare heads, extra limbs or gore. No actors or props beyond the specific action. Keep separate bodies anatomically sound. \nEXACT actors: Bob: stocky tan adult man, chestnut wavy hair, brick-red gi, navy trousers, ivory sash. Alice: lean medium-brown adult woman, curly high puff, ivory and slate-teal gi, rust sash.\nReference order follows those actors. Specific action and office joke: Bob presents exactly three blank protective forms against Alice's padded practice strike. One thick original is held toward the incoming glove, while two thinner translucent blue-gray copies are reserved together in a rear filing pocket. Clear choice between one front shield and two future layers.\nMake this a distinct composition from the earlier three-form parry and form-sorting images. No lettering or extra figures.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-2a253bf6-44d3-41f5-82e4-71bc9ba41ab2.png",
+  "references": [
+    "../prototype/art/cast/bob-master-v1.png",
+    "../prototype/art/cast/alice-master-v1.png"
+  ],
+  "replacesProvisionalReuse": true
+}

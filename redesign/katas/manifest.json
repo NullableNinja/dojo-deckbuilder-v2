@@ -1,0 +1,190 @@
+{
+  "version": "Paper-Fu full-library review 03",
+  "category": "Kata",
+  "label": "Katas",
+  "expected": 68,
+  "total": 2,
+  "existing": 2,
+  "candidates": 0,
+  "retunesIncluded": 0,
+  "completedArtwork": 2,
+  "pendingFreshIllustrations": 0,
+  "artifactStatus": "Work in progress; authored designs shown separately from missing illustrations and unexported PNGs",
+  "canonical": {
+    "remote": "https://github.com/NullableNinja/dojo-deckbuilder.git",
+    "count": 597,
+    "version": "v2.3 — definitive Core catalog",
+    "cardsSha256": "3c1ad654d2c96cc3b4f24d49fb1a7b371a404ee18bf8e3fd390c60aeff327935",
+    "rulesVersion": "v2.3 — Official Rules",
+    "rulesSha256": "21d9ac04e026a8877c668a86c4b3978108944b93befe5905179a87991b53ad70"
+  },
+  "workbook": {
+    "file": "C:/Users/Thoma/Downloads/v1.7-card-worklist.xlsx",
+    "sha256": "30bf0d8dceb57517fda53c698f3c6c50d35d5944b73ce016e0b2731a6ce173b1",
+    "candidateTotal": 49,
+    "retuneTotal": 26
+  },
+  "productionDeployed": false,
+  "runtimeImplemented": false,
+  "cards": [
+    {
+      "index": 0,
+      "id": "DDB-KAT-CORE-001",
+      "origin": "existing",
+      "category": "Kata",
+      "folder": "katas",
+      "baseline": {
+        "name": "Advanced Snack Accounting",
+        "cost": 5,
+        "focus": 2,
+        "stats": {
+          "Value": "—"
+        },
+        "zone": "—",
+        "timing": "Turn",
+        "rules": "After the next Consumable you use this turn resolves, gain 2 Focus.",
+        "flavor": "Calories in. Focus out. Receipts stapled sideways.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-P06",
+        "sourceCatalogId": "DDB-KAT-CORE-001",
+        "name": "Collate and Conquer",
+        "type": "Kata",
+        "cost": 4,
+        "focus": 1,
+        "timing": "Yell",
+        "zone": null,
+        "tags": [
+          "Kata",
+          "Deck Control",
+          "Discard"
+        ],
+        "archetypes": [
+          "Cycle",
+          "Specialization",
+          "Combo"
+        ],
+        "triggerLabel": "YELL",
+        "limitLabel": "COLLATE A PAIR",
+        "rules": "Look at up to 4 cards from the top of your deck. Choose Attack, Defense or Kata. Reveal up to 2 cards of that kind and put them in your hand. Discard the rest.",
+        "reminder": "Collect a matching set. Inspect only cards currently in the deck; this effect does not shuffle your discard pile.",
+        "flavor": "Separate the useful forms from the ones with teeth marks.",
+        "decision": "Collate a matching packet of attacks, defenses, or drills instead of blindly drawing. Build enough of one subtype to make real pairs.",
+        "weakness": "A mixed or nearly empty deck may provide only one useful card or none. Equipment and Junk cannot join the packet.",
+        "artCastIds": [
+          "ILL-FORM"
+        ],
+        "artMode": "instruction",
+        "artBrief": "The anonymous pale paper form performs a precise two-handed kata between in-trays, gathering two matching packets while letting a mismatched crumpled sheet fall away. Keep its head featureless and the body line easy to read. Distinct sheet shapes carry the sorting instruction without text. Ivory/manila paper, slate-gray joints and strong separated layer shadows.",
+        "artFile": "collate-conquer-review-v1.png",
+        "example": "With 5 cards including this, inspect Attack, Junk, Attack, Defense. Collect the two Attacks and discard the other two: finish with 6 cards. Trash Panda can replace a qualifying Junk discard with destruction under its existing ability.",
+        "ruling": "Putting inspected cards in hand is not a draw trigger. Starter Attacks, Guards and drills count as Attack, Defense and Kata respectively, following their actual play function. Resolve existing discard-trigger abilities normally.",
+        "exampleCheck": {
+          "kind": "collate",
+          "initial": 5,
+          "revealed": [
+            "Attack",
+            "Junk",
+            "Attack",
+            "Defense"
+          ],
+          "chosen": "Attack",
+          "expected": 6
+        },
+        "approvedPrototype": true,
+        "prototypeArtFile": "collate-conquer-review-v1.png",
+        "sourceCategory": "Kata"
+      },
+      "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-001_Advanced_Snack_Accounting.webp",
+      "originalImageSha256": "b186854888732dcd44ac9d9bcb436f1ff8a668341a3d0324d7a61041af0c7512",
+      "oldPng": "output/originals/DDB-KAT-CORE-001__advanced-snack-accounting__original.png",
+      "newPng": "output/rebuilt/DDB-KAT-CORE-001__collate-and-conquer__new.png",
+      "comparisonPng": "output/comparisons/DDB-KAT-CORE-001__comparison.png",
+      "retune": null,
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Katas",
+      "pngReady": true,
+      "renderFingerprint": "b03419688de02db3001fa91f076e5f32becd5f316103521fb4ea3740b6d3babb",
+      "baselineReady": true
+    },
+    {
+      "index": 1,
+      "id": "DDB-KAT-CORE-002",
+      "origin": "existing",
+      "category": "Kata",
+      "folder": "katas",
+      "baseline": {
+        "name": "After-Action Huddle",
+        "cost": 3,
+        "focus": 1,
+        "stats": {
+          "Value": "—"
+        },
+        "zone": "—",
+        "timing": "Turn",
+        "rules": "Draw 1 card, then discard 1 card. If you discarded a Technique, your next Attack this turn gets +1 Attack Power. If you discarded an Item, your next Defense this round gets +1 Guard.",
+        "flavor": "The meeting could have been an elbow, but the minutes had to be taken.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-P07",
+        "sourceCatalogId": "DDB-KAT-CORE-002",
+        "name": "Exit Interview",
+        "type": "Kata",
+        "cost": 4,
+        "focus": 0,
+        "timing": "Yell",
+        "zone": null,
+        "tags": [
+          "Kata",
+          "Destroy",
+          "Focus"
+        ],
+        "archetypes": [
+          "Deck-Thin",
+          "Economy"
+        ],
+        "triggerLabel": "YELL",
+        "limitLabel": "SEVERANCE PAY",
+        "rules": "Destroy 1 other card from your hand: gain Focus equal to its printed Focus Value plus 1.",
+        "reminder": "The departing card receives severance. A missing or nonnumeric Focus Value counts as 0.",
+        "flavor": "We wish you every success in a different filing system.",
+        "decision": "Retire baggage for a small payout, or sacrifice a valuable employee for a larger one-time purchasing burst.",
+        "weakness": "You permanently lose the retired card and spend two hand cards on the interview. There is no replacement draw.",
+        "artCastIds": [
+          "ILL-BOB"
+        ],
+        "artMode": "scene",
+        "artBrief": "Bob solemnly escorts a worn-out blank form toward an ordinary small shredder, offering it a tiny severance envelope with the other hand. His overly formal bow supplies the joke. Keep Bob’s established red gi, ivory sash and chestnut hair. Tactile warm paper layers, quiet navy/green office-prop accents, strong shadows, no living roster fighter or written labels.",
+        "artFile": "exit-interview-review-v1.png",
+        "example": "Retire a Bad Habit with printed Focus Value 0: gain 1 Focus and remove it permanently. Retiring a Focus-2 card instead gives 3 Focus but loses that reusable card.",
+        "ruling": "The destroy is a cost paid before gaining Focus. It is not a discard and does not trigger Bad Habit's discard-for-Focus rule or Trash Panda's discard replacement.",
+        "exampleCheck": {
+          "kind": "severance",
+          "retiredFocus": 0,
+          "expected": 1
+        },
+        "approvedPrototype": true,
+        "prototypeArtFile": "exit-interview-review-v1.png",
+        "sourceCategory": "Kata"
+      },
+      "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-002_After_Action_Huddle.webp",
+      "originalImageSha256": "1466916598706d43d003846bc658f1191d9e7b4eaf24888dfd78d866422d286b",
+      "oldPng": "output/originals/DDB-KAT-CORE-002__after-action-huddle__original.png",
+      "newPng": "output/rebuilt/DDB-KAT-CORE-002__exit-interview__new.png",
+      "comparisonPng": "output/comparisons/DDB-KAT-CORE-002__comparison.png",
+      "retune": null,
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Katas",
+      "pngReady": true,
+      "renderFingerprint": "31c636811f7cccc80c4bbb596cfd893b7619b8c43c8b9b51d6c052f0d7b9ea85",
+      "baselineReady": true
+    }
+  ],
+  "pngReady": 2
+}

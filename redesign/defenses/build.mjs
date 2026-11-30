@@ -50,7 +50,7 @@ const rows=defenses.map((card,index)=>{
 });
 const write=(file,data)=>fs.writeFileSync(path.join(dir,file),(typeof data==='string'?data:JSON.stringify(data,null,2)).trimEnd()+'\n','utf8');
 const completedArtwork=rows.filter(r=>fs.existsSync(path.join(dir,'art',r.card.artFile))).length;
-const manifest={version:'Paper-Fu Defense review 02',category:'Defense',artifactStatus:process.argv.includes('--prepare')?'prepared; export and visual QA pending':'all card faces have art; two candidate illustrations provisionally reused; export/QA reports govern readiness',completedArtwork,total:53,existing:50,candidates:3,retunesIncluded:1,plannedNewIllustrations:51,newIllustrationsGenerated:49,reusedPrototypeIllustrations:2,provisionalReusedIllustrations:2,pendingFreshIllustrations:2,
+const manifest={version:'Paper-Fu Defense review 02',category:'Defense',artifactStatus:process.argv.includes('--prepare')?'prepared; export and visual QA pending':'all 53 card faces have selected artwork; export/QA reports govern readiness',completedArtwork,total:53,existing:50,candidates:3,retunesIncluded:1,plannedNewIllustrations:51,newIllustrationsGenerated:51,reusedPrototypeIllustrations:2,provisionalReusedIllustrations:0,pendingFreshIllustrations:0,
   presentation:'User approved tinted hybrid frame and card-only cast; individual category review pending',
   canonical:{remote:'https://github.com/NullableNinja/dojo-deckbuilder.git',count:597,version:catalog.version,cardsSha256:sourceHash('content/cards.json'),rulesVersion:rules.version,rulesSha256:sourceHash('content/rules.json')},
   workbook:{file:'C:/Users/Thoma/Downloads/v1.7-card-worklist.xlsx',sha256:hash(fs.readFileSync('C:/Users/Thoma/Downloads/v1.7-card-worklist.xlsx')),candidateTotal:49,retuneTotal:26},

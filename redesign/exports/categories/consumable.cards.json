@@ -1,0 +1,90 @@
+{
+  "version": "v2.3 — Paper-Fu nonproduction design drafts",
+  "cards": [
+    {
+      "id": "items-consumable-28-air-horn",
+      "name": "Emergency Coffee",
+      "cardType": "Item",
+      "subtype": "Consumable",
+      "category": "Consumable",
+      "rulesVersion": "v2.3",
+      "lineage": null,
+      "fpCost": 3,
+      "chiCost": null,
+      "focusValue": 0,
+      "zone": "—",
+      "timing": "Yell",
+      "rulesText": "Draw 3 cards. Set this beside your deck. During this turn's Hide, draw 1 fewer card for your new hand, then return this to the box.",
+      "flavorText": "Not approved for human consumption. Approved for this deadline.",
+      "tags": [
+        "Consumable",
+        "Draw",
+        "Crash"
+      ],
+      "buildPaths": [
+        "Burst Draw",
+        "Combo Setup"
+      ],
+      "stats": {
+        "Value": "—"
+      },
+      "image": "/artwork/DDB-CON-CORE-001.png",
+      "sourceSheet": "Items - Consumable",
+      "details": {
+        "Catalog ID": "DDB-CON-CORE-001",
+        "Catalog Order": 1,
+        "Card Name": "Emergency Coffee",
+        "Card Type": "Item",
+        "Subtype": "Consumable",
+        "Category": "Consumable",
+        "Focus Cost": 3,
+        "Focus Value": 0,
+        "Zone": "—",
+        "Timing": "Yell",
+        "Rules Text": "Draw 3 cards. Set this beside your deck. During this turn's Hide, draw 1 fewer card for your new hand, then return this to the box.",
+        "Flavor Text": "Not approved for human consumption. Approved for this deadline.",
+        "Availability": "Proposed",
+        "v2 Status": "Proposed",
+        "Rules Version": "v2.3",
+        "Design Purpose": "Borrow cards from your next hand to finish a big turn now. The physical coffee card beside your deck is the crash reminder.",
+        "Playtest Focus": "It is one use and grants no Focus. Failing to finish the exchange leaves fewer cards for the next round's defense.",
+        "Value": "—"
+      },
+      "deck": "Item Deck",
+      "catalogOrder": 1,
+      "catalogId": "DDB-CON-CORE-001",
+      "availability": "Proposed",
+      "v2Status": "Proposed",
+      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+    }
+  ],
+  "counts": {
+    "Item": 1
+  },
+  "total": 1,
+  "decks": [
+    "Item Deck"
+  ],
+  "catalogSystem": {
+    "description": "Version-independent type-specific Core IDs with a global alphabetical catalog order.",
+    "countedMainPool": 1,
+    "excludedFromMainPool": {
+      "Starter": 0,
+      "Character": 0,
+      "Boss": 0
+    },
+    "fullCatalog": 1,
+    "note": "Nonproduction proposal view. Canonical IDs are retained; PPR IDs are worklist candidates. See compatibility and completion sidecars. This is not the production catalog."
+  },
+  "economy": {
+    "currencies": [
+      "Focus",
+      "XP"
+    ],
+    "removed": "Chi",
+    "flowLimit": 1,
+    "comboExtensionLimit": 1,
+    "focusRule": "Cards generate printed Focus when legally played or Equipped from hand during your turn. Once during Yell, one Defense may instead be used for Defense Practice. Unspent Focus is lost during Hide.",
+    "marketRefill": "After each purchase, reveal the top Market card to fill the empty slot. Unpurchased cards persist; if nobody buys for a full round, refresh all seven cards."
+  }
+}

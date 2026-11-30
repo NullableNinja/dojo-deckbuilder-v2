@@ -331,3 +331,12 @@ for(const card of defenses){
  card.artCastIds=[...source.artCastIds];card.artReused=true;card.artSourceFile=source.artFile;card.artSourcePrototypeId=source.id;
  card.artStatus='Provisional approved-art reuse; fresh illustration pending after the built-in daily generation limit';
 }
+
+// Fresh illustrations selected after the allowance reset; earlier files remain as history.
+const refreshedArt={'DDB-DEF-PPR-002':'p002-art-v2.png','DDB-DEF-PPR-003':'p003-art-v2.png'};
+for(const card of defenses){
+ const fresh=refreshedArt[card.sourceCatalogId];if(!fresh)continue;
+ card.artBrief=card.plannedArtBrief;card.artCastIds=[...card.plannedArtCastIds];card.artFile=fresh;
+ delete card.artReused;delete card.artSourceFile;delete card.artSourcePrototypeId;
+ card.artStatus='Fresh illustration generated and selected';card.illustrationRevision=2;
+}

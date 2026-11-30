@@ -1,0 +1,113 @@
+{
+  "version": "Paper-Fu full-library review 03",
+  "category": "Defense Equipment",
+  "label": "Armor & Shields",
+  "expected": 49,
+  "total": 1,
+  "existing": 1,
+  "candidates": 0,
+  "retunesIncluded": 0,
+  "completedArtwork": 1,
+  "pendingFreshIllustrations": 0,
+  "artifactStatus": "Work in progress; authored designs shown separately from missing illustrations and unexported PNGs",
+  "canonical": {
+    "remote": "https://github.com/NullableNinja/dojo-deckbuilder.git",
+    "count": 597,
+    "version": "v2.3 — definitive Core catalog",
+    "cardsSha256": "3c1ad654d2c96cc3b4f24d49fb1a7b371a404ee18bf8e3fd390c60aeff327935",
+    "rulesVersion": "v2.3 — Official Rules",
+    "rulesSha256": "21d9ac04e026a8877c668a86c4b3978108944b93befe5905179a87991b53ad70"
+  },
+  "workbook": {
+    "file": "C:/Users/Thoma/Downloads/v1.7-card-worklist.xlsx",
+    "sha256": "30bf0d8dceb57517fda53c698f3c6c50d35d5944b73ce016e0b2731a6ce173b1",
+    "candidateTotal": 49,
+    "retuneTotal": 26
+  },
+  "productionDeployed": false,
+  "runtimeImplemented": false,
+  "cards": [
+    {
+      "index": 0,
+      "id": "DDB-DEQ-CORE-001",
+      "origin": "existing",
+      "category": "Defense Equipment",
+      "folder": "armor",
+      "baseline": {
+        "name": "Body Shield",
+        "cost": 6,
+        "focus": 1,
+        "stats": {
+          "Guard": "4",
+          "Slot": "Chest"
+        },
+        "zone": "Mid",
+        "timing": "Equip",
+        "rules": "Chest slot. +4 DEF against Mid Attacks, but you cannot equip a two-handed Weapon.",
+        "flavor": "The shield covers everything except the carrying permit.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-P09",
+        "sourceCatalogId": "DDB-DEQ-CORE-001",
+        "name": "Personnel File Fortress",
+        "type": "Armor",
+        "cost": 5,
+        "focus": 1,
+        "timing": "Initiate · Equip",
+        "zone": "Mid",
+        "slot": "Chest",
+        "armor": 1,
+        "tags": [
+          "Armor",
+          "File"
+        ],
+        "archetypes": [
+          "Fortress",
+          "Hand Commitment"
+        ],
+        "triggerLabel": "INITIATE",
+        "limitLabel": "FILE UP TO TWO",
+        "rules": "At your Initiate, discard cards filed here, then you may file up to 2 cards from hand face down beneath this Armor. It gives +1 additional Mid Armor DEF per filed card.",
+        "reminder": "Chest. Base Mid Armor DEF 1. Filed cards cannot be played. Discard them if this Armor leaves play.",
+        "flavor": "The files are confidential. The bruises are public record.",
+        "decision": "A thicker file is literally better armor. Commit playable hand cards to its bulk instead of using them for attacks, Focus, or reactions.",
+        "weakness": "It protects Mid only, costs up to two hand options, and remains vulnerable to armor bypass. Files expire at the next Initiate.",
+        "artCastIds": [
+          "ILL-BOB",
+          "ILL-ALICE"
+        ],
+        "artMode": "scene",
+        "artBrief": "Bob wears an absurd accordion personnel file across his torso, visibly stuffing two blank forms into its pockets as Alice’s padded practice fist strikes it. Keep head and legs unprotected, Bob’s face smug, and his red gi/ivory sash identifiable. The two inserted sheets add literal bulk. Warm manila, restrained blue bindings and heavy paper-contact shadows; no roster fighter or labels.",
+        "artFile": "personnel-file-fortress-review-v1.png",
+        "archivedArtFile": "personnel-file-fortress-material-v2.png",
+        "example": "Trash Panda files two cards. Its DEF 4 plus base Armor 1 plus two files gives Mid Defense 7 before a Defense card. High and Low still use DEF 4 without this Armor.",
+        "ruling": "File only once per Initiate, after equipping and before Yell; newly equipped armor may file cards. The two-file cap is total, not per activation. Stored cards stay with their owner and are not hand or equipped cards. At the next Initiate, discarding filed Junk can trigger Trash Panda's existing once-per-round ability.",
+        "exampleCheck": {
+          "kind": "files",
+          "def": 4,
+          "baseArmor": 1,
+          "filed": 2,
+          "expected": 7
+        },
+        "approvedPrototype": true,
+        "prototypeArtFile": "personnel-file-fortress-review-v1.png",
+        "sourceCategory": "Defense Equipment"
+      },
+      "originalImage": "app/assets/cards/defense-equipment/ddb-deq-core-001_body-shield.webp",
+      "originalImageSha256": "eb283534674d0457d50f4e4348574711ad87826b44372b4fee53befab6a6e4a5",
+      "oldPng": "output/originals/DDB-DEQ-CORE-001__body-shield__original.png",
+      "newPng": "output/rebuilt/DDB-DEQ-CORE-001__personnel-file-fortress__new.png",
+      "comparisonPng": "output/comparisons/DDB-DEQ-CORE-001__comparison.png",
+      "retune": null,
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Armor & Shields",
+      "pngReady": true,
+      "renderFingerprint": "28cba1e82a9fda5ad92bd8b4d1b10f9090d637e62409bcbc1238612c06bd6e7e",
+      "baselineReady": true
+    }
+  ],
+  "pngReady": 1
+}

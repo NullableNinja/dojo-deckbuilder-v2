@@ -1,0 +1,115 @@
+{
+  "version": "Paper-Fu full-library review 03",
+  "category": "Weapon",
+  "label": "Weapons",
+  "expected": 69,
+  "total": 1,
+  "existing": 1,
+  "candidates": 0,
+  "retunesIncluded": 0,
+  "completedArtwork": 1,
+  "pendingFreshIllustrations": 0,
+  "artifactStatus": "Work in progress; authored designs shown separately from missing illustrations and unexported PNGs",
+  "canonical": {
+    "remote": "https://github.com/NullableNinja/dojo-deckbuilder.git",
+    "count": 597,
+    "version": "v2.3 — definitive Core catalog",
+    "cardsSha256": "3c1ad654d2c96cc3b4f24d49fb1a7b371a404ee18bf8e3fd390c60aeff327935",
+    "rulesVersion": "v2.3 — Official Rules",
+    "rulesSha256": "21d9ac04e026a8877c668a86c4b3978108944b93befe5905179a87991b53ad70"
+  },
+  "workbook": {
+    "file": "C:/Users/Thoma/Downloads/v1.7-card-worklist.xlsx",
+    "sha256": "30bf0d8dceb57517fda53c698f3c6c50d35d5944b73ce016e0b2731a6ce173b1",
+    "candidateTotal": 49,
+    "retuneTotal": 26
+  },
+  "productionDeployed": false,
+  "runtimeImplemented": false,
+  "cards": [
+    {
+      "index": 0,
+      "id": "DDB-WPN-CORE-001",
+      "origin": "existing",
+      "category": "Weapon",
+      "folder": "weapons",
+      "baseline": {
+        "name": "Baseball Bat",
+        "cost": 7,
+        "focus": 1,
+        "stats": {
+          "Attack Bonus": "3",
+          "Hands": "2"
+        },
+        "zone": "—",
+        "timing": "Equip",
+        "rules": "Your first Attack each turn gets +1 Attack Power.",
+        "flavor": "Reclassified from sports equipment after the third parking-lot demonstration.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-P08",
+        "sourceCatalogId": "DDB-WPN-CORE-001",
+        "name": "Desktop Guillotine",
+        "type": "Weapon",
+        "cost": 5,
+        "focus": 1,
+        "timing": "Initiate · Equip",
+        "zone": null,
+        "hands": 2,
+        "attackBonus": 1,
+        "tags": [
+          "Weapon",
+          "Improvised",
+          "Exhaust"
+        ],
+        "archetypes": [
+          "Heavy Strike",
+          "Anti-Tank"
+        ],
+        "triggerLabel": "YELL",
+        "limitLabel": "ONCE PER TURN",
+        "rules": "Once during your Yell, exhaust this Weapon and discard 1 card: your next Attack this turn treats the defender's total Armor DEF as half its value, rounded down.",
+        "reminder": "Two Hands. +1 Attack Power to your Attacks while equipped. Exhausting does not turn off that printed bonus.",
+        "flavor": "Cuts paperwork. Also the meeting short.",
+        "decision": "Feed a sheet into the cutter to slice an entire armor stack in half for one strike. Decide whether that cut is worth a card now.",
+        "weakness": "It occupies both Hands and consumes a card. Character DEF and Guard are not cut; light or absent Armor gives little benefit.",
+        "artCastIds": [
+          "ILL-FORM"
+        ],
+        "artMode": "object",
+        "artBrief": "Hero view of a hefty desktop paper trimmer cutting a layered armor-like binder stack into two halves. Only the anonymous paper form’s two hands are needed to demonstrate the safe two-handed grip. Keep the implement unmistakably office equipment and the hands clear of the blade. Warm manila, brick red and charcoal relief, strong contact shadows, no human face, logos or gore.",
+        "artFile": "desktop-guillotine-review-v1.png",
+        "example": "The Nerfhammer has ATK 4. A power-2 Attack plus the Weapon's +1 gives 7. Against Ink Fist's DEF 3, Armor totaling 5 and Guard 1, cutting Armor to 2 leaves 1 damage.",
+        "ruling": "Calculate matching Armor after any individually ignored piece, halve it once, then apply Piercing. The permission expires after the next Attack or turn end. Its once-per-Yell limit survives ready effects.",
+        "exampleCheck": {
+          "kind": "halve",
+          "printed": 2,
+          "atk": 4,
+          "bonus": 1,
+          "def": 3,
+          "guard": 1,
+          "armor": 5,
+          "expected": 1
+        },
+        "approvedPrototype": true,
+        "prototypeArtFile": "desktop-guillotine-review-v1.png",
+        "sourceCategory": "Weapon"
+      },
+      "originalImage": "app/assets/cards/weapons/ddb-wpn-core-001_baseball-bat.webp",
+      "originalImageSha256": "fa93103d3604d95c40b9ce8141c7629d71843af95cffa8389c01acfdd0e78cfe",
+      "oldPng": "output/originals/DDB-WPN-CORE-001__baseball-bat__original.png",
+      "newPng": "output/rebuilt/DDB-WPN-CORE-001__desktop-guillotine__new.png",
+      "comparisonPng": "output/comparisons/DDB-WPN-CORE-001__comparison.png",
+      "retune": null,
+      "artReady": true,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Weapons",
+      "pngReady": true,
+      "renderFingerprint": "c405b1d827052d8836b8fae30decb93efc3fb1ca92f1453e0d7956e34963f1ae",
+      "baselineReady": true
+    }
+  ],
+  "pngReady": 1
+}
