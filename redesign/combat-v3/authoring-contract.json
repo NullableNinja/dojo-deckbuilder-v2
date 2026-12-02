@@ -1,0 +1,35 @@
+{
+  "version": "paper-fu-combat-v3-playtest-01",
+  "source": "Latest user redesign/status/durability/game-integration instructions,2026-12-02",
+  "baselineModels": "redesign/combat-v3/baseline/models.json",
+  "canonicalScope":646,
+  "ordinaryMarketCards":434,
+  "retainedFighters":41,
+  "statuses": {
+    "Ink Blot": {"cap":3,"rules":"Poison. At each Honor lose1HP per current stack, then remove1stack. No inherent healing penalty. Direct status damage; no Barrier/Armor/Guard absorption or Momentum charge."},
+    "Scorch":{"cap":3,"rules":"Existing bounded two-future-Honor ticks; applying it removes Laminate without tear bonus."},
+    "Laminate":{"cap":1,"rules":"Existing bounded Speed−2 and next-Attack first-strike−2 or actual-Hit tear+1; never an Attack ban. Preserve reapply lock."},
+    "Stapled":{"cap":1,"rules":"Existing recorded-zone next-Attack rule with discard escape and expiry."},
+    "Denied":{"cap":1,"rules":"Existing next positive printed Focus gain−1, consumed once; no play cancellation."},
+    "Paper Cut":{"cap":2,"rules":"Existing actual Attack-play HP tax, then consume1stack; repeated strikes do not retax."},
+    "Wet Floor":{"cap":1,"rules":"Existing bounded Speed−2, CharacterDEF−1; no initiative reorder."},
+    "Barrier":{"cap":3,"rules":"Existing post-cap strike absorption, no direct/status damage absorption."},
+    "Rush Order":{"cap":1,"alias":"Haste","rules":"Existing bounded+2Speed and one future Initiate draw; same-token refresh never requeues its consumed draw."},
+    "Crumpled":{"cap":2,"renamedFrom":"Dog-Eared","rules":"Existing next-actual-Hit vulnerability+1damage/stack before strike cap/Barrier, then consume all. No additional Guard reduction."}
+  },
+  "removedActiveStatuses":["Static Shock","Red Tape"],
+  "minimumOrdinaryMarketAppliers":{"Ink Blot":20,"Scorch":18,"Rush Order":16,"Crumpled":14,"Laminate":12,"Paper Cut":14,"Stapled":12,"Denied":10,"Wet Floor":12,"Barrier":18},
+  "coveragePolicy":"These are provisional density floors for real deck construction, not claims of balance. Use actual printed/structured application, not tags, Bosses, Locations, aliases or ultimates that cannot seed the engine. Spread costs and families; preserve unique card identity and alternative nonstatus strategies. Count support/payoffs/answers separately and run market-access/combined-match tests.",
+  "qualityWear":{"Flimsy":20,"Office Grade":10,"Reinforced":5,"Industrial":2},
+  "durability":"Hidden initial100. On each qualifying item/action use subtract quality wear, roll d100; break if roll>remainingcondition, forced0. Final use fully resolves; dedup natural wear/roll by item-instance/action. No visible current/max DUR meter, no reset from moves/readies/Equip, no ordinary Scrap retrieval. Repair points need explicit balanced review.",
+  "sourceRules":"Keep stable IDs and41fighter identities/stats/abilities; ordinary card effects/costs/archetypes freely redesigned. Keep existing approved tint/frame/cast and reuse art only if it genuinely fits; mark artNeedsRevision for changed depictions. Full relevant JSON plus separate1536x1152art required. Only parent runs included image generation, no paid API. No merge/deployment.",
+  "effectProgram": {
+    "purpose":"Explicit proposed runtime sidecar, not rules-text parsing. Include effectProgram on authored models; native exporter must keep it in sidecars. Unsupported complex operations remain honestly flagged until implemented.",
+    "shape":"Array of {trigger,action,target?,amount?,status?,conditions?,limit?,options?,then?,else?,duration?}",
+    "triggers":["onPlay","onHit","onBlock","afterResolve","onEquip","onInitiate","onHide","onAttackDeclared","onDefenseDeclared","passive","activate"],
+    "actions":["applyStatus","removeStatus","draw","discard","gainFocus","heal","loseHP","modifyAttackPower","modifyGuard","modifySpeed","piercing","grantFlow","chooseZone","repeatStrike","repair","damageDurability","exhaustSource","destroySource","bottomDeck","destroyJunk","inspect","choice","conditional"],
+    "targets":["self","opponent","source","chosenEquipment"],
+    "conditions":"Use explicit simple {kind,status?,target?,amount?,operator?,value?}; recommended kinds hasStatus,previousHadStatus,attackZone,attackTag,attackHit,attackBlocked,hasEquipment,hasJunk,hasTempo,firstAttack,firstDefense,ownTurn,cardType,missingHP. Unsupported predicates must be named in runtimeNotes, never silently ignored.",
+    "limits":"turn/round limits are player+catalog shared across copies unless explicitly specified. A program is only a proposed implementation plan until real engine tests verify it matches all rules and costs."
+  }
+}

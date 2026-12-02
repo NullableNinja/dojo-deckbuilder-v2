@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-02",
+  "target": "paper-fu-combat-v3-playtest-01",
+  "supersedes": "combat-v2 rules and minimum-two-source coverage policy",
+  "requirements": [
+    "Rebuild every card as a real coherent design, not token status coverage or an inventory. Rebalance existing slots to support actual status/draw/etc decks across the full646scope.",
+    "Rename active Dog-Eared to Crumpled. Remove Static Shock and Red Tape from active designs, rules, JSON, artwork briefs and game behavior. Preserve raw/historical inputs without rewriting evidence.",
+    "Hidden durability starts at100 for each equipment instance. Each qualifying use deducts quality-dependent wear, then rolls for break. Candidate tiers:20/10/5/2wear, subject to measured balance. Final use resolves before break. Persist condition across zone moves; Scrap separate.",
+    "Every completely delivered card requires final artwork, separate reusable1536x1152PNG, matching front/comparison, complete native-format JSON and actual QA. Drafts/placeholder art do not count.",
+    "User now explicitly requests game integration of as many rebuilt cards as possible. Implement and test an isolated experimental branch/mode in the real game; no main merge or production deployment. Earlier blanket prohibition on local app/engine edits is superseded for this authorized integration.",
+    "Keep approved Material/papercraft style and41existing fighters. Keep the local website running and expose actual completed work for inspection.",
+    "Continue included image generation only; never silently switch to a paid API. Refresh handoff every100–125new unique fully complete cards; rerenders do not earn duplicate credit."
+  ],
+  "openQuestion": "Ink Blot: user was asked whether this should be bounded poison DOT or healing-reduction-only. Read the actual answer before locking its rules; progress independent work meanwhile.",
+  "currentStateAtSteering": {"savedDrafts":590,"renderedUniqueCards":184,"independentIllustrations":192,"combatV2Pilots":12,"completeLibrary":false},
+  "firstWork": "Model durability risks, plan adequate status density in the434-card ordinary Market, remove obsolete status dependencies through real redesign, finish56remainingConsumables and expand artwork/runtime integration. No new full-library completion claims from a tag or minimum-role map."
+}
