@@ -1,0 +1,763 @@
+{
+  "id": "campaign-018",
+  "title": "The Extinction of Boring Uniforms",
+  "status": "proposed",
+  "nodes": [
+    {
+      "id": "018-chapter-1",
+      "order": 1,
+      "title": "The First Safe Fall",
+      "opponentId": "DDB-CHR-CORE-014",
+      "scene": "Gramma helps the child demonstrate a real grading skill while wearing the costume, undermining the invalid license category.",
+      "introLineId": "DDB-CHR-CORE-018-v3-091",
+      "victoryLineId": "DDB-CHR-CORE-018-v3-094",
+      "defeatLineId": "DDB-CHR-CORE-018-v3-097",
+      "requiresNode": null,
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "018-chapter-1",
+        "preMatch": [
+          {
+            "id": "018-chapter-1-setup",
+            "kind": "narration",
+            "text": "Gramma puts a small padded mat down and asks for the very first dinosaur fall.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "018-chapter-1-opponent-intro",
+            "kind": "dialogue",
+            "text": "Come on, little fossil. Show me how to land without becoming a pancake.",
+            "speakerId": "DDB-CHR-CORE-014",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "018-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "018-chapter-1-hero-intro",
+            "kind": "dialogue",
+            "text": "Gramma! Watch! I can fall without squishing Kevin!",
+            "speakerId": "DDB-CHR-CORE-018",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-018-v3-091",
+            "delivery": "spoken"
+          },
+          {
+            "id": "018-chapter-1-opponent-followup",
+            "kind": "dialogue",
+            "text": "That's it, little fossil. Let the mat catch you. No need to impress the meteor.",
+            "speakerId": "DDB-CHR-CORE-014",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "018-chapter-1",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "018-chapter-1-hero-victory",
+            "kind": "dialogue",
+            "text": "I did it! The tail didn't even get in the way!",
+            "speakerId": "DDB-CHR-CORE-018",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-018-v3-094",
+            "delivery": "spoken"
+          },
+          {
+            "id": "018-chapter-1-opponent-victory",
+            "kind": "dialogue",
+            "text": "That's my little champion. Even dinosaurs have to learn the basics.",
+            "speakerId": "DDB-CHR-CORE-014",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "018-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "018-chapter-1-hero-payoff",
+            "kind": "dialogue",
+            "text": "Did you see? My tail didn't even need a Band-Aid. That's a new prehistoric record!",
+            "speakerId": "DDB-CHR-CORE-018",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "018-chapter-1",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "018-chapter-1-advance",
+            "kind": "action",
+            "text": "The junior demonstrates a safe fall in costume.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "018-chapter-1-hero-defeat",
+            "kind": "dialogue",
+            "text": "I got up by myself! That counts, right?",
+            "speakerId": "DDB-CHR-CORE-018",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-018-v3-097",
+            "delivery": "spoken"
+          },
+          {
+            "id": "018-chapter-1-opponent-defeat",
+            "kind": "dialogue",
+            "text": "Lovely try. Let's go again, and remember the soft mat.",
+            "speakerId": "DDB-CHR-CORE-014",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "018-chapter-1",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "018-chapter-2"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "018-chapter-1",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "018-chapter-2",
+      "order": 2,
+      "title": "The Prehistoric Translator",
+      "opponentId": "DDB-CHR-CORE-019",
+      "scene": "Knuckleton agrees to a playful spar; he confirms the child's roars mean nothing unsafe or forbidden.",
+      "introLineId": "DDB-CHR-CORE-018-v3-092",
+      "victoryLineId": "DDB-CHR-CORE-018-v3-095",
+      "defeatLineId": "DDB-CHR-CORE-018-v3-098",
+      "requiresNode": "018-chapter-1",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "018-chapter-2",
+        "preMatch": [
+          {
+            "id": "018-chapter-2-setup",
+            "kind": "narration",
+            "text": "Knuckleton crouches to meet the child's eye level and offers an exaggerated dinosaur roar.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "018-chapter-2-opponent-intro",
+            "kind": "dialogue",
+            "text": "Rawr. Good?",
+            "speakerId": "DDB-CHR-CORE-019",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "018-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "018-chapter-2-hero-intro",
+            "kind": "dialogue",
+            "text": "Big guy, you say RAWR, I say HIYAH!",
+            "speakerId": "DDB-CHR-CORE-018",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-018-v3-092",
+            "delivery": "spoken"
+          },
+          {
+            "id": "018-chapter-2-opponent-followup",
+            "kind": "dialogue",
+            "text": "Tiny arms. Good kick. Big roar. Ready?",
+            "speakerId": "DDB-CHR-CORE-019",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "018-chapter-2",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "018-chapter-2-hero-victory",
+            "kind": "dialogue",
+            "text": "We speak the same dinosaur language!",
+            "speakerId": "DDB-CHR-CORE-018",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-018-v3-095",
+            "delivery": "spoken"
+          },
+          {
+            "id": "018-chapter-2-opponent-victory",
+            "kind": "dialogue",
+            "text": "Good dinosaur. Good guard.",
+            "speakerId": "DDB-CHR-CORE-019",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "018-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "018-chapter-2-hero-payoff",
+            "kind": "dialogue",
+            "text": "I taught a grown-up to roar! His roar needs work but his dinosaur feet are very good.",
+            "speakerId": "DDB-CHR-CORE-018",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "018-chapter-2",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "018-chapter-2-advance",
+            "kind": "action",
+            "text": "Knuckleton confirms the costume does not change the student's real skills.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "018-chapter-2-hero-defeat",
+            "kind": "dialogue",
+            "text": "You win. You're an honorary big dinosaur now.",
+            "speakerId": "DDB-CHR-CORE-018",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-018-v3-098",
+            "delivery": "spoken"
+          },
+          {
+            "id": "018-chapter-2-opponent-defeat",
+            "kind": "dialogue",
+            "text": "Again. Slow. Rawr.",
+            "speakerId": "DDB-CHR-CORE-019",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "018-chapter-2",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "018-chapter-3"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "018-chapter-2",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "018-chapter-3",
+      "order": 3,
+      "title": "The Dino Parade",
+      "opponentId": "DDB-CHR-CORE-033",
+      "scene": "Steve helps recruit the juniors for a costume exhibition. The child proves imagination can coexist with martial arts.",
+      "introLineId": "DDB-CHR-CORE-018-v3-093",
+      "victoryLineId": "DDB-CHR-CORE-018-v3-096",
+      "defeatLineId": "DDB-CHR-CORE-018-v3-099",
+      "requiresNode": "018-chapter-2",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "018-chapter-3",
+        "preMatch": [
+          {
+            "id": "018-chapter-3-setup",
+            "kind": "narration",
+            "text": "Steve brings a cardboard parade sign and several spare costume hoods.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "018-chapter-3-opponent-intro",
+            "kind": "dialogue",
+            "text": "I asked for one dinosaur. Apparently I have booked a whole geological period.",
+            "speakerId": "DDB-CHR-CORE-033",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "018-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "018-chapter-3-hero-intro",
+            "kind": "dialogue",
+            "text": "Steve, you can be a coffee-saurus! It has a cup!",
+            "speakerId": "DDB-CHR-CORE-018",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-018-v3-093",
+            "delivery": "spoken"
+          },
+          {
+            "id": "018-chapter-3-opponent-followup",
+            "kind": "dialogue",
+            "text": "I brought an extra snack, in case dinosaurs need to recover between demonstrations.",
+            "speakerId": "DDB-CHR-CORE-033",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "018-chapter-3",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "018-chapter-3-hero-victory",
+            "kind": "dialogue",
+            "text": "Everybody gets a costume day! RAWR!",
+            "speakerId": "DDB-CHR-CORE-018",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-018-v3-096",
+            "delivery": "spoken"
+          },
+          {
+            "id": "018-chapter-3-opponent-victory",
+            "kind": "dialogue",
+            "text": "That was awesome! Do I get a dinosaur certificate too?",
+            "speakerId": "DDB-CHR-CORE-033",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "018-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "018-chapter-3-hero-payoff",
+            "kind": "dialogue",
+            "text": "Can Steve wear the fish costume next time? Fish karate needs a lot of help.",
+            "speakerId": "DDB-CHR-CORE-018",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "018-chapter-3",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "018-chapter-3-advance",
+            "kind": "action",
+            "text": "The junior costume exhibition opens to other students.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "018-chapter-3-hero-defeat",
+            "kind": "dialogue",
+            "text": "You won, coffee-saurus! Let's invite all the other kids.",
+            "speakerId": "DDB-CHR-CORE-018",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-018-v3-099",
+            "delivery": "spoken"
+          },
+          {
+            "id": "018-chapter-3-opponent-defeat",
+            "kind": "dialogue",
+            "text": "We can go again. Nobody's costume gets taken away.",
+            "speakerId": "DDB-CHR-CORE-033",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "018-chapter-3",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "018-ending"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "018-chapter-3",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    }
+  ],
+  "openingLineId": "DDB-CHR-CORE-018-v3-090",
+  "endingLineId": "DDB-CHR-CORE-018-v3-100",
+  "reward": "Character foil (proposed; no gameplay bonus)",
+  "scriptVersion": 6,
+  "format": "linear_three_encounter_micro_campaign",
+  "contentStatus": "proposed_script_ready_for_review",
+  "estimatedPresentationSeconds": {
+    "opening": [
+      6,
+      12
+    ],
+    "preMatch": [
+      15,
+      25
+    ],
+    "victory": [
+      12,
+      22
+    ],
+    "defeat": [
+      6,
+      12
+    ],
+    "ending": [
+      6,
+      12
+    ],
+    "excludesCombat": true
+  },
+  "presentationPolicy": {
+    "advance": "tap_to_advance; optional auto-advance",
+    "skip": "allow skipping or replaying all story scenes",
+    "loss": "play defeat beats, then retry same node or exit; no irreversible story state change",
+    "match": "existing duel engine, no new combat rules, effects, unlocks or difficulty changes",
+    "sceneArt": "one still per bookend and encounter; reuse encounter still for intro, victory and defeat; no other art required",
+    "caption": "Narrator text and captions render in UI, never baked into image",
+    "mobile": "use object-fit contain; no hard crop; optional blurred fill behind letterbox"
+  },
+  "openingScene": {
+    "id": "018-opening",
+    "imageId": "018-opening",
+    "beats": [
+      {
+        "id": "018-opening-narration",
+        "kind": "narration",
+        "text": "A junior license arrives with an exotic animal checkbox. Karatesaurus is delighted until someone tries to move the class outdoors.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "018-opening-hero",
+        "kind": "dialogue",
+        "text": "They said I'm an unauthorized dinosaur! I am going to be EXTRA dinosaur!",
+        "speakerId": "DDB-CHR-CORE-018",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-018-v3-090",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "endingScene": {
+    "id": "018-ending",
+    "imageId": "018-ending",
+    "beats": [
+      {
+        "id": "018-ending-narration",
+        "kind": "narration",
+        "text": "Kwon discovers a dozen chalk footprints. Karatesaurus insists they are authentic evidence of a very recent Jurassic period.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "018-ending-hero",
+        "kind": "dialogue",
+        "text": "All the kids can wear cool uniforms now. Even a fish! Fish karate!",
+        "speakerId": "DDB-CHR-CORE-018",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-018-v3-100",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "artwork": [
+    {
+      "id": "018-opening",
+      "campaignId": "campaign-018",
+      "sceneType": "opening",
+      "title": "Opening",
+      "assetPath": "campaigns/018/018-opening.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "opening"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-018",
+          "name": "Karatesaurus",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/karatesaurus.webp",
+          "repositoryPath": "app/assets/fighters/karatesaurus.webp",
+          "localFilename": "karatesaurus.webp",
+          "gitBlobSha": "bd9d49c9317063c2d299e6df44a26d68868c9234"
+        }
+      ],
+      "visualBrief": "Bright junior dojo, young human in green dinosaur hood holding strange license with abstract animal icon.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Bright junior dojo, young human in green dinosaur hood holding strange license with abstract animal icon.\n\nCOMPOSITION: Establishing narrative tableau that shows the initiating problem, with the protagonist as the focus. Visually readable without words. Karatesaurus is a young human in a green dinosaur costume. Keep the scene safe, playful and non-violent; no threatening adult-on-child attack.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Karatesaurus: Smiling human child in a green dinosaur onesie with tail, fabric teeth, black belt. NOT a prehistoric animal.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Junior adventure comic with fossil stickers and playful exhibition captions. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "018-chapter-1",
+      "campaignId": "campaign-018",
+      "sceneType": "encounter",
+      "title": "The First Safe Fall",
+      "assetPath": "campaigns/018/018-chapter-1.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-018",
+          "name": "Karatesaurus",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/karatesaurus.webp",
+          "repositoryPath": "app/assets/fighters/karatesaurus.webp",
+          "localFilename": "karatesaurus.webp",
+          "gitBlobSha": "bd9d49c9317063c2d299e6df44a26d68868c9234"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-014",
+          "name": "Gramma Uppercut",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/gramma-uppercut.webp",
+          "repositoryPath": "app/assets/fighters/gramma-uppercut.webp",
+          "localFilename": "gramma-uppercut.webp",
+          "gitBlobSha": "0ef4b7a0238acd79e1e7b8daa3331b9cca028c92"
+        }
+      ],
+      "visualBrief": "Bright padded junior mat, dinosaur-costumed child and elderly cardigan instructor supervising gentle practice.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Bright padded junior mat, dinosaur-costumed child and elderly cardigan instructor supervising gentle practice.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted. Karatesaurus is a young human in a green dinosaur costume. Keep the scene safe, playful and non-violent; no threatening adult-on-child attack.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Karatesaurus: Smiling human child in a green dinosaur onesie with tail, fabric teeth, black belt. NOT a prehistoric animal.\n- Gramma Uppercut: Round glasses, curled gray hair, pink cardigan, wrapped punching wrist, knitting needles and navy yarn. Not just another food-based grandmother.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Junior adventure comic with fossil stickers and playful exhibition captions. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "018-chapter-2",
+      "campaignId": "campaign-018",
+      "sceneType": "encounter",
+      "title": "The Prehistoric Translator",
+      "assetPath": "campaigns/018/018-chapter-2.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-018",
+          "name": "Karatesaurus",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/karatesaurus.webp",
+          "repositoryPath": "app/assets/fighters/karatesaurus.webp",
+          "localFilename": "karatesaurus.webp",
+          "gitBlobSha": "bd9d49c9317063c2d299e6df44a26d68868c9234"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-019",
+          "name": "Knuckleton the Brawler",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/knuckleton-the-brawler.webp",
+          "repositoryPath": "app/assets/fighters/knuckleton-the-brawler.webp",
+          "localFilename": "knuckleton-the-brawler.webp",
+          "gitBlobSha": "7dadcf63511d2f49116f7def21f9a830c25638fe"
+        }
+      ],
+      "visualBrief": "Playful junior practice zone, massive red-gi brawler crouching beside small costumed child, no aggressive contact.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Playful junior practice zone, massive red-gi brawler crouching beside small costumed child, no aggressive contact.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted. Karatesaurus is a young human in a green dinosaur costume. Keep the scene safe, playful and non-violent; no threatening adult-on-child attack.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Karatesaurus: Smiling human child in a green dinosaur onesie with tail, fabric teeth, black belt. NOT a prehistoric animal.\n- Knuckleton the Brawler: Huge bandaged fists, square jaw, mohawk, ripped red gi and black belt. Laconic brawler, not a fool.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Junior adventure comic with fossil stickers and playful exhibition captions. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "018-chapter-3",
+      "campaignId": "campaign-018",
+      "sceneType": "encounter",
+      "title": "The Dino Parade",
+      "assetPath": "campaigns/018/018-chapter-3.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-018",
+          "name": "Karatesaurus",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/karatesaurus.webp",
+          "repositoryPath": "app/assets/fighters/karatesaurus.webp",
+          "localFilename": "karatesaurus.webp",
+          "gitBlobSha": "bd9d49c9317063c2d299e6df44a26d68868c9234"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-033",
+          "name": "Some guy named Steve",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/some-guy-named-steve.webp",
+          "repositoryPath": "app/assets/fighters/some-guy-named-steve.webp",
+          "localFilename": "some-guy-named-steve.webp",
+          "gitBlobSha": "48bfe069d6bcb902458c71ab108420507d8b937d"
+        }
+      ],
+      "visualBrief": "Colorful dojo exhibition, Karatesaurus and Steve welcoming costume-clad junior silhouettes, chalk dinosaur tracks.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Colorful dojo exhibition, Karatesaurus and Steve welcoming costume-clad junior silhouettes, chalk dinosaur tracks.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted. Karatesaurus is a young human in a green dinosaur costume. Keep the scene safe, playful and non-violent; no threatening adult-on-child attack.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Karatesaurus: Smiling human child in a green dinosaur onesie with tail, fabric teeth, black belt. NOT a prehistoric animal.\n- Some guy named Steve: Yellow shirt, coffee marked IT'S STEVE, name tag, sunglasses, phone and granola in belt pouch, beige trousers and sneakers. A genuine civilian, inexplicably wearing a black belt.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Junior adventure comic with fossil stickers and playful exhibition captions. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "018-ending",
+      "campaignId": "campaign-018",
+      "sceneType": "ending",
+      "title": "Ending",
+      "assetPath": "campaigns/018/018-ending.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "ending"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-018",
+          "name": "Karatesaurus",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/karatesaurus.webp",
+          "repositoryPath": "app/assets/fighters/karatesaurus.webp",
+          "localFilename": "karatesaurus.webp",
+          "gitBlobSha": "bd9d49c9317063c2d299e6df44a26d68868c9234"
+        }
+      ],
+      "visualBrief": "Sunny practice hall, happy dinosaur-costumed child admiring harmless chalk footprints on mat.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Sunny practice hall, happy dinosaur-costumed child admiring harmless chalk footprints on mat.\n\nCOMPOSITION: Warm, ironic closing tableau emphasizing the changed situation and visual payoff. Keep the protagonist recognizable and the key prop prominent. Karatesaurus is a young human in a green dinosaur costume. Keep the scene safe, playful and non-violent; no threatening adult-on-child attack.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Karatesaurus: Smiling human child in a green dinosaur onesie with tail, fabric teeth, black belt. NOT a prehistoric animal.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Junior adventure comic with fossil stickers and playful exhibition captions. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    }
+  ],
+  "scriptCounts": {
+    "encounters": 3,
+    "artPrompts": 5,
+    "newOpponentDialogue": 12,
+    "existingHeroDialogue": 11,
+    "totalDialogueCues": 26,
+    "narrativeCues": 8,
+    "totalBeats": 34,
+    "newHeroDialogue": 3
+  },
+  "rewardStatus": "Proposed character foil, no gameplay bonus; approval and implementation required.",
+  "presentation": {
+    "id": "presentation-018",
+    "style": "Junior adventure comic with fossil stickers and playful exhibition captions.",
+    "assetPolicy": "text_and_existing_portraits_first",
+    "useExistingSceneArt": true,
+    "requiredNewImages": 0,
+    "intertitles": {
+      "opening": "Issue one: dinosaurs belong here",
+      "nodes": {
+        "018-chapter-1": "Panel 1 · The First Safe Fall",
+        "018-chapter-2": "Panel 2 · The Prehistoric Translator",
+        "018-chapter-3": "Panel 3 · The Dino Parade"
+      },
+      "ending": "Exhibition finale: every costume welcome",
+      "postCredits": "Next adventure: fish karate."
+    },
+    "allowSkip": true,
+    "respectReducedMotion": true,
+    "mode": "shared_story_runner_theme",
+    "mechanicalEffect": false,
+    "templateId": "comic"
+  },
+  "postCredits": {
+    "id": "018-post-credits",
+    "unlock": {
+      "kind": "campaign_completed",
+      "fighterId": "DDB-CHR-CORE-018"
+    },
+    "optional": true,
+    "replayable": true,
+    "imageId": "018-ending",
+    "fallback": "existing_portrait_and_text",
+    "beats": [
+      {
+        "id": "018-post-credits-01",
+        "speakerId": null,
+        "kind": "narration",
+        "text": "A little fish costume joins the class. Karatesaurus draws a map to the underwater dojo and asks Steve how to spell underwater.",
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      }
+    ],
+    "newArtworkRequired": false,
+    "relatedCaseFileIds": [
+      "case-controlled-burn"
+    ]
+  },
+  "rewardContract": {
+    "status": "proposed_cosmetic_only",
+    "existingRewardLabel": "Character foil (proposed; no gameplay bonus)",
+    "grantOnce": true,
+    "unlockOn": "final_victory_committed",
+    "requiresEngineApproval": true,
+    "gameplayBonus": false
+  },
+  "caseFileIds": [
+    "case-controlled-burn"
+  ],
+  "caseClues": [
+    {
+      "caseFileId": "case-controlled-burn",
+      "incidentId": "incident-controlled-burn",
+      "nodeId": "018-chapter-1",
+      "accountId": "incident-controlled-burn-account-018",
+      "unlock": {
+        "kind": "campaign_node_completed",
+        "fighterId": "DDB-CHR-CORE-018",
+        "nodeId": "018-chapter-1"
+      },
+      "presentation": "optional_text_clue_after_win",
+      "newArtworkRequired": false
+    }
+  ]
+}

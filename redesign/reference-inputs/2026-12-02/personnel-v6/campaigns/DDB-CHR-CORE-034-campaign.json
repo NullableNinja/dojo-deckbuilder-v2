@@ -1,0 +1,763 @@
+{
+  "id": "campaign-034",
+  "title": "Mint Condition, Morally Damaged",
+  "status": "proposed",
+  "nodes": [
+    {
+      "id": "034-chapter-1",
+      "order": 1,
+      "title": "The Dumpster of Provenance",
+      "opponentId": "DDB-CHR-CORE-015",
+      "scene": "Trash Panda returns a belt with its owner's name intact, forcing a dispute over whether rescue is acquisition.",
+      "introLineId": "DDB-CHR-CORE-034-v3-091",
+      "victoryLineId": "DDB-CHR-CORE-034-v3-094",
+      "defeatLineId": "DDB-CHR-CORE-034-v3-097",
+      "requiresNode": null,
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "034-chapter-1",
+        "preMatch": [
+          {
+            "id": "034-chapter-1-setup",
+            "kind": "narration",
+            "text": "Panda presents a belt with the owner's name still on it.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "034-chapter-1-opponent-intro",
+            "kind": "dialogue",
+            "text": "A treasure returned is still a treasure. It is simply not yours, my excessively wrapped friend.",
+            "speakerId": "DDB-CHR-CORE-015",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "034-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "034-chapter-1-hero-intro",
+            "kind": "dialogue",
+            "text": "It was in a bin. That's not a deed of ownership, is it?",
+            "speakerId": "DDB-CHR-CORE-034",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-034-v3-091",
+            "delivery": "spoken"
+          },
+          {
+            "id": "034-chapter-1-opponent-followup",
+            "kind": "dialogue",
+            "text": "I found this belt in a bin, with the owner's name sewn into the underside. It is not a commodity, sir.",
+            "speakerId": "DDB-CHR-CORE-015",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "034-chapter-1",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "034-chapter-1-hero-victory",
+            "kind": "dialogue",
+            "text": "Fine. Put it in the owner's hands, not mine.",
+            "speakerId": "DDB-CHR-CORE-034",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-034-v3-094",
+            "delivery": "spoken"
+          },
+          {
+            "id": "034-chapter-1-opponent-victory",
+            "kind": "dialogue",
+            "text": "Honor restored. The lost-property cabinet thanks you for not purchasing its occupants.",
+            "speakerId": "DDB-CHR-CORE-015",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "034-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "034-chapter-1-hero-payoff",
+            "kind": "dialogue",
+            "text": "Fine. This one goes home. I'm keeping the story, which is considerably harder to sell on the secondary market.",
+            "speakerId": "DDB-CHR-CORE-034",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "034-chapter-1",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "034-chapter-1-advance",
+            "kind": "action",
+            "text": "The contested belt stays in the owner's record and out of the market.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "034-chapter-1-hero-defeat",
+            "kind": "dialogue",
+            "text": "I heard you. I'll make a return shelf.",
+            "speakerId": "DDB-CHR-CORE-034",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-034-v3-097",
+            "delivery": "spoken"
+          },
+          {
+            "id": "034-chapter-1-opponent-defeat",
+            "kind": "dialogue",
+            "text": "The owner's claim is intact. We may duel again, but it cannot become yours by default.",
+            "speakerId": "DDB-CHR-CORE-015",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "034-chapter-1",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "034-chapter-2"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "034-chapter-1",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "034-chapter-2",
+      "order": 2,
+      "title": "The Patch That Took My Pants",
+      "opponentId": "DDB-CHR-CORE-035",
+      "scene": "Nerfhammer exposes the revoked-rank sale. A bout settles whether the Collector will support an audit.",
+      "introLineId": "DDB-CHR-CORE-034-v3-092",
+      "victoryLineId": "DDB-CHR-CORE-034-v3-095",
+      "defeatLineId": "DDB-CHR-CORE-034-v3-098",
+      "requiresNode": "034-chapter-1",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "034-chapter-2",
+        "preMatch": [
+          {
+            "id": "034-chapter-2-setup",
+            "kind": "narration",
+            "text": "Nerfhammer opens the revoked-rank ledger and points out a category titled 'profitable failures.'",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "034-chapter-2-opponent-intro",
+            "kind": "dialogue",
+            "text": "You are wearing the consequences of a patch that should never have shipped.",
+            "speakerId": "DDB-CHR-CORE-035",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "034-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "034-chapter-2-hero-intro",
+            "kind": "dialogue",
+            "text": "Hit the scam, not the cloth!",
+            "speakerId": "DDB-CHR-CORE-034",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-034-v3-092",
+            "delivery": "spoken"
+          },
+          {
+            "id": "034-chapter-2-opponent-followup",
+            "kind": "dialogue",
+            "text": "Patch notes: revoking a rank to sell it again is not a balance adjustment. It is a remarkably elaborate scam.",
+            "speakerId": "DDB-CHR-CORE-035",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "034-chapter-2",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "034-chapter-2-hero-victory",
+            "kind": "dialogue",
+            "text": "I'll give you the ledger. Keep the hammer off the vintage pile.",
+            "speakerId": "DDB-CHR-CORE-034",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-034-v3-095",
+            "delivery": "spoken"
+          },
+          {
+            "id": "034-chapter-2-opponent-victory",
+            "kind": "dialogue",
+            "text": "Good. We'll audit the revocations before you buy another person's waistline.",
+            "speakerId": "DDB-CHR-CORE-035",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "034-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "034-chapter-2-hero-payoff",
+            "kind": "dialogue",
+            "text": "All right, I'll help with the audit. We should start with the man who sold me a belt certified by a dead organization.",
+            "speakerId": "DDB-CHR-CORE-034",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "034-chapter-2",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "034-chapter-2-advance",
+            "kind": "action",
+            "text": "They halt the resale scheme and schedule an audit.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "034-chapter-2-hero-defeat",
+            "kind": "dialogue",
+            "text": "Okay. The rule is rotten, not the people wearing belts.",
+            "speakerId": "DDB-CHR-CORE-034",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-034-v3-098",
+            "delivery": "spoken"
+          },
+          {
+            "id": "034-chapter-2-opponent-defeat",
+            "kind": "dialogue",
+            "text": "The sale stays frozen. Try the challenge again, minus the auctioneer.",
+            "speakerId": "DDB-CHR-CORE-035",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "034-chapter-2",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "034-chapter-3"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "034-chapter-2",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "034-chapter-3",
+      "order": 3,
+      "title": "Certificate of Absolutely Nothing",
+      "opponentId": "DDB-CHR-CORE-010",
+      "scene": "Doodle makes a worthless paper award and invites the Collector to judge it without considering price. The contest funds the return of the other belts.",
+      "introLineId": "DDB-CHR-CORE-034-v3-093",
+      "victoryLineId": "DDB-CHR-CORE-034-v3-096",
+      "defeatLineId": "DDB-CHR-CORE-034-v3-099",
+      "requiresNode": "034-chapter-2",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "034-chapter-3",
+        "preMatch": [
+          {
+            "id": "034-chapter-3-setup",
+            "kind": "narration",
+            "text": "Doodle presents a crayon certificate so worthless no reseller would touch it.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "034-chapter-3-opponent-intro",
+            "kind": "dialogue",
+            "text": "I made you an award! Its market value is exactly one hug and a used pencil.",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "034-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "034-chapter-3-hero-intro",
+            "kind": "dialogue",
+            "text": "That certificate has crayon on it. I love it. Damn you.",
+            "speakerId": "DDB-CHR-CORE-034",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-034-v3-093",
+            "delivery": "spoken"
+          },
+          {
+            "id": "034-chapter-3-opponent-followup",
+            "kind": "dialogue",
+            "text": "I made you an award for returning something. It is worth zero dollars. I used the bad crayons on purpose.",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "034-chapter-3",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "034-chapter-3-hero-victory",
+            "kind": "dialogue",
+            "text": "Not for sale. That's the first label I've liked.",
+            "speakerId": "DDB-CHR-CORE-034",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-034-v3-096",
+            "delivery": "spoken"
+          },
+          {
+            "id": "034-chapter-3-opponent-victory",
+            "kind": "dialogue",
+            "text": "Congratulations! You now own something that doesn't require somebody else's humiliation.",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "034-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "034-chapter-3-hero-payoff",
+            "kind": "dialogue",
+            "text": "It is ugly, ungraded and impossible to insure. I love it. Don't tell the auction site.",
+            "speakerId": "DDB-CHR-CORE-034",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "034-chapter-3",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "034-chapter-3-advance",
+            "kind": "action",
+            "text": "The Collector returns the disputed belts and accepts the paper award.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "034-chapter-3-hero-defeat",
+            "kind": "dialogue",
+            "text": "Fine. Draw a second one. For the people who lost theirs.",
+            "speakerId": "DDB-CHR-CORE-034",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-034-v3-099",
+            "delivery": "spoken"
+          },
+          {
+            "id": "034-chapter-3-opponent-defeat",
+            "kind": "dialogue",
+            "text": "I'll draw another certificate for the next attempt. It still won't be rare.",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "034-chapter-3",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "034-ending"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "034-chapter-3",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    }
+  ],
+  "openingLineId": "DDB-CHR-CORE-034-v3-090",
+  "endingLineId": "DDB-CHR-CORE-034-v3-100",
+  "reward": "Character foil (proposed; no gameplay bonus)",
+  "scriptVersion": 6,
+  "format": "linear_three_encounter_micro_campaign",
+  "contentStatus": "proposed_script_ready_for_review",
+  "estimatedPresentationSeconds": {
+    "opening": [
+      6,
+      12
+    ],
+    "preMatch": [
+      15,
+      25
+    ],
+    "victory": [
+      12,
+      22
+    ],
+    "defeat": [
+      6,
+      12
+    ],
+    "ending": [
+      6,
+      12
+    ],
+    "excludesCombat": true
+  },
+  "presentationPolicy": {
+    "advance": "tap_to_advance; optional auto-advance",
+    "skip": "allow skipping or replaying all story scenes",
+    "loss": "play defeat beats, then retry same node or exit; no irreversible story state change",
+    "match": "existing duel engine, no new combat rules, effects, unlocks or difficulty changes",
+    "sceneArt": "one still per bookend and encounter; reuse encounter still for intro, victory and defeat; no other art required",
+    "caption": "Narrator text and captions render in UI, never baked into image",
+    "mobile": "use object-fit contain; no hard crop; optional blurred fill behind letterbox"
+  },
+  "openingScene": {
+    "id": "034-opening",
+    "imageId": "034-opening",
+    "beats": [
+      {
+        "id": "034-opening-narration",
+        "kind": "narration",
+        "text": "The Collector receives an exclusive offer for every revoked belt. The first shipment is inconveniently still attached to people.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "034-opening-hero",
+        "kind": "dialogue",
+        "text": "The office offered me a collection made of other people's losses.",
+        "speakerId": "DDB-CHR-CORE-034",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-034-v3-090",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "endingScene": {
+    "id": "034-ending",
+    "imageId": "034-ending",
+    "beats": [
+      {
+        "id": "034-ending-narration",
+        "kind": "narration",
+        "text": "He folds the worthless original academy belt beside the new certificate. The black belt is still his blanket.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "034-ending-hero",
+        "kind": "dialogue",
+        "text": "I'm keeping my belts. Everyone else can keep theirs.",
+        "speakerId": "DDB-CHR-CORE-034",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-034-v3-100",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "artwork": [
+    {
+      "id": "034-opening",
+      "campaignId": "campaign-034",
+      "sceneType": "opening",
+      "title": "Opening",
+      "assetPath": "campaigns/034/034-opening.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "opening"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-034",
+          "name": "The Belt Collector",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/the-belt-collector.webp",
+          "repositoryPath": "app/assets/fighters/the-belt-collector.webp",
+          "localFilename": "the-belt-collector.webp",
+          "gitBlobSha": "bafc66cae821994c1170a58fb2574ad5fb5a9a1a"
+        }
+      ],
+      "visualBrief": "Belt display room, balding fighter wrapped in multicolored belts, sales ledger with contested inventory and return tags.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Belt display room, balding fighter wrapped in multicolored belts, sales ledger with contested inventory and return tags.\n\nCOMPOSITION: Establishing narrative tableau that shows the initiating problem, with the protagonist as the focus. Visually readable without words.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- The Belt Collector: Barefoot, balding man wearing a rainbow of martial-arts belts wound around his body; black belt over the rest. The collection is his armor, not a trophy cabinet.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Auction catalogue with provenance cards and a returned-property receipt. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "034-chapter-1",
+      "campaignId": "campaign-034",
+      "sceneType": "encounter",
+      "title": "The Dumpster of Provenance",
+      "assetPath": "campaigns/034/034-chapter-1.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-034",
+          "name": "The Belt Collector",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/the-belt-collector.webp",
+          "repositoryPath": "app/assets/fighters/the-belt-collector.webp",
+          "localFilename": "the-belt-collector.webp",
+          "gitBlobSha": "bafc66cae821994c1170a58fb2574ad5fb5a9a1a"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-015",
+          "name": "Honorable Trash Panda",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/honorable-trash-panda.webp",
+          "repositoryPath": "app/assets/fighters/honorable-trash-panda.webp",
+          "localFilename": "honorable-trash-panda.webp",
+          "gitBlobSha": "83f0c06453206bc46efc462607472a8ba3402e1a"
+        }
+      ],
+      "visualBrief": "Lost-property cabinet, literal raccoon and belt-wrapped Collector, named belt on shelf.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Lost-property cabinet, literal raccoon and belt-wrapped Collector, named belt on shelf.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- The Belt Collector: Barefoot, balding man wearing a rainbow of martial-arts belts wound around his body; black belt over the rest. The collection is his armor, not a trophy cabinet.\n- Honorable Trash Panda: Actual raccoon in white gi and black belt, ringed tail, natural mask and little grasping paws.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Auction catalogue with provenance cards and a returned-property receipt. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "034-chapter-2",
+      "campaignId": "campaign-034",
+      "sceneType": "encounter",
+      "title": "The Patch That Took My Pants",
+      "assetPath": "campaigns/034/034-chapter-2.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-034",
+          "name": "The Belt Collector",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/the-belt-collector.webp",
+          "repositoryPath": "app/assets/fighters/the-belt-collector.webp",
+          "localFilename": "the-belt-collector.webp",
+          "gitBlobSha": "bafc66cae821994c1170a58fb2574ad5fb5a9a1a"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-035",
+          "name": "The Nerfhammer",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/the-nerfhammer.webp",
+          "repositoryPath": "app/assets/fighters/the-nerfhammer.webp",
+          "localFilename": "the-nerfhammer.webp",
+          "gitBlobSha": "40c7387ee6cbf5474e0fd6cd4e3b83445087a795"
+        }
+      ],
+      "visualBrief": "Audit mat, Viking with down-arrow hammer and Belt Collector, ledger of revoked belts on stand.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Audit mat, Viking with down-arrow hammer and Belt Collector, ledger of revoked belts on stand.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- The Belt Collector: Barefoot, balding man wearing a rainbow of martial-arts belts wound around his body; black belt over the rest. The collection is his armor, not a trophy cabinet.\n- The Nerfhammer: Horned helmet, red tunic, beard, fur-lined boots and enormous hammer stamped with a yellow down arrow. Literal personification of a balance nerf.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Auction catalogue with provenance cards and a returned-property receipt. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "034-chapter-3",
+      "campaignId": "campaign-034",
+      "sceneType": "encounter",
+      "title": "Certificate of Absolutely Nothing",
+      "assetPath": "campaigns/034/034-chapter-3.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-034",
+          "name": "The Belt Collector",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/the-belt-collector.webp",
+          "repositoryPath": "app/assets/fighters/the-belt-collector.webp",
+          "localFilename": "the-belt-collector.webp",
+          "gitBlobSha": "bafc66cae821994c1170a58fb2574ad5fb5a9a1a"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-010",
+          "name": "Doodle Bopper",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/doodle-bopper.webp",
+          "repositoryPath": "app/assets/fighters/doodle-bopper.webp",
+          "localFilename": "doodle-bopper.webp",
+          "gitBlobSha": "d1ed562a93e099e57aaad17bb4e529758416a873"
+        }
+      ],
+      "visualBrief": "Art exhibition mat, Doodle and multicolored-belt fighter, colorful handmade certificate and returned belt rack.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Art exhibition mat, Doodle and multicolored-belt fighter, colorful handmade certificate and returned belt rack.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- The Belt Collector: Barefoot, balding man wearing a rainbow of martial-arts belts wound around his body; black belt over the rest. The collection is his armor, not a trophy cabinet.\n- Doodle Bopper: Living notebook-paper doodle, lined skin, crayon hair, blue colored-in gi with red X/O, tape patches, paperclip belt buckle.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Auction catalogue with provenance cards and a returned-property receipt. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "034-ending",
+      "campaignId": "campaign-034",
+      "sceneType": "ending",
+      "title": "Ending",
+      "assetPath": "campaigns/034/034-ending.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "ending"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-034",
+          "name": "The Belt Collector",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/the-belt-collector.webp",
+          "repositoryPath": "app/assets/fighters/the-belt-collector.webp",
+          "localFilename": "the-belt-collector.webp",
+          "gitBlobSha": "bafc66cae821994c1170a58fb2574ad5fb5a9a1a"
+        }
+      ],
+      "visualBrief": "Small collection room, Collector arranging worn original belt and handmade paper award, empty hooks where returned belts hung.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Small collection room, Collector arranging worn original belt and handmade paper award, empty hooks where returned belts hung.\n\nCOMPOSITION: Warm, ironic closing tableau emphasizing the changed situation and visual payoff. Keep the protagonist recognizable and the key prop prominent.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- The Belt Collector: Barefoot, balding man wearing a rainbow of martial-arts belts wound around his body; black belt over the rest. The collection is his armor, not a trophy cabinet.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Auction catalogue with provenance cards and a returned-property receipt. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    }
+  ],
+  "scriptCounts": {
+    "encounters": 3,
+    "artPrompts": 5,
+    "newOpponentDialogue": 12,
+    "existingHeroDialogue": 11,
+    "totalDialogueCues": 26,
+    "narrativeCues": 8,
+    "totalBeats": 34,
+    "newHeroDialogue": 3
+  },
+  "rewardStatus": "Proposed character foil, no gameplay bonus; approval and implementation required.",
+  "presentation": {
+    "id": "presentation-034",
+    "style": "Auction catalogue with provenance cards and a returned-property receipt.",
+    "assetPolicy": "text_and_existing_portraits_first",
+    "useExistingSceneArt": true,
+    "requiredNewImages": 0,
+    "intertitles": {
+      "opening": "Auction notice: confiscated rank",
+      "nodes": {
+        "034-chapter-1": "Entry 1 · The Dumpster of Provenance",
+        "034-chapter-2": "Entry 2 · The Patch That Took My Pants",
+        "034-chapter-3": "Entry 3 · Certificate of Absolutely Nothing"
+      },
+      "ending": "Return register: rightful ownership",
+      "postCredits": "Not for sale."
+    },
+    "allowSkip": true,
+    "respectReducedMotion": true,
+    "mode": "shared_story_runner_theme",
+    "mechanicalEffect": false,
+    "templateId": "receipt"
+  },
+  "postCredits": {
+    "id": "034-post-credits",
+    "unlock": {
+      "kind": "campaign_completed",
+      "fighterId": "DDB-CHR-CORE-034"
+    },
+    "optional": true,
+    "replayable": true,
+    "imageId": "034-ending",
+    "fallback": "existing_portrait_and_text",
+    "beats": [
+      {
+        "id": "034-post-credits-01",
+        "speakerId": null,
+        "kind": "narration",
+        "text": "A buyer offers a fortune for the most ordinary belt. He declines, then makes sure he did not accidentally bid on his own auction.",
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      }
+    ],
+    "newArtworkRequired": false,
+    "relatedCaseFileIds": [
+      "case-belt-auction"
+    ]
+  },
+  "rewardContract": {
+    "status": "proposed_cosmetic_only",
+    "existingRewardLabel": "Character foil (proposed; no gameplay bonus)",
+    "grantOnce": true,
+    "unlockOn": "final_victory_committed",
+    "requiresEngineApproval": true,
+    "gameplayBonus": false
+  },
+  "caseFileIds": [
+    "case-belt-auction"
+  ],
+  "caseClues": [
+    {
+      "caseFileId": "case-belt-auction",
+      "incidentId": "incident-belt-auction",
+      "nodeId": "034-chapter-1",
+      "accountId": "incident-belt-auction-account-034",
+      "unlock": {
+        "kind": "campaign_node_completed",
+        "fighterId": "DDB-CHR-CORE-034",
+        "nodeId": "034-chapter-1"
+      },
+      "presentation": "optional_text_clue_after_win",
+      "newArtworkRequired": false
+    }
+  ]
+}

@@ -28,7 +28,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "1 Hand"
+        "Slot": "1 Hand",
+        "Hands": "1"
       },
       "image": null,
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
@@ -50,8 +51,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Refill an empty folder for Barrier plus a replacement draw, or spend a whole card to thicken an existing Barrier reserve.",
         "Playtest Focus": "Occupies a Hand, needs a real hand card and cannot exceed the shared Barrier cap. The draw disappears when any Barrier was already present.",
+        "Trigger / Requirement": "REFILL AN EMPTY POCKET",
+        "Limit": "ONCE/TURN",
         "Guard": "1",
-        "Slot": "1 Hand"
+        "Slot": "1 Hand",
+        "Hands": "1"
       },
       "deck": "Item Deck",
       "catalogOrder": 1,
@@ -83,8 +87,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use lunch as the moment to pocket a valuable guard for the next hand instead of spending it this Yell.",
         "Playtest Focus": "Requires an actual Consumable use and gives up the stored option until Hide. High and Low ignore the apron.",
+        "Trigger / Requirement": "SAVE THE WRAPPER",
+        "Limit": "ONCE/TURN",
         "Guard": "1",
-        "Slot": "Chest"
+        "Slot": "Chest",
+        "Hands": "0"
       },
       "buildPaths": [
         "Consumable Support",
@@ -108,7 +115,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "Chest"
+        "Slot": "Chest",
+        "Hands": "0"
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Item Deck",
@@ -145,7 +153,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "Chest"
+        "Slot": "Chest",
+        "Hands": "0"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -167,8 +176,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Pop two emergency bubbles by spending a real hand card, or preserve the card and trust the thin passive wrapping.",
         "Playtest Focus": "Repeated strikes spend Barrier, Piercing bypasses the passive Armor, and direct HP loss bypasses both.",
+        "Trigger / Requirement": "POP THE RESERVE",
+        "Limit": "ONCE/ROUND",
         "Guard": "1",
-        "Slot": "Chest"
+        "Slot": "Chest",
+        "Hands": "0"
       },
       "deck": "Item Deck",
       "catalogOrder": 3,
@@ -204,7 +216,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "1 Hand"
+        "Slot": "1 Hand",
+        "Hands": "1"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -226,8 +239,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Reserve the rim turn for a Block that can launch an actual armor-piercing counterattack.",
         "Playtest Focus": "Occupies a Weapon Hand and needs a successful Defense, an unused normal Reversal, and an Attack in hand.",
+        "Trigger / Requirement": "TURN THE RIM",
+        "Limit": "ONCE/ROUND",
         "Guard": "1",
-        "Slot": "1 Hand"
+        "Slot": "1 Hand",
+        "Hands": "1"
       },
       "deck": "Item Deck",
       "catalogOrder": 4,
@@ -259,8 +275,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use the little visor to route around a bad next draw without pretending to draw an extra card.",
         "Playtest Focus": "No immediate hand gain. Low and Mid attacks bypass it, and an empty deck offers no route to inspect.",
+        "Trigger / Requirement": "CHECK THE ROUTE",
+        "Limit": "ONCE/TURN",
         "Guard": "1",
-        "Slot": "Head"
+        "Slot": "Head",
+        "Hands": "0"
       },
       "buildPaths": [
         "Deck Control",
@@ -284,7 +303,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "Head"
+        "Slot": "Head",
+        "Hands": "0"
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Item Deck",
@@ -321,7 +341,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "1 Hand"
+        "Slot": "1 Hand",
+        "Hands": "1"
       },
       "image": null,
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
@@ -343,8 +364,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Pay your own paperwork to tax the buyer's next acquisition, choosing a player who still has a meaningful purchase or Combo lesson ahead.",
         "Playtest Focus": "Cannot undo the completed purchase, costs a real hand card and a Hand slot, and Red Tape expires or is consumed by one paid acquisition.",
+        "Trigger / Requirement": "REQUIRE ANOTHER SIGNATURE",
+        "Limit": "ONCE/ROUND",
         "Guard": "1",
-        "Slot": "1 Hand"
+        "Slot": "1 Hand",
+        "Hands": "1"
       },
       "deck": "Item Deck",
       "catalogOrder": 6,
@@ -379,7 +403,8 @@
       ],
       "stats": {
         "Guard": "2",
-        "Slot": "Chest"
+        "Slot": "Chest",
+        "Hands": "0"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -401,8 +426,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Buy a strong cheap torso shell knowing that merely being targeted in Mid wears it out, even through a perfect Block.",
         "Playtest Focus": "Two Mid strikes destroy it, including strikes with Piercing. Other zones ignore it entirely.",
+        "Trigger / Requirement": "CRUMPLE ONE LAYER",
+        "Limit": "TWO LAYERS TOTAL",
         "Guard": "2",
-        "Slot": "Chest"
+        "Slot": "Chest",
+        "Hands": "0"
       },
       "deck": "Item Deck",
       "catalogOrder": 7,
@@ -438,7 +466,8 @@
       ],
       "stats": {
         "Guard": "0",
-        "Slot": "Accessory"
+        "Slot": "Accessory",
+        "Hands": "0"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -460,8 +489,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Cash in the decoy only while you can prove that your real self still has a guard available.",
         "Playtest Focus": "Fails without a Defense in hand, consumes the Accessory, and subtracts only four from one strike rather than cancelling the Attack.",
+        "Trigger / Requirement": "PRODUCE A WITNESS",
+        "Limit": "DESTROY + REVEAL",
         "Guard": "0",
-        "Slot": "Accessory"
+        "Slot": "Accessory",
+        "Hands": "0"
       },
       "deck": "Item Deck",
       "catalogOrder": 8,
@@ -496,7 +528,8 @@
       ],
       "stats": {
         "Guard": "2",
-        "Slot": "Chest"
+        "Slot": "Chest",
+        "Hands": "0"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -518,8 +551,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Trade an offensive card for two fresh options after a real torso Block has given you something to study.",
         "Playtest Focus": "Needs a Mid Block in the current round and a spare Attack. An opponent can attack other zones or deny the Block.",
+        "Trigger / Requirement": "REVIEW THE IMPACT",
+        "Limit": "ONCE/TURN",
         "Guard": "2",
-        "Slot": "Chest"
+        "Slot": "Chest",
+        "Hands": "0"
       },
       "deck": "Item Deck",
       "catalogOrder": 9,
@@ -554,7 +590,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "Arms"
+        "Slot": "Arms",
+        "Hands": "0"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -576,8 +613,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Catch the most dangerous single utensil on the pan while letting the rest of the attacker's loadout remain relevant.",
         "Playtest Focus": "No reduction against a weaponless strike. Two Weapons can split their bonuses, and passive Armor still has High/Mid gaps.",
+        "Trigger / Requirement": "CATCH ONE UTENSIL",
+        "Limit": "ONCE/ROUND",
         "Guard": "1",
-        "Slot": "Arms"
+        "Slot": "Arms",
+        "Hands": "0"
       },
       "deck": "Item Deck",
       "catalogOrder": 10,
@@ -613,7 +653,8 @@
       ],
       "stats": {
         "Guard": "3",
-        "Slot": "2 Hands"
+        "Slot": "2 Hands",
+        "Hands": "2"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -635,8 +676,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Commit both Hands to a strong two-zone wall and publicly choose the route through which you can still be reached.",
         "Playtest Focus": "The open zone, Piercing, and direct HP loss answer the door. Both Hands are occupied, leaving no Weapon Hand.",
+        "Trigger / Requirement": "LEAVE ONE OPENING",
+        "Limit": "BOTH HANDS · SPEED -2",
         "Guard": "3",
-        "Slot": "2 Hands"
+        "Slot": "2 Hands",
+        "Hands": "2"
       },
       "deck": "Item Deck",
       "catalogOrder": 11,
@@ -672,7 +716,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "1 Hand"
+        "Slot": "1 Hand",
+        "Hands": "1"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -694,8 +739,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Keep the rigid High shield or snap it apart for fresh hand options during an opponent's pressure sequence.",
         "Playtest Focus": "Discarding the shield removes its Armor before damage and leaves a Hand empty. The draw does not automatically reopen priority.",
+        "Trigger / Requirement": "BREAK THE CLIP",
+        "Limit": "ONCE/ROUND",
         "Guard": "1",
-        "Slot": "1 Hand"
+        "Slot": "1 Hand",
+        "Hands": "1"
       },
       "deck": "Item Deck",
       "catalogOrder": 12,
@@ -730,7 +778,8 @@
       ],
       "stats": {
         "Guard": "0",
-        "Slot": "Accessory"
+        "Slot": "Accessory",
+        "Hands": "0"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -752,8 +801,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend the sign to soften one strike, then decide whether packing a useful Armor is worth losing its protection until you can Equip again.",
         "Playtest Focus": "Only two power are removed. Returning another Armor opens its zone to later attacks, and normal Equip timing still applies.",
+        "Trigger / Requirement": "TAKE YOUR ARMOR WITH YOU",
+        "Limit": "DESTROY TO PACK",
         "Guard": "0",
-        "Slot": "Accessory"
+        "Slot": "Accessory",
+        "Hands": "0"
       },
       "deck": "Item Deck",
       "catalogOrder": 13,
@@ -788,7 +840,8 @@
       ],
       "stats": {
         "Guard": "0",
-        "Slot": "Accessory"
+        "Slot": "Accessory",
+        "Hands": "0"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -810,8 +863,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Put a valuable card under the pillow for overnight protection, then recover it when your own turn starts and the pillow becomes soft again.",
         "Playtest Focus": "Gives no Armor before storage or after the return. Occupies the only Accessory slot and exposes the stored card to Equipment removal.",
+        "Trigger / Requirement": "SLEEP ON IT",
+        "Limit": "ONE CARD STORED",
         "Guard": "0",
-        "Slot": "Accessory"
+        "Slot": "Accessory",
+        "Hands": "0"
       },
       "deck": "Item Deck",
       "catalogOrder": 14,
@@ -847,7 +903,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "1 Hand"
+        "Slot": "1 Hand",
+        "Hands": "1"
       },
       "image": null,
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
@@ -869,8 +926,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend a genuine receipt card and a guarded Block to claim two HP instead of collecting healing from passive armor alone.",
         "Playtest Focus": "Consumes a current hand option, needs a real Defense Block and competes with a Weapon Hand. Ink Blot can reduce the recovery.",
+        "Trigger / Requirement": "SUBMIT THE RECEIPT",
+        "Limit": "ONCE/ROUND",
         "Guard": "1",
-        "Slot": "1 Hand"
+        "Slot": "1 Hand",
+        "Hands": "1"
       },
       "deck": "Item Deck",
       "catalogOrder": 15,
@@ -902,8 +962,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend a hand card to smother the remaining fire rather than trying to block status HP loss with padding.",
         "Playtest Focus": "Honor can tick Scorch before Initiate. Only Scorch is removed, and High attacks still bypass the vest.",
+        "Trigger / Requirement": "SMOTHER THE EMBERS",
+        "Limit": "ONCE/TURN",
         "Guard": "1",
-        "Slot": "Chest"
+        "Slot": "Chest",
+        "Hands": "0"
       },
       "buildPaths": [
         "Anti-Status",
@@ -927,7 +990,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "Chest"
+        "Slot": "Chest",
+        "Hands": "0"
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Item Deck",
@@ -963,7 +1027,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "Feet"
+        "Slot": "Feet",
+        "Hands": "0"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -985,8 +1050,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use protected footwork to turn a planned Low Kick into the turn's first actual Flow Attack.",
         "Playtest Focus": "Requires a legal Low Kick and loses the setup if the next Attack is something else. Later Flow Attacks give no extra Flow draw.",
+        "Trigger / Requirement": "ROLL THROUGH THE SOLE",
+        "Limit": "ONCE/TURN",
         "Guard": "1",
-        "Slot": "Feet"
+        "Slot": "Feet",
+        "Hands": "0"
       },
       "deck": "Item Deck",
       "catalogOrder": 17,
@@ -1021,7 +1089,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "Arms"
+        "Slot": "Arms",
+        "Hands": "0"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -1043,8 +1112,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Prove that you have two real defensive options to reinforce the seams in your whole matching Armor stack.",
         "Playtest Focus": "Requires two Defense hand cards and does nothing to Armor bypass that is not Piercing. Neither card is played by revealing it.",
+        "Trigger / Requirement": "CROSS THE SUPPORTS",
+        "Limit": "ONCE/ROUND",
         "Guard": "1",
-        "Slot": "Arms"
+        "Slot": "Arms",
+        "Hands": "0"
       },
       "deck": "Item Deck",
       "catalogOrder": 18,
@@ -1079,7 +1151,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "Accessory"
+        "Slot": "Accessory",
+        "Hands": "0"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -1101,8 +1174,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Convert a real Low bruise into a marked opening for your next successful attack, instead of gaining a counter for free.",
         "Playtest Focus": "Requires actual HP loss and survival. A Block gives no mark, and sufficient protection can delay Dog-Eared until it expires.",
+        "Trigger / Requirement": "FILE A PERSONAL GRIEVANCE",
+        "Limit": "ONCE/ROUND",
         "Guard": "1",
-        "Slot": "Accessory"
+        "Slot": "Accessory",
+        "Hands": "0"
       },
       "deck": "Item Deck",
       "catalogOrder": 19,
@@ -1137,7 +1213,8 @@
       ],
       "stats": {
         "Guard": "2",
-        "Slot": "Head"
+        "Slot": "Head",
+        "Hands": "0"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -1159,8 +1236,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use a spare Head piece as one nested reinforcement rather than leaving redundant equipment stranded in your hand.",
         "Playtest Focus": "Only a real Head Armor fits. Storage prevents its Equip or other use, protects only High, and risks losing both pieces together.",
+        "Trigger / Requirement": "NEST ONE MORE",
+        "Limit": "ONE HEAD ARMOR STORED",
         "Guard": "2",
-        "Slot": "Head"
+        "Slot": "Head",
+        "Hands": "0"
       },
       "deck": "Item Deck",
       "catalogOrder": 20,
@@ -1195,7 +1275,8 @@
       ],
       "stats": {
         "Guard": "0",
-        "Slot": "Chest"
+        "Slot": "Chest",
+        "Hands": "0"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -1217,8 +1298,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Choose broad padding or enough mobility to threaten current-Speed Tempo for a whole turn cycle.",
         "Playtest Focus": "The defensive mode slows you, the fast mode protects nothing, and changing your mind must wait for Initiate.",
+        "Trigger / Requirement": "PUMP OR VENT",
+        "Limit": "ONE MODE UNTIL INITIATE",
         "Guard": "0",
-        "Slot": "Chest"
+        "Slot": "Chest",
+        "Hands": "0"
       },
       "deck": "Item Deck",
       "catalogOrder": 21,
@@ -1250,8 +1334,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Build a dense guard packet so the visor can select a genuine Defense rather than merely rearranging two misses.",
         "Playtest Focus": "Misses in Attack-heavy decks and cannot reshuffle to find more cards. The body remains exposed.",
+        "Trigger / Requirement": "FIND A CERTIFIED GUARD",
+        "Limit": "ONCE/TURN",
         "Guard": "1",
-        "Slot": "Head"
+        "Slot": "Head",
+        "Hands": "0"
       },
       "buildPaths": [
         "Defense Density",
@@ -1275,7 +1362,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "Head"
+        "Slot": "Head",
+        "Hands": "0"
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Item Deck",
@@ -1311,7 +1399,8 @@
       ],
       "stats": {
         "Guard": "3",
-        "Slot": "Chest"
+        "Slot": "Chest",
+        "Hands": "0"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -1333,8 +1422,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Delay offense to hold a thick centerline, or give up two Armor for every later Mid strike this round by making your first Attack.",
         "Playtest Focus": "A normal Reversal also opens the stance. Opponents can use other zones, Armor bypass, or simply pressure you to attack for XP.",
+        "Trigger / Requirement": "HOLD THE CENTER",
+        "Limit": "ATTACKING LOWERS THE LINE",
         "Guard": "3",
-        "Slot": "Chest"
+        "Slot": "Chest",
+        "Hands": "0"
       },
       "deck": "Item Deck",
       "catalogOrder": 23,
@@ -1370,7 +1462,8 @@
       ],
       "stats": {
         "Guard": "2",
-        "Slot": "Head"
+        "Slot": "Head",
+        "Hands": "0"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -1392,8 +1485,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Turn a real defensive exchange into a focused High Flow opener on your next Yell.",
         "Playtest Focus": "Defense Practice cannot prime it, and another-zone opener wastes the setup. All ordinary Flow limits still apply.",
+        "Trigger / Requirement": "BREATHE THROUGH THE GRILLE",
+        "Limit": "ONCE/TURN",
         "Guard": "2",
-        "Slot": "Head"
+        "Slot": "Head",
+        "Hands": "0"
       },
       "deck": "Item Deck",
       "catalogOrder": 24,
@@ -1429,7 +1525,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "Legs"
+        "Slot": "Legs",
+        "Hands": "0"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -1451,8 +1548,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Turn a failed low kick into one replacement option by rolling the exact spent technique to the back of the deck.",
         "Playtest Focus": "Needs a real Block and a ready pad. Successful Kicks do not trigger it, and the missed Attack will not sit in discard for retrieval.",
+        "Trigger / Requirement": "LAND AND ROLL",
+        "Limit": "ONCE/TURN",
         "Guard": "1",
-        "Slot": "Legs"
+        "Slot": "Legs",
+        "Hands": "0"
       },
       "deck": "Item Deck",
       "catalogOrder": 25,
@@ -1487,7 +1587,8 @@
       ],
       "stats": {
         "Guard": "2",
-        "Slot": "Arms"
+        "Slot": "Arms",
+        "Hands": "0"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -1509,8 +1610,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Pay a card for a wrist lock that forces the opponent to release either equipment or a hand option after their blow finishes.",
         "Playtest Focus": "The attacker chooses the loss. A weaponless strike bypasses both the conditional Armor and the activation.",
+        "Trigger / Requirement": "LOCK THE WRIST",
+        "Limit": "ONCE/ROUND",
         "Guard": "2",
-        "Slot": "Arms"
+        "Slot": "Arms",
+        "Hands": "0"
       },
       "deck": "Item Deck",
       "catalogOrder": 26,
@@ -1545,7 +1649,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "Chest"
+        "Slot": "Chest",
+        "Hands": "0"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -1567,8 +1672,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Peel a sleeve only when one extra matching Armor matters; the second peel packs the whole outfit back into your hand.",
         "Playtest Focus": "Piercing ignores both layers. After the second peel there is no Chest Armor until a legal Equip, and the returned card can be discarded at Hide.",
+        "Trigger / Requirement": "PEEL OFF A SLEEVE",
+        "Limit": "TWO CUFFS · ONCE/STRIKE",
         "Guard": "1",
-        "Slot": "Chest"
+        "Slot": "Chest",
+        "Hands": "0"
       },
       "deck": "Item Deck",
       "catalogOrder": 27,
@@ -1603,7 +1711,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "Arms"
+        "Slot": "Arms",
+        "Hands": "0"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -1625,8 +1734,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Keep a known guard at its promised strength when an opponent tries to pull its numbers apart.",
         "Playtest Focus": "Adds no Guard by itself, cannot supply a Defense against Unblockable, and does nothing to Character DEF or Armor reductions.",
+        "Trigger / Requirement": "TIGHTEN THE STRAPS",
+        "Limit": "ONCE/ROUND",
         "Guard": "1",
-        "Slot": "Arms"
+        "Slot": "Arms",
+        "Hands": "0"
       },
       "deck": "Item Deck",
       "catalogOrder": 28,
@@ -1662,7 +1774,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "1 Hand"
+        "Slot": "1 Hand",
+        "Hands": "1"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -1684,8 +1797,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Pack the lid to guarantee its next Equip and Focus contribution, or leave it up to protect the incoming hand.",
         "Playtest Focus": "Packing it removes protection for opponents' later turns and uses a card in the next hand until a legal Equip.",
+        "Trigger / Requirement": "BRING IT HOME",
+        "Limit": "PACK AT HIDE",
         "Guard": "1",
-        "Slot": "1 Hand"
+        "Slot": "1 Hand",
+        "Hands": "1"
       },
       "deck": "Item Deck",
       "catalogOrder": 29,
@@ -1720,7 +1836,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "Accessory"
+        "Slot": "Accessory",
+        "Hands": "0"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -1742,8 +1859,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spit out the protection to preserve the last useful card, accepting that the mouthguard becomes your next draw.",
         "Playtest Focus": "Only replaces the final requested hand discard. You lose High protection immediately and cannot use it against your own costs.",
+        "Trigger / Requirement": "KEEP ONE LAST WORD",
+        "Limit": "RETURN TO DECK INSTEAD",
         "Guard": "1",
-        "Slot": "Accessory"
+        "Slot": "Accessory",
+        "Hands": "0"
       },
       "deck": "Item Deck",
       "catalogOrder": 30,
@@ -1778,7 +1898,8 @@
       ],
       "stats": {
         "Guard": "0",
-        "Slot": "Accessory"
+        "Slot": "Accessory",
+        "Hands": "0"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -1800,8 +1921,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Rope off one public approach and make the attacker choose between a weaker strike and paying a real admission card.",
         "Playtest Focus": "Other zones walk around the rope. The attacker can pay the discard, and the protection is exhausted after one use.",
+        "Trigger / Requirement": "REQUEST A TICKET",
+        "Limit": "ONCE/ROUND",
         "Guard": "0",
-        "Slot": "Accessory"
+        "Slot": "Accessory",
+        "Hands": "0"
       },
       "deck": "Item Deck",
       "catalogOrder": 31,
@@ -1836,7 +1960,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "1 Hand"
+        "Slot": "1 Hand",
+        "Hands": "1"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -1858,8 +1983,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Accept one more point of attack pressure to refuse the first harmful condition attached to that exact strike.",
         "Playtest Focus": "The added Power can turn a Block into a Hit. Later status applications, later strikes and direct HP loss are unaffected.",
+        "Trigger / Requirement": "REFUSE THE SALES PITCH",
+        "Limit": "ONCE/ROUND",
         "Guard": "1",
-        "Slot": "1 Hand"
+        "Slot": "1 Hand",
+        "Hands": "1"
       },
       "deck": "Item Deck",
       "catalogOrder": 32,
@@ -1894,7 +2022,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "Chest"
+        "Slot": "Chest",
+        "Hands": "0"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -1916,8 +2045,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Keep both Hands free to loosen the uniform and replace one awkward hand card before Yell.",
         "Playtest Focus": "A Weapon or a one-Hand shield closes the cycling option. This is replacement, not extra hand size, and costs a card before the draw.",
+        "Trigger / Requirement": "EMPTY-HAND PREPARATION",
+        "Limit": "ONCE/TURN",
         "Guard": "1",
-        "Slot": "Chest"
+        "Slot": "Chest",
+        "Hands": "0"
       },
       "deck": "Item Deck",
       "catalogOrder": 33,
@@ -1952,7 +2084,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "1 Hand"
+        "Slot": "1 Hand",
+        "Hands": "1"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -1974,8 +2107,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Acknowledge an unsuccessful but real Defense for one consolation XP while you remain clearly behind the player leader.",
         "Playtest Focus": "No bonus for passive damage, Practice or successful Blocks. The threshold is checked after normal Defense XP and the Hand stays occupied.",
+        "Trigger / Requirement": "RECOGNIZE THE ATTEMPT",
+        "Limit": "ONCE/ROUND · BEHIND BY 3+",
         "Guard": "1",
-        "Slot": "1 Hand"
+        "Slot": "1 Hand",
+        "Hands": "1"
       },
       "deck": "Item Deck",
       "catalogOrder": 34,
@@ -2009,7 +2145,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "Chest"
+        "Slot": "Chest",
+        "Max DUR": 6
       },
       "image": "/artwork/DDB-DEQ-CORE-001.png",
       "sourceSheet": "Items - Defense",
@@ -2031,15 +2168,18 @@
         "Rules Version": "v2.3",
         "Design Purpose": "A thicker file is literally better armor. Commit playable hand cards to its bulk instead of using them for attacks, Focus, or reactions.",
         "Playtest Focus": "It protects Mid only, costs up to two hand options, and remains vulnerable to armor bypass. Files expire at the next Initiate.",
+        "Trigger / Requirement": "INITIATE",
+        "Limit": "FILE UP TO TWO",
         "Guard": "1",
-        "Slot": "Chest"
+        "Slot": "Chest",
+        "Max DUR": 6
       },
       "deck": "Item Deck",
       "catalogOrder": 35,
       "catalogId": "DDB-DEQ-CORE-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v2-playtest-01"
     },
     {
       "id": "items-defense-30-phone-book-chest-guard",
@@ -2067,7 +2207,8 @@
       ],
       "stats": {
         "Guard": "2",
-        "Slot": "Chest"
+        "Slot": "Chest",
+        "Hands": "0"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -2089,8 +2230,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend a hand card to look up one specific old Attack and guarantee a later real draw can reach it.",
         "Playtest Focus": "No immediate draw; you need a subsequent draw effect to use the located technique this Yell. High and Low bypass the book.",
+        "Trigger / Requirement": "LOOK UP AN OLD TECHNIQUE",
+        "Limit": "ONCE/TURN",
         "Guard": "2",
-        "Slot": "Chest"
+        "Slot": "Chest",
+        "Hands": "0"
       },
       "deck": "Item Deck",
       "catalogOrder": 36,
@@ -2125,7 +2269,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "1 Hand"
+        "Slot": "1 Hand",
+        "Hands": "1"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -2147,8 +2292,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Bend a rigid High or Mid technique into a Low finisher while paying for the flexibility in first-strike power.",
         "Playtest Focus": "Uses a Weapon Hand, costs power on a changed strike, and cannot bypass a prohibition on that declaration.",
+        "Trigger / Requirement": "BEND THE APPROACH",
+        "Limit": "ONCE/TURN",
         "Guard": "1",
-        "Slot": "1 Hand"
+        "Slot": "1 Hand",
+        "Hands": "1"
       },
       "deck": "Item Deck",
       "catalogOrder": 37,
@@ -2183,7 +2331,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "Chest"
+        "Slot": "Chest",
+        "Hands": "0"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -2205,8 +2354,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Reflect one point of a faster attacker's committed Tempo into your own next attack without stealing or refreshing a Tempo use.",
         "Playtest Focus": "Needs an attacker who actually spent Tempo. A normal unboosted strike does not trigger it, and the return bonus expires at your next Hide.",
+        "Trigger / Requirement": "REFLECT THE ADVANTAGE",
+        "Limit": "ONCE/ROUND",
         "Guard": "1",
-        "Slot": "Chest"
+        "Slot": "Chest",
+        "Hands": "0"
       },
       "deck": "Item Deck",
       "catalogOrder": 38,
@@ -2238,8 +2390,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use a legal offensive Tempo push to create one small cushion for the return traffic.",
         "Playtest Focus": "Cannot trigger if you save Tempo for defense, are not faster, have already spent it, or cannot spend Tempo under Static Shock.",
+        "Trigger / Requirement": "MERGE BEHIND THE PUSH",
+        "Limit": "ONCE/ROUND",
         "Guard": "1",
-        "Slot": "Legs"
+        "Slot": "Legs",
+        "Hands": "0"
       },
       "buildPaths": [
         "Aggro Equipment",
@@ -2263,7 +2418,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "Legs"
+        "Slot": "Legs",
+        "Hands": "0"
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Item Deck",
@@ -2299,7 +2455,8 @@
       ],
       "stats": {
         "Guard": "0",
-        "Slot": "Accessory"
+        "Slot": "Accessory",
+        "Hands": "0"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -2321,8 +2478,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Accept the criticism of a failed attack, spend a card, and turn the correction into a clean condition and a replacement option.",
         "Playtest Focus": "No passive protection. Requires a Blocked first strike and a spare card, so successful aggression or an empty hand cannot use the lesson.",
+        "Trigger / Requirement": "CORRECT YOUR FORM",
+        "Limit": "ONCE/ROUND",
         "Guard": "0",
-        "Slot": "Accessory"
+        "Slot": "Accessory",
+        "Hands": "0"
       },
       "deck": "Item Deck",
       "catalogOrder": 40,
@@ -2357,7 +2517,8 @@
       ],
       "stats": {
         "Guard": "2",
-        "Slot": "Legs"
+        "Slot": "Legs",
+        "Hands": "0"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -2379,8 +2540,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Earn a stored kick back through a genuine guarded Low Block, then choose whether to counter now or keep it for your own turn.",
         "Playtest Focus": "Requires both a legal Defense and a final Low Block. Passive Armor-only Blocks do not retrieve anything, and High/Mid remain uncovered.",
+        "Trigger / Requirement": "RECOVER YOUR FOOTWORK",
+        "Limit": "ONCE/ROUND",
         "Guard": "2",
-        "Slot": "Legs"
+        "Slot": "Legs",
+        "Hands": "0"
       },
       "deck": "Item Deck",
       "catalogOrder": 41,
@@ -2415,7 +2579,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "Head"
+        "Slot": "Head",
+        "Hands": "0"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -2437,8 +2602,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Name the threatening opponent and accept weaker High offense against that same fighter in return for gentler incoming High strikes.",
         "Playtest Focus": "Other opponents and other zones ignore the agreement. Your High attacks also lose power, and a tagged replacement is a different fighter.",
+        "Trigger / Requirement": "AGREE ON LIGHT CONTACT",
+        "Limit": "ONE NAMED FIGHTER",
         "Guard": "1",
-        "Slot": "Head"
+        "Slot": "Head",
+        "Hands": "0"
       },
       "deck": "Item Deck",
       "catalogOrder": 42,
@@ -2474,7 +2642,8 @@
       ],
       "stats": {
         "Guard": "0",
-        "Slot": "Accessory"
+        "Slot": "Accessory",
+        "Hands": "0"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -2496,8 +2665,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Give up both the double and a real offensive technique to keep one huge strike within a two-damage stunt budget.",
         "Playtest Focus": "Offers no reduction when damage was already 2 or less. Repeated strikes and direct HP loss bypass the single-strike budget.",
+        "Trigger / Requirement": "SPEND THE ACTION SCENE",
+        "Limit": "DESTROY + DISCARD ATTACK",
         "Guard": "0",
-        "Slot": "Accessory"
+        "Slot": "Accessory",
+        "Hands": "0"
       },
       "deck": "Item Deck",
       "catalogOrder": 43,
@@ -2532,7 +2704,8 @@
       ],
       "stats": {
         "Guard": "2",
-        "Slot": "Chest"
+        "Slot": "Chest",
+        "Hands": "0"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -2554,8 +2727,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Earn a clean torso point first, then commit a second Mid Kick to exploit the measured opening.",
         "Playtest Focus": "Requires two appropriate Kicks and an actual opening Hit. An intervening Attack wastes the setup, and Character DEF and Guard remain.",
+        "Trigger / Requirement": "SCORE THE NEXT EXCHANGE",
+        "Limit": "ONCE/TURN",
         "Guard": "2",
-        "Slot": "Chest"
+        "Slot": "Chest",
+        "Hands": "0"
       },
       "deck": "Item Deck",
       "catalogOrder": 44,
@@ -2587,8 +2763,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Declare the packet you plan to play and turn a spare hand card into two actual draws when the chosen kind is legally played.",
         "Playtest Focus": "Weak passive Armor for the price, a telegraphed kind choice, and a card required before drawing. Choosing Defense cannot be satisfied by Practice.",
+        "Trigger / Requirement": "OPEN THE MATCHING RING",
+        "Limit": "ONCE/TURN",
         "Guard": "1",
-        "Slot": "Chest"
+        "Slot": "Chest",
+        "Hands": "0"
       },
       "buildPaths": [
         "Specialization",
@@ -2613,7 +2792,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "Chest"
+        "Slot": "Chest",
+        "Hands": "0"
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Item Deck",
@@ -2649,7 +2829,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "Head"
+        "Slot": "Head",
+        "Hands": "0"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -2671,8 +2852,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Divert one overhead blow into your prepared torso line, sacrificing the cone's own High matching Armor on that strike.",
         "Playtest Focus": "Needs useful Mid protection to improve the result. Does nothing against an already-Mid or Low strike and cannot stop direct HP loss.",
+        "Trigger / Requirement": "DIVERT THE HIGH LANE",
+        "Limit": "ONCE/ROUND",
         "Guard": "1",
-        "Slot": "Head"
+        "Slot": "Head",
+        "Hands": "0"
       },
       "deck": "Item Deck",
       "catalogOrder": 46,
@@ -2707,7 +2891,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "1 Hand"
+        "Slot": "1 Hand",
+        "Hands": "1"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -2729,8 +2914,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Compress an actual bad habit into temporary shield backing, permanently thinning the deck while spending your lid activation.",
         "Playtest Focus": "Requires Junk in hand, occupies a Hand, and loses the extra backing at next Initiate or when the lid leaves play.",
+        "Trigger / Requirement": "RECYCLE THE BACKING",
+        "Limit": "ONCE/ROUND",
         "Guard": "1",
-        "Slot": "1 Hand"
+        "Slot": "1 Hand",
+        "Hands": "1"
       },
       "deck": "Item Deck",
       "catalogOrder": 47,
@@ -2762,8 +2950,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Hold an Attack with the right printed number as a reflecting reference instead of spending every technique on offense.",
         "Playtest Focus": "A mismatch still spends the activation and reveals information. Character ATK and Weapon bonuses cannot help the match.",
+        "Trigger / Requirement": "MATCH THE REFLECTION",
+        "Limit": "ONCE/ROUND",
         "Guard": "1",
-        "Slot": "Arms"
+        "Slot": "Arms",
+        "Hands": "0"
       },
       "buildPaths": [
         "Hand Reading",
@@ -2787,7 +2978,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "Arms"
+        "Slot": "Arms",
+        "Hands": "0"
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Item Deck",
@@ -2823,7 +3015,8 @@
       ],
       "stats": {
         "Guard": "1",
-        "Slot": "Accessory"
+        "Slot": "Accessory",
+        "Hands": "0"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -2845,8 +3038,11 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Trust static protection for a small strike and use the relaxed pause to cycle a hand option, rather than spending a Defense to force the trigger.",
         "Playtest Focus": "Mid bypasses the cape. Playing any Defense against the strike prevents this reward, and cycling supplies no net extra hand card.",
+        "Trigger / Requirement": "LET THE MAT DO THE WORK",
+        "Limit": "ONCE/ROUND",
         "Guard": "1",
-        "Slot": "Accessory"
+        "Slot": "Accessory",
+        "Hands": "0"
       },
       "deck": "Item Deck",
       "catalogOrder": 49,

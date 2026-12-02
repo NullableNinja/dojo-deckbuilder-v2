@@ -47,6 +47,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Cash in one habit for the core single Focus, retain Junk for a card that specifically uses it, or invest in permanent thinning.",
         "Playtest Focus": "The other four copies have no general Focus action that turn. Playing, revealing, or discarding Junk for another cost creates no automatic payout.",
+        "Trigger / Requirement": "CORE BAD HABIT ACTION",
+        "Limit": "ONE BAD HABIT DISCARD / YOUR YELL",
         "Power / Guard": "—",
         "Starter Copies": 5
       },
@@ -105,6 +107,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Play the High opener first to lift the opponent's attention, or use the Mid kick immediately when its zone matters more than the extra point.",
         "Playtest Focus": "It needs a previous actual High Attack against the same opponent in this Yell. A Low opener, a different opponent, or an off-turn Reversal supplies no bonus.",
+        "Trigger / Requirement": "FOLLOW A HIGH ATTACK",
+        "Limit": "ONCE / YOUR TURN; SAME OPPONENT",
         "Attack Power": "2",
         "Starter Copies": 1
       },
@@ -163,6 +167,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use the jab before a real draw to check what is coming, then keep a useful top card or postpone an awkward one.",
         "Playtest Focus": "It adds no card to hand, sees only one available card, and does nothing to an empty deck. Outside your Yell it is only the ordinary High strike.",
+        "Trigger / Requirement": "AFTER YOUR JAB",
+        "Limit": "ONCE / YOUR TURN; INSPECT ONE",
         "Attack Power": "2",
         "Starter Copies": 1
       },
@@ -221,6 +227,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Lead with a Low Hit to gain a brief Speed edge for later combats, or spend the card as an ordinary legal Reversal when the Low route is open.",
         "Playtest Focus": "A Block applies no penalty. The effect ends with the current turn, never changes locked initiative, and cannot stack into a round-long movement lock.",
+        "Trigger / Requirement": "ON HIT: SHORT STEP",
+        "Limit": "THIS TURN ONLY; NONSTACKING",
         "Attack Power": "2",
         "Starter Copies": 1
       },
@@ -279,6 +287,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Take a breath before your first Attack to earn Flow, or use it later for a smaller power-only setup when you need the damage threshold.",
         "Playtest Focus": "The card draws nothing itself. Its power and Flow permission expire with the next Attack or turn end, and normal Flow still draws only once per turn.",
+        "Trigger / Requirement": "BEFORE YOUR NEXT ATTACK",
+        "Limit": "NEXT ATTACK THIS TURN; NO STACKING",
         "Power / Guard": "—",
         "Starter Copies": 1
       },
@@ -337,6 +347,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Save Center Guard for a real Mid strike to prepare a same-height answer, or spend your single Defense Practice on its printed Focus without that payoff.",
         "Playtest Focus": "Only an actual Block creates the bonus; High and Low attacks bypass the guard. The prepared answer must be Mid and used before round end.",
+        "Trigger / Requirement": "IF BLOCKED: CENTER RETURN",
+        "Limit": "NEXT MID ATTACK THIS ROUND",
         "Guard": "2",
         "Starter Copies": 1
       },
@@ -395,6 +407,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Keep the Attack for offense and settle for Guard 1, or pay it to reach Guard 2 when one more point prevents a damaging Hit.",
         "Playtest Focus": "The stronger cover costs a real Attack and forfeits this Block's normal Reversal. It still uses the strike's one Defense allowance.",
+        "Trigger / Requirement": "OPTIONAL ATTACK DISCARD",
+        "Limit": "+1 GUARD; GIVE UP THIS COUNTER",
         "Guard": "1",
         "Starter Copies": 1
       },
@@ -453,6 +467,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Cross a real Speed threshold before spending Tempo, then decide whether one known hand card is worth cycling to the bottom for a fresh draw.",
         "Playtest Focus": "A tie is not fastest. Already being sole fastest grants no bonus Focus or cycle, and a Yell Speed boost never reorders this round's initiative.",
+        "Trigger / Requirement": "BECOME SOLE FASTEST",
+        "Limit": "ONCE / YOUR TURN; INITIATIVE STAYS LOCKED",
         "Power / Guard": "—",
         "Starter Copies": 1
       },
@@ -511,6 +527,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Keep an Attack with this guard to prepare a stronger immediate answer, or preserve that Attack for your turn and decline the reveal.",
         "Playtest Focus": "Requires a real Block, an eligible Attack in hand, and your unused normal once-round Reversal. The power cannot be banked for later.",
+        "Trigger / Requirement": "IF BLOCKED: SHOW YOUR REPLY",
+        "Limit": "IMMEDIATE NORMAL REVERSAL ONLY",
         "Guard": "2",
         "Starter Copies": 1
       },
@@ -569,6 +587,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Hold a spare hand card to exchange after a clean low-kick Block, potentially improving the hand before deciding on a normal Reversal.",
         "Playtest Focus": "A Low non-Kick, a Hit, or no spare card gives no cycle. The exchange does not increase hand size and works only once per round across copies.",
+        "Trigger / Requirement": "BLOCK A KICK",
+        "Limit": "ONCE / ROUND; DISCARD BEFORE DRAW",
         "Guard": "2",
         "Starter Copies": 1
       },
@@ -626,6 +646,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Keep the full printed two Focus for Ascend, or forgo one point to make the flexible-zone strike cross a damage threshold.",
         "Playtest Focus": "Its base Power is only one. The trade requires a real printed Focus gain during your Yell and cannot turn an off-turn Reversal into a free +1.",
+        "Trigger / Requirement": "BUYING POWER OR SWING POWER",
+        "Limit": "ONE FOCUS FOR ONE POWER; YOUR YELL",
         "Attack Power": "1",
         "Starter Copies": 1
       },

@@ -1,0 +1,1640 @@
+{
+  "schemaVersion": 6,
+  "status": "structural_checks_passed",
+  "fighters": 41,
+  "baseDialogueLines": 4100,
+  "baseNormalizedDuplicateLines": [],
+  "crossLayerNormalizedDuplicateLines": [],
+  "authoredConversations": 170,
+  "authoredTurns": 510,
+  "reactiveLines": 410,
+  "relationshipPairs": 85,
+  "allFightersHaveRivalAllyCampaignCameoAndWorldThread": true,
+  "allFightersHaveProfileCasesReactivePostCreditsCardLinks": true,
+  "campaignEncounters": 123,
+  "campaignArtPrompts": 205,
+  "requiredNewArtwork": 0,
+  "portraitPathsVerified": 41,
+  "originalPortraitBytesBundled": 0,
+  "cardLinks": 82,
+  "canonicalCatalogMembershipVerified": false,
+  "baseRevisedLines": 82,
+  "legacyNamedExchangesPreserved": true,
+  "coverage": [
+    {
+      "fighterId": "DDB-CHR-CORE-001",
+      "name": "Auntie Parry",
+      "lines": 100,
+      "rivals": 1,
+      "allies": 4,
+      "relationships": 5,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-006",
+          "nodeId": "006-chapter-3",
+          "title": "The Last Receipt"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-014",
+          "nodeId": "014-chapter-1",
+          "title": "The Family Recipe Dispute"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-023",
+          "nodeId": "023-chapter-1",
+          "title": "The Buffet With a Body Count"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-023",
+          "nodeId": "023-chapter-3",
+          "title": "The Last Free Serving"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-033",
+          "nodeId": "033-chapter-3",
+          "title": "The Accidental Instructor"
+        }
+      ],
+      "threads": [
+        "The small claims apocalypse"
+      ],
+      "editedLines": 8,
+      "authoredConversations": 10,
+      "reactiveLines": 10,
+      "caseFiles": 1,
+      "incidents": 1,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-002",
+      "name": "Baron von Backflip",
+      "lines": 100,
+      "rivals": 2,
+      "allies": 1,
+      "relationships": 3,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-009",
+          "nodeId": "009-chapter-1",
+          "title": "The Eight-Count Disaster"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-041",
+          "nodeId": "041-chapter-1",
+          "title": "The Landing Is Not Optional"
+        }
+      ],
+      "threads": [
+        "The last dance and the unpaid show"
+      ],
+      "editedLines": 10,
+      "authoredConversations": 6,
+      "reactiveLines": 10,
+      "caseFiles": 1,
+      "incidents": 1,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-003",
+      "name": "Blurred Monk",
+      "lines": 100,
+      "rivals": 2,
+      "allies": 1,
+      "relationships": 3,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-025",
+          "nodeId": "025-chapter-1",
+          "title": "The Vanishing Act"
+        }
+      ],
+      "threads": [
+        "The impossible archive"
+      ],
+      "editedLines": 8,
+      "authoredConversations": 6,
+      "reactiveLines": 10,
+      "caseFiles": 1,
+      "incidents": 1,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-004",
+      "name": "Boo-Fu",
+      "lines": 100,
+      "rivals": 1,
+      "allies": 3,
+      "relationships": 4,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-021",
+          "nodeId": "021-chapter-1",
+          "title": "The Dead Borrower's File"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-025",
+          "nodeId": "025-chapter-3",
+          "title": "A Very Real Ghost"
+        }
+      ],
+      "threads": [
+        "The last dance and the unpaid show",
+        "The impossible archive"
+      ],
+      "editedLines": 8,
+      "authoredConversations": 8,
+      "reactiveLines": 10,
+      "caseFiles": 1,
+      "incidents": 1,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-005",
+      "name": "Coach Karen",
+      "lines": 100,
+      "rivals": 3,
+      "allies": 1,
+      "relationships": 4,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-004",
+          "nodeId": "004-chapter-3",
+          "title": "The Dead Resident Hearing"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-006",
+          "nodeId": "006-chapter-1",
+          "title": "The Coupon Inquisition"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-022",
+          "nodeId": "022-chapter-2",
+          "title": "The Duplicate Enrollment"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-031",
+          "nodeId": "031-chapter-3",
+          "title": "The Witness Who Can't Walk Away"
+        }
+      ],
+      "threads": [
+        "The small claims apocalypse"
+      ],
+      "editedLines": 8,
+      "authoredConversations": 8,
+      "reactiveLines": 10,
+      "caseFiles": 2,
+      "incidents": 2,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-006",
+      "name": "Coupon Carl, Black Belt in Fine Print",
+      "lines": 100,
+      "rivals": 2,
+      "allies": 2,
+      "relationships": 4,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-005",
+          "nodeId": "005-chapter-2",
+          "title": "Terms and Conditions Apply to God"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-033",
+          "nodeId": "033-chapter-2",
+          "title": "The Free Coffee That Ate Accounting"
+        }
+      ],
+      "threads": [
+        "The small claims apocalypse"
+      ],
+      "editedLines": 10,
+      "authoredConversations": 8,
+      "reactiveLines": 10,
+      "caseFiles": 1,
+      "incidents": 1,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-007",
+      "name": "Crash Test Dummy",
+      "lines": 100,
+      "rivals": 1,
+      "allies": 6,
+      "relationships": 7,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-012",
+          "nodeId": "012-chapter-1",
+          "title": "Consent Is Not Optional"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-012",
+          "nodeId": "012-chapter-3",
+          "title": "The Smallest Flame"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-019",
+          "nodeId": "019-chapter-3",
+          "title": "Stop Means Stop"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-030",
+          "nodeId": "030-chapter-2",
+          "title": "The Consent Checklist"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-036",
+          "nodeId": "036-chapter-1",
+          "title": "Save Before Exit"
+        }
+      ],
+      "threads": [
+        "The equipment rebellion",
+        "The junior class and the right to say no"
+      ],
+      "editedLines": 10,
+      "authoredConversations": 14,
+      "reactiveLines": 10,
+      "caseFiles": 2,
+      "incidents": 2,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-008",
+      "name": "Custodian Kwon",
+      "lines": 100,
+      "rivals": 3,
+      "allies": 2,
+      "relationships": 5,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-013",
+          "nodeId": "013-chapter-2",
+          "title": "The Cosmetic Biohazard"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-015",
+          "nodeId": "015-chapter-1",
+          "title": "The Condemned Crate"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-017",
+          "nodeId": "017-chapter-1",
+          "title": "Mop Wars: Unpaid Edition"
+        }
+      ],
+      "threads": [
+        "The small claims apocalypse"
+      ],
+      "editedLines": 10,
+      "authoredConversations": 10,
+      "reactiveLines": 10,
+      "caseFiles": 1,
+      "incidents": 1,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-009",
+      "name": "Disco Dojo Dan",
+      "lines": 100,
+      "rivals": 1,
+      "allies": 6,
+      "relationships": 7,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-002",
+          "nodeId": "002-chapter-1",
+          "title": "Three Shows, One Chandelier"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-002",
+          "nodeId": "002-chapter-3",
+          "title": "The Duet of Reduced Liability"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-013",
+          "nodeId": "013-chapter-3",
+          "title": "The Glitterball Reopens"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-028",
+          "nodeId": "028-chapter-2",
+          "title": "The Missed Beat"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-040",
+          "nodeId": "040-chapter-1",
+          "title": "The Sound of Consent"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-041",
+          "nodeId": "041-chapter-2",
+          "title": "The Eight-Count Truce"
+        }
+      ],
+      "threads": [
+        "The last dance and the unpaid show"
+      ],
+      "editedLines": 10,
+      "authoredConversations": 14,
+      "reactiveLines": 10,
+      "caseFiles": 1,
+      "incidents": 1,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-010",
+      "name": "Doodle Bopper",
+      "lines": 100,
+      "rivals": 4,
+      "allies": 4,
+      "relationships": 8,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-013",
+          "nodeId": "013-chapter-1",
+          "title": "Craft Closet Coup"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-014",
+          "nodeId": "014-chapter-3",
+          "title": "The Last Row"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-016",
+          "nodeId": "016-chapter-2",
+          "title": "The Temporary Truth"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-021",
+          "nodeId": "021-chapter-3",
+          "title": "The Illustrated Archive"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-034",
+          "nodeId": "034-chapter-3",
+          "title": "Certificate of Absolutely Nothing"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-035",
+          "nodeId": "035-chapter-2",
+          "title": "The Unclassifiable Technique"
+        }
+      ],
+      "threads": [
+        "The impossible archive"
+      ],
+      "editedLines": 10,
+      "authoredConversations": 16,
+      "reactiveLines": 10,
+      "caseFiles": 2,
+      "incidents": 2,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-011",
+      "name": "El Pollo Rojo",
+      "lines": 100,
+      "rivals": 1,
+      "allies": 2,
+      "relationships": 3,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-032",
+          "nodeId": "032-chapter-1",
+          "title": "Masked Honors"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-032",
+          "nodeId": "032-chapter-3",
+          "title": "The Unlicensed Order"
+        }
+      ],
+      "threads": [
+        "The last dance and the unpaid show"
+      ],
+      "editedLines": 10,
+      "authoredConversations": 6,
+      "reactiveLines": 10,
+      "caseFiles": 1,
+      "incidents": 1,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-012",
+      "name": "Flaming Monk Dude Broski",
+      "lines": 100,
+      "rivals": 2,
+      "allies": 1,
+      "relationships": 3,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-007",
+          "nodeId": "007-chapter-1",
+          "title": "An Extremely Flammable Variable"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-023",
+          "nodeId": "023-chapter-2",
+          "title": "The Cool Lunch"
+        }
+      ],
+      "threads": [
+        "The junior class and the right to say no"
+      ],
+      "editedLines": 10,
+      "authoredConversations": 6,
+      "reactiveLines": 10,
+      "caseFiles": 1,
+      "incidents": 1,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-013",
+      "name": "Glitterpunch",
+      "lines": 100,
+      "rivals": 1,
+      "allies": 2,
+      "relationships": 3,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-008",
+          "nodeId": "008-chapter-3",
+          "title": "A Glitter Exception"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-010",
+          "nodeId": "010-chapter-1",
+          "title": "The Unauthorized Color Palette"
+        }
+      ],
+      "threads": [
+        "The last dance and the unpaid show"
+      ],
+      "editedLines": 8,
+      "authoredConversations": 6,
+      "reactiveLines": 10,
+      "caseFiles": 1,
+      "incidents": 1,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-014",
+      "name": "Gramma Uppercut",
+      "lines": 100,
+      "rivals": 1,
+      "allies": 3,
+      "relationships": 4,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-001",
+          "nodeId": "001-chapter-1",
+          "title": "The Mustard Atrocity"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-018",
+          "nodeId": "018-chapter-1",
+          "title": "The First Safe Fall"
+        }
+      ],
+      "threads": [
+        "The small claims apocalypse",
+        "The junior class and the right to say no"
+      ],
+      "editedLines": 8,
+      "authoredConversations": 8,
+      "reactiveLines": 10,
+      "caseFiles": 2,
+      "incidents": 2,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-015",
+      "name": "Honorable Trash Panda",
+      "lines": 100,
+      "rivals": 1,
+      "allies": 4,
+      "relationships": 5,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-008",
+          "nodeId": "008-chapter-2",
+          "title": "The Salvage Tribunal"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-011",
+          "nodeId": "011-chapter-2",
+          "title": "The Lost-Property Roost"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-032",
+          "nodeId": "032-chapter-2",
+          "title": "The Salvage Code"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-034",
+          "nodeId": "034-chapter-1",
+          "title": "The Dumpster of Provenance"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-037",
+          "nodeId": "037-chapter-2",
+          "title": "The Salvage of Article Four"
+        }
+      ],
+      "threads": [
+        "The small claims apocalypse"
+      ],
+      "editedLines": 8,
+      "authoredConversations": 10,
+      "reactiveLines": 10,
+      "caseFiles": 3,
+      "incidents": 3,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-016",
+      "name": "Ink Fist",
+      "lines": 100,
+      "rivals": 1,
+      "allies": 2,
+      "relationships": 3,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-010",
+          "nodeId": "010-chapter-2",
+          "title": "Permanent Red Ink"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-021",
+          "nodeId": "021-chapter-2",
+          "title": "A Signature Is Not a Verdict"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-027",
+          "nodeId": "027-chapter-2",
+          "title": "The Creased Signature"
+        }
+      ],
+      "threads": [
+        "The impossible archive"
+      ],
+      "editedLines": 8,
+      "authoredConversations": 6,
+      "reactiveLines": 10,
+      "caseFiles": 1,
+      "incidents": 1,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-017",
+      "name": "Janitor Joe",
+      "lines": 100,
+      "rivals": 1,
+      "allies": 2,
+      "relationships": 3,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-008",
+          "nodeId": "008-chapter-1",
+          "title": "The Mop Wars: Overtime Edition"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-020",
+          "nodeId": "020-chapter-2",
+          "title": "The Last Bus"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-039",
+          "nodeId": "039-chapter-2",
+          "title": "Cleanup Is Not a Miracle"
+        }
+      ],
+      "threads": [
+        "The small claims apocalypse"
+      ],
+      "editedLines": 8,
+      "authoredConversations": 6,
+      "reactiveLines": 10,
+      "caseFiles": 1,
+      "incidents": 1,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-018",
+      "name": "Karatesaurus",
+      "lines": 100,
+      "rivals": 1,
+      "allies": 3,
+      "relationships": 4,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-014",
+          "nodeId": "014-chapter-2",
+          "title": "The First Safe Fall"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-019",
+          "nodeId": "019-chapter-1",
+          "title": "The Smallest Opponent"
+        }
+      ],
+      "threads": [
+        "The junior class and the right to say no"
+      ],
+      "editedLines": 10,
+      "authoredConversations": 8,
+      "reactiveLines": 10,
+      "caseFiles": 1,
+      "incidents": 1,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-019",
+      "name": "Knuckleton the Brawler",
+      "lines": 100,
+      "rivals": 1,
+      "allies": 3,
+      "relationships": 4,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-018",
+          "nodeId": "018-chapter-2",
+          "title": "The Prehistoric Translator"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-038",
+          "nodeId": "038-chapter-2",
+          "title": "The Door With Fists"
+        }
+      ],
+      "threads": [
+        "The junior class and the right to say no"
+      ],
+      "editedLines": 12,
+      "authoredConversations": 8,
+      "reactiveLines": 10,
+      "caseFiles": 1,
+      "incidents": 1,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-020",
+      "name": "Late Bell Lee",
+      "lines": 100,
+      "rivals": 2,
+      "allies": 1,
+      "relationships": 3,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-017",
+          "nodeId": "017-chapter-2",
+          "title": "The Last Bus"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-039",
+          "nodeId": "039-chapter-1",
+          "title": "The Calendar That Ate Tuesday"
+        }
+      ],
+      "threads": [
+        "The small claims apocalypse"
+      ],
+      "editedLines": 10,
+      "authoredConversations": 6,
+      "reactiveLines": 10,
+      "caseFiles": 1,
+      "incidents": 1,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-021",
+      "name": "Librarian Lin",
+      "lines": 100,
+      "rivals": 1,
+      "allies": 5,
+      "relationships": 6,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-003",
+          "nodeId": "003-chapter-2",
+          "title": "The Blank Register"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-004",
+          "nodeId": "004-chapter-1",
+          "title": "The File That Would Not Die"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-016",
+          "nodeId": "016-chapter-1",
+          "title": "The Original Verdict"
+        }
+      ],
+      "threads": [
+        "The impossible archive"
+      ],
+      "editedLines": 12,
+      "authoredConversations": 12,
+      "reactiveLines": 10,
+      "caseFiles": 1,
+      "incidents": 1,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-022",
+      "name": "Margo Two-Forms",
+      "lines": 100,
+      "rivals": 1,
+      "allies": 2,
+      "relationships": 3,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-005",
+          "nodeId": "005-chapter-3",
+          "title": "One Complaint, Two Copies"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-027",
+          "nodeId": "027-chapter-3",
+          "title": "One Sheet, Two Forms"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-038",
+          "nodeId": "038-chapter-1",
+          "title": "The Double Door"
+        }
+      ],
+      "threads": [
+        "The small claims apocalypse"
+      ],
+      "editedLines": 9,
+      "authoredConversations": 6,
+      "reactiveLines": 10,
+      "caseFiles": 2,
+      "incidents": 2,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-023",
+      "name": "Master Bento Blitz",
+      "lines": 100,
+      "rivals": 1,
+      "allies": 2,
+      "relationships": 3,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-001",
+          "nodeId": "001-chapter-2",
+          "title": "The Buffet With a Body Count"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-012",
+          "nodeId": "012-chapter-2",
+          "title": "Lunch Without Smoke Damage"
+        }
+      ],
+      "threads": [
+        "The small claims apocalypse"
+      ],
+      "editedLines": 10,
+      "authoredConversations": 6,
+      "reactiveLines": 10,
+      "caseFiles": 2,
+      "incidents": 2,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-024",
+      "name": "Master Mimen",
+      "lines": 100,
+      "rivals": 1,
+      "allies": 2,
+      "relationships": 3,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-025",
+          "nodeId": "025-chapter-2",
+          "title": "Behind the Curtain"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-028",
+          "nodeId": "028-chapter-1",
+          "title": "The Silent Audience"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-028",
+          "nodeId": "028-chapter-3",
+          "title": "The Joke With No Punchline"
+        }
+      ],
+      "threads": [
+        "The last dance and the unpaid show"
+      ],
+      "editedLines": 10,
+      "authoredConversations": 6,
+      "reactiveLines": 10,
+      "caseFiles": 1,
+      "incidents": 1,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-025",
+      "name": "Miss Direction",
+      "lines": 100,
+      "rivals": 2,
+      "allies": 2,
+      "relationships": 4,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-003",
+          "nodeId": "003-chapter-1",
+          "title": "The Wrong Silhouette"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-003",
+          "nodeId": "003-chapter-3",
+          "title": "A Voluntary Appearance"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-004",
+          "nodeId": "004-chapter-2",
+          "title": "The Genuine Apparition"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-024",
+          "nodeId": "024-chapter-2",
+          "title": "Behind the Curtain"
+        }
+      ],
+      "threads": [
+        "The last dance and the unpaid show"
+      ],
+      "editedLines": 10,
+      "authoredConversations": 8,
+      "reactiveLines": 10,
+      "caseFiles": 1,
+      "incidents": 1,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-026",
+      "name": "Mr. Clip",
+      "lines": 100,
+      "rivals": 2,
+      "allies": 2,
+      "relationships": 4,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-027",
+          "nodeId": "027-chapter-1",
+          "title": "The Unattached Crane"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-031",
+          "nodeId": "031-chapter-2",
+          "title": "The Equipment Tag"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-036",
+          "nodeId": "036-chapter-3",
+          "title": "The Retired Assistant"
+        }
+      ],
+      "threads": [
+        "The equipment rebellion",
+        "The impossible archive"
+      ],
+      "editedLines": 13,
+      "authoredConversations": 8,
+      "reactiveLines": 10,
+      "caseFiles": 2,
+      "incidents": 2,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-027",
+      "name": "Paper Crane",
+      "lines": 100,
+      "rivals": 2,
+      "allies": 2,
+      "relationships": 4,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-016",
+          "nodeId": "016-chapter-3",
+          "title": "The Folded Appeal"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-022",
+          "nodeId": "022-chapter-3",
+          "title": "The Unified Fold"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-026",
+          "nodeId": "026-chapter-1",
+          "title": "Fold Versus Clip"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-026",
+          "nodeId": "026-chapter-3",
+          "title": "The Last Unattached Page"
+        }
+      ],
+      "threads": [
+        "The impossible archive"
+      ],
+      "editedLines": 8,
+      "authoredConversations": 8,
+      "reactiveLines": 10,
+      "caseFiles": 1,
+      "incidents": 1,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-028",
+      "name": "Punchline Pete",
+      "lines": 100,
+      "rivals": 2,
+      "allies": 1,
+      "relationships": 3,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-024",
+          "nodeId": "024-chapter-1",
+          "title": "Silence Versus Comedy"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-024",
+          "nodeId": "024-chapter-3",
+          "title": "The Silent Hearing"
+        }
+      ],
+      "threads": [
+        "The last dance and the unpaid show"
+      ],
+      "editedLines": 11,
+      "authoredConversations": 6,
+      "reactiveLines": 10,
+      "caseFiles": 1,
+      "incidents": 1,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-029",
+      "name": "Ronin Reroll",
+      "lines": 100,
+      "rivals": 2,
+      "allies": 1,
+      "relationships": 3,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-033",
+          "nodeId": "033-chapter-1",
+          "title": "A One in Steve Chance"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-035",
+          "nodeId": "035-chapter-1",
+          "title": "One Roll Is Not a Sample"
+        }
+      ],
+      "threads": [
+        "The impossible archive"
+      ],
+      "editedLines": 10,
+      "authoredConversations": 6,
+      "reactiveLines": 10,
+      "caseFiles": 1,
+      "incidents": 1,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-030",
+      "name": "Sensei Ducktape",
+      "lines": 100,
+      "rivals": 1,
+      "allies": 3,
+      "relationships": 4,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-007",
+          "nodeId": "007-chapter-2",
+          "title": "Repair, Not Replacement"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-036",
+          "nodeId": "036-chapter-2",
+          "title": "The Analog Fix"
+        }
+      ],
+      "threads": [
+        "The equipment rebellion",
+        "The junior class and the right to say no"
+      ],
+      "editedLines": 8,
+      "authoredConversations": 8,
+      "reactiveLines": 10,
+      "caseFiles": 2,
+      "incidents": 2,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-031",
+      "name": "Sentry Bobby",
+      "lines": 100,
+      "rivals": 1,
+      "allies": 6,
+      "relationships": 7,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-005",
+          "nodeId": "005-chapter-1",
+          "title": "The Witness Who Can't Walk Away"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-026",
+          "nodeId": "026-chapter-2",
+          "title": "Separate Deliveries"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-037",
+          "nodeId": "037-chapter-1",
+          "title": "One Membership, Three Citizens"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-038",
+          "nodeId": "038-chapter-3",
+          "title": "The Sentry's Spare Key"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-040",
+          "nodeId": "040-chapter-2",
+          "title": "An Extremely Stationary Union"
+        }
+      ],
+      "threads": [
+        "The equipment rebellion"
+      ],
+      "editedLines": 9,
+      "authoredConversations": 14,
+      "reactiveLines": 10,
+      "caseFiles": 3,
+      "incidents": 3,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-032",
+      "name": "Sir Kixalot",
+      "lines": 100,
+      "rivals": 1,
+      "allies": 2,
+      "relationships": 3,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-011",
+          "nodeId": "011-chapter-1",
+          "title": "Honor Under the Helmet"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-011",
+          "nodeId": "011-chapter-3",
+          "title": "The Unlicensed Champion"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-015",
+          "nodeId": "015-chapter-3",
+          "title": "The Mug of Honor"
+        }
+      ],
+      "threads": [
+        "The last dance and the unpaid show"
+      ],
+      "editedLines": 10,
+      "authoredConversations": 6,
+      "reactiveLines": 10,
+      "caseFiles": 1,
+      "incidents": 1,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-033",
+      "name": "Some guy named Steve",
+      "lines": 100,
+      "rivals": 1,
+      "allies": 4,
+      "relationships": 5,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-001",
+          "nodeId": "001-chapter-3",
+          "title": "An Unassisted Steve"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-006",
+          "nodeId": "006-chapter-2",
+          "title": "The Gift With No Barcode"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-018",
+          "nodeId": "018-chapter-3",
+          "title": "The Dino Parade"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-029",
+          "nodeId": "029-chapter-1",
+          "title": "Beginner's Luck"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-029",
+          "nodeId": "029-chapter-3",
+          "title": "One Roll Only"
+        }
+      ],
+      "threads": [
+        "The small claims apocalypse"
+      ],
+      "editedLines": 10,
+      "authoredConversations": 10,
+      "reactiveLines": 10,
+      "caseFiles": 2,
+      "incidents": 2,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-034",
+      "name": "The Belt Collector",
+      "lines": 100,
+      "rivals": 4,
+      "allies": 2,
+      "relationships": 6,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-015",
+          "nodeId": "015-chapter-2",
+          "title": "Finders Are Not Keepers"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-035",
+          "nodeId": "035-chapter-3",
+          "title": "The Great Un-Nerf"
+        }
+      ],
+      "threads": [
+        "The small claims apocalypse"
+      ],
+      "editedLines": 10,
+      "authoredConversations": 12,
+      "reactiveLines": 10,
+      "caseFiles": 1,
+      "incidents": 1,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-035",
+      "name": "The Nerfhammer",
+      "lines": 100,
+      "rivals": 5,
+      "allies": 1,
+      "relationships": 6,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-010",
+          "nodeId": "010-chapter-3",
+          "title": "Intended Feature"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-029",
+          "nodeId": "029-chapter-2",
+          "title": "The Uncertain Sample"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-034",
+          "nodeId": "034-chapter-2",
+          "title": "The Patch That Took My Pants"
+        }
+      ],
+      "threads": [
+        "The small claims apocalypse"
+      ],
+      "editedLines": 14,
+      "authoredConversations": 12,
+      "reactiveLines": 10,
+      "caseFiles": 1,
+      "incidents": 1,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-036",
+      "name": "The Rebooter",
+      "lines": 100,
+      "rivals": 1,
+      "allies": 2,
+      "relationships": 3,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-007",
+          "nodeId": "007-chapter-3",
+          "title": "Subject Withdrawn"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-030",
+          "nodeId": "030-chapter-1",
+          "title": "Tech Support: The Real Fault"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-030",
+          "nodeId": "030-chapter-3",
+          "title": "Replace the Damned Thing"
+        }
+      ],
+      "threads": [
+        "The equipment rebellion"
+      ],
+      "editedLines": 8,
+      "authoredConversations": 6,
+      "reactiveLines": 10,
+      "caseFiles": 2,
+      "incidents": 2,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-037",
+      "name": "Three Squirrels in One Gi",
+      "lines": 100,
+      "rivals": 1,
+      "allies": 2,
+      "relationships": 3,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-031",
+          "nodeId": "031-chapter-1",
+          "title": "Three Bodies, One Membership"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-039",
+          "nodeId": "039-chapter-3",
+          "title": "Three Chairs, One Team"
+        }
+      ],
+      "threads": [
+        "The small claims apocalypse"
+      ],
+      "editedLines": 8,
+      "authoredConversations": 6,
+      "reactiveLines": 10,
+      "caseFiles": 2,
+      "incidents": 2,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-038",
+      "name": "Tia Three Gates",
+      "lines": 100,
+      "rivals": 1,
+      "allies": 3,
+      "relationships": 4,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-019",
+          "nodeId": "019-chapter-2",
+          "title": "The Direct Gate"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-022",
+          "nodeId": "022-chapter-1",
+          "title": "The Third Option"
+        }
+      ],
+      "threads": [
+        "The small claims apocalypse",
+        "The junior class and the right to say no"
+      ],
+      "editedLines": 11,
+      "authoredConversations": 8,
+      "reactiveLines": 10,
+      "caseFiles": 2,
+      "incidents": 2,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-039",
+      "name": "Venue Val",
+      "lines": 100,
+      "rivals": 1,
+      "allies": 3,
+      "relationships": 4,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-017",
+          "nodeId": "017-chapter-3",
+          "title": "The Closed Building"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-020",
+          "nodeId": "020-chapter-1",
+          "title": "Yesterday's Reservation"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-020",
+          "nodeId": "020-chapter-3",
+          "title": "A Two-Minute Miracle"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-037",
+          "nodeId": "037-chapter-3",
+          "title": "The Seating Arrangement"
+        }
+      ],
+      "threads": [
+        "The small claims apocalypse"
+      ],
+      "editedLines": 8,
+      "authoredConversations": 8,
+      "reactiveLines": 10,
+      "caseFiles": 3,
+      "incidents": 3,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-040",
+      "name": "Wavey Davey",
+      "lines": 100,
+      "rivals": 1,
+      "allies": 3,
+      "relationships": 4,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-009",
+          "nodeId": "009-chapter-3",
+          "title": "The Last Dance Floor"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-041",
+          "nodeId": "041-chapter-3",
+          "title": "The Eye of the Rebound"
+        }
+      ],
+      "threads": [
+        "The equipment rebellion"
+      ],
+      "editedLines": 8,
+      "authoredConversations": 8,
+      "reactiveLines": 10,
+      "caseFiles": 2,
+      "incidents": 2,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    },
+    {
+      "fighterId": "DDB-CHR-CORE-041",
+      "name": "Whirlwind Wynn",
+      "lines": 100,
+      "rivals": 2,
+      "allies": 1,
+      "relationships": 3,
+      "stages": 3,
+      "artPrompts": 5,
+      "cameos": [
+        {
+          "fighterId": "DDB-CHR-CORE-002",
+          "nodeId": "002-chapter-2",
+          "title": "The Insured Landing"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-009",
+          "nodeId": "009-chapter-2",
+          "title": "Wind in the Groove"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-040",
+          "nodeId": "040-chapter-3",
+          "title": "The Rebound Clause"
+        }
+      ],
+      "threads": [
+        "The last dance and the unpaid show"
+      ],
+      "editedLines": 10,
+      "authoredConversations": 6,
+      "reactiveLines": 10,
+      "caseFiles": 1,
+      "incidents": 1,
+      "cardLoreLinks": 2,
+      "classifiedRecords": 2,
+      "postCredits": true,
+      "editedLinesV6": 2
+    }
+  ],
+  "notes": [
+    "Exact Draft 5 roster, campaign scripts, existing named exchanges and legacy production voice snapshot were used as sources.",
+    "All 4,100 base dialogue IDs and 123 combat nodes retained. 82 targeted replacements of non-legacy, non-campaign base lines; no claim of a second exhaustive human/comedic review of all 4,100 lines. All base records scanned for structure and normalized exact duplicates.",
+    "170 multi-turn exchanges authored (two for each existing pair); 410 conditional lines are a separate layer; no faction system, no new gameplay rules or playable NPCs.",
+    "All 41 profiles, post-credit scenes, campaign presentation skins, case membership, card links and reactive sets present. 9 incident/crossover files cover the entire roster; witness accounts are not definitive canon.",
+    "Card IDs are grounded in the main branch artwork filename listing; canonical cards.json could not be independently parsed from the connector in this pass. All 82 links explicitly require assigned-branch catalog validation before rendering.",
+    "No original portrait bytes bundled; existing verified manifest and local import/embed utility retained. Network unavailable in build environment. 205 original scene prompts updated and optional, zero required new images.",
+    "Production game engine and saves not modified. JSON is a proposed additive contract, not a drop-in replacement for content/fighter-voices.json. Review archive displays proposed and locked content for editorial review.",
+    "New event thresholds, progression unlock conditions, reward behavior and selector priority are proposed implementation decisions, not current game behavior."
+  ]
+}

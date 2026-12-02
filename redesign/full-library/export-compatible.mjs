@@ -23,7 +23,7 @@ function statsFor(c,base){
  if(type==='Attack'||type==='Boss Attack')return {'Attack Power':str(c.powerLabel??number(c.power,id,'Power'))};
  if(type==='Defense'||type==='Boss Defense')return {Guard:str(number(c.guard,id,'Guard'))};
  if(type==='Weapon')return {'Attack Bonus':str(number(c.attackBonus,id,'Attack Bonus')),Hands:str(number(c.hands,id,'Hands'))};
- if(type==='Defense Equipment')return {Guard:str(number(c.armor??c.guard,id,'Armor DEF')),Slot:str(c.slot??base.stats.Slot)};
+ if(type==='Defense Equipment'){const s={Guard:str(number(c.armor??c.guard,id,'Armor DEF')),Slot:str(c.slot??base.stats.Slot)};if(c.hands!==undefined)s.Hands=str(number(c.hands,id,'Hands'));return s;}
  if(type==='Gear'){const s={Slot:str(c.slot??base.stats.Slot)};if(c.armor!==undefined||c.guard!==undefined)s.Guard=str(c.armor??c.guard);return s;}
  if(type==='Reaction Item'){const s={Guard:str(c.guard??0)};if(c.slot)s.Slot=c.slot;return s;}
  if(type==='Location')return {Intensity:str(number(c.intensity??rowValue(c,'Intensity'),id,'Intensity'))};
@@ -43,12 +43,14 @@ function compatible(c){
  assert.ok(baseline,c.sourceCatalogId+' has no current schema template');
  const existing=current.has(c.sourceCatalogId),record=structuredClone(baseline),fighter=c.sourceCategory==='Fighter';
  const stats=statsFor(c,baseline),artPath='redesign/artwork/'+c.sourceCatalogId+'.png',hasArt=fs.existsSync(path.join(root,artPath));
+ if(c.maxDurability!==undefined)stats['Max DUR']=number(c.maxDurability,c.sourceCatalogId,'Max DUR');
+ if(c.type==='Learned Combo'&&c.comboTiming==='Ultimate'){delete stats.Value;delete stats.Difficulty;stats['Activation Momentum']=100;stats['Combo Slots']=1;stats['Activation Window']='Yell';}
  record.id=existing?baseline.id:'paper-fu-proposal-'+c.sourceCatalogId.toLowerCase();
  record.catalogId=c.sourceCatalogId;record.name=c.name;record.rulesText=c.rules;record.flavorText=c.flavor??'';
  record.image=hasArt?'/artwork/'+c.sourceCatalogId+'.png':null;
  record.fpCost=c.cost===null?'—':number(c.cost,c.sourceCatalogId,'Focus Cost');record.focusValue=c.focus===null?'—':number(c.focus,c.sourceCatalogId,'Focus Value');
  record.zone=fighter?'—':normalizedZone(c.zone);record.timing=fighter?baseline.timing:c.timing;
- record.rulesVersion='v2.3';record.sourceRulesVersion=fighter?locked.get(c.sourceCatalogId).sourceRulesVersion:'Paper-Fu nonproduction review 04';
+ record.rulesVersion='v2.3';record.sourceRulesVersion=fighter?locked.get(c.sourceCatalogId).sourceRulesVersion:(c.mechanicsContract??'Paper-Fu nonproduction review 04');
  record.chiCost=null;record.subtype=c.sourceCategory;record.stats=stats;
  if(c.sourceCategory==='Defense Equipment')record.category='Armor';
  record.tags=fighter?[...locked.get(c.sourceCatalogId).tags]:[...c.tags];
@@ -60,6 +62,7 @@ function compatible(c){
   'Focus Cost':record.fpCost,'Focus Value':record.focusValue,Zone:record.zone,Timing:record.timing,'Rules Text':record.rulesText,'Flavor Text':record.flavorText,
   Availability:record.availability,'v2 Status':record.v2Status,'Rules Version':record.rulesVersion,
   'Design Purpose':c.decision,'Playtest Focus':fighter?'Retain canonical fighter mechanics.':c.weakness,
+  'Trigger / Requirement':c.triggerLabel,Limit:c.limitLabel,
  };
  for(const [key,value]of Object.entries(stats))record.details[key]=value;
  if(c.bossStats?.stageFit)record.details['Stage Fit']=c.bossStats.stageFit.join(' / ');
@@ -73,7 +76,7 @@ const presentation=cards.map(record=>{
  const cardReady=Boolean(shown?.pngReady&&same&&record.image);
  return {catalogId:record.catalogId,id:record.id,reviewId:c.id,sourceCategory:c.sourceCategory,retained:!!c.retained,parentReviewPending:!!c.parentReviewPending&&!c.approvedPrototype,cardTypeForPlay:c.type,
   artwork:record.image,artworkFile:record.image?'artwork/'+record.catalogId+'.png':null,framePng:shown?.pngReady?shown.newPng:null,comparisonPng:shown?.pngReady?shown.comparisonPng:null,
-  sourceInternalId:current.get(record.catalogId)?.id??null,identityKey:'catalogId',
+  sourceInternalId:current.get(record.catalogId)?.id??null,identityKey:'catalogId',mechanicsContract:c.mechanicsContract??'legacy-v2.3-review-awaiting-combat-v2',maxDurability:c.maxDurability??null,statColumns:c.statColumns??null,
   renderedModelMatches:same??false,catchupDeliverablesReady:cardReady,statRail:c.fullRail??[{label:'BUY',value:c.cost,role:'buy'},...cardStats(c)],
   printedPowerLabel:c.powerLabel??null,basePrintedPower:c.power??null,triggerLabel:c.triggerLabel,limitLabel:c.limitLabel,artMode:c.artMode,artCastIds:c.artCastIds,artBrief:c.artBrief,
   counterplay:c.weakness,decision:c.decision,ruling:c.ruling,example:c.example,reviewStatus:c.reviewStatus,runtimeImplemented:false};

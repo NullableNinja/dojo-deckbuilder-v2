@@ -1,0 +1,771 @@
+{
+  "id": "campaign-013",
+  "title": "Sparkle Is a Hazard Classification",
+  "status": "proposed",
+  "nodes": [
+    {
+      "id": "013-chapter-1",
+      "order": 1,
+      "title": "Craft Closet Coup",
+      "opponentId": "DDB-CHR-CORE-010",
+      "scene": "Doodle finds the sponsor's rejected sketches and glitter samples. Their chaotic art duel raises money for an independent exhibition.",
+      "introLineId": "DDB-CHR-CORE-013-v3-091",
+      "victoryLineId": "DDB-CHR-CORE-013-v3-094",
+      "defeatLineId": "DDB-CHR-CORE-013-v3-097",
+      "requiresNode": null,
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "013-chapter-1",
+        "preMatch": [
+          {
+            "id": "013-chapter-1-setup",
+            "kind": "narration",
+            "text": "Doodle holds up a rejected sketch with glitter stuck to its eyebrow.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "013-chapter-1-opponent-intro",
+            "kind": "dialogue",
+            "text": "They said my colors weren't brand safe. So I drew the brand getting hit by a bus.",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "013-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "013-chapter-1-hero-intro",
+            "kind": "dialogue",
+            "text": "Doodle, draw a corporate logo crying. I'll make it shiny.",
+            "speakerId": "DDB-CHR-CORE-013",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-013-v3-091",
+            "delivery": "spoken"
+          },
+          {
+            "id": "013-chapter-1-opponent-followup",
+            "kind": "dialogue",
+            "text": "Can I draw an evil executive with an enormous square butt? It's for the art budget.",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "013-chapter-1",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "013-chapter-1-hero-victory",
+            "kind": "dialogue",
+            "text": "Our art, our rules, our extremely unfortunate floor.",
+            "speakerId": "DDB-CHR-CORE-013",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-013-v3-094",
+            "delivery": "spoken"
+          },
+          {
+            "id": "013-chapter-1-opponent-victory",
+            "kind": "dialogue",
+            "text": "Hell yes! The exhibition fund is officially a very ugly masterpiece.",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "013-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "013-chapter-1-hero-payoff",
+            "kind": "dialogue",
+            "text": "YES. And give the butt glitter. If we're getting sued, we're getting sued in a fabulous font.",
+            "speakerId": "DDB-CHR-CORE-013",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "013-chapter-1",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "013-chapter-1-advance",
+            "kind": "action",
+            "text": "They fund a shared independent show with the art sale.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "013-chapter-1-hero-defeat",
+            "kind": "dialogue",
+            "text": "Okay, yours was hilarious. We're still not selling the rights.",
+            "speakerId": "DDB-CHR-CORE-013",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-013-v3-097",
+            "delivery": "spoken"
+          },
+          {
+            "id": "013-chapter-1-opponent-defeat",
+            "kind": "dialogue",
+            "text": "We'll make another poster. Nobody has to sell their face for paint money.",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "013-chapter-1",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "013-chapter-2"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "013-chapter-1",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "013-chapter-2",
+      "order": 2,
+      "title": "The Cosmetic Biohazard",
+      "opponentId": "DDB-CHR-CORE-008",
+      "scene": "Kwon confiscates the replicating glitter. The two devise a contained showcase and test its boundaries during a spar.",
+      "introLineId": "DDB-CHR-CORE-013-v3-092",
+      "victoryLineId": "DDB-CHR-CORE-013-v3-095",
+      "defeatLineId": "DDB-CHR-CORE-013-v3-098",
+      "requiresNode": "013-chapter-1",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "013-chapter-2",
+        "preMatch": [
+          {
+            "id": "013-chapter-2-setup",
+            "kind": "narration",
+            "text": "Kwon approaches the container as if it has a criminal record.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "013-chapter-2-opponent-intro",
+            "kind": "dialogue",
+            "text": "I have removed less persistent substances from a haunted drain.",
+            "speakerId": "DDB-CHR-CORE-008",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "013-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "013-chapter-2-hero-intro",
+            "kind": "dialogue",
+            "text": "I promise to keep the sparkle in the marked square. No, I can't promise the square won't be beautiful.",
+            "speakerId": "DDB-CHR-CORE-013",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-013-v3-092",
+            "delivery": "spoken"
+          },
+          {
+            "id": "013-chapter-2-opponent-followup",
+            "kind": "dialogue",
+            "text": "I have quarantined the particles. One of them was in my retirement paperwork.",
+            "speakerId": "DDB-CHR-CORE-008",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "013-chapter-2",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "013-chapter-2-hero-victory",
+            "kind": "dialogue",
+            "text": "Safe AND fabulous. Put THAT on the incident report.",
+            "speakerId": "DDB-CHR-CORE-013",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-013-v3-095",
+            "delivery": "spoken"
+          },
+          {
+            "id": "013-chapter-2-opponent-victory",
+            "kind": "dialogue",
+            "text": "Containment acceptable. The rest of you is still a public hazard.",
+            "speakerId": "DDB-CHR-CORE-008",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "013-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "013-chapter-2-hero-payoff",
+            "kind": "dialogue",
+            "text": "Look at that, Kwon! A contained explosion of joy. You're going to hate how responsibly I did that.",
+            "speakerId": "DDB-CHR-CORE-013",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "013-chapter-2",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "013-chapter-2-advance",
+            "kind": "action",
+            "text": "They establish a contained sparkle zone and a paid cleanup plan.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "013-chapter-2-hero-defeat",
+            "kind": "dialogue",
+            "text": "You're right, Kwon. I don't get to make my mess your entire life.",
+            "speakerId": "DDB-CHR-CORE-013",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-013-v3-098",
+            "delivery": "spoken"
+          },
+          {
+            "id": "013-chapter-2-opponent-defeat",
+            "kind": "dialogue",
+            "text": "Sweep the square. We'll repeat the test after I find my will to live.",
+            "speakerId": "DDB-CHR-CORE-008",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "013-chapter-2",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "013-chapter-3"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "013-chapter-2",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "013-chapter-3",
+      "order": 3,
+      "title": "The Glitterball Reopens",
+      "opponentId": "DDB-CHR-CORE-009",
+      "scene": "Dan hosts the independently funded final show. A timed spar under the new cleanup conditions proves the spectacle is manageable.",
+      "introLineId": "DDB-CHR-CORE-013-v3-093",
+      "victoryLineId": "DDB-CHR-CORE-013-v3-096",
+      "defeatLineId": "DDB-CHR-CORE-013-v3-099",
+      "requiresNode": "013-chapter-2",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "013-chapter-3",
+        "preMatch": [
+          {
+            "id": "013-chapter-3-setup",
+            "kind": "narration",
+            "text": "Dan lowers a disco ball into the new enclosure and checks the stage crew's pay envelope.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "013-chapter-3-opponent-intro",
+            "kind": "dialogue",
+            "text": "Baby, I need this room to shine without being declared a mine.",
+            "speakerId": "DDB-CHR-CORE-009",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "013-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "013-chapter-3-hero-intro",
+            "kind": "dialogue",
+            "text": "Dan, hit the lights. I want the sponsor to see what they're missing.",
+            "speakerId": "DDB-CHR-CORE-013",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-013-v3-093",
+            "delivery": "spoken"
+          },
+          {
+            "id": "013-chapter-3-opponent-followup",
+            "kind": "dialogue",
+            "text": "I brought the record. Nobody from the sponsorship department gets to choose the next track.",
+            "speakerId": "DDB-CHR-CORE-009",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "013-chapter-3",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "013-chapter-3-hero-victory",
+            "kind": "dialogue",
+            "text": "No corporate logo, all sparkle. Pay the cleaners first.",
+            "speakerId": "DDB-CHR-CORE-013",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-013-v3-096",
+            "delivery": "spoken"
+          },
+          {
+            "id": "013-chapter-3-opponent-victory",
+            "kind": "dialogue",
+            "text": "That's a light show. Not an environmental disaster. Beautiful.",
+            "speakerId": "DDB-CHR-CORE-009",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "013-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "013-chapter-3-hero-payoff",
+            "kind": "dialogue",
+            "text": "Everybody gets a credit. The vacuum cleaner gets a little star next to its name.",
+            "speakerId": "DDB-CHR-CORE-013",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "013-chapter-3",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "013-chapter-3-advance",
+            "kind": "action",
+            "text": "The show credits include the paid cleaners as featured contributors.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "013-chapter-3-hero-defeat",
+            "kind": "dialogue",
+            "text": "You got the crowd. I got the vacuum. Fair trade, darling.",
+            "speakerId": "DDB-CHR-CORE-013",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-013-v3-099",
+            "delivery": "spoken"
+          },
+          {
+            "id": "013-chapter-3-opponent-defeat",
+            "kind": "dialogue",
+            "text": "We still have a dance floor. Get up, sparkle queen.",
+            "speakerId": "DDB-CHR-CORE-009",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "013-chapter-3",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "013-ending"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "013-chapter-3",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    }
+  ],
+  "openingLineId": "DDB-CHR-CORE-013-v3-090",
+  "endingLineId": "DDB-CHR-CORE-013-v3-100",
+  "reward": "Character foil (proposed; no gameplay bonus)",
+  "scriptVersion": 6,
+  "format": "linear_three_encounter_micro_campaign",
+  "contentStatus": "proposed_script_ready_for_review",
+  "estimatedPresentationSeconds": {
+    "opening": [
+      6,
+      12
+    ],
+    "preMatch": [
+      15,
+      25
+    ],
+    "victory": [
+      12,
+      22
+    ],
+    "defeat": [
+      6,
+      12
+    ],
+    "ending": [
+      6,
+      12
+    ],
+    "excludesCombat": true
+  },
+  "presentationPolicy": {
+    "advance": "tap_to_advance; optional auto-advance",
+    "skip": "allow skipping or replaying all story scenes",
+    "loss": "play defeat beats, then retry same node or exit; no irreversible story state change",
+    "match": "existing duel engine, no new combat rules, effects, unlocks or difficulty changes",
+    "sceneArt": "one still per bookend and encounter; reuse encounter still for intro, victory and defeat; no other art required",
+    "caption": "Narrator text and captions render in UI, never baked into image",
+    "mobile": "use object-fit contain; no hard crop; optional blurred fill behind letterbox"
+  },
+  "openingScene": {
+    "id": "013-opening",
+    "imageId": "013-opening",
+    "beats": [
+      {
+        "id": "013-opening-narration",
+        "kind": "narration",
+        "text": "Glitterpunch discovers a sponsor sample that replicates every time the lid opens. The sparkle is no longer a product; it is a species.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "013-opening-hero",
+        "kind": "dialogue",
+        "text": "They want to sell my sparkle in single-use packets. Let's make the boardroom uninhabitable.",
+        "speakerId": "DDB-CHR-CORE-013",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-013-v3-090",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "endingScene": {
+    "id": "013-ending",
+    "imageId": "013-ending",
+    "beats": [
+      {
+        "id": "013-ending-narration",
+        "kind": "narration",
+        "text": "Glitterpunch presents Kwon with the credits in gold foil. He holds the paper at arm's length.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "013-ending-hero",
+        "kind": "dialogue",
+        "text": "Look at the credits! Kwon gets top billing and the building gets to breathe.",
+        "speakerId": "DDB-CHR-CORE-013",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-013-v3-100",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "artwork": [
+    {
+      "id": "013-opening",
+      "campaignId": "campaign-013",
+      "sceneType": "opening",
+      "title": "Opening",
+      "assetPath": "campaigns/013/013-opening.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "opening"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-013",
+          "name": "Glitterpunch",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/glitterpunch.webp",
+          "repositoryPath": "app/assets/fighters/glitterpunch.webp",
+          "localFilename": "glitterpunch.webp",
+          "gitBlobSha": "44e78827e29158c4d8bb25be21462cf2303a00dc"
+        }
+      ],
+      "visualBrief": "Craft studio, gold glitter fighter with pink star gloves staring at sealed luminous sample jars multiplying on shelf.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Craft studio, gold glitter fighter with pink star gloves staring at sealed luminous sample jars multiplying on shelf.\n\nCOMPOSITION: Establishing narrative tableau that shows the initiating problem, with the protagonist as the focus. Visually readable without words.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Glitterpunch: Gold glitter gloves, huge sparkling ponytail, pink bow and star accents. The glitter is a supernatural persistent contaminant.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Glitzy variety show program with hazard notices and cleanup credits. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "013-chapter-1",
+      "campaignId": "campaign-013",
+      "sceneType": "encounter",
+      "title": "Craft Closet Coup",
+      "assetPath": "campaigns/013/013-chapter-1.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-013",
+          "name": "Glitterpunch",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/glitterpunch.webp",
+          "repositoryPath": "app/assets/fighters/glitterpunch.webp",
+          "localFilename": "glitterpunch.webp",
+          "gitBlobSha": "44e78827e29158c4d8bb25be21462cf2303a00dc"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-010",
+          "name": "Doodle Bopper",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/doodle-bopper.webp",
+          "repositoryPath": "app/assets/fighters/doodle-bopper.webp",
+          "localFilename": "doodle-bopper.webp",
+          "gitBlobSha": "d1ed562a93e099e57aaad17bb4e529758416a873"
+        }
+      ],
+      "visualBrief": "Craft exhibition table, Glitterpunch and ruled-paper Doodle, original drawings and sealed samples, paper coin box.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Craft exhibition table, Glitterpunch and ruled-paper Doodle, original drawings and sealed samples, paper coin box.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Glitterpunch: Gold glitter gloves, huge sparkling ponytail, pink bow and star accents. The glitter is a supernatural persistent contaminant.\n- Doodle Bopper: Living notebook-paper doodle, lined skin, crayon hair, blue colored-in gi with red X/O, tape patches, paperclip belt buckle.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Glitzy variety show program with hazard notices and cleanup credits. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "013-chapter-2",
+      "campaignId": "campaign-013",
+      "sceneType": "encounter",
+      "title": "The Cosmetic Biohazard",
+      "assetPath": "campaigns/013/013-chapter-2.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-013",
+          "name": "Glitterpunch",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/glitterpunch.webp",
+          "repositoryPath": "app/assets/fighters/glitterpunch.webp",
+          "localFilename": "glitterpunch.webp",
+          "gitBlobSha": "44e78827e29158c4d8bb25be21462cf2303a00dc"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-008",
+          "name": "Custodian Kwon",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/custodian-kwon.webp",
+          "repositoryPath": "app/assets/fighters/custodian-kwon.webp",
+          "localFilename": "custodian-kwon.webp",
+          "gitBlobSha": "41919e55d4c66396fb433dda64cb9a2ecaf8b00b"
+        }
+      ],
+      "visualBrief": "Marked containment square, Kwon with broom and inspection slip, Glitterpunch bright inside square, clear surrounding floor.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Marked containment square, Kwon with broom and inspection slip, Glitterpunch bright inside square, clear surrounding floor.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Glitterpunch: Gold glitter gloves, huge sparkling ponytail, pink bow and star accents. The glitter is a supernatural persistent contaminant.\n- Custodian Kwon: Teal gi, yellow belt, glasses, broom, gloves, tiny dustpan pouch, slips marked with an X. Precise custodian, distinct from uniformed Janitor Joe.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Glitzy variety show program with hazard notices and cleanup credits. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "013-chapter-3",
+      "campaignId": "campaign-013",
+      "sceneType": "encounter",
+      "title": "The Glitterball Reopens",
+      "assetPath": "campaigns/013/013-chapter-3.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-013",
+          "name": "Glitterpunch",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/glitterpunch.webp",
+          "repositoryPath": "app/assets/fighters/glitterpunch.webp",
+          "localFilename": "glitterpunch.webp",
+          "gitBlobSha": "44e78827e29158c4d8bb25be21462cf2303a00dc"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-009",
+          "name": "Disco Dojo Dan",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/disco-dojo-dan.webp",
+          "repositoryPath": "app/assets/fighters/disco-dojo-dan.webp",
+          "localFilename": "disco-dojo-dan.webp",
+          "gitBlobSha": "7fe93e0a614bdfd8dfedf6cd8f318f4655c6270a"
+        }
+      ],
+      "visualBrief": "Disco stage with contained gold confetti effect, Dan and Glitterpunch, cleanup crew silhouettes behind separate area.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Disco stage with contained gold confetti effect, Dan and Glitterpunch, cleanup crew silhouettes behind separate area.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Glitterpunch: Gold glitter gloves, huge sparkling ponytail, pink bow and star accents. The glitter is a supernatural persistent contaminant.\n- Disco Dojo Dan: Mustache, orange-tinted shades, afro, polka-dot golden bell-bottom gi. An actual disco veteran who fights on the beat.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Glitzy variety show program with hazard notices and cleanup credits. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "013-ending",
+      "campaignId": "campaign-013",
+      "sceneType": "ending",
+      "title": "Ending",
+      "assetPath": "campaigns/013/013-ending.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "ending"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-013",
+          "name": "Glitterpunch",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/glitterpunch.webp",
+          "repositoryPath": "app/assets/fighters/glitterpunch.webp",
+          "localFilename": "glitterpunch.webp",
+          "gitBlobSha": "44e78827e29158c4d8bb25be21462cf2303a00dc"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-008",
+          "name": "Custodian Kwon",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/custodian-kwon.webp",
+          "repositoryPath": "app/assets/fighters/custodian-kwon.webp",
+          "localFilename": "custodian-kwon.webp",
+          "gitBlobSha": "41919e55d4c66396fb433dda64cb9a2ecaf8b00b"
+        }
+      ],
+      "visualBrief": "Backstage credit board with abstract gold names, Glitterpunch proudly handing foil card to wary Kwon.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Backstage credit board with abstract gold names, Glitterpunch proudly handing foil card to wary Kwon.\n\nCOMPOSITION: Warm, ironic closing tableau emphasizing the changed situation and visual payoff. Keep the protagonist recognizable and the key prop prominent.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Glitterpunch: Gold glitter gloves, huge sparkling ponytail, pink bow and star accents. The glitter is a supernatural persistent contaminant.\n- Custodian Kwon: Teal gi, yellow belt, glasses, broom, gloves, tiny dustpan pouch, slips marked with an X. Precise custodian, distinct from uniformed Janitor Joe.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Glitzy variety show program with hazard notices and cleanup credits. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    }
+  ],
+  "scriptCounts": {
+    "encounters": 3,
+    "artPrompts": 5,
+    "newOpponentDialogue": 12,
+    "existingHeroDialogue": 11,
+    "totalDialogueCues": 26,
+    "narrativeCues": 8,
+    "totalBeats": 34,
+    "newHeroDialogue": 3
+  },
+  "rewardStatus": "Proposed character foil, no gameplay bonus; approval and implementation required.",
+  "presentation": {
+    "id": "presentation-013",
+    "style": "Glitzy variety show program with hazard notices and cleanup credits.",
+    "assetPolicy": "text_and_existing_portraits_first",
+    "useExistingSceneArt": true,
+    "requiredNewImages": 0,
+    "intertitles": {
+      "opening": "The sparkle licensing disaster",
+      "nodes": {
+        "013-chapter-1": "Act 1 · Craft Closet Coup",
+        "013-chapter-2": "Act 2 · The Cosmetic Biohazard",
+        "013-chapter-3": "Act 3 · The Glitterball Reopens"
+      },
+      "ending": "Final credits: cleanup included",
+      "postCredits": "One ordinary star."
+    },
+    "allowSkip": true,
+    "respectReducedMotion": true,
+    "mode": "shared_story_runner_theme",
+    "mechanicalEffect": false,
+    "templateId": "playbill"
+  },
+  "postCredits": {
+    "id": "013-post-credits",
+    "unlock": {
+      "kind": "campaign_completed",
+      "fighterId": "DDB-CHR-CORE-013"
+    },
+    "optional": true,
+    "replayable": true,
+    "imageId": "013-ending",
+    "fallback": "existing_portrait_and_text",
+    "beats": [
+      {
+        "id": "013-post-credits-01",
+        "speakerId": null,
+        "kind": "narration",
+        "text": "Kwon receives a thank-you card in a sealed envelope. There is one star inside, drawn in ordinary pencil. He files it under IMPROVEMENTS.",
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      }
+    ],
+    "newArtworkRequired": false,
+    "relatedCaseFileIds": [
+      "case-last-dance"
+    ]
+  },
+  "rewardContract": {
+    "status": "proposed_cosmetic_only",
+    "existingRewardLabel": "Character foil (proposed; no gameplay bonus)",
+    "grantOnce": true,
+    "unlockOn": "final_victory_committed",
+    "requiresEngineApproval": true,
+    "gameplayBonus": false
+  },
+  "caseFileIds": [
+    "case-last-dance"
+  ],
+  "caseClues": [
+    {
+      "caseFileId": "case-last-dance",
+      "incidentId": "incident-last-dance",
+      "nodeId": "013-chapter-3",
+      "accountId": "incident-last-dance-account-013",
+      "unlock": {
+        "kind": "campaign_node_completed",
+        "fighterId": "DDB-CHR-CORE-013",
+        "nodeId": "013-chapter-3"
+      },
+      "presentation": "optional_text_clue_after_win",
+      "newArtworkRequired": false
+    }
+  ]
+}

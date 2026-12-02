@@ -84,7 +84,7 @@
         "artFile": "001-art-v1.png",
         "archivedArtFile": "priority-stamp-ink-fist-v3.png",
         "example": "Ink Fist has ATK 3. Power 2 makes a 5-power strike. Trash Panda's DEF 4 plus High Guard 2 Blocks it. Resubmission is power 6; with no second Defense or Armor it deals 2.",
-        "ruling": "Only one Attack card was played. Each strike may trigger normal Hit/Block effects, but the pair grants at most the original card's normal Attack XP. An immediate Reversal after the first Block resolves before resubmission; if its original target is no longer legal, the repeat is lost. Recalculate current ATK, Weapons and protection; do not reapply an already-spent one-strike bonus. A Reversal repeat retains the no-chained-Reversal restriction.",
+        "ruling": "Only one Attack card was played. Each strike may trigger normal Hit/Block effects, but the pair grants at most the original card's normal Attack XP. An immediate Reversal after the first Block resolves before resubmission; if its original target is no longer legal, the repeat is lost. Recalculate current ATK, Weapons and protection; do not reapply an already-spent one-strike bonus. A Reversal repeat retains the no-chained-Reversal restriction. The repeat is still one actual Attack action: no extra Momentum, Stagger or natural wear for its second strike. Preserve the printed no-extra-Focus/XP rule.",
         "exampleCheck": {
           "kind": "stamp",
           "printed": 2,
@@ -95,7 +95,11 @@
           "expected": 2
         },
         "approvedPrototype": true,
-        "sourceCategory": "Attack"
+        "sourceCategory": "Attack",
+        "mechanicsContract": "paper-fu-combat-v2-playtest-01",
+        "reviewStatus": "Combat-v2 provisional tabletop pilot; not engine-integrated or balance-approved",
+        "identityFooter": "COMBAT V2 PLAYTEST",
+        "parentReviewPending": false
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-001_aftermarket-uppercut.webp",
       "originalImageSha256": "8a4fcbe700f4c93ab6cec747047e8a9811097938b6d5c5e6deeb62c0b5d4e819",
@@ -107,7 +111,7 @@
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Attacks",
       "pngReady": true,
-      "renderFingerprint": "0552c826a1571cea310673f5825b1b61b91190bbb6f73b0aabae010df428100d",
+      "renderFingerprint": "bbe411b9047aad1cf8bac675fdb5f9da30cc493d58d08e18b4ce96df22becc68",
       "baselineReady": true
     },
     {
@@ -166,7 +170,7 @@
         "artFile": "002-art-v1.png",
         "archivedArtFile": "margin-cutter-material-v2.png",
         "example": "Paper Crane has ATK 2. Power 2 gives 4 against Ink Fist's DEF 3 and a matching Armor card worth 3. Ignore that one card: deal 1 before any Defense.",
-        "ruling": "Choose the piece at declaration. Ignore its Armor DEF, not a separately granted Guard bonus or an unrelated triggered ability. If it leaves play, the permission does not move to another piece.",
+        "ruling": "Choose the piece at declaration. Ignore its Armor DEF, not a separately granted Guard bonus or an unrelated triggered ability. If it leaves play, the permission does not move to another piece. Bypassed Armor supplies no defensive contribution/wear for this strike. Character DEF, Guard and Barrier remain separate. Do not add direct DUR damage by implication.",
         "exampleCheck": {
           "kind": "attack",
           "printed": 2,
@@ -180,7 +184,11 @@
           "expected": 1
         },
         "approvedPrototype": true,
-        "sourceCategory": "Attack"
+        "sourceCategory": "Attack",
+        "mechanicsContract": "paper-fu-combat-v2-playtest-01",
+        "reviewStatus": "Combat-v2 provisional tabletop pilot; not engine-integrated or balance-approved",
+        "identityFooter": "COMBAT V2 PLAYTEST",
+        "parentReviewPending": false
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-002_aisle-seven-sweep.webp",
       "originalImageSha256": "3238ed17cd2343e89fb472e85cb5347fbae50e22f153d4b8914031113b0e86fb",
@@ -192,7 +200,7 @@
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Attacks",
       "pngReady": true,
-      "renderFingerprint": "ff4f5bcb2ff7b8a1e663157098736c7394565214829fa20520da065fa3c5b626",
+      "renderFingerprint": "63d655fccd41dd1c6655ceb27989b6d3b1eaae0cac68bf962c34f0e4bdb5ac65",
       "baselineReady": true
     },
     {
@@ -250,7 +258,7 @@
         "artBrief": "Alice repeats a compact strike at the same height against a pad held by Bob, with a folded memo attached to the lead forearm. One translucent paper after-pose and a trailing attachment strip show the repeated message. Alice is earnest; Bob looks increasingly unimpressed. Preserve both cast masters, warm paper relief and strong contact shadows; no roster fighter or lettering.",
         "artFile": "003-art-v1.png",
         "example": "Ink Fist follows Basic Jab with a Memo: copy its printed power 2 and High zone, then add his ATK 3. Against Trash Panda's DEF 4, it deals 1 before a Defense.",
-        "ruling": "The copied source must be a different Attack card still identifiable in this turn's public record. A Blocked source is valid. Copied tags and effects are not inherited; this card retains Hand and its other printed tags.",
+        "ruling": "The copied source must be a different Attack card still identifiable in this turn's public record. A Blocked source is valid. Copied tags and effects are not inherited; this card retains Hand and its other printed tags. Resolve the copied numeric printed Power before severity classification. Copying a prior Power/zone does not inherit its rules, Combo ancestry or additional charge events.",
         "exampleCheck": {
           "kind": "attack",
           "printed": 2,
@@ -263,7 +271,11 @@
           "expected": 1
         },
         "approvedPrototype": true,
-        "sourceCategory": "Attack"
+        "sourceCategory": "Attack",
+        "mechanicsContract": "paper-fu-combat-v2-playtest-01",
+        "reviewStatus": "Combat-v2 provisional tabletop pilot; not engine-integrated or balance-approved",
+        "identityFooter": "COMBAT V2 PLAYTEST",
+        "parentReviewPending": false
       },
       "originalImage": "app/assets/cards/attacks/ddb-atk-core-003_ankle-invoice.webp",
       "originalImageSha256": "09eff196b7b75a38c6b57e267e858aeaa7ae59f6bdf00d5f2edaaf7a75e80447",
@@ -295,7 +307,7 @@
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Attacks",
       "pngReady": true,
-      "renderFingerprint": "545e2a1940d0ef575ea387aed0139b8efd6c3795922510d48d25dd79e96ce3f1",
+      "renderFingerprint": "4b3fac520d078d1d9bb0d23b1ca61a901e71873f26bb4b604fe17843ea40a313",
       "baselineReady": true
     },
     {

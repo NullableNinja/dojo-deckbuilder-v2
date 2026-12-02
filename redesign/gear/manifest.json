@@ -67,9 +67,9 @@
           "Kata Economy",
           "Focus Engine"
         ],
-        "triggerLabel": "AFTER A KATA",
+        "triggerLabel": "ACCESSORY · AFTER A KATA",
         "limitLabel": "ONCE PER TURN",
-        "rules": "Once during your Yell, after you play a Kata from hand, you may exhaust this Gear to gain that Kata's printed Focus Value again.",
+        "rules": "Accessory. Once during your Yell, after you play a Kata from hand, you may exhaust this Gear to gain that Kata's printed Focus Value again.",
         "reminder": "Accessory. Copy only the Focus contribution, not the Kata's rule or any other Focus bonuses.",
         "flavor": "A second opinion, held together under pressure.",
         "decision": "Carbon-copy the purchasing paperwork of your best drill. Hold the activation for a higher-Focus Kata or take a smaller payout now.",
@@ -79,7 +79,7 @@
         "artBrief": "Object-first hero shot of an oversized binder clip clamping a drill form and producing one clean matching carbon copy. Align the duplicate sheets so copying is readable without a person. Tactile ivory/slate-blue paper, restrained warm metal handle, deep soft contact shadows, simple silhouette and no faces, labels or printed symbols.",
         "artFile": "carbon-copy-clip-review-v1.png",
         "example": "Breathing Drill generates its printed 1 Focus, then Carbon Copy Clip adds another 1. The drill's next-Attack bonus is not copied.",
-        "ruling": "The once-per-Yell limit remains after readying. Only a legally played Kata from hand qualifies; Defense Practice and a resolved copy of an effect do not.",
+        "ruling": "The once-per-Yell limit remains after readying. Only a legally played Kata from hand qualifies; Defense Practice and a resolved copy of an effect do not. Provisional MaxDUR4, worn only on its printed Focus-copy activation. It cannot copy CenterYourself, SecondWind or slotting an ultimate; Rebooter neither repairs it nor resets the once/turn limit.",
         "exampleCheck": {
           "kind": "copyFocus",
           "printedFocus": 1,
@@ -87,7 +87,29 @@
         },
         "approvedPrototype": true,
         "prototypeArtFile": "carbon-copy-clip-review-v1.png",
-        "sourceCategory": "Gear"
+        "sourceCategory": "Gear",
+        "mechanicsContract": "paper-fu-combat-v2-playtest-01",
+        "reviewStatus": "Combat-v2 provisional tabletop pilot; not engine-integrated or balance-approved",
+        "identityFooter": "COMBAT V2 PLAYTEST",
+        "maxDurability": 4,
+        "fullRail": [
+          {
+            "label": "BUY",
+            "value": 4,
+            "role": "buy"
+          },
+          {
+            "label": "COPY",
+            "value": "Focus",
+            "role": "utility"
+          },
+          {
+            "label": "MAX DUR",
+            "value": 4,
+            "role": "power"
+          }
+        ],
+        "parentReviewPending": false
       },
       "originalImage": "app/assets/cards/gear/ddb-gea-core-001_battery-powered-incense-fan.webp",
       "originalImageSha256": "97c17ff6b730c518adcc191e96bab9b3a4d9cc21f881cd19b076e6e096dae2ac",
@@ -99,7 +121,7 @@
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Gear",
       "pngReady": true,
-      "renderFingerprint": "8ca917e52d3597a0bd038dd0f0dab32ee133e450ca4da77f00bc3402ca6de0cd",
+      "renderFingerprint": "f1d2cc71cdc6eba7529feea4e069532832d93a9f2fdcc1510fe917996df4f943",
       "baselineReady": true
     }
   ],

@@ -1,0 +1,2678 @@
+{
+  "schemaVersion": 6,
+  "id": "DDB-CHR-CORE-014",
+  "name": "Gramma Uppercut",
+  "status": "proposed_lore",
+  "portrait": {
+    "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/gramma-uppercut.webp",
+    "repositoryPath": "app/assets/fighters/gramma-uppercut.webp",
+    "source": "NullableNinja/dojo-deckbuilder@main",
+    "pathVerified": true,
+    "embedded": false,
+    "visuallyInspected": true,
+    "byteLength": 53152,
+    "gitBlobSha": "0ef4b7a0238acd79e1e7b8daa3331b9cca028c92",
+    "repositoryRevision": "a6744179d81c0d84ca58a904f60dd7340dce13f1",
+    "fallbackUrls": [
+      "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/main/app/assets/fighters/gramma-uppercut.webp",
+      "https://cdn.jsdelivr.net/gh/NullableNinja/dojo-deckbuilder@main/app/assets/fighters/gramma-uppercut.webp"
+    ]
+  },
+  "biography": {
+    "artEvidence": "Round glasses, curled gray hair, pink cardigan, wrapped punching wrist, knitting needles and navy yarn. Not just another food-based grandmother.",
+    "origin": "Gramma Uppercut spent forty years in the underground needlework-and-prizefighting circuit, a surprisingly vicious community with strict rules about yarn tension and absolutely no rules about grudges. Her first husband proposed after she knocked his hat off; her second proposed after she knitted him a matching one. She refuses to discuss the third because it was a terrible misunderstanding involving a mail-order boxing ring. She learned to wrap her wrists from a retired fighter, then modified the technique to produce matching mittens. The navy scarf she's knitting has been in progress since the old Wellness Exhibition. Every time she defeats someone she adds a row, and she is quietly horrified by how long it has become.",
+    "innerLife": "She and Auntie Parry have been best friends and enemies since the Great Mustard Atrocity. Gramma thinks a bruise can be a useful teacher if somebody is there afterward with an ice pack. Parry thinks that is an excuse for reckless grandparenting. Karatesaurus learned to fall without fear in Gramma's class, and Doodle Bopper got the first drawing she ever pinned to her refrigerator upside down. She wears the cardigan because the practice hall is cold and because the pockets are big enough for yarn, hard candy, and unsolicited life advice.",
+    "campaignArc": "The Carbon Copy Incident duplicated a retirement notice and declared her no longer eligible to teach. She is furious, but her true fear is that one day she will have to stop fighting and won't know what to do with her enormous scarf. Her campaign is about forcing the dojo to recognize experience without treating age as immunity from mistakes. At the end she cuts the scarf into smaller pieces and gives one to each student who helped. The joke is that she immediately starts another one. She has a lot of people left to uppercut.",
+    "motivation": "Keep teaching people how to survive a fall, with or without a belt.",
+    "flaw": "Assumes her own tough lessons are universally appropriate.",
+    "speechPattern": "Granny sweetness, lethal knitting metaphors, blunt old-school affection.",
+    "signatureConcept": "Wrapped-fist uppercuts and uninterrupted knitting.",
+    "arcTitle": "The Scarf of Unreasonable Length",
+    "offMat": "Gramma's knitting bag contains yarn, hand wraps, a photograph of her first class and a small notebook of students she is particularly proud of. The entries range from black belts to the woman who finally stood up to her obnoxious brother-in-law. She has a weakness for bruised egos, especially if they belong to people who still insist they are fine. She and Parry have an ongoing argument over the correct response to a bad day: Parry makes dinner, Gramma makes you practice getting up. Their students get both. Her most treasured scarf has the unevenness of a dozen people learning something for the first time, and she has no intention of making it perfect."
+  },
+  "dialogue": [
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Come closer, dear. My shoulder doesn't reach that far anymore.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-001",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I'll knit you a little pouch for the pieces of your pride.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-002",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I've knitted more intimidating sweaters than that guard. One of them was for a dachshund.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-003",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Oh dear, your defense looks like a sweater after the cat got involved.",
+      "source": "revised_v6",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-004",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I have a good hip and a terrible attitude.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-005",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "You're about to meet the underside of my cardigan.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-006",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I didn't survive three husbands and a pension committee to fear you.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-007",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I can make a scarf and a regret in the same afternoon.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-008",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "In my day the instructor said 'again' until you could hear it in your wedding vows.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-009",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "My knitting club has a knockout bracket.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-010",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I heard your trash talk. It's adorable when you use grown-up words.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-011",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I have outlived three training fads and two men who thought I couldn't fight.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-012",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "This isn't arthritis, dear. It's seasoned percussion.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-013",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I'm going to put some family history into that jaw.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-014",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Your generation calls it a combo. We called it getting on my nerves.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-015",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Nobody is too old to kick your ass politely.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-016",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I have an old knee, a new hip and a lifelong vendetta against bad posture.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-017",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I can knit a scarf in the time it takes you to miss three punches.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-018",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Your grandfather and I used to settle arguments like this. He still owes me a pie.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-019",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I've had cataract surgery more frightening than your opening move.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-020",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Dear, I have a coupon for a funeral luncheon. Don't make me use it.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-021",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I raised four children and a vegetable garden. You're a manageable pest.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-022",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "That's a lovely mouthguard. Did you get it at the children's table?",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-023",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "My cardigan has pockets for yarn, pills and your excuses.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-024",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Come here and give Gramma a hug. And a fist.",
+      "source": "production_v1",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-025",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "first_meeting",
+      "category": "general_trash_talk",
+      "text": "Hello, sweetie. Is somebody coming to collect you?",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-026",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "first_meeting",
+      "category": "general_trash_talk",
+      "text": "You're new. Learn to fall before I teach you the hard way.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-027",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "first_meeting",
+      "category": "general_trash_talk",
+      "text": "Take a hard candy. Not that one, that's a button.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-028",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "first_meeting",
+      "category": "general_trash_talk",
+      "text": "Come in, sweetheart. Tell me your name and whether you know how to fall without making a dramatic production of it.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-029",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rematch",
+      "category": "personality",
+      "text": "Back already? Your bruise is the color of my yarn.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-030",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rematch",
+      "category": "personality",
+      "text": "I knitted two rows thinking about the last fight.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-031",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rematch",
+      "category": "personality",
+      "text": "You healed up nicely. Let's ruin that.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-032",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rematch",
+      "category": "personality",
+      "text": "Did you remember my Tupperware? No? Oh, dear.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-033",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rivalry_intro",
+      "category": "rivalry",
+      "text": "Parry, mustard is an ingredient, not an act of war.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-001",
+      "id": "DDB-CHR-CORE-014-v3-034",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rivalry_intro",
+      "category": "rivalry",
+      "text": "Your casserole dish is in my will, dear. So is a small grudge.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-001",
+      "id": "DDB-CHR-CORE-014-v3-035",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rivalry_intro",
+      "category": "rivalry",
+      "text": "Stop wrapping Steve in bubble wrap. He'll sweat to death.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-001",
+      "id": "DDB-CHR-CORE-014-v3-036",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rivalry_exchange",
+      "category": "rivalry",
+      "text": "Your casserole is dry, Parry.",
+      "source": "production_v1",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-001",
+      "id": "DDB-CHR-CORE-014-v3-037",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "Little dinosaur, tuck your chin. Nobody needs another extinction event.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-018",
+      "id": "DDB-CHR-CORE-014-v3-038",
+      "delivery": "spoken",
+      "audience": "junior_safe"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "RAWR means you need a cookie. I know the language.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-018",
+      "id": "DDB-CHR-CORE-014-v3-039",
+      "delivery": "spoken",
+      "audience": "junior_safe"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "You may fall. You may cry. You may not bite the referee.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-018",
+      "id": "DDB-CHR-CORE-014-v3-040",
+      "delivery": "spoken",
+      "audience": "junior_safe"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "Doodle, that crayon dragon looks like my late husband's ankles.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-010",
+      "id": "DDB-CHR-CORE-014-v3-041",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "Come here. Your paper knees need a patch.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-010",
+      "id": "DDB-CHR-CORE-014-v3-042",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "I knit with the same needles that ended my first tournament. Allegedly.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-010",
+      "id": "DDB-CHR-CORE-014-v3-043",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "That mustard stain is evidence, dear. Don't you dare sell it.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-034",
+      "id": "DDB-CHR-CORE-014-v3-044",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "Your collection could keep an entire retirement home warm.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-034",
+      "id": "DDB-CHR-CORE-014-v3-045",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "tag_team",
+      "category": "alliance",
+      "text": "I'll take the first hit. You watch how I get up.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-046",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "tag_team",
+      "category": "alliance",
+      "text": "We'll make matching scarves after this.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-047",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "tag_team",
+      "category": "alliance",
+      "text": "No heroics until you've stretched, sweetheart.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-048",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "boss_intro",
+      "category": "general_trash_talk",
+      "text": "A giant evil creature? I've hosted worse at Christmas.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-049",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "boss_intro",
+      "category": "general_trash_talk",
+      "text": "If you're immortal, dear, why are you acting twelve?",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-050",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "boss_intro",
+      "category": "general_trash_talk",
+      "text": "I have seen more frightening things under a church potluck lid. Come down here and meet Gramma.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-051",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "mirror_match",
+      "category": "personality",
+      "text": "Two Grammas! The inheritance is going to be a nightmare.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-052",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "mirror_match",
+      "category": "personality",
+      "text": "Which of us has the good knitting needles?",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-053",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "mirror_match",
+      "category": "personality",
+      "text": "We should take turns scolding Parry.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-054",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "combat",
+      "category": "response",
+      "text": "Up you go, sweetheart!",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-055",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "combat",
+      "category": "response",
+      "text": "Purl one, punch two!",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-056",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "combat",
+      "category": "response",
+      "text": "No slouching!",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-057",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "combat",
+      "category": "response",
+      "text": "That's for skipping the warm-up, love.",
+      "source": "revised_v6",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-058",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "combat",
+      "category": "response",
+      "text": "Hold still, I'm counting stitches.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-059",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "taking_damage",
+      "category": "response",
+      "text": "My good wrist! What are you, an amateur?",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-060",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "taking_damage",
+      "category": "response",
+      "text": "Oh, balls. Of yarn, dear.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-061",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "taking_damage",
+      "category": "response",
+      "text": "My glasses are on the wrong side of my face.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-062",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "taking_damage",
+      "category": "response",
+      "text": "That'll be a nice purple by dinner.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-063",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "comeback",
+      "category": "response",
+      "text": "Don't talk to me like that unless you're prepared to eat my cooking.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-064",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "comeback",
+      "category": "response",
+      "text": "I've heard worse at bingo.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-065",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "comeback",
+      "category": "response",
+      "text": "Your mouth has been running since before your feet started.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-066",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "comeback",
+      "category": "response",
+      "text": "Careful. I'm old enough to stop caring what your mother thinks.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-067",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "Now say thank you and put the chair back.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-068",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "One more row for the scarf.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-069",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "That's a good bruise. Tell a better story about it.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-070",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "I have cookies in the car. The punch was on the house.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-071",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "Well, that woke the circulation up.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-072",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "defeat",
+      "category": "response",
+      "text": "Help me up, darling. Don't make it a whole ceremony.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-073",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "defeat",
+      "category": "response",
+      "text": "That was a damn fine hit. I hate it.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-074",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "defeat",
+      "category": "response",
+      "text": "You win. I still have more life experience.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-075",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "defeat",
+      "category": "response",
+      "text": "Oh, that's a fine hit. If anybody asks, I was demonstrating how to lose with extremely good posture.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-076",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "philosophy",
+      "category": "philosophy_lore",
+      "text": "Falling is inevitable. Shame about falling is optional.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-077",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "philosophy",
+      "category": "philosophy_lore",
+      "text": "Age earns experience, not the right to be an ass.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-078",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "lore",
+      "category": "philosophy_lore",
+      "text": "The scarf was supposed to be a hat.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-079",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "lore",
+      "category": "philosophy_lore",
+      "text": "Parry still thinks I stole her dish. I did.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-080",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "lore",
+      "category": "philosophy_lore",
+      "text": "I once knitted a mouthguard. Terrible product.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-081",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "My pension is invested in yarn and grudges.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-082",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "I have a secret tattoo of a teapot. Mind your business.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-083",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "I won bingo once with a dislocated finger. Worth it.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-084",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "I knit a black belt by accident. The school offered to test me for a fee, so I tested the belt around their doorknob and left.",
+      "source": "revised_v5",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-085",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "That yarn is for a cardigan, dear. The other yarn is for people who ask too many questions about my cardigan.",
+      "source": "revised_v5",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-086",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "My late husband said uppercuts were impractical. I miss the idiot.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-087",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "The bingo ladies have a betting pool. I pretend not to know.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-088",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "I have a recipe for meatloaf that is classified as an impact weapon.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-014-v3-089",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_opening",
+      "category": "campaign",
+      "text": "A piece of paper says I'm too old to teach. I have paper that says my first husband was a good idea.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "id": "DDB-CHR-CORE-014-v3-090",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_intro",
+      "category": "campaign",
+      "text": "Parry, don't you dare wrap me in bubble wrap. I know where the mustard is.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-001",
+      "campaignNode": "014-chapter-1",
+      "id": "DDB-CHR-CORE-014-v3-091",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_intro",
+      "category": "campaign",
+      "text": "All right, little fossil. Show Gramma what happens after the meteor.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-018",
+      "campaignNode": "014-chapter-2",
+      "id": "DDB-CHR-CORE-014-v3-092",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_intro",
+      "category": "campaign",
+      "text": "Draw the wrinkles correctly, kid. I paid for those in decades.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-010",
+      "campaignNode": "014-chapter-3",
+      "id": "DDB-CHR-CORE-014-v3-093",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_victory",
+      "category": "campaign",
+      "text": "See? Still here. Give me my class back, not your pity.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-001",
+      "campaignNode": "014-chapter-1",
+      "id": "DDB-CHR-CORE-014-v3-094",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_victory",
+      "category": "campaign",
+      "text": "Lovely! You don't need me to catch every tail now.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-018",
+      "campaignNode": "014-chapter-2",
+      "id": "DDB-CHR-CORE-014-v3-095",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_victory",
+      "category": "campaign",
+      "text": "There. Cut the scarf up. Everybody gets a bit.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-010",
+      "campaignNode": "014-chapter-3",
+      "id": "DDB-CHR-CORE-014-v3-096",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_defeat",
+      "category": "campaign",
+      "text": "You can help me without deciding I'm finished, dear.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-001",
+      "campaignNode": "014-chapter-1",
+      "id": "DDB-CHR-CORE-014-v3-097",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_defeat",
+      "category": "campaign",
+      "text": "Look at you, getting better than me. That's the whole bloody point.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-018",
+      "campaignNode": "014-chapter-2",
+      "id": "DDB-CHR-CORE-014-v3-098",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_defeat",
+      "category": "campaign",
+      "text": "The next row is yours, Doodle. Make it something ridiculous.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-010",
+      "campaignNode": "014-chapter-3",
+      "id": "DDB-CHR-CORE-014-v3-099",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_ending",
+      "category": "campaign",
+      "text": "Cut the scarf into pieces, sweeties. You've each earned a bit of my terrible history.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "id": "DDB-CHR-CORE-014-v3-100",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    }
+  ],
+  "relationships": [
+    {
+      "type": "rival",
+      "title": "The Family Recipe Dispute",
+      "sharedHistory": "Best friends since the potluck circuit; Gramma put mustard into Parry's treasured potato salad. The orange casserole dish has been held hostage ever since, along with two competing theories of how much a novice should be allowed to fall.",
+      "id": "rel-001-014",
+      "intensity": 3,
+      "existingRuntimeRivalryId": "family-recipe",
+      "status": "proposed_lore",
+      "gameplayBonus": false,
+      "spoiler": false,
+      "futureTagTeamSynergy": null,
+      "sourceId": "DDB-CHR-CORE-014",
+      "targetId": "DDB-CHR-CORE-001",
+      "dialogueIds": [
+        "DDB-CHR-CORE-014-v3-034",
+        "DDB-CHR-CORE-014-v3-035",
+        "DDB-CHR-CORE-014-v3-036",
+        "DDB-CHR-CORE-014-v3-037"
+      ],
+      "campaignNodeIds": [
+        "014-chapter-1"
+      ],
+      "conversationIds": [
+        "rel-001-014-banter-01",
+        "rel-001-014-banter-02"
+      ]
+    },
+    {
+      "type": "mentor",
+      "title": "The Doodle Lesson",
+      "sharedHistory": "Gramma taught Doodle that an ugly drawing can deserve a place on the fridge. Their craft lessons turn knitting and crayon diagrams into a practical way to teach newcomers.",
+      "id": "rel-010-014",
+      "intensity": 2,
+      "existingRuntimeRivalryId": null,
+      "status": "proposed_lore",
+      "gameplayBonus": false,
+      "spoiler": false,
+      "futureTagTeamSynergy": "Narrative cooperation candidate; no mechanical effect approved.",
+      "sourceId": "DDB-CHR-CORE-014",
+      "targetId": "DDB-CHR-CORE-010",
+      "dialogueIds": [
+        "DDB-CHR-CORE-014-v3-041",
+        "DDB-CHR-CORE-014-v3-042",
+        "DDB-CHR-CORE-014-v3-043"
+      ],
+      "campaignNodeIds": [
+        "014-chapter-3"
+      ],
+      "conversationIds": [
+        "rel-010-014-banter-01",
+        "rel-010-014-banter-02"
+      ]
+    },
+    {
+      "type": "mentor",
+      "title": "The First Safe Fall",
+      "sharedHistory": "Gramma helps the young human in the dinosaur costume practice safe falls without losing the imaginary prehistoric adventure. She respects the child enough to teach rather than merely protect.",
+      "id": "rel-014-018",
+      "intensity": 2,
+      "existingRuntimeRivalryId": null,
+      "status": "proposed_lore",
+      "gameplayBonus": false,
+      "spoiler": false,
+      "futureTagTeamSynergy": "Narrative cooperation candidate; no mechanical effect approved.",
+      "sourceId": "DDB-CHR-CORE-014",
+      "targetId": "DDB-CHR-CORE-018",
+      "dialogueIds": [
+        "DDB-CHR-CORE-014-v3-038",
+        "DDB-CHR-CORE-014-v3-039",
+        "DDB-CHR-CORE-014-v3-040"
+      ],
+      "campaignNodeIds": [
+        "014-chapter-2"
+      ],
+      "conversationIds": [
+        "rel-014-018-banter-01",
+        "rel-014-018-banter-02"
+      ]
+    },
+    {
+      "type": "ally",
+      "title": "The Mustard Stain",
+      "sharedHistory": "The Collector owns a belt with a mustard stain that Gramma refuses to explain. She treats the obsessive rank collector as a person, not a laundry problem, and expects him to return other people's belongings.",
+      "id": "rel-014-034",
+      "intensity": 2,
+      "existingRuntimeRivalryId": null,
+      "status": "proposed_lore",
+      "gameplayBonus": false,
+      "spoiler": false,
+      "futureTagTeamSynergy": "Narrative cooperation candidate; no mechanical effect approved.",
+      "sourceId": "DDB-CHR-CORE-014",
+      "targetId": "DDB-CHR-CORE-034",
+      "dialogueIds": [
+        "DDB-CHR-CORE-014-v3-044",
+        "DDB-CHR-CORE-014-v3-045"
+      ],
+      "campaignNodeIds": [],
+      "conversationIds": [
+        "rel-014-034-banter-01",
+        "rel-014-034-banter-02"
+      ]
+    }
+  ],
+  "campaign": {
+    "id": "campaign-014",
+    "title": "The Scarf of Unreasonable Length",
+    "status": "proposed",
+    "nodes": [
+      {
+        "id": "014-chapter-1",
+        "order": 1,
+        "title": "The Family Recipe Dispute",
+        "opponentId": "DDB-CHR-CORE-001",
+        "scene": "Parry presents the retirement notice hidden beneath the returned casserole dish; Gramma insists on a spar instead of a sympathy party.",
+        "introLineId": "DDB-CHR-CORE-014-v3-091",
+        "victoryLineId": "DDB-CHR-CORE-014-v3-094",
+        "defeatLineId": "DDB-CHR-CORE-014-v3-097",
+        "requiresNode": null,
+        "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+        "script": {
+          "imageId": "014-chapter-1",
+          "preMatch": [
+            {
+              "id": "014-chapter-1-setup",
+              "kind": "narration",
+              "text": "Parry pours tea for the retirement conversation. Gramma moves the teapot off the mat.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "narrator_caption"
+            },
+            {
+              "id": "014-chapter-1-opponent-intro",
+              "kind": "dialogue",
+              "text": "I brought you a cup of tea, not a coffin. Stop looking at me like that.",
+              "speakerId": "DDB-CHR-CORE-001",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "014-chapter-1",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "014-chapter-1-hero-intro",
+              "kind": "dialogue",
+              "text": "Parry, don't you dare wrap me in bubble wrap. I know where the mustard is.",
+              "speakerId": "DDB-CHR-CORE-014",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-014-v3-091",
+              "delivery": "spoken"
+            },
+            {
+              "id": "014-chapter-1-opponent-followup",
+              "kind": "dialogue",
+              "text": "Don't give me that look. I know you hid my dish in the good knitting basket.",
+              "speakerId": "DDB-CHR-CORE-001",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "014-chapter-1",
+              "source": "new_v5_campaign_script"
+            }
+          ],
+          "victory": [
+            {
+              "id": "014-chapter-1-hero-victory",
+              "kind": "dialogue",
+              "text": "See? Still here. Give me my class back, not your pity.",
+              "speakerId": "DDB-CHR-CORE-014",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-014-v3-094",
+              "delivery": "spoken"
+            },
+            {
+              "id": "014-chapter-1-opponent-victory",
+              "kind": "dialogue",
+              "text": "Fine. You're teaching next week. I'm still keeping the oven mitts.",
+              "speakerId": "DDB-CHR-CORE-001",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "014-chapter-1",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "014-chapter-1-hero-payoff",
+              "kind": "dialogue",
+              "text": "Oh, darling, you have finally located your boundaries. Now locate your own damn dish.",
+              "speakerId": "DDB-CHR-CORE-014",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "014-chapter-1",
+              "source": "new_v5_campaign_script"
+            },
+            {
+              "id": "014-chapter-1-advance",
+              "kind": "action",
+              "text": "They recover the original teaching certificate instead of accepting the retirement copy.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "stage_direction"
+            }
+          ],
+          "defeat": [
+            {
+              "id": "014-chapter-1-hero-defeat",
+              "kind": "dialogue",
+              "text": "You can help me without deciding I'm finished, dear.",
+              "speakerId": "DDB-CHR-CORE-014",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-014-v3-097",
+              "delivery": "spoken"
+            },
+            {
+              "id": "014-chapter-1-opponent-defeat",
+              "kind": "dialogue",
+              "text": "You lost a round, not your entire career. Quit being dramatic.",
+              "speakerId": "DDB-CHR-CORE-001",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "defeat",
+              "campaignNodeId": "014-chapter-1",
+              "source": "new_v4_campaign_script"
+            }
+          ],
+          "matchTransition": {
+            "onWin": {
+              "show": "victory",
+              "next": "014-chapter-2"
+            },
+            "onLoss": {
+              "show": "defeat",
+              "next": "014-chapter-1",
+              "allowRetry": true,
+              "allowExit": true,
+              "commitProgress": false
+            }
+          }
+        }
+      },
+      {
+        "id": "014-chapter-2",
+        "order": 2,
+        "title": "The First Safe Fall",
+        "opponentId": "DDB-CHR-CORE-018",
+        "scene": "Karatesaurus is asked to demonstrate the oldest lesson Gramma teaches: falling and getting up. She has to let her student perform without correcting every wobble.",
+        "introLineId": "DDB-CHR-CORE-014-v3-092",
+        "victoryLineId": "DDB-CHR-CORE-014-v3-095",
+        "defeatLineId": "DDB-CHR-CORE-014-v3-098",
+        "requiresNode": "014-chapter-1",
+        "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+        "script": {
+          "imageId": "014-chapter-2",
+          "preMatch": [
+            {
+              "id": "014-chapter-2-setup",
+              "kind": "narration",
+              "text": "Karatesaurus practices a careful fall, then peers out from the costume hood for approval.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "narrator_caption"
+            },
+            {
+              "id": "014-chapter-2-opponent-intro",
+              "kind": "dialogue",
+              "text": "Rawr! Fossils can teach me stuff, right? Gramma, watch my safe landing!",
+              "speakerId": "DDB-CHR-CORE-018",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "014-chapter-2",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "014-chapter-2-hero-intro",
+              "kind": "dialogue",
+              "text": "All right, little fossil. Show Gramma what happens after the meteor.",
+              "speakerId": "DDB-CHR-CORE-014",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-014-v3-092",
+              "delivery": "spoken"
+            },
+            {
+              "id": "014-chapter-2-opponent-followup",
+              "kind": "dialogue",
+              "text": "I practiced falling on a pillow! The pillow gave up before I did.",
+              "speakerId": "DDB-CHR-CORE-018",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "014-chapter-2",
+              "source": "new_v5_campaign_script"
+            }
+          ],
+          "victory": [
+            {
+              "id": "014-chapter-2-hero-victory",
+              "kind": "dialogue",
+              "text": "Lovely! You don't need me to catch every tail now.",
+              "speakerId": "DDB-CHR-CORE-014",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-014-v3-095",
+              "delivery": "spoken"
+            },
+            {
+              "id": "014-chapter-2-opponent-victory",
+              "kind": "dialogue",
+              "text": "I did it all by myself! Can we do the dinosaur stamp now?",
+              "speakerId": "DDB-CHR-CORE-018",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "014-chapter-2",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "014-chapter-2-hero-payoff",
+              "kind": "dialogue",
+              "text": "Look at that little dinosaur. Perfect fall. Terrible roar. Both are a delight.",
+              "speakerId": "DDB-CHR-CORE-014",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "014-chapter-2",
+              "source": "new_v5_campaign_script"
+            },
+            {
+              "id": "014-chapter-2-advance",
+              "kind": "action",
+              "text": "Gramma gives the child space to demonstrate the skill safely.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "stage_direction"
+            }
+          ],
+          "defeat": [
+            {
+              "id": "014-chapter-2-hero-defeat",
+              "kind": "dialogue",
+              "text": "Look at you, getting better than me. That's the whole bloody point.",
+              "speakerId": "DDB-CHR-CORE-014",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-014-v3-098",
+              "delivery": "spoken"
+            },
+            {
+              "id": "014-chapter-2-opponent-defeat",
+              "kind": "dialogue",
+              "text": "We can practice again! I have, like, a million years.",
+              "speakerId": "DDB-CHR-CORE-018",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "defeat",
+              "campaignNodeId": "014-chapter-2",
+              "source": "new_v4_campaign_script"
+            }
+          ],
+          "matchTransition": {
+            "onWin": {
+              "show": "victory",
+              "next": "014-chapter-3"
+            },
+            "onLoss": {
+              "show": "defeat",
+              "next": "014-chapter-2",
+              "allowRetry": true,
+              "allowExit": true,
+              "commitProgress": false
+            }
+          }
+        }
+      },
+      {
+        "id": "014-chapter-3",
+        "order": 3,
+        "title": "The Last Row",
+        "opponentId": "DDB-CHR-CORE-010",
+        "scene": "Doodle makes a comic about the retired instructor; the finale is a friendly spar and a public exhibit of her students' work.",
+        "introLineId": "DDB-CHR-CORE-014-v3-093",
+        "victoryLineId": "DDB-CHR-CORE-014-v3-096",
+        "defeatLineId": "DDB-CHR-CORE-014-v3-099",
+        "requiresNode": "014-chapter-2",
+        "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+        "script": {
+          "imageId": "014-chapter-3",
+          "preMatch": [
+            {
+              "id": "014-chapter-3-setup",
+              "kind": "narration",
+              "text": "Doodle reveals a comic of Gramma whose scarf crosses four panels and threatens to cross a fifth.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "narrator_caption"
+            },
+            {
+              "id": "014-chapter-3-opponent-intro",
+              "kind": "dialogue",
+              "text": "I ran out of paper before you ran out of scarf. That's a continuity problem.",
+              "speakerId": "DDB-CHR-CORE-010",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "014-chapter-3",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "014-chapter-3-hero-intro",
+              "kind": "dialogue",
+              "text": "Draw the wrinkles correctly, kid. I paid for those in decades.",
+              "speakerId": "DDB-CHR-CORE-014",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-014-v3-093",
+              "delivery": "spoken"
+            },
+            {
+              "id": "014-chapter-3-opponent-followup",
+              "kind": "dialogue",
+              "text": "I drew you punching a mountain. Then the mountain asked for a hug.",
+              "speakerId": "DDB-CHR-CORE-010",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "014-chapter-3",
+              "source": "new_v5_campaign_script"
+            }
+          ],
+          "victory": [
+            {
+              "id": "014-chapter-3-hero-victory",
+              "kind": "dialogue",
+              "text": "There. Cut the scarf up. Everybody gets a bit.",
+              "speakerId": "DDB-CHR-CORE-014",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-014-v3-096",
+              "delivery": "spoken"
+            },
+            {
+              "id": "014-chapter-3-opponent-victory",
+              "kind": "dialogue",
+              "text": "The last panel is yours, but the next page belongs to your students.",
+              "speakerId": "DDB-CHR-CORE-010",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "014-chapter-3",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "014-chapter-3-hero-payoff",
+              "kind": "dialogue",
+              "text": "Print another copy, love. The first one is going on the fridge, which is also older than half the committee.",
+              "speakerId": "DDB-CHR-CORE-014",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "014-chapter-3",
+              "source": "new_v5_campaign_script"
+            },
+            {
+              "id": "014-chapter-3-advance",
+              "kind": "action",
+              "text": "The exhibit opens with her students' work and the corrected teaching record.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "stage_direction"
+            }
+          ],
+          "defeat": [
+            {
+              "id": "014-chapter-3-hero-defeat",
+              "kind": "dialogue",
+              "text": "The next row is yours, Doodle. Make it something ridiculous.",
+              "speakerId": "DDB-CHR-CORE-014",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-014-v3-099",
+              "delivery": "spoken"
+            },
+            {
+              "id": "014-chapter-3-opponent-defeat",
+              "kind": "dialogue",
+              "text": "I'll draw another attempt. The ending isn't printed yet.",
+              "speakerId": "DDB-CHR-CORE-010",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "defeat",
+              "campaignNodeId": "014-chapter-3",
+              "source": "new_v4_campaign_script"
+            }
+          ],
+          "matchTransition": {
+            "onWin": {
+              "show": "victory",
+              "next": "014-ending"
+            },
+            "onLoss": {
+              "show": "defeat",
+              "next": "014-chapter-3",
+              "allowRetry": true,
+              "allowExit": true,
+              "commitProgress": false
+            }
+          }
+        }
+      }
+    ],
+    "openingLineId": "DDB-CHR-CORE-014-v3-090",
+    "endingLineId": "DDB-CHR-CORE-014-v3-100",
+    "reward": "Character foil (proposed; no gameplay bonus)",
+    "scriptVersion": 6,
+    "format": "linear_three_encounter_micro_campaign",
+    "contentStatus": "proposed_script_ready_for_review",
+    "estimatedPresentationSeconds": {
+      "opening": [
+        6,
+        12
+      ],
+      "preMatch": [
+        15,
+        25
+      ],
+      "victory": [
+        12,
+        22
+      ],
+      "defeat": [
+        6,
+        12
+      ],
+      "ending": [
+        6,
+        12
+      ],
+      "excludesCombat": true
+    },
+    "presentationPolicy": {
+      "advance": "tap_to_advance; optional auto-advance",
+      "skip": "allow skipping or replaying all story scenes",
+      "loss": "play defeat beats, then retry same node or exit; no irreversible story state change",
+      "match": "existing duel engine, no new combat rules, effects, unlocks or difficulty changes",
+      "sceneArt": "one still per bookend and encounter; reuse encounter still for intro, victory and defeat; no other art required",
+      "caption": "Narrator text and captions render in UI, never baked into image",
+      "mobile": "use object-fit contain; no hard crop; optional blurred fill behind letterbox"
+    },
+    "openingScene": {
+      "id": "014-opening",
+      "imageId": "014-opening",
+      "beats": [
+        {
+          "id": "014-opening-narration",
+          "kind": "narration",
+          "text": "Gramma finds a retirement notice stuffed in a casserole dish. She checks the date, then checks whether her fist still works.",
+          "speakerId": null,
+          "spoiler": true,
+          "delivery": "narrator_caption"
+        },
+        {
+          "id": "014-opening-hero",
+          "kind": "dialogue",
+          "text": "A piece of paper says I'm too old to teach. I have paper that says my first husband was a good idea.",
+          "speakerId": "DDB-CHR-CORE-014",
+          "spoiler": true,
+          "sourceDialogueId": "DDB-CHR-CORE-014-v3-090",
+          "delivery": "spoken"
+        }
+      ]
+    },
+    "endingScene": {
+      "id": "014-ending",
+      "imageId": "014-ending",
+      "beats": [
+        {
+          "id": "014-ending-narration",
+          "kind": "narration",
+          "text": "She divides the long scarf into keepsakes, picks up fresh yarn and begins the next one before anyone can object.",
+          "speakerId": null,
+          "spoiler": true,
+          "delivery": "narrator_caption"
+        },
+        {
+          "id": "014-ending-hero",
+          "kind": "dialogue",
+          "text": "Cut the scarf into pieces, sweeties. You've each earned a bit of my terrible history.",
+          "speakerId": "DDB-CHR-CORE-014",
+          "spoiler": true,
+          "sourceDialogueId": "DDB-CHR-CORE-014-v3-100",
+          "delivery": "spoken"
+        }
+      ]
+    },
+    "artwork": [
+      {
+        "id": "014-opening",
+        "campaignId": "campaign-014",
+        "sceneType": "opening",
+        "title": "Opening",
+        "assetPath": "campaigns/014/014-opening.webp",
+        "status": "prompt_ready_image_not_generated",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "preferredFormat": "webp",
+        "alternateFormat": "png",
+        "reuseFor": [
+          "opening"
+        ],
+        "referenceFighters": [
+          {
+            "fighterId": "DDB-CHR-CORE-014",
+            "name": "Gramma Uppercut",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/gramma-uppercut.webp",
+            "repositoryPath": "app/assets/fighters/gramma-uppercut.webp",
+            "localFilename": "gramma-uppercut.webp",
+            "gitBlobSha": "0ef4b7a0238acd79e1e7b8daa3331b9cca028c92"
+          }
+        ],
+        "visualBrief": "Cozy dojo kitchen, elderly cardigan fighter with knitting needles and long blue scarf, notice in orange dish.",
+        "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Cozy dojo kitchen, elderly cardigan fighter with knitting needles and long blue scarf, notice in orange dish.\n\nCOMPOSITION: Establishing narrative tableau that shows the initiating problem, with the protagonist as the focus. Visually readable without words.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Gramma Uppercut: Round glasses, curled gray hair, pink cardigan, wrapped punching wrist, knitting needles and navy yarn. Not just another food-based grandmother.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Knitting pattern cards with rows marking chapters; each row reveals a memory. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+        "generationPriority": "deferred_optional",
+        "requiredForCampaign": false,
+        "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+        "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+      },
+      {
+        "id": "014-chapter-1",
+        "campaignId": "campaign-014",
+        "sceneType": "encounter",
+        "title": "The Family Recipe Dispute",
+        "assetPath": "campaigns/014/014-chapter-1.webp",
+        "status": "prompt_ready_image_not_generated",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "preferredFormat": "webp",
+        "alternateFormat": "png",
+        "reuseFor": [
+          "preMatch",
+          "victory",
+          "defeat"
+        ],
+        "referenceFighters": [
+          {
+            "fighterId": "DDB-CHR-CORE-014",
+            "name": "Gramma Uppercut",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/gramma-uppercut.webp",
+            "repositoryPath": "app/assets/fighters/gramma-uppercut.webp",
+            "localFilename": "gramma-uppercut.webp",
+            "gitBlobSha": "0ef4b7a0238acd79e1e7b8daa3331b9cca028c92"
+          },
+          {
+            "fighterId": "DDB-CHR-CORE-001",
+            "name": "Auntie Parry",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/auntie-parry.webp",
+            "repositoryPath": "app/assets/fighters/auntie-parry.webp",
+            "localFilename": "auntie-parry.webp",
+            "gitBlobSha": "de0e1a2b93aa96dad67995185cd2a9ae85786671"
+          }
+        ],
+        "visualBrief": "Community mat beside tea tray, Parry and Gramma with blue scarf, certificate on table.",
+        "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Community mat beside tea tray, Parry and Gramma with blue scarf, certificate on table.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Gramma Uppercut: Round glasses, curled gray hair, pink cardigan, wrapped punching wrist, knitting needles and navy yarn. Not just another food-based grandmother.\n- Auntie Parry: Gray bun with hair stick, plum gi, teal belt, orange-and-cookie snack pouch, open palm. The snack pouch is her mobile concession stand and emotional leverage.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Knitting pattern cards with rows marking chapters; each row reveals a memory. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+        "generationPriority": "deferred_optional",
+        "requiredForCampaign": false,
+        "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+        "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+      },
+      {
+        "id": "014-chapter-2",
+        "campaignId": "campaign-014",
+        "sceneType": "encounter",
+        "title": "The First Safe Fall",
+        "assetPath": "campaigns/014/014-chapter-2.webp",
+        "status": "prompt_ready_image_not_generated",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "preferredFormat": "webp",
+        "alternateFormat": "png",
+        "reuseFor": [
+          "preMatch",
+          "victory",
+          "defeat"
+        ],
+        "referenceFighters": [
+          {
+            "fighterId": "DDB-CHR-CORE-014",
+            "name": "Gramma Uppercut",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/gramma-uppercut.webp",
+            "repositoryPath": "app/assets/fighters/gramma-uppercut.webp",
+            "localFilename": "gramma-uppercut.webp",
+            "gitBlobSha": "0ef4b7a0238acd79e1e7b8daa3331b9cca028c92"
+          },
+          {
+            "fighterId": "DDB-CHR-CORE-018",
+            "name": "Karatesaurus",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/karatesaurus.webp",
+            "repositoryPath": "app/assets/fighters/karatesaurus.webp",
+            "localFilename": "karatesaurus.webp",
+            "gitBlobSha": "bd9d49c9317063c2d299e6df44a26d68868c9234"
+          }
+        ],
+        "visualBrief": "Junior padded practice mat, child in green dinosaur costume practicing safe fall, Gramma supervising with kind expression.",
+        "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Junior padded practice mat, child in green dinosaur costume practicing safe fall, Gramma supervising with kind expression.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted. Karatesaurus is a young human in a green dinosaur costume. Keep the scene safe, playful and non-violent; no threatening adult-on-child attack.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Gramma Uppercut: Round glasses, curled gray hair, pink cardigan, wrapped punching wrist, knitting needles and navy yarn. Not just another food-based grandmother.\n- Karatesaurus: Smiling human child in a green dinosaur onesie with tail, fabric teeth, black belt. NOT a prehistoric animal.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Knitting pattern cards with rows marking chapters; each row reveals a memory. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+        "generationPriority": "deferred_optional",
+        "requiredForCampaign": false,
+        "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+        "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+      },
+      {
+        "id": "014-chapter-3",
+        "campaignId": "campaign-014",
+        "sceneType": "encounter",
+        "title": "The Last Row",
+        "assetPath": "campaigns/014/014-chapter-3.webp",
+        "status": "prompt_ready_image_not_generated",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "preferredFormat": "webp",
+        "alternateFormat": "png",
+        "reuseFor": [
+          "preMatch",
+          "victory",
+          "defeat"
+        ],
+        "referenceFighters": [
+          {
+            "fighterId": "DDB-CHR-CORE-014",
+            "name": "Gramma Uppercut",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/gramma-uppercut.webp",
+            "repositoryPath": "app/assets/fighters/gramma-uppercut.webp",
+            "localFilename": "gramma-uppercut.webp",
+            "gitBlobSha": "0ef4b7a0238acd79e1e7b8daa3331b9cca028c92"
+          },
+          {
+            "fighterId": "DDB-CHR-CORE-010",
+            "name": "Doodle Bopper",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/doodle-bopper.webp",
+            "repositoryPath": "app/assets/fighters/doodle-bopper.webp",
+            "localFilename": "doodle-bopper.webp",
+            "gitBlobSha": "d1ed562a93e099e57aaad17bb4e529758416a873"
+          }
+        ],
+        "visualBrief": "Paper art exhibit beside mat, Gramma and living notebook-paper Doodle, long blue scarf winding around display.",
+        "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Paper art exhibit beside mat, Gramma and living notebook-paper Doodle, long blue scarf winding around display.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Gramma Uppercut: Round glasses, curled gray hair, pink cardigan, wrapped punching wrist, knitting needles and navy yarn. Not just another food-based grandmother.\n- Doodle Bopper: Living notebook-paper doodle, lined skin, crayon hair, blue colored-in gi with red X/O, tape patches, paperclip belt buckle.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Knitting pattern cards with rows marking chapters; each row reveals a memory. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+        "generationPriority": "deferred_optional",
+        "requiredForCampaign": false,
+        "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+        "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+      },
+      {
+        "id": "014-ending",
+        "campaignId": "campaign-014",
+        "sceneType": "ending",
+        "title": "Ending",
+        "assetPath": "campaigns/014/014-ending.webp",
+        "status": "prompt_ready_image_not_generated",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "preferredFormat": "webp",
+        "alternateFormat": "png",
+        "reuseFor": [
+          "ending"
+        ],
+        "referenceFighters": [
+          {
+            "fighterId": "DDB-CHR-CORE-014",
+            "name": "Gramma Uppercut",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/gramma-uppercut.webp",
+            "repositoryPath": "app/assets/fighters/gramma-uppercut.webp",
+            "localFilename": "gramma-uppercut.webp",
+            "gitBlobSha": "0ef4b7a0238acd79e1e7b8daa3331b9cca028c92"
+          }
+        ],
+        "visualBrief": "Warm class reunion table, Gramma knitting a new blue scarf, small folded scarf pieces for students.",
+        "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Warm class reunion table, Gramma knitting a new blue scarf, small folded scarf pieces for students.\n\nCOMPOSITION: Warm, ironic closing tableau emphasizing the changed situation and visual payoff. Keep the protagonist recognizable and the key prop prominent.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Gramma Uppercut: Round glasses, curled gray hair, pink cardigan, wrapped punching wrist, knitting needles and navy yarn. Not just another food-based grandmother.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Knitting pattern cards with rows marking chapters; each row reveals a memory. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+        "generationPriority": "deferred_optional",
+        "requiredForCampaign": false,
+        "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+        "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+      }
+    ],
+    "scriptCounts": {
+      "encounters": 3,
+      "artPrompts": 5,
+      "newOpponentDialogue": 12,
+      "existingHeroDialogue": 11,
+      "totalDialogueCues": 26,
+      "narrativeCues": 8,
+      "totalBeats": 34,
+      "newHeroDialogue": 3
+    },
+    "rewardStatus": "Proposed character foil, no gameplay bonus; approval and implementation required.",
+    "presentation": {
+      "id": "presentation-014",
+      "style": "Knitting pattern cards with rows marking chapters; each row reveals a memory.",
+      "assetPolicy": "text_and_existing_portraits_first",
+      "useExistingSceneArt": true,
+      "requiredNewImages": 0,
+      "intertitles": {
+        "opening": "Cast on: the old restriction",
+        "nodes": {
+          "014-chapter-1": "Recipe step 1 · The Family Recipe Dispute",
+          "014-chapter-2": "Recipe step 2 · The First Safe Fall",
+          "014-chapter-3": "Recipe step 3 · The Last Row"
+        },
+        "ending": "Bind off: the shared scarf",
+        "postCredits": "First row of a new pattern."
+      },
+      "allowSkip": true,
+      "respectReducedMotion": true,
+      "mode": "shared_story_runner_theme",
+      "mechanicalEffect": false,
+      "templateId": "domestic"
+    },
+    "postCredits": {
+      "id": "014-post-credits",
+      "unlock": {
+        "kind": "campaign_completed",
+        "fighterId": "DDB-CHR-CORE-014"
+      },
+      "optional": true,
+      "replayable": true,
+      "imageId": "014-ending",
+      "fallback": "existing_portrait_and_text",
+      "beats": [
+        {
+          "id": "014-post-credits-01",
+          "speakerId": null,
+          "kind": "narration",
+          "text": "She starts a new scarf with a single row. The label says ONE SIZE DOES NOT FIT ALL.",
+          "spoiler": true,
+          "delivery": "narrator_caption"
+        }
+      ],
+      "newArtworkRequired": false,
+      "relatedCaseFileIds": [
+        "case-orange-dish",
+        "case-controlled-burn"
+      ]
+    },
+    "rewardContract": {
+      "status": "proposed_cosmetic_only",
+      "existingRewardLabel": "Character foil (proposed; no gameplay bonus)",
+      "grantOnce": true,
+      "unlockOn": "final_victory_committed",
+      "requiresEngineApproval": true,
+      "gameplayBonus": false
+    },
+    "caseFileIds": [
+      "case-orange-dish",
+      "case-controlled-burn"
+    ],
+    "caseClues": [
+      {
+        "caseFileId": "case-orange-dish",
+        "incidentId": "incident-orange-dish",
+        "nodeId": "014-chapter-1",
+        "accountId": "incident-orange-dish-account-014",
+        "unlock": {
+          "kind": "campaign_node_completed",
+          "fighterId": "DDB-CHR-CORE-014",
+          "nodeId": "014-chapter-1"
+        },
+        "presentation": "optional_text_clue_after_win",
+        "newArtworkRequired": false
+      },
+      {
+        "caseFileId": "case-controlled-burn",
+        "incidentId": "incident-controlled-burn",
+        "nodeId": "014-chapter-2",
+        "accountId": "incident-controlled-burn-account-014",
+        "unlock": {
+          "kind": "campaign_node_completed",
+          "fighterId": "DDB-CHR-CORE-014",
+          "nodeId": "014-chapter-2"
+        },
+        "presentation": "optional_text_clue_after_win",
+        "newArtworkRequired": false
+      }
+    ]
+  },
+  "counts": {
+    "totalDialogue": 100,
+    "newDialogue": 98,
+    "contexts": {
+      "general": 25,
+      "first_meeting": 4,
+      "rematch": 4,
+      "rivalry_intro": 3,
+      "rivalry_exchange": 1,
+      "ally_intro": 8,
+      "tag_team": 3,
+      "boss_intro": 3,
+      "mirror_match": 3,
+      "combat": 5,
+      "taking_damage": 4,
+      "comeback": 4,
+      "victory": 5,
+      "defeat": 4,
+      "philosophy": 2,
+      "lore": 3,
+      "rare": 8,
+      "campaign_opening": 1,
+      "campaign_intro": 3,
+      "campaign_victory": 3,
+      "campaign_defeat": 3,
+      "campaign_ending": 1
+    },
+    "biographyWords": 416,
+    "relationshipCount": 4,
+    "campaignScriptDialogueCues": 26,
+    "campaignArtPrompts": 5,
+    "revisedDialogue": 8,
+    "reactiveDialogue": 10,
+    "authoredConversations": 8,
+    "revisedDialogueV6": 2
+  },
+  "coverage": {
+    "fighterId": "DDB-CHR-CORE-014",
+    "name": "Gramma Uppercut",
+    "lines": 100,
+    "rivals": 1,
+    "allies": 3,
+    "relationships": 4,
+    "stages": 3,
+    "artPrompts": 5,
+    "cameos": [
+      {
+        "fighterId": "DDB-CHR-CORE-001",
+        "nodeId": "001-chapter-1",
+        "title": "The Mustard Atrocity"
+      },
+      {
+        "fighterId": "DDB-CHR-CORE-018",
+        "nodeId": "018-chapter-1",
+        "title": "The First Safe Fall"
+      }
+    ],
+    "threads": [
+      "The small claims apocalypse",
+      "The junior class and the right to say no"
+    ],
+    "editedLines": 8,
+    "authoredConversations": 8,
+    "reactiveLines": 10,
+    "caseFiles": 2,
+    "incidents": 2,
+    "cardLoreLinks": 2,
+    "classifiedRecords": 2,
+    "postCredits": true,
+    "editedLinesV6": 2
+  },
+  "personalProfile": {
+    "public": {
+      "routine": "Knits scarves from old memories and visits Parry every Thursday.",
+      "greatestFear": "Being told that age has made her irrelevant.",
+      "favoritePossession": "The original scarf, now represented by pieces she voluntarily shared.",
+      "guiltyPleasure": "Watches weather reports solely to judge whether people need hats.",
+      "favoriteSnackOrRitual": "Tea and one very small shortbread, followed by another very small shortbread.",
+      "worstHabit": "Offers knitting instructions during an unrelated discussion.",
+      "embarrassingMemory": "Taught a scarf pattern at a belt exam because the instructor asked for a sequence of moves.",
+      "emergencyContact": {
+        "fighterId": "DDB-CHR-CORE-001",
+        "reason": "Parry knows how to find the spare key and the emergency kettle."
+      }
+    },
+    "classified": [
+      {
+        "id": "DDB-CHR-CORE-014-confidential-01",
+        "classification": "confidential",
+        "unlock": {
+          "kind": "campaign_completed",
+          "fighterId": "DDB-CHR-CORE-014"
+        },
+        "text": "One of her knitting patterns is a complete fight choreography in stitch notation.",
+        "spoiler": true
+      },
+      {
+        "id": "DDB-CHR-CORE-014-classified-01",
+        "classification": "highly_classified",
+        "unlock": {
+          "kind": "fighter_mastered",
+          "fighterId": "DDB-CHR-CORE-014",
+          "requiresCampaignCompleted": true
+        },
+        "text": "A former student returned the wrong belt with a note saying it helped them start over. She kept the note, not the rank.",
+        "spoiler": true
+      }
+    ],
+    "voiceGuide": "warm old-school bluntness, yarn and life experience; junior-safe when needed",
+    "profileStatus": "proposed_lore"
+  },
+  "authoredConversations": [
+    {
+      "id": "rel-001-014-banter-01",
+      "relationshipId": "rel-001-014",
+      "fighters": [
+        "DDB-CHR-CORE-001",
+        "DDB-CHR-CORE-014"
+      ],
+      "context": "pre_match",
+      "variant": "first_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 0
+      },
+      "turns": [
+        {
+          "id": "rel-001-014-banter-01-turn-01",
+          "speakerId": "DDB-CHR-CORE-001",
+          "targetId": "DDB-CHR-CORE-014",
+          "text": "Your scarf is in my casserole dish.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-001-014-banter-01-turn-02",
+          "speakerId": "DDB-CHR-CORE-014",
+          "targetId": "DDB-CHR-CORE-001",
+          "text": "It's a lining. The dish needed personality.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-001-014-banter-01-turn-03",
+          "speakerId": "DDB-CHR-CORE-001",
+          "targetId": "DDB-CHR-CORE-014",
+          "text": "It had personality before you put mustard in it, you ancient criminal.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-001-014-banter-02",
+      "relationshipId": "rel-001-014",
+      "fighters": [
+        "DDB-CHR-CORE-001",
+        "DDB-CHR-CORE-014"
+      ],
+      "context": "pre_match",
+      "variant": "rematch_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 1
+      },
+      "turns": [
+        {
+          "id": "rel-001-014-banter-02-turn-01",
+          "speakerId": "DDB-CHR-CORE-014",
+          "targetId": "DDB-CHR-CORE-001",
+          "text": "I brought the dish back.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-001-014-banter-02-turn-02",
+          "speakerId": "DDB-CHR-CORE-001",
+          "targetId": "DDB-CHR-CORE-014",
+          "text": "That's the lid. Where's the dish?",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-001-014-banter-02-turn-03",
+          "speakerId": "DDB-CHR-CORE-014",
+          "targetId": "DDB-CHR-CORE-001",
+          "text": "Well, dear, I didn't say I'd brought all of it.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-010-014-banter-01",
+      "relationshipId": "rel-010-014",
+      "fighters": [
+        "DDB-CHR-CORE-010",
+        "DDB-CHR-CORE-014"
+      ],
+      "context": "pre_match",
+      "variant": "first_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 0
+      },
+      "turns": [
+        {
+          "id": "rel-010-014-banter-01-turn-01",
+          "speakerId": "DDB-CHR-CORE-010",
+          "targetId": "DDB-CHR-CORE-014",
+          "text": "I drew you a picture with giant fists!",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-010-014-banter-01-turn-02",
+          "speakerId": "DDB-CHR-CORE-014",
+          "targetId": "DDB-CHR-CORE-010",
+          "text": "That's lovely, dear. Put my glasses back on.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-010-014-banter-01-turn-03",
+          "speakerId": "DDB-CHR-CORE-010",
+          "targetId": "DDB-CHR-CORE-014",
+          "text": "I used them as boxing gloves.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-010-014-banter-02",
+      "relationshipId": "rel-010-014",
+      "fighters": [
+        "DDB-CHR-CORE-010",
+        "DDB-CHR-CORE-014"
+      ],
+      "context": "pre_match",
+      "variant": "rematch_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 1
+      },
+      "turns": [
+        {
+          "id": "rel-010-014-banter-02-turn-01",
+          "speakerId": "DDB-CHR-CORE-014",
+          "targetId": "DDB-CHR-CORE-010",
+          "text": "I knitted a bookmark.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-010-014-banter-02-turn-02",
+          "speakerId": "DDB-CHR-CORE-010",
+          "targetId": "DDB-CHR-CORE-014",
+          "text": "It's got a drawing of a fight on it!",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-010-014-banter-02-turn-03",
+          "speakerId": "DDB-CHR-CORE-014",
+          "targetId": "DDB-CHR-CORE-010",
+          "text": "Yes, sweetie. And the next row is a cup of tea.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-014-018-banter-01",
+      "relationshipId": "rel-014-018",
+      "fighters": [
+        "DDB-CHR-CORE-014",
+        "DDB-CHR-CORE-018"
+      ],
+      "context": "pre_match",
+      "variant": "first_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "junior_safe",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 0
+      },
+      "turns": [
+        {
+          "id": "rel-014-018-banter-01-turn-01",
+          "speakerId": "DDB-CHR-CORE-014",
+          "targetId": "DDB-CHR-CORE-018",
+          "text": "Tuck your chin, dear. Even dinosaurs need a soft landing.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-014-018-banter-01-turn-02",
+          "speakerId": "DDB-CHR-CORE-018",
+          "targetId": "DDB-CHR-CORE-014",
+          "text": "Can I roar on the way down?",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-014-018-banter-01-turn-03",
+          "speakerId": "DDB-CHR-CORE-014",
+          "targetId": "DDB-CHR-CORE-018",
+          "text": "Absolutely. Roar like a very polite meteor.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-014-018-banter-02",
+      "relationshipId": "rel-014-018",
+      "fighters": [
+        "DDB-CHR-CORE-014",
+        "DDB-CHR-CORE-018"
+      ],
+      "context": "pre_match",
+      "variant": "rematch_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "junior_safe",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 1
+      },
+      "turns": [
+        {
+          "id": "rel-014-018-banter-02-turn-01",
+          "speakerId": "DDB-CHR-CORE-018",
+          "targetId": "DDB-CHR-CORE-014",
+          "text": "I practiced my fall without losing my tail!",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-014-018-banter-02-turn-02",
+          "speakerId": "DDB-CHR-CORE-014",
+          "targetId": "DDB-CHR-CORE-018",
+          "text": "Beautiful, dear. Show me again slowly.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-014-018-banter-02-turn-03",
+          "speakerId": "DDB-CHR-CORE-018",
+          "targetId": "DDB-CHR-CORE-014",
+          "text": "RAWR! That's a quiet roar!",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-014-034-banter-01",
+      "relationshipId": "rel-014-034",
+      "fighters": [
+        "DDB-CHR-CORE-014",
+        "DDB-CHR-CORE-034"
+      ],
+      "context": "pre_match",
+      "variant": "first_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 0
+      },
+      "turns": [
+        {
+          "id": "rel-014-034-banter-01-turn-01",
+          "speakerId": "DDB-CHR-CORE-014",
+          "targetId": "DDB-CHR-CORE-034",
+          "text": "That belt has a mustard stain.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-014-034-banter-01-turn-02",
+          "speakerId": "DDB-CHR-CORE-034",
+          "targetId": "DDB-CHR-CORE-014",
+          "text": "Excellent provenance. A rare family mark.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-014-034-banter-01-turn-03",
+          "speakerId": "DDB-CHR-CORE-014",
+          "targetId": "DDB-CHR-CORE-034",
+          "text": "It belongs to someone I remember. Not you.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-014-034-banter-02",
+      "relationshipId": "rel-014-034",
+      "fighters": [
+        "DDB-CHR-CORE-014",
+        "DDB-CHR-CORE-034"
+      ],
+      "context": "pre_match",
+      "variant": "rematch_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 1
+      },
+      "turns": [
+        {
+          "id": "rel-014-034-banter-02-turn-01",
+          "speakerId": "DDB-CHR-CORE-034",
+          "targetId": "DDB-CHR-CORE-014",
+          "text": "I have a complete collection of early rank ribbons.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-014-034-banter-02-turn-02",
+          "speakerId": "DDB-CHR-CORE-014",
+          "targetId": "DDB-CHR-CORE-034",
+          "text": "Have you got one that says RETURN TO OWNER?",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-014-034-banter-02-turn-03",
+          "speakerId": "DDB-CHR-CORE-034",
+          "targetId": "DDB-CHR-CORE-014",
+          "text": "Not yet. I may need a new category.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    }
+  ],
+  "reactiveDialogue": [
+    {
+      "id": "DDB-CHR-CORE-014-v6-reactive-first_win",
+      "fighterId": "DDB-CHR-CORE-014",
+      "triggerId": "first_win",
+      "event": "post_win",
+      "text": "Your first win, dear. I knitted a hat for the ego.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-014-v6-reactive-loss_streak",
+      "fighterId": "DDB-CHR-CORE-014",
+      "triggerId": "loss_streak",
+      "event": "post_loss",
+      "text": "I've unraveled prettier disasters than this.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-014-v6-reactive-rival_win_streak",
+      "fighterId": "DDB-CHR-CORE-014",
+      "triggerId": "rival_win_streak",
+      "event": "post_win",
+      "text": "They know the pattern by now. They keep knitting it wrong.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-014-v6-reactive-one_hp_win",
+      "fighterId": "DDB-CHR-CORE-014",
+      "triggerId": "one_hp_win",
+      "event": "post_win",
+      "text": "One stitch left and I didn't drop it.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-014-v6-reactive-defensive_opponent",
+      "fighterId": "DDB-CHR-CORE-014",
+      "triggerId": "defensive_opponent",
+      "event": "in_match",
+      "text": "You made a nest. Are you expecting eggs?",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-014-v6-reactive-long_match",
+      "fighterId": "DDB-CHR-CORE-014",
+      "triggerId": "long_match",
+      "event": "in_match",
+      "text": "I finished an entire sleeve while you were thinking.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-014-v6-reactive-mastered_opponent",
+      "fighterId": "DDB-CHR-CORE-014",
+      "triggerId": "mastered_opponent",
+      "event": "post_win",
+      "text": "All that rank won't keep your ears warm, will it?",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-014-v6-reactive-opponent_campaign_complete",
+      "fighterId": "DDB-CHR-CORE-014",
+      "triggerId": "opponent_campaign_complete",
+      "event": "pre_match",
+      "text": "I saw how your story ended. Come have a cup of tea.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-014-v6-reactive-returning_player",
+      "fighterId": "DDB-CHR-CORE-014",
+      "triggerId": "returning_player",
+      "event": "pre_match",
+      "text": "Look who remembered their Gramma. I kept the kettle on.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-014-v6-reactive-comeback_win",
+      "fighterId": "DDB-CHR-CORE-014",
+      "triggerId": "comeback_win",
+      "event": "post_win",
+      "text": "See? Undo a row, start again. That's how it works.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    }
+  ],
+  "incidentIds": [
+    "incident-orange-dish",
+    "incident-controlled-burn"
+  ],
+  "caseFileIds": [
+    "case-orange-dish",
+    "case-controlled-burn"
+  ],
+  "cardLoreLinks": [
+    {
+      "id": "card-lore-014-atk-core-069",
+      "fighterId": "DDB-CHR-CORE-014",
+      "cardCatalogId": "DDB-ATK-CORE-069",
+      "cardNameHint": "Uppercut",
+      "relationship": "practitioner",
+      "lore": "Her early exhibition photographs show the punch and a spectator still holding an unfinished scarf.",
+      "evidence": {
+        "repository": "NullableNinja/dojo-deckbuilder",
+        "ref": "main",
+        "artPath": "app/assets/cards/attacks/ddb-atk-core-069_uppercut.webp",
+        "artFilenameListed": true,
+        "canonicalCatalogMembershipVerified": false
+      },
+      "status": "proposed_pending_canonical_catalog_validation",
+      "mechanicalEffect": false,
+      "unlock": {
+        "kind": "fighter_discovered",
+        "fighterId": "DDB-CHR-CORE-014"
+      }
+    },
+    {
+      "id": "card-lore-014-wpn-core-028",
+      "fighterId": "DDB-CHR-CORE-014",
+      "cardCatalogId": "DDB-WPN-CORE-028",
+      "cardNameHint": "Grandma S Wooden Spoon",
+      "relationship": "keepsake",
+      "lore": "She recognizes this pattern of spoon from the old casserole circuit, but will not identify the original owner without permission.",
+      "evidence": {
+        "repository": "NullableNinja/dojo-deckbuilder",
+        "ref": "main",
+        "artPath": "app/assets/cards/weapons/ddb-wpn-core-028_grandma-s-wooden-spoon.webp",
+        "artFilenameListed": true,
+        "canonicalCatalogMembershipVerified": false
+      },
+      "status": "proposed_pending_canonical_catalog_validation",
+      "mechanicalEffect": false,
+      "unlock": {
+        "kind": "fighter_discovered",
+        "fighterId": "DDB-CHR-CORE-014"
+      }
+    }
+  ]
+}

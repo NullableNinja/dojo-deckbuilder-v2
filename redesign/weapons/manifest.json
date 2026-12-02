@@ -82,7 +82,7 @@
         "artBrief": "Hero view of a hefty desktop paper trimmer cutting a layered armor-like binder stack into two halves. Only the anonymous paper form’s two hands are needed to demonstrate the safe two-handed grip. Keep the implement unmistakably office equipment and the hands clear of the blade. Warm manila, brick red and charcoal relief, strong contact shadows, no human face, logos or gore.",
         "artFile": "desktop-guillotine-review-v1.png",
         "example": "The Nerfhammer has ATK 4. A power-2 Attack plus the Weapon's +1 gives 7. Against Ink Fist's DEF 3, Armor totaling 5 and Guard 1, cutting Armor to 2 leaves 1 damage.",
-        "ruling": "Calculate matching Armor after any individually ignored piece, halve it once, then apply Piercing. The permission expires after the next Attack or turn end. Its once-per-Yell limit survives ready effects.",
+        "ruling": "Calculate matching Armor after any individually ignored piece, halve it once, then apply Piercing. The permission expires after the next Attack or turn end. Its once-per-Yell limit survives ready effects. Provisional MaxDUR4. The exhaust preparation is one activated use; a later qualifying Attack is another. Repeated strikes wear only once. A resolved final-use armor-halving permission survives the tool breaking; its passive+1ATK does not.",
         "exampleCheck": {
           "kind": "halve",
           "printed": 2,
@@ -95,7 +95,34 @@
         },
         "approvedPrototype": true,
         "prototypeArtFile": "desktop-guillotine-review-v1.png",
-        "sourceCategory": "Weapon"
+        "sourceCategory": "Weapon",
+        "mechanicsContract": "paper-fu-combat-v2-playtest-01",
+        "reviewStatus": "Combat-v2 provisional tabletop pilot; not engine-integrated or balance-approved",
+        "identityFooter": "COMBAT V2 PLAYTEST",
+        "maxDurability": 4,
+        "fullRail": [
+          {
+            "label": "BUY",
+            "value": 5,
+            "role": "buy"
+          },
+          {
+            "label": "ATK BONUS",
+            "value": "+1",
+            "role": "power"
+          },
+          {
+            "label": "HANDS",
+            "value": 2,
+            "role": "zone"
+          },
+          {
+            "label": "MAX DUR",
+            "value": 4,
+            "role": "utility"
+          }
+        ],
+        "parentReviewPending": false
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-001_baseball-bat.webp",
       "originalImageSha256": "fa93103d3604d95c40b9ce8141c7629d71843af95cffa8389c01acfdd0e78cfe",
@@ -107,7 +134,7 @@
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
       "pngReady": true,
-      "renderFingerprint": "c405b1d827052d8836b8fae30decb93efc3fb1ca92f1453e0d7956e34963f1ae",
+      "renderFingerprint": "8ad44d096094759c11c44881cfe323ec53d6969c4b8b1f1877eeaed5d8a5a7cf",
       "baselineReady": true
     }
   ],

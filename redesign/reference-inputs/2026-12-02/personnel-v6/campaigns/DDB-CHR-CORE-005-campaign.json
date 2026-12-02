@@ -1,0 +1,778 @@
+{
+  "id": "campaign-005",
+  "title": "I Am the Manager Now",
+  "status": "proposed",
+  "nodes": [
+    {
+      "id": "005-chapter-1",
+      "order": 1,
+      "title": "The Witness Who Can't Walk Away",
+      "opponentId": "DDB-CHR-CORE-031",
+      "scene": "Bobby was marked equipment and his testimony rejected. Karen must establish that a training dummy can participate in a hearing by sparring with him under observation.",
+      "introLineId": "DDB-CHR-CORE-005-v3-091",
+      "victoryLineId": "DDB-CHR-CORE-005-v3-094",
+      "defeatLineId": "DDB-CHR-CORE-005-v3-097",
+      "requiresNode": null,
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "005-chapter-1",
+        "preMatch": [
+          {
+            "id": "005-chapter-1-setup",
+            "kind": "narration",
+            "text": "Bobby's weighted base has an equipment tag where a witness name ought to be.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "005-chapter-1-opponent-intro",
+            "kind": "dialogue",
+            "text": "I have been standing here for nine years. I think I can manage five minutes of testimony.",
+            "speakerId": "DDB-CHR-CORE-031",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "005-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "005-chapter-1-hero-intro",
+            "kind": "dialogue",
+            "text": "You have no arms, Bobby, but I know you saw what happened.",
+            "speakerId": "DDB-CHR-CORE-005",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-005-v3-091",
+            "delivery": "spoken"
+          },
+          {
+            "id": "005-chapter-1-opponent-followup",
+            "kind": "dialogue",
+            "text": "I would like my testimony read into the record, not rented out by the hour.",
+            "speakerId": "DDB-CHR-CORE-031",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "005-chapter-1",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "005-chapter-1-hero-victory",
+            "kind": "dialogue",
+            "text": "Statement admitted. Anyone who calls him furniture answers to me.",
+            "speakerId": "DDB-CHR-CORE-005",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-005-v3-094",
+            "delivery": "spoken"
+          },
+          {
+            "id": "005-chapter-1-opponent-victory",
+            "kind": "dialogue",
+            "text": "Put 'person' in the box. If it's too small, get a bigger box.",
+            "speakerId": "DDB-CHR-CORE-031",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "005-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "005-chapter-1-hero-payoff",
+            "kind": "dialogue",
+            "text": "And if the furniture has better testimony than management, I'm interviewing the damn furniture.",
+            "speakerId": "DDB-CHR-CORE-005",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "005-chapter-1",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "005-chapter-1-advance",
+            "kind": "action",
+            "text": "Karen enters a witness statement under Bobby's own name.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "005-chapter-1-hero-defeat",
+            "kind": "dialogue",
+            "text": "Fine, Bobby. I'll write it exactly as you indicated.",
+            "speakerId": "DDB-CHR-CORE-005",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-005-v3-097",
+            "delivery": "spoken"
+          },
+          {
+            "id": "005-chapter-1-opponent-defeat",
+            "kind": "dialogue",
+            "text": "I would help you up, Karen. We both know why that isn't happening.",
+            "speakerId": "DDB-CHR-CORE-031",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "005-chapter-1",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "005-chapter-2"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "005-chapter-1",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "005-chapter-2",
+      "order": 2,
+      "title": "Terms and Conditions Apply to God",
+      "opponentId": "DDB-CHR-CORE-006",
+      "scene": "Carl presents a fee schedule that cancels itself when disputed. Karen insists on testing his loophole before filing it with the office.",
+      "introLineId": "DDB-CHR-CORE-005-v3-092",
+      "victoryLineId": "DDB-CHR-CORE-005-v3-095",
+      "defeatLineId": "DDB-CHR-CORE-005-v3-098",
+      "requiresNode": "005-chapter-1",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "005-chapter-2",
+        "preMatch": [
+          {
+            "id": "005-chapter-2-setup",
+            "kind": "narration",
+            "text": "Carl fans out coupons like a priest preparing a very cheap exorcism.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "005-chapter-2-opponent-intro",
+            "kind": "dialogue",
+            "text": "The fee cancels itself if you dispute it in the correct box. They hid the box under the total.",
+            "speakerId": "DDB-CHR-CORE-006",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "005-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "005-chapter-2-hero-intro",
+            "kind": "dialogue",
+            "text": "If this coupon says one complaint per customer, I am about to become three customers.",
+            "speakerId": "DDB-CHR-CORE-005",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-005-v3-092",
+            "delivery": "spoken"
+          },
+          {
+            "id": "005-chapter-2-opponent-followup",
+            "kind": "dialogue",
+            "text": "Page six is where they hide the fee for disagreeing with page five. I brought a magnifying glass.",
+            "speakerId": "DDB-CHR-CORE-006",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "005-chapter-2",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "005-chapter-2-hero-victory",
+            "kind": "dialogue",
+            "text": "Fine print upheld. I hate how much I enjoyed that.",
+            "speakerId": "DDB-CHR-CORE-005",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-005-v3-095",
+            "delivery": "spoken"
+          },
+          {
+            "id": "005-chapter-2-opponent-victory",
+            "kind": "dialogue",
+            "text": "Congratulations, Coach. You just saved everybody the cost of complaining about you.",
+            "speakerId": "DDB-CHR-CORE-006",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "005-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "005-chapter-2-hero-payoff",
+            "kind": "dialogue",
+            "text": "Fine. I will pay you in a compliment. Do not expect a second one.",
+            "speakerId": "DDB-CHR-CORE-005",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "005-chapter-2",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "005-chapter-2-advance",
+            "kind": "action",
+            "text": "Karen clips the original cancellation clause to the appeal without adding a fee.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "005-chapter-2-hero-defeat",
+            "kind": "dialogue",
+            "text": "I can't believe I'm saying this: show me the rest of the receipt.",
+            "speakerId": "DDB-CHR-CORE-005",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-005-v3-098",
+            "delivery": "spoken"
+          },
+          {
+            "id": "005-chapter-2-opponent-defeat",
+            "kind": "dialogue",
+            "text": "The loophole remains valid even if you personally have terrible luck.",
+            "speakerId": "DDB-CHR-CORE-006",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "005-chapter-2",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "005-chapter-3"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "005-chapter-2",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "005-chapter-3",
+      "order": 3,
+      "title": "One Complaint, Two Copies",
+      "opponentId": "DDB-CHR-CORE-022",
+      "scene": "Margo produces contradictory stamped copies; the final duel decides which version is presented as the original, and both women sign the proposed reform.",
+      "introLineId": "DDB-CHR-CORE-005-v3-093",
+      "victoryLineId": "DDB-CHR-CORE-005-v3-096",
+      "defeatLineId": "DDB-CHR-CORE-005-v3-099",
+      "requiresNode": "005-chapter-2",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "005-chapter-3",
+        "preMatch": [
+          {
+            "id": "005-chapter-3-setup",
+            "kind": "narration",
+            "text": "Margo lays two rejection slips on the mat. Each insists the other is an original.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "005-chapter-3-opponent-intro",
+            "kind": "dialogue",
+            "text": "Pick either one and the other declares you a criminal. Efficient, isn't it?",
+            "speakerId": "DDB-CHR-CORE-022",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "005-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "005-chapter-3-hero-intro",
+            "kind": "dialogue",
+            "text": "We are NOT filling out a third form, Margo.",
+            "speakerId": "DDB-CHR-CORE-005",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-005-v3-093",
+            "delivery": "spoken"
+          },
+          {
+            "id": "005-chapter-3-opponent-followup",
+            "kind": "dialogue",
+            "text": "The two forms list you as two different complaint officers. Shall I give one of you a break?",
+            "speakerId": "DDB-CHR-CORE-022",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "005-chapter-3",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "005-chapter-3-hero-victory",
+            "kind": "dialogue",
+            "text": "One policy, one appeal, no retaliation. Put a gold star on that.",
+            "speakerId": "DDB-CHR-CORE-005",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-005-v3-096",
+            "delivery": "spoken"
+          },
+          {
+            "id": "005-chapter-3-opponent-victory",
+            "kind": "dialogue",
+            "text": "Both signatures count. Now let's see how they invoice two women for one refusal.",
+            "speakerId": "DDB-CHR-CORE-022",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "005-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "005-chapter-3-hero-payoff",
+            "kind": "dialogue",
+            "text": "I just admitted a mistake. Somebody turn off the security camera before this becomes a training video.",
+            "speakerId": "DDB-CHR-CORE-005",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "005-chapter-3",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "005-chapter-3-advance",
+            "kind": "action",
+            "text": "They sign one reform proposal and seal the conflicting copies as evidence.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "005-chapter-3-hero-defeat",
+            "kind": "dialogue",
+            "text": "That was my mistake. Please record that before I change my mind.",
+            "speakerId": "DDB-CHR-CORE-005",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-005-v3-099",
+            "delivery": "spoken"
+          },
+          {
+            "id": "005-chapter-3-opponent-defeat",
+            "kind": "dialogue",
+            "text": "You can object to the result without manufacturing another result. Here, try again.",
+            "speakerId": "DDB-CHR-CORE-022",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "005-chapter-3",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "005-ending"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "005-chapter-3",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    }
+  ],
+  "openingLineId": "DDB-CHR-CORE-005-v3-090",
+  "endingLineId": "DDB-CHR-CORE-005-v3-100",
+  "reward": "Character foil (proposed; no gameplay bonus)",
+  "scriptVersion": 6,
+  "format": "linear_three_encounter_micro_campaign",
+  "contentStatus": "proposed_script_ready_for_review",
+  "estimatedPresentationSeconds": {
+    "opening": [
+      6,
+      12
+    ],
+    "preMatch": [
+      15,
+      25
+    ],
+    "victory": [
+      12,
+      22
+    ],
+    "defeat": [
+      6,
+      12
+    ],
+    "ending": [
+      6,
+      12
+    ],
+    "excludesCombat": true
+  },
+  "presentationPolicy": {
+    "advance": "tap_to_advance; optional auto-advance",
+    "skip": "allow skipping or replaying all story scenes",
+    "loss": "play defeat beats, then retry same node or exit; no irreversible story state change",
+    "match": "existing duel engine, no new combat rules, effects, unlocks or difficulty changes",
+    "sceneArt": "one still per bookend and encounter; reuse encounter still for intro, victory and defeat; no other art required",
+    "caption": "Narrator text and captions render in UI, never baked into image",
+    "mobile": "use object-fit contain; no hard crop; optional blurred fill behind letterbox"
+  },
+  "openingScene": {
+    "id": "005-opening",
+    "imageId": "005-opening",
+    "beats": [
+      {
+        "id": "005-opening-narration",
+        "kind": "narration",
+        "text": "Karen opens a binder thick enough to have its own spinal problems. The first complaint is about the bill for the previous complaint.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "005-opening-hero",
+        "kind": "dialogue",
+        "text": "They're charging me for complaints about the complaint charge. Somebody has chosen violence.",
+        "speakerId": "DDB-CHR-CORE-005",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-005-v3-090",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "endingScene": {
+    "id": "005-ending",
+    "imageId": "005-ending",
+    "beats": [
+      {
+        "id": "005-ending-narration",
+        "kind": "narration",
+        "text": "Karen replaces the fee schedule with a complaint box that actually opens. She immediately complains about its hinge.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "005-ending-hero",
+        "kind": "dialogue",
+        "text": "New rule: no fee for reporting danger. Also, I'm taking the big office chair.",
+        "speakerId": "DDB-CHR-CORE-005",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-005-v3-100",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "artwork": [
+    {
+      "id": "005-opening",
+      "campaignId": "campaign-005",
+      "sceneType": "opening",
+      "title": "Opening",
+      "assetPath": "campaigns/005/005-opening.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "opening"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-005",
+          "name": "Coach Karen",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/coach-karen.webp",
+          "repositoryPath": "app/assets/fighters/coach-karen.webp",
+          "localFilename": "coach-karen.webp",
+          "gitBlobSha": "c859694cdf50a895a601c53e03ccf812b11f6ec4"
+        }
+      ],
+      "visualBrief": "Front office counter, pink-polo Karen holding clipboard, grotesquely overstuffed complaint binder and curling receipts.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Front office counter, pink-polo Karen holding clipboard, grotesquely overstuffed complaint binder and curling receipts.\n\nCOMPOSITION: Establishing narrative tableau that shows the initiating problem, with the protagonist as the focus. Visually readable without words.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Coach Karen: Pink polo, khakis, green belt, judgmental finger and clipboard. Not a gi: she is perpetually on duty.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Escalating customer complaint ticket with evidence attachments and increasingly angry stamps. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "005-chapter-1",
+      "campaignId": "campaign-005",
+      "sceneType": "encounter",
+      "title": "The Witness Who Can't Walk Away",
+      "assetPath": "campaigns/005/005-chapter-1.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-005",
+          "name": "Coach Karen",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/coach-karen.webp",
+          "repositoryPath": "app/assets/fighters/coach-karen.webp",
+          "localFilename": "coach-karen.webp",
+          "gitBlobSha": "c859694cdf50a895a601c53e03ccf812b11f6ec4"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-031",
+          "name": "Sentry Bobby",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/sentry-bobby.webp",
+          "repositoryPath": "app/assets/fighters/sentry-bobby.webp",
+          "localFilename": "sentry-bobby.webp",
+          "gitBlobSha": "167d623c4fc693f613893e747623691e3c6fe3ab"
+        }
+      ],
+      "visualBrief": "Dojo entrance with armless molded torso on black base, Karen holding a witness clipboard, inventory tag lying nearby.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Dojo entrance with armless molded torso on black base, Karen holding a witness clipboard, inventory tag lying nearby.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted. Bobby and Davey must remain attached to their weighted bases. Bobby has no arms or legs and a fixed scowl; Davey has no face or limbs and exactly three red cylindrical pads. Do not animate human limbs onto either.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Coach Karen: Pink polo, khakis, green belt, judgmental finger and clipboard. Not a gi: she is perpetually on duty.\n- Sentry Bobby: Literal body-opponent training bag: bald molded male torso, armless, no legs, white belt around waist, black weighted freestanding base. No receiving clerk, no arms or walking.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Escalating customer complaint ticket with evidence attachments and increasingly angry stamps. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "005-chapter-2",
+      "campaignId": "campaign-005",
+      "sceneType": "encounter",
+      "title": "Terms and Conditions Apply to God",
+      "assetPath": "campaigns/005/005-chapter-2.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-005",
+          "name": "Coach Karen",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/coach-karen.webp",
+          "repositoryPath": "app/assets/fighters/coach-karen.webp",
+          "localFilename": "coach-karen.webp",
+          "gitBlobSha": "c859694cdf50a895a601c53e03ccf812b11f6ec4"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-006",
+          "name": "Coupon Carl, Black Belt in Fine Print",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/coupon-carl-black-belt-in-fine-print.webp",
+          "repositoryPath": "app/assets/fighters/coupon-carl-black-belt-in-fine-print.webp",
+          "localFilename": "coupon-carl-black-belt-in-fine-print.webp",
+          "gitBlobSha": "e8889d2a1e7f240afa9dfcf82b75a9b07bcaef43"
+        }
+      ],
+      "visualBrief": "Retail-style desk, Carl with long receipt and colored coupons, Karen examining forms, paper calculator.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Retail-style desk, Carl with long receipt and colored coupons, Karen examining forms, paper calculator.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Coach Karen: Pink polo, khakis, green belt, judgmental finger and clipboard. Not a gi: she is perpetually on duty.\n- Coupon Carl, Black Belt in Fine Print: Green-and-gold gi, black belt, glasses, pencil behind ear, fanned coupons and a receipt long enough to trip on.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Escalating customer complaint ticket with evidence attachments and increasingly angry stamps. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "005-chapter-3",
+      "campaignId": "campaign-005",
+      "sceneType": "encounter",
+      "title": "One Complaint, Two Copies",
+      "assetPath": "campaigns/005/005-chapter-3.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-005",
+          "name": "Coach Karen",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/coach-karen.webp",
+          "repositoryPath": "app/assets/fighters/coach-karen.webp",
+          "localFilename": "coach-karen.webp",
+          "gitBlobSha": "c859694cdf50a895a601c53e03ccf812b11f6ec4"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-022",
+          "name": "Margo Two-Forms",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/margo-two-forms.webp",
+          "repositoryPath": "app/assets/fighters/margo-two-forms.webp",
+          "localFilename": "margo-two-forms.webp",
+          "gitBlobSha": "63f1c57d423c1db47372ee8e6fde664165fcb8c4"
+        }
+      ],
+      "visualBrief": "Tribunal practice mat, Margo's split-colored uniform and mismatched shoes, Karen with clipboard, twin stamped forms.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Tribunal practice mat, Margo's split-colored uniform and mismatched shoes, Karen with clipboard, twin stamped forms.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Coach Karen: Pink polo, khakis, green belt, judgmental finger and clipboard. Not a gi: she is perpetually on duty.\n- Margo Two-Forms: Half cream/red and half teal/blue gi, split-color belt and shoes, opposed hand positions. Two fighting forms and literal duplicate paperwork.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Escalating customer complaint ticket with evidence attachments and increasingly angry stamps. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "005-ending",
+      "campaignId": "campaign-005",
+      "sceneType": "ending",
+      "title": "Ending",
+      "assetPath": "campaigns/005/005-ending.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "ending"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-005",
+          "name": "Coach Karen",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/coach-karen.webp",
+          "repositoryPath": "app/assets/fighters/coach-karen.webp",
+          "localFilename": "coach-karen.webp",
+          "gitBlobSha": "c859694cdf50a895a601c53e03ccf812b11f6ec4"
+        }
+      ],
+      "visualBrief": "Front office, open complaint box with loose hinge, Karen pointing at it while smiling triumphantly.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Front office, open complaint box with loose hinge, Karen pointing at it while smiling triumphantly.\n\nCOMPOSITION: Warm, ironic closing tableau emphasizing the changed situation and visual payoff. Keep the protagonist recognizable and the key prop prominent.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Coach Karen: Pink polo, khakis, green belt, judgmental finger and clipboard. Not a gi: she is perpetually on duty.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Escalating customer complaint ticket with evidence attachments and increasingly angry stamps. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    }
+  ],
+  "scriptCounts": {
+    "encounters": 3,
+    "artPrompts": 5,
+    "newOpponentDialogue": 12,
+    "existingHeroDialogue": 11,
+    "totalDialogueCues": 26,
+    "narrativeCues": 8,
+    "totalBeats": 34,
+    "newHeroDialogue": 3
+  },
+  "rewardStatus": "Proposed character foil, no gameplay bonus; approval and implementation required.",
+  "presentation": {
+    "id": "presentation-005",
+    "style": "Escalating customer complaint ticket with evidence attachments and increasingly angry stamps.",
+    "assetPolicy": "text_and_existing_portraits_first",
+    "useExistingSceneArt": true,
+    "requiredNewImages": 0,
+    "intertitles": {
+      "opening": "Complaint against complaint fees",
+      "nodes": {
+        "005-chapter-1": "Escalation 1 · The Witness Who Can't Walk Away",
+        "005-chapter-2": "Escalation 2 · Terms and Conditions Apply to God",
+        "005-chapter-3": "Escalation 3 · One Complaint, Two Copies"
+      },
+      "ending": "Escalation resolved",
+      "postCredits": "Customer satisfaction survey."
+    },
+    "allowSkip": true,
+    "respectReducedMotion": true,
+    "mode": "shared_story_runner_theme",
+    "mechanicalEffect": false,
+    "templateId": "complaint"
+  },
+  "postCredits": {
+    "id": "005-post-credits",
+    "unlock": {
+      "kind": "campaign_completed",
+      "fighterId": "DDB-CHR-CORE-005"
+    },
+    "optional": true,
+    "replayable": true,
+    "imageId": "005-ending",
+    "fallback": "existing_portrait_and_text",
+    "beats": [
+      {
+        "id": "005-post-credits-01",
+        "speakerId": null,
+        "kind": "narration",
+        "text": "A satisfaction survey asks whether her complaint was resolved. She circles YES, then writes a complaint about the size of the YES box.",
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      }
+    ],
+    "newArtworkRequired": false,
+    "relatedCaseFileIds": [
+      "case-equipment-tag",
+      "case-membership-miscalc"
+    ]
+  },
+  "rewardContract": {
+    "status": "proposed_cosmetic_only",
+    "existingRewardLabel": "Character foil (proposed; no gameplay bonus)",
+    "grantOnce": true,
+    "unlockOn": "final_victory_committed",
+    "requiresEngineApproval": true,
+    "gameplayBonus": false
+  },
+  "caseFileIds": [
+    "case-equipment-tag",
+    "case-membership-miscalc"
+  ],
+  "caseClues": [
+    {
+      "caseFileId": "case-equipment-tag",
+      "incidentId": "incident-equipment-tag",
+      "nodeId": "005-chapter-1",
+      "accountId": "incident-equipment-tag-account-005",
+      "unlock": {
+        "kind": "campaign_node_completed",
+        "fighterId": "DDB-CHR-CORE-005",
+        "nodeId": "005-chapter-1"
+      },
+      "presentation": "optional_text_clue_after_win",
+      "newArtworkRequired": false
+    },
+    {
+      "caseFileId": "case-membership-miscalc",
+      "incidentId": "incident-membership-miscalc",
+      "nodeId": "005-chapter-3",
+      "accountId": "incident-membership-miscalc-account-005",
+      "unlock": {
+        "kind": "campaign_node_completed",
+        "fighterId": "DDB-CHR-CORE-005",
+        "nodeId": "005-chapter-3"
+      },
+      "presentation": "optional_text_clue_after_win",
+      "newArtworkRequired": false
+    }
+  ]
+}

@@ -85,7 +85,7 @@
         "artBrief": "Bob fans three carbon-copy forms against a padded practice strike from Alice. The first sheet meets the strike and the other two are clearly held in reserve. Preserve Bob’s broad silhouette and Alice’s lean outline and slate-teal sleeves. Three separated paper planes and heavy soft layer shadows communicate the three-use joke; no playable fighter or labels.",
         "artFile": "001-art-v1.png",
         "example": "Auntie Parry has DEF 4. Against a High strike of 7, printed Guard 2 leaves 1 damage. A later High 5 is stopped by a copy; a later Mid 6 deals 1 through the last copy.",
-        "ruling": "Each eligible later Attack automatically consumes one copy before the Reaction Window; its +1 Guard adds to any legal Defense played. The copies protect the original defending fighter and are discarded if that fighter is KO’d. Copies grant no Defense XP or new Reversal entitlement by themselves. Defense Practice creates no copies. A repeated strike of an already declared Attack does not consume a copy; later actual Attack declarations do.",
+        "ruling": "Each eligible later Attack automatically consumes one copy before the Reaction Window; its +1 Guard adds to any legal Defense played. The copies protect the original defending fighter and are discarded if that fighter is KO’d. Copies grant no Defense XP or new Reversal entitlement by themselves. Defense Practice creates no copies. A repeated strike of an already declared Attack does not consume a copy; later actual Attack declarations do. Copy tokens are ongoing Guard, not extra Defense plays or free Reversals. A fully absorbed later strike can Block and create pressure; the token does not exempt its fighter from Stagger.",
         "exampleCheck": {
           "kind": "copies",
           "def": 4,
@@ -97,7 +97,11 @@
           "expected": 2
         },
         "approvedPrototype": true,
-        "sourceCategory": "Defense"
+        "sourceCategory": "Defense",
+        "mechanicsContract": "paper-fu-combat-v2-playtest-01",
+        "reviewStatus": "Combat-v2 provisional tabletop pilot; not engine-integrated or balance-approved",
+        "identityFooter": "COMBAT V2 PLAYTEST",
+        "parentReviewPending": false
       },
       "originalImage": "app/assets/cards/defenses/ddb-def-core-001_accordion-folder-guard.webp",
       "originalImageSha256": "bbc3fa6d38cb0840577b60d1f39d1b1c19b83b1691c9a4c50edddf729685253c",
@@ -109,7 +113,7 @@
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Defenses",
       "pngReady": true,
-      "renderFingerprint": "56d9eb0bbd7190cfd3cbe8c0fe54ed4950de42a1c728f8c4d9fe7201be318da6",
+      "renderFingerprint": "266803b3436c4c2687ed0cc6a4e74b28acacf15d7dd5902ecbcc51c75851b5d9",
       "baselineReady": true
     },
     {
@@ -166,7 +170,7 @@
         "artBrief": "Alice catches Bob’s padded practice glove with the stiff flap of an oversized return envelope, twisting it back toward him. Alice’s calm expression contrasts with Bob’s startled raised eyebrow. A single curved paper arrow can clarify direction. Use the recurring human masters, ivory/manila layers and brick-red accents, strong soft shadows, no text or playable fighter.",
         "artFile": "002-art-v1.png",
         "example": "Trash Panda's DEF 4 plus Guard 1 Blocks Ink Fist's Basic Jab: printed power 2 + ATK 3 = 5. Return to Sender deals 2 direct damage to Ink Fist.",
-        "ruling": "Resolve this counter before the normal optional Reversal. It opens no new Attack or Defense window. A copied Power value on Follow-up Memo counts as its substituted printed Power for this combat; no numeric printed Power otherwise means 0.",
+        "ruling": "Resolve this counter before the normal optional Reversal. It opens no new Attack or Defense window. A copied Power value on Follow-up Memo counts as its substituted printed Power for this combat; no numeric printed Power otherwise means 0. The reflected amount is direct damage, not an Attack/counterattack. Only the original Block charges8Momentum; do not also award12 for a fake counter or5 for direct damage.",
         "exampleCheck": {
           "kind": "return",
           "attackTotal": 5,
@@ -176,7 +180,11 @@
           "expected": 2
         },
         "approvedPrototype": true,
-        "sourceCategory": "Defense"
+        "sourceCategory": "Defense",
+        "mechanicsContract": "paper-fu-combat-v2-playtest-01",
+        "reviewStatus": "Combat-v2 provisional tabletop pilot; not engine-integrated or balance-approved",
+        "identityFooter": "COMBAT V2 PLAYTEST",
+        "parentReviewPending": false
       },
       "originalImage": "app/assets/cards/defenses/ddb-def-core-002_after-hours-counterform.webp",
       "originalImageSha256": "85e205242d8e4c9844480e1f87645455bbcb252f68bfa4f483067dc4d6e9ca3e",
@@ -188,7 +196,7 @@
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Defenses",
       "pngReady": true,
-      "renderFingerprint": "44112044b913cf68e42eaf327f47352194894d8fc6489b8df42525887e1521cc",
+      "renderFingerprint": "7a110b2a9fce92a93986730e2f3d1ccc62591500a9b9954f901ddb4f1d82b194",
       "baselineReady": true
     },
     {

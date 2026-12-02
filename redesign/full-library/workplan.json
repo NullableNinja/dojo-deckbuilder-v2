@@ -5,7 +5,9 @@
   "candidates": 49,
   "retainedFighters": 41,
   "authorizedContinuation": "All remaining card types until complete; no category approval pauses; included image allowance only; parallel helpers authorized",
-  "readyModules": [],
+  "readyModules": [
+    "consumables"
+  ],
   "workers": [
     {
       "key": "kata-gear",
@@ -86,5 +88,16 @@
   ],
   "queuedModules": [
     "consumables"
-  ]
+  ],
+  "designOverlays": [
+    "redesign/combat-v2/pilots.mjs"
+  ],
+  "mechanicsTarget": {
+    "version": "paper-fu-combat-v2-playtest-01",
+    "status": "provisional_pending_full_library_rebase",
+    "contract": "redesign/combat-v2/contract.json",
+    "archiveAudit": "redesign/combat-v2/archive-audit.json",
+    "coverage": "redesign/combat-v2/coverage.json",
+    "noLegacySequenceCompletion": true
+  }
 }

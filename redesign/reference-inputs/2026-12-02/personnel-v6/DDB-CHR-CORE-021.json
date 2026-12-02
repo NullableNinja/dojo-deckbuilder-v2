@@ -1,0 +1,2887 @@
+{
+  "schemaVersion": 6,
+  "id": "DDB-CHR-CORE-021",
+  "name": "Librarian Lin",
+  "status": "proposed_lore",
+  "portrait": {
+    "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/librarian-lin.webp",
+    "repositoryPath": "app/assets/fighters/librarian-lin.webp",
+    "source": "NullableNinja/dojo-deckbuilder@main",
+    "pathVerified": true,
+    "embedded": false,
+    "visuallyInspected": true,
+    "byteLength": 45528,
+    "gitBlobSha": "07ef6ad9c31e88d54871478ed2a1dacfc745aa9a",
+    "repositoryRevision": "a6744179d81c0d84ca58a904f60dd7340dce13f1",
+    "fallbackUrls": [
+      "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/main/app/assets/fighters/librarian-lin.webp",
+      "https://cdn.jsdelivr.net/gh/NullableNinja/dojo-deckbuilder@main/app/assets/fighters/librarian-lin.webp"
+    ]
+  },
+  "biography": {
+    "artEvidence": "Glasses, dark bob, navy gi, burgundy sash, shushing finger, scroll and illustrated technique cards.",
+    "origin": "Lin inherited the dojo's archive from a librarian who had cataloged himself under MISSING and was never located again. She discovered that some of the old illustrated technique scrolls could make a reader involuntarily execute the depicted motion. One particularly terrible beginner manual launched three students into a shelving unit. Lin rewrote the catalog, put the dangerous manuals in a restricted cabinet, and became an expert fighter by reading what everyone else was afraid to open. Her shushing finger is a trained weapon against people who believe volume makes them correct.",
+    "innerLife": "Boo-Fu is her after-hours assistant, the Blurred Monk's original attendance slip is her most frequently contested record, Ink Fist trusts her with the evidence of his refusal, and Doodle makes illustrations she pretends to disapprove of. She knows that the archive can be a weapon against the people who lack access to it. She also knows the horrifying things that might happen if a complete idiot gets the wrong scroll. Her secret reading indulgence is trashy romantic fiction about haunted librarians, which she stores under advanced biomechanics.",
+    "campaignArc": "Duplicate catalog cards threaten to overwrite the original records. The office would like to simplify matters by burning the restricted cabinet and charging for replacement books. Lin intends to preserve the truth without turning preservation into another locked door. Her campaign establishes an open copy of every harmless document and a carefully supervised reading room for the dangerous ones. The library remains quiet. The tribunal does not. She keeps Boo-Fu's borrower card under B, for belonging, rather than D, for deceased.",
+    "motivation": "Protect the original records and give ordinary fighters access to them.",
+    "flaw": "Overprotects knowledge until the people who need it are excluded.",
+    "speechPattern": "Low-volume, devastating librarian deadpan; obscure catalog references and precise menace.",
+    "signatureConcept": "Shushing hand, illustrated scrolls and catalog-based anticipation.",
+    "arcTitle": "The Library Is Not a Mausoleum",
+    "offMat": "Lin does not believe the archive should be a mausoleum for important things. She teaches a quiet evening class where people can learn a kata without having to buy a private lesson, and allows Boo-Fu to occupy the closed stacks after hours because he is unusually good at spotting documents that are trying to disappear. Her most obnoxious visitor is Mr. Clip, who once appeared beside a perfectly functional card catalog and offered to digitize her entire collection without asking. She handed him a book about boundaries and told him the due date was the end of his natural life. Neither is quite sure what that means for a piece of metal. Both keep excellent records of the dispute."
+  },
+  "dialogue": [
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Shhh. I can hear your technique failing.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-001",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Your guard is a badly sourced assertion.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-002",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "That technique is in the reference section under 'preventable injuries.'",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-003",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I have a scroll explaining exactly why that will hurt.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-004",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Return the borrowed confidence in the condition you received it.",
+      "source": "revised_v6",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-005",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Your autobiography has a promising opening. Unfortunately, the last chapter appears to be titled THIS.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-006",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Your stance belongs in fiction, under highly implausible.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-007",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I don't ban books. I do ban idiots who eat the corners.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-008",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "The quiet room has no objection to you screaming internally.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-009",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Your entire fighting style is a footnote to somebody competent.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-010",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "No food on the mat. No nonsense in the archive.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-011",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I have cataloged more interesting disasters.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-012",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "The library has seen enough overdue bodies to know better.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-013",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rivalry_intro",
+      "category": "rivalry",
+      "text": "Your help desk has the distinction of being the only thing I've ever shushed before it made a sound.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-014",
+      "targetId": "DDB-CHR-CORE-026",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rivalry_exchange",
+      "category": "rivalry",
+      "text": "Mr. Clip, if the catalog requires assistance it will raise a bookmark. Until then, silence.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-015",
+      "targetId": "DDB-CHR-CORE-026",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "The finest concert ever performed in the quiet room. Every instrument was respectfully imaginary.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-016",
+      "targetId": "DDB-CHR-CORE-024",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "Mimen, your statement may be written, mimed, or simply left on the desk. You choose.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-017",
+      "targetId": "DDB-CHR-CORE-024",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Silence, please. The books are trying to sleep through your bad decisions.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-018",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I have a first edition of a manual that predicts this particular humiliation.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-019",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "You may renew your membership. You may not renew your excuse.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-020",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "That ego is shelved between local mythology and self-published fiction.",
+      "source": "revised_v6",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-021",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I once banned a man for using a sword as a bookmark.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-022",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "An index is a map to knowledge. Your head is a poorly maintained parking lot.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-023",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "You will be shelved with the other cautionary tales.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-024",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Shhh. Your defeat is overdue.",
+      "source": "production_v1",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-025",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I have read every move you'll make.",
+      "source": "production_v1",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-026",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "first_meeting",
+      "category": "general_trash_talk",
+      "text": "Library card? No? We can issue one after the duel.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-027",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "first_meeting",
+      "category": "general_trash_talk",
+      "text": "Welcome. Please use your inside scream.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-028",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "first_meeting",
+      "category": "general_trash_talk",
+      "text": "I have your name in the appropriate index.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-029",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "first_meeting",
+      "category": "general_trash_talk",
+      "text": "Welcome to the archive. Return borrowed techniques in the condition you found them.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-030",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rematch",
+      "category": "personality",
+      "text": "Oh. A repeat offender.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-031",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rematch",
+      "category": "personality",
+      "text": "I renewed your reservation for humiliation.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-032",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rematch",
+      "category": "personality",
+      "text": "The previous chapter was not a cliffhanger.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-033",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rematch",
+      "category": "personality",
+      "text": "I kept the margin notes from our last encounter.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-034",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "Boo-Fu, haunting is not an exemption from the return date.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-004",
+      "id": "DDB-CHR-CORE-021-v3-035",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "Please retrieve the document without dripping through the original.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-004",
+      "id": "DDB-CHR-CORE-021-v3-036",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "You may borrow the afterlife atlas. No dog-earing the apocalypse.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-004",
+      "id": "DDB-CHR-CORE-021-v3-037",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "Ink Fist, the original stays here. That is not a suggestion.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-016",
+      "id": "DDB-CHR-CORE-021-v3-038",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "Your signature belongs to you, not the page number.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-016",
+      "id": "DDB-CHR-CORE-021-v3-039",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "I will cite the truth, even if it leaves a mess on the shelf.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-016",
+      "id": "DDB-CHR-CORE-021-v3-040",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "Monk, I need evidence of your presence, not a rumor about it.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-003",
+      "id": "DDB-CHR-CORE-021-v3-041",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "The blank attendance slip has been classified as nonfiction. Barely.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-003",
+      "id": "DDB-CHR-CORE-021-v3-042",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "Please stay in one place until the index catches up.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-003",
+      "id": "DDB-CHR-CORE-021-v3-043",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "Doodle, the margin is not a habitat for a living dragon.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-010",
+      "id": "DDB-CHR-CORE-021-v3-044",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "Your illustration is excellent. The fire damage is not.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-010",
+      "id": "DDB-CHR-CORE-021-v3-045",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "Please stop drawing sequels in the return slot.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-010",
+      "id": "DDB-CHR-CORE-021-v3-046",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "tag_team",
+      "category": "alliance",
+      "text": "You hold the door. I'll retrieve the record.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-047",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "tag_team",
+      "category": "alliance",
+      "text": "We need two readers and one exit plan.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-048",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "tag_team",
+      "category": "alliance",
+      "text": "Do not open the scroll marked emergency.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-049",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "boss_intro",
+      "category": "general_trash_talk",
+      "text": "Your grimoire is overdue by centuries.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-050",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "boss_intro",
+      "category": "general_trash_talk",
+      "text": "Evil overlord? Please take a number at the reference desk.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-051",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "boss_intro",
+      "category": "general_trash_talk",
+      "text": "Your dark grimoire is overdue by six centuries. I will address the apocalypse after you address the fine.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-052",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "mirror_match",
+      "category": "personality",
+      "text": "Duplicate librarian. At least the queue will move.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-053",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "mirror_match",
+      "category": "personality",
+      "text": "Which of us has the original borrower register?",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-054",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "mirror_match",
+      "category": "personality",
+      "text": "Silence, both of us. This is ridiculous.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-055",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "combat",
+      "category": "response",
+      "text": "Shhh.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-056",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "combat",
+      "category": "response",
+      "text": "Page turned.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-057",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "combat",
+      "category": "response",
+      "text": "Refer to the illustration.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-058",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "combat",
+      "category": "response",
+      "text": "Quietly, please.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-059",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "combat",
+      "category": "response",
+      "text": "Citation required.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-060",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "taking_damage",
+      "category": "response",
+      "text": "That was loud. And unhelpful.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-061",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "taking_damage",
+      "category": "response",
+      "text": "My glasses require a new classification.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-062",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "taking_damage",
+      "category": "response",
+      "text": "Do not crease that scroll!",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-063",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "taking_damage",
+      "category": "response",
+      "text": "Ow. I will footnote the incident.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-064",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "comeback",
+      "category": "response",
+      "text": "Your claim lacks sources and taste.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-065",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "comeback",
+      "category": "response",
+      "text": "I can supply a dictionary if you are having trouble.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-066",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "comeback",
+      "category": "response",
+      "text": "That is not a complete sentence, let alone a threat.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-067",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "comeback",
+      "category": "response",
+      "text": "Please save the monologue for the audiobook.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-068",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "Returned. Shelved. Quiet.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-069",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "Your defeat is now available in paperback.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-070",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "The end. No sequel required.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-071",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "You may borrow the ice pack, not the original scroll.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-072",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "That chapter is mercifully over.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-073",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "Returned to the shelf. Face down.",
+      "source": "production_v1",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-074",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "defeat",
+      "category": "response",
+      "text": "The book was correct. I misread the page.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-075",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "defeat",
+      "category": "response",
+      "text": "I owe you an amended citation.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-076",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "defeat",
+      "category": "response",
+      "text": "Please reshelve me carefully.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-077",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "defeat",
+      "category": "response",
+      "text": "A poor result is still information. I have cataloged it under 'things I will not mention to the board.'",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-078",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "philosophy",
+      "category": "philosophy_lore",
+      "text": "A record is a tool for the living, not a tomb for them.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-079",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "philosophy",
+      "category": "philosophy_lore",
+      "text": "Knowledge is dangerous. Ignorance is not safer.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-080",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "lore",
+      "category": "philosophy_lore",
+      "text": "My predecessor filed himself under MISSING.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-081",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "lore",
+      "category": "philosophy_lore",
+      "text": "Boo has the best attendance of any dead borrower.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-082",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "lore",
+      "category": "philosophy_lore",
+      "text": "Ink gave me a refusal instead of a verdict.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-083",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "The romance section is classified under advanced biomechanics. The illustrations are not approved kata diagrams.",
+      "source": "revised_v5",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-084",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "I once shushed a thunderstorm. It was startled.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-085",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "The restricted cabinet has a book about cabinets that should stay restricted.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-086",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "One of my books returns the reader instead of the other way around. It has an exceptionally strict policy on chewing the pages.",
+      "source": "revised_v5",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-087",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "The quiet room is only quiet because Boo-Fu has swallowed the noise.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-088",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "I keep a record of every lost bookmark. The weirdest was a taxidermied beetle.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-021-v3-089",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_opening",
+      "category": "campaign",
+      "text": "They are offering to replace the archive with a brochure. I am about to be very loud.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "id": "DDB-CHR-CORE-021-v3-090",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_intro",
+      "category": "campaign",
+      "text": "Boo, stand near the book. No, don't stand inside it.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-004",
+      "campaignNode": "021-chapter-1",
+      "id": "DDB-CHR-CORE-021-v3-091",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_intro",
+      "category": "campaign",
+      "text": "Ink, show me where the signature begins and the lie ends.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-016",
+      "campaignNode": "021-chapter-2",
+      "id": "DDB-CHR-CORE-021-v3-092",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_intro",
+      "category": "campaign",
+      "text": "Doodle, please do not draw the forbidden move on the cover.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-010",
+      "campaignNode": "021-chapter-3",
+      "id": "DDB-CHR-CORE-021-v3-093",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_victory",
+      "category": "campaign",
+      "text": "Your name is preserved. You are not an accident of the catalog.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-004",
+      "campaignNode": "021-chapter-1",
+      "id": "DDB-CHR-CORE-021-v3-094",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_victory",
+      "category": "campaign",
+      "text": "Evidence verified. I will put the false copies beside the original.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-016",
+      "campaignNode": "021-chapter-2",
+      "id": "DDB-CHR-CORE-021-v3-095",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_victory",
+      "category": "campaign",
+      "text": "Readable, reproducible, appallingly colorful. Approved.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-010",
+      "campaignNode": "021-chapter-3",
+      "id": "DDB-CHR-CORE-021-v3-096",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_defeat",
+      "category": "campaign",
+      "text": "You can have the original in supervised custody. No haunting the shredder.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-004",
+      "campaignNode": "021-chapter-1",
+      "id": "DDB-CHR-CORE-021-v3-097",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_defeat",
+      "category": "campaign",
+      "text": "Your mark is strong. Our evidence will be stronger.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-016",
+      "campaignNode": "021-chapter-2",
+      "id": "DDB-CHR-CORE-021-v3-098",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_defeat",
+      "category": "campaign",
+      "text": "Fine. The fridge will get a copy too.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-010",
+      "campaignNode": "021-chapter-3",
+      "id": "DDB-CHR-CORE-021-v3-099",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_ending",
+      "category": "campaign",
+      "text": "Read the copies. Preserve the originals. And stop eating the corners.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "id": "DDB-CHR-CORE-021-v3-100",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    }
+  ],
+  "relationships": [
+    {
+      "type": "ally",
+      "title": "The Blank Attendance Slip",
+      "sharedHistory": "Lin protects the monastery attendance slip bearing the Monk's original name and refuses to sell it. He brings her tea and moves shelves before the clock has time to notice.",
+      "id": "rel-003-021",
+      "intensity": 2,
+      "existingRuntimeRivalryId": null,
+      "status": "proposed_lore",
+      "gameplayBonus": false,
+      "spoiler": false,
+      "futureTagTeamSynergy": "Narrative cooperation candidate; no mechanical effect approved.",
+      "sourceId": "DDB-CHR-CORE-021",
+      "targetId": "DDB-CHR-CORE-003",
+      "dialogueIds": [
+        "DDB-CHR-CORE-021-v3-041",
+        "DDB-CHR-CORE-021-v3-042",
+        "DDB-CHR-CORE-021-v3-043"
+      ],
+      "campaignNodeIds": [],
+      "conversationIds": [
+        "rel-003-021-banter-01",
+        "rel-003-021-banter-02"
+      ]
+    },
+    {
+      "type": "ally",
+      "title": "Archive After Hours",
+      "sharedHistory": "Lin issued the ghost a library card when everyone else called pest control. He searches cabinets after hours and helps preserve records others would rather shred.",
+      "id": "rel-004-021",
+      "intensity": 2,
+      "existingRuntimeRivalryId": null,
+      "status": "proposed_lore",
+      "gameplayBonus": false,
+      "spoiler": false,
+      "futureTagTeamSynergy": "Narrative cooperation candidate; no mechanical effect approved.",
+      "sourceId": "DDB-CHR-CORE-021",
+      "targetId": "DDB-CHR-CORE-004",
+      "dialogueIds": [
+        "DDB-CHR-CORE-021-v3-035",
+        "DDB-CHR-CORE-021-v3-036",
+        "DDB-CHR-CORE-021-v3-037"
+      ],
+      "campaignNodeIds": [
+        "021-chapter-1"
+      ],
+      "conversationIds": [
+        "rel-004-021-banter-01",
+        "rel-004-021-banter-02"
+      ]
+    },
+    {
+      "type": "ally",
+      "title": "The Illustrated Archive",
+      "sharedHistory": "Lin keeps the notebook that gave Doodle life. She also has to contain the increasingly animated creatures he adds to margins in books people actually need to return.",
+      "id": "rel-010-021",
+      "intensity": 2,
+      "existingRuntimeRivalryId": null,
+      "status": "proposed_lore",
+      "gameplayBonus": false,
+      "spoiler": false,
+      "futureTagTeamSynergy": "Narrative cooperation candidate; no mechanical effect approved.",
+      "sourceId": "DDB-CHR-CORE-021",
+      "targetId": "DDB-CHR-CORE-010",
+      "dialogueIds": [
+        "DDB-CHR-CORE-021-v3-044",
+        "DDB-CHR-CORE-021-v3-045",
+        "DDB-CHR-CORE-021-v3-046"
+      ],
+      "campaignNodeIds": [
+        "021-chapter-3"
+      ],
+      "conversationIds": [
+        "rel-010-021-banter-01",
+        "rel-010-021-banter-02"
+      ]
+    },
+    {
+      "type": "ally",
+      "title": "Permanent Record",
+      "sharedHistory": "Lin safeguards documents Ink Fist refused to sign. She preserves the original marks and corrections instead of allowing an amended record to erase inconvenient evidence.",
+      "id": "rel-016-021",
+      "intensity": 2,
+      "existingRuntimeRivalryId": null,
+      "status": "proposed_lore",
+      "gameplayBonus": false,
+      "spoiler": false,
+      "futureTagTeamSynergy": "Narrative cooperation candidate; no mechanical effect approved.",
+      "sourceId": "DDB-CHR-CORE-021",
+      "targetId": "DDB-CHR-CORE-016",
+      "dialogueIds": [
+        "DDB-CHR-CORE-021-v3-038",
+        "DDB-CHR-CORE-021-v3-039",
+        "DDB-CHR-CORE-021-v3-040"
+      ],
+      "campaignNodeIds": [
+        "021-chapter-2"
+      ],
+      "conversationIds": [
+        "rel-016-021-banter-01",
+        "rel-016-021-banter-02"
+      ]
+    },
+    {
+      "type": "professional_rival",
+      "title": "Unsolicited Help, Unrequested",
+      "sharedHistory": "Clip offered to digitize Lin's card catalog while she was actively using it. She lent him a book on boundaries. He has not returned it, and now insists the borrowing system is a user-interface problem. Both secretly respect the other's preservation work.",
+      "id": "rel-021-026",
+      "intensity": 2,
+      "existingRuntimeRivalryId": null,
+      "status": "proposed_lore",
+      "gameplayBonus": false,
+      "spoiler": false,
+      "futureTagTeamSynergy": null,
+      "sourceId": "DDB-CHR-CORE-021",
+      "targetId": "DDB-CHR-CORE-026",
+      "dialogueIds": [
+        "DDB-CHR-CORE-021-v3-014",
+        "DDB-CHR-CORE-021-v3-015"
+      ],
+      "campaignNodeIds": [],
+      "conversationIds": [
+        "rel-021-026-banter-01",
+        "rel-021-026-banter-02"
+      ]
+    },
+    {
+      "type": "ally",
+      "title": "The Quiet Room Showcase",
+      "sharedHistory": "Lin offered Mimen a permanent place to rehearse in the quiet room. He performed an entire imaginary brass ensemble without violating the noise policy. In return he helps preserve the archive's silent performance records and never explains a gesture unless he chooses.",
+      "id": "rel-021-024",
+      "intensity": 2,
+      "existingRuntimeRivalryId": null,
+      "status": "proposed_lore",
+      "gameplayBonus": false,
+      "spoiler": false,
+      "futureTagTeamSynergy": "Narrative cooperation candidate; no mechanical effect approved.",
+      "sourceId": "DDB-CHR-CORE-021",
+      "targetId": "DDB-CHR-CORE-024",
+      "dialogueIds": [
+        "DDB-CHR-CORE-021-v3-016",
+        "DDB-CHR-CORE-021-v3-017"
+      ],
+      "campaignNodeIds": [],
+      "conversationIds": [
+        "rel-021-024-banter-01",
+        "rel-021-024-banter-02"
+      ]
+    }
+  ],
+  "campaign": {
+    "id": "campaign-021",
+    "title": "The Library Is Not a Mausoleum",
+    "status": "proposed",
+    "nodes": [
+      {
+        "id": "021-chapter-1",
+        "order": 1,
+        "title": "The Dead Borrower's File",
+        "opponentId": "DDB-CHR-CORE-004",
+        "scene": "Boo's original waiver is under destruction order. Lin fights a formal challenge to justify keeping it and entering Boo's testimony.",
+        "introLineId": "DDB-CHR-CORE-021-v3-091",
+        "victoryLineId": "DDB-CHR-CORE-021-v3-094",
+        "defeatLineId": "DDB-CHR-CORE-021-v3-097",
+        "requiresNode": null,
+        "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+        "script": {
+          "imageId": "021-chapter-1",
+          "preMatch": [
+            {
+              "id": "021-chapter-1-setup",
+              "kind": "narration",
+              "text": "Boo-Fu peers through the cabinet rather than opening it.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "narrator_caption"
+            },
+            {
+              "id": "021-chapter-1-opponent-intro",
+              "kind": "dialogue",
+              "text": "If you burn the waiver, do I get a second afterlife? I haven't even furnished this one.",
+              "speakerId": "DDB-CHR-CORE-004",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "021-chapter-1",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "021-chapter-1-hero-intro",
+              "kind": "dialogue",
+              "text": "Boo, stand near the book. No, don't stand inside it.",
+              "speakerId": "DDB-CHR-CORE-021",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-021-v3-091",
+              "delivery": "spoken"
+            },
+            {
+              "id": "021-chapter-1-opponent-followup",
+              "kind": "dialogue",
+              "text": "I died, I think, and the paperwork still followed me here. What sort of subscription is this?",
+              "speakerId": "DDB-CHR-CORE-004",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "021-chapter-1",
+              "source": "new_v5_campaign_script"
+            }
+          ],
+          "victory": [
+            {
+              "id": "021-chapter-1-hero-victory",
+              "kind": "dialogue",
+              "text": "Your name is preserved. You are not an accident of the catalog.",
+              "speakerId": "DDB-CHR-CORE-021",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-021-v3-094",
+              "delivery": "spoken"
+            },
+            {
+              "id": "021-chapter-1-opponent-victory",
+              "kind": "dialogue",
+              "text": "Thank you. A library card is the closest thing I have to a heartbeat.",
+              "speakerId": "DDB-CHR-CORE-004",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "021-chapter-1",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "021-chapter-1-hero-payoff",
+              "kind": "dialogue",
+              "text": "Your file can stay. The late notice can go in the trash, where its prose belongs.",
+              "speakerId": "DDB-CHR-CORE-021",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "021-chapter-1",
+              "source": "new_v5_campaign_script"
+            },
+            {
+              "id": "021-chapter-1-advance",
+              "kind": "action",
+              "text": "Lin preserves the waiver and registers Boo's testimony.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "stage_direction"
+            }
+          ],
+          "defeat": [
+            {
+              "id": "021-chapter-1-hero-defeat",
+              "kind": "dialogue",
+              "text": "You can have the original in supervised custody. No haunting the shredder.",
+              "speakerId": "DDB-CHR-CORE-021",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-021-v3-097",
+              "delivery": "spoken"
+            },
+            {
+              "id": "021-chapter-1-opponent-defeat",
+              "kind": "dialogue",
+              "text": "I'm not going anywhere. That is both comforting and legally inconvenient.",
+              "speakerId": "DDB-CHR-CORE-004",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "defeat",
+              "campaignNodeId": "021-chapter-1",
+              "source": "new_v4_campaign_script"
+            }
+          ],
+          "matchTransition": {
+            "onWin": {
+              "show": "victory",
+              "next": "021-chapter-2"
+            },
+            "onLoss": {
+              "show": "defeat",
+              "next": "021-chapter-1",
+              "allowRetry": true,
+              "allowExit": true,
+              "commitProgress": false
+            }
+          }
+        }
+      },
+      {
+        "id": "021-chapter-2",
+        "order": 2,
+        "title": "A Signature Is Not a Verdict",
+        "opponentId": "DDB-CHR-CORE-016",
+        "scene": "Ink Fist produces the forged copies; Lin tests the sequence of original dates and refuses to let the false signatures stand.",
+        "introLineId": "DDB-CHR-CORE-021-v3-092",
+        "victoryLineId": "DDB-CHR-CORE-021-v3-095",
+        "defeatLineId": "DDB-CHR-CORE-021-v3-098",
+        "requiresNode": "021-chapter-1",
+        "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+        "script": {
+          "imageId": "021-chapter-2",
+          "preMatch": [
+            {
+              "id": "021-chapter-2-setup",
+              "kind": "narration",
+              "text": "Ink Fist sets a stack of signed verdicts on the desk. Lin opens the original register.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "narrator_caption"
+            },
+            {
+              "id": "021-chapter-2-opponent-intro",
+              "kind": "dialogue",
+              "text": "The ink is mine. The decision is somebody else's. I find that offensive.",
+              "speakerId": "DDB-CHR-CORE-016",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "021-chapter-2",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "021-chapter-2-hero-intro",
+              "kind": "dialogue",
+              "text": "Ink, show me where the signature begins and the lie ends.",
+              "speakerId": "DDB-CHR-CORE-021",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-021-v3-092",
+              "delivery": "spoken"
+            },
+            {
+              "id": "021-chapter-2-opponent-followup",
+              "kind": "dialogue",
+              "text": "My signature is real. That is exactly why the fake verdict is so damn convincing.",
+              "speakerId": "DDB-CHR-CORE-016",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "021-chapter-2",
+              "source": "new_v5_campaign_script"
+            }
+          ],
+          "victory": [
+            {
+              "id": "021-chapter-2-hero-victory",
+              "kind": "dialogue",
+              "text": "Evidence verified. I will put the false copies beside the original.",
+              "speakerId": "DDB-CHR-CORE-021",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-021-v3-095",
+              "delivery": "spoken"
+            },
+            {
+              "id": "021-chapter-2-opponent-victory",
+              "kind": "dialogue",
+              "text": "I will sign the correction and leave the false mark visible.",
+              "speakerId": "DDB-CHR-CORE-016",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "021-chapter-2",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "021-chapter-2-hero-payoff",
+              "kind": "dialogue",
+              "text": "Then we shall preserve the original and shelve the copy under fraudulent fiction. The distinction matters.",
+              "speakerId": "DDB-CHR-CORE-021",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "021-chapter-2",
+              "source": "new_v5_campaign_script"
+            },
+            {
+              "id": "021-chapter-2-advance",
+              "kind": "action",
+              "text": "They distinguish original records from copied signatures.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "stage_direction"
+            }
+          ],
+          "defeat": [
+            {
+              "id": "021-chapter-2-hero-defeat",
+              "kind": "dialogue",
+              "text": "Your mark is strong. Our evidence will be stronger.",
+              "speakerId": "DDB-CHR-CORE-021",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-021-v3-098",
+              "delivery": "spoken"
+            },
+            {
+              "id": "021-chapter-2-opponent-defeat",
+              "kind": "dialogue",
+              "text": "A wrong verdict deserves a second reading. Not a new victim.",
+              "speakerId": "DDB-CHR-CORE-016",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "defeat",
+              "campaignNodeId": "021-chapter-2",
+              "source": "new_v4_campaign_script"
+            }
+          ],
+          "matchTransition": {
+            "onWin": {
+              "show": "victory",
+              "next": "021-chapter-3"
+            },
+            "onLoss": {
+              "show": "defeat",
+              "next": "021-chapter-2",
+              "allowRetry": true,
+              "allowExit": true,
+              "commitProgress": false
+            }
+          }
+        }
+      },
+      {
+        "id": "021-chapter-3",
+        "order": 3,
+        "title": "The Illustrated Archive",
+        "opponentId": "DDB-CHR-CORE-010",
+        "scene": "Doodle creates an accessible zine from the verified records. The two spar to check the safety of the technique illustrations before opening the reading room.",
+        "introLineId": "DDB-CHR-CORE-021-v3-093",
+        "victoryLineId": "DDB-CHR-CORE-021-v3-096",
+        "defeatLineId": "DDB-CHR-CORE-021-v3-099",
+        "requiresNode": "021-chapter-2",
+        "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+        "script": {
+          "imageId": "021-chapter-3",
+          "preMatch": [
+            {
+              "id": "021-chapter-3-setup",
+              "kind": "narration",
+              "text": "Doodle brings a zine with a margin note explaining the guard in a way even Steve can understand.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "narrator_caption"
+            },
+            {
+              "id": "021-chapter-3-opponent-intro",
+              "kind": "dialogue",
+              "text": "I drew the forbidden technique as a stick figure. It's still got better posture than management.",
+              "speakerId": "DDB-CHR-CORE-010",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "021-chapter-3",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "021-chapter-3-hero-intro",
+              "kind": "dialogue",
+              "text": "Doodle, please do not draw the forbidden move on the cover.",
+              "speakerId": "DDB-CHR-CORE-021",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-021-v3-093",
+              "delivery": "spoken"
+            },
+            {
+              "id": "021-chapter-3-opponent-followup",
+              "kind": "dialogue",
+              "text": "I drew the technique in little boxes! I also drew your face on the book that says NO CHEWING.",
+              "speakerId": "DDB-CHR-CORE-010",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "021-chapter-3",
+              "source": "new_v5_campaign_script"
+            }
+          ],
+          "victory": [
+            {
+              "id": "021-chapter-3-hero-victory",
+              "kind": "dialogue",
+              "text": "Readable, reproducible, appallingly colorful. Approved.",
+              "speakerId": "DDB-CHR-CORE-021",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-021-v3-096",
+              "delivery": "spoken"
+            },
+            {
+              "id": "021-chapter-3-opponent-victory",
+              "kind": "dialogue",
+              "text": "The pages are going on an actual public shelf! Nobody lick them.",
+              "speakerId": "DDB-CHR-CORE-010",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "021-chapter-3",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "021-chapter-3-hero-payoff",
+              "kind": "dialogue",
+              "text": "Very good. We have expanded the readership without reducing the building to confetti. A first for this dojo.",
+              "speakerId": "DDB-CHR-CORE-021",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "021-chapter-3",
+              "source": "new_v5_campaign_script"
+            },
+            {
+              "id": "021-chapter-3-advance",
+              "kind": "action",
+              "text": "Lin opens the supervised reading room and shelves the accessible zine.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "stage_direction"
+            }
+          ],
+          "defeat": [
+            {
+              "id": "021-chapter-3-hero-defeat",
+              "kind": "dialogue",
+              "text": "Fine. The fridge will get a copy too.",
+              "speakerId": "DDB-CHR-CORE-021",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-021-v3-099",
+              "delivery": "spoken"
+            },
+            {
+              "id": "021-chapter-3-opponent-defeat",
+              "kind": "dialogue",
+              "text": "I'll correct the illustration, not erase the lesson. Another round?",
+              "speakerId": "DDB-CHR-CORE-010",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "defeat",
+              "campaignNodeId": "021-chapter-3",
+              "source": "new_v4_campaign_script"
+            }
+          ],
+          "matchTransition": {
+            "onWin": {
+              "show": "victory",
+              "next": "021-ending"
+            },
+            "onLoss": {
+              "show": "defeat",
+              "next": "021-chapter-3",
+              "allowRetry": true,
+              "allowExit": true,
+              "commitProgress": false
+            }
+          }
+        }
+      }
+    ],
+    "openingLineId": "DDB-CHR-CORE-021-v3-090",
+    "endingLineId": "DDB-CHR-CORE-021-v3-100",
+    "reward": "Character foil (proposed; no gameplay bonus)",
+    "scriptVersion": 6,
+    "format": "linear_three_encounter_micro_campaign",
+    "contentStatus": "proposed_script_ready_for_review",
+    "estimatedPresentationSeconds": {
+      "opening": [
+        6,
+        12
+      ],
+      "preMatch": [
+        15,
+        25
+      ],
+      "victory": [
+        12,
+        22
+      ],
+      "defeat": [
+        6,
+        12
+      ],
+      "ending": [
+        6,
+        12
+      ],
+      "excludesCombat": true
+    },
+    "presentationPolicy": {
+      "advance": "tap_to_advance; optional auto-advance",
+      "skip": "allow skipping or replaying all story scenes",
+      "loss": "play defeat beats, then retry same node or exit; no irreversible story state change",
+      "match": "existing duel engine, no new combat rules, effects, unlocks or difficulty changes",
+      "sceneArt": "one still per bookend and encounter; reuse encounter still for intro, victory and defeat; no other art required",
+      "caption": "Narrator text and captions render in UI, never baked into image",
+      "mobile": "use object-fit contain; no hard crop; optional blurred fill behind letterbox"
+    },
+    "openingScene": {
+      "id": "021-opening",
+      "imageId": "021-opening",
+      "beats": [
+        {
+          "id": "021-opening-narration",
+          "kind": "narration",
+          "text": "Lin discovers a catalog card marked for destruction. It is attached to the only surviving record of a person's existence.",
+          "speakerId": null,
+          "spoiler": true,
+          "delivery": "narrator_caption"
+        },
+        {
+          "id": "021-opening-hero",
+          "kind": "dialogue",
+          "text": "They are offering to replace the archive with a brochure. I am about to be very loud.",
+          "speakerId": "DDB-CHR-CORE-021",
+          "spoiler": true,
+          "sourceDialogueId": "DDB-CHR-CORE-021-v3-090",
+          "delivery": "spoken"
+        }
+      ]
+    },
+    "endingScene": {
+      "id": "021-ending",
+      "imageId": "021-ending",
+      "beats": [
+        {
+          "id": "021-ending-narration",
+          "kind": "narration",
+          "text": "Lin files Boo's borrower card under B, then puts a particularly loud book trolley on a disciplinary warning.",
+          "speakerId": null,
+          "spoiler": true,
+          "delivery": "narrator_caption"
+        },
+        {
+          "id": "021-ending-hero",
+          "kind": "dialogue",
+          "text": "Read the copies. Preserve the originals. And stop eating the corners.",
+          "speakerId": "DDB-CHR-CORE-021",
+          "spoiler": true,
+          "sourceDialogueId": "DDB-CHR-CORE-021-v3-100",
+          "delivery": "spoken"
+        }
+      ]
+    },
+    "artwork": [
+      {
+        "id": "021-opening",
+        "campaignId": "campaign-021",
+        "sceneType": "opening",
+        "title": "Opening",
+        "assetPath": "campaigns/021/021-opening.webp",
+        "status": "prompt_ready_image_not_generated",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "preferredFormat": "webp",
+        "alternateFormat": "png",
+        "reuseFor": [
+          "opening"
+        ],
+        "referenceFighters": [
+          {
+            "fighterId": "DDB-CHR-CORE-021",
+            "name": "Librarian Lin",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/librarian-lin.webp",
+            "repositoryPath": "app/assets/fighters/librarian-lin.webp",
+            "localFilename": "librarian-lin.webp",
+            "gitBlobSha": "07ef6ad9c31e88d54871478ed2a1dacfc745aa9a"
+          }
+        ],
+        "visualBrief": "Restricted archive, navy-gi librarian with scrolls and glasses, cabinet of yellowing cards and one red-tagged waiver.",
+        "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Restricted archive, navy-gi librarian with scrolls and glasses, cabinet of yellowing cards and one red-tagged waiver.\n\nCOMPOSITION: Establishing narrative tableau that shows the initiating problem, with the protagonist as the focus. Visually readable without words.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Librarian Lin: Glasses, dark bob, navy gi, burgundy sash, shushing finger, scroll and illustrated technique cards.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Library catalog drawers, original-versus-copy evidence, final return slip. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+        "generationPriority": "deferred_optional",
+        "requiredForCampaign": false,
+        "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+        "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+      },
+      {
+        "id": "021-chapter-1",
+        "campaignId": "campaign-021",
+        "sceneType": "encounter",
+        "title": "The Dead Borrower's File",
+        "assetPath": "campaigns/021/021-chapter-1.webp",
+        "status": "prompt_ready_image_not_generated",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "preferredFormat": "webp",
+        "alternateFormat": "png",
+        "reuseFor": [
+          "preMatch",
+          "victory",
+          "defeat"
+        ],
+        "referenceFighters": [
+          {
+            "fighterId": "DDB-CHR-CORE-021",
+            "name": "Librarian Lin",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/librarian-lin.webp",
+            "repositoryPath": "app/assets/fighters/librarian-lin.webp",
+            "localFilename": "librarian-lin.webp",
+            "gitBlobSha": "07ef6ad9c31e88d54871478ed2a1dacfc745aa9a"
+          },
+          {
+            "fighterId": "DDB-CHR-CORE-004",
+            "name": "Boo-Fu",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/boo-fu.webp",
+            "repositoryPath": "app/assets/fighters/boo-fu.webp",
+            "localFilename": "boo-fu.webp",
+            "gitBlobSha": "683a3b9bb75920a64585d204261ce27fe3448207"
+          }
+        ],
+        "visualBrief": "Archive reading table, hovering white ghost and Lin beside preserved waiver under glass.",
+        "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Archive reading table, hovering white ghost and Lin beside preserved waiver under glass.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted. Boo-Fu has a spectral tail rather than legs and floats.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Librarian Lin: Glasses, dark bob, navy gi, burgundy sash, shushing finger, scroll and illustrated technique cards.\n- Boo-Fu: Literal white spectral fighter in a white gi, floating tail instead of legs; punches are ectoplasmic, not a costume.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Library catalog drawers, original-versus-copy evidence, final return slip. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+        "generationPriority": "deferred_optional",
+        "requiredForCampaign": false,
+        "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+        "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+      },
+      {
+        "id": "021-chapter-2",
+        "campaignId": "campaign-021",
+        "sceneType": "encounter",
+        "title": "A Signature Is Not a Verdict",
+        "assetPath": "campaigns/021/021-chapter-2.webp",
+        "status": "prompt_ready_image_not_generated",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "preferredFormat": "webp",
+        "alternateFormat": "png",
+        "reuseFor": [
+          "preMatch",
+          "victory",
+          "defeat"
+        ],
+        "referenceFighters": [
+          {
+            "fighterId": "DDB-CHR-CORE-021",
+            "name": "Librarian Lin",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/librarian-lin.webp",
+            "repositoryPath": "app/assets/fighters/librarian-lin.webp",
+            "localFilename": "librarian-lin.webp",
+            "gitBlobSha": "07ef6ad9c31e88d54871478ed2a1dacfc745aa9a"
+          },
+          {
+            "fighterId": "DDB-CHR-CORE-016",
+            "name": "Ink Fist",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/ink-fist.webp",
+            "repositoryPath": "app/assets/fighters/ink-fist.webp",
+            "localFilename": "ink-fist.webp",
+            "gitBlobSha": "046988aa983b36010bf1dac658a137a2d2a8f49b"
+          }
+        ],
+        "visualBrief": "Archive table, Lin and Ink Fist with dark stylized ink, sealed original and stacked copies.",
+        "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Archive table, Lin and Ink Fist with dark stylized ink, sealed original and stacked copies.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Librarian Lin: Glasses, dark bob, navy gi, burgundy sash, shushing finger, scroll and illustrated technique cards.\n- Ink Fist: Dark blue tattered gi, beard, literal black ink flowing over both fists and trailing around his body.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Library catalog drawers, original-versus-copy evidence, final return slip. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+        "generationPriority": "deferred_optional",
+        "requiredForCampaign": false,
+        "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+        "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+      },
+      {
+        "id": "021-chapter-3",
+        "campaignId": "campaign-021",
+        "sceneType": "encounter",
+        "title": "The Illustrated Archive",
+        "assetPath": "campaigns/021/021-chapter-3.webp",
+        "status": "prompt_ready_image_not_generated",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "preferredFormat": "webp",
+        "alternateFormat": "png",
+        "reuseFor": [
+          "preMatch",
+          "victory",
+          "defeat"
+        ],
+        "referenceFighters": [
+          {
+            "fighterId": "DDB-CHR-CORE-021",
+            "name": "Librarian Lin",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/librarian-lin.webp",
+            "repositoryPath": "app/assets/fighters/librarian-lin.webp",
+            "localFilename": "librarian-lin.webp",
+            "gitBlobSha": "07ef6ad9c31e88d54871478ed2a1dacfc745aa9a"
+          },
+          {
+            "fighterId": "DDB-CHR-CORE-010",
+            "name": "Doodle Bopper",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/doodle-bopper.webp",
+            "repositoryPath": "app/assets/fighters/doodle-bopper.webp",
+            "localFilename": "doodle-bopper.webp",
+            "gitBlobSha": "d1ed562a93e099e57aaad17bb4e529758416a873"
+          }
+        ],
+        "visualBrief": "Open reading room, Lin and living ruled-paper Doodle, colorful zines on shelves and practice diagrams.",
+        "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Open reading room, Lin and living ruled-paper Doodle, colorful zines on shelves and practice diagrams.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Librarian Lin: Glasses, dark bob, navy gi, burgundy sash, shushing finger, scroll and illustrated technique cards.\n- Doodle Bopper: Living notebook-paper doodle, lined skin, crayon hair, blue colored-in gi with red X/O, tape patches, paperclip belt buckle.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Library catalog drawers, original-versus-copy evidence, final return slip. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+        "generationPriority": "deferred_optional",
+        "requiredForCampaign": false,
+        "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+        "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+      },
+      {
+        "id": "021-ending",
+        "campaignId": "campaign-021",
+        "sceneType": "ending",
+        "title": "Ending",
+        "assetPath": "campaigns/021/021-ending.webp",
+        "status": "prompt_ready_image_not_generated",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "preferredFormat": "webp",
+        "alternateFormat": "png",
+        "reuseFor": [
+          "ending"
+        ],
+        "referenceFighters": [
+          {
+            "fighterId": "DDB-CHR-CORE-021",
+            "name": "Librarian Lin",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/librarian-lin.webp",
+            "repositoryPath": "app/assets/fighters/librarian-lin.webp",
+            "localFilename": "librarian-lin.webp",
+            "gitBlobSha": "07ef6ad9c31e88d54871478ed2a1dacfc745aa9a"
+          }
+        ],
+        "visualBrief": "Library after hours, Lin arranging borrower card in open drawer, quiet shelves and book trolley.",
+        "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Library after hours, Lin arranging borrower card in open drawer, quiet shelves and book trolley.\n\nCOMPOSITION: Warm, ironic closing tableau emphasizing the changed situation and visual payoff. Keep the protagonist recognizable and the key prop prominent.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Librarian Lin: Glasses, dark bob, navy gi, burgundy sash, shushing finger, scroll and illustrated technique cards.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Library catalog drawers, original-versus-copy evidence, final return slip. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+        "generationPriority": "deferred_optional",
+        "requiredForCampaign": false,
+        "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+        "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+      }
+    ],
+    "scriptCounts": {
+      "encounters": 3,
+      "artPrompts": 5,
+      "newOpponentDialogue": 12,
+      "existingHeroDialogue": 11,
+      "totalDialogueCues": 26,
+      "narrativeCues": 8,
+      "totalBeats": 34,
+      "newHeroDialogue": 3
+    },
+    "rewardStatus": "Proposed character foil, no gameplay bonus; approval and implementation required.",
+    "presentation": {
+      "id": "presentation-021",
+      "style": "Library catalog drawers, original-versus-copy evidence, final return slip.",
+      "assetPolicy": "text_and_existing_portraits_first",
+      "useExistingSceneArt": true,
+      "requiredNewImages": 0,
+      "intertitles": {
+        "opening": "Accession: an endangered original",
+        "nodes": {
+          "021-chapter-1": "Record 1 · The Dead Borrower's File",
+          "021-chapter-2": "Record 2 · A Signature Is Not a Verdict",
+          "021-chapter-3": "Record 3 · The Illustrated Archive"
+        },
+        "ending": "Return slip: preserve, do not replace",
+        "postCredits": "Book returned."
+      },
+      "allowSkip": true,
+      "respectReducedMotion": true,
+      "mode": "shared_story_runner_theme",
+      "mechanicalEffect": false,
+      "templateId": "archive"
+    },
+    "postCredits": {
+      "id": "021-post-credits",
+      "unlock": {
+        "kind": "campaign_completed",
+        "fighterId": "DDB-CHR-CORE-021"
+      },
+      "optional": true,
+      "replayable": true,
+      "imageId": "021-ending",
+      "fallback": "existing_portrait_and_text",
+      "beats": [
+        {
+          "id": "021-post-credits-01",
+          "speakerId": null,
+          "kind": "narration",
+          "text": "A book on boundaries comes back with a note from Clip: UNREQUESTED HELP. She adds it to the collection under autobiography.",
+          "spoiler": true,
+          "delivery": "narrator_caption"
+        }
+      ],
+      "newArtworkRequired": false,
+      "relatedCaseFileIds": [
+        "case-unattached-original"
+      ]
+    },
+    "rewardContract": {
+      "status": "proposed_cosmetic_only",
+      "existingRewardLabel": "Character foil (proposed; no gameplay bonus)",
+      "grantOnce": true,
+      "unlockOn": "final_victory_committed",
+      "requiresEngineApproval": true,
+      "gameplayBonus": false
+    },
+    "caseFileIds": [
+      "case-unattached-original"
+    ],
+    "caseClues": [
+      {
+        "caseFileId": "case-unattached-original",
+        "incidentId": "incident-unattached-original",
+        "nodeId": "021-chapter-2",
+        "accountId": "incident-unattached-original-account-021",
+        "unlock": {
+          "kind": "campaign_node_completed",
+          "fighterId": "DDB-CHR-CORE-021",
+          "nodeId": "021-chapter-2"
+        },
+        "presentation": "optional_text_clue_after_win",
+        "newArtworkRequired": false
+      }
+    ]
+  },
+  "counts": {
+    "totalDialogue": 100,
+    "newDialogue": 97,
+    "contexts": {
+      "general": 22,
+      "rivalry_intro": 1,
+      "rivalry_exchange": 1,
+      "ally_intro": 14,
+      "first_meeting": 4,
+      "rematch": 4,
+      "tag_team": 3,
+      "boss_intro": 3,
+      "mirror_match": 3,
+      "combat": 5,
+      "taking_damage": 4,
+      "comeback": 4,
+      "victory": 6,
+      "defeat": 4,
+      "philosophy": 2,
+      "lore": 3,
+      "rare": 6,
+      "campaign_opening": 1,
+      "campaign_intro": 3,
+      "campaign_victory": 3,
+      "campaign_defeat": 3,
+      "campaign_ending": 1
+    },
+    "biographyWords": 378,
+    "relationshipCount": 6,
+    "campaignScriptDialogueCues": 26,
+    "campaignArtPrompts": 5,
+    "revisedDialogue": 12,
+    "reactiveDialogue": 10,
+    "authoredConversations": 12,
+    "revisedDialogueV6": 2
+  },
+  "coverage": {
+    "fighterId": "DDB-CHR-CORE-021",
+    "name": "Librarian Lin",
+    "lines": 100,
+    "rivals": 1,
+    "allies": 5,
+    "relationships": 6,
+    "stages": 3,
+    "artPrompts": 5,
+    "cameos": [
+      {
+        "fighterId": "DDB-CHR-CORE-003",
+        "nodeId": "003-chapter-2",
+        "title": "The Blank Register"
+      },
+      {
+        "fighterId": "DDB-CHR-CORE-004",
+        "nodeId": "004-chapter-1",
+        "title": "The File That Would Not Die"
+      },
+      {
+        "fighterId": "DDB-CHR-CORE-016",
+        "nodeId": "016-chapter-1",
+        "title": "The Original Verdict"
+      }
+    ],
+    "threads": [
+      "The impossible archive"
+    ],
+    "editedLines": 12,
+    "authoredConversations": 12,
+    "reactiveLines": 10,
+    "caseFiles": 1,
+    "incidents": 1,
+    "cardLoreLinks": 2,
+    "classifiedRecords": 2,
+    "postCredits": true,
+    "editedLinesV6": 2
+  },
+  "personalProfile": {
+    "public": {
+      "routine": "Runs a quiet room and a private index of books nobody should throw away.",
+      "greatestFear": "An original being replaced by a sanitized summary.",
+      "favoritePossession": "A single library card that still works for Boo.",
+      "guiltyPleasure": "Reads terrible romance novels inside very respectable dust jackets.",
+      "favoriteSnackOrRitual": "Tea and a quiet seat.",
+      "worstHabit": "Corrects a catalogue reference in an otherwise touching message.",
+      "embarrassingMemory": "Returned a romance novel with its respectable dust jacket inside out.",
+      "emergencyContact": {
+        "fighterId": "DDB-CHR-CORE-003",
+        "reason": "The monk understands privacy and does not fill the room with unnecessary noise."
+      }
+    },
+    "classified": [
+      {
+        "id": "DDB-CHR-CORE-021-confidential-01",
+        "classification": "confidential",
+        "unlock": {
+          "kind": "campaign_completed",
+          "fighterId": "DDB-CHR-CORE-021"
+        },
+        "text": "The quiet room has an exception for laughter, recorded in tiny handwriting.",
+        "spoiler": true
+      },
+      {
+        "id": "DDB-CHR-CORE-021-classified-01",
+        "classification": "highly_classified",
+        "unlock": {
+          "kind": "fighter_mastered",
+          "fighterId": "DDB-CHR-CORE-021",
+          "requiresCampaignCompleted": true
+        },
+        "text": "She has a locked drawer of names people asked her not to reveal. The index exists to honor that request, not to provide a plot twist.",
+        "spoiler": true
+      }
+    ],
+    "voiceGuide": "low-volume surgical deadpan, practical kindness, no exposure of protected secrets",
+    "profileStatus": "proposed_lore"
+  },
+  "authoredConversations": [
+    {
+      "id": "rel-003-021-banter-01",
+      "relationshipId": "rel-003-021",
+      "fighters": [
+        "DDB-CHR-CORE-003",
+        "DDB-CHR-CORE-021"
+      ],
+      "context": "pre_match",
+      "variant": "first_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 0
+      },
+      "turns": [
+        {
+          "id": "rel-003-021-banter-01-turn-01",
+          "speakerId": "DDB-CHR-CORE-003",
+          "targetId": "DDB-CHR-CORE-021",
+          "text": "I returned the book tomorrow.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-003-021-banter-01-turn-02",
+          "speakerId": "DDB-CHR-CORE-021",
+          "targetId": "DDB-CHR-CORE-003",
+          "text": "I have it here. No need to show off.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-003-021-banter-01-turn-03",
+          "speakerId": "DDB-CHR-CORE-003",
+          "targetId": "DDB-CHR-CORE-021",
+          "text": "The due date is at peace.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-003-021-banter-02",
+      "relationshipId": "rel-003-021",
+      "fighters": [
+        "DDB-CHR-CORE-003",
+        "DDB-CHR-CORE-021"
+      ],
+      "context": "pre_match",
+      "variant": "rematch_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 1
+      },
+      "turns": [
+        {
+          "id": "rel-003-021-banter-02-turn-01",
+          "speakerId": "DDB-CHR-CORE-021",
+          "targetId": "DDB-CHR-CORE-003",
+          "text": "There are three entries for your visit.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-003-021-banter-02-turn-02",
+          "speakerId": "DDB-CHR-CORE-003",
+          "targetId": "DDB-CHR-CORE-021",
+          "text": "Two are echoes. One is me.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-003-021-banter-02-turn-03",
+          "speakerId": "DDB-CHR-CORE-021",
+          "targetId": "DDB-CHR-CORE-003",
+          "text": "I'll charge the echoes for their own library cards.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-004-021-banter-01",
+      "relationshipId": "rel-004-021",
+      "fighters": [
+        "DDB-CHR-CORE-004",
+        "DDB-CHR-CORE-021"
+      ],
+      "context": "pre_match",
+      "variant": "first_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 0
+      },
+      "turns": [
+        {
+          "id": "rel-004-021-banter-01-turn-01",
+          "speakerId": "DDB-CHR-CORE-004",
+          "targetId": "DDB-CHR-CORE-021",
+          "text": "I need a book about surviving the afterlife.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-004-021-banter-01-turn-02",
+          "speakerId": "DDB-CHR-CORE-021",
+          "targetId": "DDB-CHR-CORE-004",
+          "text": "Second shelf. The author is unreliable.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-004-021-banter-01-turn-03",
+          "speakerId": "DDB-CHR-CORE-004",
+          "targetId": "DDB-CHR-CORE-021",
+          "text": "So am I. We'll get along.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-004-021-banter-02",
+      "relationshipId": "rel-004-021",
+      "fighters": [
+        "DDB-CHR-CORE-004",
+        "DDB-CHR-CORE-021"
+      ],
+      "context": "pre_match",
+      "variant": "rematch_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 1
+      },
+      "turns": [
+        {
+          "id": "rel-004-021-banter-02-turn-01",
+          "speakerId": "DDB-CHR-CORE-021",
+          "targetId": "DDB-CHR-CORE-004",
+          "text": "Your library card is still active.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-004-021-banter-02-turn-02",
+          "speakerId": "DDB-CHR-CORE-004",
+          "targetId": "DDB-CHR-CORE-021",
+          "text": "That's the first thing anybody has called active in years.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-004-021-banter-02-turn-03",
+          "speakerId": "DDB-CHR-CORE-021",
+          "targetId": "DDB-CHR-CORE-004",
+          "text": "Please do not celebrate by going through the stacks.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-010-021-banter-01",
+      "relationshipId": "rel-010-021",
+      "fighters": [
+        "DDB-CHR-CORE-010",
+        "DDB-CHR-CORE-021"
+      ],
+      "context": "pre_match",
+      "variant": "first_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 0
+      },
+      "turns": [
+        {
+          "id": "rel-010-021-banter-01-turn-01",
+          "speakerId": "DDB-CHR-CORE-010",
+          "targetId": "DDB-CHR-CORE-021",
+          "text": "I made a picture book out of the old application forms.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-010-021-banter-01-turn-02",
+          "speakerId": "DDB-CHR-CORE-021",
+          "targetId": "DDB-CHR-CORE-010",
+          "text": "Good. Keep the original text visible.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-010-021-banter-01-turn-03",
+          "speakerId": "DDB-CHR-CORE-010",
+          "targetId": "DDB-CHR-CORE-021",
+          "text": "Can the margin have a dragon?",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-010-021-banter-02",
+      "relationshipId": "rel-010-021",
+      "fighters": [
+        "DDB-CHR-CORE-010",
+        "DDB-CHR-CORE-021"
+      ],
+      "context": "pre_match",
+      "variant": "rematch_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 1
+      },
+      "turns": [
+        {
+          "id": "rel-010-021-banter-02-turn-01",
+          "speakerId": "DDB-CHR-CORE-021",
+          "targetId": "DDB-CHR-CORE-010",
+          "text": "Your new comic is filed under illustrated testimony.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-010-021-banter-02-turn-02",
+          "speakerId": "DDB-CHR-CORE-010",
+          "targetId": "DDB-CHR-CORE-021",
+          "text": "That sounds like a dragon should be holding a gavel.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-010-021-banter-02-turn-03",
+          "speakerId": "DDB-CHR-CORE-021",
+          "targetId": "DDB-CHR-CORE-010",
+          "text": "Only if it returns the gavel by closing time.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-016-021-banter-01",
+      "relationshipId": "rel-016-021",
+      "fighters": [
+        "DDB-CHR-CORE-016",
+        "DDB-CHR-CORE-021"
+      ],
+      "context": "pre_match",
+      "variant": "first_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 0
+      },
+      "turns": [
+        {
+          "id": "rel-016-021-banter-01-turn-01",
+          "speakerId": "DDB-CHR-CORE-016",
+          "targetId": "DDB-CHR-CORE-021",
+          "text": "This signature is mine. The verdict is not.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-016-021-banter-01-turn-02",
+          "speakerId": "DDB-CHR-CORE-021",
+          "targetId": "DDB-CHR-CORE-016",
+          "text": "Then I will preserve both records.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-016-021-banter-01-turn-03",
+          "speakerId": "DDB-CHR-CORE-016",
+          "targetId": "DDB-CHR-CORE-021",
+          "text": "Leave the space between them visible.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-016-021-banter-02",
+      "relationshipId": "rel-016-021",
+      "fighters": [
+        "DDB-CHR-CORE-016",
+        "DDB-CHR-CORE-021"
+      ],
+      "context": "pre_match",
+      "variant": "rematch_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 1
+      },
+      "turns": [
+        {
+          "id": "rel-016-021-banter-02-turn-01",
+          "speakerId": "DDB-CHR-CORE-021",
+          "targetId": "DDB-CHR-CORE-016",
+          "text": "The original cannot be quietly removed.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-016-021-banter-02-turn-02",
+          "speakerId": "DDB-CHR-CORE-016",
+          "targetId": "DDB-CHR-CORE-021",
+          "text": "Write the correction in the margin.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-016-021-banter-02-turn-03",
+          "speakerId": "DDB-CHR-CORE-021",
+          "targetId": "DDB-CHR-CORE-016",
+          "text": "I will catalogue the margin as part of the original.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-021-026-banter-01",
+      "relationshipId": "rel-021-026",
+      "fighters": [
+        "DDB-CHR-CORE-021",
+        "DDB-CHR-CORE-026"
+      ],
+      "context": "pre_match",
+      "variant": "first_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 0
+      },
+      "turns": [
+        {
+          "id": "rel-021-026-banter-01-turn-01",
+          "speakerId": "DDB-CHR-CORE-021",
+          "targetId": "DDB-CHR-CORE-026",
+          "text": "Your unsolicited help has reorganized my card catalogue.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-021-026-banter-01-turn-02",
+          "speakerId": "DDB-CHR-CORE-026",
+          "targetId": "DDB-CHR-CORE-021",
+          "text": "I improved discoverability.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-021-026-banter-01-turn-03",
+          "speakerId": "DDB-CHR-CORE-021",
+          "targetId": "DDB-CHR-CORE-026",
+          "text": "The dictionary is now filed under HELP!",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-021-026-banter-02",
+      "relationshipId": "rel-021-026",
+      "fighters": [
+        "DDB-CHR-CORE-021",
+        "DDB-CHR-CORE-026"
+      ],
+      "context": "pre_match",
+      "variant": "rematch_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 1
+      },
+      "turns": [
+        {
+          "id": "rel-021-026-banter-02-turn-01",
+          "speakerId": "DDB-CHR-CORE-026",
+          "targetId": "DDB-CHR-CORE-021",
+          "text": "I found six errors in your borrowing system.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-021-026-banter-02-turn-02",
+          "speakerId": "DDB-CHR-CORE-021",
+          "targetId": "DDB-CHR-CORE-026",
+          "text": "One is your overdue book.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-021-026-banter-02-turn-03",
+          "speakerId": "DDB-CHR-CORE-026",
+          "targetId": "DDB-CHR-CORE-021",
+          "text": "I was hoping you wouldn't discover that feature.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-021-024-banter-01",
+      "relationshipId": "rel-021-024",
+      "fighters": [
+        "DDB-CHR-CORE-021",
+        "DDB-CHR-CORE-024"
+      ],
+      "context": "pre_match",
+      "variant": "first_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 0
+      },
+      "turns": [
+        {
+          "id": "rel-021-024-banter-01-turn-01",
+          "speakerId": "DDB-CHR-CORE-021",
+          "targetId": "DDB-CHR-CORE-024",
+          "text": "The quiet room is reserved. No amplified sound.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-021-024-banter-01-turn-02",
+          "speakerId": "DDB-CHR-CORE-024",
+          "targetId": "DDB-CHR-CORE-021",
+          "text": "(mimes a brass band, then lowers an imaginary volume knob)",
+          "delivery": "silent_gesture_or_written_note"
+        },
+        {
+          "id": "rel-021-024-banter-01-turn-03",
+          "speakerId": "DDB-CHR-CORE-021",
+          "targetId": "DDB-CHR-CORE-024",
+          "text": "Excellent. The neighbors have not complained.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-021-024-banter-02",
+      "relationshipId": "rel-021-024",
+      "fighters": [
+        "DDB-CHR-CORE-021",
+        "DDB-CHR-CORE-024"
+      ],
+      "context": "pre_match",
+      "variant": "rematch_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 1
+      },
+      "turns": [
+        {
+          "id": "rel-021-024-banter-02-turn-01",
+          "speakerId": "DDB-CHR-CORE-024",
+          "targetId": "DDB-CHR-CORE-021",
+          "text": "(holds a sign reading RETURNED ON TIME, presents an invisible book)",
+          "delivery": "silent_gesture_or_written_note"
+        },
+        {
+          "id": "rel-021-024-banter-02-turn-02",
+          "speakerId": "DDB-CHR-CORE-021",
+          "targetId": "DDB-CHR-CORE-024",
+          "text": "I have no record of that title.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-021-024-banter-02-turn-03",
+          "speakerId": "DDB-CHR-CORE-024",
+          "targetId": "DDB-CHR-CORE-021",
+          "text": "(mimes an entire library shelf falling over, catches it silently)",
+          "delivery": "silent_gesture_or_written_note"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    }
+  ],
+  "reactiveDialogue": [
+    {
+      "id": "DDB-CHR-CORE-021-v6-reactive-first_win",
+      "fighterId": "DDB-CHR-CORE-021",
+      "triggerId": "first_win",
+      "event": "post_win",
+      "text": "First accession. Please do not dog-ear it.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-021-v6-reactive-loss_streak",
+      "fighterId": "DDB-CHR-CORE-021",
+      "triggerId": "loss_streak",
+      "event": "post_loss",
+      "text": "Same chapter, six editions. Try a different book.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-021-v6-reactive-rival_win_streak",
+      "fighterId": "DDB-CHR-CORE-021",
+      "triggerId": "rival_win_streak",
+      "event": "post_win",
+      "text": "Their borrowing record has become an entire shelf.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-021-v6-reactive-one_hp_win",
+      "fighterId": "DDB-CHR-CORE-021",
+      "triggerId": "one_hp_win",
+      "event": "post_win",
+      "text": "One page remains. Handle with care.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-021-v6-reactive-defensive_opponent",
+      "fighterId": "DDB-CHR-CORE-021",
+      "triggerId": "defensive_opponent",
+      "event": "in_match",
+      "text": "A closed book is not an argument.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-021-v6-reactive-long_match",
+      "fighterId": "DDB-CHR-CORE-021",
+      "triggerId": "long_match",
+      "event": "in_match",
+      "text": "The reading room closes in four minutes. Or did, forty minutes ago.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-021-v6-reactive-mastered_opponent",
+      "fighterId": "DDB-CHR-CORE-021",
+      "triggerId": "mastered_opponent",
+      "event": "post_win",
+      "text": "An impressive bibliography. Weak thesis.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-021-v6-reactive-opponent_campaign_complete",
+      "fighterId": "DDB-CHR-CORE-021",
+      "triggerId": "opponent_campaign_complete",
+      "event": "pre_match",
+      "text": "I read your original file. The summary omitted the interesting part.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-021-v6-reactive-returning_player",
+      "fighterId": "DDB-CHR-CORE-021",
+      "triggerId": "returning_player",
+      "event": "pre_match",
+      "text": "Welcome back. The overdue notice is purely ceremonial.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-021-v6-reactive-comeback_win",
+      "fighterId": "DDB-CHR-CORE-021",
+      "triggerId": "comeback_win",
+      "event": "post_win",
+      "text": "New edition. Same author. Better conclusion.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    }
+  ],
+  "incidentIds": [
+    "incident-unattached-original"
+  ],
+  "caseFileIds": [
+    "case-unattached-original"
+  ],
+  "cardLoreLinks": [
+    {
+      "id": "card-lore-021-loc-core-039",
+      "fighterId": "DDB-CHR-CORE-021",
+      "cardCatalogId": "DDB-LOC-CORE-039",
+      "cardNameHint": "Public Library",
+      "relationship": "caretaker",
+      "lore": "Lin maintains a quiet corner with the original technique records and a carefully protected restricted shelf.",
+      "evidence": {
+        "repository": "NullableNinja/dojo-deckbuilder",
+        "ref": "main",
+        "artPath": "app/assets/cards/locations/ddb-loc-core-039_public-library.webp",
+        "artFilenameListed": true,
+        "canonicalCatalogMembershipVerified": false
+      },
+      "status": "proposed_pending_canonical_catalog_validation",
+      "mechanicalEffect": false,
+      "unlock": {
+        "kind": "fighter_discovered",
+        "fighterId": "DDB-CHR-CORE-021"
+      }
+    },
+    {
+      "id": "card-lore-021-kat-core-020",
+      "fighterId": "DDB-CHR-CORE-021",
+      "cardCatalogId": "DDB-KAT-CORE-020",
+      "cardNameHint": "Folding Rulebook Stance",
+      "relationship": "archivist",
+      "lore": "She preserves an early annotated guide that explains the distinction between the text and its later interpretations.",
+      "evidence": {
+        "repository": "NullableNinja/dojo-deckbuilder",
+        "ref": "main",
+        "artPath": "app/assets/cards/katas/DDB-KAT-CORE-020_Folding_Rulebook_Stance.webp",
+        "artFilenameListed": true,
+        "canonicalCatalogMembershipVerified": false
+      },
+      "status": "proposed_pending_canonical_catalog_validation",
+      "mechanicalEffect": false,
+      "unlock": {
+        "kind": "fighter_discovered",
+        "fighterId": "DDB-CHR-CORE-021"
+      }
+    }
+  ]
+}

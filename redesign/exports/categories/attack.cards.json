@@ -49,6 +49,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Borrow an unknown future card for a larger defensive hand.",
         "Playtest Focus": "No immediate draw, and an empty deck produces no delivery.",
+        "Trigger / Requirement": "AFTER RESOLVING",
+        "Limit": "DELIVERY AT HIDE",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -81,6 +83,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "A documented earlier rejection lets the appeal impose a small economic consequence through another Block.",
         "Playtest Focus": "No effect without an earlier Block; Denied is capped at one and never cancels a card's rules.",
+        "Trigger / Requirement": "AFTER RESOLVING",
+        "Limit": "AN EARLIER CASE REQUIRED",
         "Attack Power": "2"
       },
       "buildPaths": [
@@ -162,6 +166,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Unclip an accessory without permanently destroying the opponent's purchase.",
         "Playtest Focus": "Needs a Hit; Weapons and Armor cannot be returned this way.",
+        "Trigger / Requirement": "ON HIT",
+        "Limit": "UNCLIP ONE ACCESSORY",
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
@@ -218,6 +224,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Stack a confidential two-card packet to recover the backfist and an old guard.",
         "Playtest Focus": "No immediate draw; it fixes your next two draws and requires a Defense in discard.",
+        "Trigger / Requirement": "AFTER RESOLVING",
+        "Limit": "ONCE PER TURN",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -250,6 +258,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Choose immediate buying power at the cost of a damage threshold.",
         "Playtest Focus": "Lowering power may turn a Hit into a Block.",
+        "Trigger / Requirement": "ON DECLARE",
+        "Limit": "SPEND LESS, HIT LESS",
         "Attack Power": "3"
       },
       "buildPaths": [
@@ -331,6 +341,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Tie up a ready exhaust ability before it can answer this strike.",
         "Playtest Focus": "Exhausting never removes passive ATK or Armor DEF; no effect on already exhausted equipment.",
+        "Trigger / Requirement": "ON DECLARE",
+        "Limit": "TANGLE ONE ACTIVATION",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -388,6 +400,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "A landed callback lets you resubmit one earlier failed Attack.",
         "Playtest Focus": "This must Hit and the earlier card must still be in play.",
+        "Trigger / Requirement": "ON HIT",
+        "Limit": "REOPEN ONE REJECTED CASE",
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
@@ -445,6 +459,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use an unplayed heavy form now while preserving it as the next draw.",
         "Playtest Focus": "Ties up another hand card, copies no rules or zone, and produces no Focus.",
+        "Trigger / Requirement": "ON DECLARE",
+        "Limit": "FILE ONE ATTACK ON TOP",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -502,6 +518,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Turn a broad tour of earlier zones into the final wheel of pressure.",
         "Playtest Focus": "Low base Power, no printed Focus, and no scaling beyond three zones.",
+        "Trigger / Requirement": "ON DECLARE",
+        "Limit": "MAX PLUS THREE",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -559,6 +577,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Cash a genuine breakthrough into two cards and permanently consume the finisher.",
         "Playtest Focus": "Heavy protection prevents both the damage threshold and the draw; a successful breakthrough removes the card.",
+        "Trigger / Requirement": "ON A BIG HIT",
+        "Limit": "SINGLE BREAKTHROUGH",
         "Attack Power": "5"
       },
       "deck": "Technique Deck",
@@ -615,6 +635,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Lower the delivery endpoint to escape Head Armor at a small power cost.",
         "Playtest Focus": "The committed guard still works; you cannot switch back or choose Mid.",
+        "Trigger / Requirement": "BEFORE FINAL TOTALS",
+        "Limit": "ONE LOWER REVISION",
         "Attack Power": "4"
       },
       "deck": "Technique Deck",
@@ -672,6 +694,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Return a used drill to the circulation route while drawing a new option.",
         "Playtest Focus": "Needs a Kata already in play and the shared once-per-turn recycling allowance.",
+        "Trigger / Requirement": "AFTER RESOLVING",
+        "Limit": "ONCE PER TURN",
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
@@ -729,6 +753,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Ask for defensive information or a once-per-turn Flow draw.",
         "Playtest Focus": "The target chooses what to reveal and can decline once your Flow draw is already spent.",
+        "Trigger / Requirement": "BEFORE REACTIONS",
+        "Limit": "SHOW A GUARD OR GIVE FLOW",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -761,6 +787,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Exchange an existing slippery vulnerability for a bounded next-attack disruption.",
         "Playtest Focus": "Needs Wet Floor and a Hit; converting it removes its DEF penalty.",
+        "Trigger / Requirement": "ON HIT",
+        "Limit": "CONVERT WET FLOOR",
         "Attack Power": "3"
       },
       "buildPaths": [
@@ -817,6 +845,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Pay an extra hand option to prepare a larger one-Hit vulnerability.",
         "Playtest Focus": "The first hit needs to land and the next guard can postpone the cash-out; the status expires.",
+        "Trigger / Requirement": "ON HIT",
+        "Limit": "ONE CREASE · OPTIONAL SECOND",
         "Attack Power": "2"
       },
       "buildPaths": [
@@ -899,6 +929,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Commit the rest of the turn's hand for a capped finishing blow.",
         "Playtest Focus": "Sacrifices all remaining options and may still be Blocked.",
+        "Trigger / Requirement": "ON DECLARE",
+        "Limit": "COMMIT THE WHOLE DESK",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -956,6 +988,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Buy reliable capped pressure instead of an uncapped burst finisher.",
         "Playtest Focus": "Armor and Guard still work; the damage ceiling limits Weapon scaling.",
+        "Trigger / Requirement": "DURING COMBAT",
+        "Limit": "THREE POINTS · MAX TWO",
         "Attack Power": "1"
       },
       "deck": "Technique Deck",
@@ -1012,6 +1046,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Push an armed opponent out of weapon range for one follow-up.",
         "Playtest Focus": "Does not reduce Character ATK or prevent the next Attack.",
+        "Trigger / Requirement": "ON HIT",
+        "Limit": "KEEP ONE WEAPON OUT",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -1069,6 +1105,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Recover the specific guard used to earn a legal counterattack.",
         "Playtest Focus": "Requires a real Block, your unused Reversal and the guard still in discard.",
+        "Trigger / Requirement": "ON REVERSAL",
+        "Limit": "HOLD THE DOOR",
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
@@ -1101,6 +1139,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Choose when to abandon the current global battlefield.",
         "Playtest Focus": "Requires a Hit and may reveal a worse Location for you.",
+        "Trigger / Requirement": "ON HIT",
+        "Limit": "ONCE PER TURN",
         "Attack Power": "2"
       },
       "buildPaths": [
@@ -1182,6 +1222,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Offer the defender a choice between taking damage and allowing your recovery.",
         "Playtest Focus": "No healing above Max HP and no recovery from a Hit; a full-health attacker gets no extra value.",
+        "Trigger / Requirement": "IF BLOCKED",
+        "Limit": "A COMFORTING THUD",
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
@@ -1239,6 +1281,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Save the executive entrance for after a real opening Attack.",
         "Playtest Focus": "Zero printed Focus and much weaker when forced to open with it.",
+        "Trigger / Requirement": "IF THIS OPENS YOUR YELL",
+        "Limit": "LOSE THREE POWER",
         "Attack Power": "5"
       },
       "deck": "Technique Deck",
@@ -1296,6 +1340,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Fund purchases by landing a real audit on an equipped opponent.",
         "Playtest Focus": "Equipment makes landing the Hit harder; no bonus Focus off turn or against an unequipped target.",
+        "Trigger / Requirement": "ON HIT",
+        "Limit": "MAX TWO REIMBURSEMENTS",
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
@@ -1328,6 +1374,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Send a small tax ahead of the next guard rather than forcing a discard.",
         "Playtest Focus": "The target chooses the cheaper payment and can wait until the notice expires.",
+        "Trigger / Requirement": "AFTER RESOLVING",
+        "Limit": "PAY OR APPEAL",
         "Attack Power": "2"
       },
       "buildPaths": [
@@ -1385,6 +1433,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Change which Armor applies without invalidating a committed guard.",
         "Playtest Focus": "Costs a hand card; the Defense retains its Guard and no extra Attack is created.",
+        "Trigger / Requirement": "BEFORE FINAL TOTALS",
+        "Limit": "ONE FALSE ALARM",
         "Attack Power": "2"
       },
       "buildPaths": [
@@ -1466,6 +1516,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Open weakly to edit the rest of the turn's hand.",
         "Playtest Focus": "Low damage and zero printed Focus; the editing fails after any earlier Attack play.",
+        "Trigger / Requirement": "AFTER RESOLVING",
+        "Limit": "FIRST ATTACK ONLY",
         "Attack Power": "1"
       },
       "deck": "Technique Deck",
@@ -1523,6 +1575,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Mark a seam for a future strike that can exploit it.",
         "Playtest Focus": "The setup must Hit through current protection; the follow-up must keep opponent and zone.",
+        "Trigger / Requirement": "ON HIT",
+        "Limit": "MARK ONE ARMOR PIECE",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -1579,6 +1633,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "A real follow-up repeats the substance of an earlier message: invest in one strong printed Attack and send its power again.",
         "Playtest Focus": "It cannot open a turn, change opponents, copy another Memo, copy a payoff, or repeat a transient buff. It generates no Focus.",
+        "Trigger / Requirement": "AFTER AN ATTACK",
+        "Limit": "COPY POWER + ZONE",
         "Attack Power": "Copy"
       },
       "deck": "Technique Deck",
@@ -1586,7 +1642,7 @@
       "catalogId": "DDB-ATK-CORE-003",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v2-playtest-01"
     },
     {
       "id": "paper-fu-proposal-ddb-atk-ppr-011",
@@ -1611,6 +1667,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Make an actual draw provide evidence for a small precision bonus.",
         "Playtest Focus": "Needs the drawn card still in hand; looked-at or returned cards are not draws.",
+        "Trigger / Requirement": "BEFORE COMBAT",
+        "Limit": "CITE A REAL DRAW",
         "Attack Power": "1"
       },
       "buildPaths": [
@@ -1693,6 +1751,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Force evidence of a real guard or inspect beneath the helmet.",
         "Playtest Focus": "A revealed Defense stays in hand and Head-slot bypass does not touch other Armor.",
+        "Trigger / Requirement": "BEFORE REACTIONS",
+        "Limit": "SHOW YOUR CLEARANCE",
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
@@ -1750,6 +1810,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Find a setup drill while arranging the next draws.",
         "Playtest Focus": "Little immediate damage or Focus; no hand gain if the inspected cards contain no Kata.",
+        "Trigger / Requirement": "AFTER RESOLVING",
+        "Limit": "FIND ONE DRILL",
         "Attack Power": "1"
       },
       "deck": "Technique Deck",
@@ -1807,6 +1869,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Commit two actual hand cards to a consecutive three-attack work queue.",
         "Playtest Focus": "Reveals and commits both follow-ups; a KO or legality change can waste them.",
+        "Trigger / Requirement": "ON DECLARE",
+        "Limit": "COMMIT TWO FOLLOW-UPS",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -1839,6 +1903,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Turn the pouch into power that can break a guard before a Hit exists.",
         "Playtest Focus": "Removes the target's debuff even if the stronger strike is Blocked.",
+        "Trigger / Requirement": "BEFORE COMBAT",
+        "Limit": "TEAR BEFORE THE TOTAL",
         "Attack Power": "2"
       },
       "buildPaths": [
@@ -1920,6 +1986,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Make a faster defender reconsider spending their one extra step.",
         "Playtest Focus": "No bonus if they keep Tempo; a large enough Defense still works.",
+        "Trigger / Requirement": "WHEN THEY SPEND TEMPO",
+        "Limit": "CATCH THE EXTRA STEP",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -1977,6 +2045,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Trade current damage for removing protection even when the strike cannot Hit.",
         "Playtest Focus": "The lost Power applies before damage; Guard and Character DEF remain.",
+        "Trigger / Requirement": "ON DECLARE",
+        "Limit": "OPEN UP TO TWO FOLDERS",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -2033,6 +2103,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Alternate the high and low letterhead edges for Flow.",
         "Playtest Focus": "Cannot declare Mid and gains no Flow after a Mid Attack or as an opener.",
+        "Trigger / Requirement": "ON DECLARE",
+        "Limit": "HIGH OR LOW ONLY",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -2065,6 +2137,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Convert a Weapon stuck in hand into a one-strike shipment and replacement card.",
         "Playtest Focus": "Consumes a real Weapon card from hand and grants none of its other abilities.",
+        "Trigger / Requirement": "ON DECLARE",
+        "Limit": "EXPEDITE ONE WEAPON",
         "Attack Power": "2"
       },
       "buildPaths": [
@@ -2148,6 +2222,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend a ready Weapon activation for a theatrical burst.",
         "Playtest Focus": "Competes with the Weapon's own exhaust ability and requires it ready and equipped.",
+        "Trigger / Requirement": "ON DECLARE",
+        "Limit": "EXHAUST ONE WEAPON",
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
@@ -2180,6 +2256,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Cut around one panel rather than through the entire suit: select the largest matching Armor contribution.",
         "Playtest Focus": "Multiple matching pieces still protect the remaining seams. Guard and Character DEF are untouched.",
+        "Trigger / Requirement": "ON DECLARE",
+        "Limit": "ONE ARMOR PIECE",
         "Attack Power": "2"
       },
       "buildPaths": [
@@ -2212,7 +2290,7 @@
       "catalogId": "DDB-ATK-CORE-002",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v2-playtest-01"
     },
     {
       "id": "technique-deck-485-certified-palm-stamp",
@@ -2237,6 +2315,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Show a real defensive witness instead of consuming it.",
         "Playtest Focus": "Reveals defensive information and needs another card in hand.",
+        "Trigger / Requirement": "BEFORE COMBAT",
+        "Limit": "WITNESS REQUIRED",
         "Attack Power": "2"
       },
       "buildPaths": [
@@ -2318,6 +2398,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend an accessory activation to change attack height and seek a Flow draw.",
         "Playtest Focus": "Competes with the Gear's own activation and requires it ready.",
+        "Trigger / Requirement": "ON DECLARE",
+        "Limit": "EXHAUST ONE GEAR",
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
@@ -2374,6 +2456,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Trade an Attack now for a protected option in the next hand.",
         "Playtest Focus": "No immediate card gain or damage rider; it delays a useful Attack.",
+        "Trigger / Requirement": "AFTER RESOLVING",
+        "Limit": "LEAVE A MESSAGE",
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
@@ -2431,6 +2515,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Trade a future strike for a drill already used or discarded.",
         "Playtest Focus": "No net hand gain; you must have both an Attack to discard and a Kata to recover.",
+        "Trigger / Requirement": "AFTER RESOLVING",
+        "Limit": "SEND AN ATTACK, GET A DRILL",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -2488,6 +2574,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Divert purchasing power into a capped finishing strike.",
         "Playtest Focus": "Spending Focus reduces this turn's Market budget; Guard and Armor still answer the investment.",
+        "Trigger / Requirement": "ON DECLARE",
+        "Limit": "SPEND UP TO THREE FOCUS",
         "Attack Power": "4"
       },
       "deck": "Technique Deck",
@@ -2520,6 +2608,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Trade the remaining speed buff and pending delivery benefit for two cards now.",
         "Playtest Focus": "Needs a Hit and your own Rush Order; cashing it removes future benefits.",
+        "Trigger / Requirement": "ON HIT",
+        "Limit": "CASH YOUR RUSH ORDER",
         "Attack Power": "3"
       },
       "buildPaths": [
@@ -2576,6 +2666,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Finish the attack sequence to receive two remaining economic or setup options.",
         "Playtest Focus": "The new cards cannot continue the attack chain this Yell.",
+        "Trigger / Requirement": "EMPTY HAND AT DECLARATION",
+        "Limit": "CLOSE THE COMBAT SHIFT",
         "Attack Power": "4"
       },
       "buildPaths": [
@@ -2633,6 +2725,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Turn a prepared crease into pre-defense power rather than relying on post-defense vulnerability.",
         "Playtest Focus": "Spends the status before knowing if the strike will Hit; printed Power and Focus are low.",
+        "Trigger / Requirement": "BEFORE COMBAT",
+        "Limit": "CASH UP TO TWO CREASES",
         "Attack Power": "2"
       },
       "buildPaths": [
@@ -2714,6 +2808,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Convert known top-deck Attack density into a stronger paper storm.",
         "Playtest Focus": "Mills useful draws and may reveal no Attacks; an empty deck supplies nothing.",
+        "Trigger / Requirement": "ON DECLARE",
+        "Limit": "MILL THREE · MAX PLUS THREE",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -2770,6 +2866,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "End an attack sequence behind one temporary protective partition.",
         "Playtest Focus": "The benefit ends if you keep attacking and only protects against one incoming Attack.",
+        "Trigger / Requirement": "AFTER RESOLVING",
+        "Limit": "HOLD YOUR GROUND",
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
@@ -2802,6 +2900,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Jam an unused fast-lane token into a small first-play jolt.",
         "Playtest Focus": "They may spend Tempo legally on their Defense to avoid the rider; a Block also stops it.",
+        "Trigger / Requirement": "ON HIT",
+        "Limit": "CATCH UNUSED TEMPO",
         "Attack Power": "3"
       },
       "buildPaths": [
@@ -2884,6 +2984,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Keep the inspected card or exchange a known hand option for it.",
         "Playtest Focus": "No net hand gain; an empty deck gives no exchange.",
+        "Trigger / Requirement": "AFTER RESOLVING",
+        "Limit": "SWAP ONE CELL",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -2941,6 +3043,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "A rejected popup becomes a known upcoming draw rather than a shuffled-away card.",
         "Playtest Focus": "It occupies the next draw and gives no immediate replacement by itself.",
+        "Trigger / Requirement": "IF BLOCKED",
+        "Limit": "PUT IT BACK ON TOP",
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
@@ -2973,6 +3077,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "A rejected application comes straight back: force the defender to cover two strikes, or accept a small first Hit that prevents resubmission.",
         "Playtest Focus": "Both strikes must stay High. Passive protection applies twice; a defender may choose to take the small first Hit rather than trigger the repeat.",
+        "Trigger / Requirement": "IF BLOCKED",
+        "Limit": "RESUBMIT ONCE",
         "Attack Power": "2"
       },
       "buildPaths": [
@@ -3005,7 +3111,7 @@
       "catalogId": "DDB-ATK-CORE-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v2-playtest-01"
     },
     {
       "id": "technique-deck-487-punch-clock-uppercut",
@@ -3030,6 +3136,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Clock in an opening strike to strengthen two later actual plays.",
         "Playtest Focus": "Needs additional Attacks and does not help this strike or repeated strikes.",
+        "Trigger / Requirement": "AFTER RESOLVING",
+        "Limit": "TWO CLOCK TOKENS",
         "Attack Power": "2"
       },
       "buildPaths": [
@@ -3110,6 +3218,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "A slower fighter can pay a card to challenge one fast defensive response.",
         "Playtest Focus": "Needs a genuinely faster target and consumes another card; Armor and Guard remain.",
+        "Trigger / Requirement": "ON DECLARE",
+        "Limit": "CHALLENGE A FASTER TARGET",
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
@@ -3142,6 +3252,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Redeem one hand option into purchasing power after earning a small Hit.",
         "Playtest Focus": "Low Power makes the Hit conditional; bottom-decking still costs a hand option.",
+        "Trigger / Requirement": "ON HIT",
+        "Limit": "ONCE PER TURN",
         "Attack Power": "1"
       },
       "buildPaths": [
@@ -3198,6 +3310,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Choose between recycling baggage for Flow and useful material for damage.",
         "Playtest Focus": "Both options return a card to your future deck; Flow may already be spent.",
+        "Trigger / Requirement": "BEFORE COMBAT",
+        "Limit": "JUNK FOR FLOW · OTHER FOR POWER",
         "Attack Power": "2"
       },
       "buildPaths": [
@@ -3278,6 +3392,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Pick the thicker protective layer instead of receiving blanket bypass.",
         "Playtest Focus": "Character DEF remains intact; split protection resists the cut.",
+        "Trigger / Requirement": "ON DECLARE",
+        "Limit": "CUT ONE LAYER",
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
@@ -3337,6 +3453,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Invest one purchasing token in a strike with a refund only if it fails.",
         "Playtest Focus": "A Hit keeps the Focus spent; the defender can accept damage to deny the refund.",
+        "Trigger / Requirement": "ON DECLARE",
+        "Limit": "ONE-FOCUS DEPOSIT",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -3391,6 +3509,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Turn a clean Hit into a small interruption across the opposing desks.",
         "Playtest Focus": "No extra effect in a duel with only one opposing active fighter.",
+        "Trigger / Requirement": "ON HIT",
+        "Limit": "OTHER ACTIVE FIGHTERS",
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
@@ -3448,6 +3568,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Return discarded baggage as a known future draw.",
         "Playtest Focus": "Requires a Hit and Junk in the target's discard; it destroys nothing.",
+        "Trigger / Requirement": "ON HIT",
+        "Limit": "ONCE PER TURN",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -3505,6 +3627,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Let a low-ATK fighter borrow a strong opponent's printed attack stat.",
         "Playtest Focus": "Mandatory substitution can be worse against a weak attacker, and Weapon bonuses are excluded.",
+        "Trigger / Requirement": "DURING COMBAT",
+        "Limit": "BILL THEIR PRINTED ATK",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -3562,6 +3686,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Give a normally fixed-zone follow-up a deliberately different exit.",
         "Playtest Focus": "It does not add damage or draw cards, and you cannot retain the permission for a later turn.",
+        "Trigger / Requirement": "AFTER RESOLVING",
+        "Limit": "EXIT THROUGH ANOTHER ZONE",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -3618,6 +3744,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "A full hand stretches for damage; a smaller hand rebounds into Flow.",
         "Playtest Focus": "The low base Power matters when Flow has already drawn its once-per-turn card.",
+        "Trigger / Requirement": "ON DECLARE",
+        "Limit": "STRETCH OR REBOUND",
         "Attack Power": "1"
       },
       "deck": "Technique Deck",
@@ -3676,6 +3804,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "A successful straight buys an informed replacement rather than a blind draw.",
         "Playtest Focus": "A Block prevents the selection; a nearly empty deck offers little choice.",
+        "Trigger / Requirement": "ON HIT",
+        "Limit": "KEEP ONE OF TWO",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -3706,6 +3836,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Cash in the exact successful defense against the opponent it stopped.",
         "Playtest Focus": "Requires a prior Block and the original Defense still in discard.",
+        "Trigger / Requirement": "ON DECLARE",
+        "Limit": "TICKET ALREADY OPEN",
         "Attack Power": "3"
       },
       "buildPaths": [
@@ -3788,6 +3920,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Remove real starter baggage while converting it into a stronger palm.",
         "Playtest Focus": "Needs Junk in hand and offers no replacement card or printed Focus.",
+        "Trigger / Requirement": "ON DECLARE",
+        "Limit": "RETIRE ONE BAD HABIT",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -3820,6 +3954,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "A light memo introduces a bounded cost for the opponent's next attacks.",
         "Playtest Focus": "Very low Power must still beat Character DEF, Armor and Guard to apply anything.",
+        "Trigger / Requirement": "ON HIT",
+        "Limit": "ONE PAPER CUT",
         "Attack Power": "1"
       },
       "buildPaths": [
@@ -3902,6 +4038,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Feed expendable sheets into a stronger strike and possible Flow replacement.",
         "Playtest Focus": "Consumes hand options, and Flow may already be used.",
+        "Trigger / Requirement": "ON DECLARE",
+        "Limit": "FEED ONE OR TWO SHEETS",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -3934,6 +4072,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Lay slippery footing or cash an old spill into one Flow opportunity.",
         "Playtest Focus": "Both options need a Hit, and taking Flow removes the target's current vulnerability.",
+        "Trigger / Requirement": "ON HIT",
+        "Limit": "SPILL OR RECOVER THE ROUTE",
         "Attack Power": "2"
       },
       "buildPaths": [
@@ -4014,6 +4154,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Clear one named snag as part of committing to an upward answer.",
         "Playtest Focus": "Only removes one of the two named statuses and still needs a legal opponent.",
+        "Trigger / Requirement": "BEFORE DECLARING",
+        "Limit": "REMOVE ONE SNAG",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -4071,6 +4213,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Tax a future zone change while leaving an explicit discard escape.",
         "Playtest Focus": "The target can attack Mid for free or spend one card to remove it.",
+        "Trigger / Requirement": "ON HIT",
+        "Limit": "ONE STAPLE",
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
@@ -4128,6 +4272,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use the low sweep to set up a deliberately different-height follow-through.",
         "Playtest Focus": "The opponent sees the zone switch; any next Attack spends the permission.",
+        "Trigger / Requirement": "AFTER RESOLVING",
+        "Limit": "TURN TO THE NEXT DESK",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -4184,6 +4330,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Test all three protection zones with one expensive, capped multi-strike form.",
         "Playtest Focus": "Static protection applies three times; each strike allows a separate Defense and the card generates no Focus.",
+        "Trigger / Requirement": "DURING YOUR YELL",
+        "Limit": "THREE STRIKES · MAX TWO EACH",
         "Attack Power": "1"
       },
       "deck": "Technique Deck",
@@ -4243,6 +4391,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Complete a genuine three-height tour for a card and baggage removal.",
         "Playtest Focus": "Needs three consecutive real plays; repeated strikes and duplicate zones do not qualify.",
+        "Trigger / Requirement": "THREE CONSECUTIVE ZONES",
+        "Limit": "ONCE PER TURN",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -4298,6 +4448,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "A deliberate breach opens layered protection without bypassing the fighter.",
         "Playtest Focus": "Low base Power; Character DEF and Guard still stop it.",
+        "Trigger / Requirement": "ON DECLARE",
+        "Limit": "PUNCH THROUGH THE BINDER",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -4330,6 +4482,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Bring three different departments of play together before the official finish.",
         "Playtest Focus": "Requires all three earlier categories; this card cannot provide its own missing Kick stamp.",
+        "Trigger / Requirement": "ON DECLARE",
+        "Limit": "PUNCH · KICK · KATA",
         "Attack Power": "2"
       },
       "buildPaths": [
@@ -4387,6 +4541,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Cash an existing heat mark for power, then earn a fresh mark only by landing the Hit.",
         "Playtest Focus": "Removing the mark before a Block can waste its future damage; Guard still stops the reapplication.",
+        "Trigger / Requirement": "BEFORE COMBAT · ON HIT",
+        "Limit": "CASH ONE SCORCH",
         "Attack Power": "2"
       },
       "buildPaths": [
@@ -4467,6 +4623,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Refile one protective layer to open a different zone for later attacks.",
         "Playtest Focus": "Must Hit first and gives the chosen Armor Mid protection in exchange.",
+        "Trigger / Requirement": "ON HIT",
+        "Limit": "REFILE ONE ARMOR ZONE",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -4499,6 +4657,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Choose a paid tempo passage for a replacement card.",
         "Playtest Focus": "Needs unused Tempo and a faster active fighter; it does not grant Tempo itself.",
+        "Trigger / Requirement": "WHEN SPENDING TEMPO",
+        "Limit": "ONE PAID PASSAGE",
         "Attack Power": "2"
       },
       "buildPaths": [
@@ -4580,6 +4740,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Authenticate a large strike with both an offensive and defensive reserve.",
         "Playtest Focus": "Needs two other suitable cards; revealing them gives information away.",
+        "Trigger / Requirement": "ON DECLARE",
+        "Limit": "TWO DISTINCT WITNESSES",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -4637,6 +4799,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend a drill to bypass hand guards rather than passive protection.",
         "Playtest Focus": "Costs another card and cannot bypass Armor or Character DEF.",
+        "Trigger / Requirement": "ON DECLARE",
+        "Limit": "SPEND A DRILL",
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
@@ -4669,6 +4833,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Risk your Tempo and a potential discarded card on a larger push.",
         "Playtest Focus": "You must be faster under the core Tempo rule; a Block extracts the extra cost.",
+        "Trigger / Requirement": "WHEN SPENDING TEMPO",
+        "Limit": "PROMOTION HAS RISKS",
         "Attack Power": "2"
       },
       "buildPaths": [

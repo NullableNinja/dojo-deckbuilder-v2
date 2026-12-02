@@ -1,15 +1,48 @@
 {
   "DDB-ATK-CORE-001": {
-    "fingerprint": "0552c826a1571cea310673f5825b1b61b91190bbb6f73b0aabae010df428100d",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "bbe411b9047aad1cf8bac675fdb5f9da30cc493d58d08e18b4ce96df22becc68",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-001__priority-stamp__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-001__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-002": {
-    "fingerprint": "ff4f5bcb2ff7b8a1e663157098736c7394565214829fa20520da065fa3c5b626",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "63d655fccd41dd1c6655ceb27989b6d3b1eaae0cac68bf962c34f0e4bdb5ac65",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-002__margin-cutter__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-002__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-003": {
-    "fingerprint": "545e2a1940d0ef575ea387aed0139b8efd6c3795922510d48d25dd79e96ce3f1",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "4b3fac520d078d1d9bb0d23b1ca61a901e71873f26bb4b604fe17843ea40a313",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-003__follow-up-memo__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 207.28125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-003__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 207.28125
+    }
   },
   "DDB-ATK-CORE-004": {
     "fingerprint": "b5d42b3baf7935d97930ca329135423e1b3ce1b957e2554a54fd306efcef635a",
@@ -332,12 +365,34 @@
     "inheritedFromVerifiedCategoryExport": true
   },
   "DDB-DEF-CORE-001": {
-    "fingerprint": "56d9eb0bbd7190cfd3cbe8c0fe54ed4950de42a1c728f8c4d9fe7201be318da6",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "266803b3436c4c2687ed0cc6a4e74b28acacf15d7dd5902ecbcc51c75851b5d9",
+    "front": {
+      "file": "output/rebuilt/DDB-DEF-CORE-001__triplicate-parry__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 207.28125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEF-CORE-001__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 207.28125
+    }
   },
   "DDB-DEF-CORE-002": {
-    "fingerprint": "44112044b913cf68e42eaf327f47352194894d8fc6489b8df42525887e1521cc",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "7a110b2a9fce92a93986730e2f3d1ccc62591500a9b9954f901ddb4f1d82b194",
+    "front": {
+      "file": "output/rebuilt/DDB-DEF-CORE-002__return-to-sender__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEF-CORE-002__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    }
   },
   "DDB-DEF-CORE-003": {
     "fingerprint": "ccb50bf3bd782cf3f83759e4ae1727c9e49eb0c12b2afa53649b779495a7729e",
@@ -566,7 +621,7 @@
     }
   },
   "DDB-KAT-CORE-001": {
-    "fingerprint": "b03419688de02db3001fa91f076e5f32becd5f316103521fb4ea3740b6d3babb",
+    "fingerprint": "84ff19b9e671b4897f2ce0471559e9fcf1fa878f7f67499214b973d59dd55edc",
     "front": {
       "file": "output/rebuilt/DDB-KAT-CORE-001__collate-and-conquer__new.png",
       "width": 1146,
@@ -581,7 +636,7 @@
     }
   },
   "DDB-KAT-CORE-002": {
-    "fingerprint": "31c636811f7cccc80c4bbb596cfd893b7619b8c43c8b9b51d6c052f0d7b9ea85",
+    "fingerprint": "571a57661354672ce530ac22168cc99bd17339b71acf760629bbd1ab0a810a74",
     "front": {
       "file": "output/rebuilt/DDB-KAT-CORE-002__exit-interview__new.png",
       "width": 1146,
@@ -596,7 +651,7 @@
     }
   },
   "DDB-WPN-CORE-001": {
-    "fingerprint": "c405b1d827052d8836b8fae30decb93efc3fb1ca92f1453e0d7956e34963f1ae",
+    "fingerprint": "8ad44d096094759c11c44881cfe323ec53d6969c4b8b1f1877eeaed5d8a5a7cf",
     "front": {
       "file": "output/rebuilt/DDB-WPN-CORE-001__desktop-guillotine__new.png",
       "width": 1146,
@@ -611,7 +666,7 @@
     }
   },
   "DDB-DEQ-CORE-001": {
-    "fingerprint": "28cba1e82a9fda5ad92bd8b4d1b10f9090d637e62409bcbc1238612c06bd6e7e",
+    "fingerprint": "d2d43a8bfeecfad5b9ec1e284a03902481200fc7f87476360648b6f56a748e64",
     "front": {
       "file": "output/rebuilt/DDB-DEQ-CORE-001__personnel-file-fortress__new.png",
       "width": 1146,
@@ -626,7 +681,7 @@
     }
   },
   "DDB-GEA-CORE-001": {
-    "fingerprint": "8ca917e52d3597a0bd038dd0f0dab32ee133e450ca4da77f00bc3402ca6de0cd",
+    "fingerprint": "f1d2cc71cdc6eba7529feea4e069532832d93a9f2fdcc1510fe917996df4f943",
     "front": {
       "file": "output/rebuilt/DDB-GEA-CORE-001__carbon-copy-clip__new.png",
       "width": 1146,
@@ -641,7 +696,7 @@
     }
   },
   "DDB-CON-CORE-001": {
-    "fingerprint": "3f15c623d911283985a47d392952dc2175dedd481e6b493465d42d0a9449ee6e",
+    "fingerprint": "4210a9250dff7d6c23bc73938d926024a6b4a52ed984d2d682f0ac4075567c22",
     "front": {
       "file": "output/rebuilt/DDB-CON-CORE-001__emergency-coffee__new.png",
       "width": 1146,
@@ -656,7 +711,7 @@
     }
   },
   "DDB-CMB-CORE-001": {
-    "fingerprint": "96827167ea005e6ea57f18115f60b98185952d5417e1b1781a4f36fbd7f2d5e4",
+    "fingerprint": "1e09c5a2dd9b973f0bb324fbdc75a6ece96fa1cd08f27ff30b6c3a0623f5a35f",
     "front": {
       "file": "output/rebuilt/DDB-CMB-CORE-001__per-my-last-elbow__new.png",
       "width": 1146,

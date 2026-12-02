@@ -2,35 +2,83 @@
   "pass": true,
   "rendered": [
     {
-      "id": "DDB-DEF-PPR-002",
-      "category": "Defense",
+      "id": "DDB-ATK-CORE-001",
+      "category": "Attack",
       "front": {
-        "file": "output/rebuilt/DDB-DEF-PPR-002__file-in-triplicate__new.png",
+        "file": "output/rebuilt/DDB-ATK-CORE-001__priority-stamp__new.png",
         "width": 1146,
         "height": 1572,
         "artHeight": 224.015625
       },
       "comparison": {
-        "file": "output/comparisons/DDB-DEF-PPR-002__comparison.png",
+        "file": "output/comparisons/DDB-ATK-CORE-001__comparison.png",
         "width": 1668,
         "height": 1288,
         "artHeight": 224.015625
       }
     },
     {
-      "id": "DDB-DEF-PPR-003",
-      "category": "Defense",
+      "id": "DDB-ATK-CORE-002",
+      "category": "Attack",
       "front": {
-        "file": "output/rebuilt/DDB-DEF-PPR-003__carbon-copy__new.png",
+        "file": "output/rebuilt/DDB-ATK-CORE-002__margin-cutter__new.png",
         "width": 1146,
         "height": 1572,
         "artHeight": 224.015625
       },
       "comparison": {
-        "file": "output/comparisons/DDB-DEF-PPR-003__comparison.png",
+        "file": "output/comparisons/DDB-ATK-CORE-002__comparison.png",
         "width": 1668,
         "height": 1288,
         "artHeight": 224.015625
+      }
+    },
+    {
+      "id": "DDB-ATK-CORE-003",
+      "category": "Attack",
+      "front": {
+        "file": "output/rebuilt/DDB-ATK-CORE-003__follow-up-memo__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 207.28125
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-ATK-CORE-003__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 207.28125
+      }
+    },
+    {
+      "id": "DDB-DEF-CORE-001",
+      "category": "Defense",
+      "front": {
+        "file": "output/rebuilt/DDB-DEF-CORE-001__triplicate-parry__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 207.28125
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-DEF-CORE-001__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 207.28125
+      }
+    },
+    {
+      "id": "DDB-DEF-CORE-002",
+      "category": "Defense",
+      "front": {
+        "file": "output/rebuilt/DDB-DEF-CORE-002__return-to-sender__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 240.75
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-DEF-CORE-002__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 240.75
       }
     },
     {
@@ -144,665 +192,73 @@
         "height": 1288,
         "artHeight": 207.28125
       }
-    },
-    {
-      "id": "DDB-CHR-CORE-001",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-001__auntie-parry__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 224.015625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-001__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 224.015625
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-002",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-002__baron-von-backflip__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 190.546875
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-002__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 190.546875
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-003",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-003__blurred-monk__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 197.265625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-003__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 197.265625
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-004",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-004__boo-fu__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 197.265625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-004__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 197.265625
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-005",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-005__coach-karen__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 197.265625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-005__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 197.265625
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-006",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-006__coupon-carl-black-belt-in-fine-print__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 207.703125
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-006__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 207.703125
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-007",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-007__crash-test-dummy__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 207.28125
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-007__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 207.28125
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-008",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-008__custodian-kwon__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 224.015625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-008__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 224.015625
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-009",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-009__disco-dojo-dan__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 197.265625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-009__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 197.265625
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-010",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-010__doodle-bopper__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 190.546875
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-010__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 190.546875
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-011",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-011__el-pollo-rojo__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 224.015625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-011__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 224.015625
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-012",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-012__flaming-monk-dude-broski__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 201.859375
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-012__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 201.859375
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-013",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-013__glitterpunch__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 207.28125
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-013__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 207.28125
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-014",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-014__gramma-uppercut__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 240.75
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-014__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 240.75
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-015",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-015__honorable-trash-panda__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 195.140625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-015__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 195.140625
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-016",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-016__ink-fist__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 212.65625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-016__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 212.65625
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-017",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-017__janitor-joe__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 197.265625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-017__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 197.265625
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-018",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-018__karatesaurus__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 197.265625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-018__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 197.265625
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-019",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-019__knuckleton-the-brawler__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 245.34375
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-019__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 245.34375
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-020",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-020__late-bell-lee__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 240.75
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-020__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 240.75
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-021",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-021__librarian-lin__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 207.28125
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-021__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 207.28125
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-022",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-022__margo-two-forms__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 224.015625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-022__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 224.015625
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-023",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-023__master-bento-blitz__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 240.75
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-023__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 240.75
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-024",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-024__master-mimen__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 181.875
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-024__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 181.875
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-025",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-025__miss-direction__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 207.28125
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-025__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 207.28125
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-026",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-026__mr-clip__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 224.015625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-026__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 224.015625
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-027",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-027__paper-crane__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 197.265625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-027__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 197.265625
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-028",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-028__punchline-pete__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 207.28125
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-028__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 207.28125
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-029",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-029__ronin-reroll__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 224.015625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-029__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 224.015625
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-030",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-030__sensei-ducktape__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 224.015625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-030__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 224.015625
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-031",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-031__sentry-bobby__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 207.28125
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-031__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 207.28125
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-032",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-032__sir-kixalot__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 240.75
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-032__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 240.75
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-033",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-033__some-guy-named-steve__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 240.75
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-033__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 240.75
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-034",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-034__the-belt-collector__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 207.28125
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-034__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 207.28125
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-035",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-035__the-nerfhammer__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 185.578125
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-035__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 185.578125
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-036",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-036__the-rebooter__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 197.265625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-036__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 197.265625
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-037",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-037__three-squirrels-in-one-gi__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 245.34375
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-037__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 245.34375
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-038",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-038__tia-three-gates__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 224.015625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-038__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 224.015625
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-039",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-039__venue-val__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 229.0625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-039__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 229.0625
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-040",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-040__wavey-davey__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 240.75
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-040__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 240.75
-      }
-    },
-    {
-      "id": "DDB-CHR-CORE-041",
-      "category": "Fighter",
-      "front": {
-        "file": "output/rebuilt/DDB-CHR-CORE-041__whirlwind-wynn__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 240.75
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-CHR-CORE-041__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 240.75
-      }
     }
   ],
-  "baselines": [],
+  "baselines": [
+    {
+      "id": "DDB-CON-PPR-001",
+      "file": "output/worklist-drafts/DDB-CON-PPR-001__toner-cloud__worklist-draft.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": null
+    },
+    {
+      "id": "DDB-CON-PPR-002",
+      "file": "output/worklist-drafts/DDB-CON-PPR-002__correction-fluid__worklist-draft.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": null
+    },
+    {
+      "id": "DDB-CON-PPR-003",
+      "file": "output/worklist-drafts/DDB-CON-PPR-003__form-27-b__worklist-draft.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": null
+    },
+    {
+      "id": "DDB-CON-PPR-004",
+      "file": "output/worklist-drafts/DDB-CON-PPR-004__first-aid-tape__worklist-draft.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": null
+    },
+    {
+      "id": "DDB-CON-PPR-005",
+      "file": "output/worklist-drafts/DDB-CON-PPR-005__mop-bucket__worklist-draft.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": null
+    },
+    {
+      "id": "DDB-CON-PPR-006",
+      "file": "output/worklist-drafts/DDB-CON-PPR-006__express-courier__worklist-draft.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": null
+    },
+    {
+      "id": "DDB-CON-PPR-007",
+      "file": "output/worklist-drafts/DDB-CON-PPR-007__margin-notes__worklist-draft.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": null
+    },
+    {
+      "id": "DDB-CON-PPR-008",
+      "file": "output/worklist-drafts/DDB-CON-PPR-008__staple-remover__worklist-draft.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": null
+    },
+    {
+      "id": "DDB-CON-PPR-009",
+      "file": "output/worklist-drafts/DDB-CON-PPR-009__clean-counter__worklist-draft.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": null
+    }
+  ],
   "failures": [],
   "mode": "Actual card-face and comparison PNG export; no gameplay simulation"
 }

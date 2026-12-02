@@ -52,6 +52,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "File away the guard that actually enabled the counter, trading near-term defensive recursion for purchasing power.",
         "Playtest Focus": "Needs an unused normal Reversal, an actual Hit, and that exact Defense in discard. An Ongoing or returned Defense cannot be filed.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER ROUND",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -108,6 +110,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Land the airborne opening before choosing a different-height Kick; the temporary landing speed can support later Tempo without refreshing it.",
         "Playtest Focus": "A Blocked Jump stalls the sequence. The Speed arrives after the finisher and ends at Hide, so it cannot alter next Honor initiative.",
+        "Trigger / Requirement": "MODIFIER",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -165,6 +169,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use a real multi-strike card to learn how the defender covers repeated pressure, then convert their successful Blocks into a stronger separate Attack.",
         "Playtest Focus": "A single-strike Attack cannot open it. Hits do not add power, and the defender can reserve a new Defense for the finisher.",
+        "Trigger / Requirement": "MODIFIER",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -197,6 +203,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Build a stocked fighter and spend an equipment activation before taking the counterattack that restocks it.",
         "Playtest Focus": "The counter must Hit and the two pieces must already be equipped at the Block. Drawing still works if no exhausted Equipment remains, but the ready benefit is then lost.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER ROUND",
         "Value": "—"
       },
       "buildPaths": [
@@ -281,6 +289,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Bring a fresh teaching implement, land the demonstration at Mid, then choose which actual armor piece the next lesson will bypass.",
         "Playtest Focus": "Requires a Weapon Equip this turn rather than merely owning one. Character DEF, Guard, other Armor and Barrier remain effective.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -339,6 +349,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Commit two different limbs to the same protected zone to earn a small repair only after both contacts land.",
         "Playtest Focus": "Mid Armor applies to both Attacks. Blocking the opening Punch or absorbing the finishing strike prevents the recovery.",
+        "Trigger / Requirement": "MODIFIER",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -396,6 +408,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Prove that the breathing exercise actually supplied the technique, then recycle the exact exercise instead of an arbitrary card.",
         "Playtest Focus": "Looking at cards and selecting one is not drawing it. An Ongoing Kata or one already moved from the play area cannot pay the payoff.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -428,6 +442,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Convert a successful budget exercise and actual contact into hand quality, paying with money that could have bought a card.",
         "Playtest Focus": "The Kata must actually generate at least two Focus after Denied. The spend is optional but must be fully affordable before any draw.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "buildPaths": [
@@ -512,6 +528,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Punish a committed Kick by dislodging a real utility attachment after the counter connects.",
         "Playtest Focus": "It affects Gear only, not Armor, shields classified as Armor, Weapons, cards in hand or another fighter's attachments. A blocked Reversal stops it.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER ROUND",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -570,6 +588,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Leave actual Hand slots open to turn a caught strike into an efficient bare-handed counter.",
         "Playtest Focus": "Two occupied Hands give no bonus, even if the attachments are exhausted. It cannot turn a non-Punch into a Punch or make an unavailable Reversal legal.",
+        "Trigger / Requirement": "MODIFIER",
+        "Limit": "ONCE PER ROUND",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -602,6 +622,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend Tempo defensively and commit the real return Attack to bank a temporary speed advantage for the next shift.",
         "Playtest Focus": "Both Tempo and the normal Reversal must remain available. Static Shock still forbids spending Tempo; a non-Blocking Defense fails the sequence.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER ROUND",
         "Value": "—"
       },
       "buildPaths": [
@@ -661,6 +683,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Invite a real defensive objection, then land the documented Mid follow-up to tax one future printed Focus gain.",
         "Playtest Focus": "Passive DEF or Barrier alone cannot supply the opening Defense-card Block. Denied costs only one printed Focus and never cancels the opponent's next card.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "buildPaths": [
@@ -747,6 +771,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Bring a four-part portfolio in phase order: dress for the interview, demonstrate training and combat, then use the field kit.",
         "Playtest Focus": "Requires four actual hand cards including a legal Initiate Equip. Practice cannot substitute for the Kata, Attack or Consumable, and a bought item in discard is not ready to use.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -803,6 +829,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Turn a genuinely held guard into a large bare-handed burst after preparing with a Kata.",
         "Playtest Focus": "You give up a Defense before knowing the opponent's response. A Weapon equipped at either step invalidates the setup; Armor and shields do not make you armed.",
+        "Trigger / Requirement": "MODIFIER",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -861,6 +889,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Keep one actual implement through both contacts, then spend its activation to carry a measurable delay into the opponent's next shift.",
         "Playtest Focus": "Both zones must Hit, and the Weapon must still be ready for the cost. Exhaustion preserves its passive bonus but prevents other exhaust abilities.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -918,6 +948,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Give up the round's immediate counterattack to enter your next turn with one more real option.",
         "Playtest Focus": "No reward if the normal Reversal was already spent or forbidden. The draw is delayed and provides no protection against the rest of the current barrage.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER ROUND · 1 PENDING",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -976,6 +1008,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Alternate limbs and height to earn a stronger last hand strike and preserve the exact opening technique for a later hand.",
         "Playtest Focus": "Needs three separate Attack plays and an actual finishing Hit. The opener must still be in play to be saved; a destroyed or top-decked opener is unavailable.",
+        "Trigger / Requirement": "MODIFIER",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -1034,6 +1068,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Commit to three actual contacts in a visible order, earning an armor fitting that the opponent controls but cannot simply decline.",
         "Playtest Focus": "One complete Block breaks that attempted line, and the defender chooses the discarded Armor. With no Armor, the payoff is only one card.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -1092,6 +1128,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use a rejected High application to open a low armor seam, then collect a bounded rebate only if actual HP is lost.",
         "Playtest Focus": "A High Hit fails the setup. Piercing cannot lower Character DEF, Defense-card Guard, ongoing Guard or Barrier.",
+        "Trigger / Requirement": "MODIFIER",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -1150,6 +1188,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend a real training card after the failed opening instead of claiming every miss was already part of the plan.",
         "Playtest Focus": "Needs a Kata between the two Attack plays and a legal zone change against the same fighter. The defender sees the reset before choosing a final guard.",
+        "Trigger / Requirement": "MODIFIER",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -1208,6 +1248,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Turn a real attached implement into a disposable lesson, sacrificing its future and current passive bonus for burst and a replacement card.",
         "Playtest Focus": "The discarded Weapon stops contributing its ATK bonus before final calculation. A valuable Weapon may cost more damage than the Combo adds.",
+        "Trigger / Requirement": "MODIFIER",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -1240,6 +1282,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Set up the actual healing-reduction ink condition, then cash one existing burn stack into immediate damage after a separate Attack lands.",
         "Playtest Focus": "Both statuses must still be present after the finishing Attack. A Blocked finisher or absent Scorch prevents the cash-out; removing a Scorch sacrifices that stack's future Honor ticks.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "buildPaths": [
@@ -1325,6 +1369,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Abandon one of two actual lessons permanently to repair the fighter and find a new idea after contact.",
         "Playtest Focus": "Destroying an acquired Kata permanently weakens its engine. An Ongoing or already moved Kata cannot pay from the play area; a Blocked finisher grants nothing.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -1382,6 +1428,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Feed one already completed lesson back into the curriculum to buy a limited armor bypass on a real finishing strike.",
         "Playtest Focus": "No card draw or broad DEF bypass. If the Kata left the play area, the conversion cannot be paid; Piercing does nothing against a completely unarmored fighter.",
+        "Trigger / Requirement": "MODIFIER",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -1439,6 +1487,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Double down on a low-zone deck to secure a specific older Low attack for the coming hand instead of drawing randomly.",
         "Playtest Focus": "Low Armor resists both openings. Only an actual Low Attack in discard is available; a finishing Attack still in play cannot be harvested.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -1497,6 +1547,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use a real low contact to pop remaining protective layers upward into the High follow-up.",
         "Playtest Focus": "A Blocked Low opener stops the line. With no remaining Barrier the Combo adds no power; matching Armor and Guard still resist the High strike.",
+        "Trigger / Requirement": "MODIFIER",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -1554,6 +1606,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use your one other known Combo as the opening act while reserving a legal unused zone and an additional Attack for the escalation.",
         "Playtest Focus": "It cannot be its own prerequisite, use a non-Attack finishing action, or trigger once all three zones have already been declared. It consumes one of only two known slots.",
+        "Trigger / Requirement": "MODIFIER",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -1612,6 +1666,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "A real parry opens a paid-in-offense weapon return: dislodge their implement before combat, but make the entire counter without your own Weapon bonus.",
         "Playtest Focus": "Requires a Parry-tagged Defense, a Block and the unused normal Reversal. Returning a Weapon does not remove Armor, and losing your own ATK bonuses can make the counter harmless.",
+        "Trigger / Requirement": "MODIFIER",
+        "Limit": "ONCE PER ROUND",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -1671,6 +1727,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Drop an actual held page as ballast to turn a successful evasion into a better-routed Kick and the turn's normal Flow draw.",
         "Playtest Focus": "The hand card leaves before Reactions. It provides no special zone permission, and Flow draws nothing if you already resolved a Flow Attack during this same turn.",
+        "Trigger / Requirement": "MODIFIER",
+        "Limit": "ONCE PER ROUND",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -1729,6 +1787,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Commit three actual Punch cards to obtain Flow, then earn the fighter-defense bypass only through two earlier real Hits.",
         "Playtest Focus": "The defender can Block either opener to preserve Character DEF. Armor, both kinds of Guard and Barrier still apply to the finisher.",
+        "Trigger / Requirement": "MODIFIER",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -1787,6 +1847,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use the legal Bad Habit discard as preparation, then cash in a different actual Junk card after a successful strike to thin the deck.",
         "Playtest Focus": "Needs two separate Junk cards and an actual Hit. As the deck improves, fewer hands can perform it; it never authorizes arbitrary card discards for Focus.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -1819,6 +1881,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Leave one bounded attack tax after two real contacts, then choose whether recycling the exact opening page is worth an actual draw.",
         "Playtest Focus": "The two actual card plays must use different declared zones and both Hit. A missing opener stops only the optional recycling rider, not the earned Paper Cut.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "buildPaths": [
@@ -1904,6 +1968,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Turn a demonstrated training-and-combat line into reliable access to a newly purchased lesson in the coming Hide draw.",
         "Playtest Focus": "You must pay the full legal purchase cost first. No eligible Kata in the Market means no finish; this does not let you play a bought card during Yell.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -1925,42 +1991,48 @@
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
         "Category": "Combo",
-        "Focus Cost": 4,
+        "Focus Cost": 6,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Modifier · once per turn",
-        "Rules Text": "Sequence: Play two Attacks in the same zone against one opponent, then a third against them in a different zone. Modifier: The third ignores up to 3 Character DEF. Limit: Once per turn.",
+        "Timing": "Yell · equipped ultimate",
+        "Rules Text": "Choose an Attack in your play area that you played earlier this Yell. Replay it against the same fighter in its original zone, if legal, with +2 Attack Power on its first strike. This replay grants no printed Focus or Momentum.",
         "Flavor Text": "Please see the attached follow-through.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Send the same request twice, then escalate somewhere else. Telegraph two attacks in one zone to earn a fighter-defense bypass on the third.",
-        "Playtest Focus": "It needs three Attack card plays, two matching zones, one opponent, and a legal zone change. The defender can reserve Armor and Guard for the telegraphed finish.",
-        "Value": "—"
+        "Design Purpose": "At full charge, resubmit an actual completed Attack instead of spending the meter on several smaller universal actions.",
+        "Playtest Focus": "Needs a real earlier Attack still in play and its same conscious target; normal reactions, damage defenses and required card costs still work. It cannot self-recharge.",
+        "Trigger / Requirement": "YELL · REPLAY THE ACTUAL ATTACK",
+        "Limit": "ONE EQUIPPED SLOT",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "buildPaths": [
-        "Combo",
-        "Anti-Tank",
-        "Pressure"
+        "Aggro",
+        "Attack Recursion",
+        "Precision"
       ],
       "rulesVersion": "v2.3",
       "name": "Per My Last Elbow",
       "cardType": "Combo",
       "subtype": "Learned Combo",
       "category": "Combo",
-      "fpCost": 4,
+      "fpCost": 6,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Modifier · once per turn",
-      "rulesText": "Sequence: Play two Attacks in the same zone against one opponent, then a third against them in a different zone. Modifier: The third ignores up to 3 Character DEF. Limit: Once per turn.",
+      "timing": "Yell · equipped ultimate",
+      "rulesText": "Choose an Attack in your play area that you played earlier this Yell. Replay it against the same fighter in its original zone, if legal, with +2 Attack Power on its first strike. This replay grants no printed Focus or Momentum.",
       "flavorText": "Please see the attached follow-through.",
       "tags": [
-        "Combo",
-        "Zone",
-        "Attack Sequence"
+        "Ultimate",
+        "Attack Replay",
+        "Office"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Combo Deck",
@@ -1968,7 +2040,7 @@
       "catalogId": "DDB-CMB-CORE-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v2-playtest-01"
     },
     {
       "id": "combos-13-personal-space-violation",
@@ -2020,6 +2092,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Close with two real contacts, then choose whether two points of recovery are worth ending your attacking phase early.",
         "Playtest Focus": "Both Attack cards must Hit. Taking the recovery option commits the no-more-Attacks restriction even if Ink Blot reduces the recovery to zero or you are already at Max HP.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -2078,6 +2152,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Get measurable nourishment before the low strike, then use its wrapper as a single-status cleanup rather than a broad immunity shield.",
         "Playtest Focus": "Healing a benched fighter does not qualify. Overhealing or Ink Blot can reduce actual recovery below two. A Blocked Low finisher leaves the status intact.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -2137,6 +2213,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Threaten high before committing a ready implement to a precise torso fastening; actually landing the finishing strike dislodges that one piece.",
         "Playtest Focus": "Needs an eligible ready Weapon and matching Mid Armor. Other Armor, Character DEF, Guard and Barrier can still stop the Hit and protect the chosen piece from discard.",
+        "Trigger / Requirement": "MODIFIER",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -2169,6 +2247,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Demonstrate a newly equipped implement in combat before paying for its replacement and performing a real Ascend loadout swap.",
         "Playtest Focus": "The old Weapon must still be attached and the bought Weapon must still be in discard. The new Weapon must fit after the discard; other Hand occupants cannot be ignored.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "buildPaths": [
@@ -2253,6 +2333,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Finish an actual two-height rotation to find a specific offensive page without pretending the inspected pages were drawn.",
         "Playtest Focus": "Both Attacks must resolve as separate card plays against the same fighter. With no Attack among the available top cards, nothing enters hand and the inspected cards all go bottom.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -2285,6 +2367,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Complete the real public task before spending an extra Kick on its ceremonial stamp, converting a rare milestone into purchasing power and one bounded acquisition tax.",
         "Playtest Focus": "An exam already marked PASSED cannot reopen it. The Kick that itself completes the exam is too early to be the later step, and a Blocked later Kick earns nothing.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "buildPaths": [
@@ -2343,6 +2427,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Trade a real future purchase surcharge for burn pressure now, committing one or two existing tape stacks rather than merely owning a status-themed card.",
         "Playtest Focus": "Refreshing Red Tape at its cap does not increase stacks and cannot open the sequence. The target can shed tape by actually paying an acquisition before the finisher; Scorch's cap may waste conversion.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "buildPaths": [
@@ -2427,6 +2513,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Accept two actual defensive successes in exchange for a scheduled retry and one purchasing point.",
         "Playtest Focus": "A Hit anywhere in either chosen Attack prevents it from being a fully Blocked opening. The second card must still be in play; no immediate hand return is granted.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -2485,6 +2573,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Decline the early counter, absorb a second separate Attack with another real Defense, then burn a spent guard to fuel the single legal return.",
         "Playtest Focus": "The attacker can stop after one Attack. Both Blocks need Defense cards, the normal Reversal must remain unused, and destroying a guard reduces future answers.",
+        "Trigger / Requirement": "MODIFIER",
+        "Limit": "ONCE PER ROUND",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -2543,6 +2633,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Hold two actual spent guards out of circulation, then choose which subsidiary returns as next turn's answer.",
         "Playtest Focus": "Both qualifying Defenses must be in discard together. Ongoing, already returned or Destroyed Defenses cannot be transferred, and the card gain is delayed.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER ROUND · 1 PAIR",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -2601,6 +2693,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Answer an actual low threat at the same height to leave the attacker standing in a bounded positional disadvantage.",
         "Playtest Focus": "Requires a Low legal Reversal and actual contact through Armor, Guard and Barrier. A passive Low Block without your Defense cannot open it.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER ROUND",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -2633,6 +2727,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Create an actual spill before the finishing Attack, then decide whether to trade its current positional penalties for the bounded Laminate penalty and hand selection.",
         "Playtest Focus": "Existing Wet Floor from an earlier turn alone does not open the sequence. If the finisher already consumed the spill, there is no Wet Floor left to pay. Laminate's reapplication lock still applies.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "buildPaths": [
@@ -2717,6 +2813,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Finish a two-level staff line and plant the actual two-Hand implement as cover, paying its activation and your remaining offense.",
         "Playtest Focus": "Both Hands must be committed to one Weapon, which must remain ready until the payoff. The protection covers one strike only, cannot stop direct damage, and ends if you attack again.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -2775,6 +2873,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Commit to a visibly final High Kick after a lower contact, trading all later Attack plays for a substantial first-strike burst.",
         "Playtest Focus": "The opener must Hit. The attack-ending restriction is committed before the defender reacts and still applies if the finisher is Blocked.",
+        "Trigger / Requirement": "MODIFIER",
+        "Limit": "ONCE PER TURN · LAST ATTACK",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -2833,6 +2933,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Land both the low opening and high finish to constrain one future legal Attack declaration, leaving the opponent a clear discard escape.",
         "Playtest Focus": "Two actual Hits are required. Stapled does not permit an otherwise illegal High Attack, and the affected player may pay a card or wait for expiry instead.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -2891,6 +2993,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Document the full three-zone audit with actual contact, then choose a discounted acquisition and whether to preserve it in the existing deck instead of the discard cycle.",
         "Playtest Focus": "Requires three Attack card plays and at least two Hits on one fighter. It discounts one paid Market purchase, not Combo learning, and expires if you buy nothing this Ascend.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER TURN · NEXT PURCHASE",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -2949,6 +3053,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Prepare one measured breathing chain, identify a real attacker by Blocking them, then reserve next turn's reply for that same fighter.",
         "Playtest Focus": "It crosses one explicit turn boundary and stores only one opponent. No qualifying Block before Initiate, an unavailable original fighter, or no suitable Attack next Yell wastes the chain.",
+        "Trigger / Requirement": "MODIFIER",
+        "Limit": "ONCE PER ROUND · 1 PENDING",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -2981,6 +3087,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Complete the descending paperwork stack, preserve one specific technique for the coming hand, and deliberately schedule the other two at the bottom.",
         "Playtest Focus": "All three actual cards must remain in play after their full effects. Top-decking, Destroying or otherwise moving any selected step makes that attempted three-card filing unavailable.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "buildPaths": [
@@ -3066,6 +3174,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend two offensive plays, a real one-use item and one more held Attack to turn a pause for supplies into modest recovery and a new option.",
         "Playtest Focus": "The discarded Attack is no longer available for offense or a Reversal. The Consumable must really be used and leave by its own normal destination; holding it is insufficient.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -3124,6 +3234,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Invest in two genuinely substantial printed Hand attacks, then choose whether their combined printed substance beats the finishing Kick's own base.",
         "Playtest Focus": "It copies only numbers, not temporary buffs, Character ATK, Weapon bonuses or rules. Both opening cards need numeric printed Power; a Copy value cannot supply a number.",
+        "Trigger / Requirement": "MODIFIER",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -3182,6 +3294,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Commit both Hands to two real implements, finish two attacks, then trade both activations for a specific older guard before the opponent answers.",
         "Playtest Focus": "A two-Hand Weapon is not two one-Hand Weapons. Both must still be ready, and a Defense must actually be in your discard; hits are unnecessary but the full two-card line must resolve.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER TURN",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -3241,6 +3355,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Convert the actual implement's modest printed contribution into a recovery ritual, spending its activation and closing the offensive part of the turn.",
         "Playtest Focus": "The finisher must Hit and a Weapon must still be ready. A zero-bonus implement recovers zero, and even a large printed bonus cannot heal more than two.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER TURN · END OFFENSE",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -3299,6 +3415,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Invest two actual Parry plays in the same exchange to search only the available top pages for a hand technique, whether for a still-legal counter or later play.",
         "Playtest Focus": "No Parry tag can be inferred from a card name. Only actual deck cards are inspected; finding no Hand Attack gives no replacement draw or Reversal.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER ROUND",
         "Value": "—"
       },
       "deck": "Combo Deck",
@@ -3331,6 +3449,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Shelve the exact counterattack after a real Hit, then earn it back with a new Mid contact on the original fighter next turn.",
         "Playtest Focus": "The Reversal card must still be in your play area after resolving. A different tagged-in opponent cannot receive the follow-up, and failure by next Yell sends the stored card to discard.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER ROUND · 1 STORED CARD",
         "Value": "—"
       },
       "buildPaths": [
@@ -3415,6 +3535,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "A clean evasion earns a small coupon on contact; tuning the actual return to a one-HP glancing Hit earns the larger prize.",
         "Playtest Focus": "A fully absorbed Reversal grants nothing. Two or more actual strike HP lost gives only one Focus, and direct-damage riders cannot manufacture the precision bonus.",
+        "Trigger / Requirement": "AFTERMATH",
+        "Limit": "ONCE PER ROUND",
         "Value": "—"
       },
       "deck": "Combo Deck",

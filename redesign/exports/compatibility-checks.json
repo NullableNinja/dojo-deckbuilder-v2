@@ -3,10 +3,10 @@
   "sourceRevision": "a6744179d81c0d84ca58a904f60dd7340dce13f1",
   "sourceSchemaSha256": "02560a69d96c05eb09c303380b4c62fd0969c69b9e30a9bc0e0cd605caed6e9c",
   "sourceCount": 597,
-  "proposalRecords": 576,
+  "proposalRecords": 590,
   "withIndependentArtwork": 192,
   "catchupRecords": 184,
-  "unillustratedDrafts": 384,
+  "unillustratedDrafts": 398,
   "retainedFighters": 41,
   "failures": [],
   "inheritedIdCollisions": [

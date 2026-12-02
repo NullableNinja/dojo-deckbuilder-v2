@@ -49,6 +49,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Promote before buying during Ascend to claim the certification discount, retaining enough Focus for the desired card.",
         "Playtest Focus": "No promotion means no discount. Buying before promotion cannot be refunded afterward.",
+        "Trigger / Requirement": "FRESHLY CERTIFIED",
+        "Limit": "ONE POST-PROMOTION PURCHASE",
         "Intensity": "2"
       },
       "deck": "Location Deck",
@@ -106,6 +108,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Pressure a heavily equipped defender with a bounded direct consequence even if their protection stops the opening strike.",
         "Playtest Focus": "Light loadouts are immune. Later Attacks that turn receive no citation, and the second actual citation ends the scene.",
+        "Trigger / Requirement": "CITE THE EXCESS LOADOUT",
+        "Limit": "FIRST ATTACK / TURN",
         "Intensity": "3"
       },
       "deck": "Location Deck",
@@ -138,6 +142,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use a real Equipment activation now for the stipend, or preserve that ready card for a stronger timing window.",
         "Playtest Focus": "Only actual exhaust costs count. Passive Equipment offers no stipend, and everyone shares the three-checkout exit.",
+        "Trigger / Requirement": "CHECK OUT A TOOL",
+        "Limit": "THREE CHECKOUTS",
         "Intensity": "2"
       },
       "buildPaths": [
@@ -195,6 +201,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Sort a small available packet, then turn a real Junk destruction into a one-card filter without changing the meaning of Ink Blot.",
         "Playtest Focus": "Inspection does not reshuffle or draw, and a Junk discard alone earns no archive reward.",
+        "Trigger / Requirement": "KEEP THE USEFUL RECORD",
+        "Limit": "ONE DESTRUCTION REWARD / ROUND",
         "Intensity": "2"
       },
       "buildPaths": [
@@ -278,6 +286,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Trade two power for complete matching Armor bypass when the target's armor stack is worth more than the lost force.",
         "Playtest Focus": "Against light Armor the trade is poor. Character DEF, all Guard, caps and Barrier continue to apply.",
+        "Trigger / Requirement": "SLOW DOWN FOR A THOROUGH INSPECTION",
+        "Limit": "FIRST ATTACK / TURN",
         "Intensity": "3"
       },
       "deck": "Location Deck",
@@ -310,6 +320,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Exhaust an Armor for a card without losing its passive DEF, then decide whether another card is worth recovering an Equipment activation.",
         "Playtest Focus": "Readying never resets a printed once/turn or once/round limit. The second outside-Initiate ready ends the room.",
+        "Trigger / Requirement": "UNFOLD WHAT YOU NEED",
+        "Limit": "ONE HAND-CARD READY / YELL",
         "Intensity": "2"
       },
       "buildPaths": [
@@ -393,6 +405,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "After a Block, route your first exposed-zone Attack against that same opponent through a gap in their loadout.",
         "Playtest Focus": "Universal Armor leaves no exposed zone, and using the unarmored route before the Block wastes the opportunity.",
+        "Trigger / Requirement": "FIND THE NEXT GAP",
+        "Limit": "FIRST UNARMORED ROUTE / YELL",
         "Intensity": "2"
       },
       "deck": "Location Deck",
@@ -451,6 +465,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Pay health and permanently remove a Junk to open a larger hand, weighing the shared three-destruction deadline.",
         "Playtest Focus": "No Junk or fewer than 2 HP means no claim. The health cost cannot be hidden behind Fortress protection.",
+        "Trigger / Requirement": "SURRENDER AN OLD HABIT",
+        "Limit": "ONE CLAIM / YELL",
         "Intensity": "3"
       },
       "deck": "Location Deck",
@@ -483,6 +499,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Take an unused height before another attacker claims it, or deliberately leave the last station to preserve this scene.",
         "Playtest Focus": "Markers are shared and do not create legal zones. A Reversal can claim a station before your planned follow-up.",
+        "Trigger / Requirement": "TEST THREE HEIGHTS",
+        "Limit": "ONE MARKER PER ZONE",
         "Intensity": "2"
       },
       "buildPaths": [
@@ -540,6 +558,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend a hand card to clear one relevant condition and replace the card, choosing mobility or recovery access when both are compromised.",
         "Playtest Focus": "A rinse cannot remove both named conditions, and discarding without an actual removal produces no draw.",
+        "Trigger / Requirement": "RINSE THE INCIDENT OFF",
+        "Limit": "ONE RINSE / YELL",
         "Intensity": "2"
       },
       "buildPaths": [
@@ -624,6 +644,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Commit a two-handed Weapon activation and delay an Attack to draw a replacement now and protect the stored Attack for the next hand.",
         "Playtest Focus": "The stored Attack cannot help this Yell, and an already exhausted Weapon cannot pay the cost.",
+        "Trigger / Requirement": "HOLD THE OVERSIZE SHIPMENT",
+        "Limit": "ONE SHIPMENT / YELL",
         "Intensity": "2"
       },
       "deck": "Location Deck",
@@ -681,6 +703,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Recycle a discarded Attack for later access while collecting a card now; judge whether fixing the deck bottom is useful.",
         "Playtest Focus": "Destroyed Consumables do not qualify, and there must be an owned Attack in discard to move.",
+        "Trigger / Requirement": "RETURN THE TRAY",
+        "Limit": "ONE RECYCLED ATTACK / TURN",
         "Intensity": "2"
       },
       "deck": "Location Deck",
@@ -738,6 +762,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Convert a Kata whose current effect is weak into one additional acquisition Focus, sacrificing its whole effect.",
         "Playtest Focus": "Only the first Kata offers the choice, and a powerful draw or setup effect can be worth much more than one Focus.",
+        "Trigger / Requirement": "BUY THE ABBREVIATED COURSE",
+        "Limit": "FIRST KATA / YELL",
         "Intensity": "2"
       },
       "deck": "Location Deck",
@@ -770,6 +796,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Attempt the real finishing step even into a likely Block to recover options, or push for the clean three-HP take that ends filming.",
         "Playtest Focus": "It cannot create missing earlier steps or make a final Attack legal. A successful small Hit gets no consolation draw.",
+        "Trigger / Requirement": "KEEP THE OUTTAKE",
+        "Limit": "ONE RETAKE / TURN",
         "Intensity": "2"
       },
       "buildPaths": [
@@ -853,6 +881,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Commit to a descending three-Attack line against one opponent rather than spending your strongest Low opener immediately.",
         "Playtest Focus": "The precise order is public. A wrong height or a Block on the Low finish prevents the exit.",
+        "Trigger / Requirement": "TAKE ALL THREE LANDINGS",
+        "Limit": "THIRD ATTACK ONLY",
         "Intensity": "3"
       },
       "deck": "Location Deck",
@@ -910,6 +940,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Commit publicly to the height your hand can support, while remembering that other players can finish the shared three-zone exit.",
         "Playtest Focus": "The announced agenda helps opponents reserve the right Defense. Piercing affects Armor alone.",
+        "Trigger / Requirement": "DECLARE YOUR AGENDA",
+        "Limit": "ONE AGENDA ATTACK / TURN",
         "Intensity": "2"
       },
       "deck": "Location Deck",
@@ -942,6 +974,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Equip during Initiate or use a Consumable before the first Attack to make your evacuation draw-efficient.",
         "Playtest Focus": "Attacking first loses the grant. A previously spent Flow draw is never replenished.",
+        "Trigger / Requirement": "TAKE YOUR EMERGENCY KIT",
+        "Limit": "FIRST ATTACK / YELL",
         "Intensity": "2"
       },
       "buildPaths": [
@@ -1024,6 +1058,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Choose whether to take the current floor bonus or use an unboosted Attack to move the elevator toward your next card.",
         "Playtest Focus": "Enemy Reversals and Boss Attacks move the same marker. No effect makes an otherwise illegal zone legal.",
+        "Trigger / Requirement": "WATCH THE FLOOR",
+        "Limit": "SIX ATTACK CARDS",
         "Intensity": "3"
       },
       "deck": "Location Deck",
@@ -1081,6 +1117,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Finish a learned Combo and spend a remaining hand card for a larger follow-up hand before the recreation room closes.",
         "Playtest Focus": "You need a full legal completion and another hand card. The other player can claim the second completion and end the scene.",
+        "Trigger / Requirement": "CASH IN THE PRIZE TICKET",
+        "Limit": "ONE REDEMPTION / TURN",
         "Intensity": "3"
       },
       "deck": "Location Deck",
@@ -1138,6 +1176,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Return an Armor to hand to preserve or re-equip it later, accepting any temporary protection gap before Initiate.",
         "Playtest Focus": "Returning Armor can expose you immediately. The credit grants no outside-Initiate Equip permission.",
+        "Trigger / Requirement": "CHANGE BEFORE THE MEETING",
+        "Limit": "FIRST ARMOR EQUIP / TURN",
         "Intensity": "1"
       },
       "deck": "Location Deck",
@@ -1195,6 +1235,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Reserve your first Defense for an exposed zone, or attack into passive protection to hasten the lab's closure.",
         "Playtest Focus": "A matching Armor card disqualifies that Defense even if its Armor DEF is ignored. Every Block consumes the shared testing budget.",
+        "Trigger / Requirement": "SUPPORT THE EXPOSED AREA",
+        "Limit": "FIRST DEFENSE / ROUND",
         "Intensity": "2"
       },
       "deck": "Location Deck",
@@ -1252,6 +1294,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use a slower fighter for the opening offensive boost or preserve a faster fighter's first Defense for the Guard boost.",
         "Playtest Focus": "Neither benefit applies at tied Speed, and the tie ends the scene instead. Later cards receive neither bonus.",
+        "Trigger / Requirement": "LET THE OTHER DESK PASS",
+        "Limit": "FIRST ATTACK / FIRST DEFENSE",
         "Intensity": "2"
       },
       "deck": "Location Deck",
@@ -1309,6 +1353,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend another hand card to install Gear you drew after Initiate and use its ready ability this Yell.",
         "Playtest Focus": "This grants no Armor or Weapon Equip permission and cannot install a newly bought card still in discard.",
+        "Trigger / Requirement": "INSTALL AT THE COUNTER",
+        "Limit": "ONE YELL EQUIP / TURN",
         "Intensity": "2"
       },
       "deck": "Location Deck",
@@ -1341,6 +1387,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Convert a successful real Defense into fresh options before deciding whether to spend your normal Reversal.",
         "Playtest Focus": "Passive Blocks and fully absorbed Hits without a Defense play earn no reward. It needs another card in hand.",
+        "Trigger / Requirement": "PUSH BACK THROUGH THE DOOR",
+        "Limit": "ONE BLOCK REWARD / ROUND",
         "Intensity": "2"
       },
       "buildPaths": [
@@ -1423,6 +1471,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Retain and expose two specialized guards to obtain one point of temporary strike protection without spending those cards.",
         "Playtest Focus": "Any-zone and multizone Defenses cannot substitute for the specialized pair. Direct or status HP loss bypasses Barrier.",
+        "Trigger / Requirement": "SHOW BOTH SAFETY FORMS",
+        "Limit": "ONE BARRIER / YELL",
         "Intensity": "1"
       },
       "deck": "Location Deck",
@@ -1480,6 +1530,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Keep a lean hand to amplify your first real Defense, or force passive Blocks to leave the cramped freezer.",
         "Playtest Focus": "An early Defense with three remaining cards consumes the opportunity without a bonus. Passive tanks accelerate the exit.",
+        "Trigger / Requirement": "FIT THROUGH THE NARROW DOOR",
+        "Limit": "FIRST DEFENSE / ROUND",
         "Intensity": "2"
       },
       "deck": "Location Deck",
@@ -1537,6 +1589,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use an actual Kata to prepare your fighter's next real Defense, including a Defense against a Reversal this turn.",
         "Playtest Focus": "The mark cannot be banked beyond the next Initiate or carried to a different fighter by tagging.",
+        "Trigger / Requirement": "REMEMBER THE FORM",
+        "Limit": "ONE MARK / YELL",
         "Intensity": "1"
       },
       "deck": "Location Deck",
@@ -1594,6 +1648,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Play a useful Kata before your first Flow Attack to collect the sand-room bonus without delaying past the shared exit.",
         "Playtest Focus": "Playing the first Flow Attack too soon wastes the bonus. Later Flow Attacks cannot replace it.",
+        "Trigger / Requirement": "WARM UP BEFORE RUNNING",
+        "Limit": "THREE FLOW ATTACKS",
         "Intensity": "2"
       },
       "deck": "Location Deck",
@@ -1652,6 +1708,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Delay one Attack for a larger setup hand, accepting a weaker first strike if you still choose to fight.",
         "Playtest Focus": "It is unavailable after any Attack play that turn. The paid opening penalty can turn a Hit into a Block.",
+        "Trigger / Requirement": "PUT THE FIRST IMPULSE AWAY",
+        "Limit": "BEFORE ANY ATTACK",
         "Intensity": "2"
       },
       "deck": "Location Deck",
@@ -1684,6 +1742,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Accept a bounded mobility and DEF penalty for a card now, knowing it also gives opponents a Flow route.",
         "Playtest Focus": "Wet Floor follows the fighter after the scene leaves, and the granted Flow never creates a second turn draw.",
+        "Trigger / Requirement": "STEP INTO THE SPILL",
+        "Limit": "FIRST WET TARGET / TURN",
         "Intensity": "3"
       },
       "buildPaths": [
@@ -1769,6 +1829,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Expose a specific Attack and bet that its first strike can really deal three HP, accepting a health penalty for missing.",
         "Playtest Focus": "The opponent knows the exact wager and can save protection for it. Repeated strikes and direct riders cannot rescue a weak first strike.",
+        "Trigger / Requirement": "PROMISE A REAL DEMONSTRATION",
+        "Limit": "ONE BET PER PLAYER",
         "Intensity": "3"
       },
       "deck": "Location Deck",
@@ -1824,6 +1886,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Land the first Push to offer a real choice between a hand card and temporarily losing an equipped engine.",
         "Playtest Focus": "The defender chooses the cheaper option, and an opponent without Gear can simply decline the discard.",
+        "Trigger / Requirement": "MAKE ROOM AT THE DOCK",
+        "Limit": "FIRST PUSH / YELL",
         "Intensity": "2"
       },
       "deck": "Location Deck",
@@ -1856,6 +1920,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Keep an Attack through Yell to fund a larger purchase, trading immediate offense for acquisition power.",
         "Playtest Focus": "The Attack never generates its printed Focus or XP. Combo learning receives no discount.",
+        "Trigger / Requirement": "CUT THE OFFENSIVE BUDGET",
+        "Limit": "ONE FUNDED PURCHASE / TURN",
         "Intensity": "3"
       },
       "buildPaths": [
@@ -1938,6 +2004,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Pay a small, guaranteed health cost to exchange two weak hand cards for fresh draws before committing to a line.",
         "Playtest Focus": "It gains no net cards, cannot be used at 1 HP, and the HP cost bypasses protection.",
+        "Trigger / Requirement": "COVER THE LATE SHIFT",
+        "Limit": "ONCE / YELL",
         "Intensity": "2"
       },
       "deck": "Location Deck",
@@ -1970,6 +2038,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Keep one Hand free for the opening strike bonus, or fill it with protection and force the dock to close.",
         "Playtest Focus": "Dual wielding, two-handed Weapons and a Weapon-plus-shield loadout all miss the bonus.",
+        "Trigger / Requirement": "KEEP ONE LANE OPEN",
+        "Limit": "FIRST ATTACK / TURN",
         "Intensity": "2"
       },
       "buildPaths": [
@@ -2052,6 +2122,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Aim the opening Attack at a multiply armored zone to squeeze out stacked protection, or save it for a better target.",
         "Playtest Focus": "One strong Armor piece still applies fully. Character DEF, Guard and Barrier remain independent.",
+        "Trigger / Requirement": "ONLY ONE FILE FITS",
+        "Limit": "FIRST ATTACK / TURN",
         "Intensity": "3"
       },
       "deck": "Location Deck",
@@ -2084,6 +2156,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Expose a Kata in hand to improve current Speed, then exploit a genuinely faster High Attack for Flow.",
         "Playtest Focus": "A tied Speed grants nothing. The revealed Kata is information, and the Speed bonus ends when the rooftop leaves play.",
+        "Trigger / Requirement": "SHOW A CALM ROUTINE",
+        "Limit": "FIRST HIGH / TURN",
         "Intensity": "2"
       },
       "buildPaths": [
@@ -2167,6 +2241,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Draw before committing an Attack, or use the first Attack's Flow draw to prime a later strike.",
         "Playtest Focus": "Inspection and putting a selected card into hand are not draws. A draw inside the current Attack cannot retroactively boost it.",
+        "Trigger / Requirement": "WAIT FOR THE TUBE",
+        "Limit": "ONE ARRIVAL BONUS / TURN",
         "Intensity": "2"
       },
       "deck": "Location Deck",
@@ -2224,6 +2300,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend acquisition Focus to choose which of two available Combos will meet your single normal learning attempt.",
         "Playtest Focus": "Inspection gives no cards or extra attempts, and the remaining Focus still has to pay the revealed Combo's real price.",
+        "Trigger / Requirement": "CONSULT THE INDEX",
+        "Limit": "ONE CONSULTATION / ASCEND",
         "Intensity": "2"
       },
       "deck": "Location Deck",
@@ -2281,6 +2359,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Complete a real learned sequence to retrieve a spent Attack, choosing a finisher or an inexpensive next step.",
         "Playtest Focus": "A failed sequence earns nothing, and recovery needs an Attack actually in the discard pile.",
+        "Trigger / Requirement": "REPLAY THE DEMONSTRATION",
+        "Limit": "ONE COMBO REFUND / ROUND",
         "Intensity": "3"
       },
       "deck": "Location Deck",
@@ -2339,6 +2419,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Trade a known guard for a specific discarded Attack, risking the next enemy turn to improve your current line.",
         "Playtest Focus": "It shrinks your available reaction suite and needs an Attack already in discard, not one still in the play area.",
+        "Trigger / Requirement": "SWITCH THE RECORDS TROLLEY",
+        "Limit": "ONE EXCHANGE / YELL",
         "Intensity": "2"
       },
       "deck": "Location Deck",
@@ -2396,6 +2478,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend the shared puddle after your first Low Attack Hits, or leave it available while preserving the corridor.",
         "Playtest Focus": "A Blocked opener cannot claim the puddle through a later Low card. Any Wet Floor fighter can force the exit by Blocking.",
+        "Trigger / Requirement": "KICK THE SPILL FORWARD",
+        "Limit": "ONE SHARED PUDDLE",
         "Intensity": "2"
       },
       "deck": "Location Deck",
@@ -2453,6 +2537,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Give up a ready Weapon and all of its future passive contribution for a single demolition strike.",
         "Playtest Focus": "You lose the Weapon before attacking, and the next Attack spends the bonus even if Blocked.",
+        "Trigger / Requirement": "DONATE THE DEMOLITION TOOL",
+        "Limit": "ONE WEAPON / YELL",
         "Intensity": "3"
       },
       "deck": "Location Deck",
@@ -2485,6 +2571,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend a ready Gear activation to clear Static Shock, then use an opening declaration to strip one Barrier before the target can react.",
         "Playtest Focus": "Grounding costs readiness, removes no Laminate and changes no status duration. Later Barrier gained by a Reaction can still absorb the strike.",
+        "Trigger / Requirement": "GROUND THE RACK",
+        "Limit": "FIRST BARRIER TARGET / TURN",
         "Intensity": "2"
       },
       "buildPaths": [
@@ -2567,6 +2655,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Route a Low Attack under the armor stack and decide whether an unequipped Armor is worth cycling away.",
         "Playtest Focus": "Character DEF, Guard and Barrier remain intact. A predictable Low route lets defenders hold the right card.",
+        "Trigger / Requirement": "TAKE THE DRAINAGE GAP",
+        "Limit": "FIRST LOW ATTACK / TURN",
         "Intensity": "2"
       },
       "deck": "Location Deck",
@@ -2625,6 +2715,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend a Junk to reclaim the publicly visible discard top, timing another discard first if you need a better page.",
         "Playtest Focus": "It cannot search the discard pile and needs actual Junk in hand. Destroyed Junk cannot also fund the core Bad Habit action.",
+        "Trigger / Requirement": "SHRED THE COVER SHEET",
+        "Limit": "ONCE / YELL",
         "Intensity": "2"
       },
       "deck": "Location Deck",
@@ -2682,6 +2774,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Commit legal unused Tempo to a larger High opening, accepting a small backlash and abrupt exit if the pitch is rejected.",
         "Playtest Focus": "You must actually be faster and able to spend Tempo. Guard or Barrier can turn the extra power into a punished Block.",
+        "Trigger / Requirement": "MAKE THE BIG PITCH",
+        "Limit": "NORMAL TEMPO LIMIT",
         "Intensity": "3"
       },
       "deck": "Location Deck",
@@ -2739,6 +2833,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Turn the first Spin into a different-height follow-up, or use its zone freedom without the power bonus as an opener.",
         "Playtest Focus": "Only the first Spin gets permission; explicit zone prohibitions still apply. Opponents can force the shared two-Block exit.",
+        "Trigger / Requirement": "TAKE THE NEXT CURVE",
+        "Limit": "FIRST SPIN / YELL",
         "Intensity": "2"
       },
       "deck": "Location Deck",
@@ -2796,6 +2892,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Sequence both a drill and a snack before your first Attack, while considering whether using the third snack will end the scene too early.",
         "Playtest Focus": "The opening Attack consumes the opportunity even if unprepared. The third Consumable ends the room before any later Attack can benefit.",
+        "Trigger / Requirement": "WISH, SNACK, THEN STRIKE",
+        "Limit": "FIRST ATTACK / YELL",
         "Intensity": "2"
       },
       "deck": "Location Deck",
@@ -2828,6 +2926,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Reserve one extra Focus to put the purchase into your next draw rather than waiting for the discard reshuffle.",
         "Playtest Focus": "The purchased card must still be in discard, and spending the fee can prevent a second purchase.",
+        "Trigger / Requirement": "PAY FOR EXPRESS PICKUP",
+        "Limit": "FIRST PURCHASE / TURN",
         "Intensity": "2"
       },
       "buildPaths": [
@@ -2910,6 +3010,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Refresh an unwanted Market slot in a public sequence, then decide whether a discounted Consumable beats the card revealed for the next player.",
         "Playtest Focus": "Everyone sees and may later buy the replacements. This does not discount all Items or learning.",
+        "Trigger / Requirement": "CHECK THE LOWER SHELF",
+        "Limit": "ONE CONSUMABLE DISCOUNT / TURN",
         "Intensity": "2"
       },
       "deck": "Location Deck",
@@ -2967,6 +3069,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Top-deck the guard you expect to need again, or leave it in discard to keep your upcoming draws flexible.",
         "Playtest Focus": "It adds no Guard and returns nothing directly to hand. Ongoing Defenses that stay in play cannot be laundered.",
+        "Trigger / Requirement": "HANG UP A CLEAN GUARD",
+        "Limit": "FIRST DEFENSE / ROUND",
         "Intensity": "2"
       },
       "deck": "Location Deck",
@@ -2999,6 +3103,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Delay a Consumable until a later cycle to fund purchases now, keeping it in your deck rather than consuming it.",
         "Playtest Focus": "You give up its current effect and do not generate its printed Focus. Other players can spend actual snacks to close the nook.",
+        "Trigger / Requirement": "REQUEST A REFUND",
+        "Limit": "ONE REFUND / YELL",
         "Intensity": "2"
       },
       "buildPaths": [
@@ -3081,6 +3187,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Give up the opening Attack's printed buying power for Flow, or retain the Focus for Ascend.",
         "Playtest Focus": "Already-spent Flow gives no extra draw. Giving up a high printed Focus value can cost an important purchase.",
+        "Trigger / Requirement": "VALIDATE THE EXIT TICKET",
+        "Limit": "FIRST ATTACK / YELL",
         "Intensity": "2"
       },
       "deck": "Location Deck",
@@ -3138,6 +3246,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Sacrifice an offensive hand card to turn any legal Consumable use into a small recovery for your active or benched fighter.",
         "Playtest Focus": "It costs a real Attack and a Consumable use; overhealing is wasted and no KO can be revived.",
+        "Trigger / Requirement": "TRADE THE FIGHT FOR FRUIT",
+        "Limit": "ONE SNACK / YELL",
         "Intensity": "1"
       },
       "deck": "Location Deck",
@@ -3196,6 +3306,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Give up a drill's play and Focus to remove attack-taxing cuts before attacking, or retain the drill for a stronger line.",
         "Playtest Focus": "Recovery is only one HP, is capped by Max HP and can be reduced by Ink Blot. Other harmful statuses remain.",
+        "Trigger / Requirement": "UNFASTEN AND UNWIND",
+        "Limit": "ONE STRETCH / YELL",
         "Intensity": "1"
       },
       "deck": "Location Deck",

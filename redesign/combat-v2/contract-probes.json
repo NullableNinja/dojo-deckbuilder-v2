@@ -1,0 +1,1699 @@
+{
+  "version": 1,
+  "pass": true,
+  "contract": "paper-fu-combat-v2-playtest-01",
+  "fixtureCount": 24,
+  "checks": [
+    {
+      "id": "P01",
+      "title": "Cap a successful Attack award",
+      "actual": 100,
+      "expected": 100,
+      "pass": true,
+      "why": "One real Attack charge cannot exceed100."
+    },
+    {
+      "id": "P02",
+      "title": "Counter reward replaces normal Hit reward",
+      "actual": {
+        "attacker": 12,
+        "defender": 5
+      },
+      "expected": {
+        "attacker": 12,
+        "defender": 5
+      },
+      "pass": true,
+      "why": "No12+10 overlap; normal counter is not the excluded universal Reversal."
+    },
+    {
+      "id": "P03",
+      "title": "Priority Stamp repeated Blocks charge once",
+      "actual": {
+        "attacker": 0,
+        "defender": 8
+      },
+      "expected": {
+        "attacker": 0,
+        "defender": 8
+      },
+      "pass": true,
+      "why": "One actual action, two strikes; defender does not farm16Momentum."
+    },
+    {
+      "id": "P04",
+      "title": "Mixed action is not both a received Hit and full-action Block reward",
+      "actual": {
+        "attacker": 10,
+        "defender": 5
+      },
+      "expected": {
+        "attacker": 10,
+        "defender": 5
+      },
+      "pass": true,
+      "why": "The proposed action-level attribution prevents+5+8."
+    },
+    {
+      "id": "P05",
+      "title": "An ultimate descendant suppresses both charge roles",
+      "actual": {
+        "attacker": 0,
+        "defender": 0
+      },
+      "expected": {
+        "attacker": 0,
+        "defender": 0
+      },
+      "pass": true,
+      "why": "Replay/counter descendants inherit Combo root, not just the visible parent."
+    },
+    {
+      "id": "P06",
+      "title": "Block then reflected direct damage is not a Counter",
+      "actual": {
+        "attacker": 0,
+        "defender": 8
+      },
+      "expected": {
+        "attacker": 0,
+        "defender": 8
+      },
+      "pass": true,
+      "why": "Return to Sender direct retaliation does not add12 or received-hit5."
+    },
+    {
+      "id": "P07",
+      "title": "Barrier establishes actual Block after caps",
+      "actual": {
+        "applicableDefense": 3,
+        "bypass": 0,
+        "beforeBarrier": 2,
+        "absorbed": 2,
+        "hp": 0,
+        "tears": false
+      },
+      "expected": {
+        "applicableDefense": 3,
+        "bypass": 0,
+        "beforeBarrier": 2,
+        "absorbed": 2,
+        "hp": 0,
+        "tears": false
+      },
+      "pass": true,
+      "why": "A fully absorbed strike can build Stagger; direct HP loss cannot."
+    },
+    {
+      "id": "P08",
+      "title": "GuardBreak then Overpower use deterministic rounding",
+      "actual": {
+        "applicableDefense": 4,
+        "bypass": 1,
+        "beforeBarrier": 5,
+        "absorbed": 3,
+        "hp": 2,
+        "tears": true
+      },
+      "expected": {
+        "applicableDefense": 4,
+        "bypass": 1,
+        "beforeBarrier": 5,
+        "absorbed": 3,
+        "hp": 2,
+        "tears": true
+      },
+      "pass": true,
+      "why": "Defense7 minus2 gives5; floor25%=1, then Barrier."
+    },
+    {
+      "id": "P09",
+      "title": "A cap and Barrier can postpone Laminate/Dog-Eared tear",
+      "actual": {
+        "applicableDefense": 3,
+        "bypass": 0,
+        "beforeBarrier": 2,
+        "absorbed": 2,
+        "hp": 0,
+        "tears": false
+      },
+      "expected": {
+        "applicableDefense": 3,
+        "bypass": 0,
+        "beforeBarrier": 2,
+        "absorbed": 2,
+        "hp": 0,
+        "tears": false
+      },
+      "pass": true,
+      "why": "Bonus damage is not proof of an actual Hit."
+    },
+    {
+      "id": "P10",
+      "title": "Recover25MaxHP through two InkBlot stacks",
+      "actual": 1,
+      "expected": 1,
+      "pass": true,
+      "why": "The recovery attempt consumes bounded InkBlot, not Honor poison."
+    },
+    {
+      "id": "P11",
+      "title": "Reimburse can be reduced to zero by InkBlot",
+      "actual": 0,
+      "expected": 0,
+      "pass": true,
+      "why": "A valid positive recovery attempt can end at0, consume InkBlot and spend the shared allowance."
+    },
+    {
+      "id": "P12",
+      "title": "Refreshing one RushOrder token cannot replay its draw",
+      "actual": {
+        "pendingBefore": 1,
+        "pendingAfterConsumedAndRefreshed": false
+      },
+      "expected": {
+        "pendingBefore": 1,
+        "pendingAfterConsumedAndRefreshed": false
+      },
+      "pass": true,
+      "why": "Alias Haste does not add another token or reset a consumed draw on the same token."
+    },
+    {
+      "id": "P13",
+      "title": "Moving and re-equipping preserves identity and condition",
+      "actual": {
+        "instance": "wrap-1",
+        "current": 2,
+        "max": 4,
+        "zone": "equipped"
+      },
+      "expected": {
+        "instance": "wrap-1",
+        "current": 2,
+        "max": 4,
+        "zone": "equipped"
+      },
+      "pass": true,
+      "why": "The isolated transition helper changes zone only; full engine integration still needs its own tests."
+    },
+    {
+      "id": "P14",
+      "title": "Repeated/overlapping hooks wear a participating item once",
+      "actual": 3,
+      "expected": 3,
+      "pass": true,
+      "why": "One item/action identity across repeated strikes."
+    },
+    {
+      "id": "P15",
+      "title": "Preparation and a later Attack are separate uses",
+      "actual": 2,
+      "expected": 2,
+      "pass": true,
+      "why": "Do not merge separately resolved activated actions into a free attack."
+    },
+    {
+      "id": "P16",
+      "title": "The final-use settlement reaches0DUR",
+      "actual": 0,
+      "expected": 0,
+      "pass": true,
+      "why": "This computes only the settlement value; full-effect timing remains an engine acceptance test."
+    },
+    {
+      "id": "P17",
+      "title": "Repair cannot exceed maximum",
+      "actual": 4,
+      "expected": 4,
+      "pass": true,
+      "why": "SpareWrap restores existing condition, never max-DUR upgrades."
+    },
+    {
+      "id": "P18",
+      "title": "A pre-break Armor-bypassed item does not naturally wear",
+      "actual": 3,
+      "expected": 3,
+      "pass": true,
+      "why": "Margin Cutter removes that Armor contribution, not its instance condition directly."
+    },
+    {
+      "id": "P19",
+      "title": "Current Block remains valid while threshold arms a future opening",
+      "actual": {
+        "value": 0,
+        "armed": true,
+        "added": 10
+      },
+      "expected": {
+        "value": 0,
+        "armed": true,
+        "added": 10
+      },
+      "pass": true,
+      "why": "Do not retroactively turn the triggering Block into a Hit."
+    },
+    {
+      "id": "P20",
+      "title": "A dodge creates no Stagger",
+      "actual": {
+        "value": 50,
+        "armed": false,
+        "added": 0
+      },
+      "expected": {
+        "value": 50,
+        "armed": false,
+        "added": 0
+      },
+      "pass": true,
+      "why": "Visual dodge naming is not sufficient; require an explicit result."
+    },
+    {
+      "id": "P21",
+      "title": "An armed GuardBreak does not chain more buildup",
+      "actual": {
+        "value": 0,
+        "armed": true,
+        "added": 0
+      },
+      "expected": {
+        "value": 0,
+        "armed": true,
+        "added": 0
+      },
+      "pass": true,
+      "why": "One pending condition cannot become a permanent guard-lock."
+    },
+    {
+      "id": "P22",
+      "title": "Discounts precede RedTape on a public Combo purchase",
+      "actual": 7,
+      "expected": 7,
+      "pass": true,
+      "why": "CouponCarl and2RedTape alter Focus acquisition, never100Momentum activation."
+    },
+    {
+      "id": "P23",
+      "title": "An affordable but already-spent budget rejects a second spend",
+      "actual": {
+        "valid": false,
+        "state": {
+          "momentum": 75,
+          "used": true
+        }
+      },
+      "expected": {
+        "valid": false,
+        "state": {
+          "momentum": 75,
+          "used": true
+        }
+      },
+      "pass": true,
+      "why": "The isolated atomic-spend helper preserves75 on the rejected request; actual UI/replay dedup is not certified."
+    },
+    {
+      "id": "P24",
+      "title": "Critical item threshold uses integer cross multiplication",
+      "actual": true,
+      "expected": true,
+      "pass": true,
+      "why": "1/4 is Critical;2/6 is not. This never creates a critical Attack mechanic."
+    }
+  ],
+  "syntheticPressureProbes": [
+    {
+      "schedule": "one-standard",
+      "blockedActionsPerCycle": 1,
+      "printedBasePower": 2,
+      "decayPerOwnHide": 15,
+      "cycles": 20,
+      "thresholdCrossings": 0,
+      "endingMeter": 0,
+      "trace": [
+        {
+          "cycle": 1,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 2,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 3,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 4,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 5,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 6,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 7,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 8,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 9,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 10,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 11,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 12,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 13,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 14,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 15,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 16,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 17,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 18,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 19,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 20,
+          "value": 0,
+          "crossings": 0
+        }
+      ]
+    },
+    {
+      "schedule": "two-standard",
+      "blockedActionsPerCycle": 2,
+      "printedBasePower": 2,
+      "decayPerOwnHide": 15,
+      "cycles": 20,
+      "thresholdCrossings": 1,
+      "endingMeter": 15,
+      "trace": [
+        {
+          "cycle": 1,
+          "value": 5,
+          "crossings": 0
+        },
+        {
+          "cycle": 2,
+          "value": 10,
+          "crossings": 0
+        },
+        {
+          "cycle": 3,
+          "value": 15,
+          "crossings": 0
+        },
+        {
+          "cycle": 4,
+          "value": 20,
+          "crossings": 0
+        },
+        {
+          "cycle": 5,
+          "value": 25,
+          "crossings": 0
+        },
+        {
+          "cycle": 6,
+          "value": 30,
+          "crossings": 0
+        },
+        {
+          "cycle": 7,
+          "value": 35,
+          "crossings": 0
+        },
+        {
+          "cycle": 8,
+          "value": 40,
+          "crossings": 0
+        },
+        {
+          "cycle": 9,
+          "value": 45,
+          "crossings": 0
+        },
+        {
+          "cycle": 10,
+          "value": 50,
+          "crossings": 0
+        },
+        {
+          "cycle": 11,
+          "value": 55,
+          "crossings": 0
+        },
+        {
+          "cycle": 12,
+          "value": 60,
+          "crossings": 0
+        },
+        {
+          "cycle": 13,
+          "value": 65,
+          "crossings": 0
+        },
+        {
+          "cycle": 14,
+          "value": 70,
+          "crossings": 0
+        },
+        {
+          "cycle": 15,
+          "value": 75,
+          "crossings": 0
+        },
+        {
+          "cycle": 16,
+          "value": 80,
+          "crossings": 0
+        },
+        {
+          "cycle": 17,
+          "value": 0,
+          "crossings": 1
+        },
+        {
+          "cycle": 18,
+          "value": 5,
+          "crossings": 1
+        },
+        {
+          "cycle": 19,
+          "value": 10,
+          "crossings": 1
+        },
+        {
+          "cycle": 20,
+          "value": 15,
+          "crossings": 1
+        }
+      ]
+    },
+    {
+      "schedule": "three-standard",
+      "blockedActionsPerCycle": 3,
+      "printedBasePower": 2,
+      "decayPerOwnHide": 15,
+      "cycles": 20,
+      "thresholdCrossings": 3,
+      "endingMeter": 30,
+      "trace": [
+        {
+          "cycle": 1,
+          "value": 15,
+          "crossings": 0
+        },
+        {
+          "cycle": 2,
+          "value": 30,
+          "crossings": 0
+        },
+        {
+          "cycle": 3,
+          "value": 45,
+          "crossings": 0
+        },
+        {
+          "cycle": 4,
+          "value": 60,
+          "crossings": 0
+        },
+        {
+          "cycle": 5,
+          "value": 75,
+          "crossings": 0
+        },
+        {
+          "cycle": 6,
+          "value": 0,
+          "crossings": 1
+        },
+        {
+          "cycle": 7,
+          "value": 15,
+          "crossings": 1
+        },
+        {
+          "cycle": 8,
+          "value": 30,
+          "crossings": 1
+        },
+        {
+          "cycle": 9,
+          "value": 45,
+          "crossings": 1
+        },
+        {
+          "cycle": 10,
+          "value": 60,
+          "crossings": 1
+        },
+        {
+          "cycle": 11,
+          "value": 75,
+          "crossings": 1
+        },
+        {
+          "cycle": 12,
+          "value": 0,
+          "crossings": 2
+        },
+        {
+          "cycle": 13,
+          "value": 15,
+          "crossings": 2
+        },
+        {
+          "cycle": 14,
+          "value": 30,
+          "crossings": 2
+        },
+        {
+          "cycle": 15,
+          "value": 45,
+          "crossings": 2
+        },
+        {
+          "cycle": 16,
+          "value": 60,
+          "crossings": 2
+        },
+        {
+          "cycle": 17,
+          "value": 75,
+          "crossings": 2
+        },
+        {
+          "cycle": 18,
+          "value": 0,
+          "crossings": 3
+        },
+        {
+          "cycle": 19,
+          "value": 15,
+          "crossings": 3
+        },
+        {
+          "cycle": 20,
+          "value": 30,
+          "crossings": 3
+        }
+      ]
+    },
+    {
+      "schedule": "two-heavy",
+      "blockedActionsPerCycle": 2,
+      "printedBasePower": 4,
+      "decayPerOwnHide": 15,
+      "cycles": 20,
+      "thresholdCrossings": 5,
+      "endingMeter": 0,
+      "trace": [
+        {
+          "cycle": 1,
+          "value": 25,
+          "crossings": 0
+        },
+        {
+          "cycle": 2,
+          "value": 50,
+          "crossings": 0
+        },
+        {
+          "cycle": 3,
+          "value": 75,
+          "crossings": 0
+        },
+        {
+          "cycle": 4,
+          "value": 0,
+          "crossings": 1
+        },
+        {
+          "cycle": 5,
+          "value": 25,
+          "crossings": 1
+        },
+        {
+          "cycle": 6,
+          "value": 50,
+          "crossings": 1
+        },
+        {
+          "cycle": 7,
+          "value": 75,
+          "crossings": 1
+        },
+        {
+          "cycle": 8,
+          "value": 0,
+          "crossings": 2
+        },
+        {
+          "cycle": 9,
+          "value": 25,
+          "crossings": 2
+        },
+        {
+          "cycle": 10,
+          "value": 50,
+          "crossings": 2
+        },
+        {
+          "cycle": 11,
+          "value": 75,
+          "crossings": 2
+        },
+        {
+          "cycle": 12,
+          "value": 0,
+          "crossings": 3
+        },
+        {
+          "cycle": 13,
+          "value": 25,
+          "crossings": 3
+        },
+        {
+          "cycle": 14,
+          "value": 50,
+          "crossings": 3
+        },
+        {
+          "cycle": 15,
+          "value": 75,
+          "crossings": 3
+        },
+        {
+          "cycle": 16,
+          "value": 0,
+          "crossings": 4
+        },
+        {
+          "cycle": 17,
+          "value": 25,
+          "crossings": 4
+        },
+        {
+          "cycle": 18,
+          "value": 50,
+          "crossings": 4
+        },
+        {
+          "cycle": 19,
+          "value": 75,
+          "crossings": 4
+        },
+        {
+          "cycle": 20,
+          "value": 0,
+          "crossings": 5
+        }
+      ]
+    },
+    {
+      "schedule": "one-standard",
+      "blockedActionsPerCycle": 1,
+      "printedBasePower": 2,
+      "decayPerOwnHide": 10,
+      "cycles": 20,
+      "thresholdCrossings": 0,
+      "endingMeter": 0,
+      "trace": [
+        {
+          "cycle": 1,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 2,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 3,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 4,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 5,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 6,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 7,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 8,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 9,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 10,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 11,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 12,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 13,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 14,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 15,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 16,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 17,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 18,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 19,
+          "value": 0,
+          "crossings": 0
+        },
+        {
+          "cycle": 20,
+          "value": 0,
+          "crossings": 0
+        }
+      ]
+    },
+    {
+      "schedule": "two-standard",
+      "blockedActionsPerCycle": 2,
+      "printedBasePower": 2,
+      "decayPerOwnHide": 10,
+      "cycles": 20,
+      "thresholdCrossings": 2,
+      "endingMeter": 20,
+      "trace": [
+        {
+          "cycle": 1,
+          "value": 10,
+          "crossings": 0
+        },
+        {
+          "cycle": 2,
+          "value": 20,
+          "crossings": 0
+        },
+        {
+          "cycle": 3,
+          "value": 30,
+          "crossings": 0
+        },
+        {
+          "cycle": 4,
+          "value": 40,
+          "crossings": 0
+        },
+        {
+          "cycle": 5,
+          "value": 50,
+          "crossings": 0
+        },
+        {
+          "cycle": 6,
+          "value": 60,
+          "crossings": 0
+        },
+        {
+          "cycle": 7,
+          "value": 70,
+          "crossings": 0
+        },
+        {
+          "cycle": 8,
+          "value": 80,
+          "crossings": 0
+        },
+        {
+          "cycle": 9,
+          "value": 0,
+          "crossings": 1
+        },
+        {
+          "cycle": 10,
+          "value": 10,
+          "crossings": 1
+        },
+        {
+          "cycle": 11,
+          "value": 20,
+          "crossings": 1
+        },
+        {
+          "cycle": 12,
+          "value": 30,
+          "crossings": 1
+        },
+        {
+          "cycle": 13,
+          "value": 40,
+          "crossings": 1
+        },
+        {
+          "cycle": 14,
+          "value": 50,
+          "crossings": 1
+        },
+        {
+          "cycle": 15,
+          "value": 60,
+          "crossings": 1
+        },
+        {
+          "cycle": 16,
+          "value": 70,
+          "crossings": 1
+        },
+        {
+          "cycle": 17,
+          "value": 80,
+          "crossings": 1
+        },
+        {
+          "cycle": 18,
+          "value": 0,
+          "crossings": 2
+        },
+        {
+          "cycle": 19,
+          "value": 10,
+          "crossings": 2
+        },
+        {
+          "cycle": 20,
+          "value": 20,
+          "crossings": 2
+        }
+      ]
+    },
+    {
+      "schedule": "three-standard",
+      "blockedActionsPerCycle": 3,
+      "printedBasePower": 2,
+      "decayPerOwnHide": 10,
+      "cycles": 20,
+      "thresholdCrossings": 4,
+      "endingMeter": 0,
+      "trace": [
+        {
+          "cycle": 1,
+          "value": 20,
+          "crossings": 0
+        },
+        {
+          "cycle": 2,
+          "value": 40,
+          "crossings": 0
+        },
+        {
+          "cycle": 3,
+          "value": 60,
+          "crossings": 0
+        },
+        {
+          "cycle": 4,
+          "value": 80,
+          "crossings": 0
+        },
+        {
+          "cycle": 5,
+          "value": 0,
+          "crossings": 1
+        },
+        {
+          "cycle": 6,
+          "value": 20,
+          "crossings": 1
+        },
+        {
+          "cycle": 7,
+          "value": 40,
+          "crossings": 1
+        },
+        {
+          "cycle": 8,
+          "value": 60,
+          "crossings": 1
+        },
+        {
+          "cycle": 9,
+          "value": 80,
+          "crossings": 1
+        },
+        {
+          "cycle": 10,
+          "value": 0,
+          "crossings": 2
+        },
+        {
+          "cycle": 11,
+          "value": 20,
+          "crossings": 2
+        },
+        {
+          "cycle": 12,
+          "value": 40,
+          "crossings": 2
+        },
+        {
+          "cycle": 13,
+          "value": 60,
+          "crossings": 2
+        },
+        {
+          "cycle": 14,
+          "value": 80,
+          "crossings": 2
+        },
+        {
+          "cycle": 15,
+          "value": 0,
+          "crossings": 3
+        },
+        {
+          "cycle": 16,
+          "value": 20,
+          "crossings": 3
+        },
+        {
+          "cycle": 17,
+          "value": 40,
+          "crossings": 3
+        },
+        {
+          "cycle": 18,
+          "value": 60,
+          "crossings": 3
+        },
+        {
+          "cycle": 19,
+          "value": 80,
+          "crossings": 3
+        },
+        {
+          "cycle": 20,
+          "value": 0,
+          "crossings": 4
+        }
+      ]
+    },
+    {
+      "schedule": "two-heavy",
+      "blockedActionsPerCycle": 2,
+      "printedBasePower": 4,
+      "decayPerOwnHide": 10,
+      "cycles": 20,
+      "thresholdCrossings": 6,
+      "endingMeter": 60,
+      "trace": [
+        {
+          "cycle": 1,
+          "value": 30,
+          "crossings": 0
+        },
+        {
+          "cycle": 2,
+          "value": 60,
+          "crossings": 0
+        },
+        {
+          "cycle": 3,
+          "value": 0,
+          "crossings": 1
+        },
+        {
+          "cycle": 4,
+          "value": 30,
+          "crossings": 1
+        },
+        {
+          "cycle": 5,
+          "value": 60,
+          "crossings": 1
+        },
+        {
+          "cycle": 6,
+          "value": 0,
+          "crossings": 2
+        },
+        {
+          "cycle": 7,
+          "value": 30,
+          "crossings": 2
+        },
+        {
+          "cycle": 8,
+          "value": 60,
+          "crossings": 2
+        },
+        {
+          "cycle": 9,
+          "value": 0,
+          "crossings": 3
+        },
+        {
+          "cycle": 10,
+          "value": 30,
+          "crossings": 3
+        },
+        {
+          "cycle": 11,
+          "value": 60,
+          "crossings": 3
+        },
+        {
+          "cycle": 12,
+          "value": 0,
+          "crossings": 4
+        },
+        {
+          "cycle": 13,
+          "value": 30,
+          "crossings": 4
+        },
+        {
+          "cycle": 14,
+          "value": 60,
+          "crossings": 4
+        },
+        {
+          "cycle": 15,
+          "value": 0,
+          "crossings": 5
+        },
+        {
+          "cycle": 16,
+          "value": 30,
+          "crossings": 5
+        },
+        {
+          "cycle": 17,
+          "value": 60,
+          "crossings": 5
+        },
+        {
+          "cycle": 18,
+          "value": 0,
+          "crossings": 6
+        },
+        {
+          "cycle": 19,
+          "value": 30,
+          "crossings": 6
+        },
+        {
+          "cycle": 20,
+          "value": 60,
+          "crossings": 6
+        }
+      ]
+    },
+    {
+      "schedule": "one-standard",
+      "blockedActionsPerCycle": 1,
+      "printedBasePower": 2,
+      "decayPerOwnHide": 5,
+      "cycles": 20,
+      "thresholdCrossings": 1,
+      "endingMeter": 5,
+      "trace": [
+        {
+          "cycle": 1,
+          "value": 5,
+          "crossings": 0
+        },
+        {
+          "cycle": 2,
+          "value": 10,
+          "crossings": 0
+        },
+        {
+          "cycle": 3,
+          "value": 15,
+          "crossings": 0
+        },
+        {
+          "cycle": 4,
+          "value": 20,
+          "crossings": 0
+        },
+        {
+          "cycle": 5,
+          "value": 25,
+          "crossings": 0
+        },
+        {
+          "cycle": 6,
+          "value": 30,
+          "crossings": 0
+        },
+        {
+          "cycle": 7,
+          "value": 35,
+          "crossings": 0
+        },
+        {
+          "cycle": 8,
+          "value": 40,
+          "crossings": 0
+        },
+        {
+          "cycle": 9,
+          "value": 45,
+          "crossings": 0
+        },
+        {
+          "cycle": 10,
+          "value": 50,
+          "crossings": 0
+        },
+        {
+          "cycle": 11,
+          "value": 55,
+          "crossings": 0
+        },
+        {
+          "cycle": 12,
+          "value": 60,
+          "crossings": 0
+        },
+        {
+          "cycle": 13,
+          "value": 65,
+          "crossings": 0
+        },
+        {
+          "cycle": 14,
+          "value": 70,
+          "crossings": 0
+        },
+        {
+          "cycle": 15,
+          "value": 75,
+          "crossings": 0
+        },
+        {
+          "cycle": 16,
+          "value": 80,
+          "crossings": 0
+        },
+        {
+          "cycle": 17,
+          "value": 85,
+          "crossings": 0
+        },
+        {
+          "cycle": 18,
+          "value": 90,
+          "crossings": 0
+        },
+        {
+          "cycle": 19,
+          "value": 0,
+          "crossings": 1
+        },
+        {
+          "cycle": 20,
+          "value": 5,
+          "crossings": 1
+        }
+      ]
+    },
+    {
+      "schedule": "two-standard",
+      "blockedActionsPerCycle": 2,
+      "printedBasePower": 2,
+      "decayPerOwnHide": 5,
+      "cycles": 20,
+      "thresholdCrossings": 3,
+      "endingMeter": 5,
+      "trace": [
+        {
+          "cycle": 1,
+          "value": 15,
+          "crossings": 0
+        },
+        {
+          "cycle": 2,
+          "value": 30,
+          "crossings": 0
+        },
+        {
+          "cycle": 3,
+          "value": 45,
+          "crossings": 0
+        },
+        {
+          "cycle": 4,
+          "value": 60,
+          "crossings": 0
+        },
+        {
+          "cycle": 5,
+          "value": 75,
+          "crossings": 0
+        },
+        {
+          "cycle": 6,
+          "value": 90,
+          "crossings": 0
+        },
+        {
+          "cycle": 7,
+          "value": 5,
+          "crossings": 1
+        },
+        {
+          "cycle": 8,
+          "value": 20,
+          "crossings": 1
+        },
+        {
+          "cycle": 9,
+          "value": 35,
+          "crossings": 1
+        },
+        {
+          "cycle": 10,
+          "value": 50,
+          "crossings": 1
+        },
+        {
+          "cycle": 11,
+          "value": 65,
+          "crossings": 1
+        },
+        {
+          "cycle": 12,
+          "value": 80,
+          "crossings": 1
+        },
+        {
+          "cycle": 13,
+          "value": 0,
+          "crossings": 2
+        },
+        {
+          "cycle": 14,
+          "value": 15,
+          "crossings": 2
+        },
+        {
+          "cycle": 15,
+          "value": 30,
+          "crossings": 2
+        },
+        {
+          "cycle": 16,
+          "value": 45,
+          "crossings": 2
+        },
+        {
+          "cycle": 17,
+          "value": 60,
+          "crossings": 2
+        },
+        {
+          "cycle": 18,
+          "value": 75,
+          "crossings": 2
+        },
+        {
+          "cycle": 19,
+          "value": 90,
+          "crossings": 2
+        },
+        {
+          "cycle": 20,
+          "value": 5,
+          "crossings": 3
+        }
+      ]
+    },
+    {
+      "schedule": "three-standard",
+      "blockedActionsPerCycle": 3,
+      "printedBasePower": 2,
+      "decayPerOwnHide": 5,
+      "cycles": 20,
+      "thresholdCrossings": 5,
+      "endingMeter": 0,
+      "trace": [
+        {
+          "cycle": 1,
+          "value": 25,
+          "crossings": 0
+        },
+        {
+          "cycle": 2,
+          "value": 50,
+          "crossings": 0
+        },
+        {
+          "cycle": 3,
+          "value": 75,
+          "crossings": 0
+        },
+        {
+          "cycle": 4,
+          "value": 0,
+          "crossings": 1
+        },
+        {
+          "cycle": 5,
+          "value": 25,
+          "crossings": 1
+        },
+        {
+          "cycle": 6,
+          "value": 50,
+          "crossings": 1
+        },
+        {
+          "cycle": 7,
+          "value": 75,
+          "crossings": 1
+        },
+        {
+          "cycle": 8,
+          "value": 0,
+          "crossings": 2
+        },
+        {
+          "cycle": 9,
+          "value": 25,
+          "crossings": 2
+        },
+        {
+          "cycle": 10,
+          "value": 50,
+          "crossings": 2
+        },
+        {
+          "cycle": 11,
+          "value": 75,
+          "crossings": 2
+        },
+        {
+          "cycle": 12,
+          "value": 0,
+          "crossings": 3
+        },
+        {
+          "cycle": 13,
+          "value": 25,
+          "crossings": 3
+        },
+        {
+          "cycle": 14,
+          "value": 50,
+          "crossings": 3
+        },
+        {
+          "cycle": 15,
+          "value": 75,
+          "crossings": 3
+        },
+        {
+          "cycle": 16,
+          "value": 0,
+          "crossings": 4
+        },
+        {
+          "cycle": 17,
+          "value": 25,
+          "crossings": 4
+        },
+        {
+          "cycle": 18,
+          "value": 50,
+          "crossings": 4
+        },
+        {
+          "cycle": 19,
+          "value": 75,
+          "crossings": 4
+        },
+        {
+          "cycle": 20,
+          "value": 0,
+          "crossings": 5
+        }
+      ]
+    },
+    {
+      "schedule": "two-heavy",
+      "blockedActionsPerCycle": 2,
+      "printedBasePower": 4,
+      "decayPerOwnHide": 5,
+      "cycles": 20,
+      "thresholdCrossings": 6,
+      "endingMeter": 70,
+      "trace": [
+        {
+          "cycle": 1,
+          "value": 35,
+          "crossings": 0
+        },
+        {
+          "cycle": 2,
+          "value": 70,
+          "crossings": 0
+        },
+        {
+          "cycle": 3,
+          "value": 0,
+          "crossings": 1
+        },
+        {
+          "cycle": 4,
+          "value": 35,
+          "crossings": 1
+        },
+        {
+          "cycle": 5,
+          "value": 70,
+          "crossings": 1
+        },
+        {
+          "cycle": 6,
+          "value": 0,
+          "crossings": 2
+        },
+        {
+          "cycle": 7,
+          "value": 35,
+          "crossings": 2
+        },
+        {
+          "cycle": 8,
+          "value": 70,
+          "crossings": 2
+        },
+        {
+          "cycle": 9,
+          "value": 0,
+          "crossings": 3
+        },
+        {
+          "cycle": 10,
+          "value": 35,
+          "crossings": 3
+        },
+        {
+          "cycle": 11,
+          "value": 70,
+          "crossings": 3
+        },
+        {
+          "cycle": 12,
+          "value": 0,
+          "crossings": 4
+        },
+        {
+          "cycle": 13,
+          "value": 35,
+          "crossings": 4
+        },
+        {
+          "cycle": 14,
+          "value": 70,
+          "crossings": 4
+        },
+        {
+          "cycle": 15,
+          "value": 0,
+          "crossings": 5
+        },
+        {
+          "cycle": 16,
+          "value": 35,
+          "crossings": 5
+        },
+        {
+          "cycle": 17,
+          "value": 70,
+          "crossings": 5
+        },
+        {
+          "cycle": 18,
+          "value": 0,
+          "crossings": 6
+        },
+        {
+          "cycle": 19,
+          "value": 35,
+          "crossings": 6
+        },
+        {
+          "cycle": 20,
+          "value": 70,
+          "crossings": 6
+        }
+      ]
+    }
+  ],
+  "chargeTierArithmetic": [
+    {
+      "target": 25,
+      "successfulAttackActions": 3,
+      "successfulBlockActions": 4,
+      "receivedHitActions": 5,
+      "successfulCounterActions": 3
+    },
+    {
+      "target": 50,
+      "successfulAttackActions": 5,
+      "successfulBlockActions": 7,
+      "receivedHitActions": 10,
+      "successfulCounterActions": 5
+    },
+    {
+      "target": 75,
+      "successfulAttackActions": 8,
+      "successfulBlockActions": 10,
+      "receivedHitActions": 15,
+      "successfulCounterActions": 7
+    },
+    {
+      "target": 100,
+      "successfulAttackActions": 10,
+      "successfulBlockActions": 13,
+      "receivedHitActions": 20,
+      "successfulCounterActions": 9
+    }
+  ],
+  "sourceLock": {
+    "fighters": 41,
+    "assets": 82
+  },
+  "limitations": [
+    "Isolated arithmetic and event-attribution reference probes, not tests of the current game engine.",
+    "No complete matches, AI, acquisition distributions, actual wear contribution runtime, reaction timing, pending-GuardBreak hold or real deck draw sequences were simulated.",
+    "Synthetic pressure schedules immediately reset at each crossing and omit the pending-break lock; threshold-crossing counts are not observed GuardBreak frequencies.",
+    "Expected outcomes encode provisional decisions and require owner review plus independent engine tests."
+  ],
+  "finding": "One standard Block per cycle with15decay never builds lasting pressure. Two standard Blocks take17cycles to first threshold in this simplified schedule; two heavy Blocks can cross bycycle4. Calibrate before calling the pressure system balanced."
+}

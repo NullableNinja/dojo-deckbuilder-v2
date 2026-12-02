@@ -49,6 +49,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Block the compression, cleanse the token, pay its bounded HP tax to attack, or spend the next turn on non-Attack actions.",
         "Playtest Focus": "Defenses and Katas pay no Paper Cut tax. Repeated strikes from one card do not pay again, and the status expires normally.",
+        "Trigger / Requirement": "ON HIT: PAPER CUT",
+        "Limit": "MAX 2 STACKS; ATTACK PLAYS ONLY",
         "Attack Power": "2"
       },
       "deck": "Boss Arsenal Deck",
@@ -106,6 +108,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Brace for the heavier High blow when a High Guard is visible, then exploit the newly empty Guard area with a legal counter or your next turn.",
         "Playtest Focus": "Every Guard is lost after the strike, even if it did not provide the power bonus. A Block spends the Boss's protection for no damage.",
+        "Trigger / Requirement": "BORROW THE GUARD LID",
+        "Limit": "GUARD IS SPENT AFTERWARD",
         "Attack Power": "3"
       },
       "deck": "Boss Arsenal Deck",
@@ -163,6 +167,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "A fully occupied loadout earns more pressure; save a reaction or keep an Accessory activation available before the Boss reaches the belt.",
         "Playtest Focus": "The extra point requires two actual occupied Hands. Passive Accessory text still works while exhausted, and a Block prevents the exhaust.",
+        "Trigger / Requirement": "BOTH HANDS OCCUPIED",
+        "Limit": "MAX +1; ONE ACCESSORY",
         "Attack Power": "4"
       },
       "deck": "Boss Arsenal Deck",
@@ -221,6 +227,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Feet Armor closes the seam but risks its ready activation; an uncovered foot leaves other Low Armor exposed to a small bypass.",
         "Playtest Focus": "Piercing ignores at most one Armor DEF. Exhaustion never switches off passive Armor, and no exhaust occurs on a Block.",
+        "Trigger / Requirement": "CHECK FEET / ON HIT",
+        "Limit": "ONE LOW STRIKE",
         "Attack Power": "2"
       },
       "deck": "Boss Arsenal Deck",
@@ -278,6 +286,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Accept the smaller unopposed swing, or play a Defense whose paper edge will lose one point of Guard.",
         "Playtest Focus": "Character DEF, Armor and separate ongoing Guard are untouched. A strong Defense can still Block after losing one Guard.",
+        "Trigger / Requirement": "DEFENSE OR OPEN AIR",
+        "Limit": "FIRST STRIKE ONLY",
         "Attack Power": "3"
       },
       "deck": "Boss Arsenal Deck",
@@ -335,6 +345,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use the hand you saved from the previous round to cover an early delivery; future Speed investment can move your actual turn ahead of this check next round.",
         "Playtest Focus": "Once the targeted player begins their turn, the bonus is unavailable for the rest of that round. It cannot move the Boss in locked initiative.",
+        "Trigger / Requirement": "BEFORE YOUR APPOINTMENT",
+        "Limit": "CHECK ON DECLARATION; MAX +2",
         "Attack Power": "3"
       },
       "deck": "Boss Arsenal Deck",
@@ -392,6 +404,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "A large refreshed hand attracts the press. Choose whether to spend reactive options earlier in the round or meet the stronger strike with that large hand.",
         "Playtest Focus": "A five-card hand shuts off the bonus. The Attack has no discard rider, so a successful Block preserves every remaining hand option.",
+        "Trigger / Requirement": "SIX OR MORE IN HAND",
+        "Limit": "CHECK ON DECLARATION; MAX +2",
         "Attack Power": "2"
       },
       "deck": "Boss Arsenal Deck",
@@ -449,6 +463,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Discard a spare card to keep your normal counterattack option, or keep the card and accept the meeting's short-lived silence.",
         "Playtest Focus": "A Block applies no meeting restriction. The payment is optional, and the effect neither removes an unused Tempo nor prevents ordinary on-turn Attacks.",
+        "Trigger / Requirement": "ON HIT: ATTEND OR FILE",
+        "Limit": "UNTIL NEXT HONOR",
         "Attack Power": "3"
       },
       "deck": "Boss Arsenal Deck",
@@ -507,6 +523,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Commit enough Guard to turn the armored-door breach into a guaranteed point of Boss HP loss, then consider the normal Reversal.",
         "Playtest Focus": "A full Block rebounds the elbow even through Barrier. Its Piercing is only one Armor DEF and never removes ordinary Guard.",
+        "Trigger / Requirement": "PIERCING / IF BLOCKED",
+        "Limit": "ONE SELF-INFLICTED HP",
         "Attack Power": "3"
       },
       "deck": "Boss Arsenal Deck",
@@ -564,6 +582,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "After a High Boss Attack, hold a strong Low answer for the possible follow-through; otherwise expect a smaller seam-cutting threat.",
         "Playtest Focus": "It never receives both its +2 and its own Piercing 1. A first Attack has no previous High and uses only the Piercing branch.",
+        "Trigger / Requirement": "AFTER HIGH / OTHERWISE",
+        "Limit": "ONE BRANCH; ONE STRIKE",
         "Attack Power": "3"
       },
       "deck": "Boss Arsenal Deck",
@@ -621,6 +641,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "A full Block saves a card; taking the capped Hit may preserve a strong Defense if you can spare a weaker hand card instead.",
         "Playtest Focus": "No strike damage above three gets through before Barrier. Complete absorption counts as a Block and prevents the discard.",
+        "Trigger / Requirement": "ON HIT",
+        "Limit": "DAMAGE CAP 3 BEFORE BARRIER",
         "Attack Power": "4"
       },
       "deck": "Boss Arsenal Deck",
@@ -678,6 +700,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "A shrinking hand attracts a harder check, but taking a Hit replenishes one option. Decide whether the HP trade is worth saving a remaining guard.",
         "Playtest Focus": "A four-card hand avoids the bonus at declaration. Every actual Hit gives the defender one real draw, even without the power bonus.",
+        "Trigger / Requirement": "SMALL HAND / ON HIT",
+        "Limit": "MAX +2; ONE COMPENSATION DRAW",
         "Attack Power": "2"
       },
       "deck": "Boss Arsenal Deck",
@@ -735,6 +759,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Meet the heavy overhead swing, then exploit the open stance with your unused normal Reversal or a later Attack.",
         "Playtest Focus": "The Boss exposes itself even if the strike is Blocked. The DEF reduction benefits every player Attack while it lasts.",
+        "Trigger / Requirement": "AFTER THE DOWNSWING",
+        "Limit": "ONE OPEN SEAM UNTIL HONOR",
         "Attack Power": "4"
       },
       "deck": "Boss Arsenal Deck",
@@ -793,6 +819,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "The targeted player can protect their partner by Blocking the strike; co-op may spend a stronger Defense to avoid the extra team HP loss.",
         "Playtest Focus": "A Block prevents every splash. Solo has no other active player fighter to damage, and the bench is always outside this rider.",
+        "Trigger / Requirement": "ON HIT: ADJACENT TRACK",
+        "Limit": "ONE DIRECT HP PER OTHER ACTIVE FIGHTER",
         "Attack Power": "3"
       },
       "deck": "Boss Arsenal Deck",
@@ -850,6 +878,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Keep Focus available for the surcharge, use a cheap acquisition to clear it, or defer buying until the tape expires.",
         "Playtest Focus": "Declining or being unable to afford a purchase consumes nothing. It does not tax card plays, cancel acquisitions, or grant an extra Combo attempt.",
+        "Trigger / Requirement": "ON HIT: RED TAPE",
+        "Limit": "NEXT PAID ACQUISITION; MAX 2",
         "Attack Power": "3"
       },
       "deck": "Boss Arsenal Deck",
@@ -907,6 +937,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "A wounded active fighter may need to Block this small sweep to preserve a planned escape at the next Initiate.",
         "Playtest Focus": "It stops only one voluntary Initiate tag by the affected fighter. KO replacement, explicit tags at other timings, and a conscious bench remain governed by their normal rules.",
+        "Trigger / Requirement": "ON HIT: HOLD YOUR PLACE",
+        "Limit": "ONE INITIATE; NO STACKING",
         "Attack Power": "2"
       },
       "deck": "Boss Arsenal Deck",
@@ -964,6 +996,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Save an actual Low Defense for this structural fault instead of relying solely on ongoing paper guards.",
         "Playtest Focus": "It bypasses no Armor, base DEF or newly played Defense Guard. Barrier still absorbs damage normally after the calculation.",
+        "Trigger / Requirement": "UNDER THE PAPER WALL",
+        "Limit": "ONE STRIKE; ONGOING GUARD ONLY",
         "Attack Power": "4"
       },
       "deck": "Boss Arsenal Deck",
@@ -1021,6 +1055,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Block the stamp, cleanse Denied, or spend its single-point reduction on a modest printed Focus gain before your key economy card.",
         "Playtest Focus": "The status never cancels plays or reduces explicit Focus bonuses. It cannot stack and affects only one positive printed gain.",
+        "Trigger / Requirement": "ON HIT: DENIED",
+        "Limit": "ONE PRINTED FOCUS GAIN",
         "Attack Power": "2"
       },
       "deck": "Boss Arsenal Deck",
@@ -1078,6 +1114,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Protect a hand rich in Defenses with a full Block, or select the least valuable guard to surrender after a Hit.",
         "Playtest Focus": "No Attack, Kata or Item can be discarded by this rider. An empty or Defense-free hand loses no card, and the low base Power is easier to Block.",
+        "Trigger / Requirement": "ON HIT: SHOW THE PACKET",
+        "Limit": "ONE DEFENSE DISCARDED",
         "Attack Power": "2"
       },
       "deck": "Boss Arsenal Deck",
@@ -1135,6 +1173,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend Tempo early for a known benefit and risk the painted route, or keep it for this strike and avoid its bonus at declaration.",
         "Playtest Focus": "Unused Tempo gives no power bonus. Spending Tempo in this strike's Reaction Window comes after the one-time check and does not retroactively empower it.",
+        "Trigger / Requirement": "TEMPO ALREADY SPENT",
+        "Limit": "MAX +2; NO TEMPO RESET",
         "Attack Power": "2"
       },
       "deck": "Boss Arsenal Deck",

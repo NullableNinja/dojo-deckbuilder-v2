@@ -24,6 +24,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Keep the Accessory installed during the task's final action to convert certification into hand selection.",
         "Playtest Focus": "Partial requirements and tasks already passed before installation give no reward.",
+        "Trigger / Requirement": "TASK NEWLY COMPLETE",
+        "Limit": "ONCE / ROUND ACROSS COPIES",
         "Slot": "Accessory"
       },
       "buildPaths": [
@@ -81,6 +83,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Convert part of a real multi-card draw into money, sacrificing the immediate use of a selected replacement.",
         "Playtest Focus": "Inspecting cards into hand and two separate one-card draws do not qualify.",
+        "Trigger / Requirement": "ONE EFFECT DRAWS TWO OR MORE",
+        "Limit": "FILE ONE OF THOSE CARDS",
         "Slot": "Accessory"
       },
       "buildPaths": [
@@ -165,6 +169,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Withdraw an installed tool to preserve it and replace it with a different asset after seeing Yell draws.",
         "Playtest Focus": "Requires another installed permanent; the trolley itself cannot be returned by its activation.",
+        "Trigger / Requirement": "YELL · EXHAUST",
+        "Limit": "ONE EXCHANGE / ROUND",
         "Slot": "Accessory"
       },
       "deck": "Item Deck",
@@ -188,14 +194,17 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Initiate · Equip",
-        "Rules Text": "Once during your Yell, after you play a Kata from hand, you may exhaust this Gear to gain that Kata's printed Focus Value again.",
+        "Rules Text": "Accessory. Once during your Yell, after you play a Kata from hand, you may exhaust this Gear to gain that Kata's printed Focus Value again.",
         "Flavor Text": "A second opinion, held together under pressure.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
         "Design Purpose": "Carbon-copy the purchasing paperwork of your best drill. Hold the activation for a higher-Focus Kata or take a smaller payout now.",
         "Playtest Focus": "The Accessory slot is exclusive. It needs a Kata actually played from hand, and a Focus-0 Kata yields nothing.",
-        "Slot": "Accessory"
+        "Trigger / Requirement": "ACCESSORY · AFTER A KATA",
+        "Limit": "ONCE PER TURN",
+        "Slot": "Accessory",
+        "Max DUR": 4
       },
       "buildPaths": [
         "Kata Economy",
@@ -210,7 +219,7 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Initiate · Equip",
-      "rulesText": "Once during your Yell, after you play a Kata from hand, you may exhaust this Gear to gain that Kata's printed Focus Value again.",
+      "rulesText": "Accessory. Once during your Yell, after you play a Kata from hand, you may exhaust this Gear to gain that Kata's printed Focus Value again.",
       "flavorText": "A second opinion, held together under pressure.",
       "tags": [
         "Gear",
@@ -219,7 +228,8 @@
         "Kata"
       ],
       "stats": {
-        "Slot": "Accessory"
+        "Slot": "Accessory",
+        "Max DUR": 4
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Item Deck",
@@ -227,7 +237,7 @@
       "catalogId": "DDB-GEA-CORE-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v2-playtest-01"
     },
     {
       "id": "item-deck-523-caution-tape-spool",
@@ -252,6 +262,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Warn off the zone you expect the opponent to need for their sequence.",
         "Playtest Focus": "Other zones bypass the tape, and a small matching strike can consume it.",
+        "Trigger / Requirement": "YELL · MARK A ZONE",
+        "Limit": "FIRST MATCHING STRIKE",
         "Slot": "Accessory"
       },
       "buildPaths": [
@@ -309,6 +321,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use a real current-Speed advantage to improve hand quality during combat.",
         "Playtest Focus": "Alternate Tempo costs and merely holding unused Tempo do not trigger it.",
+        "Trigger / Requirement": "NORMAL TEMPO SPEND",
+        "Limit": "ONE MEASURE / ROUND",
         "Slot": "Accessory"
       },
       "buildPaths": [
@@ -366,6 +380,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Catch a reachable Speed rival or take a compensating card against someone still out of reach.",
         "Playtest Focus": "The Speed gain ends at Hide and does not grant another Tempo use or move your turn.",
+        "Trigger / Requirement": "YELL · EXHAUST",
+        "Limit": "DRAW ONLY IF STILL SLOWER",
         "Slot": "Accessory"
       },
       "buildPaths": [
@@ -423,6 +439,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Replace a current card with a likely payer while arranging the next draw.",
         "Playtest Focus": "Can miss after paying the deposit; no general discard-for-Focus or bonus currency is created.",
+        "Trigger / Requirement": "EXHAUST + BOTTOM-DECK AS COST",
+        "Limit": "ONE PRINTED PAYER",
         "Slot": "Accessory"
       },
       "buildPaths": [
@@ -480,6 +498,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Sacrifice one chosen card to save the rest of a hand from a larger forced discard.",
         "Playtest Focus": "Cannot pay with an empty hand and cannot stop destruction, bottom-decking or self-chosen costs.",
+        "Trigger / Requirement": "OPPONENT FORCES A DISCARD",
+        "Limit": "ONE INTERRUPTION / ROUND",
         "Slot": "Accessory"
       },
       "buildPaths": [
@@ -564,6 +584,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Publish your intended counterattack to strengthen one guard.",
         "Playtest Focus": "The revealed Attack may be a poor legal Reversal later, and no extra Reversal is granted.",
+        "Trigger / Requirement": "PLAY A REAL DEFENSE",
+        "Limit": "DECLARE THE COUNTER IN ADVANCE",
         "Slot": "Accessory"
       },
       "deck": "Item Deck",
@@ -594,6 +616,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Turn a successful guard into a narrow future attack route the opponent can pay to escape.",
         "Playtest Focus": "Needs a real Defense Block; the opponent can discard a card, use the recorded zone or wait for expiry.",
+        "Trigger / Requirement": "YOUR DEFENSE BLOCKS",
+        "Limit": "ONE RECORDED ZONE",
         "Slot": "Accessory"
       },
       "buildPaths": [
@@ -651,6 +675,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Study one real armor panel and repeatedly route attacks through that small seam.",
         "Playtest Focus": "No effect on Character DEF, Guard, Barrier or armor in another piece.",
+        "Trigger / Requirement": "YELL · CHOOSE AN ARMOR PIECE",
+        "Limit": "ONE POINT FROM ONE PIECE",
         "Slot": "Accessory"
       },
       "buildPaths": [
@@ -708,6 +734,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Give up shopping now to finance a later acquisition burst.",
         "Playtest Focus": "Delayed income occupies the Accessory slot and is lost if the Gear is removed before redemption.",
+        "Trigger / Requirement": "SKIP MARKET PURCHASES",
+        "Limit": "STORE ONE TOKEN",
         "Slot": "Accessory"
       },
       "buildPaths": [
@@ -765,6 +793,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Choose a perimeter purchase to guarantee access in the next Hide hand.",
         "Playtest Focus": "Center-slot bargains do not qualify, and this grants no discount or immediate Equip.",
+        "Trigger / Requirement": "BUY AN END-SLOT CARD",
+        "Limit": "ONE TOP-DECKED PURCHASE",
         "Slot": "Accessory"
       },
       "buildPaths": [
@@ -822,6 +852,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend a point of buying power to install a newly drawn protective tool and replace its hand space.",
         "Playtest Focus": "Weapons are excluded, and replacing the Accessory can discard this lanyard.",
+        "Trigger / Requirement": "EXHAUST + PAY ONE FOCUS",
+        "Limit": "ONE LATE INSTALLATION",
         "Slot": "Accessory"
       },
       "buildPaths": [
@@ -879,6 +911,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Reserve a real Kata as an emergency filter, occupying the slot that might otherwise protect High.",
         "Playtest Focus": "Cannot remove an old status at will or prevent direct damage that already resolved.",
+        "Trigger / Requirement": "A NEGATIVE STATUS IS APPLIED",
+        "Limit": "ONE STATUS; ONE KATA COST",
         "Slot": "Head"
       },
       "buildPaths": [
@@ -936,6 +970,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Give up the round's combat Tempo opportunity to accelerate certification once.",
         "Playtest Focus": "Requires unused, spendable Tempo and actual eligible combat XP; Practice and reused-card XP do not qualify.",
+        "Trigger / Requirement": "ACTUAL COMBAT XP AWARD",
+        "Limit": "TRADE UNUSED TEMPO",
         "Slot": "Accessory"
       },
       "buildPaths": [
@@ -993,6 +1029,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Cash in a modest Hit now or wait for a larger single strike that pays twice.",
         "Playtest Focus": "Blocks, direct riders and status ticks pay nothing; separate small strikes cannot be summed.",
+        "Trigger / Requirement": "ACTUAL STRIKE HP LOSS",
+        "Limit": "MAXIMUM TWO FOCUS",
         "Slot": "Accessory"
       },
       "buildPaths": [
@@ -1050,6 +1088,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Dedicate the Accessory slot to a larger hand on promotion turns rather than a steady combat activation.",
         "Playtest Focus": "Passing a task without promoting gives nothing; the effect is infrequent and requires XP.",
+        "Trigger / Requirement": "ACTUAL BELT PROMOTION",
+        "Limit": "TWO EXTRA HIDE DRAWS",
         "Slot": "Accessory"
       },
       "buildPaths": [
@@ -1107,6 +1147,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Protect a future combo piece from cleanup and current hand pressure, at the risk of equipment removal.",
         "Playtest Focus": "The stored card cannot defend or pay costs now, and losing the box discards it.",
+        "Trigger / Requirement": "YELL · STORE A CARD",
+        "Limit": "ONE CARD; NEXT INITIATE",
         "Slot": "Accessory"
       },
       "buildPaths": [
@@ -1164,6 +1206,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Buy two affordable useful cards to finance another purchase, or save for one premium centerpiece.",
         "Playtest Focus": "One expensive buy gives nothing; buying weak cards merely to trigger it dilutes the deck.",
+        "Trigger / Requirement": "SECOND PAID MARKET PURCHASE",
+        "Limit": "TWO FOCUS ONCE",
         "Slot": "Accessory"
       },
       "buildPaths": [
@@ -1248,6 +1292,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use an exact discarded attack as the counter rather than spending the attack you kept in hand.",
         "Playtest Focus": "Takes the Arms slot, needs a real played Defense Block and does not grant another Reversal.",
+        "Trigger / Requirement": "YOUR DEFENSE BLOCKS",
+        "Limit": "NORMAL REVERSAL ONLY",
         "Slot": "Arms"
       },
       "deck": "Item Deck",
@@ -1278,6 +1324,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Invest in a refill when combat or location triggers move the fight, instead of relying on the automatic Honor change.",
         "Playtest Focus": "No activation during the routine round reveal; a game with few extra Scene Changes gives little return.",
+        "Trigger / Requirement": "AFTER NON-HONOR SCENE CHANGE",
+        "Limit": "ONE TAKE / ROUND",
         "Slot": "Accessory"
       },
       "buildPaths": [
@@ -1335,6 +1383,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Keep the first three attack plays focused and varied to earn a draw and permanent cleanup.",
         "Playtest Focus": "A repeated zone or different target in the opening three attacks closes the opportunity for that Yell.",
+        "Trigger / Requirement": "THIRD ATTACK COMPLETES THREE ZONES",
+        "Limit": "ONE FULL DEMONSTRATION",
         "Slot": "Accessory"
       },
       "buildPaths": [
@@ -1392,6 +1442,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Move up to two existing Focus past Hide to arrange a larger future purchase.",
         "Playtest Focus": "Creates no net currency and risks losing the deposit to Gear removal or KO.",
+        "Trigger / Requirement": "PAY NOW; OPEN NEXT INITIATE",
+        "Limit": "STORE AT MOST TWO",
         "Slot": "Accessory"
       },
       "buildPaths": [
@@ -1476,6 +1528,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Build two distinct zone steps before measuring a narrow opening through innate defense.",
         "Playtest Focus": "Armor, Guard and Barrier remain; the Mid payoff expires at Hide and needs the same fighter.",
+        "Trigger / Requirement": "HIGH + LOW AGAINST ONE FIGHTER",
+        "Limit": "ONE MID SEAM",
         "Slot": "Accessory"
       },
       "deck": "Item Deck",

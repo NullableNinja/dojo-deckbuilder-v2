@@ -49,6 +49,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Leave the Low cocoon in place to slow Boss damage while you attack High or Mid, or break through it when your Low sequence matters more.",
         "Playtest Focus": "The heavy protection taxes every Boss Attack while it remains. Other zones and direct HP loss never receive its Guard.",
+        "Trigger / Requirement": "FIRST LOW ATTACK",
+        "Limit": "HEAVY GUARD; OFFENSE -1 WHILE UP",
         "Guard": "4"
       },
       "deck": "Boss Arsenal Deck",
@@ -106,6 +108,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Consume the hatch with a High Attack before the Boss reveals a new Guard, or bypass it and risk one point of recovery on replacement.",
         "Playtest Focus": "Only actual replacement by another Boss Defense heals. A matching Attack, direct Guard removal, and stage cleanup give no recovery.",
+        "Trigger / Requirement": "FIRST HIGH ATTACK / REPLACEMENT",
+        "Limit": "HEAL ONLY WHEN REPLACED",
         "Guard": "2"
       },
       "deck": "Boss Arsenal Deck",
@@ -163,6 +167,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Attack another zone to avoid the box, or spend a High Attack into it to soften the Boss's next scheduled swing.",
         "Playtest Focus": "It covers only High once. A successful Block jams the Boss's next offense; leaving it unmatched keeps only a narrow shield.",
+        "Trigger / Requirement": "FIRST HIGH ATTACK",
+        "Limit": "REPLACE OLD GUARD; CONSUME ON MATCH",
         "Guard": "3"
       },
       "deck": "Boss Arsenal Deck",
@@ -220,6 +226,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Avoid feeding a weak Mid Attack into the baffle while saving Barrier for the Boss turn; use another zone or enough power to cause a real Hit.",
         "Playtest Focus": "Only a Block strips a single existing Barrier. It causes no direct damage and does not remove Armor, Guard or any other status.",
+        "Trigger / Requirement": "FIRST MID ATTACK / IF BLOCKED",
+        "Limit": "REMOVE AT MOST ONE BARRIER",
         "Guard": "3"
       },
       "deck": "Boss Arsenal Deck",
@@ -277,6 +285,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use a Low non-Kick or a different height to avoid the cable roots; spend a strong Kick only if consuming this Guard is worth the lost power.",
         "Playtest Focus": "The extra resistance applies only to an Attack carrying Kick. It does not weaken later Attacks after this Guard is consumed or replaced.",
+        "Trigger / Requirement": "FIRST LOW ATTACK",
+        "Limit": "EXTRA RESISTANCE TO KICKS ONLY",
         "Guard": "2"
       },
       "deck": "Boss Arsenal Deck",
@@ -334,6 +344,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Raise the Mid strike above the full defensive threshold or take another zone; a small blocked probe now costs a point of HP.",
         "Playtest Focus": "The return is only one direct HP and requires a Block. It cannot punish a real Hit or an Attack in an unmatched zone.",
+        "Trigger / Requirement": "FIRST MID ATTACK / IF BLOCKED",
+        "Limit": "ONE DIRECT RETURN HP",
         "Guard": "2"
       },
       "deck": "Boss Arsenal Deck",

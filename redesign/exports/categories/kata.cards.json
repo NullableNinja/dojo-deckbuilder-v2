@@ -24,6 +24,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Withdraw a real attack to repair vulnerability and find a better hand.",
         "Playtest Focus": "Requires an Attack to discard and cannot answer other negative statuses.",
+        "Trigger / Requirement": "DISCARD AN ATTACK AS COST",
+        "Limit": "CLEANSE DOG-EARED",
         "Value": "—"
       },
       "buildPaths": [
@@ -80,6 +82,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Recover any non-Kata tool or convert a recovered guard into a small buffer even if you discard it again.",
         "Playtest Focus": "No net hand growth and no access to the draw-Kata recursion engine.",
+        "Trigger / Requirement": "RETRIEVE ONE NON-KATA",
+        "Limit": "ONE BARRIER FOR A DEFENSE",
         "Value": "—"
       },
       "buildPaths": [
@@ -160,6 +164,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Clean baggage from either accessible zone and separately decide whether another hand card should finance a purchase.",
         "Playtest Focus": "Without destroying Junk it has no effect; there is no replacement draw, and a deposited card still returns later.",
+        "Trigger / Requirement": "RETIRE ONE JUNK",
+        "Limit": "OPTIONAL SECOND DEPOSIT",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -216,6 +222,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Turn modest attacks into flexible combo steps rather than upgrading their raw damage.",
         "Playtest Focus": "Strong printed attacks gain no flexibility, and Stapled still constrains declarations.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "SMALL PRINTED ATTACKS",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -272,6 +280,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Replace the drill now and arrange a second draw behind a real Attack.",
         "Playtest Focus": "Without an Attack the setup expires; an already-used Flow draw gives no extra benefit.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "NORMAL FLOW LIMIT",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -304,6 +314,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Bank an attack for five total Focus, or keep fighting with the printed three.",
         "Playtest Focus": "The deposit costs a hand card and closes the remaining attack window.",
+        "Trigger / Requirement": "OPTIONAL DEPOSIT",
+        "Limit": "CLOSE OFFENSE",
         "Value": "—"
       },
       "buildPaths": [
@@ -360,6 +372,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Cash in your one Tempo opportunity for a bounded status and hand selection instead of a combat bonus.",
         "Playtest Focus": "Cannot be played after Tempo was spent or while Static Shock prevents you from spending it.",
+        "Trigger / Requirement": "SPEND UNUSED TEMPO AS COST",
+        "Limit": "NO SPEED REQUIREMENT FOR THIS COST",
         "Value": "—"
       },
       "buildPaths": [
@@ -416,6 +430,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Collate a matching packet of attacks, defenses, or drills instead of blindly drawing. Build enough of one subtype to make real pairs.",
         "Playtest Focus": "A mixed or nearly empty deck may provide only one useful card or none. Equipment and Junk cannot join the packet.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "COLLATE A PAIR",
         "Value": "—"
       },
       "buildPaths": [
@@ -448,7 +464,7 @@
       "catalogId": "DDB-KAT-CORE-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v2-playtest-01"
     },
     {
       "id": "techniques-kata-33-clean-slate-drill",
@@ -497,6 +513,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend a present piece of baggage for permanent thinning and a useful choice of replacements.",
         "Playtest Focus": "Unplayable without Junk in hand; it cannot clean a discard pile remotely.",
+        "Trigger / Requirement": "DESTROY JUNK AS COST",
+        "Limit": "HAND ONLY",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -529,6 +547,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Stop future burn ticks or repair current HP, with a replacement card only after a real strike Hit.",
         "Playtest Focus": "Cannot both cleanse Scorch and heal; direct damage alone does not enable the draw.",
+        "Trigger / Requirement": "CHOOSE TREATMENT",
+        "Limit": "ACTUAL HIT FOR DRAW",
         "Value": "—"
       },
       "buildPaths": [
@@ -609,6 +629,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Keep both Hands open to gain cards, accepting that a late-drawn Weapon must wait.",
         "Playtest Focus": "Shields and other Hand occupants prevent the play even if they are not Weapons.",
+        "Trigger / Requirement": "TWO FREE HANDS",
+        "Limit": "NO WEAPONS THIS TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -641,6 +663,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Turn a strong guard into a larger current hand or preserve it for incoming attacks.",
         "Playtest Focus": "Costs two current cards and gives up access to that Defense until the deck cycles.",
+        "Trigger / Requirement": "FILE A DEFENSE AS COST",
+        "Limit": "DRAW AT MOST THREE",
         "Value": "—"
       },
       "buildPaths": [
@@ -697,6 +721,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Retire baggage for a small payout, or sacrifice a valuable employee for a larger one-time purchasing burst.",
         "Playtest Focus": "You permanently lose the retired card and spend two hand cards on the interview. There is no replacement draw.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "SEVERANCE PAY",
         "Value": "—"
       },
       "buildPaths": [
@@ -728,7 +754,7 @@
       "catalogId": "DDB-KAT-CORE-002",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v2-playtest-01"
     },
     {
       "id": "techniques-kata-20-footwork-drill",
@@ -777,6 +803,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Take Speed early for combat eligibility or spend Tempo first to unlock card selection.",
         "Playtest Focus": "Playing it before spending Tempo forfeits the cycling; initiative stays fixed.",
+        "Trigger / Requirement": "CHECK SPENT TEMPO",
+        "Limit": "SPEED THROUGH HIDE",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -833,6 +861,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Find a technique while choosing whether to defer a Junk problem for another draw.",
         "Playtest Focus": "Inspection can miss and does not reshuffle; bottom-decked Junk still returns later.",
+        "Trigger / Requirement": "INSPECT FIVE",
+        "Limit": "ONE TECHNIQUE; OPTIONAL JUNK FILE",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -865,6 +895,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend buying power and suspend offense to insure against one heavy strike.",
         "Playtest Focus": "A small strike can consume the protection; direct/status damage bypasses it.",
+        "Trigger / Requirement": "SPEND FOCUS AS COST",
+        "Limit": "ONE STRIKE CAP",
         "Value": "—"
       },
       "buildPaths": [
@@ -945,6 +977,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Trade a visible option for a blind replacement with immediate next-hand access if purchased.",
         "Playtest Focus": "The replacement may be worse or unaffordable; its price is unchanged.",
+        "Trigger / Requirement": "REPLACE ONE MARKET CARD",
+        "Limit": "TRACK ITS REPLACEMENT",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -977,6 +1011,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Expose an entire attack plan for a large refill, or keep the sequence private and flexible.",
         "Playtest Focus": "Forced discards, changed targets and an early KO can break the schedule.",
+        "Trigger / Requirement": "PUBLISH THREE ATTACKS",
+        "Limit": "ONE COMPLETED AGENDA",
         "Value": "—"
       },
       "buildPaths": [
@@ -1057,6 +1093,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Commit two attacks to one armored opponent or use the replacement card elsewhere.",
         "Playtest Focus": "Character DEF, Guard and Barrier remain effective; a replacement fighter is a different target.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "TWO BREACHES",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -1089,6 +1127,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend a present card to start a timed burn without first breaking through Armor.",
         "Playtest Focus": "No immediate strike Hit or Attack XP; cleansing or a recovery turn can outlast the bounded burn.",
+        "Trigger / Requirement": "DISCARD AS COST",
+        "Limit": "ONE SPILL / TURN",
         "Value": "—"
       },
       "buildPaths": [
@@ -1145,6 +1185,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Choose the exact missing card among a broad sample while deferring every alternative.",
         "Playtest Focus": "The rest cannot be left on top for a planned Flow draw, and a thin deck limits selection.",
+        "Trigger / Requirement": "INSPECT FIVE",
+        "Limit": "ONE CARD; BOTTOM THE REST",
         "Value": "—"
       },
       "buildPaths": [
@@ -1201,6 +1243,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Trade a usable card now for access to one expensive centerpiece.",
         "Playtest Focus": "The seven-card row may contain no qualifying purchase; ordinary cards get no discount.",
+        "Trigger / Requirement": "DISCARD AS COST",
+        "Limit": "ONE PREMIUM PURCHASE",
         "Value": "—"
       },
       "buildPaths": [
@@ -1257,6 +1301,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Feed a real tool or supply item into the press to slow a target and refill your hand.",
         "Playtest Focus": "Requires Equipment in hand; Laminate cannot be reapplied during its shared removal cooldown.",
+        "Trigger / Requirement": "DISCARD EQUIPMENT AS COST",
+        "Limit": "SHARED LAMINATE COOLDOWN",
         "Value": "—"
       },
       "buildPaths": [
@@ -1313,6 +1359,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend exactly to zero or preserve purchasing flexibility and lose the larger next hand.",
         "Playtest Focus": "Requires an actual paid acquisition; an awkward Market may prevent exact spending.",
+        "Trigger / Requirement": "AT THIS HIDE",
+        "Limit": "EMPTY THE TILL",
         "Value": "—"
       },
       "buildPaths": [
@@ -1369,6 +1417,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Concentrate attacks in one zone for money or vary zones for combos and armor gaps.",
         "Playtest Focus": "Telegraphs your zone and pays only after Yell, so the bonus cannot fund earlier attack costs.",
+        "Trigger / Requirement": "NAME A BILLABLE ZONE",
+        "Limit": "MAXIMUM THREE FOCUS",
         "Value": "—"
       },
       "buildPaths": [
@@ -1450,6 +1500,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Ask the opponent to spend a High guard before routing the follow-up below their armor.",
         "Playtest Focus": "They may accept the High Hit without playing a Defense, denying both rewards.",
+        "Trigger / Requirement": "HIGH DRAWS A DEFENSE",
+        "Limit": "ONE LOW FOLLOW-UP",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -1482,6 +1534,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Recover a future asset or sacrifice installed Gear for immediate installation.",
         "Playtest Focus": "Without Gear to trade, the recovered equipment must wait for ordinary Equip timing.",
+        "Trigger / Requirement": "SEARCH YOUR DISCARD",
+        "Limit": "TRADE GEAR FOR LATE EQUIP",
         "Value": "—"
       },
       "buildPaths": [
@@ -1538,6 +1592,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Open the lunchbox for hand selection or close it around a defensive reserve.",
         "Playtest Focus": "Barrier is consumed by strike damage and never prevents direct or status HP loss.",
+        "Trigger / Requirement": "CHOOSE A COMPARTMENT",
+        "Limit": "CARDS OR BARRIER",
         "Value": "—"
       },
       "buildPaths": [
@@ -1618,6 +1674,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Keep a varied hand together for real card gain, accepting that opponents see your guard and attacks.",
         "Playtest Focus": "Specialized hands may miss one kind; revealing the hand improves opponents' combat choices.",
+        "Trigger / Requirement": "REVEAL YOUR HAND",
+        "Limit": "THREE TECHNIQUE KINDS",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -1650,6 +1708,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Abandon this turn's attack output for genuine card volume and purchasing options.",
         "Playtest Focus": "Cannot follow even an earlier legal Attack; drawing more Attacks may strand the gain.",
+        "Trigger / Requirement": "CANCEL TODAY'S SPARRING",
+        "Limit": "ONCE / TURN ACROSS COPIES",
         "Value": "—"
       },
       "buildPaths": [
@@ -1706,6 +1766,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Protect against the first meaningful strike while giving up further attacks until it is spent.",
         "Playtest Focus": "A small strike can use the insurance; direct/status HP loss bypasses it.",
+        "Trigger / Requirement": "PAY ONE FOCUS",
+        "Limit": "FIRST DAMAGING STRIKE",
         "Value": "—"
       },
       "buildPaths": [
@@ -1786,6 +1848,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Wait for your hand to shrink or use a smaller immediate refill before the opponent spends cards.",
         "Playtest Focus": "No larger opposing hand means no legal target; Bosses have no hand.",
+        "Trigger / Requirement": "CHOOSE A LARGER HAND",
+        "Limit": "DRAW AT MOST THREE",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -1818,6 +1882,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Choose the best discard after seeing replacements, with a small reward for actual baggage.",
         "Playtest Focus": "No Junk means no Focus; the Junk remains in your deck.",
+        "Trigger / Requirement": "DRAW THEN SORT",
+        "Limit": "JUNK EARNS ONE FOCUS",
         "Value": "—"
       },
       "buildPaths": [
@@ -1898,6 +1964,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Prepare a refill behind a real Defense instead of spending every card on offense.",
         "Playtest Focus": "Passive Blocks do not qualify; a sufficiently strong Hit denies the draw.",
+        "Trigger / Requirement": "YOUR DEFENSE BLOCKS",
+        "Limit": "ONCE / ROUND ACROSS COPIES",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -1930,6 +1998,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use Tempo earlier for a card refill, or preserve Tempo and turn the Kata into cash.",
         "Playtest Focus": "The branch is determined, not chosen; losing Tempo without spending it does not enable the draw.",
+        "Trigger / Requirement": "CHECK SPENT TEMPO",
+        "Limit": "CARDS OR PURCHASING POWER",
         "Value": "—"
       },
       "buildPaths": [
@@ -2010,6 +2080,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Exchange a present option for the exact attack or guard you need.",
         "Playtest Focus": "Costs another hand card and cannot recur a draw Kata.",
+        "Trigger / Requirement": "RETRIEVE THEN FILE",
+        "Limit": "NO KATA RECURSION",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -2042,6 +2114,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Build enough printed-Focus payers to gain both a selected economy piece and a real draw.",
         "Playtest Focus": "A low-Focus deck receives only the final draw, and bottoming can defer needed attacks.",
+        "Trigger / Requirement": "FIND A PRINTED PAYER",
+        "Limit": "ONE SELECTION; ONE REAL DRAW",
         "Value": "—"
       },
       "buildPaths": [
@@ -2124,6 +2198,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Prepare a useful result for either a failed counterattack or a successful one.",
         "Playtest Focus": "Requires a separately legal normal Reversal before expiry and gives no extra Reversal.",
+        "Trigger / Requirement": "AFTER NORMAL REVERSAL",
+        "Limit": "ONE EXPERIMENT",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -2178,6 +2254,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Permanently trade offense and your next counter opportunity for immediate hand growth.",
         "Playtest Focus": "Repeated use removes actual fighting cards; a normal Reversal is unavailable during the protection gap.",
+        "Trigger / Requirement": "DESTROY AN ATTACK AS COST",
+        "Limit": "FORGO REVERSAL",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -2234,6 +2312,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Keep pressure on a heavily protected opponent rather than abandoning attacks that cannot break through.",
         "Playtest Focus": "Actual Hits give no chip; the shared two-HP ceiling prevents repeated-strike abuse.",
+        "Trigger / Requirement": "ALL STRIKES BLOCKED",
+        "Limit": "TWO DIRECT HP TOTAL",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -2290,6 +2370,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Trade current hand access and the next draw slot for immediate buying power.",
         "Playtest Focus": "Does not remove baggage and can force a later draw to recover the deposited card.",
+        "Trigger / Requirement": "TOP-DECK AS COST",
+        "Limit": "TWO BONUS FOCUS",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -2322,6 +2404,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Buy modest Focus now and a better-shaped defensive hand after cleanup.",
         "Playtest Focus": "Adds no net cards to the next hand and leaves the rejected cards on top for later draws.",
+        "Trigger / Requirement": "AT THIS HIDE",
+        "Limit": "PREVIEW THE NEXT HAND",
         "Value": "—"
       },
       "buildPaths": [
@@ -2378,6 +2462,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Accept a weak printed-Focus card into hand or convert a better payer into cash for this turn.",
         "Playtest Focus": "An empty deck gives no reveal; the bottomed card is delayed and grants none of its rules.",
+        "Trigger / Requirement": "REVEAL ONE AVAILABLE CARD",
+        "Limit": "BONUS AT MOST TWO",
         "Value": "—"
       },
       "buildPaths": [
@@ -2434,6 +2520,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Choose a non-Hand asset for a larger refill or install a Weapon that sacrifices draw capacity.",
         "Playtest Focus": "No installation means no draw, and Hand-occupying shields reduce the reward too.",
+        "Trigger / Requirement": "ONE LATE EQUIP",
+        "Limit": "DRAW FOR FREE HANDS",
         "Value": "—"
       },
       "buildPaths": [
@@ -2490,6 +2578,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend a real equipment activation to find cards and install a replacement mid-turn.",
         "Playtest Focus": "Without a ready permanent this cannot be played; replacing equipment discards the old piece.",
+        "Trigger / Requirement": "EXHAUST AS COST",
+        "Limit": "ONE LATE EQUIP",
         "Value": "—"
       },
       "buildPaths": [
@@ -2570,6 +2660,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Repair HP and pursue purchases at the cost of this turn's attacks and the next counterattack opportunity.",
         "Playtest Focus": "Does not prevent damage or cleanse status; a pressure deck can use the quiet turn to build its hand.",
+        "Trigger / Requirement": "RECOVER NOW",
+        "Limit": "NO OFFENSE UNTIL INITIATE",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -2628,6 +2720,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Commit a hand slot to a payoff that requires executing an actual learned sequence.",
         "Playtest Focus": "Knowing a Combo or completing only its opening steps gives no reward.",
+        "Trigger / Requirement": "AFTER A FULL KNOWN COMBO",
+        "Limit": "ONE GRADUATION / TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -2682,6 +2776,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Pay a real card to open one armor seam for an entire attack sequence.",
         "Playtest Focus": "Other armor, Character DEF, Guard and Barrier stay intact, and the selected piece may protect only one zone.",
+        "Trigger / Requirement": "DISCARD AS COST",
+        "Limit": "ONE ARMOR PIECE",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -2738,6 +2834,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Trade an attack card and your remaining offense for sustained protection on this fighter.",
         "Playtest Focus": "Direct/status damage bypasses the bonus; Character DEF reduction and large attacks can still break through.",
+        "Trigger / Requirement": "DISCARD AN ATTACK AS COST",
+        "Limit": "NO OFFENSE UNTIL INITIATE",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -2794,6 +2892,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use it as a modest cantrip while healthy or save its larger refill for a dangerous HP threshold.",
         "Playtest Focus": "Only 1 HP of recovery, and being deliberately injured exposes you to KO before the payoff.",
+        "Trigger / Requirement": "CHECK CURRENT HP",
+        "Limit": "ONCE / TURN ACROSS COPIES",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -2826,6 +2926,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Reserve a Consumable to unlock this efficient refill rather than spending it at the first opportunity.",
         "Playtest Focus": "Cannot be played without an actual Consumable use earlier this turn.",
+        "Trigger / Requirement": "AFTER A CONSUMABLE",
+        "Limit": "ONCE / TURN ACROSS COPIES",
         "Value": "—"
       },
       "buildPaths": [
@@ -2906,6 +3008,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend a deck slot to improve the quality of your single learning choice.",
         "Playtest Focus": "Provides no discount and cannot bypass the two-known limit or grant another learning attempt.",
+        "Trigger / Requirement": "THIS ASCEND'S COMBO ATTEMPT",
+        "Limit": "CHOOSE ONE; KNOW AT MOST TWO",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -2962,6 +3066,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Accept a real small Hit to preserve a guard and improve the next turn's draw, or block fully and settle for selection.",
         "Playtest Focus": "Armor or Barrier that makes every strike Blocked denies the larger refill; direct damage does not qualify.",
+        "Trigger / Requirement": "CHECK AN ACTUAL HIT",
+        "Limit": "ONCE / TURN ACROSS COPIES",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -3019,6 +3125,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Choose how much current certainty to trade away and whether one replacement belongs in the next hand.",
         "Playtest Focus": "Discards happen before you see replacements; reserving a card removes it from current combat.",
+        "Trigger / Requirement": "DISCARD BEFORE DRAWING",
+        "Limit": "RESERVE ONE DRAWN CARD",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -3075,6 +3183,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Take the missing step now while arranging a useful next draw and burying dead cards.",
         "Playtest Focus": "A nearly empty deck limits selection; adding to hand does not trigger draw rewards.",
+        "Trigger / Requirement": "INSPECT FOUR",
+        "Limit": "TAKE ONE; PLAN THE REST",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -3131,6 +3241,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Route two attacks through different gaps while preserving the same-target sequence.",
         "Playtest Focus": "Does not change zones after a Defense commits, and Stapled still restricts legal declarations.",
+        "Trigger / Requirement": "TWO DECLARATIONS",
+        "Limit": "SAME FIGHTER; DIFFERENT ZONES",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -3187,6 +3299,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Stage a second-zone attack before committing to the draw engine.",
         "Playtest Focus": "One-zone hands and attacks forced by Stapled can leave the payoff unused.",
+        "Trigger / Requirement": "CHANGE ATTACK ZONES",
+        "Limit": "ONCE / TURN ACROSS COPIES",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -3244,6 +3358,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Guarantee a known Low attack or leave the top draw unknown, then plan a real Flow strike.",
         "Playtest Focus": "Any-zone cards do not qualify as printed Low for the search, and Flow cannot draw twice in the same turn.",
+        "Trigger / Requirement": "OPTIONAL LOW ATTACK SETUP",
+        "Limit": "NORMAL FLOW LIMIT",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -3301,6 +3417,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Select the best hand from three new cards while choosing whether to defer a guard for a small automatic buffer.",
         "Playtest Focus": "Adds no net hand size and retains the rejected cards in the deck; Barrier does not stop direct damage.",
+        "Trigger / Requirement": "DRAW THREE; FILE TWO",
+        "Limit": "ONE BARRIER FOR A DEFENSE",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -3357,6 +3475,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Save exact combo pieces for the next hand while finishing this turn with attacks and tools.",
         "Playtest Focus": "Reserved cards cannot defend before Hide, and later Katas are locked out.",
+        "Trigger / Requirement": "RESERVE UP TO TWO",
+        "Limit": "CLOSE THE KATA WINDOW",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -3389,6 +3509,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Build a turn around an actual strike and a spent supply item to unlock a strong purchasing receipt.",
         "Playtest Focus": "Cannot serve as an opening economy card or count a merely revealed Consumable.",
+        "Trigger / Requirement": "ATTACK + CONSUMABLE + THIS",
+        "Limit": "ONCE / TURN ACROSS COPIES",
         "Value": "—"
       },
       "buildPaths": [
@@ -3446,6 +3568,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend current cards on a full-zone demonstration to build a much larger next hand.",
         "Playtest Focus": "An early KO, forced zone or missing attack can deny the reward; no immediate refill.",
+        "Trigger / Requirement": "AT THIS HIDE",
+        "Limit": "THREE ZONES; ONE FIGHTER",
         "Value": "—"
       },
       "buildPaths": [
@@ -3528,6 +3652,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Commit to two visible purchases before seeing their replacement slots.",
         "Playtest Focus": "One affordable marked card is insufficient, and the cards may not fit your deck.",
+        "Trigger / Requirement": "MARK TWO PURCHASES",
+        "Limit": "BOTH OR NOTHING",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -3582,6 +3708,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Take real hand growth while reserving a legal High attack to reopen your drills.",
         "Playtest Focus": "A hand without a legal High attack loses further Kata plays for this turn.",
+        "Trigger / Requirement": "DRAW NOW",
+        "Limit": "HIGH ATTACK UNLOCKS KATAS",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -3614,6 +3742,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Improve current combat Speed while choosing what the next draw will deliver.",
         "Playtest Focus": "It does not change locked initiative or refresh spent Tempo; the top-decked card may clog a Flow draw.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "REPLACE THE TOP SHEET",
         "Value": "—"
       },
       "buildPaths": [
@@ -3694,6 +3824,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Install a drawn Weapon immediately, then find something to swing it with.",
         "Playtest Focus": "Hand limits still apply; no successful Equip means no inspection, and inspection may miss.",
+        "Trigger / Requirement": "LATE WEAPON EQUIP",
+        "Limit": "FIND ONE ATTACK",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -3750,6 +3882,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend the Weapon's readiness for cards while preserving its passive offensive contribution.",
         "Playtest Focus": "An already-exhausted Weapon cannot pay, and a one-Hand implement draws only one.",
+        "Trigger / Requirement": "EXHAUST A WEAPON AS COST",
+        "Limit": "DRAW FOR OCCUPIED HANDS",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -3806,6 +3940,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Recover a tool you can actually use now or combine it with explicit late-Equip permission.",
         "Playtest Focus": "Does not itself allow Gear to Equip in Yell and cannot recover returned supply Consumables.",
+        "Trigger / Requirement": "SEARCH YOUR DISCARD",
+        "Limit": "USE IT OR LOSE IT",
         "Value": "—"
       },
       "deck": "Technique Deck",

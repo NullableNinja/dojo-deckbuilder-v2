@@ -49,6 +49,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend the mark on a small opener without penalty, or accept one less power to launch a heavy sequence immediately.",
         "Playtest Focus": "The mark is consumed by the next Attack against the Boss even when that Attack has Power below three. It does not tax ATK or Weapon-heavy low-Power cards.",
+        "Trigger / Requirement": "ON REVEAL: ONE MARK PER PLAYER",
+        "Limit": "NEXT ATTACK; HEAVY POWER ONLY",
         "Effect": "Heavy Power: -1; Expiry: Next Honor"
       },
       "deck": "Boss Arsenal Deck",
@@ -106,6 +108,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Keep a defensive reaction ready after relying on Barrier, and rebuild protection during the following Attack's legal window if a card allows it.",
         "Playtest Focus": "Only one existing Barrier per active fighter is removed. Armor, Guard, bench protection and Barrier gained afterward are untouched.",
+        "Trigger / Requirement": "ON REVEAL: POP ONE LAYER",
+        "Limit": "ONE BARRIER PER ACTIVE FIGHTER",
         "Effect": "Barrier: -1 each; Reach: Active only"
       },
       "deck": "Boss Arsenal Deck",
@@ -163,6 +167,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Hold the strongest legal defense for the marked swing. In co-op the bell adds only one despite the Final Boss's low HP.",
         "Playtest Focus": "One scheduled Attack consumes the marker even if Blocked. The card grants no extra Attack and no bonus after the Boss Turn ends.",
+        "Trigger / Requirement": "ON REVEAL",
+        "Limit": "NEXT ATTACK THIS TURN; SOLO ENRAGE ONLY",
         "Effect": "Next Power: +1 / +2; Use: Next Attack"
       },
       "deck": "Boss Arsenal Deck",
@@ -220,6 +226,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "A visible Guard may become a temporary offensive boost; use its departure as an opening and preserve a Defense for the stronger Boss Attack.",
         "Playtest Focus": "No face-up Guard means no boost. Moving the Guard gives up protection immediately, and the bonus ends at Honor.",
+        "Trigger / Requirement": "ON REVEAL: FILE GUARD LAST",
+        "Limit": "SACRIFICE GUARD; MAX +1 UNTIL HONOR",
         "Effect": "Boss Power: +1; Payment: Bottom Guard"
       },
       "deck": "Boss Arsenal Deck",
@@ -277,6 +285,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use the reduced incoming pressure to buy or set up, or commit enough extra power to cross the single-point defensive rise.",
         "Playtest Focus": "The screen weakens every Boss Attack while it protects. It expires at Honor and neither supplies Boss Guard nor stops direct HP loss.",
+        "Trigger / Requirement": "ON REVEAL: SCREEN UP",
+        "Limit": "+1 DEF / -1 OFFENSE UNTIL HONOR",
         "Effect": "Boss DEF: +1; Boss Power: -1"
       },
       "deck": "Boss Arsenal Deck",
@@ -334,6 +344,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Exploit the missing Guard after the break. Healing suppression becomes valuable, while an unmatched Guard is no longer an entirely free long-term shield.",
         "Playtest Focus": "The extra point automatically sacrifices the Guard. Recovery cannot exceed stage Max HP and never revives a KO'd Boss.",
+        "Trigger / Requirement": "ON REVEAL: REPAIR",
+        "Limit": "2 HP; 3 IF GUARD IS SACRIFICED",
         "Effect": "Recovery: 2 / 3; Payment: Guard if up"
       },
       "deck": "Boss Arsenal Deck",

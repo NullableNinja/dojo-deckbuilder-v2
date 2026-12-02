@@ -1,8 +1,8 @@
 {
   "totalSlots": 646,
   "retainedFighters": 41,
-  "individuallyDesigned": 143,
-  "remaining": 462,
+  "individuallyDesigned": 157,
+  "remaining": 448,
   "pendingFreshIllustrationIds": [],
   "implementedInRuntime": 0,
   "userAuthorizedAllRemaining": true,
@@ -1493,9 +1493,9 @@
       "sourceName": "Emergency Ice Pack",
       "family": "Consumable",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C016",
+      "redesignedName": "Emergency Ice Pack"
     },
     {
       "id": "DDB-CON-CORE-017",
@@ -1709,9 +1709,9 @@
       "sourceName": "Fine-Print Fortune Cookie",
       "family": "Consumable",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C020",
+      "redesignedName": "Fine-Print Fortune Cookie"
     },
     {
       "id": "DDB-LOC-CORE-018",
@@ -3860,9 +3860,9 @@
       "sourceName": "Receipt-Printer Ribbon",
       "family": "Consumable",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C045",
+      "redesignedName": "Receipt-Printer Ribbon"
     },
     {
       "id": "DDB-ATK-CORE-047",
@@ -4436,9 +4436,9 @@
       "sourceName": "Spare Wrap",
       "family": "Consumable",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C050",
+      "redesignedName": "Spare Wrap"
     },
     {
       "id": "DDB-CON-CORE-051",
@@ -5183,9 +5183,9 @@
       "sourceName": "Warranty-Approved Ice Pop",
       "family": "Consumable",
       "origin": "canonical",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C058",
+      "redesignedName": "Warranty-Approved Ice Pop"
     },
     {
       "id": "DDB-CON-CORE-059",
@@ -5426,18 +5426,18 @@
       "sourceName": "Toner Cloud",
       "family": "Consumable",
       "origin": "worklist candidate",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-CP001",
+      "redesignedName": "Toner Cloud"
     },
     {
       "id": "DDB-CON-PPR-002",
       "sourceName": "Correction Fluid",
       "family": "Consumable",
       "origin": "worklist candidate",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-CP002",
+      "redesignedName": "Correction Fluid"
     },
     {
       "id": "DDB-KAT-PPR-002",
@@ -5489,9 +5489,9 @@
       "sourceName": "Form 27-B",
       "family": "Consumable",
       "origin": "worklist candidate",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-CP003",
+      "redesignedName": "Form 27-B"
     },
     {
       "id": "DDB-DEQ-PPR-001",
@@ -5543,18 +5543,18 @@
       "sourceName": "First-Aid Tape",
       "family": "Consumable",
       "origin": "worklist candidate",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-CP004",
+      "redesignedName": "First-Aid Tape"
     },
     {
       "id": "DDB-CON-PPR-005",
       "sourceName": "Mop Bucket",
       "family": "Consumable",
       "origin": "worklist candidate",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-CP005",
+      "redesignedName": "Mop Bucket"
     },
     {
       "id": "DDB-ATK-PPR-006",
@@ -5606,9 +5606,9 @@
       "sourceName": "Express Courier",
       "family": "Consumable",
       "origin": "worklist candidate",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-CP006",
+      "redesignedName": "Express Courier"
     },
     {
       "id": "DDB-ATK-PPR-008",
@@ -5723,9 +5723,9 @@
       "sourceName": "Margin Notes",
       "family": "Consumable",
       "origin": "worklist candidate",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-CP007",
+      "redesignedName": "Margin Notes"
     },
     {
       "id": "DDB-KAT-PPR-004",
@@ -5768,9 +5768,9 @@
       "sourceName": "Staple Remover",
       "family": "Consumable",
       "origin": "worklist candidate",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-CP008",
+      "redesignedName": "Staple Remover"
     },
     {
       "id": "DDB-WPN-PPR-004",
@@ -5822,9 +5822,9 @@
       "sourceName": "Clean Counter",
       "family": "Consumable",
       "origin": "worklist candidate",
-      "designStatus": "not yet designed",
-      "prototypeId": null,
-      "redesignedName": null
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-CP009",
+      "redesignedName": "Clean Counter"
     }
   ]
 }

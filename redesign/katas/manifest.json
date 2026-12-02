@@ -80,7 +80,7 @@
         "artBrief": "The anonymous pale paper form performs a precise two-handed kata between in-trays, gathering two matching packets while letting a mismatched crumpled sheet fall away. Keep its head featureless and the body line easy to read. Distinct sheet shapes carry the sorting instruction without text. Ivory/manila paper, slate-gray joints and strong separated layer shadows.",
         "artFile": "collate-conquer-review-v1.png",
         "example": "With 5 cards including this, inspect Attack, Junk, Attack, Defense. Collect the two Attacks and discard the other two: finish with 6 cards. Trash Panda can replace a qualifying Junk discard with destruction under its existing ability.",
-        "ruling": "Putting inspected cards in hand is not a draw trigger. Starter Attacks, Guards and drills count as Attack, Defense and Kata respectively, following their actual play function. Resolve existing discard-trigger abilities normally.",
+        "ruling": "Putting inspected cards in hand is not a draw trigger. Starter Attacks, Guards and drills count as Attack, Defense and Kata respectively, following their actual play function. Resolve existing discard-trigger abilities normally. Inspected cards placed in hand are not draw events. Universal SecondWind is not a Kata play and cannot trigger this card or Kata-only engines.",
         "exampleCheck": {
           "kind": "collate",
           "initial": 5,
@@ -95,7 +95,11 @@
         },
         "approvedPrototype": true,
         "prototypeArtFile": "collate-conquer-review-v1.png",
-        "sourceCategory": "Kata"
+        "sourceCategory": "Kata",
+        "mechanicsContract": "paper-fu-combat-v2-playtest-01",
+        "reviewStatus": "Combat-v2 provisional tabletop pilot; not engine-integrated or balance-approved",
+        "identityFooter": "COMBAT V2 PLAYTEST",
+        "parentReviewPending": false
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-001_Advanced_Snack_Accounting.webp",
       "originalImageSha256": "b186854888732dcd44ac9d9bcb436f1ff8a668341a3d0324d7a61041af0c7512",
@@ -107,7 +111,7 @@
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
       "pngReady": true,
-      "renderFingerprint": "b03419688de02db3001fa91f076e5f32becd5f316103521fb4ea3740b6d3babb",
+      "renderFingerprint": "84ff19b9e671b4897f2ce0471559e9fcf1fa878f7f67499214b973d59dd55edc",
       "baselineReady": true
     },
     {
@@ -162,7 +166,7 @@
         "artBrief": "Bob solemnly escorts a worn-out blank form toward an ordinary small shredder, offering it a tiny severance envelope with the other hand. His overly formal bow supplies the joke. Keep Bob’s established red gi, ivory sash and chestnut hair. Tactile warm paper layers, quiet navy/green office-prop accents, strong shadows, no living roster fighter or written labels.",
         "artFile": "exit-interview-review-v1.png",
         "example": "Retire a Bad Habit with printed Focus Value 0: gain 1 Focus and remove it permanently. Retiring a Focus-2 card instead gives 3 Focus but loses that reusable card.",
-        "ruling": "The destroy is a cost paid before gaining Focus. It is not a discard and does not trigger Bad Habit's discard-for-Focus rule or Trash Panda's discard replacement.",
+        "ruling": "The destroy is a cost paid before gaining Focus. It is not a discard and does not trigger Bad Habit's discard-for-Focus rule or Trash Panda's discard replacement. Destroying a hand card is not discard, natural breaking or Scrap salvage. Printed Focus plus1 is bonus recovery of the cost, not Momentum charge.",
         "exampleCheck": {
           "kind": "severance",
           "retiredFocus": 0,
@@ -170,7 +174,11 @@
         },
         "approvedPrototype": true,
         "prototypeArtFile": "exit-interview-review-v1.png",
-        "sourceCategory": "Kata"
+        "sourceCategory": "Kata",
+        "mechanicsContract": "paper-fu-combat-v2-playtest-01",
+        "reviewStatus": "Combat-v2 provisional tabletop pilot; not engine-integrated or balance-approved",
+        "identityFooter": "COMBAT V2 PLAYTEST",
+        "parentReviewPending": false
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-002_After_Action_Huddle.webp",
       "originalImageSha256": "1466916598706d43d003846bc658f1191d9e7b4eaf24888dfd78d866422d286b",
@@ -182,7 +190,7 @@
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
       "pngReady": true,
-      "renderFingerprint": "31c636811f7cccc80c4bbb596cfd893b7619b8c43c8b9b51d6c052f0d7b9ea85",
+      "renderFingerprint": "571a57661354672ce530ac22168cc99bd17339b71acf760629bbd1ab0a810a74",
       "baselineReady": true
     }
   ],

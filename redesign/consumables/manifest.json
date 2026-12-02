@@ -3,12 +3,12 @@
   "category": "Consumable",
   "label": "Consumables",
   "expected": 71,
-  "total": 1,
-  "existing": 1,
-  "candidates": 0,
+  "total": 15,
+  "existing": 6,
+  "candidates": 9,
   "retunesIncluded": 0,
   "completedArtwork": 1,
-  "pendingFreshIllustrations": 0,
+  "pendingFreshIllustrations": 14,
   "artifactStatus": "Work in progress; authored designs shown separately from missing illustrations and unexported PNGs",
   "canonical": {
     "remote": "https://github.com/NullableNinja/dojo-deckbuilder.git",
@@ -79,7 +79,7 @@
         "artBrief": "Alice jolts into a sharp ready stance over an absurdly tiny espresso. A pale paper after-pose of the same Alice slumps beside an empty cup, quietly foreshadowing the crash. Preserve her ivory/slate-teal gi, rust sash, curled puff and adult face across both poses. Warm coffee/manila accents, layered paper depth and heavy soft shadows, no roster fighter or branding.",
         "artFile": "emergency-coffee-review-v1.png",
         "example": "With 4 cards including this, play it and draw 3: hold 6 cards. At Hide, draw 6 rather than the normal 7. Two Coffees would reduce that normal hand to 5.",
-        "ruling": "Only the normal cleanup hand draw is reduced, to a minimum of 0; separate set-aside returns are unaffected. Crash obligations belong to the player, persist through tagging, and end at this turn's Hide.",
+        "ruling": "Only the normal cleanup hand draw is reduced, to a minimum of 0; separate set-aside returns are unaffected. Crash obligations belong to the player, persist through tagging, and end at this turn's Hide. The original approved coffee draw/crash remains. It is a Consumable, not durable Gear; its return-to-box wording means the established supply-return lifecycle. No Momentum just for drawing.",
         "exampleCheck": {
           "kind": "coffee",
           "initial": 4,
@@ -90,7 +90,11 @@
         },
         "approvedPrototype": true,
         "prototypeArtFile": "emergency-coffee-review-v1.png",
-        "sourceCategory": "Consumable"
+        "sourceCategory": "Consumable",
+        "mechanicsContract": "paper-fu-combat-v2-playtest-01",
+        "reviewStatus": "Combat-v2 provisional tabletop pilot; not engine-integrated or balance-approved",
+        "identityFooter": "COMBAT V2 PLAYTEST",
+        "parentReviewPending": false
       },
       "originalImage": "app/assets/cards/consumables/ddb-con-core-001_air-horn.webp",
       "originalImageSha256": "493d0c29b27f07f4ab36daf7854d690b589929c0aadd1b0e5c7826f82a54d91d",
@@ -102,7 +106,1097 @@
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Consumables",
       "pngReady": true,
-      "renderFingerprint": "3f15c623d911283985a47d392952dc2175dedd481e6b493465d42d0a9449ee6e",
+      "renderFingerprint": "4210a9250dff7d6c23bc73938d926024a6b4a52ed984d2d682f0ac4075567c22",
+      "baselineReady": true
+    },
+    {
+      "index": 1,
+      "id": "DDB-CON-CORE-016",
+      "origin": "existing",
+      "category": "Consumable",
+      "folder": "consumables",
+      "baseline": {
+        "name": "Emergency Ice Pack",
+        "cost": 3,
+        "focus": 1,
+        "stats": {
+          "Value": "—"
+        },
+        "zone": "—",
+        "timing": "Reaction",
+        "rules": "Heal 3 HP and gain +1 DEF against the next Attack targeting you this round.",
+        "flavor": "Cold enough to heal. Official enough to sting.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-C016",
+        "artFile": "ddb-con-core-016__art-v1.png",
+        "reviewStatus": "Individually authored combat-v2 playtest proposal; art, runtime and match balance pending",
+        "type": "Consumable",
+        "mechanicsContract": "paper-fu-combat-v2-playtest-01",
+        "artMode": "object",
+        "artCastIds": [],
+        "sourceCatalogId": "DDB-CON-CORE-016",
+        "name": "Emergency Ice Pack",
+        "cost": 3,
+        "focus": 0,
+        "timing": "Yell",
+        "triggerLabel": "COOL THE GUARD PRESSURE",
+        "limitLabel": "CHOOSE ONE · ONE USE",
+        "rail": [
+          {
+            "label": "Stagger",
+            "value": "−25",
+            "role": "power"
+          },
+          {
+            "label": "Or clear",
+            "value": "Break",
+            "role": "utility"
+          }
+        ],
+        "rules": "Choose one: reduce your fighter’s Stagger by 25, minimum 0; or discard 1 other card from hand to remove Guard Break from your fighter.",
+        "tags": [
+          "Consumable",
+          "Stagger",
+          "Guard Break",
+          "Discard"
+        ],
+        "archetypes": [
+          "Fortress",
+          "Active Defense",
+          "Pressure Answer"
+        ],
+        "flavor": "Apply to the part of the meeting that keeps throbbing.",
+        "decision": "Give defensive decks a finite, explicit answer to either meter buildup or an already armed opening without adding blanket immunity.",
+        "weakness": "No HP recovery, Armor repair or opponent disruption. The Guard Break answer costs another card and cannot undo the attack that already broke the guard.",
+        "ruling": "Choose an applicable mode before paying costs. This card explicitly affects the separate pressure system; generic Cleanse does not. No Tempo refresh, initiative change or additional Defense. Return this to supply after use.",
+        "example": "At80Stagger, reduce to55. Alternatively, with GuardBreak armed, discard a spare Attack to remove it; the meter is not also reduced by25.",
+        "artBrief": "A small translucent blue layered-paper ice pack presses against one cracked ivory guard-folder on a navy felt rest, with a spare folded gray form beside it. No medical logo, digits, HUD or person. Quiet tactile papercraft, clear silhouettes, strong soft shadows.",
+        "sourceCategory": "Consumable"
+      },
+      "originalImage": "app/assets/cards/consumables/ddb-con-core-016_emergency-ice-pack.webp",
+      "originalImageSha256": "6a7fb385b5aa0a15b9717f5a270643c1617e5f8e348247c6922165ee97835395",
+      "oldPng": "output/originals/DDB-CON-CORE-016__emergency-ice-pack__original.png",
+      "newPng": "output/rebuilt/DDB-CON-CORE-016__emergency-ice-pack__new.png",
+      "comparisonPng": "output/comparisons/DDB-CON-CORE-016__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Consumables",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 2,
+      "id": "DDB-CON-CORE-020",
+      "origin": "existing",
+      "category": "Consumable",
+      "folder": "consumables",
+      "baseline": {
+        "name": "Fine-Print Fortune Cookie",
+        "cost": 3,
+        "focus": 1,
+        "stats": {
+          "Value": "—"
+        },
+        "zone": "—",
+        "timing": "Turn",
+        "rules": "Use: Reveal the top card of your deck. If its Focus Value is 2 or more, gain 2 Focus; otherwise gain 1 Focus. Destroy this after use.",
+        "flavor": "Your future contains a purchase and several crumbs.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-C020",
+        "artFile": "ddb-con-core-020__art-v1.png",
+        "reviewStatus": "Individually authored combat-v2 playtest proposal; art, runtime and match balance pending",
+        "type": "Consumable",
+        "mechanicsContract": "paper-fu-combat-v2-playtest-01",
+        "artMode": "object",
+        "artCastIds": [],
+        "sourceCatalogId": "DDB-CON-CORE-020",
+        "name": "Fine-Print Fortune Cookie",
+        "cost": 3,
+        "focus": 0,
+        "timing": "Yell",
+        "triggerLabel": "READ THE EXCEPTION",
+        "limitLabel": "CLEAR ONE SANCTION · INSPECT TWO",
+        "rail": [
+          {
+            "label": "Clear",
+            "value": "Tax",
+            "role": "utility"
+          },
+          {
+            "label": "Inspect",
+            "value": 2,
+            "role": "power"
+          }
+        ],
+        "rules": "Remove Denied or all Red Tape from your fighter. Inspect up to 2 cards from your deck; put 1 on top and the rest on the bottom, in any order.",
+        "tags": [
+          "Consumable",
+          "Denied",
+          "Red Tape",
+          "Cleanse",
+          "Inspect"
+        ],
+        "archetypes": [
+          "Status Answer",
+          "Economy",
+          "Topdeck Planning"
+        ],
+        "flavor": "Good news: the curse has an appeals process. Bad news: it was inside the cookie.",
+        "decision": "Answer an actual economic sanction while planning one future draw; inspection is useful without pretending to draw extra cards.",
+        "weakness": "No hand refill, HP recovery or discount beyond removing the chosen condition. Cannot remove both Denied and Red Tape, or change100Momentum costs.",
+        "ruling": "Choose one named condition if present; topdeck planning can still resolve without a status. Inspect existing deck cards without reshuffling to reach2. No draw triggers or automatic second Combo purchase. Return this to supply.",
+        "example": "Clear2RedTape, inspect a Kata and Attack, keep the Kata on top and bottom the Attack. Your hand size does not change from inspection.",
+        "artBrief": "A crisp manila fortune cookie splits around a single long blank ivory exception slip that loosens a red paper band; two unmarked deck cards sit in a neat top-and-bottom arrangement. No lettering, numbers or people; warm paper texture and controlled shadows.",
+        "sourceCategory": "Consumable"
+      },
+      "originalImage": "app/assets/cards/consumables/ddb-con-core-020_fine-print-fortune-cookie.webp",
+      "originalImageSha256": "cdcf17808eab1b8f8d79ae422d63127930a9cc8b5466f1cb9d05845cd6c0e331",
+      "oldPng": "output/originals/DDB-CON-CORE-020__fine-print-fortune-cookie__original.png",
+      "newPng": "output/rebuilt/DDB-CON-CORE-020__fine-print-fortune-cookie__new.png",
+      "comparisonPng": "output/comparisons/DDB-CON-CORE-020__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Consumables",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 3,
+      "id": "DDB-CON-CORE-045",
+      "origin": "existing",
+      "category": "Consumable",
+      "folder": "consumables",
+      "baseline": {
+        "name": "Receipt-Printer Ribbon",
+        "cost": 3,
+        "focus": 1,
+        "stats": {
+          "Value": "—"
+        },
+        "zone": "—",
+        "timing": "Turn",
+        "rules": "Use: Exhaust one Equipment you control; gain 3 Focus. Destroy this after use.",
+        "flavor": "Ink low. Ambition inexplicably high.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-C045",
+        "artFile": "ddb-con-core-045__art-v1.png",
+        "reviewStatus": "Individually authored combat-v2 playtest proposal; art, runtime and match balance pending",
+        "type": "Consumable",
+        "mechanicsContract": "paper-fu-combat-v2-playtest-01",
+        "artMode": "object",
+        "artCastIds": [],
+        "sourceCatalogId": "DDB-CON-CORE-045",
+        "name": "Receipt-Printer Ribbon",
+        "cost": 4,
+        "focus": 0,
+        "timing": "Yell",
+        "triggerLabel": "TAG AN ITEM · LAND THE INSPECTION",
+        "limitLabel": "NEXT ATTACK · ONE DUR",
+        "rail": [
+          {
+            "label": "DUR harm",
+            "value": 1,
+            "role": "power"
+          },
+          {
+            "label": "Requires",
+            "value": "Hit",
+            "role": "zone"
+          }
+        ],
+        "rules": "Mark one opposing equipped item. If your next Attack this Yell Hits that fighter, after it resolves deal 1 DUR damage to that same item if it is still equipped. Then clear the mark.",
+        "tags": [
+          "Consumable",
+          "Equipment",
+          "Durability Damage",
+          "Preparation"
+        ],
+        "archetypes": [
+          "Anti-Equipment",
+          "Precision",
+          "Anti-Fortress"
+        ],
+        "flavor": "A complete history of every time this thing should have been replaced.",
+        "decision": "Target one actual item instance, then earn the extra wear by landing an Attack; armor bypass and equipment pressure stay distinct.",
+        "weakness": "No Hit means no durability damage. A broken, moved or replaced target cannot be substituted with another item, and the preparation expires at Hide.",
+        "ruling": "This is explicit1DUR damage after normal once/action wear, not a second natural-wear hook. Use the same final-use/break lifecycle. It creates no extra HP Hit or Momentum. Return ribbon to supply.",
+        "example": "Mark a2/4DUR shield. Your Attack Hits after the shield contributed: natural wear leaves1, then the explicit ribbon damage breaks it. If the Attack Blocks, only natural wear applies.",
+        "artBrief": "A narrow charcoal printer ribbon loops around one battered blank folder-shield, pulling a long empty ivory receipt from a tiny navy printer. One clearly cut paper notch marks inspection damage, no digits, writing, UI or people. Heavy contact shadows.",
+        "sourceCategory": "Consumable"
+      },
+      "originalImage": "app/assets/cards/consumables/ddb-con-core-045_receipt-printer-ribbon.webp",
+      "originalImageSha256": "2230a71979c580fe9601c2427ebd19605e2df7819d0b4ba863cf5c63032907a6",
+      "oldPng": "output/originals/DDB-CON-CORE-045__receipt-printer-ribbon__original.png",
+      "newPng": "output/rebuilt/DDB-CON-CORE-045__receipt-printer-ribbon__new.png",
+      "comparisonPng": "output/comparisons/DDB-CON-CORE-045__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Consumables",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 4,
+      "id": "DDB-CON-CORE-050",
+      "origin": "existing",
+      "category": "Consumable",
+      "folder": "consumables",
+      "baseline": {
+        "name": "Spare Wrap",
+        "cost": 4,
+        "focus": 1,
+        "stats": {
+          "Value": "—"
+        },
+        "zone": "—",
+        "timing": "Anytime",
+        "rules": "Heal 4 HP and remove one temporary status from that conscious fighter.",
+        "flavor": "One more wrap between you and a deeply educational bruise.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-C050",
+        "artFile": "ddb-con-core-050__art-v1.png",
+        "reviewStatus": "Individually authored combat-v2 playtest proposal; art, runtime and match balance pending",
+        "type": "Consumable",
+        "mechanicsContract": "paper-fu-combat-v2-playtest-01",
+        "artMode": "object",
+        "artCastIds": [],
+        "sourceCatalogId": "DDB-CON-CORE-050",
+        "name": "Spare Wrap",
+        "cost": 3,
+        "focus": 0,
+        "timing": "Yell",
+        "triggerLabel": "DISCARD A CARD · REWRAP AN ITEM",
+        "limitLabel": "EQUIPPED AND UNBROKEN ONLY",
+        "rail": [
+          {
+            "label": "Restore DUR",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Discard",
+            "value": 1,
+            "role": "utility"
+          }
+        ],
+        "rules": "Discard 1 other card from hand: restore up to 2 DUR to one equipped, unbroken Weapon or Armor, up to its maximum.",
+        "tags": [
+          "Consumable",
+          "Repair",
+          "Discard"
+        ],
+        "archetypes": [
+          "Equipment Sustain",
+          "Hand Trade"
+        ],
+        "flavor": "It is not new. It is newly defensible.",
+        "decision": "Buy a limited repair and pay another hand card to extend a valuable loadout without creating permanent max-DUR upgrades.",
+        "weakness": "No Gear, hand/discard items or Scrap targets. Full-condition items are ineligible; the wrap is spent after one use.",
+        "ruling": "Require a legal missing-DUR target before paying the discard. Preserve instance ID/max. This is recovery of condition, not HP recovery; Ink Blot does not reduce it and Rebooter cannot ready it back into a second use.",
+        "example": "Discard a spare Kata and restore a1/4DesktopGuillotine to3/4. A0DUR copy already in Scrap is never a legal target.",
+        "artBrief": "A small coil of ivory wrap neatly reinforces a cracked wooden paper-cutter handle; a spare discarded gray form supports the workbench. Show a repair, not a brand-new duplicate item. No words, people or health icons, navy felt pad and strong soft shadows.",
+        "sourceCategory": "Consumable"
+      },
+      "originalImage": "app/assets/cards/consumables/ddb-con-core-050_spare-wrap.webp",
+      "originalImageSha256": "5846b18bb26bef90041c808916ae1e3bb133542a9426f85f4ee41230bee3464a",
+      "oldPng": "output/originals/DDB-CON-CORE-050__spare-wrap__original.png",
+      "newPng": "output/rebuilt/DDB-CON-CORE-050__spare-wrap__new.png",
+      "comparisonPng": "output/comparisons/DDB-CON-CORE-050__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Consumables",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 5,
+      "id": "DDB-CON-CORE-058",
+      "origin": "existing",
+      "category": "Consumable",
+      "folder": "consumables",
+      "baseline": {
+        "name": "Warranty-Approved Ice Pop",
+        "cost": 4,
+        "focus": 1,
+        "stats": {
+          "Value": "—"
+        },
+        "zone": "—",
+        "timing": "Anytime",
+        "rules": "Heal 4 HP. If you used a Reaction Item since your last turn, heal 2 additional HP. You cannot play another Consumable this turn.",
+        "flavor": "The warranty covers cooling, minor heroism, and no flavor identifiable in court.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-C058",
+        "artFile": "ddb-con-core-058__art-v1.png",
+        "reviewStatus": "Individually authored combat-v2 playtest proposal; art, runtime and match balance pending",
+        "type": "Consumable",
+        "mechanicsContract": "paper-fu-combat-v2-playtest-01",
+        "artMode": "object",
+        "artCastIds": [],
+        "sourceCatalogId": "DDB-CON-CORE-058",
+        "name": "Warranty-Approved Ice Pop",
+        "cost": 3,
+        "focus": 0,
+        "timing": "Yell",
+        "triggerLabel": "COOL A CRITICAL ITEM",
+        "limitLabel": "ONE DUR · CONDITIONAL CYCLE",
+        "rail": [
+          {
+            "label": "Restore DUR",
+            "value": 1,
+            "role": "power"
+          },
+          {
+            "label": "At critical",
+            "value": "1 / 1",
+            "role": "utility"
+          }
+        ],
+        "rules": "Restore 1 DUR to one equipped, unbroken item. If it had at most 25% of its maximum DUR before this repair, draw 1 card, then discard 1 card.",
+        "tags": [
+          "Consumable",
+          "Repair",
+          "Critical Condition",
+          "Cycling"
+        ],
+        "archetypes": [
+          "Equipment Sustain",
+          "Cycling",
+          "Risk Draw"
+        ],
+        "flavor": "Void if chewed, thawed or used for its intended purpose.",
+        "decision": "Reward repairing an item close to failure with selection, not unlimited condition or a new mechanical damage-critical event.",
+        "weakness": "Requires missing DUR and an equipped unbroken target. At healthier condition it repairs only1; it cannot recover from Scrap.",
+        "ruling": "Use4*currentDUR<=maxDUR before repair; no rounded percentage comparison. Cap repair at max. Critical item condition is unrelated to critical Attack severity. Return this to supply.",
+        "example": "A1/4DUR item qualifies for the cycle and becomes2/4. A2/6item does not qualify; it becomes3/6 with no extra draw.",
+        "artBrief": "An absurd ivory ice pop in an opened blank manila warranty wrapper cools one bent navy binder-clip hinge; a tiny paper puddle stays on a felt repair mat. No labels, gauge, digits or human hands. Tactile cut paper, clean silhouettes, heavy soft shadows.",
+        "sourceCategory": "Consumable"
+      },
+      "originalImage": "app/assets/cards/consumables/ddb-con-core-058_warranty-approved-ice-pop.webp",
+      "originalImageSha256": "6f52ba5d965492b5a90b1243241956eca5915fd336af8ca818d04fa3f06c2708",
+      "oldPng": "output/originals/DDB-CON-CORE-058__warranty-approved-ice-pop__original.png",
+      "newPng": "output/rebuilt/DDB-CON-CORE-058__warranty-approved-ice-pop__new.png",
+      "comparisonPng": "output/comparisons/DDB-CON-CORE-058__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Consumables",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 6,
+      "id": "DDB-CON-PPR-001",
+      "origin": "candidate",
+      "category": "Consumable",
+      "folder": "consumables",
+      "baseline": {
+        "name": "Toner Cloud",
+        "cost": 2,
+        "focus": 1,
+        "stats": null,
+        "zone": null,
+        "rules": "Yell: Ink Blot an opponent ×2. You lose 1 HP.",
+        "flavor": "The copier jammed, and everyone became part of the document.",
+        "row": 5,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-CP001",
+        "artFile": "ddb-con-ppr-001__art-v1.png",
+        "reviewStatus": "Individually authored combat-v2 playtest proposal; art, runtime and match balance pending",
+        "type": "Consumable",
+        "mechanicsContract": "paper-fu-combat-v2-playtest-01",
+        "artMode": "object",
+        "artCastIds": [],
+        "sourceCatalogId": "DDB-CON-PPR-001",
+        "name": "Toner Cloud",
+        "cost": 4,
+        "focus": 0,
+        "timing": "Yell",
+        "triggerLabel": "YELL · SMUDGE THE RECOVERY",
+        "limitLabel": "ONE USE · MAX TWO BLOTS",
+        "rail": [
+          {
+            "label": "Ink Blot",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Self HP",
+            "value": "−1",
+            "role": "zone"
+          }
+        ],
+        "rules": "Apply 2 Ink Blot to an opposing active fighter, to a maximum of 2 stacks. Then lose 1 HP.",
+        "tags": [
+          "Consumable",
+          "Ink Blot",
+          "Self Damage"
+        ],
+        "archetypes": [
+          "Status",
+          "Anti-Recovery",
+          "Risk Aggro"
+        ],
+        "flavor": "The cartridge is empty. The room is not.",
+        "decision": "Trade one HP and a purchased one-use tool to shrink a pending recovery; combine with an ink-aware weapon or ultimate.",
+        "weakness": "Ink Blot expires or is spent by one positive recovery attempt. This causes no Honor damage and cannot deny an entire turn.",
+        "ruling": "Use the bounded2-stack healing-reduction rule. Apply the status before the self-loss; finish this effect before KO replacement. No Momentum from either the application or self-loss. Return this to supply after use.",
+        "example": "An opponent with1Ink Blot stays capped at2. Their base3-HP Recover is reduced to1, then allInk Blot is removed; the cloud never becomes poison DOT.",
+        "artBrief": "A compact empty charcoal toner cartridge coughs two distinct soft black folded-paper puffs across a blank ivory first-aid receipt; one rust corner is missing from the cartridge tray. Slate-teal felt base, tactile cut-paper geometry and deep soft shadows. No text, symbols, UI or people.",
+        "sourceCategory": "Consumable"
+      },
+      "originalImage": null,
+      "originalImageSha256": null,
+      "oldPng": "output/worklist-drafts/DDB-CON-PPR-001__toner-cloud__worklist-draft.png",
+      "newPng": "output/rebuilt/DDB-CON-PPR-001__toner-cloud__new.png",
+      "comparisonPng": "output/comparisons/DDB-CON-PPR-001__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
+      "categoryLabel": "Consumables",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 7,
+      "id": "DDB-CON-PPR-002",
+      "origin": "candidate",
+      "category": "Consumable",
+      "folder": "consumables",
+      "baseline": {
+        "name": "Correction Fluid",
+        "cost": 2,
+        "focus": 1,
+        "stats": null,
+        "zone": null,
+        "rules": "Anytime: remove all Ink Blot from yourself, then recover 2 HP. Once per turn.",
+        "flavor": "Mistakes were made. Mistakes were covered.",
+        "row": 6,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-CP002",
+        "artFile": "ddb-con-ppr-002__art-v1.png",
+        "reviewStatus": "Individually authored combat-v2 playtest proposal; art, runtime and match balance pending",
+        "type": "Consumable",
+        "mechanicsContract": "paper-fu-combat-v2-playtest-01",
+        "artMode": "object",
+        "artCastIds": [],
+        "sourceCatalogId": "DDB-CON-PPR-002",
+        "name": "Correction Fluid",
+        "cost": 3,
+        "focus": 0,
+        "timing": "Yell or Reaction to a strike targeting you",
+        "triggerLabel": "CLEAN FIRST · RECOVER SECOND",
+        "limitLabel": "SELF ONLY · ONE USE",
+        "rail": [
+          {
+            "label": "Clear",
+            "value": "Ink",
+            "role": "utility"
+          },
+          {
+            "label": "Recover",
+            "value": 2,
+            "role": "power"
+          }
+        ],
+        "rules": "Remove all Ink Blot from your fighter, then recover 2 HP, capped at Max HP.",
+        "tags": [
+          "Consumable",
+          "Ink Blot",
+          "Cleanse",
+          "Recovery"
+        ],
+        "archetypes": [
+          "Status Answer",
+          "Recovery"
+        ],
+        "flavor": "The office accepts no liability for anything under the white patch.",
+        "decision": "Remove the healing restriction before the small recovery, with a precise defensive window rather than a vague anytime interrupt.",
+        "weakness": "Does not remove Scorch, Paper Cut, Red Tape or Guard Break, and cannot raise Max HP or revive a KO fighter.",
+        "ruling": "Resolve removal first, so the cleared Ink Blot cannot reduce this recovery. A Reaction does not grant printed Focus or count as a Defense. Return the bottle to supply after use.",
+        "example": "At18/25HP with2Ink Blot, use this in a strike Reaction Window: clear both stacks and reach20HP, then resolve the strike normally.",
+        "artBrief": "An ivory correction-fluid bottle with a short brush paints one clean removable paper patch over two black ink spots on a blank manila recovery form. A small sealed bandage sits beside it; no medical logos, writing or people. Material-like shapes, paper/felt texture, heavy contact shadows.",
+        "sourceCategory": "Consumable"
+      },
+      "originalImage": null,
+      "originalImageSha256": null,
+      "oldPng": "output/worklist-drafts/DDB-CON-PPR-002__correction-fluid__worklist-draft.png",
+      "newPng": "output/rebuilt/DDB-CON-PPR-002__correction-fluid__new.png",
+      "comparisonPng": "output/comparisons/DDB-CON-PPR-002__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
+      "categoryLabel": "Consumables",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 8,
+      "id": "DDB-CON-PPR-003",
+      "origin": "candidate",
+      "category": "Consumable",
+      "folder": "consumables",
+      "baseline": {
+        "name": "Form 27-B",
+        "cost": 2,
+        "focus": 1,
+        "stats": null,
+        "zone": null,
+        "rules": "Yell: Red Tape an opponent ×2.",
+        "flavor": "Request for Permission to Request Permission.",
+        "row": 12,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-CP003",
+        "artFile": "ddb-con-ppr-003__art-v1.png",
+        "reviewStatus": "Individually authored combat-v2 playtest proposal; art, runtime and match balance pending",
+        "type": "Consumable",
+        "mechanicsContract": "paper-fu-combat-v2-playtest-01",
+        "artMode": "object",
+        "artCastIds": [],
+        "sourceCatalogId": "DDB-CON-PPR-003",
+        "name": "Form 27-B",
+        "cost": 3,
+        "focus": 1,
+        "timing": "Yell",
+        "triggerLabel": "YELL · ISSUE THE ATTACHMENTS",
+        "limitLabel": "NEXT PAID ACQUISITION ONLY",
+        "rail": [
+          {
+            "label": "Red Tape",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Cap",
+            "value": 2,
+            "role": "zone"
+          }
+        ],
+        "rules": "Apply 2 Red Tape to an opposing active fighter, to a maximum of 2 stacks.",
+        "tags": [
+          "Consumable",
+          "Red Tape",
+          "Market"
+        ],
+        "archetypes": [
+          "Economy Control",
+          "Status Setup"
+        ],
+        "flavor": "The first copy is mandatory. The second copy makes it mandatory.",
+        "decision": "Delay one paid acquisition or prepare a bounded Red Tape conversion; no damage or blanket play cancellation.",
+        "weakness": "The surcharge affects one acquisition only, can be waited out, and does not touch Momentum activation costs.",
+        "ruling": "Apply discounts before the +1Focus-per-stack surcharge. Remove all tape only after an actual paid Market purchase or Combo acquisition/learning payment. A declined or unaffordable offer spends no stacks. Return this to supply.",
+        "example": "A6-Focus public Combo discounted to5 costs7 while the target has2RedTape. Paying clears both stacks; its eventual ultimate still costs100Momentum.",
+        "artBrief": "Two narrow red paper bands bind a pair of blank carbon forms around a tiny navy in-tray; the free end forms an irritating but neat administrative knot. No printed form numbers, lettering or stamp words. Ivory/manila layers, controlled dimensional shadows.",
+        "sourceCategory": "Consumable"
+      },
+      "originalImage": null,
+      "originalImageSha256": null,
+      "oldPng": "output/worklist-drafts/DDB-CON-PPR-003__form-27-b__worklist-draft.png",
+      "newPng": "output/rebuilt/DDB-CON-PPR-003__form-27-b__new.png",
+      "comparisonPng": "output/comparisons/DDB-CON-PPR-003__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
+      "categoryLabel": "Consumables",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 9,
+      "id": "DDB-CON-PPR-004",
+      "origin": "candidate",
+      "category": "Consumable",
+      "folder": "consumables",
+      "baseline": {
+        "name": "First-Aid Tape",
+        "cost": 2,
+        "focus": 1,
+        "stats": null,
+        "zone": null,
+        "rules": "Anytime: remove up to 2 Paper Cut from yourself, then draw 1 card.",
+        "flavor": "Department-issued. Beige.",
+        "row": 18,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-CP004",
+        "artFile": "ddb-con-ppr-004__art-v1.png",
+        "reviewStatus": "Individually authored combat-v2 playtest proposal; art, runtime and match balance pending",
+        "type": "Consumable",
+        "mechanicsContract": "paper-fu-combat-v2-playtest-01",
+        "artMode": "object",
+        "artCastIds": [],
+        "sourceCatalogId": "DDB-CON-PPR-004",
+        "name": "First-Aid Tape",
+        "cost": 3,
+        "focus": 0,
+        "timing": "Yell or Reaction to a strike targeting you",
+        "triggerLabel": "PATCH PAPER OR PATCH ARMOR",
+        "limitLabel": "CHOOSE ONE · ONE USE",
+        "rail": [
+          {
+            "label": "Clear",
+            "value": "Cuts",
+            "role": "utility"
+          },
+          {
+            "label": "Or DUR",
+            "value": "+1",
+            "role": "power"
+          }
+        ],
+        "rules": "Choose one: remove all Paper Cut from your fighter and draw 1 card if any were removed; or restore 1 DUR to one equipped, unbroken Armor, up to its maximum.",
+        "tags": [
+          "Consumable",
+          "Paper Cut",
+          "Repair",
+          "Choice"
+        ],
+        "archetypes": [
+          "Status Answer",
+          "Equipment Sustain",
+          "Cycling"
+        ],
+        "flavor": "Approved for forms, uniforms and emotionally fragile folders.",
+        "decision": "A single-use split answer offers real anti-bleed protection or a small Armor repair instead of a universal heal.",
+        "weakness": "Repair cannot target Weapons, unequipped cards or Scrap. The cleansing mode draws only when it actually removes Paper Cut.",
+        "ruling": "A Reaction is not a Defense and supplies no Guard or off-turn Focus. Choose the item by instance ID and require missing DUR. Return this to supply after the chosen mode resolves.",
+        "example": "With2PaperCut, remove both and draw1; do not also repair. Alternatively, repair a2/6DUR chest item to3/6 without changing its passive Armor.",
+        "artBrief": "A small ivory tape roll has one end neatly closing a slit in a blank paper sleeve and an alternative loose end beside a cracked blue-gray chest folder. Present the two uses as physical objects, not diagrams or UI. Paper fibers, felt base and strong soft shadows; no people or text.",
+        "sourceCategory": "Consumable"
+      },
+      "originalImage": null,
+      "originalImageSha256": null,
+      "oldPng": "output/worklist-drafts/DDB-CON-PPR-004__first-aid-tape__worklist-draft.png",
+      "newPng": "output/rebuilt/DDB-CON-PPR-004__first-aid-tape__new.png",
+      "comparisonPng": "output/comparisons/DDB-CON-PPR-004__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
+      "categoryLabel": "Consumables",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 10,
+      "id": "DDB-CON-PPR-005",
+      "origin": "candidate",
+      "category": "Consumable",
+      "folder": "consumables",
+      "baseline": {
+        "name": "Mop Bucket",
+        "cost": 2,
+        "focus": 1,
+        "stats": null,
+        "zone": null,
+        "rules": "Ascend: Wet Floor an opponent.",
+        "flavor": "Caution sign sold separately.",
+        "row": 19,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-CP005",
+        "artFile": "ddb-con-ppr-005__art-v1.png",
+        "reviewStatus": "Individually authored combat-v2 playtest proposal; art, runtime and match balance pending",
+        "type": "Consumable",
+        "mechanicsContract": "paper-fu-combat-v2-playtest-01",
+        "artMode": "object",
+        "artCastIds": [],
+        "sourceCatalogId": "DDB-CON-PPR-005",
+        "name": "Mop Bucket",
+        "cost": 3,
+        "focus": 1,
+        "timing": "Yell",
+        "triggerLabel": "MAKE A SPILL OR CLEAN ONE",
+        "limitLabel": "CHOOSE ONE · ONE USE",
+        "rail": [
+          {
+            "label": "Apply",
+            "value": "Wet",
+            "role": "zone"
+          },
+          {
+            "label": "Or cycle",
+            "value": "1 / 1",
+            "role": "utility"
+          }
+        ],
+        "rules": "Choose one: apply Wet Floor to an opposing active fighter; or remove Wet Floor from your fighter, then draw 1 card and discard 1 card if it was removed.",
+        "tags": [
+          "Consumable",
+          "Wet Floor",
+          "Cleanse",
+          "Cycling"
+        ],
+        "archetypes": [
+          "Status Setup",
+          "Tempo Control",
+          "Status Answer"
+        ],
+        "flavor": "The label fell in. Nobody knows which setting this is.",
+        "decision": "Build the Wet Floor-to-Laminate line during Yell, or turn actual cleanup into hand selection.",
+        "weakness": "Only the cleanup mode cycles, and only against your own existing spill. Neither mode directly steals Tempo or changes current initiative.",
+        "ruling": "This explicitly changes the workbook Ascend experiment to Yell for a usable status setup line. Wet Floor retains its bounded Speed/DEF reductions and expiry. Return this to supply.",
+        "example": "Apply WetFloor, then use Cold Storage Kick; on its Hit you may consume the spill for Laminate. A second bucket on yourself cannot cycle unless you actually had WetFloor.",
+        "artBrief": "A squat slate-teal mop bucket balances a clean folded towel on one rim while one controlled blue paper puddle escapes beneath the other; a manila caution wedge lies flat nearby. No writing, human limbs or embedded UI. Tactile office papercraft, heavy soft shadows.",
+        "sourceCategory": "Consumable"
+      },
+      "originalImage": null,
+      "originalImageSha256": null,
+      "oldPng": "output/worklist-drafts/DDB-CON-PPR-005__mop-bucket__worklist-draft.png",
+      "newPng": "output/rebuilt/DDB-CON-PPR-005__mop-bucket__new.png",
+      "comparisonPng": "output/comparisons/DDB-CON-PPR-005__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
+      "categoryLabel": "Consumables",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 11,
+      "id": "DDB-CON-PPR-006",
+      "origin": "candidate",
+      "category": "Consumable",
+      "folder": "consumables",
+      "baseline": {
+        "name": "Express Courier",
+        "cost": 3,
+        "focus": 1,
+        "stats": null,
+        "zone": null,
+        "rules": "Ascend: gain Rush Order.",
+        "flavor": "Absolutely, positively, by Honor.",
+        "row": 25,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-CP006",
+        "artFile": "ddb-con-ppr-006__art-v1.png",
+        "reviewStatus": "Individually authored combat-v2 playtest proposal; art, runtime and match balance pending",
+        "type": "Consumable",
+        "mechanicsContract": "paper-fu-combat-v2-playtest-01",
+        "artMode": "object",
+        "artCastIds": [],
+        "sourceCatalogId": "DDB-CON-PPR-006",
+        "name": "Express Courier",
+        "cost": 3,
+        "focus": 0,
+        "timing": "Ascend",
+        "triggerLabel": "ASCEND · SCHEDULE TOMORROW",
+        "limitLabel": "RUSH ORDER DOES NOT STACK",
+        "rail": [
+          {
+            "label": "Speed",
+            "value": "+2",
+            "role": "power"
+          },
+          {
+            "label": "Next draw",
+            "value": 1,
+            "role": "utility"
+          }
+        ],
+        "rules": "Gain Rush Order: +2 Speed until the end of your next turn and draw 1 extra card at your next Initiate. Refreshing it never queues another extra draw.",
+        "tags": [
+          "Consumable",
+          "Rush Order",
+          "Haste",
+          "Draw"
+        ],
+        "archetypes": [
+          "Tempo",
+          "Next-Turn Draw",
+          "Hand Planning"
+        ],
+        "flavor": "Tomorrow, delivered today. Contents still pending.",
+        "decision": "Pay for a telegraphed Speed/draw plan that can be stripped or cashed in; this is a real Haste source outside a Reaction Item.",
+        "weakness": "No immediate Yell draw, no initiative reorder, no spent-Tempo refresh, and no stacking multiple future draw promises.",
+        "ruling": "Haste is an alias of Rush Order, not a second buff. Static Shock still prevents Tempo gain/spend. A real Speed change can trigger Baron or Late Bell Lee within their existing limits. Return this to supply.",
+        "example": "Use during Ascend. At the next Initiate draw one extra card once. A second courier before that Initiate refreshes duration but still queues only one extra card.",
+        "artBrief": "A tidy rust courier envelope with folded-paper running shoes is stopped at a navy outgoing tray, carrying exactly one blank ivory card in a little manila pouch. No face, clock digits, writing or wings. Strong directional paper silhouette and offset shadows.",
+        "sourceCategory": "Consumable"
+      },
+      "originalImage": null,
+      "originalImageSha256": null,
+      "oldPng": "output/worklist-drafts/DDB-CON-PPR-006__express-courier__worklist-draft.png",
+      "newPng": "output/rebuilt/DDB-CON-PPR-006__express-courier__new.png",
+      "comparisonPng": "output/comparisons/DDB-CON-PPR-006__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
+      "categoryLabel": "Consumables",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 12,
+      "id": "DDB-CON-PPR-007",
+      "origin": "candidate",
+      "category": "Consumable",
+      "folder": "consumables",
+      "baseline": {
+        "name": "Margin Notes",
+        "cost": 2,
+        "focus": 1,
+        "stats": null,
+        "zone": null,
+        "rules": "Discard 1 card, then draw 2 cards. If you discarded a Junk card, destroy it and draw only 1 card instead.",
+        "flavor": "The important part was underlined.",
+        "row": 38,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-CP007",
+        "artFile": "ddb-con-ppr-007__art-v1.png",
+        "reviewStatus": "Individually authored combat-v2 playtest proposal; art, runtime and match balance pending",
+        "type": "Consumable",
+        "mechanicsContract": "paper-fu-combat-v2-playtest-01",
+        "artMode": "object",
+        "artCastIds": [],
+        "sourceCatalogId": "DDB-CON-PPR-007",
+        "name": "Margin Notes",
+        "cost": 3,
+        "focus": 1,
+        "timing": "Yell",
+        "triggerLabel": "EDIT THE HAND OR THE CURRICULUM",
+        "limitLabel": "CHOOSE ONE · ONE USE",
+        "rail": [
+          {
+            "label": "Cycle",
+            "value": "2 / 1",
+            "role": "utility"
+          },
+          {
+            "label": "Or thin",
+            "value": 1,
+            "role": "power"
+          }
+        ],
+        "rules": "Choose one: discard 1 other card from hand to draw 2 cards; or destroy 1 Junk from hand to draw 1 card.",
+        "tags": [
+          "Consumable",
+          "Draw",
+          "Cycling",
+          "Junk",
+          "Destroy"
+        ],
+        "archetypes": [
+          "Draw",
+          "Deck Thinning",
+          "Junk Support"
+        ],
+        "flavor": "The useful bit was always beside the approved paragraph.",
+        "decision": "Differentiate actual card advantage from permanent Junk thinning; the player chooses the price before the draw.",
+        "weakness": "Requires another hand card; the thin mode has a smaller draw. Destroying Junk does not also earn its discard-for-Focus benefit.",
+        "ruling": "Each mode pays its stated cost first. If an existing fighter replaces a Junk discard with destruction, use that fighter’s normal replacement rules; this card never destroys the same instance twice. Return it to supply.",
+        "example": "Discard a spare Attack to draw2. Alternatively destroy BadHabit directly to draw1; no BadHabit Focus is gained from that destruction.",
+        "artBrief": "Two loose ivory note slips tuck into the margin of a blank manila manual; a small charcoal wastebasket holds one crumpled gray bad form while a clean card is pulled free. No handwriting, symbols or people. Crisp layered paper and felt depth.",
+        "sourceCategory": "Consumable"
+      },
+      "originalImage": null,
+      "originalImageSha256": null,
+      "oldPng": "output/worklist-drafts/DDB-CON-PPR-007__margin-notes__worklist-draft.png",
+      "newPng": "output/rebuilt/DDB-CON-PPR-007__margin-notes__new.png",
+      "comparisonPng": "output/comparisons/DDB-CON-PPR-007__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
+      "categoryLabel": "Consumables",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 13,
+      "id": "DDB-CON-PPR-008",
+      "origin": "candidate",
+      "category": "Consumable",
+      "folder": "consumables",
+      "baseline": {
+        "name": "Staple Remover",
+        "cost": 3,
+        "focus": 1,
+        "stats": null,
+        "zone": null,
+        "rules": "Anytime: remove Stapled or Laminated from yourself. If you removed one, draw 1 card.",
+        "flavor": "The tool is tiny. The liberation is not.",
+        "row": 43,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-CP008",
+        "artFile": "ddb-con-ppr-008__art-v1.png",
+        "reviewStatus": "Individually authored combat-v2 playtest proposal; art, runtime and match balance pending",
+        "type": "Consumable",
+        "mechanicsContract": "paper-fu-combat-v2-playtest-01",
+        "artMode": "object",
+        "artCastIds": [],
+        "sourceCatalogId": "DDB-CON-PPR-008",
+        "name": "Staple Remover",
+        "cost": 2,
+        "focus": 1,
+        "timing": "Yell or Reaction to a strike targeting you",
+        "triggerLabel": "RELEASE ONE BINDING",
+        "limitLabel": "STAPLED OR LAMINATE",
+        "rail": [
+          {
+            "label": "Remove",
+            "value": 1,
+            "role": "utility"
+          },
+          {
+            "label": "If clear",
+            "value": "Draw 1",
+            "role": "power"
+          }
+        ],
+        "rules": "Remove Stapled or Laminate from your fighter. If one was removed, draw 1 card.",
+        "tags": [
+          "Consumable",
+          "Stapled",
+          "Laminate",
+          "Cleanse",
+          "Draw"
+        ],
+        "archetypes": [
+          "Status Answer",
+          "Tempo",
+          "Cycling"
+        ],
+        "flavor": "The tiny jaws of administrative freedom.",
+        "decision": "A cheap specific answer restores a legitimate action choice or Speed and replaces itself only when it actually helps.",
+        "weakness": "Does not remove Ink Blot, Scorch or Guard Break. With neither named condition it does not draw.",
+        "ruling": "Choose one token, not both. Laminate removal retains its next-Honor reapplication lock. An off-turn Reaction grants no printed Focus, Guard or normal Reversal. Return this to supply.",
+        "example": "Remove Laminate in a strike Reaction Window: its Speed penalty ends and you draw1. The incoming strike still resolves; this is not an automatic dodge.",
+        "artBrief": "A small navy staple remover lifts one brass staple beside a loosened clear paper-laminate sleeve, with a single clean ivory card sliding free. Keep tool, staple and sleeve distinct physical shapes. No words or humanoid fingers, strong soft drop shadows.",
+        "sourceCategory": "Consumable"
+      },
+      "originalImage": null,
+      "originalImageSha256": null,
+      "oldPng": "output/worklist-drafts/DDB-CON-PPR-008__staple-remover__worklist-draft.png",
+      "newPng": "output/rebuilt/DDB-CON-PPR-008__staple-remover__new.png",
+      "comparisonPng": "output/comparisons/DDB-CON-PPR-008__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
+      "categoryLabel": "Consumables",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 14,
+      "id": "DDB-CON-PPR-009",
+      "origin": "candidate",
+      "category": "Consumable",
+      "folder": "consumables",
+      "baseline": {
+        "name": "Clean Counter",
+        "cost": 3,
+        "focus": 1,
+        "stats": null,
+        "zone": null,
+        "rules": "Destroy 1 Junk card from your hand or discard pile. The next card you buy this turn costs 1 less Focus (minimum 1).",
+        "flavor": "A clean counter is a beautiful thing. It will not stay that way.",
+        "row": 49,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-CP009",
+        "artFile": "ddb-con-ppr-009__art-v1.png",
+        "reviewStatus": "Individually authored combat-v2 playtest proposal; art, runtime and match balance pending",
+        "type": "Consumable",
+        "mechanicsContract": "paper-fu-combat-v2-playtest-01",
+        "artMode": "object",
+        "artCastIds": [],
+        "sourceCatalogId": "DDB-CON-PPR-009",
+        "name": "Clean Counter",
+        "cost": 4,
+        "focus": 0,
+        "timing": "Yell",
+        "triggerLabel": "SHRED JUNK · CLEAR A PURCHASE",
+        "limitLabel": "SHARED ONCE / TURN",
+        "rail": [
+          {
+            "label": "Destroy",
+            "value": 1,
+            "role": "power"
+          },
+          {
+            "label": "Discount",
+            "value": 1,
+            "role": "utility"
+          }
+        ],
+        "rules": "Once per turn across copies. Destroy 1 Junk from your hand or discard pile: your next Market purchase this turn costs 1 less Focus, minimum 1 before Red Tape.",
+        "tags": [
+          "Consumable",
+          "Junk",
+          "Destroy",
+          "Market"
+        ],
+        "archetypes": [
+          "Deck Thinning",
+          "Economy",
+          "Acquisition Planning"
+        ],
+        "flavor": "A spotless desk. One less reason to call a meeting.",
+        "decision": "Trade actual deck cleanup for a small bounded acquisition discount without pretending the Scrap Pile is ordinary discard.",
+        "weakness": "No Junk means no cost paid or discount. Does not reduce a100Momentum ultimate activation or grant another Combo purchase.",
+        "ruling": "Discount expires at Hide and is shared once/turn across copies. A public Combo Market purchase is eligible; private learning is not a Market purchase. Apply Red Tape afterward. Return this to supply.",
+        "example": "Destroy one BadHabit from discard. A5-Focus public offer costs4 before any RedTape. This was destruction, not another discard-for-Focus.",
+        "artBrief": "A clean slate-teal desk corner has one neatly shredded gray junk form beneath a tiny brush and one unmarked brass purchase token resting on a blank receipt. A single manila tray, no prices, lettering or people; tactile paper/felt and restrained shadows.",
+        "sourceCategory": "Consumable"
+      },
+      "originalImage": null,
+      "originalImageSha256": null,
+      "oldPng": "output/worklist-drafts/DDB-CON-PPR-009__clean-counter__worklist-draft.png",
+      "newPng": "output/rebuilt/DDB-CON-PPR-009__clean-counter__new.png",
+      "comparisonPng": "output/comparisons/DDB-CON-PPR-009__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
+      "categoryLabel": "Consumables",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     }
   ],

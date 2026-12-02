@@ -15,24 +15,24 @@
       "artAccepted": true,
       "artSha256": "f83a5637e820ef2e8a03dc11d618fd01830d3734697b930ce1ee5f78f18ed08e",
       "frontAccepted": true,
-      "frontSha256": "64924bb8f592fe6c3ff7b5c770e51d40d7183efcd54c42bcbd8f50545eb638f9",
-      "method": "Prior user-approved Attack/Defense design and artwork, with current artifact hashes"
+      "frontSha256": "547de5cdf826b8fafd8ffd72ca5e009d1df1e14fa0b44811ea81223b0ef34962",
+      "method": "Combat-v2 prototype visual inspection; corrected Gear/Combo inspected at full size; all12 pass stat collision/overflow/image checks. Existing art unchanged. Provisional mechanical review, not full-match balance."
     },
     {
       "catalogId": "DDB-ATK-CORE-002",
       "artAccepted": true,
       "artSha256": "30ad2e062979e3fd9e1fbc78af43f05d913edc52501c8717cc47757a823c3666",
       "frontAccepted": true,
-      "frontSha256": "f377ed2121880f1e86f2634d14fd88d8f6f7dfcb3f5ca153d6d465fa3f8a476e",
-      "method": "Prior user-approved Attack/Defense design and artwork, with current artifact hashes"
+      "frontSha256": "ef25288b19216a1ebab8d96322eb93bedee789b8bc6932bf6e53513ccadd660e",
+      "method": "Combat-v2 prototype visual inspection; corrected Gear/Combo inspected at full size; all12 pass stat collision/overflow/image checks. Existing art unchanged. Provisional mechanical review, not full-match balance."
     },
     {
       "catalogId": "DDB-ATK-CORE-003",
       "artAccepted": true,
       "artSha256": "b8f41681ad5a9475795e9cc3a788401daec2ced631a561388cf59795c01c4338",
       "frontAccepted": true,
-      "frontSha256": "f761fd9a209c237157626da891cffb8a2fbe3bb76279120a80bded5fa1e1edfb",
-      "method": "Prior user-approved Attack/Defense design and artwork, with current artifact hashes"
+      "frontSha256": "3a6c0e94312685a9026894f3be7341c7aa381f74810ce011e56fb16b9b36804c",
+      "method": "Combat-v2 prototype visual inspection; corrected Gear/Combo inspected at full size; all12 pass stat collision/overflow/image checks. Existing art unchanged. Provisional mechanical review, not full-match balance."
     },
     {
       "catalogId": "DDB-ATK-CORE-004",
@@ -1007,32 +1007,32 @@
       "artAccepted": true,
       "artSha256": "f28b9161c2c9934feb0b5d3ac88fe8ce5d965087687598ded8d49575d05851e7",
       "frontAccepted": true,
-      "frontSha256": "aa6e0f502595425aad70a9b84a7104683e7ad362c322861298df437794fc95f8",
-      "method": "Current catch-up visual contact-sheet inspection plus existing render overflow checks"
+      "frontSha256": "5f4c847de73626da119e757247db5a00f2d1b7da68bdcca83215bb5eed1d2066",
+      "method": "Combat-v2 prototype visual inspection; corrected Gear/Combo inspected at full size; all12 pass stat collision/overflow/image checks. Existing art unchanged. Provisional mechanical review, not full-match balance."
     },
     {
       "catalogId": "DDB-CON-CORE-001",
       "artAccepted": true,
       "artSha256": "ff2da4083cd24e2b27e573d79c3d823877168f0029c484000895bfaae2261401",
       "frontAccepted": true,
-      "frontSha256": "14e0fca9d3b01d789724530aa3158e03b24ee67043f2bd8aeb57ad2fa0beecaa",
-      "method": "Current catch-up visual contact-sheet inspection plus existing render overflow checks"
+      "frontSha256": "23d8a85757d841923ef738405c63ca374ab0b322b6cb331aab164b87e41d284a",
+      "method": "Combat-v2 prototype visual inspection; corrected Gear/Combo inspected at full size; all12 pass stat collision/overflow/image checks. Existing art unchanged. Provisional mechanical review, not full-match balance."
     },
     {
       "catalogId": "DDB-DEF-CORE-001",
       "artAccepted": true,
       "artSha256": "80c013255740f615bc0e81e585e3952c2043175c2aa998214fce7a0e1fdd065d",
       "frontAccepted": true,
-      "frontSha256": "76f3535da282b02992e32929b4a9ed56bb6452b552c7431f984749d0daa87b28",
-      "method": "Prior user-approved Attack/Defense design and artwork, with current artifact hashes"
+      "frontSha256": "9e90e05b302a58c1cddaa5106a09ec01f77ef11276d5c948ace25d841443d77e",
+      "method": "Combat-v2 prototype visual inspection; corrected Gear/Combo inspected at full size; all12 pass stat collision/overflow/image checks. Existing art unchanged. Provisional mechanical review, not full-match balance."
     },
     {
       "catalogId": "DDB-DEF-CORE-002",
       "artAccepted": true,
       "artSha256": "d6a7c5653bc081daa2e88b9f699a700e8d79e79ff120fa43bde24ae2b51ac6a4",
       "frontAccepted": true,
-      "frontSha256": "b6b7388fe7128a7db655c8ef432c6650582a57be3422ec0b637fed691756968b",
-      "method": "Prior user-approved Attack/Defense design and artwork, with current artifact hashes"
+      "frontSha256": "e79e5a9f35b81a056f806e765d14950efc83aa57bfb6fd906d4001b83653f498",
+      "method": "Combat-v2 prototype visual inspection; corrected Gear/Combo inspected at full size; all12 pass stat collision/overflow/image checks. Existing art unchanged. Provisional mechanical review, not full-match balance."
     },
     {
       "catalogId": "DDB-DEF-CORE-003",
@@ -1447,32 +1447,32 @@
       "artAccepted": true,
       "artSha256": "9f8394649d5509a125dcb8ef4b6d86b6e9f24b9fb3ac5dcc5201ec06050457dd",
       "frontAccepted": true,
-      "frontSha256": "76552278fa94a33c8c21fb12657a8ca7b6f8b475f96b18f5e31b83a1ed65cb45",
-      "method": "Current catch-up visual contact-sheet inspection plus existing render overflow checks"
+      "frontSha256": "31bb9348fdd3a9a76603e4cee3ece7f0b85b095e7b917d27ec20bb9370d53420",
+      "method": "Combat-v2 prototype visual inspection; corrected Gear/Combo inspected at full size; all12 pass stat collision/overflow/image checks. Existing art unchanged. Provisional mechanical review, not full-match balance."
     },
     {
       "catalogId": "DDB-GEA-CORE-001",
       "artAccepted": true,
       "artSha256": "e7884f75881d3f3fed6472ec9c10716dc3a152b5a5613eeac1c22e62fbbf3c4e",
       "frontAccepted": true,
-      "frontSha256": "fa62a2bdaacf6a341b2b1be679195ae38189ba49991e4ffe19a3f84f69522cc7",
-      "method": "Current catch-up visual contact-sheet inspection plus existing render overflow checks"
+      "frontSha256": "58c47f015ad5d044464a6a79ea8871f9918d2d17ed8f76f45b51a27793473f9c",
+      "method": "Combat-v2 prototype visual inspection; corrected Gear/Combo inspected at full size; all12 pass stat collision/overflow/image checks. Existing art unchanged. Provisional mechanical review, not full-match balance."
     },
     {
       "catalogId": "DDB-KAT-CORE-001",
       "artAccepted": true,
       "artSha256": "33f7e2bb6bcc8f80d5bdd29ca1303b59e96e962e7acc6518a272b098d774926d",
       "frontAccepted": true,
-      "frontSha256": "d1872fc6882673d0e55c50c3704df0181c1f872eb50340f1a53efad229326f51",
-      "method": "Current catch-up visual contact-sheet inspection plus existing render overflow checks"
+      "frontSha256": "a4ed8a46421cab40d54faadf583189a582ebf2ddd73e2d6ba86e67eda2e5d0e9",
+      "method": "Combat-v2 prototype visual inspection; corrected Gear/Combo inspected at full size; all12 pass stat collision/overflow/image checks. Existing art unchanged. Provisional mechanical review, not full-match balance."
     },
     {
       "catalogId": "DDB-KAT-CORE-002",
       "artAccepted": true,
       "artSha256": "df1351d64c475a225e369c49fb76e7d60c23201cc55731612111667a6813b812",
       "frontAccepted": true,
-      "frontSha256": "b329e260570d9d07a93b5bb72b0d774a1df5fcdd778555f622d967a0c506e292",
-      "method": "Current catch-up visual contact-sheet inspection plus existing render overflow checks"
+      "frontSha256": "9e1f37528753184596a36f00a0fb3fa5c7191db493c4acb7be783b6a21464005",
+      "method": "Combat-v2 prototype visual inspection; corrected Gear/Combo inspected at full size; all12 pass stat collision/overflow/image checks. Existing art unchanged. Provisional mechanical review, not full-match balance."
     },
     {
       "catalogId": "DDB-KAT-CORE-003",
@@ -1543,8 +1543,8 @@
       "artAccepted": true,
       "artSha256": "b71f919661d6ebce908d4f78614f5765f4073542ac9c021b36b91fbd494b29b0",
       "frontAccepted": true,
-      "frontSha256": "078856a7e9712a7ccb8f8bb79e50f5906b3628aec51b192dc95e3a931a9c8080",
-      "method": "Current catch-up visual contact-sheet inspection plus existing render overflow checks"
+      "frontSha256": "7cd70ec7e911bde91e853430868d7fc953bdd477c9322fa5954a78da5e375720",
+      "method": "Combat-v2 prototype visual inspection; corrected Gear/Combo inspected at full size; all12 pass stat collision/overflow/image checks. Existing art unchanged. Provisional mechanical review, not full-match balance."
     }
   ]
 }

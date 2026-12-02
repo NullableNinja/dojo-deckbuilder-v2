@@ -24,6 +24,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Commit the hot page before damage and earn both a burn and a hand filter only if the final strike is actually Blocked.",
         "Playtest Focus": "A single point of actual HP loss spends the page for no reward. Scorch is delayed Honor loss, not immediate return damage.",
+        "Trigger / Requirement": "RETURN THE HOT COPY",
+        "Limit": "DESTROY · REQUIRES A BLOCK",
         "Guard": "0"
       },
       "buildPaths": [
@@ -81,6 +83,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Unfold the floor sign before a low blow lands to trade one item for a small power reduction and a temporary speed/DEF opening.",
         "Playtest Focus": "High and Mid cannot trigger it. The attacker still resolves the strike and Wet Floor does not lower their ATK.",
+        "Trigger / Requirement": "UNFOLD THE WARNING",
+        "Limit": "DESTROY AFTER ONE USE",
         "Guard": "0"
       },
       "buildPaths": [
@@ -137,6 +141,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use a disposable layer as real Armor, knowing that a piercing strike can bypass it but will at least replace the spent idea afterward.",
         "Playtest Focus": "Piercing ignores this Armor normally, zone changes can make it stop matching, and direct HP loss bypasses it.",
+        "Trigger / Requirement": "FIT THE LAST PAD",
+        "Limit": "DESTROY AFTER ONE USE",
         "Guard": "0"
       },
       "buildPaths": [
@@ -217,6 +223,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Temporarily tuck up to two options into the mat, trading access during this very strike for a controlled reduction in its Power.",
         "Playtest Focus": "The tucked cards cannot defend this strike or pay its costs. Only two power can be removed, and the mat is permanently spent.",
+        "Trigger / Requirement": "TUCK INTO THE FOLDS",
+        "Limit": "DESTROY · STORE UP TO TWO",
         "Guard": "0"
       },
       "deck": "Item Deck",
@@ -249,6 +257,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use a concrete prepayment window to override one acquisition's surcharge and route that purchased card to your next draw.",
         "Playtest Focus": "Does not supply Focus, waive the printed price or help a Combo lesson. The bought card goes to the deck, not directly to hand.",
+        "Trigger / Requirement": "OVERRIDE THE SURCHARGE",
+        "Limit": "DESTROY BEFORE PAYMENT",
         "Guard": "0"
       },
       "buildPaths": [
@@ -306,6 +316,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Sacrifice a real unopened Consumable as the steam source, keeping the noodle trick reusable in your discard pile.",
         "Playtest Focus": "Requires two hand cards and forfeits the Consumable's actual use. The replacement card arrives after damage.",
+        "Trigger / Requirement": "SACRIFICE THE LUNCH",
+        "Limit": "DISCARD + UNUSED CONSUMABLE",
         "Guard": "0"
       },
       "buildPaths": [
@@ -362,6 +374,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Interrupt the numerical flourish of one announced finisher while preserving the underlying attack and the completed sequence.",
         "Playtest Focus": "Does nothing to Aftermath Combos, another simultaneous Modifier Combo, or the Attack's own rules and base combat values.",
+        "Trigger / Requirement": "PAUSE THE FLOURISH",
+        "Limit": "DESTROY · ONE MODIFIER",
         "Guard": "0"
       },
       "buildPaths": [
@@ -418,6 +432,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Park one irreplaceable card outside the hand while the discard instruction resolves, accepting losses among the remaining cards.",
         "Playtest Focus": "Does not lower the discard count. If you have other cards, the opponent's effect can still take them, and the stub is Destroyed.",
+        "Trigger / Requirement": "PARK ONE IMPORTANT FORM",
+        "Limit": "DESTROY · ONE CARD ASIDE",
         "Guard": "0"
       },
       "buildPaths": [
@@ -474,6 +490,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Shake a little power out of a High attack while sifting the top of your own deck for one bad habit to remove.",
         "Playtest Focus": "Only one power is prevented. A deck without nearby Junk offers only rearrangement, and inspection never shuffles.",
+        "Trigger / Requirement": "SHAKE OUT THE GRIT",
+        "Limit": "DISCARD AFTER USE",
         "Guard": "0"
       },
       "buildPaths": [
@@ -530,6 +548,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Attach a miniature lesson to a Defense you actually play, making it stronger and cycling it only after the strike is finished.",
         "Playtest Focus": "The seminar alone supplies zero Guard. It cannot bypass Unblockable, a zone mismatch or the one-Defense limit, and cannot support Ongoing Defenses.",
+        "Trigger / Requirement": "SUPPORT A REAL GUARD",
+        "Limit": "DESTROY · NO EXTRA DEFENSE",
         "Guard": "0"
       },
       "buildPaths": [
@@ -587,6 +607,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Stamp out a pending rush benefit and attach one bounded Focus reduction while letting the incoming technique resolve.",
         "Playtest Focus": "Provides no direct damage reduction. Denied cannot reclaim Focus already generated, and removing Rush Order does not refund spent Tempo.",
+        "Trigger / Requirement": "REFUSE THE RUSH",
+        "Limit": "DESTROY AFTER ONE USE",
         "Guard": "0"
       },
       "buildPaths": [
@@ -643,6 +665,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Commit to a delayed adrenaline pass before seeing the result, earning haste but advertising a weak spot if the blow gets through.",
         "Playtest Focus": "Provides no protection against the current strike. A Hit adds vulnerability, and a KO gives no Rush Order or rescue.",
+        "Trigger / Requirement": "WEAR THE RUSH",
+        "Limit": "DESTROY · RISK DOG-EARED",
         "Guard": "0"
       },
       "buildPaths": [
@@ -699,6 +723,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend the appeal itself to preserve one other hand option, then collect a real replacement draw after the hostile effect has finished.",
         "Playtest Focus": "Only one required discard is appealed. All remaining discards and other hostile text still resolve; your own optional costs are not eligible.",
+        "Trigger / Requirement": "APPEAL ONE DISCARD",
+        "Limit": "ONCE/ROUND · DISCARD THIS",
         "Guard": "0"
       },
       "buildPaths": [
@@ -755,6 +781,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Commit your account before defenses and reactive boosts are known, betting one card on the final HP result of the second real Attack.",
         "Playtest Focus": "Cannot be played after another Reaction reveals the answer. A wrong prediction costs another hand card, and repeat strikes are not second Attack card plays.",
+        "Trigger / Requirement": "PREDICT THE INCIDENT",
+        "Limit": "DISCARD · BEFORE OTHER REACTIONS",
         "Guard": "0"
       },
       "buildPaths": [
@@ -835,6 +863,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Strip the numerical equipment layer from one dangerous attack while leaving the fighter and technique themselves fully accountable.",
         "Playtest Focus": "A weaponless strike cannot trigger it. It ignores at most three across the whole loadout and does not remove any Weapon.",
+        "Trigger / Requirement": "SEE PAST THE EQUIPMENT",
+        "Limit": "DESTROY · MAX 3 WEAPON ATK",
         "Guard": "0"
       },
       "deck": "Item Deck",

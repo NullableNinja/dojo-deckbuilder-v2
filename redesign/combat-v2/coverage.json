@@ -1,0 +1,3270 @@
+{
+  "version": 1,
+  "contract": "paper-fu-combat-v2-playtest-01",
+  "status": "coverage_design_gate_not_balance_certification",
+  "savedModels": 590,
+  "unwrittenCards": 56,
+  "canonicalStatuses": 12,
+  "statusAliases": {
+    "Scorched": "Scorch",
+    "Burn": "Scorch",
+    "Laminated": "Laminate",
+    "Haste": "Rush Order",
+    "Freeze": "Laminate",
+    "Poison": "Ink Blot",
+    "Bleed": "Paper Cut",
+    "Guarded": "Barrier",
+    "Shock": "Static Shock",
+    "Brittle": "Dog-Eared"
+  },
+  "statuses": [
+    {
+      "name": "Scorch",
+      "aliases": [
+        "Scorched",
+        "Burn"
+      ],
+      "definition": {
+        "name": "Scorch",
+        "maxStacks": 3,
+        "duration": "Two future Honor steps; application refreshes the shared counter to two",
+        "rules": "At Honor, lose 1 HP per stack, then reduce its remaining Honor counter by one. Remove all Scorch when that counter reaches zero. This is direct status HP loss. Applying Scorch also removes Laminate, without a tear bonus.",
+        "answer": "Cleansing, consuming a stack with Toaster Uppercut, or surviving the two ticks; Armor and Guard do not reduce it."
+      },
+      "sources": [
+        {
+          "catalogId": "DDB-ATK-PPR-001",
+          "name": "Toaster Uppercut",
+          "type": "Attack",
+          "cost": 5,
+          "printedRules": "Before combat, you may remove 1 Scorch from the target for +2 Attack Power. On Hit, apply 1 Scorch, to the status maximum of 3.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-KAT-PPR-001",
+          "name": "Hot Coffee Spill",
+          "type": "Kata",
+          "cost": 3,
+          "printedRules": "Once per turn across copies. Discard 1 other card: apply 1 Scorch to an opposing active fighter, to the maximum of 3 stacks. Draw 1 card.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-RIT-PPR-001",
+          "name": "Burn After Reading",
+          "type": "Reaction Item",
+          "cost": 3,
+          "printedRules": "Reaction to a strike targeting you. Destroy this: if that strike is Blocked, apply 1 Scorch to its attacker, to the status maximum of 3, then draw 1 card and discard 1 card.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "payoffs": [
+        {
+          "catalogId": "DDB-ATK-PPR-001",
+          "name": "Toaster Uppercut",
+          "type": "Attack",
+          "cost": 5,
+          "printedRules": "Before combat, you may remove 1 Scorch from the target for +2 Attack Power. On Hit, apply 1 Scorch, to the status maximum of 3.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "answers": [
+        {
+          "catalogId": "DDB-DEQ-CORE-014",
+          "name": "Fire-Code Padded Vest",
+          "type": "Armor",
+          "cost": 4,
+          "printedRules": "Chest. Mid/Low Armor DEF 1. Once during your Initiate, you may exhaust this and discard 1 card: remove all Scorch from your fighter.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-KAT-CORE-014",
+          "name": "Emergency Oxygen Circular",
+          "type": "Kata",
+          "cost": 3,
+          "printedRules": "Choose one: remove all Scorch from your fighter; or recover 2 HP. If an Attack Hit your fighter since your last Hide, draw 1 card.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-LOC-PPR-002",
+          "name": "Break Room Sink",
+          "type": "Location",
+          "cost": null,
+          "printedRules": "On Reveal: Remove 1 Scorch from each active fighter. Ongoing: Once during Yell, a player may discard 1 card from hand: remove Wet Floor or all Ink Blot from their active fighter; if a status was removed, draw 1 card.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "intrinsicPayoff": null,
+      "textDesignRolesPresent": true,
+      "applicationFamilies": [
+        "Attack",
+        "Kata",
+        "Reaction Item"
+      ],
+      "readyForFinalLibrary": false,
+      "remaining": "Full per-card combat-v2 migration, acquisition curves, art/exports and combined matches remain required."
+    },
+    {
+      "name": "Laminate",
+      "aliases": [
+        "Laminated",
+        "Freeze"
+      ],
+      "definition": {
+        "name": "Laminate",
+        "maxStacks": 1,
+        "duration": "Until the end of the affected controller's next turn, or consumed",
+        "rules": "Speed -2, minimum 0. The next Attack they declare gets -2 Attack Power for its first strike, then Laminate ends. Alternatively, a strike that gets through to an actual Hit gains +1 damage and tears Laminate off. Attacks are never prohibited. Reapplication cannot occur until after the next Honor following removal.",
+        "answer": "Declare an Attack to spend the penalty, take an actual Hit to tear it, or use an explicit removal. Laminate Ripper consumes it for power instead of its normal tear bonus."
+      },
+      "sources": [
+        {
+          "catalogId": "DDB-ATK-PPR-002",
+          "name": "Cold Storage Kick",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "On Hit, you may remove Wet Floor from the target to Laminate them until the end of their next turn.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-KAT-PPR-002",
+          "name": "Laminating Press",
+          "type": "Kata",
+          "cost": 4,
+          "printedRules": "Once per turn across copies. Discard 1 Equipment card from your hand: apply Laminate to an opposing active fighter and draw 2 cards.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "payoffs": [
+        {
+          "catalogId": "DDB-ATK-PPR-003",
+          "name": "Laminate Ripper",
+          "type": "Attack",
+          "cost": 3,
+          "printedRules": "You may remove Laminate from the target before combat for +3 Attack Power. It does not also supply Laminate's normal tear-damage bonus.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "answers": [
+        {
+          "catalogId": "DDB-CON-PPR-008",
+          "name": "Staple Remover",
+          "type": "Consumable",
+          "cost": 2,
+          "printedRules": "Remove Stapled or Laminate from your fighter. If one was removed, draw 1 card.",
+          "illustrated": false,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        }
+      ],
+      "intrinsicPayoff": null,
+      "textDesignRolesPresent": true,
+      "applicationFamilies": [
+        "Attack",
+        "Kata"
+      ],
+      "readyForFinalLibrary": false,
+      "remaining": "Full per-card combat-v2 migration, acquisition curves, art/exports and combined matches remain required."
+    },
+    {
+      "name": "Stapled",
+      "aliases": [],
+      "definition": {
+        "name": "Stapled",
+        "maxStacks": 1,
+        "duration": "Until the end of the affected controller's next turn, or next Attack declaration",
+        "rules": "The token records one named zone. Before the next Attack declaration, the controller may discard one card to remove it. Otherwise that Attack must legally use the recorded zone; after declaring it, remove Stapled. It does not permit an otherwise illegal zone. The player may decline to Attack until expiry.",
+        "answer": "Pay the discard, use a legal Attack in the named zone, wait, or remove it with Staple-Lifter Uppercut."
+      },
+      "sources": [
+        {
+          "catalogId": "DDB-DEF-PPR-001",
+          "name": "Pinning Stance",
+          "type": "Defense",
+          "cost": 4,
+          "printedRules": "If this Blocks, apply Stapled to the attacker, recording this strike's zone. They may discard 1 card before their next Attack declaration to remove it.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-GEA-PPR-001",
+          "name": "Industrial Stapler",
+          "type": "Gear",
+          "cost": 4,
+          "printedRules": "Once per round across copies, after a Defense you played Blocks a strike, you may exhaust this to apply Stapled to the attacker, recording that strike's zone, until the end of their next turn.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-WPN-CORE-003",
+          "name": "Thumbtack Dispenser",
+          "type": "Weapon",
+          "cost": 4,
+          "printedRules": "Once/round across copies, after your High Attack Hits, you may exhaust this to apply Stapled to that fighter, naming High.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "payoffs": [
+        {
+          "catalogId": "DDB-WPN-CORE-013",
+          "name": "Staple-Remover Antlers",
+          "type": "Weapon",
+          "cost": 3,
+          "printedRules": "Once/Yell across copies, exhaust this: remove Stapled or 1 Paper Cut from your fighter. If you removed either, your next Attack this turn gets +1 Attack Power on its first strike.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-069",
+          "name": "Staple-Lifter Uppercut",
+          "type": "Attack",
+          "cost": 5,
+          "printedRules": "Before declaring this, you may remove Stapled or Static Shock from your fighter. If you do, this strike gets +2 Attack Power.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "answers": [
+        {
+          "catalogId": "DDB-DEF-CORE-037",
+          "name": "Quick-Release Guard",
+          "type": "Defense",
+          "cost": 3,
+          "printedRules": "You may remove Stapled or Wet Floor from your fighter for +2 Guard on this strike.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CON-PPR-008",
+          "name": "Staple Remover",
+          "type": "Consumable",
+          "cost": 2,
+          "printedRules": "Remove Stapled or Laminate from your fighter. If one was removed, draw 1 card.",
+          "illustrated": false,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        }
+      ],
+      "intrinsicPayoff": null,
+      "textDesignRolesPresent": true,
+      "applicationFamilies": [
+        "Defense",
+        "Gear",
+        "Weapon"
+      ],
+      "readyForFinalLibrary": false,
+      "remaining": "Full per-card combat-v2 migration, acquisition curves, art/exports and combined matches remain required."
+    },
+    {
+      "name": "Denied",
+      "aliases": [],
+      "definition": {
+        "name": "Denied",
+        "maxStacks": 1,
+        "duration": "Until the end of the affected controller's next turn, or used",
+        "rules": "The next time that player would gain a positive printed Focus Value on their own turn, gain one less, minimum 0, then remove Denied. This includes on-turn Equip or Defense Practice. It never cancels rules text, forbids a play or reduces other Focus bonuses.",
+        "answer": "It expires or is used on a small printed Focus gain; it cannot stack to deny an entire hand."
+      },
+      "sources": [
+        {
+          "catalogId": "DDB-RIT-PPR-002",
+          "name": "Rubber Stamp of Refusal",
+          "type": "Reaction Item",
+          "cost": 2,
+          "printedRules": "Reaction to a strike targeting you. Destroy this: apply Denied to the attacker and remove Rush Order from them.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-WPN-CORE-053",
+          "name": "Binder-Clip Trident",
+          "type": "Weapon",
+          "cost": 4,
+          "printedRules": "Once/round across copies, after your Defense card Blocks an Attack, you may exhaust this to apply Denied to that attacker.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "payoffs": [
+        {
+          "catalogId": "DDB-WPN-PPR-004",
+          "name": "Red Pen",
+          "type": "Weapon",
+          "cost": 4,
+          "printedRules": "Once/Yell across copies, exhaust this and remove Denied or 1 Red Tape from an opposing active fighter: if your next Attack this turn targets that fighter, it gains Flow and its first strike gets +2 Attack Power.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "answers": [
+        {
+          "catalogId": "DDB-CON-CORE-020",
+          "name": "Fine-Print Fortune Cookie",
+          "type": "Consumable",
+          "cost": 3,
+          "printedRules": "Remove Denied or all Red Tape from your fighter. Inspect up to 2 cards from your deck; put 1 on top and the rest on the bottom, in any order.",
+          "illustrated": false,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        }
+      ],
+      "intrinsicPayoff": null,
+      "textDesignRolesPresent": true,
+      "applicationFamilies": [
+        "Reaction Item",
+        "Weapon"
+      ],
+      "readyForFinalLibrary": false,
+      "remaining": "Full per-card combat-v2 migration, acquisition curves, art/exports and combined matches remain required."
+    },
+    {
+      "name": "Paper Cut",
+      "aliases": [
+        "Bleed"
+      ],
+      "definition": {
+        "name": "Paper Cut",
+        "maxStacks": 2,
+        "duration": "Until the end of the affected controller's next turn, or consumed",
+        "rules": "Whenever that fighter plays an actual Attack card, including a normal Reversal, lose HP equal to the current stacks, then remove one. Continue only if the fighter remains conscious, following normal KO handling. Repeated strikes of one card do not trigger another tax. Defenses and Katas do not trigger it.",
+        "answer": "Avoid attacking until expiry, cleanse it, or pay the bounded tax. Two stacks cost at most 2 plus 1 HP across two actual Attack card plays."
+      },
+      "sources": [
+        {
+          "catalogId": "DDB-ATK-PPR-005",
+          "name": "Sharp Memo",
+          "type": "Attack",
+          "cost": 2,
+          "printedRules": "On Hit, apply 1 Paper Cut to the target, to a maximum of 2.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-DEF-CORE-040",
+          "name": "Shin-Splint Check",
+          "type": "Defense",
+          "cost": 3,
+          "printedRules": "If this Blocks a Kick, apply 1 Paper Cut to the attacker, to a maximum of 2 stacks.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-WPN-CORE-006",
+          "name": "Chipped Coffee Mug",
+          "type": "Weapon",
+          "cost": 4,
+          "printedRules": "Once/round across copies, after your Mid Attack Hits, you may discard this Weapon to apply 2 Paper Cut to that fighter.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "payoffs": [
+        {
+          "catalogId": "DDB-WPN-CORE-036",
+          "name": "Box-Cutter Hook",
+          "type": "Weapon",
+          "cost": 4,
+          "printedRules": "Once/Yell across copies, exhaust this and remove 1 Paper Cut from an opposing active fighter: your next Attack this turn gets +2 Attack Power on its first strike if it targets that fighter.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "answers": [
+        {
+          "catalogId": "DDB-CON-PPR-004",
+          "name": "First-Aid Tape",
+          "type": "Consumable",
+          "cost": 3,
+          "printedRules": "Choose one: remove all Paper Cut from your fighter and draw 1 card if any were removed; or restore 1 DUR to one equipped, unbroken Armor, up to its maximum.",
+          "illustrated": false,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        },
+        {
+          "catalogId": "DDB-WPN-CORE-013",
+          "name": "Staple-Remover Antlers",
+          "type": "Weapon",
+          "cost": 3,
+          "printedRules": "Once/Yell across copies, exhaust this: remove Stapled or 1 Paper Cut from your fighter. If you removed either, your next Attack this turn gets +1 Attack Power on its first strike.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "intrinsicPayoff": null,
+      "textDesignRolesPresent": true,
+      "applicationFamilies": [
+        "Attack",
+        "Defense",
+        "Weapon"
+      ],
+      "readyForFinalLibrary": false,
+      "remaining": "Full per-card combat-v2 migration, acquisition curves, art/exports and combined matches remain required."
+    },
+    {
+      "name": "Wet Floor",
+      "aliases": [],
+      "definition": {
+        "name": "Wet Floor",
+        "maxStacks": 1,
+        "duration": "Until the end of the affected controller's next turn",
+        "rules": "Speed -2 and Character DEF -1, each minimum 0. Does not lower Armor DEF or Guard.",
+        "answer": "It expires, Cold Storage Kick converts it, or Slip Sweep consumes an old spill for Flow. No automatic loss of Tempo is imposed."
+      },
+      "sources": [
+        {
+          "catalogId": "DDB-ATK-PPR-006",
+          "name": "Slip Sweep",
+          "type": "Attack",
+          "cost": 3,
+          "printedRules": "On Hit, apply Wet Floor. If the target already had it at declaration, you may remove it instead to give your next Attack this Yell Flow.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-RIT-CORE-001",
+          "name": "Caution: Wet Floor",
+          "type": "Reaction Item",
+          "cost": 3,
+          "printedRules": "Reaction to a Low strike targeting you. Destroy this: that strike gets -1 Attack Power; apply Wet Floor to the attacker.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CON-PPR-005",
+          "name": "Mop Bucket",
+          "type": "Consumable",
+          "cost": 3,
+          "printedRules": "Choose one: apply Wet Floor to an opposing active fighter; or remove Wet Floor from your fighter, then draw 1 card and discard 1 card if it was removed.",
+          "illustrated": false,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        }
+      ],
+      "payoffs": [
+        {
+          "catalogId": "DDB-ATK-PPR-002",
+          "name": "Cold Storage Kick",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "On Hit, you may remove Wet Floor from the target to Laminate them until the end of their next turn.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-WPN-CORE-014",
+          "name": "Dojo Mop",
+          "type": "Weapon",
+          "cost": 6,
+          "printedRules": "Once/round across copies, after your Low Attack Hits, you may exhaust this: apply Wet Floor to that fighter, or, if they already have Wet Floor, remove it and draw 1 card instead.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-LOC-CORE-031",
+          "name": "Janitorial Hydrotherapy Room",
+          "type": "Location",
+          "cost": null,
+          "printedRules": "On Reveal: Each player may give their active fighter Wet Floor to draw 1 card. Ongoing: Each player's first Attack here against a Wet Floor target each turn gains Flow.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "answers": [
+        {
+          "catalogId": "DDB-DEF-CORE-037",
+          "name": "Quick-Release Guard",
+          "type": "Defense",
+          "cost": 3,
+          "printedRules": "You may remove Stapled or Wet Floor from your fighter for +2 Guard on this strike.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-LOC-PPR-002",
+          "name": "Break Room Sink",
+          "type": "Location",
+          "cost": null,
+          "printedRules": "On Reveal: Remove 1 Scorch from each active fighter. Ongoing: Once during Yell, a player may discard 1 card from hand: remove Wet Floor or all Ink Blot from their active fighter; if a status was removed, draw 1 card.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CON-PPR-005",
+          "name": "Mop Bucket",
+          "type": "Consumable",
+          "cost": 3,
+          "printedRules": "Choose one: apply Wet Floor to an opposing active fighter; or remove Wet Floor from your fighter, then draw 1 card and discard 1 card if it was removed.",
+          "illustrated": false,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        }
+      ],
+      "intrinsicPayoff": null,
+      "textDesignRolesPresent": true,
+      "applicationFamilies": [
+        "Attack",
+        "Reaction Item",
+        "Consumable"
+      ],
+      "readyForFinalLibrary": false,
+      "remaining": "Full per-card combat-v2 migration, acquisition curves, art/exports and combined matches remain required."
+    },
+    {
+      "name": "Barrier",
+      "aliases": [
+        "Guarded"
+      ],
+      "definition": {
+        "name": "Barrier",
+        "maxStacks": 3,
+        "duration": "Until the end of the affected controller's next turn, or consumed",
+        "rules": "After strike modifiers, damage bonuses and any strike damage cap, spend one Barrier per one strike damage absorbed. Remove only stacks actually used. If all damage is absorbed, the strike is Blocked. Barrier never absorbs direct or status HP loss.",
+        "answer": "Multiple attacks, Letter-Opener Chop before combat, or Three-Hole Breach after combat. Piercing only bypasses Armor, not Barrier."
+      },
+      "sources": [
+        {
+          "catalogId": "DDB-DEF-PPR-002",
+          "name": "File in Triplicate",
+          "type": "Defense",
+          "cost": 4,
+          "printedRules": "Choose one: +2 Guard for this strike; or gain 2 Barrier after this resolves, to a maximum of 3. The Barrier option does not require a Block.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-DEQ-CORE-003",
+          "name": "Bubble Wrap Gi",
+          "type": "Armor",
+          "cost": 4,
+          "printedRules": "Chest. Any Armor DEF 1. Once/round in a strike's Reaction Window, exhaust this and discard 1 card: gain 2 Barrier, to the status maximum of 3.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-KAT-CORE-005",
+          "name": "Lunchbox Breathing",
+          "type": "Kata",
+          "cost": 3,
+          "printedRules": "Choose one: draw 2 cards, then discard 1 card; or gain 2 Barrier, to a maximum of 3, and you cannot play Attacks for the rest of this turn.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "payoffs": [],
+      "answers": [
+        {
+          "catalogId": "DDB-ATK-CORE-009",
+          "name": "Three-Hole Breach",
+          "type": "Attack",
+          "cost": 5,
+          "printedRules": "Ignore up to 3 matching Armor DEF for this strike. After this resolves, remove 1 Barrier stack from the target, even if this was Blocked.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-034",
+          "name": "Letter-Opener Chop",
+          "type": "Attack",
+          "cost": 3,
+          "printedRules": "You may remove up to 2 Barrier stacks from the target. This strike gets -1 Attack Power per stack removed.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-WPN-CORE-010",
+          "name": "Rubber Mallet of Calibration",
+          "type": "Weapon",
+          "cost": 4,
+          "printedRules": "Once/Yell across copies, when you declare an Attack, you may exhaust this and give its first strike -1 Attack Power to remove 1 Barrier from its target before combat.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "intrinsicPayoff": "Post-cap strike absorption is the explicit intrinsic defense payoff; damage caps/Guard preserve it, while direct/status damage bypasses it.",
+      "textDesignRolesPresent": true,
+      "applicationFamilies": [
+        "Defense",
+        "Armor",
+        "Kata"
+      ],
+      "readyForFinalLibrary": false,
+      "remaining": "Full per-card combat-v2 migration, acquisition curves, art/exports and combined matches remain required."
+    },
+    {
+      "name": "Static Shock",
+      "aliases": [
+        "Shock"
+      ],
+      "definition": {
+        "name": "Static Shock",
+        "maxStacks": 1,
+        "duration": "Until the end of the affected controller's next turn, or first on-turn card play",
+        "rules": "Cannot spend or gain Tempo. The first card played or Equipment equipped on their own turn causes 1 direct HP loss, then Static Shock ends. Defense Practice is not a play and does not trigger the jolt. The condition does not cancel that first card.",
+        "answer": "Pay one bounded jolt, cleanse it with Staple-Lifter Uppercut before declaring, or wait for expiry. Refreshing Tempo at Honor is gaining Tempo and is prevented while Shock remains."
+      },
+      "sources": [
+        {
+          "catalogId": "DDB-ATK-PPR-007",
+          "name": "Photocopier Jam",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "If this Hits while the target still has unused Tempo, they lose that Tempo and gain Static Shock.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-KAT-PPR-003",
+          "name": "Carpet Shuffle",
+          "type": "Kata",
+          "cost": 3,
+          "printedRules": "Spend your unused Tempo: apply Static Shock to an opposing active fighter. Draw 2 cards, then discard 1 card. Once per turn across copies.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-WPN-CORE-021",
+          "name": "Extension-Cord Nunchaku",
+          "type": "Weapon",
+          "cost": 5,
+          "printedRules": "Once/round across copies, after your Attack Hits, you may exhaust this and lose 1 HP to apply Static Shock to that fighter.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "payoffs": [
+        {
+          "catalogId": "DDB-ATK-CORE-069",
+          "name": "Staple-Lifter Uppercut",
+          "type": "Attack",
+          "cost": 5,
+          "printedRules": "Before declaring this, you may remove Stapled or Static Shock from your fighter. If you do, this strike gets +2 Attack Power.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "answers": [
+        {
+          "catalogId": "DDB-ATK-CORE-069",
+          "name": "Staple-Lifter Uppercut",
+          "type": "Attack",
+          "cost": 5,
+          "printedRules": "Before declaring this, you may remove Stapled or Static Shock from your fighter. If you do, this strike gets +2 Attack Power.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-LOC-PPR-001",
+          "name": "Server Room",
+          "type": "Location",
+          "cost": null,
+          "printedRules": "On Reveal: Each player may exhaust 1 ready Gear on their active fighter to remove its Static Shock. Ongoing: At declaration, each player's first Attack here against a Barrier target each turn removes 1 Barrier from that target.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "intrinsicPayoff": null,
+      "textDesignRolesPresent": true,
+      "applicationFamilies": [
+        "Attack",
+        "Kata",
+        "Weapon"
+      ],
+      "readyForFinalLibrary": false,
+      "remaining": "Full per-card combat-v2 migration, acquisition curves, art/exports and combined matches remain required."
+    },
+    {
+      "name": "Rush Order",
+      "aliases": [
+        "Haste"
+      ],
+      "definition": {
+        "name": "Rush Order",
+        "maxStacks": 1,
+        "duration": "Until the end of the controller's next turn",
+        "rules": "Speed +2. At the next Initiate that begins after application, draw one extra card once. Reapplication refreshes expiry but never queues multiple extra draws. Ending the status removes its Speed bonus and any unused extra draw.",
+        "answer": "Overnight Delivery Kick may cash it in on Hit for two cards now, sacrificing the remaining buff and pending next-Initiate draw."
+      },
+      "sources": [
+        {
+          "catalogId": "DDB-RIT-CORE-010",
+          "name": "Temporary Tattoo Pass",
+          "type": "Reaction Item",
+          "cost": 3,
+          "printedRules": "Reaction to a strike targeting you. Destroy this: after that strike resolves, if your fighter is conscious, gain Rush Order. If it Hit, also apply 1 Dog-Eared to your fighter, to the status maximum of 2.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CON-PPR-006",
+          "name": "Express Courier",
+          "type": "Consumable",
+          "cost": 3,
+          "printedRules": "Gain Rush Order: +2 Speed until the end of your next turn and draw 1 extra card at your next Initiate. Refreshing it never queues another extra draw.",
+          "illustrated": false,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        }
+      ],
+      "payoffs": [
+        {
+          "catalogId": "DDB-ATK-PPR-008",
+          "name": "Overnight Delivery Kick",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "On Hit, you may end your Rush Order to draw 2 cards after combat.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "answers": [
+        {
+          "catalogId": "DDB-RIT-PPR-002",
+          "name": "Rubber Stamp of Refusal",
+          "type": "Reaction Item",
+          "cost": 2,
+          "printedRules": "Reaction to a strike targeting you. Destroy this: apply Denied to the attacker and remove Rush Order from them.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-WPN-CORE-038",
+          "name": "Ribbon-Cutting Scissors",
+          "type": "Weapon",
+          "cost": 4,
+          "printedRules": "Once/Yell across copies, when you declare an Attack against a fighter with Rush Order, exhaust this and discard 1 card: remove their Rush Order; this Attack's first strike gets +1 Attack Power.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "intrinsicPayoff": null,
+      "textDesignRolesPresent": true,
+      "applicationFamilies": [
+        "Reaction Item",
+        "Consumable"
+      ],
+      "readyForFinalLibrary": false,
+      "remaining": "Full per-card combat-v2 migration, acquisition curves, art/exports and combined matches remain required."
+    },
+    {
+      "name": "Dog-Eared",
+      "aliases": [
+        "Brittle"
+      ],
+      "definition": {
+        "name": "Dog-Eared",
+        "maxStacks": 2,
+        "duration": "Until the end of the affected controller's next turn, or next actual Hit",
+        "rules": "A strike with positive pre-Barrier damage gets +1 damage per stack, before any strike cap and Barrier absorption. On an actual Hit, remove all stacks. A fully Blocked or absorbed strike consumes none. It does not lower Guard, Character DEF or Armor.",
+        "answer": "A sufficient guard or Barrier can postpone the damage bonus until expiry. Paper Shredder consumes stacks before combat for power instead, never both bonuses."
+      },
+      "sources": [
+        {
+          "catalogId": "DDB-ATK-PPR-009",
+          "name": "Crumple Zone",
+          "type": "Attack",
+          "cost": 3,
+          "printedRules": "On Hit, apply 1 Dog-Eared. You may discard 1 card from hand to apply a second stack, to the maximum of 2.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-DEQ-CORE-017",
+          "name": "Groin Guard",
+          "type": "Armor",
+          "cost": 3,
+          "printedRules": "Accessory. Low Armor DEF 1. Once/round after a Low strike Hits your conscious fighter, you may exhaust this: apply 1 Dog-Eared to the attacker, to the status maximum of 2.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "payoffs": [
+        {
+          "catalogId": "DDB-ATK-PPR-010",
+          "name": "Paper Shredder",
+          "type": "Attack",
+          "cost": 6,
+          "printedRules": "You may remove up to 2 Dog-Eared from the target for +2 Attack Power per stack removed. If you removed any and this Hits, apply 1 Paper Cut.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "answers": [
+        {
+          "catalogId": "DDB-KAT-CORE-024",
+          "name": "Apology With Attachments",
+          "type": "Kata",
+          "cost": 3,
+          "printedRules": "Discard 1 Attack from your hand: draw 2 cards and remove all Dog-Eared from your fighter.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "intrinsicPayoff": null,
+      "textDesignRolesPresent": true,
+      "applicationFamilies": [
+        "Attack",
+        "Armor"
+      ],
+      "readyForFinalLibrary": false,
+      "remaining": "Full per-card combat-v2 migration, acquisition curves, art/exports and combined matches remain required."
+    },
+    {
+      "name": "Ink Blot",
+      "aliases": [
+        "Poison"
+      ],
+      "definition": {
+        "name": "Ink Blot",
+        "rules": "Maximum 2 stacks. Until end of affected controller's next turn or next actual HP recovery. The next positive HP recovery is reduced by the stack count, minimum 0, then remove all Ink Blot even if recovery became 0. No separate Honor damage or blanket healing prohibition."
+      },
+      "sources": [
+        {
+          "catalogId": "DDB-WPN-PPR-001",
+          "name": "Leaky Fountain Pen",
+          "type": "Weapon",
+          "cost": 5,
+          "printedRules": "Once/Yell across copies, after your Attack Hits, you may exhaust this: if that fighter already has Ink Blot, draw 1 card, then discard 1 card. Then apply 1 Ink Blot to them.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CON-PPR-001",
+          "name": "Toner Cloud",
+          "type": "Consumable",
+          "cost": 4,
+          "printedRules": "Apply 2 Ink Blot to an opposing active fighter, to a maximum of 2 stacks. Then lose 1 HP.",
+          "illustrated": false,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        }
+      ],
+      "payoffs": [
+        {
+          "catalogId": "DDB-WPN-PPR-001",
+          "name": "Leaky Fountain Pen",
+          "type": "Weapon",
+          "cost": 5,
+          "printedRules": "Once/Yell across copies, after your Attack Hits, you may exhaust this: if that fighter already has Ink Blot, draw 1 card, then discard 1 card. Then apply 1 Ink Blot to them.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "answers": [
+        {
+          "catalogId": "DDB-LOC-PPR-002",
+          "name": "Break Room Sink",
+          "type": "Location",
+          "cost": null,
+          "printedRules": "On Reveal: Remove 1 Scorch from each active fighter. Ongoing: Once during Yell, a player may discard 1 card from hand: remove Wet Floor or all Ink Blot from their active fighter; if a status was removed, draw 1 card.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CON-PPR-002",
+          "name": "Correction Fluid",
+          "type": "Consumable",
+          "cost": 3,
+          "printedRules": "Remove all Ink Blot from your fighter, then recover 2 HP, capped at Max HP.",
+          "illustrated": false,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        }
+      ],
+      "intrinsicPayoff": null,
+      "textDesignRolesPresent": true,
+      "applicationFamilies": [
+        "Weapon",
+        "Consumable"
+      ],
+      "readyForFinalLibrary": false,
+      "remaining": "Full per-card combat-v2 migration, acquisition curves, art/exports and combined matches remain required."
+    },
+    {
+      "name": "Red Tape",
+      "aliases": [],
+      "definition": {
+        "name": "Red Tape",
+        "rules": "Maximum 2 stacks. Until end of affected controller's next turn or next paid Market purchase/Combo learning. After other discounts, that one acquisition costs +1 Focus per stack; remove all after actual payment. Declining/unaffordable purchases consume none. Never cancels card plays or changes the single Combo-attempt limit."
+      },
+      "sources": [
+        {
+          "catalogId": "DDB-DEQ-PPR-001",
+          "name": "Bureaucratic Wall",
+          "type": "Armor",
+          "cost": 3,
+          "printedRules": "1 Hand. Any Armor DEF 1. Once/round after an opponent pays for a Market card, you may exhaust this and discard 1 card: apply 1 Red Tape to that buyer, to the status maximum of 2.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CON-PPR-003",
+          "name": "Form 27-B",
+          "type": "Consumable",
+          "cost": 3,
+          "printedRules": "Apply 2 Red Tape to an opposing active fighter, to a maximum of 2 stacks.",
+          "illustrated": false,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        }
+      ],
+      "payoffs": [
+        {
+          "catalogId": "DDB-WPN-PPR-004",
+          "name": "Red Pen",
+          "type": "Weapon",
+          "cost": 4,
+          "printedRules": "Once/Yell across copies, exhaust this and remove Denied or 1 Red Tape from an opposing active fighter: if your next Attack this turn targets that fighter, it gains Flow and its first strike gets +2 Attack Power.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "answers": [
+        {
+          "catalogId": "DDB-RIT-CORE-004",
+          "name": "Emergency Coupon Override",
+          "type": "Reaction Item",
+          "cost": 3,
+          "printedRules": "Before paying for a Market purchase, you may open a Reaction Window. Destroy this in that window: ignore Red Tape's surcharge for that purchase. If you buy it, put the bought card on top of your deck instead of in discard.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CON-CORE-020",
+          "name": "Fine-Print Fortune Cookie",
+          "type": "Consumable",
+          "cost": 3,
+          "printedRules": "Remove Denied or all Red Tape from your fighter. Inspect up to 2 cards from your deck; put 1 on top and the rest on the bottom, in any order.",
+          "illustrated": false,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        }
+      ],
+      "intrinsicPayoff": null,
+      "textDesignRolesPresent": true,
+      "applicationFamilies": [
+        "Armor",
+        "Consumable"
+      ],
+      "readyForFinalLibrary": false,
+      "remaining": "Full per-card combat-v2 migration, acquisition curves, art/exports and combined matches remain required."
+    }
+  ],
+  "keywords": [
+    {
+      "name": "Reimburse",
+      "aliases": [
+        "Lifesteal"
+      ],
+      "kind": "Weapon keyword, not a status",
+      "definition": "Weapon keyword; shared once per round per player across all Reimburse sources. After your actual Attack Hit deals at least 2 HP, recover 1 HP, capped at Max HP. No benefit from direct damage, a Block, or mere pre-Barrier damage.",
+      "sources": [
+        {
+          "catalogId": "DDB-WPN-PPR-003",
+          "name": "Petty Cash Letter Opener",
+          "type": "Weapon",
+          "cost": 5,
+          "printedRules": "Reimburse: after your Attack Hit deals at least 2 HP, recover 1 HP, capped at Max HP. Shared once/round per player across all Reimburse sources.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "support": [
+        {
+          "catalogId": "DDB-CON-PPR-002",
+          "name": "Correction Fluid",
+          "type": "Consumable",
+          "cost": 3,
+          "printedRules": "Remove all Ink Blot from your fighter, then recover 2 HP, capped at Max HP.",
+          "illustrated": false,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        }
+      ],
+      "answer": "Ink Blot, Blocks,1HPHits and MaxHP cap; one shared round allowance across every source.",
+      "readyForFinalLibrary": false
+    }
+  ],
+  "strategies": [
+    {
+      "name": "Draw",
+      "definition": "Actual positive hand refill, including costs and delayed crash; inspect/select is not automatically a draw.",
+      "textDerivedCandidateCount": 55,
+      "candidateCards": [
+        {
+          "catalogId": "DDB-ATK-CORE-023",
+          "name": "Ceiling-Tile Knee",
+          "type": "Attack",
+          "cost": 7,
+          "printedRules": "If this strike deals 4 or more damage, draw 2 cards after combat, then destroy this Attack.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-025",
+          "name": "First Draft Jab",
+          "type": "Attack",
+          "cost": 3,
+          "printedRules": "If this was your first Attack play this Yell, draw 2 cards, then put 1 card from hand on the bottom of your deck.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-040",
+          "name": "Overtime Open-Palm",
+          "type": "Attack",
+          "cost": 5,
+          "printedRules": "If your hand was empty after declaring this, draw 2 cards after combat. If you draw this way, you cannot play more Attacks this Yell.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-PPR-008",
+          "name": "Overnight Delivery Kick",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "On Hit, you may end your Rush Order to draw 2 cards after combat.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-009",
+          "name": "Budget, Breathe, Bonk",
+          "type": "Learned Combo",
+          "cost": 3,
+          "printedRules": "Once/turn during your Yell. Sequence: Play a Kata that actually gives you 2+ Focus, then Hit a fighter with an Attack. Aftermath: You may spend 2 Focus to draw 2 cards, then discard 1 card.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-014",
+          "name": "Curriculum Vitae",
+          "type": "Learned Combo",
+          "cost": 5,
+          "printedRules": "Once/turn. Sequence: Equip permanent Equipment from hand in Initiate, then play a Kata → Attack → Consumable from hand during your Yell. Aftermath: Draw 2 cards and gain 1 Focus.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CON-CORE-001",
+          "name": "Emergency Coffee",
+          "type": "Consumable",
+          "cost": 3,
+          "printedRules": "Draw 3 cards. Set this beside your deck. During this turn's Hide, draw 1 fewer card for your new hand, then return this to the box.",
+          "illustrated": true,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        },
+        {
+          "catalogId": "DDB-CON-PPR-007",
+          "name": "Margin Notes",
+          "type": "Consumable",
+          "cost": 3,
+          "printedRules": "Choose one: discard 1 other card from hand to draw 2 cards; or destroy 1 Junk from hand to draw 1 card.",
+          "illustrated": false,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        },
+        {
+          "catalogId": "DDB-DEF-CORE-007",
+          "name": "Calculated Flinch",
+          "type": "Defense",
+          "cost": 3,
+          "printedRules": "If this strike deals exactly 1 damage to your fighter, draw 2 cards, then discard 1 card.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-DEF-CORE-013",
+          "name": "Desk-Sweep Down Block",
+          "type": "Defense",
+          "cost": 3,
+          "printedRules": "If this Blocks, you may discard 1 Junk from hand. If you do, draw 2 cards, then put 1 card from your hand on the bottom of your deck.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "tagCountIsNotProof": true,
+      "finalCoveragePass": false,
+      "acceptance": "Review setup, payoff, answers, acquisition curve, actual costs, fighter compatibility and at least one independent line; prove with combined playtests. Candidate detection alone cannot pass this gate."
+    },
+    {
+      "name": "Cycling / filtering",
+      "definition": "Trade cards, inspect/reorder or make bounded selections rather than only inflate hand size.",
+      "textDerivedCandidateCount": 90,
+      "candidateCards": [
+        {
+          "catalogId": "DDB-ATK-CORE-025",
+          "name": "First Draft Jab",
+          "type": "Attack",
+          "cost": 3,
+          "printedRules": "If this was your first Attack play this Yell, draw 2 cards, then put 1 card from hand on the bottom of your deck.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-032",
+          "name": "In-Tray Crescent",
+          "type": "Attack",
+          "cost": 3,
+          "printedRules": "Look at up to 3 cards on top of your deck. You may reveal 1 Kata and put it in your hand. Put the rest back on top in any order. Do not reshuffle for this look.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-047",
+          "name": "Receipt-Roll Jab",
+          "type": "Attack",
+          "cost": 2,
+          "printedRules": "Once during your Yell on Hit, you may put 1 card from hand on the bottom of your deck to gain 1 Focus.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-050",
+          "name": "Circular Memo Kick",
+          "type": "Attack",
+          "cost": 5,
+          "printedRules": "Once per turn, you may put 1 Kata from your play area on the bottom of your deck, then draw 1 card.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-051",
+          "name": "Second Opinion Straight",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "On Hit, look at up to 2 cards on top of your deck. Put 1 in your hand and the rest on the bottom in any order. Do not reshuffle for this look.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-054",
+          "name": "Pivot-Table Backfist",
+          "type": "Attack",
+          "cost": 3,
+          "printedRules": "Look at the top card of your deck. You may exchange it with 1 card in your hand. Do not reshuffle just to look.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-062",
+          "name": "Three-Gate Tour",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "Once per turn, if this completes 3 consecutive Attack plays in 3 different zones, draw 1 card and you may destroy 1 Junk from your discard pile after combat.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-PPR-012",
+          "name": "Recycling Kick",
+          "type": "Attack",
+          "cost": 3,
+          "printedRules": "You may put 1 card from your discard pile on the bottom of your deck. If it is Junk, this gains Flow; otherwise this gets +1 Attack Power.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-002",
+          "name": "Appeal Denied",
+          "type": "Learned Combo",
+          "cost": 4,
+          "printedRules": "Once/round. Sequence: Your Defense Blocks, then your normal Reversal Hits that attacker during the same turn. Aftermath: You may put that Defense from your discard on the bottom of your deck to gain 1 Focus.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-008",
+          "name": "Breathe In, Violence Out",
+          "type": "Learned Combo",
+          "cost": 4,
+          "printedRules": "Once/turn during your Yell. Sequence: A Kata draws an Attack into your hand, then you play that Attack against a fighter. Aftermath: You may put that Kata from your play area on the bottom of your deck to draw 1 card.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "tagCountIsNotProof": true,
+      "finalCoveragePass": false,
+      "acceptance": "Review setup, payoff, answers, acquisition curve, actual costs, fighter compatibility and at least one independent line; prove with combined playtests. Candidate detection alone cannot pass this gate."
+    },
+    {
+      "name": "Deck thinning / Junk",
+      "definition": "Destroy eligible own-deck Junk with real replacement/cost handling.",
+      "textDerivedCandidateCount": 15,
+      "candidateCards": [
+        {
+          "catalogId": "DDB-ATK-CORE-041",
+          "name": "Severance Palm",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "You may destroy 1 Junk card from hand for +2 Attack Power on this strike.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-062",
+          "name": "Three-Gate Tour",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "Once per turn, if this completes 3 consecutive Attack plays in 3 different zones, draw 1 card and you may destroy 1 Junk from your discard pile after combat.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-031",
+          "name": "Panic Into Purpose",
+          "type": "Learned Combo",
+          "cost": 3,
+          "printedRules": "Once/turn during your Yell. Sequence: Discard a Bad Habit using its core once/turn rule, then Hit a fighter with an Attack. Aftermath: You may Destroy 1 other Junk from hand to gain 1 Focus.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CON-PPR-007",
+          "name": "Margin Notes",
+          "type": "Consumable",
+          "cost": 3,
+          "printedRules": "Choose one: discard 1 other card from hand to draw 2 cards; or destroy 1 Junk from hand to draw 1 card.",
+          "illustrated": false,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        },
+        {
+          "catalogId": "DDB-CON-PPR-009",
+          "name": "Clean Counter",
+          "type": "Consumable",
+          "cost": 4,
+          "printedRules": "Once per turn across copies. Destroy 1 Junk from your hand or discard pile: your next Market purchase this turn costs 1 less Focus, minimum 1 before Red Tape.",
+          "illustrated": false,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        },
+        {
+          "catalogId": "DDB-DEF-CORE-025",
+          "name": "Letter-Opener Block",
+          "type": "Defense",
+          "cost": 4,
+          "printedRules": "If this Blocks, look at the top 3 cards of your deck. You may destroy 1 Junk among them. Return the rest to the top in their original order.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-DEQ-CORE-044",
+          "name": "Trash Can Lid",
+          "type": "Armor",
+          "cost": 5,
+          "printedRules": "1 Hand. Any Armor DEF 1. Once during your Yell each round, exhaust this and destroy 1 Junk from hand: this gives +1 additional Any Armor DEF while equipped until your next Initiate.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-GEA-CORE-022",
+          "name": "Three-Hole Punch Holster",
+          "type": "Gear",
+          "cost": 3,
+          "printedRules": "Once per round across copies, after your third Attack card this Yell resolves, if your first 3 attacked the same fighter in 3 different zones, exhaust: draw 1 card. You may search your hand or discard to destroy 1 Junk.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-KAT-CORE-010",
+          "name": "Desktop Spring Cleaning",
+          "type": "Kata",
+          "cost": 3,
+          "printedRules": "Destroy 1 Junk card from your hand: draw 2 cards, then discard 1 card.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-KAT-CORE-031",
+          "name": "Bad-Habit Buyback Scheme",
+          "type": "Kata",
+          "cost": 4,
+          "printedRules": "Search your hand or discard pile. You may destroy 1 Junk found there. If you do, you may put 1 card from your hand on the bottom of your deck to gain 2 Focus.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "tagCountIsNotProof": true,
+      "finalCoveragePass": false,
+      "acceptance": "Review setup, payoff, answers, acquisition curve, actual costs, fighter compatibility and at least one independent line; prove with combined playtests. Candidate detection alone cannot pass this gate."
+    },
+    {
+      "name": "Aggro / burst",
+      "definition": "Commit real Attack power or bounded damage with normal counterplay.",
+      "textDerivedCandidateCount": 82,
+      "candidateCards": [
+        {
+          "catalogId": "DDB-ATK-CORE-001",
+          "name": "Priority Stamp",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "If this is Blocked, you may immediately repeat the strike once against the same opponent and zone with +1 Attack Power. The repeat grants no extra Focus or XP.",
+          "illustrated": true,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-002",
+          "name": "Margin Cutter",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "When you declare this Attack, you may choose 1 Armor card protecting its zone. Ignore the Armor DEF from that card for this strike.",
+          "illustrated": true,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-003",
+          "name": "Follow-up Memo",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "Choose a non-Follow-up Memo Attack with numeric printed Power you resolved earlier this Yell against this opponent. Copy its printed Power and declared zone, but not its rules.",
+          "illustrated": true,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-004",
+          "name": "Redundancy Axe Kick",
+          "type": "Attack",
+          "cost": 5,
+          "printedRules": "Choose matching Armor or Guard. For this strike, reduce the chosen total by 2, to a minimum of 0. The other total is unchanged.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-005",
+          "name": "Out-of-Office Back Kick",
+          "type": "Attack",
+          "cost": 5,
+          "printedRules": "After this resolves, set aside 1 other Attack from hand face down. Add it to your new hand after this turn's Hide draw. It cannot be played before then.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-006",
+          "name": "Blind-Copy Backfist",
+          "type": "Attack",
+          "cost": 3,
+          "printedRules": "Once per turn after this resolves, you may put 1 Defense from your discard pile on top of your deck, then put this Attack on top of it.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-007",
+          "name": "Swivel-Chair Side Kick",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "Your next Attack this Yell gets +2 Attack Power if it targets the same opponent in a different zone. Otherwise the bonus is lost.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-008",
+          "name": "Budget-Cut Backfist",
+          "type": "Attack",
+          "cost": 3,
+          "printedRules": "During your Yell, you may give this strike -1 Attack Power to gain 1 Focus. Choose before the Reaction Window.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-009",
+          "name": "Three-Hole Breach",
+          "type": "Attack",
+          "cost": 5,
+          "printedRules": "Ignore up to 3 matching Armor DEF for this strike. After this resolves, remove 1 Barrier stack from the target, even if this was Blocked.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-010",
+          "name": "Notarized Palm",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "Reveal a Defense from hand for +2 Attack Power on this strike. Keep that Defense in hand; it cannot be discarded for another cost during this combat.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "tagCountIsNotProof": true,
+      "finalCoveragePass": false,
+      "acceptance": "Review setup, payoff, answers, acquisition curve, actual costs, fighter compatibility and at least one independent line; prove with combined playtests. Candidate detection alone cannot pass this gate."
+    },
+    {
+      "name": "Multi-hit / pressure",
+      "definition": "Multiple impacts with action-level Momentum/DUR/Stagger dedup.",
+      "textDerivedCandidateCount": 1,
+      "candidateCards": [
+        {
+          "catalogId": "DDB-ATK-CORE-001",
+          "name": "Priority Stamp",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "If this is Blocked, you may immediately repeat the strike once against the same opponent and zone with +1 Attack Power. The repeat grants no extra Focus or XP.",
+          "illustrated": true,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        }
+      ],
+      "tagCountIsNotProof": true,
+      "finalCoveragePass": false,
+      "acceptance": "Review setup, payoff, answers, acquisition curve, actual costs, fighter compatibility and at least one independent line; prove with combined playtests. Candidate detection alone cannot pass this gate."
+    },
+    {
+      "name": "Tempo / Speed",
+      "definition": "Gain/use real Speed or Tempo with once/round rules, not initiative resets.",
+      "textDerivedCandidateCount": 37,
+      "candidateCards": [
+        {
+          "catalogId": "DDB-ATK-CORE-019",
+          "name": "Upward Mobility Dropkick",
+          "type": "Attack",
+          "cost": 5,
+          "printedRules": "Spending Tempo on this gives +3 Attack Power instead of +1. If you do and this is Blocked, discard 1 card after this resolves, if able.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-056",
+          "name": "Lanyard Hook Kick",
+          "type": "Attack",
+          "cost": 3,
+          "printedRules": "If the target spends Tempo on their Defense against this, this strike gets +2 Attack Power after that Tempo is spent.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-068",
+          "name": "Turnstile Side Kick",
+          "type": "Attack",
+          "cost": 3,
+          "printedRules": "If you spend Tempo on this Attack under the normal faster-fighter rule, draw 1 card after combat.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-070",
+          "name": "Raised-Exception Elbow",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "If the target is faster, you may discard 1 card for +2 Attack Power. If you do, they cannot spend Tempo on a Defense against this strike.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-PPR-007",
+          "name": "Photocopier Jam",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "If this Hits while the target still has unused Tempo, they lose that Tempo and gain Static Shock.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-PPR-008",
+          "name": "Overnight Delivery Kick",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "On Hit, you may end your Rush Order to draw 2 cards after combat.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-003",
+          "name": "Bird Law",
+          "type": "Learned Combo",
+          "cost": 4,
+          "printedRules": "Once/turn during your Yell. Sequence: A Jump Attack Hits, then a Kick against the same fighter in a different declared zone. Modifier: The Kick gets +2 Attack Power for its first strike; after it resolves, gain +2 Speed until this turn ends.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-012",
+          "name": "Clock In, Block Out",
+          "type": "Learned Combo",
+          "cost": 4,
+          "printedRules": "Once/round. Sequence: Spend Tempo on a Defense that Blocks, then resolve your normal Reversal against that attacker in the same turn. Aftermath: Gain 1 Focus and +2 Speed until the end of your next turn.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-016",
+          "name": "Flexible Schedule",
+          "type": "Learned Combo",
+          "cost": 4,
+          "printedRules": "Once/turn during your Yell. Sequence: Hit the same fighter High, then Low, with separate Attacks while the same Weapon stays equipped. Aftermath: You may exhaust that ready Weapon to give them -2 Speed until the end of their next turn.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CON-PPR-006",
+          "name": "Express Courier",
+          "type": "Consumable",
+          "cost": 3,
+          "printedRules": "Gain Rush Order: +2 Speed until the end of your next turn and draw 1 extra card at your next Initiate. Refreshing it never queues another extra draw.",
+          "illustrated": false,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        }
+      ],
+      "tagCountIsNotProof": true,
+      "finalCoveragePass": false,
+      "acceptance": "Review setup, payoff, answers, acquisition curve, actual costs, fighter compatibility and at least one independent line; prove with combined playtests. Candidate detection alone cannot pass this gate."
+    },
+    {
+      "name": "Control",
+      "definition": "Bounded discard, denial, zone restriction or actionable disruption.",
+      "textDerivedCandidateCount": 27,
+      "candidateCards": [
+        {
+          "catalogId": "DDB-ATK-CORE-011",
+          "name": "Service-Desk Knee",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "If a Defense card you played Blocked this opponent since your last Hide, you may destroy that Defense from your discard pile to draw 1 card after this resolves.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-002",
+          "name": "Appeal Denied",
+          "type": "Learned Combo",
+          "cost": 4,
+          "printedRules": "Once/round. Sequence: Your Defense Blocks, then your normal Reversal Hits that attacker during the same turn. Aftermath: You may put that Defense from your discard on the bottom of your deck to gain 1 Focus.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-013",
+          "name": "Comment Period Closed",
+          "type": "Learned Combo",
+          "cost": 3,
+          "printedRules": "Once/turn during your Yell. Sequence: A Defense card Blocks your Attack, then a later Mid Attack Hits the same fighter. Aftermath: Apply Denied to them until the end of their next turn; it does not stack.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-038",
+          "name": "Red Tape and Roundhouse",
+          "type": "Learned Combo",
+          "cost": 3,
+          "printedRules": "Once/turn. Sequence: Your current Belt Exam first becomes PASSED during your Yell, then a later Kick Hits a fighter that Yell. Aftermath: Gain 2 Focus and apply 1 Red Tape to them, maximum 2, until the end of their next turn.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-040",
+          "name": "Rope-a-Dope-a-Dojo",
+          "type": "Learned Combo",
+          "cost": 5,
+          "printedRules": "Once/round. Sequence: During one opponent's turn, your Defenses Block 2 separate Attack cards from them, then you declare your normal Punch Reversal against them. Modifier: You may Destroy 1 of those Defenses from your discard for +4 Power on its first strike.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-041",
+          "name": "Shell Company",
+          "type": "Learned Combo",
+          "cost": 4,
+          "printedRules": "Once/round. Sequence: During one opponent's turn, 2 Defense cards you play Block their Attacks. Aftermath: Set aside both Defenses from your discard. At your next Initiate, return 1 to hand and discard the other. Only 1 pair may be pending.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-045",
+          "name": "Sweep Dreams",
+          "type": "Learned Combo",
+          "cost": 3,
+          "printedRules": "Once/turn during your Yell. Sequence: A Sweep or Low Kick Hits, then a separate High Attack Hits the same fighter. Aftermath: Apply Stapled to them, recording High, until the end of their next turn; it does not stack.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CON-PPR-003",
+          "name": "Form 27-B",
+          "type": "Consumable",
+          "cost": 3,
+          "printedRules": "Apply 2 Red Tape to an opposing active fighter, to a maximum of 2 stacks.",
+          "illustrated": false,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        },
+        {
+          "catalogId": "DDB-CON-PPR-005",
+          "name": "Mop Bucket",
+          "type": "Consumable",
+          "cost": 3,
+          "printedRules": "Choose one: apply Wet Floor to an opposing active fighter; or remove Wet Floor from your fighter, then draw 1 card and discard 1 card if it was removed.",
+          "illustrated": false,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        },
+        {
+          "catalogId": "DDB-DEF-CORE-023",
+          "name": "Kick-Jam Doorstop",
+          "type": "Defense",
+          "cost": 4,
+          "printedRules": "If this Blocks a Kick, mark the attacker's Tempo used for this round. If it was already used, draw 1 card, then discard 1 card instead.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "tagCountIsNotProof": true,
+      "finalCoveragePass": false,
+      "acceptance": "Review setup, payoff, answers, acquisition curve, actual costs, fighter compatibility and at least one independent line; prove with combined playtests. Candidate detection alone cannot pass this gate."
+    },
+    {
+      "name": "Status engines",
+      "definition": "Actual status application/conversion/counterplay; see the12 explicit role maps.",
+      "textDerivedCandidateCount": 35,
+      "candidateCards": [
+        {
+          "catalogId": "DDB-ATK-PPR-001",
+          "name": "Toaster Uppercut",
+          "type": "Attack",
+          "cost": 5,
+          "printedRules": "Before combat, you may remove 1 Scorch from the target for +2 Attack Power. On Hit, apply 1 Scorch, to the status maximum of 3.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-PPR-005",
+          "name": "Sharp Memo",
+          "type": "Attack",
+          "cost": 2,
+          "printedRules": "On Hit, apply 1 Paper Cut to the target, to a maximum of 2.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-PPR-006",
+          "name": "Slip Sweep",
+          "type": "Attack",
+          "cost": 3,
+          "printedRules": "On Hit, apply Wet Floor. If the target already had it at declaration, you may remove it instead to give your next Attack this Yell Flow.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-PPR-009",
+          "name": "Crumple Zone",
+          "type": "Attack",
+          "cost": 3,
+          "printedRules": "On Hit, apply 1 Dog-Eared. You may discard 1 card from hand to apply a second stack, to the maximum of 2.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-PPR-010",
+          "name": "Paper Shredder",
+          "type": "Attack",
+          "cost": 6,
+          "printedRules": "You may remove up to 2 Dog-Eared from the target for +2 Attack Power per stack removed. If you removed any and this Hits, apply 1 Paper Cut.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-013",
+          "name": "Comment Period Closed",
+          "type": "Learned Combo",
+          "cost": 3,
+          "printedRules": "Once/turn during your Yell. Sequence: A Defense card Blocks your Attack, then a later Mid Attack Hits the same fighter. Aftermath: Apply Denied to them until the end of their next turn; it does not stack.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-038",
+          "name": "Red Tape and Roundhouse",
+          "type": "Learned Combo",
+          "cost": 3,
+          "printedRules": "Once/turn. Sequence: Your current Belt Exam first becomes PASSED during your Yell, then a later Kick Hits a fighter that Yell. Aftermath: Gain 2 Focus and apply 1 Red Tape to them, maximum 2, until the end of their next turn.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-042",
+          "name": "Shin Happens",
+          "type": "Learned Combo",
+          "cost": 3,
+          "printedRules": "Once/round. Sequence: Your Defense Blocks a Low Attack, then your normal Reversal declared Low Hits that attacker in the same turn. Aftermath: Apply Wet Floor to that fighter until the end of their next turn; it does not stack.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-045",
+          "name": "Sweep Dreams",
+          "type": "Learned Combo",
+          "cost": 3,
+          "printedRules": "Once/turn during your Yell. Sequence: A Sweep or Low Kick Hits, then a separate High Attack Hits the same fighter. Aftermath: Apply Stapled to them, recording High, until the end of their next turn; it does not stack.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-PPR-001",
+          "name": "Slip and Seal",
+          "type": "Learned Combo",
+          "cost": 4,
+          "printedRules": "Once/turn during your Yell. Sequence: Apply Wet Floor to a fighter, then a later Low Attack Hits them. Aftermath: You may remove their Wet Floor to apply Laminate until the end of their next turn. If Laminate was applied, draw 1 card, then discard 1.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "tagCountIsNotProof": true,
+      "finalCoveragePass": false,
+      "acceptance": "Review setup, payoff, answers, acquisition curve, actual costs, fighter compatibility and at least one independent line; prove with combined playtests. Candidate detection alone cannot pass this gate."
+    },
+    {
+      "name": "Fortress / tank",
+      "definition": "Maintain finite Guard/Armor/Barrier with slots, cards and attrition costs.",
+      "textDerivedCandidateCount": 87,
+      "candidateCards": [
+        {
+          "catalogId": "DDB-CMB-CORE-026",
+          "name": "Lowered Expectations",
+          "type": "Learned Combo",
+          "cost": 3,
+          "printedRules": "Once/turn during your Yell. Sequence: A Low Attack Hits, then declare a High Attack against the same fighter. Modifier: Remove up to 2 Barrier from them before Reactions; its first strike gets +1 Attack Power per stack actually removed.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-DEF-CORE-001",
+          "name": "Triplicate Parry",
+          "type": "Defense",
+          "cost": 4,
+          "printedRules": "After this Attack resolves, keep this in play with 2 copy tokens. Before your next Initiate, each High or Mid Attack targeting that fighter consumes 1 copy for +1 Guard. Discard this when empty or at your next Initiate.",
+          "illustrated": true,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        },
+        {
+          "catalogId": "DDB-DEF-CORE-003",
+          "name": "Asset-Register Brace",
+          "type": "Defense",
+          "cost": 5,
+          "printedRules": "You may exhaust up to 2 ready permanent Equipment cards for +1 Guard each. If this Blocks, ready 1 of the cards exhausted this way.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-DEF-CORE-006",
+          "name": "Last-Bus Sidestep",
+          "type": "Defense",
+          "cost": 3,
+          "printedRules": "You may spend your unused Tempo for +2 Guard instead of its normal benefit, even if you are not faster than the attacker.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-DEF-CORE-009",
+          "name": "Clipboard Cover",
+          "type": "Defense",
+          "cost": 3,
+          "printedRules": "Against a strike with a Weapon ATK bonus, this gets +1 Guard. If this Blocks, choose 1 contributing Weapon; it gives no ATK bonus against your fighter for the rest of this turn.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-DEF-CORE-010",
+          "name": "Crossed-Out X-Block",
+          "type": "Defense",
+          "cost": 5,
+          "printedRules": "You may discard 1 Attack for +3 Guard. After this resolves, you cannot make a Reversal for the rest of this round.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-DEF-CORE-012",
+          "name": "Two-Forearm Filing",
+          "type": "Defense",
+          "cost": 4,
+          "printedRules": "Reveal up to 2 other Defense cards from your hand for +1 Guard each. Keep them in hand; they cannot be discarded to pay costs during this combat.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-DEF-CORE-014",
+          "name": "Emergency Cubicle",
+          "type": "Defense",
+          "cost": 5,
+          "printedRules": "Set aside up to 2 cards from hand under this for +1 Guard each. Keep this in play. At your next Initiate, return 1 stored card to hand, discard the rest, then discard this.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-DEF-CORE-016",
+          "name": "Final-Notice Shell",
+          "type": "Defense",
+          "cost": 3,
+          "printedRules": "If you have 2 or fewer cards left in hand after playing this, it gets +2 Guard. After this resolves, put it on the bottom of your deck.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-DEF-CORE-017",
+          "name": "Folding-Screen Guard",
+          "type": "Defense",
+          "cost": 4,
+          "printedRules": "You may exhaust 1 ready permanent Equipment for +2 Guard. If this Blocks, you may return that Equipment to your hand after combat.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "tagCountIsNotProof": true,
+      "finalCoveragePass": false,
+      "acceptance": "Review setup, payoff, answers, acquisition curve, actual costs, fighter compatibility and at least one independent line; prove with combined playtests. Candidate detection alone cannot pass this gate."
+    },
+    {
+      "name": "Anti-Armor / anti-tank",
+      "definition": "Bypass a specific defense layer; do not invalidate DEF, Guard and Barrier together.",
+      "textDerivedCandidateCount": 27,
+      "candidateCards": [
+        {
+          "catalogId": "DDB-ATK-CORE-002",
+          "name": "Margin Cutter",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "When you declare this Attack, you may choose 1 Armor card protecting its zone. Ignore the Armor DEF from that card for this strike.",
+          "illustrated": true,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-009",
+          "name": "Three-Hole Breach",
+          "type": "Attack",
+          "cost": 5,
+          "printedRules": "Ignore up to 3 matching Armor DEF for this strike. After this resolves, remove 1 Barrier stack from the target, even if this was Blocked.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-015",
+          "name": "Discount Dim Mak",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "Ignore up to 3 Character DEF for this strike. This strike cannot deal more than 2 damage, even after other damage bonuses.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-026",
+          "name": "Folder-Tab Ridgehand",
+          "type": "Attack",
+          "cost": 3,
+          "printedRules": "On Hit, choose 1 matching Armor card. Your next Attack this Yell against this opponent in this zone ignores that card's Armor DEF.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-028",
+          "name": "Helmet Check",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "The target may reveal 1 Defense from hand. If they do not, ignore all Armor DEF from their Head slot for this strike.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-006",
+          "name": "Blunt Force Seminar",
+          "type": "Learned Combo",
+          "cost": 4,
+          "printedRules": "Once/turn. Sequence: Equip a Weapon in Initiate, then Hit a fighter with a Mid Attack during your Yell. Aftermath: Choose 1 of their Armor cards. Your next Attack this Yell against them ignores that card's Armor DEF.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-020",
+          "name": "High-Low Budget Cut",
+          "type": "Learned Combo",
+          "cost": 4,
+          "printedRules": "Once/turn during your Yell. Sequence: Your High Attack is Blocked, then declare a Low Attack against the same fighter. Modifier: Its first strike gains Piercing 2. If that strike Hits, gain 1 Focus.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-024",
+          "name": "Kata-lytic Converter",
+          "type": "Learned Combo",
+          "cost": 3,
+          "printedRules": "Once/turn during your Yell. Sequence: Play a Kata, then declare an Attack against a fighter. Modifier: You may put that Kata from your play area on the bottom of your deck to give the Attack's first strike Piercing 2.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-029",
+          "name": "Not Today, Gravity",
+          "type": "Learned Combo",
+          "cost": 4,
+          "printedRules": "Once/round. Sequence: Your Dodge Defense Blocks, then declare your normal Kick Reversal against that attacker in the same turn. Modifier: You may bottom-deck 1 card from hand to give its first strike Piercing 2 and give that Attack Flow.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-030",
+          "name": "One-Two-Oh-No",
+          "type": "Learned Combo",
+          "cost": 5,
+          "printedRules": "Once/turn during your Yell. Sequence: Punch → Punch → Punch, with separate Attacks against one fighter. Modifier: The finisher gains Flow. If the first two Punches both Hit, its first strike also ignores up to 2 Character DEF.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "tagCountIsNotProof": true,
+      "finalCoveragePass": false,
+      "acceptance": "Review setup, payoff, answers, acquisition curve, actual costs, fighter compatibility and at least one independent line; prove with combined playtests. Candidate detection alone cannot pass this gate."
+    },
+    {
+      "name": "Reaction / Reversal",
+      "definition": "Real legal Reaction windows and normal nonchaining counters, not reflected damage mislabeled as counters.",
+      "textDerivedCandidateCount": 42,
+      "candidateCards": [
+        {
+          "catalogId": "DDB-ATK-CORE-013",
+          "name": "Doorstop Front Kick",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "If played as your normal Reversal, you may return the Defense that enabled it from your discard pile to your hand after this resolves.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-002",
+          "name": "Appeal Denied",
+          "type": "Learned Combo",
+          "cost": 4,
+          "printedRules": "Once/round. Sequence: Your Defense Blocks, then your normal Reversal Hits that attacker during the same turn. Aftermath: You may put that Defense from your discard on the bottom of your deck to gain 1 Focus.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-005",
+          "name": "Block, Stock, and Barrel",
+          "type": "Learned Combo",
+          "cost": 5,
+          "printedRules": "Once/round. Sequence: Your Defense Blocks while you have 2+ permanent Equipment, then your normal Reversal Hits that attacker in the same turn. Aftermath: Ready 1 of your exhausted Equipment and draw 1 card.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-010",
+          "name": "Catch and Release Program",
+          "type": "Learned Combo",
+          "cost": 3,
+          "printedRules": "Once/round. Sequence: Your Defense Blocks a Kick, then your normal Reversal Hits that attacker during the same turn. Aftermath: You may return 1 Gear card equipped by that fighter to its owner's hand.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-012",
+          "name": "Clock In, Block Out",
+          "type": "Learned Combo",
+          "cost": 4,
+          "printedRules": "Once/round. Sequence: Spend Tempo on a Defense that Blocks, then resolve your normal Reversal against that attacker in the same turn. Aftermath: Gain 1 Focus and +2 Speed until the end of your next turn.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-017",
+          "name": "Guarded Optimism",
+          "type": "Learned Combo",
+          "cost": 3,
+          "printedRules": "Once/round. After a Defense you played Blocks, you may spend your unused normal Reversal without attacking. Aftermath: At your next Initiate, draw 1 card. Only 1 draw from this Combo may be pending.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-028",
+          "name": "No, YOU Come Here",
+          "type": "Learned Combo",
+          "cost": 5,
+          "printedRules": "Once/round. Sequence: Your Parry Defense Blocks, then declare your normal Reversal against that attacker in the same turn. Modifier: You may return 1 of their equipped Weapons to its owner's hand; if you do, your Weapons give this Attack no ATK bonus.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-042",
+          "name": "Shin Happens",
+          "type": "Learned Combo",
+          "cost": 3,
+          "printedRules": "Once/round. Sequence: Your Defense Blocks a Low Attack, then your normal Reversal declared Low Hits that attacker in the same turn. Aftermath: Apply Wet Floor to that fighter until the end of their next turn; it does not stack.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-054",
+          "name": "Wrong Door, Right Elbow",
+          "type": "Learned Combo",
+          "cost": 4,
+          "printedRules": "Once/round. After your normal Reversal Hits, set aside its card from your play area. In your next Yell, after a Mid Attack Hits that same fighter, return the stored card to hand; otherwise discard it when that Yell ends. Only 1 card may be pending.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-055",
+          "name": "You Missed, Congratulations",
+          "type": "Learned Combo",
+          "cost": 3,
+          "printedRules": "Once/round. Sequence: Your Dodge Defense Blocks, then your normal Reversal Hits that attacker in the same turn. Aftermath: Gain 1 Focus; gain 1 more if that Reversal's strikes caused exactly 1 total HP loss to that fighter.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "tagCountIsNotProof": true,
+      "finalCoveragePass": false,
+      "acceptance": "Review setup, payoff, answers, acquisition curve, actual costs, fighter compatibility and at least one independent line; prove with combined playtests. Candidate detection alone cannot pass this gate."
+    },
+    {
+      "name": "Weapon / equipment",
+      "definition": "Finite item value and real Hands/slot opportunity cost.",
+      "textDerivedCandidateCount": 144,
+      "candidateCards": [
+        {
+          "catalogId": "DDB-DEQ-CORE-001",
+          "name": "Personnel File Fortress",
+          "type": "Armor",
+          "cost": 5,
+          "printedRules": "At your Initiate, discard cards filed here, then you may file up to 2 cards from hand face down beneath this Armor. It gives +1 additional Mid Armor DEF per filed card.",
+          "illustrated": true,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        },
+        {
+          "catalogId": "DDB-DEQ-CORE-002",
+          "name": "Breakroom Apron Plating",
+          "type": "Armor",
+          "cost": 3,
+          "printedRules": "Chest. Mid Armor DEF 1. Once during your Yell, after using a Consumable, you may exhaust this to set aside 1 card from hand. Add that card to your hand after this turn's Hide draw.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-DEQ-CORE-003",
+          "name": "Bubble Wrap Gi",
+          "type": "Armor",
+          "cost": 4,
+          "printedRules": "Chest. Any Armor DEF 1. Once/round in a strike's Reaction Window, exhaust this and discard 1 card: gain 2 Barrier, to the status maximum of 3.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-DEQ-CORE-004",
+          "name": "Buckler",
+          "type": "Armor",
+          "cost": 3,
+          "printedRules": "1 Hand. Any Armor DEF 1. Once/round after a Defense you played Blocks, you may exhaust this: your normal Reversal immediately after that strike gains Piercing 2.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-DEQ-CORE-005",
+          "name": "Budget Bike Helmet",
+          "type": "Armor",
+          "cost": 2,
+          "printedRules": "Head. High Armor DEF 1. Once during your Yell, exhaust this: look at up to 2 cards on top of your deck. Put 1 of them on the bottom, then return the rest to the top.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-DEQ-CORE-006",
+          "name": "Cardboard Chestplate",
+          "type": "Armor",
+          "cost": 2,
+          "printedRules": "Chest. Enters with 2 layers. Its Mid Armor DEF equals its remaining layers. After each Mid strike targeting you resolves, remove 1 layer. Destroy this when its last layer is removed.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-DEQ-CORE-007",
+          "name": "Cardboard Cutout of Yourself",
+          "type": "Armor",
+          "cost": 4,
+          "printedRules": "Accessory. No passive Armor DEF. In a strike's Reaction Window, destroy this and reveal 1 Defense from hand: that strike gets -4 Attack Power. Keep the revealed Defense in hand.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-DEQ-CORE-008",
+          "name": "Chest Protector",
+          "type": "Armor",
+          "cost": 4,
+          "printedRules": "Chest. Mid Armor DEF 2. Once during your Yell, if a Mid strike against you was Blocked this round, exhaust this and discard 1 Attack from hand: draw 2 cards.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-DEQ-CORE-009",
+          "name": "Cookie Sheet Bracer",
+          "type": "Armor",
+          "cost": 4,
+          "printedRules": "Arms. High/Mid Armor DEF 1. Once/round in a strike's Reaction Window, exhaust this: ignore up to 2 ATK bonus from 1 of the attacker's equipped Weapons for this strike.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-DEQ-CORE-010",
+          "name": "Dojo Door",
+          "type": "Armor",
+          "cost": 6,
+          "printedRules": "2 Hands. Speed -2, minimum 0. When equipped and at your Initiate, choose High, Mid or Low as the opening. While equipped, this gives Armor DEF 3 against the other two zones and 0 against the opening.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "tagCountIsNotProof": true,
+      "finalCoveragePass": false,
+      "acceptance": "Review setup, payoff, answers, acquisition curve, actual costs, fighter compatibility and at least one independent line; prove with combined playtests. Candidate detection alone cannot pass this gate."
+    },
+    {
+      "name": "Repair / maintenance",
+      "definition": "Explicit finite condition recovery for equipped unbroken instances; no Scrap reset.",
+      "textDerivedCandidateCount": 3,
+      "candidateCards": [
+        {
+          "catalogId": "DDB-CON-CORE-050",
+          "name": "Spare Wrap",
+          "type": "Consumable",
+          "cost": 3,
+          "printedRules": "Discard 1 other card from hand: restore up to 2 DUR to one equipped, unbroken Weapon or Armor, up to its maximum.",
+          "illustrated": false,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        },
+        {
+          "catalogId": "DDB-CON-CORE-058",
+          "name": "Warranty-Approved Ice Pop",
+          "type": "Consumable",
+          "cost": 3,
+          "printedRules": "Restore 1 DUR to one equipped, unbroken item. If it had at most 25% of its maximum DUR before this repair, draw 1 card, then discard 1 card.",
+          "illustrated": false,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        },
+        {
+          "catalogId": "DDB-CON-PPR-004",
+          "name": "First-Aid Tape",
+          "type": "Consumable",
+          "cost": 3,
+          "printedRules": "Choose one: remove all Paper Cut from your fighter and draw 1 card if any were removed; or restore 1 DUR to one equipped, unbroken Armor, up to its maximum.",
+          "illustrated": false,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        }
+      ],
+      "tagCountIsNotProof": true,
+      "finalCoveragePass": false,
+      "acceptance": "Review setup, payoff, answers, acquisition curve, actual costs, fighter compatibility and at least one independent line; prove with combined playtests. Candidate detection alone cannot pass this gate."
+    },
+    {
+      "name": "Equipment denial",
+      "definition": "Target instance condition or activation; printed-stat changes and wear are different.",
+      "textDerivedCandidateCount": 10,
+      "candidateCards": [
+        {
+          "catalogId": "DDB-CMB-CORE-005",
+          "name": "Block, Stock, and Barrel",
+          "type": "Learned Combo",
+          "cost": 5,
+          "printedRules": "Once/round. Sequence: Your Defense Blocks while you have 2+ permanent Equipment, then your normal Reversal Hits that attacker in the same turn. Aftermath: Ready 1 of your exhausted Equipment and draw 1 card.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CON-CORE-045",
+          "name": "Receipt-Printer Ribbon",
+          "type": "Consumable",
+          "cost": 4,
+          "printedRules": "Mark one opposing equipped item. If your next Attack this Yell Hits that fighter, after it resolves deal 1 DUR damage to that same item if it is still equipped. Then clear the mark.",
+          "illustrated": false,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        },
+        {
+          "catalogId": "DDB-DEF-CORE-003",
+          "name": "Asset-Register Brace",
+          "type": "Defense",
+          "cost": 5,
+          "printedRules": "You may exhaust up to 2 ready permanent Equipment cards for +1 Guard each. If this Blocks, ready 1 of the cards exhausted this way.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-DEF-CORE-017",
+          "name": "Folding-Screen Guard",
+          "type": "Defense",
+          "cost": 4,
+          "printedRules": "You may exhaust 1 ready permanent Equipment for +2 Guard. If this Blocks, you may return that Equipment to your hand after combat.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-GEA-CORE-003",
+          "name": "Blue Belt Equipment Trolley",
+          "type": "Gear",
+          "cost": 5,
+          "printedRules": "Once per round across copies, exhaust: return 1 other permanent Equipment on your fighter to your hand, then you may Equip 1 different permanent Equipment from hand, respecting slots and Hands.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-KAT-CORE-017",
+          "name": "Read the Exploded Diagram",
+          "type": "Kata",
+          "cost": 4,
+          "printedRules": "Exhaust 1 ready permanent Equipment on your active fighter: draw 2 cards. You may then Equip 1 permanent Equipment from your hand, respecting slots and Hands.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-LOC-CORE-001",
+          "name": "After-Hours Equipment Cage",
+          "type": "Location",
+          "cost": null,
+          "printedRules": "On Reveal: Each player may ready 1 Gear on their active fighter. Ongoing: Each player gains 1 Focus after their first Equipment exhaust cost here on their turn each round. Scene Change: After the third Equipment exhaust cost paid here.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-LOC-CORE-049",
+          "name": "Assembly-Chair Storage Room",
+          "type": "Location",
+          "cost": null,
+          "printedRules": "On Reveal: Each player may exhaust 1 ready Armor on their active fighter to draw 1 card. Ongoing: Once during Yell, a player may discard 1 card to ready 1 exhausted Equipment on their active fighter. Scene Change: After the second ready outside Initiate here.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-WPN-CORE-030",
+          "name": "Coat-Hook Swords",
+          "type": "Weapon",
+          "cost": 5,
+          "printedRules": "Once/Yell across copies, after your Attack Hits, you may exhaust this to exhaust 1 ready permanent Equipment on that fighter.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-WPN-CORE-055",
+          "name": "Three-Section Tripod Staff",
+          "type": "Weapon",
+          "cost": 5,
+          "printedRules": "Once/round across copies, after your Dodge Defense Blocks, you may exhaust this to ready 1 other exhausted permanent Equipment on your fighter that is not a Weapon.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "tagCountIsNotProof": true,
+      "finalCoveragePass": false,
+      "acceptance": "Review setup, payoff, answers, acquisition curve, actual costs, fighter compatibility and at least one independent line; prove with combined playtests. Candidate detection alone cannot pass this gate."
+    },
+    {
+      "name": "Healing / sustain",
+      "definition": "Actual capped HP recovery with Ink Blot, Reimburse and no revival loops.",
+      "textDerivedCandidateCount": 16,
+      "candidateCards": [
+        {
+          "catalogId": "DDB-ATK-CORE-018",
+          "name": "Emotional Support Headbutt",
+          "type": "Attack",
+          "cost": 5,
+          "printedRules": "If this is Blocked, recover 2 HP, up to your Max HP. If it Hits, recover no HP.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-007",
+          "name": "Body Shop Special",
+          "type": "Learned Combo",
+          "cost": 4,
+          "printedRules": "Once/turn during your Yell. Sequence: A Mid Punch Hits, then a Mid Kick targets the same fighter. Modifier: The Kick's first strike gets +1 Attack Power. If that strike Hits, recover 2 HP, capped at Max HP.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-023",
+          "name": "Inner Peace Was a Mistake",
+          "type": "Learned Combo",
+          "cost": 4,
+          "printedRules": "Once/turn during your Yell. Sequence: Play 2 differently named Katas, then Hit a fighter with an Attack. Aftermath: You may Destroy 1 of those Katas from your play area to recover 3 HP and draw 1 card.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-033",
+          "name": "Personal Space Violation",
+          "type": "Learned Combo",
+          "cost": 3,
+          "printedRules": "Once/turn during your Yell. Sequence: A Knee or Elbow Attack Hits, then a separate Hand Attack Hits the same fighter. Aftermath: You may choose to recover 2 HP, capped at Max HP, and play no more Attacks this Yell.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-049",
+          "name": "Three-Piece & Hydration",
+          "type": "Learned Combo",
+          "cost": 4,
+          "printedRules": "Once/turn during your Yell. Sequence: Resolve 2 separate Attacks against one fighter, then use a Consumable. Aftermath: You may discard 1 Attack from hand to recover 2 HP, capped at Max HP, and draw 1 card.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-052",
+          "name": "Weaponized Serenity",
+          "type": "Learned Combo",
+          "cost": 3,
+          "printedRules": "Once/turn in your Yell. Sequence: Play a Kata → Attack Hit with a Weapon equipped. Aftermath: You may exhaust 1 ready equipped Weapon to recover HP equal to its printed Attack Bonus, maximum 2; if you do, you cannot play more Attacks this Yell.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CON-PPR-002",
+          "name": "Correction Fluid",
+          "type": "Consumable",
+          "cost": 3,
+          "printedRules": "Remove all Ink Blot from your fighter, then recover 2 HP, capped at Max HP.",
+          "illustrated": false,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        },
+        {
+          "catalogId": "DDB-DEQ-PPR-003",
+          "name": "Expense Report Buckler",
+          "type": "Armor",
+          "cost": 4,
+          "printedRules": "1 Hand. Any Armor DEF 1. Once/round after a Defense you played Blocks, exhaust this and put 1 card from hand on the bottom of your deck: recover 2 HP, capped at Max HP.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-KAT-CORE-014",
+          "name": "Emergency Oxygen Circular",
+          "type": "Kata",
+          "cost": 3,
+          "printedRules": "Choose one: remove all Scorch from your fighter; or recover 2 HP. If an Attack Hit your fighter since your last Hide, draw 1 card.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-KAT-CORE-043",
+          "name": "Parking-Lot Physics Seminar",
+          "type": "Kata",
+          "cost": 4,
+          "printedRules": "Until your next Initiate, after your next normal Reversal resolves, draw 2 cards if all its strikes were Blocked; otherwise recover 2 HP. This reward is once per round across copies.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "tagCountIsNotProof": true,
+      "finalCoveragePass": false,
+      "acceptance": "Review setup, payoff, answers, acquisition curve, actual costs, fighter compatibility and at least one independent line; prove with combined playtests. Candidate detection alone cannot pass this gate."
+    },
+    {
+      "name": "Economy / Market",
+      "definition": "Focus/acquisition planning distinct from Momentum activation.",
+      "textDerivedCandidateCount": 52,
+      "candidateCards": [
+        {
+          "catalogId": "DDB-ATK-CORE-001",
+          "name": "Priority Stamp",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "If this is Blocked, you may immediately repeat the strike once against the same opponent and zone with +1 Attack Power. The repeat grants no extra Focus or XP.",
+          "illustrated": true,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-008",
+          "name": "Budget-Cut Backfist",
+          "type": "Attack",
+          "cost": 3,
+          "printedRules": "During your Yell, you may give this strike -1 Attack Power to gain 1 Focus. Choose before the Reaction Window.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-035",
+          "name": "Expense-Report Body Shot",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "During your Yell, if this Hits, gain 1 Focus per permanent Equipment card on the target, to a maximum of 2.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-047",
+          "name": "Receipt-Roll Jab",
+          "type": "Attack",
+          "cost": 2,
+          "printedRules": "Once during your Yell on Hit, you may put 1 card from hand on the bottom of your deck to gain 1 Focus.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-048",
+          "name": "Refundable Elbow",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "You may spend 1 Focus for +2 Attack Power. If you paid and this is Blocked, regain that 1 Focus after combat.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-001",
+          "name": "Per My Last Elbow",
+          "type": "Learned Combo",
+          "cost": 6,
+          "printedRules": "Choose an Attack in your play area that you played earlier this Yell. Replay it against the same fighter in its original zone, if legal, with +2 Attack Power on its first strike. This replay grants no printed Focus or Momentum.",
+          "illustrated": true,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-002",
+          "name": "Appeal Denied",
+          "type": "Learned Combo",
+          "cost": 4,
+          "printedRules": "Once/round. Sequence: Your Defense Blocks, then your normal Reversal Hits that attacker during the same turn. Aftermath: You may put that Defense from your discard on the bottom of your deck to gain 1 Focus.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-012",
+          "name": "Clock In, Block Out",
+          "type": "Learned Combo",
+          "cost": 4,
+          "printedRules": "Once/round. Sequence: Spend Tempo on a Defense that Blocks, then resolve your normal Reversal against that attacker in the same turn. Aftermath: Gain 1 Focus and +2 Speed until the end of your next turn.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-014",
+          "name": "Curriculum Vitae",
+          "type": "Learned Combo",
+          "cost": 5,
+          "printedRules": "Once/turn. Sequence: Equip permanent Equipment from hand in Initiate, then play a Kata → Attack → Consumable from hand during your Yell. Aftermath: Draw 2 cards and gain 1 Focus.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-020",
+          "name": "High-Low Budget Cut",
+          "type": "Learned Combo",
+          "cost": 4,
+          "printedRules": "Once/turn during your Yell. Sequence: Your High Attack is Blocked, then declare a Low Attack against the same fighter. Modifier: Its first strike gains Piercing 2. If that strike Hits, gain 1 Focus.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "tagCountIsNotProof": true,
+      "finalCoveragePass": false,
+      "acceptance": "Review setup, payoff, answers, acquisition curve, actual costs, fighter compatibility and at least one independent line; prove with combined playtests. Candidate detection alone cannot pass this gate."
+    },
+    {
+      "name": "Consumable engine",
+      "definition": "Use/selection/hand planning with supply-return lifecycle, not free discard recursion.",
+      "textDerivedCandidateCount": 29,
+      "candidateCards": [
+        {
+          "catalogId": "DDB-CMB-CORE-014",
+          "name": "Curriculum Vitae",
+          "type": "Learned Combo",
+          "cost": 5,
+          "printedRules": "Once/turn. Sequence: Equip permanent Equipment from hand in Initiate, then play a Kata → Attack → Consumable from hand during your Yell. Aftermath: Draw 2 cards and gain 1 Focus.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-034",
+          "name": "Pocket Snack Tactics",
+          "type": "Learned Combo",
+          "cost": 3,
+          "printedRules": "Once/turn during your Yell. Sequence: A Consumable actually restores 2+ HP to your active fighter, then your Low Attack Hits a fighter. Aftermath: You may remove all stacks of 1 negative status from your active fighter.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-049",
+          "name": "Three-Piece & Hydration",
+          "type": "Learned Combo",
+          "cost": 4,
+          "printedRules": "Once/turn during your Yell. Sequence: Resolve 2 separate Attacks against one fighter, then use a Consumable. Aftermath: You may discard 1 Attack from hand to recover 2 HP, capped at Max HP, and draw 1 card.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CON-CORE-001",
+          "name": "Emergency Coffee",
+          "type": "Consumable",
+          "cost": 3,
+          "printedRules": "Draw 3 cards. Set this beside your deck. During this turn's Hide, draw 1 fewer card for your new hand, then return this to the box.",
+          "illustrated": true,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        },
+        {
+          "catalogId": "DDB-CON-CORE-016",
+          "name": "Emergency Ice Pack",
+          "type": "Consumable",
+          "cost": 3,
+          "printedRules": "Choose one: reduce your fighter’s Stagger by 25, minimum 0; or discard 1 other card from hand to remove Guard Break from your fighter.",
+          "illustrated": false,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        },
+        {
+          "catalogId": "DDB-CON-CORE-020",
+          "name": "Fine-Print Fortune Cookie",
+          "type": "Consumable",
+          "cost": 3,
+          "printedRules": "Remove Denied or all Red Tape from your fighter. Inspect up to 2 cards from your deck; put 1 on top and the rest on the bottom, in any order.",
+          "illustrated": false,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        },
+        {
+          "catalogId": "DDB-CON-CORE-045",
+          "name": "Receipt-Printer Ribbon",
+          "type": "Consumable",
+          "cost": 4,
+          "printedRules": "Mark one opposing equipped item. If your next Attack this Yell Hits that fighter, after it resolves deal 1 DUR damage to that same item if it is still equipped. Then clear the mark.",
+          "illustrated": false,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        },
+        {
+          "catalogId": "DDB-CON-CORE-050",
+          "name": "Spare Wrap",
+          "type": "Consumable",
+          "cost": 3,
+          "printedRules": "Discard 1 other card from hand: restore up to 2 DUR to one equipped, unbroken Weapon or Armor, up to its maximum.",
+          "illustrated": false,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        },
+        {
+          "catalogId": "DDB-CON-CORE-058",
+          "name": "Warranty-Approved Ice Pop",
+          "type": "Consumable",
+          "cost": 3,
+          "printedRules": "Restore 1 DUR to one equipped, unbroken item. If it had at most 25% of its maximum DUR before this repair, draw 1 card, then discard 1 card.",
+          "illustrated": false,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        },
+        {
+          "catalogId": "DDB-CON-PPR-001",
+          "name": "Toner Cloud",
+          "type": "Consumable",
+          "cost": 4,
+          "printedRules": "Apply 2 Ink Blot to an opposing active fighter, to a maximum of 2 stacks. Then lose 1 HP.",
+          "illustrated": false,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        }
+      ],
+      "tagCountIsNotProof": true,
+      "finalCoveragePass": false,
+      "acceptance": "Review setup, payoff, answers, acquisition curve, actual costs, fighter compatibility and at least one independent line; prove with combined playtests. Candidate detection alone cannot pass this gate."
+    },
+    {
+      "name": "Zone adaptation / precision",
+      "definition": "Meaningful High/Mid/Low choice, final-zone Armor contribution and conditional hits.",
+      "textDerivedCandidateCount": 48,
+      "candidateCards": [
+        {
+          "catalogId": "DDB-ATK-CORE-002",
+          "name": "Margin Cutter",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "When you declare this Attack, you may choose 1 Armor card protecting its zone. Ignore the Armor DEF from that card for this strike.",
+          "illustrated": true,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-003",
+          "name": "Follow-up Memo",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "Choose a non-Follow-up Memo Attack with numeric printed Power you resolved earlier this Yell against this opponent. Copy its printed Power and declared zone, but not its rules.",
+          "illustrated": true,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-007",
+          "name": "Swivel-Chair Side Kick",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "Your next Attack this Yell gets +2 Attack Power if it targets the same opponent in a different zone. Otherwise the bonus is lost.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-020",
+          "name": "Fire-Drill Feint",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "After Reactions resolve, you may discard 1 card to change this strike's zone once. A Defense already played still gives its Guard in the new zone.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-044",
+          "name": "Clarification Kick",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "The target may reveal 1 Defense from hand. If they do, you may change this strike's zone once now. If they do not, this gains Flow.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-058",
+          "name": "Letterhead Swan Kick",
+          "type": "Attack",
+          "cost": 3,
+          "printedRules": "Declare High or Low. If your immediately previous Attack play this Yell used the other of those zones, this gains Flow.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-059",
+          "name": "Change-Order Axe Kick",
+          "type": "Attack",
+          "cost": 5,
+          "printedRules": "After Reactions resolve, you may change this strike from High to Low and give it -1 Attack Power. A Defense already played still gives its Guard.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-062",
+          "name": "Three-Gate Tour",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "Once per turn, if this completes 3 consecutive Attack plays in 3 different zones, draw 1 card and you may destroy 1 Junk from your discard pile after combat.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-066",
+          "name": "Three-Copy Round Kick",
+          "type": "Attack",
+          "cost": 7,
+          "printedRules": "During your Yell, strike High, Mid and Low once each in an order you choose. Each uses Power 1 and can deal at most 2 damage. Outside your Yell, resolve only one normal strike.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-071",
+          "name": "Caster-Wheel Kick",
+          "type": "Attack",
+          "cost": 6,
+          "printedRules": "This gets +1 Attack Power per different zone you attacked with other Attack plays earlier this Yell, to a maximum of +3.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "tagCountIsNotProof": true,
+      "finalCoveragePass": false,
+      "acceptance": "Review setup, payoff, answers, acquisition curve, actual costs, fighter compatibility and at least one independent line; prove with combined playtests. Candidate detection alone cannot pass this gate."
+    },
+    {
+      "name": "Unarmed",
+      "definition": "Support legal attacks without Weapons; do not strand Knuckleton/Mimen.",
+      "textDerivedCandidateCount": 3,
+      "candidateCards": [
+        {
+          "catalogId": "DDB-ATK-CORE-060",
+          "name": "Do-Not-Disturb Teep",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "On Hit, the target's next Attack play before your next Initiate receives no Weapon Attack Bonus on any of its strikes.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-015",
+          "name": "Empty Hands, Full Problems",
+          "type": "Learned Combo",
+          "cost": 4,
+          "printedRules": "Once/turn during your Yell. Sequence: Play a Kata with no Weapon equipped, then declare a Hand Attack against a fighter while still unarmed. Modifier: You may bottom-deck 1 Defense from hand for +3 Attack Power on its first strike.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-WPN-CORE-061",
+          "name": "Stapler-Grip Tekko",
+          "type": "Weapon",
+          "cost": 5,
+          "printedRules": "While your other Hand is free, your Punches count as Unarmed. Once/Yell across copies, after such an Unarmed Punch Hits, you may exhaust this to gain 1 Focus.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "tagCountIsNotProof": true,
+      "finalCoveragePass": false,
+      "acceptance": "Review setup, payoff, answers, acquisition curve, actual costs, fighter compatibility and at least one independent line; prove with combined playtests. Candidate detection alone cannot pass this gate."
+    },
+    {
+      "name": "Kick / Spin / Punch identity",
+      "definition": "Preserve real technique tags for fighter-specific abilities, not only flavor names.",
+      "textDerivedCandidateCount": 93,
+      "candidateCards": [
+        {
+          "catalogId": "DDB-ATK-CORE-001",
+          "name": "Priority Stamp",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "If this is Blocked, you may immediately repeat the strike once against the same opponent and zone with +1 Attack Power. The repeat grants no extra Focus or XP.",
+          "illustrated": true,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-004",
+          "name": "Redundancy Axe Kick",
+          "type": "Attack",
+          "cost": 5,
+          "printedRules": "Choose matching Armor or Guard. For this strike, reduce the chosen total by 2, to a minimum of 0. The other total is unchanged.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-005",
+          "name": "Out-of-Office Back Kick",
+          "type": "Attack",
+          "cost": 5,
+          "printedRules": "After this resolves, set aside 1 other Attack from hand face down. Add it to your new hand after this turn's Hide draw. It cannot be played before then.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-006",
+          "name": "Blind-Copy Backfist",
+          "type": "Attack",
+          "cost": 3,
+          "printedRules": "Once per turn after this resolves, you may put 1 Defense from your discard pile on top of your deck, then put this Attack on top of it.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-007",
+          "name": "Swivel-Chair Side Kick",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "Your next Attack this Yell gets +2 Attack Power if it targets the same opponent in a different zone. Otherwise the bonus is lost.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-008",
+          "name": "Budget-Cut Backfist",
+          "type": "Attack",
+          "cost": 3,
+          "printedRules": "During your Yell, you may give this strike -1 Attack Power to gain 1 Focus. Choose before the Reaction Window.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-009",
+          "name": "Three-Hole Breach",
+          "type": "Attack",
+          "cost": 5,
+          "printedRules": "Ignore up to 3 matching Armor DEF for this strike. After this resolves, remove 1 Barrier stack from the target, even if this was Blocked.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-010",
+          "name": "Notarized Palm",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "Reveal a Defense from hand for +2 Attack Power on this strike. Keep that Defense in hand; it cannot be discarded for another cost during this combat.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-013",
+          "name": "Doorstop Front Kick",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "If played as your normal Reversal, you may return the Defense that enabled it from your discard pile to your hand after this resolves.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-014",
+          "name": "Reply-All Side Kick",
+          "type": "Attack",
+          "cost": 3,
+          "printedRules": "On Hit, deal 1 direct damage to each other opposing active fighter. Do not damage the original target again or any benched fighter.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "tagCountIsNotProof": true,
+      "finalCoveragePass": false,
+      "acceptance": "Review setup, payoff, answers, acquisition curve, actual costs, fighter compatibility and at least one independent line; prove with combined playtests. Candidate detection alone cannot pass this gate."
+    },
+    {
+      "name": "Kata engine",
+      "definition": "Actual Kata plays, numeric-free options and counterplay separate from universal abilities.",
+      "textDerivedCandidateCount": 74,
+      "candidateCards": [
+        {
+          "catalogId": "DDB-GEA-CORE-001",
+          "name": "Carbon Copy Clip",
+          "type": "Gear",
+          "cost": 4,
+          "printedRules": "Accessory. Once during your Yell, after you play a Kata from hand, you may exhaust this Gear to gain that Kata's printed Focus Value again.",
+          "illustrated": true,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        },
+        {
+          "catalogId": "DDB-GEA-CORE-014",
+          "name": "Noise-Cancelling Headband",
+          "type": "Gear",
+          "cost": 4,
+          "printedRules": "Once per round across copies, after a negative status is applied to your fighter, exhaust and discard 1 Kata from hand: remove all stacks of that status from your fighter.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-KAT-CORE-001",
+          "name": "Collate and Conquer",
+          "type": "Kata",
+          "cost": 4,
+          "printedRules": "Look at up to 4 cards from the top of your deck. Choose Attack, Defense or Kata. Reveal up to 2 cards of that kind and put them in your hand. Discard the rest.",
+          "illustrated": true,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        },
+        {
+          "catalogId": "DDB-KAT-CORE-002",
+          "name": "Exit Interview",
+          "type": "Kata",
+          "cost": 4,
+          "printedRules": "Destroy 1 other card from your hand: gain Focus equal to its printed Focus Value plus 1.",
+          "illustrated": true,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        },
+        {
+          "catalogId": "DDB-KAT-CORE-003",
+          "name": "Fortress Evacuation Drill",
+          "type": "Kata",
+          "cost": 5,
+          "printedRules": "Draw 1 card. Choose an opposing active fighter. The first strikes of your next 2 Attack cards against that fighter this Yell gain Piercing 2.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-KAT-CORE-004",
+          "name": "Capital Expenditure Hearing",
+          "type": "Kata",
+          "cost": 6,
+          "printedRules": "You may put 1 Attack from your hand on the bottom of your deck. If you do, gain 2 Focus and you cannot play Attacks for the rest of this turn.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-KAT-CORE-005",
+          "name": "Lunchbox Breathing",
+          "type": "Kata",
+          "cost": 3,
+          "printedRules": "Choose one: draw 2 cards, then discard 1 card; or gain 2 Barrier, to a maximum of 3, and you cannot play Attacks for the rest of this turn.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-KAT-CORE-006",
+          "name": "Water-Cooler Sidestep",
+          "type": "Kata",
+          "cost": 2,
+          "printedRules": "Gain +2 Speed until the end of this round. Draw 1 card, then put 1 card from your hand on top of your deck.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-KAT-CORE-007",
+          "name": "Bellows in the Breakroom",
+          "type": "Kata",
+          "cost": 4,
+          "printedRules": "Draw 1 card. Your next Attack this turn gains Flow.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-KAT-CORE-008",
+          "name": "Syncopated Paper Jam",
+          "type": "Kata",
+          "cost": 5,
+          "printedRules": "Once per turn across copies: until Hide, after an Attack resolves against the same fighter as your previous Attack play this Yell, in a different zone, draw 2 cards, then discard 1 card. End this effect.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "tagCountIsNotProof": true,
+      "finalCoveragePass": false,
+      "acceptance": "Review setup, payoff, answers, acquisition curve, actual costs, fighter compatibility and at least one independent line; prove with combined playtests. Candidate detection alone cannot pass this gate."
+    },
+    {
+      "name": "Location / scene",
+      "definition": "Meaningful environmental selection without resetting rounds/initiative.",
+      "textDerivedCandidateCount": 59,
+      "candidateCards": [
+        {
+          "catalogId": "DDB-ATK-CORE-021",
+          "name": "Emergency Exit Elbow",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "Once per turn after this Hits, you may cause a Scene Change after this combat finishes.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-GEA-CORE-021",
+          "name": "Scene-Change Clapperboard",
+          "type": "Gear",
+          "cost": 4,
+          "printedRules": "Once per round across copies, after a Scene Change outside Honor fully resolves, you may exhaust this to draw 2 cards, then put 1 card from your hand on the bottom of your deck.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-LOC-CORE-001",
+          "name": "After-Hours Equipment Cage",
+          "type": "Location",
+          "cost": null,
+          "printedRules": "On Reveal: Each player may ready 1 Gear on their active fighter. Ongoing: Each player gains 1 Focus after their first Equipment exhaust cost here on their turn each round. Scene Change: After the third Equipment exhaust cost paid here.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-LOC-CORE-002",
+          "name": "Projection Training Suite",
+          "type": "Location",
+          "cost": null,
+          "printedRules": "On Reveal: Each player may inspect their deck's top card and leave it or bottom-deck it. Ongoing: After each player's first learned Combo completion here each round, they may return 1 Attack from their discard pile to hand.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-LOC-CORE-003",
+          "name": "Service Alley Behind Payroll",
+          "type": "Location",
+          "cost": null,
+          "printedRules": "On Reveal: Each player may discard 1 Armor from hand to draw 1 card. Ongoing: Each player's first Low Attack here each turn ignores up to 2 matching Armor DEF for its first strike.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-LOC-CORE-004",
+          "name": "Accreditation Stamp Room",
+          "type": "Location",
+          "cost": null,
+          "printedRules": "On Reveal: Each player may discard 1 Junk to draw 1 card. Ongoing: Each player's first Market purchase here after promoting this turn costs 2 less Focus, minimum 1.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-LOC-CORE-005",
+          "name": "Indoor Sandbox Wellness Room",
+          "type": "Location",
+          "cost": null,
+          "printedRules": "Ongoing: Each player's first Flow Attack here during their Yell gets +1 Attack Power on its first strike if they played a Kata earlier that Yell. Scene Change: After the third Flow Attack card resolves here.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-LOC-CORE-006",
+          "name": "Belt Testing Annex, Room 4",
+          "type": "Location",
+          "cost": null,
+          "printedRules": "On Reveal: Place High, Mid and Low markers here. Ongoing: At Attack declaration, remove its zone's marker, if present, for +1 Attack Power on its first strike. Scene Change: After the strike that removes the last marker resolves.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-LOC-CORE-007",
+          "name": "Pneumatic Records Transfer Room",
+          "type": "Location",
+          "cost": null,
+          "printedRules": "On Reveal: Each player may bottom-deck 1 card from hand to draw 1 card. Ongoing: Each player's first Attack here after actually drawing a card during their Yell gets +1 Attack Power on its first strike.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-LOC-CORE-008",
+          "name": "Freezer-Storage Annex",
+          "type": "Location",
+          "cost": null,
+          "printedRules": "Ongoing: Each player's first Defense here each round gets +2 Guard if they have at most 2 cards in hand after playing it. Scene Change: After the second Attack Blocked here without a Defense card.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "tagCountIsNotProof": true,
+      "finalCoveragePass": false,
+      "acceptance": "Review setup, payoff, answers, acquisition curve, actual costs, fighter compatibility and at least one independent line; prove with combined playtests. Candidate detection alone cannot pass this gate."
+    },
+    {
+      "name": "Risk / comeback",
+      "definition": "Explicit bounded HP/card/tempo tradeoffs, not unearned resource loops.",
+      "textDerivedCandidateCount": 65,
+      "candidateCards": [
+        {
+          "catalogId": "DDB-ATK-CORE-011",
+          "name": "Service-Desk Knee",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "If a Defense card you played Blocked this opponent since your last Hide, you may destroy that Defense from your discard pile to draw 1 card after this resolves.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-018",
+          "name": "Emotional Support Headbutt",
+          "type": "Attack",
+          "cost": 5,
+          "printedRules": "If this is Blocked, recover 2 HP, up to your Max HP. If it Hits, recover no HP.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-036",
+          "name": "Loading-Dock Lunge",
+          "type": "Attack",
+          "cost": 5,
+          "printedRules": "You may discard 1 Weapon from hand. Add its printed Attack Bonus, up to +3, to this strike. If you paid, draw 1 card after combat.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-064",
+          "name": "Shredder-Vortex Crescent",
+          "type": "Attack",
+          "cost": 5,
+          "printedRules": "You may discard 1 or 2 cards from hand. If you do, this gets +1 Attack Power per card actually discarded and gains Flow.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-CORE-070",
+          "name": "Raised-Exception Elbow",
+          "type": "Attack",
+          "cost": 4,
+          "printedRules": "If the target is faster, you may discard 1 card for +2 Attack Power. If you do, they cannot spend Tempo on a Defense against this strike.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-ATK-PPR-012",
+          "name": "Recycling Kick",
+          "type": "Attack",
+          "cost": 3,
+          "printedRules": "You may put 1 card from your discard pile on the bottom of your deck. If it is Junk, this gains Flow; otherwise this gets +1 Attack Power.",
+          "illustrated": true,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-002",
+          "name": "Appeal Denied",
+          "type": "Learned Combo",
+          "cost": 4,
+          "printedRules": "Once/round. Sequence: Your Defense Blocks, then your normal Reversal Hits that attacker during the same turn. Aftermath: You may put that Defense from your discard on the bottom of your deck to gain 1 Focus.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-007",
+          "name": "Body Shop Special",
+          "type": "Learned Combo",
+          "cost": 4,
+          "printedRules": "Once/turn during your Yell. Sequence: A Mid Punch Hits, then a Mid Kick targets the same fighter. Modifier: The Kick's first strike gets +1 Attack Power. If that strike Hits, recover 2 HP, capped at Max HP.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-019",
+          "name": "Head, Shoulders, Knees & Regret",
+          "type": "Learned Combo",
+          "cost": 6,
+          "printedRules": "Once/turn during your Yell. Sequence: Three separate Attacks Hit one fighter High → Mid → Low. Aftermath: They discard 1 of their equipped Armor cards of their choice, if any. Draw 1 card.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        },
+        {
+          "catalogId": "DDB-CMB-CORE-022",
+          "name": "Improvised Curriculum",
+          "type": "Learned Combo",
+          "cost": 4,
+          "printedRules": "Once/turn during your Yell. Sequence: Play a Kata, then declare an Improvised Attack while a Weapon is equipped. Modifier: You may discard 1 equipped Weapon for +3 Attack Power on its first strike and draw 1 card after that Attack resolves.",
+          "illustrated": false,
+          "mechanicsTarget": "legacy-review-awaiting-v2-revalidation"
+        }
+      ],
+      "tagCountIsNotProof": true,
+      "finalCoveragePass": false,
+      "acceptance": "Review setup, payoff, answers, acquisition curve, actual costs, fighter compatibility and at least one independent line; prove with combined playtests. Candidate detection alone cannot pass this gate."
+    },
+    {
+      "name": "Stagger / Guard Break",
+      "definition": "Global pressure model plus deliberately limited card answers.",
+      "textDerivedCandidateCount": 1,
+      "candidateCards": [
+        {
+          "catalogId": "DDB-CON-CORE-016",
+          "name": "Emergency Ice Pack",
+          "type": "Consumable",
+          "cost": 3,
+          "printedRules": "Choose one: reduce your fighter’s Stagger by 25, minimum 0; or discard 1 other card from hand to remove Guard Break from your fighter.",
+          "illustrated": false,
+          "mechanicsTarget": "paper-fu-combat-v2-playtest-01"
+        }
+      ],
+      "tagCountIsNotProof": true,
+      "finalCoveragePass": false,
+      "acceptance": "Review setup, payoff, answers, acquisition curve, actual costs, fighter compatibility and at least one independent line; prove with combined playtests. Candidate detection alone cannot pass this gate."
+    },
+    {
+      "name": "Equipped ultimate / Combo",
+      "definition": "All59 must become100Momentum equipped ultimates spanning the other archetypes, not old ordered-sequence enablers.",
+      "textDerivedCandidateCount": 0,
+      "legacySequenceDesignsToReplace": 59,
+      "finalCoveragePass": false,
+      "acceptance": "100Momentum opportunity-cost, legal window, targeting, normal counters, no self-charge, one slot and market access review for every entry."
+    }
+  ],
+  "techniqueTagInventory": {
+    "Punch": [
+      "DDB-ATK-CORE-001",
+      "DDB-ATK-CORE-006",
+      "DDB-ATK-CORE-008",
+      "DDB-ATK-CORE-009",
+      "DDB-ATK-CORE-010",
+      "DDB-ATK-CORE-015",
+      "DDB-ATK-CORE-016",
+      "DDB-ATK-CORE-019",
+      "DDB-ATK-CORE-020",
+      "DDB-ATK-CORE-025",
+      "DDB-ATK-CORE-026",
+      "DDB-ATK-CORE-027",
+      "DDB-ATK-CORE-028",
+      "DDB-ATK-CORE-030",
+      "DDB-ATK-CORE-034",
+      "DDB-ATK-CORE-035",
+      "DDB-ATK-CORE-036",
+      "DDB-ATK-CORE-039",
+      "DDB-ATK-CORE-040",
+      "DDB-ATK-CORE-041",
+      "DDB-ATK-CORE-043",
+      "DDB-ATK-CORE-045",
+      "DDB-ATK-CORE-046",
+      "DDB-ATK-CORE-047",
+      "DDB-ATK-CORE-049",
+      "DDB-ATK-CORE-051",
+      "DDB-ATK-CORE-054",
+      "DDB-ATK-CORE-057",
+      "DDB-ATK-CORE-061",
+      "DDB-ATK-CORE-062",
+      "DDB-ATK-CORE-069",
+      "DDB-ATK-PPR-001",
+      "DDB-ATK-PPR-003",
+      "DDB-ATK-PPR-004",
+      "DDB-ATK-PPR-005",
+      "DDB-ATK-PPR-007",
+      "DDB-ATK-PPR-009",
+      "DDB-ATK-PPR-010",
+      "DDB-ATK-PPR-011",
+      "DDB-STA-CORE-003"
+    ],
+    "Kick": [
+      "DDB-ATK-CORE-004",
+      "DDB-ATK-CORE-005",
+      "DDB-ATK-CORE-007",
+      "DDB-ATK-CORE-013",
+      "DDB-ATK-CORE-014",
+      "DDB-ATK-CORE-017",
+      "DDB-ATK-CORE-022",
+      "DDB-ATK-CORE-024",
+      "DDB-ATK-CORE-029",
+      "DDB-ATK-CORE-032",
+      "DDB-ATK-CORE-037",
+      "DDB-ATK-CORE-038",
+      "DDB-ATK-CORE-042",
+      "DDB-ATK-CORE-044",
+      "DDB-ATK-CORE-050",
+      "DDB-ATK-CORE-052",
+      "DDB-ATK-CORE-053",
+      "DDB-ATK-CORE-056",
+      "DDB-ATK-CORE-058",
+      "DDB-ATK-CORE-059",
+      "DDB-ATK-CORE-060",
+      "DDB-ATK-CORE-063",
+      "DDB-ATK-CORE-064",
+      "DDB-ATK-CORE-065",
+      "DDB-ATK-CORE-066",
+      "DDB-ATK-CORE-067",
+      "DDB-ATK-CORE-068",
+      "DDB-ATK-CORE-071",
+      "DDB-ATK-PPR-002",
+      "DDB-ATK-PPR-006",
+      "DDB-ATK-PPR-008",
+      "DDB-ATK-PPR-009",
+      "DDB-ATK-PPR-012",
+      "DDB-STA-CORE-002",
+      "DDB-STA-CORE-004"
+    ],
+    "Spin": [
+      "DDB-ATK-CORE-007",
+      "DDB-ATK-CORE-024",
+      "DDB-ATK-CORE-032",
+      "DDB-ATK-CORE-038",
+      "DDB-ATK-CORE-042",
+      "DDB-ATK-CORE-050",
+      "DDB-ATK-CORE-054",
+      "DDB-ATK-CORE-063",
+      "DDB-ATK-CORE-064",
+      "DDB-ATK-CORE-071"
+    ],
+    "Sweep": [
+      "DDB-ATK-CORE-002"
+    ],
+    "Jump": [
+      "DDB-ATK-CORE-019",
+      "DDB-ATK-CORE-022",
+      "DDB-ATK-CORE-023",
+      "DDB-ATK-CORE-037",
+      "DDB-ATK-CORE-057"
+    ],
+    "Elbow": [
+      "DDB-ATK-CORE-021",
+      "DDB-ATK-CORE-031",
+      "DDB-ATK-CORE-048",
+      "DDB-ATK-CORE-055",
+      "DDB-ATK-CORE-070"
+    ],
+    "Unarmed": []
+  },
+  "numericFreeRuleTextCandidates": [
+    "DDB-ATK-CORE-003",
+    "DDB-ATK-CORE-013",
+    "DDB-ATK-CORE-021",
+    "DDB-ATK-CORE-022",
+    "DDB-ATK-CORE-024",
+    "DDB-ATK-CORE-042",
+    "DDB-ATK-CORE-049",
+    "DDB-ATK-CORE-058",
+    "DDB-ATK-CORE-060",
+    "DDB-ATK-PPR-002",
+    "DDB-ATK-PPR-004",
+    "DDB-ATK-PPR-006",
+    "DDB-ATK-PPR-007",
+    "DDB-BAT-CORE-009",
+    "DDB-BAT-CORE-014",
+    "DDB-BPR-CORE-004",
+    "DDB-BPR-CORE-005",
+    "DDB-CMB-CORE-013",
+    "DDB-CMB-CORE-032",
+    "DDB-CMB-CORE-036",
+    "DDB-CMB-CORE-042",
+    "DDB-CMB-CORE-045",
+    "DDB-DEF-CORE-008",
+    "DDB-DEF-CORE-015",
+    "DDB-DEF-CORE-036",
+    "DDB-DEF-CORE-048",
+    "DDB-GEA-CORE-001",
+    "DDB-GEA-CORE-012",
+    "DDB-GEA-PPR-001",
+    "DDB-LOC-CORE-012",
+    "DDB-RIT-CORE-004",
+    "DDB-RIT-PPR-002",
+    "DDB-STA-CORE-003",
+    "DDB-WPN-CORE-003",
+    "DDB-WPN-CORE-011",
+    "DDB-WPN-CORE-049",
+    "DDB-WPN-CORE-053",
+    "DDB-WPN-CORE-063",
+    "DDB-WPN-CORE-065"
+  ],
+  "numericFreeCaveat": "Digit-free text is a candidate list, not a complete semantic proof of Ink Fist eligibility; inspect spelled-out numeric effects and the actual canonical predicate.",
+  "textStatusRoleCoveragePass": true,
+  "fullLibraryCoveragePass": false,
+  "coverageRequirements": [
+    "Two player-usable status-source families, a real payoff/intrinsic purpose, and at least one specific answer per status.",
+    "A new source uses a real catalog slot; no extra cards beyond646 are silently invented.",
+    "Every core strategy needs setup, payoff, counterplay and affordable entry points; draw and filtering are different.",
+    "Boss-only effects, arbitrary archetype tags, old sequence Combos, aliases and universal Momentum abilities do not establish a supported player deck by themselves.",
+    "Final coverage includes all card categories, new combat systems,41frozen fighters, statuses, supply/Scrap rules, mode tests and actual rendered/JSON deliverables."
+  ],
+  "limits": "Explicit status anchors were read for these roles. Strategy regex candidates are a triage aid requiring mechanical review, not assertions that every candidate works or any complete match was simulated."
+}

@@ -50,6 +50,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Stake a valuable card on getting through protection, or risk a disposable card for a smaller practical loss.",
         "Playtest Focus": "A Block loses the deposit; the stored card cannot pay combat costs or defend while attached.",
+        "Trigger / Requirement": "YELL · DEPOSIT A CARD",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -109,6 +111,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Give up the equipped tool after a two-Attack sequence to recover the opener for another legal play.",
         "Playtest Focus": "No passive power. Needs two actual Attack-card plays and cannot retrieve an opener that moved to another zone.",
+        "Trigger / Requirement": "AFTER YOUR SECOND ATTACK CARD",
+        "Limit": "SHARED ONCE / YELL · RETURN TOOL",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -168,6 +172,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Turn a real guarded Block into a small future economic consequence instead of more damage.",
         "Playtest Focus": "No passive offense or protection. Denied taxes only one printed Focus gain and never cancels a play.",
+        "Trigger / Requirement": "AFTER YOUR DEFENSE BLOCKS",
+        "Limit": "SHARED ONCE / ROUND",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -228,6 +234,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Trade a different future Attack for another use of the Punch you just resolved.",
         "Playtest Focus": "Requires another Attack in hand and sacrifices its immediate use. Replaying one card earns no second normal XP that round.",
+        "Trigger / Requirement": "AFTER YOUR PUNCH RESOLVES",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "1",
         "Hands": "1"
       },
@@ -288,6 +296,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Choose a slow, two-Hand loadout and spend purchasing power on a single huge impact.",
         "Playtest Focus": "No printed Focus, reduced Speed, both Hands occupied, and a two-Focus activation that competes with purchases.",
+        "Trigger / Requirement": "YELL · PAY FOR THE RULING",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "2",
         "Hands": "2"
       },
@@ -348,6 +358,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Exchange an entire multi-Attack turn for one deliberately oversized first impact.",
         "Playtest Focus": "Both Hands; the commitment strands later Attacks and many Combos even if the strike is Blocked.",
+        "Trigger / Requirement": "COMMIT TO ONE ATTACK CARD",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "1",
         "Hands": "2"
       },
@@ -408,6 +420,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Forgive one future Attack tax in exchange for immediate pressure against the same fighter.",
         "Playtest Focus": "Requires existing Paper Cut and gives the opponent relief. Attacking anyone else wastes the prepared burst.",
+        "Trigger / Requirement": "YELL · CASH IN A PAPER CUT",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -469,6 +483,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Accept a substantial Speed penalty for steady impact and a little protection after a successful counter.",
         "Playtest Focus": "Both Hands, no printed Focus, weaker Tempo access, and no Barrier without a legal Reversal Hit.",
+        "Trigger / Requirement": "AFTER YOUR NORMAL REVERSAL HITS",
+        "Limit": "SHARED ONCE / ROUND",
         "Attack Bonus": "2",
         "Hands": "2"
       },
@@ -529,6 +545,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend the equipped star for one certain after-hit HP and prepare a different Weapon for a later Equip window.",
         "Playtest Focus": "Needs an actual Hit first, gives no passive power and cannot recover itself or equip the replacement during Yell.",
+        "Trigger / Requirement": "AFTER YOUR HIT · THROW THE CLIP",
+        "Limit": "SHARED ONCE / ROUND · DISCARD",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -589,6 +607,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Bank a guard at the bottom and end your remaining offense to build a small general strike shield.",
         "Playtest Focus": "Costs a Defense now, occupies one Hand and strands remaining Attack cards this Yell; direct damage ignores the shield.",
+        "Trigger / Requirement": "YELL · PUT SAFETY FIRST",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -648,6 +668,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Offer the target a clear choice between preserving their hand and preserving one point of personal defense.",
         "Playtest Focus": "Both Hands for a soft tax. The target chooses, Armor and Guard remain full strength, and Bosses are outside the player-only effect.",
+        "Trigger / Requirement": "DECLARE · PULL THE CHAIR",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "1",
         "Hands": "2"
       },
@@ -707,6 +729,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Break off a whole equipped tool to make the opponent pay for attacking soon.",
         "Playtest Focus": "No passive damage or printed Focus. A Block prevents the trigger, and the victim can avoid the bounded Attack tax.",
+        "Trigger / Requirement": "AFTER YOUR MID HIT",
+        "Limit": "SHARED ONCE / ROUND · DISCARD",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -766,6 +790,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Hook the activation that matters most without pretending its passive protection vanished.",
         "Playtest Focus": "Both Hands and a Hit for one exhaustion. Already-exhausted tools are invalid, and passive Armor or Attack bonuses remain.",
+        "Trigger / Requirement": "AFTER YOUR HIT · HANG IT UP",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "1",
         "Hands": "2"
       },
@@ -799,6 +825,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Reserve the guard that worked for a later draw rather than retrieving an unknown card.",
         "Playtest Focus": "No immediate hand refill or power; the guaranteed Defense occupies the next draw.",
+        "Trigger / Requirement": "AFTER YOUR DEFENSE BLOCKS",
+        "Limit": "SHARED ONCE / ROUND",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -885,6 +913,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Pair up for a modest guard boost, then sacrifice the partner only if keeping the successful Defense is worth it.",
         "Playtest Focus": "Needs both Hands committed. The immediate recovery costs the other equipped Weapon and loses its passive stats.",
+        "Trigger / Requirement": "DEFEND WITH A SECOND WEAPON",
+        "Limit": "SHARED ONCE / ROUND",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -921,7 +951,8 @@
       ],
       "stats": {
         "Attack Bonus": "1",
-        "Hands": "2"
+        "Hands": "2",
+        "Max DUR": 4
       },
       "image": "/artwork/DDB-WPN-CORE-001.png",
       "sourceSheet": "Items - Weapons",
@@ -943,15 +974,18 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Feed a sheet into the cutter to slice an entire armor stack in half for one strike. Decide whether that cut is worth a card now.",
         "Playtest Focus": "It occupies both Hands and consumes a card. Character DEF and Guard are not cut; light or absent Armor gives little benefit.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "ONCE PER TURN",
         "Attack Bonus": "1",
-        "Hands": "2"
+        "Hands": "2",
+        "Max DUR": 4
       },
       "deck": "Item Deck",
       "catalogOrder": 16,
       "catalogId": "DDB-WPN-CORE-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v2-playtest-01"
     },
     {
       "id": "items-weapons-52-dojo-mop",
@@ -1003,6 +1037,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Leave a slippery debuff for later attacks or wipe an existing spill away for an immediate card.",
         "Playtest Focus": "Both Hands and a Low Hit are required; choosing the card restores the target's lost stats.",
+        "Trigger / Requirement": "AFTER YOUR LOW HIT",
+        "Limit": "SHARED ONCE / ROUND",
         "Attack Bonus": "1",
         "Hands": "2"
       },
@@ -1062,6 +1098,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Trade a real hand option for two points of temporary strike protection, keeping the brick equipped.",
         "Playtest Focus": "One Hand and one card for a bounded shield; direct and status HP loss ignore Barrier.",
+        "Trigger / Requirement": "WHEN YOU ARE TARGETED",
+        "Limit": "SHARED ONCE / ROUND",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -1122,6 +1160,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "File away an entire Attack for Flow and a small on-Hit deterrent on the next one.",
         "Playtest Focus": "No passive power, needs another Attack as payment and gives no Paper Cut through a Block.",
+        "Trigger / Requirement": "YELL · SEAL AN ATTACK AWAY",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -1155,6 +1195,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Turn a potentially large Hit into purchasing power when one actual HP is enough.",
         "Playtest Focus": "Caps away burst damage; any Barrier can erase the capped point and deny the payout.",
+        "Trigger / Requirement": "DECLARE A SYMBOLIC IMPACT",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "1",
         "Hands": "1"
       },
@@ -1215,6 +1257,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend your own HP and both Hands to threaten the opponent's next own-turn play and Tempo.",
         "Playtest Focus": "A Hit is required and the self-cost can KO you; it provides no passive power.",
+        "Trigger / Requirement": "AFTER YOUR HIT · COMPLETE CIRCUIT",
+        "Limit": "SHARED ONCE / ROUND",
         "Attack Bonus": "0",
         "Hands": "2"
       },
@@ -1302,6 +1346,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Pay purchasing power after a real breach to weaken one panel for follow-up strikes.",
         "Playtest Focus": "Cannot help the triggering Hit; only one Armor card is weakened and Character DEF and Guard remain intact.",
+        "Trigger / Requirement": "AFTER YOUR HIT · OPEN A PANEL",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "1",
         "Hands": "1"
       },
@@ -1361,6 +1407,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Keep a strong two-Hand passive or throw the whole chair into a risky finishing attempt.",
         "Playtest Focus": "Discarding removes its passive +2 before final totals. A Block still costs the chair and one HP.",
+        "Trigger / Requirement": "DECLARE · FOLD THE ENTIRE PLAN",
+        "Limit": "SHARED ONCE / YELL · DISCARD",
         "Attack Bonus": "2",
         "Hands": "2"
       },
@@ -1420,6 +1468,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Keep a weak Attack and a Junk card together so a small successful strike trims the curriculum.",
         "Playtest Focus": "Large printed Power cannot trigger it; Junk must be in hand and a Block gives no thinning.",
+        "Trigger / Requirement": "SMALL ATTACK, CLEAN CUT",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "1",
         "Hands": "1"
       },
@@ -1480,6 +1530,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Convert a productive drill into a larger current guard while filing the drill for later.",
         "Playtest Focus": "Only High/Mid, requires a real Defense and Kata, and spends a card that could have generated purchasing power.",
+        "Trigger / Requirement": "DEFEND HIGH OR MID",
+        "Limit": "SHARED ONCE / ROUND",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -1513,6 +1565,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Carry a two-Hand staff that can find an answer as the office environment changes.",
         "Playtest Focus": "Depends on an actual Scene Change, must be ready and active, and cannot trigger repeatedly from multiple KOs.",
+        "Trigger / Requirement": "AFTER A SCENE CHANGE",
+        "Limit": "SHARED ONCE / ROUND",
         "Attack Bonus": "1",
         "Hands": "2"
       },
@@ -1599,6 +1653,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Keep a Hand occupied for later recovery or eat the tool now and soften your next strike.",
         "Playtest Focus": "No passive power or printed Focus; eating it costs the equipped card and reduces the next Attack.",
+        "Trigger / Requirement": "YELL · THAW THE LOADOUT",
+        "Limit": "SHARED ONCE / YELL · DISCARD",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -1658,6 +1714,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "File away one Attack to lend its lane to a stronger Attack that normally cannot reach it.",
         "Playtest Focus": "Costs a full Attack card, gives only one power and cannot copy Any or override a zone prohibition.",
+        "Trigger / Requirement": "YELL · POINT WITH ANOTHER CARD",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -1717,6 +1775,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend starter baggage on damage instead of the normal Bad Habit Focus, with a retry if the strike fails.",
         "Playtest Focus": "Needs Junk in hand. A successful Hit leaves the Junk discarded, and a Block gives no free Focus.",
+        "Trigger / Requirement": "YELL · CORRECT A BAD HABIT",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -1776,6 +1836,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Retrieve a card deliberately filed at the bottom, then park a poor current option there.",
         "Playtest Focus": "Both Hands for a hand-neutral exchange. An empty deck creates no retrieval or reshuffle.",
+        "Trigger / Requirement": "YELL · DIG TO THE BOTTOM",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "1",
         "Hands": "2"
       },
@@ -1836,6 +1898,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Reserve a good guard beyond cleanup while surrendering its use during this turn.",
         "Playtest Focus": "Needs a Kata and a Defense. The stored guard cannot answer a Reversal or pay a cost before Hide.",
+        "Trigger / Requirement": "AFTER YOU PLAY A KATA",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "1",
         "Hands": "1"
       },
@@ -1895,6 +1959,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Survive a torso Hit to retrieve a known guard for the next threat.",
         "Playtest Focus": "Does not reduce the triggering damage. Only Mid qualifies and the current resolving Defense is excluded.",
+        "Trigger / Requirement": "AFTER A MID ATTACK HITS YOU",
+        "Limit": "SHARED ONCE / ROUND",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -1955,6 +2021,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Start a bounded recovery penalty, then use later successful smears for hand filtering.",
         "Playtest Focus": "Adds no attack power; requires actual Hits and does not prevent all healing or inflict direct damage.",
+        "Trigger / Requirement": "AFTER YOUR HIT · SPILL OR SMEAR",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -2015,6 +2083,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Trade a drill for a stronger counter and arrange what an unused Flow draw will find.",
         "Playtest Focus": "Requires a legal normal Reversal, an Attack and a Kata in hand; it provides no extra counter window.",
+        "Trigger / Requirement": "DECLARE YOUR NORMAL REVERSAL",
+        "Limit": "SHARED ONCE / ROUND",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -2075,6 +2145,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use a real Hit to remove the more dangerous of two upcoming cards without destroying it.",
         "Playtest Focus": "No attack bonus. Discarded cards can return on reshuffle, and a Boss has no player draw deck to inspect.",
+        "Trigger / Requirement": "AFTER YOUR HIT · MISFILE",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -2135,6 +2207,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Reserve enough buying power to route one Low or Mid strike through thick Armor.",
         "Playtest Focus": "Both Hands and two Focus; High strikes cannot activate it, and DEF, Guard and Barrier all remain.",
+        "Trigger / Requirement": "DECLARE LOW OR MID",
+        "Limit": "SHARED ONCE / YELL · PAY TWO",
         "Attack Bonus": "1",
         "Hands": "2"
       },
@@ -2168,6 +2242,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend a Hand on access to a previously used Attack rather than keeping every counter in hand.",
         "Playtest Focus": "Requires the normal unused Reversal and a Defense-card Block. It grants no extra counter or printed Focus.",
+        "Trigger / Requirement": "AFTER YOUR DEFENSE BLOCKS",
+        "Limit": "SHARED ONCE / ROUND",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -2257,6 +2333,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Buy a useful basic Weapon early, then trade a second Attack for a licensed burst after promotion.",
         "Playtest Focus": "The activation is unavailable below Orange and spends an Attack that could otherwise be played.",
+        "Trigger / Requirement": "ORANGE BELT OR HIGHER",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "1",
         "Hands": "1"
       },
@@ -2315,6 +2393,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Commit a second Hand to another Weapon and announce the lane that can refill your hand.",
         "Playtest Focus": "No marked zone without a partner at Initiate; the opponent sees which zone merits their best guard.",
+        "Trigger / Requirement": "MARK A LANE AT INITIATE",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -2375,6 +2455,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Choose a two-point or four-point burst by spending one or two actual hand options.",
         "Playtest Focus": "Both Hands with no passive power; the large burst eats two cards and is still lost to a Block.",
+        "Trigger / Requirement": "YELL · FEED THE SWEEP",
+        "Limit": "SHARED ONCE / YELL · TWO CARDS MAX",
         "Attack Bonus": "0",
         "Hands": "2"
       },
@@ -2434,6 +2516,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Give up this turn's offense to carry a chosen Attack across cleanup and bring it back with Flow.",
         "Playtest Focus": "No passive power, no immediate draw, and the stored Attack cannot defend or counter until next Initiate.",
+        "Trigger / Requirement": "HIDE AFTER NO ATTACKS",
+        "Limit": "STORE AT MOST ONE",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -2493,6 +2577,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Invest a Hand in steady power and a single recoverable point only when a real strike lands hard enough.",
         "Playtest Focus": "No printed Focus. One-HP Hits, Blocks and direct damage never qualify; multiple Reimburse tools share one payout.",
+        "Trigger / Requirement": "ATTACK HIT DEALS AT LEAST TWO HP",
+        "Limit": "REIMBURSE · SHARED ONCE / ROUND",
         "Attack Bonus": "1",
         "Hands": "1"
       },
@@ -2553,6 +2639,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend a productive drill and a Hand slot to remove actual starter baggage permanently.",
         "Playtest Focus": "Needs both a Kata and Junk in hand. It draws no replacement and produces no Focus for either cost or destruction.",
+        "Trigger / Requirement": "YELL · ERASE THE HABIT",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -2613,6 +2701,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Carry a real offensive handicap to make one failed strike refill your hand.",
         "Playtest Focus": "Every Attack loses power while it remains equipped, even after the draw activation is exhausted.",
+        "Trigger / Requirement": "YOUR ATTACK IS BLOCKED",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -2672,6 +2762,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Accept a blocked probe to line up a specific Attack for a later draw.",
         "Playtest Focus": "No immediate draw or extra power; inspection may miss every Attack.",
+        "Trigger / Requirement": "YOUR ATTACK IS BLOCKED",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -2732,6 +2824,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Ask for defensive information or take a real draw while the target decides which resource to concede.",
         "Playtest Focus": "No power bonus. Revealing any Defense, even one that cannot cover this zone, denies the draw without spending it.",
+        "Trigger / Requirement": "ASK TO SEE THE GUARD",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -2791,6 +2885,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend two real Attack cards opening different lanes before extending the belt through an armored lane.",
         "Playtest Focus": "A two-Hand investment with a third-Attack setup; Armor bypass is only two and never reduces Guard or Character DEF.",
+        "Trigger / Requirement": "AFTER TWO DIFFERENT ZONES",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "1",
         "Hands": "2"
       },
@@ -2824,6 +2920,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Save a proven Parry for next turn rather than letting it enter the ordinary reshuffle cycle.",
         "Playtest Focus": "No immediate replacement Defense; only a real Parry Block qualifies, and Disarm discards the stored card.",
+        "Trigger / Requirement": "AFTER YOUR PARRY BLOCKS",
+        "Limit": "SHARED ONCE / ROUND · STORE ONE",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -2912,6 +3010,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Forgive an existing economic sanction to turn control into immediate offensive pressure against the same target.",
         "Playtest Focus": "Requires existing Denied or Red Tape, relieves the opponent's economy and gives no burst against another fighter.",
+        "Trigger / Requirement": "YELL · CASH IN A SANCTION",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -2972,6 +3072,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Pressure an opponent who still holds Tempo into giving up a card or the round's opportunity.",
         "Playtest Focus": "Both Hands, an actual Hit and unused opposing Tempo are required. The victim chooses which resource to lose.",
+        "Trigger / Requirement": "AFTER A HIT · CALL THE TRANSFER",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "1",
         "Hands": "2"
       },
@@ -3031,6 +3133,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Open any lane for a strong first Attack, accepting a visible lane commitment for the rest of Yell.",
         "Playtest Focus": "Both Hands; later fixed-zone Attacks can be stranded and the defender can save the matching guard.",
+        "Trigger / Requirement": "FIRST ATTACK SETS THE LANE",
+        "Limit": "LOCK APPLIES THROUGH THIS YELL",
         "Attack Bonus": "1",
         "Hands": "2"
       },
@@ -3091,6 +3195,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Pay a card before combat to remove a Speed advantage and any unspent delivery draw.",
         "Playtest Focus": "Narrow answer requiring Rush Order, an equipped Hand and a discard; it adds no passive offense.",
+        "Trigger / Requirement": "DECLARE AGAINST RUSH ORDER",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -3150,6 +3256,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Protect an aggressive turn against the round's normal counterattack while leaving ordinary attacks dangerous.",
         "Playtest Focus": "Does nothing against an ordinary Attack, adds no power, and protects only the first strike of the Reversal.",
+        "Trigger / Requirement": "TARGETED BY A REVERSAL",
+        "Limit": "SHARED ONCE / ROUND",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -3209,6 +3317,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Sacrifice a point of impact to spend a troublesome Barrier before a capped or bonus-damage strike.",
         "Playtest Focus": "Against a normal uncapped strike the trade often breaks even; it does nothing to Armor and is poor without Barrier.",
+        "Trigger / Requirement": "TRADE IMPACT FOR CALIBRATION",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "1",
         "Hands": "1"
       },
@@ -3268,6 +3378,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Put an actual learned Combo out of service to turn the staff into a substantial defensive commitment.",
         "Playtest Focus": "Both Hands, no printed Focus, one unavailable Combo, and Disarm immediately ends the defense bonus.",
+        "Trigger / Requirement": "INITIATE · SEAL ONE COMBO",
+        "Limit": "ONE SEALED COMBO TOTAL",
         "Attack Bonus": "1",
         "Hands": "2"
       },
@@ -3328,6 +3440,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Strip off a protective layer for a live offensive turn, accepting vulnerability to Reversals.",
         "Playtest Focus": "Needs Armor and immediately loses its protection. The returned Armor cannot be re-equipped during Yell without explicit permission.",
+        "Trigger / Requirement": "YELL · UNFASTEN YOUR ARMOR",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "1",
         "Hands": "1"
       },
@@ -3387,6 +3501,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Release a zone restriction or reduce the next Attack tax before beginning offense.",
         "Playtest Focus": "A blank activation against other conditions. One removed Paper Cut can leave another stack active.",
+        "Trigger / Requirement": "YELL · UNFASTEN YOURSELF",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -3447,6 +3563,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Leave the second Hand unused to retain Unarmed synergies instead of adding another Weapon or shield.",
         "Playtest Focus": "The Unarmed exception and payout vanish when another Hand-using card occupies the second Hand.",
+        "Trigger / Requirement": "LEAVE YOUR OTHER HAND FREE",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "1",
         "Hands": "1"
       },
@@ -3507,6 +3625,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Keep one Hand empty for Mid defense and use a short Speed burst when a later Tempo check could matter.",
         "Playtest Focus": "No attack bonus. The Speed burst does not move initiative, refresh Tempo or retroactively change a Defense already played.",
+        "Trigger / Requirement": "WHEN TARGETED · PIVOT THE HANDLE",
+        "Limit": "SHARED ONCE / ROUND",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -3566,6 +3686,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend a second Attack to swing past a sustained defensive setup while leaving reactive guards relevant.",
         "Playtest Focus": "Both Hands and one Attack card for at most two ongoing Guard. No answer to Character DEF, Armor or ordinary Defense-card Guard.",
+        "Trigger / Requirement": "SWING UNDER AN ONGOING GUARD",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "1",
         "Hands": "2"
       },
@@ -3625,6 +3747,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Break the whole tool and trade one current option for a specific Attack-and-Defense packet.",
         "Playtest Focus": "No passive offense or printed Focus. You need both target types already in discard and lose the baguette.",
+        "Trigger / Requirement": "YELL · BREAK THE LOAF",
+        "Limit": "SHARED ONCE / YELL · DISCARD",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -3685,6 +3809,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use the one Flow draw to open a specific exchange for a discarded Attack.",
         "Playtest Focus": "No passive power, no extra Flow draw, and a real discard is needed to recover a different card.",
+        "Trigger / Requirement": "AFTER YOUR FLOW DRAW",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -3745,6 +3871,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Dedicate both Hands to one reliable brace and a successful-Block filter.",
         "Playtest Focus": "No passive offense or protection. Requires an actual Defense card, and a failed Block gives no filter.",
+        "Trigger / Requirement": "WHEN YOU PLAY A DEFENSE",
+        "Limit": "SHARED ONCE / ROUND",
         "Attack Bonus": "0",
         "Hands": "2"
       },
@@ -3804,6 +3932,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Commit both Hands to a pointer that rewards keeping an Attack available for the counter.",
         "Playtest Focus": "The burst requires an actual Defense-card Block and an unused normal Reversal; passive Blocks do not qualify.",
+        "Trigger / Requirement": "AFTER YOUR DEFENSE BLOCKS",
+        "Limit": "SHARED ONCE / ROUND",
         "Attack Bonus": "1",
         "Hands": "2"
       },
@@ -3864,6 +3994,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use evasive success to restore an Armor or Gear activation, while paying both Hands for the support tool.",
         "Playtest Focus": "Requires a Dodge-tagged actual Defense and an exhausted non-Weapon. Readying does not renew any named use limit.",
+        "Trigger / Requirement": "AFTER YOUR DODGE BLOCKS",
+        "Limit": "SHARED ONCE / ROUND",
         "Attack Bonus": "1",
         "Hands": "2"
       },
@@ -3923,6 +4055,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Land High to advertise the opponent's next legal attack zone, then retain the matching guard.",
         "Playtest Focus": "Adds no power. The opponent can discard to escape Stapled or wait for its expiry.",
+        "Trigger / Requirement": "AFTER YOUR HIGH HIT",
+        "Limit": "SHARED ONCE / ROUND",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -3982,6 +4116,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Sacrifice a held cone to route a Low strike into your stronger Mid protection.",
         "Playtest Focus": "Does not reduce power, affects only Low, and must be used before a Defense card commits. Mid can be the worse zone.",
+        "Trigger / Requirement": "A LOW STRIKE TARGETS YOU",
+        "Limit": "SHARED ONCE / ROUND · DISCARD",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -4041,6 +4177,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Give up one fixed-lane Attack to make a different lane more threatening.",
         "Playtest Focus": "Requires a full Attack payment and a different legal zone; it creates no permission to change printed zones.",
+        "Trigger / Requirement": "YELL · CUT A DIFFERENT LANE",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "0",
         "Hands": "1"
       },
@@ -4101,6 +4239,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Dedicate both Hands to real draw and choose which card to schedule for the next draw.",
         "Playtest Focus": "No passive Attack bonus, needs a Kata and leaves a known card occupying the next draw.",
+        "Trigger / Requirement": "AFTER YOU PLAY A KATA",
+        "Limit": "SHARED ONCE / YELL",
         "Attack Bonus": "0",
         "Hands": "2"
       },

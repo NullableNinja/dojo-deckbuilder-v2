@@ -83,7 +83,7 @@
         "artFile": "personnel-file-fortress-review-v1.png",
         "archivedArtFile": "personnel-file-fortress-material-v2.png",
         "example": "Trash Panda files two cards. Its DEF 4 plus base Armor 1 plus two files gives Mid Defense 7 before a Defense card. High and Low still use DEF 4 without this Armor.",
-        "ruling": "File only once per Initiate, after equipping and before Yell; newly equipped armor may file cards. The two-file cap is total, not per activation. Stored cards stay with their owner and are not hand or equipped cards. At the next Initiate, discarding filed Junk can trigger Trash Panda's existing once-per-round ability.",
+        "ruling": "File only once per Initiate, after equipping and before Yell; newly equipped armor may file cards. The two-file cap is total, not per activation. Stored cards stay with their owner and are not hand or equipped cards. At the next Initiate, discarding filed Junk can trigger Trash Panda's existing once-per-round ability. Provisional MaxDUR6. Wear when its matching positive Armor contributes. Filing maintenance does not add a second natural wear. On break discard filed cards under normal attachment cleanup after final use; do not move them to Scrap with the Armor.",
         "exampleCheck": {
           "kind": "files",
           "def": 4,
@@ -93,7 +93,34 @@
         },
         "approvedPrototype": true,
         "prototypeArtFile": "personnel-file-fortress-review-v1.png",
-        "sourceCategory": "Defense Equipment"
+        "sourceCategory": "Defense Equipment",
+        "mechanicsContract": "paper-fu-combat-v2-playtest-01",
+        "reviewStatus": "Combat-v2 provisional tabletop pilot; not engine-integrated or balance-approved",
+        "identityFooter": "COMBAT V2 PLAYTEST",
+        "maxDurability": 6,
+        "fullRail": [
+          {
+            "label": "BUY",
+            "value": 5,
+            "role": "buy"
+          },
+          {
+            "label": "BASE ARMOR",
+            "value": "+1",
+            "role": "power"
+          },
+          {
+            "label": "CHEST",
+            "value": "Mid",
+            "role": "zone"
+          },
+          {
+            "label": "MAX DUR",
+            "value": 6,
+            "role": "utility"
+          }
+        ],
+        "parentReviewPending": false
       },
       "originalImage": "app/assets/cards/defense-equipment/ddb-deq-core-001_body-shield.webp",
       "originalImageSha256": "eb283534674d0457d50f4e4348574711ad87826b44372b4fee53befab6a6e4a5",
@@ -105,7 +132,7 @@
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Armor & Shields",
       "pngReady": true,
-      "renderFingerprint": "28cba1e82a9fda5ad92bd8b4d1b10f9090d637e62409bcbc1238612c06bd6e7e",
+      "renderFingerprint": "d2d43a8bfeecfad5b9ec1e284a03902481200fc7f87476360648b6f56a748e64",
       "baselineReady": true
     }
   ],

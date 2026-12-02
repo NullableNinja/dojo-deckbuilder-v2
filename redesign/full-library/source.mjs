@@ -46,6 +46,7 @@ export function retainedFighter(c){
 export async function designs({strict=false}={}){
  const state=json('redesign/full-library/workplan.json'),map=new Map([...prototypes.map(c=>({...c,approvedPrototype:true,prototypeArtFile:c.artFile})),...attacks,...defenses].map(c=>[c.sourceCatalogId,c]));
  for(const module of state.readyModules){const loaded=await import(pathToFileURL(path.join(dir,'designs',module+'.mjs')).href);assert.ok(Array.isArray(loaded.designs),module+' must export designs');for(const card of loaded.designs)map.set(card.sourceCatalogId,card);}
+ for(const module of state.designOverlays??[]){const loaded=await import(pathToFileURL(path.join(root,module)).href);assert.ok(Array.isArray(loaded.designs),module+' must export designs');for(const card of loaded.designs)map.set(card.sourceCatalogId,{...card,parentReviewPending:false});}
  for(const c of catalog.cards.filter(c=>c.subtype==='Fighter'))map.set(c.catalogId,retainedFighter(c));
  for(const [id,card]of map){const source=allSources.find(s=>s.sourceId===id);assert.ok(source,'Unknown design source '+id);map.set(id,{...card,sourceCategory:source.subtype});}
  if(strict)assert.equal(map.size,646,'Full scope requires all 646 cards, including 41 retained fighters');

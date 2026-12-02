@@ -30,7 +30,10 @@ const cards=allSources.map(source=>{
   evidence:{artwork:independent,rawArt:raw,front,original,comparison,json:!!c?{file:'redesign/exports/cards.json',selector:'catalogId='+id,recordSha256:hash(JSON.stringify(c))}:null,visualAcceptance:v?.method??null},runtimeImplemented:false};
 });
 const complete=cards.filter(c=>c.completeForReview);
-const report={version:1,pass:failures.length===0,scope:646,authored:models.length,unauthored:646-models.length,compatibleJson:proposal.cards.length,
+const mechanicsTarget=json('redesign/full-library/workplan.json').mechanicsTarget?.version??null;
+const report={version:2,pass:failures.length===0,scope:646,authored:models.length,unauthored:646-models.length,compatibleJson:proposal.cards.length,
+ mechanicsTarget,mechanicsV2AuthoredProposals:models.filter(c=>c.mechanicsContract===mechanicsTarget).length,mechanicsV2RenderedProposals:complete.filter(c=>modelMap.get(c.catalogId)?.mechanicsContract===mechanicsTarget).length,
+ mechanicsV2LibraryApproved:false,mechanicsNote:'Completion counts artifact/format review gates. Legacy sequence/equipment designs remain pending combat-v2 migration; provisional pilots are not production or final balance approval. Revisions of already delivered IDs earn no new unique-card credit.',
  independentArtwork:art.artworks.length,renderedFronts:manifest.cards.filter(c=>c.pngReady).length,completeForReview:complete.length,
  additionalArtWithoutFront:cards.filter(c=>c.gates.standardArtwork&&!c.gates.renderedFront).length,
  pendingArt:cards.filter(c=>c.gates.authored&&!c.gates.rawArt).length,failures,

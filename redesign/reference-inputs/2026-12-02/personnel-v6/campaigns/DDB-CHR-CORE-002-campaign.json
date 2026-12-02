@@ -1,0 +1,771 @@
+{
+  "id": "campaign-002",
+  "title": "The Ceiling Shall Not Have Me",
+  "status": "proposed",
+  "nodes": [
+    {
+      "id": "002-chapter-1",
+      "order": 1,
+      "title": "Three Shows, One Chandelier",
+      "opponentId": "DDB-CHR-CORE-009",
+      "scene": "Dan discovers the Baron's triple-booking before an audience of furious coupon holders. A rehearsal duel decides which performer gets the first number; the loser must run the lights.",
+      "introLineId": "DDB-CHR-CORE-002-v3-091",
+      "victoryLineId": "DDB-CHR-CORE-002-v3-094",
+      "defeatLineId": "DDB-CHR-CORE-002-v3-097",
+      "requiresNode": null,
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "002-chapter-1",
+        "preMatch": [
+          {
+            "id": "002-chapter-1-setup",
+            "kind": "narration",
+            "text": "Dan tests a record while the Baron rehearses an entrance that occupies the entire stage and several imaginary balconies.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "002-chapter-1-opponent-intro",
+            "kind": "dialogue",
+            "text": "You sold the audience three finales, baby. I only brought one pair of hips.",
+            "speakerId": "DDB-CHR-CORE-009",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "002-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "002-chapter-1-hero-intro",
+            "kind": "dialogue",
+            "text": "Play something suitably imperial, Dan. The audience has been promised three of me.",
+            "speakerId": "DDB-CHR-CORE-002",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-002-v3-091",
+            "delivery": "spoken"
+          },
+          {
+            "id": "002-chapter-1-opponent-followup",
+            "kind": "dialogue",
+            "text": "And if you land in the drum kit again, I'm playing the rest of the evening with your cufflinks.",
+            "speakerId": "DDB-CHR-CORE-009",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "002-chapter-1",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "002-chapter-1-hero-victory",
+            "kind": "dialogue",
+            "text": "Fine. You get the closer. I shall be magnificent in the dark.",
+            "speakerId": "DDB-CHR-CORE-002",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-002-v3-094",
+            "delivery": "spoken"
+          },
+          {
+            "id": "002-chapter-1-opponent-victory",
+            "kind": "dialogue",
+            "text": "I'll save you a spotlight. A small, medically approved one.",
+            "speakerId": "DDB-CHR-CORE-009",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "002-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "002-chapter-1-hero-payoff",
+            "kind": "dialogue",
+            "text": "I am not the lighting technician. I am the monarch of illumination.",
+            "speakerId": "DDB-CHR-CORE-002",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "002-chapter-1",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "002-chapter-1-advance",
+            "kind": "action",
+            "text": "The performers divide the running order; the Baron is assigned the lighting cues with extravagant reluctance.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "002-chapter-1-hero-defeat",
+            "kind": "dialogue",
+            "text": "You beat me on the beat. That's an intolerable pun.",
+            "speakerId": "DDB-CHR-CORE-002",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-002-v3-097",
+            "delivery": "spoken"
+          },
+          {
+            "id": "002-chapter-1-opponent-defeat",
+            "kind": "dialogue",
+            "text": "You can have another number. Nobody gets another chandelier.",
+            "speakerId": "DDB-CHR-CORE-009",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "002-chapter-1",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "002-chapter-2"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "002-chapter-1",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "002-chapter-2",
+      "order": 2,
+      "title": "The Insured Landing",
+      "opponentId": "DDB-CHR-CORE-041",
+      "scene": "Wynn challenges him to land inside a small taped square without destroying Val's remaining ceiling bond. The bout tests controlled rotation rather than actual damage to the room.",
+      "introLineId": "DDB-CHR-CORE-002-v3-092",
+      "victoryLineId": "DDB-CHR-CORE-002-v3-095",
+      "defeatLineId": "DDB-CHR-CORE-002-v3-098",
+      "requiresNode": "002-chapter-1",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "002-chapter-2",
+        "preMatch": [
+          {
+            "id": "002-chapter-2-setup",
+            "kind": "narration",
+            "text": "Wynn has marked a square of tape on the stage. The Baron attempts to negotiate its borders.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "002-chapter-2-opponent-intro",
+            "kind": "dialogue",
+            "text": "That's your landing zone, not the founding of a new sovereign nation.",
+            "speakerId": "DDB-CHR-CORE-041",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "002-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "002-chapter-2-hero-intro",
+            "kind": "dialogue",
+            "text": "One square? My dear, that is a very small kingdom.",
+            "speakerId": "DDB-CHR-CORE-002",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-002-v3-092",
+            "delivery": "spoken"
+          },
+          {
+            "id": "002-chapter-2-opponent-followup",
+            "kind": "dialogue",
+            "text": "The floor doesn't owe you an apology. You owe the floor a twenty-dollar repair kit.",
+            "speakerId": "DDB-CHR-CORE-041",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "002-chapter-2",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "002-chapter-2-hero-victory",
+            "kind": "dialogue",
+            "text": "I landed! Nobody clap until the adjuster signs.",
+            "speakerId": "DDB-CHR-CORE-002",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-002-v3-095",
+            "delivery": "spoken"
+          },
+          {
+            "id": "002-chapter-2-opponent-victory",
+            "kind": "dialogue",
+            "text": "Congratulations. You've discovered the bottom half of a backflip.",
+            "speakerId": "DDB-CHR-CORE-041",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "002-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "002-chapter-2-hero-payoff",
+            "kind": "dialogue",
+            "text": "My dear, I have finally discovered restraint. It looks sensational in red.",
+            "speakerId": "DDB-CHR-CORE-002",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "002-chapter-2",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "002-chapter-2-advance",
+            "kind": "action",
+            "text": "Wynn checks the floor and offers a theatrical flourish that fits inside the square.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "002-chapter-2-hero-defeat",
+            "kind": "dialogue",
+            "text": "Oh. The square was not where I decided to put it.",
+            "speakerId": "DDB-CHR-CORE-002",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-002-v3-098",
+            "delivery": "spoken"
+          },
+          {
+            "id": "002-chapter-2-opponent-defeat",
+            "kind": "dialogue",
+            "text": "It's not a failed landing if you admit where you landed. Try again.",
+            "speakerId": "DDB-CHR-CORE-041",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "002-chapter-2",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "002-chapter-3"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "002-chapter-2",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "002-chapter-3",
+      "order": 3,
+      "title": "The Duet of Reduced Liability",
+      "opponentId": "DDB-CHR-CORE-009",
+      "scene": "The performers put on a genuine shared finale while Carl checks the booking refunds. A friendly spar doubles as choreography; both agree to let the band finish the show.",
+      "introLineId": "DDB-CHR-CORE-002-v3-093",
+      "victoryLineId": "DDB-CHR-CORE-002-v3-096",
+      "defeatLineId": "DDB-CHR-CORE-002-v3-099",
+      "requiresNode": "002-chapter-2",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "002-chapter-3",
+        "preMatch": [
+          {
+            "id": "002-chapter-3-setup",
+            "kind": "narration",
+            "text": "Dan sets out two microphones; Carl's refund ledger sits unopened at the side of the stage.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "002-chapter-3-opponent-intro",
+            "kind": "dialogue",
+            "text": "If you steal my solo, I'm replacing your entrance music with a toilet flushing.",
+            "speakerId": "DDB-CHR-CORE-009",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "002-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "002-chapter-3-hero-intro",
+            "kind": "dialogue",
+            "text": "No surprise solo. If I go up, you cue the lights. If I stay down, lie beautifully.",
+            "speakerId": "DDB-CHR-CORE-002",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-002-v3-093",
+            "delivery": "spoken"
+          },
+          {
+            "id": "002-chapter-3-opponent-followup",
+            "kind": "dialogue",
+            "text": "You get one entrance. Not three and an emergency appearance from the ceiling tiles.",
+            "speakerId": "DDB-CHR-CORE-009",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "002-chapter-3",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "002-chapter-3-hero-victory",
+            "kind": "dialogue",
+            "text": "A duet! The people adore us. The ceiling merely tolerates us.",
+            "speakerId": "DDB-CHR-CORE-002",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-002-v3-096",
+            "delivery": "spoken"
+          },
+          {
+            "id": "002-chapter-3-opponent-victory",
+            "kind": "dialogue",
+            "text": "Now that's a show. Nobody's deposit is being repossessed tonight.",
+            "speakerId": "DDB-CHR-CORE-009",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "002-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "002-chapter-3-hero-payoff",
+            "kind": "dialogue",
+            "text": "A standing ovation! How refreshing to receive one while standing.",
+            "speakerId": "DDB-CHR-CORE-002",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "002-chapter-3",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "002-chapter-3-advance",
+            "kind": "action",
+            "text": "They finish with a coordinated bow, and the third reservation is refunded instead of performed.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "002-chapter-3-hero-defeat",
+            "kind": "dialogue",
+            "text": "Take the bow, Dan. I'll bill the floor for artistic obstruction.",
+            "speakerId": "DDB-CHR-CORE-002",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-002-v3-099",
+            "delivery": "spoken"
+          },
+          {
+            "id": "002-chapter-3-opponent-defeat",
+            "kind": "dialogue",
+            "text": "Get up, darling. There's still room for you in the second number.",
+            "speakerId": "DDB-CHR-CORE-009",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "002-chapter-3",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "002-ending"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "002-chapter-3",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    }
+  ],
+  "openingLineId": "DDB-CHR-CORE-002-v3-090",
+  "endingLineId": "DDB-CHR-CORE-002-v3-100",
+  "reward": "Character foil (proposed; no gameplay bonus)",
+  "scriptVersion": 6,
+  "format": "linear_three_encounter_micro_campaign",
+  "contentStatus": "proposed_script_ready_for_review",
+  "estimatedPresentationSeconds": {
+    "opening": [
+      6,
+      12
+    ],
+    "preMatch": [
+      15,
+      25
+    ],
+    "victory": [
+      12,
+      22
+    ],
+    "defeat": [
+      6,
+      12
+    ],
+    "ending": [
+      6,
+      12
+    ],
+    "excludesCombat": true
+  },
+  "presentationPolicy": {
+    "advance": "tap_to_advance; optional auto-advance",
+    "skip": "allow skipping or replaying all story scenes",
+    "loss": "play defeat beats, then retry same node or exit; no irreversible story state change",
+    "match": "existing duel engine, no new combat rules, effects, unlocks or difficulty changes",
+    "sceneArt": "one still per bookend and encounter; reuse encounter still for intro, victory and defeat; no other art required",
+    "caption": "Narrator text and captions render in UI, never baked into image",
+    "mobile": "use object-fit contain; no hard crop; optional blurred fill behind letterbox"
+  },
+  "openingScene": {
+    "id": "002-opening",
+    "imageId": "002-opening",
+    "beats": [
+      {
+        "id": "002-opening-narration",
+        "kind": "narration",
+        "text": "The Baron opens three envelopes for the same evening and discovers the chandelier has a larger insurance policy than he does.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "002-opening-hero",
+        "kind": "dialogue",
+        "text": "Three reservations, one stage, no ceiling bond. Clearly a problem for a nobleman.",
+        "speakerId": "DDB-CHR-CORE-002",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-002-v3-090",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "endingScene": {
+    "id": "002-ending",
+    "imageId": "002-ending",
+    "beats": [
+      {
+        "id": "002-ending-narration",
+        "kind": "narration",
+        "text": "The Baron signs a stage invoice with a flourish large enough to qualify as a fourth performance.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "002-ending-hero",
+        "kind": "dialogue",
+        "text": "The last bow belongs to both of us. I shall take the second-to-last, third-to-last and fourth-to-last.",
+        "speakerId": "DDB-CHR-CORE-002",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-002-v3-100",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "artwork": [
+    {
+      "id": "002-opening",
+      "campaignId": "campaign-002",
+      "sceneType": "opening",
+      "title": "Opening",
+      "assetPath": "campaigns/002/002-opening.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "opening"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-002",
+          "name": "Baron von Backflip",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/baron-von-backflip.webp",
+          "repositoryPath": "app/assets/fighters/baron-von-backflip.webp",
+          "localFilename": "baron-von-backflip.webp",
+          "gitBlobSha": "b3b35607305a674e8b6c43d67475545592e7daaa"
+        }
+      ],
+      "visualBrief": "Empty variety stage, red velvet curtains, Baron examining three booking slips beneath an absurdly low chandelier.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Empty variety stage, red velvet curtains, Baron examining three booking slips beneath an absurdly low chandelier.\n\nCOMPOSITION: Establishing narrative tableau that shows the initiating problem, with the protagonist as the focus. Visually readable without words.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Baron von Backflip: Red tailcoat, bow tie, blond pompadour and magnificent curled mustache; one foot perpetually about to leave the floor.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Playbill cards, blacked-out understudy credits and a chandelier-shaped transition. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "002-chapter-1",
+      "campaignId": "campaign-002",
+      "sceneType": "encounter",
+      "title": "Three Shows, One Chandelier",
+      "assetPath": "campaigns/002/002-chapter-1.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-002",
+          "name": "Baron von Backflip",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/baron-von-backflip.webp",
+          "repositoryPath": "app/assets/fighters/baron-von-backflip.webp",
+          "localFilename": "baron-von-backflip.webp",
+          "gitBlobSha": "b3b35607305a674e8b6c43d67475545592e7daaa"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-009",
+          "name": "Disco Dojo Dan",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/disco-dojo-dan.webp",
+          "repositoryPath": "app/assets/fighters/disco-dojo-dan.webp",
+          "localFilename": "disco-dojo-dan.webp",
+          "gitBlobSha": "7fe93e0a614bdfd8dfedf6cd8f318f4655c6270a"
+        }
+      ],
+      "visualBrief": "Retro dance stage, Dan in gold dotted gi near record player, Baron gesturing grandly, dangling chandelier overhead.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Retro dance stage, Dan in gold dotted gi near record player, Baron gesturing grandly, dangling chandelier overhead.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Baron von Backflip: Red tailcoat, bow tie, blond pompadour and magnificent curled mustache; one foot perpetually about to leave the floor.\n- Disco Dojo Dan: Mustache, orange-tinted shades, afro, polka-dot golden bell-bottom gi. An actual disco veteran who fights on the beat.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Playbill cards, blacked-out understudy credits and a chandelier-shaped transition. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "002-chapter-2",
+      "campaignId": "campaign-002",
+      "sceneType": "encounter",
+      "title": "The Insured Landing",
+      "assetPath": "campaigns/002/002-chapter-2.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-002",
+          "name": "Baron von Backflip",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/baron-von-backflip.webp",
+          "repositoryPath": "app/assets/fighters/baron-von-backflip.webp",
+          "localFilename": "baron-von-backflip.webp",
+          "gitBlobSha": "b3b35607305a674e8b6c43d67475545592e7daaa"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-041",
+          "name": "Whirlwind Wynn",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/whirlwind-wynn.webp",
+          "repositoryPath": "app/assets/fighters/whirlwind-wynn.webp",
+          "localFilename": "whirlwind-wynn.webp",
+          "gitBlobSha": "359a5c2f58ae9e1d298ad1642c02b1df4eb455c7"
+        }
+      ],
+      "visualBrief": "Rehearsal gym, taped square clearly visible, Wynn poised beside Baron in tailcoat, ceiling intact.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Rehearsal gym, taped square clearly visible, Wynn poised beside Baron in tailcoat, ceiling intact.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Baron von Backflip: Red tailcoat, bow tie, blond pompadour and magnificent curled mustache; one foot perpetually about to leave the floor.\n- Whirlwind Wynn: Dark blue gi with teal trim and coral sash, spiral emblem, high braided ponytail, wind ribbons and raised spinning kick. Human rotational specialist.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Playbill cards, blacked-out understudy credits and a chandelier-shaped transition. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "002-chapter-3",
+      "campaignId": "campaign-002",
+      "sceneType": "encounter",
+      "title": "The Duet of Reduced Liability",
+      "assetPath": "campaigns/002/002-chapter-3.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-002",
+          "name": "Baron von Backflip",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/baron-von-backflip.webp",
+          "repositoryPath": "app/assets/fighters/baron-von-backflip.webp",
+          "localFilename": "baron-von-backflip.webp",
+          "gitBlobSha": "b3b35607305a674e8b6c43d67475545592e7daaa"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-009",
+          "name": "Disco Dojo Dan",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/disco-dojo-dan.webp",
+          "repositoryPath": "app/assets/fighters/disco-dojo-dan.webp",
+          "localFilename": "disco-dojo-dan.webp",
+          "gitBlobSha": "7fe93e0a614bdfd8dfedf6cd8f318f4655c6270a"
+        }
+      ],
+      "visualBrief": "Full disco stage, Baron and Dan under two equally sized spotlights, crowd silhouettes and sparkling intact chandelier.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Full disco stage, Baron and Dan under two equally sized spotlights, crowd silhouettes and sparkling intact chandelier.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Baron von Backflip: Red tailcoat, bow tie, blond pompadour and magnificent curled mustache; one foot perpetually about to leave the floor.\n- Disco Dojo Dan: Mustache, orange-tinted shades, afro, polka-dot golden bell-bottom gi. An actual disco veteran who fights on the beat.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Playbill cards, blacked-out understudy credits and a chandelier-shaped transition. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "002-ending",
+      "campaignId": "campaign-002",
+      "sceneType": "ending",
+      "title": "Ending",
+      "assetPath": "campaigns/002/002-ending.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "ending"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-002",
+          "name": "Baron von Backflip",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/baron-von-backflip.webp",
+          "repositoryPath": "app/assets/fighters/baron-von-backflip.webp",
+          "localFilename": "baron-von-backflip.webp",
+          "gitBlobSha": "b3b35607305a674e8b6c43d67475545592e7daaa"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-009",
+          "name": "Disco Dojo Dan",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/disco-dojo-dan.webp",
+          "repositoryPath": "app/assets/fighters/disco-dojo-dan.webp",
+          "localFilename": "disco-dojo-dan.webp",
+          "gitBlobSha": "7fe93e0a614bdfd8dfedf6cd8f318f4655c6270a"
+        }
+      ],
+      "visualBrief": "Backstage dressing room, two star mirrors, Baron and Dan smiling beside intact chandelier visible through doorway.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Backstage dressing room, two star mirrors, Baron and Dan smiling beside intact chandelier visible through doorway.\n\nCOMPOSITION: Warm, ironic closing tableau emphasizing the changed situation and visual payoff. Keep the protagonist recognizable and the key prop prominent.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Baron von Backflip: Red tailcoat, bow tie, blond pompadour and magnificent curled mustache; one foot perpetually about to leave the floor.\n- Disco Dojo Dan: Mustache, orange-tinted shades, afro, polka-dot golden bell-bottom gi. An actual disco veteran who fights on the beat.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Playbill cards, blacked-out understudy credits and a chandelier-shaped transition. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    }
+  ],
+  "scriptCounts": {
+    "encounters": 3,
+    "artPrompts": 5,
+    "newOpponentDialogue": 12,
+    "existingHeroDialogue": 11,
+    "totalDialogueCues": 26,
+    "narrativeCues": 8,
+    "totalBeats": 34,
+    "newHeroDialogue": 3
+  },
+  "rewardStatus": "Proposed character foil, no gameplay bonus; approval and implementation required.",
+  "presentation": {
+    "id": "presentation-002",
+    "style": "Playbill cards, blacked-out understudy credits and a chandelier-shaped transition.",
+    "assetPolicy": "text_and_existing_portraits_first",
+    "useExistingSceneArt": true,
+    "requiredNewImages": 0,
+    "intertitles": {
+      "opening": "Tonight's magnificent liability",
+      "nodes": {
+        "002-chapter-1": "Act 1 · Three Shows, One Chandelier",
+        "002-chapter-2": "Act 2 · The Insured Landing",
+        "002-chapter-3": "Act 3 · The Duet of Reduced Liability"
+      },
+      "ending": "Encore, with feet on the floor",
+      "postCredits": "Additional expense."
+    },
+    "allowSkip": true,
+    "respectReducedMotion": true,
+    "mode": "shared_story_runner_theme",
+    "mechanicalEffect": false,
+    "templateId": "playbill"
+  },
+  "postCredits": {
+    "id": "002-post-credits",
+    "unlock": {
+      "kind": "campaign_completed",
+      "fighterId": "DDB-CHR-CORE-002"
+    },
+    "optional": true,
+    "replayable": true,
+    "imageId": "002-ending",
+    "fallback": "existing_portrait_and_text",
+    "beats": [
+      {
+        "id": "002-post-credits-01",
+        "speakerId": null,
+        "kind": "narration",
+        "text": "A ceiling repair estimate arrives addressed to His Airborne Excellency. He hands it to his lawyer's empty chair and takes a very low bow.",
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      }
+    ],
+    "newArtworkRequired": false,
+    "relatedCaseFileIds": [
+      "case-last-dance"
+    ]
+  },
+  "rewardContract": {
+    "status": "proposed_cosmetic_only",
+    "existingRewardLabel": "Character foil (proposed; no gameplay bonus)",
+    "grantOnce": true,
+    "unlockOn": "final_victory_committed",
+    "requiresEngineApproval": true,
+    "gameplayBonus": false
+  },
+  "caseFileIds": [
+    "case-last-dance"
+  ],
+  "caseClues": [
+    {
+      "caseFileId": "case-last-dance",
+      "incidentId": "incident-last-dance",
+      "nodeId": "002-chapter-1",
+      "accountId": "incident-last-dance-account-002",
+      "unlock": {
+        "kind": "campaign_node_completed",
+        "fighterId": "DDB-CHR-CORE-002",
+        "nodeId": "002-chapter-1"
+      },
+      "presentation": "optional_text_clue_after_win",
+      "newArtworkRequired": false
+    }
+  ]
+}

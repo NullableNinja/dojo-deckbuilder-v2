@@ -1,0 +1,2672 @@
+{
+  "schemaVersion": 6,
+  "id": "DDB-CHR-CORE-027",
+  "name": "Paper Crane",
+  "status": "proposed_lore",
+  "portrait": {
+    "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/paper-crane.webp",
+    "repositoryPath": "app/assets/fighters/paper-crane.webp",
+    "source": "NullableNinja/dojo-deckbuilder@main",
+    "pathVerified": true,
+    "embedded": false,
+    "visuallyInspected": true,
+    "byteLength": 54446,
+    "gitBlobSha": "40cfd16f92930cb858a2bd90cee677ff7f335c3e",
+    "repositoryRevision": "a6744179d81c0d84ca58a904f60dd7340dce13f1",
+    "fallbackUrls": [
+      "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/main/app/assets/fighters/paper-crane.webp",
+      "https://cdn.jsdelivr.net/gh/NullableNinja/dojo-deckbuilder@main/app/assets/fighters/paper-crane.webp"
+    ]
+  },
+  "biography": {
+    "artEvidence": "Literal origami crane, angular paper wings, pointed beak, red headband and black belt. Body is folded paper, not a bird costume.",
+    "origin": "Paper Crane was folded from the thousandth sheet of a rejected tournament application. The folder wished that the next fighter would be judged on skill rather than paperwork, and the little bird unfolded itself into a surprisingly severe martial artist. Its wings are structural folds; the sharp beak is a crease made with such precision that the original application number is still visible inside. The headband is the only part not made from the application itself. It was given by an instructor who mistook the first autonomous bow for an act of submission and was corrected with a very crisp paper wing to the face.",
+    "innerLife": "Crane treats each fold as a choice that permanently influences the next one. Mr. Clip sees an unattached page as a problem; Crane sees one as the beginning of a new form. Doodle's careless wrinkles make Crane wince, but the two share a deep understanding of paper bodies. Ink Fist's permanent marks are frightening and beautiful, and Margo's stitched uniform is proof that different traditions can exist inside one shape. Crane has a secret fear of rain, not because it is embarrassing, but because a badly soaked body may never return to its original form.",
+    "campaignArc": "The office claims the old application was never approved and demands that Crane be flattened for archival storage. Crane must decide whether to preserve the exact folds that make it recognizable or risk unfolding enough to reveal the original wish. The campaign exposes a hidden appeal line inside one wing and establishes that a rejected application can become a person. At the end Crane adds an imperfect little crease on purpose, to remember that a life should not be frozen at the moment of its creation.",
+    "motivation": "Protect the right to change shape without being treated as invalid paperwork.",
+    "flaw": "Perfectionism makes a tiny wrinkle feel like a personal catastrophe.",
+    "speechPattern": "Elegant severe origami aphorisms punctuated by dry paper-related body horror and disdain for moisture.",
+    "signatureConcept": "Origami wings, paper-edge precision and creased red headband.",
+    "arcTitle": "The Thousandth Rejection",
+    "offMat": "Crane has an excellent memory for the sensation of being folded, but no memory of the hand that made the final crease. They keep a little weather journal, because rain is both a beautiful phenomenon and a very serious personal threat. Doodle has proposed waterproofing with crayon; Clip has proposed a laminated sleeve; Ink Fist has proposed a washable signature. Crane has accepted exactly none of these suggestions without testing them on a spare sheet first. Their carefully folded body is a choice, not a prison. Every new crease has a purpose, and the most frightening thing anybody can say is that the original sheet was more valuable before it became someone."
+  },
+  "dialogue": [
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "One fold, one decision. Yours was terrible.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-001",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Your guard has been creased in the wrong direction.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-002",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "You regard paper as disposable. I have read the warranty on your flesh. We are not so different.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-003",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "A paper cut is a small tragedy with an excellent memory.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-004",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Your angles are a complaint against the concept of paper.",
+      "source": "revised_v6",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-005",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "That stance would not survive one competent crease. I suspect neither would the person who taught it.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-006",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I have no bones. That is not permission to crumple me.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-007",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "You mistake a thin body for a weak one.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-008",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I did not fly here. I was meticulously assembled.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-009",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "My existence is a complaint that learned karate.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-010",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Do not mistake a crease for a wound.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-011",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Your intentions are as transparent as a wet receipt. I do not enjoy wet receipts.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-012",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "The shortest path between us is a very sharp line.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-013",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "One wet sleeve and I become a philosophical problem.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-014",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I am the original. The copy is flat.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-015",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "The wish that made me was not for a competent opponent, apparently.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-016",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "A crease is evidence of a choice. Your guard is evidence of several bad ones.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-017",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "You cannot cut my corner without admitting you missed the point.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-018",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "A single sheet has more possibilities than an entire folder of excuses.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-019",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "The paper remembers the fold. I remember the insult.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-020",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I have no feathers to ruffle. You can stop trying.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-021",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I am not a decoration on a restaurant ceiling.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-022",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Your posture has the dignity of a receipt left in the rain.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-023",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "The crease is deliberate. The wrinkle on your face is not.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-024",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Mind the crease.",
+      "source": "production_v1",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-025",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I fold. You crumple.",
+      "source": "production_v1",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-026",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "first_meeting",
+      "category": "general_trash_talk",
+      "text": "Bow carefully. We share a very thin world.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-027",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "first_meeting",
+      "category": "general_trash_talk",
+      "text": "Your name belongs on a page, not under my beak.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-028",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "first_meeting",
+      "category": "general_trash_talk",
+      "text": "I am Paper Crane. Not a craft activity.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-029",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "first_meeting",
+      "category": "general_trash_talk",
+      "text": "A polite bow, please. No one wishes to begin with an accidental crease.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-030",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rematch",
+      "category": "personality",
+      "text": "The previous fold still shapes this one.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-031",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rematch",
+      "category": "personality",
+      "text": "You returned with the same careless crease.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-032",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rematch",
+      "category": "personality",
+      "text": "I remember your hand. My wing remembers too.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-033",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rematch",
+      "category": "personality",
+      "text": "A new shape for an old argument.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-034",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rivalry_intro",
+      "category": "rivalry",
+      "text": "Clip, a page need not be held to be complete.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-026",
+      "id": "DDB-CHR-CORE-027-v3-035",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rivalry_intro",
+      "category": "rivalry",
+      "text": "I honor your loop. Do not attach it to my wing.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-026",
+      "id": "DDB-CHR-CORE-027-v3-036",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rivalry_intro",
+      "category": "rivalry",
+      "text": "You are not responsible for every loose sheet in the world.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-026",
+      "id": "DDB-CHR-CORE-027-v3-037",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rivalry_intro",
+      "category": "rivalry",
+      "text": "Doodle, that crease was a decision. The crayon was a surprise.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-010",
+      "id": "DDB-CHR-CORE-027-v3-038",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rivalry_intro",
+      "category": "rivalry",
+      "text": "You can draw a future without erasing the fold.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-010",
+      "id": "DDB-CHR-CORE-027-v3-039",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rivalry_intro",
+      "category": "rivalry",
+      "text": "Your margins are alive. Treat them accordingly.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-010",
+      "id": "DDB-CHR-CORE-027-v3-040",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rivalry_exchange",
+      "category": "rivalry",
+      "text": "You bend paper. I respect paper.",
+      "source": "production_v1",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-026",
+      "id": "DDB-CHR-CORE-027-v3-041",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "Ink, put the signature beside the original fold. Let both survive.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-016",
+      "id": "DDB-CHR-CORE-027-v3-042",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "Your stain is a record. I will not hide it.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-016",
+      "id": "DDB-CHR-CORE-027-v3-043",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "A correction may be permanent without being cruel.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-016",
+      "id": "DDB-CHR-CORE-027-v3-044",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "Margo, your two halves form a single deliberate shape.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-022",
+      "id": "DDB-CHR-CORE-027-v3-045",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "The alternate fold is not a second person.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-022",
+      "id": "DDB-CHR-CORE-027-v3-046",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "Keep the seam visible. It explains how you were made.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-022",
+      "id": "DDB-CHR-CORE-027-v3-047",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "tag_team",
+      "category": "alliance",
+      "text": "I make a wing. You make an opening.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-048",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "tag_team",
+      "category": "alliance",
+      "text": "Keep the ink clear of my headband.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-049",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "tag_team",
+      "category": "alliance",
+      "text": "We can change shape without losing the thread.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-050",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "boss_intro",
+      "category": "general_trash_talk",
+      "text": "Your empire is built on fragile sheets.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-051",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "boss_intro",
+      "category": "general_trash_talk",
+      "text": "Do not mistake my silence for an unapproved form.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-052",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "boss_intro",
+      "category": "general_trash_talk",
+      "text": "Your decree may be printed on expensive stock. It remains remarkably easy to fold.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-053",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "mirror_match",
+      "category": "personality",
+      "text": "Two thousandth cranes? The wish has a duplicate.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-054",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "mirror_match",
+      "category": "personality",
+      "text": "You are folded from a different page. I see it.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-055",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "mirror_match",
+      "category": "personality",
+      "text": "We cannot both claim the same original crease.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-056",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "combat",
+      "category": "response",
+      "text": "Valley fold.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-057",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "combat",
+      "category": "response",
+      "text": "Mountain fold.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-058",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "combat",
+      "category": "response",
+      "text": "An edge, properly used.",
+      "source": "revised_v6",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-059",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "combat",
+      "category": "response",
+      "text": "The fold holds. Kindly stop testing the stitching of my existence.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-060",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "combat",
+      "category": "response",
+      "text": "Unfold, precisely.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-061",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "taking_damage",
+      "category": "response",
+      "text": "That corner was important.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-062",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "taking_damage",
+      "category": "response",
+      "text": "My wing has an unauthorized crease.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-063",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "taking_damage",
+      "category": "response",
+      "text": "I need a dry surface.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-064",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "taking_damage",
+      "category": "response",
+      "text": "Do not pull. I am not a receipt.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-065",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "comeback",
+      "category": "response",
+      "text": "Your insult has poor construction.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-066",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "comeback",
+      "category": "response",
+      "text": "I will not flatten myself to suit your opinion.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-067",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "comeback",
+      "category": "response",
+      "text": "There is no elegance in that noise.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-068",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "comeback",
+      "category": "response",
+      "text": "Even a paper airplane has a better point.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-069",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "The form holds.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-070",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "The crease is complete.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-071",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "Do not crumple the verdict.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-072",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "I will bow. The paper will not tear.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-073",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "That is a shape I can live with.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-074",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "defeat",
+      "category": "response",
+      "text": "A new crease. I must learn its meaning.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-075",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "defeat",
+      "category": "response",
+      "text": "Please do not iron me.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-076",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "defeat",
+      "category": "response",
+      "text": "I have changed shape, not disappeared.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-077",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "defeat",
+      "category": "response",
+      "text": "I am not ruined. The sheet has acquired a new opinion about what shape it should be.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-078",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "philosophy",
+      "category": "philosophy_lore",
+      "text": "A form is a choice, not a prison.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-079",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "philosophy",
+      "category": "philosophy_lore",
+      "text": "An imperfect fold can carry a perfect intention.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-080",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "lore",
+      "category": "philosophy_lore",
+      "text": "I remember the wish, not the folder's name.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-081",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "lore",
+      "category": "philosophy_lore",
+      "text": "The original rejection number is inside my wing.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-082",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "lore",
+      "category": "philosophy_lore",
+      "text": "Clip believes I need him. I appreciate the offer, sometimes.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-083",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "I own an emergency umbrella. It is not a joke.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-084",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "The archive tried to laminate me. I objected violently.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-085",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "I have never been invited to a pool party twice.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-086",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "The original sheet once contained a notice of eviction.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-087",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "My headband is the only piece of me I can remove without a crisis.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-088",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "I fear a puddle more than a sword. The sword has never invited me to a pool party.",
+      "source": "revised_v5",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-027-v3-089",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_opening",
+      "category": "campaign",
+      "text": "They want to flatten the thousandth sheet. I have a different shape in mind.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "id": "DDB-CHR-CORE-027-v3-090",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_intro",
+      "category": "campaign",
+      "text": "Clip, my wings hold without your loop. Let me demonstrate.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-026",
+      "campaignNode": "027-chapter-1",
+      "id": "DDB-CHR-CORE-027-v3-091",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_intro",
+      "category": "campaign",
+      "text": "Ink, mark the margin. Do not mark the person.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-016",
+      "campaignNode": "027-chapter-2",
+      "id": "DDB-CHR-CORE-027-v3-092",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_intro",
+      "category": "campaign",
+      "text": "Margo, a seam and a crease are not defects.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-022",
+      "campaignNode": "027-chapter-3",
+      "id": "DDB-CHR-CORE-027-v3-093",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_victory",
+      "category": "campaign",
+      "text": "I am secure because I chose these folds.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-026",
+      "campaignNode": "027-chapter-1",
+      "id": "DDB-CHR-CORE-027-v3-094",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_victory",
+      "category": "campaign",
+      "text": "The signature confirms the wish. The wing is still mine.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-016",
+      "campaignNode": "027-chapter-2",
+      "id": "DDB-CHR-CORE-027-v3-095",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_victory",
+      "category": "campaign",
+      "text": "My application became a life. No clerk gets to undo it.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-022",
+      "campaignNode": "027-chapter-3",
+      "id": "DDB-CHR-CORE-027-v3-096",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_defeat",
+      "category": "campaign",
+      "text": "You can hold the page briefly. You may not hold me forever.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-026",
+      "campaignNode": "027-chapter-1",
+      "id": "DDB-CHR-CORE-027-v3-097",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_defeat",
+      "category": "campaign",
+      "text": "A difficult crease. Help me preserve it, please.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-016",
+      "campaignNode": "027-chapter-2",
+      "id": "DDB-CHR-CORE-027-v3-098",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_defeat",
+      "category": "campaign",
+      "text": "My shape is changing. That is not a surrender.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-022",
+      "campaignNode": "027-chapter-3",
+      "id": "DDB-CHR-CORE-027-v3-099",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_ending",
+      "category": "campaign",
+      "text": "The wish survives. The new crease is mine.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "id": "DDB-CHR-CORE-027-v3-100",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    }
+  ],
+  "relationships": [
+    {
+      "type": "professional_rival",
+      "title": "The Unfinished Crease",
+      "sharedHistory": "A living notebook doodle and a literal origami crane share paper bodies. Crane values deliberate structure; Doodle delights in improvisation and occasionally makes an eyebrow where no eyebrow belongs.",
+      "id": "rel-010-027",
+      "intensity": 2,
+      "existingRuntimeRivalryId": null,
+      "status": "proposed_lore",
+      "gameplayBonus": false,
+      "spoiler": false,
+      "futureTagTeamSynergy": null,
+      "sourceId": "DDB-CHR-CORE-027",
+      "targetId": "DDB-CHR-CORE-010",
+      "dialogueIds": [
+        "DDB-CHR-CORE-027-v3-038",
+        "DDB-CHR-CORE-027-v3-039",
+        "DDB-CHR-CORE-027-v3-040"
+      ],
+      "campaignNodeIds": [],
+      "conversationIds": [
+        "rel-010-027-banter-01",
+        "rel-010-027-banter-02"
+      ]
+    },
+    {
+      "type": "ally",
+      "title": "The Creased Signature",
+      "sharedHistory": "Crane's body carries an original folded record. Ink learns that a truthful correction can sit next to the crease without hiding the history that made it necessary.",
+      "id": "rel-016-027",
+      "intensity": 2,
+      "existingRuntimeRivalryId": null,
+      "status": "proposed_lore",
+      "gameplayBonus": false,
+      "spoiler": false,
+      "futureTagTeamSynergy": "Narrative cooperation candidate; no mechanical effect approved.",
+      "sourceId": "DDB-CHR-CORE-027",
+      "targetId": "DDB-CHR-CORE-016",
+      "dialogueIds": [
+        "DDB-CHR-CORE-027-v3-042",
+        "DDB-CHR-CORE-027-v3-043",
+        "DDB-CHR-CORE-027-v3-044"
+      ],
+      "campaignNodeIds": [
+        "027-chapter-2"
+      ],
+      "conversationIds": [
+        "rel-016-027-banter-01",
+        "rel-016-027-banter-02"
+      ]
+    },
+    {
+      "type": "ally",
+      "title": "The Unified Fold",
+      "sharedHistory": "Crane's many folds make one body; Margo's red and blue uniform joins two traditions. They understand that distinct origins need not become distinct people or invoices.",
+      "id": "rel-022-027",
+      "intensity": 2,
+      "existingRuntimeRivalryId": null,
+      "status": "proposed_lore",
+      "gameplayBonus": false,
+      "spoiler": false,
+      "futureTagTeamSynergy": "Narrative cooperation candidate; no mechanical effect approved.",
+      "sourceId": "DDB-CHR-CORE-027",
+      "targetId": "DDB-CHR-CORE-022",
+      "dialogueIds": [
+        "DDB-CHR-CORE-027-v3-045",
+        "DDB-CHR-CORE-027-v3-046",
+        "DDB-CHR-CORE-027-v3-047"
+      ],
+      "campaignNodeIds": [
+        "027-chapter-3"
+      ],
+      "conversationIds": [
+        "rel-022-027-banter-01",
+        "rel-022-027-banter-02"
+      ]
+    },
+    {
+      "type": "professional_rival",
+      "title": "Fold Versus Clip",
+      "sharedHistory": "An anthropomorphic paperclip with a retired document-help past debates a living origami crane. Clip believes in attachments; Crane believes a page can have a shape and purpose of its own.",
+      "id": "rel-026-027",
+      "intensity": 2,
+      "existingRuntimeRivalryId": "paper-trail",
+      "status": "proposed_lore",
+      "gameplayBonus": false,
+      "spoiler": false,
+      "futureTagTeamSynergy": null,
+      "sourceId": "DDB-CHR-CORE-027",
+      "targetId": "DDB-CHR-CORE-026",
+      "dialogueIds": [
+        "DDB-CHR-CORE-027-v3-035",
+        "DDB-CHR-CORE-027-v3-036",
+        "DDB-CHR-CORE-027-v3-037",
+        "DDB-CHR-CORE-027-v3-041"
+      ],
+      "campaignNodeIds": [
+        "027-chapter-1"
+      ],
+      "conversationIds": [
+        "rel-026-027-banter-01",
+        "rel-026-027-banter-02"
+      ]
+    }
+  ],
+  "campaign": {
+    "id": "campaign-027",
+    "title": "The Thousandth Rejection",
+    "status": "proposed",
+    "nodes": [
+      {
+        "id": "027-chapter-1",
+        "order": 1,
+        "title": "The Unattached Crane",
+        "opponentId": "DDB-CHR-CORE-026",
+        "scene": "Clip offers to secure Crane's application number. Crane challenges the idea that approval requires being fastened to another record.",
+        "introLineId": "DDB-CHR-CORE-027-v3-091",
+        "victoryLineId": "DDB-CHR-CORE-027-v3-094",
+        "defeatLineId": "DDB-CHR-CORE-027-v3-097",
+        "requiresNode": null,
+        "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+        "script": {
+          "imageId": "027-chapter-1",
+          "preMatch": [
+            {
+              "id": "027-chapter-1-setup",
+              "kind": "narration",
+              "text": "Clip offers a clasp to secure the application number. Crane moves its wing out of reach.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "narrator_caption"
+            },
+            {
+              "id": "027-chapter-1-opponent-intro",
+              "kind": "dialogue",
+              "text": "Would you like help becoming a legally recognizable bird? No? Excellent, I'm still learning.",
+              "speakerId": "DDB-CHR-CORE-026",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "027-chapter-1",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "027-chapter-1-hero-intro",
+              "kind": "dialogue",
+              "text": "Clip, my wings hold without your loop. Let me demonstrate.",
+              "speakerId": "DDB-CHR-CORE-027",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-027-v3-091",
+              "delivery": "spoken"
+            },
+            {
+              "id": "027-chapter-1-opponent-followup",
+              "kind": "dialogue",
+              "text": "It appears you are trying to remain unattached. I will resist the urge to issue three unsolicited tutorials.",
+              "speakerId": "DDB-CHR-CORE-026",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "027-chapter-1",
+              "source": "new_v5_campaign_script"
+            }
+          ],
+          "victory": [
+            {
+              "id": "027-chapter-1-hero-victory",
+              "kind": "dialogue",
+              "text": "I am secure because I chose these folds.",
+              "speakerId": "DDB-CHR-CORE-027",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-027-v3-094",
+              "delivery": "spoken"
+            },
+            {
+              "id": "027-chapter-1-opponent-victory",
+              "kind": "dialogue",
+              "text": "Your form is stable without my intervention. How personally offensive.",
+              "speakerId": "DDB-CHR-CORE-026",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "027-chapter-1",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "027-chapter-1-hero-payoff",
+              "kind": "dialogue",
+              "text": "One loose sheet. One intact fighter. A remarkably affordable miracle.",
+              "speakerId": "DDB-CHR-CORE-027",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "027-chapter-1",
+              "source": "new_v5_campaign_script"
+            },
+            {
+              "id": "027-chapter-1-advance",
+              "kind": "action",
+              "text": "The original number is recorded without fastening Crane to another file.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "stage_direction"
+            }
+          ],
+          "defeat": [
+            {
+              "id": "027-chapter-1-hero-defeat",
+              "kind": "dialogue",
+              "text": "You can hold the page briefly. You may not hold me forever.",
+              "speakerId": "DDB-CHR-CORE-027",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-027-v3-097",
+              "delivery": "spoken"
+            },
+            {
+              "id": "027-chapter-1-opponent-defeat",
+              "kind": "dialogue",
+              "text": "I can refrain from attaching you while you try again. Tremendous progress for me.",
+              "speakerId": "DDB-CHR-CORE-026",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "defeat",
+              "campaignNodeId": "027-chapter-1",
+              "source": "new_v4_campaign_script"
+            }
+          ],
+          "matchTransition": {
+            "onWin": {
+              "show": "victory",
+              "next": "027-chapter-2"
+            },
+            "onLoss": {
+              "show": "defeat",
+              "next": "027-chapter-1",
+              "allowRetry": true,
+              "allowExit": true,
+              "commitProgress": false
+            }
+          }
+        }
+      },
+      {
+        "id": "027-chapter-2",
+        "order": 2,
+        "title": "The Creased Signature",
+        "opponentId": "DDB-CHR-CORE-016",
+        "scene": "Ink Fist identifies the hidden appeal inside the wing. Crane must unfold just enough to reveal it without surrendering its body to the archive.",
+        "introLineId": "DDB-CHR-CORE-027-v3-092",
+        "victoryLineId": "DDB-CHR-CORE-027-v3-095",
+        "defeatLineId": "DDB-CHR-CORE-027-v3-098",
+        "requiresNode": "027-chapter-1",
+        "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+        "script": {
+          "imageId": "027-chapter-2",
+          "preMatch": [
+            {
+              "id": "027-chapter-2-setup",
+              "kind": "narration",
+              "text": "Ink Fist notices a hidden line tucked into the wing. He sets his inky hand well away from the delicate paper.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "narrator_caption"
+            },
+            {
+              "id": "027-chapter-2-opponent-intro",
+              "kind": "dialogue",
+              "text": "I can read the signature without flattening the witness. Hold the fold there.",
+              "speakerId": "DDB-CHR-CORE-016",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "027-chapter-2",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "027-chapter-2-hero-intro",
+              "kind": "dialogue",
+              "text": "Ink, mark the margin. Do not mark the person.",
+              "speakerId": "DDB-CHR-CORE-027",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-027-v3-092",
+              "delivery": "spoken"
+            },
+            {
+              "id": "027-chapter-2-opponent-followup",
+              "kind": "dialogue",
+              "text": "The signature is genuine, but it belongs beside the appeal. Not over the appeal.",
+              "speakerId": "DDB-CHR-CORE-016",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "027-chapter-2",
+              "source": "new_v5_campaign_script"
+            }
+          ],
+          "victory": [
+            {
+              "id": "027-chapter-2-hero-victory",
+              "kind": "dialogue",
+              "text": "The signature confirms the wish. The wing is still mine.",
+              "speakerId": "DDB-CHR-CORE-027",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-027-v3-095",
+              "delivery": "spoken"
+            },
+            {
+              "id": "027-chapter-2-opponent-victory",
+              "kind": "dialogue",
+              "text": "The appeal is original. I will not overwrite it.",
+              "speakerId": "DDB-CHR-CORE-016",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "027-chapter-2",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "027-chapter-2-hero-payoff",
+              "kind": "dialogue",
+              "text": "The ink may remain. It does not get to decide which direction my wings point.",
+              "speakerId": "DDB-CHR-CORE-027",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "027-chapter-2",
+              "source": "new_v5_campaign_script"
+            },
+            {
+              "id": "027-chapter-2-advance",
+              "kind": "action",
+              "text": "Crane reveals just enough of the hidden appeal without surrendering its shape.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "stage_direction"
+            }
+          ],
+          "defeat": [
+            {
+              "id": "027-chapter-2-hero-defeat",
+              "kind": "dialogue",
+              "text": "A difficult crease. Help me preserve it, please.",
+              "speakerId": "DDB-CHR-CORE-027",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-027-v3-098",
+              "delivery": "spoken"
+            },
+            {
+              "id": "027-chapter-2-opponent-defeat",
+              "kind": "dialogue",
+              "text": "The ink is dry. Nothing has been lost. Try the fold again.",
+              "speakerId": "DDB-CHR-CORE-016",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "defeat",
+              "campaignNodeId": "027-chapter-2",
+              "source": "new_v4_campaign_script"
+            }
+          ],
+          "matchTransition": {
+            "onWin": {
+              "show": "victory",
+              "next": "027-chapter-3"
+            },
+            "onLoss": {
+              "show": "defeat",
+              "next": "027-chapter-2",
+              "allowRetry": true,
+              "allowExit": true,
+              "commitProgress": false
+            }
+          }
+        }
+      },
+      {
+        "id": "027-chapter-3",
+        "order": 3,
+        "title": "One Sheet, Two Forms",
+        "opponentId": "DDB-CHR-CORE-022",
+        "scene": "Margo helps present a unified folded appeal to the tribunal. Their demonstration shows a revised form need not invalidate the original.",
+        "introLineId": "DDB-CHR-CORE-027-v3-093",
+        "victoryLineId": "DDB-CHR-CORE-027-v3-096",
+        "defeatLineId": "DDB-CHR-CORE-027-v3-099",
+        "requiresNode": "027-chapter-2",
+        "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+        "script": {
+          "imageId": "027-chapter-3",
+          "preMatch": [
+            {
+              "id": "027-chapter-3-setup",
+              "kind": "narration",
+              "text": "Margo brings the unified application bearing both schools' marks and aligns it with Crane's old appeal.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "narrator_caption"
+            },
+            {
+              "id": "027-chapter-3-opponent-intro",
+              "kind": "dialogue",
+              "text": "Two valid forms on one sheet. I can see why the office finds this spiritually upsetting.",
+              "speakerId": "DDB-CHR-CORE-022",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "027-chapter-3",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "027-chapter-3-hero-intro",
+              "kind": "dialogue",
+              "text": "Margo, a seam and a crease are not defects.",
+              "speakerId": "DDB-CHR-CORE-027",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-027-v3-093",
+              "delivery": "spoken"
+            },
+            {
+              "id": "027-chapter-3-opponent-followup",
+              "kind": "dialogue",
+              "text": "Both schools signed the same original. The office will not have a third chance to pretend there are two of me.",
+              "speakerId": "DDB-CHR-CORE-022",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "027-chapter-3",
+              "source": "new_v5_campaign_script"
+            }
+          ],
+          "victory": [
+            {
+              "id": "027-chapter-3-hero-victory",
+              "kind": "dialogue",
+              "text": "My application became a life. No clerk gets to undo it.",
+              "speakerId": "DDB-CHR-CORE-027",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-027-v3-096",
+              "delivery": "spoken"
+            },
+            {
+              "id": "027-chapter-3-opponent-victory",
+              "kind": "dialogue",
+              "text": "Both versions remain. Neither of us has to become a blank piece of paper.",
+              "speakerId": "DDB-CHR-CORE-022",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "027-chapter-3",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "027-chapter-3-hero-payoff",
+              "kind": "dialogue",
+              "text": "A new fold, not a new owner. Now may I go somewhere without a laminator?",
+              "speakerId": "DDB-CHR-CORE-027",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "027-chapter-3",
+              "source": "new_v5_campaign_script"
+            },
+            {
+              "id": "027-chapter-3-advance",
+              "kind": "action",
+              "text": "The tribunal recognizes the folded being as a person rather than an archival object.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "stage_direction"
+            }
+          ],
+          "defeat": [
+            {
+              "id": "027-chapter-3-hero-defeat",
+              "kind": "dialogue",
+              "text": "My shape is changing. That is not a surrender.",
+              "speakerId": "DDB-CHR-CORE-027",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-027-v3-099",
+              "delivery": "spoken"
+            },
+            {
+              "id": "027-chapter-3-opponent-defeat",
+              "kind": "dialogue",
+              "text": "The crease isn't a failure. Let's try another presentation.",
+              "speakerId": "DDB-CHR-CORE-022",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "defeat",
+              "campaignNodeId": "027-chapter-3",
+              "source": "new_v4_campaign_script"
+            }
+          ],
+          "matchTransition": {
+            "onWin": {
+              "show": "victory",
+              "next": "027-ending"
+            },
+            "onLoss": {
+              "show": "defeat",
+              "next": "027-chapter-3",
+              "allowRetry": true,
+              "allowExit": true,
+              "commitProgress": false
+            }
+          }
+        }
+      }
+    ],
+    "openingLineId": "DDB-CHR-CORE-027-v3-090",
+    "endingLineId": "DDB-CHR-CORE-027-v3-100",
+    "reward": "Character foil (proposed; no gameplay bonus)",
+    "scriptVersion": 6,
+    "format": "linear_three_encounter_micro_campaign",
+    "contentStatus": "proposed_script_ready_for_review",
+    "estimatedPresentationSeconds": {
+      "opening": [
+        6,
+        12
+      ],
+      "preMatch": [
+        15,
+        25
+      ],
+      "victory": [
+        12,
+        22
+      ],
+      "defeat": [
+        6,
+        12
+      ],
+      "ending": [
+        6,
+        12
+      ],
+      "excludesCombat": true
+    },
+    "presentationPolicy": {
+      "advance": "tap_to_advance; optional auto-advance",
+      "skip": "allow skipping or replaying all story scenes",
+      "loss": "play defeat beats, then retry same node or exit; no irreversible story state change",
+      "match": "existing duel engine, no new combat rules, effects, unlocks or difficulty changes",
+      "sceneArt": "one still per bookend and encounter; reuse encounter still for intro, victory and defeat; no other art required",
+      "caption": "Narrator text and captions render in UI, never baked into image",
+      "mobile": "use object-fit contain; no hard crop; optional blurred fill behind letterbox"
+    },
+    "openingScene": {
+      "id": "027-opening",
+      "imageId": "027-opening",
+      "beats": [
+        {
+          "id": "027-opening-narration",
+          "kind": "narration",
+          "text": "The archive requests that Crane be flattened to its original sheet dimensions. Crane regards this as a particularly rude form of storage.",
+          "speakerId": null,
+          "spoiler": true,
+          "delivery": "narrator_caption"
+        },
+        {
+          "id": "027-opening-hero",
+          "kind": "dialogue",
+          "text": "They want to flatten the thousandth sheet. I have a different shape in mind.",
+          "speakerId": "DDB-CHR-CORE-027",
+          "spoiler": true,
+          "sourceDialogueId": "DDB-CHR-CORE-027-v3-090",
+          "delivery": "spoken"
+        }
+      ]
+    },
+    "endingScene": {
+      "id": "027-ending",
+      "imageId": "027-ending",
+      "beats": [
+        {
+          "id": "027-ending-narration",
+          "kind": "narration",
+          "text": "Crane adds a tiny imperfect fold, deliberately. It is the first crease nobody ordered.",
+          "speakerId": null,
+          "spoiler": true,
+          "delivery": "narrator_caption"
+        },
+        {
+          "id": "027-ending-hero",
+          "kind": "dialogue",
+          "text": "The wish survives. The new crease is mine.",
+          "speakerId": "DDB-CHR-CORE-027",
+          "spoiler": true,
+          "sourceDialogueId": "DDB-CHR-CORE-027-v3-100",
+          "delivery": "spoken"
+        }
+      ]
+    },
+    "artwork": [
+      {
+        "id": "027-opening",
+        "campaignId": "campaign-027",
+        "sceneType": "opening",
+        "title": "Opening",
+        "assetPath": "campaigns/027/027-opening.webp",
+        "status": "prompt_ready_image_not_generated",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "preferredFormat": "webp",
+        "alternateFormat": "png",
+        "reuseFor": [
+          "opening"
+        ],
+        "referenceFighters": [
+          {
+            "fighterId": "DDB-CHR-CORE-027",
+            "name": "Paper Crane",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/paper-crane.webp",
+            "repositoryPath": "app/assets/fighters/paper-crane.webp",
+            "localFilename": "paper-crane.webp",
+            "gitBlobSha": "40cfd16f92930cb858a2bd90cee677ff7f335c3e"
+          }
+        ],
+        "visualBrief": "Quiet archive desk, literal origami crane in martial arts stance, flat storage envelope and red headband.",
+        "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Quiet archive desk, literal origami crane in martial arts stance, flat storage envelope and red headband.\n\nCOMPOSITION: Establishing narrative tableau that shows the initiating problem, with the protagonist as the focus. Visually readable without words.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Paper Crane: Literal origami crane, angular paper wings, pointed beak, red headband and black belt. Body is folded paper, not a bird costume.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Origami fold diagram cards, creases as transitions rather than literal body changes. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+        "generationPriority": "deferred_optional",
+        "requiredForCampaign": false,
+        "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+        "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+      },
+      {
+        "id": "027-chapter-1",
+        "campaignId": "campaign-027",
+        "sceneType": "encounter",
+        "title": "The Unattached Crane",
+        "assetPath": "campaigns/027/027-chapter-1.webp",
+        "status": "prompt_ready_image_not_generated",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "preferredFormat": "webp",
+        "alternateFormat": "png",
+        "reuseFor": [
+          "preMatch",
+          "victory",
+          "defeat"
+        ],
+        "referenceFighters": [
+          {
+            "fighterId": "DDB-CHR-CORE-027",
+            "name": "Paper Crane",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/paper-crane.webp",
+            "repositoryPath": "app/assets/fighters/paper-crane.webp",
+            "localFilename": "paper-crane.webp",
+            "gitBlobSha": "40cfd16f92930cb858a2bd90cee677ff7f335c3e"
+          },
+          {
+            "fighterId": "DDB-CHR-CORE-026",
+            "name": "Mr. Clip",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/mr-clip.webp",
+            "repositoryPath": "app/assets/fighters/mr-clip.webp",
+            "localFilename": "mr-clip.webp",
+            "gitBlobSha": "5a612737d2faea3ace9e56921e0254ef9f1eb330"
+          }
+        ],
+        "visualBrief": "Archive shelf, origami Crane and anthropomorphic silver paperclip with unclasped application.",
+        "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Archive shelf, origami Crane and anthropomorphic silver paperclip with unclasped application.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted. Mr. Clip is an original anthropomorphic silver paperclip martial artist, not a branded software mascot. No third-party iconography.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Paper Crane: Literal origami crane, angular paper wings, pointed beak, red headband and black belt. Body is folded paper, not a bird costume.\n- Mr. Clip: Literal anthropomorphic silver paperclip with angry eyebrows, white gi and black belt. No human backstory. Original fictional retired document-assistant mascot; avoid real software brand, exact catchphrases, or logos in player-facing material.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Origami fold diagram cards, creases as transitions rather than literal body changes. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+        "generationPriority": "deferred_optional",
+        "requiredForCampaign": false,
+        "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+        "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+      },
+      {
+        "id": "027-chapter-2",
+        "campaignId": "campaign-027",
+        "sceneType": "encounter",
+        "title": "The Creased Signature",
+        "assetPath": "campaigns/027/027-chapter-2.webp",
+        "status": "prompt_ready_image_not_generated",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "preferredFormat": "webp",
+        "alternateFormat": "png",
+        "reuseFor": [
+          "preMatch",
+          "victory",
+          "defeat"
+        ],
+        "referenceFighters": [
+          {
+            "fighterId": "DDB-CHR-CORE-027",
+            "name": "Paper Crane",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/paper-crane.webp",
+            "repositoryPath": "app/assets/fighters/paper-crane.webp",
+            "localFilename": "paper-crane.webp",
+            "gitBlobSha": "40cfd16f92930cb858a2bd90cee677ff7f335c3e"
+          },
+          {
+            "fighterId": "DDB-CHR-CORE-016",
+            "name": "Ink Fist",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/ink-fist.webp",
+            "repositoryPath": "app/assets/fighters/ink-fist.webp",
+            "localFilename": "ink-fist.webp",
+            "gitBlobSha": "046988aa983b36010bf1dac658a137a2d2a8f49b"
+          }
+        ],
+        "visualBrief": "Print desk, Crane partially opening one folded wing, Ink Fist observing with dark ink safely apart.",
+        "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Print desk, Crane partially opening one folded wing, Ink Fist observing with dark ink safely apart.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Paper Crane: Literal origami crane, angular paper wings, pointed beak, red headband and black belt. Body is folded paper, not a bird costume.\n- Ink Fist: Dark blue tattered gi, beard, literal black ink flowing over both fists and trailing around his body.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Origami fold diagram cards, creases as transitions rather than literal body changes. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+        "generationPriority": "deferred_optional",
+        "requiredForCampaign": false,
+        "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+        "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+      },
+      {
+        "id": "027-chapter-3",
+        "campaignId": "campaign-027",
+        "sceneType": "encounter",
+        "title": "One Sheet, Two Forms",
+        "assetPath": "campaigns/027/027-chapter-3.webp",
+        "status": "prompt_ready_image_not_generated",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "preferredFormat": "webp",
+        "alternateFormat": "png",
+        "reuseFor": [
+          "preMatch",
+          "victory",
+          "defeat"
+        ],
+        "referenceFighters": [
+          {
+            "fighterId": "DDB-CHR-CORE-027",
+            "name": "Paper Crane",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/paper-crane.webp",
+            "repositoryPath": "app/assets/fighters/paper-crane.webp",
+            "localFilename": "paper-crane.webp",
+            "gitBlobSha": "40cfd16f92930cb858a2bd90cee677ff7f335c3e"
+          },
+          {
+            "fighterId": "DDB-CHR-CORE-022",
+            "name": "Margo Two-Forms",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/margo-two-forms.webp",
+            "repositoryPath": "app/assets/fighters/margo-two-forms.webp",
+            "localFilename": "margo-two-forms.webp",
+            "gitBlobSha": "63f1c57d423c1db47372ee8e6fde664165fcb8c4"
+          }
+        ],
+        "visualBrief": "Hearing mat, Margo in split gi and origami Crane beside one folded appeal and two seals.",
+        "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Hearing mat, Margo in split gi and origami Crane beside one folded appeal and two seals.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Paper Crane: Literal origami crane, angular paper wings, pointed beak, red headband and black belt. Body is folded paper, not a bird costume.\n- Margo Two-Forms: Half cream/red and half teal/blue gi, split-color belt and shoes, opposed hand positions. Two fighting forms and literal duplicate paperwork.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Origami fold diagram cards, creases as transitions rather than literal body changes. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+        "generationPriority": "deferred_optional",
+        "requiredForCampaign": false,
+        "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+        "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+      },
+      {
+        "id": "027-ending",
+        "campaignId": "campaign-027",
+        "sceneType": "ending",
+        "title": "Ending",
+        "assetPath": "campaigns/027/027-ending.webp",
+        "status": "prompt_ready_image_not_generated",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "preferredFormat": "webp",
+        "alternateFormat": "png",
+        "reuseFor": [
+          "ending"
+        ],
+        "referenceFighters": [
+          {
+            "fighterId": "DDB-CHR-CORE-027",
+            "name": "Paper Crane",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/paper-crane.webp",
+            "repositoryPath": "app/assets/fighters/paper-crane.webp",
+            "localFilename": "paper-crane.webp",
+            "gitBlobSha": "40cfd16f92930cb858a2bd90cee677ff7f335c3e"
+          }
+        ],
+        "visualBrief": "Quiet windowsill, origami Crane with red headband and one small intentional crease, warm light on paper.",
+        "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Quiet windowsill, origami Crane with red headband and one small intentional crease, warm light on paper.\n\nCOMPOSITION: Warm, ironic closing tableau emphasizing the changed situation and visual payoff. Keep the protagonist recognizable and the key prop prominent.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Paper Crane: Literal origami crane, angular paper wings, pointed beak, red headband and black belt. Body is folded paper, not a bird costume.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Origami fold diagram cards, creases as transitions rather than literal body changes. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+        "generationPriority": "deferred_optional",
+        "requiredForCampaign": false,
+        "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+        "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+      }
+    ],
+    "scriptCounts": {
+      "encounters": 3,
+      "artPrompts": 5,
+      "newOpponentDialogue": 12,
+      "existingHeroDialogue": 11,
+      "totalDialogueCues": 26,
+      "narrativeCues": 8,
+      "totalBeats": 34,
+      "newHeroDialogue": 3
+    },
+    "rewardStatus": "Proposed character foil, no gameplay bonus; approval and implementation required.",
+    "presentation": {
+      "id": "presentation-027",
+      "style": "Origami fold diagram cards, creases as transitions rather than literal body changes.",
+      "assetPolicy": "text_and_existing_portraits_first",
+      "useExistingSceneArt": true,
+      "requiredNewImages": 0,
+      "intertitles": {
+        "opening": "Original fold under dispute",
+        "nodes": {
+          "027-chapter-1": "Fold 1 · The Unattached Crane",
+          "027-chapter-2": "Fold 2 · The Creased Signature",
+          "027-chapter-3": "Fold 3 · One Sheet, Two Forms"
+        },
+        "ending": "One shape, original words",
+        "postCredits": "A loose sheet."
+      },
+      "allowSkip": true,
+      "respectReducedMotion": true,
+      "mode": "shared_story_runner_theme",
+      "mechanicalEffect": false,
+      "templateId": "split"
+    },
+    "postCredits": {
+      "id": "027-post-credits",
+      "unlock": {
+        "kind": "campaign_completed",
+        "fighterId": "DDB-CHR-CORE-027"
+      },
+      "optional": true,
+      "replayable": true,
+      "imageId": "027-ending",
+      "fallback": "existing_portrait_and_text",
+      "beats": [
+        {
+          "id": "027-post-credits-01",
+          "speakerId": null,
+          "kind": "narration",
+          "text": "A loose sheet lands nearby. Crane leaves it untouched and waits for its owner to decide what it will become.",
+          "spoiler": true,
+          "delivery": "narrator_caption"
+        }
+      ],
+      "newArtworkRequired": false,
+      "relatedCaseFileIds": [
+        "case-unattached-original"
+      ]
+    },
+    "rewardContract": {
+      "status": "proposed_cosmetic_only",
+      "existingRewardLabel": "Character foil (proposed; no gameplay bonus)",
+      "grantOnce": true,
+      "unlockOn": "final_victory_committed",
+      "requiresEngineApproval": true,
+      "gameplayBonus": false
+    },
+    "caseFileIds": [
+      "case-unattached-original"
+    ],
+    "caseClues": [
+      {
+        "caseFileId": "case-unattached-original",
+        "incidentId": "incident-unattached-original",
+        "nodeId": "027-chapter-2",
+        "accountId": "incident-unattached-original-account-027",
+        "unlock": {
+          "kind": "campaign_node_completed",
+          "fighterId": "DDB-CHR-CORE-027",
+          "nodeId": "027-chapter-2"
+        },
+        "presentation": "optional_text_clue_after_win",
+        "newArtworkRequired": false
+      }
+    ]
+  },
+  "counts": {
+    "totalDialogue": 100,
+    "newDialogue": 97,
+    "contexts": {
+      "general": 26,
+      "first_meeting": 4,
+      "rematch": 4,
+      "rivalry_intro": 6,
+      "rivalry_exchange": 1,
+      "ally_intro": 6,
+      "tag_team": 3,
+      "boss_intro": 3,
+      "mirror_match": 3,
+      "combat": 5,
+      "taking_damage": 4,
+      "comeback": 4,
+      "victory": 5,
+      "defeat": 4,
+      "philosophy": 2,
+      "lore": 3,
+      "rare": 6,
+      "campaign_opening": 1,
+      "campaign_intro": 3,
+      "campaign_victory": 3,
+      "campaign_defeat": 3,
+      "campaign_ending": 1
+    },
+    "biographyWords": 398,
+    "relationshipCount": 4,
+    "campaignScriptDialogueCues": 26,
+    "campaignArtPrompts": 5,
+    "revisedDialogue": 8,
+    "reactiveDialogue": 10,
+    "authoredConversations": 8,
+    "revisedDialogueV6": 2
+  },
+  "coverage": {
+    "fighterId": "DDB-CHR-CORE-027",
+    "name": "Paper Crane",
+    "lines": 100,
+    "rivals": 2,
+    "allies": 2,
+    "relationships": 4,
+    "stages": 3,
+    "artPrompts": 5,
+    "cameos": [
+      {
+        "fighterId": "DDB-CHR-CORE-016",
+        "nodeId": "016-chapter-3",
+        "title": "The Folded Appeal"
+      },
+      {
+        "fighterId": "DDB-CHR-CORE-022",
+        "nodeId": "022-chapter-3",
+        "title": "The Unified Fold"
+      },
+      {
+        "fighterId": "DDB-CHR-CORE-026",
+        "nodeId": "026-chapter-1",
+        "title": "Fold Versus Clip"
+      },
+      {
+        "fighterId": "DDB-CHR-CORE-026",
+        "nodeId": "026-chapter-3",
+        "title": "The Last Unattached Page"
+      }
+    ],
+    "threads": [
+      "The impossible archive"
+    ],
+    "editedLines": 8,
+    "authoredConversations": 8,
+    "reactiveLines": 10,
+    "caseFiles": 1,
+    "incidents": 1,
+    "cardLoreLinks": 2,
+    "classifiedRecords": 2,
+    "postCredits": true,
+    "editedLinesV6": 2
+  },
+  "personalProfile": {
+    "public": {
+      "routine": "Sleeps in a dry cupboard with an archive of folding patterns.",
+      "greatestFear": "Rain, especially when someone calls it a minor inconvenience.",
+      "favoritePossession": "The first original crease that no later form could overwrite.",
+      "guiltyPleasure": "Judges elaborate napkin folds without eating the food.",
+      "favoriteSnackOrRitual": "A dry cup of symbolic tea; no liquid near the folds.",
+      "worstHabit": "Re-folds a loose napkin before its owner is finished.",
+      "embarrassingMemory": "Judged a napkin swan as an insult to the concept of a crane.",
+      "emergencyContact": {
+        "fighterId": "DDB-CHR-CORE-016",
+        "reason": "Ink Fist can preserve a correction without unfolding private testimony."
+      }
+    },
+    "classified": [
+      {
+        "id": "DDB-CHR-CORE-027-confidential-01",
+        "classification": "confidential",
+        "unlock": {
+          "kind": "campaign_completed",
+          "fighterId": "DDB-CHR-CORE-027"
+        },
+        "text": "The red headband was a scrap of paper that someone tied without asking; he chose to keep it.",
+        "spoiler": true
+      },
+      {
+        "id": "DDB-CHR-CORE-027-classified-01",
+        "classification": "highly_classified",
+        "unlock": {
+          "kind": "fighter_mastered",
+          "fighterId": "DDB-CHR-CORE-027",
+          "requiresCampaignCompleted": true
+        },
+        "text": "An old crease conceals part of a witness statement. It stays private unless the original author authorizes disclosure; unfold nothing to reveal it.",
+        "spoiler": true
+      }
+    ],
+    "voiceGuide": "elegant paper aphorisms, dry moisture dread, literal origami body",
+    "profileStatus": "proposed_lore"
+  },
+  "authoredConversations": [
+    {
+      "id": "rel-010-027-banter-01",
+      "relationshipId": "rel-010-027",
+      "fighters": [
+        "DDB-CHR-CORE-010",
+        "DDB-CHR-CORE-027"
+      ],
+      "context": "pre_match",
+      "variant": "first_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 0
+      },
+      "turns": [
+        {
+          "id": "rel-010-027-banter-01-turn-01",
+          "speakerId": "DDB-CHR-CORE-010",
+          "targetId": "DDB-CHR-CORE-027",
+          "text": "I added knees to my sketch of you.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-010-027-banter-01-turn-02",
+          "speakerId": "DDB-CHR-CORE-027",
+          "targetId": "DDB-CHR-CORE-010",
+          "text": "I have creases, not knees.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-010-027-banter-01-turn-03",
+          "speakerId": "DDB-CHR-CORE-010",
+          "targetId": "DDB-CHR-CORE-027",
+          "text": "Well, now the knees have a backstory.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-010-027-banter-02",
+      "relationshipId": "rel-010-027",
+      "fighters": [
+        "DDB-CHR-CORE-010",
+        "DDB-CHR-CORE-027"
+      ],
+      "context": "pre_match",
+      "variant": "rematch_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 1
+      },
+      "turns": [
+        {
+          "id": "rel-010-027-banter-02-turn-01",
+          "speakerId": "DDB-CHR-CORE-027",
+          "targetId": "DDB-CHR-CORE-010",
+          "text": "A blank page is not an unfinished person.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-010-027-banter-02-turn-02",
+          "speakerId": "DDB-CHR-CORE-010",
+          "targetId": "DDB-CHR-CORE-027",
+          "text": "It can be a really good dinosaur, though.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-010-027-banter-02-turn-03",
+          "speakerId": "DDB-CHR-CORE-027",
+          "targetId": "DDB-CHR-CORE-010",
+          "text": "If the page chooses.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-016-027-banter-01",
+      "relationshipId": "rel-016-027",
+      "fighters": [
+        "DDB-CHR-CORE-016",
+        "DDB-CHR-CORE-027"
+      ],
+      "context": "pre_match",
+      "variant": "first_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 0
+      },
+      "turns": [
+        {
+          "id": "rel-016-027-banter-01-turn-01",
+          "speakerId": "DDB-CHR-CORE-016",
+          "targetId": "DDB-CHR-CORE-027",
+          "text": "A crease does not invalidate the words.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-016-027-banter-01-turn-02",
+          "speakerId": "DDB-CHR-CORE-027",
+          "targetId": "DDB-CHR-CORE-016",
+          "text": "Nor does ink create their truth.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-016-027-banter-01-turn-03",
+          "speakerId": "DDB-CHR-CORE-016",
+          "targetId": "DDB-CHR-CORE-027",
+          "text": "Then we preserve both.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-016-027-banter-02",
+      "relationshipId": "rel-016-027",
+      "fighters": [
+        "DDB-CHR-CORE-016",
+        "DDB-CHR-CORE-027"
+      ],
+      "context": "pre_match",
+      "variant": "rematch_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 1
+      },
+      "turns": [
+        {
+          "id": "rel-016-027-banter-02-turn-01",
+          "speakerId": "DDB-CHR-CORE-027",
+          "targetId": "DDB-CHR-CORE-016",
+          "text": "My fold obscures a line.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-016-027-banter-02-turn-02",
+          "speakerId": "DDB-CHR-CORE-016",
+          "targetId": "DDB-CHR-CORE-027",
+          "text": "I can write beside it.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-016-027-banter-02-turn-03",
+          "speakerId": "DDB-CHR-CORE-027",
+          "targetId": "DDB-CHR-CORE-016",
+          "text": "Write nothing that makes the crease disappear.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-022-027-banter-01",
+      "relationshipId": "rel-022-027",
+      "fighters": [
+        "DDB-CHR-CORE-022",
+        "DDB-CHR-CORE-027"
+      ],
+      "context": "pre_match",
+      "variant": "first_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 0
+      },
+      "turns": [
+        {
+          "id": "rel-022-027-banter-01-turn-01",
+          "speakerId": "DDB-CHR-CORE-022",
+          "targetId": "DDB-CHR-CORE-027",
+          "text": "My two forms have produced three invoices.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-022-027-banter-01-turn-02",
+          "speakerId": "DDB-CHR-CORE-027",
+          "targetId": "DDB-CHR-CORE-022",
+          "text": "A sheet can be folded twice without becoming three sheets.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-022-027-banter-01-turn-03",
+          "speakerId": "DDB-CHR-CORE-022",
+          "targetId": "DDB-CHR-CORE-027",
+          "text": "Somebody explain that to the copier.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-022-027-banter-02",
+      "relationshipId": "rel-022-027",
+      "fighters": [
+        "DDB-CHR-CORE-022",
+        "DDB-CHR-CORE-027"
+      ],
+      "context": "pre_match",
+      "variant": "rematch_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 1
+      },
+      "turns": [
+        {
+          "id": "rel-022-027-banter-02-turn-01",
+          "speakerId": "DDB-CHR-CORE-027",
+          "targetId": "DDB-CHR-CORE-022",
+          "text": "You wear two colors. You are one person.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-022-027-banter-02-turn-02",
+          "speakerId": "DDB-CHR-CORE-022",
+          "targetId": "DDB-CHR-CORE-027",
+          "text": "And you have eight creases. You're one crane.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-022-027-banter-02-turn-03",
+          "speakerId": "DDB-CHR-CORE-027",
+          "targetId": "DDB-CHR-CORE-022",
+          "text": "A beautifully unnecessary calculation.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-026-027-banter-01",
+      "relationshipId": "rel-026-027",
+      "fighters": [
+        "DDB-CHR-CORE-026",
+        "DDB-CHR-CORE-027"
+      ],
+      "context": "pre_match",
+      "variant": "first_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 0
+      },
+      "turns": [
+        {
+          "id": "rel-026-027-banter-01-turn-01",
+          "speakerId": "DDB-CHR-CORE-026",
+          "targetId": "DDB-CHR-CORE-027",
+          "text": "I could keep your folds together.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-026-027-banter-01-turn-02",
+          "speakerId": "DDB-CHR-CORE-027",
+          "targetId": "DDB-CHR-CORE-026",
+          "text": "My folds are not an error condition.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-026-027-banter-01-turn-03",
+          "speakerId": "DDB-CHR-CORE-026",
+          "targetId": "DDB-CHR-CORE-027",
+          "text": "Fine. Remain an unsupported document.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-026-027-banter-02",
+      "relationshipId": "rel-026-027",
+      "fighters": [
+        "DDB-CHR-CORE-026",
+        "DDB-CHR-CORE-027"
+      ],
+      "context": "pre_match",
+      "variant": "rematch_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 1
+      },
+      "turns": [
+        {
+          "id": "rel-026-027-banter-02-turn-01",
+          "speakerId": "DDB-CHR-CORE-027",
+          "targetId": "DDB-CHR-CORE-026",
+          "text": "You are shaped to hold pages. I have shaped my own.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-026-027-banter-02-turn-02",
+          "speakerId": "DDB-CHR-CORE-026",
+          "targetId": "DDB-CHR-CORE-027",
+          "text": "Would you like me to improve the crease?",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-026-027-banter-02-turn-03",
+          "speakerId": "DDB-CHR-CORE-027",
+          "targetId": "DDB-CHR-CORE-026",
+          "text": "I would like you to stop offering.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    }
+  ],
+  "reactiveDialogue": [
+    {
+      "id": "DDB-CHR-CORE-027-v6-reactive-first_win",
+      "fighterId": "DDB-CHR-CORE-027",
+      "triggerId": "first_win",
+      "event": "post_win",
+      "text": "First fold. A shape of my own.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-027-v6-reactive-loss_streak",
+      "fighterId": "DDB-CHR-CORE-027",
+      "triggerId": "loss_streak",
+      "event": "post_loss",
+      "text": "Do not repeat a crease until the sheet tears.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-027-v6-reactive-rival_win_streak",
+      "fighterId": "DDB-CHR-CORE-027",
+      "triggerId": "rival_win_streak",
+      "event": "post_win",
+      "text": "The same paper cuts from the same page.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-027-v6-reactive-one_hp_win",
+      "fighterId": "DDB-CHR-CORE-027",
+      "triggerId": "one_hp_win",
+      "event": "post_win",
+      "text": "One edge remains. Do not wet it.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-027-v6-reactive-defensive_opponent",
+      "fighterId": "DDB-CHR-CORE-027",
+      "triggerId": "defensive_opponent",
+      "event": "in_match",
+      "text": "A sealed envelope cannot fight.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-027-v6-reactive-long_match",
+      "fighterId": "DDB-CHR-CORE-027",
+      "triggerId": "long_match",
+      "event": "in_match",
+      "text": "The page has yellowed during your hesitation.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-027-v6-reactive-mastered_opponent",
+      "fighterId": "DDB-CHR-CORE-027",
+      "triggerId": "mastered_opponent",
+      "event": "post_win",
+      "text": "A fine seal. A poor fold.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-027-v6-reactive-opponent_campaign_complete",
+      "fighterId": "DDB-CHR-CORE-027",
+      "triggerId": "opponent_campaign_complete",
+      "event": "pre_match",
+      "text": "I read the visible words. The hidden crease is yours.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-027-v6-reactive-returning_player",
+      "fighterId": "DDB-CHR-CORE-027",
+      "triggerId": "returning_player",
+      "event": "pre_match",
+      "text": "The page returned dry. Welcome.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-027-v6-reactive-comeback_win",
+      "fighterId": "DDB-CHR-CORE-027",
+      "triggerId": "comeback_win",
+      "event": "post_win",
+      "text": "A new fold. The old one stays.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    }
+  ],
+  "incidentIds": [
+    "incident-unattached-original"
+  ],
+  "caseFileIds": [
+    "case-unattached-original"
+  ],
+  "cardLoreLinks": [
+    {
+      "id": "card-lore-027-def-core-045",
+      "fighterId": "DDB-CHR-CORE-027",
+      "cardCatalogId": "DDB-DEF-CORE-045",
+      "cardNameHint": "Swan Wing Guard",
+      "relationship": "practitioner",
+      "lore": "Lin compares the depicted form with the crane's angular folded wings; the archive does not claim he is a swan.",
+      "evidence": {
+        "repository": "NullableNinja/dojo-deckbuilder",
+        "ref": "main",
+        "artPath": "app/assets/cards/defenses/ddb-def-core-045_swan-wing-guard.webp",
+        "artFilenameListed": true,
+        "canonicalCatalogMembershipVerified": false
+      },
+      "status": "proposed_pending_canonical_catalog_validation",
+      "mechanicalEffect": false,
+      "unlock": {
+        "kind": "fighter_discovered",
+        "fighterId": "DDB-CHR-CORE-027"
+      }
+    },
+    {
+      "id": "card-lore-027-cmb-core-044",
+      "fighterId": "DDB-CHR-CORE-027",
+      "cardCatalogId": "DDB-CMB-CORE-044",
+      "cardNameHint": "Swan Song",
+      "relationship": "namesake",
+      "lore": "The show program called the paper being's farewell exhibition by the wrong bird name. Crane kept the program as evidence.",
+      "evidence": {
+        "repository": "NullableNinja/dojo-deckbuilder",
+        "ref": "main",
+        "artPath": "app/assets/cards/combos/ddb-cmb-core-044_swan-song.webp",
+        "artFilenameListed": true,
+        "canonicalCatalogMembershipVerified": false
+      },
+      "status": "proposed_pending_canonical_catalog_validation",
+      "mechanicalEffect": false,
+      "unlock": {
+        "kind": "fighter_discovered",
+        "fighterId": "DDB-CHR-CORE-027"
+      }
+    }
+  ]
+}

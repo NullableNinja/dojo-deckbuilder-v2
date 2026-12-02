@@ -49,6 +49,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Commit up to two real equipment activations, then recover one only if the audit succeeds.",
         "Playtest Focus": "A failed Block leaves both assets exhausted; exhausted equipment cannot pay again.",
+        "Trigger / Requirement": "BEFORE COMBAT",
+        "Limit": "AUDIT TWO ASSETS",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -102,6 +104,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Trade one point of counterattack power for a different route around Armor.",
         "Playtest Focus": "High-only protection; no extra Reversal, and changing zones costs power.",
+        "Trigger / Requirement": "AFTER RESOLVING",
+        "Limit": "CHANGE THE ROUTE",
         "Guard": "3"
       },
       "deck": "Technique Deck",
@@ -134,6 +138,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Accept a narrowly measured glancing Hit for a better hand.",
         "Playtest Focus": "Zero damage gives no draw; two or more damage misses the tolerance too.",
+        "Trigger / Requirement": "AFTER DAMAGE",
+        "Limit": "EXACTLY ONE POINT",
         "Guard": "2"
       },
       "buildPaths": [
@@ -189,6 +195,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Take the workbook's draw-first experiment and let the actual draw determine what can be filed back.",
         "Playtest Focus": "Narrower coverage and higher cost than the original candidate; recursion needs a matching type still in discard.",
+        "Trigger / Requirement": "AFTER RESOLVING",
+        "Limit": "DRAW FIRST, MATCH THE TYPE",
         "Guard": "2"
       },
       "buildPaths": [
@@ -267,6 +275,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Keep a known High answer by filing away a different guard.",
         "Playtest Focus": "Requires another Defense in hand and gains no net hand size. Low and Mid strikes bypass it.",
+        "Trigger / Requirement": "IF BLOCKED",
+        "Limit": "KEEP THE ORIGINAL",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -322,6 +332,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Turn a caught Kick into an old Low technique without spending another hand card.",
         "Playtest Focus": "Only a blocked Kick qualifies; the normal once-per-round Reversal must remain unused.",
+        "Trigger / Requirement": "IF A KICK IS BLOCKED",
+        "Limit": "REOPEN AN OLD COUNTER",
         "Guard": "3"
       },
       "deck": "Technique Deck",
@@ -354,6 +366,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Record the exact Weapon that contributed and contain it for later strikes.",
         "Playtest Focus": "No bonus against unarmed strikes; it suppresses only one Weapon, against one fighter, for one turn.",
+        "Trigger / Requirement": "AGAINST A WEAPON",
+        "Limit": "DOCUMENT ONE SOURCE",
         "Guard": "2"
       },
       "buildPaths": [
@@ -432,6 +446,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Convert a real offensive card into a large emergency guard.",
         "Playtest Focus": "Costs an Attack, offers no printed Focus, and gives up the round's remaining counterattack permission.",
+        "Trigger / Requirement": "BEFORE COMBAT",
+        "Limit": "COUNTERARGUMENT WAIVED",
         "Guard": "3"
       },
       "deck": "Technique Deck",
@@ -489,6 +505,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use a heavy sender's printed power to strengthen a real Attack from your own hand.",
         "Playtest Focus": "Needs a full Block, unused normal Reversal, and your own legal Attack; low printed Power offers little.",
+        "Trigger / Requirement": "IF BLOCKED",
+        "Limit": "BORROW THEIR PRINTED POWER",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -542,6 +560,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use a real low Block to replace dead paperwork and reorder one future draw.",
         "Playtest Focus": "Needs Junk in hand and a successful Block; it destroys nothing.",
+        "Trigger / Requirement": "IF BLOCKED",
+        "Limit": "CLEAR ONE BAD HABIT",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -597,6 +617,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend the actual round-limited counterattack opportunity on short-term structure.",
         "Playtest Focus": "No counterattack follows, and bypassing Character DEF still answers the temporary brace.",
+        "Trigger / Requirement": "IF BLOCKED",
+        "Limit": "SPEND THE COUNTER TO BRACE",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -629,6 +651,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Close one future approach while leaving another clear route.",
         "Playtest Focus": "The attacker can switch zones or wait for expiry; the mark protects only the original fighter.",
+        "Trigger / Requirement": "IF BLOCKED",
+        "Limit": "BARRICADE ONE OTHER ZONE",
         "Guard": "2"
       },
       "buildPaths": [
@@ -684,6 +708,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Find a real replacement guard from a small inspection packet.",
         "Playtest Focus": "Guard 1 needs help; the packet can contain no Defense, and selecting a card is not drawing it.",
+        "Trigger / Requirement": "IF BLOCKED",
+        "Limit": "INSPECT THREE COPIES",
         "Guard": "1"
       },
       "buildPaths": [
@@ -762,6 +788,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Borrow two hand cards as walls, knowing that only one is recoverable.",
         "Playtest Focus": "No printed Focus, fewer cards available for later defenses, and a real loss if two cards were stored.",
+        "Trigger / Requirement": "BEFORE COMBAT",
+        "Limit": "TWO TEMPORARY WALLS",
         "Guard": "3"
       },
       "deck": "Technique Deck",
@@ -817,6 +845,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Claim a bigger discount for permanent office hardware than for another technique.",
         "Playtest Focus": "Needs a Block, buys only one card, and expires at the next Hide.",
+        "Trigger / Requirement": "IF BLOCKED",
+        "Limit": "FILE ONE PURCHASE CLAIM",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -849,6 +879,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use the original for immediate cover or file two copies for later strikes.",
         "Playtest Focus": "The future Barrier arrives after damage and absorbs no direct/status HP loss.",
+        "Trigger / Requirement": "BEFORE COMBAT",
+        "Limit": "ORIGINAL NOW OR TWO COPIES",
         "Guard": "1"
       },
       "buildPaths": [
@@ -904,6 +936,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Save the final notice for the point when your defensive hand is nearly empty.",
         "Playtest Focus": "Only Guard 1 in a large hand; returning to the deck delays discard-pile recovery.",
+        "Trigger / Requirement": "BEFORE COMBAT",
+        "Limit": "TWO CARDS OR FEWER",
         "Guard": "1"
       },
       "buildPaths": [
@@ -959,6 +993,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Turn one activation into a better guard, then optionally pack the asset for your next turn.",
         "Playtest Focus": "Requires ready Equipment; returning Armor removes its protection from later strikes.",
+        "Trigger / Requirement": "BEFORE COMBAT",
+        "Limit": "FOLD ONE EQUIPPED TOOL",
         "Guard": "2"
       },
       "buildPaths": [
@@ -1037,6 +1073,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Show that an offensive hand has only this one defensive answer.",
         "Playtest Focus": "Exposes your remaining hand and gains no bonus while another Defense remains.",
+        "Trigger / Requirement": "BEFORE COMBAT",
+        "Limit": "PROVE NO GUARDS ARE LEFT",
         "Guard": "1"
       },
       "deck": "Technique Deck",
@@ -1092,6 +1130,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Convert a real Armor asset into a large one-strike Guard contribution.",
         "Playtest Focus": "Destroys purchased protection and leaves later strikes exposed; a Guard cap can still answer it.",
+        "Trigger / Requirement": "BEFORE COMBAT",
+        "Limit": "BREAK THE SHELL TO BRACE",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -1124,6 +1164,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Arrange a credible top card before submitting to a budget-versus-power inspection.",
         "Playtest Focus": "A cheap or empty top card gives no bonus; neither ATK nor Weapons make the printed comparison larger.",
+        "Trigger / Requirement": "BEFORE COMBAT",
+        "Limit": "COMPARE COST TO POWER",
         "Guard": "2"
       },
       "buildPaths": [
@@ -1202,6 +1244,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Convert an offensive hand card into a specific discarded answer.",
         "Playtest Focus": "Spends an Attack and cannot recover this Defense itself.",
+        "Trigger / Requirement": "AFTER RESOLVING",
+        "Limit": "EXCHANGE OFFENSE FOR COVER",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -1257,6 +1301,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Remove one unused Tempo opportunity or filter against an opponent who already spent it.",
         "Playtest Focus": "Does nothing beyond Guard against a non-Kick; it never refreshes your own Tempo.",
+        "Trigger / Requirement": "IF A KICK IS BLOCKED",
+        "Limit": "USE UP THE TRANSFER",
         "Guard": "3"
       },
       "deck": "Technique Deck",
@@ -1312,6 +1358,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Lower one point of protection to choose a new hand card after combat.",
         "Playtest Focus": "The inspection can turn a Block into a Hit; an empty deck may yield no card.",
+        "Trigger / Requirement": "BEFORE COMBAT",
+        "Limit": "LOWER THE SCREEN TO LOOK",
         "Guard": "3"
       },
       "deck": "Technique Deck",
@@ -1344,6 +1392,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend the round's Tempo on a slow fighter instead of saving it for offense.",
         "Playtest Focus": "Without unused, legal Tempo this is only Guard 1; Static Shock still prohibits the spend.",
+        "Trigger / Requirement": "BEFORE COMBAT",
+        "Limit": "SPEND THE LAST TRANSFER",
         "Guard": "1"
       },
       "buildPaths": [
@@ -1422,6 +1472,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use the opened packet to retire one actual piece of starter baggage.",
         "Playtest Focus": "Needs a Block and Junk in the inspected packet; it neither draws nor rearranges the remaining cards.",
+        "Trigger / Requirement": "IF BLOCKED",
+        "Limit": "TRIM ONE BAD HABIT",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -1477,6 +1529,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Share a controlled glancing Hit instead of requiring a full Block.",
         "Playtest Focus": "You still take the damage, and heavy Hits or full Blocks return nothing.",
+        "Trigger / Requirement": "AFTER DAMAGE",
+        "Limit": "SHARE A GLANCING LOSS",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -1532,6 +1586,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Pack an offensive tool to buy protection now and an Equip option next turn.",
         "Playtest Focus": "Loses the Weapon's current passive text and ATK bonus immediately; zero-Hand Weapons give no bonus.",
+        "Trigger / Requirement": "BEFORE COMBAT",
+        "Limit": "PACK ONE LONG TOOL",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -1564,6 +1620,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Hold back a usable supply as proof that the lid has something to protect.",
         "Playtest Focus": "Needs a real Consumable in hand and prevents using it as a Reaction during this combat.",
+        "Trigger / Requirement": "BEFORE COMBAT",
+        "Limit": "SHOW YOUR LUNCH",
         "Guard": "2"
       },
       "buildPaths": [
@@ -1642,6 +1700,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Stop the last point rather than pretending a tiny form can stop a heavy strike.",
         "Playtest Focus": "Two or more remaining damage passes through unchanged; only High is covered.",
+        "Trigger / Requirement": "AFTER OTHER PREVENTION",
+        "Limit": "PREVENT THE LAST POINT",
         "Guard": "1"
       },
       "deck": "Technique Deck",
@@ -1674,6 +1734,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Lighten the hand to preserve Speed through the remaining defensive interval.",
         "Playtest Focus": "Costs access to a card and does not reorder the current round's turns.",
+        "Trigger / Requirement": "IF BLOCKED",
+        "Limit": "LIGHTEN THE CHAIR",
         "Guard": "2"
       },
       "buildPaths": [
@@ -1752,6 +1814,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Commit two currently unhelpful cards to the far end of the deck.",
         "Playtest Focus": "Needs two spare hand cards and adds no net cards; if the deck is nearly empty they can come back immediately.",
+        "Trigger / Requirement": "AFTER RESOLVING",
+        "Limit": "FILE TWO, DRAW TWO",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -1807,6 +1871,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Recover a modest combo piece instead of an expensive heavy finisher.",
         "Playtest Focus": "Requires a real Block and an eligible Power-1 Attack already in discard.",
+        "Trigger / Requirement": "IF BLOCKED",
+        "Limit": "RECOVER ONE SMALL REPLY",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -1862,6 +1928,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use a clean Hand parry to open one guard-limited counterattack.",
         "Playtest Focus": "Only a blocked Hand Attack qualifies; Armor and Character DEF remain fully effective.",
+        "Trigger / Requirement": "IF A HAND ATTACK IS BLOCKED",
+        "Limit": "LIMIT THE REPLY GUARD",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -1917,6 +1985,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Reserve a specific training card and collect its stipend only if actually used next turn.",
         "Playtest Focus": "The Kata cannot help the current hand; the extra Focus is lost if the card is not played in the designated turn.",
+        "Trigger / Requirement": "IF BLOCKED",
+        "Limit": "RESERVE ONE TRAINING FORM",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -1949,6 +2019,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use a strong guard now and decide next turn whether the investment should be retired.",
         "Playtest Focus": "No printed Focus; destroying a cost-5 card sacrifices future protection.",
+        "Trigger / Requirement": "AFTER RESOLVING",
+        "Limit": "CASH IN THE APPLICATION",
         "Guard": "4"
       },
       "buildPaths": [
@@ -2004,6 +2076,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Record the zone the opponent just used rather than choosing an arbitrary lock.",
         "Playtest Focus": "A one-card discard escapes it, a legal same-zone Attack consumes it, and waiting lets it expire.",
+        "Trigger / Requirement": "IF BLOCKED",
+        "Limit": "RECORD THE BLOCKED ZONE",
         "Guard": "2"
       },
       "buildPaths": [
@@ -2082,6 +2156,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Borrow a fast opponent's present speed for the rest of the turn.",
         "Playtest Focus": "A short-lived swap changes no initiative order and cannot refund used Tempo.",
+        "Trigger / Requirement": "IF BLOCKED",
+        "Limit": "SWAP TWO SPEED VALUES",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -2114,6 +2190,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Turn one of two specific movement problems into useful bracing.",
         "Playtest Focus": "Only Guard 1 without an eligible condition; does not cleanse other negative statuses.",
+        "Trigger / Requirement": "BEFORE COMBAT",
+        "Limit": "UNFASTEN ONE CONDITION",
         "Guard": "1"
       },
       "buildPaths": [
@@ -2169,6 +2247,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Commit a matching purchase receipt to earn a broader guard.",
         "Playtest Focus": "Requires an exact numeric cost match and files away the supporting hand card.",
+        "Trigger / Requirement": "BEFORE COMBAT",
+        "Limit": "MATCH THE PURCHASE PRICE",
         "Guard": "2"
       },
       "buildPaths": [
@@ -2250,12 +2330,14 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Build enough protection to return a large printed attack to its sender; its own printed Power determines the returned damage.",
         "Playtest Focus": "Guard 1 needs help against large attacks. A low-printed-power attack boosted by ATK or Weapons sends very little back.",
+        "Trigger / Requirement": "IF BLOCKED",
+        "Limit": "RETURN MAX 3",
         "Guard": "1"
       },
       "deck": "Technique Deck",
       "catalogOrder": 41,
       "catalogId": "DDB-DEF-CORE-002",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v2-playtest-01"
     },
     {
       "id": "technique-deck-545-rolling-chair-retreat",
@@ -2280,6 +2362,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Keep a broad but weak answer for the hand after your next turn.",
         "Playtest Focus": "Only Guard 1 and unavailable throughout the current defensive interval and next Yell.",
+        "Trigger / Requirement": "IF BLOCKED",
+        "Limit": "RETURN AFTER THE NEXT REFILL",
         "Guard": "1"
       },
       "buildPaths": [
@@ -2358,6 +2442,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Approve one future defensive zone instead of gaining unconditional armor.",
         "Playtest Focus": "The first guard is weak, the next needs another hand card, and opponents can switch zones.",
+        "Trigger / Requirement": "IF BLOCKED",
+        "Limit": "APPROVE ONE NEXT GUARD",
         "Guard": "1"
       },
       "deck": "Technique Deck",
@@ -2413,6 +2499,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Make continued actual Attack plays costly after a clean low check.",
         "Playtest Focus": "Needs a Kick and a Block; it deals no immediate counter damage.",
+        "Trigger / Requirement": "IF A KICK IS BLOCKED",
+        "Limit": "ONE SHARP EDGE",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -2468,6 +2556,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Trade access to one current card for a protected plan and a later draw.",
         "Playtest Focus": "Only Low coverage; the stored card cannot help the next incoming strike.",
+        "Trigger / Requirement": "AFTER RESOLVING",
+        "Limit": "STORE ONE ESCAPE PLAN",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -2523,6 +2613,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Use real starter baggage as temporary landing mats.",
         "Playtest Focus": "Only Low coverage; filing Junk delays it rather than removing it, and costs hand access.",
+        "Trigger / Requirement": "BEFORE COMBAT",
+        "Limit": "TWO LAYERS OF BAD HABITS",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -2578,6 +2670,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Spend another card to clear one actual negative condition after a clean recovery.",
         "Playtest Focus": "Needs a Low Block and a discard; it does not heal damage already taken or clear every condition.",
+        "Trigger / Requirement": "IF BLOCKED",
+        "Limit": "DISCARD ONE, CLEAR ONE STATUS",
         "Guard": "3"
       },
       "deck": "Technique Deck",
@@ -2633,6 +2727,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Preserve the worklist's cheap cycling role while paying with a real hand card and weak Guard.",
         "Playtest Focus": "Printed Guard drops from the old 2 to 1; cycling alone does not stop a heavy strike or add net cards.",
+        "Trigger / Requirement": "AFTER RESOLVING",
+        "Limit": "DISCARD, DRAW TWO, REFILE ONE",
         "Guard": "1"
       },
       "deck": "Technique Deck",
@@ -2688,6 +2784,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Recover any file slowly, or recover a zero-Focus file immediately.",
         "Playtest Focus": "Needs a Block and a real discarded card; a useful nonzero-Focus card replaces a later draw.",
+        "Trigger / Requirement": "IF BLOCKED",
+        "Limit": "LIFT ONE FILE BACK UP",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -2720,6 +2818,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "One original and two copies: spend one Defense now to cover a sequence of later attacks with smaller paper guards.",
         "Playtest Focus": "Low Attacks bypass all three sheets. The copies expire at your next Initiate and cannot be saved indefinitely.",
+        "Trigger / Requirement": "AFTER DEFENDING",
+        "Limit": "TWO SPARE COPIES",
         "Guard": "2"
       },
       "buildPaths": [
@@ -2751,7 +2851,7 @@
       "catalogId": "DDB-DEF-CORE-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v2-playtest-01"
     },
     {
       "id": "techniques-defense-8-double-forearm-guard",
@@ -2799,6 +2899,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Keep future guards in hand while publicly proving you have them.",
         "Playtest Focus": "Reveals your defensive inventory and cannot help an empty hand.",
+        "Trigger / Requirement": "BEFORE COMBAT",
+        "Limit": "TWO SUPPORTING FORMS",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -2831,6 +2933,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Leave weapon capacity unused to grip both rails and cover the middle.",
         "Playtest Focus": "Equipped Weapons or other Hand-using cards reduce both Guard and coverage.",
+        "Trigger / Requirement": "BEFORE COMBAT",
+        "Limit": "FREE HANDS, BETTER COVER",
         "Guard": "1"
       },
       "buildPaths": [
@@ -2886,6 +2990,8 @@
         "Rules Version": "v2.3",
         "Design Purpose": "Hide a real hand card as a one-use witness for the next incoming Attack.",
         "Playtest Focus": "Costs current hand access and is spent automatically even on a weak next Attack.",
+        "Trigger / Requirement": "AFTER RESOLVING",
+        "Limit": "HIDE ONE FUTURE ANSWER",
         "Guard": "2"
       },
       "buildPaths": [
