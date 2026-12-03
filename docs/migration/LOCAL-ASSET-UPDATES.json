@@ -1,0 +1,163 @@
+{
+  "generatedAt": "2026-12-03T16:49:31-06:00",
+  "baselineManifest": "ASSET-PRESERVATION-MANIFEST.json",
+  "baselineCommit": "922c01827079fedd1fa4c193f12beaa47557607c",
+  "totalChangedOrNewFiles": 10,
+  "missingBaselineFiles": [],
+  "files": [
+    {
+      "path": "app/assets/fighters/custodian-kwon/sprites/01-ready-stance.png",
+      "state": "modified-after-baseline",
+      "bytes": 1291523,
+      "sha256": "fb9f7b60519a1449fedac506904dc822ba79c92513d46254f282041b93b845dd",
+      "dimensions": {
+        "width": 1148,
+        "height": 1371
+      },
+      "baselineBytes": 2085718,
+      "baselineSha256": "c5e1a130677f508f44816a3b1d4ef2eabde8631ec43c6a168c20d8199ceb35be",
+      "baselineDimensions": {
+        "width": 1024,
+        "height": 1536
+      }
+    },
+    {
+      "path": "app/assets/fighters/custodian-kwon/sprites/02-strike-high.png",
+      "state": "modified-after-baseline",
+      "bytes": 1052207,
+      "sha256": "d50e26872402291f6130ed7002e98541dd3535a328cad876b4f1c74f376987f4",
+      "dimensions": {
+        "width": 1148,
+        "height": 1371
+      },
+      "baselineBytes": 2007107,
+      "baselineSha256": "8e9f5154c51e08323bba89ae1f0a664aed2cc540a6d7ddb269b5e3d43e284713",
+      "baselineDimensions": {
+        "width": 1024,
+        "height": 1536
+      }
+    },
+    {
+      "path": "app/assets/fighters/custodian-kwon/sprites/03-strike-mid.png",
+      "state": "modified-after-baseline",
+      "bytes": 1177628,
+      "sha256": "eaadb1da76cf13d8faefec4c969c7799d018d8611d7cc8fb771f338c029c8e83",
+      "dimensions": {
+        "width": 1148,
+        "height": 1371
+      },
+      "baselineBytes": 2024493,
+      "baselineSha256": "4f3f6c1eeb537ea3fbeb502736af2162b7c32c0125df5b7ccb01b63e84222798",
+      "baselineDimensions": {
+        "width": 1024,
+        "height": 1536
+      }
+    },
+    {
+      "path": "app/assets/fighters/custodian-kwon/sprites/04-strike-low.png",
+      "state": "modified-after-baseline",
+      "bytes": 1061280,
+      "sha256": "996a332c8eaee0db8d6e55de87e39ca6851b168cef431c5d8598057e89e1c80f",
+      "dimensions": {
+        "width": 1148,
+        "height": 1371
+      },
+      "baselineBytes": 1168634,
+      "baselineSha256": "bf512397980f0da0a9d738a3fd0714806baeb6051734526b3dc500318fde0a6b",
+      "baselineDimensions": {
+        "width": 1199,
+        "height": 1312
+      }
+    },
+    {
+      "path": "app/assets/fighters/custodian-kwon/sprites/05-guard-high.png",
+      "state": "modified-after-baseline",
+      "bytes": 1102814,
+      "sha256": "0ac0dd8ab26b094d651f6883d8cea9ab26ae53034fbfdaebc190a2d43a47c4a1",
+      "dimensions": {
+        "width": 1148,
+        "height": 1371
+      },
+      "baselineBytes": 2018277,
+      "baselineSha256": "550fcb55ee649208a762af4ca64fbe162dd6aa44b75b1416147be9b3969cb735",
+      "baselineDimensions": {
+        "width": 1024,
+        "height": 1536
+      }
+    },
+    {
+      "path": "app/assets/fighters/custodian-kwon/sprites/06-guard-mid.png",
+      "state": "modified-after-baseline",
+      "bytes": 1161323,
+      "sha256": "15bcd8b2524a9007c11931e5c9a313d7e49a58fdeac779d0f69c49412860e708",
+      "dimensions": {
+        "width": 1148,
+        "height": 1371
+      },
+      "baselineBytes": 2037137,
+      "baselineSha256": "c7ad1123b930f4b023f6e95c604f83c4399b0acf10cf575c6c5d4d739030cad7",
+      "baselineDimensions": {
+        "width": 1024,
+        "height": 1536
+      }
+    },
+    {
+      "path": "app/assets/fighters/custodian-kwon/sprites/07-guard-low.png",
+      "state": "modified-after-baseline",
+      "bytes": 1037129,
+      "sha256": "b1b9375901fe80d0b5d3ea96ebec1a3cf280b7af23a366b13deafb6ec74e7589",
+      "dimensions": {
+        "width": 1148,
+        "height": 1371
+      },
+      "baselineBytes": 1912907,
+      "baselineSha256": "cfa9de9f835ebc70dbd476f3cf021e8daeeb550f367b579f309abd41d8926190",
+      "baselineDimensions": {
+        "width": 1024,
+        "height": 1536
+      }
+    },
+    {
+      "path": "app/assets/fighters/custodian-kwon/sprites/08-block-impact.png",
+      "state": "modified-after-baseline",
+      "bytes": 1200049,
+      "sha256": "362db0df8f8580813c597766b5505c25766c5a6c625c9ced16d462130fe64718",
+      "dimensions": {
+        "width": 1148,
+        "height": 1371
+      },
+      "baselineBytes": 2141266,
+      "baselineSha256": "a0cdd6e3faf0d7b427e9c079f842fa9a14009f79a016c602309724920259c2eb",
+      "baselineDimensions": {
+        "width": 1024,
+        "height": 1536
+      }
+    },
+    {
+      "path": "app/assets/fighters/custodian-kwon/sprites/09-hit-reel.png",
+      "state": "added-after-baseline",
+      "bytes": 1205359,
+      "sha256": "5fdc95e1bf8246c43f3ed582697b816fc485bde986b60ba495b562a8c81396ef",
+      "dimensions": {
+        "width": 1148,
+        "height": 1371
+      },
+      "baselineBytes": null,
+      "baselineSha256": null,
+      "baselineDimensions": null
+    },
+    {
+      "path": "app/assets/fighters/custodian-kwon/sprites/review-sheet.png",
+      "state": "added-after-baseline",
+      "bytes": 411285,
+      "sha256": "807e2fce8f57546372ddcd9b4b75af61519a6391faad5eeb5f22556091c7c3d5",
+      "dimensions": {
+        "width": 1000,
+        "height": 850
+      },
+      "baselineBytes": null,
+      "baselineSha256": null,
+      "baselineDimensions": null
+    }
+  ]
+}

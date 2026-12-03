@@ -24,6 +24,9 @@ The shell cannot reach a DNS server: its configured resolver at `127.0.0.1`, the
 
 ## Current stage
 
+- The user paused ongoing Custodian Kwon image generation to prioritize this migration. Ten changed/new Kwon files were captured in LOCAL-ASSET-UPDATES.json; all current versions are being preserved before branch operations.
+
+
 - Forensics and asset hashing: complete.
 - Current production source verification: complete.
 - Migration branch and source-tree comparison: pending.
