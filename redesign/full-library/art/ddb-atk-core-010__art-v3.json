@@ -1,0 +1,9 @@
+{
+  "catalogId": "DDB-ATK-CORE-010",
+  "file": "ddb-atk-core-010__art-v3.png",
+  "prompt": "Edit this approved original Paper-Fu illustration, preserving it faithfully. Keep the exact existing adult proportions, face identity, white-and-iris human eyes, expressions, hairstyle, outfit, pose, composition, palette, angular cut-cardstock folds, tactile paper/felt materials, lighting and heavy soft shadows. Keep the same transparent background and 4:3 aspect ratio. Make ONLY these localized changes required by the current card effect: At the contact point of Bob's open palm on the paper dummy's upper torso, add ONE small dark charcoal ink blot on the paper. Tint the blank certificate Alice already holds to muted blue to indicate the revealed Defense form; preserve its existing blank seal, shape, position and her hands. Keep Bob's stern closed-mouth expression, adult head scale, white-and-iris eyes and both existing hands exactly. Do not move his palm to the dummy's face. No new props or characters. Do not reinterpret or simplify the figures; do not add oversized heads, dot eyes for humans, generic open smiles, rounded toys, decorative felt display mats, scenery, writing, numbers, card frames or UI. Leave unrelated pixels and all existing objects as close to the source as possible.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-83d0583c-a976-496b-b6d1-b6f5e85d7368.png",
+  "reference": "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/redesign/attacks/art/010-art-v1.png",
+  "generator": "included image_gen edit",
+  "inspection": "Compared with approved original: same adult faces, proportions, restrained expressions, pose, folded clothing and paper dummy. Only one ink blot and blue certificate added. Matches user-confirmed reference-edit approach."
+}

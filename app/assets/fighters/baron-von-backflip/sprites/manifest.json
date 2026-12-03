@@ -1,0 +1,203 @@
+{
+  "fighter": "baron-von-backflip",
+  "poseSetVersion": 32,
+  "canvas": {
+    "width": 1147,
+    "height": 1372
+  },
+  "groundAnchorY": 1360,
+  "poses": [
+    {
+      "number": 1,
+      "key": "ready-stance",
+      "file": "01-ready-stance.png",
+      "source": "reused"
+    },
+    {
+      "number": 2,
+      "key": "strike-high",
+      "file": "02-strike-high.png",
+      "source": "reused"
+    },
+    {
+      "number": 3,
+      "key": "strike-mid",
+      "file": "03-strike-mid.png",
+      "source": "reused"
+    },
+    {
+      "number": 4,
+      "key": "strike-low",
+      "file": "04-strike-low.png",
+      "source": "reused"
+    },
+    {
+      "number": 5,
+      "key": "guard-high",
+      "file": "05-guard-high.png",
+      "source": "reused"
+    },
+    {
+      "number": 6,
+      "key": "guard-mid",
+      "file": "06-guard-mid.png",
+      "source": "generated"
+    },
+    {
+      "number": 7,
+      "key": "guard-low",
+      "file": "07-guard-low.png",
+      "source": "reused"
+    },
+    {
+      "number": 8,
+      "key": "block-impact",
+      "file": "08-block-impact.png",
+      "source": "generated"
+    },
+    {
+      "number": 9,
+      "key": "hit-reel",
+      "file": "09-hit-reel.png",
+      "source": "reused"
+    },
+    {
+      "number": 10,
+      "key": "dodge",
+      "file": "10-dodge.png",
+      "source": "generated"
+    },
+    {
+      "number": 11,
+      "key": "attack-windup",
+      "file": "11-attack-windup.png",
+      "source": "generated"
+    },
+    {
+      "number": 12,
+      "key": "attack-recovery",
+      "file": "12-attack-recovery.png",
+      "source": "generated"
+    },
+    {
+      "number": 13,
+      "key": "advance-lunge",
+      "file": "13-advance-lunge.png",
+      "source": "generated"
+    },
+    {
+      "number": 14,
+      "key": "retreat",
+      "file": "14-retreat.png",
+      "source": "generated"
+    },
+    {
+      "number": 15,
+      "key": "counterattack",
+      "file": "15-counterattack.png",
+      "source": "reused"
+    },
+    {
+      "number": 16,
+      "key": "knockdown",
+      "file": "16-knockdown.png",
+      "source": "reused"
+    },
+    {
+      "number": 17,
+      "key": "get-up",
+      "file": "17-get-up.png",
+      "source": "generated"
+    },
+    {
+      "number": 18,
+      "key": "critical-strike",
+      "file": "18-critical-strike.png",
+      "source": "generated"
+    },
+    {
+      "number": 19,
+      "key": "critical-impact",
+      "file": "19-critical-impact.png",
+      "source": "reused"
+    },
+    {
+      "number": 20,
+      "key": "focus",
+      "file": "20-focus.png",
+      "source": "reused"
+    },
+    {
+      "number": 21,
+      "key": "kata",
+      "file": "21-kata.png",
+      "source": "reused"
+    },
+    {
+      "number": 22,
+      "key": "use-item",
+      "file": "22-use-item.png",
+      "source": "generated"
+    },
+    {
+      "number": 23,
+      "key": "signature-attack",
+      "file": "23-signature-attack.png",
+      "source": "reused"
+    },
+    {
+      "number": 24,
+      "key": "power-up",
+      "file": "24-power-up.png",
+      "source": "generated"
+    },
+    {
+      "number": 25,
+      "key": "recover-heal",
+      "file": "25-recover-heal.png",
+      "source": "reused"
+    },
+    {
+      "number": 26,
+      "key": "thinking",
+      "file": "26-thinking.png",
+      "source": "generated"
+    },
+    {
+      "number": 27,
+      "key": "status-affliction",
+      "file": "27-status-affliction.png",
+      "source": "reused"
+    },
+    {
+      "number": 28,
+      "key": "weakened",
+      "file": "28-weakened.png",
+      "source": "reused"
+    },
+    {
+      "number": 29,
+      "key": "entrance",
+      "file": "29-entrance.png",
+      "source": "reused"
+    },
+    {
+      "number": 30,
+      "key": "taunt",
+      "file": "30-taunt.png",
+      "source": "generated"
+    },
+    {
+      "number": 31,
+      "key": "victory",
+      "file": "31-victory.png",
+      "source": "reused"
+    },
+    {
+      "number": 32,
+      "key": "defeat",
+      "file": "32-defeat.png",
+      "source": "reused"
+    }
+  ]
+}

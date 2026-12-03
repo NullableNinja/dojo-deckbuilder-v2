@@ -1972,7 +1972,7 @@ function emptyBoard(fighterId: string): Board {
   }, gameDefinition.turn.handSize);
 }
 
-function artistUrl(card: CardEntry) {
+export function artistUrl(card: CardEntry) {
   if (card.image && CARD_ART[card.image]) return CARD_ART[card.image];
   if (COMPLETE_CARD_ART_BY_CATALOG_ID[card.catalogId]) return COMPLETE_CARD_ART_BY_CATALOG_ID[card.catalogId];
   if (card.name === "Basic Jab") return starterJabArtUrl;
@@ -1984,7 +1984,7 @@ function presentationSlug(value: string) {
   return value.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
-function fighterIllustrationUrl(card: CardEntry) {
+export function fighterIllustrationUrl(card: CardEntry) {
   const slug = presentationSlug(card.name);
   return FIGHTER_ILLUSTRATION_BY_SLUG[slug];
 }
@@ -2661,7 +2661,7 @@ function NativeCardArt({ card }: { card: CardEntry }) {
   </span>;
 }
 
-function PlayCard({ card, selected, disabled, onClick, onInspect }: { card: CardEntry; selected?: boolean; disabled?: boolean; onClick?: () => void; onInspect: () => void }) {
+export function PlayCard({ card, selected, disabled, onClick, onInspect }: { card: CardEntry; selected?: boolean; disabled?: boolean; onClick?: () => void; onInspect: () => void }) {
   const art = artistUrl(card);
   const kind = isAttack(card) ? "attack" : isDefense(card) ? "defense" : isKata(card) ? "kata" : card.cardType.toLocaleLowerCase();
   const canDrag = !disabled && Boolean(onClick);

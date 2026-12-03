@@ -47,7 +47,7 @@
       "catalogId": "DDB-ATK-CORE-004",
       "name": "Redundancy Axe Kick",
       "category": "Attack",
-      "source": "redesign/attacks/art/004-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-004__art-v3.png",
       "output": "redesign/artwork/DDB-ATK-CORE-004.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-004.png",
       "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-004__redundancy-axe-kick__new.png",
@@ -77,7 +77,7 @@
       "catalogId": "DDB-ATK-CORE-007",
       "name": "Swivel-Chair Side Kick",
       "category": "Attack",
-      "source": "redesign/attacks/art/007-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-007__art-v3.png",
       "output": "redesign/artwork/DDB-ATK-CORE-007.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-007.png",
       "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-007__swivel-chair-side-kick__new.png",
@@ -107,7 +107,7 @@
       "catalogId": "DDB-ATK-CORE-010",
       "name": "Notarized Palm",
       "category": "Attack",
-      "source": "redesign/attacks/art/010-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-010__art-v3.png",
       "output": "redesign/artwork/DDB-ATK-CORE-010.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-010.png",
       "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-010__notarized-palm__new.png",
@@ -127,7 +127,7 @@
       "catalogId": "DDB-ATK-CORE-012",
       "name": "Final Notice Knee",
       "category": "Attack",
-      "source": "redesign/attacks/art/012-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-012__art-v2.png",
       "output": "redesign/artwork/DDB-ATK-CORE-012.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-012.png",
       "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-012__final-notice-knee__new.png",
@@ -177,7 +177,7 @@
       "catalogId": "DDB-ATK-CORE-017",
       "name": "Cable-Management Sweep",
       "category": "Attack",
-      "source": "redesign/attacks/art/017-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-017__art-v2.png",
       "output": "redesign/artwork/DDB-ATK-CORE-017.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-017.png",
       "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-017__cable-management-sweep__new.png",
@@ -187,7 +187,7 @@
       "catalogId": "DDB-ATK-CORE-018",
       "name": "Emotional Support Headbutt",
       "category": "Attack",
-      "source": "redesign/attacks/art/018-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-018__art-v2.png",
       "output": "redesign/artwork/DDB-ATK-CORE-018.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-018.png",
       "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-018__emotional-support-headbutt__new.png",
@@ -207,7 +207,7 @@
       "catalogId": "DDB-ATK-CORE-020",
       "name": "Fire-Drill Feint",
       "category": "Attack",
-      "source": "redesign/attacks/art/020-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-020__art-v2.png",
       "output": "redesign/artwork/DDB-ATK-CORE-020.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-020.png",
       "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-020__fire-drill-feint__new.png",
@@ -227,7 +227,7 @@
       "catalogId": "DDB-ATK-CORE-022",
       "name": "Air-Mail Front Kick",
       "category": "Attack",
-      "source": "redesign/attacks/art/022-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-022__art-v2.png",
       "output": "redesign/artwork/DDB-ATK-CORE-022.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-022.png",
       "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-022__air-mail-front-kick__new.png",
@@ -257,7 +257,7 @@
       "catalogId": "DDB-ATK-CORE-025",
       "name": "First Draft Jab",
       "category": "Attack",
-      "source": "redesign/attacks/art/025-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-025__art-v2.png",
       "output": "redesign/artwork/DDB-ATK-CORE-025.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-025.png",
       "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-025__first-draft-jab__new.png",
@@ -277,7 +277,7 @@
       "catalogId": "DDB-ATK-CORE-027",
       "name": "Stapler Hammerfist",
       "category": "Attack",
-      "source": "redesign/attacks/art/027-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-027__retained-art-v1.png",
       "output": "redesign/artwork/DDB-ATK-CORE-027.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-027.png",
       "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-027__stapler-hammerfist__new.png",
@@ -317,7 +317,7 @@
       "catalogId": "DDB-ATK-CORE-031",
       "name": "Desk-Clearing Elbow",
       "category": "Attack",
-      "source": "redesign/attacks/art/031-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-031__art-v3.png",
       "output": "redesign/artwork/DDB-ATK-CORE-031.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-031.png",
       "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-031__desk-clearing-elbow__new.png",
@@ -337,7 +337,7 @@
       "catalogId": "DDB-ATK-CORE-033",
       "name": "Under-Desk Knee",
       "category": "Attack",
-      "source": "redesign/attacks/art/033-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-033__art-v2.png",
       "output": "redesign/artwork/DDB-ATK-CORE-033.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-033.png",
       "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-033__under-desk-knee__new.png",
@@ -427,7 +427,7 @@
       "catalogId": "DDB-ATK-CORE-042",
       "name": "Pop-Up Roundhouse",
       "category": "Attack",
-      "source": "redesign/attacks/art/042-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-042__art-v2.png",
       "output": "redesign/artwork/DDB-ATK-CORE-042.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-042.png",
       "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-042__pop-up-roundhouse__new.png",
@@ -437,7 +437,7 @@
       "catalogId": "DDB-ATK-CORE-043",
       "name": "Punch-Clock Uppercut",
       "category": "Attack",
-      "source": "redesign/attacks/art/043-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-043__art-v2.png",
       "output": "redesign/artwork/DDB-ATK-CORE-043.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-043.png",
       "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-043__punch-clock-uppercut__new.png",
@@ -467,7 +467,7 @@
       "catalogId": "DDB-ATK-CORE-046",
       "name": "Return-Address Thrust",
       "category": "Attack",
-      "source": "redesign/attacks/art/046-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-046__art-v2.png",
       "output": "redesign/artwork/DDB-ATK-CORE-046.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-046.png",
       "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-046__return-address-thrust__new.png",
@@ -517,7 +517,7 @@
       "catalogId": "DDB-ATK-CORE-051",
       "name": "Second Opinion Straight",
       "category": "Attack",
-      "source": "redesign/attacks/art/051-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-051__art-v2.png",
       "output": "redesign/artwork/DDB-ATK-CORE-051.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-051.png",
       "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-051__second-opinion-straight__new.png",
@@ -527,7 +527,7 @@
       "catalogId": "DDB-ATK-CORE-052",
       "name": "Partition Side Kick",
       "category": "Attack",
-      "source": "redesign/attacks/art/052-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-052__retained-art-v1.png",
       "output": "redesign/artwork/DDB-ATK-CORE-052.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-052.png",
       "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-052__partition-side-kick__new.png",
@@ -557,7 +557,7 @@
       "catalogId": "DDB-ATK-CORE-055",
       "name": "Office-Chair Elbow",
       "category": "Attack",
-      "source": "redesign/attacks/art/055-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-055__art-v2.png",
       "output": "redesign/artwork/DDB-ATK-CORE-055.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-055.png",
       "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-055__office-chair-elbow__new.png",
@@ -570,7 +570,7 @@
       "source": "redesign/attacks/art/056-art-v1.png",
       "output": "redesign/artwork/DDB-ATK-CORE-056.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-056.png",
-      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-056__lanyard-hook-kick__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -610,7 +610,7 @@
       "source": "redesign/attacks/art/060-art-v1.png",
       "output": "redesign/artwork/DDB-ATK-CORE-060.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-060.png",
-      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-060__do-not-disturb-teep__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -620,7 +620,7 @@
       "source": "redesign/attacks/art/061-art-v1.png",
       "output": "redesign/artwork/DDB-ATK-CORE-061.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-061.png",
-      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-061__inbox-blitz__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -660,7 +660,7 @@
       "source": "redesign/attacks/art/065-art-v1.png",
       "output": "redesign/artwork/DDB-ATK-CORE-065.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-065.png",
-      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-065__paper-storm-round-kick__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -680,7 +680,7 @@
       "source": "redesign/attacks/art/067-art-v1.png",
       "output": "redesign/artwork/DDB-ATK-CORE-067.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-067.png",
-      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-067__turn-the-page-side-kick__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -690,7 +690,7 @@
       "source": "redesign/attacks/art/068-art-v1.png",
       "output": "redesign/artwork/DDB-ATK-CORE-068.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-068.png",
-      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-068__turnstile-side-kick__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -700,7 +700,7 @@
       "source": "redesign/attacks/art/069-art-v1.png",
       "output": "redesign/artwork/DDB-ATK-CORE-069.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-069.png",
-      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-069__staple-lifter-uppercut__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -740,7 +740,7 @@
       "source": "redesign/attacks/art/p002-art-v1.png",
       "output": "redesign/artwork/DDB-ATK-PPR-002.png",
       "imageUrl": "/artwork/DDB-ATK-PPR-002.png",
-      "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-002__cold-storage-kick__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -760,7 +760,7 @@
       "source": "redesign/attacks/art/p004-art-v1.png",
       "output": "redesign/artwork/DDB-ATK-PPR-004.png",
       "imageUrl": "/artwork/DDB-ATK-PPR-004.png",
-      "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-004__appeal-rejected__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -770,7 +770,7 @@
       "source": "redesign/attacks/art/p005-art-v1.png",
       "output": "redesign/artwork/DDB-ATK-PPR-005.png",
       "imageUrl": "/artwork/DDB-ATK-PPR-005.png",
-      "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-005__sharp-memo__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -790,7 +790,7 @@
       "source": "redesign/attacks/art/p007-art-v1.png",
       "output": "redesign/artwork/DDB-ATK-PPR-007.png",
       "imageUrl": "/artwork/DDB-ATK-PPR-007.png",
-      "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-007__photocopier-jam__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -810,7 +810,7 @@
       "source": "redesign/attacks/art/p009-art-v1.png",
       "output": "redesign/artwork/DDB-ATK-PPR-009.png",
       "imageUrl": "/artwork/DDB-ATK-PPR-009.png",
-      "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-009__crumple-zone__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -820,7 +820,7 @@
       "source": "redesign/attacks/art/p010-art-v1.png",
       "output": "redesign/artwork/DDB-ATK-PPR-010.png",
       "imageUrl": "/artwork/DDB-ATK-PPR-010.png",
-      "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-010__paper-shredder__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -830,7 +830,7 @@
       "source": "redesign/attacks/art/p011-art-v1.png",
       "output": "redesign/artwork/DDB-ATK-PPR-011.png",
       "imageUrl": "/artwork/DDB-ATK-PPR-011.png",
-      "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-011__footnote-feint__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -840,7 +840,7 @@
       "source": "redesign/attacks/art/p012-art-v1.png",
       "output": "redesign/artwork/DDB-ATK-PPR-012.png",
       "imageUrl": "/artwork/DDB-ATK-PPR-012.png",
-      "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-012__recycling-kick__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1274,6 +1274,26 @@
       "retained": false
     },
     {
+      "catalogId": "DDB-CON-PPR-001",
+      "name": "Toner Cloud",
+      "category": "Consumable",
+      "source": "redesign/consumables/art/ddb-con-ppr-001__art-v1.png",
+      "output": "redesign/artwork/DDB-CON-PPR-001.png",
+      "imageUrl": "/artwork/DDB-CON-PPR-001.png",
+      "cardPng": "consumables/output/rebuilt/DDB-CON-PPR-001__toner-cloud__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-PPR-003",
+      "name": "Form 27-B",
+      "category": "Consumable",
+      "source": "redesign/consumables/art/ddb-con-ppr-003__art-v1.png",
+      "output": "redesign/artwork/DDB-CON-PPR-003.png",
+      "imageUrl": "/artwork/DDB-CON-PPR-003.png",
+      "cardPng": "consumables/output/rebuilt/DDB-CON-PPR-003__form-27-b__new.png",
+      "retained": false
+    },
+    {
       "catalogId": "DDB-DEF-CORE-001",
       "name": "Triplicate Parry",
       "category": "Defense",
@@ -1320,7 +1340,7 @@
       "source": "redesign/defenses/art/005-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-005.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-005.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-005__carbon-wing-bong-sao__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1340,7 +1360,7 @@
       "source": "redesign/defenses/art/007-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-007.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-007.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-007__calculated-flinch__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1400,7 +1420,7 @@
       "source": "redesign/defenses/art/013-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-013.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-013.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-013__desk-sweep-down-block__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1420,7 +1440,7 @@
       "source": "redesign/defenses/art/015-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-015.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-015.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-015__pivot-table-evade__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1440,7 +1460,7 @@
       "source": "redesign/defenses/art/017-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-017.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-017.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-017__folding-screen-guard__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1460,7 +1480,7 @@
       "source": "redesign/defenses/art/019-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-019.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-019.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-019__duplicate-receipt-parry__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1520,7 +1540,7 @@
       "source": "redesign/defenses/art/025-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-025.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-025.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-025__letter-opener-block__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1610,7 +1630,7 @@
       "source": "redesign/defenses/art/034-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-034.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-034.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-034__receipt-check-guard__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1660,7 +1680,7 @@
       "source": "redesign/defenses/art/039-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-039.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-039.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-039__in-tray-shell-guard__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1700,7 +1720,7 @@
       "source": "redesign/defenses/art/043-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-043.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-043.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-043__sprawl-on-the-backlog__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1810,7 +1830,7 @@
       "source": "redesign/armor/art/personnel-file-fortress-review-v1.png",
       "output": "redesign/artwork/DDB-DEQ-CORE-001.png",
       "imageUrl": "/artwork/DDB-DEQ-CORE-001.png",
-      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-001__personnel-file-fortress__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1820,7 +1840,7 @@
       "source": "redesign/gear/art/carbon-copy-clip-review-v1.png",
       "output": "redesign/artwork/DDB-GEA-CORE-001.png",
       "imageUrl": "/artwork/DDB-GEA-CORE-001.png",
-      "cardPng": "gear/output/rebuilt/DDB-GEA-CORE-001__carbon-copy-clip__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1847,7 +1867,7 @@
       "catalogId": "DDB-KAT-CORE-003",
       "name": "Fortress Evacuation Drill",
       "category": "Kata",
-      "source": "redesign/full-library/art/ddb-kat-core-003__art-v1.png",
+      "source": "redesign/katas/art/ddb-kat-core-003__art-v1.png",
       "output": "redesign/artwork/DDB-KAT-CORE-003.png",
       "imageUrl": "/artwork/DDB-KAT-CORE-003.png",
       "cardPng": null,
@@ -1857,7 +1877,7 @@
       "catalogId": "DDB-KAT-CORE-004",
       "name": "Capital Expenditure Hearing",
       "category": "Kata",
-      "source": "redesign/full-library/art/ddb-kat-core-004__art-v1.png",
+      "source": "redesign/katas/art/ddb-kat-core-004__art-v1.png",
       "output": "redesign/artwork/DDB-KAT-CORE-004.png",
       "imageUrl": "/artwork/DDB-KAT-CORE-004.png",
       "cardPng": null,
@@ -1867,17 +1887,17 @@
       "catalogId": "DDB-KAT-CORE-005",
       "name": "Lunchbox Breathing",
       "category": "Kata",
-      "source": "redesign/full-library/art/ddb-kat-core-005__art-v1.png",
+      "source": "redesign/katas/art/ddb-kat-core-005__art-v1.png",
       "output": "redesign/artwork/DDB-KAT-CORE-005.png",
       "imageUrl": "/artwork/DDB-KAT-CORE-005.png",
-      "cardPng": null,
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-005__lunchbox-breathing__new.png",
       "retained": false
     },
     {
       "catalogId": "DDB-KAT-CORE-006",
       "name": "Water-Cooler Sidestep",
       "category": "Kata",
-      "source": "redesign/full-library/art/ddb-kat-core-006__art-v1.png",
+      "source": "redesign/katas/art/ddb-kat-core-006__art-v1.png",
       "output": "redesign/artwork/DDB-KAT-CORE-006.png",
       "imageUrl": "/artwork/DDB-KAT-CORE-006.png",
       "cardPng": null,
@@ -1887,7 +1907,7 @@
       "catalogId": "DDB-KAT-CORE-007",
       "name": "Bellows in the Breakroom",
       "category": "Kata",
-      "source": "redesign/full-library/art/ddb-kat-core-007__art-v1.png",
+      "source": "redesign/katas/art/ddb-kat-core-007__art-v1.png",
       "output": "redesign/artwork/DDB-KAT-CORE-007.png",
       "imageUrl": "/artwork/DDB-KAT-CORE-007.png",
       "cardPng": null,
@@ -1897,7 +1917,7 @@
       "catalogId": "DDB-KAT-CORE-008",
       "name": "Syncopated Paper Jam",
       "category": "Kata",
-      "source": "redesign/full-library/art/ddb-kat-core-008__art-v1.png",
+      "source": "redesign/katas/art/ddb-kat-core-008__art-v1.png",
       "output": "redesign/artwork/DDB-KAT-CORE-008.png",
       "imageUrl": "/artwork/DDB-KAT-CORE-008.png",
       "cardPng": null,
@@ -1907,7 +1927,7 @@
       "catalogId": "DDB-KAT-CORE-009",
       "name": "Night-Shift Listening Form",
       "category": "Kata",
-      "source": "redesign/full-library/art/ddb-kat-core-009__art-v1.png",
+      "source": "redesign/katas/art/ddb-kat-core-009__art-v1.png",
       "output": "redesign/artwork/DDB-KAT-CORE-009.png",
       "imageUrl": "/artwork/DDB-KAT-CORE-009.png",
       "cardPng": null,
@@ -1917,7 +1937,7 @@
       "catalogId": "DDB-KAT-CORE-010",
       "name": "Desktop Spring Cleaning",
       "category": "Kata",
-      "source": "redesign/full-library/art/ddb-kat-core-010__art-v1.png",
+      "source": "redesign/katas/art/ddb-kat-core-010__art-v1.png",
       "output": "redesign/artwork/DDB-KAT-CORE-010.png",
       "imageUrl": "/artwork/DDB-KAT-CORE-010.png",
       "cardPng": null,
@@ -1930,7 +1950,7 @@
       "source": "redesign/weapons/art/desktop-guillotine-review-v1.png",
       "output": "redesign/artwork/DDB-WPN-CORE-001.png",
       "imageUrl": "/artwork/DDB-WPN-CORE-001.png",
-      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-001__desktop-guillotine__new.png",
+      "cardPng": null,
       "retained": false
     }
   ]

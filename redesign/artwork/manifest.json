@@ -289,8 +289,8 @@
       "category": "Attack",
       "contentBounds": [
         44,
-        34,
-        1486,
+        33,
+        1492,
         1119
       ],
       "cropped": false,
@@ -307,8 +307,8 @@
         "width": 1536
       },
       "outputMode": "RGBA",
-      "outputPixelSha256": "7af8c6a6fb49bb5a0e523473a2a76f2a1ea79fef0de82940ae3a8e3a8d83b7ec",
-      "outputSha256": "6bcefd8b45e43c5d70c89177b9de101134326f4600ea3e34313ecaca92d2789c",
+      "outputPixelSha256": "5ce81212d65862af251523ac676689eaa5ac55ba7883f446ae965ae0d4100eef",
+      "outputSha256": "f84d1752f99d7caa944eb976ee6eecb143e5d975944775a7340d38be9e68bac0",
       "placedDimensions": {
         "height": 1086,
         "width": 1448
@@ -321,26 +321,14 @@
         "name": "Redundancy Axe Kick",
         "output": "redesign/artwork/DDB-ATK-CORE-004.png",
         "retained": false,
-        "source": "redesign/attacks/art/004-art-v1.png"
+        "source": "redesign/attacks/art/ddb-atk-core-004__art-v3.png"
       },
       "rawProvenance": {
         "rawFilesCopied": false,
-        "recordIds": [
-          "redesign/attacks/art/generation-manifest.json#/generated/0"
-        ],
-        "selectedSourceAssetId": "sha256:003453e52c357befec4adce7415496cf2229967b196f08d43b6c7c007b792561",
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:c81f3c9cbe6e1f2a9cc6f079a34c740672975c6134c886476077334512bdd821",
         "sourceClass": "selected-independent-illustration",
-        "upstream": [
-          {
-            "available": true,
-            "imageReadable": true,
-            "path": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-b424e013-f945-465a-8770-58ad3b25751d.png",
-            "rawAssetId": "sha256:003453e52c357befec4adce7415496cf2229967b196f08d43b6c7c007b792561",
-            "recordId": "redesign/attacks/art/generation-manifest.json#/generated/0",
-            "sameDecodedPixelsAsSelected": true,
-            "sameFileBytesAsSelected": true
-          }
-        ]
+        "upstream": []
       },
       "resized": false,
       "retained": false,
@@ -349,11 +337,11 @@
         "denominator": 1,
         "numerator": 1
       },
-      "source": "redesign/attacks/art/004-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-004__art-v3.png",
       "sourceContentBounds": [
         0,
-        1,
-        1442,
+        0,
+        1448,
         1086
       ],
       "sourceDimensions": {
@@ -362,8 +350,8 @@
       },
       "sourceFormat": "PNG",
       "sourceMode": "RGBA",
-      "sourcePixelSha256": "f57a2a64155b5b1c3a46cb70d0d26c880d2afa660dfc5bf9ca76a2483a05cc95",
-      "sourceSha256": "003453e52c357befec4adce7415496cf2229967b196f08d43b6c7c007b792561",
+      "sourcePixelSha256": "407d22f584ea761454a26c48674bae830484d1a5f6483c39583454504546f9d6",
+      "sourceSha256": "c81f3c9cbe6e1f2a9cc6f079a34c740672975c6134c886476077334512bdd821",
       "sourceUnchanged": true,
       "upscaled": false
     },
@@ -586,8 +574,8 @@
       "category": "Attack",
       "contentBounds": [
         44,
-        33,
-        1476,
+        49,
+        1478,
         1119
       ],
       "cropped": false,
@@ -604,8 +592,8 @@
         "width": 1536
       },
       "outputMode": "RGBA",
-      "outputPixelSha256": "8604a500b2b199232542cc0787434601b318acd39033abbfd77b6996137dc8ef",
-      "outputSha256": "2b4f9e15248cd6d7a78cb47c1a6d74c77ea82770068488d5a46399da5361b15b",
+      "outputPixelSha256": "921624a0180adec3ae6b3db89ac78090cce9e80da63c6808b2ccabefae4b8b90",
+      "outputSha256": "0f39443b774e17539c3440b052f118bb433ccaa120919351cef31bc2934b34d6",
       "placedDimensions": {
         "height": 1086,
         "width": 1448
@@ -618,26 +606,14 @@
         "name": "Swivel-Chair Side Kick",
         "output": "redesign/artwork/DDB-ATK-CORE-007.png",
         "retained": false,
-        "source": "redesign/attacks/art/007-art-v1.png"
+        "source": "redesign/attacks/art/ddb-atk-core-007__art-v3.png"
       },
       "rawProvenance": {
         "rawFilesCopied": false,
-        "recordIds": [
-          "redesign/attacks/art/generation-manifest.json#/generated/3"
-        ],
-        "selectedSourceAssetId": "sha256:1d471b65745b3eec64b96619c83c3836b83a7d6e40a903c3e532a9352e6e33b1",
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849",
         "sourceClass": "selected-independent-illustration",
-        "upstream": [
-          {
-            "available": true,
-            "imageReadable": true,
-            "path": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-98f72dde-b73e-43f9-8f89-c875fa63d264.png",
-            "rawAssetId": "sha256:1d471b65745b3eec64b96619c83c3836b83a7d6e40a903c3e532a9352e6e33b1",
-            "recordId": "redesign/attacks/art/generation-manifest.json#/generated/3",
-            "sameDecodedPixelsAsSelected": true,
-            "sameFileBytesAsSelected": true
-          }
-        ]
+        "upstream": []
       },
       "resized": false,
       "retained": false,
@@ -646,11 +622,11 @@
         "denominator": 1,
         "numerator": 1
       },
-      "source": "redesign/attacks/art/007-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-007__art-v3.png",
       "sourceContentBounds": [
         0,
-        0,
-        1432,
+        16,
+        1434,
         1086
       ],
       "sourceDimensions": {
@@ -659,8 +635,8 @@
       },
       "sourceFormat": "PNG",
       "sourceMode": "RGBA",
-      "sourcePixelSha256": "8ebd9cb4a142e4c0ceed427e0b3d17027d724815bfbcd107515ce55750488c94",
-      "sourceSha256": "1d471b65745b3eec64b96619c83c3836b83a7d6e40a903c3e532a9352e6e33b1",
+      "sourcePixelSha256": "4f84e7f763e779c3813a531e174100a7f5a750f5dfb14718467bbd8a63ebd29f",
+      "sourceSha256": "3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849",
       "sourceUnchanged": true,
       "upscaled": false
     },
@@ -882,10 +858,10 @@
       "catalogId": "DDB-ATK-CORE-010",
       "category": "Attack",
       "contentBounds": [
-        44,
-        33,
-        1476,
-        1119
+        61,
+        41,
+        1491,
+        1099
       ],
       "cropped": false,
       "exactNativePixels": true,
@@ -901,8 +877,8 @@
         "width": 1536
       },
       "outputMode": "RGBA",
-      "outputPixelSha256": "271dfef5a319795964440b4f1d6a2938b268caadc5f8890f73397e60a762ba2b",
-      "outputSha256": "6f705e4b996a4ffe697f6c08868a77ae36e3d7cd616881d7fde892782378aca5",
+      "outputPixelSha256": "04c4828432ab26ec7638e21a8a11230d51fbd8f95cb14ff08c71d2aad791eff0",
+      "outputSha256": "d5f6f0dc60eca47a510f7371e2b115116af7da40637060c0421ff88f66445613",
       "placedDimensions": {
         "height": 1086,
         "width": 1448
@@ -915,26 +891,14 @@
         "name": "Notarized Palm",
         "output": "redesign/artwork/DDB-ATK-CORE-010.png",
         "retained": false,
-        "source": "redesign/attacks/art/010-art-v1.png"
+        "source": "redesign/attacks/art/ddb-atk-core-010__art-v3.png"
       },
       "rawProvenance": {
         "rawFilesCopied": false,
-        "recordIds": [
-          "redesign/attacks/art/generation-manifest.json#/generated/6"
-        ],
-        "selectedSourceAssetId": "sha256:6c238ee33402fc74407472b06f64c91497d3ca5ed24d74a73237010416b620b0",
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:541da47c26289af3d8f349dcdd8b96c28042e35a25e4c143a4e8062429715ba4",
         "sourceClass": "selected-independent-illustration",
-        "upstream": [
-          {
-            "available": true,
-            "imageReadable": true,
-            "path": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-2bc3ae68-3c90-4419-b34a-0c3ff980ef3a.png",
-            "rawAssetId": "sha256:6c238ee33402fc74407472b06f64c91497d3ca5ed24d74a73237010416b620b0",
-            "recordId": "redesign/attacks/art/generation-manifest.json#/generated/6",
-            "sameDecodedPixelsAsSelected": true,
-            "sameFileBytesAsSelected": true
-          }
-        ]
+        "upstream": []
       },
       "resized": false,
       "retained": false,
@@ -943,12 +907,12 @@
         "denominator": 1,
         "numerator": 1
       },
-      "source": "redesign/attacks/art/010-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-010__art-v3.png",
       "sourceContentBounds": [
-        0,
-        0,
-        1432,
-        1086
+        17,
+        8,
+        1447,
+        1066
       ],
       "sourceDimensions": {
         "height": 1086,
@@ -956,8 +920,8 @@
       },
       "sourceFormat": "PNG",
       "sourceMode": "RGBA",
-      "sourcePixelSha256": "c8699c2b60301924a0d342e26ddeff1a0cca19cae74e9a59747fb6b47d24effc",
-      "sourceSha256": "6c238ee33402fc74407472b06f64c91497d3ca5ed24d74a73237010416b620b0",
+      "sourcePixelSha256": "d1f26c93b0184661ad0b82964e922b188e49fbfc40c1c563f1a379a305d50f1c",
+      "sourceSha256": "541da47c26289af3d8f349dcdd8b96c28042e35a25e4c143a4e8062429715ba4",
       "sourceUnchanged": true,
       "upscaled": false
     },
@@ -1080,9 +1044,9 @@
       "catalogId": "DDB-ATK-CORE-012",
       "category": "Attack",
       "contentBounds": [
-        44,
-        50,
-        1472,
+        57,
+        51,
+        1476,
         1119
       ],
       "cropped": false,
@@ -1099,8 +1063,8 @@
         "width": 1536
       },
       "outputMode": "RGBA",
-      "outputPixelSha256": "bc9dea3155c767150e627c37d38846b9cd25ce98e4f4fb393e0d623eb81ce267",
-      "outputSha256": "61e846da3482d3a632da17ce075c3be697018a4b918473b205ca4c43b67fe6ea",
+      "outputPixelSha256": "858ad92c57dd5e88a86a7a73ed7c96519dd573073c07defdbd28b7ecd64c643b",
+      "outputSha256": "a4116f5ce6aaebe847f5da2bf8b92c82e514ab63bf88434e1582db8a6da79503",
       "placedDimensions": {
         "height": 1086,
         "width": 1448
@@ -1113,26 +1077,14 @@
         "name": "Final Notice Knee",
         "output": "redesign/artwork/DDB-ATK-CORE-012.png",
         "retained": false,
-        "source": "redesign/attacks/art/012-art-v1.png"
+        "source": "redesign/attacks/art/ddb-atk-core-012__art-v2.png"
       },
       "rawProvenance": {
         "rawFilesCopied": false,
-        "recordIds": [
-          "redesign/attacks/art/generation-manifest.json#/generated/8"
-        ],
-        "selectedSourceAssetId": "sha256:e558356dc2a7b269bb999047da040b65275261645b2e5f8c7628805d7d581e12",
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:92307868cdd27ce92608dea455aa262167d7be6817e5164de2a411815b5c67bb",
         "sourceClass": "selected-independent-illustration",
-        "upstream": [
-          {
-            "available": true,
-            "imageReadable": true,
-            "path": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-34691d0a-7de9-4784-940b-a1db39bb6ebc.png",
-            "rawAssetId": "sha256:e558356dc2a7b269bb999047da040b65275261645b2e5f8c7628805d7d581e12",
-            "recordId": "redesign/attacks/art/generation-manifest.json#/generated/8",
-            "sameDecodedPixelsAsSelected": true,
-            "sameFileBytesAsSelected": true
-          }
-        ]
+        "upstream": []
       },
       "resized": false,
       "retained": false,
@@ -1141,11 +1093,11 @@
         "denominator": 1,
         "numerator": 1
       },
-      "source": "redesign/attacks/art/012-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-012__art-v2.png",
       "sourceContentBounds": [
-        0,
-        17,
-        1428,
+        13,
+        18,
+        1432,
         1086
       ],
       "sourceDimensions": {
@@ -1154,8 +1106,8 @@
       },
       "sourceFormat": "PNG",
       "sourceMode": "RGBA",
-      "sourcePixelSha256": "8cc296c0dcc0054d17401d9e3926b4457bc4846242f63de956699f4e187035c8",
-      "sourceSha256": "e558356dc2a7b269bb999047da040b65275261645b2e5f8c7628805d7d581e12",
+      "sourcePixelSha256": "a68c8530e9a3147c9130f3bc294293183a26decc814a9fb9cbbda6c7643e2e1c",
+      "sourceSha256": "92307868cdd27ce92608dea455aa262167d7be6817e5164de2a411815b5c67bb",
       "sourceUnchanged": true,
       "upscaled": false
     },
@@ -1576,8 +1528,8 @@
       "category": "Attack",
       "contentBounds": [
         44,
-        38,
-        1484,
+        33,
+        1492,
         1119
       ],
       "cropped": false,
@@ -1594,8 +1546,8 @@
         "width": 1536
       },
       "outputMode": "RGBA",
-      "outputPixelSha256": "fa2d071ef9b16163aec3469582b485e2ba72fcda93b5cf6e621114dc5450db3b",
-      "outputSha256": "d56a3ecb6ab9ec1603205e3c7bc1bd4666ea15164bdce001e8954c6286b303d1",
+      "outputPixelSha256": "6c887e066ca04046c3b1786f2ed73daf3be7dfc511b9092d776847a6d2bd7b2c",
+      "outputSha256": "66126756f2bb6a00597cda08fdda997f045a38b15b02e34a9b7fe70616d9a9ee",
       "placedDimensions": {
         "height": 1086,
         "width": 1448
@@ -1608,26 +1560,14 @@
         "name": "Cable-Management Sweep",
         "output": "redesign/artwork/DDB-ATK-CORE-017.png",
         "retained": false,
-        "source": "redesign/attacks/art/017-art-v1.png"
+        "source": "redesign/attacks/art/ddb-atk-core-017__art-v2.png"
       },
       "rawProvenance": {
         "rawFilesCopied": false,
-        "recordIds": [
-          "redesign/attacks/art/generation-manifest.json#/generated/13"
-        ],
-        "selectedSourceAssetId": "sha256:650aeb3f67ae4f3328e64a410dc95c27cb1b31fa8fee835434c426a62af87c98",
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:ed5b2c2acbd8b758639bd19e72da7b6625c6bf95bb83a5aa5faa26f3307182ac",
         "sourceClass": "selected-independent-illustration",
-        "upstream": [
-          {
-            "available": true,
-            "imageReadable": true,
-            "path": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-f93c8d15-391a-4d21-9a2a-3619ad1613bc.png",
-            "rawAssetId": "sha256:650aeb3f67ae4f3328e64a410dc95c27cb1b31fa8fee835434c426a62af87c98",
-            "recordId": "redesign/attacks/art/generation-manifest.json#/generated/13",
-            "sameDecodedPixelsAsSelected": true,
-            "sameFileBytesAsSelected": true
-          }
-        ]
+        "upstream": []
       },
       "resized": false,
       "retained": false,
@@ -1636,11 +1576,11 @@
         "denominator": 1,
         "numerator": 1
       },
-      "source": "redesign/attacks/art/017-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-017__art-v2.png",
       "sourceContentBounds": [
         0,
-        5,
-        1440,
+        0,
+        1448,
         1086
       ],
       "sourceDimensions": {
@@ -1649,8 +1589,8 @@
       },
       "sourceFormat": "PNG",
       "sourceMode": "RGBA",
-      "sourcePixelSha256": "fc74562b7d5b68886e851f37f34faf872f789aa1fe67c1c8623eb68a1748e467",
-      "sourceSha256": "650aeb3f67ae4f3328e64a410dc95c27cb1b31fa8fee835434c426a62af87c98",
+      "sourcePixelSha256": "b0365d8423689d6fa15f498d79fc674e72f5a1b7d57c8effdb3eb8403056a38e",
+      "sourceSha256": "ed5b2c2acbd8b758639bd19e72da7b6625c6bf95bb83a5aa5faa26f3307182ac",
       "sourceUnchanged": true,
       "upscaled": false
     },
@@ -1675,9 +1615,9 @@
       "category": "Attack",
       "contentBounds": [
         44,
-        43,
-        1478,
-        1101
+        50,
+        1470,
+        1103
       ],
       "cropped": false,
       "exactNativePixels": true,
@@ -1693,8 +1633,8 @@
         "width": 1536
       },
       "outputMode": "RGBA",
-      "outputPixelSha256": "1d3e78fff9be7e93b3357be4e0dc39cf774466119a76cf455c5a96d4ff597462",
-      "outputSha256": "2d2d9f7e68de8deeff7a7b81071cb5fed27595b666a8747fca9678c6013d80e8",
+      "outputPixelSha256": "9353b4a27855413be11a8b87e055dddb5225af1b785af969d9cbe55eda0b4484",
+      "outputSha256": "8ad61f577b6232af75faa6006ce913e87f0d3de4888bbee18f39c12095944d1f",
       "placedDimensions": {
         "height": 1086,
         "width": 1448
@@ -1707,26 +1647,14 @@
         "name": "Emotional Support Headbutt",
         "output": "redesign/artwork/DDB-ATK-CORE-018.png",
         "retained": false,
-        "source": "redesign/attacks/art/018-art-v1.png"
+        "source": "redesign/attacks/art/ddb-atk-core-018__art-v2.png"
       },
       "rawProvenance": {
         "rawFilesCopied": false,
-        "recordIds": [
-          "redesign/attacks/art/generation-manifest.json#/generated/14"
-        ],
-        "selectedSourceAssetId": "sha256:c733fc27e12acf3825073d3b0fb384a1a258f068e2b28016ecaa1ec44505c274",
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:1afd6b40730bcc479aadbe455cdc0c7cbe37b120fb81331b90fd0df92f09b499",
         "sourceClass": "selected-independent-illustration",
-        "upstream": [
-          {
-            "available": true,
-            "imageReadable": true,
-            "path": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-ffd5eeaa-0d7e-44e2-9eaf-a5d237a8183b.png",
-            "rawAssetId": "sha256:c733fc27e12acf3825073d3b0fb384a1a258f068e2b28016ecaa1ec44505c274",
-            "recordId": "redesign/attacks/art/generation-manifest.json#/generated/14",
-            "sameDecodedPixelsAsSelected": true,
-            "sameFileBytesAsSelected": true
-          }
-        ]
+        "upstream": []
       },
       "resized": false,
       "retained": false,
@@ -1735,12 +1663,12 @@
         "denominator": 1,
         "numerator": 1
       },
-      "source": "redesign/attacks/art/018-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-018__art-v2.png",
       "sourceContentBounds": [
         0,
-        10,
-        1434,
-        1068
+        17,
+        1426,
+        1070
       ],
       "sourceDimensions": {
         "height": 1086,
@@ -1748,8 +1676,8 @@
       },
       "sourceFormat": "PNG",
       "sourceMode": "RGBA",
-      "sourcePixelSha256": "d9e29a7185b933155662cabfd467f9e3108a157a15620a3cf59c843372fbf3ba",
-      "sourceSha256": "c733fc27e12acf3825073d3b0fb384a1a258f068e2b28016ecaa1ec44505c274",
+      "sourcePixelSha256": "04ac6471893ca109013d16b80d272c39fcd9888e9f570ff0f056f41dd71a2fba",
+      "sourceSha256": "1afd6b40730bcc479aadbe455cdc0c7cbe37b120fb81331b90fd0df92f09b499",
       "sourceUnchanged": true,
       "upscaled": false
     },
@@ -1874,7 +1802,7 @@
       "contentBounds": [
         44,
         33,
-        1488,
+        1454,
         1119
       ],
       "cropped": false,
@@ -1891,8 +1819,8 @@
         "width": 1536
       },
       "outputMode": "RGBA",
-      "outputPixelSha256": "efbaa780e60c6226f30d5f7111c71bb4f727a6576699de72b6effe3ddd934ab8",
-      "outputSha256": "7ec48c717063ed9de517feb02a2f6742ebaf24b0b0e95ecf0926695c54d0606b",
+      "outputPixelSha256": "e723b1ad64cf10d50f936da29de5427e9c70f873d688a879ffdf63984d16da0f",
+      "outputSha256": "01406260f6f1c612b713542c6b3da6c8b5fffe6e8bbb525fb1315a569c3fca0b",
       "placedDimensions": {
         "height": 1086,
         "width": 1448
@@ -1905,26 +1833,14 @@
         "name": "Fire-Drill Feint",
         "output": "redesign/artwork/DDB-ATK-CORE-020.png",
         "retained": false,
-        "source": "redesign/attacks/art/020-art-v1.png"
+        "source": "redesign/attacks/art/ddb-atk-core-020__art-v2.png"
       },
       "rawProvenance": {
         "rawFilesCopied": false,
-        "recordIds": [
-          "redesign/attacks/art/generation-manifest.json#/generated/16"
-        ],
-        "selectedSourceAssetId": "sha256:a702e4f1ad18c4c551790d2049224da23d0068c32ba8876a77d31ed5d39160ba",
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:eb7118311e3a40a5e8fd86df111bfa9494ede8d9bbb293b0c6e5af840b8381c0",
         "sourceClass": "selected-independent-illustration",
-        "upstream": [
-          {
-            "available": true,
-            "imageReadable": true,
-            "path": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-d1066c3d-570f-4200-b720-8c60f0160624.png",
-            "rawAssetId": "sha256:a702e4f1ad18c4c551790d2049224da23d0068c32ba8876a77d31ed5d39160ba",
-            "recordId": "redesign/attacks/art/generation-manifest.json#/generated/16",
-            "sameDecodedPixelsAsSelected": true,
-            "sameFileBytesAsSelected": true
-          }
-        ]
+        "upstream": []
       },
       "resized": false,
       "retained": false,
@@ -1933,11 +1849,11 @@
         "denominator": 1,
         "numerator": 1
       },
-      "source": "redesign/attacks/art/020-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-020__art-v2.png",
       "sourceContentBounds": [
         0,
         0,
-        1444,
+        1410,
         1086
       ],
       "sourceDimensions": {
@@ -1946,8 +1862,8 @@
       },
       "sourceFormat": "PNG",
       "sourceMode": "RGBA",
-      "sourcePixelSha256": "916ccdf1de3607241905a5cdf990b51c0a8e47182e46c5dc83a7624bb83b6014",
-      "sourceSha256": "a702e4f1ad18c4c551790d2049224da23d0068c32ba8876a77d31ed5d39160ba",
+      "sourcePixelSha256": "b1980fb26dc7a20f08095d2ef82bb7b29d6977a42ae5678e81c0ecbcc529dd36",
+      "sourceSha256": "eb7118311e3a40a5e8fd86df111bfa9494ede8d9bbb293b0c6e5af840b8381c0",
       "sourceUnchanged": true,
       "upscaled": false
     },
@@ -2071,7 +1987,7 @@
       "category": "Attack",
       "contentBounds": [
         44,
-        42,
+        47,
         1492,
         1119
       ],
@@ -2089,8 +2005,8 @@
         "width": 1536
       },
       "outputMode": "RGBA",
-      "outputPixelSha256": "85242567793ea35151c44f74f811af8f267283dda6eeb2b7ccffbc2bbb0bd635",
-      "outputSha256": "71431028e5a64cac9626435ff995f6909dd6eb833defeddad80c00a542cbb924",
+      "outputPixelSha256": "6d499ea980b24e862a13fc39199f5962de19ff02f051e16999fb632a13ce2fac",
+      "outputSha256": "75fe9719ae39d5e0db25688f2054ee5f505c5fe23edda93d3e940de6a5de1c3e",
       "placedDimensions": {
         "height": 1086,
         "width": 1448
@@ -2103,26 +2019,14 @@
         "name": "Air-Mail Front Kick",
         "output": "redesign/artwork/DDB-ATK-CORE-022.png",
         "retained": false,
-        "source": "redesign/attacks/art/022-art-v1.png"
+        "source": "redesign/attacks/art/ddb-atk-core-022__art-v2.png"
       },
       "rawProvenance": {
         "rawFilesCopied": false,
-        "recordIds": [
-          "redesign/attacks/art/generation-manifest.json#/generated/18"
-        ],
-        "selectedSourceAssetId": "sha256:1b0d4d929a408613237e37b1a6fdeb04e1bed2c50677986ab433e355ce0efc82",
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:bda687be0b99315ce09359ed42ec8e443b1013c335c83643cf01f49564e9d572",
         "sourceClass": "selected-independent-illustration",
-        "upstream": [
-          {
-            "available": true,
-            "imageReadable": true,
-            "path": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-6e28b955-7e5e-428d-807e-d35f26578118.png",
-            "rawAssetId": "sha256:1b0d4d929a408613237e37b1a6fdeb04e1bed2c50677986ab433e355ce0efc82",
-            "recordId": "redesign/attacks/art/generation-manifest.json#/generated/18",
-            "sameDecodedPixelsAsSelected": true,
-            "sameFileBytesAsSelected": true
-          }
-        ]
+        "upstream": []
       },
       "resized": false,
       "retained": false,
@@ -2131,10 +2035,10 @@
         "denominator": 1,
         "numerator": 1
       },
-      "source": "redesign/attacks/art/022-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-022__art-v2.png",
       "sourceContentBounds": [
         0,
-        9,
+        14,
         1448,
         1086
       ],
@@ -2144,8 +2048,8 @@
       },
       "sourceFormat": "PNG",
       "sourceMode": "RGBA",
-      "sourcePixelSha256": "f731faef7f28efdd87ab843298cc9d8129e2e83cff39b664a317619374acb97e",
-      "sourceSha256": "1b0d4d929a408613237e37b1a6fdeb04e1bed2c50677986ab433e355ce0efc82",
+      "sourcePixelSha256": "d0bfeb26f5c01fa737a9a138b4f522573ee1c4b279fb54a67c5b1fb7a04a9f9a",
+      "sourceSha256": "bda687be0b99315ce09359ed42ec8e443b1013c335c83643cf01f49564e9d572",
       "sourceUnchanged": true,
       "upscaled": false
     },
@@ -2369,7 +2273,7 @@
       "contentBounds": [
         44,
         33,
-        1482,
+        1466,
         1119
       ],
       "cropped": false,
@@ -2386,8 +2290,8 @@
         "width": 1536
       },
       "outputMode": "RGBA",
-      "outputPixelSha256": "fec95ee5b0d9f87547eade20c18095578070e58cc0591969f9cc27651c20989e",
-      "outputSha256": "ce81543a6cf0986cb9971a8c9717ca411dc3becda79309891f34b60590021307",
+      "outputPixelSha256": "d3f685149409195177103517a43a3c12ac16905b21e596598b23fe83b6ae3223",
+      "outputSha256": "737f2438b22a33cfbfcb89d81aa3f70f046a299bfaf03cc50394c64a71383096",
       "placedDimensions": {
         "height": 1086,
         "width": 1448
@@ -2400,26 +2304,14 @@
         "name": "First Draft Jab",
         "output": "redesign/artwork/DDB-ATK-CORE-025.png",
         "retained": false,
-        "source": "redesign/attacks/art/025-art-v1.png"
+        "source": "redesign/attacks/art/ddb-atk-core-025__art-v2.png"
       },
       "rawProvenance": {
         "rawFilesCopied": false,
-        "recordIds": [
-          "redesign/attacks/art/generation-manifest.json#/generated/21"
-        ],
-        "selectedSourceAssetId": "sha256:eaa84137f81c4970e41bdb90b3e84fda9432a5bd34ce73b76546b917ac50ea55",
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:98c06f79e91a91d00ef2169203b5f219357cafd23827fa1b28162db8144c7f57",
         "sourceClass": "selected-independent-illustration",
-        "upstream": [
-          {
-            "available": true,
-            "imageReadable": true,
-            "path": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-6e8379e0-5b19-49da-9025-d326cf69ebde.png",
-            "rawAssetId": "sha256:eaa84137f81c4970e41bdb90b3e84fda9432a5bd34ce73b76546b917ac50ea55",
-            "recordId": "redesign/attacks/art/generation-manifest.json#/generated/21",
-            "sameDecodedPixelsAsSelected": true,
-            "sameFileBytesAsSelected": true
-          }
-        ]
+        "upstream": []
       },
       "resized": false,
       "retained": false,
@@ -2428,11 +2320,11 @@
         "denominator": 1,
         "numerator": 1
       },
-      "source": "redesign/attacks/art/025-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-025__art-v2.png",
       "sourceContentBounds": [
         0,
         0,
-        1438,
+        1422,
         1086
       ],
       "sourceDimensions": {
@@ -2441,8 +2333,8 @@
       },
       "sourceFormat": "PNG",
       "sourceMode": "RGBA",
-      "sourcePixelSha256": "b8c39783b5b555c130674d236a7c607a2bd110d9c646577a632c4691722397e2",
-      "sourceSha256": "eaa84137f81c4970e41bdb90b3e84fda9432a5bd34ce73b76546b917ac50ea55",
+      "sourcePixelSha256": "23611f77819189ac7b7b3266be0b2d19f0500e7d13d92eed64761994e4aeeb53",
+      "sourceSha256": "98c06f79e91a91d00ef2169203b5f219357cafd23827fa1b28162db8144c7f57",
       "sourceUnchanged": true,
       "upscaled": false
     },
@@ -2598,26 +2490,14 @@
         "name": "Stapler Hammerfist",
         "output": "redesign/artwork/DDB-ATK-CORE-027.png",
         "retained": false,
-        "source": "redesign/attacks/art/027-art-v1.png"
+        "source": "redesign/attacks/art/ddb-atk-core-027__retained-art-v1.png"
       },
       "rawProvenance": {
         "rawFilesCopied": false,
-        "recordIds": [
-          "redesign/attacks/art/generation-manifest.json#/generated/23"
-        ],
+        "recordIds": [],
         "selectedSourceAssetId": "sha256:2657478f866d7d9f78e12fbc856517dc232dacff51ed49bfdc13d8b90de252b2",
         "sourceClass": "selected-independent-illustration",
-        "upstream": [
-          {
-            "available": true,
-            "imageReadable": true,
-            "path": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-63c86a0f-ab61-47d4-8306-df382a2e7e40.png",
-            "rawAssetId": "sha256:2657478f866d7d9f78e12fbc856517dc232dacff51ed49bfdc13d8b90de252b2",
-            "recordId": "redesign/attacks/art/generation-manifest.json#/generated/23",
-            "sameDecodedPixelsAsSelected": true,
-            "sameFileBytesAsSelected": true
-          }
-        ]
+        "upstream": []
       },
       "resized": false,
       "retained": false,
@@ -2626,7 +2506,7 @@
         "denominator": 1,
         "numerator": 1
       },
-      "source": "redesign/attacks/art/027-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-027__retained-art-v1.png",
       "sourceContentBounds": [
         0,
         0,
@@ -2962,9 +2842,9 @@
       "category": "Attack",
       "contentBounds": [
         44,
-        44,
-        1492,
-        1119
+        50,
+        1480,
+        1106
       ],
       "cropped": false,
       "exactNativePixels": true,
@@ -2980,8 +2860,8 @@
         "width": 1536
       },
       "outputMode": "RGBA",
-      "outputPixelSha256": "904b5193e30647a10bc439287ede917207120127e0234776fdcfdf66d031e771",
-      "outputSha256": "54b4523d38447469bd7edecbeb233fe2949539416589585c8fedc9e82bce43b6",
+      "outputPixelSha256": "87b3a12eaf9727535a2b9fd608938e8be8112b0e9631f54ef0efcf178a54bdff",
+      "outputSha256": "2649168e297fe97fdbe2da522616764a93d7bb90c0f9ee4ed675d962d3229a7d",
       "placedDimensions": {
         "height": 1086,
         "width": 1448
@@ -2994,26 +2874,14 @@
         "name": "Desk-Clearing Elbow",
         "output": "redesign/artwork/DDB-ATK-CORE-031.png",
         "retained": false,
-        "source": "redesign/attacks/art/031-art-v1.png"
+        "source": "redesign/attacks/art/ddb-atk-core-031__art-v3.png"
       },
       "rawProvenance": {
         "rawFilesCopied": false,
-        "recordIds": [
-          "redesign/attacks/art/generation-manifest.json#/generated/27"
-        ],
-        "selectedSourceAssetId": "sha256:763190f0c126bcee62ddf2a208d78c8d8aa6e9ed7e0aa1643635f81d4cf30fe0",
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:e5cedaa7c1e6eec83e71bd31b67969dfc53845cd6052873296b3c231741ade36",
         "sourceClass": "selected-independent-illustration",
-        "upstream": [
-          {
-            "available": true,
-            "imageReadable": true,
-            "path": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-1ed24268-30a6-4c88-ac7f-f21b2ec98f29.png",
-            "rawAssetId": "sha256:763190f0c126bcee62ddf2a208d78c8d8aa6e9ed7e0aa1643635f81d4cf30fe0",
-            "recordId": "redesign/attacks/art/generation-manifest.json#/generated/27",
-            "sameDecodedPixelsAsSelected": true,
-            "sameFileBytesAsSelected": true
-          }
-        ]
+        "upstream": []
       },
       "resized": false,
       "retained": false,
@@ -3022,12 +2890,12 @@
         "denominator": 1,
         "numerator": 1
       },
-      "source": "redesign/attacks/art/031-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-031__art-v3.png",
       "sourceContentBounds": [
         0,
-        11,
-        1448,
-        1086
+        17,
+        1436,
+        1073
       ],
       "sourceDimensions": {
         "height": 1086,
@@ -3035,8 +2903,8 @@
       },
       "sourceFormat": "PNG",
       "sourceMode": "RGBA",
-      "sourcePixelSha256": "dedaf1c2c65be7102165f2a3d913d4cab2bc31af7a4a2942dcd6a817a19a4f21",
-      "sourceSha256": "763190f0c126bcee62ddf2a208d78c8d8aa6e9ed7e0aa1643635f81d4cf30fe0",
+      "sourcePixelSha256": "89120800f811378c89371d3026615a7784eee4b5d12ba0364ec2dff8c27a6c69",
+      "sourceSha256": "e5cedaa7c1e6eec83e71bd31b67969dfc53845cd6052873296b3c231741ade36",
       "sourceUnchanged": true,
       "upscaled": false
     },
@@ -3159,9 +3027,9 @@
       "catalogId": "DDB-ATK-CORE-033",
       "category": "Attack",
       "contentBounds": [
-        44,
-        42,
-        1480,
+        89,
+        39,
+        1460,
         1119
       ],
       "cropped": false,
@@ -3178,8 +3046,8 @@
         "width": 1536
       },
       "outputMode": "RGBA",
-      "outputPixelSha256": "fc19091083e6d921c6ae60cc91682950b73f0c85350f98a193189b86408f1d5c",
-      "outputSha256": "0ef5d50bec525dec9fedc24e45353212a32cfeade9392377d375b29d29e60866",
+      "outputPixelSha256": "bfe69216b7ce686fc02ebc2f994107693efc14f6ed191762e476b8d522eded6d",
+      "outputSha256": "33890f0db69a815829ade568c0b243c70364ca63ad514351bbe253db3c67a400",
       "placedDimensions": {
         "height": 1086,
         "width": 1448
@@ -3192,26 +3060,14 @@
         "name": "Under-Desk Knee",
         "output": "redesign/artwork/DDB-ATK-CORE-033.png",
         "retained": false,
-        "source": "redesign/attacks/art/033-art-v1.png"
+        "source": "redesign/attacks/art/ddb-atk-core-033__art-v2.png"
       },
       "rawProvenance": {
         "rawFilesCopied": false,
-        "recordIds": [
-          "redesign/attacks/art/generation-manifest.json#/generated/29"
-        ],
-        "selectedSourceAssetId": "sha256:d67c2ba45e1a52c6469cc0ed36f588165595c6319674bf8daee2a210c6cafebd",
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:17703e83b57a0578c04d29e23bd2f121d4049369bcab1017ccdeabc372e25b2d",
         "sourceClass": "selected-independent-illustration",
-        "upstream": [
-          {
-            "available": true,
-            "imageReadable": true,
-            "path": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-24f4e337-9ffb-489d-bccb-6852d555ae0f.png",
-            "rawAssetId": "sha256:d67c2ba45e1a52c6469cc0ed36f588165595c6319674bf8daee2a210c6cafebd",
-            "recordId": "redesign/attacks/art/generation-manifest.json#/generated/29",
-            "sameDecodedPixelsAsSelected": true,
-            "sameFileBytesAsSelected": true
-          }
-        ]
+        "upstream": []
       },
       "resized": false,
       "retained": false,
@@ -3220,11 +3076,11 @@
         "denominator": 1,
         "numerator": 1
       },
-      "source": "redesign/attacks/art/033-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-033__art-v2.png",
       "sourceContentBounds": [
-        0,
-        9,
-        1436,
+        45,
+        6,
+        1416,
         1086
       ],
       "sourceDimensions": {
@@ -3233,8 +3089,8 @@
       },
       "sourceFormat": "PNG",
       "sourceMode": "RGBA",
-      "sourcePixelSha256": "3fe5bacf47583ff8186d4c3fe9ca6a77e88a19c6f0ab754d8896c04e65db72d3",
-      "sourceSha256": "d67c2ba45e1a52c6469cc0ed36f588165595c6319674bf8daee2a210c6cafebd",
+      "sourcePixelSha256": "e91033d3a346342ed9a9002b9dabdc4b40f1e2354c03a46d2f1b66abdc90c875",
+      "sourceSha256": "17703e83b57a0578c04d29e23bd2f121d4049369bcab1017ccdeabc372e25b2d",
       "sourceUnchanged": true,
       "upscaled": false
     },
@@ -4051,8 +3907,8 @@
       "category": "Attack",
       "contentBounds": [
         44,
-        33,
-        1491,
+        42,
+        1474,
         1119
       ],
       "cropped": false,
@@ -4069,40 +3925,28 @@
         "width": 1536
       },
       "outputMode": "RGBA",
-      "outputPixelSha256": "404b1cbf981c000eb63cb20529f4bbcd9b63822fc440217450facbd6063bc0ea",
-      "outputSha256": "8eee52da6df3ce3ad7c75e9d3ec50059702b7331d2cba4af4ac80dc2557f6b04",
+      "outputPixelSha256": "439b597cff79be9da6b169b517ee0f6d970ede0507735e18a39602ce57fcd782",
+      "outputSha256": "23e38658c5a6badb81a79fb7257ceaf4699da50d9a491918c0d5dfab3ecb6da3",
       "placedDimensions": {
         "height": 1086,
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-042__pop-up-roundhouse__new.png",
+        "cardPng": null,
         "catalogId": "DDB-ATK-CORE-042",
         "category": "Attack",
         "imageUrl": "/artwork/DDB-ATK-CORE-042.png",
         "name": "Pop-Up Roundhouse",
         "output": "redesign/artwork/DDB-ATK-CORE-042.png",
         "retained": false,
-        "source": "redesign/attacks/art/042-art-v1.png"
+        "source": "redesign/attacks/art/ddb-atk-core-042__art-v2.png"
       },
       "rawProvenance": {
         "rawFilesCopied": false,
-        "recordIds": [
-          "redesign/attacks/art/generation-manifest.json#/generated/38"
-        ],
-        "selectedSourceAssetId": "sha256:defd342e1367518668381cb13d3edd6387f0b1fb7359963b978fe238d4bc343f",
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:a565b660424b2e4caa47588c64804617bb77d1373547915fd6b72a6847291ddc",
         "sourceClass": "selected-independent-illustration",
-        "upstream": [
-          {
-            "available": true,
-            "imageReadable": true,
-            "path": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-e926085e-9200-4cec-9092-39049c2d8886.png",
-            "rawAssetId": "sha256:defd342e1367518668381cb13d3edd6387f0b1fb7359963b978fe238d4bc343f",
-            "recordId": "redesign/attacks/art/generation-manifest.json#/generated/38",
-            "sameDecodedPixelsAsSelected": true,
-            "sameFileBytesAsSelected": true
-          }
-        ]
+        "upstream": []
       },
       "resized": false,
       "retained": false,
@@ -4111,11 +3955,11 @@
         "denominator": 1,
         "numerator": 1
       },
-      "source": "redesign/attacks/art/042-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-042__art-v2.png",
       "sourceContentBounds": [
         0,
-        0,
-        1447,
+        9,
+        1430,
         1086
       ],
       "sourceDimensions": {
@@ -4124,8 +3968,8 @@
       },
       "sourceFormat": "PNG",
       "sourceMode": "RGBA",
-      "sourcePixelSha256": "1e4b2ef30f4b43b9abe1ca139c7d2e93d29235157a9188f28bdb5ffa8f3edac6",
-      "sourceSha256": "defd342e1367518668381cb13d3edd6387f0b1fb7359963b978fe238d4bc343f",
+      "sourcePixelSha256": "a95eb9e03efe893f8fd4db7bc45ba340258cd58a794bbc878c9d8625b90741b4",
+      "sourceSha256": "a565b660424b2e4caa47588c64804617bb77d1373547915fd6b72a6847291ddc",
       "sourceUnchanged": true,
       "upscaled": false
     },
@@ -4151,8 +3995,8 @@
       "contentBounds": [
         44,
         33,
-        1464,
-        1119
+        1452,
+        1107
       ],
       "cropped": false,
       "exactNativePixels": true,
@@ -4168,40 +4012,28 @@
         "width": 1536
       },
       "outputMode": "RGBA",
-      "outputPixelSha256": "61333ab6b795ceb9ebb3762e44fcf351766d8d7c83bad7255d32951736342096",
-      "outputSha256": "9fdbd80e6cf3cd735e822fcb9f759e0946101b73636745953b1c6b659c3692d3",
+      "outputPixelSha256": "bfad6ee7ce8a3657cd1c3dab7b5757112565a9007729d9664956522f6d795728",
+      "outputSha256": "e85b26ca79dabadf5d8c259bb35e3c8271a9b3c3c24e374034343a6bcafe3a77",
       "placedDimensions": {
         "height": 1086,
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-043__punch-clock-uppercut__new.png",
+        "cardPng": null,
         "catalogId": "DDB-ATK-CORE-043",
         "category": "Attack",
         "imageUrl": "/artwork/DDB-ATK-CORE-043.png",
         "name": "Punch-Clock Uppercut",
         "output": "redesign/artwork/DDB-ATK-CORE-043.png",
         "retained": false,
-        "source": "redesign/attacks/art/043-art-v1.png"
+        "source": "redesign/attacks/art/ddb-atk-core-043__art-v2.png"
       },
       "rawProvenance": {
         "rawFilesCopied": false,
-        "recordIds": [
-          "redesign/attacks/art/generation-manifest.json#/generated/39"
-        ],
-        "selectedSourceAssetId": "sha256:555984375de4338c4a6f22708d48e9a5ec33f0b253ddb74faf464ea70d6bc0ed",
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:c9c9a3630468dd0e8e42b694da2da3e943f794ace9b24686ba277c30e41300c8",
         "sourceClass": "selected-independent-illustration",
-        "upstream": [
-          {
-            "available": true,
-            "imageReadable": true,
-            "path": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-b63f512d-022f-4e73-8fdb-bba6af21aef9.png",
-            "rawAssetId": "sha256:555984375de4338c4a6f22708d48e9a5ec33f0b253ddb74faf464ea70d6bc0ed",
-            "recordId": "redesign/attacks/art/generation-manifest.json#/generated/39",
-            "sameDecodedPixelsAsSelected": true,
-            "sameFileBytesAsSelected": true
-          }
-        ]
+        "upstream": []
       },
       "resized": false,
       "retained": false,
@@ -4210,12 +4042,12 @@
         "denominator": 1,
         "numerator": 1
       },
-      "source": "redesign/attacks/art/043-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-043__art-v2.png",
       "sourceContentBounds": [
         0,
         0,
-        1420,
-        1086
+        1408,
+        1074
       ],
       "sourceDimensions": {
         "height": 1086,
@@ -4223,8 +4055,8 @@
       },
       "sourceFormat": "PNG",
       "sourceMode": "RGBA",
-      "sourcePixelSha256": "546cfc77e284a0aef949d3fb90e917ff930b68d5094b564d40abb8524e3b20e3",
-      "sourceSha256": "555984375de4338c4a6f22708d48e9a5ec33f0b253ddb74faf464ea70d6bc0ed",
+      "sourcePixelSha256": "ddafad47c767d0cab703127b6be952d79d8ce5afc9b8bdc51504976feaeefab0",
+      "sourceSha256": "c9c9a3630468dd0e8e42b694da2da3e943f794ace9b24686ba277c30e41300c8",
       "sourceUnchanged": true,
       "upscaled": false
     },
@@ -4447,8 +4279,8 @@
       "category": "Attack",
       "contentBounds": [
         44,
-        41,
-        1491,
+        39,
+        1492,
         1119
       ],
       "cropped": false,
@@ -4465,40 +4297,28 @@
         "width": 1536
       },
       "outputMode": "RGBA",
-      "outputPixelSha256": "837df53ca82513f03c7054d3352c63082183c319447bf3adf1fac9242bdfcb8b",
-      "outputSha256": "97709ff8befe14712fe9b02f1c6c50846b7e477b9ba951d6d6f5f7f119937972",
+      "outputPixelSha256": "a877d299607b9656c221b91dc6492e6c5fad219c040ad0323401e831701d9ed6",
+      "outputSha256": "182dd74f03a83754cdab0d8b80fccf9ad6ea42cb4ec46017037b7a8a99619491",
       "placedDimensions": {
         "height": 1086,
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-046__return-address-thrust__new.png",
+        "cardPng": null,
         "catalogId": "DDB-ATK-CORE-046",
         "category": "Attack",
         "imageUrl": "/artwork/DDB-ATK-CORE-046.png",
         "name": "Return-Address Thrust",
         "output": "redesign/artwork/DDB-ATK-CORE-046.png",
         "retained": false,
-        "source": "redesign/attacks/art/046-art-v1.png"
+        "source": "redesign/attacks/art/ddb-atk-core-046__art-v2.png"
       },
       "rawProvenance": {
         "rawFilesCopied": false,
-        "recordIds": [
-          "redesign/attacks/art/generation-manifest.json#/generated/42"
-        ],
-        "selectedSourceAssetId": "sha256:0cc31f0d2c925085a7767bfd4bf71fe9ce1f62886e1474a4791c384fa4ad8ee6",
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:99428d54c915b095db6830973a3c0a045deffb05f36264087a88f7d721e4bda5",
         "sourceClass": "selected-independent-illustration",
-        "upstream": [
-          {
-            "available": true,
-            "imageReadable": true,
-            "path": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-6c77ba0f-4b00-493f-86ae-007d1b16265a.png",
-            "rawAssetId": "sha256:0cc31f0d2c925085a7767bfd4bf71fe9ce1f62886e1474a4791c384fa4ad8ee6",
-            "recordId": "redesign/attacks/art/generation-manifest.json#/generated/42",
-            "sameDecodedPixelsAsSelected": true,
-            "sameFileBytesAsSelected": true
-          }
-        ]
+        "upstream": []
       },
       "resized": false,
       "retained": false,
@@ -4507,11 +4327,11 @@
         "denominator": 1,
         "numerator": 1
       },
-      "source": "redesign/attacks/art/046-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-046__art-v2.png",
       "sourceContentBounds": [
         0,
-        8,
-        1447,
+        6,
+        1448,
         1086
       ],
       "sourceDimensions": {
@@ -4520,8 +4340,8 @@
       },
       "sourceFormat": "PNG",
       "sourceMode": "RGBA",
-      "sourcePixelSha256": "b7619107ad24fc6b0bef7d2729953a0b1db87c13ed010c71c35cf4520558149c",
-      "sourceSha256": "0cc31f0d2c925085a7767bfd4bf71fe9ce1f62886e1474a4791c384fa4ad8ee6",
+      "sourcePixelSha256": "5756952a6cde3624fa4cd90cb8de2886652c97b35c1d904d9ebd18a5b4862c7d",
+      "sourceSha256": "99428d54c915b095db6830973a3c0a045deffb05f36264087a88f7d721e4bda5",
       "sourceUnchanged": true,
       "upscaled": false
     },
@@ -4943,7 +4763,7 @@
       "contentBounds": [
         44,
         48,
-        1489,
+        1491,
         1119
       ],
       "cropped": false,
@@ -4960,40 +4780,28 @@
         "width": 1536
       },
       "outputMode": "RGBA",
-      "outputPixelSha256": "6d5ce8d8cc1fd66f832b762ffae405966a9da89e999c339b042bd47653e485f7",
-      "outputSha256": "8d09a1e5f4a063f25ead916f2beaa58b4de29c37d2d04311cdaa8027765cd1e9",
+      "outputPixelSha256": "bad0d5e73f118fd4828e7ef9d97e1c9c0437c155f905b89850c5812d84d11ff6",
+      "outputSha256": "9bbc717524a40c8307c25553633488b76e9832681cd495ca8a708911e7c091ee",
       "placedDimensions": {
         "height": 1086,
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-051__second-opinion-straight__new.png",
+        "cardPng": null,
         "catalogId": "DDB-ATK-CORE-051",
         "category": "Attack",
         "imageUrl": "/artwork/DDB-ATK-CORE-051.png",
         "name": "Second Opinion Straight",
         "output": "redesign/artwork/DDB-ATK-CORE-051.png",
         "retained": false,
-        "source": "redesign/attacks/art/051-art-v1.png"
+        "source": "redesign/attacks/art/ddb-atk-core-051__art-v2.png"
       },
       "rawProvenance": {
         "rawFilesCopied": false,
-        "recordIds": [
-          "redesign/attacks/art/generation-manifest.json#/generated/47"
-        ],
-        "selectedSourceAssetId": "sha256:741e40c52488ac1a842e768aba81fbf1f12217ae483a653a5830207409733602",
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:d3ec33ebc03618c90c091d95bb7e2b2551f575eae2aa04c2bfe7e9c39403c436",
         "sourceClass": "selected-independent-illustration",
-        "upstream": [
-          {
-            "available": true,
-            "imageReadable": true,
-            "path": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-11d62ee4-d9ee-4942-a979-af969fc5d18c.png",
-            "rawAssetId": "sha256:741e40c52488ac1a842e768aba81fbf1f12217ae483a653a5830207409733602",
-            "recordId": "redesign/attacks/art/generation-manifest.json#/generated/47",
-            "sameDecodedPixelsAsSelected": true,
-            "sameFileBytesAsSelected": true
-          }
-        ]
+        "upstream": []
       },
       "resized": false,
       "retained": false,
@@ -5002,11 +4810,11 @@
         "denominator": 1,
         "numerator": 1
       },
-      "source": "redesign/attacks/art/051-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-051__art-v2.png",
       "sourceContentBounds": [
         0,
         15,
-        1445,
+        1447,
         1086
       ],
       "sourceDimensions": {
@@ -5015,8 +4823,8 @@
       },
       "sourceFormat": "PNG",
       "sourceMode": "RGBA",
-      "sourcePixelSha256": "2091b93e377c8b1453af60ed0c2a6bb9ec8a699a2e9ff816938f6b7c8bfe37e1",
-      "sourceSha256": "741e40c52488ac1a842e768aba81fbf1f12217ae483a653a5830207409733602",
+      "sourcePixelSha256": "9b87ecc3c8a15040d217c1c87408eef06c73337adbd2b267f1d5ade288d56819",
+      "sourceSha256": "d3ec33ebc03618c90c091d95bb7e2b2551f575eae2aa04c2bfe7e9c39403c436",
       "sourceUnchanged": true,
       "upscaled": false
     },
@@ -5066,33 +4874,21 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-052__partition-side-kick__new.png",
+        "cardPng": null,
         "catalogId": "DDB-ATK-CORE-052",
         "category": "Attack",
         "imageUrl": "/artwork/DDB-ATK-CORE-052.png",
         "name": "Partition Side Kick",
         "output": "redesign/artwork/DDB-ATK-CORE-052.png",
         "retained": false,
-        "source": "redesign/attacks/art/052-art-v1.png"
+        "source": "redesign/attacks/art/ddb-atk-core-052__retained-art-v1.png"
       },
       "rawProvenance": {
         "rawFilesCopied": false,
-        "recordIds": [
-          "redesign/attacks/art/generation-manifest.json#/generated/48"
-        ],
+        "recordIds": [],
         "selectedSourceAssetId": "sha256:53ee676f77f093bc471362df769d47eb522acd9d1069a351142e1307c1e4532e",
         "sourceClass": "selected-independent-illustration",
-        "upstream": [
-          {
-            "available": true,
-            "imageReadable": true,
-            "path": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-3578b8b7-6503-4f1b-a975-c94d2ebef07f.png",
-            "rawAssetId": "sha256:53ee676f77f093bc471362df769d47eb522acd9d1069a351142e1307c1e4532e",
-            "recordId": "redesign/attacks/art/generation-manifest.json#/generated/48",
-            "sameDecodedPixelsAsSelected": true,
-            "sameFileBytesAsSelected": true
-          }
-        ]
+        "upstream": []
       },
       "resized": false,
       "retained": false,
@@ -5101,7 +4897,7 @@
         "denominator": 1,
         "numerator": 1
       },
-      "source": "redesign/attacks/art/052-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-052__retained-art-v1.png",
       "sourceContentBounds": [
         0,
         0,
@@ -5338,9 +5134,9 @@
       "category": "Attack",
       "contentBounds": [
         44,
-        34,
+        41,
         1482,
-        1103
+        1119
       ],
       "cropped": false,
       "exactNativePixels": true,
@@ -5356,40 +5152,28 @@
         "width": 1536
       },
       "outputMode": "RGBA",
-      "outputPixelSha256": "f931980998c01ee0df0d64f46cd3109b861a03aeb8ef0a4a2c243defe74252f2",
-      "outputSha256": "2fb0bed1e8e57ca6336789887270b705f546a29016b3ea3430eb99fcf652e7ea",
+      "outputPixelSha256": "796db3d4ca9f3e4e29b5fbd521215d272897226e973f1991326a7a042e489e48",
+      "outputSha256": "c3ca96a81d08ed6975d303e76034053842a91d1dffdfc206658db6c78cced05a",
       "placedDimensions": {
         "height": 1086,
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-055__office-chair-elbow__new.png",
+        "cardPng": null,
         "catalogId": "DDB-ATK-CORE-055",
         "category": "Attack",
         "imageUrl": "/artwork/DDB-ATK-CORE-055.png",
         "name": "Office-Chair Elbow",
         "output": "redesign/artwork/DDB-ATK-CORE-055.png",
         "retained": false,
-        "source": "redesign/attacks/art/055-art-v1.png"
+        "source": "redesign/attacks/art/ddb-atk-core-055__art-v2.png"
       },
       "rawProvenance": {
         "rawFilesCopied": false,
-        "recordIds": [
-          "redesign/attacks/art/generation-manifest.json#/generated/51"
-        ],
-        "selectedSourceAssetId": "sha256:2da75a3236030bb9472ad8570c5d021f1348eed76ab7d7286fbf21dfcec21db0",
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:26e6a4cfae865b47f873d75deabadf10a0aa0bc1b77f389a68d187d41ecef001",
         "sourceClass": "selected-independent-illustration",
-        "upstream": [
-          {
-            "available": true,
-            "imageReadable": true,
-            "path": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-c92ad59e-1551-4882-bcd9-07aa70b0955c.png",
-            "rawAssetId": "sha256:2da75a3236030bb9472ad8570c5d021f1348eed76ab7d7286fbf21dfcec21db0",
-            "recordId": "redesign/attacks/art/generation-manifest.json#/generated/51",
-            "sameDecodedPixelsAsSelected": true,
-            "sameFileBytesAsSelected": true
-          }
-        ]
+        "upstream": []
       },
       "resized": false,
       "retained": false,
@@ -5398,12 +5182,12 @@
         "denominator": 1,
         "numerator": 1
       },
-      "source": "redesign/attacks/art/055-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-055__art-v2.png",
       "sourceContentBounds": [
         0,
-        1,
+        8,
         1438,
-        1070
+        1086
       ],
       "sourceDimensions": {
         "height": 1086,
@@ -5411,8 +5195,8 @@
       },
       "sourceFormat": "PNG",
       "sourceMode": "RGBA",
-      "sourcePixelSha256": "03404e41c34db82e4e41e691f12e74e2af3b1e429c9940051647d05b1aa45fdb",
-      "sourceSha256": "2da75a3236030bb9472ad8570c5d021f1348eed76ab7d7286fbf21dfcec21db0",
+      "sourcePixelSha256": "a786785bbb457a202d7f49720c842b8b13bc5b42b2a2f0ffa7dc44ac23f26309",
+      "sourceSha256": "26e6a4cfae865b47f873d75deabadf10a0aa0bc1b77f389a68d187d41ecef001",
       "sourceUnchanged": true,
       "upscaled": false
     },
@@ -5462,7 +5246,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-056__lanyard-hook-kick__new.png",
+        "cardPng": null,
         "catalogId": "DDB-ATK-CORE-056",
         "category": "Attack",
         "imageUrl": "/artwork/DDB-ATK-CORE-056.png",
@@ -5858,7 +5642,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-060__do-not-disturb-teep__new.png",
+        "cardPng": null,
         "catalogId": "DDB-ATK-CORE-060",
         "category": "Attack",
         "imageUrl": "/artwork/DDB-ATK-CORE-060.png",
@@ -5957,7 +5741,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-061__inbox-blitz__new.png",
+        "cardPng": null,
         "catalogId": "DDB-ATK-CORE-061",
         "category": "Attack",
         "imageUrl": "/artwork/DDB-ATK-CORE-061.png",
@@ -6353,7 +6137,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-065__paper-storm-round-kick__new.png",
+        "cardPng": null,
         "catalogId": "DDB-ATK-CORE-065",
         "category": "Attack",
         "imageUrl": "/artwork/DDB-ATK-CORE-065.png",
@@ -6551,7 +6335,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-067__turn-the-page-side-kick__new.png",
+        "cardPng": null,
         "catalogId": "DDB-ATK-CORE-067",
         "category": "Attack",
         "imageUrl": "/artwork/DDB-ATK-CORE-067.png",
@@ -6650,7 +6434,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-068__turnstile-side-kick__new.png",
+        "cardPng": null,
         "catalogId": "DDB-ATK-CORE-068",
         "category": "Attack",
         "imageUrl": "/artwork/DDB-ATK-CORE-068.png",
@@ -6749,7 +6533,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-069__staple-lifter-uppercut__new.png",
+        "cardPng": null,
         "catalogId": "DDB-ATK-CORE-069",
         "category": "Attack",
         "imageUrl": "/artwork/DDB-ATK-CORE-069.png",
@@ -7145,7 +6929,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-002__cold-storage-kick__new.png",
+        "cardPng": null,
         "catalogId": "DDB-ATK-PPR-002",
         "category": "Attack",
         "imageUrl": "/artwork/DDB-ATK-PPR-002.png",
@@ -7343,7 +7127,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-004__appeal-rejected__new.png",
+        "cardPng": null,
         "catalogId": "DDB-ATK-PPR-004",
         "category": "Attack",
         "imageUrl": "/artwork/DDB-ATK-PPR-004.png",
@@ -7442,7 +7226,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-005__sharp-memo__new.png",
+        "cardPng": null,
         "catalogId": "DDB-ATK-PPR-005",
         "category": "Attack",
         "imageUrl": "/artwork/DDB-ATK-PPR-005.png",
@@ -7640,7 +7424,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-007__photocopier-jam__new.png",
+        "cardPng": null,
         "catalogId": "DDB-ATK-PPR-007",
         "category": "Attack",
         "imageUrl": "/artwork/DDB-ATK-PPR-007.png",
@@ -7838,7 +7622,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-009__crumple-zone__new.png",
+        "cardPng": null,
         "catalogId": "DDB-ATK-PPR-009",
         "category": "Attack",
         "imageUrl": "/artwork/DDB-ATK-PPR-009.png",
@@ -7937,7 +7721,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-010__paper-shredder__new.png",
+        "cardPng": null,
         "catalogId": "DDB-ATK-PPR-010",
         "category": "Attack",
         "imageUrl": "/artwork/DDB-ATK-PPR-010.png",
@@ -8036,7 +7820,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-011__footnote-feint__new.png",
+        "cardPng": null,
         "catalogId": "DDB-ATK-PPR-011",
         "category": "Attack",
         "imageUrl": "/artwork/DDB-ATK-PPR-011.png",
@@ -8135,7 +7919,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-012__recycling-kick__new.png",
+        "cardPng": null,
         "catalogId": "DDB-ATK-PPR-012",
         "category": "Attack",
         "imageUrl": "/artwork/DDB-ATK-PPR-012.png",
@@ -12442,6 +12226,180 @@
         ],
         "transparentPaddingVerified": true
       },
+      "catalogId": "DDB-CON-PPR-001",
+      "category": "Consumable",
+      "contentBounds": [
+        44,
+        42,
+        1492,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-CON-PPR-001.png",
+      "name": "Toner Cloud",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-CON-PPR-001.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "28d44dfb333061ae6fb04ab9ae85e9021c4c34558d3291c7f94514e0f6f590bb",
+      "outputSha256": "3c7293a32c401337a1ce4d6c5a5c3cc031ebef1e284e8903d30cf31f3f65d0be",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": "consumables/output/rebuilt/DDB-CON-PPR-001__toner-cloud__new.png",
+        "catalogId": "DDB-CON-PPR-001",
+        "category": "Consumable",
+        "imageUrl": "/artwork/DDB-CON-PPR-001.png",
+        "name": "Toner Cloud",
+        "output": "redesign/artwork/DDB-CON-PPR-001.png",
+        "retained": false,
+        "source": "redesign/consumables/art/ddb-con-ppr-001__art-v1.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:0fc1ac37adfbd004f1b56802696f34976986dc050e2cdc99509af64cd9369104",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/consumables/art/ddb-con-ppr-001__art-v1.png",
+      "sourceContentBounds": [
+        0,
+        9,
+        1448,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "804d446f5a4cc7750931eda701864324b3890f0df76d20cce6d9cbbfd90ce8c4",
+      "sourceSha256": "0fc1ac37adfbd004f1b56802696f34976986dc050e2cdc99509af64cd9369104",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-CON-PPR-003",
+      "category": "Consumable",
+      "contentBounds": [
+        44,
+        34,
+        1478,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-CON-PPR-003.png",
+      "name": "Form 27-B",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-CON-PPR-003.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "8e5073309cc61c693ebff36ba99af6a7e36d7b8a4cc1d6c929e32924a005efbb",
+      "outputSha256": "33cb2eef6b05fed708650b574ff62925160106aaaa7185b9b4ec20569613128e",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": "consumables/output/rebuilt/DDB-CON-PPR-003__form-27-b__new.png",
+        "catalogId": "DDB-CON-PPR-003",
+        "category": "Consumable",
+        "imageUrl": "/artwork/DDB-CON-PPR-003.png",
+        "name": "Form 27-B",
+        "output": "redesign/artwork/DDB-CON-PPR-003.png",
+        "retained": false,
+        "source": "redesign/consumables/art/ddb-con-ppr-003__art-v1.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:6cecd459ee10f8d1b601df3567e94d473c99064f3e4fa8f268d04ecdfc194125",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/consumables/art/ddb-con-ppr-003__art-v1.png",
+      "sourceContentBounds": [
+        0,
+        1,
+        1434,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "53c7981eaf3dc39591f95923c4eb798759d032e74625ee05252918c912d14a50",
+      "sourceSha256": "6cecd459ee10f8d1b601df3567e94d473c99064f3e4fa8f268d04ecdfc194125",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
       "catalogId": "DDB-DEF-CORE-001",
       "category": "Defense",
       "contentBounds": [
@@ -12867,7 +12825,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-005__carbon-wing-bong-sao__new.png",
+        "cardPng": null,
         "catalogId": "DDB-DEF-CORE-005",
         "category": "Defense",
         "imageUrl": "/artwork/DDB-DEF-CORE-005.png",
@@ -13085,7 +13043,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-007__calculated-flinch__new.png",
+        "cardPng": null,
         "catalogId": "DDB-DEF-CORE-007",
         "category": "Defense",
         "imageUrl": "/artwork/DDB-DEF-CORE-007.png",
@@ -13739,7 +13697,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-013__desk-sweep-down-block__new.png",
+        "cardPng": null,
         "catalogId": "DDB-DEF-CORE-013",
         "category": "Defense",
         "imageUrl": "/artwork/DDB-DEF-CORE-013.png",
@@ -13957,7 +13915,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-015__pivot-table-evade__new.png",
+        "cardPng": null,
         "catalogId": "DDB-DEF-CORE-015",
         "category": "Defense",
         "imageUrl": "/artwork/DDB-DEF-CORE-015.png",
@@ -14175,7 +14133,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-017__folding-screen-guard__new.png",
+        "cardPng": null,
         "catalogId": "DDB-DEF-CORE-017",
         "category": "Defense",
         "imageUrl": "/artwork/DDB-DEF-CORE-017.png",
@@ -14393,7 +14351,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-019__duplicate-receipt-parry__new.png",
+        "cardPng": null,
         "catalogId": "DDB-DEF-CORE-019",
         "category": "Defense",
         "imageUrl": "/artwork/DDB-DEF-CORE-019.png",
@@ -15047,7 +15005,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-025__letter-opener-block__new.png",
+        "cardPng": null,
         "catalogId": "DDB-DEF-CORE-025",
         "category": "Defense",
         "imageUrl": "/artwork/DDB-DEF-CORE-025.png",
@@ -16028,7 +15986,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-034__receipt-check-guard__new.png",
+        "cardPng": null,
         "catalogId": "DDB-DEF-CORE-034",
         "category": "Defense",
         "imageUrl": "/artwork/DDB-DEF-CORE-034.png",
@@ -16573,7 +16531,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-039__in-tray-shell-guard__new.png",
+        "cardPng": null,
         "catalogId": "DDB-DEF-CORE-039",
         "category": "Defense",
         "imageUrl": "/artwork/DDB-DEF-CORE-039.png",
@@ -17009,7 +16967,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-043__sprawl-on-the-backlog__new.png",
+        "cardPng": null,
         "catalogId": "DDB-DEF-CORE-043",
         "category": "Defense",
         "imageUrl": "/artwork/DDB-DEF-CORE-043.png",
@@ -18208,7 +18166,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-001__personnel-file-fortress__new.png",
+        "cardPng": null,
         "catalogId": "DDB-DEQ-CORE-001",
         "category": "Defense Equipment",
         "imageUrl": "/artwork/DDB-DEQ-CORE-001.png",
@@ -18297,7 +18255,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "gear/output/rebuilt/DDB-GEA-CORE-001__carbon-copy-clip__new.png",
+        "cardPng": null,
         "catalogId": "DDB-GEA-CORE-001",
         "category": "Gear",
         "imageUrl": "/artwork/DDB-GEA-CORE-001.png",
@@ -18571,26 +18529,14 @@
         "name": "Fortress Evacuation Drill",
         "output": "redesign/artwork/DDB-KAT-CORE-003.png",
         "retained": false,
-        "source": "redesign/full-library/art/ddb-kat-core-003__art-v1.png"
+        "source": "redesign/katas/art/ddb-kat-core-003__art-v1.png"
       },
       "rawProvenance": {
         "rawFilesCopied": false,
-        "recordIds": [
-          "redesign/full-library/art/ddb-kat-core-003__art-v1.json#"
-        ],
+        "recordIds": [],
         "selectedSourceAssetId": "sha256:ef4d96844fb571163da9ea5f9a4f94391c7d2bdb818b1c9b01fce3b14a685b9e",
         "sourceClass": "selected-independent-illustration",
-        "upstream": [
-          {
-            "available": true,
-            "imageReadable": true,
-            "path": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-eb84eaa8-3f63-4d66-b16c-4a34e1f1ef70.png",
-            "rawAssetId": "sha256:ef4d96844fb571163da9ea5f9a4f94391c7d2bdb818b1c9b01fce3b14a685b9e",
-            "recordId": "redesign/full-library/art/ddb-kat-core-003__art-v1.json#",
-            "sameDecodedPixelsAsSelected": true,
-            "sameFileBytesAsSelected": true
-          }
-        ]
+        "upstream": []
       },
       "resized": false,
       "retained": false,
@@ -18599,7 +18545,7 @@
         "denominator": 1,
         "numerator": 1
       },
-      "source": "redesign/full-library/art/ddb-kat-core-003__art-v1.png",
+      "source": "redesign/katas/art/ddb-kat-core-003__art-v1.png",
       "sourceContentBounds": [
         0,
         0,
@@ -18670,26 +18616,14 @@
         "name": "Capital Expenditure Hearing",
         "output": "redesign/artwork/DDB-KAT-CORE-004.png",
         "retained": false,
-        "source": "redesign/full-library/art/ddb-kat-core-004__art-v1.png"
+        "source": "redesign/katas/art/ddb-kat-core-004__art-v1.png"
       },
       "rawProvenance": {
         "rawFilesCopied": false,
-        "recordIds": [
-          "redesign/full-library/art/ddb-kat-core-004__art-v1.json#"
-        ],
+        "recordIds": [],
         "selectedSourceAssetId": "sha256:0da6634e605301de0b8f894f9ffc129e4dd5ef5756f27ae611dd9e6712d4c5fe",
         "sourceClass": "selected-independent-illustration",
-        "upstream": [
-          {
-            "available": true,
-            "imageReadable": true,
-            "path": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-feb3060b-3716-42b6-950b-452801be78f0.png",
-            "rawAssetId": "sha256:0da6634e605301de0b8f894f9ffc129e4dd5ef5756f27ae611dd9e6712d4c5fe",
-            "recordId": "redesign/full-library/art/ddb-kat-core-004__art-v1.json#",
-            "sameDecodedPixelsAsSelected": true,
-            "sameFileBytesAsSelected": true
-          }
-        ]
+        "upstream": []
       },
       "resized": false,
       "retained": false,
@@ -18698,7 +18632,7 @@
         "denominator": 1,
         "numerator": 1
       },
-      "source": "redesign/full-library/art/ddb-kat-core-004__art-v1.png",
+      "source": "redesign/katas/art/ddb-kat-core-004__art-v1.png",
       "sourceContentBounds": [
         0,
         16,
@@ -18762,33 +18696,21 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-005__lunchbox-breathing__new.png",
         "catalogId": "DDB-KAT-CORE-005",
         "category": "Kata",
         "imageUrl": "/artwork/DDB-KAT-CORE-005.png",
         "name": "Lunchbox Breathing",
         "output": "redesign/artwork/DDB-KAT-CORE-005.png",
         "retained": false,
-        "source": "redesign/full-library/art/ddb-kat-core-005__art-v1.png"
+        "source": "redesign/katas/art/ddb-kat-core-005__art-v1.png"
       },
       "rawProvenance": {
         "rawFilesCopied": false,
-        "recordIds": [
-          "redesign/full-library/art/ddb-kat-core-005__art-v1.json#"
-        ],
+        "recordIds": [],
         "selectedSourceAssetId": "sha256:10ec275010c52b69005582216249ec2fbecad5b71409d47acbe0282002e7df72",
         "sourceClass": "selected-independent-illustration",
-        "upstream": [
-          {
-            "available": true,
-            "imageReadable": true,
-            "path": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-660124da-c843-4c82-83eb-1b0df7910ab0.png",
-            "rawAssetId": "sha256:10ec275010c52b69005582216249ec2fbecad5b71409d47acbe0282002e7df72",
-            "recordId": "redesign/full-library/art/ddb-kat-core-005__art-v1.json#",
-            "sameDecodedPixelsAsSelected": true,
-            "sameFileBytesAsSelected": true
-          }
-        ]
+        "upstream": []
       },
       "resized": false,
       "retained": false,
@@ -18797,7 +18719,7 @@
         "denominator": 1,
         "numerator": 1
       },
-      "source": "redesign/full-library/art/ddb-kat-core-005__art-v1.png",
+      "source": "redesign/katas/art/ddb-kat-core-005__art-v1.png",
       "sourceContentBounds": [
         0,
         17,
@@ -18868,26 +18790,14 @@
         "name": "Water-Cooler Sidestep",
         "output": "redesign/artwork/DDB-KAT-CORE-006.png",
         "retained": false,
-        "source": "redesign/full-library/art/ddb-kat-core-006__art-v1.png"
+        "source": "redesign/katas/art/ddb-kat-core-006__art-v1.png"
       },
       "rawProvenance": {
         "rawFilesCopied": false,
-        "recordIds": [
-          "redesign/full-library/art/ddb-kat-core-006__art-v1.json#"
-        ],
+        "recordIds": [],
         "selectedSourceAssetId": "sha256:1209202fa2a90f2feb6bf991273bcf7bda3065469d03754e4cecd1d626ff5e14",
         "sourceClass": "selected-independent-illustration",
-        "upstream": [
-          {
-            "available": true,
-            "imageReadable": true,
-            "path": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-58e42de6-5906-4fa6-b5b7-73d7634e8271.png",
-            "rawAssetId": "sha256:1209202fa2a90f2feb6bf991273bcf7bda3065469d03754e4cecd1d626ff5e14",
-            "recordId": "redesign/full-library/art/ddb-kat-core-006__art-v1.json#",
-            "sameDecodedPixelsAsSelected": true,
-            "sameFileBytesAsSelected": true
-          }
-        ]
+        "upstream": []
       },
       "resized": false,
       "retained": false,
@@ -18896,7 +18806,7 @@
         "denominator": 1,
         "numerator": 1
       },
-      "source": "redesign/full-library/art/ddb-kat-core-006__art-v1.png",
+      "source": "redesign/katas/art/ddb-kat-core-006__art-v1.png",
       "sourceContentBounds": [
         0,
         0,
@@ -18967,26 +18877,14 @@
         "name": "Bellows in the Breakroom",
         "output": "redesign/artwork/DDB-KAT-CORE-007.png",
         "retained": false,
-        "source": "redesign/full-library/art/ddb-kat-core-007__art-v1.png"
+        "source": "redesign/katas/art/ddb-kat-core-007__art-v1.png"
       },
       "rawProvenance": {
         "rawFilesCopied": false,
-        "recordIds": [
-          "redesign/full-library/art/ddb-kat-core-007__art-v1.json#"
-        ],
+        "recordIds": [],
         "selectedSourceAssetId": "sha256:411950086f0e22e0bb1044452103bace664c3ce9959250d01dd27e6ce9de05e9",
         "sourceClass": "selected-independent-illustration",
-        "upstream": [
-          {
-            "available": true,
-            "imageReadable": true,
-            "path": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-b75b999c-390a-4eab-b300-952ca8fd039c.png",
-            "rawAssetId": "sha256:411950086f0e22e0bb1044452103bace664c3ce9959250d01dd27e6ce9de05e9",
-            "recordId": "redesign/full-library/art/ddb-kat-core-007__art-v1.json#",
-            "sameDecodedPixelsAsSelected": true,
-            "sameFileBytesAsSelected": true
-          }
-        ]
+        "upstream": []
       },
       "resized": false,
       "retained": false,
@@ -18995,7 +18893,7 @@
         "denominator": 1,
         "numerator": 1
       },
-      "source": "redesign/full-library/art/ddb-kat-core-007__art-v1.png",
+      "source": "redesign/katas/art/ddb-kat-core-007__art-v1.png",
       "sourceContentBounds": [
         0,
         12,
@@ -19066,26 +18964,14 @@
         "name": "Syncopated Paper Jam",
         "output": "redesign/artwork/DDB-KAT-CORE-008.png",
         "retained": false,
-        "source": "redesign/full-library/art/ddb-kat-core-008__art-v1.png"
+        "source": "redesign/katas/art/ddb-kat-core-008__art-v1.png"
       },
       "rawProvenance": {
         "rawFilesCopied": false,
-        "recordIds": [
-          "redesign/full-library/art/ddb-kat-core-008__art-v1.json#"
-        ],
+        "recordIds": [],
         "selectedSourceAssetId": "sha256:00facd8d8317740b40ea83b2fd3c234aa98358059f572666a9292c6f3c9c6faa",
         "sourceClass": "selected-independent-illustration",
-        "upstream": [
-          {
-            "available": true,
-            "imageReadable": true,
-            "path": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-75e6daf4-ddef-4acc-bce0-1ae3cc46bf75.png",
-            "rawAssetId": "sha256:00facd8d8317740b40ea83b2fd3c234aa98358059f572666a9292c6f3c9c6faa",
-            "recordId": "redesign/full-library/art/ddb-kat-core-008__art-v1.json#",
-            "sameDecodedPixelsAsSelected": true,
-            "sameFileBytesAsSelected": true
-          }
-        ]
+        "upstream": []
       },
       "resized": false,
       "retained": false,
@@ -19094,7 +18980,7 @@
         "denominator": 1,
         "numerator": 1
       },
-      "source": "redesign/full-library/art/ddb-kat-core-008__art-v1.png",
+      "source": "redesign/katas/art/ddb-kat-core-008__art-v1.png",
       "sourceContentBounds": [
         0,
         3,
@@ -19165,26 +19051,14 @@
         "name": "Night-Shift Listening Form",
         "output": "redesign/artwork/DDB-KAT-CORE-009.png",
         "retained": false,
-        "source": "redesign/full-library/art/ddb-kat-core-009__art-v1.png"
+        "source": "redesign/katas/art/ddb-kat-core-009__art-v1.png"
       },
       "rawProvenance": {
         "rawFilesCopied": false,
-        "recordIds": [
-          "redesign/full-library/art/ddb-kat-core-009__art-v1.json#"
-        ],
+        "recordIds": [],
         "selectedSourceAssetId": "sha256:e02e8d03ca772cdae792b088b2585cbd9f228a102e69a6e08ae6c1dc1c07463a",
         "sourceClass": "selected-independent-illustration",
-        "upstream": [
-          {
-            "available": true,
-            "imageReadable": true,
-            "path": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-c8207658-3a0b-4080-87a2-d1030388f693.png",
-            "rawAssetId": "sha256:e02e8d03ca772cdae792b088b2585cbd9f228a102e69a6e08ae6c1dc1c07463a",
-            "recordId": "redesign/full-library/art/ddb-kat-core-009__art-v1.json#",
-            "sameDecodedPixelsAsSelected": true,
-            "sameFileBytesAsSelected": true
-          }
-        ]
+        "upstream": []
       },
       "resized": false,
       "retained": false,
@@ -19193,7 +19067,7 @@
         "denominator": 1,
         "numerator": 1
       },
-      "source": "redesign/full-library/art/ddb-kat-core-009__art-v1.png",
+      "source": "redesign/katas/art/ddb-kat-core-009__art-v1.png",
       "sourceContentBounds": [
         0,
         6,
@@ -19264,26 +19138,14 @@
         "name": "Desktop Spring Cleaning",
         "output": "redesign/artwork/DDB-KAT-CORE-010.png",
         "retained": false,
-        "source": "redesign/full-library/art/ddb-kat-core-010__art-v1.png"
+        "source": "redesign/katas/art/ddb-kat-core-010__art-v1.png"
       },
       "rawProvenance": {
         "rawFilesCopied": false,
-        "recordIds": [
-          "redesign/full-library/art/ddb-kat-core-010__art-v1.json#"
-        ],
+        "recordIds": [],
         "selectedSourceAssetId": "sha256:c4c220869cfd53e2faa06ab1034acbdd0bd1f5f82bd1506969e8e9dca6c12220",
         "sourceClass": "selected-independent-illustration",
-        "upstream": [
-          {
-            "available": true,
-            "imageReadable": true,
-            "path": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-3fd7eede-d66b-4066-8b2a-fb67617e921b.png",
-            "rawAssetId": "sha256:c4c220869cfd53e2faa06ab1034acbdd0bd1f5f82bd1506969e8e9dca6c12220",
-            "recordId": "redesign/full-library/art/ddb-kat-core-010__art-v1.json#",
-            "sameDecodedPixelsAsSelected": true,
-            "sameFileBytesAsSelected": true
-          }
-        ]
+        "upstream": []
       },
       "resized": false,
       "retained": false,
@@ -19292,7 +19154,7 @@
         "denominator": 1,
         "numerator": 1
       },
-      "source": "redesign/full-library/art/ddb-kat-core-010__art-v1.png",
+      "source": "redesign/katas/art/ddb-kat-core-010__art-v1.png",
       "sourceContentBounds": [
         0,
         0,
@@ -19356,7 +19218,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-001__desktop-guillotine__new.png",
+        "cardPng": null,
         "catalogId": "DDB-WPN-CORE-001",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-CORE-001.png",
@@ -19400,7 +19262,7 @@
       "upscaled": false
     }
   ],
-  "availableCount": 192,
+  "availableCount": 194,
   "canvas": {
     "background": "transparent",
     "backgroundRgba": [
@@ -19418,9 +19280,9 @@
   "contract": "redesign/full-library/artwork-contract.json",
   "contractSha256": "cfbe7fd60bd622089c76c4b31279c952cfc33a15d153060ac43abd9f3f4a6999",
   "downsampledCount": 0,
-  "exportedCount": 192,
+  "exportedCount": 194,
   "input": "redesign/full-library/artwork-jobs.json",
-  "inputSha256": "eb920186938eb7e87673f5984616eb43f43971acc0adcc6c6e972c22d4c32a29",
+  "inputSha256": "d4772b25902a2a85235f72ca2da1bf9f311b560618d1f57febd10a40fe8b31b6",
   "kind": "independent-illustration-export",
   "missing": [],
   "missingCount": 0,
@@ -19431,22 +19293,6 @@
     "source": "repository root"
   },
   "provenanceRecords": [
-    {
-      "id": "redesign/attacks/art/generation-manifest.json#/generated/0",
-      "path": "redesign/attacks/art/generation-manifest.json",
-      "pointer": "/generated/0",
-      "record": {
-        "file": "004-art-v1.png",
-        "hint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44 as C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-b424e013-f945-465a-8770-58ad3b25751d.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
-        "id": "DDB-ATK-CORE-004",
-        "prompt": "Use case: compositing / identity-preserve. Finished isolated illustration for the approved Paper-Fu cards. Use the supplied references only for the specifically listed actors' identities and paper materials. Tactile layered cut cardstock/felt paper with fine matte texture, softly beveled edges, shallow relief, strong soft cast shadows and clear contact shadows. Clear Material geometry and playful paper-RPG silhouettes; restrained ivory, manila, slate teal, brick red, navy and charcoal. Landscape 4:3 composition on genuine transparency, comfortable crop margins, readable action at small card scale. No background scene, card frame, words, digits, logos, watermark, playable fighter, magic aura, thick black outline, white sticker rim, glossy plastic, photorealism, extra people, ghost people, spare heads, extra limbs or gore. Do not add ANY actor or prop not in the specific composition. Do not combine two characters' heads/bodies.\nEXACT actors in this image: Alice only: medium-brown adult woman, curly high puff, ivory/slate-teal gi and rust sash. Paper dummy only: square cream form-stack head with dot eyes and folded red mouth, manila accordion torso, brass clips, charcoal post and square base. No human head or limbs.\nReference images follow that actor order. No other figures. Specific action and joke: Alice performs a true descending AXE KICK: one leg raised near vertical, knee opening, heel coming DOWN onto the TOP of a manila binder held on the square-headed paper dummy. A separate upright protective form beside the binder stays uncut. Exactly Alice and one normal square-headed paper dummy; no second human, no anonymous mannequin. The downward heel and one folding binder layer must read clearly.",
-        "references": [
-          "../prototype/art/cast/alice-master-v1.png",
-          "../prototype/art/cast/paper-dummy-master-v1.png"
-        ],
-        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-b424e013-f945-465a-8770-58ad3b25751d.png"
-      }
-    },
     {
       "id": "redesign/attacks/art/generation-manifest.json#/generated/1",
       "path": "redesign/attacks/art/generation-manifest.json",
@@ -19513,39 +19359,6 @@
       }
     },
     {
-      "id": "redesign/attacks/art/generation-manifest.json#/generated/13",
-      "path": "redesign/attacks/art/generation-manifest.json",
-      "pointer": "/generated/13",
-      "record": {
-        "file": "017-art-v1.png",
-        "hint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44 as C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-f93c8d15-391a-4d21-9a2a-3619ad1613bc.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
-        "id": "DDB-ATK-CORE-017",
-        "prompt": "Use case: compositing / identity-preserve. Finished isolated illustration for the approved Paper-Fu cards. Use the supplied references only for the specifically listed actors' identities and paper materials. Tactile layered cut cardstock/felt paper with fine matte texture, softly beveled edges, shallow relief, strong soft cast shadows and clear contact shadows. Clear Material geometry and playful paper-RPG silhouettes; restrained ivory, manila, slate teal, brick red, navy and charcoal. Landscape 4:3 composition on genuine transparency, comfortable crop margins, readable action at small card scale. No background scene, card frame, words, digits, logos, watermark, playable fighter, magic aura, thick black outline, white sticker rim, glossy plastic, photorealism, extra people, ghost people, spare heads, extra limbs or gore. Do not add ANY actor or prop not in the specific composition. Do not combine two characters' heads/bodies.\nEXACT actors in this image: Alice only: medium-brown adult woman, curly high puff, ivory/slate-teal gi and rust sash. Paper dummy only: square cream form-stack head with dot eyes and folded red mouth, manila accordion torso, brass clips, charcoal post and square base. No human head or limbs.\nReference images follow that actor order. No other figures. Specific action and joke: Alice performs a low sweep with a loosely coiled ordinary computer cable, neatly looping one trailing binder strap around the paper dummy's base. A small cable tie is the punchline; no choking, human entanglement or electricity.",
-        "references": [
-          "../prototype/art/cast/alice-master-v1.png",
-          "../prototype/art/cast/paper-dummy-master-v1.png"
-        ],
-        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-f93c8d15-391a-4d21-9a2a-3619ad1613bc.png"
-      }
-    },
-    {
-      "id": "redesign/attacks/art/generation-manifest.json#/generated/14",
-      "path": "redesign/attacks/art/generation-manifest.json",
-      "pointer": "/generated/14",
-      "record": {
-        "file": "018-art-v1.png",
-        "hint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44 as C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-ffd5eeaa-0d7e-44e2-9eaf-a5d237a8183b.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
-        "id": "DDB-ATK-CORE-018",
-        "prompt": "Use case: compositing / identity-preserve. Finished isolated illustration for the approved Paper-Fu cards. Use the supplied references only for the specifically listed actors' identities and paper materials. Tactile layered cut cardstock/felt paper with fine matte texture, softly beveled edges, shallow relief, strong soft cast shadows and clear contact shadows. Clear Material geometry and playful paper-RPG silhouettes; restrained ivory, manila, slate teal, brick red, navy and charcoal. Landscape 4:3 composition on genuine transparency, comfortable crop margins, readable action at small card scale. No background scene, card frame, words, digits, logos, watermark, playable fighter, magic aura, thick black outline, white sticker rim, glossy plastic, photorealism, extra people, ghost people, spare heads, extra limbs or gore. Do not add ANY actor or prop not in the specific composition. Do not combine two characters' heads/bodies.\nEXACT actors in this image: Bob only: stocky warm-tan adult man, wavy chestnut hair, clean-shaven, brick-red gi, navy trousers, ivory sash. Alice only: medium-brown adult woman, curly high puff, ivory/slate-teal gi and rust sash. Paper dummy only: square cream form-stack head with dot eyes and folded red mouth, manila accordion torso, brass clips, charcoal post and square base. No human head or limbs.\nReference images follow that actor order. No other figures. Specific action and joke: Bob gently headbutts a thick comforting cushion held against the paper dummy's face, his own expression blissfully reassured. Alice stands to the side with an encouraging open hand. Soft safe contact, exaggerated supportive seriousness.",
-        "references": [
-          "../prototype/art/cast/bob-master-v1.png",
-          "../prototype/art/cast/alice-master-v1.png",
-          "../prototype/art/cast/paper-dummy-master-v1.png"
-        ],
-        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-ffd5eeaa-0d7e-44e2-9eaf-a5d237a8183b.png"
-      }
-    },
-    {
       "id": "redesign/attacks/art/generation-manifest.json#/generated/15",
       "path": "redesign/attacks/art/generation-manifest.json",
       "pointer": "/generated/15",
@@ -19562,22 +19375,6 @@
       }
     },
     {
-      "id": "redesign/attacks/art/generation-manifest.json#/generated/16",
-      "path": "redesign/attacks/art/generation-manifest.json",
-      "pointer": "/generated/16",
-      "record": {
-        "file": "020-art-v1.png",
-        "hint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44 as C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-d1066c3d-570f-4200-b720-8c60f0160624.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
-        "id": "DDB-ATK-CORE-020",
-        "prompt": "Use case: compositing / identity-preserve. Finished isolated illustration for the approved Paper-Fu cards. Use the supplied references only for the specifically listed actors' identities and paper materials. Tactile layered cut cardstock/felt paper with fine matte texture, softly beveled edges, shallow relief, strong soft cast shadows and clear contact shadows. Clear Material geometry and playful paper-RPG silhouettes; restrained ivory, manila, slate teal, brick red, navy and charcoal. Landscape 4:3 composition on genuine transparency, comfortable crop margins, readable action at small card scale. No background scene, card frame, words, digits, logos, watermark, playable fighter, magic aura, thick black outline, white sticker rim, glossy plastic, photorealism, extra people, ghost people, spare heads, extra limbs or gore. Do not add ANY actor or prop not in the specific composition. Do not combine two characters' heads/bodies.\nEXACT actors in this image: Bob only: stocky warm-tan adult man, wavy chestnut hair, clean-shaven, brick-red gi, navy trousers, ivory sash. Paper dummy only: square cream form-stack head with dot eyes and folded red mouth, manila accordion torso, brass clips, charcoal post and square base. No human head or limbs.\nReference images follow that actor order. No other figures. Specific action and joke: Bob points dramatically to a tiny unlettered red alarm bell with one hand while redirecting a padded strike from the paper dummy's helmet toward its torso. Two short paper motion arcs show the false high alarm and actual mid path.",
-        "references": [
-          "../prototype/art/cast/bob-master-v1.png",
-          "../prototype/art/cast/paper-dummy-master-v1.png"
-        ],
-        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-d1066c3d-570f-4200-b720-8c60f0160624.png"
-      }
-    },
-    {
       "id": "redesign/attacks/art/generation-manifest.json#/generated/17",
       "path": "redesign/attacks/art/generation-manifest.json",
       "pointer": "/generated/17",
@@ -19591,22 +19388,6 @@
           "../prototype/art/cast/paper-dummy-master-v1.png"
         ],
         "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-59268dea-3c81-479f-86dc-b9dd5eb43d20.png"
-      }
-    },
-    {
-      "id": "redesign/attacks/art/generation-manifest.json#/generated/18",
-      "path": "redesign/attacks/art/generation-manifest.json",
-      "pointer": "/generated/18",
-      "record": {
-        "file": "022-art-v1.png",
-        "hint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44 as C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-6e28b955-7e5e-428d-807e-d35f26578118.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
-        "id": "DDB-ATK-CORE-022",
-        "prompt": "Use case: compositing / identity-preserve. Finished isolated illustration for the approved Paper-Fu cards. Use the supplied references only for the specifically listed actors' identities and paper materials. Tactile layered cut cardstock/felt paper with fine matte texture, softly beveled edges, shallow relief, strong soft cast shadows and clear contact shadows. Clear Material geometry and playful paper-RPG silhouettes; restrained ivory, manila, slate teal, brick red, navy and charcoal. Landscape 4:3 composition on genuine transparency, comfortable crop margins, readable action at small card scale. No background scene, card frame, words, digits, logos, watermark, playable fighter, magic aura, thick black outline, white sticker rim, glossy plastic, photorealism, extra people, ghost people, spare heads, extra limbs or gore. Do not add ANY actor or prop not in the specific composition. Do not combine two characters' heads/bodies.\nEXACT actors: Alice: medium-brown adult woman, curly high puff, ivory/slate-teal gi, rust sash. Paper dummy: square cream form-stack head, dot eyes, folded red mouth, manila accordion torso, brass clips, charcoal post and square base; no human head or limbs.\nReference images in that order. No extra figures. Specific action and joke: Alice performs a flying front kick that sends one tiny sealed manila envelope gently into an outgoing air-mail tray while striking the paper dummy's torso. The envelope has diagonal colored strips but no writing; full airborne pose.",
-        "references": [
-          "../prototype/art/cast/alice-master-v1.png",
-          "../prototype/art/cast/paper-dummy-master-v1.png"
-        ],
-        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-6e28b955-7e5e-428d-807e-d35f26578118.png"
       }
     },
     {
@@ -19658,22 +19439,6 @@
       }
     },
     {
-      "id": "redesign/attacks/art/generation-manifest.json#/generated/21",
-      "path": "redesign/attacks/art/generation-manifest.json",
-      "pointer": "/generated/21",
-      "record": {
-        "file": "025-art-v1.png",
-        "hint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44 as C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-6e8379e0-5b19-49da-9025-d326cf69ebde.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
-        "id": "DDB-ATK-CORE-025",
-        "prompt": "Use case: compositing / identity-preserve. Finished isolated illustration for the approved Paper-Fu cards. Use the supplied references only for the specifically listed actors' identities and paper materials. Tactile layered cut cardstock/felt paper with fine matte texture, softly beveled edges, shallow relief, strong soft cast shadows and clear contact shadows. Clear Material geometry and playful paper-RPG silhouettes; restrained ivory, manila, slate teal, brick red, navy and charcoal. Landscape 4:3 composition on genuine transparency, comfortable crop margins, readable action at small card scale. No background scene, card frame, words, digits, logos, watermark, playable fighter, magic aura, thick black outline, white sticker rim, glossy plastic, photorealism, extra people, ghost people, spare heads, extra limbs or gore. Do not add ANY actor or prop not in the specific composition. Do not combine two characters' heads/bodies.\nEXACT actors: Alice: medium-brown adult woman, curly high puff, ivory/slate-teal gi, rust sash. Paper dummy: square cream form-stack head, dot eyes, folded red mouth, manila accordion torso, brass clips, charcoal post and square base; no human head or limbs.\nReference images in that order. No extra figures. Specific action and joke: Alice jabs a penciled rough-draft sheet toward the paper dummy and neatly slides one rejected blank page under a small stack with her free hand. A short pencil is tucked behind her ear; no writing on the sheets.",
-        "references": [
-          "../prototype/art/cast/alice-master-v1.png",
-          "../prototype/art/cast/paper-dummy-master-v1.png"
-        ],
-        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-6e8379e0-5b19-49da-9025-d326cf69ebde.png"
-      }
-    },
-    {
       "id": "redesign/attacks/art/generation-manifest.json#/generated/22",
       "path": "redesign/attacks/art/generation-manifest.json",
       "pointer": "/generated/22",
@@ -19687,22 +19452,6 @@
           "../prototype/art/cast/paper-dummy-master-v1.png"
         ],
         "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-de2fe047-6041-4616-b6b9-7c801cd7b84b.png"
-      }
-    },
-    {
-      "id": "redesign/attacks/art/generation-manifest.json#/generated/23",
-      "path": "redesign/attacks/art/generation-manifest.json",
-      "pointer": "/generated/23",
-      "record": {
-        "file": "027-art-v1.png",
-        "hint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44 as C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-63c86a0f-ab61-47d4-8306-df382a2e7e40.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
-        "id": "DDB-ATK-CORE-027",
-        "prompt": "Use case: compositing / identity-preserve. Finished isolated illustration for the approved Paper-Fu cards. Use the supplied references only for the specifically listed actors' identities and paper materials. Tactile layered cut cardstock/felt paper with fine matte texture, softly beveled edges, shallow relief, strong soft cast shadows and clear contact shadows. Clear Material geometry and playful paper-RPG silhouettes; restrained ivory, manila, slate teal, brick red, navy and charcoal. Landscape 4:3 composition on genuine transparency, comfortable crop margins, readable action at small card scale. No background scene, card frame, words, digits, logos, watermark, playable fighter, magic aura, thick black outline, white sticker rim, glossy plastic, photorealism, extra people, ghost people, spare heads, extra limbs or gore. Do not add ANY actor or prop not in the specific composition. Do not combine two characters' heads/bodies.\nEXACT actors: Alice: medium-brown adult woman, curly high puff, ivory/slate-teal gi, rust sash. Paper dummy: square cream form-stack head, dot eyes, folded red mouth, manila accordion torso, brass clips, charcoal post and square base; no human head or limbs.\nReference images in that order. No extra figures. Specific action and joke: Alice hammerfists a small ordinary red stapler onto a folded blank Mid-height form attached to the paper dummy's torso. One absurd giant paper staple clips two forms together; no staple enters a body, no injury.",
-        "references": [
-          "../prototype/art/cast/alice-master-v1.png",
-          "../prototype/art/cast/paper-dummy-master-v1.png"
-        ],
-        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-63c86a0f-ab61-47d4-8306-df382a2e7e40.png"
       }
     },
     {
@@ -19754,22 +19503,6 @@
       }
     },
     {
-      "id": "redesign/attacks/art/generation-manifest.json#/generated/27",
-      "path": "redesign/attacks/art/generation-manifest.json",
-      "pointer": "/generated/27",
-      "record": {
-        "file": "031-art-v1.png",
-        "hint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44 as C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-1ed24268-30a6-4c88-ac7f-f21b2ec98f29.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
-        "id": "DDB-ATK-CORE-031",
-        "prompt": "Use case: compositing / identity-preserve. Finished isolated illustration for the approved Paper-Fu cards. Use the supplied references only for the specifically listed actors' identities and paper materials. Tactile layered cut cardstock/felt paper with fine matte texture, softly beveled edges, shallow relief, strong soft cast shadows and clear contact shadows. Clear Material geometry and playful paper-RPG silhouettes; restrained ivory, manila, slate teal, brick red, navy and charcoal. Landscape 4:3 composition on genuine transparency, comfortable crop margins, readable action at small card scale. No background scene, card frame, words, digits, logos, watermark, playable fighter, magic aura, thick black outline, white sticker rim, glossy plastic, photorealism, extra people, ghost people, spare heads, extra limbs or gore. Do not add ANY actor or prop not in the specific composition. Do not combine two characters' heads/bodies.\nEXACT actors: Alice: medium-brown adult woman, curly high puff, ivory/slate-teal gi, rust sash. Paper dummy: square cream form-stack head, dot eyes, folded red mouth, manila accordion torso, brass clips, charcoal post and square base; no human head or limbs.\nReference images in that order. No extra figures. Specific action and joke: Alice sweeps a powerful horizontal elbow toward the paper dummy, clearing three blank folders and a pencil cup from the edge of a tiny freestanding desk. A single broad elbow path sends the loose office props aside; no room background.",
-        "references": [
-          "../prototype/art/cast/alice-master-v1.png",
-          "../prototype/art/cast/paper-dummy-master-v1.png"
-        ],
-        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-1ed24268-30a6-4c88-ac7f-f21b2ec98f29.png"
-      }
-    },
-    {
       "id": "redesign/attacks/art/generation-manifest.json#/generated/28",
       "path": "redesign/attacks/art/generation-manifest.json",
       "pointer": "/generated/28",
@@ -19782,38 +19515,6 @@
           "../prototype/art/cast/alice-master-v1.png"
         ],
         "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-ba51d2b2-1b22-46ed-94de-db3967dcce47.png"
-      }
-    },
-    {
-      "id": "redesign/attacks/art/generation-manifest.json#/generated/29",
-      "path": "redesign/attacks/art/generation-manifest.json",
-      "pointer": "/generated/29",
-      "record": {
-        "file": "033-art-v1.png",
-        "hint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44 as C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-24f4e337-9ffb-489d-bccb-6852d555ae0f.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
-        "id": "DDB-ATK-CORE-033",
-        "prompt": "Use case: compositing / identity-preserve. Finished isolated illustration for the approved Paper-Fu cards. Use the supplied references only for the specifically listed actors' identities and paper materials. Tactile layered cut cardstock/felt paper with fine matte texture, softly beveled edges, shallow relief, strong soft cast shadows and clear contact shadows. Clear Material geometry and playful paper-RPG silhouettes; restrained ivory, manila, slate teal, brick red, navy and charcoal. Landscape 4:3 composition on genuine transparency, comfortable crop margins, readable action at small card scale. No background scene, card frame, words, digits, logos, watermark, playable fighter, magic aura, thick black outline, white sticker rim, glossy plastic, photorealism, extra people, ghost people, spare heads, extra limbs or gore. Do not add ANY actor or prop not in the specific composition. Do not combine two characters' heads/bodies.\nEXACT actors: Bob: stocky warm-tan adult man, wavy chestnut hair, clean-shaven, brick-red gi, navy trousers, ivory sash. Paper dummy: square cream form-stack head, dot eyes, folded red mouth, manila accordion torso, brass clips, charcoal post and square base; no human head or limbs.\nReference images in that order. No extra figures. Specific action and joke: Bob delivers a compact raised knee beneath a tiny freestanding desk toward a padded low target on the paper dummy. A discarded folded drill sheet slides from his hand into an in-tray. Keep the knee and pad visible under the tabletop.",
-        "references": [
-          "../prototype/art/cast/bob-master-v1.png",
-          "../prototype/art/cast/paper-dummy-master-v1.png"
-        ],
-        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-24f4e337-9ffb-489d-bccb-6852d555ae0f.png"
-      }
-    },
-    {
-      "id": "redesign/attacks/art/generation-manifest.json#/generated/3",
-      "path": "redesign/attacks/art/generation-manifest.json",
-      "pointer": "/generated/3",
-      "record": {
-        "file": "007-art-v1.png",
-        "hint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44 as C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-98f72dde-b73e-43f9-8f89-c875fa63d264.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
-        "id": "DDB-ATK-CORE-007",
-        "prompt": "Use case: compositing / identity-preserve. Finished isolated illustration for the approved Paper-Fu cards. Use the supplied references only for the specifically listed actors' identities and paper materials. Tactile layered cut cardstock/felt paper with fine matte texture, softly beveled edges, shallow relief, strong soft cast shadows and clear contact shadows. Clear Material geometry and playful paper-RPG silhouettes; restrained ivory, manila, slate teal, brick red, navy and charcoal. Landscape 4:3 composition on genuine transparency, comfortable crop margins, readable action at small card scale. No background scene, card frame, words, digits, logos, watermark, playable fighter, magic aura, thick black outline, white sticker rim, glossy plastic, photorealism, extra people, ghost people, spare heads, extra limbs or gore. Do not add ANY actor or prop not in the specific composition. Do not combine two characters' heads/bodies.\nEXACT actors in this image: Bob only: stocky warm-tan adult man, wavy chestnut hair, clean-shaven, brick-red gi, navy trousers, ivory sash. Paper dummy only: square cream form-stack head with dot eyes and folded red mouth, manila accordion torso, brass clips, charcoal post and square base. No human head or limbs.\nReference images follow that actor order. No other figures. Specific action and joke: Bob rotates a small ordinary office chair with one foot while extending a side kick into the lower paper dummy. A curved strip of paper indicates a quarter turn toward a higher second target. All chair legs and human legs distinct.",
-        "references": [
-          "../prototype/art/cast/bob-master-v1.png",
-          "../prototype/art/cast/paper-dummy-master-v1.png"
-        ],
-        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-98f72dde-b73e-43f9-8f89-c875fa63d264.png"
       }
     },
     {
@@ -19944,38 +19645,6 @@
       }
     },
     {
-      "id": "redesign/attacks/art/generation-manifest.json#/generated/38",
-      "path": "redesign/attacks/art/generation-manifest.json",
-      "pointer": "/generated/38",
-      "record": {
-        "file": "042-art-v1.png",
-        "hint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44 as C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-e926085e-9200-4cec-9092-39049c2d8886.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
-        "id": "DDB-ATK-CORE-042",
-        "prompt": "Use case: compositing / identity-preserve. Finished isolated illustration for the approved Paper-Fu cards. Use the supplied references only for the specifically listed actors' identities and paper materials. Tactile layered cut cardstock/felt paper with fine matte texture, softly beveled edges, shallow relief, strong soft cast shadows and clear contact shadows. Clear Material geometry and playful paper-RPG silhouettes; restrained ivory, manila, slate teal, brick red, navy and charcoal. Landscape 4:3 composition on genuine transparency, comfortable crop margins, readable action at small card scale. No background scene, card frame, words, digits, logos, watermark, playable fighter, magic aura, thick black outline, white sticker rim, glossy plastic, photorealism, extra people, ghost people, spare heads, extra limbs or gore. Do not add ANY actor or prop not in the specific composition. Do not combine two characters' heads/bodies.\nEXACT actors: Alice: medium-brown adult woman, curly high puff, ivory/slate-teal gi, rust sash. Paper dummy: square cream form-stack head, dot eyes, folded red mouth, manila accordion torso, brass clips, charcoal post and square base; no human head or limbs.\nReference images in that order. No extra figures. Specific action and joke: Alice launches a roundhouse toward the paper dummy from behind one small pop-up cardboard document window on a desktop stand. A second folded paper hinge visibly springs the same blank window upward; no computer UI or words.",
-        "references": [
-          "../prototype/art/cast/alice-master-v1.png",
-          "../prototype/art/cast/paper-dummy-master-v1.png"
-        ],
-        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-e926085e-9200-4cec-9092-39049c2d8886.png"
-      }
-    },
-    {
-      "id": "redesign/attacks/art/generation-manifest.json#/generated/39",
-      "path": "redesign/attacks/art/generation-manifest.json",
-      "pointer": "/generated/39",
-      "record": {
-        "file": "043-art-v1.png",
-        "hint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44 as C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-b63f512d-022f-4e73-8fdb-bba6af21aef9.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
-        "id": "DDB-ATK-CORE-043",
-        "prompt": "Use case: compositing / identity-preserve. Finished isolated illustration for the approved Paper-Fu cards. Use the supplied references only for the specifically listed actors' identities and paper materials. Tactile layered cut cardstock/felt paper with fine matte texture, softly beveled edges, shallow relief, strong soft cast shadows and clear contact shadows. Clear Material geometry and playful paper-RPG silhouettes; restrained ivory, manila, slate teal, brick red, navy and charcoal. Landscape 4:3 composition on genuine transparency, comfortable crop margins, readable action at small card scale. No background scene, card frame, words, digits, logos, watermark, playable fighter, magic aura, thick black outline, white sticker rim, glossy plastic, photorealism, extra people, ghost people, spare heads, extra limbs or gore. Do not add ANY actor or prop not in the specific composition. Do not combine two characters' heads/bodies.\nEXACT actors: Bob: stocky warm-tan adult man, wavy chestnut hair, clean-shaven, brick-red gi, navy trousers, ivory sash. Paper dummy: square cream form-stack head, dot eyes, folded red mouth, manila accordion torso, brass clips, charcoal post and square base; no human head or limbs.\nReference images in that order. No extra figures. Specific action and joke: Bob uppercuts a tiny office punch-clock attached to the paper dummy's top pad, ejecting two small blank time tickets. A distinct upward fist motion and exactly two time-ticket props communicate the two remaining shifts.",
-        "references": [
-          "../prototype/art/cast/bob-master-v1.png",
-          "../prototype/art/cast/paper-dummy-master-v1.png"
-        ],
-        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-b63f512d-022f-4e73-8fdb-bba6af21aef9.png"
-      }
-    },
-    {
       "id": "redesign/attacks/art/generation-manifest.json#/generated/4",
       "path": "redesign/attacks/art/generation-manifest.json",
       "pointer": "/generated/4",
@@ -20021,22 +19690,6 @@
           "../prototype/art/cast/bob-master-v1.png"
         ],
         "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-81eb437b-06fb-4c04-a255-906bfbc0966a.png"
-      }
-    },
-    {
-      "id": "redesign/attacks/art/generation-manifest.json#/generated/42",
-      "path": "redesign/attacks/art/generation-manifest.json",
-      "pointer": "/generated/42",
-      "record": {
-        "file": "046-art-v1.png",
-        "hint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44 as C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-6c77ba0f-4b00-493f-86ae-007d1b16265a.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
-        "id": "DDB-ATK-CORE-046",
-        "prompt": "Use case: compositing / identity-preserve. Finished isolated illustration for the approved Paper-Fu cards. Use the supplied references only for the specifically listed actors' identities and paper materials. Tactile layered cut cardstock/felt paper with fine matte texture, softly beveled edges, shallow relief, strong soft cast shadows and clear contact shadows. Clear Material geometry and playful paper-RPG silhouettes; restrained ivory, manila, slate teal, brick red, navy and charcoal. Landscape 4:3 composition on genuine transparency, comfortable crop margins, readable action at small card scale. No background scene, card frame, words, digits, logos, watermark, playable fighter, magic aura, thick black outline, white sticker rim, glossy plastic, photorealism, extra people, ghost people, spare heads, extra limbs or gore. Do not add ANY actor or prop not in the specific composition. Do not combine two characters' heads/bodies.\nEXACT actors: Alice: medium-brown adult woman, curly high puff, ivory/slate-teal gi, rust sash. Paper dummy: square cream form-stack head, dot eyes, folded red mouth, manila accordion torso, brass clips, charcoal post and square base; no human head or limbs.\nReference images in that order. No extra figures. Specific action and joke: Alice sends a precise low thrust kick into the paper dummy's bottom form stack while returning one crumpled blank envelope to a small deck tray beside it. The envelope has an unlettered return-arrow shape only.",
-        "references": [
-          "../prototype/art/cast/alice-master-v1.png",
-          "../prototype/art/cast/paper-dummy-master-v1.png"
-        ],
-        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-6c77ba0f-4b00-493f-86ae-007d1b16265a.png"
       }
     },
     {
@@ -20104,38 +19757,6 @@
       }
     },
     {
-      "id": "redesign/attacks/art/generation-manifest.json#/generated/47",
-      "path": "redesign/attacks/art/generation-manifest.json",
-      "pointer": "/generated/47",
-      "record": {
-        "file": "051-art-v1.png",
-        "hint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44 as C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-11d62ee4-d9ee-4942-a979-af969fc5d18c.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
-        "id": "DDB-ATK-CORE-051",
-        "prompt": "Use case: compositing / identity-preserve. Finished isolated illustration for the approved Paper-Fu cards. Use the supplied references only for the specifically listed actors' identities and paper materials. Tactile layered cut cardstock/felt paper with fine matte texture, softly beveled edges, shallow relief, strong soft cast shadows and clear contact shadows. Clear Material geometry and playful paper-RPG silhouettes; restrained ivory, manila, slate teal, brick red, navy and charcoal. Landscape 4:3 composition on genuine transparency, comfortable crop margins, readable action at small card scale. No background scene, card frame, words, digits, logos, watermark, playable fighter, magic aura, thick black outline, white sticker rim, glossy plastic, photorealism, extra people, ghost people, spare heads, extra limbs or gore. Do not add ANY actor or prop not in the specific composition. Do not combine two characters' heads/bodies.\nEXACT actors: Alice: medium-brown adult woman, curly high puff, ivory/slate-teal gi, rust sash. Bob: stocky warm-tan adult man, wavy chestnut hair, clean-shaven, brick-red gi, navy trousers, ivory sash.\nReference images in that order. No extra figures. Specific action and joke: Bob makes a straight padded punch as Alice holds two alternate blank opinion forms beside him; Bob selects one with a knowing glance while the other folds toward a bottom tray. Two humans and one tiny padded target only.",
-        "references": [
-          "../prototype/art/cast/alice-master-v1.png",
-          "../prototype/art/cast/bob-master-v1.png"
-        ],
-        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-11d62ee4-d9ee-4942-a979-af969fc5d18c.png"
-      }
-    },
-    {
-      "id": "redesign/attacks/art/generation-manifest.json#/generated/48",
-      "path": "redesign/attacks/art/generation-manifest.json",
-      "pointer": "/generated/48",
-      "record": {
-        "file": "052-art-v1.png",
-        "hint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44 as C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-3578b8b7-6503-4f1b-a975-c94d2ebef07f.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
-        "id": "DDB-ATK-CORE-052",
-        "prompt": "Use case: compositing / identity-preserve. Finished isolated illustration for the approved Paper-Fu cards. Use the supplied references only for the specifically listed actors' identities and paper materials. Tactile layered cut cardstock/felt paper with fine matte texture, softly beveled edges, shallow relief, strong soft cast shadows and clear contact shadows. Clear Material geometry and playful paper-RPG silhouettes; restrained ivory, manila, slate teal, brick red, navy and charcoal. Landscape 4:3 composition on genuine transparency, comfortable crop margins, readable action at small card scale. No background scene, card frame, words, digits, logos, watermark, playable fighter, magic aura, thick black outline, white sticker rim, glossy plastic, photorealism, extra people, ghost people, spare heads, extra limbs or gore. Do not add ANY actor or prop not in the specific composition. Do not combine two characters' heads/bodies.\nEXACT actors: Bob: stocky warm-tan adult man, wavy chestnut hair, clean-shaven, brick-red gi, navy trousers, ivory sash. Paper dummy: square cream form-stack head, dot eyes, folded red mouth, manila accordion torso, brass clips, charcoal post and square base; no human head or limbs.\nReference images in that order. No extra figures. Specific action and joke: Bob plants a strong low side kick against a folding cardboard office partition, bracing it between himself and the paper dummy. A single hinged divider bends without breaking; his upright guard makes the new boundary clear.",
-        "references": [
-          "../prototype/art/cast/bob-master-v1.png",
-          "../prototype/art/cast/paper-dummy-master-v1.png"
-        ],
-        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-3578b8b7-6503-4f1b-a975-c94d2ebef07f.png"
-      }
-    },
-    {
       "id": "redesign/attacks/art/generation-manifest.json#/generated/49",
       "path": "redesign/attacks/art/generation-manifest.json",
       "pointer": "/generated/49",
@@ -20181,22 +19802,6 @@
           "../prototype/art/cast/paper-dummy-master-v1.png"
         ],
         "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-f316f047-c546-4dac-9ee0-8d81e3cebb5d.png"
-      }
-    },
-    {
-      "id": "redesign/attacks/art/generation-manifest.json#/generated/51",
-      "path": "redesign/attacks/art/generation-manifest.json",
-      "pointer": "/generated/51",
-      "record": {
-        "file": "055-art-v1.png",
-        "hint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44 as C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-c92ad59e-1551-4882-bcd9-07aa70b0955c.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
-        "id": "DDB-ATK-CORE-055",
-        "prompt": "Use case: compositing / identity-preserve. Finished isolated illustration for the approved Paper-Fu cards. Use the supplied references only for the specifically listed actors' identities and paper materials. Tactile layered cut cardstock/felt paper with fine matte texture, softly beveled edges, shallow relief, strong soft cast shadows and clear contact shadows. Clear Material geometry and playful paper-RPG silhouettes; restrained ivory, manila, slate teal, brick red, navy and charcoal. Landscape 4:3 composition on genuine transparency, comfortable crop margins, readable action at small card scale. No background scene, card frame, words, digits, logos, watermark, playable fighter, magic aura, thick black outline, white sticker rim, glossy plastic, photorealism, extra people, ghost people, spare heads, extra limbs or gore. Do not add ANY actor or prop not in the specific composition. Do not combine two characters' heads/bodies.\nEXACT actors: Alice: medium-brown adult woman, curly high puff, ivory/slate-teal gi, rust sash. Paper dummy: square cream form-stack head, dot eyes, folded red mouth, manila accordion torso, brass clips, charcoal post and square base; no human head or limbs.\nReference images in that order. No extra figures. Specific action and joke: Alice turns on a small swivel chair and drives a padded elbow into the paper dummy. One clipped gear accessory swings sideways with the chair; the rotating seat and a short paper arc show the height adjustment.",
-        "references": [
-          "../prototype/art/cast/alice-master-v1.png",
-          "../prototype/art/cast/paper-dummy-master-v1.png"
-        ],
-        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-c92ad59e-1551-4882-bcd9-07aa70b0955c.png"
       }
     },
     {
@@ -20324,23 +19929,6 @@
           "../prototype/art/cast/paper-dummy-master-v1.png"
         ],
         "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-999cc3e3-1258-4eb6-9e3c-20df7379749e.png"
-      }
-    },
-    {
-      "id": "redesign/attacks/art/generation-manifest.json#/generated/6",
-      "path": "redesign/attacks/art/generation-manifest.json",
-      "pointer": "/generated/6",
-      "record": {
-        "file": "010-art-v1.png",
-        "hint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44 as C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-2bc3ae68-3c90-4419-b34a-0c3ff980ef3a.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
-        "id": "DDB-ATK-CORE-010",
-        "prompt": "Use case: compositing / identity-preserve. Finished isolated illustration for the approved Paper-Fu cards. Use the supplied references only for the specifically listed actors' identities and paper materials. Tactile layered cut cardstock/felt paper with fine matte texture, softly beveled edges, shallow relief, strong soft cast shadows and clear contact shadows. Clear Material geometry and playful paper-RPG silhouettes; restrained ivory, manila, slate teal, brick red, navy and charcoal. Landscape 4:3 composition on genuine transparency, comfortable crop margins, readable action at small card scale. No background scene, card frame, words, digits, logos, watermark, playable fighter, magic aura, thick black outline, white sticker rim, glossy plastic, photorealism, extra people, ghost people, spare heads, extra limbs or gore. Do not add ANY actor or prop not in the specific composition. Do not combine two characters' heads/bodies.\nEXACT actors in this image: Bob only: stocky warm-tan adult man, wavy chestnut hair, clean-shaven, brick-red gi, navy trousers, ivory sash. Alice only: medium-brown adult woman, curly high puff, ivory/slate-teal gi and rust sash. Paper dummy only: square cream form-stack head with dot eyes and folded red mouth, manila accordion torso, brass clips, charcoal post and square base. No human head or limbs.\nReference images follow that actor order. No other figures. Specific action and joke: Bob makes a formal open-palm strike toward the paper dummy while Alice, standing safely to the side, holds a single blank witnessed form upright. A small unlettered seal sits on the form; Bob's face is ceremoniously serious.",
-        "references": [
-          "../prototype/art/cast/bob-master-v1.png",
-          "../prototype/art/cast/alice-master-v1.png",
-          "../prototype/art/cast/paper-dummy-master-v1.png"
-        ],
-        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-2bc3ae68-3c90-4419-b34a-0c3ff980ef3a.png"
       }
     },
     {
@@ -20676,22 +20264,6 @@
           "../prototype/art/cast/bob-master-v1.png"
         ],
         "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-1c9d2d4c-39af-42c4-891d-5423257473dc.png"
-      }
-    },
-    {
-      "id": "redesign/attacks/art/generation-manifest.json#/generated/8",
-      "path": "redesign/attacks/art/generation-manifest.json",
-      "pointer": "/generated/8",
-      "record": {
-        "file": "012-art-v1.png",
-        "hint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44 as C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-34691d0a-7de9-4784-940b-a1db39bb6ebc.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
-        "id": "DDB-ATK-CORE-012",
-        "prompt": "Use case: compositing / identity-preserve. Finished isolated illustration for the approved Paper-Fu cards. Use the supplied references only for the specifically listed actors' identities and paper materials. Tactile layered cut cardstock/felt paper with fine matte texture, softly beveled edges, shallow relief, strong soft cast shadows and clear contact shadows. Clear Material geometry and playful paper-RPG silhouettes; restrained ivory, manila, slate teal, brick red, navy and charcoal. Landscape 4:3 composition on genuine transparency, comfortable crop margins, readable action at small card scale. No background scene, card frame, words, digits, logos, watermark, playable fighter, magic aura, thick black outline, white sticker rim, glossy plastic, photorealism, extra people, ghost people, spare heads, extra limbs or gore. Do not add ANY actor or prop not in the specific composition. Do not combine two characters' heads/bodies.\nEXACT actors in this image: Alice only: medium-brown adult woman, curly high puff, ivory/slate-teal gi and rust sash. Bob only: stocky warm-tan adult man, wavy chestnut hair, clean-shaven, brick-red gi, navy trousers, ivory sash.\nReference images follow that actor order. No other figures. Specific action and joke: Bob presents an oversized sealed final-notice envelope on his raised knee to Alice's padded training mitt; Alice holds a tiny appeals form and looks offended. Clear knee-to-pad action with a single visible envelope.",
-        "references": [
-          "../prototype/art/cast/alice-master-v1.png",
-          "../prototype/art/cast/bob-master-v1.png"
-        ],
-        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-34691d0a-7de9-4784-940b-a1db39bb6ebc.png"
       }
     },
     {
@@ -22739,178 +22311,6 @@
       }
     },
     {
-      "id": "redesign/full-library/art/ddb-kat-core-003__art-v1.json#",
-      "path": "redesign/full-library/art/ddb-kat-core-003__art-v1.json",
-      "pointer": "",
-      "record": {
-        "art": "Alice rehearses two precise exits through the seams of a square paper dummy wearing stacked folder armor. Two removable manila panels lie beside a tiny safety cone. Ivory, teal and rust paper geometry, felt floor, deep soft shadows; no text or frame.",
-        "cast": [
-          "ILL-ALICE",
-          "ILL-DUMMY"
-        ],
-        "file": "ddb-kat-core-003__art-v1.png",
-        "id": "DDB-KAT-CORE-003",
-        "mode": "scene",
-        "name": "Fortress Evacuation Drill",
-        "prompt": "Use case: compositing / identity-preserve. Finished isolated illustration for approved Paper-Fu cards. Use supplied references only for the specifically listed actors' identities and paper materials. Tactile layered cut cardstock/felt paper with fine matte texture, softly beveled edges, shallow relief, strong soft cast shadows and contact shadows. Clear Material geometry and playful paper-RPG silhouettes; restrained ivory, manila, slate teal, brick red, navy, blue-gray and charcoal. Landscape 4:3 composition on genuine transparency, comfortable crop margins, readable martial-arts action and a single physical office joke at small card scale. No background scene, card frame, writing, words, digits, logos, watermark, playable fighter, magic aura, thick black outline, white sticker rim, glossy plastic, photorealism, extra people, ghost people, spare heads, extra limbs or gore. No actors or props beyond the specific action. Keep separate bodies anatomically sound. \nEXACT actors: Alice: lean medium-brown adult woman, curly high puff, ivory/slate-teal gi, rust sash. Paper dummy: square cream stack head with dot eyes and folded red mouth, manila accordion torso, brass clips, charcoal post and square base; no human limbs.\nReferences follow this actor order; no other figures. Specific action and office joke: Alice rehearses two precise exits through the seams of a square paper dummy wearing stacked folder armor. Two removable manila panels lie beside a tiny safety cone. Ivory, teal and rust paper geometry, felt floor, deep soft shadows; no text or frame.",
-        "references": [
-          "../../prototype/art/cast/alice-master-v1.png",
-          "../../prototype/art/cast/paper-dummy-master-v1.png"
-        ],
-        "reviewStatus": "Generated; finished-face visual inspection pending",
-        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-eb84eaa8-3f63-4d66-b16c-4a34e1f1ef70.png"
-      }
-    },
-    {
-      "id": "redesign/full-library/art/ddb-kat-core-004__art-v1.json#",
-      "path": "redesign/full-library/art/ddb-kat-core-004__art-v1.json",
-      "pointer": "",
-      "record": {
-        "art": "Bob places a padded practice fist inside an oversized budget envelope while a tiny committee of empty folding chairs faces him. A heavy brass paperweight anchors the envelope. Brick red, navy and ivory tactile paper, strong soft shadows, no writing.",
-        "cast": [
-          "ILL-BOB"
-        ],
-        "file": "ddb-kat-core-004__art-v1.png",
-        "id": "DDB-KAT-CORE-004",
-        "mode": "scene",
-        "name": "Capital Expenditure Hearing",
-        "prompt": "Use case: compositing / identity-preserve. Finished isolated illustration for approved Paper-Fu cards. Use supplied references only for the specifically listed actors' identities and paper materials. Tactile layered cut cardstock/felt paper with fine matte texture, softly beveled edges, shallow relief, strong soft cast shadows and contact shadows. Clear Material geometry and playful paper-RPG silhouettes; restrained ivory, manila, slate teal, brick red, navy, blue-gray and charcoal. Landscape 4:3 composition on genuine transparency, comfortable crop margins, readable martial-arts action and a single physical office joke at small card scale. No background scene, card frame, writing, words, digits, logos, watermark, playable fighter, magic aura, thick black outline, white sticker rim, glossy plastic, photorealism, extra people, ghost people, spare heads, extra limbs or gore. No actors or props beyond the specific action. Keep separate bodies anatomically sound. \nEXACT actors: Bob: stocky tan adult man, chestnut wavy hair, brick-red gi/navy trousers/ivory sash.\nReferences follow this actor order; no other figures. Specific action and office joke: Bob places a padded practice fist inside an oversized budget envelope while a tiny committee of empty folding chairs faces him. A heavy brass paperweight anchors the envelope. Brick red, navy and ivory tactile paper, strong soft shadows, no writing.",
-        "references": [
-          "../../prototype/art/cast/bob-master-v1.png"
-        ],
-        "reviewStatus": "Generated; finished-face visual inspection pending",
-        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-feb3060b-3716-42b6-950b-452801be78f0.png"
-      }
-    },
-    {
-      "id": "redesign/full-library/art/ddb-kat-core-005__art-v1.json#",
-      "path": "redesign/full-library/art/ddb-kat-core-005__art-v1.json",
-      "pointer": "",
-      "record": {
-        "art": "A featureless paper form sits in a square breathing posture beside a bento box: one open compartment spills two blank cards, the closed lid forms a little shield. Teal felt mat, ivory folds, warm contact shadows, no lettering.",
-        "cast": [
-          "ILL-FORM"
-        ],
-        "file": "ddb-kat-core-005__art-v1.png",
-        "id": "DDB-KAT-CORE-005",
-        "mode": "instruction",
-        "name": "Lunchbox Breathing",
-        "prompt": "Use case: compositing / identity-preserve. Finished isolated illustration for approved Paper-Fu cards. Use supplied references only for the specifically listed actors' identities and paper materials. Tactile layered cut cardstock/felt paper with fine matte texture, softly beveled edges, shallow relief, strong soft cast shadows and contact shadows. Clear Material geometry and playful paper-RPG silhouettes; restrained ivory, manila, slate teal, brick red, navy, blue-gray and charcoal. Landscape 4:3 composition on genuine transparency, comfortable crop margins, readable martial-arts action and a single physical office joke at small card scale. No background scene, card frame, writing, words, digits, logos, watermark, playable fighter, magic aura, thick black outline, white sticker rim, glossy plastic, photorealism, extra people, ghost people, spare heads, extra limbs or gore. No actors or props beyond the specific action. Keep separate bodies anatomically sound. \nEXACT actors: Featureless cream folded-paper instructional mannequin: human-shaped body, no facial features, no fighter identity.\nReferences follow this actor order; no other figures. Specific action and office joke: A featureless paper form sits in a square breathing posture beside a bento box: one open compartment spills two blank cards, the closed lid forms a little shield. Teal felt mat, ivory folds, warm contact shadows, no lettering.",
-        "references": [
-          "../../prototype/art/cast/anonymous-form-master-v1.png"
-        ],
-        "reviewStatus": "Generated; finished-face visual inspection pending",
-        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-660124da-c843-4c82-83eb-1b0df7910ab0.png"
-      }
-    },
-    {
-      "id": "redesign/full-library/art/ddb-kat-core-006__art-v1.json#",
-      "path": "redesign/full-library/art/ddb-kat-core-006__art-v1.json",
-      "pointer": "",
-      "record": {
-        "art": "Alice threads a crisp sidestep around a water cooler while sliding a blank sheet onto the top of its inverted cup stack. Her curly puff and rust sash echo the arc. Teal and ivory paper, tactile floor, heavy soft shadows; no text.",
-        "cast": [
-          "ILL-ALICE"
-        ],
-        "file": "ddb-kat-core-006__art-v1.png",
-        "id": "DDB-KAT-CORE-006",
-        "mode": "scene",
-        "name": "Water-Cooler Sidestep",
-        "prompt": "Use case: compositing / identity-preserve. Finished isolated illustration for approved Paper-Fu cards. Use supplied references only for the specifically listed actors' identities and paper materials. Tactile layered cut cardstock/felt paper with fine matte texture, softly beveled edges, shallow relief, strong soft cast shadows and contact shadows. Clear Material geometry and playful paper-RPG silhouettes; restrained ivory, manila, slate teal, brick red, navy, blue-gray and charcoal. Landscape 4:3 composition on genuine transparency, comfortable crop margins, readable martial-arts action and a single physical office joke at small card scale. No background scene, card frame, writing, words, digits, logos, watermark, playable fighter, magic aura, thick black outline, white sticker rim, glossy plastic, photorealism, extra people, ghost people, spare heads, extra limbs or gore. No actors or props beyond the specific action. Keep separate bodies anatomically sound. \nEXACT actors: Alice: lean medium-brown adult woman, curly high puff, ivory/slate-teal gi, rust sash.\nReferences follow this actor order; no other figures. Specific action and office joke: Alice threads a crisp sidestep around a water cooler while sliding a blank sheet onto the top of its inverted cup stack. Her curly puff and rust sash echo the arc. Teal and ivory paper, tactile floor, heavy soft shadows; no text.",
-        "references": [
-          "../../prototype/art/cast/alice-master-v1.png"
-        ],
-        "reviewStatus": "Generated; finished-face visual inspection pending",
-        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-58e42de6-5906-4fa6-b5b7-73d7634e8271.png"
-      }
-    },
-    {
-      "id": "redesign/full-library/art/ddb-kat-core-007__art-v1.json#",
-      "path": "redesign/full-library/art/ddb-kat-core-007__art-v1.json",
-      "pointer": "",
-      "record": {
-        "art": "An anonymous folded form demonstrates a controlled exhale into an accordion bellows that gently lifts one loose sheet toward a padded striking target. Clearly readable breathing stance, slate joints, ivory and rust props, felt shadows, no symbols or words.",
-        "cast": [
-          "ILL-FORM"
-        ],
-        "file": "ddb-kat-core-007__art-v1.png",
-        "id": "DDB-KAT-CORE-007",
-        "mode": "instruction",
-        "name": "Bellows in the Breakroom",
-        "prompt": "Use case: compositing / identity-preserve. Finished isolated illustration for approved Paper-Fu cards. Use supplied references only for the specifically listed actors' identities and paper materials. Tactile layered cut cardstock/felt paper with fine matte texture, softly beveled edges, shallow relief, strong soft cast shadows and contact shadows. Clear Material geometry and playful paper-RPG silhouettes; restrained ivory, manila, slate teal, brick red, navy, blue-gray and charcoal. Landscape 4:3 composition on genuine transparency, comfortable crop margins, readable martial-arts action and a single physical office joke at small card scale. No background scene, card frame, writing, words, digits, logos, watermark, playable fighter, magic aura, thick black outline, white sticker rim, glossy plastic, photorealism, extra people, ghost people, spare heads, extra limbs or gore. No actors or props beyond the specific action. Keep separate bodies anatomically sound. \nEXACT actors: Featureless cream folded-paper instructional mannequin: human-shaped body, no facial features, no fighter identity.\nReferences follow this actor order; no other figures. Specific action and office joke: An anonymous folded form demonstrates a controlled exhale into an accordion bellows that gently lifts one loose sheet toward a padded striking target. Clearly readable breathing stance, slate joints, ivory and rust props, felt shadows, no symbols or words.",
-        "references": [
-          "../../prototype/art/cast/anonymous-form-master-v1.png"
-        ],
-        "reviewStatus": "Generated; finished-face visual inspection pending",
-        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-b75b999c-390a-4eab-b300-952ca8fd039c.png"
-      }
-    },
-    {
-      "id": "redesign/full-library/art/ddb-kat-core-008__art-v1.json#",
-      "path": "redesign/full-library/art/ddb-kat-core-008__art-v1.json",
-      "pointer": "",
-      "record": {
-        "art": "Bob alternates a high palm and a low foot placement beside a printer coughing out two offset sheets. The square paper dummy has harmless high and low felt pads. Broken rhythmic composition, brick red and navy paper, deep soft shadows, no text.",
-        "cast": [
-          "ILL-BOB",
-          "ILL-DUMMY"
-        ],
-        "file": "ddb-kat-core-008__art-v1.png",
-        "id": "DDB-KAT-CORE-008",
-        "mode": "scene",
-        "name": "Syncopated Paper Jam",
-        "prompt": "Use case: compositing / identity-preserve. Finished isolated illustration for approved Paper-Fu cards. Use supplied references only for the specifically listed actors' identities and paper materials. Tactile layered cut cardstock/felt paper with fine matte texture, softly beveled edges, shallow relief, strong soft cast shadows and contact shadows. Clear Material geometry and playful paper-RPG silhouettes; restrained ivory, manila, slate teal, brick red, navy, blue-gray and charcoal. Landscape 4:3 composition on genuine transparency, comfortable crop margins, readable martial-arts action and a single physical office joke at small card scale. No background scene, card frame, writing, words, digits, logos, watermark, playable fighter, magic aura, thick black outline, white sticker rim, glossy plastic, photorealism, extra people, ghost people, spare heads, extra limbs or gore. No actors or props beyond the specific action. Keep separate bodies anatomically sound. \nEXACT actors: Bob: stocky tan adult man, chestnut wavy hair, brick-red gi/navy trousers/ivory sash. Paper dummy: square cream stack head with dot eyes and folded red mouth, manila accordion torso, brass clips, charcoal post and square base; no human limbs.\nReferences follow this actor order; no other figures. Specific action and office joke: Bob alternates a high palm and a low foot placement beside a printer coughing out two offset sheets. The square paper dummy has harmless high and low felt pads. Broken rhythmic composition, brick red and navy paper, deep soft shadows, no text.",
-        "references": [
-          "../../prototype/art/cast/bob-master-v1.png",
-          "../../prototype/art/cast/paper-dummy-master-v1.png"
-        ],
-        "reviewStatus": "Generated; finished-face visual inspection pending",
-        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-75e6daf4-ddef-4acc-bce0-1ae3cc46bf75.png"
-      }
-    },
-    {
-      "id": "redesign/full-library/art/ddb-kat-core-009__art-v1.json#",
-      "path": "redesign/full-library/art/ddb-kat-core-009__art-v1.json",
-      "pointer": "",
-      "record": {
-        "art": "Alice balances on one foot in a quiet mailroom, ear angled toward a filing-cabinet drawer that is just opening. Two blank incident sheets hang ready from a small clip. Midnight teal felt, ivory paper, rust sash, broad soft shadows, no lettering.",
-        "cast": [
-          "ILL-ALICE"
-        ],
-        "file": "ddb-kat-core-009__art-v1.png",
-        "id": "DDB-KAT-CORE-009",
-        "mode": "scene",
-        "name": "Night-Shift Listening Form",
-        "prompt": "Use case: compositing / identity-preserve. Finished isolated illustration for approved Paper-Fu cards. Use supplied references only for the specifically listed actors' identities and paper materials. Tactile layered cut cardstock/felt paper with fine matte texture, softly beveled edges, shallow relief, strong soft cast shadows and contact shadows. Clear Material geometry and playful paper-RPG silhouettes; restrained ivory, manila, slate teal, brick red, navy, blue-gray and charcoal. Landscape 4:3 composition on genuine transparency, comfortable crop margins, readable martial-arts action and a single physical office joke at small card scale. No background scene, card frame, writing, words, digits, logos, watermark, playable fighter, magic aura, thick black outline, white sticker rim, glossy plastic, photorealism, extra people, ghost people, spare heads, extra limbs or gore. No actors or props beyond the specific action. Keep separate bodies anatomically sound. \nEXACT actors: Alice: lean medium-brown adult woman, curly high puff, ivory/slate-teal gi, rust sash.\nReferences follow this actor order; no other figures. Specific action and office joke: Alice balances on one foot in a quiet mailroom, ear angled toward a filing-cabinet drawer that is just opening. Two blank incident sheets hang ready from a small clip. Midnight teal felt, ivory paper, rust sash, broad soft shadows, no lettering.",
-        "references": [
-          "../../prototype/art/cast/alice-master-v1.png"
-        ],
-        "reviewStatus": "Generated; finished-face visual inspection pending",
-        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-c8207658-3a0b-4080-87a2-d1030388f693.png"
-      }
-    },
-    {
-      "id": "redesign/full-library/art/ddb-kat-core-010__art-v1.json#",
-      "path": "redesign/full-library/art/ddb-kat-core-010__art-v1.json",
-      "pointer": "",
-      "record": {
-        "art": "Bob uses a miniature desk broom to sweep one chewed blank form into a proper paper shredder while rescuing two clean sheets from under the dust. Oversized solemn cleaning stance, red gi, navy office props, layered ivory paper and soft shadows, no labels.",
-        "cast": [
-          "ILL-BOB"
-        ],
-        "file": "ddb-kat-core-010__art-v1.png",
-        "id": "DDB-KAT-CORE-010",
-        "mode": "scene",
-        "name": "Desktop Spring Cleaning",
-        "prompt": "Use case: compositing / identity-preserve. Finished isolated illustration for approved Paper-Fu cards. Use supplied references only for the specifically listed actors' identities and paper materials. Tactile layered cut cardstock/felt paper with fine matte texture, softly beveled edges, shallow relief, strong soft cast shadows and contact shadows. Clear Material geometry and playful paper-RPG silhouettes; restrained ivory, manila, slate teal, brick red, navy, blue-gray and charcoal. Landscape 4:3 composition on genuine transparency, comfortable crop margins, readable martial-arts action and a single physical office joke at small card scale. No background scene, card frame, writing, words, digits, logos, watermark, playable fighter, magic aura, thick black outline, white sticker rim, glossy plastic, photorealism, extra people, ghost people, spare heads, extra limbs or gore. No actors or props beyond the specific action. Keep separate bodies anatomically sound. \nEXACT actors: Bob: stocky tan adult man, chestnut wavy hair, brick-red gi/navy trousers/ivory sash.\nReferences follow this actor order; no other figures. Specific action and office joke: Bob uses a miniature desk broom to sweep one chewed blank form into a proper paper shredder while rescuing two clean sheets from under the dust. Oversized solemn cleaning stance, red gi, navy office props, layered ivory paper and soft shadows, no labels.",
-        "references": [
-          "../../prototype/art/cast/bob-master-v1.png"
-        ],
-        "reviewStatus": "Generated; finished-face visual inspection pending",
-        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-3fd7eede-d66b-4066-8b2a-fb67617e921b.png"
-      }
-    },
-    {
       "id": "redesign/full-library/asset-jobs.json#/portraits/0",
       "path": "redesign/full-library/asset-jobs.json",
       "pointer": "/portraits/0",
@@ -23533,36 +22933,6 @@
       "unchanged": true
     },
     {
-      "bytes": 1543882,
-      "catalogIds": [
-        "DDB-ATK-CORE-004"
-      ],
-      "contentBounds": [
-        0,
-        1,
-        1442,
-        1086
-      ],
-      "dimensions": {
-        "height": 1086,
-        "width": 1448
-      },
-      "format": "PNG",
-      "id": "sha256:003453e52c357befec4adce7415496cf2229967b196f08d43b6c7c007b792561",
-      "mode": "RGBA",
-      "paths": [
-        "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-b424e013-f945-465a-8770-58ad3b25751d.png",
-        "redesign/attacks/art/004-art-v1.png"
-      ],
-      "pixelSha256": "f57a2a64155b5b1c3a46cb70d0d26c880d2afa660dfc5bf9ca76a2483a05cc95",
-      "roles": [
-        "selected-native",
-        "upstream-native"
-      ],
-      "sha256": "003453e52c357befec4adce7415496cf2229967b196f08d43b6c7c007b792561",
-      "unchanged": true
-    },
-    {
       "bytes": 2201731,
       "catalogIds": [
         "DDB-KAT-CORE-008"
@@ -23581,13 +22951,11 @@
       "id": "sha256:00facd8d8317740b40ea83b2fd3c234aa98358059f572666a9292c6f3c9c6faa",
       "mode": "RGBA",
       "paths": [
-        "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-75e6daf4-ddef-4acc-bce0-1ae3cc46bf75.png",
-        "redesign/full-library/art/ddb-kat-core-008__art-v1.png"
+        "redesign/katas/art/ddb-kat-core-008__art-v1.png"
       ],
       "pixelSha256": "ace6f82977611b49cd192350be18b7b3eb4b61b53292da366265ef6e79ad1091",
       "roles": [
-        "selected-native",
-        "upstream-native"
+        "selected-native"
       ],
       "sha256": "00facd8d8317740b40ea83b2fd3c234aa98358059f572666a9292c6f3c9c6faa",
       "unchanged": true
@@ -23969,36 +23337,6 @@
       "unchanged": true
     },
     {
-      "bytes": 1876959,
-      "catalogIds": [
-        "DDB-ATK-CORE-046"
-      ],
-      "contentBounds": [
-        0,
-        8,
-        1447,
-        1086
-      ],
-      "dimensions": {
-        "height": 1086,
-        "width": 1448
-      },
-      "format": "PNG",
-      "id": "sha256:0cc31f0d2c925085a7767bfd4bf71fe9ce1f62886e1474a4791c384fa4ad8ee6",
-      "mode": "RGBA",
-      "paths": [
-        "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-6c77ba0f-4b00-493f-86ae-007d1b16265a.png",
-        "redesign/attacks/art/046-art-v1.png"
-      ],
-      "pixelSha256": "b7619107ad24fc6b0bef7d2729953a0b1db87c13ed010c71c35cf4520558149c",
-      "roles": [
-        "selected-native",
-        "upstream-native"
-      ],
-      "sha256": "0cc31f0d2c925085a7767bfd4bf71fe9ce1f62886e1474a4791c384fa4ad8ee6",
-      "unchanged": true
-    },
-    {
       "bytes": 1822937,
       "catalogIds": [
         "DDB-KAT-CORE-004"
@@ -24017,13 +23355,11 @@
       "id": "sha256:0da6634e605301de0b8f894f9ffc129e4dd5ef5756f27ae611dd9e6712d4c5fe",
       "mode": "RGBA",
       "paths": [
-        "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-feb3060b-3716-42b6-950b-452801be78f0.png",
-        "redesign/full-library/art/ddb-kat-core-004__art-v1.png"
+        "redesign/katas/art/ddb-kat-core-004__art-v1.png"
       ],
       "pixelSha256": "fefb1335440d6a1272767cf4d019e82af19aab7da6356c46ea90de50f1f3db8e",
       "roles": [
-        "selected-native",
-        "upstream-native"
+        "selected-native"
       ],
       "sha256": "0da6634e605301de0b8f894f9ffc129e4dd5ef5756f27ae611dd9e6712d4c5fe",
       "unchanged": true
@@ -24059,6 +23395,34 @@
       "unchanged": true
     },
     {
+      "bytes": 2034301,
+      "catalogIds": [
+        "DDB-CON-PPR-001"
+      ],
+      "contentBounds": [
+        0,
+        9,
+        1448,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:0fc1ac37adfbd004f1b56802696f34976986dc050e2cdc99509af64cd9369104",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/consumables/art/ddb-con-ppr-001__art-v1.png"
+      ],
+      "pixelSha256": "804d446f5a4cc7750931eda701864324b3890f0df76d20cce6d9cbbfd90ce8c4",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "0fc1ac37adfbd004f1b56802696f34976986dc050e2cdc99509af64cd9369104",
+      "unchanged": true
+    },
+    {
       "bytes": 1684200,
       "catalogIds": [
         "DDB-KAT-CORE-005"
@@ -24077,13 +23441,11 @@
       "id": "sha256:10ec275010c52b69005582216249ec2fbecad5b71409d47acbe0282002e7df72",
       "mode": "RGBA",
       "paths": [
-        "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-660124da-c843-4c82-83eb-1b0df7910ab0.png",
-        "redesign/full-library/art/ddb-kat-core-005__art-v1.png"
+        "redesign/katas/art/ddb-kat-core-005__art-v1.png"
       ],
       "pixelSha256": "a4382365f8161800c454cd7b164ed6281177916647150edc26cbfb4bef8c8160",
       "roles": [
-        "selected-native",
-        "upstream-native"
+        "selected-native"
       ],
       "sha256": "10ec275010c52b69005582216249ec2fbecad5b71409d47acbe0282002e7df72",
       "unchanged": true
@@ -24107,13 +23469,11 @@
       "id": "sha256:1209202fa2a90f2feb6bf991273bcf7bda3065469d03754e4cecd1d626ff5e14",
       "mode": "RGBA",
       "paths": [
-        "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-58e42de6-5906-4fa6-b5b7-73d7634e8271.png",
-        "redesign/full-library/art/ddb-kat-core-006__art-v1.png"
+        "redesign/katas/art/ddb-kat-core-006__art-v1.png"
       ],
       "pixelSha256": "d248d4e6d1b048036e2c35b4942c6b7bfcd44bc4b9c072c2b1a5d1093510ebae",
       "roles": [
-        "selected-native",
-        "upstream-native"
+        "selected-native"
       ],
       "sha256": "1209202fa2a90f2feb6bf991273bcf7bda3065469d03754e4cecd1d626ff5e14",
       "unchanged": true
@@ -24265,6 +23625,34 @@
       "unchanged": true
     },
     {
+      "bytes": 1824033,
+      "catalogIds": [
+        "DDB-ATK-CORE-033"
+      ],
+      "contentBounds": [
+        45,
+        6,
+        1416,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:17703e83b57a0578c04d29e23bd2f121d4049369bcab1017ccdeabc372e25b2d",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/attacks/art/ddb-atk-core-033__art-v2.png"
+      ],
+      "pixelSha256": "e91033d3a346342ed9a9002b9dabdc4b40f1e2354c03a46d2f1b66abdc90c875",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "17703e83b57a0578c04d29e23bd2f121d4049369bcab1017ccdeabc372e25b2d",
+      "unchanged": true
+    },
+    {
       "bytes": 1733371,
       "catalogIds": [
         "DDB-ATK-CORE-021"
@@ -24325,33 +23713,31 @@
       "unchanged": true
     },
     {
-      "bytes": 1570646,
+      "bytes": 1897858,
       "catalogIds": [
-        "DDB-ATK-CORE-022"
+        "DDB-ATK-CORE-018"
       ],
       "contentBounds": [
         0,
-        9,
-        1448,
-        1086
+        17,
+        1426,
+        1070
       ],
       "dimensions": {
         "height": 1086,
         "width": 1448
       },
       "format": "PNG",
-      "id": "sha256:1b0d4d929a408613237e37b1a6fdeb04e1bed2c50677986ab433e355ce0efc82",
+      "id": "sha256:1afd6b40730bcc479aadbe455cdc0c7cbe37b120fb81331b90fd0df92f09b499",
       "mode": "RGBA",
       "paths": [
-        "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-6e28b955-7e5e-428d-807e-d35f26578118.png",
-        "redesign/attacks/art/022-art-v1.png"
+        "redesign/attacks/art/ddb-atk-core-018__art-v2.png"
       ],
-      "pixelSha256": "f731faef7f28efdd87ab843298cc9d8129e2e83cff39b664a317619374acb97e",
+      "pixelSha256": "04ac6471893ca109013d16b80d272c39fcd9888e9f570ff0f056f41dd71a2fba",
       "roles": [
-        "selected-native",
-        "upstream-native"
+        "selected-native"
       ],
-      "sha256": "1b0d4d929a408613237e37b1a6fdeb04e1bed2c50677986ab433e355ce0efc82",
+      "sha256": "1afd6b40730bcc479aadbe455cdc0c7cbe37b120fb81331b90fd0df92f09b499",
       "unchanged": true
     },
     {
@@ -24382,36 +23768,6 @@
         "upstream-native"
       ],
       "sha256": "1be056d9144cb07f87875ba43d4e2abba8c89ad08927e051ac7fcc73b98d998f",
-      "unchanged": true
-    },
-    {
-      "bytes": 1786939,
-      "catalogIds": [
-        "DDB-ATK-CORE-007"
-      ],
-      "contentBounds": [
-        0,
-        0,
-        1432,
-        1086
-      ],
-      "dimensions": {
-        "height": 1086,
-        "width": 1448
-      },
-      "format": "PNG",
-      "id": "sha256:1d471b65745b3eec64b96619c83c3836b83a7d6e40a903c3e532a9352e6e33b1",
-      "mode": "RGBA",
-      "paths": [
-        "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-98f72dde-b73e-43f9-8f89-c875fa63d264.png",
-        "redesign/attacks/art/007-art-v1.png"
-      ],
-      "pixelSha256": "8ebd9cb4a142e4c0ceed427e0b3d17027d724815bfbcd107515ce55750488c94",
-      "roles": [
-        "selected-native",
-        "upstream-native"
-      ],
-      "sha256": "1d471b65745b3eec64b96619c83c3836b83a7d6e40a903c3e532a9352e6e33b1",
       "unchanged": true
     },
     {
@@ -24579,15 +23935,41 @@
       "id": "sha256:2657478f866d7d9f78e12fbc856517dc232dacff51ed49bfdc13d8b90de252b2",
       "mode": "RGBA",
       "paths": [
-        "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-63c86a0f-ab61-47d4-8306-df382a2e7e40.png",
-        "redesign/attacks/art/027-art-v1.png"
+        "redesign/attacks/art/ddb-atk-core-027__retained-art-v1.png"
       ],
       "pixelSha256": "25e13790591b33815b180162c5acd5509f97096893b87e7d75b62fc6f2f8f38a",
       "roles": [
-        "selected-native",
-        "upstream-native"
+        "selected-native"
       ],
       "sha256": "2657478f866d7d9f78e12fbc856517dc232dacff51ed49bfdc13d8b90de252b2",
+      "unchanged": true
+    },
+    {
+      "bytes": 1609557,
+      "catalogIds": [
+        "DDB-ATK-CORE-055"
+      ],
+      "contentBounds": [
+        0,
+        8,
+        1438,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:26e6a4cfae865b47f873d75deabadf10a0aa0bc1b77f389a68d187d41ecef001",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/attacks/art/ddb-atk-core-055__art-v2.png"
+      ],
+      "pixelSha256": "a786785bbb457a202d7f49720c842b8b13bc5b42b2a2f0ffa7dc44ac23f26309",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "26e6a4cfae865b47f873d75deabadf10a0aa0bc1b77f389a68d187d41ecef001",
       "unchanged": true
     },
     {
@@ -24646,36 +24028,6 @@
         "selected-native"
       ],
       "sha256": "2ca5b55447d92134e8701a263f1c7e65d697d1375d2af0106c80db7e852128f2",
-      "unchanged": true
-    },
-    {
-      "bytes": 1740868,
-      "catalogIds": [
-        "DDB-ATK-CORE-055"
-      ],
-      "contentBounds": [
-        0,
-        1,
-        1438,
-        1070
-      ],
-      "dimensions": {
-        "height": 1086,
-        "width": 1448
-      },
-      "format": "PNG",
-      "id": "sha256:2da75a3236030bb9472ad8570c5d021f1348eed76ab7d7286fbf21dfcec21db0",
-      "mode": "RGBA",
-      "paths": [
-        "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-c92ad59e-1551-4882-bcd9-07aa70b0955c.png",
-        "redesign/attacks/art/055-art-v1.png"
-      ],
-      "pixelSha256": "03404e41c34db82e4e41e691f12e74e2af3b1e429c9940051647d05b1aa45fdb",
-      "roles": [
-        "selected-native",
-        "upstream-native"
-      ],
-      "sha256": "2da75a3236030bb9472ad8570c5d021f1348eed76ab7d7286fbf21dfcec21db0",
       "unchanged": true
     },
     {
@@ -25117,6 +24469,34 @@
       "unchanged": true
     },
     {
+      "bytes": 1626252,
+      "catalogIds": [
+        "DDB-ATK-CORE-007"
+      ],
+      "contentBounds": [
+        0,
+        16,
+        1434,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/attacks/art/ddb-atk-core-007__art-v3.png"
+      ],
+      "pixelSha256": "4f84e7f763e779c3813a531e174100a7f5a750f5dfb14718467bbd8a63ebd29f",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849",
+      "unchanged": true
+    },
+    {
       "bytes": 292588,
       "catalogIds": [
         "DDB-CHR-CORE-031"
@@ -25221,13 +24601,11 @@
       "id": "sha256:411950086f0e22e0bb1044452103bace664c3ce9959250d01dd27e6ce9de05e9",
       "mode": "RGBA",
       "paths": [
-        "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-b75b999c-390a-4eab-b300-952ca8fd039c.png",
-        "redesign/full-library/art/ddb-kat-core-007__art-v1.png"
+        "redesign/katas/art/ddb-kat-core-007__art-v1.png"
       ],
       "pixelSha256": "aa1e692da9f01521dd5a2e9ec1f0bd3b330e95a9ce2a7937aac4dc001e2169e5",
       "roles": [
-        "selected-native",
-        "upstream-native"
+        "selected-native"
       ],
       "sha256": "411950086f0e22e0bb1044452103bace664c3ce9959250d01dd27e6ce9de05e9",
       "unchanged": true
@@ -25657,15 +25035,41 @@
       "id": "sha256:53ee676f77f093bc471362df769d47eb522acd9d1069a351142e1307c1e4532e",
       "mode": "RGBA",
       "paths": [
-        "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-3578b8b7-6503-4f1b-a975-c94d2ebef07f.png",
-        "redesign/attacks/art/052-art-v1.png"
+        "redesign/attacks/art/ddb-atk-core-052__retained-art-v1.png"
       ],
       "pixelSha256": "2a89228f09b2ec09f09670f8ca3abadee00166e16a037fbe1f366cdcd755f7ac",
       "roles": [
-        "selected-native",
-        "upstream-native"
+        "selected-native"
       ],
       "sha256": "53ee676f77f093bc471362df769d47eb522acd9d1069a351142e1307c1e4532e",
+      "unchanged": true
+    },
+    {
+      "bytes": 1857393,
+      "catalogIds": [
+        "DDB-ATK-CORE-010"
+      ],
+      "contentBounds": [
+        17,
+        8,
+        1447,
+        1066
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:541da47c26289af3d8f349dcdd8b96c28042e35a25e4c143a4e8062429715ba4",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/attacks/art/ddb-atk-core-010__art-v3.png"
+      ],
+      "pixelSha256": "d1f26c93b0184661ad0b82964e922b188e49fbfc40c1c563f1a379a305d50f1c",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "541da47c26289af3d8f349dcdd8b96c28042e35a25e4c143a4e8062429715ba4",
       "unchanged": true
     },
     {
@@ -25696,36 +25100,6 @@
         "upstream-native"
       ],
       "sha256": "549b694a284f0df22b5a7408de1c9ff03b47fc68efea1f17c21b456c8eaa9122",
-      "unchanged": true
-    },
-    {
-      "bytes": 1510137,
-      "catalogIds": [
-        "DDB-ATK-CORE-043"
-      ],
-      "contentBounds": [
-        0,
-        0,
-        1420,
-        1086
-      ],
-      "dimensions": {
-        "height": 1086,
-        "width": 1448
-      },
-      "format": "PNG",
-      "id": "sha256:555984375de4338c4a6f22708d48e9a5ec33f0b253ddb74faf464ea70d6bc0ed",
-      "mode": "RGBA",
-      "paths": [
-        "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-b63f512d-022f-4e73-8fdb-bba6af21aef9.png",
-        "redesign/attacks/art/043-art-v1.png"
-      ],
-      "pixelSha256": "546cfc77e284a0aef949d3fb90e917ff930b68d5094b564d40abb8524e3b20e3",
-      "roles": [
-        "selected-native",
-        "upstream-native"
-      ],
-      "sha256": "555984375de4338c4a6f22708d48e9a5ec33f0b253ddb74faf464ea70d6bc0ed",
       "unchanged": true
     },
     {
@@ -26109,36 +25483,6 @@
       "unchanged": true
     },
     {
-      "bytes": 1724145,
-      "catalogIds": [
-        "DDB-ATK-CORE-017"
-      ],
-      "contentBounds": [
-        0,
-        5,
-        1440,
-        1086
-      ],
-      "dimensions": {
-        "height": 1086,
-        "width": 1448
-      },
-      "format": "PNG",
-      "id": "sha256:650aeb3f67ae4f3328e64a410dc95c27cb1b31fa8fee835434c426a62af87c98",
-      "mode": "RGBA",
-      "paths": [
-        "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-f93c8d15-391a-4d21-9a2a-3619ad1613bc.png",
-        "redesign/attacks/art/017-art-v1.png"
-      ],
-      "pixelSha256": "fc74562b7d5b68886e851f37f34faf872f789aa1fe67c1c8623eb68a1748e467",
-      "roles": [
-        "selected-native",
-        "upstream-native"
-      ],
-      "sha256": "650aeb3f67ae4f3328e64a410dc95c27cb1b31fa8fee835434c426a62af87c98",
-      "unchanged": true
-    },
-    {
       "bytes": 60432,
       "catalogIds": [
         "DDB-CHR-CORE-009"
@@ -26283,14 +25627,14 @@
       "unchanged": true
     },
     {
-      "bytes": 2005393,
+      "bytes": 2032953,
       "catalogIds": [
-        "DDB-ATK-CORE-010"
+        "DDB-CON-PPR-003"
       ],
       "contentBounds": [
         0,
-        0,
-        1432,
+        1,
+        1434,
         1086
       ],
       "dimensions": {
@@ -26298,18 +25642,16 @@
         "width": 1448
       },
       "format": "PNG",
-      "id": "sha256:6c238ee33402fc74407472b06f64c91497d3ca5ed24d74a73237010416b620b0",
+      "id": "sha256:6cecd459ee10f8d1b601df3567e94d473c99064f3e4fa8f268d04ecdfc194125",
       "mode": "RGBA",
       "paths": [
-        "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-2bc3ae68-3c90-4419-b34a-0c3ff980ef3a.png",
-        "redesign/attacks/art/010-art-v1.png"
+        "redesign/consumables/art/ddb-con-ppr-003__art-v1.png"
       ],
-      "pixelSha256": "c8699c2b60301924a0d342e26ddeff1a0cca19cae74e9a59747fb6b47d24effc",
+      "pixelSha256": "53c7981eaf3dc39591f95923c4eb798759d032e74625ee05252918c912d14a50",
       "roles": [
-        "selected-native",
-        "upstream-native"
+        "selected-native"
       ],
-      "sha256": "6c238ee33402fc74407472b06f64c91497d3ca5ed24d74a73237010416b620b0",
+      "sha256": "6cecd459ee10f8d1b601df3567e94d473c99064f3e4fa8f268d04ecdfc194125",
       "unchanged": true
     },
     {
@@ -26452,66 +25794,6 @@
         "upstream-native"
       ],
       "sha256": "739a2c0f1f42bb8d578f3a94109d10801c6d96221ddadcf80c1f9eb4bdfc195d",
-      "unchanged": true
-    },
-    {
-      "bytes": 2045231,
-      "catalogIds": [
-        "DDB-ATK-CORE-051"
-      ],
-      "contentBounds": [
-        0,
-        15,
-        1445,
-        1086
-      ],
-      "dimensions": {
-        "height": 1086,
-        "width": 1448
-      },
-      "format": "PNG",
-      "id": "sha256:741e40c52488ac1a842e768aba81fbf1f12217ae483a653a5830207409733602",
-      "mode": "RGBA",
-      "paths": [
-        "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-11d62ee4-d9ee-4942-a979-af969fc5d18c.png",
-        "redesign/attacks/art/051-art-v1.png"
-      ],
-      "pixelSha256": "2091b93e377c8b1453af60ed0c2a6bb9ec8a699a2e9ff816938f6b7c8bfe37e1",
-      "roles": [
-        "selected-native",
-        "upstream-native"
-      ],
-      "sha256": "741e40c52488ac1a842e768aba81fbf1f12217ae483a653a5830207409733602",
-      "unchanged": true
-    },
-    {
-      "bytes": 1861886,
-      "catalogIds": [
-        "DDB-ATK-CORE-031"
-      ],
-      "contentBounds": [
-        0,
-        11,
-        1448,
-        1086
-      ],
-      "dimensions": {
-        "height": 1086,
-        "width": 1448
-      },
-      "format": "PNG",
-      "id": "sha256:763190f0c126bcee62ddf2a208d78c8d8aa6e9ed7e0aa1643635f81d4cf30fe0",
-      "mode": "RGBA",
-      "paths": [
-        "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-1ed24268-30a6-4c88-ac7f-f21b2ec98f29.png",
-        "redesign/attacks/art/031-art-v1.png"
-      ],
-      "pixelSha256": "dedaf1c2c65be7102165f2a3d913d4cab2bc31af7a4a2942dcd6a817a19a4f21",
-      "roles": [
-        "selected-native",
-        "upstream-native"
-      ],
-      "sha256": "763190f0c126bcee62ddf2a208d78c8d8aa6e9ed7e0aa1643635f81d4cf30fe0",
       "unchanged": true
     },
     {
@@ -27481,6 +26763,34 @@
       "unchanged": true
     },
     {
+      "bytes": 1854992,
+      "catalogIds": [
+        "DDB-ATK-CORE-012"
+      ],
+      "contentBounds": [
+        13,
+        18,
+        1432,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:92307868cdd27ce92608dea455aa262167d7be6817e5164de2a411815b5c67bb",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/attacks/art/ddb-atk-core-012__art-v2.png"
+      ],
+      "pixelSha256": "a68c8530e9a3147c9130f3bc294293183a26decc814a9fb9cbbda6c7643e2e1c",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "92307868cdd27ce92608dea455aa262167d7be6817e5164de2a411815b5c67bb",
+      "unchanged": true
+    },
+    {
       "bytes": 51640,
       "catalogIds": [
         "DDB-CHR-CORE-020"
@@ -27655,6 +26965,34 @@
       "unchanged": true
     },
     {
+      "bytes": 1712936,
+      "catalogIds": [
+        "DDB-ATK-CORE-025"
+      ],
+      "contentBounds": [
+        0,
+        0,
+        1422,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:98c06f79e91a91d00ef2169203b5f219357cafd23827fa1b28162db8144c7f57",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/attacks/art/ddb-atk-core-025__art-v2.png"
+      ],
+      "pixelSha256": "23611f77819189ac7b7b3266be0b2d19f0500e7d13d92eed64761994e4aeeb53",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "98c06f79e91a91d00ef2169203b5f219357cafd23827fa1b28162db8144c7f57",
+      "unchanged": true
+    },
+    {
       "bytes": 1399574,
       "catalogIds": [
         "DDB-ATK-CORE-038"
@@ -27682,6 +27020,34 @@
         "upstream-native"
       ],
       "sha256": "98c1e4018ef884dee048812d97d7fd2db2a27365f1d7f1f5e2f1cea167678199",
+      "unchanged": true
+    },
+    {
+      "bytes": 1741690,
+      "catalogIds": [
+        "DDB-ATK-CORE-046"
+      ],
+      "contentBounds": [
+        0,
+        6,
+        1448,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:99428d54c915b095db6830973a3c0a045deffb05f36264087a88f7d721e4bda5",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/attacks/art/ddb-atk-core-046__art-v2.png"
+      ],
+      "pixelSha256": "5756952a6cde3624fa4cd90cb8de2886652c97b35c1d904d9ebd18a5b4862c7d",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "99428d54c915b095db6830973a3c0a045deffb05f36264087a88f7d721e4bda5",
       "unchanged": true
     },
     {
@@ -28007,14 +27373,14 @@
       "unchanged": true
     },
     {
-      "bytes": 1629308,
+      "bytes": 1852503,
       "catalogIds": [
-        "DDB-ATK-CORE-020"
+        "DDB-ATK-CORE-042"
       ],
       "contentBounds": [
         0,
-        0,
-        1444,
+        9,
+        1430,
         1086
       ],
       "dimensions": {
@@ -28022,18 +27388,16 @@
         "width": 1448
       },
       "format": "PNG",
-      "id": "sha256:a702e4f1ad18c4c551790d2049224da23d0068c32ba8876a77d31ed5d39160ba",
+      "id": "sha256:a565b660424b2e4caa47588c64804617bb77d1373547915fd6b72a6847291ddc",
       "mode": "RGBA",
       "paths": [
-        "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-d1066c3d-570f-4200-b720-8c60f0160624.png",
-        "redesign/attacks/art/020-art-v1.png"
+        "redesign/attacks/art/ddb-atk-core-042__art-v2.png"
       ],
-      "pixelSha256": "916ccdf1de3607241905a5cdf990b51c0a8e47182e46c5dc83a7624bb83b6014",
+      "pixelSha256": "a95eb9e03efe893f8fd4db7bc45ba340258cd58a794bbc878c9d8625b90741b4",
       "roles": [
-        "selected-native",
-        "upstream-native"
+        "selected-native"
       ],
-      "sha256": "a702e4f1ad18c4c551790d2049224da23d0068c32ba8876a77d31ed5d39160ba",
+      "sha256": "a565b660424b2e4caa47588c64804617bb77d1373547915fd6b72a6847291ddc",
       "unchanged": true
     },
     {
@@ -28681,6 +28045,34 @@
       "unchanged": true
     },
     {
+      "bytes": 1504019,
+      "catalogIds": [
+        "DDB-ATK-CORE-022"
+      ],
+      "contentBounds": [
+        0,
+        14,
+        1448,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:bda687be0b99315ce09359ed42ec8e443b1013c335c83643cf01f49564e9d572",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/attacks/art/ddb-atk-core-022__art-v2.png"
+      ],
+      "pixelSha256": "d0bfeb26f5c01fa737a9a138b4f522573ee1c4b279fb54a67c5b1fb7a04a9f9a",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "bda687be0b99315ce09359ed42ec8e443b1013c335c83643cf01f49564e9d572",
+      "unchanged": true
+    },
+    {
       "bytes": 2045153,
       "catalogIds": [
         "DDB-ATK-CORE-064"
@@ -28875,45 +28267,41 @@
       "id": "sha256:c4c220869cfd53e2faa06ab1034acbdd0bd1f5f82bd1506969e8e9dca6c12220",
       "mode": "RGBA",
       "paths": [
-        "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-3fd7eede-d66b-4066-8b2a-fb67617e921b.png",
-        "redesign/full-library/art/ddb-kat-core-010__art-v1.png"
+        "redesign/katas/art/ddb-kat-core-010__art-v1.png"
       ],
       "pixelSha256": "bb21afeb22b0fbb69bad84bf1cc2955d8b02b7c3b297def2f3708a865bc9a535",
       "roles": [
-        "selected-native",
-        "upstream-native"
+        "selected-native"
       ],
       "sha256": "c4c220869cfd53e2faa06ab1034acbdd0bd1f5f82bd1506969e8e9dca6c12220",
       "unchanged": true
     },
     {
-      "bytes": 1985701,
+      "bytes": 1452125,
       "catalogIds": [
-        "DDB-ATK-CORE-018"
+        "DDB-ATK-CORE-004"
       ],
       "contentBounds": [
         0,
-        10,
-        1434,
-        1068
+        0,
+        1448,
+        1086
       ],
       "dimensions": {
         "height": 1086,
         "width": 1448
       },
       "format": "PNG",
-      "id": "sha256:c733fc27e12acf3825073d3b0fb384a1a258f068e2b28016ecaa1ec44505c274",
+      "id": "sha256:c81f3c9cbe6e1f2a9cc6f079a34c740672975c6134c886476077334512bdd821",
       "mode": "RGBA",
       "paths": [
-        "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-ffd5eeaa-0d7e-44e2-9eaf-a5d237a8183b.png",
-        "redesign/attacks/art/018-art-v1.png"
+        "redesign/attacks/art/ddb-atk-core-004__art-v3.png"
       ],
-      "pixelSha256": "d9e29a7185b933155662cabfd467f9e3108a157a15620a3cf59c843372fbf3ba",
+      "pixelSha256": "407d22f584ea761454a26c48674bae830484d1a5f6483c39583454504546f9d6",
       "roles": [
-        "selected-native",
-        "upstream-native"
+        "selected-native"
       ],
-      "sha256": "c733fc27e12acf3825073d3b0fb384a1a258f068e2b28016ecaa1ec44505c274",
+      "sha256": "c81f3c9cbe6e1f2a9cc6f079a34c740672975c6134c886476077334512bdd821",
       "unchanged": true
     },
     {
@@ -28942,6 +28330,34 @@
         "upstream-native"
       ],
       "sha256": "c8e6d5027a7819f0dd68b73d9a8989ffb0aa1eb237af3ee33ca61ab24d2c9f03",
+      "unchanged": true
+    },
+    {
+      "bytes": 1414253,
+      "catalogIds": [
+        "DDB-ATK-CORE-043"
+      ],
+      "contentBounds": [
+        0,
+        0,
+        1408,
+        1074
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:c9c9a3630468dd0e8e42b694da2da3e943f794ace9b24686ba277c30e41300c8",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/attacks/art/ddb-atk-core-043__art-v2.png"
+      ],
+      "pixelSha256": "ddafad47c767d0cab703127b6be952d79d8ce5afc9b8bdc51504976feaeefab0",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "c9c9a3630468dd0e8e42b694da2da3e943f794ace9b24686ba277c30e41300c8",
       "unchanged": true
     },
     {
@@ -29151,14 +28567,14 @@
       "unchanged": true
     },
     {
-      "bytes": 1991700,
+      "bytes": 1924988,
       "catalogIds": [
-        "DDB-ATK-CORE-033"
+        "DDB-ATK-CORE-051"
       ],
       "contentBounds": [
         0,
-        9,
-        1436,
+        15,
+        1447,
         1086
       ],
       "dimensions": {
@@ -29166,18 +28582,16 @@
         "width": 1448
       },
       "format": "PNG",
-      "id": "sha256:d67c2ba45e1a52c6469cc0ed36f588165595c6319674bf8daee2a210c6cafebd",
+      "id": "sha256:d3ec33ebc03618c90c091d95bb7e2b2551f575eae2aa04c2bfe7e9c39403c436",
       "mode": "RGBA",
       "paths": [
-        "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-24f4e337-9ffb-489d-bccb-6852d555ae0f.png",
-        "redesign/attacks/art/033-art-v1.png"
+        "redesign/attacks/art/ddb-atk-core-051__art-v2.png"
       ],
-      "pixelSha256": "3fe5bacf47583ff8186d4c3fe9ca6a77e88a19c6f0ab754d8896c04e65db72d3",
+      "pixelSha256": "9b87ecc3c8a15040d217c1c87408eef06c73337adbd2b267f1d5ade288d56819",
       "roles": [
-        "selected-native",
-        "upstream-native"
+        "selected-native"
       ],
-      "sha256": "d67c2ba45e1a52c6469cc0ed36f588165595c6319674bf8daee2a210c6cafebd",
+      "sha256": "d3ec33ebc03618c90c091d95bb7e2b2551f575eae2aa04c2bfe7e9c39403c436",
       "unchanged": true
     },
     {
@@ -29385,36 +28799,6 @@
       "unchanged": true
     },
     {
-      "bytes": 2061128,
-      "catalogIds": [
-        "DDB-ATK-CORE-042"
-      ],
-      "contentBounds": [
-        0,
-        0,
-        1447,
-        1086
-      ],
-      "dimensions": {
-        "height": 1086,
-        "width": 1448
-      },
-      "format": "PNG",
-      "id": "sha256:defd342e1367518668381cb13d3edd6387f0b1fb7359963b978fe238d4bc343f",
-      "mode": "RGBA",
-      "paths": [
-        "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-e926085e-9200-4cec-9092-39049c2d8886.png",
-        "redesign/attacks/art/042-art-v1.png"
-      ],
-      "pixelSha256": "1e4b2ef30f4b43b9abe1ca139c7d2e93d29235157a9188f28bdb5ffa8f3edac6",
-      "roles": [
-        "selected-native",
-        "upstream-native"
-      ],
-      "sha256": "defd342e1367518668381cb13d3edd6387f0b1fb7359963b978fe238d4bc343f",
-      "unchanged": true
-    },
-    {
       "bytes": 1919364,
       "catalogIds": [
         "DDB-KAT-CORE-002"
@@ -29521,45 +28905,41 @@
       "id": "sha256:e02e8d03ca772cdae792b088b2585cbd9f228a102e69a6e08ae6c1dc1c07463a",
       "mode": "RGBA",
       "paths": [
-        "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-c8207658-3a0b-4080-87a2-d1030388f693.png",
-        "redesign/full-library/art/ddb-kat-core-009__art-v1.png"
+        "redesign/katas/art/ddb-kat-core-009__art-v1.png"
       ],
       "pixelSha256": "c9d20a56c7e8c694f8e7ab2a22852618dc4ceab53864824bc591af90db9e95c6",
       "roles": [
-        "selected-native",
-        "upstream-native"
+        "selected-native"
       ],
       "sha256": "e02e8d03ca772cdae792b088b2585cbd9f228a102e69a6e08ae6c1dc1c07463a",
       "unchanged": true
     },
     {
-      "bytes": 2015955,
+      "bytes": 1549493,
       "catalogIds": [
-        "DDB-ATK-CORE-012"
+        "DDB-ATK-CORE-031"
       ],
       "contentBounds": [
         0,
         17,
-        1428,
-        1086
+        1436,
+        1073
       ],
       "dimensions": {
         "height": 1086,
         "width": 1448
       },
       "format": "PNG",
-      "id": "sha256:e558356dc2a7b269bb999047da040b65275261645b2e5f8c7628805d7d581e12",
+      "id": "sha256:e5cedaa7c1e6eec83e71bd31b67969dfc53845cd6052873296b3c231741ade36",
       "mode": "RGBA",
       "paths": [
-        "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-34691d0a-7de9-4784-940b-a1db39bb6ebc.png",
-        "redesign/attacks/art/012-art-v1.png"
+        "redesign/attacks/art/ddb-atk-core-031__art-v3.png"
       ],
-      "pixelSha256": "8cc296c0dcc0054d17401d9e3926b4457bc4846242f63de956699f4e187035c8",
+      "pixelSha256": "89120800f811378c89371d3026615a7784eee4b5d12ba0364ec2dff8c27a6c69",
       "roles": [
-        "selected-native",
-        "upstream-native"
+        "selected-native"
       ],
-      "sha256": "e558356dc2a7b269bb999047da040b65275261645b2e5f8c7628805d7d581e12",
+      "sha256": "e5cedaa7c1e6eec83e71bd31b67969dfc53845cd6052873296b3c231741ade36",
       "unchanged": true
     },
     {
@@ -29683,36 +29063,6 @@
       "unchanged": true
     },
     {
-      "bytes": 1840500,
-      "catalogIds": [
-        "DDB-ATK-CORE-025"
-      ],
-      "contentBounds": [
-        0,
-        0,
-        1438,
-        1086
-      ],
-      "dimensions": {
-        "height": 1086,
-        "width": 1448
-      },
-      "format": "PNG",
-      "id": "sha256:eaa84137f81c4970e41bdb90b3e84fda9432a5bd34ce73b76546b917ac50ea55",
-      "mode": "RGBA",
-      "paths": [
-        "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-6e8379e0-5b19-49da-9025-d326cf69ebde.png",
-        "redesign/attacks/art/025-art-v1.png"
-      ],
-      "pixelSha256": "b8c39783b5b555c130674d236a7c607a2bd110d9c646577a632c4691722397e2",
-      "roles": [
-        "selected-native",
-        "upstream-native"
-      ],
-      "sha256": "eaa84137f81c4970e41bdb90b3e84fda9432a5bd34ce73b76546b917ac50ea55",
-      "unchanged": true
-    },
-    {
       "bytes": 1970286,
       "catalogIds": [
         "DDB-DEF-CORE-015"
@@ -29740,6 +29090,34 @@
         "upstream-native"
       ],
       "sha256": "eaf59588e5aa08141f88a52e95fe25ebf96a21aa9fde6d3bfa87ef307c0fc8bd",
+      "unchanged": true
+    },
+    {
+      "bytes": 1538950,
+      "catalogIds": [
+        "DDB-ATK-CORE-020"
+      ],
+      "contentBounds": [
+        0,
+        0,
+        1410,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:eb7118311e3a40a5e8fd86df111bfa9494ede8d9bbb293b0c6e5af840b8381c0",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/attacks/art/ddb-atk-core-020__art-v2.png"
+      ],
+      "pixelSha256": "b1980fb26dc7a20f08095d2ef82bb7b29d6977a42ae5678e81c0ecbcc529dd36",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "eb7118311e3a40a5e8fd86df111bfa9494ede8d9bbb293b0c6e5af840b8381c0",
       "unchanged": true
     },
     {
@@ -29798,6 +29176,34 @@
         "selected-native"
       ],
       "sha256": "ebb20cdd9c0ca88713c37d3c1895e62e4428395282b95424fa73b8d4a710f652",
+      "unchanged": true
+    },
+    {
+      "bytes": 1628835,
+      "catalogIds": [
+        "DDB-ATK-CORE-017"
+      ],
+      "contentBounds": [
+        0,
+        0,
+        1448,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:ed5b2c2acbd8b758639bd19e72da7b6625c6bf95bb83a5aa5faa26f3307182ac",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/attacks/art/ddb-atk-core-017__art-v2.png"
+      ],
+      "pixelSha256": "b0365d8423689d6fa15f498d79fc674e72f5a1b7d57c8effdb3eb8403056a38e",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "ed5b2c2acbd8b758639bd19e72da7b6625c6bf95bb83a5aa5faa26f3307182ac",
       "unchanged": true
     },
     {
@@ -29905,13 +29311,11 @@
       "id": "sha256:ef4d96844fb571163da9ea5f9a4f94391c7d2bdb818b1c9b01fce3b14a685b9e",
       "mode": "RGBA",
       "paths": [
-        "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-eb84eaa8-3f63-4d66-b16c-4a34e1f1ef70.png",
-        "redesign/full-library/art/ddb-kat-core-003__art-v1.png"
+        "redesign/katas/art/ddb-kat-core-003__art-v1.png"
       ],
       "pixelSha256": "330eeaa7d92c4d1a5a4a62f024a0880c5f5dbc1c67289bab366c0f3a3b227c84",
       "roles": [
-        "selected-native",
-        "upstream-native"
+        "selected-native"
       ],
       "sha256": "ef4d96844fb571163da9ea5f9a4f94391c7d2bdb818b1c9b01fce3b14a685b9e",
       "unchanged": true
@@ -30338,6 +29742,6 @@
     "pillow": "13.0.0",
     "zlib": "1.3.2"
   },
-  "totalJobs": 192,
-  "unresizedCount": 192
+  "totalJobs": 194,
+  "unresizedCount": 194
 }

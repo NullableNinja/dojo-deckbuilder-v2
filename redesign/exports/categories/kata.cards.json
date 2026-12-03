@@ -17,20 +17,20 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Discard 1 Attack from your hand: draw 2 cards and remove all Dog-Eared from your fighter.",
+        "Rules Text": "Once per turn across copies. Discard 1 Attack from your hand: draw 2 cards. Then choose one: remove all Crumpled from your fighter; or apply 1 Crumpled to an opposing active fighter.",
         "Flavor Text": "Please find enclosed the punch we will no longer be sending.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Withdraw a real attack to repair vulnerability and find a better hand.",
-        "Playtest Focus": "Requires an Attack to discard and cannot answer other negative statuses.",
-        "Trigger / Requirement": "DISCARD AN ATTACK AS COST",
-        "Limit": "CLEANSE DOG-EARED",
+        "Design Purpose": "Exchange an Attack for a neutral-card filter and decide whose next real Hit should carry the vulnerability.",
+        "Playtest Focus": "Costs a real Attack; an opponent can block long enough for Crumpled to expire.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "APOLOGY OR PRESSURE / PLAY 1 PER TURN",
         "Value": "—"
       },
       "buildPaths": [
-        "Cycle",
-        "Recovery"
+        "Vulnerability",
+        "Attack Filtering"
       ],
       "rulesVersion": "v2.3",
       "name": "Apology With Attachments",
@@ -41,11 +41,13 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Discard 1 Attack from your hand: draw 2 cards and remove all Dog-Eared from your fighter.",
+      "rulesText": "Once per turn across copies. Discard 1 Attack from your hand: draw 2 cards. Then choose one: remove all Crumpled from your fighter; or apply 1 Crumpled to an opposing active fighter.",
       "flavorText": "Please find enclosed the punch we will no longer be sending.",
       "tags": [
         "Kata",
         "Draw",
+        "Discard",
+        "Crumpled",
         "Cleanse"
       ],
       "stats": {
@@ -57,7 +59,7 @@
       "catalogId": "DDB-KAT-CORE-024",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "paper-fu-proposal-ddb-kat-ppr-005",
@@ -130,16 +132,17 @@
       "focusValue": 0,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Search your hand or discard pile. You may destroy 1 Junk found there. If you do, you may put 1 card from your hand on the bottom of your deck to gain 2 Focus.",
+      "rulesText": "Once per turn across copies. You may destroy 1 Junk from your hand or personal discard. If you do, you may bottom-deck 1 card from your hand to draw 2 cards. Scrap is not your discard.",
       "flavorText": "Your worst habit now has a surprisingly competitive trade-in value.",
       "tags": [
         "Kata",
         "Destroy",
-        "Focus"
+        "Bottom-Deck",
+        "Draw"
       ],
       "buildPaths": [
-        "Deck-Thin",
-        "Economy"
+        "Deck Thinning",
+        "Reshuffle Planning"
       ],
       "stats": {
         "Value": "—"
@@ -157,15 +160,15 @@
         "Focus Value": 0,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Search your hand or discard pile. You may destroy 1 Junk found there. If you do, you may put 1 card from your hand on the bottom of your deck to gain 2 Focus.",
+        "Rules Text": "Once per turn across copies. You may destroy 1 Junk from your hand or personal discard. If you do, you may bottom-deck 1 card from your hand to draw 2 cards. Scrap is not your discard.",
         "Flavor Text": "Your worst habit now has a surprisingly competitive trade-in value.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Clean baggage from either accessible zone and separately decide whether another hand card should finance a purchase.",
-        "Playtest Focus": "Without destroying Junk it has no effect; there is no replacement draw, and a deposited card still returns later.",
-        "Trigger / Requirement": "RETIRE ONE JUNK",
-        "Limit": "OPTIONAL SECOND DEPOSIT",
+        "Design Purpose": "Remove one future dead draw, then exchange present baggage for fresh cards.",
+        "Playtest Focus": "Without accessible Junk there is no draw branch; the deposit costs another hand card.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "RECYCLE BEFORE THE SHUFFLE / PLAY 1 PER TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -173,7 +176,7 @@
       "catalogId": "DDB-KAT-CORE-031",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-kata-2-heian-shodan",
@@ -188,16 +191,17 @@
       "focusValue": 0,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Draw 1 card. Until Hide, your Attacks with numeric printed Power 1 or less may be declared in any zone.",
+      "rulesText": "Once per turn across copies. Choose High, Mid or Low and apply Stapled to an opposing active fighter, recording that zone. Inspect up to 3 top cards without reshuffling; reveal up to 1 Attack in that printed zone, put it into your hand, and discard the rest.",
       "flavorText": "Your first application may be submitted at any convenient kneecap.",
       "tags": [
         "Kata",
-        "Zone",
-        "Draw"
+        "Stapled",
+        "Selection",
+        "Zone"
       ],
       "buildPaths": [
-        "Starter Support",
-        "Combo"
+        "Zone Control",
+        "Attack Selection"
       ],
       "stats": {
         "Value": "—"
@@ -215,15 +219,15 @@
         "Focus Value": 0,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Draw 1 card. Until Hide, your Attacks with numeric printed Power 1 or less may be declared in any zone.",
+        "Rules Text": "Once per turn across copies. Choose High, Mid or Low and apply Stapled to an opposing active fighter, recording that zone. Inspect up to 3 top cards without reshuffling; reveal up to 1 Attack in that printed zone, put it into your hand, and discard the rest.",
         "Flavor Text": "Your first application may be submitted at any convenient kneecap.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Turn modest attacks into flexible combo steps rather than upgrading their raw damage.",
-        "Playtest Focus": "Strong printed attacks gain no flexibility, and Stapled still constrains declarations.",
+        "Design Purpose": "Constrain a future Attack route while selecting your own matching zone step.",
+        "Playtest Focus": "The opponent can discard to escape Stapled, use a legal matching Attack, or wait; inspection may miss.",
         "Trigger / Requirement": "YELL",
-        "Limit": "SMALL PRINTED ATTACKS",
+        "Limit": "NAME ONE LEGAL ROUTE / PLAY 1 PER TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -231,7 +235,7 @@
       "catalogId": "DDB-KAT-CORE-026",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-kata-19-breath-control",
@@ -246,16 +250,17 @@
       "focusValue": 0,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Draw 1 card. Your next Attack this turn gains Flow.",
+      "rulesText": "Once per turn across copies. Discard 1 Attack from your hand: apply 2 Scorch to an opposing active fighter and your next Attack this turn gains Flow.",
       "flavorText": "Approved for lungs, not for reheating noodles.",
       "tags": [
         "Kata",
-        "Draw",
-        "Flow"
+        "Scorch",
+        "Flow",
+        "Discard"
       ],
       "buildPaths": [
-        "Flow",
-        "Combo"
+        "Damage Over Time",
+        "Attack Trade"
       ],
       "stats": {
         "Value": "—"
@@ -273,15 +278,15 @@
         "Focus Value": 0,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Draw 1 card. Your next Attack this turn gains Flow.",
+        "Rules Text": "Once per turn across copies. Discard 1 Attack from your hand: apply 2 Scorch to an opposing active fighter and your next Attack this turn gains Flow.",
         "Flavor Text": "Approved for lungs, not for reheating noodles.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Replace the drill now and arrange a second draw behind a real Attack.",
-        "Playtest Focus": "Without an Attack the setup expires; an already-used Flow draw gives no extra benefit.",
+        "Design Purpose": "Burn a spare Attack to seed a two-tick damage engine and fund one later Flow draw.",
+        "Playtest Focus": "Costs two hand cards and still needs another actual Attack for Flow; Scorch can be cleansed.",
         "Trigger / Requirement": "YELL",
-        "Limit": "NORMAL FLOW LIMIT",
+        "Limit": "FEED THE BELLOWS / PLAY 1 PER TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -289,7 +294,7 @@
       "catalogId": "DDB-KAT-CORE-007",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-562-black-belt-budget-hearing",
@@ -307,20 +312,20 @@
         "Focus Value": 3,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "You may put 1 Attack from your hand on the bottom of your deck. If you do, gain 2 Focus and you cannot play Attacks for the rest of this turn.",
+        "Rules Text": "Once per turn across copies. You may bottom-deck 1 Attack from your hand. If you do, gain 2 Focus, apply Denied to an opposing active fighter, and you cannot play Attacks for the rest of this turn.",
         "Flavor Text": "The fist has been reclassified as an investment.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Bank an attack for five total Focus, or keep fighting with the printed three.",
-        "Playtest Focus": "The deposit costs a hand card and closes the remaining attack window.",
-        "Trigger / Requirement": "OPTIONAL DEPOSIT",
-        "Limit": "CLOSE OFFENSE",
+        "Design Purpose": "Exchange offense and a hand card for a five-Focus turn contribution and a one-gain economic sanction.",
+        "Playtest Focus": "Taking the optional payout closes your remaining on-turn attacks; Denied never cancels a card.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "DEFER THE ATTACK BUDGET / PLAY 1 PER TURN",
         "Value": "—"
       },
       "buildPaths": [
         "Economy",
-        "Hand Planning"
+        "Economic Control"
       ],
       "rulesVersion": "v2.3",
       "name": "Capital Expenditure Hearing",
@@ -331,12 +336,13 @@
       "focusValue": 3,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "You may put 1 Attack from your hand on the bottom of your deck. If you do, gain 2 Focus and you cannot play Attacks for the rest of this turn.",
+      "rulesText": "Once per turn across copies. You may bottom-deck 1 Attack from your hand. If you do, gain 2 Focus, apply Denied to an opposing active fighter, and you cannot play Attacks for the rest of this turn.",
       "flavorText": "The fist has been reclassified as an investment.",
       "tags": [
         "Kata",
         "Focus",
-        "Bottom-Deck"
+        "Bottom-Deck",
+        "Denied"
       ],
       "stats": {
         "Value": "—"
@@ -347,7 +353,7 @@
       "catalogId": "DDB-KAT-CORE-004",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "paper-fu-proposal-ddb-kat-ppr-003",
@@ -365,20 +371,19 @@
         "Focus Value": 0,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Spend your unused Tempo: apply Static Shock to an opposing active fighter. Draw 2 cards, then discard 1 card. Once per turn across copies.",
-        "Flavor Text": "Socks, wool carpet, intent.",
+        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+        "Flavor Text": "",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Cash in your one Tempo opportunity for a bounded status and hand selection instead of a combat bonus.",
-        "Playtest Focus": "Cannot be played after Tempo was spent or while Static Shock prevents you from spending it.",
-        "Trigger / Requirement": "SPEND UNUSED TEMPO AS COST",
-        "Limit": "NO SPEED REQUIREMENT FOR THIS COST",
+        "Design Purpose": "This slot is reserved while its replacement is finished.",
+        "Playtest Focus": "Not ready for playtesting.",
+        "Trigger / Requirement": "DESIGN REVISION PENDING",
+        "Limit": "NOT PLAYABLE YET",
         "Value": "—"
       },
       "buildPaths": [
-        "Control",
-        "Cycle"
+        "Revision pending"
       ],
       "rulesVersion": "v2.3",
       "name": "Carpet Shuffle",
@@ -389,12 +394,10 @@
       "focusValue": 0,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Spend your unused Tempo: apply Static Shock to an opposing active fighter. Draw 2 cards, then discard 1 card. Once per turn across copies.",
-      "flavorText": "Socks, wool carpet, intent.",
+      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+      "flavorText": "",
       "tags": [
-        "Kata",
-        "Static Shock",
-        "Tempo"
+        "Revision pending"
       ],
       "stats": {
         "Value": "—"
@@ -423,21 +426,20 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Look at up to 4 cards from the top of your deck. Choose Attack, Defense or Kata. Reveal up to 2 cards of that kind and put them in your hand. Discard the rest.",
+        "Rules Text": "Once per turn across copies. Look at up to 4 cards from the top of your deck without reshuffling. Choose Attack, Defense or Kata. Reveal up to 2 cards of that kind and put them in your hand. Discard the rest.",
         "Flavor Text": "Separate the useful forms from the ones with teeth marks.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Collate a matching packet of attacks, defenses, or drills instead of blindly drawing. Build enough of one subtype to make real pairs.",
-        "Playtest Focus": "A mixed or nearly empty deck may provide only one useful card or none. Equipment and Junk cannot join the packet.",
+        "Design Purpose": "Specialize enough to collect pairs, or sort a mixed deck toward its next reshuffle.",
+        "Playtest Focus": "Equipment and Junk cannot be collected; a depleted deck can miss.",
         "Trigger / Requirement": "YELL",
-        "Limit": "COLLATE A PAIR",
+        "Limit": "COLLATE A PAIR / PLAY 1 PER TURN",
         "Value": "—"
       },
       "buildPaths": [
-        "Cycle",
         "Specialization",
-        "Combo"
+        "Cycling"
       ],
       "rulesVersion": "v2.3",
       "name": "Collate and Conquer",
@@ -448,12 +450,13 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Look at up to 4 cards from the top of your deck. Choose Attack, Defense or Kata. Reveal up to 2 cards of that kind and put them in your hand. Discard the rest.",
+      "rulesText": "Once per turn across copies. Look at up to 4 cards from the top of your deck without reshuffling. Choose Attack, Defense or Kata. Reveal up to 2 cards of that kind and put them in your hand. Discard the rest.",
       "flavorText": "Separate the useful forms from the ones with teeth marks.",
       "tags": [
         "Kata",
-        "Deck Control",
-        "Discard"
+        "Selection",
+        "Discard",
+        "Deck Control"
       ],
       "stats": {
         "Value": "—"
@@ -464,7 +467,7 @@
       "catalogId": "DDB-KAT-CORE-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "paper-fu-combat-v2-playtest-01"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-kata-33-clean-slate-drill",
@@ -479,16 +482,17 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Destroy 1 Junk card from your hand: draw 2 cards, then discard 1 card.",
+      "rulesText": "Once per turn across copies. Destroy 1 Junk from your hand: draw 2 cards. You may then remove 1 Ink Blot from your fighter.",
       "flavorText": "A clear desk is a clear invitation to acquire more problems.",
       "tags": [
         "Kata",
         "Destroy",
-        "Draw"
+        "Draw",
+        "Ink Blot Answer"
       ],
       "buildPaths": [
-        "Deck-Thin",
-        "Cycle"
+        "Deck Thinning",
+        "Poison Answer"
       ],
       "stats": {
         "Value": "—"
@@ -506,15 +510,15 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Destroy 1 Junk card from your hand: draw 2 cards, then discard 1 card.",
+        "Rules Text": "Once per turn across copies. Destroy 1 Junk from your hand: draw 2 cards. You may then remove 1 Ink Blot from your fighter.",
         "Flavor Text": "A clear desk is a clear invitation to acquire more problems.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Spend a present piece of baggage for permanent thinning and a useful choice of replacements.",
-        "Playtest Focus": "Unplayable without Junk in hand; it cannot clean a discard pile remotely.",
-        "Trigger / Requirement": "DESTROY JUNK AS COST",
-        "Limit": "HAND ONLY",
+        "Design Purpose": "Thin one dead card while maintaining hand size, and erase part of a poison clock.",
+        "Playtest Focus": "Cannot be played without hand Junk; one remaining Ink Blot still ticks at Honor.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "CLEAR THE DESK / PLAY 1 PER TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -522,7 +526,7 @@
       "catalogId": "DDB-KAT-CORE-010",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-500-emergency-breathing-memorandum",
@@ -540,20 +544,20 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Choose one: remove all Scorch from your fighter; or recover 2 HP. If an Attack Hit your fighter since your last Hide, draw 1 card.",
+        "Rules Text": "Once per turn across copies. Choose one: remove all Scorch from your fighter; or recover 3 HP. If an Attack Hit this fighter since your last Hide, draw 1 card.",
         "Flavor Text": "Please breathe before submitting the breathing request.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Stop future burn ticks or repair current HP, with a replacement card only after a real strike Hit.",
-        "Playtest Focus": "Cannot both cleanse Scorch and heal; direct damage alone does not enable the draw.",
-        "Trigger / Requirement": "CHOOSE TREATMENT",
-        "Limit": "ACTUAL HIT FOR DRAW",
+        "Design Purpose": "Extinguish a large two-tick burn or restore HP, with a real replacement after an actual Hit.",
+        "Playtest Focus": "Cannot both extinguish and heal; poison still needs its own answer.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "OXYGEN OR RECOVERY / PLAY 1 PER TURN",
         "Value": "—"
       },
       "buildPaths": [
         "Recovery",
-        "Counter"
+        "Burn Answer"
       ],
       "rulesVersion": "v2.3",
       "name": "Emergency Oxygen Circular",
@@ -564,12 +568,13 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Choose one: remove all Scorch from your fighter; or recover 2 HP. If an Attack Hit your fighter since your last Hide, draw 1 card.",
+      "rulesText": "Once per turn across copies. Choose one: remove all Scorch from your fighter; or recover 3 HP. If an Attack Hit this fighter since your last Hide, draw 1 card.",
       "flavorText": "Please breathe before submitting the breathing request.",
       "tags": [
         "Kata",
         "Recovery",
-        "Cleanse"
+        "Scorch Answer",
+        "Conditional Draw"
       ],
       "stats": {
         "Value": "—"
@@ -580,7 +585,7 @@
       "catalogId": "DDB-KAT-CORE-014",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-kata-23-empty-hand-form",
@@ -594,17 +599,17 @@
       "chiCost": null,
       "focusValue": 0,
       "zone": "—",
-      "timing": "Yell; both Hands must be free",
-      "rulesText": "Draw 2 cards. You cannot Equip Weapons for the rest of this turn.",
+      "timing": "Yell",
+      "rulesText": "Play only while both your Hands are free. Once per turn across copies. Draw 3 cards. You cannot Equip Weapons for the rest of this turn.",
       "flavorText": "No weapon. No reimbursement form. Incredible savings.",
       "tags": [
         "Kata",
         "Draw",
-        "Unarmed"
+        "Free Hands"
       ],
       "buildPaths": [
         "Unarmed",
-        "Combo"
+        "Draw Engine"
       ],
       "stats": {
         "Value": "—"
@@ -621,16 +626,16 @@
         "Focus Cost": 4,
         "Focus Value": 0,
         "Zone": "—",
-        "Timing": "Yell; both Hands must be free",
-        "Rules Text": "Draw 2 cards. You cannot Equip Weapons for the rest of this turn.",
+        "Timing": "Yell",
+        "Rules Text": "Play only while both your Hands are free. Once per turn across copies. Draw 3 cards. You cannot Equip Weapons for the rest of this turn.",
         "Flavor Text": "No weapon. No reimbursement form. Incredible savings.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Keep both Hands open to gain cards, accepting that a late-drawn Weapon must wait.",
-        "Playtest Focus": "Shields and other Hand occupants prevent the play even if they are not Weapons.",
-        "Trigger / Requirement": "TWO FREE HANDS",
-        "Limit": "NO WEAPONS THIS TURN",
+        "Design Purpose": "Build an unarmed draw deck with a substantial net two-card refill.",
+        "Playtest Focus": "Any occupied Hand makes this illegal; later Equip permissions cannot bypass the Weapon prohibition.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "TWO EMPTY HANDS / PLAY 1 PER TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -638,7 +643,7 @@
       "catalogId": "DDB-KAT-CORE-016",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-501-exhibit-a-your-own-footwork",
@@ -656,20 +661,20 @@
         "Focus Value": 0,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Put 1 Defense with numeric printed Guard from your hand on the bottom of your deck: draw cards equal to that Guard, to a maximum of 3.",
+        "Rules Text": "Once per turn across copies. Bottom-deck 1 Defense with numeric printed Guard 2 or more from your hand: draw 3 cards and apply 1 Paper Cut to an opposing active fighter.",
         "Flavor Text": "The evidence was defensive. Counsel found it very moving.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Turn a strong guard into a larger current hand or preserve it for incoming attacks.",
-        "Playtest Focus": "Costs two current cards and gives up access to that Defense until the deck cycles.",
-        "Trigger / Requirement": "FILE A DEFENSE AS COST",
-        "Limit": "DRAW AT MOST THREE",
+        "Design Purpose": "Turn a strong guard into a net card and a bounded tax on future actual Attack plays.",
+        "Playtest Focus": "Gives up a usable Defense; Paper Cut cannot tax repeated strikes twice.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "FILE A SHARP EXHIBIT / PLAY 1 PER TURN",
         "Value": "—"
       },
       "buildPaths": [
-        "Hand Planning",
-        "Combo"
+        "Defense Conversion",
+        "Attack Tax"
       ],
       "rulesVersion": "v2.3",
       "name": "Exhibit A: Excellent Posture",
@@ -680,12 +685,13 @@
       "focusValue": 0,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Put 1 Defense with numeric printed Guard from your hand on the bottom of your deck: draw cards equal to that Guard, to a maximum of 3.",
+      "rulesText": "Once per turn across copies. Bottom-deck 1 Defense with numeric printed Guard 2 or more from your hand: draw 3 cards and apply 1 Paper Cut to an opposing active fighter.",
       "flavorText": "The evidence was defensive. Counsel found it very moving.",
       "tags": [
         "Kata",
         "Draw",
-        "Bottom-Deck"
+        "Bottom-Deck",
+        "Paper Cut"
       ],
       "stats": {
         "Value": "—"
@@ -696,7 +702,7 @@
       "catalogId": "DDB-KAT-CORE-018",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-498-after-action-huddle",
@@ -714,19 +720,19 @@
         "Focus Value": 0,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Destroy 1 other card from your hand: gain Focus equal to its printed Focus Value plus 1.",
+        "Rules Text": "Once per turn across copies. Destroy 1 other card from your hand: gain Focus equal to its printed Focus Value plus 1. A missing or nonnumeric Focus Value counts as 0.",
         "Flavor Text": "We wish you every success in a different filing system.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Retire baggage for a small payout, or sacrifice a valuable employee for a larger one-time purchasing burst.",
-        "Playtest Focus": "You permanently lose the retired card and spend two hand cards on the interview. There is no replacement draw.",
+        "Design Purpose": "Thin baggage for one Focus or permanently surrender a payer for a larger purchase.",
+        "Playtest Focus": "Consumes this card and another without replacing either.",
         "Trigger / Requirement": "YELL",
-        "Limit": "SEVERANCE PAY",
+        "Limit": "SEVERANCE PAY / PLAY 1 PER TURN",
         "Value": "—"
       },
       "buildPaths": [
-        "Deck-Thin",
+        "Deck Thinning",
         "Economy"
       ],
       "rulesVersion": "v2.3",
@@ -738,7 +744,7 @@
       "focusValue": 0,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Destroy 1 other card from your hand: gain Focus equal to its printed Focus Value plus 1.",
+      "rulesText": "Once per turn across copies. Destroy 1 other card from your hand: gain Focus equal to its printed Focus Value plus 1. A missing or nonnumeric Focus Value counts as 0.",
       "flavorText": "We wish you every success in a different filing system.",
       "tags": [
         "Kata",
@@ -754,7 +760,7 @@
       "catalogId": "DDB-KAT-CORE-002",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "paper-fu-combat-v2-playtest-01"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-kata-20-footwork-drill",
@@ -769,16 +775,17 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Gain +3 Speed until Hide. If you have already spent Tempo this round, draw 2 cards, then discard 1 card.",
+      "rulesText": "Once per turn across copies. Gain Rush Order (Haste). If you have spent Tempo this round, draw 2 cards, then discard 1 card. Otherwise, inspect up to 2 top cards without reshuffling and return them on top in any order.",
       "flavorText": "The queue is imaginary. The permit is not.",
       "tags": [
         "Kata",
-        "Speed",
-        "Draw"
+        "Rush Order",
+        "Tempo",
+        "Filtering"
       ],
       "buildPaths": [
-        "Tempo",
-        "Cycle"
+        "Tempo Draw",
+        "Deck Order"
       ],
       "stats": {
         "Value": "—"
@@ -796,15 +803,15 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Gain +3 Speed until Hide. If you have already spent Tempo this round, draw 2 cards, then discard 1 card.",
+        "Rules Text": "Once per turn across copies. Gain Rush Order (Haste). If you have spent Tempo this round, draw 2 cards, then discard 1 card. Otherwise, inspect up to 2 top cards without reshuffling and return them on top in any order.",
         "Flavor Text": "The queue is imaginary. The permit is not.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Take Speed early for combat eligibility or spend Tempo first to unlock card selection.",
-        "Playtest Focus": "Playing it before spending Tempo forfeits the cycling; initiative stays fixed.",
-        "Trigger / Requirement": "CHECK SPENT TEMPO",
-        "Limit": "SPEED THROUGH HIDE",
+        "Design Purpose": "Choose your Tempo timing to turn a speed plan into filtering or arrange the delayed Rush Order draw.",
+        "Playtest Focus": "The unused-Tempo branch adds no cards; Rush Order refreshes cannot repeat the queued draw.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "CATCH THE NEXT CONNECTION / PLAY 1 PER TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -812,7 +819,7 @@
       "catalogId": "DDB-KAT-CORE-021",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-kata-11-gekisai-dai-ichi",
@@ -827,16 +834,18 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Look at up to 5 cards from the top of your deck. Put up to 1 Attack or Kata into your hand and discard the rest. You may then put 1 Junk from your hand on the bottom of your deck to draw 1 card.",
+      "rulesText": "Once per turn across copies. Inspect up to 5 top cards without reshuffling. Reveal up to 1 Attack or Kata, put it into your hand, and discard the rest. You may then bottom-deck 1 Junk from your hand to draw 1 card.",
       "flavorText": "Open decisively. Close before the contents acquire opinions.",
       "tags": [
         "Kata",
-        "Inspect",
-        "Cycle"
+        "Selection",
+        "Discard",
+        "Draw",
+        "Junk"
       ],
       "buildPaths": [
-        "Deck Control",
-        "Combo"
+        "Discard Cycling",
+        "Engine Selection"
       ],
       "stats": {
         "Value": "—"
@@ -854,15 +863,15 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Look at up to 5 cards from the top of your deck. Put up to 1 Attack or Kata into your hand and discard the rest. You may then put 1 Junk from your hand on the bottom of your deck to draw 1 card.",
+        "Rules Text": "Once per turn across copies. Inspect up to 5 top cards without reshuffling. Reveal up to 1 Attack or Kata, put it into your hand, and discard the rest. You may then bottom-deck 1 Junk from your hand to draw 1 card.",
         "Flavor Text": "Open decisively. Close before the contents acquire opinions.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Find a technique while choosing whether to defer a Junk problem for another draw.",
-        "Playtest Focus": "Inspection can miss and does not reshuffle; bottom-decked Junk still returns later.",
-        "Trigger / Requirement": "INSPECT FIVE",
-        "Limit": "ONE TECHNIQUE; OPTIONAL JUNK FILE",
+        "Design Purpose": "Select a usable engine piece and send Junk out of the upcoming reshuffle before a separate draw.",
+        "Playtest Focus": "Inspection can miss; the optional draw requires hand Junk after sorting.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "SORT THE DRAWER; FILE THE JUNK / PLAY 1 PER TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -870,7 +879,7 @@
       "catalogId": "DDB-KAT-CORE-025",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-503-folding-rulebook-stance",
@@ -888,19 +897,19 @@
         "Focus Value": 0,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Spend 2 Focus: the next strike against your fighter before your next Initiate can deal at most 2 damage, before Barrier. Playing an Attack ends this protection first. Copies do not stack.",
+        "Rules Text": "Once per turn across copies. Discard 1 Defense from your hand: apply Laminate to an opposing active fighter. Inspect up to 4 top cards of your deck without reshuffling; reveal up to 1 Defense, put it into your hand, and bottom-deck the rest in any order.",
         "Flavor Text": "Safety improves dramatically when the manual is between you and the foot.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Spend buying power and suspend offense to insure against one heavy strike.",
-        "Playtest Focus": "A small strike can consume the protection; direct/status damage bypasses it.",
-        "Trigger / Requirement": "SPEND FOCUS AS COST",
-        "Limit": "ONE STRIKE CAP",
+        "Design Purpose": "Spend a guard to slow the opponent while selecting a replacement guard for the coming exchange.",
+        "Playtest Focus": "Can miss its Defense selection; an opponent can spend Laminate on an Attack rather than surrender offense.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "WRAP THE PROCEDURE / PLAY 1 PER TURN",
         "Value": "—"
       },
       "buildPaths": [
-        "Fortress",
+        "Defense Selection",
         "Control"
       ],
       "rulesVersion": "v2.3",
@@ -912,12 +921,13 @@
       "focusValue": 0,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Spend 2 Focus: the next strike against your fighter before your next Initiate can deal at most 2 damage, before Barrier. Playing an Attack ends this protection first. Copies do not stack.",
+      "rulesText": "Once per turn across copies. Discard 1 Defense from your hand: apply Laminate to an opposing active fighter. Inspect up to 4 top cards of your deck without reshuffling; reveal up to 1 Defense, put it into your hand, and bottom-deck the rest in any order.",
       "flavorText": "Safety improves dramatically when the manual is between you and the foot.",
       "tags": [
         "Kata",
-        "Damage Cap",
-        "Focus Cost"
+        "Laminate",
+        "Selection",
+        "Discard"
       ],
       "stats": {
         "Value": "—"
@@ -928,7 +938,7 @@
       "catalogId": "DDB-KAT-CORE-020",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-kata-26-form-27b-administrative-fury",
@@ -943,7 +953,7 @@
       "focusValue": 2,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "You may discard 1 face-up Market card to the Market discard and refill its slot. If you buy the replacement this Ascend, put it on top of your deck instead of in your discard pile.",
+      "rulesText": "Once per turn across copies. You may discard 1 face-up Market card to the Market discard and refill its slot. If you buy that physical replacement this Ascend, put it on top of your deck instead of in your discard pile.",
       "flavorText": "The form has been corrected by removing the subject.",
       "tags": [
         "Kata",
@@ -952,7 +962,7 @@
       ],
       "buildPaths": [
         "Economy",
-        "Deck Control"
+        "Market Selection"
       ],
       "stats": {
         "Value": "—"
@@ -970,15 +980,15 @@
         "Focus Value": 2,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "You may discard 1 face-up Market card to the Market discard and refill its slot. If you buy the replacement this Ascend, put it on top of your deck instead of in your discard pile.",
+        "Rules Text": "Once per turn across copies. You may discard 1 face-up Market card to the Market discard and refill its slot. If you buy that physical replacement this Ascend, put it on top of your deck instead of in your discard pile.",
         "Flavor Text": "The form has been corrected by removing the subject.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Trade a visible option for a blind replacement with immediate next-hand access if purchased.",
-        "Playtest Focus": "The replacement may be worse or unaffordable; its price is unchanged.",
-        "Trigger / Requirement": "REPLACE ONE MARKET CARD",
-        "Limit": "TRACK ITS REPLACEMENT",
+        "Design Purpose": "Improve the public offer and accelerate delivery of the new option.",
+        "Playtest Focus": "The replacement may be worse; no discount or free acquisition.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "REPLACE ONE MARKET FORM / PLAY 1 PER TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -986,7 +996,7 @@
       "catalogId": "DDB-KAT-CORE-022",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-504-form-82-c-controlled-escalation",
@@ -1004,20 +1014,20 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Reveal 3 Attack cards from your hand and order them. If your next 3 Attack plays this Yell are those cards in that order against the same opponent, draw 2 cards and gain 2 Focus. Once per turn across copies.",
+        "Rules Text": "Once per turn across copies. Reveal and order 3 different Attack cards from your hand. If your next 3 Attack plays this Yell are those physical cards in that order against the same fighter, draw 3 cards and gain 1 Focus after the third resolves. A different Attack breaks the schedule.",
         "Flavor Text": "Violence will proceed according to the circulated agenda.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Expose an entire attack plan for a large refill, or keep the sequence private and flexible.",
-        "Playtest Focus": "Forced discards, changed targets and an early KO can break the schedule.",
-        "Trigger / Requirement": "PUBLISH THREE ATTACKS",
-        "Limit": "ONE COMPLETED AGENDA",
+        "Design Purpose": "Commit a visible sequence to replenish the three attacks spent while building a known combo.",
+        "Playtest Focus": "Needs three Attacks already in hand, and a KO replacement breaks the same-fighter plan.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "PUBLIC THREE-STEP SCHEDULE / PLAY 1 PER TURN",
         "Value": "—"
       },
       "buildPaths": [
-        "Combo",
-        "Aggro"
+        "Combo Draw",
+        "Public Planning"
       ],
       "rulesVersion": "v2.3",
       "name": "Form 82-C: Scheduled Escalation",
@@ -1028,12 +1038,13 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Reveal 3 Attack cards from your hand and order them. If your next 3 Attack plays this Yell are those cards in that order against the same opponent, draw 2 cards and gain 2 Focus. Once per turn across copies.",
+      "rulesText": "Once per turn across copies. Reveal and order 3 different Attack cards from your hand. If your next 3 Attack plays this Yell are those physical cards in that order against the same fighter, draw 3 cards and gain 1 Focus after the third resolves. A different Attack breaks the schedule.",
       "flavorText": "Violence will proceed according to the circulated agenda.",
       "tags": [
         "Kata",
-        "Sequence",
-        "Draw"
+        "Draw",
+        "Focus",
+        "Sequence"
       ],
       "stats": {
         "Value": "—"
@@ -1044,7 +1055,7 @@
       "catalogId": "DDB-KAT-CORE-023",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-kata-6-bassai-dai",
@@ -1059,16 +1070,17 @@
       "focusValue": 0,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Draw 1 card. Choose an opposing active fighter. The first strikes of your next 2 Attack cards against that fighter this Yell gain Piercing 2.",
+      "rulesText": "Once per turn across copies. Draw 1 card. Choose an opposing active fighter. The first strikes of your next 2 Attack cards against that fighter this Yell gain Piercing 2. If that fighter has Crumpled when you play this, you may instead draw 2 cards and receive only 1 such Attack permission.",
       "flavorText": "The emergency exit is behind all that confidence.",
       "tags": [
         "Kata",
         "Draw",
-        "Piercing"
+        "Piercing",
+        "Crumpled Payoff"
       ],
       "buildPaths": [
-        "Anti-Tank",
-        "Aggro"
+        "Anti Armor",
+        "Vulnerability"
       ],
       "stats": {
         "Value": "—"
@@ -1086,15 +1098,15 @@
         "Focus Value": 0,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Draw 1 card. Choose an opposing active fighter. The first strikes of your next 2 Attack cards against that fighter this Yell gain Piercing 2.",
+        "Rules Text": "Once per turn across copies. Draw 1 card. Choose an opposing active fighter. The first strikes of your next 2 Attack cards against that fighter this Yell gain Piercing 2. If that fighter has Crumpled when you play this, you may instead draw 2 cards and receive only 1 such Attack permission.",
         "Flavor Text": "The emergency exit is behind all that confidence.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Commit two attacks to one armored opponent or use the replacement card elsewhere.",
-        "Playtest Focus": "Character DEF, Guard and Barrier remain effective; a replacement fighter is a different target.",
+        "Design Purpose": "Trade a second armored opening for a real extra card when vulnerability is already established.",
+        "Playtest Focus": "Piercing affects only Armor; both target identity and Yell expiry matter.",
         "Trigger / Requirement": "YELL",
-        "Limit": "TWO BREACHES",
+        "Limit": "TWO ARMOR SEAMS / PLAY 1 PER TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -1102,7 +1114,7 @@
       "catalogId": "DDB-KAT-CORE-003",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "paper-fu-proposal-ddb-kat-ppr-001",
@@ -1236,20 +1248,20 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Discard 1 other card: your next Market purchase this turn with printed cost 7 or more costs 3 less Focus, minimum 1. This discount is once per turn across copies.",
+        "Rules Text": "Once per turn across copies. Discard 1 other card: your next Market purchase this turn with printed cost 7 or more costs 3 less Focus, minimum 1.",
         "Flavor Text": "Fold until the small print becomes load-bearing.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Trade a usable card now for access to one expensive centerpiece.",
-        "Playtest Focus": "The seven-card row may contain no qualifying purchase; ordinary cards get no discount.",
-        "Trigger / Requirement": "DISCARD AS COST",
-        "Limit": "ONE PREMIUM PURCHASE",
+        "Design Purpose": "Trade hand size for an otherwise unreachable expensive engine piece.",
+        "Playtest Focus": "No qualifying purchase means the deposited card was wasted; no Combo discount.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "FOLD A BIG-TICKET COUPON / PLAY 1 PER TURN",
         "Value": "—"
       },
       "buildPaths": [
-        "Economy",
-        "Equipment"
+        "Big Purchases",
+        "Economy"
       ],
       "rulesVersion": "v2.3",
       "name": "Industrial Coupon Origami",
@@ -1260,12 +1272,13 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Discard 1 other card: your next Market purchase this turn with printed cost 7 or more costs 3 less Focus, minimum 1. This discount is once per turn across copies.",
+      "rulesText": "Once per turn across copies. Discard 1 other card: your next Market purchase this turn with printed cost 7 or more costs 3 less Focus, minimum 1.",
       "flavorText": "Fold until the small print becomes load-bearing.",
       "tags": [
         "Kata",
-        "Discount",
-        "Discard"
+        "Discard",
+        "Market",
+        "Discount"
       ],
       "stats": {
         "Value": "—"
@@ -1276,7 +1289,7 @@
       "catalogId": "DDB-KAT-CORE-013",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "paper-fu-proposal-ddb-kat-ppr-002",
@@ -1352,20 +1365,20 @@
         "Focus Value": 2,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "At this Hide, if you paid Focus for an acquisition this Ascend and have 0 Focus left, draw 2 extra cards after your normal hand. Once per turn across copies.",
+        "Rules Text": "Once per turn across copies. At this Hide, before Focus clears, if you paid at least 1 Focus for an acquisition this Ascend and have exactly 0 Focus left, draw 2 extra cards after the normal Hide hand.",
         "Flavor Text": "We close when the till stops screaming.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Spend exactly to zero or preserve purchasing flexibility and lose the larger next hand.",
-        "Playtest Focus": "Requires an actual paid acquisition; an awkward Market may prevent exact spending.",
-        "Trigger / Requirement": "AT THIS HIDE",
-        "Limit": "EMPTY THE TILL",
+        "Design Purpose": "Plan an exact purchasing total to turn today's income into tomorrow's hand advantage.",
+        "Playtest Focus": "Leftover Focus or only free acquisitions miss; the reward cannot help this Yell.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "SPEND THE LAST FOCUS / PLAY 1 PER TURN",
         "Value": "—"
       },
       "buildPaths": [
         "Economy",
-        "Hand Planning"
+        "Delayed Draw"
       ],
       "rulesVersion": "v2.3",
       "name": "Last Customer Meditation",
@@ -1376,12 +1389,12 @@
       "focusValue": 2,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "At this Hide, if you paid Focus for an acquisition this Ascend and have 0 Focus left, draw 2 extra cards after your normal hand. Once per turn across copies.",
+      "rulesText": "Once per turn across copies. At this Hide, before Focus clears, if you paid at least 1 Focus for an acquisition this Ascend and have exactly 0 Focus left, draw 2 extra cards after the normal Hide hand.",
       "flavorText": "We close when the till stops screaming.",
       "tags": [
         "Kata",
         "Focus",
-        "Draw"
+        "Delayed Draw"
       ],
       "stats": {
         "Value": "—"
@@ -1392,7 +1405,7 @@
       "catalogId": "DDB-KAT-CORE-011",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-554-ledger-line-footwork",
@@ -1410,20 +1423,20 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Name a zone. At the end of this Yell, gain 1 Focus for each Attack card you played in that zone after this resolved, to a maximum of 3 Focus across copies.",
+        "Rules Text": "Once per turn across copies. Choose High, Mid or Low. At the end of this Yell, gain 1 Focus for each actual Attack card you played in that declared zone after this resolved, maximum 3 bonus Focus per turn across copies.",
         "Flavor Text": "Every footfall goes in the same column. Auditors adore a stance.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Concentrate attacks in one zone for money or vary zones for combos and armor gaps.",
-        "Playtest Focus": "Telegraphs your zone and pays only after Yell, so the bonus cannot fund earlier attack costs.",
-        "Trigger / Requirement": "NAME A BILLABLE ZONE",
-        "Limit": "MAXIMUM THREE FOCUS",
+        "Design Purpose": "Turn a long same-zone Attack chain into buying power without requiring Hits.",
+        "Playtest Focus": "No immediate draw; the bonus arrives only at Yell end and remains capped across all copies.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "BUDGET ONE ZONE / PLAY 1 PER TURN",
         "Value": "—"
       },
       "buildPaths": [
-        "Aggro",
-        "Economy"
+        "Attack Economy",
+        "Long Chains"
       ],
       "rulesVersion": "v2.3",
       "name": "Ledger-Line Footwork",
@@ -1434,12 +1447,13 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Name a zone. At the end of this Yell, gain 1 Focus for each Attack card you played in that zone after this resolved, to a maximum of 3 Focus across copies.",
+      "rulesText": "Once per turn across copies. Choose High, Mid or Low. At the end of this Yell, gain 1 Focus for each actual Attack card you played in that declared zone after this resolved, maximum 3 bonus Focus per turn across copies.",
       "flavorText": "Every footfall goes in the same column. Auditors adore a stance.",
       "tags": [
         "Kata",
+        "Focus",
         "Zone",
-        "Focus"
+        "Sequence"
       ],
       "stats": {
         "Value": "—"
@@ -1450,7 +1464,7 @@
       "catalogId": "DDB-KAT-CORE-033",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-kata-13-kusanku",
@@ -1465,17 +1479,17 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Until Hide, the first time an opponent plays a Defense against your High Attack, draw 1 card after that Attack resolves. Your next Low Attack against that fighter this Yell then gains Piercing 2 on its first strike.",
+      "rulesText": "Once per turn across copies. Until Hide, the first time an opponent plays a Defense against your High Attack, draw 2 cards after that Attack resolves. Then your next Low Attack against that same fighter this Yell gains Piercing 2 on its first strike.",
       "flavorText": "Upper management has created an opening in the basement.",
       "tags": [
         "Kata",
-        "High",
-        "Low",
-        "Piercing"
+        "Draw",
+        "Piercing",
+        "Zone"
       ],
       "buildPaths": [
-        "Combo",
-        "Anti-Tank"
+        "Guard Bait",
+        "Zone Sequence"
       ],
       "stats": {
         "Value": "—"
@@ -1493,15 +1507,15 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Until Hide, the first time an opponent plays a Defense against your High Attack, draw 1 card after that Attack resolves. Your next Low Attack against that fighter this Yell then gains Piercing 2 on its first strike.",
+        "Rules Text": "Once per turn across copies. Until Hide, the first time an opponent plays a Defense against your High Attack, draw 2 cards after that Attack resolves. Then your next Low Attack against that same fighter this Yell gains Piercing 2 on its first strike.",
         "Flavor Text": "Upper management has created an opening in the basement.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Ask the opponent to spend a High guard before routing the follow-up below their armor.",
-        "Playtest Focus": "They may accept the High Hit without playing a Defense, denying both rewards.",
-        "Trigger / Requirement": "HIGH DRAWS A DEFENSE",
-        "Limit": "ONE LOW FOLLOW-UP",
+        "Design Purpose": "Make the opponent's legal guard fund your next zone change.",
+        "Playtest Focus": "No played Defense means no draw, and the later Low opening needs the same target.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "INVITE HIGH; FILE LOW / PLAY 1 PER TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -1509,7 +1523,7 @@
       "catalogId": "DDB-KAT-CORE-032",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-505-lost-and-found-meditation",
@@ -1523,40 +1537,41 @@
         "Card Type": "Technique",
         "Subtype": "Kata",
         "Category": "Technique",
-        "Focus Cost": 4,
+        "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Search your discard pile for 1 permanent Equipment and put it into your hand. You may discard 1 Gear equipped on your active fighter to Equip the recovered card now, respecting slots and Hands.",
+        "Rules Text": "Once per turn across copies. Reveal 1 unbroken permanent Equipment in your personal discard and put it into your hand. You may discard 1 other Gear equipped on your active fighter to Equip the recovered card now, respecting slots and Hands. Scrap is not discard.",
         "Flavor Text": "Take a number. Leave a stapler. Collect a different problem.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Recover a future asset or sacrifice installed Gear for immediate installation.",
-        "Playtest Focus": "Without Gear to trade, the recovered equipment must wait for ordinary Equip timing.",
-        "Trigger / Requirement": "SEARCH YOUR DISCARD",
-        "Limit": "TRADE GEAR FOR LATE EQUIP",
+        "Design Purpose": "Trade an installed utility for an exact discarded Weapon, Armor or Gear, or hold the recovered tool for later.",
+        "Playtest Focus": "Needs a legal discard target; recovery alone gives no late Equip permission.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "EXCHANGE A LOST TOOL / PLAY 1 PER TURN",
         "Value": "—"
       },
       "buildPaths": [
-        "Equipment",
-        "Hand Planning"
+        "Equipment Toolbox",
+        "Discard Recovery"
       ],
       "rulesVersion": "v2.3",
       "name": "Lost-Property Exchange Stance",
       "cardType": "Technique",
       "subtype": "Kata",
       "category": "Technique",
-      "fpCost": 4,
+      "fpCost": 3,
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Search your discard pile for 1 permanent Equipment and put it into your hand. You may discard 1 Gear equipped on your active fighter to Equip the recovered card now, respecting slots and Hands.",
+      "rulesText": "Once per turn across copies. Reveal 1 unbroken permanent Equipment in your personal discard and put it into your hand. You may discard 1 other Gear equipped on your active fighter to Equip the recovered card now, respecting slots and Hands. Scrap is not discard.",
       "flavorText": "Take a number. Leave a stapler. Collect a different problem.",
       "tags": [
         "Kata",
         "Recursion",
-        "Equipment"
+        "Equipment",
+        "Exchange"
       ],
       "stats": {
         "Value": "—"
@@ -1567,7 +1582,7 @@
       "catalogId": "DDB-KAT-CORE-035",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-553-breakroom-box-breathing",
@@ -1585,19 +1600,19 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Choose one: draw 2 cards, then discard 1 card; or gain 2 Barrier, to a maximum of 3, and you cannot play Attacks for the rest of this turn.",
+        "Rules Text": "Once per turn across copies. Choose one: draw 2 cards, then discard 1 card; or gain 2 Barrier, to a maximum of 3, and you cannot play Attacks for the rest of this turn.",
         "Flavor Text": "Inhale the sandwich. Exhale the meeting.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Open the lunchbox for hand selection or close it around a defensive reserve.",
-        "Playtest Focus": "Barrier is consumed by strike damage and never prevents direct or status HP loss.",
-        "Trigger / Requirement": "CHOOSE A COMPARTMENT",
-        "Limit": "CARDS OR BARRIER",
+        "Design Purpose": "Replace this card through filtering or preserve HP while shopping.",
+        "Playtest Focus": "The draw mode adds no net cards; the Barrier mode closes your remaining turn offense.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "LUNCH OR LUNCHBOX / PLAY 1 PER TURN",
         "Value": "—"
       },
       "buildPaths": [
-        "Cycle",
+        "Filtering",
         "Fortress"
       ],
       "rulesVersion": "v2.3",
@@ -1609,11 +1624,12 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Choose one: draw 2 cards, then discard 1 card; or gain 2 Barrier, to a maximum of 3, and you cannot play Attacks for the rest of this turn.",
+      "rulesText": "Once per turn across copies. Choose one: draw 2 cards, then discard 1 card; or gain 2 Barrier, to a maximum of 3, and you cannot play Attacks for the rest of this turn.",
       "flavorText": "Inhale the sandwich. Exhale the meeting.",
       "tags": [
         "Kata",
         "Draw",
+        "Discard",
         "Barrier"
       ],
       "stats": {
@@ -1625,7 +1641,7 @@
       "catalogId": "DDB-KAT-CORE-005",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-kata-28-mall-dojo-demonstration-form",
@@ -1637,19 +1653,20 @@
       "lineage": null,
       "fpCost": 4,
       "chiCost": null,
-      "focusValue": 1,
+      "focusValue": 0,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Reveal your hand. If it contains an Attack, a Defense and another Kata, draw 2 cards.",
+      "rulesText": "Once per turn across copies. Reveal your hand. If it contains an Attack, a Defense and another Kata, draw 2 cards and apply Denied to an opposing active fighter.",
       "flavorText": "A balanced curriculum attracts a balanced number of security guards.",
       "tags": [
         "Kata",
+        "Reveal",
         "Draw",
-        "Reveal"
+        "Denied"
       ],
       "buildPaths": [
-        "Combo",
-        "Balanced Curriculum"
+        "Balanced Hand",
+        "Economic Control"
       ],
       "stats": {
         "Value": "—"
@@ -1664,18 +1681,18 @@
         "Subtype": "Kata",
         "Category": "Kata",
         "Focus Cost": 4,
-        "Focus Value": 1,
+        "Focus Value": 0,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Reveal your hand. If it contains an Attack, a Defense and another Kata, draw 2 cards.",
+        "Rules Text": "Once per turn across copies. Reveal your hand. If it contains an Attack, a Defense and another Kata, draw 2 cards and apply Denied to an opposing active fighter.",
         "Flavor Text": "A balanced curriculum attracts a balanced number of security guards.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Keep a varied hand together for real card gain, accepting that opponents see your guard and attacks.",
-        "Playtest Focus": "Specialized hands may miss one kind; revealing the hand improves opponents' combat choices.",
-        "Trigger / Requirement": "REVEAL YOUR HAND",
-        "Limit": "THREE TECHNIQUE KINDS",
+        "Design Purpose": "Build a balanced packet rather than an all-Attack chain to earn a net card and a small economic sanction.",
+        "Playtest Focus": "An incomplete packet earns neither draw nor status; revealing tells opponents which defenses remain.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "SHOW A COMPLETE DEMONSTRATION / PLAY 1 PER TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -1683,7 +1700,7 @@
       "catalogId": "DDB-KAT-CORE-036",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-560-five-minute-training-montage",
@@ -1700,21 +1717,21 @@
         "Focus Cost": 6,
         "Focus Value": 0,
         "Zone": "—",
-        "Timing": "Yell; before any Attack play this turn",
+        "Timing": "Yell",
         "Rules Text": "Once per turn across copies. Draw 3 cards. You cannot play Attacks for the rest of this turn.",
         "Flavor Text": "The fast-forward button has been promoted beyond your authority.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Abandon this turn's attack output for genuine card volume and purchasing options.",
-        "Playtest Focus": "Cannot follow even an earlier legal Attack; drawing more Attacks may strand the gain.",
-        "Trigger / Requirement": "CANCEL TODAY'S SPARRING",
-        "Limit": "ONCE / TURN ACROSS COPIES",
+        "Design Purpose": "Gain two net cards for an economy or status-planning turn.",
+        "Playtest Focus": "No more actual Attacks this turn; drawn Attacks may have to wait.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "WATCH THE WHOLE VIDEO / PLAY 1 PER TURN",
         "Value": "—"
       },
       "buildPaths": [
-        "Economy",
-        "Control"
+        "Economy Draw",
+        "Status Planning"
       ],
       "rulesVersion": "v2.3",
       "name": "Mandatory Training Video",
@@ -1724,13 +1741,13 @@
       "fpCost": 6,
       "focusValue": 0,
       "zone": "—",
-      "timing": "Yell; before any Attack play this turn",
+      "timing": "Yell",
       "rulesText": "Once per turn across copies. Draw 3 cards. You cannot play Attacks for the rest of this turn.",
       "flavorText": "The fast-forward button has been promoted beyond your authority.",
       "tags": [
         "Kata",
         "Draw",
-        "Training"
+        "Offense Restriction"
       ],
       "stats": {
         "Value": "—"
@@ -1741,7 +1758,7 @@
       "catalogId": "DDB-KAT-CORE-019",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-506-margin-of-error-meditation",
@@ -1755,40 +1772,41 @@
         "Card Type": "Technique",
         "Subtype": "Kata",
         "Category": "Technique",
-        "Focus Cost": 5,
+        "Focus Cost": 3,
         "Focus Value": 0,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Spend 1 Focus: until your next Initiate, reduce the damage of the first strike that would damage your fighter by 2, minimum 0, before Barrier. This ends if you play an Attack. Copies do not stack.",
+        "Rules Text": "Once per turn across copies. Spend 1 Focus: gain 2 Barrier, maximum 3. Until your next Initiate, reduce the first incoming strike that would cause HP loss by 2, minimum 0, before Barrier. This prevention ends if you play an Attack. Copies do not stack prevention.",
         "Flavor Text": "Your deductible is one extremely embarrassing stance.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Protect against the first meaningful strike while giving up further attacks until it is spent.",
-        "Playtest Focus": "A small strike can use the insurance; direct/status HP loss bypasses it.",
-        "Trigger / Requirement": "PAY ONE FOCUS",
-        "Limit": "FIRST DAMAGING STRIKE",
+        "Design Purpose": "Spend acquisition money to preserve HP while taking a defensive economy turn.",
+        "Playtest Focus": "Needs Focus already available; playing an Attack forfeits the extra prevention, and direct damage bypasses both protections.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "PREPAY ONE IMPACT / PLAY 1 PER TURN",
         "Value": "—"
       },
       "buildPaths": [
         "Fortress",
-        "Control"
+        "Economy Defense"
       ],
       "rulesVersion": "v2.3",
       "name": "Margin-of-Error Insurance",
       "cardType": "Technique",
       "subtype": "Kata",
       "category": "Technique",
-      "fpCost": 5,
+      "fpCost": 3,
       "focusValue": 0,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Spend 1 Focus: until your next Initiate, reduce the damage of the first strike that would damage your fighter by 2, minimum 0, before Barrier. This ends if you play an Attack. Copies do not stack.",
+      "rulesText": "Once per turn across copies. Spend 1 Focus: gain 2 Barrier, maximum 3. Until your next Initiate, reduce the first incoming strike that would cause HP loss by 2, minimum 0, before Barrier. This prevention ends if you play an Attack. Copies do not stack prevention.",
       "flavorText": "Your deductible is one extremely embarrassing stance.",
       "tags": [
         "Kata",
-        "Prevention",
-        "Focus Cost"
+        "Barrier",
+        "Focus Cost",
+        "Strike Prevention"
       ],
       "stats": {
         "Value": "—"
@@ -1799,7 +1817,7 @@
       "catalogId": "DDB-KAT-CORE-037",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-kata-21-mirror-form",
@@ -1814,16 +1832,16 @@
       "focusValue": 0,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Choose an opponent with more cards in hand than you. Draw until your hand has as many cards as theirs, to a maximum of 3 cards drawn. Once per turn across copies.",
+      "rulesText": "Once per turn across copies. Choose an opponent with more cards in hand than you after playing this. Draw until your hand matches their snapshotted hand size, maximum 3 cards drawn.",
       "flavorText": "Comparison is the thief of joy and the supplier of stationery.",
       "tags": [
         "Kata",
         "Draw",
-        "Catch-Up"
+        "Catch Up"
       ],
       "buildPaths": [
-        "Hand Planning",
-        "Control"
+        "Hand Management",
+        "Draw Engine"
       ],
       "stats": {
         "Value": "—"
@@ -1841,15 +1859,15 @@
         "Focus Value": 0,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Choose an opponent with more cards in hand than you. Draw until your hand has as many cards as theirs, to a maximum of 3 cards drawn. Once per turn across copies.",
+        "Rules Text": "Once per turn across copies. Choose an opponent with more cards in hand than you after playing this. Draw until your hand matches their snapshotted hand size, maximum 3 cards drawn.",
         "Flavor Text": "Comparison is the thief of joy and the supplier of stationery.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Wait for your hand to shrink or use a smaller immediate refill before the opponent spends cards.",
-        "Playtest Focus": "No larger opposing hand means no legal target; Bosses have no hand.",
-        "Trigger / Requirement": "CHOOSE A LARGER HAND",
-        "Limit": "DRAW AT MOST THREE",
+        "Design Purpose": "Spend down your hand before matching a stocked opponent for up to two net cards.",
+        "Playtest Focus": "Cannot be played without a larger opposing hand and never draws more than three.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "CATCH UP TO THE FULL INBOX / PLAY 1 PER TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -1857,7 +1875,7 @@
       "catalogId": "DDB-KAT-CORE-038",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-551-morning-shift-meditation",
@@ -1875,20 +1893,20 @@
         "Focus Value": 0,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Draw 2 cards, then discard 1 card. If you discarded Junk this way, gain 1 Focus.",
+        "Rules Text": "Once per turn across copies. Draw 2 cards, then discard 1 card. If the discarded card was Junk, choose one: gain 1 Focus; or apply 1 Ink Blot to an opposing active fighter, maximum 3.",
         "Flavor Text": "The first mug is optimism. The second is recycling.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Choose the best discard after seeing replacements, with a small reward for actual baggage.",
-        "Playtest Focus": "No Junk means no Focus; the Junk remains in your deck.",
-        "Trigger / Requirement": "DRAW THEN SORT",
-        "Limit": "JUNK EARNS ONE FOCUS",
+        "Design Purpose": "Filter a hand while turning genuine waste into acquisition money or a poison seed.",
+        "Playtest Focus": "A non-Junk discard earns no extra reward; the Junk remains in discard unless a separate replacement destroys it.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "SORT THE INK-STAINED WASTE / PLAY 1 PER TURN",
         "Value": "—"
       },
       "buildPaths": [
-        "Cycle",
-        "Economy"
+        "Junk Cycling",
+        "Poison"
       ],
       "rulesVersion": "v2.3",
       "name": "Morning-Shift Waste Sorting",
@@ -1899,12 +1917,14 @@
       "focusValue": 0,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Draw 2 cards, then discard 1 card. If you discarded Junk this way, gain 1 Focus.",
+      "rulesText": "Once per turn across copies. Draw 2 cards, then discard 1 card. If the discarded card was Junk, choose one: gain 1 Focus; or apply 1 Ink Blot to an opposing active fighter, maximum 3.",
       "flavorText": "The first mug is optimism. The second is recycling.",
       "tags": [
         "Kata",
         "Draw",
-        "Discard"
+        "Discard",
+        "Junk",
+        "Ink Blot"
       ],
       "stats": {
         "Value": "—"
@@ -1915,7 +1935,7 @@
       "catalogId": "DDB-KAT-CORE-039",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-kata-14-chinto",
@@ -1930,16 +1950,17 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Until your next Initiate, the first time a Defense card you play Blocks a strike, draw 2 cards, then discard 1 card. This reward is once per round across copies.",
+      "rulesText": "Once per turn across copies. Until your next Initiate, after the first strike that a Defense card you actually play Blocks, draw 2 cards, then discard 1 card. If the attacker has Wet Floor at that Block, draw 3 instead. This reward is once per round across copies.",
       "flavorText": "Listen for the footstep. Then complete the incident report.",
       "tags": [
         "Kata",
-        "Defense",
-        "Draw"
+        "Draw",
+        "Block",
+        "Wet Floor Payoff"
       ],
       "buildPaths": [
         "Counter",
-        "Hand Planning"
+        "Off-Turn Draw"
       ],
       "stats": {
         "Value": "—"
@@ -1957,15 +1978,15 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Until your next Initiate, the first time a Defense card you play Blocks a strike, draw 2 cards, then discard 1 card. This reward is once per round across copies.",
+        "Rules Text": "Once per turn across copies. Until your next Initiate, after the first strike that a Defense card you actually play Blocks, draw 2 cards, then discard 1 card. If the attacker has Wet Floor at that Block, draw 3 instead. This reward is once per round across copies.",
         "Flavor Text": "Listen for the footstep. Then complete the incident report.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Prepare a refill behind a real Defense instead of spending every card on offense.",
-        "Playtest Focus": "Passive Blocks do not qualify; a sufficiently strong Hit denies the draw.",
-        "Trigger / Requirement": "YOUR DEFENSE BLOCKS",
-        "Limit": "ONCE / ROUND ACROSS COPIES",
+        "Design Purpose": "Build a larger off-turn hand by defending, with a further payoff for keeping the attacker off balance.",
+        "Playtest Focus": "Practice and passive protection alone cannot earn the reward; the delayed hand may arrive after your turn.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "LISTEN FOR THE BLOCK / PLAY 1 PER TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -1973,7 +1994,7 @@
       "catalogId": "DDB-KAT-CORE-009",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-558-off-peak-enlightenment",
@@ -1987,23 +2008,23 @@
         "Card Type": "Technique",
         "Subtype": "Kata",
         "Category": "Kata",
-        "Focus Cost": 4,
+        "Focus Cost": 3,
         "Focus Value": 0,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "If you have spent Tempo this round, draw 2 cards. Otherwise, gain 2 Focus.",
+        "Rules Text": "Once per turn across copies. If you have spent Tempo this round, draw 2 cards. Otherwise, gain 2 Focus.",
         "Flavor Text": "Rush hour is over. You may now understand the timetable.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Use Tempo earlier for a card refill, or preserve Tempo and turn the Kata into cash.",
-        "Playtest Focus": "The branch is determined, not chosen; losing Tempo without spending it does not enable the draw.",
-        "Trigger / Requirement": "CHECK SPENT TEMPO",
-        "Limit": "CARDS OR PURCHASING POWER",
+        "Design Purpose": "Convert an already spent combat resource into a net card, or keep Tempo and take immediate buying power.",
+        "Playtest Focus": "No way to obtain both branches; unavailable Tempo is not necessarily spent Tempo.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "CASH IN THE QUIET WINDOW / PLAY 1 PER TURN",
         "Value": "—"
       },
       "buildPaths": [
-        "Tempo",
+        "Tempo Draw",
         "Economy"
       ],
       "rulesVersion": "v2.3",
@@ -2011,16 +2032,17 @@
       "cardType": "Technique",
       "subtype": "Kata",
       "category": "Kata",
-      "fpCost": 4,
+      "fpCost": 3,
       "focusValue": 0,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "If you have spent Tempo this round, draw 2 cards. Otherwise, gain 2 Focus.",
+      "rulesText": "Once per turn across copies. If you have spent Tempo this round, draw 2 cards. Otherwise, gain 2 Focus.",
       "flavorText": "Rush hour is over. You may now understand the timetable.",
       "tags": [
         "Kata",
-        "Tempo",
-        "Draw"
+        "Tempo Payoff",
+        "Draw",
+        "Focus"
       ],
       "stats": {
         "Value": "—"
@@ -2031,7 +2053,7 @@
       "catalogId": "DDB-KAT-CORE-041",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-kata-30-one-more-time-from-the-top",
@@ -2041,21 +2063,22 @@
       "category": "Kata",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 3,
       "chiCost": null,
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Once per turn across copies. Put 1 other card from your hand on the bottom of your deck: search your discard pile for 1 Attack or Defense and put it into your hand.",
+      "rulesText": "Once per turn across copies. Bottom-deck 1 other card from your hand: reveal 1 Attack or Defense in your personal discard and put it into your hand.",
       "flavorText": "The rehearsal notes are simply a smaller pile of mistakes.",
       "tags": [
         "Kata",
+        "Bottom-Deck",
         "Recursion",
-        "Bottom-Deck"
+        "Combat Selection"
       ],
       "buildPaths": [
-        "Combo",
-        "Hand Planning"
+        "Combo Assembly",
+        "Counter Preparation"
       ],
       "stats": {
         "Value": "—"
@@ -2069,19 +2092,19 @@
         "Card Type": "Technique",
         "Subtype": "Kata",
         "Category": "Kata",
-        "Focus Cost": 4,
+        "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Once per turn across copies. Put 1 other card from your hand on the bottom of your deck: search your discard pile for 1 Attack or Defense and put it into your hand.",
+        "Rules Text": "Once per turn across copies. Bottom-deck 1 other card from your hand: reveal 1 Attack or Defense in your personal discard and put it into your hand.",
         "Flavor Text": "The rehearsal notes are simply a smaller pile of mistakes.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Exchange a present option for the exact attack or guard you need.",
-        "Playtest Focus": "Costs another hand card and cannot recur a draw Kata.",
-        "Trigger / Requirement": "RETRIEVE THEN FILE",
-        "Limit": "NO KATA RECURSION",
+        "Design Purpose": "Trade a current card for the exact zone or guard already in discard.",
+        "Playtest Focus": "Loses one net hand card including this Kata; no access to an exhausted play-area card or Scrap.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "REHEARSE ONE EXACT COMBAT CARD / PLAY 1 PER TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -2089,7 +2112,7 @@
       "catalogId": "DDB-KAT-CORE-042",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "paper-fu-proposal-ddb-kat-ppr-006",
@@ -2159,21 +2182,23 @@
       "v2Status": "Proposed",
       "rulesVersion": "v2.3",
       "lineage": "Paper-Fu Original",
-      "fpCost": 4,
+      "fpCost": 3,
       "chiCost": null,
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Until your next Initiate, after your next normal Reversal resolves, draw 2 cards if all its strikes were Blocked; otherwise recover 2 HP. This reward is once per round across copies.",
+      "rulesText": "Once per turn across copies. Until your next Initiate, after your next normal Reversal resolves, apply Wet Floor to its surviving opposing fighter. If all that Reversal strikes were Blocked, draw 2 cards; otherwise recover 2 HP. This reward is once per round across copies.",
       "flavorText": "Every action has an equal and inconvenient insurance claim.",
       "tags": [
         "Kata",
         "Reversal",
+        "Wet Floor",
+        "Draw",
         "Recovery"
       ],
       "buildPaths": [
         "Counter",
-        "Hand Planning"
+        "Off-Turn Draw"
       ],
       "stats": {
         "Value": "—"
@@ -2187,25 +2212,25 @@
         "Card Type": "Technique",
         "Subtype": "Kata",
         "Category": "Technique",
-        "Focus Cost": 4,
+        "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Until your next Initiate, after your next normal Reversal resolves, draw 2 cards if all its strikes were Blocked; otherwise recover 2 HP. This reward is once per round across copies.",
+        "Rules Text": "Once per turn across copies. Until your next Initiate, after your next normal Reversal resolves, apply Wet Floor to its surviving opposing fighter. If all that Reversal strikes were Blocked, draw 2 cards; otherwise recover 2 HP. This reward is once per round across copies.",
         "Flavor Text": "Every action has an equal and inconvenient insurance claim.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Prepare a useful result for either a failed counterattack or a successful one.",
-        "Playtest Focus": "Requires a separately legal normal Reversal before expiry and gives no extra Reversal.",
-        "Trigger / Requirement": "AFTER NORMAL REVERSAL",
-        "Limit": "ONE EXPERIMENT",
+        "Design Purpose": "Prepare a reward for either Reversal outcome and soften that same opponent for later exchanges.",
+        "Playtest Focus": "No extra Reversal is granted; you still need a legal Block and unused normal Reversal allowance.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "LEARN FROM THE COUNTER LANDING / PLAY 1 PER TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
       "catalogOrder": 38,
       "catalogId": "DDB-KAT-CORE-043",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-kata-31-inner-peace-outer-violence",
@@ -2220,16 +2245,17 @@
       "focusValue": 0,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Destroy 1 Attack from your hand: draw 3 cards. You cannot make a Reversal until your next Initiate. Once per turn across copies.",
+      "rulesText": "Once per turn across copies. Destroy 1 Attack from your hand: draw 3 cards and remove all Paper Cut from your fighter. You cannot make a Reversal until your next Initiate.",
       "flavorText": "Inner peace is paid in discontinued elbows.",
       "tags": [
         "Kata",
         "Destroy",
-        "Draw"
+        "Draw",
+        "Paper Cut Answer"
       ],
       "buildPaths": [
-        "Deck-Thin",
-        "Economy"
+        "Deck Thinning",
+        "Tax Answer"
       ],
       "stats": {
         "Value": "—"
@@ -2247,15 +2273,15 @@
         "Focus Value": 0,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Destroy 1 Attack from your hand: draw 3 cards. You cannot make a Reversal until your next Initiate. Once per turn across copies.",
+        "Rules Text": "Once per turn across copies. Destroy 1 Attack from your hand: draw 3 cards and remove all Paper Cut from your fighter. You cannot make a Reversal until your next Initiate.",
         "Flavor Text": "Inner peace is paid in discontinued elbows.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Permanently trade offense and your next counter opportunity for immediate hand growth.",
-        "Playtest Focus": "Repeated use removes actual fighting cards; a normal Reversal is unavailable during the protection gap.",
-        "Trigger / Requirement": "DESTROY AN ATTACK AS COST",
-        "Limit": "FORGO REVERSAL",
+        "Design Purpose": "Permanently thin an obsolete Attack for a net card and clear an Attack-play tax.",
+        "Playtest Focus": "Permanently loses an Attack and your next off-turn counter opportunity.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "RETIRE ONE ATTACK / PLAY 1 PER TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -2263,7 +2289,7 @@
       "catalogId": "DDB-KAT-CORE-027",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-kata-5-naihanchi",
@@ -2278,16 +2304,17 @@
       "focusValue": 0,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Draw 1 card. Choose an opposing active fighter. Until Hide, after each of your Attack cards against that fighter resolves with all its strikes Blocked, they lose 1 HP. Maximum 2 HP lost this way per turn across copies.",
+      "rulesText": "Once per turn across copies. Draw 1 card. Choose an opposing active fighter. Until Hide, after each Attack card you play against that fighter resolves with every strike Blocked, they lose 1 HP directly. Maximum 2 HP lost this way per turn across copies.",
       "flavorText": "We can do this politely for exactly two more knocks.",
       "tags": [
         "Kata",
-        "Direct Damage",
-        "Block"
+        "Draw",
+        "Block Payoff",
+        "Direct Damage"
       ],
       "buildPaths": [
-        "Anti-Tank",
-        "Aggro"
+        "Anti Fortress",
+        "Persistence"
       ],
       "stats": {
         "Value": "—"
@@ -2305,15 +2332,15 @@
         "Focus Value": 0,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Draw 1 card. Choose an opposing active fighter. Until Hide, after each of your Attack cards against that fighter resolves with all its strikes Blocked, they lose 1 HP. Maximum 2 HP lost this way per turn across copies.",
+        "Rules Text": "Once per turn across copies. Draw 1 card. Choose an opposing active fighter. Until Hide, after each Attack card you play against that fighter resolves with every strike Blocked, they lose 1 HP directly. Maximum 2 HP lost this way per turn across copies.",
         "Flavor Text": "We can do this politely for exactly two more knocks.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Keep pressure on a heavily protected opponent rather than abandoning attacks that cannot break through.",
-        "Playtest Focus": "Actual Hits give no chip; the shared two-HP ceiling prevents repeated-strike abuse.",
-        "Trigger / Requirement": "ALL STRIKES BLOCKED",
-        "Limit": "TWO DIRECT HP TOTAL",
+        "Design Purpose": "Keep attacking a fortress to convert two otherwise fruitless actual Attack plays into small direct damage.",
+        "Playtest Focus": "Mixed Hit/Block attacks earn nothing; only the chosen physical fighter qualifies.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "TWO KNOCKS THROUGH THE FORTRESS / PLAY 1 PER TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -2321,7 +2348,7 @@
       "catalogId": "DDB-KAT-CORE-040",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-kata-12-pinan-nidan",
@@ -2333,19 +2360,20 @@
       "lineage": null,
       "fpCost": 3,
       "chiCost": null,
-      "focusValue": 1,
+      "focusValue": 0,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Put 1 other card from your hand on top of your deck: gain 2 Focus.",
+      "rulesText": "Once per turn across copies. Put 1 other card from your hand on top of your deck: gain 2 Focus and Rush Order (Haste).",
       "flavorText": "The peaceful mind pays tomorrow's inconvenience today.",
       "tags": [
         "Kata",
         "Focus",
-        "Top-Deck"
+        "Top-Deck",
+        "Rush Order"
       ],
       "buildPaths": [
         "Economy",
-        "Hand Planning"
+        "Delayed Draw"
       ],
       "stats": {
         "Value": "—"
@@ -2360,18 +2388,18 @@
         "Subtype": "Kata",
         "Category": "Kata",
         "Focus Cost": 3,
-        "Focus Value": 1,
+        "Focus Value": 0,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Put 1 other card from your hand on top of your deck: gain 2 Focus.",
+        "Rules Text": "Once per turn across copies. Put 1 other card from your hand on top of your deck: gain 2 Focus and Rush Order (Haste).",
         "Flavor Text": "The peaceful mind pays tomorrow's inconvenience today.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Trade current hand access and the next draw slot for immediate buying power.",
-        "Playtest Focus": "Does not remove baggage and can force a later draw to recover the deposited card.",
-        "Trigger / Requirement": "TOP-DECK AS COST",
-        "Limit": "TWO BONUS FOCUS",
+        "Design Purpose": "Pay present hand size for buying power while earmarking a known card for the next real draw.",
+        "Playtest Focus": "Costs two hand cards including this; a refreshed Rush Order token cannot queue another Initiate draw.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "DEPOSIT TODAY; MOVE TOMORROW / PLAY 1 PER TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -2379,7 +2407,7 @@
       "catalogId": "DDB-KAT-CORE-044",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-557-loading-screen-kata",
@@ -2393,39 +2421,39 @@
         "Card Type": "Technique",
         "Subtype": "Kata",
         "Category": "Kata",
-        "Focus Cost": 3,
+        "Focus Cost": 4,
         "Focus Value": 2,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "At this Hide, draw 2 extra cards after your normal hand, then put 2 cards from your hand on top of your deck in any order. Once per turn across copies.",
+        "Rules Text": "Once per turn across copies. After this Hide's normal hand, draw 2 extra cards, then put 1 card from your hand on top of your deck.",
         "Flavor Text": "Your next inconvenience is being prepared.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Buy modest Focus now and a better-shaped defensive hand after cleanup.",
-        "Playtest Focus": "Adds no net cards to the next hand and leaves the rejected cards on top for later draws.",
-        "Trigger / Requirement": "AT THIS HIDE",
-        "Limit": "PREVIEW THE NEXT HAND",
+        "Design Purpose": "Buy a larger next hand while controlling the following draw.",
+        "Playtest Focus": "No current-turn replacement, and the top-decked card delays another draw.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "SAVE ONE MORE WINDOW / PLAY 1 PER TURN",
         "Value": "—"
       },
       "buildPaths": [
-        "Hand Planning",
-        "Economy"
+        "Delayed Draw",
+        "Deck Order"
       ],
       "rulesVersion": "v2.3",
       "name": "Please Remain on This Screen",
       "cardType": "Technique",
       "subtype": "Kata",
       "category": "Kata",
-      "fpCost": 3,
+      "fpCost": 4,
       "focusValue": 2,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "At this Hide, draw 2 extra cards after your normal hand, then put 2 cards from your hand on top of your deck in any order. Once per turn across copies.",
+      "rulesText": "Once per turn across copies. After this Hide's normal hand, draw 2 extra cards, then put 1 card from your hand on top of your deck.",
       "flavorText": "Your next inconvenience is being prepared.",
       "tags": [
         "Kata",
-        "Draw",
+        "Delayed Draw",
         "Top-Deck"
       ],
       "stats": {
@@ -2437,7 +2465,7 @@
       "catalogId": "DDB-KAT-CORE-034",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-550-pocket-change-breathing",
@@ -2455,20 +2483,20 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Reveal the top card of your deck. If its printed Focus Value is 0, put it into your hand. Otherwise put it on the bottom of your deck and gain its printed Focus Value, to a maximum of 2 Focus.",
+        "Rules Text": "Once per turn across copies. Reveal the top card of your deck without reshuffling. If its numeric printed Focus is 0, put it into your hand. Otherwise bottom-deck it and gain its numeric printed Focus, maximum 2; a missing or nonnumeric value grants 0.",
         "Flavor Text": "Inhale. Exhale. Check the other pocket.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Accept a weak printed-Focus card into hand or convert a better payer into cash for this turn.",
-        "Playtest Focus": "An empty deck gives no reveal; the bottomed card is delayed and grants none of its rules.",
-        "Trigger / Requirement": "REVEAL ONE AVAILABLE CARD",
-        "Limit": "BONUS AT MOST TWO",
+        "Design Purpose": "Build around zero-Focus combat pieces for selection, or accept capped buying power from the top card.",
+        "Playtest Focus": "An empty deck does nothing; a positive payer is delayed rather than played.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "TURN OVER THE POCKET CHANGE / PLAY 1 PER TURN",
         "Value": "—"
       },
       "buildPaths": [
-        "Economy",
-        "Deck Control"
+        "Zero Focus Deck",
+        "Top-Deck Economy"
       ],
       "rulesVersion": "v2.3",
       "name": "Pocket-Change Breathing",
@@ -2479,11 +2507,12 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Reveal the top card of your deck. If its printed Focus Value is 0, put it into your hand. Otherwise put it on the bottom of your deck and gain its printed Focus Value, to a maximum of 2 Focus.",
+      "rulesText": "Once per turn across copies. Reveal the top card of your deck without reshuffling. If its numeric printed Focus is 0, put it into your hand. Otherwise bottom-deck it and gain its numeric printed Focus, maximum 2; a missing or nonnumeric value grants 0.",
       "flavorText": "Inhale. Exhale. Check the other pocket.",
       "tags": [
         "Kata",
         "Reveal",
+        "Selection",
         "Focus"
       ],
       "stats": {
@@ -2495,7 +2524,7 @@
       "catalogId": "DDB-KAT-CORE-045",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-507-provisional-equipment-seminar",
@@ -2510,23 +2539,23 @@
         "Subtype": "Kata",
         "Category": "Technique",
         "Focus Cost": 4,
-        "Focus Value": 1,
+        "Focus Value": 0,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "You may Equip 1 permanent Equipment from your hand, respecting slots and Hands. If you do, draw 1 card for each Hand still free, to a maximum of 2 cards.",
+        "Rules Text": "Once per turn across copies. You may Equip 1 permanent Equipment from your hand, respecting slots and Hands. If you do, draw 1 card per Hand still free after that Equip, maximum 2.",
         "Flavor Text": "Attendance includes assembly. Weapons sold separately.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Choose a non-Hand asset for a larger refill or install a Weapon that sacrifices draw capacity.",
-        "Playtest Focus": "No installation means no draw, and Hand-occupying shields reduce the reward too.",
-        "Trigger / Requirement": "ONE LATE EQUIP",
-        "Limit": "DRAW FOR FREE HANDS",
+        "Design Purpose": "Install a non-Hand tool to gain two cards or accept a smaller refill for a useful Weapon.",
+        "Playtest Focus": "No legal Equip means no draw; a two-Hand Weapon leaves no free-Hand reward.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "INSTALL WITH OPEN PALMS / PLAY 1 PER TURN",
         "Value": "—"
       },
       "buildPaths": [
-        "Equipment",
-        "Unarmed"
+        "Unarmed Equipment",
+        "Installation Draw"
       ],
       "rulesVersion": "v2.3",
       "name": "Provisional Equipment Seminar",
@@ -2534,15 +2563,16 @@
       "subtype": "Kata",
       "category": "Technique",
       "fpCost": 4,
-      "focusValue": 1,
+      "focusValue": 0,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "You may Equip 1 permanent Equipment from your hand, respecting slots and Hands. If you do, draw 1 card for each Hand still free, to a maximum of 2 cards.",
+      "rulesText": "Once per turn across copies. You may Equip 1 permanent Equipment from your hand, respecting slots and Hands. If you do, draw 1 card per Hand still free after that Equip, maximum 2.",
       "flavorText": "Attendance includes assembly. Weapons sold separately.",
       "tags": [
         "Kata",
         "Equipment",
-        "Draw"
+        "Draw",
+        "Free Hands"
       ],
       "stats": {
         "Value": "—"
@@ -2553,7 +2583,7 @@
       "catalogId": "DDB-KAT-CORE-046",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-559-equipment-manual-mudra",
@@ -2571,20 +2601,20 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Exhaust 1 ready permanent Equipment on your active fighter: draw 2 cards. You may then Equip 1 permanent Equipment from your hand, respecting slots and Hands.",
+        "Rules Text": "Once per turn across copies. Exhaust 1 ready permanent Equipment on your active fighter: draw 2 cards. Then you may Equip 1 permanent Equipment from your hand, respecting slots and Hands.",
         "Flavor Text": "Some assembly required. Most dignity optional.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Spend a real equipment activation to find cards and install a replacement mid-turn.",
-        "Playtest Focus": "Without a ready permanent this cannot be played; replacing equipment discards the old piece.",
-        "Trigger / Requirement": "EXHAUST AS COST",
-        "Limit": "ONE LATE EQUIP",
+        "Design Purpose": "Spend a tool's readiness for a net card, then turn a newly drawn replacement into a legal installation.",
+        "Playtest Focus": "Needs ready unbroken equipment and still obeys every Equip restriction.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "REST A TOOL; READ TWO PAGES / PLAY 1 PER TURN",
         "Value": "—"
       },
       "buildPaths": [
-        "Equipment",
-        "Cycle"
+        "Equipment Draw",
+        "Equipment Planning"
       ],
       "rulesVersion": "v2.3",
       "name": "Read the Exploded Diagram",
@@ -2595,12 +2625,13 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Exhaust 1 ready permanent Equipment on your active fighter: draw 2 cards. You may then Equip 1 permanent Equipment from your hand, respecting slots and Hands.",
+      "rulesText": "Once per turn across copies. Exhaust 1 ready permanent Equipment on your active fighter: draw 2 cards. Then you may Equip 1 permanent Equipment from your hand, respecting slots and Hands.",
       "flavorText": "Some assembly required. Most dignity optional.",
       "tags": [
         "Kata",
+        "Draw",
         "Equipment",
-        "Draw"
+        "Exhaust Cost"
       ],
       "stats": {
         "Value": "—"
@@ -2611,7 +2642,7 @@
       "catalogId": "DDB-KAT-CORE-017",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-kata-32-recovery-stance",
@@ -2621,21 +2652,22 @@
       "category": "Kata",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 5,
+      "fpCost": 4,
       "chiCost": null,
       "focusValue": 1,
       "zone": "—",
-      "timing": "Yell; before any Attack play this turn",
-      "rulesText": "Recover 3 HP. You cannot play Attacks or make a Reversal until your next Initiate. Once per turn across copies.",
+      "timing": "Yell",
+      "rulesText": "Once per turn across copies. Recover 3 HP and draw 1 card. You cannot play Attacks or make a Reversal until your next Initiate.",
       "flavorText": "Doctor's orders: avoid strenuous punching and all reply-all chains.",
       "tags": [
         "Kata",
         "Recovery",
-        "Training"
+        "Draw",
+        "Offense Restriction"
       ],
       "buildPaths": [
         "Recovery",
-        "Fortress"
+        "Economy Defense"
       ],
       "stats": {
         "Value": "—"
@@ -2649,19 +2681,19 @@
         "Card Type": "Technique",
         "Subtype": "Kata",
         "Category": "Kata",
-        "Focus Cost": 5,
+        "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "—",
-        "Timing": "Yell; before any Attack play this turn",
-        "Rules Text": "Recover 3 HP. You cannot play Attacks or make a Reversal until your next Initiate. Once per turn across copies.",
+        "Timing": "Yell",
+        "Rules Text": "Once per turn across copies. Recover 3 HP and draw 1 card. You cannot play Attacks or make a Reversal until your next Initiate.",
         "Flavor Text": "Doctor's orders: avoid strenuous punching and all reply-all chains.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Repair HP and pursue purchases at the cost of this turn's attacks and the next counterattack opportunity.",
-        "Playtest Focus": "Does not prevent damage or cleanse status; a pressure deck can use the quiet turn to build its hand.",
-        "Trigger / Requirement": "RECOVER NOW",
-        "Limit": "NO OFFENSE UNTIL INITIATE",
+        "Design Purpose": "Replace the Kata while repairing damage in exchange for current offense and the coming counter window.",
+        "Playtest Focus": "The restriction applies even at full HP and prevents a late off-turn counter.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "RECOVER ON DESK DUTY / PLAY 1 PER TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -2669,7 +2701,7 @@
       "catalogId": "DDB-KAT-CORE-047",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "v20-kata-003-red-stamp-finish",
@@ -2686,16 +2718,18 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Until Hide, after you complete a known Combo's full sequence and resolve its payoff, draw 2 cards and gain 1 Focus. This reward is once per turn across copies.",
+      "rulesText": "Once per turn across copies. Until Hide, after you complete a known Combo full sequence and resolve its payoff, draw 2 cards, gain 1 Focus and apply 1 Crumpled to that Combo surviving opposing fighter. This reward is once per turn across copies.",
       "flavorText": "The syllabus has been successfully applied to a colleague.",
       "tags": [
         "Kata",
         "Combo",
-        "Draw"
+        "Draw",
+        "Focus",
+        "Crumpled"
       ],
       "buildPaths": [
-        "Combo",
-        "Economy"
+        "Combo Draw",
+        "Vulnerability"
       ],
       "stats": {
         "Value": "—"
@@ -2713,21 +2747,21 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Until Hide, after you complete a known Combo's full sequence and resolve its payoff, draw 2 cards and gain 1 Focus. This reward is once per turn across copies.",
+        "Rules Text": "Once per turn across copies. Until Hide, after you complete a known Combo full sequence and resolve its payoff, draw 2 cards, gain 1 Focus and apply 1 Crumpled to that Combo surviving opposing fighter. This reward is once per turn across copies.",
         "Flavor Text": "The syllabus has been successfully applied to a colleague.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Commit a hand slot to a payoff that requires executing an actual learned sequence.",
-        "Playtest Focus": "Knowing a Combo or completing only its opening steps gives no reward.",
-        "Trigger / Requirement": "AFTER A FULL KNOWN COMBO",
-        "Limit": "ONE GRADUATION / TURN",
+        "Design Purpose": "Build a real learned-Combo engine that replenishes the hand and seeds the next actual Hit.",
+        "Playtest Focus": "A partial sequence gives no reward; the status needs a surviving opposing fighter from the completed Combo.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "GRADUATE A COMPLETE SEQUENCE / PLAY 1 PER TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
       "catalogOrder": 47,
       "catalogId": "DDB-KAT-CORE-048",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-kata-10-saifa",
@@ -2742,16 +2776,17 @@
       "focusValue": 0,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Discard 1 other card: choose 1 Armor on an opposing active fighter. That Armor supplies no Armor DEF against your Attacks this Yell. Draw 1 card.",
+      "rulesText": "Once per turn across copies. Discard 1 other card: choose 1 Armor on an opposing active fighter. That Armor supplies no Armor DEF against your Attacks this Yell. Draw 1 card.",
       "flavorText": "A fortress is often just a folder with ambitious fasteners.",
       "tags": [
         "Kata",
+        "Discard",
         "Armor",
         "Draw"
       ],
       "buildPaths": [
-        "Anti-Tank",
-        "Aggro"
+        "Anti Armor",
+        "Multi Attack"
       ],
       "stats": {
         "Value": "—"
@@ -2769,15 +2804,15 @@
         "Focus Value": 0,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Discard 1 other card: choose 1 Armor on an opposing active fighter. That Armor supplies no Armor DEF against your Attacks this Yell. Draw 1 card.",
+        "Rules Text": "Once per turn across copies. Discard 1 other card: choose 1 Armor on an opposing active fighter. That Armor supplies no Armor DEF against your Attacks this Yell. Draw 1 card.",
         "Flavor Text": "A fortress is often just a folder with ambitious fasteners.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Pay a real card to open one armor seam for an entire attack sequence.",
-        "Playtest Focus": "Other armor, Character DEF, Guard and Barrier stay intact, and the selected piece may protect only one zone.",
-        "Trigger / Requirement": "DISCARD AS COST",
-        "Limit": "ONE ARMOR PIECE",
+        "Design Purpose": "Surrender a hand card to dismantle one actual armor panel for a multi-Attack turn.",
+        "Playtest Focus": "No Armor target makes this illegal; other Armor, Character DEF, Guard and Barrier remain effective.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "UNPICK ONE ARMOR PANEL / PLAY 1 PER TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -2785,7 +2820,7 @@
       "catalogId": "DDB-KAT-CORE-049",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-kata-3-sanchin",
@@ -2795,21 +2830,22 @@
       "category": "Kata",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 5,
+      "fpCost": 4,
       "chiCost": null,
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Discard 1 Attack from your hand: your fighter gains +2 Character DEF until your next Initiate. You cannot play Attacks or make a Reversal until then. Copies do not stack.",
+      "rulesText": "Once per turn across copies. Discard 1 Attack from your hand: gain 3 Barrier, maximum 3. You cannot play Attacks or make a Reversal until your next Initiate.",
       "flavorText": "Three battles: the door, the drawer and the urge to answer email.",
       "tags": [
         "Kata",
-        "Character DEF",
-        "Discard"
+        "Barrier",
+        "Discard",
+        "Offense Restriction"
       ],
       "buildPaths": [
         "Fortress",
-        "Control"
+        "Economy Defense"
       ],
       "stats": {
         "Value": "—"
@@ -2823,19 +2859,19 @@
         "Card Type": "Technique",
         "Subtype": "Kata",
         "Category": "Kata",
-        "Focus Cost": 5,
+        "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Discard 1 Attack from your hand: your fighter gains +2 Character DEF until your next Initiate. You cannot play Attacks or make a Reversal until then. Copies do not stack.",
+        "Rules Text": "Once per turn across copies. Discard 1 Attack from your hand: gain 3 Barrier, maximum 3. You cannot play Attacks or make a Reversal until your next Initiate.",
         "Flavor Text": "Three battles: the door, the drawer and the urge to answer email.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Trade an attack card and your remaining offense for sustained protection on this fighter.",
-        "Playtest Focus": "Direct/status damage bypasses the bonus; Character DEF reduction and large attacks can still break through.",
-        "Trigger / Requirement": "DISCARD AN ATTACK AS COST",
-        "Limit": "NO OFFENSE UNTIL INITIATE",
+        "Design Purpose": "Commit to a buying or status turn by exchanging an Attack for a finite strike buffer.",
+        "Playtest Focus": "Direct poison and burn bypass Barrier, and the offense prohibition can cost an off-turn counter.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "FILE THE FIST; LOCK THE DESK / PLAY 1 PER TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -2843,7 +2879,7 @@
       "catalogId": "DDB-KAT-CORE-050",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-kata-35-second-wind-form",
@@ -2853,21 +2889,22 @@
       "category": "Kata",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 5,
+      "fpCost": 4,
       "chiCost": null,
       "focusValue": 0,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "If your fighter has half its Max HP or less, draw 2 cards and recover 1 HP. Otherwise, draw 1 card. Once per turn across copies.",
+      "rulesText": "Once per turn across copies. If your active fighter has half its Max HP or less, draw 2 cards and recover 1 HP. Otherwise, draw 1 card.",
       "flavorText": "Still breathing. Unfortunately, that means the seminar continues.",
       "tags": [
         "Kata",
         "Draw",
-        "Recovery"
+        "Recovery",
+        "Missing HP"
       ],
       "buildPaths": [
-        "Recovery",
-        "Comeback"
+        "Comeback",
+        "Draw Engine"
       ],
       "stats": {
         "Value": "—"
@@ -2881,19 +2918,19 @@
         "Card Type": "Technique",
         "Subtype": "Kata",
         "Category": "Kata",
-        "Focus Cost": 5,
+        "Focus Cost": 4,
         "Focus Value": 0,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "If your fighter has half its Max HP or less, draw 2 cards and recover 1 HP. Otherwise, draw 1 card. Once per turn across copies.",
+        "Rules Text": "Once per turn across copies. If your active fighter has half its Max HP or less, draw 2 cards and recover 1 HP. Otherwise, draw 1 card.",
         "Flavor Text": "Still breathing. Unfortunately, that means the seminar continues.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Use it as a modest cantrip while healthy or save its larger refill for a dangerous HP threshold.",
-        "Playtest Focus": "Only 1 HP of recovery, and being deliberately injured exposes you to KO before the payoff.",
-        "Trigger / Requirement": "CHECK CURRENT HP",
-        "Limit": "ONCE / TURN ACROSS COPIES",
+        "Design Purpose": "Time a net-card refill while damaged without turning the card off when healthy.",
+        "Playtest Focus": "Only one card is drawn above half HP; healing is small and does not clear damage-over-time statuses.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "REFILL AT HALF STRENGTH / PLAY 1 PER TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -2901,7 +2938,7 @@
       "catalogId": "DDB-KAT-CORE-051",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-555-second-cup-centering",
@@ -2916,23 +2953,23 @@
         "Subtype": "Kata",
         "Category": "Kata",
         "Focus Cost": 3,
-        "Focus Value": 1,
+        "Focus Value": 0,
         "Zone": "—",
-        "Timing": "Yell; after using a Consumable this turn",
-        "Rules Text": "Draw 2 cards and gain 1 Focus. Once per turn across copies.",
+        "Timing": "Yell",
+        "Rules Text": "Once per turn across copies. Draw 2 cards. You may then discard 1 card from your hand to apply 1 Scorch to an opposing active fighter, maximum 3.",
         "Flavor Text": "The first cup made you awake. The second made you a department.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Reserve a Consumable to unlock this efficient refill rather than spending it at the first opportunity.",
-        "Playtest Focus": "Cannot be played without an actual Consumable use earlier this turn.",
-        "Trigger / Requirement": "AFTER A CONSUMABLE",
-        "Limit": "ONCE / TURN ACROSS COPIES",
+        "Design Purpose": "Keep a net extra card or turn one card into a bounded two-Honor burn.",
+        "Playtest Focus": "The burn mode sacrifices the hand advantage; Scorch can be cleansed and has a finite counter.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "POUR THE SECOND CUP / PLAY 1 PER TURN",
         "Value": "—"
       },
       "buildPaths": [
-        "Consumables",
-        "Economy"
+        "Draw Engine",
+        "Damage Over Time"
       ],
       "rulesVersion": "v2.3",
       "name": "Second-Cup Centering",
@@ -2940,15 +2977,16 @@
       "subtype": "Kata",
       "category": "Kata",
       "fpCost": 3,
-      "focusValue": 1,
+      "focusValue": 0,
       "zone": "—",
-      "timing": "Yell; after using a Consumable this turn",
-      "rulesText": "Draw 2 cards and gain 1 Focus. Once per turn across copies.",
+      "timing": "Yell",
+      "rulesText": "Once per turn across copies. Draw 2 cards. You may then discard 1 card from your hand to apply 1 Scorch to an opposing active fighter, maximum 3.",
       "flavorText": "The first cup made you awake. The second made you a department.",
       "tags": [
         "Kata",
-        "Consumable",
-        "Draw"
+        "Draw",
+        "Discard",
+        "Scorch"
       ],
       "stats": {
         "Value": "—"
@@ -2959,7 +2997,7 @@
       "catalogId": "DDB-KAT-CORE-052",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-kata-15-seipai",
@@ -3149,16 +3187,16 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Look at up to 4 cards from the top of your deck. Put 1 into your hand. Put any number of the rest on top in any order and the others on the bottom in any order.",
+      "rulesText": "Once per turn across copies. Inspect up to 4 top cards without reshuffling. Put up to 1 into your hand. Return any number of the rest on top in any order, and bottom-deck the others in any order.",
       "flavorText": "See the whole sky. File most of it downstairs.",
       "tags": [
         "Kata",
-        "Inspect",
-        "Top-Deck"
+        "Selection",
+        "Deck Control"
       ],
       "buildPaths": [
-        "Deck Control",
-        "Combo"
+        "Precision Selection",
+        "Deck Order"
       ],
       "stats": {
         "Value": "—"
@@ -3176,15 +3214,15 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Look at up to 4 cards from the top of your deck. Put 1 into your hand. Put any number of the rest on top in any order and the others on the bottom in any order.",
+        "Rules Text": "Once per turn across copies. Inspect up to 4 top cards without reshuffling. Put up to 1 into your hand. Return any number of the rest on top in any order, and bottom-deck the others in any order.",
         "Flavor Text": "See the whole sky. File most of it downstairs.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Take the missing step now while arranging a useful next draw and burying dead cards.",
-        "Playtest Focus": "A nearly empty deck limits selection; adding to hand does not trigger draw rewards.",
-        "Trigger / Requirement": "INSPECT FOUR",
-        "Limit": "TAKE ONE; PLAN THE REST",
+        "Design Purpose": "Take the exact immediate card and arrange the next real draws or reshuffle.",
+        "Playtest Focus": "Adds at most one selected card, for no net hand gain, and can inspect an empty deck.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "SELECT AND ORDER / PLAY 1 PER TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -3192,7 +3230,7 @@
       "catalogId": "DDB-KAT-CORE-029",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-kata-27-swan-lake-kata",
@@ -3265,16 +3303,17 @@
       "focusValue": 0,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Once per turn across copies: until Hide, after an Attack resolves against the same fighter as your previous Attack play this Yell, in a different zone, draw 2 cards, then discard 1 card. End this effect.",
+      "rulesText": "Once per turn across copies. Until Hide, after one of your Attack cards resolves against the same fighter as your previous Attack card this Yell but in a different declared zone, draw 3 cards, then discard 1 card. End this effect.",
       "flavorText": "The printer has discovered jazz. Facilities is furious.",
       "tags": [
         "Kata",
         "Draw",
-        "Zone"
+        "Discard",
+        "Sequence"
       ],
       "buildPaths": [
-        "Combo",
-        "Cycle"
+        "Cycling",
+        "Zone Sequence"
       ],
       "stats": {
         "Value": "—"
@@ -3292,15 +3331,15 @@
         "Focus Value": 0,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Once per turn across copies: until Hide, after an Attack resolves against the same fighter as your previous Attack play this Yell, in a different zone, draw 2 cards, then discard 1 card. End this effect.",
+        "Rules Text": "Once per turn across copies. Until Hide, after one of your Attack cards resolves against the same fighter as your previous Attack card this Yell but in a different declared zone, draw 3 cards, then discard 1 card. End this effect.",
         "Flavor Text": "The printer has discovered jazz. Facilities is furious.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Stage a second-zone attack before committing to the draw engine.",
-        "Playtest Focus": "One-zone hands and attacks forced by Stapled can leave the payoff unused.",
-        "Trigger / Requirement": "CHANGE ATTACK ZONES",
-        "Limit": "ONCE / TURN ACROSS COPIES",
+        "Design Purpose": "Invest a card before a two-zone sequence to gain two net hand cards when the rhythm lands.",
+        "Playtest Focus": "Needs two actual Attack plays against one physical fighter; no reward before the second resolves.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "CHANGE THE RHYTHM / PLAY 1 PER TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -3308,7 +3347,7 @@
       "catalogId": "DDB-KAT-CORE-008",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-kata-8-tekki-shodan",
@@ -3441,16 +3480,16 @@
       "focusValue": 2,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Set aside up to 2 cards from your hand face down. Add them to your new hand after this Hide's normal draw. You cannot play Katas for the rest of this turn. Once per turn across copies.",
+      "rulesText": "Once per turn across copies. Set aside up to 2 cards from your hand face down. Return them to your hand after this Hide's normal draw. You cannot play Katas for the rest of this turn.",
       "flavorText": "Not ignored. Strategically awaiting a more convenient disaster.",
       "tags": [
         "Kata",
-        "Retain",
+        "Reserve",
         "Focus"
       ],
       "buildPaths": [
         "Hand Planning",
-        "Economy"
+        "Combo Assembly"
       ],
       "stats": {
         "Value": "—"
@@ -3468,15 +3507,15 @@
         "Focus Value": 2,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Set aside up to 2 cards from your hand face down. Add them to your new hand after this Hide's normal draw. You cannot play Katas for the rest of this turn. Once per turn across copies.",
+        "Rules Text": "Once per turn across copies. Set aside up to 2 cards from your hand face down. Return them to your hand after this Hide's normal draw. You cannot play Katas for the rest of this turn.",
         "Flavor Text": "Not ignored. Strategically awaiting a more convenient disaster.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Save exact combo pieces for the next hand while finishing this turn with attacks and tools.",
-        "Playtest Focus": "Reserved cards cannot defend before Hide, and later Katas are locked out.",
-        "Trigger / Requirement": "RESERVE UP TO TWO",
-        "Limit": "CLOSE THE KATA WINDOW",
+        "Design Purpose": "Carry exact Attack or Defense pieces into the next hand without drawing them again.",
+        "Playtest Focus": "Reserved cards cannot be used now; this closes your current Kata chain.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "KEEP TOMORROW'S PACKET / PLAY 1 PER TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -3484,7 +3523,7 @@
       "catalogId": "DDB-KAT-CORE-028",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-556-three-receipt-rhythm",
@@ -3618,16 +3657,16 @@
       "focusValue": 2,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Mark 2 different face-up Market cards. If you buy both this Ascend, draw 2 extra cards after this Hide's normal hand. Once per turn across copies; clear the marks at Hide.",
+      "rulesText": "Once per turn across copies. Mark 2 different face-up Market cards. If you buy both physical cards this Ascend, draw 2 extra cards after this Hide's normal hand. Clear the marks at Hide.",
       "flavorText": "Bread. Milk. A licensed elbow.",
       "tags": [
         "Kata",
         "Market",
-        "Draw"
+        "Delayed Draw"
       ],
       "buildPaths": [
         "Economy",
-        "Hand Planning"
+        "Planned Draw"
       ],
       "stats": {
         "Value": "—"
@@ -3645,21 +3684,21 @@
         "Focus Value": 2,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Mark 2 different face-up Market cards. If you buy both this Ascend, draw 2 extra cards after this Hide's normal hand. Once per turn across copies; clear the marks at Hide.",
+        "Rules Text": "Once per turn across copies. Mark 2 different face-up Market cards. If you buy both physical cards this Ascend, draw 2 extra cards after this Hide's normal hand. Clear the marks at Hide.",
         "Flavor Text": "Bread. Milk. A licensed elbow.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Commit to two visible purchases before seeing their replacement slots.",
-        "Playtest Focus": "One affordable marked card is insufficient, and the cards may not fit your deck.",
-        "Trigger / Requirement": "MARK TWO PURCHASES",
-        "Limit": "BOTH OR NOTHING",
+        "Design Purpose": "Commit your buying plan before later draws to gain a larger next hand.",
+        "Playtest Focus": "Missing either marked card earns nothing; slot refills do not inherit the mark.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "MAKE BOTH STOPS / PLAY 1 PER TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
       "catalogOrder": 63,
       "catalogId": "DDB-KAT-CORE-012",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-kata-17-empi",
@@ -3674,16 +3713,17 @@
       "focusValue": 0,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Draw 2 cards. You cannot play another Kata this turn until you play a High Attack.",
+      "rulesText": "Once per turn across copies. Draw 2 cards and gain Rush Order (Haste). You cannot play another Kata this turn until you play a High Attack after this resolves.",
       "flavorText": "Career development has a surprisingly literal ceiling.",
       "tags": [
         "Kata",
         "Draw",
-        "High"
+        "Rush Order",
+        "High Sequence"
       ],
       "buildPaths": [
-        "Aggro",
-        "Combo"
+        "Draw Engine",
+        "Tempo Sequence"
       ],
       "stats": {
         "Value": "—"
@@ -3701,15 +3741,15 @@
         "Focus Value": 0,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Draw 2 cards. You cannot play another Kata this turn until you play a High Attack.",
+        "Rules Text": "Once per turn across copies. Draw 2 cards and gain Rush Order (Haste). You cannot play another Kata this turn until you play a High Attack after this resolves.",
         "Flavor Text": "Career development has a surprisingly literal ceiling.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Take real hand growth while reserving a legal High attack to reopen your drills.",
-        "Playtest Focus": "A hand without a legal High attack loses further Kata plays for this turn.",
-        "Trigger / Requirement": "DRAW NOW",
-        "Limit": "HIGH ATTACK UNLOCKS KATAS",
+        "Design Purpose": "Gain a net card now and a later Rush Order card by committing to a High Attack between drills.",
+        "Playtest Focus": "A hand without a legal High Attack locks out further Katas this turn.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "RISE BEFORE THE NEXT FORM / PLAY 1 PER TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -3717,7 +3757,7 @@
       "catalogId": "DDB-KAT-CORE-015",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-499-breakroom-mobility-drill",
@@ -3735,20 +3775,20 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Gain +2 Speed until the end of this round. Draw 1 card, then put 1 card from your hand on top of your deck.",
+        "Rules Text": "Once per turn across copies. Gain Rush Order (Haste). Draw 1 card, then put 1 card from your hand on the bottom of your deck.",
         "Flavor Text": "Make room for the next completely avoidable conversation.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Improve current combat Speed while choosing what the next draw will deliver.",
-        "Playtest Focus": "It does not change locked initiative or refresh spent Tempo; the top-decked card may clog a Flow draw.",
+        "Design Purpose": "Pay a card today for faster current checks and a delayed replacement at the next Initiate.",
+        "Playtest Focus": "The immediate draw and deposit are neutral; refreshing an existing Rush Order never earns another queued draw.",
         "Trigger / Requirement": "YELL",
-        "Limit": "REPLACE THE TOP SHEET",
+        "Limit": "RESERVE TOMORROW'S STEP / PLAY 1 PER TURN",
         "Value": "—"
       },
       "buildPaths": [
-        "Tempo",
-        "Hand Planning"
+        "Delayed Draw",
+        "Tempo"
       ],
       "rulesVersion": "v2.3",
       "name": "Water-Cooler Sidestep",
@@ -3759,12 +3799,13 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Gain +2 Speed until the end of this round. Draw 1 card, then put 1 card from your hand on top of your deck.",
+      "rulesText": "Once per turn across copies. Gain Rush Order (Haste). Draw 1 card, then put 1 card from your hand on the bottom of your deck.",
       "flavorText": "Make room for the next completely avoidable conversation.",
       "tags": [
         "Kata",
-        "Speed",
-        "Top-Deck"
+        "Rush Order",
+        "Draw",
+        "Bottom-Deck"
       ],
       "stats": {
         "Value": "—"
@@ -3775,7 +3816,7 @@
       "catalogId": "DDB-KAT-CORE-006",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-kata-34-weapon-familiarization",
@@ -3906,16 +3947,17 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Search your discard pile for 1 Gear or Consumable and put it into your hand. At the end of Yell, discard that card if it is still in your hand.",
+      "rulesText": "Once per turn across copies. Reveal 1 Gear or Consumable from your personal discard and put it into your hand. At the end of this Yell, discard that physical card if it is in your hand. You cannot retrieve Scrap or a card in supply.",
       "flavorText": "The keys were inside the ceremonial helmet. Again.",
       "tags": [
         "Kata",
         "Recursion",
-        "Equipment"
+        "Gear",
+        "Consumable"
       ],
       "buildPaths": [
-        "Equipment",
-        "Consumables"
+        "Discard Recovery",
+        "Equipment Planning"
       ],
       "stats": {
         "Value": "—"
@@ -3933,15 +3975,15 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Search your discard pile for 1 Gear or Consumable and put it into your hand. At the end of Yell, discard that card if it is still in your hand.",
+        "Rules Text": "Once per turn across copies. Reveal 1 Gear or Consumable from your personal discard and put it into your hand. At the end of this Yell, discard that physical card if it is in your hand. You cannot retrieve Scrap or a card in supply.",
         "Flavor Text": "The keys were inside the ceremonial helmet. Again.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Recover a tool you can actually use now or combine it with explicit late-Equip permission.",
-        "Playtest Focus": "Does not itself allow Gear to Equip in Yell and cannot recover returned supply Consumables.",
-        "Trigger / Requirement": "SEARCH YOUR DISCARD",
-        "Limit": "USE IT OR LOSE IT",
+        "Design Purpose": "Use a discarded tool this turn or allow it to return to the discard for the next cycle.",
+        "Playtest Focus": "A normally used Consumable has returned to supply; broken Gear in Scrap is unavailable.",
+        "Trigger / Requirement": "YELL",
+        "Limit": "RETRIEVE ONE PARKED TOOL / PLAY 1 PER TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -3949,7 +3991,7 @@
       "catalogId": "DDB-KAT-CORE-030",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     }
   ],
   "counts": {

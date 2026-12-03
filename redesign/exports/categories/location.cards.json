@@ -14,17 +14,13 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "On Reveal / Ongoing",
-      "rulesText": "On Reveal: Each player may discard 1 Junk to draw 1 card. Ongoing: Each player's first Market purchase here after promoting this turn costs 2 less Focus, minimum 1.",
-      "flavorText": "A new belt comes with an aggressively temporary discount.",
+      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+      "flavorText": "",
       "tags": [
-        "Location",
-        "Promotion",
-        "Market",
-        "Junk"
+        "Revision pending"
       ],
       "buildPaths": [
-        "Progression",
-        "Economy"
+        "Revision pending"
       ],
       "stats": {
         "Intensity": "2"
@@ -42,15 +38,15 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "On Reveal / Ongoing",
-        "Rules Text": "On Reveal: Each player may discard 1 Junk to draw 1 card. Ongoing: Each player's first Market purchase here after promoting this turn costs 2 less Focus, minimum 1.",
-        "Flavor Text": "A new belt comes with an aggressively temporary discount.",
+        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+        "Flavor Text": "",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Promote before buying during Ascend to claim the certification discount, retaining enough Focus for the desired card.",
-        "Playtest Focus": "No promotion means no discount. Buying before promotion cannot be refunded afterward.",
-        "Trigger / Requirement": "FRESHLY CERTIFIED",
-        "Limit": "ONE POST-PROMOTION PURCHASE",
+        "Design Purpose": "This slot is reserved while its replacement is finished.",
+        "Playtest Focus": "Not ready for playtesting.",
+        "Trigger / Requirement": "DESIGN REVISION PENDING",
+        "Limit": "NOT PLAYABLE YET",
         "Intensity": "2"
       },
       "deck": "Location Deck",
@@ -194,20 +190,19 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "On Reveal / Ongoing",
-        "Rules Text": "On Reveal: Each player may inspect their deck's top 2 cards, return up to 1 to the top and bottom-deck the rest. Ongoing: After each player's first Junk destruction here each round, they may draw 1 card, then discard 1 card.",
-        "Flavor Text": "The dust is ancient. The retention policy is older.",
+        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+        "Flavor Text": "",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Sort a small available packet, then turn a real Junk destruction into a one-card filter without changing the meaning of Ink Blot.",
-        "Playtest Focus": "Inspection does not reshuffle or draw, and a Junk discard alone earns no archive reward.",
-        "Trigger / Requirement": "KEEP THE USEFUL RECORD",
-        "Limit": "ONE DESTRUCTION REWARD / ROUND",
+        "Design Purpose": "This slot is reserved while its replacement is finished.",
+        "Playtest Focus": "Not ready for playtesting.",
+        "Trigger / Requirement": "DESIGN REVISION PENDING",
+        "Limit": "NOT PLAYABLE YET",
         "Intensity": "2"
       },
       "buildPaths": [
-        "Deck Thinning",
-        "Deck Control"
+        "Revision pending"
       ],
       "rulesVersion": "v2.3",
       "name": "Archive Basement",
@@ -218,14 +213,10 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "On Reveal / Ongoing",
-      "rulesText": "On Reveal: Each player may inspect their deck's top 2 cards, return up to 1 to the top and bottom-deck the rest. Ongoing: After each player's first Junk destruction here each round, they may draw 1 card, then discard 1 card.",
-      "flavorText": "The dust is ancient. The retention policy is older.",
+      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+      "flavorText": "",
       "tags": [
-        "Location",
-        "Inspect",
-        "Junk",
-        "Destroy",
-        "Cycle"
+        "Revision pending"
       ],
       "stats": {
         "Intensity": "2"
@@ -551,20 +542,19 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "On Reveal / Ongoing",
-        "Rules Text": "On Reveal: Remove 1 Scorch from each active fighter. Ongoing: Once during Yell, a player may discard 1 card from hand: remove Wet Floor or all Ink Blot from their active fighter; if a status was removed, draw 1 card.",
-        "Flavor Text": "The faucet is running. The incident report is not waterproof.",
+        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+        "Flavor Text": "",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Spend a hand card to clear one relevant condition and replace the card, choosing mobility or recovery access when both are compromised.",
-        "Playtest Focus": "A rinse cannot remove both named conditions, and discarding without an actual removal produces no draw.",
-        "Trigger / Requirement": "RINSE THE INCIDENT OFF",
-        "Limit": "ONE RINSE / YELL",
+        "Design Purpose": "This slot is reserved while its replacement is finished.",
+        "Playtest Focus": "Not ready for playtesting.",
+        "Trigger / Requirement": "DESIGN REVISION PENDING",
+        "Limit": "NOT PLAYABLE YET",
         "Intensity": "2"
       },
       "buildPaths": [
-        "Status Answer",
-        "Cycling"
+        "Revision pending"
       ],
       "rulesVersion": "v2.3",
       "name": "Break Room Sink",
@@ -575,14 +565,10 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "On Reveal / Ongoing",
-      "rulesText": "On Reveal: Remove 1 Scorch from each active fighter. Ongoing: Once during Yell, a player may discard 1 card from hand: remove Wet Floor or all Ink Blot from their active fighter; if a status was removed, draw 1 card.",
-      "flavorText": "The faucet is running. The incident report is not waterproof.",
+      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+      "flavorText": "",
       "tags": [
-        "Location",
-        "Scorch",
-        "Wet Floor",
-        "Ink Blot",
-        "Cycle"
+        "Revision pending"
       ],
       "stats": {
         "Intensity": "2"
@@ -1913,20 +1899,19 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing / Scene Change",
-        "Rules Text": "Ongoing: Once during Ascend, a player may discard 1 Attack from hand to reduce 1 Market purchase by 2 Focus, minimum 1. Scene Change: After the second purchase discounted by this effect here.",
-        "Flavor Text": "The committee has reclassified your punch as discretionary spending.",
+        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+        "Flavor Text": "",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Keep an Attack through Yell to fund a larger purchase, trading immediate offense for acquisition power.",
-        "Playtest Focus": "The Attack never generates its printed Focus or XP. Combo learning receives no discount.",
-        "Trigger / Requirement": "CUT THE OFFENSIVE BUDGET",
-        "Limit": "ONE FUNDED PURCHASE / TURN",
+        "Design Purpose": "This slot is reserved while its replacement is finished.",
+        "Playtest Focus": "Not ready for playtesting.",
+        "Trigger / Requirement": "DESIGN REVISION PENDING",
+        "Limit": "NOT PLAYABLE YET",
         "Intensity": "3"
       },
       "buildPaths": [
-        "Economy",
-        "Opportunity Cost"
+        "Revision pending"
       ],
       "rulesVersion": "v2.3",
       "name": "Municipal Budget Hearing Mat",
@@ -1937,13 +1922,10 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing / Scene Change",
-      "rulesText": "Ongoing: Once during Ascend, a player may discard 1 Attack from hand to reduce 1 Market purchase by 2 Focus, minimum 1. Scene Change: After the second purchase discounted by this effect here.",
-      "flavorText": "The committee has reclassified your punch as discretionary spending.",
+      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+      "flavorText": "",
       "tags": [
-        "Location",
-        "Market",
-        "Discard",
-        "Discount"
+        "Revision pending"
       ],
       "stats": {
         "Intensity": "3"
@@ -2564,20 +2546,19 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "On Reveal / Ongoing",
-        "Rules Text": "On Reveal: Each player may exhaust 1 ready Gear on their active fighter to remove its Static Shock. Ongoing: At declaration, each player's first Attack here against a Barrier target each turn removes 1 Barrier from that target.",
-        "Flavor Text": "Maintenance has found the ground wire. It was filed as an attachment.",
+        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+        "Flavor Text": "",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Spend a ready Gear activation to clear Static Shock, then use an opening declaration to strip one Barrier before the target can react.",
-        "Playtest Focus": "Grounding costs readiness, removes no Laminate and changes no status duration. Later Barrier gained by a Reaction can still absorb the strike.",
-        "Trigger / Requirement": "GROUND THE RACK",
-        "Limit": "FIRST BARRIER TARGET / TURN",
+        "Design Purpose": "This slot is reserved while its replacement is finished.",
+        "Playtest Focus": "Not ready for playtesting.",
+        "Trigger / Requirement": "DESIGN REVISION PENDING",
+        "Limit": "NOT PLAYABLE YET",
         "Intensity": "2"
       },
       "buildPaths": [
-        "Anti-Fortress",
-        "Status Answer"
+        "Revision pending"
       ],
       "rulesVersion": "v2.3",
       "name": "Server Room",
@@ -2588,13 +2569,10 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "On Reveal / Ongoing",
-      "rulesText": "On Reveal: Each player may exhaust 1 ready Gear on their active fighter to remove its Static Shock. Ongoing: At declaration, each player's first Attack here against a Barrier target each turn removes 1 Barrier from that target.",
-      "flavorText": "Maintenance has found the ground wire. It was filed as an attachment.",
+      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+      "flavorText": "",
       "tags": [
-        "Location",
-        "Gear",
-        "Static Shock",
-        "Barrier"
+        "Revision pending"
       ],
       "stats": {
         "Intensity": "2"
@@ -2739,17 +2717,13 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing / Scene Change",
-      "rulesText": "Ongoing: When a player uses Tempo on their first High Attack here on their turn, it gives +2 Attack Power instead of +1. If that Attack's first strike is Blocked, they lose 1 HP. Scene Change: After such a Block.",
-      "flavorText": "Your presentation has reached an unsustainable altitude.",
+      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+      "flavorText": "",
       "tags": [
-        "Location",
-        "High",
-        "Tempo",
-        "Risk"
+        "Revision pending"
       ],
       "buildPaths": [
-        "Tempo Aggro",
-        "Burst"
+        "Revision pending"
       ],
       "stats": {
         "Intensity": "3"
@@ -2767,15 +2741,15 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing / Scene Change",
-        "Rules Text": "Ongoing: When a player uses Tempo on their first High Attack here on their turn, it gives +2 Attack Power instead of +1. If that Attack's first strike is Blocked, they lose 1 HP. Scene Change: After such a Block.",
-        "Flavor Text": "Your presentation has reached an unsustainable altitude.",
+        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+        "Flavor Text": "",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Commit legal unused Tempo to a larger High opening, accepting a small backlash and abrupt exit if the pitch is rejected.",
-        "Playtest Focus": "You must actually be faster and able to spend Tempo. Guard or Barrier can turn the extra power into a punished Block.",
-        "Trigger / Requirement": "MAKE THE BIG PITCH",
-        "Limit": "NORMAL TEMPO LIMIT",
+        "Design Purpose": "This slot is reserved while its replacement is finished.",
+        "Playtest Focus": "Not ready for playtesting.",
+        "Trigger / Requirement": "DESIGN REVISION PENDING",
+        "Limit": "NOT PLAYABLE YET",
         "Intensity": "3"
       },
       "deck": "Location Deck",
@@ -2975,17 +2949,13 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "On Reveal / Ongoing",
-      "rulesText": "On Reveal: In referee-marker order, each player may discard 1 Market card and refill its slot. Ongoing: Each player's first Consumable Market purchase here each turn costs 1 less Focus, minimum 1.",
-      "flavorText": "Procurement is closed. Under procurement is open.",
+      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+      "flavorText": "",
       "tags": [
-        "Location",
-        "Market",
-        "Consumable",
-        "Refresh"
+        "Revision pending"
       ],
       "buildPaths": [
-        "Market Control",
-        "Consumable Economy"
+        "Revision pending"
       ],
       "stats": {
         "Intensity": "2"
@@ -3003,15 +2973,15 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "On Reveal / Ongoing",
-        "Rules Text": "On Reveal: In referee-marker order, each player may discard 1 Market card and refill its slot. Ongoing: Each player's first Consumable Market purchase here each turn costs 1 less Focus, minimum 1.",
-        "Flavor Text": "Procurement is closed. Under procurement is open.",
+        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+        "Flavor Text": "",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Refresh an unwanted Market slot in a public sequence, then decide whether a discounted Consumable beats the card revealed for the next player.",
-        "Playtest Focus": "Everyone sees and may later buy the replacements. This does not discount all Items or learning.",
-        "Trigger / Requirement": "CHECK THE LOWER SHELF",
-        "Limit": "ONE CONSUMABLE DISCOUNT / TURN",
+        "Design Purpose": "This slot is reserved while its replacement is finished.",
+        "Playtest Focus": "Not ready for playtesting.",
+        "Trigger / Requirement": "DESIGN REVISION PENDING",
+        "Limit": "NOT PLAYABLE YET",
         "Intensity": "2"
       },
       "deck": "Location Deck",
@@ -3211,17 +3181,13 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing",
-      "rulesText": "Ongoing: Once during Yell, before using a Consumable, a player may discard 1 Attack: after that Consumable resolves, recover 2 HP on one conscious active or benched fighter they control.",
-      "flavorText": "Please surrender your aggression before approaching the fruit bowl.",
+      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+      "flavorText": "",
       "tags": [
-        "Location",
-        "Consumable",
-        "Healing",
-        "Discard"
+        "Revision pending"
       ],
       "buildPaths": [
-        "Sustain",
-        "Consumable Support"
+        "Revision pending"
       ],
       "stats": {
         "Intensity": "1"
@@ -3239,15 +3205,15 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing",
-        "Rules Text": "Ongoing: Once during Yell, before using a Consumable, a player may discard 1 Attack: after that Consumable resolves, recover 2 HP on one conscious active or benched fighter they control.",
-        "Flavor Text": "Please surrender your aggression before approaching the fruit bowl.",
+        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+        "Flavor Text": "",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Sacrifice an offensive hand card to turn any legal Consumable use into a small recovery for your active or benched fighter.",
-        "Playtest Focus": "It costs a real Attack and a Consumable use; overhealing is wasted and no KO can be revived.",
-        "Trigger / Requirement": "TRADE THE FIGHT FOR FRUIT",
-        "Limit": "ONE SNACK / YELL",
+        "Design Purpose": "This slot is reserved while its replacement is finished.",
+        "Playtest Focus": "Not ready for playtesting.",
+        "Trigger / Requirement": "DESIGN REVISION PENDING",
+        "Limit": "NOT PLAYABLE YET",
         "Intensity": "1"
       },
       "deck": "Location Deck",
@@ -3270,18 +3236,13 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "On Reveal / Ongoing",
-      "rulesText": "On Reveal: Remove Stapled from each active fighter. Ongoing: Once during Yell, a player may discard 1 Kata from hand: remove all Paper Cut from their active fighter and recover 1 HP on it.",
-      "flavorText": "The stretch instructor has removed the office staples from the syllabus.",
+      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+      "flavorText": "",
       "tags": [
-        "Location",
-        "Kata",
-        "Stapled",
-        "Paper Cut",
-        "Healing"
+        "Revision pending"
       ],
       "buildPaths": [
-        "Status Answer",
-        "Sustain"
+        "Revision pending"
       ],
       "stats": {
         "Intensity": "1"
@@ -3299,15 +3260,15 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "On Reveal / Ongoing",
-        "Rules Text": "On Reveal: Remove Stapled from each active fighter. Ongoing: Once during Yell, a player may discard 1 Kata from hand: remove all Paper Cut from their active fighter and recover 1 HP on it.",
-        "Flavor Text": "The stretch instructor has removed the office staples from the syllabus.",
+        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+        "Flavor Text": "",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Give up a drill's play and Focus to remove attack-taxing cuts before attacking, or retain the drill for a stronger line.",
-        "Playtest Focus": "Recovery is only one HP, is capped by Max HP and can be reduced by Ink Blot. Other harmful statuses remain.",
-        "Trigger / Requirement": "UNFASTEN AND UNWIND",
-        "Limit": "ONE STRETCH / YELL",
+        "Design Purpose": "This slot is reserved while its replacement is finished.",
+        "Playtest Focus": "Not ready for playtesting.",
+        "Trigger / Requirement": "DESIGN REVISION PENDING",
+        "Limit": "NOT PLAYABLE YET",
         "Intensity": "1"
       },
       "deck": "Location Deck",

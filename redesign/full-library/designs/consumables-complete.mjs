@@ -4,14 +4,16 @@ import {draft} from '../design-kit.mjs';
 // Ink Blot uses the latest poison proposal: max 3; at Honor lose HP equal to
 // stacks, then remove 1. It does not change healing. Rush Order is also Haste.
 // Other status meanings are retained, with the vulnerability named Crumpled.
-// Supply return is stated per card. No equipment condition is reset or repaired.
-const proposal={mechanicsContract:'paper-fu-combat-v3-playtest-01',reviewStatus:'Individually authored combat-v3 proposal; artwork, runtime and match balance pending'};
+// Supply return is stated per card and programmed below. Repair uses the hidden
+// 100-point condition scale, never a move, ready, reset or recovery from Scrap.
+const proposal={sourceCategory:'Consumable',sourceBaseline:'redesign/combat-v3/baseline/models.json',mechanicsContract:'paper-fu-combat-v3-playtest-01',runtimeImplemented:false,artNeedsRevision:true,artworkStatus:'Art brief only; no new artwork supplied',reviewStatus:'Individually authored combat-v3 proposal; artwork, runtime and match balance pending'};
 const artStyle=' Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.';
 
-export const designs=[
+const authored=[
  draft({type:'Consumable',...proposal,sourceCatalogId:'DDB-CON-CORE-002',name:'Banana Peel',cost:2,focus:0,timing:'Yell',
   triggerLabel:'LAY THE SLIP',limitLabel:'ONE FIGHTER · ONE SPILL',rail:[{label:'Apply',value:'Wet Floor',role:'zone'},{label:'Stacks',value:1,role:'utility'}],
   rules:'Apply Wet Floor to one opposing active fighter.',
+  effectProgram:[{trigger:'onPlay',action:'applyStatus',target:'opponent',status:'Wet Floor',amount:1}],runtimeNotes:[],
   tags:['Consumable','Wet Floor'],archetypes:['Tempo Control','Status Setup','Anti-Tank'],flavor:'The floor has submitted its own combat plan.',
   decision:'Spend a cheap card on the Speed and Character DEF opening before committing an Attack, or save the peel for a later hand.',
   weakness:'No direct damage or hand replacement. It cannot lower Armor or Guard, and another spill adds no second penalty.',
@@ -21,6 +23,7 @@ export const designs=[
  draft({type:'Consumable',...proposal,sourceCatalogId:'DDB-CON-CORE-003',name:'Bandages',cost:3,focus:0,timing:'Yell or Reaction to a strike targeting your fighter',
   triggerLabel:'BIND THE EDGES',limitLabel:'CUTS FIRST · THEN HP',rail:[{label:'Clear',value:'Paper Cut',role:'utility'},{label:'Recover',value:2,role:'power'}],
   rules:'Remove all Paper Cut from your fighter, then recover 2 HP, capped at Max HP.',
+  effectProgram:[{trigger:'onPlay',action:'removeStatus',target:'self',status:'Paper Cut',amount:'all'},{trigger:'onPlay',action:'heal',target:'self',amount:2,options:{maxHP:true,consciousOnly:true}}],runtimeNotes:[],
   tags:['Consumable','Paper Cut','Cleanse','Recovery'],archetypes:['Status Answer','Aggro Sustain'],flavor:'For injuries too small to explain and too annoying to ignore.',
   decision:'Clear the attack tax before your next offensive sequence, or spend the same finite patch to survive an incoming strike.',
   weakness:'Does not remove poison, Scorch or vulnerability. Two HP cannot stop a large strike and this grants no Guard.',
@@ -30,6 +33,7 @@ export const designs=[
  draft({type:'Consumable',...proposal,sourceCatalogId:'DDB-CON-CORE-004',name:'Carbon-Knuckle Boxing Gloves',cost:4,focus:0,timing:'Yell',
   triggerLabel:'PRESS A SHARP IMPRESSION',limitLabel:'NEXT UNARMED ATTACK',rail:[{label:'First strike',value:'+2 AP',role:'power'},{label:'On Hit',value:'Cut 1',role:'zone'}],
   rules:'Your next Unarmed Attack this turn gets +2 Attack Power on its first strike. On that Attack\'s first Hit, apply 1 Paper Cut to its defender, to a maximum of 2 stacks.',
+  effectProgram:[{trigger:'onPlay',action:'choice',options:{operation:'registerNextAttackPreparation',attackTag:'Unarmed',consumeOn:'declaration',bind:'gloveAttack',expires:'thisHide',effects:[{trigger:'onAttackDeclared',action:'modifyAttackPower',target:'self',amount:2,duration:'boundAttackFirstStrike'},{trigger:'onHit',action:'applyStatus',target:'opponent',status:'Paper Cut',amount:1,limit:{per:'boundAttack',count:1},conditions:[{kind:'boundPreparedAttackFirstHit'}]}]}}],runtimeNotes:['Register both bonuses on the same next actual Unarmed Attack; the first-Hit latch covers the entire action, not each strike. An Attack with no Hit still spends the preparation.'],
   tags:['Consumable','Unarmed','Attack Power','Paper Cut'],archetypes:['Aggro','Status Pressure','Unarmed'],flavor:'Soft padding. Unnecessarily crisp seams.',
   decision:'Lead with a punch that can breach defense and leave a bounded tax on the opponent\'s response.',
   weakness:'Requires an actual Unarmed Attack and Hit. A Block wastes the preparation; the bonus never multiplies across all strikes.',
@@ -39,6 +43,7 @@ export const designs=[
  draft({type:'Consumable',...proposal,sourceCatalogId:'DDB-CON-CORE-005',name:'Bubble Wrap',cost:3,focus:0,timing:'Yell or Reaction to a strike targeting your fighter',
   triggerLabel:'PAY FOR THE POPS',limitLabel:'DISCARD FIRST · BARRIER CAP 3',rail:[{label:'Discard',value:1,role:'utility'},{label:'Barrier',value:3,role:'power'}],
   rules:'Discard 1 other card from hand: gain 3 Barrier, to a maximum of 3 stacks.',
+  effectProgram:[{trigger:'onPlay',action:'discard',target:'self',amount:1,options:{cost:true,excludeSource:true},then:[{action:'applyStatus',target:'self',status:'Barrier',amount:3}]}],runtimeNotes:[],
   tags:['Consumable','Barrier','Discard'],archetypes:['Fortress','Hand Trade','Active Defense'],flavor:'Three tiny promises, all destined to disappoint loudly.',
   decision:'Commit a second hand card to a full defensive buffer before knowing whether the next strike will need all of it.',
   weakness:'The discard is mandatory. Excess Barrier is wasted, and direct or status HP loss bypasses the entire buffer.',
@@ -48,6 +53,7 @@ export const designs=[
  draft({type:'Consumable',...proposal,sourceCatalogId:'DDB-CON-CORE-006',name:'Caffeinated Mochi',cost:2,focus:0,timing:'Yell',
   triggerLabel:'PACK TOMORROW\'S BREAKFAST',limitLabel:'DISCARD FIRST · ONE RUSH ORDER',rail:[{label:'Discard',value:1,role:'utility'},{label:'Gain',value:'Rush Order',role:'power'}],
   rules:'Discard 1 other card from hand: gain Rush Order.',
+  effectProgram:[{trigger:'onPlay',action:'discard',target:'self',amount:1,options:{cost:true,excludeSource:true},then:[{action:'applyStatus',target:'self',status:'Rush Order',amount:1}]}],runtimeNotes:[],
   tags:['Consumable','Rush Order','Haste','Discard','Delayed Draw'],archetypes:['Tempo','Next-Turn Draw','Hand Trade'],flavor:'Chewy now. Extremely punctual later.',
   decision:'Trade a card you cannot use now for Speed immediately and one scheduled card at the next Initiate.',
   weakness:'Reduces your current hand and does not draw immediately. Removal of Rush Order cancels its unused future draw.',
@@ -57,6 +63,7 @@ export const designs=[
  draft({type:'Consumable',...proposal,sourceCatalogId:'DDB-CON-CORE-007',name:'Carbonated Confidence',cost:4,focus:0,timing:'Yell',
   triggerLabel:'BORROW AGAINST YOUR NERVES',limitLabel:'PAY HP · DESTROY AFTER USE',rail:[{label:'Pay HP',value:2,role:'zone'},{label:'Gain Focus',value:3,role:'utility'}],
   rules:'Lose 2 HP: gain 3 Focus. The first strike of your next Unarmed Attack this turn gets +1 Attack Power. Destroy this after use.',
+  effectProgram:[{trigger:'onPlay',action:'loseHP',target:'self',amount:2,options:{cost:true,preventable:false},then:[{action:'gainFocus',target:'self',amount:3},{action:'modifyAttackPower',target:'self',amount:1,duration:'nextUnarmedAttackThisTurnFirstStrike'}]}],runtimeNotes:['The original paying fighter retains the expiring Unarmed preparation even when the source is Destroyed; it never transfers on KO.'],
   tags:['Consumable','Focus','Self Damage','Unarmed','Destroy'],archetypes:['Burst Economy','Risk Aggro'],flavor:'Contains enough courage to make the invoice somebody else\'s problem.',
   decision:'Spend actual HP and a permanently consumed bottle to fund a large Ascend or a small offensive push.',
   weakness:'The HP cost bypasses protection. You need an Unarmed Attack to use the power bonus, and the bottle does not return to Supply.',
@@ -66,6 +73,7 @@ export const designs=[
  draft({type:'Consumable',...proposal,sourceCatalogId:'DDB-CON-CORE-008',name:'Complimentary Fruit Cup',cost:2,focus:1,timing:'Yell',
   triggerLabel:'AFTER THE CLEANUP',limitLabel:'EARLIER REMOVAL REQUIRED TO DRAW',rail:[{label:'Recover',value:2,role:'power'},{label:'After cleanse',value:'Draw 1',role:'utility'}],
   rules:'Recover 2 HP, capped at Max HP. If you removed a negative status from your fighter earlier this turn, draw 1 card.',
+  effectProgram:[{trigger:'onPlay',action:'heal',target:'self',amount:2,options:{maxHP:true,consciousOnly:true}},{trigger:'onPlay',action:'conditional',conditions:[{kind:'earlierOwnEffectRemovedNegativeStatusFromSameFighterThisTurn',exclude:['expiry','consumption','opponentEffect']}],then:[{action:'draw',target:'self',amount:1}]}],runtimeNotes:['Requires a chronological earlier-cleanse record keyed to this fighter instance. A recovery-triggered removal during this card is not earlier than the card and cannot qualify.'],
   tags:['Consumable','Recovery','Draw','Cleanse Payoff'],archetypes:['Recovery','Status Answer','Cycling'],flavor:'Complimentary only after you have dealt with the spill.',
   decision:'Sequence a real cleanse before the snack to replace it, or take the small recovery and printed Focus without the draw.',
   weakness:'It removes no condition itself. Natural expiry, an opponent\'s cleanse and removal from a different fighter do not earn its draw.',
@@ -75,6 +83,7 @@ export const designs=[
  draft({type:'Consumable',...proposal,sourceCatalogId:'DDB-CON-CORE-009',name:'Toner Confetti Cannon',cost:3,focus:0,timing:'Yell',
   triggerLabel:'SMUDGE THE APPROVAL',limitLabel:'INK CAP 3 · DENIED DOES NOT STACK',rail:[{label:'Ink Blot',value:1,role:'power'},{label:'Already inked',value:'Denied',role:'utility'}],
   rules:'Choose one opposing active fighter. If they already have Ink Blot, apply Denied to them. Then apply 1 Ink Blot to them, to a maximum of 3 stacks.',
+  effectProgram:[{trigger:'onPlay',action:'conditional',conditions:[{kind:'hasStatus',target:'opponent',status:'Ink Blot'}],then:[{action:'applyStatus',target:'opponent',status:'Denied',amount:1}]},{trigger:'onPlay',action:'applyStatus',target:'opponent',status:'Ink Blot',amount:1}],runtimeNotes:['Both steps bind the same opposing active fighter before the existing-Ink check.'],
   tags:['Consumable','Ink Blot','Poison','Denied'],archetypes:['Poison','Economy Control','Status Layering'],flavor:'Congratulations. Your appeal has been decorated.',
   decision:'Open a poison line with one stack, or reward an existing ink engine by also taxing one printed Focus gain.',
   weakness:'No immediate HP loss or hand replacement. Denied reduces only one printed on-turn Focus gain by one and cannot cancel a play.',
@@ -84,6 +93,7 @@ export const designs=[
  draft({type:'Consumable',...proposal,sourceCatalogId:'DDB-CON-CORE-010',name:'Department-Issue Trail Mix',cost:3,focus:0,timing:'Yell',
   triggerLabel:'PARK THE EQUIPMENT',limitLabel:'EXHAUST FIRST · BARRIER CAP 3',rail:[{label:'Barrier',value:2,role:'power'},{label:'Draw',value:1,role:'utility'}],
   rules:'Exhaust 1 ready, equipped, unbroken item you control: gain 2 Barrier, to a maximum of 3 stacks, and draw 1 card.',
+  effectProgram:[{trigger:'onPlay',action:'choice',options:{operation:'exhaustChosenEquipmentAsCost',owner:'self',equipped:true,ready:true,unbroken:true,naturalWear:false},then:[{action:'applyStatus',target:'self',status:'Barrier',amount:2},{action:'draw',target:'self',amount:1}]}],runtimeNotes:['External exhaustion is a payment, not activation: keep passive stats, do not cause wear, ready the item, or reset its condition.'],
   tags:['Consumable','Barrier','Draw','Exhaust'],archetypes:['Equipment Support','Fortress','Cycling'],flavor:'A balanced mixture of nuts, bolts and officially scheduled downtime.',
   decision:'Give up an equipment activation now to turn the snack into protection and a replacement card.',
   weakness:'Requires a ready item. Exhaustion can cost a useful activation, while the Barrier still does nothing against poison or other direct HP loss.',
@@ -93,6 +103,7 @@ export const designs=[
  draft({type:'Consumable',...proposal,sourceCatalogId:'DDB-CON-CORE-011',name:'Dojo Coupon',cost:2,focus:1,timing:'Yell',
   triggerLabel:'STAMP ONE PURCHASE',limitLabel:'ONCE PER TURN ACROSS COPIES',rail:[{label:'Purchase',value:'−2 Focus',role:'utility'},{label:'Floor',value:1,role:'zone'}],
   rules:'Once per turn across copies. Your next ordinary Market purchase this Ascend costs 2 less Focus, minimum 1.',
+  effectProgram:[{trigger:'onPlay',action:'choice',limit:{per:'turn',count:1,scope:'playerAndCatalog'},options:{operation:'registerPurchaseDiscount',reduction:2,minimumFinalCost:1,market:'ordinary',qualifyingPurchases:1,consumeOn:'completedPaidPurchase',expires:'thisHide',exclude:['ComboAcquisition','universalAbility','ultimate']}}],runtimeNotes:['Install a purchase modifier for this Ascend rather than gain spendable Focus. Enforce the final minimum of one after combining discounts and share the once-per-turn use across copies.'],
   tags:['Consumable','Market','Discount'],archetypes:['Economy','Acquisition Planning'],flavor:'Valid on almost everything you can already afford.',
   decision:'Build a purchase turn around a temporary discount instead of treating the coupon as general spending money.',
   weakness:'No purchase means the discount expires unused. It cannot fund a universal ability, Combo acquisition or ultimate activation.',
@@ -102,6 +113,7 @@ export const designs=[
  draft({type:'Consumable',...proposal,sourceCatalogId:'DDB-CON-CORE-012',name:'Dojo Raffle Ticket',cost:2,focus:0,timing:'Yell',
   triggerLabel:'CHECK THE THREE PRIZES',limitLabel:'DESTROY AFTER USE',rail:[{label:'Reveal',value:3,role:'utility'},{label:'Take',value:'1 or 2',role:'power'}],
   rules:'Reveal up to 3 cards from your deck. Put 1 into your hand, or 2 if exactly 3 were revealed and all have different types. Put the rest on the bottom in any order. Destroy this after use.',
+  effectProgram:[{trigger:'onPlay',action:'inspect',target:'self',amount:3,options:{reveal:true,upTo:true,reshuffle:false,bind:'raffleCards'},then:[{action:'conditional',conditions:[{kind:'revealedCount',value:3,operator:'eq'},{kind:'revealedPrintedTypesDistinct',value:true}],then:[{action:'choice',options:{operation:'takeRevealedIntoHand',amount:2,from:'raffleCards'}}],else:[{action:'choice',options:{operation:'takeRevealedIntoHand',amount:1,upToAvailable:true,from:'raffleCards'}}]},{action:'bottomDeck',target:'self',amount:'remainingRevealedCount',options:{from:'raffleCards',order:'chosen'}}]}],runtimeNotes:['Selection is not draw. Snapshot the three revealed physical cards and printed types, take from that group, and bottom only its remainder. An empty group gives no cards; still Destroy the source.'],
   tags:['Consumable','Reveal','Hand Selection','Destroy'],archetypes:['Topdeck Planning','Mixed Deck','Burst Draw'],flavor:'Every ticket wins a prize. Some prizes are another form.',
   decision:'Arrange three different card types before redeeming the ticket, or accept one selected card without the bonus.',
   weakness:'This is finite selection, not three draws. A short deck or repeated types loses the second card, and the ticket leaves circulation permanently.',
@@ -111,6 +123,7 @@ export const designs=[
  draft({type:'Consumable',...proposal,sourceCatalogId:'DDB-CON-CORE-013',name:'Electrolyte Popsicle',cost:3,focus:0,timing:'Yell',
   triggerLabel:'COOL DOWN · KEEP MOVING',limitLabel:'UP TO TWO SCORCH · NORMAL FLOW LIMIT',rail:[{label:'Clear Scorch',value:2,role:'utility'},{label:'Next Attack',value:'Flow',role:'combo'}],
   rules:'Remove up to 2 Scorch from your fighter. Your next Attack this turn gains Flow.',
+  effectProgram:[{trigger:'onPlay',action:'removeStatus',target:'self',status:'Scorch',amount:2,options:{upTo:true,preserveRemainingCounter:true}},{trigger:'onPlay',action:'grantFlow',target:'self',amount:1,duration:'nextAttackThisTurn',options:{consumeOn:'declaration',normalFlowLimit:true,drawAfterAttackResolve:true}}],runtimeNotes:['Granting Flow does not bypass its normal first-Flow-Attack-per-turn allowance or grant an immediate draw.'],
   tags:['Consumable','Scorch','Cleanse','Flow'],archetypes:['Status Answer','Flow','Aggro Sustain'],flavor:'For the athlete whose paperwork is literally smoking.',
   decision:'Turn a cooling action into an offensive continuation rather than spending an entire turn recovering from burn.',
   weakness:'A third Scorch remains. Flow draws only under its normal first-Flow-Attack limit and requires an actual Attack.',
@@ -120,6 +133,7 @@ export const designs=[
  draft({type:'Consumable',...proposal,sourceCatalogId:'DDB-CON-CORE-014',name:'Emergency Burrito',cost:3,focus:0,timing:'Yell',
   triggerLabel:'RECOVER INSIDE THE WRAPPER',limitLabel:'MUST ACCEPT LAMINATE',rail:[{label:'Recover',value:5,role:'power'},{label:'Self',value:'Laminate',role:'zone'}],
   rules:'Play only if Laminate can be newly applied to your fighter. Apply Laminate to your fighter, then recover 5 HP, capped at Max HP.',
+  effectProgram:[{trigger:'onPlay',action:'conditional',conditions:[{kind:'canNewlyApplyStatus',target:'self',status:'Laminate',respectReapplicationLock:true}],options:{playRequirement:true},then:[{action:'applyStatus',target:'self',status:'Laminate',amount:1},{action:'heal',target:'self',amount:5,options:{maxHP:true,consciousOnly:true}}]}],runtimeNotes:['Reject play before committing the source if Laminate already exists or its lock prevents new application. Healing is contingent on actually accepting the new token.'],
   tags:['Consumable','Recovery','Laminate','Self Status'],archetypes:['Risk Recovery','Fortress'],flavor:'The emergency is over. The wrapper is now in charge.',
   decision:'Accept a real Speed and next-Attack liability to buy a larger recovery than the clean snacks provide.',
   weakness:'Existing Laminate or its reapplication lock makes this unplayable. The next Hit can tear the wrapper for extra damage.',
@@ -406,3 +420,209 @@ export const designs=[
   ruling:'The thermos has printed Focus zero, so Denied remains available for its explicit removal. Grant the bonus after the next actual Kata resolves, independent of that Kata\'s printed Focus; expire at Hide. Return this to Supply.',
   example:'Clear Denied, then play a 1-Focus Kata. Gain that printed one normally and two bonus Focus after it resolves; a second thermos cannot make the bonus four.',
   artMode:'object',artCastIds:[],artBrief:'A short navy pocket thermos pours two thick brass-colored paper steam curls into a blank meditation fan. Its rust cap has released a pinched ivory approval slip, which lies smoothly beside the cup.'+artStyle}),
+ draft({type:'Consumable',...proposal,sourceCatalogId:'DDB-CON-CORE-046',name:'Rubber Chicken',cost:3,focus:0,timing:'Yell',
+  triggerLabel:'SQUEAK THE REQUIRED ZONE',limitLabel:'STAPLED · ONE RECORDED ZONE',rail:[{label:'Name',value:'High / Mid / Low',role:'zone'},{label:'Apply',value:'Stapled',role:'utility'}],
+  rules:'Name High, Mid or Low. Apply Stapled to one opposing active fighter, recording the named zone. If they already had Stapled before this play, draw 1 card, then discard 1 card.',
+  effectProgram:[{trigger:'onPlay',action:'chooseZone',target:'self',options:{zones:['High','Mid','Low'],bind:'chickenZone'}},{trigger:'onPlay',action:'conditional',conditions:[{kind:'previousHadStatus',target:'opponent',status:'Stapled',value:'beforeSourcePlay'}],then:[{action:'draw',target:'self',amount:1},{action:'discard',target:'self',amount:1}]},{trigger:'onPlay',action:'applyStatus',target:'opponent',status:'Stapled',amount:1,options:{recordedZone:'chickenZone'}}],runtimeNotes:['Snapshot existing Stapled when binding the opposing fighter before any effect. Refresh replaces the recorded zone without adding a token. The selection payoff precedes application and never plays the discarded card.'],
+  tags:['Consumable','Stapled','Zone Planning','Cycling'],archetypes:['Zone Control','Status Refresh','Hand Selection'],flavor:'The squeak is legally binding in three departments.',
+  decision:'Choose an inconvenient zone without revealing your Defense, or redirect an existing Stapled plan while cycling a spare card.',
+  weakness:'This does not make an illegal Attack zone legal. A discard escape or waiting out the token answers the plan, and the refresh only selects cards rather than growing your hand.',
+  ruling:'Stapled governs the next actual Attack under its existing recorded-zone rule, discard escape and expiry. Name and target are fixed before the optional refresh payoff; applying it to an already Stapled fighter replaces the zone. Return this to Supply.',
+  example:'An opponent is Stapled to High. Name Low, draw and discard one, then replace the recorded zone with Low. They retain the ordinary discard escape.',
+  artMode:'object',artCastIds:[],artBrief:'A floppy ivory rubber chicken made from felt and folded paper lies across a brass stapler. Its rust beak presses the stapler toward the low edge of a blank navy training pad; an old staple sits loose nearby. No person or body part holds it.'+artStyle}),
+ draft({type:'Consumable',...proposal,sourceCatalogId:'DDB-CON-CORE-047',name:'Seaweed Wrap',cost:2,focus:0,timing:'Yell',
+  triggerLabel:'PEEL OFF THE TAX',limitLabel:'REMOVE ONE CUT · BONUS FOCUS 2',rail:[{label:'Clear',value:'Paper Cut 1',role:'utility'},{label:'If removed',value:'+2 Focus',role:'power'}],
+  rules:'Remove 1 Paper Cut from your fighter. If a stack was removed, gain 2 Focus.',
+  effectProgram:[{trigger:'onPlay',action:'removeStatus',target:'self',status:'Paper Cut',amount:1,options:{bindRemovedCount:'wrapCutsRemoved'},then:[{action:'conditional',conditions:[{kind:'statusActuallyRemoved',target:'self',status:'Paper Cut',value:'wrapCutsRemoved'}],then:[{action:'gainFocus',target:'self',amount:2}]}]}],runtimeNotes:['Record the actual stack removal for this source, not the presence of Paper Cut earlier in the turn. Zero removed grants zero bonus Focus.'],
+  tags:['Consumable','Paper Cut','Cleanse','Focus'],archetypes:['Status Answer','Economy','Aggro Economy'],flavor:'A surprisingly profitable way to stop bleeding paperwork.',
+  decision:'Convert a real attack tax into Ascend spending, or hold the wrap until the opponent gives it a useful removal target.',
+  weakness:'Does nothing on a clean fighter and removes only one stack. It cannot replace HP already lost to a Cut or protect against the remaining stack.',
+  ruling:'Remove one stack before awarding bonus Focus. This is your own-turn Yell bonus, independent of printed Focus, and cannot be earned by merely showing a token. Return this to Supply.',
+  example:'With two Paper Cut, peel one away and gain two Focus. The remaining Cut still taxes your next actual Attack card once.',
+  artMode:'object',artCastIds:[],artBrief:'A dark teal seaweed-paper strip peels one sharp ivory paper seam away from a manila practice sleeve. Two chunky brass tokens fall from the unrolled strip into a little spending dish; a second crisp seam remains on the sleeve.'+artStyle}),
+ draft({type:'Consumable',...proposal,sourceCatalogId:'DDB-CON-CORE-048',name:'Sensei\'s Advice',cost:4,focus:0,timing:'Yell',
+  triggerLabel:'RETIRE A HABIT · RECALL A GUARD',limitLabel:'ONCE PER TURN ACROSS COPIES',rail:[{label:'Destroy Junk',value:1,role:'utility'},{label:'Gain Focus',value:2,role:'power'}],
+  rules:'Once per turn across copies. Destroy 1 Junk from your hand: gain 2 Focus, then you may return 1 Defense from your discard pile to your hand.',
+  effectProgram:[{trigger:'onPlay',action:'destroyJunk',target:'self',amount:1,limit:{per:'turn',count:1,scope:'playerAndCatalog'},options:{cost:true,from:'hand'},then:[{action:'gainFocus',target:'self',amount:2},{action:'choice',options:{operation:'returnDiscardToHand',cardType:'Defense',amount:1,optional:true}}]}],runtimeNotes:['Typed Defense retrieval is not draw and never retrieves a Consumable, Reaction Item, equipped item or Scrap. Enforce the shared play limit before paying the one Junk cost.'],
+  tags:['Consumable','Junk','Destroy','Focus','Defense Retrieval'],archetypes:['Deck Thinning','Economy','Defense Engine'],flavor:'The first lesson is to stop filing the same mistake.',
+  decision:'Thin a bad card and fund a purchase while preparing a real Defense for a later legal defense window.',
+  weakness:'Requires Junk in hand and grants no immediate Guard. An empty discard pile still allows the Focus but forfeits retrieval; the fetched Defense must be paid and played normally.',
+  ruling:'Destroy the selected Junk exactly once as a cost, without its printed Focus or a discard reward. Take only an actual Defense card from discard; it is not played, activated or counted as Defense Practice. Return this to Supply.',
+  example:'Destroy a Bad Habit, gain two Focus and return a discarded Low Defense to hand. You still need the next legal Defense window to use that card.',
+  artMode:'object',artCastIds:[],artBrief:'A blank ivory instruction fan rests on a navy felt cushion. One crumpled gray habit sheet is retired into a tiny closed bin while a shield-fold card lifts from a separate discard tray; two brass spending tokens sit beside the cushion. No character is depicted.'+artStyle}),
+ draft({type:'Consumable',...proposal,sourceCatalogId:'DDB-CON-CORE-049',name:'Smoke Bomb',cost:3,focus:0,timing:'Reaction after an Attack is declared against your fighter, before Defense choice',
+  triggerLabel:'OBSCURE THE OPENING STRIKE',limitLabel:'DISCARD FIRST · ONE FIRST STRIKE',rail:[{label:'First strike',value:'−2 AP',role:'power'},{label:'With Rush',value:'Draw 1',role:'utility'}],
+  rules:'Discard 1 other card from hand: the first strike of that Attack gets -2 Attack Power, minimum 0. If you have Rush Order, draw 1 card.',
+  effectProgram:[{trigger:'onPlay',action:'discard',target:'self',amount:1,options:{cost:true,excludeSource:true},then:[{action:'modifyAttackPower',target:'opponent',amount:-2,duration:'boundPendingAttackFirstStrike',options:{minimum:0}},{action:'conditional',conditions:[{kind:'hasStatus',target:'self',status:'Rush Order'}],then:[{action:'draw',target:'self',amount:1}]}]}],runtimeNotes:['Requires the declared-Attack pre-Defense Reaction window and an exact pending Attack ID. Modify its first strike even if the opponent later changes that strike\'s zone. Never retarget later Attack actions or prevent legal targeting.'],
+  tags:['Consumable','Reaction','Attack Power Reduction','Discard','Rush Order Support'],archetypes:['Active Defense','Hand Trade','Tempo Defense'],flavor:'The smoke has excellent coverage and no jurisdiction.',
+  decision:'Spend a second hand card to weaken one opening strike while keeping your ordinary Defense choice available; Rush Order can replace part of the hand cost.',
+  weakness:'Later strikes remain full strength. Two spent hand cards may cost more than the damage prevented, and the smoke grants no untargetability or free Defense.',
+  ruling:'The reduction applies to first-strike Attack Power before normal mitigation and strike caps. Minimum zero does not alter Armor or Guard. This is not a Defense, a Reversal or an off-turn Focus source. Return this to Supply.',
+  example:'Discard a spare Kata to reduce a three-strike Attack\'s first strike from four AP to two. The other two strikes stay at four; with Rush Order you also draw one.',
+  artMode:'object',artCastIds:[],artBrief:'A small navy paper smoke capsule has split along a rust seam, releasing one dense ivory felt cloud across the first of three separate folded practice fists. A discarded gray sheet anchors the capsule, leaving the other two fists unobscured.'+artStyle}),
+ draft({type:'Consumable',...proposal,sourceCatalogId:'DDB-CON-CORE-051',name:'Sparring Dummy',cost:4,focus:0,timing:'Yell',
+  triggerLabel:'FIND THE ATTACK · LEAVE A CREASE',limitLabel:'REVEAL THREE · TAKE ONE ATTACK',rail:[{label:'Select',value:'Attack 1',role:'utility'},{label:'If taken',value:'Crumpled 1',role:'zone'}],
+  rules:'Choose one opposing active fighter. Reveal up to 3 cards from your deck. Put 1 Attack among them into your hand and put the rest on the bottom in any order. If you took an Attack, apply 1 Crumpled to the chosen fighter, to a maximum of 2 stacks.',
+  effectProgram:[{trigger:'onPlay',action:'inspect',target:'self',amount:3,options:{reveal:true,upTo:true,reshuffle:false,bind:'dummyCards',bindOpponentBeforeReveal:true},then:[{action:'choice',options:{operation:'takeRevealedIntoHand',cardType:'Attack',amount:1,upToAvailable:true,from:'dummyCards',bindTakenCount:'dummyAttacksTaken'}},{action:'bottomDeck',target:'self',amount:'remainingRevealedCount',options:{from:'dummyCards',order:'chosen'}},{action:'conditional',conditions:[{kind:'selectedCardCount',value:'dummyAttacksTaken',operator:'gte',amount:1}],then:[{action:'applyStatus',target:'opponent',status:'Crumpled',amount:1}]}]}],runtimeNotes:['Snapshot the chosen opposing fighter before revealing. Take exactly one Attack if one is present, otherwise zero. Track the physical revealed group and actual taken count; this is selection, not draw or an Attack play.'],
+  tags:['Consumable','Reveal','Hand Selection','Crumpled'],archetypes:['Attack Selection','Vulnerability','Topdeck Planning'],flavor:'It teaches openings by retaining a few of its own.',
+  decision:'Turn a shallow look into an Attack and a vulnerability setup, especially after arranging the top of your deck.',
+  weakness:'A reveal without an Attack earns neither a hand card nor Crumpled. It cannot grant an extra Attack action or make a fully mitigated strike Hit.',
+  ruling:'Reveal only available deck cards, with no inspection reshuffle. Bottom every unselected revealed card, never the rest of your hand. Crumpled adds its normal pre-cap damage only on a qualifying strike and consumes on an actual Hit. Return this to Supply.',
+  example:'Reveal a Kata, Defense and Attack. Take the Attack, order the other two on the bottom and crease the bound opponent once. Three Katas would produce no crease.',
+  artMode:'object',artCastIds:[],artBrief:'A squat manila sparring dummy stands on a navy desk base with one deliberate crease across its padded middle. Three blank technique cards fan beside it; the folded-fist card slides forward while a shield and meditation fan tuck beneath a small deck.'+artStyle}),
+ draft({type:'Consumable',...proposal,sourceCatalogId:'DDB-CON-CORE-052',name:'Sizzling Spinach',cost:3,focus:0,timing:'Yell',
+  triggerLabel:'FEED AN EXISTING FIRE',limitLabel:'SCORCH CAP 3 · NEXT FIRST STRIKE',rail:[{label:'Apply',value:'Scorch 1',role:'zone'},{label:'Already burning',value:'+1 AP',role:'power'}],
+  rules:'Choose one opposing active fighter. If they already have Scorch, your next Attack against them this turn gets +1 Attack Power on its first strike. Then apply 1 Scorch to them, to a maximum of 3 stacks.',
+  effectProgram:[{trigger:'onPlay',action:'conditional',conditions:[{kind:'hasStatus',target:'opponent',status:'Scorch'}],then:[{action:'modifyAttackPower',target:'self',amount:1,duration:'nextAttackAgainstBoundFighterThisTurnFirstStrike',options:{consumeOn:'declaration',bindTarget:true}}]},{trigger:'onPlay',action:'applyStatus',target:'opponent',status:'Scorch',amount:1}],runtimeNotes:['Check existing Scorch before this application and bind the power preparation to that same fighter. At three stacks the existing-burn preparation still works, but no fourth stack is created.'],
+  tags:['Consumable','Scorch','Attack Power','Burn Payoff'],archetypes:['Burn','Status Aggro'],flavor:'The nutritional value is mostly momentum and a hot pan.',
+  decision:'Seed a clean opponent with burn, or follow an earlier supplier to earn a small immediate attack bonus alongside the bounded refresh.',
+  weakness:'A fresh target grants no AP bonus, and the preparation needs a later Attack against that exact fighter. Scorch damage waits for Honor.',
+  ruling:'Applying Scorch strips Laminate without tear damage, even at its stack cap, and refreshes the shared two-future-Honor counter. The AP preparation expires at Hide and only affects one first strike. Return this to Supply.',
+  example:'Against one Scorch, prepare +1 AP and raise them to two Scorch. Against a clean opponent, apply one Scorch and prepare no AP.',
+  artMode:'object',artCastIds:[],artBrief:'Three folded teal spinach leaves sizzle on a tiny rust paper pan. One bright orange steam curl joins an existing burn curl above an opposing manila pad, and a small ivory practice fist waits at the pan\'s handle.'+artStyle}),
+ draft({type:'Consumable',...proposal,sourceCatalogId:'DDB-CON-CORE-053',name:'Sports Drink',cost:2,focus:0,timing:'Yell',
+  triggerLabel:'LET THE COURIER RUN THROUGH',limitLabel:'NEXT ATTACK · NORMAL FLOW LIMIT',rail:[{label:'Next Attack',value:'Flow',role:'combo'},{label:'With Rush',value:'+1 AP',role:'power'}],
+  rules:'Your next Attack this turn gains Flow. If you have Rush Order now, that Attack also gets +1 Attack Power on its first strike.',
+  effectProgram:[{trigger:'onPlay',action:'grantFlow',target:'self',amount:1,duration:'nextAttackThisTurn',options:{bind:'sportsAttack',consumeOn:'declaration',normalFlowLimit:true,drawAfterAttackResolve:true}},{trigger:'onPlay',action:'conditional',conditions:[{kind:'hasStatus',target:'self',status:'Rush Order'}],then:[{action:'modifyAttackPower',target:'self',amount:1,duration:'boundSportsAttackFirstStrike'}]}],runtimeNotes:['Both preparations attach to the same next Attack. Snapshot Rush Order on this play; losing it later does not erase the earned AP, while gaining it later does not create the AP. Flow retains its normal turn allowance.'],
+  tags:['Consumable','Flow','Rush Order Support','Attack Power'],archetypes:['Flow','Tempo Aggro','Attack Draw'],flavor:'For hydration at an unnecessarily professional pace.',
+  decision:'Use it before the turn\'s first Flow Attack to replace the drink through that Attack, with Rush Order rewarding prior setup.',
+  weakness:'No Attack means no Flow draw or power. A spent Flow allowance leaves only the possible AP bonus; the drink grants neither Rush Order nor a second Flow allowance.',
+  ruling:'Spend the preparation at the next actual Attack declaration and expire it at Hide if unused. Flow draws after the whole Attack under its existing limit, never per strike. Return this to Supply.',
+  example:'With Rush Order and unused Flow, the next jab gains one first-strike AP and normal Flow. After the jab resolves, its one Flow draw can replace this drink.',
+  artMode:'object',artCastIds:[],artBrief:'A translucent teal sports bottle pours one arcing ivory paper stream along a rust courier envelope toward a folded practice fist. A single blank card waits at the stream\'s end; the envelope is open and empty of extra cards.'+artStyle}),
+ draft({type:'Consumable',...proposal,sourceCatalogId:'DDB-CON-CORE-054',name:'Sweat Towel',cost:3,focus:0,timing:'Yell',
+  triggerLabel:'UNPIN · FOLD THE NEXT LESSON',limitLabel:'OPTIONAL KATA COST · DRAW TWO',rail:[{label:'Clear',value:'Stapled',role:'utility'},{label:'Bottom Kata',value:'Draw 2',role:'power'}],
+  rules:'Remove Stapled from your fighter. Then you may put 1 Kata from your hand on the bottom of your deck as a cost to draw 2 cards.',
+  effectProgram:[{trigger:'onPlay',action:'removeStatus',target:'self',status:'Stapled',amount:1},{trigger:'onPlay',action:'choice',options:{operation:'optionalCost',cost:{action:'bottomDeck',target:'self',amount:1,options:{from:'hand',cardType:'Kata',excludeSource:true,cost:true}}},then:[{action:'draw',target:'self',amount:2}]}],runtimeNotes:['The then branch executes only if the optional typed bottom-deck cost was paid. This is a Kata hand trade, not a Kata play, discard, Focus source or discard-pile retrieval.'],
+  tags:['Consumable','Stapled','Cleanse','Kata Support','Bottom-Deck','Draw'],archetypes:['Status Answer','Kata Engine','Cycling'],flavor:'Absorbs sweat, embarrassment and one badly scheduled lesson.',
+  decision:'Escape a known attack zone, then trade an unneeded Kata for two fresh options while keeping that lesson in your deck.',
+  weakness:'Two draws require a real Kata in hand. The towel and traded card offset those draws, so selection does not create net hand advantage.',
+  ruling:'Clear Stapled even if you decline or cannot pay the optional Kata cost. Pay the placement before drawing through normal reshuffles. The Kata may be drawn again if your deck is sufficiently short. Return this to Supply.',
+  example:'Remove Stapled, bottom a spare breathing Kata and draw two. If no Kata is in hand, remove Stapled and draw nothing.',
+  artMode:'object',artCastIds:[],artBrief:'An ivory felt sweat towel pulls a loose brass staple out of a folded manila sleeve. Its other corner neatly folds a blank meditation-fan card beneath a small navy deck, from which two clean cards lift forward.'+artStyle}),
+ draft({type:'Consumable',...proposal,sourceCatalogId:'DDB-CON-CORE-055',name:'Paper-Seam Sweatband',cost:4,focus:0,timing:'Yell',
+  triggerLabel:'CATCH SWEAT · LEAVE A CUT',limitLabel:'NEXT ATTACK · HIT OR NO-HIT',rail:[{label:'First Hit',value:'Draw 1',role:'utility'},{label:'No Hit',value:'Cut 1',role:'zone'}],
+  rules:'Your next Attack this turn draws 1 card on its first Hit. If that Attack has no Hit, apply 1 Paper Cut to its defender after it resolves, to a maximum of 2 stacks.',
+  effectProgram:[{trigger:'onPlay',action:'choice',options:{operation:'registerNextAttackPreparation',consumeOn:'declaration',bind:'sweatbandAttack',bindDefenderOnDeclaration:true,expires:'thisHide',effects:[{trigger:'onHit',action:'draw',target:'self',amount:1,conditions:[{kind:'boundPreparedAttackFirstHit'}],limit:{per:'boundAttack',count:1}},{trigger:'afterResolve',action:'conditional',conditions:[{kind:'boundPreparedAttackHadNoHit'}],then:[{action:'applyStatus',target:'opponent',status:'Paper Cut',amount:1}]}]}}],runtimeNotes:['Register one action-wide Hit latch and bind that Attack\'s original defender. Evaluate no-Hit only after all strikes and reactions; the two rewards are mutually exclusive, including when Barrier absorbs a strike.'],
+  tags:['Consumable','Paper Cut','Draw','Attack Preparation'],archetypes:['Aggro Draw','Block Pressure','Status Pressure'],flavor:'Comfortable until the paperwork rubs the other way.',
+  decision:'Prepare one Attack to replace the band on a Hit or leave an attack tax when the defender successfully Blocks the entire action.',
+  weakness:'No AP or piercing helps the Attack land. Blocking denies the draw, the Cut never deals strike damage, and abandoning the Attack wastes the preparation.',
+  ruling:'Only the first actual Hit draws, not every Hit or strike. A wholly Blocked legal Attack applies the Cut once after resolution; no Attack means no Cut. Preparation expires at Hide, and the returned source need not remain in play. Return this to Supply.',
+  example:'A two-strike Attack Hits once: draw one and apply no Cut. If both strikes are Blocked, draw nothing and apply one Cut to its bound defender.',
+  artMode:'object',artCastIds:[],artBrief:'A rust felt sweatband forms a small ring around a blank training pad. Its crisp ivory paper seam catches the pad\'s shield-fold corner, while one clean card peeks out from the opposite side of the ring. No limb wears it.'+artStyle}),
+ draft({type:'Consumable',...proposal,sourceCatalogId:'DDB-CON-CORE-056',name:'Tiger Balm',cost:3,focus:0,timing:'Yell',
+  triggerLabel:'SMOOTH ONE REAL PROBLEM',limitLabel:'CHOOSE ONE STATUS · NEXT FIRST STRIKE',rail:[{label:'Clear',value:'Crease / Spill / Seal',role:'utility'},{label:'If removed',value:'+1 AP',role:'power'}],
+  rules:'Choose one: remove all Crumpled, Wet Floor or Laminate from your fighter. If a stack or token was removed, your next Attack this turn gets +1 Attack Power on its first strike.',
+  effectProgram:[{trigger:'onPlay',action:'choice',options:{operation:'chooseMode',modes:[{id:'crease',effects:[{action:'removeStatus',target:'self',status:'Crumpled',amount:'all',options:{bindRemovedCount:'balmRemoved'}}]},{id:'spill',effects:[{action:'removeStatus',target:'self',status:'Wet Floor',amount:1,options:{bindRemovedCount:'balmRemoved'}}]},{id:'seal',effects:[{action:'removeStatus',target:'self',status:'Laminate',amount:1,options:{bindRemovedCount:'balmRemoved'}}]}]},then:[{action:'conditional',conditions:[{kind:'removedStackCount',value:'balmRemoved',operator:'gt',amount:0}],then:[{action:'modifyAttackPower',target:'self',amount:1,duration:'nextAttackThisTurnFirstStrike'}]}]}],runtimeNotes:['Execute exactly one named mode, resetting its removed-count binding for this source. Laminate removal preserves the normal reapplication lock and grants no tear damage.'],
+  tags:['Consumable','Crumpled','Wet Floor','Laminate','Cleanse','Attack Power'],archetypes:['Status Answer','Aggro Recovery'],flavor:'Three approved uses. One extremely determined little tin.',
+  decision:'Choose the penalty that most obstructs your next attack, earning a small counterpunch only when cleanup actually happened.',
+  weakness:'The modes are exclusive. It cannot remove poison, Scorch, Paper Cut, Stapled or Denied, and using it while clean grants no AP.',
+  ruling:'Removing all Crumpled can clear two stacks but still prepares only one AP. Wet Floor cleanup changes no initiative order; Laminate cleanup keeps its lock. Preparation is spent at the next Attack declaration or expires at Hide. Return this to Supply.',
+  example:'Choose Laminate, remove the wrapper without tear damage and prepare +1 AP. Your existing Wet Floor remains because only one status was selected.',
+  artMode:'object',artCastIds:[],artBrief:'A squat rust balm tin has three physical folded-paper applicators beside it: one smooths a crease, one blots a blue spill and one lifts a clear sleeve. Only the sleeve applicator carries balm; the other two remain clean and unused. No icons or labels.'+artStyle}),
+ draft({type:'Consumable',...proposal,sourceCatalogId:'DDB-CON-CORE-057',name:'Vitamins',cost:4,focus:0,timing:'Yell',
+  triggerLabel:'REWARD A VARIED ROUTINE',limitLabel:'EARLIER TYPES ONLY · MAX FOUR HP',rail:[{label:'Per type',value:'Recover 1',role:'power'},{label:'Three types',value:'Draw 1',role:'utility'}],
+  rules:'Recover 1 HP for each different printed card type you played earlier this turn, to a maximum of 4 HP recovered and never above Max HP. If at least 3 different types qualify, draw 1 card.',
+  effectProgram:[{trigger:'onPlay',action:'heal',target:'self',amount:{kind:'distinctEarlierPlayedPrintedTypesThisTurn',maximum:4},options:{maxHP:true,consciousOnly:true,excludeSource:true}},{trigger:'onPlay',action:'conditional',conditions:[{kind:'distinctEarlierPlayedPrintedTypesThisTurn',operator:'gte',value:3}],then:[{action:'draw',target:'self',amount:1}]}],runtimeNotes:['Snapshot distinct printed card types from this controller\'s actual earlier plays this turn, before Vitamins is played. Repeated strikes, reveals, Defense Practice and retrieval do not add plays or types. Clamp healing to four; type threshold is independent of actual recovery.'],
+  tags:['Consumable','Recovery','Draw','Mixed Types'],archetypes:['Mixed Deck','Sequence Payoff','Aggro Sustain'],flavor:'One of each. Repeating the same flavor does not count.',
+  decision:'Sequence several useful card types before taking the supplement to earn bounded recovery and a replacement card.',
+  weakness:'A hand full of one type gives little recovery and no draw. Playing it first does nothing, and it cannot help before your own Yell window.',
+  ruling:'Count types, not the number of cards or strikes. Earlier Consumables count as one type; this copy contributes none to its own check. At full HP, three prior types still earn one draw. Return this to Supply; no revival.',
+  example:'After an Attack, Kata and another Consumable this turn, recover three HP and draw one. Three earlier Attacks count as only one type and recover one HP.',
+  artMode:'object',artCastIds:[],artBrief:'Four different geometric paper vitamin tablets sit in a small ivory daily tray. Three nearby blank cards fold as a fist, meditation fan and little supply parcel, while one clean replacement card rests beneath the tray. No markings or text.'+artStyle}),
+ draft({type:'Consumable',...proposal,sourceCatalogId:'DDB-CON-CORE-059',name:'Water Balloon',cost:3,focus:0,timing:'Yell',
+  triggerLabel:'TRADE HEAT FOR A SPILL',limitLabel:'SAME FIGHTER · ONE SCORCH REMOVAL',rail:[{label:'Apply',value:'Wet Floor',role:'zone'},{label:'Remove Scorch',value:'Draw 1',role:'utility'}],
+  rules:'Apply Wet Floor to one opposing active fighter. If they have Scorch, remove 1 Scorch from them and draw 1 card.',
+  effectProgram:[{trigger:'onPlay',action:'applyStatus',target:'opponent',status:'Wet Floor',amount:1},{trigger:'onPlay',action:'conditional',conditions:[{kind:'hasStatus',target:'opponent',status:'Scorch'}],then:[{action:'removeStatus',target:'opponent',status:'Scorch',amount:1,options:{preserveRemainingCounter:true},then:[{action:'draw',target:'self',amount:1}]}]}],runtimeNotes:['Bind both status steps to one opposing fighter. The draw requires actually removing their Scorch; never exchange a different fighter\'s burn. Remaining Scorch keeps its existing Honor counter.'],
+  tags:['Consumable','Wet Floor','Scorch Removal','Draw','Status Cash-Out'],archetypes:['Tempo Control','Burn Conversion','Cycling'],flavor:'An effective extinguisher with an unfortunate follow-up hazard.',
+  decision:'Give up a point of ongoing burn pressure to replace the balloon and open Speed and Character DEF, or use it alone for the spill.',
+  weakness:'The opponent benefits from the Scorch removal. Against a clean target it offers no draw, and an existing Wet Floor gains no second penalty.',
+  ruling:'Apply nonstacking Wet Floor before checking Scorch. The spill lasts through the target controller\'s next turn and never reorders initiative. Removing the last Scorch also clears its counter. Return this to Supply.',
+  example:'Against two Scorch, apply Wet Floor, reduce burn to one and draw one. Against no Scorch, apply only Wet Floor and draw nothing.',
+  artMode:'object',artCastIds:[],artBrief:'A pale-blue paper water balloon bursts over one orange burn curl on an opposing ivory pad. One of two burn curls flattens into a puddle while a single clean card rides the splash; the second curl remains above the wet surface.'+artStyle}),
+ draft({type:'Consumable',...proposal,sourceCatalogId:'DDB-CON-CORE-060',name:'Water Bottle',cost:2,focus:1,timing:'Yell',
+  triggerLabel:'DRY THE ROUTE · PLAN THE DECK',limitLabel:'INSPECT THREE · NO DRAW',rail:[{label:'Clear',value:'Wet Floor',role:'utility'},{label:'Inspect',value:3,role:'power'}],
+  rules:'Remove Wet Floor from your fighter. Inspect up to 3 cards from your deck and put them back on top in any order. If Wet Floor was removed, you may put 1 inspected card on the bottom instead.',
+  effectProgram:[{trigger:'onPlay',action:'removeStatus',target:'self',status:'Wet Floor',amount:1,options:{bindRemovedCount:'bottleSpillRemoved'}},{trigger:'onPlay',action:'inspect',target:'self',amount:3,options:{upTo:true,reshuffle:false,reveal:false,bind:'bottleCards'},then:[{action:'conditional',conditions:[{kind:'statusActuallyRemoved',target:'self',status:'Wet Floor',value:'bottleSpillRemoved'}],then:[{action:'choice',options:{operation:'orderInspectedCards',from:'bottleCards',top:'allRemaining',bottom:{min:0,max:1},hand:0}}],else:[{action:'choice',options:{operation:'orderInspectedCards',from:'bottleCards',top:'all',bottom:0,hand:0}}]}]}],runtimeNotes:['Inspect only available deck cards, without reshuffling. orderInspectedCards must use this exact inspected group and cannot draw or discard; the optional one-card bottom route requires the recorded successful cleanup.'],
+  tags:['Consumable','Wet Floor','Cleanse','Inspect','Topdeck Planning','Bottom-Deck'],archetypes:['Status Answer','Topdeck Planning','Economy'],flavor:'For a clear head and a floor with fewer opinions.',
+  decision:'Use its printed Focus while arranging a known draw or reveal, with actual spill cleanup earning one deeper selection option.',
+  weakness:'No hand replacement or HP recovery. With no draw or reveal follow-up, ordering cards may do little this turn; a shuffle can erase the plan.',
+  ruling:'Take no inspected cards into hand. Cleanup affects only your fighter and changes no initiative order. Return every inspected card to a legal deck position, then return this bottle to Supply.',
+  example:'Clear Wet Floor, inspect an Attack, Junk and Kata, bottom the Junk and top the other two in the desired order. Without the spill, all three must return on top.',
+  artMode:'object',artCastIds:[],artBrief:'An ivory water bottle stands on a neatly folded teal towel that has absorbed a small floor spill. Three blank cards lean against the bottle in a tidy stack; one gray card is tucked beneath the stack while a folded fist sits on top.'+artStyle}),
+ draft({type:'Consumable',...proposal,sourceCatalogId:'DDB-CON-CORE-061',name:'Weighted Vest',cost:3,focus:0,timing:'Yell',
+  triggerLabel:'BRACE THE WORN SEAM',limitLabel:'ONCE PER TURN · ARMOR CONDITION +8',rail:[{label:'Discard',value:'Attack 1',role:'utility'},{label:'Repair',value:'8 points',role:'power'}],
+  rules:'Once per turn across copies. Discard 1 Attack from hand: repair up to 8 condition points on one equipped, unbroken Armor you control, capped at its original 100 condition, then remove 1 Crumpled from your fighter.',
+  effectProgram:[{trigger:'onPlay',action:'discard',target:'self',amount:1,limit:{per:'turn',count:1,scope:'playerAndCatalog'},options:{cost:true,from:'hand',cardType:'Attack',excludeSource:true,prevalidateEquipment:{owner:'self',equipped:true,type:'Armor',unbroken:true,missingCondition:true,bind:'vestArmor'}},then:[{action:'repair',target:'chosenEquipment',amount:8,options:{targetBinding:'vestArmor',conditionScale:100,maximum:100,unbrokenOnly:true,equippedOnly:true,type:'Armor',naturalWear:false}},{action:'removeStatus',target:'self',status:'Crumpled',amount:1}]}],runtimeNotes:['Select one equipped Armor instance with condition strictly between zero and 100 before paying the typed Attack cost. The eight-point repair is on the hidden initial-100 scale, not eight small legacy DUR units. Never roll wear for this external repair or move, ready, upgrade, replace, reset or revive an item.'],
+  tags:['Consumable','Repair','Discard','Armor','Crumpled','Cleanse'],archetypes:['Equipment Sustain','Hand Trade','Fortress'],flavor:'The extra weight is mostly reinforcement and overdue maintenance.',
+  decision:'Give up a live Attack to preserve worn Armor and smooth one vulnerability stack before the next incoming Hit.',
+  weakness:'Only equipped, damaged, unbroken Armor qualifies. The repair is smaller than one Office Grade use\'s wear and does not guarantee survival of the next condition roll.',
+  ruling:'Validate the Armor and shared turn limit before payment. Repair never exceeds 100 and preserves instance, quality, exhaustion and attachments. Scrap, broken items and full-condition Armor are illegal targets; removing Crumpled does not change Guard. Return this to Supply.',
+  example:'Discard a jab to repair an equipped Armor from hidden condition 67 to 75 and remove one Crumpled. An Armor at 97 gains only three points; a broken copy in Scrap cannot be chosen.',
+  artMode:'object',artCastIds:[],artBrief:'An ivory weighted training vest is folded around a worn navy paper chest plate, bracing one small frayed seam with rust felt pockets. A discarded fist-fold card lies on the repair mat. Show modest reinforcement of the same battered plate, with no gauge, numbers or new duplicate.'+artStyle}),
+ draft({type:'Consumable',...proposal,sourceCatalogId:'DDB-CON-CORE-062',name:'Pocket Yoyo',cost:3,focus:0,timing:'Yell',
+  triggerLabel:'PULL A SHELL INTO A CREASE',limitLabel:'ONE BARRIER · CRUMPLED CAP 2',rail:[{label:'Remove',value:'Barrier 1',role:'utility'},{label:'If removed',value:'Crumpled 1',role:'zone'}],
+  rules:'Remove 1 Barrier from one opposing active fighter. If a stack was removed, apply 1 Crumpled to them, to a maximum of 2 stacks. Otherwise, draw 1 card, then discard 1 card.',
+  effectProgram:[{trigger:'onPlay',action:'removeStatus',target:'opponent',status:'Barrier',amount:1,options:{bindRemovedCount:'yoyoBarrierRemoved'},then:[{action:'conditional',conditions:[{kind:'statusActuallyRemoved',target:'opponent',status:'Barrier',value:'yoyoBarrierRemoved'}],then:[{action:'applyStatus',target:'opponent',status:'Crumpled',amount:1}],else:[{action:'draw',target:'self',amount:1},{action:'discard',target:'self',amount:1}]}]}],runtimeNotes:['Bind one opposing fighter and the actual removed-Barrier count. At the Crumpled cap, successful Barrier removal still chooses the crease branch and never earns the fallback cycle.'],
+  tags:['Consumable','Barrier Removal','Crumpled','Cycling'],archetypes:['Anti-Fortress','Vulnerability','Hand Selection'],flavor:'The return string brings back one very specific problem.',
+  decision:'Convert part of a defensive reserve into vulnerability, or cycle a hand card when the opponent has no shell to catch.',
+  weakness:'Removes only one Barrier, leaves Armor and Guard intact, and grants no immediate HP damage. Crumpled cannot turn a fully mitigated strike into a Hit.',
+  ruling:'Barrier removal is an effect, not a required payment, so a clean opponent still permits fallback cycling. Crumpled adds its normal pre-cap and pre-Barrier damage on a qualifying strike and consumes only on an actual Hit. Return this to Supply.',
+  example:'An opponent has two Barrier and no Crumpled. Pull away one Barrier and give them one Crumpled, leaving one Barrier. Against zero Barrier, draw then discard instead.',
+  artMode:'object',artCastIds:[],artBrief:'A rust pocket yoyo on an ivory paper string hooks one navy shell-shaped Barrier tab away from a manila practice sleeve. The taut string leaves a single sharp crease in the sleeve while a second shell tab remains intact. No hands, person or background.'+artStyle})
+];
+
+// This is an authoring sidecar, not a running rules engine. The final pass only
+// makes shared semantics and disposal explicit; it never infers effects from text.
+const statusSemantics={
+ 'Ink Blot':{cap:3,honor:'lose HP equal to current stacks, then remove one',damage:'direct status HP loss; bypass Barrier, Armor and Guard; no Momentum',healingPenalty:false},
+ Scorch:{cap:3,futureHonorTicks:2,refresh:'shared two-future-Honor counter',onApply:'remove Laminate without tear damage, including when Scorch is capped'},
+ Laminate:{cap:1,speed:-2,nextAttack:'first-strike AP -2, never an Attack ban',tear:'normal actual-Hit +1',respectReapplicationLock:true},
+ Stapled:{cap:1,zone:'record one legal zone; reapplication replaces the recorded zone',escape:'existing discard escape',expiry:'existing next-Attack/expiry rule'},
+ Denied:{cap:1,effect:'next positive printed own-turn Focus gain -1; consume once',expiry:'affected controller next-turn expiry',cancelPlay:false,affectsBonusFocus:false},
+ 'Paper Cut':{cap:2,effect:'tax each actual Attack card play once, then consume one stack; never per strike',expiry:'existing bounded combat-v3 expiry'},
+ 'Wet Floor':{cap:1,speed:-2,characterDEF:-1,minimumCharacterDEF:0,expiry:'end of affected controller next turn',reorderInitiative:false},
+ Barrier:{cap:3,effect:'absorb strike damage after strike cap; no direct/status HP absorption',expiry:'end of affected controller next turn'},
+ 'Rush Order':{cap:1,speed:2,futureInitiateDraws:1,refreshSpentDraw:false,removeCancelsUnusedDraw:true,expiry:'end of affected controller next turn',restoreTempo:false,reorderInitiative:false},
+ Crumpled:{cap:2,effect:'next qualifying strike vulnerability +1 per stack before strike cap and Barrier; never makes a fully mitigated strike Hit',consume:'all stacks on next actual Hit',guardPenalty:0}
+};
+const simplePredicates=new Set(['hasStatus','previousHadStatus','attackZone','attackTag','attackHit','attackBlocked','hasEquipment','hasJunk','hasTempo','firstAttack','firstDefense','ownTurn','cardType','missingHP']);
+const destroyedSources=new Set(['DDB-CON-CORE-007','DDB-CON-CORE-012']);
+function completeProgram(value){
+ if(Array.isArray(value))return value.map(completeProgram);
+ if(!value||typeof value!=='object')return value;
+ const node=Object.fromEntries(Object.entries(value).map(([key,child])=>[key,completeProgram(child)]));
+ if(node.action==='applyStatus'){
+  const contract=statusSemantics[node.status];
+  if(!contract)throw Error('Unknown proposed status '+node.status);
+  node.options={...contract,...node.options,cap:contract.cap};
+ }
+ if(node.action==='heal')node.options={...node.options,maxHP:true,consciousOnly:true};
+ if(node.action==='gainFocus')node.conditions=[...(node.conditions??[]),{kind:'ownTurn'}];
+ return node;
+}
+function proposedRequirements(value,result={predicates:new Set(),operations:new Set()}){
+ if(Array.isArray(value)){for(const child of value)proposedRequirements(child,result);return result;}
+ if(!value||typeof value!=='object')return result;
+ if(Array.isArray(value.conditions))for(const condition of value.conditions)if(!simplePredicates.has(condition.kind))result.predicates.add(condition.kind);
+ if(value.action==='choice'&&value.options?.operation)result.operations.add(value.options.operation);
+ for(const child of Object.values(value))proposedRequirements(child,result);
+ return result;
+}
+export const designs=authored.map(card=>{
+ if(!Array.isArray(card.effectProgram)||card.effectProgram.length===0)throw Error('Missing proposed effect program '+card.sourceCatalogId);
+ const destroy=destroyedSources.has(card.sourceCatalogId);
+ const disposal=destroy
+  ?{trigger:'afterResolve',action:'destroySource',target:'source',options:{afterSourceCardResolution:true}}
+  :{trigger:'afterResolve',action:'choice',target:'source',options:{operation:'returnSourceToSupply',afterSourceCardResolution:true}};
+ const effectProgram=completeProgram([...card.effectProgram,disposal]);
+ const needed=proposedRequirements(effectProgram);
+ return {...card,effectProgram,supplyDisposition:destroy?'Destroy':'Return to Supply',runtimeNotes:[
+  ...(card.runtimeNotes??[]),
+  'All programs are unimplemented proposals for parent review, including the source-disposal operation. No runtime or match-balance verification is claimed.',
+  'Bind legal fighter/item instances before costs; keep delayed callbacks after source disposal and never transfer fighter effects to a KO replacement. Paid cards grant no printed Focus, play triggers or ordinary discard-for-Focus rewards.',
+  'Only normal own-turn play earns the model printed Focus once; effectProgram gainFocus nodes are bonus gains restricted to own turn. Reactions grant no printed Focus, Defense permission or Momentum.',
+  ...(needed.predicates.size?['Proposed predicates requiring explicit runtime support: '+[...needed.predicates].sort().join(', ')+'.']:[]),
+  ...(needed.operations.size?['Proposed choice operations requiring explicit runtime support: '+[...needed.operations].sort().join(', ')+'.']:[])
+ ]};
+});

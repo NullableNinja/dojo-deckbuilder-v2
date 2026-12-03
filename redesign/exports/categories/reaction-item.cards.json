@@ -250,20 +250,19 @@
         "Focus Value": 0,
         "Zone": "—",
         "Timing": "Reaction · window before your Market payment",
-        "Rules Text": "Before paying for a Market purchase, you may open a Reaction Window. Destroy this in that window: ignore Red Tape's surcharge for that purchase. If you buy it, put the bought card on top of your deck instead of in discard.",
-        "Flavor Text": "This coupon has permission to annoy the coupon department.",
+        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+        "Flavor Text": "",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Use a concrete prepayment window to override one acquisition's surcharge and route that purchased card to your next draw.",
-        "Playtest Focus": "Does not supply Focus, waive the printed price or help a Combo lesson. The bought card goes to the deck, not directly to hand.",
-        "Trigger / Requirement": "OVERRIDE THE SURCHARGE",
-        "Limit": "DESTROY BEFORE PAYMENT",
+        "Design Purpose": "This slot is reserved while its replacement is finished.",
+        "Playtest Focus": "Not ready for playtesting.",
+        "Trigger / Requirement": "DESIGN REVISION PENDING",
+        "Limit": "NOT PLAYABLE YET",
         "Guard": "0"
       },
       "buildPaths": [
-        "Anti-Tax",
-        "Purchase Setup"
+        "Revision pending"
       ],
       "rulesVersion": "v2.3",
       "name": "Emergency Coupon Override",
@@ -274,13 +273,10 @@
       "focusValue": 0,
       "zone": "—",
       "timing": "Reaction · window before your Market payment",
-      "rulesText": "Before paying for a Market purchase, you may open a Reaction Window. Destroy this in that window: ignore Red Tape's surcharge for that purchase. If you buy it, put the bought card on top of your deck instead of in discard.",
-      "flavorText": "This coupon has permission to annoy the coupon department.",
+      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+      "flavorText": "",
       "tags": [
-        "Reaction Item",
-        "Market",
-        "Red Tape",
-        "Top Deck"
+        "Revision pending"
       ],
       "stats": {
         "Guard": "0"
@@ -658,7 +654,7 @@
         "Focus Value": 0,
         "Zone": "Any",
         "Timing": "Reaction · strike targeting you",
-        "Rules Text": "Reaction to a strike targeting you. Destroy this: after that strike resolves, if your fighter is conscious, gain Rush Order. If it Hit, also apply 1 Dog-Eared to your fighter, to the status maximum of 2.",
+        "Rules Text": "Reaction to a strike targeting you. Destroy this: after that strike resolves, if your fighter is conscious, gain Rush Order. If it Hit, also apply 1 Crumpled to your fighter, to the status maximum of 2.",
         "Flavor Text": "Temporary confidence. The weak spot lasts just as long.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -666,7 +662,7 @@
         "Design Purpose": "Commit to a delayed adrenaline pass before seeing the result, earning haste but advertising a weak spot if the blow gets through.",
         "Playtest Focus": "Provides no protection against the current strike. A Hit adds vulnerability, and a KO gives no Rush Order or rescue.",
         "Trigger / Requirement": "WEAR THE RUSH",
-        "Limit": "DESTROY · RISK DOG-EARED",
+        "Limit": "DESTROY · RISK Crumpled",
         "Guard": "0"
       },
       "buildPaths": [
@@ -682,12 +678,12 @@
       "focusValue": 0,
       "zone": "Any",
       "timing": "Reaction · strike targeting you",
-      "rulesText": "Reaction to a strike targeting you. Destroy this: after that strike resolves, if your fighter is conscious, gain Rush Order. If it Hit, also apply 1 Dog-Eared to your fighter, to the status maximum of 2.",
+      "rulesText": "Reaction to a strike targeting you. Destroy this: after that strike resolves, if your fighter is conscious, gain Rush Order. If it Hit, also apply 1 Crumpled to your fighter, to the status maximum of 2.",
       "flavorText": "Temporary confidence. The weak spot lasts just as long.",
       "tags": [
         "Reaction Item",
         "Rush Order",
-        "Dog-Eared"
+        "Crumpled"
       ],
       "stats": {
         "Guard": "0"

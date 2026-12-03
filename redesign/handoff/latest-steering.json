@@ -11,7 +11,10 @@
     "Keep approved Material/papercraft style and41existing fighters. Keep the local website running and expose actual completed work for inspection.",
     "Continue included image generation only; never silently switch to a paid API. Refresh handoff every100–125new unique fully complete cards; rerenders do not earn duplicate credit."
   ],
-  "openQuestion": "Ink Blot: user was asked whether this should be bounded poison DOT or healing-reduction-only. Read the actual answer before locking its rules; progress independent work meanwhile.",
+  "settledInkBlot": "User chose bounded poison damage over time. Provisional cap3; at each Honor lose HP equal to stacks, then remove1. No healing penalty.",
+  "activeWorkspace": "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2",
+  "latestOrder": ["Settle creative card details", "Build every compatible card JSON", "Connect JSON to /redesign/index.html", "Generate illustrations and card PNGs", "Supply separate art and card-back data"],
+  "migration": "All3866oldprojectfiles verified and history bundle saved in review/migration-2026-12-02. Automatic approval blocked deleting old folder; it remains as an inactive duplicate. Continue only in v2.",
   "currentStateAtSteering": {"savedDrafts":590,"renderedUniqueCards":184,"independentIllustrations":192,"combatV2Pilots":12,"completeLibrary":false},
   "firstWork": "Model durability risks, plan adequate status density in the434-card ordinary Market, remove obsolete status dependencies through real redesign, finish56remainingConsumables and expand artwork/runtime integration. No new full-library completion claims from a tag or minimum-role map."
 }

@@ -48,3 +48,6 @@ next-env.d.ts
 /reports/*
 /docs/production/starter-experiment/.build/
 /offline-package/
+
+# Verified local migration backup; keep the 1.4 GB history bundle out of Git.
+/review/migration-2026-12-02/*.bundle

@@ -79,22 +79,23 @@
         "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "Mid",
-        "Timing": "Initiate · Equip; after your Consumable",
-        "Rules Text": "Chest. Mid Armor DEF 1. Once during your Yell, after using a Consumable, you may exhaust this to set aside 1 card from hand. Add that card to your hand after this turn's Hide draw.",
+        "Timing": "Initiate · Equip; printed triggers",
+        "Rules Text": "Chest. Mid Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. Once during your Yell, after you use a Consumable, exhaust this: set aside 1 card from hand and return it after this turn's normal Hide draw.",
         "Flavor Text": "The pocket is for leftovers, including tomorrow's defense.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Use lunch as the moment to pocket a valuable guard for the next hand instead of spending it this Yell.",
-        "Playtest Focus": "Requires an actual Consumable use and gives up the stored option until Hide. High and Low ignore the apron.",
-        "Trigger / Requirement": "SAVE THE WRAPPER",
-        "Limit": "ONCE/TURN",
+        "Design Purpose": "Use a lunch item to protect one chosen card through the hand reset.",
+        "Playtest Focus": "Requires an actual Consumable use and leaves the saved card unavailable for the rest of this Yell.",
+        "Trigger / Requirement": "SAVE THE LEFTOVER OPTION",
+        "Limit": "SHARED ONCE / TURN",
         "Guard": "1",
         "Slot": "Chest",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "buildPaths": [
-        "Consumable Support",
+        "Lunch Engine",
         "Hand Planning"
       ],
       "rulesVersion": "v2.3",
@@ -105,18 +106,19 @@
       "fpCost": 3,
       "focusValue": 1,
       "zone": "Mid",
-      "timing": "Initiate · Equip; after your Consumable",
-      "rulesText": "Chest. Mid Armor DEF 1. Once during your Yell, after using a Consumable, you may exhaust this to set aside 1 card from hand. Add that card to your hand after this turn's Hide draw.",
+      "timing": "Initiate · Equip; printed triggers",
+      "rulesText": "Chest. Mid Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. Once during your Yell, after you use a Consumable, exhaust this: set aside 1 card from hand and return it after this turn's normal Hide draw.",
       "flavorText": "The pocket is for leftovers, including tomorrow's defense.",
       "tags": [
         "Armor",
         "Consumable",
-        "Set Aside"
+        "Reserve"
       ],
       "stats": {
         "Guard": "1",
         "Slot": "Chest",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Item Deck",
@@ -124,7 +126,7 @@
       "catalogId": "DDB-DEQ-CORE-002",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-23-bubble-wrap-gi",
@@ -136,25 +138,26 @@
       "lineage": null,
       "fpCost": 4,
       "chiCost": null,
-      "focusValue": 1,
+      "focusValue": 0,
       "zone": "Any",
-      "timing": "Initiate · Equip; Reaction to a strike targeting you",
-      "rulesText": "Chest. Any Armor DEF 1. Once/round in a strike's Reaction Window, exhaust this and discard 1 card: gain 2 Barrier, to the status maximum of 3.",
+      "timing": "Initiate · Equip; printed triggers",
+      "rulesText": "Chest. Any Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. Once/round in an incoming strike's Reaction Window, exhaust this and discard 1 card: gain 2 Barrier.",
       "flavorText": "Every pop is a tiny resignation letter.",
       "tags": [
         "Armor",
         "Barrier",
         "Discard",
-        "Exhaust"
+        "Any Armor"
       ],
       "buildPaths": [
-        "Fortress",
-        "Hand Commitment"
+        "Paid Protection",
+        "Hand Defense"
       ],
       "stats": {
         "Guard": "1",
         "Slot": "Chest",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Flimsy"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -166,28 +169,29 @@
         "Subtype": "Defense Equipment",
         "Category": "Armor",
         "Focus Cost": 4,
-        "Focus Value": 1,
+        "Focus Value": 0,
         "Zone": "Any",
-        "Timing": "Initiate · Equip; Reaction to a strike targeting you",
-        "Rules Text": "Chest. Any Armor DEF 1. Once/round in a strike's Reaction Window, exhaust this and discard 1 card: gain 2 Barrier, to the status maximum of 3.",
+        "Timing": "Initiate · Equip; printed triggers",
+        "Rules Text": "Chest. Any Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. Once/round in an incoming strike's Reaction Window, exhaust this and discard 1 card: gain 2 Barrier.",
         "Flavor Text": "Every pop is a tiny resignation letter.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Pop two emergency bubbles by spending a real hand card, or preserve the card and trust the thin passive wrapping.",
-        "Playtest Focus": "Repeated strikes spend Barrier, Piercing bypasses the passive Armor, and direct HP loss bypasses both.",
-        "Trigger / Requirement": "POP THE RESERVE",
-        "Limit": "ONCE/ROUND",
+        "Design Purpose": "Spend a hand card to stop a dangerous strike or preserve the Barrier for later pressure.",
+        "Playtest Focus": "Barrier caps at 3 and cannot absorb poison, burns or other direct HP loss.",
+        "Trigger / Requirement": "POP A PAID CUSHION",
+        "Limit": "SHARED ONCE / ROUND",
         "Guard": "1",
         "Slot": "Chest",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Flimsy"
       },
       "deck": "Item Deck",
       "catalogOrder": 3,
       "catalogId": "DDB-DEQ-CORE-003",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-14-buckler",
@@ -201,14 +205,14 @@
       "chiCost": null,
       "focusValue": 1,
       "zone": "Any",
-      "timing": "Initiate · Equip; after your Defense Blocks",
-      "rulesText": "1 Hand. Any Armor DEF 1. Once/round after a Defense you played Blocks, you may exhaust this: your normal Reversal immediately after that strike gains Piercing 2.",
+      "timing": "Initiate · Equip; printed triggers",
+      "rulesText": "1 Hand. Any Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. Once/round after your Defense card Blocks, exhaust this: your immediate normal Reversal gains Piercing 2 on its first strike.",
       "flavorText": "Small enough to leave room for a pointed reply.",
       "tags": [
         "Armor",
         "Shield",
-        "Piercing",
-        "Counter"
+        "Counter",
+        "Piercing"
       ],
       "buildPaths": [
         "Counter",
@@ -217,7 +221,8 @@
       "stats": {
         "Guard": "1",
         "Slot": "1 Hand",
-        "Hands": "1"
+        "Hands": "1",
+        "Quality": "Reinforced"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -231,26 +236,27 @@
         "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "Any",
-        "Timing": "Initiate · Equip; after your Defense Blocks",
-        "Rules Text": "1 Hand. Any Armor DEF 1. Once/round after a Defense you played Blocks, you may exhaust this: your normal Reversal immediately after that strike gains Piercing 2.",
+        "Timing": "Initiate · Equip; printed triggers",
+        "Rules Text": "1 Hand. Any Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. Once/round after your Defense card Blocks, exhaust this: your immediate normal Reversal gains Piercing 2 on its first strike.",
         "Flavor Text": "Small enough to leave room for a pointed reply.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Reserve the rim turn for a Block that can launch an actual armor-piercing counterattack.",
-        "Playtest Focus": "Occupies a Weapon Hand and needs a successful Defense, an unused normal Reversal, and an Attack in hand.",
-        "Trigger / Requirement": "TURN THE RIM",
-        "Limit": "ONCE/ROUND",
+        "Design Purpose": "Keep one Hand on defense while preparing an armor-piercing normal counter.",
+        "Playtest Focus": "The shield adds no counter allowance; no legal immediate Reversal means the permission is wasted.",
+        "Trigger / Requirement": "TURN THE RIM INTO A POINT",
+        "Limit": "SHARED ONCE / ROUND",
         "Guard": "1",
         "Slot": "1 Hand",
-        "Hands": "1"
+        "Hands": "1",
+        "Quality": "Reinforced"
       },
       "deck": "Item Deck",
       "catalogOrder": 4,
       "catalogId": "DDB-DEQ-CORE-004",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-582-budget-bike-helmet",
@@ -267,23 +273,24 @@
         "Focus Cost": 2,
         "Focus Value": 1,
         "Zone": "High",
-        "Timing": "Initiate · Equip; Yell activation",
-        "Rules Text": "Head. High Armor DEF 1. Once during your Yell, exhaust this: look at up to 2 cards on top of your deck. Put 1 of them on the bottom, then return the rest to the top.",
+        "Timing": "Initiate · Equip; printed triggers",
+        "Rules Text": "Head. High Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. Once during your Yell, exhaust this: inspect up to 2 top deck cards. Bottom-deck 1 of them if any exist; return the rest to the top.",
         "Flavor Text": "The ventilation holes also admit a second opinion.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Use the little visor to route around a bad next draw without pretending to draw an extra card.",
-        "Playtest Focus": "No immediate hand gain. Low and Mid attacks bypass it, and an empty deck offers no route to inspect.",
-        "Trigger / Requirement": "CHECK THE ROUTE",
-        "Limit": "ONCE/TURN",
+        "Design Purpose": "Trade one ready helmet use for a cleaner next draw while retaining High coverage.",
+        "Playtest Focus": "No immediate card gain; with only one deck card the helmet must bottom that same card.",
+        "Trigger / Requirement": "VENT THE NEXT BAD DRAW",
+        "Limit": "SHARED ONCE / TURN",
         "Guard": "1",
         "Slot": "Head",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "buildPaths": [
-        "Deck Control",
-        "Budget Equipment"
+        "Topdeck Planning",
+        "Budget Defense"
       ],
       "rulesVersion": "v2.3",
       "name": "Budget Bike Helmet",
@@ -293,18 +300,20 @@
       "fpCost": 2,
       "focusValue": 1,
       "zone": "High",
-      "timing": "Initiate · Equip; Yell activation",
-      "rulesText": "Head. High Armor DEF 1. Once during your Yell, exhaust this: look at up to 2 cards on top of your deck. Put 1 of them on the bottom, then return the rest to the top.",
+      "timing": "Initiate · Equip; printed triggers",
+      "rulesText": "Head. High Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. Once during your Yell, exhaust this: inspect up to 2 top deck cards. Bottom-deck 1 of them if any exist; return the rest to the top.",
       "flavorText": "The ventilation holes also admit a second opinion.",
       "tags": [
         "Armor",
         "Inspect",
-        "Bottom Deck"
+        "Bottom Deck",
+        "Budget"
       ],
       "stats": {
         "Guard": "1",
         "Slot": "Head",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Item Deck",
@@ -312,7 +321,7 @@
       "catalogId": "DDB-DEQ-CORE-005",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "paper-fu-proposal-ddb-deq-ppr-001",
@@ -327,17 +336,13 @@
       "focusValue": 1,
       "zone": "Any",
       "timing": "Initiate · Equip; after an opponent buys",
-      "rulesText": "1 Hand. Any Armor DEF 1. Once/round after an opponent pays for a Market card, you may exhaust this and discard 1 card: apply 1 Red Tape to that buyer, to the status maximum of 2.",
-      "flavorText": "The receipt requires a receipt.",
+      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+      "flavorText": "",
       "tags": [
-        "Armor",
-        "Shield",
-        "Red Tape",
-        "Discard"
+        "Revision pending"
       ],
       "buildPaths": [
-        "Market Control",
-        "Fortress"
+        "Revision pending"
       ],
       "stats": {
         "Guard": "1",
@@ -357,15 +362,15 @@
         "Focus Value": 1,
         "Zone": "Any",
         "Timing": "Initiate · Equip; after an opponent buys",
-        "Rules Text": "1 Hand. Any Armor DEF 1. Once/round after an opponent pays for a Market card, you may exhaust this and discard 1 card: apply 1 Red Tape to that buyer, to the status maximum of 2.",
-        "Flavor Text": "The receipt requires a receipt.",
+        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+        "Flavor Text": "",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Pay your own paperwork to tax the buyer's next acquisition, choosing a player who still has a meaningful purchase or Combo lesson ahead.",
-        "Playtest Focus": "Cannot undo the completed purchase, costs a real hand card and a Hand slot, and Red Tape expires or is consumed by one paid acquisition.",
-        "Trigger / Requirement": "REQUIRE ANOTHER SIGNATURE",
-        "Limit": "ONCE/ROUND",
+        "Design Purpose": "This slot is reserved while its replacement is finished.",
+        "Playtest Focus": "Not ready for playtesting.",
+        "Trigger / Requirement": "DESIGN REVISION PENDING",
+        "Limit": "NOT PLAYABLE YET",
         "Guard": "1",
         "Slot": "1 Hand",
         "Hands": "1"
@@ -387,24 +392,26 @@
       "lineage": null,
       "fpCost": 2,
       "chiCost": null,
-      "focusValue": 1,
+      "focusValue": 0,
       "zone": "Mid",
-      "timing": "Initiate · Equip; after Mid strikes",
-      "rulesText": "Chest. Enters with 2 layers. Its Mid Armor DEF equals its remaining layers. After each Mid strike targeting you resolves, remove 1 layer. Destroy this when its last layer is removed.",
+      "timing": "Initiate · Equip; printed triggers",
+      "rulesText": "Chest. Mid Armor DEF 2. Armor is separate from Character DEF and played Defense Guard. Once/round in a Mid strike's Reaction Window, discard this equipped Armor: gain 2 Barrier. Its Armor is absent from that strike after payment.",
       "flavorText": "Two-ply confidence. One-ply future.",
       "tags": [
         "Armor",
-        "Layers",
-        "Destroy"
+        "Barrier",
+        "Sacrifice",
+        "Mid Armor"
       ],
       "buildPaths": [
-        "Budget Equipment",
-        "Temporary Fortress"
+        "Temporary Protection",
+        "Equipment Cycling"
       ],
       "stats": {
         "Guard": "2",
         "Slot": "Chest",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Flimsy"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -416,28 +423,29 @@
         "Subtype": "Defense Equipment",
         "Category": "Armor",
         "Focus Cost": 2,
-        "Focus Value": 1,
+        "Focus Value": 0,
         "Zone": "Mid",
-        "Timing": "Initiate · Equip; after Mid strikes",
-        "Rules Text": "Chest. Enters with 2 layers. Its Mid Armor DEF equals its remaining layers. After each Mid strike targeting you resolves, remove 1 layer. Destroy this when its last layer is removed.",
+        "Timing": "Initiate · Equip; printed triggers",
+        "Rules Text": "Chest. Mid Armor DEF 2. Armor is separate from Character DEF and played Defense Guard. Once/round in a Mid strike's Reaction Window, discard this equipped Armor: gain 2 Barrier. Its Armor is absent from that strike after payment.",
         "Flavor Text": "Two-ply confidence. One-ply future.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Buy a strong cheap torso shell knowing that merely being targeted in Mid wears it out, even through a perfect Block.",
-        "Playtest Focus": "Two Mid strikes destroy it, including strikes with Piercing. Other zones ignore it entirely.",
-        "Trigger / Requirement": "CRUMPLE ONE LAYER",
-        "Limit": "TWO LAYERS TOTAL",
+        "Design Purpose": "Trade fragile Mid-only coverage for protection that also remains useful against other lanes.",
+        "Playtest Focus": "You forfeit the full Armor 2 before damage and must legally re-equip it to regain protection.",
+        "Trigger / Requirement": "PULL OFF THE SHIPPING PATCH",
+        "Limit": "SHARED ONCE / ROUND",
         "Guard": "2",
         "Slot": "Chest",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Flimsy"
       },
       "deck": "Item Deck",
       "catalogOrder": 7,
       "catalogId": "DDB-DEQ-CORE-006",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-34-cardboard-cutout-of-yourself",
@@ -449,25 +457,26 @@
       "lineage": null,
       "fpCost": 4,
       "chiCost": null,
-      "focusValue": 1,
+      "focusValue": 0,
       "zone": "Any",
-      "timing": "Initiate · Equip; Reaction to a strike targeting you",
-      "rulesText": "Accessory. No passive Armor DEF. In a strike's Reaction Window, destroy this and reveal 1 Defense from hand: that strike gets -4 Attack Power. Keep the revealed Defense in hand.",
+      "timing": "Initiate · Equip; printed triggers",
+      "rulesText": "Accessory. Any Armor DEF 0 before conditional bonuses. Armor is separate from Character DEF and played Defense Guard. In an incoming strike's Reaction Window, destroy this and reveal 1 Defense from hand: that strike gets -4 Attack Power. Keep the revealed Defense in hand.",
       "flavorText": "The defense is supported by a very flat witness.",
       "tags": [
         "Armor",
         "Decoy",
-        "Reveal",
+        "Power Reduction",
         "Destroy"
       ],
       "buildPaths": [
-        "Hand Commitment",
-        "Burst Protection"
+        "Emergency Defense",
+        "Mixed Hand"
       ],
       "stats": {
         "Guard": "0",
         "Slot": "Accessory",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Flimsy"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -479,28 +488,29 @@
         "Subtype": "Defense Equipment",
         "Category": "Armor",
         "Focus Cost": 4,
-        "Focus Value": 1,
+        "Focus Value": 0,
         "Zone": "Any",
-        "Timing": "Initiate · Equip; Reaction to a strike targeting you",
-        "Rules Text": "Accessory. No passive Armor DEF. In a strike's Reaction Window, destroy this and reveal 1 Defense from hand: that strike gets -4 Attack Power. Keep the revealed Defense in hand.",
+        "Timing": "Initiate · Equip; printed triggers",
+        "Rules Text": "Accessory. Any Armor DEF 0 before conditional bonuses. Armor is separate from Character DEF and played Defense Guard. In an incoming strike's Reaction Window, destroy this and reveal 1 Defense from hand: that strike gets -4 Attack Power. Keep the revealed Defense in hand.",
         "Flavor Text": "The defense is supported by a very flat witness.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Cash in the decoy only while you can prove that your real self still has a guard available.",
-        "Playtest Focus": "Fails without a Defense in hand, consumes the Accessory, and subtracts only four from one strike rather than cancelling the Attack.",
-        "Trigger / Requirement": "PRODUCE A WITNESS",
-        "Limit": "DESTROY + REVEAL",
+        "Design Purpose": "Use an entire decoy and reveal future protection to stop one large strike.",
+        "Playtest Focus": "No passive Armor; the accessory is destroyed and cannot serve again through normal cycling.",
+        "Trigger / Requirement": "PRESENT THE FLAT WITNESS",
+        "Limit": "SHARED ONCE / ROUND",
         "Guard": "0",
         "Slot": "Accessory",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Flimsy"
       },
       "deck": "Item Deck",
       "catalogOrder": 8,
       "catalogId": "DDB-DEQ-CORE-007",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-3-chest-protector",
@@ -512,24 +522,26 @@
       "lineage": null,
       "fpCost": 4,
       "chiCost": null,
-      "focusValue": 1,
+      "focusValue": 0,
       "zone": "Mid",
-      "timing": "Initiate · Equip; Yell after a Mid Block",
-      "rulesText": "Chest. Mid Armor DEF 2. Once during your Yell, if a Mid strike against you was Blocked this round, exhaust this and discard 1 Attack from hand: draw 2 cards.",
+      "timing": "Initiate · Equip; printed triggers",
+      "rulesText": "Chest. Mid Armor DEF 2. Armor is separate from Character DEF and played Defense Guard. Once during your Yell, if an incoming Mid strike against your fighter was Blocked this round, exhaust this and discard 1 Attack: draw 2 cards.",
       "flavorText": "The target circles are also revision circles.",
       "tags": [
         "Armor",
         "Draw",
-        "Attack Cost"
+        "Block History",
+        "Mid Armor"
       ],
       "buildPaths": [
-        "Counter Setup",
-        "Cycling"
+        "Defense Into Draw",
+        "Mixed Hand"
       ],
       "stats": {
         "Guard": "2",
         "Slot": "Chest",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Reinforced"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -541,28 +553,29 @@
         "Subtype": "Defense Equipment",
         "Category": "Armor",
         "Focus Cost": 4,
-        "Focus Value": 1,
+        "Focus Value": 0,
         "Zone": "Mid",
-        "Timing": "Initiate · Equip; Yell after a Mid Block",
-        "Rules Text": "Chest. Mid Armor DEF 2. Once during your Yell, if a Mid strike against you was Blocked this round, exhaust this and discard 1 Attack from hand: draw 2 cards.",
+        "Timing": "Initiate · Equip; printed triggers",
+        "Rules Text": "Chest. Mid Armor DEF 2. Armor is separate from Character DEF and played Defense Guard. Once during your Yell, if an incoming Mid strike against your fighter was Blocked this round, exhaust this and discard 1 Attack: draw 2 cards.",
         "Flavor Text": "The target circles are also revision circles.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Trade an offensive card for two fresh options after a real torso Block has given you something to study.",
-        "Playtest Focus": "Needs a Mid Block in the current round and a spare Attack. An opponent can attack other zones or deny the Block.",
-        "Trigger / Requirement": "REVIEW THE IMPACT",
-        "Limit": "ONCE/TURN",
+        "Design Purpose": "Turn a successful centerline defense and an unwanted Attack into one net additional hand card.",
+        "Playtest Focus": "Needs a recorded Mid Block and another Attack in hand; the draw cannot be repeated by readying.",
+        "Trigger / Requirement": "REVIEW THE CENTERLINE BLOCK",
+        "Limit": "SHARED ONCE / TURN",
         "Guard": "2",
         "Slot": "Chest",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Reinforced"
       },
       "deck": "Item Deck",
       "catalogOrder": 9,
       "catalogId": "DDB-DEQ-CORE-008",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-38-cookie-sheet-bracer",
@@ -576,22 +589,24 @@
       "chiCost": null,
       "focusValue": 1,
       "zone": "High, Mid",
-      "timing": "Initiate · Equip; Reaction to a strike targeting you",
-      "rulesText": "Arms. High/Mid Armor DEF 1. Once/round in a strike's Reaction Window, exhaust this: ignore up to 2 ATK bonus from 1 of the attacker's equipped Weapons for this strike.",
+      "timing": "Initiate · Equip; printed triggers",
+      "rulesText": "Arms. High / Mid Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. Once/round in an incoming High or Mid strike's Reaction Window, exhaust this: ignore up to 2 positive Weapon ATK from one attacking Weapon for that strike.",
       "flavorText": "Please allow the weapon to cool before removing.",
       "tags": [
         "Armor",
-        "Anti-Weapon",
-        "Exhaust"
+        "Weapon Answer",
+        "Arms",
+        "Power Control"
       ],
       "buildPaths": [
         "Anti-Weapon",
-        "Counter"
+        "Free Hands"
       ],
       "stats": {
         "Guard": "1",
         "Slot": "Arms",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Reinforced"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -605,26 +620,27 @@
         "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "High, Mid",
-        "Timing": "Initiate · Equip; Reaction to a strike targeting you",
-        "Rules Text": "Arms. High/Mid Armor DEF 1. Once/round in a strike's Reaction Window, exhaust this: ignore up to 2 ATK bonus from 1 of the attacker's equipped Weapons for this strike.",
+        "Timing": "Initiate · Equip; printed triggers",
+        "Rules Text": "Arms. High / Mid Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. Once/round in an incoming High or Mid strike's Reaction Window, exhaust this: ignore up to 2 positive Weapon ATK from one attacking Weapon for that strike.",
         "Flavor Text": "Please allow the weapon to cool before removing.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Catch the most dangerous single utensil on the pan while letting the rest of the attacker's loadout remain relevant.",
-        "Playtest Focus": "No reduction against a weaponless strike. Two Weapons can split their bonuses, and passive Armor still has High/Mid gaps.",
-        "Trigger / Requirement": "CATCH ONE UTENSIL",
-        "Limit": "ONCE/ROUND",
+        "Design Purpose": "Answer one heavy tool while keeping your own Hands free.",
+        "Playtest Focus": "No reduction to Character ATK, printed Power, Tempo or non-Weapon boosts.",
+        "Trigger / Requirement": "CATCH THE TOOL ON THE TRAY",
+        "Limit": "SHARED ONCE / ROUND",
         "Guard": "1",
         "Slot": "Arms",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Reinforced"
       },
       "deck": "Item Deck",
       "catalogOrder": 10,
       "catalogId": "DDB-DEQ-CORE-009",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-39-dojo-door",
@@ -636,25 +652,26 @@
       "lineage": null,
       "fpCost": 6,
       "chiCost": null,
-      "focusValue": 1,
+      "focusValue": 0,
       "zone": "Two chosen zones",
-      "timing": "Initiate · Equip and choose an opening",
-      "rulesText": "2 Hands. Speed -2, minimum 0. When equipped and at your Initiate, choose High, Mid or Low as the opening. While equipped, this gives Armor DEF 3 against the other two zones and 0 against the opening.",
+      "timing": "Initiate · Equip; printed triggers",
+      "rulesText": "2 Hands. Two chosen zones Armor DEF 0 before conditional bonuses. Armor is separate from Character DEF and played Defense Guard. While equipped, Speed -2, minimum 0. On Equip and at your Initiate choose High, Mid or Low as the opening. This gives Armor DEF 3 in the other two zones and none in the opening.",
       "flavorText": "The door is very secure except for the doorway.",
       "tags": [
         "Armor",
-        "Shield",
-        "Zone Choice",
-        "Speed"
+        "Two Hands",
+        "Chosen Opening",
+        "Heavy Armor"
       ],
       "buildPaths": [
         "Fortress",
-        "Telegraphed Defense"
+        "Zone Mindgame"
       ],
       "stats": {
-        "Guard": "3",
+        "Guard": "0",
         "Slot": "2 Hands",
-        "Hands": "2"
+        "Hands": "2",
+        "Quality": "Industrial"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -666,28 +683,29 @@
         "Subtype": "Defense Equipment",
         "Category": "Armor",
         "Focus Cost": 6,
-        "Focus Value": 1,
+        "Focus Value": 0,
         "Zone": "Two chosen zones",
-        "Timing": "Initiate · Equip and choose an opening",
-        "Rules Text": "2 Hands. Speed -2, minimum 0. When equipped and at your Initiate, choose High, Mid or Low as the opening. While equipped, this gives Armor DEF 3 against the other two zones and 0 against the opening.",
+        "Timing": "Initiate · Equip; printed triggers",
+        "Rules Text": "2 Hands. Two chosen zones Armor DEF 0 before conditional bonuses. Armor is separate from Character DEF and played Defense Guard. While equipped, Speed -2, minimum 0. On Equip and at your Initiate choose High, Mid or Low as the opening. This gives Armor DEF 3 in the other two zones and none in the opening.",
         "Flavor Text": "The door is very secure except for the doorway.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Commit both Hands to a strong two-zone wall and publicly choose the route through which you can still be reached.",
-        "Playtest Focus": "The open zone, Piercing, and direct HP loss answer the door. Both Hands are occupied, leaving no Weapon Hand.",
-        "Trigger / Requirement": "LEAVE ONE OPENING",
-        "Limit": "BOTH HANDS · SPEED -2",
-        "Guard": "3",
+        "Design Purpose": "Occupy both Hands and invite one lane in exchange for strong coverage elsewhere.",
+        "Playtest Focus": "The announced opening remains exposed until your next Initiate; two-Hand Weapons cannot coexist.",
+        "Trigger / Requirement": "DECLARE THE DOORWAY",
+        "Limit": "PRINTED EVENT ONLY",
+        "Guard": "0",
         "Slot": "2 Hands",
-        "Hands": "2"
+        "Hands": "2",
+        "Quality": "Industrial"
       },
       "deck": "Item Deck",
       "catalogOrder": 11,
       "catalogId": "DDB-DEQ-CORE-010",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-29-emergency-clipboard",
@@ -699,25 +717,26 @@
       "lineage": null,
       "fpCost": 3,
       "chiCost": null,
-      "focusValue": 1,
+      "focusValue": 0,
       "zone": "High",
-      "timing": "Initiate · Equip; Reaction to a High strike",
-      "rulesText": "1 Hand. High Armor DEF 1. Once/round in a High strike's Reaction Window, exhaust and discard this equipped Armor: draw 2 cards, then discard 1 card.",
+      "timing": "Initiate · Equip; printed triggers",
+      "rulesText": "1 Hand. High Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. Once/round in a High strike's Reaction Window, discard this equipped Armor: draw 2 cards, then discard 1 card. Its High Armor no longer protects this strike.",
       "flavorText": "In an emergency, release the entire paperwork.",
       "tags": [
         "Armor",
-        "Shield",
         "Draw",
-        "Discard"
+        "Shield",
+        "Sacrifice"
       ],
       "buildPaths": [
         "Emergency Cycling",
-        "Equipment Sacrifice"
+        "Flexible Defense"
       ],
       "stats": {
         "Guard": "1",
         "Slot": "1 Hand",
-        "Hands": "1"
+        "Hands": "1",
+        "Quality": "Office Grade"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -729,28 +748,29 @@
         "Subtype": "Defense Equipment",
         "Category": "Armor",
         "Focus Cost": 3,
-        "Focus Value": 1,
+        "Focus Value": 0,
         "Zone": "High",
-        "Timing": "Initiate · Equip; Reaction to a High strike",
-        "Rules Text": "1 Hand. High Armor DEF 1. Once/round in a High strike's Reaction Window, exhaust and discard this equipped Armor: draw 2 cards, then discard 1 card.",
+        "Timing": "Initiate · Equip; printed triggers",
+        "Rules Text": "1 Hand. High Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. Once/round in a High strike's Reaction Window, discard this equipped Armor: draw 2 cards, then discard 1 card. Its High Armor no longer protects this strike.",
         "Flavor Text": "In an emergency, release the entire paperwork.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Keep the rigid High shield or snap it apart for fresh hand options during an opponent's pressure sequence.",
-        "Playtest Focus": "Discarding the shield removes its Armor before damage and leaves a Hand empty. The draw does not automatically reopen priority.",
-        "Trigger / Requirement": "BREAK THE CLIP",
-        "Limit": "ONCE/ROUND",
+        "Design Purpose": "Give up the shield now to look for an answer before priority closes.",
+        "Playtest Focus": "No extra Defense window is created; if your legal response is already spent the new cards may be too late.",
+        "Trigger / Requirement": "RELEASE THE EMERGENCY FORMS",
+        "Limit": "SHARED ONCE / ROUND",
         "Guard": "1",
         "Slot": "1 Hand",
-        "Hands": "1"
+        "Hands": "1",
+        "Quality": "Office Grade"
       },
       "deck": "Item Deck",
       "catalogOrder": 12,
       "catalogId": "DDB-DEQ-CORE-011",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-41-emergency-exit-sign",
@@ -762,24 +782,26 @@
       "lineage": null,
       "fpCost": 3,
       "chiCost": null,
-      "focusValue": 1,
+      "focusValue": 0,
       "zone": "Any",
-      "timing": "Initiate · Equip; Reaction to a strike targeting you",
-      "rulesText": "Accessory. No passive Armor DEF. In a strike's Reaction Window, destroy this: that strike gets -2 Attack Power. After it resolves, you may return 1 other equipped Armor on your fighter to your hand.",
+      "timing": "Initiate · Equip; printed triggers",
+      "rulesText": "Accessory. Any Armor DEF 0 before conditional bonuses. Armor is separate from Character DEF and played Defense Guard. In an incoming strike's Reaction Window, destroy this: that strike gets -2 Attack Power. After it resolves, you may return 1 other Armor equipped to your fighter to hand.",
       "flavorText": "Leave calmly. Bring the furniture you were wearing.",
       "tags": [
         "Armor",
-        "Return",
-        "Destroy"
+        "Armor Return",
+        "Destroy",
+        "Power Reduction"
       ],
       "buildPaths": [
-        "Equipment Recovery",
-        "Burst Protection"
+        "Equipment Rescue",
+        "Emergency Defense"
       ],
       "stats": {
         "Guard": "0",
         "Slot": "Accessory",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -791,28 +813,29 @@
         "Subtype": "Defense Equipment",
         "Category": "Armor",
         "Focus Cost": 3,
-        "Focus Value": 1,
+        "Focus Value": 0,
         "Zone": "Any",
-        "Timing": "Initiate · Equip; Reaction to a strike targeting you",
-        "Rules Text": "Accessory. No passive Armor DEF. In a strike's Reaction Window, destroy this: that strike gets -2 Attack Power. After it resolves, you may return 1 other equipped Armor on your fighter to your hand.",
+        "Timing": "Initiate · Equip; printed triggers",
+        "Rules Text": "Accessory. Any Armor DEF 0 before conditional bonuses. Armor is separate from Character DEF and played Defense Guard. In an incoming strike's Reaction Window, destroy this: that strike gets -2 Attack Power. After it resolves, you may return 1 other Armor equipped to your fighter to hand.",
         "Flavor Text": "Leave calmly. Bring the furniture you were wearing.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Spend the sign to soften one strike, then decide whether packing a useful Armor is worth losing its protection until you can Equip again.",
-        "Playtest Focus": "Only two power are removed. Returning another Armor opens its zone to later attacks, and normal Equip timing still applies.",
-        "Trigger / Requirement": "TAKE YOUR ARMOR WITH YOU",
-        "Limit": "DESTROY TO PACK",
+        "Design Purpose": "Use a one-shot reduction and later save a vulnerable Armor instance.",
+        "Playtest Focus": "No passive Armor and the returned piece stops protecting after the strike.",
+        "Trigger / Requirement": "TAKE THE SIGNED EXIT",
+        "Limit": "SHARED ONCE / ROUND",
         "Guard": "0",
         "Slot": "Accessory",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "deck": "Item Deck",
       "catalogOrder": 13,
       "catalogId": "DDB-DEQ-CORE-012",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-21-emotional-support-pillow",
@@ -826,22 +849,24 @@
       "chiCost": null,
       "focusValue": 1,
       "zone": "Any",
-      "timing": "Initiate · Equip; Hide storage",
-      "rulesText": "Accessory. At Hide, you may store 1 card from hand beneath this instead of discarding it. While it stores a card, this gives Any Armor DEF 1. Return the stored card at your next Initiate. Discard it if this leaves play.",
+      "timing": "Initiate · Equip; printed triggers",
+      "rulesText": "Accessory. Any Armor DEF 0 before conditional bonuses. Armor is separate from Character DEF and played Defense Guard. Once at Hide before hand cleanup, you may store 1 hand card under this. While it stores that card, gain Any Armor DEF 1. At your next Initiate return it. Discard it if this leaves play first.",
       "flavorText": "A soft place to put a very hard decision.",
       "tags": [
         "Armor",
-        "Store",
-        "Hand Planning"
+        "Reserve",
+        "Conditional Armor",
+        "Accessory"
       ],
       "buildPaths": [
-        "Retention",
-        "Fortress"
+        "Hand Planning",
+        "Overnight Defense"
       ],
       "stats": {
         "Guard": "0",
         "Slot": "Accessory",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Flimsy"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -855,26 +880,27 @@
         "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "Any",
-        "Timing": "Initiate · Equip; Hide storage",
-        "Rules Text": "Accessory. At Hide, you may store 1 card from hand beneath this instead of discarding it. While it stores a card, this gives Any Armor DEF 1. Return the stored card at your next Initiate. Discard it if this leaves play.",
+        "Timing": "Initiate · Equip; printed triggers",
+        "Rules Text": "Accessory. Any Armor DEF 0 before conditional bonuses. Armor is separate from Character DEF and played Defense Guard. Once at Hide before hand cleanup, you may store 1 hand card under this. While it stores that card, gain Any Armor DEF 1. At your next Initiate return it. Discard it if this leaves play first.",
         "Flavor Text": "A soft place to put a very hard decision.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Put a valuable card under the pillow for overnight protection, then recover it when your own turn starts and the pillow becomes soft again.",
-        "Playtest Focus": "Gives no Armor before storage or after the return. Occupies the only Accessory slot and exposes the stored card to Equipment removal.",
-        "Trigger / Requirement": "SLEEP ON IT",
-        "Limit": "ONE CARD STORED",
+        "Design Purpose": "Save a chosen next-turn option and buy overnight protection with the same card.",
+        "Playtest Focus": "No Armor while empty; removal sacrifices the saved option and the protection.",
+        "Trigger / Requirement": "SLEEP ON ONE DECISION",
+        "Limit": "SHARED ONCE / TURN",
         "Guard": "0",
         "Slot": "Accessory",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Flimsy"
       },
       "deck": "Item Deck",
       "catalogOrder": 14,
       "catalogId": "DDB-DEQ-CORE-013",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "paper-fu-proposal-ddb-deq-ppr-003",
@@ -889,17 +915,13 @@
       "focusValue": 1,
       "zone": "Any",
       "timing": "Initiate · Equip; after your Defense Blocks",
-      "rulesText": "1 Hand. Any Armor DEF 1. Once/round after a Defense you played Blocks, exhaust this and put 1 card from hand on the bottom of your deck: recover 2 HP, capped at Max HP.",
-      "flavorText": "Your bruises are reimbursable with supporting documents.",
+      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+      "flavorText": "",
       "tags": [
-        "Armor",
-        "Shield",
-        "Recovery",
-        "Bottom Deck"
+        "Revision pending"
       ],
       "buildPaths": [
-        "Paid Sustain",
-        "Counter"
+        "Revision pending"
       ],
       "stats": {
         "Guard": "1",
@@ -919,15 +941,15 @@
         "Focus Value": 1,
         "Zone": "Any",
         "Timing": "Initiate · Equip; after your Defense Blocks",
-        "Rules Text": "1 Hand. Any Armor DEF 1. Once/round after a Defense you played Blocks, exhaust this and put 1 card from hand on the bottom of your deck: recover 2 HP, capped at Max HP.",
-        "Flavor Text": "Your bruises are reimbursable with supporting documents.",
+        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+        "Flavor Text": "",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Spend a genuine receipt card and a guarded Block to claim two HP instead of collecting healing from passive armor alone.",
-        "Playtest Focus": "Consumes a current hand option, needs a real Defense Block and competes with a Weapon Hand. Ink Blot can reduce the recovery.",
-        "Trigger / Requirement": "SUBMIT THE RECEIPT",
-        "Limit": "ONCE/ROUND",
+        "Design Purpose": "This slot is reserved while its replacement is finished.",
+        "Playtest Focus": "Not ready for playtesting.",
+        "Trigger / Requirement": "DESIGN REVISION PENDING",
+        "Limit": "NOT PLAYABLE YET",
         "Guard": "1",
         "Slot": "1 Hand",
         "Hands": "1"
@@ -954,23 +976,24 @@
         "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "Mid, Low",
-        "Timing": "Initiate · Equip and fire drill",
-        "Rules Text": "Chest. Mid/Low Armor DEF 1. Once during your Initiate, you may exhaust this and discard 1 card: remove all Scorch from your fighter.",
+        "Timing": "Initiate · Equip; printed triggers",
+        "Rules Text": "Chest. Mid / Low Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. Once at your Initiate, exhaust this and discard 1 card: remove all Scorch from your fighter, then inspect your top 2 deck cards and return them in either order.",
         "Flavor Text": "The fire drill now includes the person on fire.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Spend a hand card to smother the remaining fire rather than trying to block status HP loss with padding.",
-        "Playtest Focus": "Honor can tick Scorch before Initiate. Only Scorch is removed, and High attacks still bypass the vest.",
-        "Trigger / Requirement": "SMOTHER THE EMBERS",
-        "Limit": "ONCE/TURN",
+        "Design Purpose": "Spend a hand card early to cancel future burn ticks and prepare the next draw.",
+        "Playtest Focus": "The Initiate window cannot undo a preceding Honor tick; Ink Blot remains.",
+        "Trigger / Requirement": "RUN THE PERSONAL FIRE DRILL",
+        "Limit": "SHARED ONCE / TURN",
         "Guard": "1",
         "Slot": "Chest",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "buildPaths": [
-        "Anti-Status",
-        "Fortress"
+        "Burn Answer",
+        "Topdeck Planning"
       ],
       "rulesVersion": "v2.3",
       "name": "Fire-Code Padded Vest",
@@ -980,18 +1003,20 @@
       "fpCost": 4,
       "focusValue": 1,
       "zone": "Mid, Low",
-      "timing": "Initiate · Equip and fire drill",
-      "rulesText": "Chest. Mid/Low Armor DEF 1. Once during your Initiate, you may exhaust this and discard 1 card: remove all Scorch from your fighter.",
+      "timing": "Initiate · Equip; printed triggers",
+      "rulesText": "Chest. Mid / Low Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. Once at your Initiate, exhaust this and discard 1 card: remove all Scorch from your fighter, then inspect your top 2 deck cards and return them in either order.",
       "flavorText": "The fire drill now includes the person on fire.",
       "tags": [
         "Armor",
-        "Scorch Removal",
-        "Discard"
+        "Scorch Answer",
+        "Inspect",
+        "Chest"
       ],
       "stats": {
         "Guard": "1",
         "Slot": "Chest",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Item Deck",
@@ -999,7 +1024,7 @@
       "catalogId": "DDB-DEQ-CORE-014",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-6-foot-guards",
@@ -1013,22 +1038,24 @@
       "chiCost": null,
       "focusValue": 1,
       "zone": "Low",
-      "timing": "Initiate · Equip; Yell activation",
-      "rulesText": "Feet. Low Armor DEF 1. Once during your Yell, exhaust this: your next Attack this Yell gains Flow if it is a Low Kick. Any next Attack consumes this permission.",
+      "timing": "Initiate · Equip; printed triggers",
+      "rulesText": "Feet. Low Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. Once during your Yell, exhaust this: your next Attack this Yell gains Flow if it is a Low Kick. Any next Attack consumes this permission.",
       "flavorText": "The paperwork begins at the sole.",
       "tags": [
         "Armor",
-        "Kick",
-        "Flow"
+        "Flow",
+        "Low",
+        "Kick"
       ],
       "buildPaths": [
-        "Low-Kick Flow",
-        "Aggro Equipment"
+        "Low Kicks",
+        "Flow Cycling"
       ],
       "stats": {
         "Guard": "1",
         "Slot": "Feet",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Reinforced"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -1042,26 +1069,27 @@
         "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "Low",
-        "Timing": "Initiate · Equip; Yell activation",
-        "Rules Text": "Feet. Low Armor DEF 1. Once during your Yell, exhaust this: your next Attack this Yell gains Flow if it is a Low Kick. Any next Attack consumes this permission.",
+        "Timing": "Initiate · Equip; printed triggers",
+        "Rules Text": "Feet. Low Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. Once during your Yell, exhaust this: your next Attack this Yell gains Flow if it is a Low Kick. Any next Attack consumes this permission.",
         "Flavor Text": "The paperwork begins at the sole.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Use protected footwork to turn a planned Low Kick into the turn's first actual Flow Attack.",
-        "Playtest Focus": "Requires a legal Low Kick and loses the setup if the next Attack is something else. Later Flow Attacks give no extra Flow draw.",
-        "Trigger / Requirement": "ROLL THROUGH THE SOLE",
-        "Limit": "ONCE/TURN",
+        "Design Purpose": "Align a Low Kick with a possible shared Flow draw while retaining Low protection.",
+        "Playtest Focus": "A different next Attack wastes the permission; an already-used Flow draw gives no new card.",
+        "Trigger / Requirement": "STAMP THE LOW ROUTE",
+        "Limit": "SHARED ONCE / TURN",
         "Guard": "1",
         "Slot": "Feet",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Reinforced"
       },
       "deck": "Item Deck",
       "catalogOrder": 17,
       "catalogId": "DDB-DEQ-CORE-015",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-4-forearm-guards",
@@ -1075,22 +1103,24 @@
       "chiCost": null,
       "focusValue": 1,
       "zone": "High, Mid",
-      "timing": "Initiate · Equip; Reaction to a strike targeting you",
-      "rulesText": "Arms. High/Mid Armor DEF 1. Once/round in a strike's Reaction Window, exhaust this and reveal 2 Defense cards from hand: reduce that strike's Piercing by 2, minimum 0. Keep the revealed cards.",
+      "timing": "Initiate · Equip; printed triggers",
+      "rulesText": "Arms. High / Mid Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. Once/round in an incoming High or Mid strike's Reaction Window, exhaust this and reveal 2 different Defense cards from hand: reduce that strike's Piercing by 2, minimum 0.",
       "flavorText": "Supporting documentation belongs on both forearms.",
       "tags": [
         "Armor",
+        "Piercing Answer",
         "Reveal",
-        "Anti-Piercing"
+        "Arms"
       ],
       "buildPaths": [
-        "Hand Commitment",
-        "Layered Armor"
+        "Armor Support",
+        "Defense Hand"
       ],
       "stats": {
         "Guard": "1",
         "Slot": "Arms",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Reinforced"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -1104,26 +1134,27 @@
         "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "High, Mid",
-        "Timing": "Initiate · Equip; Reaction to a strike targeting you",
-        "Rules Text": "Arms. High/Mid Armor DEF 1. Once/round in a strike's Reaction Window, exhaust this and reveal 2 Defense cards from hand: reduce that strike's Piercing by 2, minimum 0. Keep the revealed cards.",
+        "Timing": "Initiate · Equip; printed triggers",
+        "Rules Text": "Arms. High / Mid Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. Once/round in an incoming High or Mid strike's Reaction Window, exhaust this and reveal 2 different Defense cards from hand: reduce that strike's Piercing by 2, minimum 0.",
         "Flavor Text": "Supporting documentation belongs on both forearms.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Prove that you have two real defensive options to reinforce the seams in your whole matching Armor stack.",
-        "Playtest Focus": "Requires two Defense hand cards and does nothing to Armor bypass that is not Piercing. Neither card is played by revealing it.",
-        "Trigger / Requirement": "CROSS THE SUPPORTS",
-        "Limit": "ONCE/ROUND",
+        "Design Purpose": "Build a defensive hand to preserve Armor against a piercing attack without discarding it.",
+        "Playtest Focus": "Needs two distinct hand cards and does nothing to direct Armor-ignore effects or Character DEF bypass.",
+        "Trigger / Requirement": "BRACE BOTH SUPPORTING FORMS",
+        "Limit": "SHARED ONCE / ROUND",
         "Guard": "1",
         "Slot": "Arms",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Reinforced"
       },
       "deck": "Item Deck",
       "catalogOrder": 18,
       "catalogId": "DDB-DEQ-CORE-016",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-8-groin-guard",
@@ -1138,11 +1169,11 @@
       "focusValue": 1,
       "zone": "Low",
       "timing": "Initiate · Equip; after a Low Hit against you",
-      "rulesText": "Accessory. Low Armor DEF 1. Once/round after a Low strike Hits your conscious fighter, you may exhaust this: apply 1 Dog-Eared to the attacker, to the status maximum of 2.",
+      "rulesText": "Accessory. Low Armor DEF 1. Once/round after a Low strike Hits your conscious fighter, you may exhaust this: apply 1 Crumpled to the attacker, to the status maximum of 2.",
       "flavorText": "The complaint will be pursued with extraordinary focus.",
       "tags": [
         "Armor",
-        "Dog-Eared",
+        "Crumpled",
         "Counter"
       ],
       "buildPaths": [
@@ -1167,13 +1198,13 @@
         "Focus Value": 1,
         "Zone": "Low",
         "Timing": "Initiate · Equip; after a Low Hit against you",
-        "Rules Text": "Accessory. Low Armor DEF 1. Once/round after a Low strike Hits your conscious fighter, you may exhaust this: apply 1 Dog-Eared to the attacker, to the status maximum of 2.",
+        "Rules Text": "Accessory. Low Armor DEF 1. Once/round after a Low strike Hits your conscious fighter, you may exhaust this: apply 1 Crumpled to the attacker, to the status maximum of 2.",
         "Flavor Text": "The complaint will be pursued with extraordinary focus.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
         "Design Purpose": "Convert a real Low bruise into a marked opening for your next successful attack, instead of gaining a counter for free.",
-        "Playtest Focus": "Requires actual HP loss and survival. A Block gives no mark, and sufficient protection can delay Dog-Eared until it expires.",
+        "Playtest Focus": "Requires actual HP loss and survival. A Block gives no mark, and sufficient protection can delay Crumpled until it expires.",
         "Trigger / Requirement": "FILE A PERSONAL GRIEVANCE",
         "Limit": "ONCE/ROUND",
         "Guard": "1",
@@ -1947,16 +1978,13 @@
       "focusValue": 1,
       "zone": "Any",
       "timing": "Initiate · Equip; Reaction to a strike targeting you",
-      "rulesText": "1 Hand. Any Armor DEF 1. Once/round in a strike's Reaction Window, exhaust this: that strike gets +1 Attack Power, but ignore its first negative-status application to your fighter.",
-      "flavorText": "The punch may enter. The subscription may not.",
+      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+      "flavorText": "",
       "tags": [
-        "Armor",
-        "Status Prevention",
-        "Power Tradeoff"
+        "Revision pending"
       ],
       "buildPaths": [
-        "Anti-Status",
-        "Risk Defense"
+        "Revision pending"
       ],
       "stats": {
         "Guard": "1",
@@ -1976,15 +2004,15 @@
         "Focus Value": 1,
         "Zone": "Any",
         "Timing": "Initiate · Equip; Reaction to a strike targeting you",
-        "Rules Text": "1 Hand. Any Armor DEF 1. Once/round in a strike's Reaction Window, exhaust this: that strike gets +1 Attack Power, but ignore its first negative-status application to your fighter.",
-        "Flavor Text": "The punch may enter. The subscription may not.",
+        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+        "Flavor Text": "",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Accept one more point of attack pressure to refuse the first harmful condition attached to that exact strike.",
-        "Playtest Focus": "The added Power can turn a Block into a Hit. Later status applications, later strikes and direct HP loss are unaffected.",
-        "Trigger / Requirement": "REFUSE THE SALES PITCH",
-        "Limit": "ONCE/ROUND",
+        "Design Purpose": "This slot is reserved while its replacement is finished.",
+        "Playtest Focus": "Not ready for playtesting.",
+        "Trigger / Requirement": "DESIGN REVISION PENDING",
+        "Limit": "NOT PLAYABLE YET",
         "Guard": "1",
         "Slot": "1 Hand",
         "Hands": "1"
@@ -2130,23 +2158,26 @@
       "lineage": null,
       "fpCost": 5,
       "chiCost": null,
-      "focusValue": 1,
+      "focusValue": 0,
       "zone": "Mid",
-      "timing": "Initiate · Equip",
-      "rulesText": "At your Initiate, discard cards filed here, then you may file up to 2 cards from hand face down beneath this Armor. It gives +1 additional Mid Armor DEF per filed card.",
+      "timing": "Initiate · Equip; printed triggers",
+      "rulesText": "Chest. Mid Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. At your Initiate, discard any cards filed here, then you may file up to 2 hand cards face down under this. Each filed card adds +1 Mid Armor DEF while here. Discard the files if this leaves play.",
       "flavorText": "The files are confidential. The bruises are public record.",
       "tags": [
         "Armor",
-        "File"
+        "File",
+        "Armor Investment",
+        "Hand Cost"
       ],
       "buildPaths": [
         "Fortress",
-        "Hand Commitment"
+        "Hand Planning"
       ],
       "stats": {
         "Guard": "1",
         "Slot": "Chest",
-        "Max DUR": 6
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "image": "/artwork/DDB-DEQ-CORE-001.png",
       "sourceSheet": "Items - Defense",
@@ -2158,28 +2189,29 @@
         "Subtype": "Defense Equipment",
         "Category": "Armor",
         "Focus Cost": 5,
-        "Focus Value": 1,
+        "Focus Value": 0,
         "Zone": "Mid",
-        "Timing": "Initiate · Equip",
-        "Rules Text": "At your Initiate, discard cards filed here, then you may file up to 2 cards from hand face down beneath this Armor. It gives +1 additional Mid Armor DEF per filed card.",
+        "Timing": "Initiate · Equip; printed triggers",
+        "Rules Text": "Chest. Mid Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. At your Initiate, discard any cards filed here, then you may file up to 2 hand cards face down under this. Each filed card adds +1 Mid Armor DEF while here. Discard the files if this leaves play.",
         "Flavor Text": "The files are confidential. The bruises are public record.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "A thicker file is literally better armor. Commit playable hand cards to its bulk instead of using them for attacks, Focus, or reactions.",
-        "Playtest Focus": "It protects Mid only, costs up to two hand options, and remains vulnerable to armor bypass. Files expire at the next Initiate.",
-        "Trigger / Requirement": "INITIATE",
-        "Limit": "FILE UP TO TWO",
+        "Design Purpose": "Give up current hand options to strengthen a single lane until your next Initiate.",
+        "Playtest Focus": "High and Low are open, files are unavailable for costs, and removal loses the entire investment.",
+        "Trigger / Requirement": "FILE TWO DEFENSIVE COPIES",
+        "Limit": "SHARED ONCE / TURN",
         "Guard": "1",
         "Slot": "Chest",
-        "Max DUR": 6
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "deck": "Item Deck",
       "catalogOrder": 35,
       "catalogId": "DDB-DEQ-CORE-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "paper-fu-combat-v2-playtest-01"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-30-phone-book-chest-guard",
@@ -2383,22 +2415,21 @@
         "Focus Value": 1,
         "Zone": "Low",
         "Timing": "Initiate · Equip; after offensive Tempo",
-        "Rules Text": "Legs. Low Armor DEF 1. Once/round after you spend Tempo on an Attack, you may exhaust this: gain 1 Barrier, to the status maximum of 3.",
-        "Flavor Text": "Accelerate first. Deploy the bumper immediately after.",
+        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+        "Flavor Text": "",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Use a legal offensive Tempo push to create one small cushion for the return traffic.",
-        "Playtest Focus": "Cannot trigger if you save Tempo for defense, are not faster, have already spent it, or cannot spend Tempo under Static Shock.",
-        "Trigger / Requirement": "MERGE BEHIND THE PUSH",
-        "Limit": "ONCE/ROUND",
+        "Design Purpose": "This slot is reserved while its replacement is finished.",
+        "Playtest Focus": "Not ready for playtesting.",
+        "Trigger / Requirement": "DESIGN REVISION PENDING",
+        "Limit": "NOT PLAYABLE YET",
         "Guard": "1",
         "Slot": "Legs",
         "Hands": "0"
       },
       "buildPaths": [
-        "Aggro Equipment",
-        "Tempo Sustain"
+        "Revision pending"
       ],
       "rulesVersion": "v2.3",
       "name": "Rush-Hour Shin Guards",
@@ -2409,12 +2440,10 @@
       "focusValue": 1,
       "zone": "Low",
       "timing": "Initiate · Equip; after offensive Tempo",
-      "rulesText": "Legs. Low Armor DEF 1. Once/round after you spend Tempo on an Attack, you may exhaust this: gain 1 Barrier, to the status maximum of 3.",
-      "flavorText": "Accelerate first. Deploy the bumper immediately after.",
+      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+      "flavorText": "",
       "tags": [
-        "Armor",
-        "Tempo",
-        "Barrier"
+        "Revision pending"
       ],
       "stats": {
         "Guard": "1",
@@ -2442,16 +2471,13 @@
       "focusValue": 1,
       "zone": "Any",
       "timing": "Initiate · Equip; after your first strike is Blocked",
-      "rulesText": "Accessory. No passive Armor DEF. Once/round after your Attack's first strike is Blocked, exhaust this and discard 1 card: remove all stacks of 1 negative status from your fighter, then draw 1 card.",
-      "flavorText": "Disappointment has excellent posture.",
+      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+      "flavorText": "",
       "tags": [
-        "Armor",
-        "Status Removal",
-        "Cycle"
+        "Revision pending"
       ],
       "buildPaths": [
-        "Anti-Status",
-        "Blocked-Attack Support"
+        "Revision pending"
       ],
       "stats": {
         "Guard": "0",
@@ -2471,15 +2497,15 @@
         "Focus Value": 1,
         "Zone": "Any",
         "Timing": "Initiate · Equip; after your first strike is Blocked",
-        "Rules Text": "Accessory. No passive Armor DEF. Once/round after your Attack's first strike is Blocked, exhaust this and discard 1 card: remove all stacks of 1 negative status from your fighter, then draw 1 card.",
-        "Flavor Text": "Disappointment has excellent posture.",
+        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+        "Flavor Text": "",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Accept the criticism of a failed attack, spend a card, and turn the correction into a clean condition and a replacement option.",
-        "Playtest Focus": "No passive protection. Requires a Blocked first strike and a spare card, so successful aggression or an empty hand cannot use the lesson.",
-        "Trigger / Requirement": "CORRECT YOUR FORM",
-        "Limit": "ONCE/ROUND",
+        "Design Purpose": "This slot is reserved while its replacement is finished.",
+        "Playtest Focus": "Not ready for playtesting.",
+        "Trigger / Requirement": "DESIGN REVISION PENDING",
+        "Limit": "NOT PLAYABLE YET",
         "Guard": "0",
         "Slot": "Accessory",
         "Hands": "0"

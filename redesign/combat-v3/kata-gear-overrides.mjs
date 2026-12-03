@@ -1,4 +1,5 @@
-// Combat-v3 proposals. This file owns only the 68 market Katas and 26 Gear.
+// Combat-v3 proposals. Assigned scope: 68 market Katas and 26 Gear.
+// Urgent publication snapshot: only individually completed proposals are exported.
 // Programs describe required authoritative behavior; they are not engine coverage claims.
 import { readFileSync } from 'node:fs';
 const baseline = JSON.parse(readFileSync(new URL('./baseline/models.json', import.meta.url), 'utf8')).models;
@@ -406,3 +407,335 @@ kata('CORE-034', {
   effectProgram: once(later('afterNormalHideDraw', [draw(2), choice('selectCards', { from: 'hand', min: 1, max: 1, destination: 'deckTop', countsAsDraw: false })], { maxTriggers: 1, expires: 'thisHideEnd' })),
   notes: ['Needs an ordered post-normal-Hide draw continuation.']
 });
+
+// Complete the interrupted catalogue, keeping the individual first 34 proposals above.
+kata('CORE-035', {
+  cost: 3, focus: 1, label: 'EXCHANGE A LOST TOOL',
+  rules: 'Reveal 1 unbroken permanent Equipment in your personal discard and put it into your hand. You may discard 1 other Gear equipped on your active fighter to Equip the recovered card now, respecting slots and Hands. Scrap is not discard.',
+  decision: 'Trade an installed utility for an exact discarded Weapon, Armor or Gear, or hold the recovered tool for later.',
+  weakness: 'Needs a legal discard target; recovery alone gives no late Equip permission.',
+  example: 'Recover a discarded staff. Discard an equipped Accessory Gear and legally equip the staff if its Hands are free. Preserve the staff condition and readiness.',
+  ruling: 'Require the unbroken discard target before play. The equipped Gear discard is an optional cost, not a break or an item activation. The recovered instance is selected, never drawn, and cannot ready or reset condition by moving.',
+  tags: ['Recursion', 'Equipment', 'Exchange'], archetypes: ['Equipment Toolbox', 'Discard Recovery'],
+  effectProgram: once(retrieve(1, { permanentEquipment: true, unbroken: true }, 'hand', { min: 1, requiredForLegality: true, bind: 'lostEquipment', preserveConditionAndReadiness: true }), optionalPay(choice('discardChosenEquipment', { type: 'Gear', attachedTo: 'activeFighter', excludeSource: true, naturalWear: false }), choice('equipBoundCard', { binding: 'lostEquipment', from: 'hand', obeySlotsHandsAndRestrictions: true, preserveConditionAndReadiness: true, printedFocus: 'normalOnTurnHandEquip' }))),
+  artNote: 'Alice exchanges one clipped office gadget at a lost-property counter for a padded tool staff. Keep the existing cast and palette; show an intact recovered tool, never a repaired broken object.',
+  notes: ['Requires atomic optional equipment exchange preflight, bound-card Equip legality, and persistent instance condition/readiness.']
+});
+kata('CORE-036', {
+  cost: 4, focus: 0, label: 'SHOW A COMPLETE DEMONSTRATION',
+  rules: 'Reveal your hand. If it contains an Attack, a Defense and another Kata, draw 2 cards and apply Denied to an opposing active fighter.',
+  decision: 'Build a balanced packet rather than an all-Attack chain to earn a net card and a small economic sanction.',
+  weakness: 'An incomplete packet earns neither draw nor status; revealing tells opponents which defenses remain.',
+  example: 'After playing this, reveal an Attack, Defense, Kata and Junk. Draw two and apply Denied; the opponent loses one from their next positive printed Focus gain, then the token ends.',
+  ruling: 'Reveal the remaining hand after this card leaves it. A revealed card is neither played nor discarded. Starter cards use actual play function. Denied caps at one and cannot cancel a card or reduce bonus Focus.',
+  tags: ['Reveal', 'Draw', 'Denied'], archetypes: ['Balanced Hand', 'Economic Control'],
+  effectProgram: once(choice('revealHand', { bindSnapshot: 'demonstrationHand' }), cond({ kind: 'snapshotContainsTypes', binding: 'demonstrationHand', types: ['Attack', 'Defense', 'Kata'] }, [draw(2), status('Denied')])),
+  artNote: 'Bob bows on a small mall stage, openly fanning an attack mitt sheet, a shield sheet and a rolled Kata sheet. Two fresh pages emerge beside one blank rejected purchase permit. Red, navy and ivory layered paper; no text.',
+  notes: ['snapshotContainsTypes must evaluate the revealed post-play hand, not later drawn cards.']
+});
+kata('CORE-037', {
+  cost: 3, focus: 0, label: 'PREPAY ONE IMPACT',
+  rules: 'Spend 1 Focus: gain 2 Barrier, maximum 3. Until your next Initiate, reduce the first incoming strike that would cause HP loss by 2, minimum 0, before Barrier. This prevention ends if you play an Attack. Copies do not stack prevention.',
+  decision: 'Spend acquisition money to preserve HP while taking a defensive economy turn.',
+  weakness: 'Needs Focus already available; playing an Attack forfeits the extra prevention, and direct damage bypasses both protections.',
+  example: 'Pay one Focus. An incoming strike has three damage after its cap: prevention lowers it to one and Barrier absorbs that one. End the prevention; one Barrier remains.',
+  ruling: 'Payment is mandatory and preflighted before play. The prevention checks positive post-cap damage before Barrier; it is consumed by that strike even when Barrier makes a Block. An Attack ends only this prevention, not Barrier.',
+  tags: ['Barrier', 'Focus Cost', 'Strike Prevention'], archetypes: ['Fortress', 'Economy Defense'],
+  effectProgram: once(pay(choice('spendFocus', { amount: 1, from: 'currentFocus' }), status('Barrier', 2, 'self'), choice('registerStrikePrevention', { amount: 2, checkpoint: 'afterStrikeCapBeforeBarrier', qualification: 'positiveDamageAtCheckpoint', strikes: 1, stackGroup: 'marginInsurance', stacking: 'refreshOnly', expires: 'nextOwnInitiate', cancelOn: 'ownActualAttackPlayed' }))),
+  artNote: 'One blank insurance folder unfolds into a single padded bumper and two separate translucent paper buffer folds around an office-chair leg; one brass fee disk rests in the clasp. Ivory, teal and rust felt; no meter or text.',
+  notes: ['Requires transactional Focus payment and a specific post-cap/pre-Barrier prevention checkpoint.']
+});
+kata('CORE-038', {
+  cost: 5, focus: 0, label: 'CATCH UP TO THE FULL INBOX',
+  rules: 'Choose an opponent with more cards in hand than you after playing this. Draw until your hand matches their snapshotted hand size, maximum 3 cards drawn.',
+  decision: 'Spend down your hand before matching a stocked opponent for up to two net cards.',
+  weakness: 'Cannot be played without a larger opposing hand and never draws more than three.',
+  example: 'After playing this you hold two cards and the chosen opponent holds six. Draw three, ending at five; the cap prevents a fourth draw.',
+  ruling: 'Require an eligible opponent before play, using the predicted post-play hand size. Snapshot both hand sizes at resolution; later triggers cannot raise the draw budget. This is genuine draw and may reshuffle.',
+  tags: ['Draw', 'Catch Up'], archetypes: ['Hand Management', 'Draw Engine'],
+  effectProgram: once(choice('chooseOpponent', { requireLargerHandAfterSourceLeavesHand: true, requiredForLegality: true, snapshotHandSizes: true, bind: 'inboxComparison' }), draw({ kind: 'positiveHandSizeDifference', binding: 'inboxComparison', maximum: 3 })),
+  notes: ['Requires post-play hand-size legality and a frozen capped draw-count expression.']
+});
+kata('CORE-039', {
+  cost: 2, focus: 0, label: 'SORT THE INK-STAINED WASTE',
+  rules: 'Draw 2 cards, then discard 1 card. If the discarded card was Junk, choose one: gain 1 Focus; or apply 1 Ink Blot to an opposing active fighter, maximum 3.',
+  decision: 'Filter a hand while turning genuine waste into acquisition money or a poison seed.',
+  weakness: 'A non-Junk discard earns no extra reward; the Junk remains in discard unless a separate replacement destroys it.',
+  example: 'Draw two and discard Junk. Choose Ink Blot 1. At the target next Honor they lose one HP, then remove one stack.',
+  ruling: 'Only the actual discard from this instruction qualifies. If a replacement destroys the Junk instead, no discard occurred for this reward. Ink Blot deals current stacks as direct HP loss at Honor, then removes one; it never penalizes healing.',
+  tags: ['Draw', 'Discard', 'Junk', 'Ink Blot'], archetypes: ['Junk Cycling', 'Poison'],
+  effectProgram: once(draw(2), { ...discard(1), options: { ...discard(1).options, bindActuallyDiscarded: 'sortedWaste' } }, cond({ kind: 'boundCardActuallyDiscarded', binding: 'sortedWaste', type: 'Junk' }, [choice('modes', { modes: [{ id: 'salvage', then: [focus(1)] }, { id: 'stain', then: [status('Ink Blot')] }] })])),
+  artNote: 'Bob sorts a crumpled ink-stained blank form away from two clean sheets. A small dark ink bead falls toward an opposing paper target while one brass salvage disk sits in an alternate tray. Red, navy, ivory and tactile felt; no electricity or text.',
+  notes: ['The boundCardActuallyDiscarded predicate must observe the final destination after discard replacements.']
+});
+kata('CORE-040', {
+  cost: 4, focus: 0, label: 'TWO KNOCKS THROUGH THE FORTRESS',
+  rules: 'Draw 1 card. Choose an opposing active fighter. Until Hide, after each Attack card you play against that fighter resolves with every strike Blocked, they lose 1 HP directly. Maximum 2 HP lost this way per turn across copies.',
+  decision: 'Keep attacking a fortress to convert two otherwise fruitless actual Attack plays into small direct damage.',
+  weakness: 'Mixed Hit/Block attacks earn nothing; only the chosen physical fighter qualifies.',
+  example: 'A three-strike Attack is fully Blocked: the target loses one HP, not three. A second fully Blocked Attack reaches the shared two-HP ceiling.',
+  ruling: 'Wait until the whole Attack resolves. This is direct effect damage, bypassing strike protections and granting no Hit, Momentum or status consumption. KO replacements are different fighters.',
+  tags: ['Draw', 'Block Payoff', 'Direct Damage'], archetypes: ['Anti Fortress', 'Persistence'],
+  effectProgram: once(draw(1), choice('chooseOpponent', { activeOnly: true, bind: 'knockingTarget' }), later('afterOwnAttackResolves', [op('loseHP', 1, { target: 'opponent', options: { targetBinding: 'knockingTarget', damageKind: 'directEffect', noMomentumOrHit: true } })], { conditions: [{ kind: 'allAttackStrikesBlocked', targetBinding: 'knockingTarget' }], maxTriggers: 2, sharedRewardBudget: { ...limit('turn', 2), unit: 'directHP' }, expires: 'thisHide' })),
+  notes: ['Requires all-strikes outcome aggregation, persistent fighter identity and a shared direct-HP reward budget.']
+});
+kata('CORE-041', {
+  cost: 3, focus: 0, label: 'CASH IN THE QUIET WINDOW',
+  rules: 'If you have spent Tempo this round, draw 2 cards. Otherwise, gain 2 Focus.',
+  decision: 'Convert an already spent combat resource into a net card, or keep Tempo and take immediate buying power.',
+  weakness: 'No way to obtain both branches; unavailable Tempo is not necessarily spent Tempo.',
+  example: 'After using normal defensive Tempo off turn, draw two now. If Tempo merely became unavailable without being spent, gain two bonus Focus instead.',
+  ruling: 'An explicitly legal alternate Tempo spend also qualifies. Check once at resolution; this card neither spends nor refreshes Tempo, and bonus Focus is not printed Focus.',
+  tags: ['Tempo Payoff', 'Draw', 'Focus'], archetypes: ['Tempo Draw', 'Economy'],
+  effectProgram: once(cond({ kind: 'tempoSpentThisRound', value: true }, [draw(2)], [focus(2)])),
+  notes: ['Requires actual Tempo-spend history, separate from the availability flag.']
+});
+kata('CORE-042', {
+  cost: 3, focus: 1, label: 'REHEARSE ONE EXACT COMBAT CARD',
+  rules: 'Bottom-deck 1 other card from your hand: reveal 1 Attack or Defense in your personal discard and put it into your hand.',
+  decision: 'Trade a current card for the exact zone or guard already in discard.',
+  weakness: 'Loses one net hand card including this Kata; no access to an exhausted play-area card or Scrap.',
+  example: 'Bottom a Weapon and retrieve a Low Attack. From five cards including this, finish with four. This is retrieval, not draw.',
+  ruling: 'Preflight both the deposit and at least one legal discard target before play. No card is replayed automatically; normal play, XP and shared limits still apply.',
+  tags: ['Bottom-Deck', 'Recursion', 'Combat Selection'], archetypes: ['Combo Assembly', 'Counter Preparation'],
+  effectProgram: once(pay(bottom(1), retrieve(1, { typeIn: ['Attack', 'Defense'] }, 'hand', { min: 1, requiredForLegality: true }))),
+  notes: ['Requires joint cost/target preflight; retrieval must not publish a draw event.']
+});
+kata('CORE-043', {
+  cost: 3, focus: 1, label: 'LEARN FROM THE COUNTER LANDING',
+  rules: 'Until your next Initiate, after your next normal Reversal resolves, apply Wet Floor to its surviving opposing fighter. If all that Reversal strikes were Blocked, draw 2 cards; otherwise recover 2 HP. This reward is once per round across copies.',
+  decision: 'Prepare a reward for either Reversal outcome and soften that same opponent for later exchanges.',
+  weakness: 'No extra Reversal is granted; you still need a legal Block and unused normal Reversal allowance.',
+  example: 'Your legal Reversal is fully Blocked. Apply Wet Floor to its defender and draw two. Wet Floor gives Speed -2 and Character DEF -1 without moving initiative.',
+  ruling: 'Consume the pending reward after the next actual normal Reversal, even if no fighter survives for the status. The draw/heal branch still resolves for a surviving controller. Hits are post-Barrier outcomes. Wet Floor caps at one.',
+  tags: ['Reversal', 'Wet Floor', 'Draw', 'Recovery'], archetypes: ['Counter', 'Off-Turn Draw'],
+  effectProgram: once(later('afterOwnNormalReversalResolves', [status('Wet Floor', 1, 'opponent', { targetFromEvent: 'survivingDefender', skipIfNoLivingTarget: true }), cond({ kind: 'allAttackStrikesBlocked', attackFromEvent: true }, [draw(2)], [heal(2)])], { maxTriggers: 1, rewardLimit: limit('round'), expires: 'nextOwnInitiate' })),
+  artNote: 'Alice demonstrates a cautious counter-kick between two cones while the square dummy rolls on an office-chair caster across one small glossy spill. Two blank claim sheets and a cushion show the alternative lessons. Teal, ivory and rust felt; no electrical motif or text.',
+  notes: ['Requires normal-Reversal resolution context and a surviving event-defender target.']
+});
+kata('CORE-044', {
+  cost: 3, focus: 0, label: 'DEPOSIT TODAY; MOVE TOMORROW',
+  rules: 'Put 1 other card from your hand on top of your deck: gain 2 Focus and Rush Order (Haste).',
+  decision: 'Pay present hand size for buying power while earmarking a known card for the next real draw.',
+  weakness: 'Costs two hand cards including this; a refreshed Rush Order token cannot queue another Initiate draw.',
+  example: 'Top-deck a Defense and gain two Focus plus Rush Order. A fresh token later draws once at your next Initiate; ordinary Hide draws may reach the deposited Defense earlier.',
+  ruling: 'The top-deck is mandatory, not a discard. Rush Order caps at one, adds Speed +2 while present and retains its consumed-draw flag on refresh. It does not refresh Tempo or reorder initiative.',
+  tags: ['Focus', 'Top-Deck', 'Rush Order'], archetypes: ['Economy', 'Delayed Draw'],
+  effectProgram: once(pay(choice('selectCards', { from: 'hand', min: 1, max: 1, destination: 'deckTop' }), focus(2), status('Rush Order', 1, 'self'))),
+  artNote: 'The anonymous form advances in a balanced stance, depositing a blank envelope atop a stack. Two brass disks slide into the present tray; a raised delivery tray holds one reserved next-step sheet. Ivory, slate, teal and heavy soft paper shadows; no writing.',
+  notes: ['Requires mandatory top-deck payment before any Focus or status reward.']
+});
+kata('CORE-045', {
+  cost: 2, focus: 1, label: 'TURN OVER THE POCKET CHANGE',
+  rules: 'Reveal the top card of your deck without reshuffling. If its numeric printed Focus is 0, put it into your hand. Otherwise bottom-deck it and gain its numeric printed Focus, maximum 2; a missing or nonnumeric value grants 0.',
+  decision: 'Build around zero-Focus combat pieces for selection, or accept capped buying power from the top card.',
+  weakness: 'An empty deck does nothing; a positive payer is delayed rather than played.',
+  example: 'Reveal a Focus-0 Attack and take it without a draw event. Revealing a Focus-3 Kata instead bottoms it and gives only two bonus Focus.',
+  ruling: 'Do not reshuffle to reveal. A null or variable Focus is not numeric zero. The revealed card is neither played nor discarded, and its bonus Focus payout is not a printed gain.',
+  tags: ['Reveal', 'Selection', 'Focus'], archetypes: ['Zero Focus Deck', 'Top-Deck Economy'],
+  effectProgram: once(choice('resolveTopPrintedFocus', { from: 'deckTop', count: 1, reshuffle: false, reveal: true, numericZero: { destination: 'hand', countsAsDraw: false }, otherwise: { destination: 'deckBottom', gainBonusFocusFromPrintedValue: true, maximum: 2, nonnumericFallback: 0 } })),
+  notes: ['Requires a single-card inspect continuation with numeric-zero and capped numeric-payout branches.']
+});
+kata('CORE-046', {
+  cost: 4, focus: 0, label: 'INSTALL WITH OPEN PALMS',
+  rules: 'You may Equip 1 permanent Equipment from your hand, respecting slots and Hands. If you do, draw 1 card per Hand still free after that Equip, maximum 2.',
+  decision: 'Install a non-Hand tool to gain two cards or accept a smaller refill for a useful Weapon.',
+  weakness: 'No legal Equip means no draw; a two-Hand Weapon leaves no free-Hand reward.',
+  example: 'Equip Head Gear while both Hands are free, then draw two. Equipping a one-Hand Weapon instead draws one if the other Hand stays free.',
+  ruling: 'Generate normal on-turn printed Focus for the equipped hand card. Preserve existing condition/readiness and all Equip prohibitions. Snapshot free Hands after the completed Equip, not before replacement.',
+  tags: ['Equipment', 'Draw', 'Free Hands'], archetypes: ['Unarmed Equipment', 'Installation Draw'],
+  effectProgram: once(choice('optionalEquipFromHand', { permanentOnly: true, obeySlotsHandsAndRestrictions: true, preserveConditionAndReadiness: true, printedFocus: 'normalOnTurnHandEquip', bindSuccess: 'seminarInstalled' }), cond({ kind: 'bindingSucceeded', binding: 'seminarInstalled' }, [draw({ kind: 'freeHandsAfterBoundEquip', binding: 'seminarInstalled', maximum: 2 })])),
+  notes: ['Requires Equip success binding and a post-installation free-Hand snapshot.']
+});
+kata('CORE-047', {
+  cost: 4, focus: 1, label: 'RECOVER ON DESK DUTY',
+  rules: 'Recover 3 HP and draw 1 card. You cannot play Attacks or make a Reversal until your next Initiate.',
+  decision: 'Replace the Kata while repairing damage in exchange for current offense and the coming counter window.',
+  weakness: 'The restriction applies even at full HP and prevents a late off-turn counter.',
+  example: 'At 6 of 10 HP, recover to nine and draw one. Even if you later Block, you cannot make a Reversal before your next Initiate.',
+  ruling: 'Healing caps at Max HP and never revives. Ink Blot has no healing penalty. The prohibition follows the player through the stated expiry and is not removed by status cleansing.',
+  tags: ['Recovery', 'Draw', 'Offense Restriction'], archetypes: ['Recovery', 'Economy Defense'],
+  effectProgram: once(heal(3), draw(1), choice('restrictActions', { actions: ['playAttack', 'normalReversal'], expires: 'nextOwnInitiate' })),
+  artNote: 'Bob sits in a rolling office chair in a dignified recovery stance. One clean sheet waits on a desk-duty cushion and a padded Weapon hangs out of reach. Existing red, navy, ivory paper and felt; no injury or text.',
+  notes: ['Requires Attack/Reversal legality restrictions that persist across turns until next own Initiate.']
+});
+kata('CORE-048', {
+  cost: 5, focus: 1, label: 'GRADUATE A COMPLETE SEQUENCE',
+  rules: 'Until Hide, after you complete a known Combo full sequence and resolve its payoff, draw 2 cards, gain 1 Focus and apply 1 Crumpled to that Combo surviving opposing fighter. This reward is once per turn across copies.',
+  decision: 'Build a real learned-Combo engine that replenishes the hand and seeds the next actual Hit.',
+  weakness: 'A partial sequence gives no reward; the status needs a surviving opposing fighter from the completed Combo.',
+  example: 'Finish a known Combo and its payoff. Draw two and gain one Focus, then apply Crumpled 1 to its surviving defender for a later Hit.',
+  ruling: 'Learning a Combo is not completing it. Reward after its whole payoff, only once, with the Combo target snapshotted by physical identity. Skip status if no target survives; do not redirect it. Crumpled never reduces Guard.',
+  tags: ['Combo', 'Draw', 'Focus', 'Crumpled'], archetypes: ['Combo Draw', 'Vulnerability'],
+  effectProgram: once(later('afterKnownComboPayoffResolves', [draw(2), focus(1), status('Crumpled', 1, 'opponent', { targetFromEvent: 'survivingComboDefender', skipIfNoLivingTarget: true })], { maxTriggers: 1, rewardLimit: limit(), expires: 'thisHide' })),
+  artNote: 'Alice stamps a blank graduation folder after three practice props have fallen beside the square dummy. Two clean sheets and one brass disk emerge; one creased attachment waits at the dummy for the next lesson. Teal, ivory, rust and felt, no letters.',
+  notes: ['Requires known-Combo completion/payoff ordering and the payoff event surviving-defender binding.']
+});
+kata('CORE-049', {
+  cost: 4, focus: 0, label: 'UNPICK ONE ARMOR PANEL',
+  rules: 'Discard 1 other card: choose 1 Armor on an opposing active fighter. That Armor supplies no Armor DEF against your Attacks this Yell. Draw 1 card.',
+  decision: 'Surrender a hand card to dismantle one actual armor panel for a multi-Attack turn.',
+  weakness: 'No Armor target makes this illegal; other Armor, Character DEF, Guard and Barrier remain effective.',
+  example: 'Discard a payer and choose Chest Armor. Its Armor DEF is ignored against your matching strikes this Yell, but its other abilities still operate.',
+  ruling: 'Require the discard and Armor target before play. Bind the physical Armor instance; a replacement in the same slot is unaffected. Apply other Piercing to remaining Armor without ignoring the same DEF twice.',
+  tags: ['Discard', 'Armor', 'Draw'], archetypes: ['Anti Armor', 'Multi Attack'],
+  effectProgram: once(pay(discard(1), choice('chooseEquipment', { owner: 'opponent', attachedTo: 'chosenActiveFighter', type: 'Armor', min: 1, requiredForLegality: true, bind: 'unpickedPanel' }), choice('ignoreBoundArmorContribution', { binding: 'unpickedPanel', attackers: 'self', expires: 'thisYellEnd', preserveOtherAbilities: true }), draw(1))),
+  notes: ['Requires joint target/cost legality and a physical-Armor-specific contribution override.']
+});
+kata('CORE-050', {
+  cost: 4, focus: 1, label: 'FILE THE FIST; LOCK THE DESK',
+  rules: 'Discard 1 Attack from your hand: gain 3 Barrier, maximum 3. You cannot play Attacks or make a Reversal until your next Initiate.',
+  decision: 'Commit to a buying or status turn by exchanging an Attack for a finite strike buffer.',
+  weakness: 'Direct poison and burn bypass Barrier, and the offense prohibition can cost an off-turn counter.',
+  example: 'Discard a jab and gain Barrier 3. Two incoming post-cap strike damage consumes two Barrier; no HP is lost, so that strike is a Block.',
+  ruling: 'Discarding an Attack is not an Attack play and does not incur Paper Cut. Barrier follows its normal expiry and does not become Character DEF. The action restriction survives Barrier being spent or removed.',
+  tags: ['Barrier', 'Discard', 'Offense Restriction'], archetypes: ['Fortress', 'Economy Defense'],
+  effectProgram: once(pay(discard(1, { type: 'Attack' }), status('Barrier', 3, 'self'), choice('restrictActions', { actions: ['playAttack', 'normalReversal'], expires: 'nextOwnInitiate' }))),
+  artNote: 'The anonymous form roots behind a paper desk and files one padded attack mitt in a locked drawer. Three separate translucent buffer folds line the desk edge. Ivory body, slate joints, teal felt and a rust lock; no meter or writing.',
+  notes: ['Barrier is the approved status, not an additive Character DEF buff; implement the separate action restriction.']
+});
+kata('CORE-051', {
+  cost: 4, focus: 0, label: 'REFILL AT HALF STRENGTH',
+  rules: 'If your active fighter has half its Max HP or less, draw 2 cards and recover 1 HP. Otherwise, draw 1 card.',
+  decision: 'Time a net-card refill while damaged without turning the card off when healthy.',
+  weakness: 'Only one card is drawn above half HP; healing is small and does not clear damage-over-time statuses.',
+  example: 'At 5 of 10 HP, draw two and recover to six. At 6 of 10, draw one with no healing.',
+  ruling: 'Check HP once before either branch. For odd Max HP, compare twice current HP to Max HP rather than rounding up. Healing cannot revive and Ink Blot imposes no healing penalty.',
+  tags: ['Draw', 'Recovery', 'Missing HP'], archetypes: ['Comeback', 'Draw Engine'],
+  effectProgram: once(cond({ kind: 'currentHPAtMostHalfMax', target: 'self', compare: '2*currentHP<=maxHP' }, [draw(2), heal(1)], [draw(1)])),
+  notes: ['Requires a numeric current-HP/Max-HP predicate with exact odd-HP handling.']
+});
+kata('CORE-052', {
+  cost: 3, focus: 0, label: 'POUR THE SECOND CUP',
+  rules: 'Draw 2 cards. You may then discard 1 card from your hand to apply 1 Scorch to an opposing active fighter, maximum 3.',
+  decision: 'Keep a net extra card or turn one card into a bounded two-Honor burn.',
+  weakness: 'The burn mode sacrifices the hand advantage; Scorch can be cleansed and has a finite counter.',
+  example: 'From five cards, draw two to finish with six. Optionally discard one to finish at five and apply Scorch 1.',
+  ruling: 'The discard is an optional cost after both draws. Scorch uses its shared two-future-Honor duration and removes Laminate without tear bonus; its direct damage bypasses Barrier.',
+  tags: ['Draw', 'Discard', 'Scorch'], archetypes: ['Draw Engine', 'Damage Over Time'],
+  effectProgram: once(draw(2), optionalPay(discard(1), status('Scorch'))),
+  artNote: 'Bob balances two plain mugs in a centered stance. Two clean sheets steam from one mug while an optional discarded sheet catches one warm spill headed toward an empty paper target. Red, navy, ivory and felt; no injury or lettering.',
+  notes: ['Optional payment is chosen only after the two real draws resolve.']
+});
+
+// Keep incomplete catalogue entries out of designs. Identity and genuine existing
+// art references come from the frozen baseline; no inherited mechanics sidecars,
+// obsolete reminders, rails, example checks, or prior integration claims survive.
+const requiredFields = ['id', 'sourceCatalogId', 'sourceCategory', 'type', 'name',
+  'cost', 'focus', 'timing', 'rules', 'flavor', 'tags', 'archetypes', 'triggerLabel',
+  'limitLabel', 'artFile', 'artBrief', 'artCastIds', 'decision', 'weakness', 'ruling', 'example'];
+const assignedBaseline = baseline.filter(m => /^DDB-(KAT|GEA)-/.test(m.sourceCatalogId));
+const frozenById = new Map(assignedBaseline.map(m => [m.sourceCatalogId, m]));
+if (assignedBaseline.length !== 94 || frozenById.size !== 94) throw new Error('Frozen assigned scope is not exactly 94 unique cards');
+
+// These old scene descriptions would contradict the authored new packet sizes.
+const correctedArt = {
+  'DDB-KAT-CORE-003': 'Alice practices a fortress evacuation against the square paper dummy. Two separate narrow armor seams open beside a choice of one or two fresh evacuation sheets. Keep the approved silhouettes, ivory, teal, rust felt and layered paper shadows; no UI or lettering.',
+  'DDB-KAT-CORE-008': 'Bob changes from a high to a low practice cue against the same square dummy. Three blank fresh sheets fan out and one falls into an out-tray, showing the change of rhythm. Red, navy, ivory, teal felt and deep soft paper shadows; no text.',
+  'DDB-KAT-CORE-009': 'Alice listens beside a night-shift desk. A shield-shaped folder catches one padded incoming cue; three clean sheets wait beside a small glossy floor spill, with one sheet filed away. Ivory, teal, rust paper and felt; no written notation.',
+  'DDB-KAT-CORE-010': 'Bob clears one crumpled Junk sheet into a shredder and receives two clean sheets; a single dark ink bead is wiped from a paper practice mat. Existing red, navy, ivory palette and layered felt shadows; no text.',
+  'DDB-KAT-CORE-011': 'Alice meditates beside an empty brass payment tray and a closed purchase folder. Two fresh blank sheets wait behind a taller next-hand packet. Ivory and teal paper, rust accents, soft felt shadows; no currency signs or numerals.',
+  'DDB-KAT-CORE-012': 'Bob follows a tiny shopping route linking exactly two distinct blank display folders. Both completed purchase packets open a tray containing two clean sheets. Red, navy, ivory paper, teal felt and separated soft shadows; no labels.',
+  'DDB-KAT-CORE-017': 'Bob rests a ready padded office tool on a hook while reading two fresh diagram sheets, with one intact replacement tool waiting on a hand tray. Red, navy and ivory paper, teal felt and soft shadows; no repaired breakage or text.',
+  'DDB-KAT-CORE-019': 'Alice watches an entirely blank office training screen while three physical fresh sheets emerge from a nearby tray. Padded Attack cues wait behind a closed gate for this lesson. Ivory, teal, rust and tactile felt; no UI or lettering.',
+  'DDB-KAT-CORE-027': 'Bob permanently retires one padded Attack cue into a small shredder while three clean lesson sheets unfold. Two sharp paper-edge tabs are safely swept from his mat. Red, navy, ivory and felt depth; no injury or text.',
+  'DDB-KAT-CORE-028': 'Two blank sheets wait face down in a private lower in-tray beside a separate fresh next-hand stack. One closed Kata scroll rests beyond reach until cleanup. Ivory paper, teal felt, rust dividers and heavy soft shadows; no letters.',
+  'DDB-KAT-CORE-031': 'Bob trades one crumpled Junk ball into a shredder, files one current sheet beneath a stack, and receives two clean sheets. Existing red, navy and ivory layers, teal felt and soft shadows; no payout coins or text.',
+  'DDB-KAT-CORE-032': 'Alice raises an oversized folder High and Bob lifts a High shield to follow it, exposing a low armor filing seam. Two fresh sheets appear beside the first exchange. Ivory, teal, red paper, felt depth; no lettering.',
+  'DDB-KAT-CORE-034': 'A chunky blank ivory monitor contains a physical paper carousel: two sheets emerge after a fresh hand packet, and exactly one returns to a top slot. Teal casing, rust knob, tactile paper and deep soft shadows; no UI or text.'
+};
+
+function describeExtensions(program) {
+  const extensions = new Set();
+  function walk(value) {
+    if (!value || typeof value !== 'object') return;
+    if (value.action === 'choice') extensions.add(`choice.${value.options?.kind}`);
+    if (value.action === 'inspect') extensions.add('inspect selection/filter/remainder continuation');
+    if (value.kind && !['hasStatus', 'previousHadStatus', 'attackZone', 'attackTag', 'attackHit', 'attackBlocked', 'hasEquipment', 'hasJunk', 'hasTempo', 'firstAttack', 'firstDefense', 'ownTurn', 'cardType', 'missingHP'].includes(value.kind)) extensions.add(value.kind);
+    for (const child of Object.values(value)) {
+      if (Array.isArray(child)) child.forEach(walk);
+      else if (child && typeof child === 'object') walk(child);
+    }
+  }
+  walk(program);
+  return [...extensions].sort();
+}
+
+export const designs = authored.map(a => {
+  const b = frozenById.get(a.sourceCatalogId);
+  if (!b) throw new Error(`Authored card outside assigned frozen scope: ${a.sourceCatalogId}`);
+  if (b.type !== 'Kata') throw new Error('This urgent snapshot contains only completed Kata proposals');
+  const program = structuredClone(a.effectProgram);
+  // All completed Kata plays have a visible finite shared-catalog allowance.
+  // This also bounds printed Focus and draw/reshuffle loops through replay.
+  for (const root of program) {
+    root.limit = limit();
+    root.options = { ...root.options, requireAllMandatoryCostsAndTargetsBeforePlay: true,
+      printedFocusAfterSuccessfulCostPreflight: true, consumeAllowanceOnLegalPlayOnly: true };
+  }
+  if (a.sourceCatalogId === 'DDB-KAT-CORE-016') program[0].options.requiredPlayConditions = [{ kind: 'freeHands', amount: 2, operator: '==' }];
+  if (a.sourceCatalogId === 'DDB-KAT-CORE-012') program[0].options.requiredPlayConditions = [{ kind: 'availableFaceUpMarketInstances', amount: 2, operator: '>=' }];
+  if (a.sourceCatalogId === 'DDB-KAT-CORE-003') {
+    const modes = program[0].then[1].options.modes;
+    modes.find(m => m.id === 'shortEvacuation').conditions[0].targetBinding = 'evacuationTarget';
+  }
+  const hasPrintedCap = /Once per turn across copies\./.test(a.rules);
+  const rules = `${hasPrintedCap ? '' : 'Once per turn across copies. '}${a.rules}`;
+  const revisedBrief = a.artNote || correctedArt[a.sourceCatalogId];
+  const model = {
+    id: b.id, sourceCatalogId: b.sourceCatalogId, sourceCategory: b.sourceCategory,
+    type: b.type, name: b.name, cost: a.cost, focus: a.focus, timing: 'Yell',
+    rules, flavor: b.flavor, tags: [...new Set(['Kata', ...a.tags])],
+    archetypes: [...a.archetypes], triggerLabel: 'YELL', limitLabel: `${a.label} / PLAY 1 PER TURN`,
+    artFile: b.artFile, artBrief: revisedBrief || b.artBrief, artCastIds: [...b.artCastIds],
+    decision: a.decision, weakness: a.weakness, ruling: a.ruling,
+    example: a.example,
+    effectProgram: program,
+    mechanicsContract: 'paper-fu-combat-v3-playtest-01',
+    programStatus: 'Authored schema proposal; runtime integration and match balance unverified',
+    runtimeNotes: [
+      'Proposal only. No action, predicate, timing checkpoint or cost transaction in this sidecar is a claim of implemented runtime support.',
+      'Player+catalog play allowance is one per turn across all copies. It survives retrieval, movement, readiness changes and reshuffles; an illegal play consumes nothing.',
+      'Preflight all mandatory payments, required selections, living targets and action restrictions before moving source, paying costs or granting printed Focus. Optional downstream payments are checked only when offered; skip their branch if declined or unaffordable.',
+      'Selection, retrieval, reserve returns, reveals and Equip never count as draw. Actual draw uses ordinary deck exhaustion/reshuffle rules. A discard instruction after drawing discards only cards actually available; a mandatory discard cost must be paid in full.',
+      'Use authoring-contract status caps and expiry. No direct/status HP loss is a strike or a Momentum/Hit event. Preserve bound physical instances, final discard destinations, once-per-round XP, normal Reversal and shared Flow limits.',
+      'Any Equipment movement or retrieval preserves hidden condition and readiness. No Scrap retrieval, automatic repair, durability reset or fresh use allowance is granted.',
+      ...a.notes,
+      ...(describeExtensions(program).length ? [`Unverified schema extensions requiring explicit implementation and tests: ${describeExtensions(program).join('; ')}.`] : [])
+    ],
+    ...(a.supports ? { supports: [...a.supports] } : {}),
+    ...(a.answers ? { answers: [...a.answers] } : {}),
+    artMode: b.artMode,
+    artNeedsRevision: Boolean(revisedBrief),
+    artReview: revisedBrief
+      ? 'Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.'
+      : 'Existing art is a reuse candidate for parent review; no new artwork generated.',
+    parentReviewPending: true,
+    reviewStatus: 'Individually authored urgent snapshot; parent review pending',
+    identityFooter: 'COMBAT V3 PROPOSAL'
+  };
+  for (const field of requiredFields) {
+    if (model[field] === undefined || model[field] === null || model[field] === '') throw new Error(`${b.sourceCatalogId} missing ${field}`);
+  }
+  return model;
+});
+
+const authoredIds = new Set(authored.map(m => m.sourceCatalogId));
+const exportedIds = new Set(designs.map(m => m.sourceCatalogId));
+if (authoredIds.size !== authored.length || exportedIds.size !== designs.length ||
+    designs.length !== 52 || [...authoredIds].some(id => !exportedIds.has(id))) {
+  throw new Error('Completed authored/exported ID set does not match the 52-card snapshot');
+}
+export const authoringStatus = {
+  complete: false,
+  assignedCount: 94,
+  completedCount: designs.length,
+  completedKataCount: 52,
+  completedGearCount: 0,
+  pendingKataCount: 16,
+  pendingGearCount: 26,
+  pendingSourceCatalogIds: assignedBaseline.filter(m => !exportedIds.has(m.sourceCatalogId)).map(m => m.sourceCatalogId).sort(),
+  runtimeImplemented: false,
+  artworkGenerated: false,
+  note: 'Urgent parent-publication snapshot. Pending entries are deliberately absent from designs; baseline models are not counted as authored work.'
+};

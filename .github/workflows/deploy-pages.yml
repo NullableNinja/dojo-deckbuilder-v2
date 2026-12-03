@@ -1,4 +1,4 @@
-name: Dojo Deckbuilder CI + Pages
+name: Dojo Deckbuilder v2 CI + Pages
 
 on:
   push:
@@ -39,11 +39,11 @@ jobs:
         run: npm run verify
 
       - name: Configure GitHub Pages
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
         uses: actions/configure-pages@v5
 
       - name: Stamp deployment and bust stale app-shell caches
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
         env:
           DDB_BUILD: ${{ github.sha }}
         run: |
@@ -57,7 +57,7 @@ jobs:
           let html = await readFile(indexPath, "utf8");
           html = html.replace("__DDB_BUILD__", build);
           html = html.replace(
-            /((?:src|href)="\/dojo-deckbuilder\/assets\/[^"?]+\.(?:js|css))"/g,
+            /((?:src|href)="\/dojo-deckbuilder-v2\/assets\/[^"?]+\.(?:js|css))"/g,
             (_, asset) => `${asset}?build=${build.slice(0, 12)}"`,
           );
 
@@ -66,13 +66,13 @@ jobs:
           NODE
 
       - name: Upload GitHub Pages artifact
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     needs: verify
     environment:
       name: github-pages

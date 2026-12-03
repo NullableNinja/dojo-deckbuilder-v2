@@ -16,7 +16,7 @@
       "focusValue": 1,
       "zone": "Mid, Low",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "You may exhaust up to 2 ready permanent Equipment cards for +1 Guard each. If this Blocks, ready 1 of the cards exhausted this way.",
+      "rulesText": "You may exhaust up to 2 ready permanent items for +1 Guard each. If this Blocks, gain 1 Barrier. Those items remain exhausted.",
       "flavorText": "Every asset must demonstrate its ability to stop a foot.",
       "tags": [
         "Equipment",
@@ -42,13 +42,13 @@
         "Focus Value": 1,
         "Zone": "Mid, Low",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "You may exhaust up to 2 ready permanent Equipment cards for +1 Guard each. If this Blocks, ready 1 of the cards exhausted this way.",
+        "Rules Text": "You may exhaust up to 2 ready permanent items for +1 Guard each. If this Blocks, gain 1 Barrier. Those items remain exhausted.",
         "Flavor Text": "Every asset must demonstrate its ability to stop a foot.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Commit up to two real equipment activations, then recover one only if the audit succeeds.",
-        "Playtest Focus": "A failed Block leaves both assets exhausted; exhausted equipment cannot pay again.",
+        "Design Purpose": "Commit real item uses to strengthen this Block, accepting wear and exhaustion in exchange for a later Barrier.",
+        "Playtest Focus": "Both support items stay exhausted even on a Block and take their qualifying quality wear.",
         "Trigger / Requirement": "BEFORE COMBAT",
         "Limit": "AUDIT TWO ASSETS",
         "Guard": "2"
@@ -56,7 +56,7 @@
       "deck": "Technique Deck",
       "catalogOrder": 1,
       "catalogId": "DDB-DEF-CORE-003",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-defense-11-bob-and-weave",
@@ -113,7 +113,7 @@
       "catalogId": "DDB-DEF-CORE-004",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-490-calculated-flinch",
@@ -131,12 +131,12 @@
         "Focus Value": 1,
         "Zone": "Any",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this strike deals exactly 1 damage to your fighter, draw 2 cards, then discard 1 card.",
+        "Rules Text": "If this strike deals exactly 1 HP damage to you, draw 2 cards, discard 1 card, then apply 1 Ink Blot to the attacker.",
         "Flavor Text": "A bruise within tolerance is technically a successful calculation.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Accept a narrowly measured glancing Hit for a better hand.",
+        "Design Purpose": "Accept exactly one damage to filter your hand and leave the attacker with a poison clock.",
         "Playtest Focus": "Zero damage gives no draw; two or more damage misses the tolerance too.",
         "Trigger / Requirement": "AFTER DAMAGE",
         "Limit": "EXACTLY ONE POINT",
@@ -155,7 +155,7 @@
       "focusValue": 1,
       "zone": "Any",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this strike deals exactly 1 damage to your fighter, draw 2 cards, then discard 1 card.",
+      "rulesText": "If this strike deals exactly 1 HP damage to you, draw 2 cards, discard 1 card, then apply 1 Ink Blot to the attacker.",
       "flavorText": "A bruise within tolerance is technically a successful calculation.",
       "tags": [
         "Risk Defense",
@@ -170,7 +170,7 @@
       "catalogId": "DDB-DEF-CORE-007",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "paper-fu-proposal-ddb-def-ppr-003",
@@ -227,7 +227,7 @@
       "catalogId": "DDB-DEF-PPR-003",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-defense-23-bong-sao",
@@ -242,7 +242,7 @@
       "focusValue": 1,
       "zone": "High",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this Blocks, you may put 1 other Defense from your hand on the bottom of your deck to return this Defense to your hand.",
+      "rulesText": "If this Blocks, remove 1 Ink Blot from yourself. Once per turn across copies, you may then bottom 1 other Defense from hand to return this to hand.",
       "flavorText": "The wing is temporary. The carbon copy is forever.",
       "tags": [
         "Parry",
@@ -268,12 +268,12 @@
         "Focus Value": 1,
         "Zone": "High",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this Blocks, you may put 1 other Defense from your hand on the bottom of your deck to return this Defense to your hand.",
+        "Rules Text": "If this Blocks, remove 1 Ink Blot from yourself. Once per turn across copies, you may then bottom 1 other Defense from hand to return this to hand.",
         "Flavor Text": "The wing is temporary. The carbon copy is forever.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Keep a known High answer by filing away a different guard.",
+        "Design Purpose": "Trade another Defense for one returned parry while removing a single poison stack.",
         "Playtest Focus": "Requires another Defense in hand and gains no net hand size. Low and Mid strikes bypass it.",
         "Trigger / Requirement": "IF BLOCKED",
         "Limit": "KEEP THE ORIGINAL",
@@ -284,7 +284,7 @@
       "catalogId": "DDB-DEF-CORE-005",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-defense-25-catch-and-sweep",
@@ -341,7 +341,7 @@
       "catalogId": "DDB-DEF-CORE-008",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-489-clipboard-cover",
@@ -398,7 +398,7 @@
       "catalogId": "DDB-DEF-CORE-009",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-defense-7-cross-block-x-block",
@@ -455,7 +455,7 @@
       "catalogId": "DDB-DEF-CORE-010",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "v20-defense-001-ancient-art-of-no-you",
@@ -472,7 +472,7 @@
       "focusValue": 1,
       "zone": "Any",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this Blocks, your normal Reversal may use the incoming Attack's numeric printed Power instead of its own for its first strike. Keep all other text.",
+      "rulesText": "If this Blocks, your normal Reversal may use the incoming Attack’s numeric printed Power, capped at 6, instead of its own for its first strike. Keep all other text.",
       "flavorText": "Your argument has been reassigned to its original department.",
       "tags": [
         "Counter",
@@ -498,12 +498,12 @@
         "Focus Value": 1,
         "Zone": "Any",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this Blocks, your normal Reversal may use the incoming Attack's numeric printed Power instead of its own for its first strike. Keep all other text.",
+        "Rules Text": "If this Blocks, your normal Reversal may use the incoming Attack’s numeric printed Power, capped at 6, instead of its own for its first strike. Keep all other text.",
         "Flavor Text": "Your argument has been reassigned to its original department.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Use a heavy sender's printed power to strengthen a real Attack from your own hand.",
+        "Design Purpose": "Copy an opposing numeric Power for your normal counter, accepting the six-Power ceiling.",
         "Playtest Focus": "Needs a full Block, unused normal Reversal, and your own legal Attack; low printed Power offers little.",
         "Trigger / Requirement": "IF BLOCKED",
         "Limit": "BORROW THEIR PRINTED POWER",
@@ -512,7 +512,7 @@
       "deck": "Technique Deck",
       "catalogOrder": 9,
       "catalogId": "DDB-DEF-CORE-048",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-defense-3-downward-block-gedan-barai",
@@ -527,7 +527,7 @@
       "focusValue": 1,
       "zone": "Low",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this Blocks, you may discard 1 Junk from hand. If you do, draw 2 cards, then put 1 card from your hand on the bottom of your deck.",
+      "rulesText": "If this Blocks, apply Wet Floor to the attacker. You may then discard 1 Junk from hand to draw 1 card.",
       "flavorText": "The backlog has been swept below shin level.",
       "tags": [
         "Junk Cycling",
@@ -553,12 +553,12 @@
         "Focus Value": 1,
         "Zone": "Low",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this Blocks, you may discard 1 Junk from hand. If you do, draw 2 cards, then put 1 card from your hand on the bottom of your deck.",
+        "Rules Text": "If this Blocks, apply Wet Floor to the attacker. You may then discard 1 Junk from hand to draw 1 card.",
         "Flavor Text": "The backlog has been swept below shin level.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Use a real low Block to replace dead paperwork and reorder one future draw.",
+        "Design Purpose": "Spill the attacker’s footing after stopping a Low strike, with a separate optional Junk exchange.",
         "Playtest Focus": "Needs Junk in hand and a successful Block; it destroys nothing.",
         "Trigger / Requirement": "IF BLOCKED",
         "Limit": "CLEAR ONE BAD HABIT",
@@ -569,7 +569,7 @@
       "catalogId": "DDB-DEF-CORE-013",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-defense-15-forearm-frame",
@@ -584,7 +584,7 @@
       "focusValue": 1,
       "zone": "Mid",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this Blocks and your normal Reversal is available, you may spend it without attacking. If you do, your fighter gets +2 DEF until the end of this turn.",
+      "rulesText": "If this Blocks and your normal Reversal is available, you may spend that allowance without attacking to gain 2 Barrier.",
       "flavorText": "The desk is standing its ground. Management is underneath it.",
       "tags": [
         "Fortress",
@@ -610,13 +610,13 @@
         "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this Blocks and your normal Reversal is available, you may spend it without attacking. If you do, your fighter gets +2 DEF until the end of this turn.",
+        "Rules Text": "If this Blocks and your normal Reversal is available, you may spend that allowance without attacking to gain 2 Barrier.",
         "Flavor Text": "The desk is standing its ground. Management is underneath it.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Spend the actual round-limited counterattack opportunity on short-term structure.",
-        "Playtest Focus": "No counterattack follows, and bypassing Character DEF still answers the temporary brace.",
+        "Design Purpose": "Spend your real normal-Reversal allowance on two points of future strike absorption.",
+        "Playtest Focus": "You give up the counterattack. Barrier caps at three and cannot absorb direct or status damage.",
         "Trigger / Requirement": "IF BLOCKED",
         "Limit": "SPEND THE COUNTER TO BRACE",
         "Guard": "2"
@@ -626,7 +626,7 @@
       "catalogId": "DDB-DEF-CORE-018",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-491-do-not-enter-stance",
@@ -644,12 +644,12 @@
         "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this Blocks, mark High or Low. The next strike against your fighter in that zone gets -2 Attack Power, then remove the mark. Remove it at your next Initiate if unused.",
+        "Rules Text": "If this Blocks, apply Stapled to the attacker. Record High or Low; they may discard 1 card before their next Attack to escape.",
         "Flavor Text": "This entrance is closed. The other two remain regrettably operational.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Close one future approach while leaving another clear route.",
+        "Design Purpose": "Turn a successful Mid guard into a choice between awkward Attack lanes and a discard payment.",
         "Playtest Focus": "The attacker can switch zones or wait for expiry; the mark protects only the original fighter.",
         "Trigger / Requirement": "IF BLOCKED",
         "Limit": "BARRICADE ONE OTHER ZONE",
@@ -668,7 +668,7 @@
       "focusValue": 1,
       "zone": "Mid",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this Blocks, mark High or Low. The next strike against your fighter in that zone gets -2 Attack Power, then remove the mark. Remove it at your next Initiate if unused.",
+      "rulesText": "If this Blocks, apply Stapled to the attacker. Record High or Low; they may discard 1 card before their next Attack to escape.",
       "flavorText": "This entrance is closed. The other two remain regrettably operational.",
       "tags": [
         "Zone Control",
@@ -683,7 +683,7 @@
       "catalogId": "DDB-DEF-CORE-011",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-544-form-triplicate-parry",
@@ -697,16 +697,16 @@
         "Card Type": "Technique",
         "Subtype": "Defense",
         "Category": "Defense",
-        "Focus Cost": 2,
+        "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "High",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this Blocks, look at the top 3 cards of your deck. Put up to 1 Defense among them into your hand; put the rest on the bottom in any order.",
+        "Rules Text": "If this Blocks, apply 1 Ink Blot to the attacker. Look at up to 3 cards atop your deck; take up to 1 Defense, then bottom the rest in any order.",
         "Flavor Text": "The duplicate is valid only if it also knows how to block.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Find a real replacement guard from a small inspection packet.",
+        "Design Purpose": "Ink the sender, then file a Defense directly into hand without pretending that selection is draw.",
         "Playtest Focus": "Guard 1 needs help; the packet can contain no Defense, and selecting a card is not drawing it.",
         "Trigger / Requirement": "IF BLOCKED",
         "Limit": "INSPECT THREE COPIES",
@@ -721,11 +721,11 @@
       "cardType": "Technique",
       "subtype": "Defense",
       "category": "Defense",
-      "fpCost": 2,
+      "fpCost": 3,
       "focusValue": 1,
       "zone": "High",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this Blocks, look at the top 3 cards of your deck. Put up to 1 Defense among them into your hand; put the rest on the bottom in any order.",
+      "rulesText": "If this Blocks, apply 1 Ink Blot to the attacker. Look at up to 3 cards atop your deck; take up to 1 Defense, then bottom the rest in any order.",
       "flavorText": "The duplicate is valid only if it also knows how to block.",
       "tags": [
         "Guard Selection",
@@ -740,7 +740,7 @@
       "catalogId": "DDB-DEF-CORE-019",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-defense-31-emergency-turtling",
@@ -797,7 +797,7 @@
       "catalogId": "DDB-DEF-CORE-014",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-defense-28-swan-wing-guard",
@@ -854,7 +854,7 @@
       "catalogId": "DDB-DEF-CORE-045",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "paper-fu-proposal-ddb-def-ppr-002",
@@ -911,7 +911,7 @@
       "catalogId": "DDB-DEF-PPR-002",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-549-final-notice-shell",
@@ -968,7 +968,7 @@
       "catalogId": "DDB-DEF-CORE-016",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-492-folding-screen",
@@ -986,13 +986,13 @@
         "Focus Value": 1,
         "Zone": "High, Mid",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "You may exhaust 1 ready permanent Equipment for +2 Guard. If this Blocks, you may return that Equipment to your hand after combat.",
+        "Rules Text": "You may exhaust 1 ready permanent item for +2 Guard. If you did and this Blocks, apply Laminate to the attacker.",
         "Flavor Text": "Portable privacy. Retractable survival.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Turn one activation into a better guard, then optionally pack the asset for your next turn.",
-        "Playtest Focus": "Requires ready Equipment; returning Armor removes its protection from later strikes.",
+        "Design Purpose": "Use an item as a folding-screen support, then sleeve the attacker if the defense holds.",
+        "Playtest Focus": "Costs a ready item use; a failed Block gives no Laminate, and its reapply lock can deny the rider.",
         "Trigger / Requirement": "BEFORE COMBAT",
         "Limit": "FOLD ONE EQUIPPED TOOL",
         "Guard": "2"
@@ -1010,7 +1010,7 @@
       "focusValue": 1,
       "zone": "High, Mid",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "You may exhaust 1 ready permanent Equipment for +2 Guard. If this Blocks, you may return that Equipment to your hand after combat.",
+      "rulesText": "You may exhaust 1 ready permanent item for +2 Guard. If you did and this Blocks, apply Laminate to the attacker.",
       "flavorText": "Portable privacy. Retractable survival.",
       "tags": [
         "Equipment",
@@ -1025,7 +1025,7 @@
       "catalogId": "DDB-DEF-CORE-017",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-defense-29-sensei-said-hands-up",
@@ -1082,7 +1082,7 @@
       "catalogId": "DDB-DEF-CORE-038",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-defense-13-shell-guard",
@@ -1097,7 +1097,7 @@
       "focusValue": 1,
       "zone": "Mid",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "You may destroy 1 equipped Armor protecting Mid for +4 Guard. That Armor no longer adds DEF to this strike.",
+      "rulesText": "You may destroy 1 equipped Armor protecting Mid for +4 Guard. It contributes no Armor to this strike. If you paid and this Blocks, apply 1 Scorch to the attacker.",
       "flavorText": "The binder has one final argument, and it is structural failure.",
       "tags": [
         "Armor Sacrifice",
@@ -1123,12 +1123,12 @@
         "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "You may destroy 1 equipped Armor protecting Mid for +4 Guard. That Armor no longer adds DEF to this strike.",
+        "Rules Text": "You may destroy 1 equipped Armor protecting Mid for +4 Guard. It contributes no Armor to this strike. If you paid and this Blocks, apply 1 Scorch to the attacker.",
         "Flavor Text": "The binder has one final argument, and it is structural failure.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Convert a real Armor asset into a large one-strike Guard contribution.",
+        "Design Purpose": "Sacrifice purchased Mid Armor for a one-strike guard and a conditional burn.",
         "Playtest Focus": "Destroys purchased protection and leaves later strikes exposed; a Guard cap can still answer it.",
         "Trigger / Requirement": "BEFORE COMBAT",
         "Limit": "BREAK THE SHELL TO BRACE",
@@ -1139,7 +1139,7 @@
       "catalogId": "DDB-DEF-CORE-039",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-493-inspection-grade-head-tilt",
@@ -1196,7 +1196,7 @@
       "catalogId": "DDB-DEF-CORE-022",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-defense-4-inside-block-uchi-uke",
@@ -1253,7 +1253,7 @@
       "catalogId": "DDB-DEF-CORE-021",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-defense-24-jam-the-kick",
@@ -1268,7 +1268,7 @@
       "focusValue": 1,
       "zone": "Low",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this Blocks a Kick, mark the attacker's Tempo used for this round. If it was already used, draw 1 card, then discard 1 card instead.",
+      "rulesText": "If this Blocks a Kick, apply 1 Crumpled to the attacker, up to 2 stacks.",
       "flavorText": "Please stop feeding feet into the door mechanism.",
       "tags": [
         "Anti-Kick",
@@ -1294,13 +1294,13 @@
         "Focus Value": 1,
         "Zone": "Low",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this Blocks a Kick, mark the attacker's Tempo used for this round. If it was already used, draw 1 card, then discard 1 card instead.",
+        "Rules Text": "If this Blocks a Kick, apply 1 Crumpled to the attacker, up to 2 stacks.",
         "Flavor Text": "Please stop feeding feet into the door mechanism.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Remove one unused Tempo opportunity or filter against an opponent who already spent it.",
-        "Playtest Focus": "Does nothing beyond Guard against a non-Kick; it never refreshes your own Tempo.",
+        "Design Purpose": "Crease a kicking opponent before committing your normal follow-up.",
+        "Playtest Focus": "The crease requires a Block against a Kick; it adds nothing against a different Attack tag.",
         "Trigger / Requirement": "IF A KICK IS BLOCKED",
         "Limit": "USE UP THE TRANSFER",
         "Guard": "3"
@@ -1310,7 +1310,7 @@
       "catalogId": "DDB-DEF-CORE-023",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-defense-17-knee-shield",
@@ -1367,7 +1367,7 @@
       "catalogId": "DDB-DEF-CORE-024",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-543-bus-shelter-slip",
@@ -1391,7 +1391,7 @@
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
         "Design Purpose": "Spend the round's Tempo on a slow fighter instead of saving it for offense.",
-        "Playtest Focus": "Without unused, legal Tempo this is only Guard 1; Static Shock still prohibits the spend.",
+        "Playtest Focus": "Without unused Tempo, this contributes only its printed Guard 1. Spending Tempo here gives up its ordinary use.",
         "Trigger / Requirement": "BEFORE COMBAT",
         "Limit": "SPEND THE LAST TRANSFER",
         "Guard": "1"
@@ -1424,7 +1424,7 @@
       "catalogId": "DDB-DEF-CORE-006",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-defense-6-knife-hand-block-shuto-uke",
@@ -1439,7 +1439,7 @@
       "focusValue": 1,
       "zone": "Mid",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this Blocks, look at the top 3 cards of your deck. You may destroy 1 Junk among them. Return the rest to the top in their original order.",
+      "rulesText": "If this Blocks, inspect up to 3 cards atop your deck. You may destroy 1 Junk among them; if you do, apply 1 Paper Cut to the attacker. Return the rest in their original order.",
       "flavorText": "Some correspondence should never have been opened twice.",
       "tags": [
         "Junk Thinning",
@@ -1465,12 +1465,12 @@
         "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this Blocks, look at the top 3 cards of your deck. You may destroy 1 Junk among them. Return the rest to the top in their original order.",
+        "Rules Text": "If this Blocks, inspect up to 3 cards atop your deck. You may destroy 1 Junk among them; if you do, apply 1 Paper Cut to the attacker. Return the rest in their original order.",
         "Flavor Text": "Some correspondence should never have been opened twice.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Use the opened packet to retire one actual piece of starter baggage.",
+        "Design Purpose": "Turn a discovered Junk destruction into a paper-cut penalty for future Attack plays.",
         "Playtest Focus": "Needs a Block and Junk in the inspected packet; it neither draws nor rearranges the remaining cards.",
         "Trigger / Requirement": "IF BLOCKED",
         "Limit": "TRIM ONE BAD HABIT",
@@ -1481,7 +1481,7 @@
       "catalogId": "DDB-DEF-CORE-025",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-defense-12-shoulder-roll",
@@ -1538,7 +1538,7 @@
       "catalogId": "DDB-DEF-CORE-041",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-defense-14-long-guard",
@@ -1595,7 +1595,7 @@
       "catalogId": "DDB-DEF-CORE-026",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-546-lunch-tray-cover",
@@ -1652,7 +1652,7 @@
       "catalogId": "DDB-DEF-CORE-027",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-defense-30-not-the-face",
@@ -1667,7 +1667,7 @@
       "focusValue": 1,
       "zone": "High",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this strike would deal exactly 1 damage to your fighter after all other damage modifiers and prevention, prevent that damage.",
+      "rulesText": "If this strike would deal exactly 1 HP damage to you after all other prevention, prevent it. If this Blocks, gain 1 Barrier after the strike.",
       "flavorText": "All other complaints may be submitted below the eyebrows.",
       "tags": [
         "Chip Prevention",
@@ -1693,12 +1693,12 @@
         "Focus Value": 1,
         "Zone": "High",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this strike would deal exactly 1 damage to your fighter after all other damage modifiers and prevention, prevent that damage.",
+        "Rules Text": "If this strike would deal exactly 1 HP damage to you after all other prevention, prevent it. If this Blocks, gain 1 Barrier after the strike.",
         "Flavor Text": "All other complaints may be submitted below the eyebrows.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Stop the last point rather than pretending a tiny form can stop a heavy strike.",
+        "Design Purpose": "Catch a final single point and keep one Barrier for the next strike.",
         "Playtest Focus": "Two or more remaining damage passes through unchanged; only High is covered.",
         "Trigger / Requirement": "AFTER OTHER PREVENTION",
         "Limit": "PREVENT THE LAST POINT",
@@ -1709,7 +1709,7 @@
       "catalogId": "DDB-DEF-CORE-028",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-494-office-chair-rollaway",
@@ -1727,12 +1727,12 @@
         "Focus Value": 1,
         "Zone": "Mid, Low",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this Blocks, you may put 1 card from your hand on the bottom of your deck to gain +3 Speed until your next Initiate.",
+        "Rules Text": "If this Blocks, you may bottom 1 card from hand to gain Rush Order.",
         "Flavor Text": "The chair is faster when it is not carrying your entire career.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Lighten the hand to preserve Speed through the remaining defensive interval.",
+        "Design Purpose": "Bottom a card to trade a successful retreat for a bounded Speed and next-hand advantage.",
         "Playtest Focus": "Costs access to a card and does not reorder the current round's turns.",
         "Trigger / Requirement": "IF BLOCKED",
         "Limit": "LIGHTEN THE CHAIR",
@@ -1751,7 +1751,7 @@
       "focusValue": 1,
       "zone": "Mid, Low",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this Blocks, you may put 1 card from your hand on the bottom of your deck to gain +3 Speed until your next Initiate.",
+      "rulesText": "If this Blocks, you may bottom 1 card from hand to gain Rush Order.",
       "flavorText": "The chair is faster when it is not carrying your entire career.",
       "tags": [
         "Tempo",
@@ -1766,7 +1766,7 @@
       "catalogId": "DDB-DEF-CORE-029",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-defense-10-slip",
@@ -1781,7 +1781,7 @@
       "focusValue": 1,
       "zone": "High",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "You may put 2 cards from your hand on the bottom of your deck in either order. If you do, draw 2 cards.",
+      "rulesText": "You may bottom 2 cards from hand in either order to draw 2 cards and remove 1 Ink Blot from yourself.",
       "flavorText": "I was not copied on this punch.",
       "tags": [
         "Cycling",
@@ -1807,12 +1807,12 @@
         "Focus Value": 1,
         "Zone": "High",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "You may put 2 cards from your hand on the bottom of your deck in either order. If you do, draw 2 cards.",
+        "Rules Text": "You may bottom 2 cards from hand in either order to draw 2 cards and remove 1 Ink Blot from yourself.",
         "Flavor Text": "I was not copied on this punch.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Commit two currently unhelpful cards to the far end of the deck.",
+        "Design Purpose": "Exchange two actual hand cards to filter and remove one poison stack.",
         "Playtest Focus": "Needs two spare hand cards and adds no net cards; if the deck is nearly empty they can come back immediately.",
         "Trigger / Requirement": "AFTER RESOLVING",
         "Limit": "FILE TWO, DRAW TWO",
@@ -1823,7 +1823,7 @@
       "catalogId": "DDB-DEF-CORE-042",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-defense-5-outside-block-soto-uke",
@@ -1880,7 +1880,7 @@
       "catalogId": "DDB-DEF-CORE-030",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-defense-21-pak-sao",
@@ -1895,7 +1895,7 @@
       "focusValue": 1,
       "zone": "High",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this Blocks a Hand Attack, the Defense card against your normal Reversal contributes at most 1 Guard to its first strike.",
+      "rulesText": "If this Blocks a Hand Attack, apply 1 Crumpled to the attacker, up to 2 stacks.",
       "flavorText": "Thank you for your hand. Your counterargument has a one-page limit.",
       "tags": [
         "Anti-Guard",
@@ -1921,12 +1921,12 @@
         "Focus Value": 1,
         "Zone": "High",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this Blocks a Hand Attack, the Defense card against your normal Reversal contributes at most 1 Guard to its first strike.",
+        "Rules Text": "If this Blocks a Hand Attack, apply 1 Crumpled to the attacker, up to 2 stacks.",
         "Flavor Text": "Thank you for your hand. Your counterargument has a one-page limit.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Use a clean Hand parry to open one guard-limited counterattack.",
+        "Design Purpose": "Crease a Hand attacker while preserving the ordinary Reversal rules.",
         "Playtest Focus": "Only a blocked Hand Attack qualifies; Armor and Character DEF remain fully effective.",
         "Trigger / Requirement": "IF A HAND ATTACK IS BLOCKED",
         "Limit": "LIMIT THE REPLY GUARD",
@@ -1937,7 +1937,7 @@
       "catalogId": "DDB-DEF-CORE-031",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-defense-22-tan-sao",
@@ -1994,7 +1994,7 @@
       "catalogId": "DDB-DEF-CORE-046",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-547-permit-pending-posture",
@@ -2051,7 +2051,7 @@
       "catalogId": "DDB-DEF-CORE-033",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "paper-fu-proposal-ddb-def-ppr-001",
@@ -2108,7 +2108,7 @@
       "catalogId": "DDB-DEF-PPR-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-defense-26-evade-and-pivot",
@@ -2123,7 +2123,7 @@
       "focusValue": 1,
       "zone": "Any",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this Blocks, swap the two active fighters' current Speed values until the end of this turn. Turn order stays fixed.",
+      "rulesText": "If this Blocks and the attacker has Rush Order, you may discard 1 card: remove their Rush Order and gain Rush Order yourself.",
       "flavorText": "The spreadsheet has pivoted. So has the problem.",
       "tags": [
         "Tempo",
@@ -2149,13 +2149,13 @@
         "Focus Value": 1,
         "Zone": "Any",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this Blocks, swap the two active fighters' current Speed values until the end of this turn. Turn order stays fixed.",
+        "Rules Text": "If this Blocks and the attacker has Rush Order, you may discard 1 card: remove their Rush Order and gain Rush Order yourself.",
         "Flavor Text": "The spreadsheet has pivoted. So has the problem.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Borrow a fast opponent's present speed for the rest of the turn.",
-        "Playtest Focus": "A short-lived swap changes no initiative order and cannot refund used Tempo.",
+        "Design Purpose": "Pay a spare card to transfer an actual rush token rather than merely matching raw Speed.",
+        "Playtest Focus": "Requires the opponent’s Rush Order and a discard. Refreshing your existing token cannot duplicate its draw.",
         "Trigger / Requirement": "IF BLOCKED",
         "Limit": "SWAP TWO SPEED VALUES",
         "Guard": "2"
@@ -2165,7 +2165,7 @@
       "catalogId": "DDB-DEF-CORE-015",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-496-seatbelt-block",
@@ -2222,7 +2222,7 @@
       "catalogId": "DDB-DEF-CORE-037",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-495-receipt-check-guard",
@@ -2240,12 +2240,12 @@
         "Focus Value": 1,
         "Zone": "Any",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "Reveal 1 card from hand with the same Focus Cost as the Attack for +2 Guard. After this resolves, put that revealed card on the bottom of your deck.",
+        "Rules Text": "Reveal 1 other card from hand with the same numeric Focus Cost as the Attack for +2 Guard. Bottom that card after resolution. If you paid and this Blocks, apply 1 Ink Blot to the attacker.",
         "Flavor Text": "No matching receipt, no enhanced protection.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Commit a matching purchase receipt to earn a broader guard.",
+        "Design Purpose": "Use a matching receipt as a real hand commitment, earning poison only if the upgraded guard Blocks.",
         "Playtest Focus": "Requires an exact numeric cost match and files away the supporting hand card.",
         "Trigger / Requirement": "BEFORE COMBAT",
         "Limit": "MATCH THE PURCHASE PRICE",
@@ -2264,7 +2264,7 @@
       "focusValue": 1,
       "zone": "Any",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "Reveal 1 card from hand with the same Focus Cost as the Attack for +2 Guard. After this resolves, put that revealed card on the bottom of your deck.",
+      "rulesText": "Reveal 1 other card from hand with the same numeric Focus Cost as the Attack for +2 Guard. Bottom that card after resolution. If you paid and this Blocks, apply 1 Ink Blot to the attacker.",
       "flavorText": "No matching receipt, no enhanced protection.",
       "tags": [
         "Cost Matching",
@@ -2279,7 +2279,7 @@
       "catalogId": "DDB-DEF-CORE-034",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "v20-defense-002-after-hours-counterform",
@@ -2337,7 +2337,7 @@
       "deck": "Technique Deck",
       "catalogOrder": 41,
       "catalogId": "DDB-DEF-CORE-002",
-      "sourceRulesVersion": "paper-fu-combat-v2-playtest-01"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-545-rolling-chair-retreat",
@@ -2355,12 +2355,12 @@
         "Focus Value": 1,
         "Zone": "Any",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this Blocks, you may set it aside. Return it to your hand after your next Hide draw. It cannot be played again before then.",
+        "Rules Text": "If this Blocks, you may set it aside to gain 1 Barrier. Return it to hand after your next Hide draw; it cannot be played before then.",
         "Flavor Text": "Your appointment has been rolled forward to the next hand.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Keep a broad but weak answer for the hand after your next turn.",
+        "Design Purpose": "Reserve this physical card for your next hand while taking one immediate Barrier.",
         "Playtest Focus": "Only Guard 1 and unavailable throughout the current defensive interval and next Yell.",
         "Trigger / Requirement": "IF BLOCKED",
         "Limit": "RETURN AFTER THE NEXT REFILL",
@@ -2379,7 +2379,7 @@
       "focusValue": 1,
       "zone": "Any",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this Blocks, you may set it aside. Return it to your hand after your next Hide draw. It cannot be played again before then.",
+      "rulesText": "If this Blocks, you may set it aside to gain 1 Barrier. Return it to hand after your next Hide draw; it cannot be played before then.",
       "flavorText": "Your appointment has been rolled forward to the next hand.",
       "tags": [
         "Delayed Recursion",
@@ -2394,7 +2394,7 @@
       "catalogId": "DDB-DEF-CORE-036",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-defense-9-parry",
@@ -2409,7 +2409,7 @@
       "focusValue": 1,
       "zone": "Any",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this Blocks, mark a zone. The next Defense you play against that zone before your next Initiate gets +2 Guard, then remove the mark.",
+      "rulesText": "If this Blocks, choose one: apply Denied to the attacker; or mark this zone. Your next Defense against the marked zone before your next Initiate gets +2 Guard, then clears it.",
       "flavorText": "Approved, subject to the next punch arriving in the correct box.",
       "tags": [
         "Zone Planning",
@@ -2435,13 +2435,13 @@
         "Focus Value": 1,
         "Zone": "Any",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this Blocks, mark a zone. The next Defense you play against that zone before your next Initiate gets +2 Guard, then remove the mark.",
+        "Rules Text": "If this Blocks, choose one: apply Denied to the attacker; or mark this zone. Your next Defense against the marked zone before your next Initiate gets +2 Guard, then clears it.",
         "Flavor Text": "Approved, subject to the next punch arriving in the correct box.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Approve one future defensive zone instead of gaining unconditional armor.",
-        "Playtest Focus": "The first guard is weak, the next needs another hand card, and opponents can switch zones.",
+        "Design Purpose": "Choose an economic denial or a visible defensive-zone promise after a successful stamp.",
+        "Playtest Focus": "Printed Guard is only one. The economic and future-zone branches are exclusive.",
         "Trigger / Requirement": "IF BLOCKED",
         "Limit": "APPROVE ONE NEXT GUARD",
         "Guard": "1"
@@ -2451,7 +2451,7 @@
       "catalogId": "DDB-DEF-CORE-032",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-defense-16-shin-check",
@@ -2508,7 +2508,7 @@
       "catalogId": "DDB-DEF-CORE-040",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-defense-19-hip-escape-shrimp",
@@ -2565,7 +2565,7 @@
       "catalogId": "DDB-DEF-CORE-020",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-defense-18-sprawl",
@@ -2580,7 +2580,7 @@
       "focusValue": 1,
       "zone": "Low",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "You may put up to 2 Junk cards from your hand on the bottom of your deck for +1 Guard each.",
+      "rulesText": "You may bottom up to 2 Junk from hand for +1 Guard each. If you paid at least 1 and this Blocks, apply 1 Scorch to the attacker.",
       "flavorText": "The Department finally found a use for the backlog: landing on it.",
       "tags": [
         "Junk Support",
@@ -2606,12 +2606,12 @@
         "Focus Value": 1,
         "Zone": "Low",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "You may put up to 2 Junk cards from your hand on the bottom of your deck for +1 Guard each.",
+        "Rules Text": "You may bottom up to 2 Junk from hand for +1 Guard each. If you paid at least 1 and this Blocks, apply 1 Scorch to the attacker.",
         "Flavor Text": "The Department finally found a use for the backlog: landing on it.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Use real starter baggage as temporary landing mats.",
+        "Design Purpose": "Pile real Junk under a Low guard and turn a successful stop into a bounded burn.",
         "Playtest Focus": "Only Low coverage; filing Junk delays it rather than removing it, and costs hand access.",
         "Trigger / Requirement": "BEFORE COMBAT",
         "Limit": "TWO LAYERS OF BAD HABITS",
@@ -2622,7 +2622,7 @@
       "catalogId": "DDB-DEF-CORE-043",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-defense-20-technical-stand-up",
@@ -2637,7 +2637,7 @@
       "focusValue": 1,
       "zone": "Low",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this Blocks, you may discard 1 card to remove all stacks of 1 negative status from your fighter.",
+      "rulesText": "If this Blocks, you may discard 1 card to remove all stacks of one negative status from yourself.",
       "flavorText": "The meeting is over. Please take your conditions with you.",
       "tags": [
         "Status Cleanse",
@@ -2663,12 +2663,12 @@
         "Focus Value": 1,
         "Zone": "Low",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this Blocks, you may discard 1 card to remove all stacks of 1 negative status from your fighter.",
+        "Rules Text": "If this Blocks, you may discard 1 card to remove all stacks of one negative status from yourself.",
         "Flavor Text": "The meeting is over. Please take your conditions with you.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Spend another card to clear one actual negative condition after a clean recovery.",
+        "Design Purpose": "Pay a card to clear one specific negative status after your successful reassessment.",
         "Playtest Focus": "Needs a Low Block and a discard; it does not heal damage already taken or clear every condition.",
         "Trigger / Requirement": "IF BLOCKED",
         "Limit": "DISCARD ONE, CLEAR ONE STATUS",
@@ -2679,7 +2679,7 @@
       "catalogId": "DDB-DEF-CORE-047",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-defense-27-step-back",
@@ -2736,7 +2736,7 @@
       "catalogId": "DDB-DEF-CORE-044",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-defense-2-rising-block-age-uke",
@@ -2793,7 +2793,7 @@
       "catalogId": "DDB-DEF-CORE-035",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-542-accordion-folder-guard",
@@ -2851,7 +2851,7 @@
       "catalogId": "DDB-DEF-CORE-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "paper-fu-combat-v2-playtest-01"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "techniques-defense-8-double-forearm-guard",
@@ -2908,7 +2908,7 @@
       "catalogId": "DDB-DEF-CORE-012",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-548-two-handrail-tuck",
@@ -2965,7 +2965,7 @@
       "catalogId": "DDB-DEF-CORE-049",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "technique-deck-497-witness-protection-stance",
@@ -3022,7 +3022,7 @@
       "catalogId": "DDB-DEF-CORE-050",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     }
   ],
   "counts": {

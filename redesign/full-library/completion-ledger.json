@@ -28372,5 +28372,8 @@
       },
       "runtimeImplemented": false
     }
-  ]
+  ],
+  "supersededBy": "redesign/combat-v3/review-checks.json",
+  "historical": true,
+  "note": "Pre-v3 artifact ledger; not current mechanical or PNG completion. Use the current review checks and published models."
 }

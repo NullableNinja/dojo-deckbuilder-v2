@@ -843,17 +843,13 @@
       "focusValue": "—",
       "zone": "Low",
       "timing": "Boss Turn / scheduled Attack",
-      "rulesText": "On Hit, apply 1 Red Tape (max 2; expires at end of the target controller's next turn). Their next paid Market purchase or Combo learning costs +1 Focus per stack after discounts, then removes all Red Tape.",
-      "flavorText": "The meter charges for every minute your foot occupies municipal air.",
+      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+      "flavorText": "",
       "tags": [
-        "Boss Arsenal",
-        "Low",
-        "Red Tape",
-        "Market"
+        "Revision pending"
       ],
       "buildPaths": [
-        "Economy Pressure",
-        "Acquisition Timing"
+        "Revision pending"
       ],
       "stats": {
         "Attack Power": "3"
@@ -871,15 +867,15 @@
         "Focus Value": "—",
         "Zone": "Low",
         "Timing": "Boss Turn / scheduled Attack",
-        "Rules Text": "On Hit, apply 1 Red Tape (max 2; expires at end of the target controller's next turn). Their next paid Market purchase or Combo learning costs +1 Focus per stack after discounts, then removes all Red Tape.",
-        "Flavor Text": "The meter charges for every minute your foot occupies municipal air.",
+        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+        "Flavor Text": "",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Keep Focus available for the surcharge, use a cheap acquisition to clear it, or defer buying until the tape expires.",
-        "Playtest Focus": "Declining or being unable to afford a purchase consumes nothing. It does not tax card plays, cancel acquisitions, or grant an extra Combo attempt.",
-        "Trigger / Requirement": "ON HIT: RED TAPE",
-        "Limit": "NEXT PAID ACQUISITION; MAX 2",
+        "Design Purpose": "This slot is reserved while its replacement is finished.",
+        "Playtest Focus": "Not ready for playtesting.",
+        "Trigger / Requirement": "DESIGN REVISION PENDING",
+        "Limit": "NOT PLAYABLE YET",
         "Attack Power": "3"
       },
       "deck": "Boss Arsenal Deck",

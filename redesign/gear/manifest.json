@@ -3,12 +3,12 @@
   "category": "Gear",
   "label": "Gear",
   "expected": 26,
-  "total": 1,
-  "existing": 1,
-  "candidates": 0,
+  "total": 26,
+  "existing": 24,
+  "candidates": 2,
   "retunesIncluded": 0,
-  "completedArtwork": 1,
-  "pendingFreshIllustrations": 0,
+  "completedArtwork": 0,
+  "pendingFreshIllustrations": 26,
   "artifactStatus": "Work in progress; authored designs shown separately from missing illustrations and unexported PNGs",
   "canonical": {
     "remote": "https://github.com/NullableNinja/dojo-deckbuilder.git",
@@ -58,28 +58,24 @@
         "zone": null,
         "slot": "Accessory",
         "tags": [
-          "Gear",
-          "Exhaust",
-          "Focus",
-          "Kata"
+          "Revision pending"
         ],
         "archetypes": [
-          "Kata Economy",
-          "Focus Engine"
+          "Revision pending"
         ],
-        "triggerLabel": "ACCESSORY · AFTER A KATA",
-        "limitLabel": "ONCE PER TURN",
-        "rules": "Accessory. Once during your Yell, after you play a Kata from hand, you may exhaust this Gear to gain that Kata's printed Focus Value again.",
+        "triggerLabel": "DESIGN REVISION PENDING",
+        "limitLabel": "NOT PLAYABLE YET",
+        "rules": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
         "reminder": "Accessory. Copy only the Focus contribution, not the Kata's rule or any other Focus bonuses.",
-        "flavor": "A second opinion, held together under pressure.",
-        "decision": "Carbon-copy the purchasing paperwork of your best drill. Hold the activation for a higher-Focus Kata or take a smaller payout now.",
-        "weakness": "The Accessory slot is exclusive. It needs a Kata actually played from hand, and a Focus-0 Kata yields nothing.",
+        "flavor": "",
+        "decision": "This slot is reserved while its replacement is finished.",
+        "weakness": "Not ready for playtesting.",
         "artCastIds": [],
         "artMode": "object",
-        "artBrief": "Object-first hero shot of an oversized binder clip clamping a drill form and producing one clean matching carbon copy. Align the duplicate sheets so copying is readable without a person. Tactile ivory/slate-blue paper, restrained warm metal handle, deep soft contact shadows, simple silhouette and no faces, labels or printed symbols.",
+        "artBrief": "Historical illustration reference; replacement art awaits the final effect.",
         "artFile": "carbon-copy-clip-review-v1.png",
-        "example": "Breathing Drill generates its printed 1 Focus, then Carbon Copy Clip adds another 1. The drill's next-Attack bonus is not copied.",
-        "ruling": "The once-per-Yell limit remains after readying. Only a legally played Kata from hand qualifies; Defense Practice and a resolved copy of an effect do not. Provisional MaxDUR4, worn only on its printed Focus-copy activation. It cannot copy CenterYourself, SecondWind or slotting an ultimate; Rebooter neither repairs it nor resets the once/turn limit.",
+        "example": "Awaiting the authored replacement.",
+        "ruling": "No replacement effect has been approved for this slot.",
         "exampleCheck": {
           "kind": "copyFocus",
           "printedFocus": 1,
@@ -91,25 +87,12 @@
         "mechanicsContract": "paper-fu-combat-v2-playtest-01",
         "reviewStatus": "Combat-v2 provisional tabletop pilot; not engine-integrated or balance-approved",
         "identityFooter": "COMBAT V2 PLAYTEST",
-        "maxDurability": 4,
-        "fullRail": [
-          {
-            "label": "BUY",
-            "value": 4,
-            "role": "buy"
-          },
-          {
-            "label": "COPY",
-            "value": "Focus",
-            "role": "utility"
-          },
-          {
-            "label": "MAX DUR",
-            "value": 4,
-            "role": "power"
-          }
-        ],
-        "parentReviewPending": false
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true,
+        "detailsPending": true,
+        "effectProgram": [],
+        "rail": [],
+        "artNeedsRevision": true
       },
       "originalImage": "app/assets/cards/gear/ddb-gea-core-001_battery-powered-incense-fan.webp",
       "originalImageSha256": "97c17ff6b730c518adcc191e96bab9b3a4d9cc21f881cd19b076e6e096dae2ac",
@@ -117,13 +100,2011 @@
       "newPng": "output/rebuilt/DDB-GEA-CORE-001__carbon-copy-clip__new.png",
       "comparisonPng": "output/comparisons/DDB-GEA-CORE-001__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Gear",
-      "pngReady": true,
-      "renderFingerprint": "f1d2cc71cdc6eba7529feea4e069532832d93a9f2fdcc1510fe917996df4f943",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 1,
+      "id": "DDB-GEA-CORE-002",
+      "origin": "existing",
+      "category": "Gear",
+      "folder": "gear",
+      "baseline": {
+        "name": "Belt-Exam Punch Card",
+        "cost": 3,
+        "focus": 1,
+        "stats": {
+          "Slot": "Accessory"
+        },
+        "zone": "—",
+        "timing": "Equip",
+        "rules": "Once per round, when you complete a requirement of your active Belt Exam, you may exhaust this. Gain +1 Speed until the next Honor Phase. At Orange Belt or higher, gain 1 Focus instead if this completes the task.",
+        "flavor": "Nine punches earns a free seminar. Ten punches earns a restraining order.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-G002",
+        "artFile": "ddb-gea-core-002__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-GEA-CORE-002",
+        "name": "Belt-Exam Punch Card",
+        "type": "Gear",
+        "cost": 3,
+        "focus": 1,
+        "slot": "Accessory",
+        "timing": "Initiate · Equip; triggered activation on active fighter",
+        "rules": "Once per round across copies, when you mark your current promotion task complete, you may exhaust this to draw 2 cards, then discard 1 card.",
+        "flavor": "One more hole and the Department owes you a seminar.",
+        "triggerLabel": "TASK NEWLY COMPLETE",
+        "limitLabel": "ONCE / ROUND ACROSS COPIES",
+        "rail": [
+          {
+            "label": "Slot",
+            "value": "Accessory",
+            "role": "utility"
+          },
+          {
+            "label": "Cycle",
+            "value": "2 / 1",
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Gear",
+          "Exhaust",
+          "Belt",
+          "Draw"
+        ],
+        "archetypes": [
+          "Progression",
+          "Cycle"
+        ],
+        "decision": "Keep the Accessory installed during the task's final action to convert certification into hand selection.",
+        "weakness": "Partial requirements and tasks already passed before installation give no reward.",
+        "ruling": "Trigger on the public PASSED mark, not on each requirement or later promotion. Activate only while attached to your active fighter; no additional printed Equip Focus is gained.",
+        "example": "Your third distinct attack zone completes Gold's task. Exhaust the punch card, draw two and discard one, even if you lack the XP to promote yet.",
+        "artMode": "object",
+        "artCastIds": [],
+        "artBrief": "A thick blank punch card with a tidy row of physical holes hangs from a martial-arts belt loop; a tiny brass hole punch has just cut the last opening and two fresh paper chads curl into sheets. Ivory, rust, teal felt, deep soft shadows, no text.",
+        "sourceCategory": "Gear",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/gear/ddb-gea-core-002_belt-exam-punch-card.webp",
+      "originalImageSha256": "cb4b9a408c9b7739c27f0a5f175a9d97da0eb850636c969fad8bc661a7d6ec58",
+      "oldPng": "output/originals/DDB-GEA-CORE-002__belt-exam-punch-card__original.png",
+      "newPng": "output/rebuilt/DDB-GEA-CORE-002__belt-exam-punch-card__new.png",
+      "comparisonPng": "output/comparisons/DDB-GEA-CORE-002__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Gear",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 2,
+      "id": "DDB-GEA-CORE-003",
+      "origin": "existing",
+      "category": "Gear",
+      "folder": "gear",
+      "baseline": {
+        "name": "Blue Belt Equipment Trolley",
+        "cost": 5,
+        "focus": 1,
+        "stats": {
+          "Slot": "Accessory"
+        },
+        "zone": "—",
+        "timing": "Equip",
+        "rules": "When Equipped, you may ready one other Equipment you control. At Blue Belt or higher, exhaust: After you equip another permanent Equipment this turn, draw 1 card, then discard 1 card.",
+        "flavor": "Everything has a place, including the chair you brought to a fistfight.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-G003",
+        "artFile": "ddb-gea-core-003__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-GEA-CORE-003",
+        "name": "Blue Belt Equipment Trolley",
+        "type": "Gear",
+        "cost": 5,
+        "focus": 1,
+        "slot": "Accessory",
+        "timing": "Initiate · Equip; Yell activation on active fighter",
+        "rules": "Once per round across copies, exhaust: return 1 other permanent Equipment on your fighter to your hand, then you may Equip 1 different permanent Equipment from hand, respecting slots and Hands.",
+        "flavor": "Everything has a place. Unfortunately, the place has wheels.",
+        "triggerLabel": "YELL · EXHAUST",
+        "limitLabel": "ONE EXCHANGE / ROUND",
+        "rail": [
+          {
+            "label": "Slot",
+            "value": "Accessory",
+            "role": "utility"
+          },
+          {
+            "label": "Exchange",
+            "value": "1 permanent",
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Gear",
+          "Exhaust",
+          "Equipment",
+          "Return"
+        ],
+        "archetypes": [
+          "Equipment",
+          "Hand Planning"
+        ],
+        "decision": "Withdraw an installed tool to preserve it and replace it with a different asset after seeing Yell draws.",
+        "weakness": "Requires another installed permanent; the trolley itself cannot be returned by its activation.",
+        "ruling": "Different means a different physical card from the one returned. Returning frees its slots and removes its passive stats. Only the newly equipped card gains printed Focus; this activation grants none itself.",
+        "example": "Return a one-Hand Weapon, then equip a two-Hand Weapon if the other Hand is free. The withdrawn Weapon stays in hand and gives no current bonus.",
+        "artMode": "object",
+        "artCastIds": [],
+        "artBrief": "A tiny blue felt utility trolley carries one empty fitted weapon cradle and one oversized replacement tool, its caster wheels threatening a stack of loose folders. A blue belt serves as the cargo strap. Tactile ivory paper, navy shadows, no lettering.",
+        "sourceCategory": "Gear",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/gear/ddb-gea-core-003_blue-belt-equipment-trolley.webp",
+      "originalImageSha256": "604b4b424c7ef9dccc4005ab48bc8f80b92dbb76663b714f17f8d25f67951e8a",
+      "oldPng": "output/originals/DDB-GEA-CORE-003__blue-belt-equipment-trolley__original.png",
+      "newPng": "output/rebuilt/DDB-GEA-CORE-003__blue-belt-equipment-trolley__new.png",
+      "comparisonPng": "output/comparisons/DDB-GEA-CORE-003__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Gear",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 3,
+      "id": "DDB-GEA-CORE-004",
+      "origin": "existing",
+      "category": "Gear",
+      "folder": "gear",
+      "baseline": {
+        "name": "Caution-Tape Spool",
+        "cost": 3,
+        "focus": 1,
+        "stats": {
+          "Slot": "Accessory"
+        },
+        "zone": "—",
+        "timing": "Equip",
+        "rules": "Exhaust: After an opponent declares an Attack targeting you, choose High, Mid, or Low. If that Attack uses the chosen zone, it gets −1 Attack Power.",
+        "flavor": "It does not stop danger. It makes danger highly visible and therefore somebody else's fault.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-G004",
+        "artFile": "ddb-gea-core-004__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-GEA-CORE-004",
+        "name": "Caution-Tape Spool",
+        "type": "Gear",
+        "cost": 3,
+        "focus": 1,
+        "slot": "Accessory",
+        "timing": "Initiate · Equip; Yell activation on active fighter",
+        "rules": "Once per round across copies, exhaust: name High, Mid or Low. Before your next Initiate, the first strike targeting your fighter in that zone gets -2 Attack Power, then this effect ends.",
+        "flavor": "A restricted area is any area you are currently worried about.",
+        "triggerLabel": "YELL · MARK A ZONE",
+        "limitLabel": "FIRST MATCHING STRIKE",
+        "rail": [
+          {
+            "label": "Slot",
+            "value": "Accessory",
+            "role": "utility"
+          },
+          {
+            "label": "Power",
+            "value": "-2 once",
+            "role": "power"
+          }
+        ],
+        "tags": [
+          "Gear",
+          "Exhaust",
+          "Zone",
+          "Prevention"
+        ],
+        "archetypes": [
+          "Control",
+          "Fortress"
+        ],
+        "decision": "Warn off the zone you expect the opponent to need for their sequence.",
+        "weakness": "Other zones bypass the tape, and a small matching strike can consume it.",
+        "ruling": "Name the zone when activating, before any later incoming declaration. Apply the reduction to the first matching strike, even if already Blocked. This is a power modifier, not Guard or Armor.",
+        "example": "Mark Low. A High jab receives no penalty. The next Low sweep gets -2 Power; its repeated Low strike, if any, receives no tape penalty.",
+        "artMode": "object",
+        "artCastIds": [],
+        "artBrief": "A little spool of plain ochre caution tape stretches a single low cord across a felt office aisle, while high and middle routes remain visibly open. One padded foot hovers outside the cord without a person shown. Ivory paper spool, teal floor, heavy soft shadows, no writing.",
+        "sourceCategory": "Gear",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/gear/ddb-gea-core-004_caution-tape-spool.webp",
+      "originalImageSha256": "e1817c6969b25324818c116d0dc090567f5cd88c58e84c1e7b93e7a986d4a1b6",
+      "oldPng": "output/originals/DDB-GEA-CORE-004__caution-tape-spool__original.png",
+      "newPng": "output/rebuilt/DDB-GEA-CORE-004__caution-tape-spool__new.png",
+      "comparisonPng": "output/comparisons/DDB-GEA-CORE-004__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Gear",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 4,
+      "id": "DDB-GEA-CORE-005",
+      "origin": "existing",
+      "category": "Gear",
+      "folder": "gear",
+      "baseline": {
+        "name": "Clip-On Tempo Meter",
+        "cost": 3,
+        "focus": 1,
+        "stats": {
+          "Slot": "Accessory"
+        },
+        "zone": "—",
+        "timing": "Equip",
+        "rules": "Exhaust at Initiate. If you have Tempo after Speed is set, gain 1 Focus.",
+        "flavor": "Measures urgency in decibels and questionable math.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-G005",
+        "artFile": "ddb-gea-core-005__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-GEA-CORE-005",
+        "name": "Clip-On Tempo Meter",
+        "type": "Gear",
+        "cost": 3,
+        "focus": 1,
+        "slot": "Accessory",
+        "timing": "Initiate · Equip; triggered activation on active fighter",
+        "rules": "Once per round across copies, after you spend Tempo for its normal Attack Power or Defense Guard bonus, you may exhaust this to draw 1 card, then discard 1 card.",
+        "flavor": "Measures momentum. Cannot explain where you left it.",
+        "triggerLabel": "NORMAL TEMPO SPEND",
+        "limitLabel": "ONE MEASURE / ROUND",
+        "rail": [
+          {
+            "label": "Slot",
+            "value": "Accessory",
+            "role": "utility"
+          },
+          {
+            "label": "Cycle",
+            "value": "1 / 1",
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Gear",
+          "Exhaust",
+          "Tempo",
+          "Draw"
+        ],
+        "archetypes": [
+          "Tempo",
+          "Cycle"
+        ],
+        "decision": "Use a real current-Speed advantage to improve hand quality during combat.",
+        "weakness": "Alternate Tempo costs and merely holding unused Tempo do not trigger it.",
+        "ruling": "Normal Tempo still requires the fighter to be faster when the Attack or Defense is played. This effect neither grants Tempo nor changes initiative. The draw does not permit an extra Defense card.",
+        "example": "Your Speed 5 defender uses Tempo against Speed 3 for +1 Guard. Exhaust the meter to draw a card and discard one, but keep the one-Defense limit.",
+        "artMode": "object",
+        "artCastIds": [],
+        "artBrief": "A small clip-on mechanical metronome straddles a martial-arts belt, its single pendulum nudging one blank sheet into a tray as another slides out. No dial markings. Teal and rust casing, ivory paper, felt depth and soft shadows, no text or UI.",
+        "sourceCategory": "Gear",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/gear/ddb-gea-core-005_clip-on-tempo-meter.webp",
+      "originalImageSha256": "f9e54bfda91574cce70a74aadcc3a5ec7e436a14982b46190881fc08ea0a9740",
+      "oldPng": "output/originals/DDB-GEA-CORE-005__clip-on-tempo-meter__original.png",
+      "newPng": "output/rebuilt/DDB-GEA-CORE-005__clip-on-tempo-meter__new.png",
+      "comparisonPng": "output/comparisons/DDB-GEA-CORE-005__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Gear",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 5,
+      "id": "DDB-GEA-CORE-006",
+      "origin": "existing",
+      "category": "Gear",
+      "folder": "gear",
+      "baseline": {
+        "name": "Department-Issue Stopwatch",
+        "cost": 4,
+        "focus": 1,
+        "stats": {
+          "Slot": "Accessory"
+        },
+        "zone": "—",
+        "timing": "Equip",
+        "rules": "Exhaust: Gain +1 Speed until the next Honor Phase. If you have Tempo after doing so, draw 1 card, then discard 1 card.",
+        "flavor": "It measures time, tempo, and exactly how long your explanation has been going.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-G006",
+        "artFile": "ddb-gea-core-006__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-GEA-CORE-006",
+        "name": "Department-Issue Stopwatch",
+        "type": "Gear",
+        "cost": 4,
+        "focus": 0,
+        "slot": "Accessory",
+        "timing": "Initiate · Equip; Yell activation on active fighter",
+        "rules": "Once per round across copies, exhaust: choose an opposing active fighter and gain +2 Speed until Hide. If your fighter is still slower than the chosen fighter, draw 1 card.",
+        "flavor": "Certified accurate to within one very important excuse.",
+        "triggerLabel": "YELL · EXHAUST",
+        "limitLabel": "DRAW ONLY IF STILL SLOWER",
+        "rail": [
+          {
+            "label": "Slot",
+            "value": "Accessory",
+            "role": "utility"
+          },
+          {
+            "label": "Speed",
+            "value": "+2",
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Gear",
+          "Exhaust",
+          "Speed",
+          "Draw"
+        ],
+        "archetypes": [
+          "Tempo",
+          "Catch-Up"
+        ],
+        "decision": "Catch a reachable Speed rival or take a compensating card against someone still out of reach.",
+        "weakness": "The Speed gain ends at Hide and does not grant another Tempo use or move your turn.",
+        "ruling": "Compare current Speed after applying the +2. A tie gives no draw. Keep the locked initiative order. The activation is legal without unused Tempo.",
+        "example": "At Speed 2 choose a Speed-5 opponent. Become Speed 4 and draw one. Choosing Speed 4 instead makes a tie and draws none.",
+        "artMode": "object",
+        "artCastIds": [],
+        "artBrief": "A chunky unmarked stopwatch is pinned to a tiny felt running lane; its paper second hand strains toward an office chair on tall caster wheels just ahead. Slate-teal casing, rust button, ivory fibers and broad soft shadows, no numerals.",
+        "sourceCategory": "Gear",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/gear/ddb-gea-core-006_department-issue-stopwatch.webp",
+      "originalImageSha256": "627f0e891d9c56b29f4760a311ee150c4120ba2c02d15b1cd3ad04660e10841a",
+      "oldPng": "output/originals/DDB-GEA-CORE-006__department-issue-stopwatch__original.png",
+      "newPng": "output/rebuilt/DDB-GEA-CORE-006__department-issue-stopwatch__new.png",
+      "comparisonPng": "output/comparisons/DDB-GEA-CORE-006__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Gear",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 6,
+      "id": "DDB-GEA-CORE-007",
+      "origin": "existing",
+      "category": "Gear",
+      "folder": "gear",
+      "baseline": {
+        "name": "Dojo Suggestion Slot",
+        "cost": 4,
+        "focus": 1,
+        "stats": {
+          "Slot": "Accessory"
+        },
+        "zone": "—",
+        "timing": "Equip",
+        "rules": "Exhaust during your turn; discard 1 card. If its printed Focus Value is 0, gain 2 Focus; otherwise gain 1 Focus.",
+        "flavor": "All feedback is anonymous and immediately monetized.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-G007",
+        "artFile": "ddb-gea-core-007__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-GEA-CORE-007",
+        "name": "Dojo Suggestion Slot",
+        "type": "Gear",
+        "cost": 4,
+        "focus": 1,
+        "slot": "Accessory",
+        "timing": "Initiate · Equip; Yell activation on active fighter",
+        "rules": "Once per round across copies, exhaust and put 1 card from hand on the bottom of your deck: look at up to 3 top cards. Take up to 1 with numeric printed Focus Value 2 or more into hand; return the rest on top in any order.",
+        "flavor": "Your suggestion has been escalated to someone with a budget.",
+        "triggerLabel": "EXHAUST + BOTTOM-DECK AS COST",
+        "limitLabel": "ONE PRINTED PAYER",
+        "rail": [
+          {
+            "label": "Slot",
+            "value": "Accessory",
+            "role": "utility"
+          },
+          {
+            "label": "Inspect",
+            "value": "3",
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Gear",
+          "Exhaust",
+          "Inspect",
+          "Bottom-Deck"
+        ],
+        "archetypes": [
+          "Economy",
+          "Deck Control"
+        ],
+        "decision": "Replace a current card with a likely payer while arranging the next draw.",
+        "weakness": "Can miss after paying the deposit; no general discard-for-Focus or bonus currency is created.",
+        "ruling": "Inspect your own available top cards without reshuffling. A selected card is added, not drawn or played. The deposited card can appear in the inspection if your deck was nearly empty.",
+        "example": "Bottom Junk and inspect Focus 1, 3, 0. Take the Focus-3 Kata and arrange the other two on top; it generates Focus only if later legally played.",
+        "artMode": "object",
+        "artCastIds": [],
+        "artBrief": "A narrow dojo suggestion slot swallows a crumpled blank sheet and dispenses one unusually thick budget envelope from three stacked internal trays. Its cross-section shows a literal paper bureaucracy. Ivory, teal, rust seals, tactile felt and deep soft shadows, no letters.",
+        "sourceCategory": "Gear",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/gear/ddb-gea-core-007_dojo-suggestion-slot.webp",
+      "originalImageSha256": "4bad9835647ecb6d4e92fcb011f0cb5f903d9f8170cc6ceb2037fd1172606612",
+      "oldPng": "output/originals/DDB-GEA-CORE-007__dojo-suggestion-slot__original.png",
+      "newPng": "output/rebuilt/DDB-GEA-CORE-007__dojo-suggestion-slot__new.png",
+      "comparisonPng": "output/comparisons/DDB-GEA-CORE-007__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Gear",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 7,
+      "id": "DDB-GEA-CORE-008",
+      "origin": "existing",
+      "category": "Gear",
+      "folder": "gear",
+      "baseline": {
+        "name": "Emergency Whistle Lanyard",
+        "cost": 4,
+        "focus": 1,
+        "stats": {
+          "Slot": "Accessory"
+        },
+        "zone": "—",
+        "timing": "Equip",
+        "rules": "Once per round, when an opponent's card would make you discard one or more cards, you may exhaust this. Discard 1 fewer card, to a minimum of 0.",
+        "flavor": "One blast means stop. Two blasts mean paperwork. Three blasts mean nobody read the first form.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-G008",
+        "artFile": "ddb-gea-core-008__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-GEA-CORE-008",
+        "name": "Emergency Whistle Lanyard",
+        "type": "Gear",
+        "cost": 4,
+        "focus": 1,
+        "slot": "Accessory",
+        "timing": "Initiate · Equip; Reaction activation on active fighter",
+        "rules": "Once per round across copies, when an opponent's effect would make you discard from hand, exhaust and discard 1 card from hand: prevent that forced hand discard and draw 1 card.",
+        "flavor": "One shrill note and the paperwork becomes someone else's problem.",
+        "triggerLabel": "OPPONENT FORCES A DISCARD",
+        "limitLabel": "ONE INTERRUPTION / ROUND",
+        "rail": [
+          {
+            "label": "Slot",
+            "value": "Accessory",
+            "role": "utility"
+          },
+          {
+            "label": "Pay",
+            "value": "1 discard",
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Gear",
+          "Exhaust",
+          "Reaction",
+          "Draw"
+        ],
+        "archetypes": [
+          "Control",
+          "Hand Protection"
+        ],
+        "decision": "Sacrifice one chosen card to save the rest of a hand from a larger forced discard.",
+        "weakness": "Cannot pay with an empty hand and cannot stop destruction, bottom-decking or self-chosen costs.",
+        "ruling": "Prevent only the identified discard instruction, not other text of the opponent's effect. Pay your own discard first. This grants no additional Defense card or cancellation of an Attack.",
+        "example": "An opponent would force you to discard three. Exhaust and discard one as this cost, prevent those three, then draw one; their effect's other instructions still resolve.",
+        "artMode": "object",
+        "artCastIds": [],
+        "artBrief": "A small rust-red whistle on an ivory lanyard blows a visible ripple of folded paper that halts three falling blank forms, while one sacrificial sheet drops into a tray. Teal felt backdrop, tactile fibers, heavy soft shadows, no text or sound lettering.",
+        "sourceCategory": "Gear",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/gear/ddb-gea-core-008_emergency-whistle-lanyard.webp",
+      "originalImageSha256": "1a5451a449afd99f771c8404a67dce1fbd0109b4d67ccfcd8a32ff6058b94d36",
+      "oldPng": "output/originals/DDB-GEA-CORE-008__emergency-whistle-lanyard__original.png",
+      "newPng": "output/rebuilt/DDB-GEA-CORE-008__emergency-whistle-lanyard__new.png",
+      "comparisonPng": "output/comparisons/DDB-GEA-CORE-008__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Gear",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 8,
+      "id": "DDB-GEA-CORE-009",
+      "origin": "existing",
+      "category": "Gear",
+      "folder": "gear",
+      "baseline": {
+        "name": "Green Counter-Signature",
+        "cost": 5,
+        "focus": 1,
+        "stats": {
+          "Slot": "Accessory"
+        },
+        "zone": "—",
+        "timing": "Equip",
+        "rules": "Exhaust: When you play a Defense outside your turn, it gets +1 Guard. At Green Belt or higher, if it Blocks, your Reversal this round gets +1 Attack Power.",
+        "flavor": "The form is valid only when signed during the other person's turn.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-G009",
+        "artFile": "ddb-gea-core-009__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-GEA-CORE-009",
+        "name": "Green Counter-Signature",
+        "type": "Gear",
+        "cost": 5,
+        "focus": 1,
+        "slot": "Accessory",
+        "timing": "Initiate · Equip; Reaction activation on active fighter",
+        "rules": "Once per round across copies, when you play a Defense, exhaust and reveal 1 Attack from hand: that Defense gets +2 Guard. Keep that Attack in hand during this combat. Your next normal Reversal this round may use only that card.",
+        "flavor": "Both parties must sign. One signature may be a kick.",
+        "triggerLabel": "PLAY A REAL DEFENSE",
+        "limitLabel": "DECLARE THE COUNTER IN ADVANCE",
+        "rail": [
+          {
+            "label": "Slot",
+            "value": "Accessory",
+            "role": "utility"
+          },
+          {
+            "label": "Guard",
+            "value": "+2",
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Gear",
+          "Exhaust",
+          "Guard",
+          "Reversal"
+        ],
+        "archetypes": [
+          "Counter",
+          "Fortress"
+        ],
+        "decision": "Publish your intended counterattack to strengthen one guard.",
+        "weakness": "The revealed Attack may be a poor legal Reversal later, and no extra Reversal is granted.",
+        "ruling": "Keep the revealed card in hand; revealing it is not playing it. It cannot pay another cost during this combat. The ordinary Block, target, once-per-round and no-chain rules still govern any Reversal.",
+        "example": "Reveal a Low kick while defending High. Add 2 Guard. If this Blocks and your normal Reversal is unused, use that kick against the attacker or decline to counter.",
+        "artMode": "object",
+        "artCastIds": [],
+        "artBrief": "Two blank forms cross under a translucent green paper countersignature clamp: one shield-shaped, one shaped like a padded kick cue. The clamp is worn on a tiny belt loop, with a single green seal and no writing. Ivory, navy-green felt, deep soft shadows.",
+        "sourceCategory": "Gear",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/gear/ddb-gea-core-009_green-counter-signature.webp",
+      "originalImageSha256": "05a7c15e43d5ed0834adf6b29b282d2072d255183ed3f968b6aff2e137ed11b7",
+      "oldPng": "output/originals/DDB-GEA-CORE-009__green-counter-signature__original.png",
+      "newPng": "output/rebuilt/DDB-GEA-CORE-009__green-counter-signature__new.png",
+      "comparisonPng": "output/comparisons/DDB-GEA-CORE-009__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Gear",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 9,
+      "id": "DDB-GEA-CORE-010",
+      "origin": "existing",
+      "category": "Gear",
+      "folder": "gear",
+      "baseline": {
+        "name": "Laminated Floor Plan",
+        "cost": 4,
+        "focus": 1,
+        "stats": {
+          "Slot": "Accessory"
+        },
+        "zone": "—",
+        "timing": "Equip",
+        "rules": "Exhaust: Before you play an Attack, choose High, Mid, or Low. If your next Attack this turn uses that zone, it gains Piercing 1. If it is Blocked, gain 1 Focus.",
+        "flavor": "The floor plan has three exits, none of which lead away from the roundhouse.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-G010",
+        "artFile": "ddb-gea-core-010__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-GEA-CORE-010",
+        "name": "Laminated Floor Plan",
+        "type": "Gear",
+        "cost": 4,
+        "focus": 0,
+        "slot": "Accessory",
+        "timing": "Initiate · Equip; Yell activation on active fighter",
+        "rules": "Once per round across copies, exhaust: choose 1 Armor on an opposing active fighter. Until Hide, your Attacks ignore 1 Armor DEF supplied by that card, minimum 0.",
+        "flavor": "The blueprint clearly marks the load-bearing ankle.",
+        "triggerLabel": "YELL · CHOOSE AN ARMOR PIECE",
+        "limitLabel": "ONE POINT FROM ONE PIECE",
+        "rail": [
+          {
+            "label": "Slot",
+            "value": "Accessory",
+            "role": "utility"
+          },
+          {
+            "label": "Ignore",
+            "value": "1 Armor DEF",
+            "role": "power"
+          }
+        ],
+        "tags": [
+          "Gear",
+          "Exhaust",
+          "Armor",
+          "Piercing"
+        ],
+        "archetypes": [
+          "Anti-Tank",
+          "Precision"
+        ],
+        "decision": "Study one real armor panel and repeatedly route attacks through that small seam.",
+        "weakness": "No effect on Character DEF, Guard, Barrier or armor in another piece.",
+        "ruling": "This reduces only the chosen card's matching Armor contribution against you, to zero at minimum. Apply other Piercing to remaining Armor; never ignore the same DEF twice. Other abilities on that piece still work.",
+        "example": "Choose a Chest panel supplying 2 Mid Armor DEF. It supplies 1 against your Mid strikes until Hide; a High strike gains no benefit if the panel does not protect High.",
+        "artMode": "object",
+        "artCastIds": [],
+        "artBrief": "A glossy translucent paper floor plan folds around a single tiny armor panel, with one cutaway seam physically lifted by a bent corner. No drawn blueprint marks. Slate-teal laminate, ivory cardstock, rust clip, tactile felt and strong soft shadows.",
+        "sourceCategory": "Gear",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/gear/ddb-gea-core-010_laminated-floor-plan.webp",
+      "originalImageSha256": "7b21e3478bb6acf645ab76e5ff58351d3476ff7d75b7aa4687f653a47458965b",
+      "oldPng": "output/originals/DDB-GEA-CORE-010__laminated-floor-plan__original.png",
+      "newPng": "output/rebuilt/DDB-GEA-CORE-010__laminated-floor-plan__new.png",
+      "comparisonPng": "output/comparisons/DDB-GEA-CORE-010__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Gear",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 10,
+      "id": "DDB-GEA-CORE-011",
+      "origin": "existing",
+      "category": "Gear",
+      "folder": "gear",
+      "baseline": {
+        "name": "Late-Fee Wrist Counter",
+        "cost": 5,
+        "focus": 1,
+        "stats": {
+          "Slot": "Accessory"
+        },
+        "zone": "—",
+        "timing": "Equip",
+        "rules": "Exhaust after you buy no card during Ascend: Generate 2 Focus during your next Initiate.",
+        "flavor": "Failure to purchase will result in additional purchasing power.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-G011",
+        "artFile": "ddb-gea-core-011__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-GEA-CORE-011",
+        "name": "Late-Fee Wrist Counter",
+        "type": "Gear",
+        "cost": 4,
+        "focus": 0,
+        "slot": "Accessory",
+        "timing": "Initiate · Equip; Hide and Yell activations on active fighter",
+        "rules": "Once per round across copies, at Hide if you bought no Market card this turn, you may exhaust this to store 1 token here, maximum 1. During Yell, remove that token to gain 2 Focus. Tokens are lost if this leaves play.",
+        "flavor": "Nothing was purchased, so naturally there is an administrative fee.",
+        "triggerLabel": "SKIP MARKET PURCHASES",
+        "limitLabel": "STORE ONE TOKEN",
+        "rail": [
+          {
+            "label": "Slot",
+            "value": "Accessory",
+            "role": "utility"
+          },
+          {
+            "label": "Stored Payout",
+            "value": "2 Focus",
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Gear",
+          "Exhaust",
+          "Focus",
+          "Storage"
+        ],
+        "archetypes": [
+          "Economy",
+          "Control"
+        ],
+        "decision": "Give up shopping now to finance a later acquisition burst.",
+        "weakness": "Delayed income occupies the Accessory slot and is lost if the Gear is removed before redemption.",
+        "ruling": "Combo learning alone does not break the no-Market condition. Exhaust before Hide finishes; Focus is paid only when the token is later removed during Yell. Readying does not add a token.",
+        "example": "Buy no Market card and store one token at Hide. At your next Yell remove it for 2 Focus, then spend that Focus normally in Ascend.",
+        "artMode": "object",
+        "artCastIds": [],
+        "artBrief": "A chunky wrist-mounted mechanical counter has exactly one empty token recess and one brass token tethered beside it. An unopened blank purchase envelope sits below, humorously overdue without any writing. Ivory and rust paper, navy strap, felt depth, soft shadows.",
+        "sourceCategory": "Gear",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/gear/ddb-gea-core-011_late-fee-wrist-counter.webp",
+      "originalImageSha256": "572d94ccc4787278473a00e43f79a108f0dc050979a40d99ef39a150afb67258",
+      "oldPng": "output/originals/DDB-GEA-CORE-011__late-fee-wrist-counter__original.png",
+      "newPng": "output/rebuilt/DDB-GEA-CORE-011__late-fee-wrist-counter__new.png",
+      "comparisonPng": "output/comparisons/DDB-GEA-CORE-011__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Gear",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 11,
+      "id": "DDB-GEA-CORE-012",
+      "origin": "existing",
+      "category": "Gear",
+      "folder": "gear",
+      "baseline": {
+        "name": "Market Aisle Map",
+        "cost": 4,
+        "focus": 1,
+        "stats": {
+          "Slot": "Accessory"
+        },
+        "zone": "—",
+        "timing": "Equip",
+        "rules": "Exhaust during Ascend: A card in either end Market slot costs 1 less Focus this purchase, minimum 2.",
+        "flavor": "You are here. The expensive thing is somehow farther away.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-G012",
+        "artFile": "ddb-gea-core-012__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-GEA-CORE-012",
+        "name": "Market Aisle Map",
+        "type": "Gear",
+        "cost": 3,
+        "focus": 0,
+        "slot": "Accessory",
+        "timing": "Initiate · Equip; Ascend activation on active fighter",
+        "rules": "Once per round across copies, after you buy a card from either end Market slot, you may exhaust this to put that purchased card from your discard pile on top of your deck.",
+        "flavor": "Shop the perimeter. Avoid the central display of questionable nunchucks.",
+        "triggerLabel": "BUY AN END-SLOT CARD",
+        "limitLabel": "ONE TOP-DECKED PURCHASE",
+        "rail": [
+          {
+            "label": "Slot",
+            "value": "Accessory",
+            "role": "utility"
+          },
+          {
+            "label": "Deliver",
+            "value": "1 purchase",
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Gear",
+          "Exhaust",
+          "Market",
+          "Top-Deck"
+        ],
+        "archetypes": [
+          "Economy",
+          "Deck Control"
+        ],
+        "decision": "Choose a perimeter purchase to guarantee access in the next Hide hand.",
+        "weakness": "Center-slot bargains do not qualify, and this grants no discount or immediate Equip.",
+        "ruling": "Check the purchased card's slot before its normal refill. Target only that physical purchase if it is still in your discard. Normal acquisition triggers and costs remain unchanged.",
+        "example": "Buy the rightmost guard, refill the slot, then exhaust the map to top-deck the bought guard. The normal Hide draw reaches it before the rest of your deck.",
+        "artMode": "object",
+        "artCastIds": [],
+        "artBrief": "A folded blank aisle map becomes a physical seven-pedestal shopping corridor, with a tiny trolley taking the outside lane straight to the top of a paper stack. Only the two end pedestals have short felt ramps. Teal, ivory, rust paper, soft shadows, no UI.",
+        "sourceCategory": "Gear",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/gear/ddb-gea-core-012_market-aisle-map.webp",
+      "originalImageSha256": "bcd5f739cabb2ebb1cae4ba0f20cd23f4ea322bbc175a983bfecf77c02c6e1a6",
+      "oldPng": "output/originals/DDB-GEA-CORE-012__market-aisle-map__original.png",
+      "newPng": "output/rebuilt/DDB-GEA-CORE-012__market-aisle-map__new.png",
+      "comparisonPng": "output/comparisons/DDB-GEA-CORE-012__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Gear",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 12,
+      "id": "DDB-GEA-CORE-013",
+      "origin": "existing",
+      "category": "Gear",
+      "folder": "gear",
+      "baseline": {
+        "name": "Municipal Lanyard of Authority",
+        "cost": 5,
+        "focus": 1,
+        "stats": {
+          "Slot": "Accessory"
+        },
+        "zone": "—",
+        "timing": "Equip",
+        "rules": "Exhaust: Your next Item this turn costs 1 less Focus, to a minimum of 1. If that Item is Gear or Defense Equipment, ready one other Equipment you control after it enters play.",
+        "flavor": "The badge is laminated. The authority is mostly vibes.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-G013",
+        "artFile": "ddb-gea-core-013__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-GEA-CORE-013",
+        "name": "Municipal Lanyard of Authority",
+        "type": "Gear",
+        "cost": 5,
+        "focus": 1,
+        "slot": "Accessory",
+        "timing": "Initiate · Equip; Yell activation on active fighter",
+        "rules": "Once per round across copies, exhaust and spend 1 Focus: Equip 1 Gear or Armor from your hand, respecting slots. Draw 1 card.",
+        "flavor": "The badge says you may attach a different badge.",
+        "triggerLabel": "EXHAUST + PAY ONE FOCUS",
+        "limitLabel": "ONE LATE INSTALLATION",
+        "rail": [
+          {
+            "label": "Slot",
+            "value": "Accessory",
+            "role": "utility"
+          },
+          {
+            "label": "Equip",
+            "value": "1 Gear / Armor",
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Gear",
+          "Exhaust",
+          "Equipment",
+          "Draw"
+        ],
+        "archetypes": [
+          "Equipment",
+          "Cycle"
+        ],
+        "decision": "Spend a point of buying power to install a newly drawn protective tool and replace its hand space.",
+        "weakness": "Weapons are excluded, and replacing the Accessory can discard this lanyard.",
+        "ruling": "Choose a legally equippable Gear or Armor at activation. Pay Focus before installation; the equipped card generates its own printed Focus and enters ready. The shared limit persists if this is replaced.",
+        "example": "Spend 1 Focus to equip Head Gear drawn during Yell, gain that Gear's printed Focus, then draw one. The lanyard stays equipped if its Accessory slot is untouched.",
+        "artMode": "object",
+        "artCastIds": [],
+        "artBrief": "An oversized blank municipal badge hangs from a teal lanyard and clips a smaller protective office gadget onto a fitted armor stand. One brass fee token rests at its foot. Ivory paper badge, rust fastening, tactile felt and heavy soft shadows, no insignia or words.",
+        "sourceCategory": "Gear",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/gear/ddb-gea-core-013_municipal-lanyard-of-authority.webp",
+      "originalImageSha256": "f30ecba9a33c02a69506c398a8d6439579a88cbd1a63c33619782beb8fa2475f",
+      "oldPng": "output/originals/DDB-GEA-CORE-013__municipal-lanyard-of-authority__original.png",
+      "newPng": "output/rebuilt/DDB-GEA-CORE-013__municipal-lanyard-of-authority__new.png",
+      "comparisonPng": "output/comparisons/DDB-GEA-CORE-013__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Gear",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 13,
+      "id": "DDB-GEA-CORE-014",
+      "origin": "existing",
+      "category": "Gear",
+      "folder": "gear",
+      "baseline": {
+        "name": "Noise-Cancelling Headband",
+        "cost": 4,
+        "focus": 1,
+        "stats": {
+          "Slot": "Head"
+        },
+        "zone": "—",
+        "timing": "Equip",
+        "rules": "Exhaust: When you play a Kata, ignore the first −Attack Power or −Guard effect that would affect you this round.",
+        "flavor": "It cancels noise, doubt, and the guy yelling 'do it again but louder.'",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-G014",
+        "artFile": "ddb-gea-core-014__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-GEA-CORE-014",
+        "name": "Noise-Cancelling Headband",
+        "type": "Gear",
+        "cost": 4,
+        "focus": 1,
+        "slot": "Head",
+        "timing": "Initiate · Equip; Reaction activation on active fighter",
+        "rules": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+        "flavor": "",
+        "triggerLabel": "DESIGN REVISION PENDING",
+        "limitLabel": "NOT PLAYABLE YET",
+        "rail": [],
+        "tags": [
+          "Revision pending"
+        ],
+        "archetypes": [
+          "Revision pending"
+        ],
+        "decision": "This slot is reserved while its replacement is finished.",
+        "weakness": "Not ready for playtesting.",
+        "ruling": "No replacement effect has been approved for this slot.",
+        "example": "Awaiting the authored replacement.",
+        "artMode": "object",
+        "artCastIds": [],
+        "artBrief": "Historical illustration reference; replacement art awaits the final effect.",
+        "sourceCategory": "Gear",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true,
+        "detailsPending": true,
+        "effectProgram": [],
+        "artNeedsRevision": true
+      },
+      "originalImage": "app/assets/cards/gear/ddb-gea-core-014_noise-cancelling-headband.webp",
+      "originalImageSha256": "4d9558f65d60fa1be1b66dd5ac7bd2d0d925c2a9a03bd3c48e9db02e5f6622a3",
+      "oldPng": "output/originals/DDB-GEA-CORE-014__noise-cancelling-headband__original.png",
+      "newPng": "output/rebuilt/DDB-GEA-CORE-014__noise-cancelling-headband__new.png",
+      "comparisonPng": "output/comparisons/DDB-GEA-CORE-014__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Gear",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 14,
+      "id": "DDB-GEA-CORE-015",
+      "origin": "existing",
+      "category": "Gear",
+      "folder": "gear",
+      "baseline": {
+        "name": "Plastic Medal Rack",
+        "cost": 5,
+        "focus": 1,
+        "stats": {
+          "Slot": "Accessory"
+        },
+        "zone": "—",
+        "timing": "Equip",
+        "rules": "The first time each round you gain XP from a legal Attack or Defense, you may exhaust this to gain 1 additional XP. If you do, your next Attack this round gets −1 Attack Power.",
+        "flavor": "Every medal has a story. Most stories involve attendance.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-G015",
+        "artFile": "ddb-gea-core-015__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-GEA-CORE-015",
+        "name": "Plastic Medal Rack",
+        "type": "Gear",
+        "cost": 5,
+        "focus": 0,
+        "slot": "Accessory",
+        "timing": "Initiate · Equip; triggered activation on active fighter",
+        "rules": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+        "flavor": "",
+        "triggerLabel": "DESIGN REVISION PENDING",
+        "limitLabel": "NOT PLAYABLE YET",
+        "rail": [],
+        "tags": [
+          "Revision pending"
+        ],
+        "archetypes": [
+          "Revision pending"
+        ],
+        "decision": "This slot is reserved while its replacement is finished.",
+        "weakness": "Not ready for playtesting.",
+        "ruling": "No replacement effect has been approved for this slot.",
+        "example": "Awaiting the authored replacement.",
+        "artMode": "object",
+        "artCastIds": [],
+        "artBrief": "Historical illustration reference; replacement art awaits the final effect.",
+        "sourceCategory": "Gear",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true,
+        "detailsPending": true,
+        "effectProgram": [],
+        "artNeedsRevision": true
+      },
+      "originalImage": "app/assets/cards/gear/ddb-gea-core-015_plastic-medal-rack.webp",
+      "originalImageSha256": "199b2abcfcee50decbcffe4c9dc2bb81b841eda67fa875ffbd4bcfe91fe028c4",
+      "oldPng": "output/originals/DDB-GEA-CORE-015__plastic-medal-rack__original.png",
+      "newPng": "output/rebuilt/DDB-GEA-CORE-015__plastic-medal-rack__new.png",
+      "comparisonPng": "output/comparisons/DDB-GEA-CORE-015__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Gear",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 15,
+      "id": "DDB-GEA-CORE-016",
+      "origin": "existing",
+      "category": "Gear",
+      "folder": "gear",
+      "baseline": {
+        "name": "Pocket Abacus of Pain",
+        "cost": 2,
+        "focus": 1,
+        "stats": {
+          "Slot": "Accessory"
+        },
+        "zone": "—",
+        "timing": "Equip",
+        "rules": "Exhaust during your turn after a card generates 2 or more Focus: Gain 1 Focus.",
+        "flavor": "Counts beans, bruises, and budget variance.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-G016",
+        "artFile": "ddb-gea-core-016__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-GEA-CORE-016",
+        "name": "Pocket Abacus of Pain",
+        "type": "Gear",
+        "cost": 3,
+        "focus": 0,
+        "slot": "Accessory",
+        "timing": "Initiate · Equip; Yell activation on active fighter",
+        "rules": "Once per round across copies, after a strike of your Attack causes at least 2 actual HP loss during your Yell, you may exhaust this to gain 1 Focus per 2 HP actually lost to that strike, maximum 2 Focus.",
+        "flavor": "The figures are bruising. The accounts are immaculate.",
+        "triggerLabel": "ACTUAL STRIKE HP LOSS",
+        "limitLabel": "MAXIMUM TWO FOCUS",
+        "rail": [
+          {
+            "label": "Slot",
+            "value": "Accessory",
+            "role": "utility"
+          },
+          {
+            "label": "Earn",
+            "value": "≤2 Focus",
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Gear",
+          "Exhaust",
+          "Hit",
+          "Focus"
+        ],
+        "archetypes": [
+          "Aggro",
+          "Economy"
+        ],
+        "decision": "Cash in a modest Hit now or wait for a larger single strike that pays twice.",
+        "weakness": "Blocks, direct riders and status ticks pay nothing; separate small strikes cannot be summed.",
+        "ruling": "Round down complete pairs of actual HP lost after Barrier, capped by the defender's remaining HP. This is explicit bonus Focus, not Reimburse and not another printed-Focus play.",
+        "example": "A strike causes 5 actual HP loss: gain 2 Focus. If the defender had only 3 HP left, actual loss is 3 and the abacus gives only 1 Focus.",
+        "artMode": "object",
+        "artCastIds": [],
+        "artBrief": "A pocket-sized abacus uses pairs of tiny padded boxing mitts as beads; two brass coins wait beneath its collection trough while an unmatched bead hangs apart. Navy frame, rust cords, ivory paper mitts, teal felt and deep soft shadows, no numbers.",
+        "sourceCategory": "Gear",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/gear/ddb-gea-core-016_pocket-abacus-of-pain.webp",
+      "originalImageSha256": "5f48fd1c5db9c4ce5e11413e20715e80742f00fd02bb933af3c2ecaae1a60699",
+      "oldPng": "output/originals/DDB-GEA-CORE-016__pocket-abacus-of-pain__original.png",
+      "newPng": "output/rebuilt/DDB-GEA-CORE-016__pocket-abacus-of-pain__new.png",
+      "comparisonPng": "output/comparisons/DDB-GEA-CORE-016__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Gear",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 16,
+      "id": "DDB-GEA-CORE-017",
+      "origin": "existing",
+      "category": "Gear",
+      "folder": "gear",
+      "baseline": {
+        "name": "Portable Belt-Exam Bell",
+        "cost": 3,
+        "focus": 1,
+        "stats": {
+          "Slot": "Accessory"
+        },
+        "zone": "—",
+        "timing": "Equip",
+        "rules": "Exhaust after you complete an exam requirement: Draw 1 card, then discard 1 card.",
+        "flavor": "Rings for progress, snacks, and entirely avoidable meetings.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-G017",
+        "artFile": "ddb-gea-core-017__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-GEA-CORE-017",
+        "name": "Portable Belt-Exam Bell",
+        "type": "Gear",
+        "cost": 3,
+        "focus": 0,
+        "slot": "Accessory",
+        "timing": "Initiate · Equip; Ascend activation on active fighter",
+        "rules": "Once per round across copies, when you promote, you may exhaust this to draw 2 extra cards after this Hide's normal hand.",
+        "flavor": "Ring once for success. Ring twice for the room-booking fee.",
+        "triggerLabel": "ACTUAL BELT PROMOTION",
+        "limitLabel": "TWO EXTRA HIDE DRAWS",
+        "rail": [
+          {
+            "label": "Slot",
+            "value": "Accessory",
+            "role": "utility"
+          },
+          {
+            "label": "Next Hand",
+            "value": "+2",
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Gear",
+          "Exhaust",
+          "Belt",
+          "Draw"
+        ],
+        "archetypes": [
+          "Progression",
+          "Hand Planning"
+        ],
+        "decision": "Dedicate the Accessory slot to a larger hand on promotion turns rather than a steady combat activation.",
+        "weakness": "Passing a task without promoting gives nothing; the effect is infrequent and requires XP.",
+        "ruling": "The draw is scheduled when you exhaust, so later removal does not cancel it. At Blue, first draw the new normal eight-card hand, then these two extras. This grants neither a second promotion nor healing.",
+        "example": "Promote to Blue and exhaust the bell. At Hide draw eight normally and two extra, for ten before any other retention effects.",
+        "artMode": "object",
+        "artCastIds": [],
+        "artBrief": "A tiny brass-colored paper service bell hangs from a neatly looped belt; its vibration flips open two blank congratulatory folders beside an empty exam stool. Ivory and teal layers, rust clapper, tactile felt base, strong soft shadows, no lettering.",
+        "sourceCategory": "Gear",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/gear/ddb-gea-core-017_portable-belt-exam-bell.webp",
+      "originalImageSha256": "3f693d85838333f48f8546211227d6a29b89e7b8ec2db7f0f723c553b42152ec",
+      "oldPng": "output/originals/DDB-GEA-CORE-017__portable-belt-exam-bell__original.png",
+      "newPng": "output/rebuilt/DDB-GEA-CORE-017__portable-belt-exam-bell__new.png",
+      "comparisonPng": "output/comparisons/DDB-GEA-CORE-017__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Gear",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 17,
+      "id": "DDB-GEA-CORE-018",
+      "origin": "existing",
+      "category": "Gear",
+      "folder": "gear",
+      "baseline": {
+        "name": "Portable Suggestion Box",
+        "cost": 5,
+        "focus": 1,
+        "stats": {
+          "Slot": "Accessory"
+        },
+        "zone": "—",
+        "timing": "Equip",
+        "rules": "Exhaust during Ascend: After you buy a card, you may put 1 card from your hand on the bottom of your deck. If you do, draw 1 card at your next Initiate.",
+        "flavor": "Suggestions are welcome. Retrieval is not guaranteed.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-G018",
+        "artFile": "ddb-gea-core-018__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-GEA-CORE-018",
+        "name": "Portable Suggestion Box",
+        "type": "Gear",
+        "cost": 4,
+        "focus": 1,
+        "slot": "Accessory",
+        "timing": "Initiate · Equip; Yell activation on active fighter",
+        "rules": "Once per round across copies, exhaust: store 1 card from hand face down under this, maximum 1. At your next Initiate, return it to hand and draw 1 card. If this leaves play first, discard the stored card.",
+        "flavor": "A safe place for ideas that require a less flammable meeting.",
+        "triggerLabel": "YELL · STORE A CARD",
+        "limitLabel": "ONE CARD; NEXT INITIATE",
+        "rail": [
+          {
+            "label": "Slot",
+            "value": "Accessory",
+            "role": "utility"
+          },
+          {
+            "label": "Store",
+            "value": "1 card",
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Gear",
+          "Exhaust",
+          "Retain",
+          "Draw"
+        ],
+        "archetypes": [
+          "Hand Planning",
+          "Combo"
+        ],
+        "decision": "Protect a future combo piece from cleanup and current hand pressure, at the risk of equipment removal.",
+        "weakness": "The stored card cannot defend or pay costs now, and losing the box discards it.",
+        "ruling": "Stored cards are outside hand and deck. Resolve the already-scheduled return at your next Initiate's start-effect step, even if you tag, provided the box remains equipped. Its Gear stays on its original fighter.",
+        "example": "Store a High kick during Yell. Hide draws a normal new hand without it. Next Initiate return the kick and draw one; removing the box earlier would discard the kick instead.",
+        "artMode": "object",
+        "artCastIds": [],
+        "artBrief": "A compact teal suggestion box is buckled to a belt with one sealed blank folder visible through a clear paper side panel. A spring-loaded clean sheet waits beside its single return slot. Ivory cardstock, rust hinge, felt depth and strong soft shadows, no labels.",
+        "sourceCategory": "Gear",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/gear/ddb-gea-core-018_portable-suggestion-box.webp",
+      "originalImageSha256": "21d6620d5353429e25196dc888c38a23b175c6e4297b42d031c1889236dff3b2",
+      "oldPng": "output/originals/DDB-GEA-CORE-018__portable-suggestion-box__original.png",
+      "newPng": "output/rebuilt/DDB-GEA-CORE-018__portable-suggestion-box__new.png",
+      "comparisonPng": "output/comparisons/DDB-GEA-CORE-018__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Gear",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 18,
+      "id": "DDB-GEA-CORE-019",
+      "origin": "existing",
+      "category": "Gear",
+      "folder": "gear",
+      "baseline": {
+        "name": "Refillable Punch Card",
+        "cost": 3,
+        "focus": 1,
+        "stats": {
+          "Slot": "Accessory"
+        },
+        "zone": "—",
+        "timing": "Equip",
+        "rules": "Exhaust after you buy a card costing 4 or more: Generate 1 Focus during your next Initiate.",
+        "flavor": "The tenth purchase is still full price, but spiritually discounted.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-G019",
+        "artFile": "ddb-gea-core-019__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-GEA-CORE-019",
+        "name": "Refillable Punch Card",
+        "type": "Gear",
+        "cost": 4,
+        "focus": 0,
+        "slot": "Accessory",
+        "timing": "Initiate · Equip; Ascend activation on active fighter",
+        "rules": "Once per round across copies, after your second paid Market purchase this Ascend (each paid at least 1 Focus), you may exhaust this to gain 2 Focus.",
+        "flavor": "Buy two questionable lessons. Receive the next mistake partially funded.",
+        "triggerLabel": "SECOND PAID MARKET PURCHASE",
+        "limitLabel": "TWO FOCUS ONCE",
+        "rail": [
+          {
+            "label": "Slot",
+            "value": "Accessory",
+            "role": "utility"
+          },
+          {
+            "label": "Reward",
+            "value": "2 Focus",
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Gear",
+          "Exhaust",
+          "Market",
+          "Focus"
+        ],
+        "archetypes": [
+          "Economy",
+          "Wide Curriculum"
+        ],
+        "decision": "Buy two affordable useful cards to finance another purchase, or save for one premium centerpiece.",
+        "weakness": "One expensive buy gives nothing; buying weak cards merely to trigger it dilutes the deck.",
+        "ruling": "Count only purchases with actual Focus payment after discounts and surcharges. Combo learning and free buys do not count. Resolve each normal Market refill before this activation. It grants no Equip Focus.",
+        "example": "Pay 2 for a guard and 1 for a Kata during one Ascend. After the second refill exhaust this for 2 Focus, which may fund another purchase that Ascend.",
+        "artMode": "object",
+        "artCastIds": [],
+        "artBrief": "A thick blank loyalty card feeds through a tiny hand-operated hole punch; two actual punched chads drop onto a brass two-coin tray, while a third unpunched corner waits. Ivory, teal, rust paper construction, navy felt background, deep soft shadows, no numbers.",
+        "sourceCategory": "Gear",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/gear/ddb-gea-core-019_refillable-punch-card.webp",
+      "originalImageSha256": "7f6cec7c61577d1697013835f9cce0775b40a9d0200b96b1b7bd65824a442141",
+      "oldPng": "output/originals/DDB-GEA-CORE-019__refillable-punch-card__original.png",
+      "newPng": "output/rebuilt/DDB-GEA-CORE-019__refillable-punch-card__new.png",
+      "comparisonPng": "output/comparisons/DDB-GEA-CORE-019__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Gear",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 19,
+      "id": "DDB-GEA-CORE-020",
+      "origin": "existing",
+      "category": "Gear",
+      "folder": "gear",
+      "baseline": {
+        "name": "Rental Chair Recoil",
+        "cost": 5,
+        "focus": 1,
+        "stats": {
+          "Slot": "Arms",
+          "Guard": "0"
+        },
+        "zone": "Any",
+        "timing": "Equip",
+        "rules": "Once per round, after a Defense you played Blocks an Attack, you may exhaust this. Your Reversal against that attacker gets Piercing 1.",
+        "flavor": "Folded to government standards. Unfolded to everybody else's.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-G020",
+        "artFile": "ddb-gea-core-020__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-GEA-CORE-020",
+        "name": "Rental Chair Recoil",
+        "type": "Gear",
+        "cost": 5,
+        "focus": 1,
+        "slot": "Arms",
+        "timing": "Initiate · Equip; Reaction activation on active fighter",
+        "rules": "Once per round across copies, after your Defense Blocks, exhaust: you may make your normal Reversal with 1 Attack from your discard pile instead of hand. After it resolves, bottom-deck that Attack if it is still in your play area.",
+        "flavor": "Please return the chair in the condition in which it struck you.",
+        "triggerLabel": "YOUR DEFENSE BLOCKS",
+        "limitLabel": "NORMAL REVERSAL ONLY",
+        "rail": [
+          {
+            "label": "Slot",
+            "value": "Arms",
+            "role": "utility"
+          },
+          {
+            "label": "Counter Source",
+            "value": "Discard",
+            "role": "combo"
+          }
+        ],
+        "tags": [
+          "Gear",
+          "Exhaust",
+          "Reversal",
+          "Recursion"
+        ],
+        "archetypes": [
+          "Counter",
+          "Hand Planning"
+        ],
+        "decision": "Use an exact discarded attack as the counter rather than spending the attack you kept in hand.",
+        "weakness": "Takes the Arms slot, needs a real played Defense Block and does not grant another Reversal.",
+        "ruling": "Search your discard for a legal Attack against that attacker only if the normal Reversal is available. It grants no printed Focus and cannot chain. If a rule destroys or moves it during resolution, do not retrieve it from that new zone.",
+        "example": "Block with a Defense while holding no Attacks. Exhaust the brace to use a legal Low kick from discard as your unused normal Reversal, then bottom it after combat.",
+        "artMode": "object",
+        "artCastIds": [],
+        "artBrief": "A pair of folded rental-chair armrests forms a spring-loaded forearm brace on an empty fitted stand, scooping a discarded padded kick cue from a lower tray toward the user's reach. Navy chair parts, rust springs, ivory paper and felt shadows, no human hands or text.",
+        "sourceCategory": "Gear",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/gear/ddb-gea-core-020_rental-chair-recoil.webp",
+      "originalImageSha256": "cce261c443aa62b7df0195b40bd28dffc5501e59973166c038023c828b962d9e",
+      "oldPng": "output/originals/DDB-GEA-CORE-020__rental-chair-recoil__original.png",
+      "newPng": "output/rebuilt/DDB-GEA-CORE-020__rental-chair-recoil__new.png",
+      "comparisonPng": "output/comparisons/DDB-GEA-CORE-020__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Gear",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 20,
+      "id": "DDB-GEA-CORE-021",
+      "origin": "existing",
+      "category": "Gear",
+      "folder": "gear",
+      "baseline": {
+        "name": "Scene-Change Clapperboard",
+        "cost": 5,
+        "focus": 1,
+        "stats": {
+          "Slot": "Accessory"
+        },
+        "zone": "—",
+        "timing": "Equip",
+        "rules": "Exhaust after a non-Honor Scene Change: Gain 2 Focus.",
+        "flavor": "Take twelve: same alley, better lighting, fewer witnesses.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-G021",
+        "artFile": "ddb-gea-core-021__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-GEA-CORE-021",
+        "name": "Scene-Change Clapperboard",
+        "type": "Gear",
+        "cost": 4,
+        "focus": 1,
+        "slot": "Accessory",
+        "timing": "Initiate · Equip; triggered activation on active fighter",
+        "rules": "Once per round across copies, after a Scene Change outside Honor fully resolves, you may exhaust this to draw 2 cards, then put 1 card from your hand on the bottom of your deck.",
+        "flavor": "New set. Same unpaid cast.",
+        "triggerLabel": "AFTER NON-HONOR SCENE CHANGE",
+        "limitLabel": "ONE TAKE / ROUND",
+        "rail": [
+          {
+            "label": "Slot",
+            "value": "Accessory",
+            "role": "utility"
+          },
+          {
+            "label": "Filter",
+            "value": "2 / 1",
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Gear",
+          "Exhaust",
+          "Scene Change",
+          "Draw"
+        ],
+        "archetypes": [
+          "Control",
+          "Cycle"
+        ],
+        "decision": "Invest in a refill when combat or location triggers move the fight, instead of relying on the automatic Honor change.",
+        "weakness": "No activation during the routine round reveal; a game with few extra Scene Changes gives little return.",
+        "ruling": "Finish On Reveal and any resulting immediate Scene Changes before this reward. The shared once-per-round limit permits only one activation in that chain. It does not alter initiative, Tempo or survival XP.",
+        "example": "A KO causes a non-Honor Scene Change and the new Location resolves. If your active fighter still wears this, exhaust it to draw two and bottom one. Tempo stays as it was.",
+        "artMode": "object",
+        "artCastIds": [],
+        "artBrief": "A blank paper clapperboard snaps between two miniature office sets, rolling one felt floor mat away and exposing another. Two loose script sheets fall toward a tray while one curls underneath. Ivory, teal, rust hinges, theatrical heavy soft shadows, no stripes or lettering.",
+        "sourceCategory": "Gear",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/gear/ddb-gea-core-021_scene-change-clapperboard.webp",
+      "originalImageSha256": "14db81ba57c50ae9adf475dc7eaf238fda54e830d7f1f6cbea6cb399afcd164f",
+      "oldPng": "output/originals/DDB-GEA-CORE-021__scene-change-clapperboard__original.png",
+      "newPng": "output/rebuilt/DDB-GEA-CORE-021__scene-change-clapperboard__new.png",
+      "comparisonPng": "output/comparisons/DDB-GEA-CORE-021__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Gear",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 21,
+      "id": "DDB-GEA-CORE-022",
+      "origin": "existing",
+      "category": "Gear",
+      "folder": "gear",
+      "baseline": {
+        "name": "Three-Hole Punch Holster",
+        "cost": 3,
+        "focus": 1,
+        "stats": {
+          "Slot": "Accessory"
+        },
+        "zone": "—",
+        "timing": "Equip",
+        "rules": "Exhaust: After your first Attack Hits this turn, discard 1 card to gain 1 Focus.",
+        "flavor": "For forms, tickets, and the rare argument that needs perforating.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-G022",
+        "artFile": "ddb-gea-core-022__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-GEA-CORE-022",
+        "name": "Three-Hole Punch Holster",
+        "type": "Gear",
+        "cost": 3,
+        "focus": 1,
+        "slot": "Accessory",
+        "timing": "Initiate · Equip; Yell activation on active fighter",
+        "rules": "Once per round across copies, after your third Attack card this Yell resolves, if your first 3 attacked the same fighter in 3 different zones, exhaust: draw 1 card. You may search your hand or discard to destroy 1 Junk.",
+        "flavor": "One hole per zone. Keep the loose habits out of the mechanism.",
+        "triggerLabel": "THIRD ATTACK COMPLETES THREE ZONES",
+        "limitLabel": "ONE FULL DEMONSTRATION",
+        "rail": [
+          {
+            "label": "Slot",
+            "value": "Accessory",
+            "role": "utility"
+          },
+          {
+            "label": "Reward",
+            "value": "Draw + Thin",
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Gear",
+          "Exhaust",
+          "Zone",
+          "Destroy"
+        ],
+        "archetypes": [
+          "Combo",
+          "Deck-Thin"
+        ],
+        "decision": "Keep the first three attack plays focused and varied to earn a draw and permanent cleanup.",
+        "weakness": "A repeated zone or different target in the opening three attacks closes the opportunity for that Yell.",
+        "ruling": "Count actual Attack cards and declared zones, not multiple strikes. Blocks count. You may destroy a Junk just drawn by this activation. A KO replacement is a different fighter.",
+        "example": "Your first three Attacks are High, Low and Mid against one fighter. Exhaust the holster, draw a Bad Habit and optionally destroy that Habit. A fourth Attack cannot repair a failed first trio.",
+        "artMode": "object",
+        "artCastIds": [],
+        "artBrief": "A three-hole desk punch sits in a ridiculous belt holster, with three blank target-shaped tabs aligned high, middle and low above its jaws. A crumpled sheet is expelled into a tiny waste cup. Ivory, navy, rust metal-paper layers, teal felt, deep soft shadows, no writing.",
+        "sourceCategory": "Gear",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/gear/ddb-gea-core-022_three-hole-punch-holster.webp",
+      "originalImageSha256": "e30d522004e6286075103b0c4d76a91c4ba555924559715521ee90625a5305df",
+      "oldPng": "output/originals/DDB-GEA-CORE-022__three-hole-punch-holster__original.png",
+      "newPng": "output/rebuilt/DDB-GEA-CORE-022__three-hole-punch-holster__new.png",
+      "comparisonPng": "output/comparisons/DDB-GEA-CORE-022__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Gear",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 22,
+      "id": "DDB-GEA-CORE-023",
+      "origin": "existing",
+      "category": "Gear",
+      "folder": "gear",
+      "baseline": {
+        "name": "Tiny Lockbox of Momentum",
+        "cost": 4,
+        "focus": 1,
+        "stats": {
+          "Slot": "Accessory"
+        },
+        "zone": "—",
+        "timing": "Equip",
+        "rules": "Exhaust after your Attack Hits: Generate 1 Focus during your next Initiate.",
+        "flavor": "Momentum cannot be banked. This box did not read the rules.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-G023",
+        "artFile": "ddb-gea-core-023__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-GEA-CORE-023",
+        "name": "Tiny Lockbox of Momentum",
+        "type": "Gear",
+        "cost": 4,
+        "focus": 1,
+        "slot": "Accessory",
+        "timing": "Initiate · Equip; Yell activation on active fighter",
+        "rules": "Once per round across copies, exhaust and spend 1 or 2 Focus: store that many tokens here, maximum 2. At your next Initiate remove them and gain that much Focus. Tokens are lost if this leaves play.",
+        "flavor": "Momentum cannot be banked. The box has obtained an exemption.",
+        "triggerLabel": "PAY NOW; OPEN NEXT INITIATE",
+        "limitLabel": "STORE AT MOST TWO",
+        "rail": [
+          {
+            "label": "Slot",
+            "value": "Accessory",
+            "role": "utility"
+          },
+          {
+            "label": "Capacity",
+            "value": "2 Focus",
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Gear",
+          "Exhaust",
+          "Focus",
+          "Storage"
+        ],
+        "archetypes": [
+          "Economy",
+          "Hand Planning"
+        ],
+        "decision": "Move up to two existing Focus past Hide to arrange a larger future purchase.",
+        "weakness": "Creates no net currency and risks losing the deposit to Gear removal or KO.",
+        "ruling": "Pay from existing Focus; tokens are not current spendable Focus. Resolve the scheduled payout during your next Initiate's start-effect step if the box stayed equipped, even if you tagged. No second payout occurs from readying.",
+        "example": "With 5 Focus in Yell, deposit 2 and enter Ascend with 3. Hide clears leftovers. At next Initiate the stored two tokens become 2 Focus and are removed.",
+        "artMode": "object",
+        "artCastIds": [],
+        "artBrief": "An absurdly small locked cashbox clamps around a bent paper motion arrow, trapping exactly two brass disks behind an ivory lid. A tiny wind-up key leans against its rust hinge. Teal felt shelf, tactile fibers, deep soft shadows, no currency symbols or text.",
+        "sourceCategory": "Gear",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/gear/ddb-gea-core-023_tiny-lockbox-of-momentum.webp",
+      "originalImageSha256": "5f913f69b0b2bf067ab3d0e7e426a8014c95dbb54f20f658011404d28dfe656f",
+      "oldPng": "output/originals/DDB-GEA-CORE-023__tiny-lockbox-of-momentum__original.png",
+      "newPng": "output/rebuilt/DDB-GEA-CORE-023__tiny-lockbox-of-momentum__new.png",
+      "comparisonPng": "output/comparisons/DDB-GEA-CORE-023__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Gear",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 23,
+      "id": "DDB-GEA-CORE-024",
+      "origin": "existing",
+      "category": "Gear",
+      "folder": "gear",
+      "baseline": {
+        "name": "Yellow Tape Measure",
+        "cost": 4,
+        "focus": 1,
+        "stats": {
+          "Slot": "Accessory"
+        },
+        "zone": "—",
+        "timing": "Equip",
+        "rules": "Exhaust: Before you play an Attack, choose High, Mid, or Low. If that Attack uses the chosen zone and differs from your previous Attack zone this turn, it gets +1 Attack Power. At Yellow Belt or higher, draw 1 card if that Attack completes your Yellow Belt Exam.",
+        "flavor": "Measure twice. Kick the third different zone once.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-G024",
+        "artFile": "ddb-gea-core-024__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-GEA-CORE-024",
+        "name": "Yellow Tape Measure",
+        "type": "Gear",
+        "cost": 4,
+        "focus": 1,
+        "slot": "Accessory",
+        "timing": "Initiate · Equip; Yell activation on active fighter",
+        "rules": "Once per round across copies, after you play High and Low Attacks against the same fighter this Yell, exhaust: your next Mid Attack against that fighter this Yell ignores up to 2 Character DEF on its first strike.",
+        "flavor": "Measure the ceiling. Measure the floor. Find the middle manager.",
+        "triggerLabel": "HIGH + LOW AGAINST ONE FIGHTER",
+        "limitLabel": "ONE MID SEAM",
+        "rail": [
+          {
+            "label": "Slot",
+            "value": "Accessory",
+            "role": "utility"
+          },
+          {
+            "label": "Ignore",
+            "value": "2 Character DEF",
+            "role": "power"
+          }
+        ],
+        "tags": [
+          "Gear",
+          "Exhaust",
+          "Zone",
+          "Character DEF"
+        ],
+        "archetypes": [
+          "Combo",
+          "Anti-Tank"
+        ],
+        "decision": "Build two distinct zone steps before measuring a narrow opening through innate defense.",
+        "weakness": "Armor, Guard and Barrier remain; the Mid payoff expires at Hide and needs the same fighter.",
+        "ruling": "Use declared zones of actual Attack plays; either order is allowed and Hits are not required. Character DEF cannot go below zero. This is explicitly not Piercing and ignores no Armor.",
+        "example": "Attack one fighter High, then Low. Exhaust the tape before a Mid attack: their Character DEF 4 contributes 2 to its first strike, while their Armor and Guard contribute normally.",
+        "artMode": "object",
+        "artCastIds": [],
+        "artBrief": "A yellow paper tape measure stretches from the top to the bottom of a square armorless dummy-shaped stand, its center fold slipping neatly into a waist-height filing gap. No printed ticks or numerals. Ivory, ochre, teal felt, rust catch, strong soft shadows.",
+        "sourceCategory": "Gear",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/gear/ddb-gea-core-024_yellow-tape-measure.webp",
+      "originalImageSha256": "7ca40376b203878aaffca7cc6fa9398e5afc44189f4f10c463f92d53f256d697",
+      "oldPng": "output/originals/DDB-GEA-CORE-024__yellow-tape-measure__original.png",
+      "newPng": "output/rebuilt/DDB-GEA-CORE-024__yellow-tape-measure__new.png",
+      "comparisonPng": "output/comparisons/DDB-GEA-CORE-024__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Gear",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 24,
+      "id": "DDB-GEA-PPR-001",
+      "origin": "candidate",
+      "category": "Gear",
+      "folder": "gear",
+      "baseline": {
+        "name": "Industrial Stapler",
+        "cost": 4,
+        "focus": 1,
+        "stats": "Slot Accessory",
+        "zone": "Accessory",
+        "rules": "Exhaust after you Block an Attack: Staple the attacker. Ready this during your next Initiate.",
+        "flavor": "Holds up to 200 sheets and one martial artist.",
+        "row": 10,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-GP001",
+        "artFile": "ddb-gea-ppr-001__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-GEA-PPR-001",
+        "name": "Industrial Stapler",
+        "type": "Gear",
+        "cost": 4,
+        "focus": 1,
+        "slot": "Accessory",
+        "timing": "Initiate · Equip; Reaction activation on active fighter",
+        "rules": "Once per round across copies, after a Defense you played Blocks a strike, you may exhaust this to apply Stapled to the attacker, recording that strike's zone, until the end of their next turn.",
+        "flavor": "Holds two hundred sheets and one very specific grudge.",
+        "triggerLabel": "YOUR DEFENSE BLOCKS",
+        "limitLabel": "ONE RECORDED ZONE",
+        "rail": [
+          {
+            "label": "Slot",
+            "value": "Accessory",
+            "role": "utility"
+          },
+          {
+            "label": "Apply",
+            "value": "Stapled",
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Gear",
+          "Exhaust",
+          "Stapled",
+          "Counter"
+        ],
+        "archetypes": [
+          "Counter",
+          "Control"
+        ],
+        "decision": "Turn a successful guard into a narrow future attack route the opponent can pay to escape.",
+        "weakness": "Needs a real Defense Block; the opponent can discard a card, use the recorded zone or wait for expiry.",
+        "ruling": "Use Stapled's shared single-token definition. Before their next declaration they may discard one card to remove it; otherwise that declaration must legally use the recorded zone and consumes Stapled. No otherwise illegal Attack becomes legal.",
+        "example": "Your Defense Blocks a High strike. Exhaust the stapler to record High. The attacker can discard before their next Attack declaration or use a legal High Attack; they cannot declare a fixed Low Attack as High.",
+        "artMode": "object",
+        "artCastIds": [
+          "ILL-DUMMY"
+        ],
+        "artBrief": "A massive industrial stapler stands beside the square paper dummy, gently fastening a loose High target tab to a plain backing sheet. Its jaws dwarf a tiny stack of ordinary office papers; no piercing flesh or human limbs. Teal, rust, ivory paper, soft shadows, no lettering.",
+        "sourceCategory": "Gear",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": null,
+      "originalImageSha256": null,
+      "oldPng": "output/worklist-drafts/DDB-GEA-PPR-001__industrial-stapler__worklist-draft.png",
+      "newPng": "output/rebuilt/DDB-GEA-PPR-001__industrial-stapler__new.png",
+      "comparisonPng": "output/comparisons/DDB-GEA-PPR-001__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
+      "categoryLabel": "Gear",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 25,
+      "id": "DDB-GEA-PPR-002",
+      "origin": "candidate",
+      "category": "Gear",
+      "folder": "gear",
+      "baseline": {
+        "name": "Binder Clip",
+        "cost": 3,
+        "focus": 1,
+        "stats": "Slot Accessory",
+        "zone": "Accessory",
+        "rules": "Once per turn, the second time you draw a card outside your Initiate draw that turn, gain 1 Focus or gain Barrier ×1.",
+        "flavor": "Prevents the plan from becoming a wind event.",
+        "row": 45,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-GP002",
+        "artFile": "ddb-gea-ppr-002__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-GEA-PPR-002",
+        "name": "Binder Clip",
+        "type": "Gear",
+        "cost": 3,
+        "focus": 1,
+        "slot": "Accessory",
+        "timing": "Initiate · Equip; Yell activation on active fighter",
+        "rules": "Once per round across copies, after one effect actually draws you at least 2 cards during Yell, exhaust and put 1 of those drawn cards from hand on the bottom of your deck: gain 2 Focus.",
+        "flavor": "Keep one useful idea. Clip the rest to the expense account.",
+        "triggerLabel": "ONE EFFECT DRAWS TWO OR MORE",
+        "limitLabel": "FILE ONE OF THOSE CARDS",
+        "rail": [
+          {
+            "label": "Slot",
+            "value": "Accessory",
+            "role": "utility"
+          },
+          {
+            "label": "Payout",
+            "value": "2 Focus",
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Gear",
+          "Exhaust",
+          "Draw",
+          "Focus"
+        ],
+        "archetypes": [
+          "Cycle",
+          "Economy"
+        ],
+        "decision": "Convert part of a real multi-card draw into money, sacrificing the immediate use of a selected replacement.",
+        "weakness": "Inspecting cards into hand and two separate one-card draws do not qualify.",
+        "ruling": "Wait until the entire drawing effect finishes. The chosen physical drawn card must still be in hand and not already discarded, filed or reserved by that effect. Exhaust and bottom-deck are paid before bonus Focus.",
+        "example": "A Kata draws three then bottoms two. If one of its three actual drawn cards remains in hand, exhaust the clip and bottom that card for 2 Focus. A top-three inspection alone cannot trigger it.",
+        "artMode": "object",
+        "artCastIds": [],
+        "artBrief": "An ordinary oversized binder clip pinches one fresh blank sheet away from a three-sheet fan and lowers it beneath a neat stack, releasing two brass disks from its wire handles. Black-navy paper metal, ivory fibers, rust accents, teal felt and heavy soft shadows, no text.",
+        "sourceCategory": "Gear",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": null,
+      "originalImageSha256": null,
+      "oldPng": "output/worklist-drafts/DDB-GEA-PPR-002__binder-clip__worklist-draft.png",
+      "newPng": "output/rebuilt/DDB-GEA-PPR-002__binder-clip__new.png",
+      "comparisonPng": "output/comparisons/DDB-GEA-PPR-002__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
+      "categoryLabel": "Gear",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     }
   ],
-  "pngReady": 1
+  "pngReady": 0
 }

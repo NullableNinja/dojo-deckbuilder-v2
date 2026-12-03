@@ -19,7 +19,7 @@ for(const category of categories){
  const output=path.join(root,'redesign',category.folder);let manifest;try{manifest=JSON.parse(fs.readFileSync(path.join(output,'manifest.json'),'utf8'));}catch{continue;}
  if(!manifest.cards?.length)continue;
  const rows=manifest.cards.map((row,index)=>{
-  const file=path.join(output,'art',row.card.artFile),artReady=fs.existsSync(file);
+  const file=path.join(output,'art',row.card.artFile),artReady=fs.existsSync(file)&&!row.card.artNeedsRevision;
   const html=cardFront(row.card),fingerprint=artReady?hash(html+baseCss+hash(fs.readFileSync(file))):null;
   const present=['newPng','comparisonPng'].every(k=>fs.existsSync(path.join(output,row[k])));
   if(!cache[row.id]&&present&&oldFaces[category.folder]?.[index]===html)cache[row.id]={fingerprint,inheritedFromVerifiedCategoryExport:true};
@@ -41,6 +41,7 @@ const models=await designs();
 let savedModels=models;try{savedModels=json('redesign/full-library/export-models.json').models;}catch{}
 let completeForReview=0;try{completeForReview=json('redesign/full-library/completion-ledger.json').completeForReview;}catch{}
 const progress={version:4,totalSlots:646,authoredCards:models.length,savedDraftModels:savedModels.length,remainingUnauthored:646-savedModels.length,completeForReview,designedNonfighters:models.filter(c=>!c.retained).length,retainedFighters:41,remainingDesigns:646-models.length,readyPngCards:allRows.filter(r=>r.pngReady).length,pendingIllustrations:allRows.filter(r=>!r.artReady).map(r=>r.id),categories:groupInfo,productionDeployed:false,runtimeImplemented:false};
+progress.modelSlots=models.length;progress.currentMechanicsProposals=models.filter(c=>!c.retained&&!c.detailsPending&&!c.mechanicsReviewPending).length;progress.pendingCurrentMechanics=models.filter(c=>!c.retained&&(c.detailsPending||c.mechanicsReviewPending)).length;progress.replacementDetailsPending=models.filter(c=>c.detailsPending).length;progress.authoredCards=models.filter(c=>c.retained||(!c.detailsPending&&!c.mechanicsReviewPending)).length;progress.remainingDesigns=progress.pendingCurrentMechanics;progress.completeForReview=null;
 write(path.join(dir,'progress.json'),progress);
 write(path.join(dir,'manifest.json'),{...progress,cards:allRows,canonical:json('redesign/attacks/manifest.json').canonical,workbook:json('redesign/attacks/manifest.json').workbook});
 const faces=allRows.map(r=>{const face=cardFront(r.card).replaceAll('src="art/','src="'+r.folder+'/art/');return r.artReady?face:face.replace(/<div class="art-stage">[\s\S]*?<\/div>/,'<div class="art-stage pending-art"><strong>Illustration pending</strong><small>Playable design · fresh art still required</small></div>');});

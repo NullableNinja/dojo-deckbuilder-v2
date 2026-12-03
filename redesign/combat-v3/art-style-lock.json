@@ -1,0 +1,9 @@
+{
+  "status": "User confirmed the reference-edited Swivel-Chair Side Kick restores the approved style; continue this approach.",
+  "confirmedExample": "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+  "approvedReferences": ["redesign/attacks/art/001-art-v1.png", "redesign/attacks/art/002-art-v1.png", "redesign/prototype/art/cast/alice-master-v1.png", "redesign/prototype/art/cast/bob-master-v1.png"],
+  "mustPreserve": ["Established adult proportions and head-to-body scale", "Iris-and-white eye construction and restrained expressions", "Angular layered paper folds, muted palette and tactile shadows", "Existing character costume, skin tone and face identity", "Transparent illustration without an added decorative felt stage"],
+  "rejectedDrift": ["Oversized chibi heads", "Solid oval cartoon eyes", "Wide generic open smile on every pose", "Rounded toy or doll proportions", "Unrequested large rectangular felt display bases"],
+  "workflow": "For existing illustrations, edit the actual approved original and preserve its characters, pose, composition and material rendering. Change only the prop or status detail required by current rules. Inspect the correction against the original before approving another batch.",
+  "heldFiles": ["ddb-atk-core-004__art-v2.png", "ddb-atk-core-007__art-v2.png", "ddb-atk-core-010__art-v2.png"]
+}

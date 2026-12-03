@@ -194,21 +194,19 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Initiate · Equip",
-        "Rules Text": "Accessory. Once during your Yell, after you play a Kata from hand, you may exhaust this Gear to gain that Kata's printed Focus Value again.",
-        "Flavor Text": "A second opinion, held together under pressure.",
+        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+        "Flavor Text": "",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Carbon-copy the purchasing paperwork of your best drill. Hold the activation for a higher-Focus Kata or take a smaller payout now.",
-        "Playtest Focus": "The Accessory slot is exclusive. It needs a Kata actually played from hand, and a Focus-0 Kata yields nothing.",
-        "Trigger / Requirement": "ACCESSORY · AFTER A KATA",
-        "Limit": "ONCE PER TURN",
-        "Slot": "Accessory",
-        "Max DUR": 4
+        "Design Purpose": "This slot is reserved while its replacement is finished.",
+        "Playtest Focus": "Not ready for playtesting.",
+        "Trigger / Requirement": "DESIGN REVISION PENDING",
+        "Limit": "NOT PLAYABLE YET",
+        "Slot": "Accessory"
       },
       "buildPaths": [
-        "Kata Economy",
-        "Focus Engine"
+        "Revision pending"
       ],
       "rulesVersion": "v2.3",
       "name": "Carbon Copy Clip",
@@ -219,17 +217,13 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Initiate · Equip",
-      "rulesText": "Accessory. Once during your Yell, after you play a Kata from hand, you may exhaust this Gear to gain that Kata's printed Focus Value again.",
-      "flavorText": "A second opinion, held together under pressure.",
+      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+      "flavorText": "",
       "tags": [
-        "Gear",
-        "Exhaust",
-        "Focus",
-        "Kata"
+        "Revision pending"
       ],
       "stats": {
-        "Slot": "Accessory",
-        "Max DUR": 4
+        "Slot": "Accessory"
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Item Deck",
@@ -904,20 +898,19 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Initiate · Equip; Reaction activation on active fighter",
-        "Rules Text": "Once per round across copies, after a negative status is applied to your fighter, exhaust and discard 1 Kata from hand: remove all stacks of that status from your fighter.",
-        "Flavor Text": "Filters out distractions, bad advice and most of the department.",
+        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+        "Flavor Text": "",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Reserve a real Kata as an emergency filter, occupying the slot that might otherwise protect High.",
-        "Playtest Focus": "Cannot remove an old status at will or prevent direct damage that already resolved.",
-        "Trigger / Requirement": "A NEGATIVE STATUS IS APPLIED",
-        "Limit": "ONE STATUS; ONE KATA COST",
+        "Design Purpose": "This slot is reserved while its replacement is finished.",
+        "Playtest Focus": "Not ready for playtesting.",
+        "Trigger / Requirement": "DESIGN REVISION PENDING",
+        "Limit": "NOT PLAYABLE YET",
         "Slot": "Head"
       },
       "buildPaths": [
-        "Control",
-        "Recovery"
+        "Revision pending"
       ],
       "rulesVersion": "v2.3",
       "name": "Noise-Cancelling Headband",
@@ -928,13 +921,10 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Initiate · Equip; Reaction activation on active fighter",
-      "rulesText": "Once per round across copies, after a negative status is applied to your fighter, exhaust and discard 1 Kata from hand: remove all stacks of that status from your fighter.",
-      "flavorText": "Filters out distractions, bad advice and most of the department.",
+      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+      "flavorText": "",
       "tags": [
-        "Gear",
-        "Exhaust",
-        "Cleanse",
-        "Kata"
+        "Revision pending"
       ],
       "stats": {
         "Slot": "Head"
@@ -963,20 +953,19 @@
         "Focus Value": 0,
         "Zone": "—",
         "Timing": "Initiate · Equip; triggered activation on active fighter",
-        "Rules Text": "Once per round across copies, after your legal Attack or Defense grants its normal card-play XP, exhaust this and spend your unused Tempo: gain 1 additional XP.",
-        "Flavor Text": "Participation has been upgraded to a measurable liability.",
+        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+        "Flavor Text": "",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Give up the round's combat Tempo opportunity to accelerate certification once.",
-        "Playtest Focus": "Requires unused, spendable Tempo and actual eligible combat XP; Practice and reused-card XP do not qualify.",
-        "Trigger / Requirement": "ACTUAL COMBAT XP AWARD",
-        "Limit": "TRADE UNUSED TEMPO",
+        "Design Purpose": "This slot is reserved while its replacement is finished.",
+        "Playtest Focus": "Not ready for playtesting.",
+        "Trigger / Requirement": "DESIGN REVISION PENDING",
+        "Limit": "NOT PLAYABLE YET",
         "Slot": "Accessory"
       },
       "buildPaths": [
-        "Progression",
-        "Tempo"
+        "Revision pending"
       ],
       "rulesVersion": "v2.3",
       "name": "Plastic Medal Rack",
@@ -987,13 +976,10 @@
       "focusValue": 0,
       "zone": "—",
       "timing": "Initiate · Equip; triggered activation on active fighter",
-      "rulesText": "Once per round across copies, after your legal Attack or Defense grants its normal card-play XP, exhaust this and spend your unused Tempo: gain 1 additional XP.",
-      "flavorText": "Participation has been upgraded to a measurable liability.",
+      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+      "flavorText": "",
       "tags": [
-        "Gear",
-        "Exhaust",
-        "Tempo",
-        "XP"
+        "Revision pending"
       ],
       "stats": {
         "Slot": "Accessory"

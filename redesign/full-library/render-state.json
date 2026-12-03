@@ -1,36 +1,36 @@
 {
   "DDB-ATK-CORE-001": {
-    "fingerprint": "bbe411b9047aad1cf8bac675fdb5f9da30cc493d58d08e18b4ce96df22becc68",
+    "fingerprint": "cfd800f2dca496e3b9c8d1ed809ca2d1a6e5ddccdb19ca9edc7e555d121f5376",
     "front": {
       "file": "output/rebuilt/DDB-ATK-CORE-001__priority-stamp__new.png",
       "width": 1146,
       "height": 1572,
-      "artHeight": 224.015625
+      "artHeight": 207.28125
     },
     "comparison": {
       "file": "output/comparisons/DDB-ATK-CORE-001__comparison.png",
       "width": 1668,
       "height": 1288,
-      "artHeight": 224.015625
+      "artHeight": 207.28125
     }
   },
   "DDB-ATK-CORE-002": {
-    "fingerprint": "63d655fccd41dd1c6655ceb27989b6d3b1eaae0cac68bf962c34f0e4bdb5ac65",
+    "fingerprint": "c25a1ea8c83e2a5d51c28d8ff42e1daeee6483f6b997518148448ee2a0dc4546",
     "front": {
       "file": "output/rebuilt/DDB-ATK-CORE-002__margin-cutter__new.png",
       "width": 1146,
       "height": 1572,
-      "artHeight": 224.015625
+      "artHeight": 240.75
     },
     "comparison": {
       "file": "output/comparisons/DDB-ATK-CORE-002__comparison.png",
       "width": 1668,
       "height": 1288,
-      "artHeight": 224.015625
+      "artHeight": 240.75
     }
   },
   "DDB-ATK-CORE-003": {
-    "fingerprint": "4b3fac520d078d1d9bb0d23b1ca61a901e71873f26bb4b604fe17843ea40a313",
+    "fingerprint": "3e04109eb420b06c45c125583f7dd5be64eefdfe19dce42e8c781f0969bd606e",
     "front": {
       "file": "output/rebuilt/DDB-ATK-CORE-003__follow-up-memo__new.png",
       "width": 1146,
@@ -45,228 +45,833 @@
     }
   },
   "DDB-ATK-CORE-004": {
-    "fingerprint": "b5d42b3baf7935d97930ca329135423e1b3ce1b957e2554a54fd306efcef635a",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "270da1da04d325e5a07a1f310eac3c3e2c24983120185a8f35aa94f4ed7df690",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-004__redundancy-axe-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-004__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-005": {
-    "fingerprint": "f0dde9b69b7c2a734f4dd0ce734307db8ea34ed3fe3b4e31fe0c1d521f9bf233",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "2000b9d5adbddf40f4385f577622ea5c020d40ca2eb611c66a64b7897d0666cc",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-005__out-of-office-back-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-005__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
   },
   "DDB-ATK-CORE-006": {
-    "fingerprint": "567f94b0638de3065051d31b5d77746aa61fed8e8dbb87b8adc92281388fd847",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "e2359f8ef41e18650ea1855dd8d455b977e9d4f5c7cf7b007d2edfd002ecf13f",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-006__blind-copy-backfist__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-006__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-007": {
-    "fingerprint": "a7440c37d7fb2bb3115bfc6bb41f5a43210c3df99d33312a05e3714fefb40082",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "8417b00e817d5b76ee6f997025b27137caff1f6032926ec4c488e0ddafd4cba2",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-007__swivel-chair-side-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-007__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
   },
   "DDB-ATK-CORE-008": {
-    "fingerprint": "f54a7f2e696e74505586875f25ff8b79358d54c39e95b968d1087965a6eadaea",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "51a7c33c6c50eaf396789926204d71e7bddfa9c8b811c084fc9edaaf7a83c9fb",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-008__budget-cut-backfist__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-008__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    }
   },
   "DDB-ATK-CORE-009": {
-    "fingerprint": "dcbd76b0c2c7ad9cb5cf647941a4185d27840b20fb96c9d89f1e604c67430f35",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "97e38f8902a3740fc679671ce38c030c842c48d4916a4b9f26695ada5d8ce499",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-009__three-hole-breach__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-009__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-010": {
-    "fingerprint": "503c76a93a7be9522e034c59863c6c51513d274d0bbff316e0872e31909de41e",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "a96ffaa479c9204c77483a1178273085e5e93c32febea11bc134dc5f7cea114d",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-010__notarized-palm__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-010__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-011": {
-    "fingerprint": "49ae7e3c4af59b5fca6af4cd9d9a1c3bb24fe357e5d613a790cf0cf97d3b6638",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "95b50418c67d505c554afd1adf2da3348f6176d455e0dd6ea6966c7d5630b79a",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-011__service-desk-knee__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-011__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-012": {
-    "fingerprint": "a1b3078efe4f6794fd71dc00630d48c2f727f00989577a468b47ebc992b28af1",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "64254cbc69632e0c2b5472ee2e5d69bf543ec4507861723f2d1df33a30a126fe",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-012__final-notice-knee__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-012__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-013": {
-    "fingerprint": "9bb6dd47b12ca63ef58fa64b02819a613b99bc23f4bd8259e9eeab7a0cd569e5",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "0c07d551bc3e63895322f6c02b5c39f98e87e7e70a36d08cf70079b884ff6011",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-013__doorstop-front-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-013__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-014": {
-    "fingerprint": "ee54a4e83e2aa6e310771c5270892155e492e1fa8dcdf1b5c834db3441bfb41f",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "cc840708fd9d16115fbc6fa1121475ca2a9f38333df5b8bb2f3f13d8f4e91764",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-014__reply-all-side-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-014__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    }
   },
   "DDB-ATK-CORE-015": {
-    "fingerprint": "e607881805269d2c3de88bb0cb49ae7bdeadc4acdc88b462212653c24238f465",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "ede2cb03cb81aaef82e489ba048236ee59b8bf24db1a503105f84c7ef01429eb",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-015__discount-dim-mak__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-015__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-016": {
-    "fingerprint": "cdbe2ad541df495db84a46dfa31d83834e1f0a39f10a9b9735571e4cec529c18",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "a5f742a4189b44f7aad2e64fb44ed7e97f221689641af1db70bb897dee537d51",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-016__two-factor-punch__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-016__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-017": {
-    "fingerprint": "7faa3240c18a996bb237607c5204caf8fc2d900ac7c6440d53484ed91221e9e6",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "88eb57bdee14549096bbc1232b20957e2ec1a6f7d931e9061f6be07342ae78f0",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-017__cable-management-sweep__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 211.875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-017__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 211.875
+    }
   },
   "DDB-ATK-CORE-018": {
-    "fingerprint": "65a5e4560172ad8cba2347d09e6af26ba75453339175daa343bdaa719e8eb939",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "b4409599aab1b340f3e162c326decd8fb65ec7d265247c859b51b2d08d7c6046",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-018__emotional-support-headbutt__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 245.34375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-018__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 245.34375
+    }
   },
   "DDB-ATK-CORE-019": {
-    "fingerprint": "4a6b0386f2991ffee95595b0e6309b31bb98e44d86e5c4003e3d5a80670d402a",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "2fc6e3bfb94a776aa9e331b41c824f38d33d223099eb0df5076f6afec57b7d8c",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-019__upward-mobility-dropkick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-019__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
   },
   "DDB-ATK-CORE-020": {
-    "fingerprint": "e1da33eef6cdef07f99a83b5d826444143d5c5986a61e69196c50e602c0973e4",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "9895a1515560752babc0865e2f5b70b8d4032a5bc75456309dde4fcce7092e61",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-020__fire-drill-feint__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-020__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-021": {
-    "fingerprint": "a5dd7013e7e4565eeac1f6e021b3f1f6107e23036b7d6f3fede70b3bab7f4723",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "e9700da2e28bfaa081eaa8fdb1b96b189b23bb23380bfa76076ad2b878f510d2",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-021__emergency-exit-elbow__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-021__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    }
   },
   "DDB-ATK-CORE-022": {
-    "fingerprint": "42dde3735d487e43c9cb29f0bc7ad3a2c4eeea2183df9138f6f11a186b00ea33",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "7ed2f56763b4cea29d72e625336aa5285a2231d5f2af28574b678d9c0558015c",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-022__air-mail-front-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-022__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-023": {
-    "fingerprint": "2e93244e8d76020d777629509ae4d47479365a0e1b504216c0cf7e462a0b738e",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "25bc2be58eb3a46a1bbec3effa0d30f4ee4586694ef283f39c9dbdf8a369e3c4",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-023__ceiling-tile-knee__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-023__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    }
   },
   "DDB-ATK-CORE-024": {
-    "fingerprint": "5f43ce8b5e580b422e8b645e1b5fa3213c819e25ca95d60fee46e18b53043c91",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "1aebf970ba519e3cc4082af5151d5eeb59e5763f553c2ee9d5cbc3a3faa1348a",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-024__revolving-door-crescent__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-024__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
   },
   "DDB-ATK-CORE-025": {
-    "fingerprint": "75fbd8a5e24491ab8765fc804016c8d58d881635e93ac53bad3b43e816f6cf57",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "9831e950b39254c6fbdbeebf07f6c54c6ff59b2794666e20c6c15e250ac51e58",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-025__first-draft-jab__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-025__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-026": {
-    "fingerprint": "5ad7befa7fc769b839fd9ee7a09e340ac37613a8ec6337095536a9bb176ceeae",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "b6d820baa531bba64f14f92fe1d78e159fb86a2a307c7ee1622da21334521b1a",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-026__folder-tab-ridgehand__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-026__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-027": {
-    "fingerprint": "65c66197230a67481744c9b32877fe7312c47bc64d0bf599b716c8bb864e1c94",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "bcb7eea93b6065f244335b1201775f240d8ff16e8f32c8f65b71fd98cbccc3f3",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-027__stapler-hammerfist__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 207.28125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-027__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 207.28125
+    }
   },
   "DDB-ATK-CORE-028": {
-    "fingerprint": "92669a5a65b4915ea0fe2f2fe738fc2b7dd47a414f27561236d20484fb8943b1",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "e7bfffa6c343dfca33b19475fba81510046561adf07e5f13be11c151fc518e1b",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-028__helmet-check__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-028__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-029": {
-    "fingerprint": "257fe46008621aa3658f38f6e82311fc55caa45ab1630994cff148f4cc3d79b8",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "bb2bbca1ed6fa0f76f4b1ae97d9722d0e12430a3a3d5419e824f078b6cbb21c7",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-029__binder-ring-hook-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-029__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
   },
   "DDB-ATK-CORE-030": {
-    "fingerprint": "8b87c2c5ad063ea3afd2a3cbe469db956a26ca7f6afcd69a9422572653a84172",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "b8b776fb9fa3f968aa1b91f7c01ba7a0373719f272bb7b2206311e2f39927a20",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-030__callback-hook__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-030__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-031": {
-    "fingerprint": "47ac1219fa9c08a9014b8a0e3c341d56198236d099ff0c7c3deaa519633df763",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "2aa415599e568fc79d2ad8f271f6f01ced58fa849914cb2b93aba71ecaf87da9",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-031__desk-clearing-elbow__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-031__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-032": {
-    "fingerprint": "ade38dea0017828a10d09f1225072f2bbd39de19a6636cf5a93d9d2896e1383e",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "3e509950876f96d37c42db60c38f7fb812d22ddae3549d4de21fb613c52a7fcc",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-032__in-tray-crescent__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-032__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-033": {
-    "fingerprint": "64f5382f6986da5ddbbaed295072d34bd0e5ac3a8c904e36ed6fcb43660162f1",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "93190c4b895b9ab9da6770985464702836a00f3b3f0547cee8d871c6f65f8fa8",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-033__under-desk-knee__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-033__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    }
   },
   "DDB-ATK-CORE-034": {
-    "fingerprint": "e1cded21c4ae3863e9e80b5ac76c0941f198c6831b4c755a3a53d0a13365a5fa",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "80080704136e1190b20b1c2bcf5e1115664bdee2494fc65eccbd65e254a5f261",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-034__letter-opener-chop__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-034__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-035": {
-    "fingerprint": "7bfe79f95d0b150dd93ccdc6e92b3b864c6da70428a0495ee7479ea8eef047d0",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "b901006151e4a375ee5b938fa7da993e772f8cceaaa505937e7d3c537cb766e3",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-035__expense-report-body-shot__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-035__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
   },
   "DDB-ATK-CORE-036": {
-    "fingerprint": "e4bb8b096306f9497c7483e75ccf6101f9bac305c02c50d6fe7bfca6d47b1837",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "7c04141fba4a30c0cf70f92d9fd14295a4b677740599c5c3249528eda22e16d8",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-036__loading-dock-lunge__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-036__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-037": {
-    "fingerprint": "09f99c028b6eecf501088746a4fcaa7c45b5ef940119c4cdf85e62f27aab53b6",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "1a23a0aeb876f7a850a17c587695847b968f4d557635ed5a492b9e282f3eec41",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-037__mall-ninja-flying-side-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-037__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
   },
   "DDB-ATK-CORE-038": {
-    "fingerprint": "9b53568d1cf429c5286484d863114f0ac3414efabd2bb79821906df0bc277c95",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "1f0452c4bf07ace0db57c795ff5ab7fee89868678ca89d3b1957d50baa2ef4ea",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-038__out-tray-crescent__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-038__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-039": {
-    "fingerprint": "f37ed4cc28b0a5f1c0b28b4fb5ce03086ececbae25bf835f11399f4fd71f7130",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "c083c0ab26b6512cd7b95a0b552ad0efe390ce7a2048897e2f2fed77d5b4a756",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-039__overhead-allocation__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-039__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-040": {
-    "fingerprint": "b8535de002322da5c586fbe67988ebb355aa81ce03badd4a73237e02bd4d0a11",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "c8620bbcb0499f882ab81634de51130a3bbf42892c97a5b9f72053282749081b",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-040__overtime-open-palm__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-040__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-041": {
-    "fingerprint": "578d33763ac2627901cf356eabeb6b553b4672c58e96fb78ed9b836f5fd002e2",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "7c3f26c26d6b2102640977949c2b134c36c725d120435652ba570af2f5f19a8d",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-041__severance-palm__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-041__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-042": {
-    "fingerprint": "af0113e644354a8edf149d4060471bfe761fb0b8527994bcb7952749d22fd2d8",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "26bb2783f3a2b84c11e943e99085a223f5b06a2fc64da836a3420f7593c7a303",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-042__pop-up-roundhouse__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-042__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-043": {
-    "fingerprint": "5dc3f78820d511145e39d25cd7f391ec7c91c441842fe1a1ca1e174ffe919a88",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "117692454c59fc8cdc3512019ba08d5e381a34dc9e020dcc566e52dbf5af82cc",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-043__punch-clock-uppercut__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-043__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-044": {
-    "fingerprint": "f83596e9539c71dad95924d96d665e01cfab98f5a49d7d843d6e8d319893f462",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "9f964b099375d3442d389f46e7e6d7860649e09777126d7b6e1571f86ffaab0e",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-044__clarification-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-044__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-045": {
-    "fingerprint": "76096810bfb3e8ed6c4e314a20602ae6e6611d3a28c31e5fb0eaa1d4c0574ff1",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "5e0f61e12ed3318ae46a53d2fe4cde60335576e0b26c24ff22341b9db368930f",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-045__carbon-back-straight__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-045__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-046": {
-    "fingerprint": "ce9dadfd5c4f70c16a11b23eea0bcbc6593e139cb4f6235650709614fcea24cb",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "30cad1d7959a1e0745ec8b1be681152c0d2a06d4080ce19dd47771e88bd666f3",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-046__return-address-thrust__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-046__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
   },
   "DDB-ATK-CORE-047": {
-    "fingerprint": "5bb13d51943f270ee1c72d650a553726be576fd7ac366716fb030c34040e3720",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "5710d1631ca45044cbe28ee97b4490a09f7c27ab8ace6a1f1e571b0e5bda0071",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-047__receipt-roll-jab__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-047__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-048": {
-    "fingerprint": "678b73af2f052c4cd3fcb369b929ca5b67d129ac3b0a4c840d28e02290b0647e",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "266a618ece9cfb841b72a2956c0d0671f640d81928168e5d091c9b5888fda570",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-048__refundable-elbow__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-048__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-049": {
-    "fingerprint": "2dd1c29647ff98799bdbc23cb24cd5d3828904c09869596d159f88d8d57d28e9",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "b258bbc75148f12f432d1802bc5501f5f9c26422d5d29d4edda7cb5b706aab79",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-049__reverse-charge-punch__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-049__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-050": {
-    "fingerprint": "4bf6d6eb9afe74e9ad0422327cb0aa2f3436b88bfe5088536f5abaf7957c500f",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "7432c1e937b3107d7bbb648c2c8038d67a18b938893115db13b23313180c3747",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-050__circular-memo-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-050__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-051": {
-    "fingerprint": "5436cf61780ac5370ee3c3a0831aaf5d20160e71bfac784dc245e4ced3ef920b",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "6f398d2e433f2c34b87e2b60f9e75101777895370359060efb550bd458e03ca5",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-051__second-opinion-straight__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-051__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
   },
   "DDB-ATK-CORE-052": {
-    "fingerprint": "afa9a176357fc6c56fe7e7e4098782f42ded55b75960319c400861973b9ca8e6",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "d47d917e51ce69f5c1237827b6ff385a9b1c21bc86daec20501f9e78c016c81e",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-052__partition-side-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-052__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    }
   },
   "DDB-ATK-CORE-053": {
-    "fingerprint": "8a6af924c9a4dae71660fc903348b5d60740ec0a4dfdc0476854ab42b8857a69",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "513d8b7ff419f4440884a06f5b5a0c95da2337aa11b4ca01fd9ef3d1bc87c0c5",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-053__rubber-band-snap-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-053__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
   },
   "DDB-ATK-CORE-054": {
-    "fingerprint": "7f04c6feb6fdddc46bb4046ebb4a9d2c6d94198c988f56196fda7a637aec35d6",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "dbd3d64fde73d151564950f8539157b6ab0af52777991e0c5798569060a3fb4f",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-054__pivot-table-backfist__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-054__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-055": {
-    "fingerprint": "3c1cbe135a1e2725c3f767d8d0308efe91ee3603903081f2178feb46467851f7",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "c3cff9d9b0de1d4d0ac33c28109045b9397905e26b932d65c6768d560704c0d1",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-055__office-chair-elbow__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 207.28125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-055__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 207.28125
+    }
   },
   "DDB-ATK-CORE-056": {
     "fingerprint": "ad1e8afbd401fd96547a87e7161bc97fa8e5b89674dcaa88ae96c943370eefe3",
     "inheritedFromVerifiedCategoryExport": true
   },
   "DDB-ATK-CORE-057": {
-    "fingerprint": "dd86de349243a2c811e547dd5027c90edf20e1c0947012124e2acb624450200b",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "3f1ec331fb8dc4cd58f6000a456ce7a625fea9142f933d8a101f93b737be20a6",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-057__executive-fly-in__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-057__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-058": {
-    "fingerprint": "1d609264e1e8115cc0eff826c2b14616696164f0d63bd83b9c886e05f4671668",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "bbe9552dfc3f943ca1d796a3de101a2c45e90a9ec652cf97b11854e71e334882",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-058__letterhead-swan-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-058__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-CORE-059": {
-    "fingerprint": "6e016b778ee5961c730881d97ee20c62cca2cfc7659363e8751e9432d9c7424c",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "dcaf3af5cc32ecce0b14e2b190a41412da96dafbedced37338b3a0671be84e39",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-059__change-order-axe-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-059__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
   },
   "DDB-ATK-CORE-060": {
     "fingerprint": "03891d38fb131e75206b53aaca0a8ebd246374a1fa7ac84ef00f5cd39a7f1328",
@@ -277,24 +882,68 @@
     "inheritedFromVerifiedCategoryExport": true
   },
   "DDB-ATK-CORE-062": {
-    "fingerprint": "1a30b23e4bb762ab105399babe61efdb604b243ec2ba09b2fcb3a2b1ea7900e3",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "14ae189c96ae88847acfeea38cd1e8101aa99ce02024a77d779a8a1b163f16bf",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-062__three-gate-tour__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 207.28125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-062__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 207.28125
+    }
   },
   "DDB-ATK-CORE-063": {
-    "fingerprint": "280c4c58b279fab68f94edf21fe0d1cc92884244790f44809851ec5e946974f3",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "9cd33451841dfef74073aeb0858225700714c26ed7cd489bd7c157a5b1245a13",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-063__three-stamp-roundhouse__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-063__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
   },
   "DDB-ATK-CORE-064": {
-    "fingerprint": "05848769654c449bdb2ef3c1b01e5b1efd93b3f9254ca679ab7fa394e75528e7",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "172510bd6d23b45115431f99f859a8bd346a1c162c2d9f4d546622797e232b6f",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-064__shredder-vortex-crescent__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-064__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
   },
   "DDB-ATK-CORE-065": {
     "fingerprint": "c3bb36be94f4ac428675fe43ea79d226e572ca354bfd9cba13fb17f3843fed47",
     "inheritedFromVerifiedCategoryExport": true
   },
   "DDB-ATK-CORE-066": {
-    "fingerprint": "23de78097ba5cff9ccee8c9983681d5aac4c64c2e53ad708fd7e5c1427ac9c71",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "75af68ca3a145951692b8fe49f9e6044d301e7c51748f3fa78ecb261d090a9dc",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-066__three-copy-round-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 211.875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-066__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 211.875
+    }
   },
   "DDB-ATK-CORE-067": {
     "fingerprint": "e8541dc2b029e038703838e3e639b7fa5b7c1d22ad68532525b5550f07f7a14f",
@@ -309,24 +958,68 @@
     "inheritedFromVerifiedCategoryExport": true
   },
   "DDB-ATK-CORE-070": {
-    "fingerprint": "7d2b40738d2a545cf45fda04910de7038113b8d8aee6a33ea056e6fcde10b4cf",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "85f416063cfe380f636f9b40d963efe66d584e8771131107c14e90f7c9291b5d",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-070__raised-exception-elbow__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-070__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
   },
   "DDB-ATK-CORE-071": {
-    "fingerprint": "97f1dc27b71f962300373614668055b8bfa5e0d6f0b04cd86252aebece99c200",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "01fb024ba4fc30f87206ce8b0b96e4d86201d3760cf59d3b3acaf13bf881582d",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-CORE-071__caster-wheel-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-CORE-071__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-PPR-001": {
-    "fingerprint": "4fcb43816568117929b6c68ebecd50a62875b542d6b2e1a240ed7e0045a4d005",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "2de9f5a5dccb0c92759f5054f31d294764bba10cc1e784f64c0bd13ff2be6f25",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-PPR-001__toaster-uppercut__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-PPR-001__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-PPR-002": {
     "fingerprint": "14266fe0e0819eae7f5ca57bc6ac74870e92a3e35b3ecfd034b26d9b2e32fc0e",
     "inheritedFromVerifiedCategoryExport": true
   },
   "DDB-ATK-PPR-003": {
-    "fingerprint": "8e2694541271f27792c5ae9a37d633883e579c85b75c8118bad08586ddbb6b10",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "2de5d7bf206ce8b921bb81fc81e04ba0abad16511ac80d728697d521b9faf4c3",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-PPR-003__laminate-ripper__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 207.28125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-PPR-003__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 207.28125
+    }
   },
   "DDB-ATK-PPR-004": {
     "fingerprint": "4a968618769332a8114a64f4e0e840c6df67c0845b75f82bb9f1b24156edcb01",
@@ -337,16 +1030,38 @@
     "inheritedFromVerifiedCategoryExport": true
   },
   "DDB-ATK-PPR-006": {
-    "fingerprint": "2c464229f2e9268d2d223886715a66a5d5e383643b9846a25a0171661a792b79",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "ae5a4accd94a6eae08c1b873169ab432c5fc2e8bd8633c3e47330279aee5e462",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-PPR-006__slip-sweep__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-PPR-006__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-ATK-PPR-007": {
     "fingerprint": "a004b1ce528c99adc1856e70d1ea2282d6ce5cc696baf61a0fd4c07ce25f6a3e",
     "inheritedFromVerifiedCategoryExport": true
   },
   "DDB-ATK-PPR-008": {
-    "fingerprint": "d3bef98ca210532fdaf13e79cccf9fa71627fa482be1535e72a85db5a135b215",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "4e6b868d7e83b933492d150e26bbf37dc36f4d6329e7070f9d4beb7fa9dfedab",
+    "front": {
+      "file": "output/rebuilt/DDB-ATK-PPR-008__overnight-delivery-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-ATK-PPR-008__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
   },
   "DDB-ATK-PPR-009": {
     "fingerprint": "b309fdf805a9347d59ab61d4e7379e41fcc7d5a9e3bb73333ccc7bc26fb12e00",
@@ -395,8 +1110,19 @@
     }
   },
   "DDB-DEF-CORE-003": {
-    "fingerprint": "ccb50bf3bd782cf3f83759e4ae1727c9e49eb0c12b2afa53649b779495a7729e",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "2da40ad162e2b52dbec0a164a0481193d3077d4420d39061b7bfbf875f79cec6",
+    "front": {
+      "file": "output/rebuilt/DDB-DEF-CORE-003__asset-register-brace__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEF-CORE-003__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-DEF-CORE-004": {
     "fingerprint": "d9eeeef79fe57aeeb27502644f106973f5b50d0e90ae37305e91eac7e22d2da4",
@@ -427,8 +1153,19 @@
     "inheritedFromVerifiedCategoryExport": true
   },
   "DDB-DEF-CORE-011": {
-    "fingerprint": "cb4e8bb2752fa7e549536c884401774ae897aec53d76e38deacea74055f82d1f",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "bea602a6ef9bf6ad0ee335b1060747aa1d4492886949c000950cf6b643221dee",
+    "front": {
+      "file": "output/rebuilt/DDB-DEF-CORE-011__do-not-enter-stance__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEF-CORE-011__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-DEF-CORE-012": {
     "fingerprint": "78ade83911c407c49617c4ac6b11c4d4fbe1cecb1b10ab7f881f40f9c316f8d7",
@@ -455,8 +1192,19 @@
     "inheritedFromVerifiedCategoryExport": true
   },
   "DDB-DEF-CORE-018": {
-    "fingerprint": "62f3ee0ad3718e1c0083bd17d0d081b95f9c4e89dd4bf43f89302df5b7c42f9b",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "ec0de1f5da5d1524455fabfad1f8d1353cc271a24493f083bc9a419f0cf10d01",
+    "front": {
+      "file": "output/rebuilt/DDB-DEF-CORE-018__desktop-forearm-frame__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEF-CORE-018__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
   },
   "DDB-DEF-CORE-019": {
     "fingerprint": "fe61c688bd59ab4a452ea8df8b5539431ca4df5e2e2156848092935699942a39",
@@ -475,8 +1223,19 @@
     "inheritedFromVerifiedCategoryExport": true
   },
   "DDB-DEF-CORE-023": {
-    "fingerprint": "98af30a4b191ef09cd562a0f0d5ef6c1fffd96d0d542be14ea289380a87e1ab7",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "c4702f7d4662aa491f30fb3cc8a8810c41456cabbc1369b751821285cf7c5fe1",
+    "front": {
+      "file": "output/rebuilt/DDB-DEF-CORE-023__kick-jam-doorstop__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEF-CORE-023__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    }
   },
   "DDB-DEF-CORE-024": {
     "fingerprint": "8b619d6ed1cc8a5407c30930744fecf355921d9006325d7a3b7e8058d17564a2",
@@ -495,24 +1254,68 @@
     "inheritedFromVerifiedCategoryExport": true
   },
   "DDB-DEF-CORE-028": {
-    "fingerprint": "bbcb4397b2bb52858201cd7599dfe80784c2764dafa53b14cd75e5a26d06a9b9",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "c0970995ff63a5f4a0e23da37bed36887044351ead786052da6bc69a8bdb5cc1",
+    "front": {
+      "file": "output/rebuilt/DDB-DEF-CORE-028__not-the-face__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEF-CORE-028__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
   },
   "DDB-DEF-CORE-029": {
-    "fingerprint": "4318745ff3907aae60b5bb6b60da84aadd1d9f85faa415faa32cdbe22b571901",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "225c7a287db4aa3289afbebab0a1cade0058441d3d0d43dcc53bb5485800fa8a",
+    "front": {
+      "file": "output/rebuilt/DDB-DEF-CORE-029__office-chair-rollaway__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 245.34375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEF-CORE-029__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 245.34375
+    }
   },
   "DDB-DEF-CORE-030": {
     "fingerprint": "d29702631f59174ab9d115bda081eb0f9914fb0944a57e483c73ed84a309aa9e",
     "inheritedFromVerifiedCategoryExport": true
   },
   "DDB-DEF-CORE-031": {
-    "fingerprint": "607f5c85e84ebaa7ecf6eafbd4b805ac9604e1177a9504c1d4b04319158937f0",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "991828539cc5d415ccc36371c36ab449bcfeb51265d6ee9d91141456fda4750e",
+    "front": {
+      "file": "output/rebuilt/DDB-DEF-CORE-031__palm-receipt-parry__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEF-CORE-031__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    }
   },
   "DDB-DEF-CORE-032": {
-    "fingerprint": "82ede124457c292f7503dad4d8689f6a07def3f3dc69aaea017ef96650f5a62c",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "c8c04a85cb3eb35894876dc1e00c3cda116d3c3269938add34516269dd2716d7",
+    "front": {
+      "file": "output/rebuilt/DDB-DEF-CORE-032__rubber-stamp-parry__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 207.28125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEF-CORE-032__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 207.28125
+    }
   },
   "DDB-DEF-CORE-033": {
     "fingerprint": "8af89a0feb6866f8439043e086f4b7a962e41819711bc7a434897197149cfe4e",
@@ -527,8 +1330,19 @@
     "inheritedFromVerifiedCategoryExport": true
   },
   "DDB-DEF-CORE-036": {
-    "fingerprint": "c0de5b81545858b9cdf3050933cc52c2f67a2f7cd5860729e4e5a5e02c808f6a",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "d1f3ecb5c864b6284d2691ae7e4ae74947c636a3896bd5d3662f44eb40924411",
+    "front": {
+      "file": "output/rebuilt/DDB-DEF-CORE-036__rolling-chair-retreat__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEF-CORE-036__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
   },
   "DDB-DEF-CORE-037": {
     "fingerprint": "67fecc2053c518422d0bfa052e01b075eab66e53edc9fc7f3061958ac1b4a737",
@@ -551,8 +1365,19 @@
     "inheritedFromVerifiedCategoryExport": true
   },
   "DDB-DEF-CORE-042": {
-    "fingerprint": "4b2ef93ca074253034ba47dc518a0571305150fbb7869a733a578256fba65f2c",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "f3d332c7d58c59151714ca584df3d2c06390a46c42a9de0cc49d5a9d1627d1bf",
+    "front": {
+      "file": "output/rebuilt/DDB-DEF-CORE-042__out-of-office-slip__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEF-CORE-042__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    }
   },
   "DDB-DEF-CORE-043": {
     "fingerprint": "47bd53cfc1f8202533f7a40304bc2f0b734ea5603f2896761bf8f72323ef8348",
@@ -571,12 +1396,34 @@
     "inheritedFromVerifiedCategoryExport": true
   },
   "DDB-DEF-CORE-047": {
-    "fingerprint": "567f42b6d4c973579c7824e54a0385a9d5baf232d80154db7be8bd2c29b30a4e",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "b11bbd4620c8a20af90adf78e0a9d5ba11818226bc439e1a75cc995e17fae1a8",
+    "front": {
+      "file": "output/rebuilt/DDB-DEF-CORE-047__stand-up-reassessment__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 245.34375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEF-CORE-047__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 245.34375
+    }
   },
   "DDB-DEF-CORE-048": {
-    "fingerprint": "8a008f082d1e2fff7b36d08eeee80481a5e9af919abcff2982c003c947666ad4",
-    "inheritedFromVerifiedCategoryExport": true
+    "fingerprint": "49c5549eb1c2fa5dbf0fdfd2f4542e67a00539d77a1d38365d259eb52e318d55",
+    "front": {
+      "file": "output/rebuilt/DDB-DEF-CORE-048__department-of-no-you__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEF-CORE-048__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
   },
   "DDB-DEF-CORE-049": {
     "fingerprint": "4640b53bb91beef342568696289f2b2116da9988fcfe3de52ce777c40d5270ac",
@@ -621,33 +1468,33 @@
     }
   },
   "DDB-KAT-CORE-001": {
-    "fingerprint": "84ff19b9e671b4897f2ce0471559e9fcf1fa878f7f67499214b973d59dd55edc",
+    "fingerprint": "e4836a8981cac3432d39be6b71a4dff83fd70437db85b09b09cb8b08377ad015",
     "front": {
       "file": "output/rebuilt/DDB-KAT-CORE-001__collate-and-conquer__new.png",
       "width": 1146,
       "height": 1572,
-      "artHeight": 224.015625
+      "artHeight": 207.28125
     },
     "comparison": {
       "file": "output/comparisons/DDB-KAT-CORE-001__comparison.png",
       "width": 1668,
       "height": 1288,
-      "artHeight": 224.015625
+      "artHeight": 207.28125
     }
   },
   "DDB-KAT-CORE-002": {
-    "fingerprint": "571a57661354672ce530ac22168cc99bd17339b71acf760629bbd1ab0a810a74",
+    "fingerprint": "d66f13d75edbfa6b32ec0bcdbc19321c498344593cb8c5b9b31e3eaaaffc10c9",
     "front": {
       "file": "output/rebuilt/DDB-KAT-CORE-002__exit-interview__new.png",
       "width": 1146,
       "height": 1572,
-      "artHeight": 240.75
+      "artHeight": 224.015625
     },
     "comparison": {
       "file": "output/comparisons/DDB-KAT-CORE-002__comparison.png",
       "width": 1668,
       "height": 1288,
-      "artHeight": 240.75
+      "artHeight": 224.015625
     }
   },
   "DDB-WPN-CORE-001": {
@@ -696,7 +1543,7 @@
     }
   },
   "DDB-CON-CORE-001": {
-    "fingerprint": "4210a9250dff7d6c23bc73938d926024a6b4a52ed984d2d682f0ac4075567c22",
+    "fingerprint": "29f6fb8de14b479747308b27f2a74a272576509c1b776e37ffe195a2af0eb19b",
     "front": {
       "file": "output/rebuilt/DDB-CON-CORE-001__emergency-coffee__new.png",
       "width": 1146,
@@ -711,18 +1558,18 @@
     }
   },
   "DDB-CMB-CORE-001": {
-    "fingerprint": "1e09c5a2dd9b973f0bb324fbdc75a6ece96fa1cd08f27ff30b6c3a0623f5a35f",
+    "fingerprint": "acda91bc97d27c96b4bc27e40a0f04a95273cb5adc48b339901f22754945d3a4",
     "front": {
       "file": "output/rebuilt/DDB-CMB-CORE-001__per-my-last-elbow__new.png",
       "width": 1146,
       "height": 1572,
-      "artHeight": 207.28125
+      "artHeight": 197.28125
     },
     "comparison": {
       "file": "output/comparisons/DDB-CMB-CORE-001__comparison.png",
       "width": 1668,
       "height": 1288,
-      "artHeight": 207.28125
+      "artHeight": 197.28125
     }
   },
   "DDB-CHR-CORE-001": {
@@ -1338,6 +2185,51 @@
       "width": 1668,
       "height": 1288,
       "artHeight": 240.75
+    }
+  },
+  "DDB-CON-PPR-001": {
+    "fingerprint": "7d90b303b7ae90a467ea5d1b22b84d4c0e9de02ce56c34f84b2fb2f7d28591d9",
+    "front": {
+      "file": "output/rebuilt/DDB-CON-PPR-001__toner-cloud__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CON-PPR-001__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    }
+  },
+  "DDB-CON-PPR-003": {
+    "fingerprint": "c0dd1e510fe194e20da438c539f1156c51e271463bf87136d9e1296c40e63130",
+    "front": {
+      "file": "output/rebuilt/DDB-CON-PPR-003__form-27-b__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-CON-PPR-003__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
+  },
+  "DDB-KAT-CORE-005": {
+    "fingerprint": "690f86f4b324e458b8d5116d7a5e46a9f2dd759c2ea02dcc708721e595201f92",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-005__lunchbox-breathing__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-005__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
     }
   }
 }

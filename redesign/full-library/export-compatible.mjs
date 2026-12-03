@@ -11,6 +11,8 @@ assert.equal(live.cards.length,597);assert.equal(catalog.cards.length,597);
 const current=new Map(live.cards.map(c=>[c.catalogId,c])),locked=new Map(catalog.cards.map(c=>[c.catalogId,c]));
 const rendered=read('redesign/full-library/manifest.json').cards,renderedById=new Map(rendered.map(c=>[c.id,c]));
 const modelById=new Map(models.map(c=>[c.sourceCatalogId,c]));assert.equal(modelById.size,models.length);
+const normalizedArt=new Map(read('redesign/artwork/manifest.json').artworks.map(a=>[a.catalogId,a]));
+const selectedArt=new Map(read('redesign/full-library/artwork-jobs.json').jobs.map(a=>[a.catalogId,a]));
 const output=path.join(root,'redesign/exports');fs.mkdirSync(path.join(output,'categories'),{recursive:true});
 const write=(p,v)=>fs.writeFileSync(path.join(output,p),JSON.stringify(v,null,2)+'\n','utf8');
 const str=v=>v===undefined||v===null?'—':String(v);
@@ -42,8 +44,9 @@ function compatible(c){
  const baseline=current.get(c.sourceCatalogId)??live.cards.find(r=>r.subtype===c.sourceCategory);
  assert.ok(baseline,c.sourceCatalogId+' has no current schema template');
  const existing=current.has(c.sourceCatalogId),record=structuredClone(baseline),fighter=c.sourceCategory==='Fighter';
- const stats=statsFor(c,baseline),artPath='redesign/artwork/'+c.sourceCatalogId+'.png',hasArt=fs.existsSync(path.join(root,artPath));
- if(c.maxDurability!==undefined)stats['Max DUR']=number(c.maxDurability,c.sourceCatalogId,'Max DUR');
+ const stats=statsFor(c,baseline),artPath='redesign/artwork/'+c.sourceCatalogId+'.png',a=normalizedArt.get(c.sourceCatalogId),j=selectedArt.get(c.sourceCatalogId);
+ const hasArt=Boolean(fs.existsSync(path.join(root,artPath))&&a&&j&&a.source===j.source&&a.sourceSha256===hash(fs.readFileSync(path.join(root,j.source))));
+ if(c.quality??c.equipmentQuality)stats.Quality=c.quality??c.equipmentQuality;
  if(c.type==='Learned Combo'&&c.comboTiming==='Ultimate'){delete stats.Value;delete stats.Difficulty;stats['Activation Momentum']=100;stats['Combo Slots']=1;stats['Activation Window']='Yell';}
  record.id=existing?baseline.id:'paper-fu-proposal-'+c.sourceCatalogId.toLowerCase();
  record.catalogId=c.sourceCatalogId;record.name=c.name;record.rulesText=c.rules;record.flavorText=c.flavor??'';
@@ -73,13 +76,13 @@ const cards=models.map(compatible).sort((a,b)=>a.name.localeCompare(b.name)||a.c
 const presentation=cards.map(record=>{
  const c=modelById.get(record.catalogId),shown=renderedById.get(record.catalogId);
  const same=shown&&cardFront(shown.card)===cardFront(c);
- const cardReady=Boolean(shown?.pngReady&&same&&record.image);
+ const cardReady=Boolean(shown?.pngReady&&same&&record.image&&!c.artNeedsRevision&&!c.mechanicsReviewPending&&!c.detailsPending);
  return {catalogId:record.catalogId,id:record.id,reviewId:c.id,sourceCategory:c.sourceCategory,retained:!!c.retained,parentReviewPending:!!c.parentReviewPending&&!c.approvedPrototype,cardTypeForPlay:c.type,
   artwork:record.image,artworkFile:record.image?'artwork/'+record.catalogId+'.png':null,framePng:shown?.pngReady?shown.newPng:null,comparisonPng:shown?.pngReady?shown.comparisonPng:null,
-  sourceInternalId:current.get(record.catalogId)?.id??null,identityKey:'catalogId',mechanicsContract:c.mechanicsContract??'legacy-v2.3-review-awaiting-combat-v2',maxDurability:c.maxDurability??null,statColumns:c.statColumns??null,
+  sourceInternalId:current.get(record.catalogId)?.id??null,identityKey:'catalogId',mechanicsContract:c.mechanicsContract??'pending-current-mechanics-review',quality:c.quality??c.equipmentQuality??null,hiddenDurability:['Weapon','Defense Equipment','Gear'].includes(c.sourceCategory)?{initial:100,wear:{Flimsy:20,'Office Grade':10,Reinforced:5,Industrial:2}[c.quality??c.equipmentQuality]??null,persistAcrossMoves:true}:null,statColumns:c.statColumns??null,
   renderedModelMatches:same??false,catchupDeliverablesReady:cardReady,statRail:c.fullRail??[{label:'BUY',value:c.cost,role:'buy'},...cardStats(c)],
   printedPowerLabel:c.powerLabel??null,basePrintedPower:c.power??null,triggerLabel:c.triggerLabel,limitLabel:c.limitLabel,artMode:c.artMode,artCastIds:c.artCastIds,artBrief:c.artBrief,
-  counterplay:c.weakness,decision:c.decision,ruling:c.ruling,example:c.example,reviewStatus:c.reviewStatus,runtimeImplemented:false};
+  counterplay:c.weakness,decision:c.decision,ruling:c.ruling,example:c.example,reviewStatus:c.reviewStatus,effectProgram:c.effectProgram??[],runtimeNotes:c.runtimeNotes??[],artNeedsRevision:!!c.artNeedsRevision,back:fs.existsSync(path.join(root,'redesign/backs/paper-fu-common-back.png'))?'/redesign/backs/paper-fu-common-back.png':null,runtimeImplemented:false};
 });
 function document(rows,label){
  const selected=rows.map((r,i)=>({...r,catalogOrder:i+1,details:{...r.details,'Catalog Order':i+1}}));

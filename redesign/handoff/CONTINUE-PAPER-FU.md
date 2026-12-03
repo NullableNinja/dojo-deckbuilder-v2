@@ -1,3 +1,11 @@
+# MECHANICS FIRST — LATEST USER PRIORITY
+
+Read redesign/combat-v3/latest-priority.json first. Complete every card wording and working mechanics before generating more images. Current-original comparison is pinned to b06fb4f9642b3f551b3084c4b4104911b3d67aed,597v2.3; rules include new official101–119 clarifications. User assumes cards approved for development but wants to inspect each; use the viewed filter and direct side-by-side current main comparison.
+
+# Current continuation
+
+Read CONTINUE-PAPER-FU-V3-2026-12-03.md in this folder first. It supersedes the historical instructions below; the active workspace is Dojo Deckbuilder v2.
+
 ## Latest user steering takes precedence
 
 Read `redesign/handoff/latest-steering.json` FIRST. The user now requires substantial full-library status engines, Dog-Eared→Crumpled, removal of Static Shock/Red Tape, hidden100-point durability with quality wear and break rolls, complete artwork/separate art/JSON, and actual isolated game integration. The combat-v2/minimum-two-source plan below is superseded where it conflicts. Do not restart from the old contract or call its status coverage complete.
@@ -151,3 +159,4 @@ Review: `http://127.0.0.1:50679/redesign/index.html`; server may need restart wi
 Run normal repository `npm run game:check` to confirm canonical/generated consistency. Use normal generators where appropriate without replacing canonical data; this proves the existing game, not new effects. Validate all IDs/path bijections, JSON values/duplicated details, art alpha/dimensions/source preservation, image links, layout/stats, ZIP CRC/hashes/membership and fighter locks. Inspect at full size as needed plus contact sheets.
 
 Existing15written scenarios and22narrow arithmetic probes are not complete matches. Do not claim full-match simulation, runtime integration or balance certification. Experimental tabletop review readiness is different from production readiness. Final updates must state actual deliverables and counts, material limitations and pending work, with usable absolute file links. Continue until all646surviving slots meet the requested review-deliverable definition or a real external constraint prevents further work; never substitute a plan for outputs.
+

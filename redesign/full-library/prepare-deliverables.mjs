@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {root,dir,json,designs,allSources} from './source.mjs';
 
 // Inventory every saved design, while keeping unreviewed modules out of the renderer.
-const modules=['kata-gear','weapons','armor-reactions','combos','locations','bosses-starters','consumables'];
+const modules=['kata-gear','weapons','armor-reactions','combos','locations','bosses-starters','consumables','consumables-complete'];
 const rendered=json('redesign/full-library/manifest.json').cards;
 const loaded=await designs(),map=new Map(loaded.map(c=>[c.sourceCatalogId,c]));
 const active=new Set(json('redesign/full-library/workplan.json').readyModules);

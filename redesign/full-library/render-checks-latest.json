@@ -2,263 +2,103 @@
   "pass": true,
   "rendered": [
     {
-      "id": "DDB-ATK-CORE-001",
+      "id": "DDB-ATK-CORE-042",
       "category": "Attack",
       "front": {
-        "file": "output/rebuilt/DDB-ATK-CORE-001__priority-stamp__new.png",
+        "file": "output/rebuilt/DDB-ATK-CORE-042__pop-up-roundhouse__new.png",
         "width": 1146,
         "height": 1572,
         "artHeight": 224.015625
       },
       "comparison": {
-        "file": "output/comparisons/DDB-ATK-CORE-001__comparison.png",
+        "file": "output/comparisons/DDB-ATK-CORE-042__comparison.png",
         "width": 1668,
         "height": 1288,
         "artHeight": 224.015625
       }
     },
     {
-      "id": "DDB-ATK-CORE-002",
+      "id": "DDB-ATK-CORE-043",
       "category": "Attack",
       "front": {
-        "file": "output/rebuilt/DDB-ATK-CORE-002__margin-cutter__new.png",
+        "file": "output/rebuilt/DDB-ATK-CORE-043__punch-clock-uppercut__new.png",
         "width": 1146,
         "height": 1572,
         "artHeight": 224.015625
       },
       "comparison": {
-        "file": "output/comparisons/DDB-ATK-CORE-002__comparison.png",
+        "file": "output/comparisons/DDB-ATK-CORE-043__comparison.png",
         "width": 1668,
         "height": 1288,
         "artHeight": 224.015625
       }
     },
     {
-      "id": "DDB-ATK-CORE-003",
+      "id": "DDB-ATK-CORE-046",
       "category": "Attack",
       "front": {
-        "file": "output/rebuilt/DDB-ATK-CORE-003__follow-up-memo__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 207.28125
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-ATK-CORE-003__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 207.28125
-      }
-    },
-    {
-      "id": "DDB-DEF-CORE-001",
-      "category": "Defense",
-      "front": {
-        "file": "output/rebuilt/DDB-DEF-CORE-001__triplicate-parry__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 207.28125
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-DEF-CORE-001__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 207.28125
-      }
-    },
-    {
-      "id": "DDB-DEF-CORE-002",
-      "category": "Defense",
-      "front": {
-        "file": "output/rebuilt/DDB-DEF-CORE-002__return-to-sender__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 240.75
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-DEF-CORE-002__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 240.75
-      }
-    },
-    {
-      "id": "DDB-KAT-CORE-001",
-      "category": "Kata",
-      "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-001__collate-and-conquer__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 224.015625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-001__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 224.015625
-      }
-    },
-    {
-      "id": "DDB-KAT-CORE-002",
-      "category": "Kata",
-      "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-002__exit-interview__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 240.75
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-002__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 240.75
-      }
-    },
-    {
-      "id": "DDB-WPN-CORE-001",
-      "category": "Weapon",
-      "front": {
-        "file": "output/rebuilt/DDB-WPN-CORE-001__desktop-guillotine__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 224.015625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-WPN-CORE-001__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 224.015625
-      }
-    },
-    {
-      "id": "DDB-DEQ-CORE-001",
-      "category": "Defense Equipment",
-      "front": {
-        "file": "output/rebuilt/DDB-DEQ-CORE-001__personnel-file-fortress__new.png",
+        "file": "output/rebuilt/DDB-ATK-CORE-046__return-address-thrust__new.png",
         "width": 1146,
         "height": 1572,
         "artHeight": 228.609375
       },
       "comparison": {
-        "file": "output/comparisons/DDB-DEQ-CORE-001__comparison.png",
+        "file": "output/comparisons/DDB-ATK-CORE-046__comparison.png",
         "width": 1668,
         "height": 1288,
         "artHeight": 228.609375
       }
     },
     {
-      "id": "DDB-GEA-CORE-001",
-      "category": "Gear",
+      "id": "DDB-ATK-CORE-051",
+      "category": "Attack",
       "front": {
-        "file": "output/rebuilt/DDB-GEA-CORE-001__carbon-copy-clip__new.png",
+        "file": "output/rebuilt/DDB-ATK-CORE-051__second-opinion-straight__new.png",
         "width": 1146,
         "height": 1572,
-        "artHeight": 224.015625
+        "artHeight": 228.609375
       },
       "comparison": {
-        "file": "output/comparisons/DDB-GEA-CORE-001__comparison.png",
+        "file": "output/comparisons/DDB-ATK-CORE-051__comparison.png",
         "width": 1668,
         "height": 1288,
-        "artHeight": 224.015625
+        "artHeight": 228.609375
       }
     },
     {
-      "id": "DDB-CON-CORE-001",
-      "category": "Consumable",
+      "id": "DDB-ATK-CORE-052",
+      "category": "Attack",
       "front": {
-        "file": "output/rebuilt/DDB-CON-CORE-001__emergency-coffee__new.png",
+        "file": "output/rebuilt/DDB-ATK-CORE-052__partition-side-kick__new.png",
         "width": 1146,
         "height": 1572,
-        "artHeight": 224.015625
+        "artHeight": 240.75
       },
       "comparison": {
-        "file": "output/comparisons/DDB-CON-CORE-001__comparison.png",
+        "file": "output/comparisons/DDB-ATK-CORE-052__comparison.png",
         "width": 1668,
         "height": 1288,
-        "artHeight": 224.015625
+        "artHeight": 240.75
       }
     },
     {
-      "id": "DDB-CMB-CORE-001",
-      "category": "Learned Combo",
+      "id": "DDB-ATK-CORE-055",
+      "category": "Attack",
       "front": {
-        "file": "output/rebuilt/DDB-CMB-CORE-001__per-my-last-elbow__new.png",
+        "file": "output/rebuilt/DDB-ATK-CORE-055__office-chair-elbow__new.png",
         "width": 1146,
         "height": 1572,
         "artHeight": 207.28125
       },
       "comparison": {
-        "file": "output/comparisons/DDB-CMB-CORE-001__comparison.png",
+        "file": "output/comparisons/DDB-ATK-CORE-055__comparison.png",
         "width": 1668,
         "height": 1288,
         "artHeight": 207.28125
       }
     }
   ],
-  "baselines": [
-    {
-      "id": "DDB-CON-PPR-001",
-      "file": "output/worklist-drafts/DDB-CON-PPR-001__toner-cloud__worklist-draft.png",
-      "width": 1146,
-      "height": 1572,
-      "artHeight": null
-    },
-    {
-      "id": "DDB-CON-PPR-002",
-      "file": "output/worklist-drafts/DDB-CON-PPR-002__correction-fluid__worklist-draft.png",
-      "width": 1146,
-      "height": 1572,
-      "artHeight": null
-    },
-    {
-      "id": "DDB-CON-PPR-003",
-      "file": "output/worklist-drafts/DDB-CON-PPR-003__form-27-b__worklist-draft.png",
-      "width": 1146,
-      "height": 1572,
-      "artHeight": null
-    },
-    {
-      "id": "DDB-CON-PPR-004",
-      "file": "output/worklist-drafts/DDB-CON-PPR-004__first-aid-tape__worklist-draft.png",
-      "width": 1146,
-      "height": 1572,
-      "artHeight": null
-    },
-    {
-      "id": "DDB-CON-PPR-005",
-      "file": "output/worklist-drafts/DDB-CON-PPR-005__mop-bucket__worklist-draft.png",
-      "width": 1146,
-      "height": 1572,
-      "artHeight": null
-    },
-    {
-      "id": "DDB-CON-PPR-006",
-      "file": "output/worklist-drafts/DDB-CON-PPR-006__express-courier__worklist-draft.png",
-      "width": 1146,
-      "height": 1572,
-      "artHeight": null
-    },
-    {
-      "id": "DDB-CON-PPR-007",
-      "file": "output/worklist-drafts/DDB-CON-PPR-007__margin-notes__worklist-draft.png",
-      "width": 1146,
-      "height": 1572,
-      "artHeight": null
-    },
-    {
-      "id": "DDB-CON-PPR-008",
-      "file": "output/worklist-drafts/DDB-CON-PPR-008__staple-remover__worklist-draft.png",
-      "width": 1146,
-      "height": 1572,
-      "artHeight": null
-    },
-    {
-      "id": "DDB-CON-PPR-009",
-      "file": "output/worklist-drafts/DDB-CON-PPR-009__clean-counter__worklist-draft.png",
-      "width": 1146,
-      "height": 1572,
-      "artHeight": null
-    }
-  ],
+  "baselines": [],
   "failures": [],
   "mode": "Actual card-face and comparison PNG export; no gameplay simulation"
 }
