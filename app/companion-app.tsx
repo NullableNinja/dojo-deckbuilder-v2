@@ -627,8 +627,8 @@ export default function CompanionApp() {
   useEffect(() => {
     if (!ticketsWaiting || route.page === "playtest" || route.page === "cards" || route.page === "collection") return;
     try {
-      if (window.sessionStorage.getItem("ddb-ticket-toast")) return;
-      window.sessionStorage.setItem("ddb-ticket-toast", "1");
+      if (window.sessionStorage.getItem("dojo-deckbuilder-v2:ddb-ticket-toast")) return;
+      window.sessionStorage.setItem("dojo-deckbuilder-v2:ddb-ticket-toast", "1");
     } catch { /* storage blocked: the reminder simply shows on each visit */ }
     pushToast({ kind: "note", eyebrow: "Dojo record", title: `${ticketsWaiting} Booster ${ticketsWaiting === 1 ? "Ticket" : "Tickets"} waiting`, message: "Open packs from your Field Agent menu or the Card Library.", duration: 5200 });
   }, [ticketsWaiting, route.page]); // eslint-disable-line react-hooks/exhaustive-deps

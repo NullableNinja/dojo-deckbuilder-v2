@@ -1,6 +1,6 @@
 // A page opened before a new deploy asks for game files (hashed names) that the new deploy removed.
 // Recovery: reload once to fetch the new page; if that does not help within the window, stop and tell the player.
-export const STALE_BUILD_RETRY_KEY = "ddb-stale-build-retry-at";
+export const STALE_BUILD_RETRY_KEY = "dojo-deckbuilder-v2:ddb-stale-build-retry-at";
 export const STALE_BUILD_WINDOW_MS = 30_000;
 
 type KeyValueStore = Pick<Storage, "getItem" | "setItem">;

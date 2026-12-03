@@ -3,7 +3,7 @@ import { defineConfig } from "vite";
 
 export default defineConfig(({ mode }) => {
   const repositoryName = process.env.GITHUB_REPOSITORY?.split("/").at(-1);
-  const pagesBase = repositoryName ? `/${repositoryName}/` : "/dojo-deckbuilder/";
+  const pagesBase = repositoryName ? `/${repositoryName}/` : "/dojo-deckbuilder-v2/";
 
   return {
     base: mode === "offline" ? "./" : pagesBase,

@@ -14,8 +14,8 @@ import packsJson from "../content/packs.json" with { type: "json" };
 import cardsJson from "./data/cards.json" with { type: "json" };
 import { CAREER_SCHEMA, createEconomy } from "../engine/collection.mjs";
 
-export const CAREER_KEY = "paper-fu-career-v1";
-export const CAREER_BACKUP_KEY = "paper-fu-career-v1-backup";
+export const CAREER_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1";
+export const CAREER_BACKUP_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1-backup";
 const CODE_PREFIX = "PFC1";
 
 export type Wallet = Record<string, number>;

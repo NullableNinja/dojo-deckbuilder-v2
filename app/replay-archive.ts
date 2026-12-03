@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 
 export type ArchivedMatch = { id: string; at: string; mode: string; fighters: string[]; human: number; winner: number | null; rounds: number; code: string; event?: string };
-const KEY = "paper-fu-replays-v1";
+const KEY = "dojo-deckbuilder-v2:paper-fu-replays-v1";
 const LIMIT = 12;
 const listeners = new Set<() => void>();
 let cached: ArchivedMatch[] | null = null;

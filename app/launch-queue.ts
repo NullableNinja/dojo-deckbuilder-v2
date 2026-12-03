@@ -27,7 +27,7 @@ export type LaunchRequest = {
   friends?: FriendMeta;
 };
 
-const KEY = "paper-fu-launch-v1";
+const KEY = "dojo-deckbuilder-v2:paper-fu-launch-v1";
 /** Fired after a launch is queued, so a #play page that is already open can take it at once. */
 export const LAUNCH_EVENT = "paper-fu-launch";
 let memory: LaunchRequest | null = null;

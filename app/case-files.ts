@@ -7,7 +7,7 @@ export type CaseFile = { id: string; number: string; title: string; bosses: [str
 export const CASE_FILES = casesJson.cases as unknown as CaseFile[];
 
 export type CaseProgress = Record<string, { closed: boolean; bestStage: number; attempts: number }>;
-const KEY = "paper-fu-cases-v1";
+const KEY = "dojo-deckbuilder-v2:paper-fu-cases-v1";
 
 export function readCaseProgress(): CaseProgress {
   try { const parsed = JSON.parse(window.localStorage.getItem(KEY) ?? "{}"); return parsed && typeof parsed === "object" ? parsed : {}; } catch { return {}; }

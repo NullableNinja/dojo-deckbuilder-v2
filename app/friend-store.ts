@@ -2,7 +2,7 @@
 import { useSyncExternalStore } from "react";
 
 export type DuelEntry = { id: string; names: [string, string]; fighters: [string, string]; mySeat: number; code: string; status: "your-move" | "their-move" | "finished" | "invited"; winner: number | null; updatedAt: string };
-const KEY = "paper-fu-postcards-v1";
+const KEY = "dojo-deckbuilder-v2:paper-fu-postcards-v1";
 const listeners = new Set<() => void>();
 let cached: DuelEntry[] | null = null;
 

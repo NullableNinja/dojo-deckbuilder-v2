@@ -28,9 +28,9 @@ export type UserPreferences = {
 
 export type PresentationPreferences = Pick<UserPreferences, "density" | "reducedMotion" | "toastDuration" | "effectIntensity" | "displayFace">;
 
-export const USER_PREFERENCES_STORAGE_KEY = "paper-fu-user-profile-v1";
-export const LEGACY_LAB_STORAGE_KEY = "paper-fu-design-lab-v2";
-export const THEME_STORAGE_KEY = "paper-fu-theme";
+export const USER_PREFERENCES_STORAGE_KEY = "dojo-deckbuilder-v2:paper-fu-user-profile-v1";
+export const LEGACY_LAB_STORAGE_KEY = "dojo-deckbuilder-v2:paper-fu-design-lab-v2";
+export const THEME_STORAGE_KEY = "dojo-deckbuilder-v2:paper-fu-theme";
 
 const THEME_COLORS: Record<Theme, string> = {
   light: "#d7dbe1",

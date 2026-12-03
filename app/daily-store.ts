@@ -2,7 +2,7 @@
 import { useSyncExternalStore } from "react";
 import { emptyRecord, parseRecord, withResult, type DailyRecord, type DailyResult } from "./daily-bout.ts";
 
-const KEY = "paper-fu-daily-v1";
+const KEY = "dojo-deckbuilder-v2:paper-fu-daily-v1";
 const listeners = new Set<() => void>();
 let cached: DailyRecord | null = null;
 

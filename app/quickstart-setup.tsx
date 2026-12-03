@@ -5,7 +5,7 @@ import { prefersReducedMotion, usePaperToast } from "./paper-toast-context";
 import "./quickstart-setup.css";
 
 // Setup is for tonight's game, so ticks last for this browser session only.
-const SETUP_STORAGE_KEY = "paper-fu-quickstart-setup";
+const SETUP_STORAGE_KEY = "dojo-deckbuilder-v2:paper-fu-quickstart-setup";
 
 function readTicks(count: number) {
   try {

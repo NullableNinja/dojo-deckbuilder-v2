@@ -3,7 +3,7 @@ import { ORIENTATION } from "./orientation.ts";
 import { queueLaunch } from "./launch-queue.ts";
 import { navigate } from "./routing";
 
-const KEY = "paper-fu-orientation-v1";
+const KEY = "dojo-deckbuilder-v2:paper-fu-orientation-v1";
 export type OrientationStatus = { completed: boolean; won: boolean };
 
 export function orientationStatus(): OrientationStatus {

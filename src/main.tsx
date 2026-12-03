@@ -22,7 +22,7 @@ if (import.meta.env.MODE !== "offline" && currentBuild && currentBuild !== "__DD
     .then((payload) => {
       const latestBuild = payload?.build;
       if (!latestBuild || latestBuild === currentBuild) return;
-      const reloadKey = `ddb-reloaded-${latestBuild}`;
+      const reloadKey = `dojo-deckbuilder-v2:ddb-reloaded-${latestBuild}`;
       if (window.sessionStorage.getItem(reloadKey)) return;
       window.sessionStorage.setItem(reloadKey, "1");
       const refreshedUrl = new URL(window.location.href);
@@ -40,7 +40,7 @@ if (import.meta.env.DEV && "serviceWorker" in navigator) {
         const localRegistrations = registrations.filter((registration) => registration.scope.startsWith(scope));
         if (!localRegistrations.length) return;
         await Promise.all(localRegistrations.map((registration) => registration.unregister()));
-        const reloadKey = "ddb-dev-service-worker-cleared";
+        const reloadKey = "dojo-deckbuilder-v2:ddb-dev-service-worker-cleared";
         if (navigator.serviceWorker.controller && !window.sessionStorage.getItem(reloadKey)) {
           window.sessionStorage.setItem(reloadKey, "1");
           window.location.reload();

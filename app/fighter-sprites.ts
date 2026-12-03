@@ -1,4 +1,4 @@
-// Fighter sprites: 25 named poses per fighter, so a fighter on the mat changes pose with the fight (Paper-Fu
+// Fighter sprites: named poses let a fighter on the mat change with the fight (Paper-Fu
 // standee style) instead of always showing one image. Presentation only.
 //
 // Files live in app/assets/fighters/<fighter-slug>/sprites/ (see app/assets/fighters/README.md). File names are matched loosely:
@@ -37,40 +37,48 @@ export const POSES = [
   { id: "belt-up-bow", name: "Belt Up Bow", group: "Out of fight", when: "Belt promotion" },
 ] as const;
 
-export type PoseId = (typeof POSES)[number]["id"];
+// V2's numbered sprite sets use a different order and include these additional named poses.
+const V2_POSES = [
+  "guard-mid", "block-impact", "dodge", "attack-windup", "attack-recovery", "advance-lunge", "retreat",
+  "counterattack", "knockdown", "get-up", "critical-strike", "critical-impact", "focus", "kata", "use-item",
+  "signature-attack", "power-up", "recover-heal", "thinking", "status-affliction", "weakened", "entrance", "taunt",
+] as const;
+export type PoseId = (typeof POSES)[number]["id"] | (typeof V2_POSES)[number];
 export type SpriteSource = "sprite" | "stand-in" | "portrait";
 export type ResolvedSprite = { url: string | undefined; source: SpriteSource; pose: PoseId | null };
 
 /** The closest substitutes for a missing pose, best first. Everything ends at Ready Stance, then the portrait. */
-const FALLBACK: Record<PoseId, PoseId[]> = {
-  "ready-stance": ["roster-portrait"],
+const FALLBACK: Partial<Record<PoseId, PoseId[]>> = {
+  "ready-stance": ["roster-portrait", "entrance"],
   "strike-high": ["strike-mid", "strike-low"],
   "strike-mid": ["strike-high", "strike-low"],
   "strike-low": ["strike-mid", "strike-high"],
-  "guard-high": ["guard-low"],
-  "guard-low": ["guard-high"],
+  "guard-high": ["block-impact", "guard-low"],
+  "guard-mid": ["block-impact", "guard-high", "guard-low"],
+  "guard-low": ["block-impact", "guard-high"],
   "hit-reel": ["heavy-hit", "winded"],
-  "heavy-hit": ["hit-reel"],
-  reversal: ["strike-mid", "strike-high"],
-  "ko-flat": ["defeat", "heavy-hit", "hit-reel"],
-  "yell-kiai": ["ready-stance"],
-  "kata-flow": ["focus-meditate", "ready-stance"],
-  "focus-meditate": ["kata-flow"],
-  "combo-flourish": ["yell-kiai", "strike-high"],
+  "heavy-hit": ["critical-impact", "hit-reel"],
+  reversal: ["counterattack", "strike-mid", "strike-high"],
+  "ko-flat": ["knockdown", "defeat", "heavy-hit", "hit-reel"],
+  "yell-kiai": ["taunt", "ready-stance"],
+  "kata-flow": ["kata", "focus-meditate", "ready-stance"],
+  "focus-meditate": ["focus", "kata-flow"],
+  "combo-flourish": ["signature-attack", "yell-kiai", "strike-high"],
   shopping: ["ready-stance"],
-  "gearing-up": ["shopping", "ready-stance"],
-  winded: ["hit-reel"],
-  "status-afflicted": ["winded", "hit-reel"],
-  recovering: ["focus-meditate"],
-  "tag-swap": ["ready-stance"],
+  "gearing-up": ["use-item", "shopping", "ready-stance"],
+  winded: ["weakened", "hit-reel"],
+  "status-afflicted": ["status-affliction", "winded", "hit-reel"],
+  recovering: ["recover-heal", "get-up", "focus-meditate"],
+  "tag-swap": ["entrance", "ready-stance"],
   "roster-portrait": ["unmasked-reveal", "victory"],
   "unmasked-reveal": ["victory", "roster-portrait"],
   victory: ["yell-kiai", "unmasked-reveal"],
   defeat: ["ko-flat", "winded"],
-  "belt-up-bow": ["victory", "roster-portrait"],
+  "belt-up-bow": ["power-up", "victory", "roster-portrait"],
 };
 
 const POSE_IDS = POSES.map((pose) => pose.id) as PoseId[];
+const V2_POSE_IDS: ReadonlySet<string> = new Set(V2_POSES);
 const ALIASES: [PoseId, string[]][] = POSES.map((pose) => [pose.id, [pose.id, presentationSlug(pose.name.replace(/\./g, "")), ...presentationSlug(pose.name.replace(/\./g, "")).split("-or-")]]);
 
 /** Which pose a file name means, or null when it cannot tell. Exported for tests. */
@@ -81,10 +89,11 @@ export function poseFromFileName(fileName: string, fighterSlug = ""): PoseId | n
   const number = base.match(/^(\d{1,2})(?:-|$)/);
   const words = base.replace(/^\d{1,2}(?:-|$)/, "");
   if (words) {
+    if (V2_POSE_IDS.has(words)) return words as (typeof V2_POSES)[number];
     const exact = ALIASES.find(([, names]) => names.includes(words));
     if (exact) return exact[0];
     const partial = [...ALIASES].sort((a, b) => b[0].length - a[0].length).find(([, names]) => names.some((name) => words.startsWith(name) || words.includes(name)));
-    if (partial) return partial[0];
+    return partial?.[0] ?? null;
   }
   const index = number ? Number(number[1]) : NaN;
   return index >= 1 && index <= POSE_IDS.length ? POSE_IDS[index - 1] : null;
@@ -94,15 +103,19 @@ const spriteModules = import.meta.glob<string>("./assets/fighters/*/sprites/*.{w
 
 type FighterSprites = { poses: Partial<Record<PoseId, string>>; unmatched: string[] };
 const SPRITES: Record<string, FighterSprites> = {};
+const V2_SPRITES: Record<string, Partial<Record<PoseId, string>>> = {};
+const ROSTER_SLUGS: Record<string, string> = { "coupon-carl": "coupon-carl-black-belt-in-fine-print" };
 for (const [path, url] of Object.entries(spriteModules)) {
   const [, fighter, file] = path.match(/\/fighters\/([^/]+)\/sprites\/([^/]+)$/) ?? [];
   if (!fighter || !file) continue;
-  const entry = SPRITES[fighter] ??= { poses: {}, unmatched: [] };
+  const slug = ROSTER_SLUGS[fighter] ?? fighter;
+  const entry = SPRITES[slug] ??= { poses: {}, unmatched: [] };
   const pose = poseFromFileName(file, fighter);
-  // A .webp wins over a .png of the same pose (smaller, same picture).
-  if (pose && (!entry.poses[pose] || file.endsWith(".webp"))) entry.poses[pose] = url;
+  if (pose && /^\d{2}-.*\.png$/i.test(file)) (V2_SPRITES[slug] ??= {})[pose] = url;
+  else if (pose && (!entry.poses[pose] || file.endsWith(".webp"))) entry.poses[pose] = url;
   else if (!pose) entry.unmatched.push(file);
 }
+for (const [slug, poses] of Object.entries(V2_SPRITES)) Object.assign(SPRITES[slug].poses, poses);
 
 const slugOf = (card: ArtCard) => presentationSlug(card.name);
 
@@ -118,22 +131,27 @@ export function hasSprites(card: ArtCard | null | undefined) {
 /** The image for a fighter in a pose: the drawn pose, else its closest drawn substitute, else the portrait. */
 export function resolveSprite(card: ArtCard, pose: PoseId): ResolvedSprite {
   const { poses } = spritesFor(card);
+  const v2 = V2_SPRITES[slugOf(card)];
+  if (v2?.[pose]) return { url: v2[pose], source: "sprite", pose };
+  const v2Substitute = FALLBACK[pose]?.find((candidate) => v2?.[candidate]);
+  if (v2Substitute) return { url: v2?.[v2Substitute], source: "stand-in", pose: v2Substitute };
   if (poses[pose]) return { url: poses[pose], source: "sprite", pose };
   const seen = new Set<PoseId>([pose]);
-  const queue = [...FALLBACK[pose]];
+  const queue = [...(FALLBACK[pose] ?? [])];
   while (queue.length) {
     const next = queue.shift()!;
     if (seen.has(next)) continue;
     seen.add(next);
     if (poses[next]) return { url: poses[next], source: "stand-in", pose: next };
-    queue.push(...FALLBACK[next]);
+    queue.push(...(FALLBACK[next] ?? []));
   }
   const ready = poses["ready-stance"] ?? Object.values(poses)[0];
   if (ready) return { url: ready, source: "stand-in", pose: poses["ready-stance"] ? "ready-stance" : (Object.keys(poses)[0] as PoseId) };
   return { url: fighterIllustrationUrl(card), source: "portrait", pose: null };
 }
 
-export const poseName = (pose: PoseId | null) => POSES.find((entry) => entry.id === pose)?.name ?? "Portrait";
+export const poseName = (pose: PoseId | null) => POSES.find((entry) => entry.id === pose)?.name
+  ?? (pose ? pose.replaceAll("-", " ").replace(/\b\w/g, (letter) => letter.toUpperCase()) : "Portrait");
 
 /** What just happened to one fighter, as the mat sees it. */
 export type PoseMoment = {
@@ -152,7 +170,7 @@ export function poseForMoment(seatId: number, moment: PoseMoment): PoseId | null
   if (moment.vfx === "promotion") return "belt-up-bow";
   if (moment.vfx === "attack") return moment.reversal ? "reversal" : zone === "High" ? "strike-high" : zone === "Low" ? "strike-low" : "strike-mid";
   if (moment.vfx === "hit") return (moment.damage ?? 0) >= 7 ? "heavy-hit" : "hit-reel";
-  if (moment.vfx === "block") return zone === "Low" ? "guard-low" : "guard-high";
+  if (moment.vfx === "block") return zone === "Low" ? "guard-low" : zone === "Mid" ? "guard-mid" : "guard-high";
   const mine = (moment.events ?? []).filter((event) => event.player === seatId);
   if (mine.some((event) => event.type === "combo-completed")) return "combo-flourish";
   if (mine.some((event) => event.type === "tag")) return "tag-swap";

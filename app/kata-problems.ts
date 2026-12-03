@@ -85,7 +85,7 @@ export function solveProblem(problem: KataProblem, { measure = false, limit = 20
 
 // ---------- Progress on this device ----------
 
-const KEY = "paper-fu-kata-v1";
+const KEY = "dojo-deckbuilder-v2:paper-fu-kata-v1";
 export type KataProgress = Record<string, { solvedAt: string; attempts: number }>;
 
 export function readKataProgress(): KataProgress {

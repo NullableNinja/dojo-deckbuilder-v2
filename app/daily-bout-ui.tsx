@@ -110,7 +110,7 @@ export default function DailyBoutPage() {
   const streak = streaks(record, today);
   const history = Array.from({ length: 14 }, (_, index) => today - 13 + index);
   let savedGame = false;
-  try { savedGame = Boolean(window.localStorage.getItem("ddb-engine-duel")); } catch { /* storage blocked */ }
+  try { savedGame = Boolean(window.localStorage.getItem("dojo-deckbuilder-v2:ddb-engine-duel")); } catch { /* storage blocked */ }
   return <main className="page-shell shell daily-page" aria-labelledby="daily-title">
     <section className="daily-hero">
       <div className="daily-hero-copy">

@@ -12,10 +12,10 @@ export const VISUAL_EXPERIMENTS = [
   { id: "fighter-sprites", name: "Fighter sprites", summary: "Fighters change pose with the fight: strikes and guards by zone, hits, K.O., Reversal, Combos, Yell, Kata, buying, gearing up, healing, Victory and Defeat, with a quick paper flip between poses. A fighter without sprites keeps its portrait." },
 ] as const;
 
-const STORAGE_KEY = "ddb-experiments";
+const STORAGE_KEY = "dojo-deckbuilder-v2:ddb-experiments";
 const KNOWN = new Set(registry.modules.map((module) => module.id));
 const KNOWN_VISUALS = new Set<string>(VISUAL_EXPERIMENTS.map((entry) => entry.id));
-export const EMPTY_EXPERIMENTS: ExperimentSettings = { modules: [], exclude: [], visuals: [] };
+export const EMPTY_EXPERIMENTS: ExperimentSettings = { modules: [], exclude: [], visuals: ["fighter-sprites"] };
 
 export function loadExperimentSettings(): ExperimentSettings {
   try {
@@ -23,7 +23,7 @@ export function loadExperimentSettings(): ExperimentSettings {
     if (!saved) return EMPTY_EXPERIMENTS;
     const modules = Array.isArray(saved.modules) ? saved.modules.filter((id) => typeof id === "string" && KNOWN.has(id)) : [];
     const exclude = Array.isArray(saved.exclude) ? saved.exclude.filter((id) => typeof id === "string") : [];
-    const visuals = Array.isArray(saved.visuals) ? saved.visuals.filter((id) => typeof id === "string" && KNOWN_VISUALS.has(id)) : [];
+    const visuals = Array.isArray(saved.visuals) ? saved.visuals.filter((id) => typeof id === "string" && KNOWN_VISUALS.has(id)) : EMPTY_EXPERIMENTS.visuals;
     return { modules, exclude, visuals };
   } catch { return EMPTY_EXPERIMENTS; }
 }

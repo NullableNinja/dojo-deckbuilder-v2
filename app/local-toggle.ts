@@ -22,4 +22,4 @@ export function toggleStore(key: string, fallback: boolean): ToggleStore {
 }
 
 /** The Ringside Commentary Desk on the mat (on by default). */
-export const commentaryEnabled = toggleStore("paper-fu-commentary-v1", true);
+export const commentaryEnabled = toggleStore("dojo-deckbuilder-v2:paper-fu-commentary-v1", true);

@@ -271,7 +271,7 @@ function DesignLab({ theme, onToggleTheme, onToast }: DesignLabProps) {
     setToastDuration(DEFAULT_SETTINGS.toastDuration);
     setEffectIntensity(DEFAULT_SETTINGS.effectIntensity);
     setLastAction("Preferences reset. The clipboard is blank again.");
-    window.localStorage.removeItem("paper-fu-design-lab-v2");
+    window.localStorage.removeItem("dojo-deckbuilder-v2:paper-fu-design-lab-v2");
     replaceUserLab({ selections: { ...DEFAULT_SELECTIONS }, shortlists: { ...DEFAULT_SHORTLISTS }, notes: {} });
     updateUserPreferences({ density: DEFAULT_SETTINGS.density, reducedMotion: DEFAULT_SETTINGS.reducedMotion, toastDuration: DEFAULT_SETTINGS.toastDuration, effectIntensity: DEFAULT_SETTINGS.effectIntensity });
   };

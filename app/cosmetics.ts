@@ -10,7 +10,7 @@ export const COSMETICS = { cardBack: catalog.cardBacks as Cosmetic[], matFrame: 
 export const DIPLOMAS = catalog.diplomas as { belt: string; level: number; color: string }[];
 const DEFAULTS: Equipped = { cardBack: "card-back:department-issue", matFrame: "mat-frame:none", title: "title:none" };
 
-const KEY = "paper-fu-cosmetics-v1";
+const KEY = "dojo-deckbuilder-v2:paper-fu-cosmetics-v1";
 const listeners = new Set<() => void>();
 let cached: Equipped | null = null;
 

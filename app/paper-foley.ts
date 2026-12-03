@@ -6,7 +6,7 @@ import type { FoleyCue, FoleySound } from "./foley-cues";
 
 export type FoleySettings = { enabled: boolean; volume: number };
 
-const STORAGE_KEY = "paper-fu-sound-v1";
+const STORAGE_KEY = "dojo-deckbuilder-v2:paper-fu-sound-v1";
 const DEFAULT_SETTINGS: FoleySettings = { enabled: true, volume: 0.6 };
 const MAX_VOICES = 14;
 

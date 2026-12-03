@@ -52,7 +52,7 @@ export const sealTitle = (name: string, seals: Seal[]) => {
 export const favouriteCards = (record: FighterRecord | undefined, count = 3) => Object.entries(record?.cards ?? {}).sort((a, b) => b[1] - a[1]).slice(0, count);
 
 // ---------- Store ----------
-const KEY = "paper-fu-personnel-v1";
+const KEY = "dojo-deckbuilder-v2:paper-fu-personnel-v1";
 const listeners = new Set<() => void>();
 let cached: Personnel | null = null;
 

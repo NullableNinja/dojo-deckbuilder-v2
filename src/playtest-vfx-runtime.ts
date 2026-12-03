@@ -4,8 +4,8 @@ import { buildVfxPresentationCues, type VfxPresentationCue } from "./playtest-vf
 type VfxWindow = Window & { __ddbPlaytestVfxInstalled?: boolean };
 type VfxMode = "full" | "reduced" | "off";
 
-const MATCH_KEY = "ddb-field-match";
-const MODE_KEY = "ddb-vfx-mode";
+const MATCH_KEY = "dojo-deckbuilder-v2:ddb-field-match";
+const MODE_KEY = "dojo-deckbuilder-v2:ddb-vfx-mode";
 const CUE_GAP_MS = 35;
 const MAX_PENDING_CUES = 4;
 const vfxWindow = window as VfxWindow;
