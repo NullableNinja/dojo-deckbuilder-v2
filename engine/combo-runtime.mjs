@@ -5,9 +5,12 @@
 const lower = (value) => String(value ?? "").trim().toLocaleLowerCase();
 const tagsOf = (card) => (card?.tags ?? []).map(lower);
 const hasTag = (card, tag) => tagsOf(card).some((value) => value === lower(tag) || value.includes(lower(tag)));
-const isAttack = (card) => Boolean(card) && (lower(card.subtype) === "attack" || lower(card.cardType) === "attack" || hasTag(card, "attack"));
-const isDefense = (card) => Boolean(card) && (lower(card.subtype) === "defense" || lower(card.cardType) === "defense" || hasTag(card, "defense") || hasTag(card, "block"));
-const isKata = (card) => Boolean(card) && (lower(card.subtype) === "kata" || lower(card.cardType) === "kata" || hasTag(card, "kata"));
+// Starter cards print their family in details.Type (Basic Jab is a Starter "Attack"); the rulebook's
+// Standard Starter Deck lists them as Attacks, Defenses and Katas, so they count as those families.
+const printedType = (card) => lower(card?.details?.Type);
+const isAttack = (card) => Boolean(card) && (lower(card.subtype) === "attack" || lower(card.cardType) === "attack" || printedType(card) === "attack" || hasTag(card, "attack"));
+const isDefense = (card) => Boolean(card) && (lower(card.subtype) === "defense" || lower(card.cardType) === "defense" || printedType(card) === "defense" || hasTag(card, "defense") || hasTag(card, "block"));
+const isKata = (card) => Boolean(card) && (lower(card.subtype) === "kata" || lower(card.cardType) === "kata" || printedType(card) === "kata" || hasTag(card, "kata"));
 const isConsumable = (card) => Boolean(card) && (lower(card.subtype) === "consumable" || lower(card.cardType) === "consumable" || hasTag(card, "consumable"));
 const isEquipment = (card) => Boolean(card) && (["weapon", "gear", "defense equipment", "equipment"].includes(lower(card.subtype)) || hasTag(card, "equipment") || hasTag(card, "weapon"));
 const isJunk = (card) => Boolean(card) && (lower(card.subtype) === "junk" || lower(card.cardType) === "junk" || hasTag(card, "junk"));
@@ -36,7 +39,7 @@ function directStepMatches(step, card, zone = "") {
   return true;
 }
 
-function stepMatches(step, card, zone = "") {
+export function stepMatches(step, card, zone = "") {
   return (step.alternatives ?? []).length
     ? (step.alternatives ?? []).some((alternative) => directStepMatches(alternative, card, zone))
     : directStepMatches(step, card, zone);
@@ -52,9 +55,21 @@ function cardsForFacts(data, facts = []) {
 
 function historyEntries(context) {
   return [
-    ...context.priorPlayed.map((fact) => ({ card: fact.card, zone: fact.zone ?? "", current: false })),
-    ...(context.currentCard ? [{ card: context.currentCard, zone: context.currentZone, current: true }] : []),
+    ...context.priorPlayed.map((fact) => ({ card: fact.card, zone: fact.zone ?? "", hit: fact.hit, current: false })),
+    ...(context.currentCard ? [{ card: context.currentCard, zone: context.currentZone, hit: context.currentAttackHit, current: true }] : []),
   ];
+}
+
+/** Played-card facts for this turn, with each Attack's Hit result joined from the attack history (in order). */
+function playedWithHits(turnPlayed, turnAttacks) {
+  const remaining = [...turnAttacks];
+  return turnPlayed.map((fact) => {
+    if (!isAttack(fact.card)) return fact;
+    const index = remaining.findIndex((attack) => attack.cardId === fact.cardId);
+    if (index < 0) return fact;
+    const [attack] = remaining.splice(index, 1);
+    return { ...fact, hit: Boolean(attack.hit) };
+  });
 }
 
 function blockHistoryMatches(requirement, context) {
@@ -81,6 +96,8 @@ function requirementSatisfied(requirement, context) {
         while (cursor < entries.length) {
           const entry = entries[cursor++];
           if (!stepMatches(step, entry.card, entry.zone)) continue;
+          // "If the first Attack Hits": a step may require that its Attack Hit.
+          if (step.hit != null && Boolean(entry.hit) !== step.hit) continue;
           matched = true;
           finalWasCurrent = entry.current;
           break;
@@ -131,7 +148,9 @@ function requirementSatisfied(requirement, context) {
     case "purchaseHistory": return context.purchasesSinceLastAscend.filter((fact) => {
       if (requirement.window && fact.window !== requirement.window) return false;
       if (requirement.family && lower(fact.family) !== lower(requirement.family)) return false;
-      if (requirement.tag && !fact.tags.some((tag) => lower(tag) === lower(requirement.tag) || lower(tag).includes(lower(requirement.tag)))) return false;
+      // "Buy a Weapon": the card's type counts as well as its printed tags.
+      const tags = [...fact.tags, fact.family].filter(Boolean);
+      if (requirement.tag && !tags.some((tag) => lower(tag) === lower(requirement.tag) || lower(tag).includes(lower(requirement.tag)))) return false;
       return !(requirement.tagsAny ?? []).length || (requirement.tagsAny ?? []).some((candidate) => fact.tags.some((tag) => lower(tag) === lower(candidate) || lower(tag).includes(lower(candidate))));
     }).length >= Number(requirement.amount ?? 1);
     case "minimumAttackHits": return (requirement.window === "round" ? context.roundAttacks.filter((fact) => fact.hit).length : context.turnAttacks.filter((fact) => fact.hit).length + (context.currentAttackHit ? 1 : 0)) >= Number(requirement.amount ?? 1);
@@ -149,6 +168,9 @@ function requirementSatisfied(requirement, context) {
       return (requirement.requiredFamilies ?? []).every((family) => cards.some((card) => familyMatches(card, family)))
         && (!(requirement.anyFamilies ?? []).length || (requirement.anyFamilies ?? []).some((family) => cards.some((card) => familyMatches(card, family))));
     }
+    // Status requirements (the status layer, engine/arena-rules.mjs, passes these facts in; without it they are empty).
+    case "targetHasStatus": return (requirement.statuses ?? []).every((status) => context.targetStatuses.includes(status));
+    case "statusAppliedThisTurn": return context.statusesAppliedThisTurn.includes(requirement.status);
     default: return null;
   }
 }
@@ -172,14 +194,15 @@ export function comboContext(data, player, currentCard, currentZone, event = {})
     ...roundPlayed.map((fact) => ({ ...fact, window: "round" })),
     ...sinceLastTurnPlayed.map((fact) => ({ ...fact, window: "sinceLastTurn" })),
   ];
+  // Attack facts store only the Catalog ID; requirements match on the card, so look it up.
   const attackFacts = [
-    ...turnAttacks.map((fact) => ({ ...fact, window: "turn" })),
-    ...roundAttacks.map((fact) => ({ ...fact, window: "round" })),
-    ...sinceLastTurnAttacks.map((fact) => ({ ...fact, window: "sinceLastTurn" })),
+    ...cardsForFacts(data, turnAttacks).map((fact) => ({ ...fact, window: "turn" })),
+    ...cardsForFacts(data, roundAttacks).map((fact) => ({ ...fact, window: "round" })),
+    ...cardsForFacts(data, sinceLastTurnAttacks).map((fact) => ({ ...fact, window: "sinceLastTurn" })),
   ];
   const startingHand = facts.startingHandIds.map((id) => cardFor(data, id)).filter(Boolean);
   return {
-    priorPlayed: [...turnPlayed],
+    priorPlayed: playedWithHits(turnPlayed, turnAttacks),
     turnPlayed: facts.turnPlayed,
     turnAttacks,
     roundAttacks,
@@ -201,6 +224,8 @@ export function comboContext(data, player, currentCard, currentZone, event = {})
     playedCardFacts,
     attackFacts,
     blockFacts,
+    targetStatuses: event.targetStatuses ?? [],
+    statusesAppliedThisTurn: event.statusesAppliedThisTurn ?? [],
   };
 }
 

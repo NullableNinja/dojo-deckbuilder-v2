@@ -1,7 +1,17 @@
-import { lazy, Suspense, useEffect, useMemo, useState, type CSSProperties, type DragEvent, type KeyboardEvent as ReactKeyboardEvent, type SetStateAction } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type DragEvent, type KeyboardEvent as ReactKeyboardEvent, type SetStateAction } from "react";
+import { lazyWithRetry } from "./lazy-with-retry";
+import { MODE_META, type ModeMeta } from "./mode-card";
+import { useCardMotion } from "./use-card-motion";
+import { cardMotionDisabled } from "./card-motion";
+import { SceneReveal } from "./scene-reveal";
+const ClashTable = lazyWithRetry(() => import("./clash-table.tsx"));
+const QuickDuelMat = lazyWithRetry(() => import("./quick-duel-table.tsx"));
+const FriendMat = lazyWithRetry(() => import("./friend-table.tsx"));
+const KataMat = lazyWithRetry(() => import("./kata-mat.tsx"));
+/** Saved engine-driven Quick Duel (setup + decisions); see app/quick-duel-table.tsx. */
+const ENGINE_DUEL_STORAGE_KEY = "ddb-engine-duel";
 import cardPlaceholderUrl from "./assets/art/card-placeholder-v2.webp";
-import starterJabArtUrl from "./assets/starter/starter-jab-art-v2.webp";
-import highGuardArtUrl from "./assets/starter/high-guard-art-v2.webp";
+import { artistUrl, fighterIllustrationUrl, locationTheme, presentationSlug } from "./card-art";
 import cardsJson from "./data/cards.json";
 import gameDefinitionJson from "./data/game-definition.json";
 import { describeEffectPlan, effectPlanForCard, structuredEffectsForCard } from "./card-effects";
@@ -34,12 +44,27 @@ import { commitQuickDuelCharacterPurchase, previewQuickDuelCharacterPurchasePric
 import { applyQuickDuelPlaytestTransition, hostQuickDuelPlaytestCardEvent, prepareQuickDuelPlaytestAttack, publishQuickDuelPlaytestAttackDeclared, publishQuickDuelPlaytestCharacterEvent, publishQuickDuelPlaytestDamageIncoming, publishQuickDuelPlaytestDamageIncoming as publishCharacterDamageIncoming, publishQuickDuelPlaytestEquip, publishQuickDuelPlaytestLifecycleEvent, resolveQuickDuelPlaytestCharacterChoice, type QuickDuelPlaytestAttackDeclarationResult } from "./quick-duel-playtest-host";
 import type { PlaytestCombatExchange } from "../src/playtest-events";
 import { fetchRulesManifest, rulesSyncState, type RulesSyncState } from "./rules-client";
+import { clearLaunch, LAUNCH_EVENT, peekLaunch, takeLaunch } from "./launch-queue";
+import type { QuickDuelStart } from "./quick-duel-table";
 import { normalizePendingDamageChoice } from "./playtest-state-recovery";
 import { QUICK_DUEL_HOUSE_RULES, effectiveBeltThresholds, hasQuickDuelHouseRule, sanitizeQuickDuelHouseRuleIds, shouldRefreshMarketAtRoundEnd } from "./playtest-house-rules";
-import { QUICK_DUEL_TRAINING_STRIPE_HEAL_REQUEST_EVENT, spendQuickDuelTrainingStripeForHealing } from "./quick-duel-training-stripes.ts";
+import { QUICK_DUEL_TRAINING_STRIPE_HEAL_REQUEST_EVENT, quickDuelTrainingStripeHealingAvailability, spendQuickDuelTrainingStripeForHealing } from "./quick-duel-training-stripes.ts";
 import { markQuickDuelBeltCheckAction, quickDuelBeltCheckActionAvailability } from "./quick-duel-belt-check-actions.ts";
+import { canonicalTrainingStripeBelts, canonicalTrainingStripeConfig } from "./training-stripes-config.ts";
+import { trainingStripeState } from "./training-stripes.ts";
 import { resolveLocationHostEvent, structuredLocationDefenseForHost, structuredLocationKataFocusForHost } from "./location-playtest-bridge.ts";
 import { createBossRuntimeState, resolveBossCardEvent } from "./boss-runtime.ts";
+import { BOSS_NEXT_ATTACK, BOSS_RULES, ENFORCED_PROFILE_RULES, applyBossStrikeOutcome, bossAttacksAllowed, bossGuardFor, drawBossLadder, isEnraged, isFinalStage, loadBossStage, profileRule, revealBossAttack, spendBossGuard, stageFor, type BossFields } from "./boss-blitz.ts";
+import { botTagChoice, canTag, createRoster, fightersRemaining, isStanding, knockOutActive, liveRoster, tagIn, type RosterFighter } from "./tag-team.ts";
+import { GAME_MODES as CANONICAL_GAME_MODES } from "./canonical-presentation";
+import { readUserPreferences } from "./user-preferences";
+import { economy, playableBosses, playableCharacters } from "./career";
+import { useCareer } from "./use-career";
+import { SetupPayroll } from "./career-ui";
+import { ExperimentPanel } from "./experiment-panel";
+import { VictoryTape } from "./victory-tape";
+import { ChoiceCards, FighterStats, FighterTile, ModeSwitcher, MysteryTile, RandomButton, SavedTeams, Segmented, SettingsDialog, SettingsSummary, SettingsTabs, SignatureAbility, Switch, fighterArt } from "./play-setup-parts";
+import { experimentsOnCount, experimentsTableOption, loadExperimentSettings, saveExperimentSettings, visualOn, type ExperimentSettings } from "./experiment-settings";
 
 /**
  * QUICK DUEL REACT SHELL
@@ -61,7 +86,7 @@ import { createBossRuntimeState, resolveBossCardEvent } from "./boss-runtime.ts"
  * generated structured registry and the shared host/resolver modules.
  */
 
-const CardInspector = lazy(() => import("./card-inspector").then((module) => ({ default: module.CardInspector })));
+const CardInspector = lazyWithRetry(() => import("./card-inspector").then((module) => ({ default: module.CardInspector })));
 
 // -----------------------------------------------------------------------------
 // REACT-SIDE STATE SHAPES
@@ -96,8 +121,13 @@ type CardEntry = {
   details: Record<string, string | number>;
 };
 
-type Board = {
+type Board = BossFields & {
   fighterId: string;
+  /** Tag Team: three fighters; the active one is mirrored on this board (app/tag-team.ts). */
+  roster?: RosterFighter[];
+  activeIndex?: number;
+  taggedThisTurn?: boolean;
+  nextInIndex?: number | null;
   hp: number;
   maxHp: number;
   xp: number;
@@ -258,6 +288,14 @@ function characterRuntimePendingChoice(
 type Match = {
   schema: 8;
   rulesVersion: string;
+  /** Absent on Quick Duel saves from before Tag Team existed. */
+  mode?: "quick-duel" | "tag-team" | "boss-blitz";
+  /** Boss Blitz: the Boss was KO'd this round, so the next Boss waits for Honor (DDB-RUL-001/002). */
+  bossSkipRound?: boolean;
+  bossDefeatedStage?: number | null;
+  styleVictory?: boolean;
+  /** Set only when a Black Belt promotion wins Tag Team, so a KO swap never clears it. */
+  blackBeltWinner?: "player" | "ai" | null;
   player: Board;
   ai: Board;
   market: string[];
@@ -294,8 +332,11 @@ type Match = {
 
 type Difficulty = "student" | "certified" | "master";
 type MotionMode = "full" | "reduced" | "off";
-type HouseSettings = { tempo: boolean; locations: boolean; openMarket: boolean; guided: boolean; autoAi: boolean; balancedMarket: boolean; difficulty: Difficulty; motion: MotionMode; houseRuleIds: string[] };
+type HouseSettings = { tempo: boolean; locations: boolean; openMarket: boolean; guided: boolean; autoAi: boolean; balancedMarket: boolean; difficulty: Difficulty; motion: MotionMode; houseRuleIds: string[]; rulesEngine?: "classic" | "shared" };
 type DeskView = "market" | "combo" | "belt";
+type GameModeId = (typeof CANONICAL_GAME_MODES)[number]["id"];
+type MatVfxKind = "attack" | "hit" | "block" | "combo" | "ko" | "brace" | "certified" | "promotion";
+type MatVfxEvent = { id: number; player?: MatVfxKind; ai?: MatVfxKind; screen?: "impact" | "scene"; cue: string; cueScale?: number; cueTone: "attack" | "damage" | "block" | "certified" | "promotion" | "summary"; announcement: string; xp?: { side: "player" | "ai"; amount: number }; promotion?: { side: "player" | "ai"; belt: string; previousBelt: string } };
 
 const BINDER_STORAGE_KEY = "dojo-binder-v1";
 
@@ -359,19 +400,8 @@ const DIFFICULTIES: Record<Difficulty, { label: string; eyebrow: string; detail:
   certified: { label: "Certified", eyebrow: "Core test", detail: "The intended Quick Duel pressure with the complete hand economy.", aiHp: 25, statBoost: 0 },
   master: { label: "Grandmaster", eyebrow: "Bad decision", detail: "More HP, sharper stats, and no sympathy from the clipboard.", aiHp: 35, statBoost: 1 },
 };
+const GAME_MODE_META = MODE_META as Record<GameModeId, ModeMeta>;
 
-const cardArtModules = import.meta.glob<string>("./assets/cards/{attacks,defenses,katas,consumables,defense-equipment,gear,combos,characters,starters,locations}/*.webp", { eager: true, query: "?url", import: "default" });
-const fighterIllustrationModules = import.meta.glob<string>("./assets/fighters/*.webp", { eager: true, query: "?url", import: "default" });
-const CARD_ART = Object.fromEntries(Object.entries(cardArtModules).map(([path, url]) => [`/cards/${path.split("/cards/")[1]}`, url]));
-const COMPLETE_CARD_ART_BY_CATALOG_ID = Object.fromEntries(
-  Object.entries(cardArtModules).flatMap(([path, url]) => {
-    const match = path.match(/\/(ddb-(?:atk|def|kat|con|deq|gea|cmb|sta|loc)-core-\d{3})_/i);
-    return match ? [[match[1].toUpperCase(), url]] : [];
-  }),
-);
-const FIGHTER_ILLUSTRATION_BY_SLUG = Object.fromEntries(
-  Object.entries(fighterIllustrationModules).map(([path, url]) => [path.split("/").at(-1)?.replace(/\.webp$/i, ""), url]),
-);
 
 function shuffle<T>(items: T[]) {
   const result = [...items];
@@ -1875,7 +1905,7 @@ function fighterStat(board: Board, stat: "ATK" | "DEF" | "Speed") {
     if (stat === "Speed") { const value = equipmentSpeedModifier(card); return total + (suppression && value < 0 ? 0 : value); }
     return total;
   }, 0);
-  const challengeBonus = stat === "ATK" || stat === "DEF" ? board.statBoost ?? 0 : 0;
+  const challengeBonus = (stat === "ATK" || stat === "DEF" ? board.statBoost ?? 0 : 0) + (stat === "ATK" ? board.bossAttackBonus ?? 0 : 0) + (stat === "DEF" ? board.bossTempDef ?? 0 : 0);
   if (stat === "Speed" && board.stage3cSpeedOverride !== null && board.stage3cSpeedOverride !== undefined) return board.stage3cSpeedOverride;
   const value = base + beltBonus + equipment + challengeBonus + (stat === "Speed" ? board.tempSpeed : 0) + (stat === "ATK" ? (board.stage3cAttackModifier ?? 0) : 0) + (stat === "DEF" ? (board.stage3cDefenseModifier ?? 0) : 0);
   if (stat !== "Speed") return value;
@@ -1970,32 +2000,6 @@ function emptyBoard(fighterId: string): Board {
     reversalUsedRound: false, learnedCombos: [], triggeredCombos: [], comboAttemptedTurn: false,
     damageDealt: 0, damageTaken: 0, cardsBought: 0, destroyed: [], returnedToSupply: [], equipmentEffectIdsThisRound: [], equipmentEffectIdsThisGame: [], stage3cStatuses: [], stage3cChoices: [], stage3cRestrictions: [], stage3cDefenseModifier: 0, stage3cAttackModifier: 0, stage3cSpeedOverride: null, stage3cPurchaseCostModifier: 0, suppressedEquipmentPenaltyIds: [],
   }, gameDefinition.turn.handSize);
-}
-
-function artistUrl(card: CardEntry) {
-  if (card.image && CARD_ART[card.image]) return CARD_ART[card.image];
-  if (COMPLETE_CARD_ART_BY_CATALOG_ID[card.catalogId]) return COMPLETE_CARD_ART_BY_CATALOG_ID[card.catalogId];
-  if (card.name === "Basic Jab") return starterJabArtUrl;
-  if (card.name === "High Guard") return highGuardArtUrl;
-  return undefined;
-}
-
-function presentationSlug(value: string) {
-  return value.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-}
-
-function fighterIllustrationUrl(card: CardEntry) {
-  const slug = presentationSlug(card.name);
-  return FIGHTER_ILLUSTRATION_BY_SLUG[slug];
-}
-
-function locationTheme(card: CardEntry | undefined) {
-  const name = card?.name.toLocaleLowerCase() ?? "";
-  if (/rink|rain|river/.test(name)) return "cool";
-  if (/garage|stairwell|bus/.test(name)) return "concrete";
-  if (/library|school|studio/.test(name)) return "civic";
-  if (/strip-mall/.test(name)) return "retail";
-  return "dojo";
 }
 
 function exchangeId(current: Match, actor: "player" | "ai", cardId: string) {
@@ -2650,6 +2654,18 @@ function playAreaCleanup(board: Board) {
 // Keep mechanics out of rendering helpers whenever possible.
 // -----------------------------------------------------------------------------
 
+// Presentation only: the onomatopoeia grows with the hit. Variants rotate by exchange so repeats stay absurd.
+const IMPACT_WORDS: Array<{ min: number; scale: number; words: string[] }> = [
+  { min: 7, scale: 1.55, words: ["HIYAH!!", "KA-BLAM!", "OVERTIME!"] },
+  { min: 5, scale: 1.32, words: ["WHAM!", "KRAK!", "STAMPED!"] },
+  { min: 3, scale: 1.14, words: ["POW!", "THWAP!", "FILED!"] },
+  { min: 1, scale: 1, words: ["BONK!", "BOP!", "TAP!"] },
+];
+function impactWord(damage: number, seed: number) {
+  const tier = IMPACT_WORDS.find((entry) => damage >= entry.min) ?? IMPACT_WORDS[IMPACT_WORDS.length - 1];
+  return { word: tier.words[Math.abs(seed) % tier.words.length], scale: tier.scale };
+}
+
 function NativeCardArt({ card }: { card: CardEntry }) {
   const glyph = isAttack(card) ? "✦" : isDefense(card) ? "◆" : isKata(card) ? "◎" : isPermanent(card) ? "▣" : card.cardType === "Combo" ? "∞" : "✺";
   return <span className="native-card-art" aria-hidden="true">
@@ -2661,7 +2677,7 @@ function NativeCardArt({ card }: { card: CardEntry }) {
   </span>;
 }
 
-function PlayCard({ card, selected, disabled, onClick, onInspect }: { card: CardEntry; selected?: boolean; disabled?: boolean; onClick?: () => void; onInspect: () => void }) {
+function PlayCard({ card, selected, disabled, onClick, onInspect, handIndex, handTotal }: { card: CardEntry; selected?: boolean; disabled?: boolean; onClick?: () => void; onInspect: () => void; handIndex?: number; handTotal?: number }) {
   const art = artistUrl(card);
   const kind = isAttack(card) ? "attack" : isDefense(card) ? "defense" : isKata(card) ? "kata" : card.cardType.toLocaleLowerCase();
   const canDrag = !disabled && Boolean(onClick);
@@ -2674,7 +2690,8 @@ function PlayCard({ card, selected, disabled, onClick, onInspect }: { card: Card
     event.dataTransfer.setData("application/x-dojo-card", card.id);
     event.dataTransfer.setData("text/plain", card.id);
   };
-  return <article className={`play-card play-card--${kind} ${selected ? "is-selected" : ""} ${disabled ? "is-disabled" : ""}`} draggable={canDrag} onDragStart={beginDrag} data-card-id={card.id}>
+  const handStyle = handIndex === undefined ? undefined : { "--hand-index": handIndex, "--hand-total": handTotal ?? 1, "--hand-angle": `${(handIndex - ((handTotal ?? 1) - 1) / 2) * 5}deg`, "--hand-arc": (handIndex - ((handTotal ?? 1) - 1) / 2) ** 2 } as CSSProperties;
+  return <article className={`play-card play-card--${kind} ${selected ? "is-selected" : ""} ${disabled ? "is-disabled" : ""}`} style={handStyle} draggable={canDrag} onDragStart={beginDrag} data-card-id={card.id}>
     <button className="play-card-main" disabled={disabled || !onClick} onClick={onClick} aria-label={`Use ${card.name}`}>
       <span className="play-card-art-window">{art ? <img src={art} alt="" loading="lazy" decoding="async" /> : <NativeCardArt card={card} />}</span>
       <span className="play-card-kind">{card.subtype || card.cardType}</span>
@@ -2699,6 +2716,13 @@ function StatGlyph({ stat }: { stat: "HP" | "XP" | "FP" | "ATK" | "DEF" | "SPD" 
 
 const LOADOUT_SLOTS = ["Head", "Chest", "Arms", "Legs", "Feet", "Accessory", "Hands"] as const;
 
+type HealthTier = "healthy" | "warning" | "critical";
+
+function healthTier(hp: number, maxHp: number): HealthTier {
+  const ratio = maxHp > 0 ? hp / maxHp : 0;
+  return ratio <= .34 ? "critical" : ratio <= .66 ? "warning" : "healthy";
+}
+
 function equipmentSlotLabel(card: CardEntry) {
   const raw = String(card.details?.Slot ?? "").trim();
   if (/hand/i.test(raw) || isWeapon(card)) return "Hands";
@@ -2713,9 +2737,21 @@ function equipmentSlotLabel(card: CardEntry) {
 }
 
 function FighterEquipmentTabs({ board, enemy, onInspect }: { board: Board; enemy?: boolean; onInspect: (card: CardEntry) => void }) {
+  const [open, setOpen] = useState(false);
+  const [pulse, setPulse] = useState(false);
+  const pulseTimer = useRef<number | null>(null);
   const equipment = board.equipment.map(cardFor).filter((card): card is CardEntry => Boolean(card));
-  return <section className={`fighter-equipment-tabs ${enemy ? "is-enemy" : ""}`} aria-label={`${enemy ? "Opponent" : "Your"} attached Equipment`}>
-    <button type="button" className="fighter-loadout-launch" onClick={() => onInspect(cardFor(board.fighterId)!)}><span>Loadout</span><b>{equipment.length}</b><small>{(board.exhaustedEquipment ?? []).length} exhausted</small></button>
+  useEffect(() => () => { if (pulseTimer.current !== null) window.clearTimeout(pulseTimer.current); }, []);
+  const toggle = () => {
+    const next = !open;
+    setOpen(next);
+    setPulse(true);
+    if (pulseTimer.current !== null) window.clearTimeout(pulseTimer.current);
+    pulseTimer.current = window.setTimeout(() => setPulse(false), 620);
+  };
+  const feedback = `${open ? "LOADOUT OPEN" : "LOADOUT FILED"} · ${equipment.length} record${equipment.length === 1 ? "" : "s"}`;
+  return <section className={`fighter-equipment-tabs ${enemy ? "is-enemy" : ""}${open ? " is-open" : ""}${pulse ? " is-pulsing" : ""}`} data-feedback={feedback} aria-label={`${enemy ? "Opponent" : "Your"} attached Equipment`}>
+    <button type="button" className="fighter-loadout-launch" onClick={toggle} aria-expanded={open}><span>Loadout</span><b>{equipment.length}</b><small>{open ? "Close docket" : "Open docket"}</small></button>
     <div>{equipment.slice(0, 6).map((item, index) => {
       const exhausted = isEquipmentExhausted(board, item.id);
       return <button type="button" className={`fighter-equipment-tab ${exhausted ? "is-exhausted" : "is-ready"}`} onClick={() => onInspect(item)} title={`${item.name} · ${exhausted ? "Exhausted" : "Ready"}`} key={`${item.id}-${index}`}>
@@ -2725,7 +2761,22 @@ function FighterEquipmentTabs({ board, enemy, onInspect }: { board: Board; enemy
   </section>;
 }
 
-function FighterPanel({ board, label, enemy, onInspect, onOpenCombo, beltThresholds }: { board: Board; label: string; enemy?: boolean; onInspect: (card: CardEntry) => void; onOpenCombo?: () => void; beltThresholds: number[] }) {
+// H.I.Y.A.H. ribbon under the round badge: which phase it is, and whose turn.
+const PHASE_RIBBON = [["H", "Honor"], ["I", "Initiate"], ["Y", "Yell"], ["A", "Ascend"], ["H", "Hide"]] as const;
+function PhaseRibbon({ phase }: { phase: Match["phase"] }) {
+  const playerTurn = phase === "player-initiate" || phase === "player-yell" || phase === "player-ascend";
+  const active = phase === "player-initiate" ? 1 : phase === "player-yell" ? 2 : phase === "player-ascend" ? 3 : -1;
+  const owner = playerTurn ? "Your turn" : phase === "defense-window" ? "Defend!" : phase === "reversal-window" ? "Reversal!" : "Opponent's turn";
+  return <span className={`phase-ribbon${playerTurn ? " is-player" : " is-opponent"}`} role="status" aria-label={`${owner}${active >= 0 ? `, ${(PHASE_RIBBON as readonly (readonly [string, string])[])[active]?.[1] ?? ""} phase` : ""}`}>
+    <span className="phase-ribbon-letters" aria-hidden="true">{PHASE_RIBBON.map(([letter, name], index) => <i key={`${letter}-${index}`} className={index === active ? "is-active" : index < active ? "is-done" : ""} title={name}>{letter}</i>)}</span>
+    <small aria-hidden="true">{owner}</small>
+  </span>;
+}
+
+function FighterPanel({ board, label, enemy, vfxKind, vfxVariant, onInspect, onOpenCombo, beltThresholds }: { board: Board; label: string; enemy?: boolean; vfxKind?: MatVfxKind; vfxVariant?: number; onInspect: (card: CardEntry) => void; onOpenCombo?: () => void; beltThresholds: number[] }) {
+  const [comboPulse, setComboPulse] = useState(false);
+  const comboPulseTimer = useRef<number | null>(null);
+  useEffect(() => () => { if (comboPulseTimer.current !== null) window.clearTimeout(comboPulseTimer.current); }, []);
   const fighter = cardFor(board.fighterId)!;
   const art = fighterIllustrationUrl(fighter) ?? artistUrl(fighter) ?? cardPlaceholderUrl;
   const nextBelt = belts[board.belt + 1];
@@ -2733,6 +2784,7 @@ function FighterPanel({ board, label, enemy, onInspect, onOpenCombo, beltThresho
   const xpSpan = Math.max(1, (nextBelt ? beltThresholds[board.belt + 1] : currentBeltXp) - currentBeltXp);
   const xpProgress = nextBelt ? Math.max(0, Math.min(100, (board.xp - currentBeltXp) / xpSpan * 100)) : 100;
   const hpProgress = Math.max(0, Math.min(100, board.hp / board.maxHp * 100));
+  const hpTier = healthTier(board.hp, board.maxHp);
   const statuses = boardStatusLabels(board);
   const combatStats: { stat: "ATK" | "DEF" | "SPD"; label: "ATK" | "DEF" | "SPD"; value: number }[] = [
     { stat: "ATK", label: "ATK", value: fighterStat(board, "ATK") },
@@ -2740,7 +2792,7 @@ function FighterPanel({ board, label, enemy, onInspect, onOpenCombo, beltThresho
     { stat: "SPD", label: "SPD", value: fighterStat(board, "Speed") },
   ];
 
-  return <section className={`fighter-panel fighter-dossier living-fighter-card paper-stack ${enemy ? "is-enemy" : ""}`} data-side={enemy ? "ai" : "player"} data-fighter={presentationSlug(fighter.name)}>
+  return <section className={`fighter-panel fighter-dossier living-fighter-card paper-stack hp-tier-${hpTier} ${enemy ? "is-enemy" : ""}${vfxKind ? ` ddb-vfx-${vfxKind} ddb-vfx-v${vfxVariant ?? 0}` : ""}`} data-side={enemy ? "ai" : "player"} data-fighter={presentationSlug(fighter.name)}>
     <i className="fighter-paperclip" aria-hidden="true" />
     <header className="fighter-card-heading"><div><span>{label}</span><button className="fighter-dossier-name" onClick={() => onInspect(fighter)}>{fighter.name}</button></div><b className="fighter-belt-badge" data-belt={presentationSlug(belts[board.belt].name)}>{belts[board.belt].name}<small>BELT</small></b></header>
     <div className="fighter-vitality" aria-label={`${fighter.name} has ${board.hp} of ${board.maxHp} HP`}>
@@ -2762,7 +2814,7 @@ function FighterPanel({ board, label, enemy, onInspect, onOpenCombo, beltThresho
     <div className="fighter-status-tray" aria-label={`${fighter.name} current statuses`}>{statuses.length ? statuses.map((status) => <span key={status}>{status}</span>) : <span>Standing ready</span>}</div>
     <p className="fighter-ability"><b>Registered ability</b><span>{fighter.rulesText ?? "No additional ability."}</span></p>
     <FighterEquipmentTabs board={board} enemy={enemy} onInspect={onInspect} />
-    {onOpenCombo && <button type="button" className="fighter-combo-launch" onClick={onOpenCombo} aria-label={`Open Combo docket, ${board.learnedCombos.length} of 2 learned`}><span>∞ COMBOS</span><b>{board.learnedCombos.length}/2</b><small>Open docket</small></button>}
+    {onOpenCombo && <button type="button" className={`fighter-combo-launch${comboPulse ? " is-pulsing" : ""}`} onClick={() => { setComboPulse(true); if (comboPulseTimer.current !== null) window.clearTimeout(comboPulseTimer.current); comboPulseTimer.current = window.setTimeout(() => setComboPulse(false), 620); onOpenCombo(); }} aria-label={`Open Combo docket, ${board.learnedCombos.length} of 2 learned`}><span>∞ COMBOS</span><b>{board.learnedCombos.length}/2</b><small>{comboPulse ? "Docket opened" : "Open docket"}</small></button>}
   </section>;
 }
 
@@ -2830,7 +2882,7 @@ function CombatStage({ match, currentLocation, selectedAttack, turnCoach, guided
   };
 
   return <section className={`playtest-combat-desk combat-stage paper-stack state-${match.phase}`}>
-    <header className="combat-stage-heading"><button type="button" onClick={() => currentLocation && onInspect(currentLocation)}><span>Current Scene</span><b>{currentLocation?.name ?? "Tournament Mat"}</b><small><i>SCENE RULE</i>{currentLocation?.rulesText ?? "The Department finds no reason to intervene."}</small></button><div><span>ROUND</span><b>{match.round}</b><small>{phaseLabel}</small></div></header>
+    <header className="combat-stage-heading"><button type="button" onClick={() => currentLocation && onInspect(currentLocation)}><span>Current Scene</span><b>{currentLocation?.name ?? "Tournament Mat"}</b><small><i>SCENE RULE</i>{currentLocation?.rulesText ?? "The Department finds no reason to intervene."}</small></button><div><span>ROUND</span><b>{match.round}</b><small>{phaseLabel}</small></div><PhaseRibbon phase={match.phase} /></header>
     <div className="clash-field" onDragOver={(event) => event.preventDefault()} onDrop={handleDrop} aria-label="Combat stage. Drag a playable card here or use its button.">
       <StageCard cardId={playerStageCard} side="player" label={pendingAiAttack ? "Your response" : "Your declaration"} onInspect={onInspect} />
       <div className="clash-seal" aria-label={`${hotZone ?? "No"} combat zone`}><span>{exchange?.outcome === "hit" && !pendingAiAttack && !selectedAttack ? "HIT" : exchange?.outcome === "block" && !pendingAiAttack && !selectedAttack ? "BLOCK" : phaseLabel}</span><b>{(hotZone ?? "—").slice(0, 1)}</b><small>{hotZone ?? "Choose a card"}</small></div>
@@ -2875,34 +2927,204 @@ function FeaturedComboPanel({ card, focus, learnedCount, attempted, discount = 0
 
 function MatLane({ label, cards: cardIds, activeId, onInspect }: { label: string; cards: string[]; activeId?: string | null; onInspect: (card: CardEntry) => void }) {
   const visible = cardIds;
-  return <section className="mat-lane" aria-label={`${label} cards currently on the Live Mat`}>
-    <header><span>{label}</span><b>{visible.length ? `${visible.length} CARD${visible.length === 1 ? "" : "S"}` : "CLEAR"}</b></header>
-    <div className="mat-lane-cards">
-      {visible.length ? visible.map((id, index) => { const card = cardFor(id); if (!card) return null; const art = artistUrl(card); return <button type="button" className={id === activeId ? "is-active" : ""} onClick={() => onInspect(card)} title={`Inspect ${card.name}`} key={`${id}-${index}`}>
+  const [expanded, setExpanded] = useState(true);
+  const laneId = `mat-lane-${presentationSlug(label)}`;
+  const countLabel = visible.length ? `${visible.length} CARD${visible.length === 1 ? "" : "S"}` : "CLEAR";
+  return <section className={`mat-lane${expanded ? " is-expanded" : " is-collapsed"}`} aria-label={`${label} cards currently on the Live Mat`}>
+    <button type="button" className="mat-lane-toggle" aria-expanded={expanded} aria-controls={laneId} onClick={() => setExpanded((current) => !current)}>
+      <span>{label}</span><b>{countLabel}</b><i aria-hidden="true">{expanded ? "−" : "+"}</i>
+    </button>
+    {expanded && <div className="mat-lane-cards" id={laneId}>
+      {visible.length ? visible.map((id, index) => { const card = cardFor(id); if (!card) return null; const art = artistUrl(card); return <button type="button" className={id === activeId ? "is-active" : ""} onClick={() => onInspect(card)} aria-label={`Inspect ${card.name} filing`} title={`Inspect ${card.name}`} key={`${id}-${index}`}>
         <span className="mat-card-visual">{art ? <img src={art} alt="" /> : <NativeCardArt card={card} />}</span>
-        <span className="mat-card-copy"><b>{card.name}</b><small>{card.subtype || card.cardType}{card.zone ? ` · ${card.zone}` : ""}</small></span>
+        <span className="mat-card-copy"><b>{card.name}</b><small>{card.subtype || card.cardType}{card.zone ? ` · ${card.zone}` : ""}</small><em className="mat-card-action">Inspect filing →</em></span>
       </button>; }) : <p>No cards committed this turn.</p>}
+    </div>}
+  </section>;
+}
+
+function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mode, setMode, goTo }: { selectedId: string; setSelectedId: (id: string) => void; settings: HouseSettings; setSettings: (settings: HouseSettings) => void; begin: (options?: { fighterId?: string; mode?: GameModeId; team?: string[]; opponents?: number }) => void; mode: GameModeId; setMode: (mode: GameModeId) => void; goTo: (view: "rules" | "cards" | "quickstart") => void }) {
+  const [query, setQuery] = useState("");
+  // My Collection offers only the player's unlocked Characters (computer opponents may field anyone).
+  const career = useCareer();
+  const cleared = playableCharacters(career);
+  const roster = cleared ? characters.filter((character) => cleared.has(character.catalogId)) : characters;
+  const clearedBosses = playableBosses(career);
+  const selected = roster.find((character) => character.id === selectedId) ?? roster[0] ?? characters[0];
+  const filteredCharacters = roster.filter((character) => `${character.name} ${character.rulesText ?? ""} ${Object.values(character.stats).join(" ")}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
+  // Fighters not unlocked yet: shown as silhouettes with how to earn them, never their name or power.
+  const unlockHint = (catalogId: string) => { const source = economy.unlockSource(catalogId); return source.kind === "level" ? `Unlocks at Clearance Level ${source.level}` : source.kind === "series" ? `Complete the ${source.seriesName} series` : "Unlocks through the Collection"; };
+  const mystery = cleared && !query.trim() ? characters.filter((character) => !cleared.has(character.catalogId)).map((character) => ({ character, hint: unlockHint(character.catalogId), level: (() => { const source = economy.unlockSource(character.catalogId); return source.kind === "level" ? source.level : 99; })() })).sort((a, b) => a.level - b.level || a.character.name.localeCompare(b.character.name)) : [];
+  const [mysteryNote, setMysteryNote] = useState<string | null>(null);
+  const randomize = () => {
+    const choices = filteredCharacters.filter((character) => character.id !== selectedId);
+    const next = choices[Math.floor(Math.random() * choices.length)] ?? filteredCharacters[0] ?? roster[0];
+    setSelectedId(next.id);
+  };
+  const bossMode = mode === "boss-blitz";
+  const clashMode = mode === "standard-clash";
+  const [opponents, setOpponents] = useState(3);
+  const tagMode = mode === "tag-team" || bossMode;
+  const [team, setTeam] = useState<string[]>([]);
+  const chooseCharacter = (id: string) => {
+    setSelectedId(id);
+    if (tagMode) setTeam((current) => current.includes(id) ? current.filter((entry) => entry !== id) : current.length < 3 ? [...current, id] : current);
+  };
+  const randomTeam = () => { const pool = shuffle(roster.map((character) => character.id)).slice(0, 3); setTeam(pool); setSelectedId(pool[0]); };
+  // A locked fighter (the default pick, or one chosen in Open Dojo) never starts a My Collection match.
+  useEffect(() => {
+    if (!cleared) return;
+    const allowed = new Set(roster.map((character) => character.id));
+    if (!allowed.has(selectedId)) setSelectedId(roster[0].id);
+    setTeam((current) => current.some((id) => !allowed.has(id)) ? current.filter((id) => allowed.has(id)) : current);
+  }, [career]); // eslint-disable-line react-hooks/exhaustive-deps
+  const makeStarter = (id: string) => setTeam((current) => [id, ...current.filter((entry) => entry !== id)]);
+  const isPicked = (id: string) => tagMode ? team.includes(id) : selectedId === id;
+  const [experiments, setExperimentsState] = useState<ExperimentSettings>(loadExperimentSettings);
+  const setExperiments = (next: ExperimentSettings) => { setExperimentsState(next); saveExperimentSettings(next); };
+  const toggleHouseRule = (id: string) => setSettings({ ...settings, houseRuleIds: settings.houseRuleIds.includes(id) ? settings.houseRuleIds.filter((entry) => entry !== id) : [...settings.houseRuleIds, id] });
+  const selectedMode = CANONICAL_GAME_MODES.find((entry) => entry.id === mode) ?? CANONICAL_GAME_MODES[0];
+  const modeMeta = GAME_MODE_META[mode];
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const roll = tagMode ? randomTeam : randomize;
+  // "R" rolls the dice, unless you are typing or a dialog is open.
+  useEffect(() => {
+    const onKey = (event: globalThis.KeyboardEvent) => {
+      if (event.key.toLowerCase() !== "r" || event.metaKey || event.ctrlKey || event.altKey || event.repeat || settingsOpen) return;
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("input, textarea, select, [contenteditable='true'], dialog")) return;
+      event.preventDefault();
+      roll();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+  const allowed = new Set(roster.map((character) => character.id));
+  const tableNames = [settings.tempo && "Tempo", settings.locations && "Locations", settings.balancedMarket && "Balanced Market"].filter(Boolean) as string[];
+  const houseNames = QUICK_DUEL_HOUSE_RULES.filter((rule) => settings.houseRuleIds.includes(rule.id)).map((rule) => rule.name);
+  const summaryRows = [
+    ...(!bossMode ? [{ label: "Opponent", value: DIFFICULTIES[settings.difficulty].label }] : []),
+    { label: "Table", value: tableNames.length ? tableNames.join(" · ") : "Bare mat" },
+    { label: "House rules", value: houseNames.length ? houseNames.join(" · ") : "None", on: houseNames.length > 0 },
+    ...(!clashMode ? [{ label: "Test updates", value: experimentsOnCount(experiments) ? `${experimentsOnCount(experiments)} on` : "Off", on: experimentsOnCount(experiments) > 0 }] : []),
+    { label: "Coach · Motion", value: `${settings.guided ? "Coach on" : "Coach off"} · ${settings.motion === "full" ? "Full impact" : settings.motion === "reduced" ? "Reduced" : "Motion off"}` },
+  ];
+  const resetSettings = () => { setSettings({ ...settings, tempo: true, locations: true, balancedMarket: true, guided: true, difficulty: "certified", motion: "full", houseRuleIds: [], rulesEngine: "shared" }); setExperiments({ modules: [], exclude: [], visuals: [] }); };
+  const tableDescription = (id: string) => ((gameDefinition as unknown as { tableOptions?: { id: string; description: string }[] }).tableOptions ?? []).find((option) => option.id === id)?.description.replace(/ Off:.*$/, "") ?? "";
+  const formatBrief = clashMode ? <>A free-for-all for {opponents + 1} fighters: you and {opponents} computer opponents, each with one Character and the same starter deck. Attack anyone; they will attack you and each other. Win by being the last fighter standing or by certifying Black Belt.</> : bossMode ? <>Your three-fighter team climbs a Boss ladder: Rival (30 HP), Mini-Boss (45 HP, +1 Attack) and Final Boss (60 HP, +2 Attack, two Attacks once Enraged at 30 HP). Bosses act from a 32-card Arsenal: Techniques fire, Defenses become Boss Guard, Attacks come at your active fighter. Clear a stage for +5 XP and 8 HP. Lose all three fighters and the file closes.{clearedBosses ? ` Bosses are drawn from the ${clearedBosses.size} Boss Profiles cleared in My Collection.` : ""}</> : tagMode ? <>Three fighters each, one on the mat at a time. Tag once during Initiate before equipping; Equipment and injuries stay with each fighter. A knockout sends in your next fighter; lose all three and the file closes. Reach Black Belt to win outright.</> : <>One fighter. One tactical opponent. A complete {starterIds.length}-card curriculum, persistent Market, Locations, Reversals, Combos, and Belt progression.</>;
+  const launchLabel = clashMode ? "Open the Clash table" : tagMode ? (team.length === 3 ? (bossMode ? "Enter the Boss room" : "Open the Tag Team mat") : `Pick ${3 - team.length} more fighter${3 - team.length === 1 ? "" : "s"}`) : "Open the Quick Duel mat";
+  const launch = () => clashMode ? begin({ mode: "standard-clash", fighterId: selectedId, opponents }) : tagMode ? begin({ mode: bossMode ? "boss-blitz" : "tag-team", team }) : begin();
+  return <main className="playtest-shell playtest-shell--setup shell play-desk">
+    <header className="play-desk__bar">
+      <div className="play-desk__title"><span className="play-label">Play · {characters.length} fighters on file</span><h1>Choose your mat</h1></div>
+      <ModeSwitcher modes={CANONICAL_GAME_MODES} value={mode} onChange={(id) => setMode(id as GameModeId)} numberFor={(id) => GAME_MODE_META[id as GameModeId]?.number ?? ""} />
+    </header>
+    {modeMeta.live ? <section className={`play-desk__grid${tagMode ? " is-team" : ""}`} aria-label={`${selectedMode.title} setup`}>
+      <div className="play-roster">
+        <div className="play-roster__tools">
+          <RandomButton label={tagMode ? "Random team" : "Random fighter"} hint={tagMode ? "Roll three fighters" : "Let the dice decide"} onRoll={roll} motion={settings.motion} />
+          <label className="play-search"><span aria-hidden="true">⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a fighter or power" aria-label="Search fighters" /></label>
+          <span className="play-roster__count" aria-live="polite">{filteredCharacters.length} ready{cleared ? ` · ${characters.length - roster.length} still a mystery` : ""}</span>
+        </div>
+        {tagMode && <SavedTeams team={team} fighterById={(id) => cardFor(id) as never} available={(id) => allowed.has(id)} onLoad={(fighters) => { setTeam(fighters); setSelectedId(fighters[0]); }} />}
+        <div className="play-roster__grid" role="group" aria-label={tagMode ? "Fighters: pick three" : "Fighters: pick one"}>{filteredCharacters.map((character) => <FighterTile key={character.id} fighter={character as never} picked={isPicked(character.id)} order={tagMode ? team.indexOf(character.id) + 1 : undefined} onPick={() => chooseCharacter(character.id)} />)}{mystery.map(({ character, hint }) => <MysteryTile key={character.id} fighter={character as never} hint={hint} onReveal={(text) => setMysteryNote(`${text}. Finish matches to earn Merit; the Collection shows the whole track.`)} />)}</div>
+        {mysteryNote && <p className="play-roster__mystery-note" role="status"><b>Mystery fighter.</b> {mysteryNote} <button type="button" className="text-link" onClick={() => { window.location.hash = "#collection"; }}>Open the Collection →</button></p>}
+        {!filteredCharacters.length && <p className="play-roster__empty">No fighter matches “{query}”. <button type="button" className="text-link" onClick={() => setQuery("")}>Clear the search</button></p>}
+      </div>
+      <aside className="play-ticket" aria-label="Your fight card">
+        <article className="play-dossier" key={selected.id}>
+          <div className="play-dossier__art"><img src={fighterArt(selected as never)} alt={selected.name} /></div>
+          <div className="play-dossier__head"><span className="play-label">{tagMode ? "Last picked" : "Your fighter"}</span><h2>{selected.name}</h2><FighterStats fighter={selected as never} /></div>
+        </article>
+        <SignatureAbility key={`sig-${selected.id}`} fighter={selected as never} />
+        {tagMode && <div className="play-slots" aria-label="Your team"><span className="play-label">Your team · {team.length} / 3</span><ol>{[0, 1, 2].map((slot) => { const id = team[slot]; const card = id ? cardFor(id) : null; return <li key={slot} className={`play-slot${card ? " is-filled" : ""}${slot === 0 && card ? " is-starter" : ""}`}>{card ? <><button type="button" className="play-slot__face" onClick={() => { makeStarter(card.id); setSelectedId(card.id); }} aria-label={slot === 0 ? `${card.name} starts on the mat` : `Make ${card.name} the starter`}><img src={fighterArt(card as never)} alt="" /><span><b>{card.name}</b><small>{slot === 0 ? "Starts" : "Bench · tap to start"}</small></span></button><button type="button" className="play-slot__remove" onClick={() => chooseCharacter(card.id)} aria-label={`Remove ${card.name} from the team`}>×</button></> : <span className="play-slot__empty">{slot === 0 ? "Starter" : `Bench ${slot}`}</span>}</li>; })}</ol></div>}
+        <SetupPayroll mode={mode} difficulty={settings.difficulty} />
+        <div className="play-format">
+          <div className="play-format__facts"><span><b>{selectedMode.title}</b></span><span>{selectedMode.players}</span><span>{selectedMode.win}</span></div>
+          {clashMode && <label className="play-inline-select"><span>Opponents</span><select value={opponents} onChange={(event) => setOpponents(Number(event.target.value))}>{[2, 3, 4, 5].map((count) => <option value={count} key={count}>{count} opponents · {count + 1} fighters</option>)}</select></label>}
+          <SettingsSummary rows={summaryRows} onOpen={() => setSettingsOpen(true)} />
+        </div>
+        <button type="button" className="button primary field-test-launch play-launch" disabled={tagMode && team.length !== 3} onClick={launch}>{launchLabel} <span aria-hidden="true">→</span></button>
+      </aside>
+      <SettingsDialog open={settingsOpen} onClose={() => setSettingsOpen(false)} title={selectedMode.title} onReset={resetSettings}>
+        <SettingsTabs key={mode} tabs={[
+          ...(!bossMode ? [{ id: "opponent", label: "Opponent", content: <>
+            <h3 className="play-panel-title">Who sits across the mat</h3>
+            <ChoiceCards label="Opponent difficulty" value={settings.difficulty} onChange={(value) => setSettings({ ...settings, difficulty: value as Difficulty })} options={(Object.entries(DIFFICULTIES) as [Difficulty, (typeof DIFFICULTIES)[Difficulty]][]).map(([id, option]) => ({ id, title: option.label, eyebrow: option.eyebrow, detail: option.detail, badge: id === "certified" ? "Default" : undefined }))} />
+            <p className="play-field-hint">Harder filings pay more Merit; the payroll on your fight card updates as you choose.</p>
+          </> }] : []),
+          { id: "table", label: "Table", content: <>
+            <h3 className="play-panel-title">Table rules</h3>
+            <div className="play-switch-list">
+              <Switch label="Tempo" description={tableDescription("tempo")} checked={settings.tempo} onChange={(value) => setSettings({ ...settings, tempo: value })} />
+              <Switch label="Locations" description={tableDescription("locations")} checked={settings.locations} onChange={(value) => setSettings({ ...settings, locations: value })} />
+              <Switch label="Balanced opening Market" description={tableDescription("balancedMarket")} checked={settings.balancedMarket} onChange={(value) => setSettings({ ...settings, balancedMarket: value })} />
+            </div>
+            <h3 className="play-panel-title">Your experience</h3>
+            <div className="play-switch-list"><Switch label="Decision Coach" description="Explains each phase and suggests a sensible move while you learn." checked={settings.guided} onChange={(value) => setSettings({ ...settings, guided: value })} /></div>
+            <Segmented label="Combat motion" value={settings.motion} onChange={(value) => setSettings({ ...settings, motion: value as MotionMode })} options={[{ id: "full", label: "Full impact", hint: "Screen shake, impact words and card motion." }, { id: "reduced", label: "Reduced", hint: "Short cues without shake or travel." }, { id: "off", label: "Off", hint: "No combat animation at all." }]} />
+            {!clashMode && <Segmented label="Rules engine" value={settings.rulesEngine ?? "shared"} onChange={(value) => setSettings({ ...settings, rulesEngine: value as "classic" | "shared" })} options={[{ id: "shared", label: "Shared engine", hint: "The current engine: every mode, test updates and saves." }, { id: "classic", label: "Classic mat", hint: "The retiring first mat. Quick Duel only; no test updates." }]} />}
+          </> },
+          { id: "house", label: "House rules", badge: settings.houseRuleIds.length, content: <>
+            <h3 className="play-panel-title">Optional house rules</h3>
+            <p className="play-field-hint">Only variants the engine can enforce for every fighter appear here.</p>
+            <div className="play-switch-list">{QUICK_DUEL_HOUSE_RULES.map((rule) => <Switch key={rule.id} label={rule.name} description={rule.summary || rule.rule} checked={settings.houseRuleIds.includes(rule.id)} onChange={() => toggleHouseRule(rule.id)} />)}</div>
+          </> },
+          ...(!clashMode ? [{ id: "tests", label: "Test updates", badge: experimentsOnCount(experiments), content: <ExperimentPanel value={experiments} onChange={setExperiments} disabled={settings.rulesEngine === "classic"} /> }] : []),
+          { id: "about", label: "About", content: <>
+            <h3 className="play-panel-title">{selectedMode.title}</h3>
+            <p className="play-about">{formatBrief}</p>
+            <div className="play-format__facts"><span>{selectedMode.players}</span><span>{selectedMode.fighters}</span><span>{selectedMode.win}</span></div>
+            <button type="button" className="text-link" onClick={() => goTo("rules")}>Read the full rules →</button>
+          </> },
+        ]} />
+      </SettingsDialog>
+    </section> : <section className="play-brief paper-stack" aria-live="polite"><span className="play-label">Format briefing</span><h2>{selectedMode.title}</h2><p>{selectedMode.detail || modeMeta.hook}</p><div className="play-format__facts"><span>{selectedMode.players}</span><span>{selectedMode.fighters}</span><span>{selectedMode.win}</span></div><div className="play-brief__actions"><button type="button" className="button ghost" onClick={() => goTo("quickstart")}>Read the full brief <span aria-hidden="true">→</span></button><button type="button" className="button primary" onClick={() => setMode("quick-duel")}>Play Quick Duel <span aria-hidden="true">→</span></button></div></section>}
+    <footer className="play-desk__foot"><span>Progress saves on this device.</span><button type="button" className="text-link" onClick={() => goTo("rules")}>Check the rules →</button></footer>
+  </main>;
+}
+
+function BossDossier({ board, skipRound }: { board: Board; skipRound: boolean }) {
+  const stageIndex = board.bossStage ?? 0;
+  const profile = cardFor(board.fighterId);
+  const guard = board.bossGuardId ? cardFor(board.bossGuardId) : null;
+  const rule = profileRule(board, cardFor);
+  const ruleText = (profile?.rulesText ?? "").replace(/^Stage Fit:[^.]*\.\s*/i, "");
+  const enraged = isEnraged(board);
+  return <section className={`boss-dossier${enraged ? " is-enraged" : ""}`} aria-label={`Boss ladder: stage ${stageIndex + 1} of ${BOSS_RULES.stages.length}`}>
+    <ol className="boss-ladder">{BOSS_RULES.stages.map((stage, index) => <li key={stage.id} className={index < stageIndex ? "is-cleared" : index === stageIndex ? "is-current" : ""} aria-current={index === stageIndex ? "step" : undefined}><b>{index < stageIndex ? "✓" : index + 1}</b><span>{stage.title}</span></li>)}</ol>
+    <p className="boss-rule"><b>Boss Rule</b>{ruleText || "No printed rule."}{rule && !ENFORCED_PROFILE_RULES.has(rule) && <small> (shown for reference; not yet automated)</small>}</p>
+    <div className="boss-status">
+      {guard ? <span className="boss-guard" title={guard.rulesText ?? ""}>Guard · {guard.name} · {guard.zone} +{numberValue(guard.stats.Guard)}</span> : <span className="boss-guard is-empty">No Boss Guard</span>}
+      {enraged && <span className="boss-enraged">Enraged · 2 Attacks</span>}
+      {skipRound && <span className="boss-waiting">Waiting for the bell</span>}
+      <span className="boss-arsenal">Arsenal {board.bossArsenal?.deck.length ?? 0}</span>
     </div>
   </section>;
 }
 
-function SetupView({ selectedId, setSelectedId, settings, setSettings, begin }: { selectedId: string; setSelectedId: (id: string) => void; settings: HouseSettings; setSettings: (settings: HouseSettings) => void; begin: () => void }) {
-  const [query, setQuery] = useState("");
-  const selected = cardFor(selectedId) ?? characters[0];
-  const filteredCharacters = characters.filter((character) => `${character.name} ${character.rulesText ?? ""} ${Object.values(character.stats).join(" ")}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
-  const randomize = () => {
-    const choices = filteredCharacters.filter((character) => character.id !== selectedId);
-    const next = choices[Math.floor(Math.random() * choices.length)] ?? filteredCharacters[0] ?? characters[0];
-    setSelectedId(next.id);
-  };
-  const toggleHouseRule = (id: string) => setSettings({ ...settings, houseRuleIds: settings.houseRuleIds.includes(id) ? settings.houseRuleIds.filter((entry) => entry !== id) : [...settings.houseRuleIds, id] });
-  return <main className="playtest-shell playtest-shell--setup shell"><MobilePlaytestNotice />
-    <section className="playtest-hero paper-stack"><span className="eyebrow">Department-certified digital field test</span><h1>Shuffle. Strike. Ascend.</h1><p>This is the actual Quick Duel loop: the fixed {starterIds.length}-card curriculum, all approved Market records, live fighter data, automated Locations, Reversals, Belt Exams, and a separate Combo docket.</p><div className="playtest-stamps"><span>{cards.length} approved records</span><span>Quick Duel vs. tactical AI</span><span>Progress saved on this device</span></div></section>
-    <section className="playtest-setup-grid">
-      <div className="playtest-roster paper-stack"><div className="roster-toolbar"><div><span className="eyebrow">1 · Choose a fighter</span><h2>Who signs the waiver?</h2></div><div><label><span aria-hidden="true">⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a fighter" aria-label="Search fighters" /></label><button onClick={randomize}>Random draw</button></div></div><article className="selected-fighter-dossier"><img src={fighterIllustrationUrl(selected) ?? artistUrl(selected) ?? cardPlaceholderUrl} alt={selected.name} /><div><span>Selected delegation</span><h3>{selected.name}</h3><p>{selected.rulesText ?? "Ability pending an inspector with a functioning pen."}</p><div><b>{numberValue(selected.stats.ATK)}<small>ATK</small></b><b>{numberValue(selected.stats.DEF)}<small>DEF</small></b><b>{numberValue(selected.stats.Speed)}<small>SPD</small></b></div></div></article><div className="playtest-character-grid">{filteredCharacters.map((character) => <button key={character.id} className={selectedId === character.id ? "is-selected" : ""} onClick={() => setSelectedId(character.id)} aria-pressed={selectedId === character.id}><img src={fighterIllustrationUrl(character) ?? artistUrl(character) ?? cardPlaceholderUrl} alt="" loading="lazy" /><span>{character.name}</span><small>{numberValue(character.stats.ATK)} ATK · {numberValue(character.stats.DEF)} DEF · {numberValue(character.stats.Speed)} SPD</small></button>)}</div></div>
-      <aside className="playtest-rules-panel quick-duel-brief paper-stack"><span className="eyebrow">2 · One official teaser</span><h2>Certified Quick Duel</h2><p>One fighter. One tactical opponent. Fixed 25 Max HP, non-HP Belt rewards, the persistent Market, Locations, Reversals, Combos, and Belt progression. No mode selection and no setup maze—the Department has already made the questionable decisions.</p><div className="playtest-setup-options"><label><span>Opponent</span><select value={settings.difficulty} onChange={(event) => setSettings({ ...settings, difficulty: event.target.value as Difficulty })}>{Object.entries(DIFFICULTIES).map(([value, option]) => <option value={value} key={value}>{option.label}</option>)}</select></label><label><span>Combat motion</span><select value={settings.motion} onChange={(event) => setSettings({ ...settings, motion: event.target.value as MotionMode })}><option value="full">Full</option><option value="reduced">Reduced</option><option value="off">Off</option></select></label><label className="playtest-setup-check"><input type="checkbox" checked={settings.guided} onChange={(event) => setSettings({ ...settings, guided: event.target.checked })} /><span>Start with Decision Coach</span></label></div><fieldset className="playtest-house-rules"><legend>Optional house rules</legend><p>Only variants the current Quick Duel engine can enforce for both sides appear here.</p>{QUICK_DUEL_HOUSE_RULES.map((rule) => <label className="playtest-house-rule-option" key={rule.id}><input type="checkbox" checked={settings.houseRuleIds.includes(rule.id)} onChange={() => toggleHouseRule(rule.id)} /><span><b>{rule.name}</b><small>{rule.summary || rule.rule}</small></span></label>)}</fieldset><ul><li>Desktop playtest</li><li>{DIFFICULTIES[settings.difficulty].detail}</li><li>Progress saved on this device</li></ul><button className="button primary field-test-launch" onClick={() => begin()}>Begin Quick Duel as {selected.name} <span>→</span></button></aside>
-    </section>
-  </main>;
+function RosterRail({ board, side, canTagNow, onTag, onNextIn }: { board: Board; side: "player" | "ai"; canTagNow: boolean; onTag?: (index: number) => void; onNextIn?: (index: number | null) => void }) {
+  const roster = liveRoster(board);
+  if (!roster.length) return null;
+  const active = board.activeIndex ?? 0;
+  const owner = side === "player" ? "Your team" : "Their team";
+  return <section className={`roster-rail roster-rail--${side}`} aria-label={`${owner}: ${fightersRemaining(board)} of ${roster.length} fighters standing`}>
+    <header><span>{owner}</span><b>{fightersRemaining(board)} / {roster.length} standing</b></header>
+    <ol>{roster.map((fighter, index) => {
+      const card = cardFor(fighter.fighterId);
+      const isActive = index === active; const knockedOut = fighter.knockedOut || fighter.hp <= 0;
+      const percent = Math.max(0, Math.min(100, Math.round(fighter.hp / Math.max(1, fighter.maxHp) * 100)));
+      const nextIn = board.nextInIndex === index;
+      const tagReady = side === "player" && canTagNow && !isActive && !knockedOut;
+      const status = knockedOut ? "K.O." : isActive ? "On the mat" : `${fighter.hp}/${fighter.maxHp} HP${fighter.equipment.length ? ` · ${fighter.equipment.length} gear` : ""}`;
+      return <li key={`${fighter.fighterId}-${index}`} className={`roster-slot${isActive ? " is-active" : ""}${knockedOut ? " is-ko" : ""}${nextIn ? " is-next-in" : ""}`}>
+        <span className="roster-portrait" aria-hidden="true"><img src={card ? fighterIllustrationUrl(card) ?? artistUrl(card) ?? cardPlaceholderUrl : cardPlaceholderUrl} alt="" />{knockedOut && <b>K.O.</b>}</span>
+        <span className="roster-copy"><b>{card?.name ?? fighter.fighterId}</b><span className="roster-hp" role="meter" aria-label={`${card?.name ?? "Fighter"} HP`} aria-valuemin={0} aria-valuemax={fighter.maxHp} aria-valuenow={fighter.hp}><i style={{ width: `${percent}%` }} /></span><small>{status}</small></span>
+        {tagReady && onTag && <button type="button" className="roster-action roster-action--tag" data-label="Tag in" onClick={() => onTag(index)} aria-label={`Tag ${card?.name ?? "this fighter"} in`} />}
+        {side === "player" && !isActive && !knockedOut && !tagReady && onNextIn && <button type="button" className="roster-action roster-action--next" aria-pressed={nextIn} onClick={() => onNextIn(nextIn ? null : index)} data-label={nextIn ? "Next in ✓" : "Next in?"} aria-label={`${nextIn ? "Clear" : "Set"} ${card?.name ?? "this fighter"} as next in after a knockout`} />}
+      </li>;
+    })}</ol>
+  </section>;
 }
 
 function MobilePlaytestNotice() {
@@ -2916,19 +3138,43 @@ function MobilePlaytestNotice() {
 // orchestration — do not move canonical rules back into React.
 // -----------------------------------------------------------------------------
 
-export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards") => void }) {
+export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards" | "quickstart") => void }) {
   const [selectedId, setSelectedId] = useState(() => characters.find((card) => card.name === "Sensei Ducktape")?.id ?? characters[0].id);
+  const [agentName] = useState(() => {
+    const name = readUserPreferences().displayName;
+    return name === "Paper-Fu Agent" ? "Field Agent" : name;
+  });
+  const [mode, setMode] = useState<GameModeId>(() => {
+    let saved: string | null = null;
+    try { saved = window.localStorage.getItem("ddb-selected-game-mode"); } catch { /* storage blocked: default mode */ }
+    return CANONICAL_GAME_MODES.some((entry) => entry.id === saved) ? saved as GameModeId : "quick-duel";
+  });
   const [settings, setSettings] = useState<HouseSettings>(() => {
     try {
       const saved = JSON.parse(window.localStorage.getItem("ddb-field-settings") ?? "null") as Partial<HouseSettings> | null;
       const storedMotion = window.localStorage.getItem("ddb-vfx-mode");
       const motion = saved?.motion ?? (storedMotion === "reduced" || storedMotion === "off" ? storedMotion : "full");
-      return { tempo: saved?.tempo ?? true, locations: saved?.locations ?? true, openMarket: saved?.openMarket ?? true, guided: saved?.guided ?? true, autoAi: saved?.autoAi ?? true, balancedMarket: saved?.balancedMarket ?? true, difficulty: saved?.difficulty && DIFFICULTIES[saved.difficulty] ? saved.difficulty : "certified", motion, houseRuleIds: sanitizeQuickDuelHouseRuleIds(saved?.houseRuleIds) };
-    } catch { return { tempo: true, locations: true, openMarket: true, guided: true, autoAi: true, balancedMarket: true, difficulty: "certified", motion: "full", houseRuleIds: [] }; }
+      return { tempo: saved?.tempo ?? true, locations: saved?.locations ?? true, openMarket: saved?.openMarket ?? true, guided: saved?.guided ?? true, autoAi: saved?.autoAi ?? true, balancedMarket: saved?.balancedMarket ?? true, difficulty: saved?.difficulty && DIFFICULTIES[saved.difficulty] ? saved.difficulty : "certified", motion, houseRuleIds: sanitizeQuickDuelHouseRuleIds(saved?.houseRuleIds), rulesEngine: saved?.rulesEngine === "classic" ? "classic" : "shared" };
+    } catch { return { tempo: true, locations: true, openMarket: true, guided: true, autoAi: true, balancedMarket: true, difficulty: "certified", motion: "full", houseRuleIds: [], rulesEngine: "shared" }; }
   });
   const beltThresholds = useMemo(() => effectiveBeltThresholds(belts, settings.houseRuleIds), [settings.houseRuleIds]);
+  const [clash, setClash] = useState<{ fighterId: string; opponents: number; key: number } | null>(null);
+  const [engineDuel, setEngineDuel] = useState<{ start: QuickDuelStart; key: number } | null>(() => {
+    // A special match queued by another page (the Daily Bout, Orientation Day, a puzzle, a Case File) starts first.
+    const launch = peekLaunch();
+    if (launch) return { start: launch, key: Date.now() };
+    try { return window.localStorage.getItem(ENGINE_DUEL_STORAGE_KEY) ? { start: "resume", key: 0 } : null; } catch { return null; }
+  });
+  // A launch queued while #play is already open (a "next bout" button on a result) starts at once.
+  useEffect(() => {
+    clearLaunch(); // the initializer only peeked, so a second StrictMode run still found it
+    const onLaunch = () => { const launch = takeLaunch(); if (launch) setEngineDuel({ start: launch, key: Date.now() }); };
+    window.addEventListener(LAUNCH_EVENT, onLaunch);
+    return () => window.removeEventListener(LAUNCH_EVENT, onLaunch);
+  }, []);
   const [match, setRawMatch] = useState<Match | null>(() => {
-    try {
+    // The shared engine is the default game; an old saved Classic-mat game resumes only for players who chose Classic.
+    if (settings.rulesEngine === "classic") try {
       const saved = JSON.parse(window.localStorage.getItem("ddb-field-match") ?? "null") as Match | null;
       const validSavedMatch = saved?.schema === 8 && saved?.player?.fighterId && saved?.ai?.fighterId && saved.turnOrder?.length === 2 && cardFor(saved.player.fighterId) && cardFor(saved.ai.fighterId) ? saved : null;
       if (!validSavedMatch) return null;
@@ -2945,9 +3191,24 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards")
           : normalized.log,
       };
     } catch { return null; }
+    return null;
   });
   const setMatch = (update: SetStateAction<Match | null>) => setRawMatch((previous) => {
-    const next = typeof update === "function" ? update(previous) : update;
+    let next = typeof update === "function" ? update(previous) : update;
+    if (next?.mode === "boss-blitz" && previous) next = applyBossTableRules(previous, next);
+    if (next?.mode === "tag-team" || next?.mode === "boss-blitz") {
+      next = settleBoss(settleRoster(next, settings.locations), settings.locations);
+      // Each side may tag once per turn: reset when its turn begins; the computer decides at once.
+      if (previous && previous.phase !== "player-initiate" && next.phase === "player-initiate") next = { ...next, player: { ...next.player, taggedThisTurn: false } };
+      if (previous && previous.phase !== "ai-ready" && next.phase === "ai-ready" && !next.winner) {
+        const ai = { ...next.ai, taggedThisTurn: false };
+        const choice = botTagChoice(ai);
+        if (choice === null) next = { ...next, ai };
+        else { const tagged = tagIn(ai, choice); next = { ...next, ai: tagged, log: [`Computer tags ${cardFor(ai.fighterId)?.name ?? "its fighter"} out; ${cardFor(tagged.fighterId)?.name ?? "a teammate"} takes the mat.`, ...next.log].slice(0, 32) }; }
+      }
+      // A Boss KO'd this round: everyone else skips the rest of the round (DDB-RUL-001/002).
+      if (next.mode === "boss-blitz" && next.bossSkipRound && next.phase === "ai-ready" && previous?.phase !== "ai-ready" && !next.winner) next = advanceRound(next, settings.locations, "The new challenger waits for the bell. The round closes.", settings.houseRuleIds);
+    }
     if (!previous && next?.phase === "player-initiate") {
       const initiated = withPlayerCharacterChoice(publishQuickDuelPlaytestLifecycleEvent(next, "player", "onInitiate", quickDuelHostOperations, cardFor));
       return { ...initiated, player: applyInitiateCarryover(initiated.player) };
@@ -2955,7 +3216,6 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards")
     return previous && next ? applyQuickDuelPlaytestTransition(previous, next, cardFor) : next;
   });
   const [inspectedId, setInspectedId] = useState<string | null>(null);
-  const [inspectorZoomed, setInspectorZoomed] = useState(false);
   const [savedCardIds, setSavedCardIds] = useState<Set<string>>(() => readBinderIds());
   const [logOpen, setLogOpen] = useState(false);
   const [coachOpen, setCoachOpen] = useState(false);
@@ -2965,6 +3225,14 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards")
       return saved?.phase === "player-ascend" ? "market" : null;
     } catch { return null; }
   });
+  const [matVfx, setMatVfx] = useState<MatVfxEvent | null>(null);
+  const liveShellRef = useRef<HTMLElement>(null);
+  const [sceneReveal, setSceneReveal] = useState<{ key: number; locationId: string; previousId: string | null; round: number; opening: boolean } | null>(null);
+  const sceneSeenRef = useRef<{ serial: number; locationId: string } | null>(null);
+  const duelSerial = useRef(0);
+  const matVfxSequence = useRef(0);
+  const previousMatchRef = useRef<Match | null>(null);
+  const dialogRestoreRef = useRef<HTMLElement | null>(null);
   useEffect(() => {
   const handleTrainingStripeHeal = () => {
     if (deskView !== "belt") return;
@@ -2987,19 +3255,93 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards")
   const inspected = inspectedId ? cardFor(inspectedId) : null;
 
   useEffect(() => {
-    window.localStorage.setItem("ddb-field-settings", JSON.stringify(settings));
-    window.localStorage.setItem("ddb-vfx-mode", settings.motion);
+    const previous = previousMatchRef.current;
+    previousMatchRef.current = match;
+    if (!match || !previous) return;
+
+    const exchange = match.lastExchange;
+    const playerXpGain = Math.max(0, match.player.xp - previous.player.xp);
+    const aiXpGain = Math.max(0, match.ai.xp - previous.ai.xp);
+    let event: Omit<MatVfxEvent, "id"> | null = null;
+
+    if (exchange && exchange.id !== previous.lastExchange?.id) {
+      const blocked = exchange.outcome === "block";
+      const knockedOut = (exchange.target === "player" ? match.player.hp : match.ai.hp) <= 0;
+      const comboTriggered = /combo/i.test(match.log[0] ?? "");
+      const impact = impactWord(exchange.damage, matVfxSequence.current + 1);
+      const cue = knockedOut ? "K.O.!" : comboTriggered ? "COMBO!" : blocked ? "BLOCK!" : exchange.damage > 0 ? impact.word : "CLASH!";
+      const cueScale = knockedOut ? 1.7 : blocked || comboTriggered ? 1.1 : exchange.damage > 0 ? impact.scale : 1;
+      const cueTone = knockedOut || exchange.damage > 0 ? "damage" : blocked ? "block" : comboTriggered ? "attack" : "attack";
+      event = {
+        player: exchange.actor === "player" ? (knockedOut ? "ko" : comboTriggered ? "combo" : "attack") : exchange.target === "player" ? (knockedOut ? "ko" : blocked ? "block" : "hit") : undefined,
+        ai: exchange.actor === "ai" ? (knockedOut ? "ko" : comboTriggered ? "combo" : "attack") : exchange.target === "ai" ? (knockedOut ? "ko" : blocked ? "block" : "hit") : undefined,
+        screen: blocked ? undefined : "impact",
+        cue,
+        cueScale,
+        cueTone,
+        announcement: knockedOut ? "The field test has reached a conclusive impact." : blocked ? "Defense filed. The hit has been redirected to the paperwork." : exchange.damage > 0 ? `${exchange.damage} damage certified.` : "Attack resolved.",
+        xp: playerXpGain ? { side: "player", amount: playerXpGain } : aiXpGain ? { side: "ai", amount: aiXpGain } : undefined,
+      };
+    } else if (match.player.belt !== previous.player.belt || match.ai.belt !== previous.ai.belt) {
+      const side = match.player.belt !== previous.player.belt ? "player" : "ai";
+      const nextBoard = side === "player" ? match.player : match.ai;
+      const previousBoard = side === "player" ? previous.player : previous.ai;
+      const belt = belts[nextBoard.belt]?.name ?? "New";
+      const previousBelt = belts[previousBoard.belt ?? 0]?.name ?? "Previous";
+      event = {
+        player: side === "player" ? "promotion" : undefined,
+        ai: side === "ai" ? "promotion" : undefined,
+        screen: "scene",
+        cue: side === "player" ? "BELT UP!" : "RANK SHIFT!",
+        cueTone: "promotion",
+        announcement: side === "player" ? `${previousBelt} to ${belt}. Certification approved.` : `The opponent advances from ${previousBelt} to ${belt}.`,
+        promotion: { side, belt, previousBelt },
+      };
+    } else if (match.locationId !== previous.locationId) {
+      event = {
+        screen: "scene",
+        cue: "SCENE CHANGE",
+        cueTone: "summary",
+        announcement: `Scene changed to ${cardFor(match.locationId)?.name ?? "the next location"}.`,
+      };
+    } else if (playerXpGain || aiXpGain) {
+      const side = playerXpGain ? "player" : "ai";
+      event = {
+        player: side === "player" ? "certified" : undefined,
+        ai: side === "ai" ? "certified" : undefined,
+        cue: `+${playerXpGain || aiXpGain} XP`,
+        cueTone: "certified",
+        announcement: "Experience filed. The clipboard nods once.",
+        xp: { side, amount: playerXpGain || aiXpGain },
+      };
+    }
+
+    if (!event) return;
+    const id = ++matVfxSequence.current;
+    setMatVfx({ id, ...event });
+    const timer = window.setTimeout(() => setMatVfx((current) => current?.id === id ? null : current), event.promotion ? 1700 : 1100);
+    return () => window.clearTimeout(timer);
+  }, [match]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem("ddb-field-settings", JSON.stringify(settings));
+      window.localStorage.setItem("ddb-vfx-mode", settings.motion);
+    } catch { /* storage blocked or full: settings last this visit */ }
   }, [settings]);
+  useEffect(() => {
+    try { window.localStorage.setItem("ddb-selected-game-mode", mode); } catch { /* storage blocked: the mode lasts this visit */ }
+  }, [mode]);
   useEffect(() => {
     try {
       if (match) window.localStorage.setItem("ddb-field-match", JSON.stringify(match));
       else window.localStorage.removeItem("ddb-field-match");
     } catch {
-      window.localStorage.removeItem("ddb-field-match");
+      try { window.localStorage.removeItem("ddb-field-match"); } catch { /* storage blocked: the match is not saved */ }
     }
   }, [match]);
   useEffect(() => {
-    window.localStorage.setItem(BINDER_STORAGE_KEY, JSON.stringify([...savedCardIds]));
+    try { window.localStorage.setItem(BINDER_STORAGE_KEY, JSON.stringify([...savedCardIds])); } catch { /* storage blocked: the binder lasts this visit */ }
   }, [savedCardIds]);
   useEffect(() => {
     const controller = new AbortController();
@@ -3011,26 +3353,77 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards")
     return () => { controller.abort(); window.clearInterval(timer); };
   }, []);
   useEffect(() => {
-    setInspectorZoomed(false);
-    if (!inspectedId && !deskView && !logOpen && !coachOpen) return;
+    const hasDialog = Boolean(inspectedId || deskView || logOpen || coachOpen);
+    if (!hasDialog) {
+      dialogRestoreRef.current?.focus();
+      dialogRestoreRef.current = null;
+      return;
+    }
+    if (!dialogRestoreRef.current && document.activeElement instanceof HTMLElement) dialogRestoreRef.current = document.activeElement;
     const previousOverflow = document.body.style.overflow;
     const close = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      if (inspectedId) setInspectedId(null);
-      else if (deskView) setDeskView(null);
-      else if (logOpen) setLogOpen(false);
-      else setCoachOpen(false);
+      if (event.key === "Escape") {
+        if (inspectedId) setInspectedId(null);
+        else if (deskView) setDeskView(null);
+        else if (logOpen) setLogOpen(false);
+        else setCoachOpen(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const dialog = document.querySelector<HTMLElement>('.playtest-shell--live [role="dialog"]');
+      if (!dialog) return;
+      const focusables = Array.from(dialog.querySelectorAll<HTMLElement>('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter((element) => element.getClientRects().length > 0);
+      if (focusables.length === 0) {
+        event.preventDefault();
+        dialog.focus();
+        return;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", close);
-    return () => { document.body.style.overflow = previousOverflow; window.removeEventListener("keydown", close); };
+    const focusFrame = window.requestAnimationFrame(() => {
+      const dialog = document.querySelector<HTMLElement>('.playtest-shell--live [role="dialog"]');
+      const first = dialog?.querySelector<HTMLElement>('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      if (first) first.focus();
+      else if (dialog) {
+        dialog.tabIndex = -1;
+        dialog.focus();
+      }
+    });
+    return () => { window.cancelAnimationFrame(focusFrame); document.body.style.overflow = previousOverflow; window.removeEventListener("keydown", close); };
   }, [inspectedId, deskView, logOpen, coachOpen]);
 
-  const begin = (fighterId = selectedId) => {
-    const choices = characters.filter((card) => card.id !== fighterId);
-    const player = { ...emptyBoard(fighterId), xp: 1 };
+  const begin = (options: { fighterId?: string; mode?: GameModeId; team?: string[]; opponents?: number } = {}) => {
+    duelSerial.current += 1;
+    if (options.mode !== "standard-clash" && settings.rulesEngine !== "classic") {
+      const fighterId = options.fighterId ?? selectedId;
+      const team = (options.team?.length === 3 ? options.team : [fighterId]).map((id) => cardFor(id)?.catalogId ?? id);
+      const opponents = shuffle(characters.filter((card) => !team.includes(card.catalogId))).map((card) => card.catalogId);
+      const engineMode = options.mode === "tag-team" ? "tag-team" : options.mode === "boss-blitz" ? "dojo-drama" : "quick-duel";
+      setRawMatch(null);
+      setEngineDuel({ start: { mode: engineMode, fighterId: team[0], opponentId: opponents[0], team, opponentTeam: opponents.slice(0, 3) }, key: duelSerial.current });
+      return;
+    }
+    if (options.mode === "standard-clash") { setClash({ fighterId: options.fighterId ?? selectedId, opponents: Math.max(2, Math.min(5, options.opponents ?? 3)), key: duelSerial.current }); return; }
+    const fighterId = options.fighterId ?? selectedId;
+    const bossBlitz = options.mode === "boss-blitz" && (options.team?.length ?? 0) === 3;
+    const tagTeam = (options.mode === "tag-team" || bossBlitz) && (options.team?.length ?? 0) === 3;
+    const team = tagTeam ? options.team! : [fighterId];
+    const choices = characters.filter((card) => !team.includes(card.id));
     const challenge = DIFFICULTIES[settings.difficulty];
-    const ai = { ...emptyBoard(choices[Math.floor(Math.random() * choices.length)].id), xp: 1, hp: challenge.aiHp, maxHp: challenge.aiHp, statBoost: challenge.statBoost };
+    const aiTeam = shuffle(choices.map((card) => card.id)).slice(0, tagTeam ? 3 : 1);
+    const player = tagTeam ? { ...createRoster(emptyBoard(team[0]), team, emptyBoard(team[0]).maxHp), xp: 1 } : { ...emptyBoard(fighterId), xp: 1 };
+    const bossLadder = bossBlitz ? drawBossLadder(BOSS_PROFILES) : [];
+    const ai = bossBlitz ? loadBossStage({ ...emptyBoard(bossLadder[0]), bossProfiles: bossLadder }, 0, BOSS_ARSENAL_IDS, shuffle) : tagTeam ? { ...createRoster(emptyBoard(aiTeam[0]), aiTeam, challenge.aiHp), xp: 1, statBoost: challenge.statBoost } : { ...emptyBoard(aiTeam[0]), xp: 1, hp: challenge.aiHp, maxHp: challenge.aiHp, statBoost: challenge.statBoost };
     const locations = shuffle(quickDuelLocationPool.map((card) => card.id));
     const shuffledMarket = shuffle(marketPool.filter((card) => settings.openMarket || Boolean(artistUrl(card))).map((card) => card.id));
     const openingMarket = curateOpeningMarket(shuffledMarket, settings.balancedMarket);
@@ -3039,10 +3432,10 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards")
     const playerFirst = fighterStat(player, "Speed") >= fighterStat(ai, "Speed");
     const turnOrder: Match["turnOrder"] = playerFirst ? ["player", "ai"] : ["ai", "player"];
     setDeskView(null);
-    setMatch({ schema: 8, rulesVersion: activeRulesRevision, player, ai, market: openingMarket.market, marketDeck: openingMarket.marketDeck, marketDiscard: [], marketPurchasedThisRound: false, comboDeck: comboDeck.slice(1), comboOfferId: comboDeck[0] ?? null, locations: locations.slice(1), locationId: currentLocation, round: 1, phase: playerFirst ? "player-initiate" : "ai-ready", turnOrder, turnIndex: 0, selectedAttackId: null, selectedZone: "High", pendingStrike: null, pendingDiscard: null, pendingChoice: null, pendingCombatContinuation: null, reversalRemainingAiAttacks: [], reversalReason: null, reversalIncomingZone: null, attackCostDecisionCardId: null, nonHonorSceneChangedThisRound: false, exchangeSequence: 0, lastExchange: null, winner: null, log: [`${challenge.label} field test opened under rules ${activeRulesRevision}. The waiver is legally adjacent to complete.`, `Honor 1: ${cardFor(currentLocation)?.name ?? "Tournament Mat"} is active. Both fighters gain 1 XP and refresh Tempo.`, `${playerFirst ? "You" : "Computer"} win initiative on current Speed.`] });
+    setMatch({ schema: 8, rulesVersion: activeRulesRevision, mode: bossBlitz ? "boss-blitz" : tagTeam ? "tag-team" : "quick-duel", blackBeltWinner: null, bossSkipRound: false, bossDefeatedStage: null, styleVictory: false, player, ai, market: openingMarket.market, marketDeck: openingMarket.marketDeck, marketDiscard: [], marketPurchasedThisRound: false, comboDeck: comboDeck.slice(1), comboOfferId: comboDeck[0] ?? null, locations: locations.slice(1), locationId: currentLocation, round: 1, phase: playerFirst ? "player-initiate" : "ai-ready", turnOrder, turnIndex: 0, selectedAttackId: null, selectedZone: "High", pendingStrike: null, pendingDiscard: null, pendingChoice: null, pendingCombatContinuation: null, reversalRemainingAiAttacks: [], reversalReason: null, reversalIncomingZone: null, attackCostDecisionCardId: null, nonHonorSceneChangedThisRound: false, exchangeSequence: 0, lastExchange: null, winner: null, log: [`${challenge.label} field test opened under rules ${activeRulesRevision}. The waiver is legally adjacent to complete.`, `Honor 1: ${cardFor(currentLocation)?.name ?? "Tournament Mat"} is active. Both fighters gain 1 XP and refresh Tempo.`, `${playerFirst ? "You" : "Computer"} win initiative on current Speed.`] });
   };
 
-  const write = (current: Match, line: string, changes: Partial<Match> = {}) => ({ ...current, ...changes, log: [line, ...current.log].slice(0, 32) });
+  const write = (current: Match, line: string, changes: Partial<Match> = {}): Match => settleBoss(settleRoster({ ...current, ...changes, log: [line, ...current.log].slice(0, 32) }, settings.locations), settings.locations);
   const player = match?.player;
   const ai = match?.ai;
   const playerFighter = player ? cardFor(player.fighterId)! : null;
@@ -3320,7 +3713,7 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards")
     const aiDefenseReaction = defenseCard ? autoActivateAiDefenseGuardEquipment(aiConsumableReaction.board) : { board: aiConsumableReaction.board, guard: 0, notes: [] as string[] };
     const defenseModifier = locationDefenseModifier(location, defenseCard, aiDefenseReaction.board, zone);
     const defenseCardModifier = defenseCard ? defenseCardRuleModifier(aiDefenseReaction.board, current.player, defenseCard, card) : { value: 0, notes: [] as string[] };
-    const defensePower = Math.max(0, fighterStat(aiDefenseReaction.board, "DEF") + armorModifier.value + stage3cIncomingAttackDefenseBonus(aiDefenseReaction.board) + (defenseCard ? cardPower(defenseCard) + (aiDefenseReaction.board.nextDefenseCardBonus ?? 0) + stage3cNextDefenseGuardBonus(aiDefenseReaction.board) + aiDefenseReaction.guard : 0) + defenseCardModifier.value + defenseModifier.value);
+    const defensePower = Math.max(0, fighterStat(aiDefenseReaction.board, "DEF") + bossGuardFor(aiDefenseReaction.board, zone, cardFor) + armorModifier.value + stage3cIncomingAttackDefenseBonus(aiDefenseReaction.board) + (defenseCard ? cardPower(defenseCard) + (aiDefenseReaction.board.nextDefenseCardBonus ?? 0) + stage3cNextDefenseGuardBonus(aiDefenseReaction.board) + aiDefenseReaction.guard : 0) + defenseCardModifier.value + defenseModifier.value);
     const hit = attackPower > defensePower;
     const rawDamage = hit && !incomingEquipmentResponse.preventAttackDamage ? Math.max(0, attackPower - defensePower + locationModifier.damage + fighterModifier.damage) : 0;
     const reduced = reduceNonCharacterDamageForFighter(aiDefenseReaction.board, rawDamage);
@@ -3337,7 +3730,7 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards")
     if (!hit && armedEquipment.blockedFocus) nextPlayer = gainFocus(nextPlayer, armedEquipment.blockedFocus);
     let nextAi: Board = { ...optionalReduced.board, hp: Math.max(0, optionalReduced.board.hp - damage), attacksReceivedThisRound: (optionalReduced.board.attacksReceivedThisRound ?? 0) + 1, combatDamageEventsThisRound: (optionalReduced.board.combatDamageEventsThisRound ?? 0) + (reduced.damage > 0 ? 1 : 0), wasHitSinceLastTurn: optionalReduced.board.wasHitSinceLastTurn || hit, damageTaken: optionalReduced.board.damageTaken + damage };
     const thresholdProtection = applyStructuredEquipmentThresholdProtection(nextAi, damage);
-    nextAi = thresholdProtection.board;
+    nextAi = spendBossGuard(thresholdProtection.board, zone, cardFor);
     nextAi = resolveReactionItemIncomingAttackOutcome(nextAi, hit);
     nextAi = stage3cConsumeIncomingAttackStatuses(nextAi);
     const targetDebuff = hit ? applyTargetHitDebuffs(nextAi, card, { previousCardIsItem }) : { board: nextAi, notes: [] as string[] };
@@ -3375,7 +3768,7 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards")
     const armorPenaltyGrant = hit ? nextAttackArmorPenalty(card) : 0;
     if (armorPenaltyGrant) nextPlayer = { ...nextPlayer, nextAttackArmorPenalty: (nextPlayer.nextAttackArmorPenalty ?? 0) + armorPenaltyGrant };
     if (conditionalCycle.draw) nextPlayer = drawCards(nextPlayer, conditionalCycle.draw);
-    const cycleDiscardCount = nextAi.hp ? Math.min(conditionalCycle.discard, nextPlayer.hand.length) : 0;
+    const cycleDiscardCount = isStanding(nextAi) ? Math.min(conditionalCycle.discard, nextPlayer.hand.length) : 0;
     let defenseFollowupNotes: string[] = [];
     let equipmentBlockNotes: string[] = [];
     if (defenseCard) {
@@ -3409,7 +3802,7 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards")
         ? `${card.name} is blocked by ${defenseCard.name}; that Defense is now discarded.`
         : `${card.name} is blocked by ${aiFighter?.name ?? "the opponent"}'s standing DEF/Equipment; no Defense card was played.`;
     const readyOnHit = hit ? readyEquipmentOnHit(card) : 0;
-    const optionalCycle = !nextAi.hp ? null : optionalDiscardDrawChoice(card);
+    const optionalCycle = !isStanding(nextAi) ? null : optionalDiscardDrawChoice(card);
     const suppression = hit ? finalAttackEquipmentSuppression(card) : 0;
     const suppressionTargets = suppression ? suppressionCandidates(nextAi, zone, nextPlayer) : [];
     const hitChoice = hit ? finalAttackHitChoice(card) : null;
@@ -4153,6 +4546,14 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards")
     return write(current, learn ? `Learned Combo: ${combo.name} for ${cost} Focus${comboDiscount.amount ? ` (Kata discount −${comboDiscount.amount})` : ""}. It remains face up beside your delegation.` : `${combo.name} returned to the bottom of the Combo docket.`, { player, comboOfferId: nextOfferId, comboDeck: nextDeck });
   });
 
+  const tagFighter = (index: number) => setMatch((current) => {
+    if (!current || current.mode !== "tag-team" || current.phase !== "player-initiate" || current.winner || current.pendingChoice || !canTag(current.player, true)) return current;
+    const outgoing = cardFor(current.player.fighterId)?.name ?? "Your fighter";
+    const player = tagIn(current.player, index);
+    return write(current, `Tag! ${outgoing} steps back to the bench; ${cardFor(player.fighterId)?.name ?? "a teammate"} takes the mat. Equipment and statuses stay with each fighter.`, { player });
+  });
+  const setNextIn = (index: number | null) => setMatch((current) => current && current.mode === "tag-team" ? { ...current, player: { ...current.player, nextInIndex: index } } : current);
+
   const promote = () => setMatch((current) => {
     if (!current || current.phase !== "player-ascend" || current.player.belt >= belts.length - 1) return current;
     const next = belts[current.player.belt + 1];
@@ -4161,7 +4562,8 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards")
     const nextPlayer = applyBeltPromotion(current.player, current.player.belt + 1);
     const vitality = nextPlayer.maxHp > current.player.maxHp ? ` Max HP ${current.player.maxHp} → ${nextPlayer.maxHp}; current HP ${current.player.hp} → ${nextPlayer.hp}.` : "";
     const promoted = markQuickDuelBeltCheckAction({ ...current, player: nextPlayer }, "player", "promote");
-    return write(promoted, `Certification approved: ${next.name} Belt. ${next.reward.summary}${next.reward.onPromotionFocus ? ` +${next.reward.onPromotionFocus} Focus.` : ""}${vitality}`);
+    const blackBelt = current.mode === "tag-team" && current.player.belt + 1 === belts.length - 1;
+    return write(promoted, `Certification approved: ${next.name} Belt. ${next.reward.summary}${next.reward.onPromotionFocus ? ` +${next.reward.onPromotionFocus} Focus.` : ""}${vitality}${blackBelt ? " Black Belt Victory: your team is licensed." : ""}`, blackBelt ? { winner: "player", blackBeltWinner: "player" } : {});
   });
 
   const completeTurn = () => {
@@ -4172,7 +4574,7 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards")
       const kataHidePlayer = applyKataHideEffects(hostedHide.player, "player");
       const nextPlayer = playAreaCleanup(kataHidePlayer);
       const hidden = write(hostedHide, "Hide: unspent Focus clears and your next hand is drawn.", { player: nextPlayer, winner: nextPlayer.hp ? hostedHide.winner : "ai" });
-      if (!nextPlayer.hp) return hidden;
+      if (!hidden.player.hp || hidden.winner) return hidden;
       if (current.turnIndex === 0) return write(hidden, "The computer is second in this round's initiative order.", { phase: "ai-ready", turnIndex: 1 });
       return advanceRound(hidden, settings.locations, "Both fighters have completed the round.", settings.houseRuleIds);
     });
@@ -4186,6 +4588,7 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards")
 
   const runAiTurn = () => setMatch((current) => {
     if (!current || current.phase !== "ai-ready" || current.winner || current.pendingChoice) return current;
+    if (current.mode === "boss-blitz") return runBossTurn(current, settings.locations, settings.houseRuleIds);
     const prepared = prepareAiTurn(current);
     if (prepared.pendingChoice) return prepared;
     if (hasUntargetableStatus(prepared.player.stage3cStatuses)) return finishAiTurn(prepared, "Smoke Bomb leaves the computer without a legal target this Yell.", settings.locations, settings.houseRuleIds);
@@ -4416,7 +4819,7 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards")
         ? `${defenseCard.name} blocks ${aiCard.name} and is discarded. Attack ${finalAttackPower} vs Defense ${defensePower}.`
         : `No Defense card was played; your standing DEF/Equipment blocks ${aiCard.name}. Attack ${finalAttackPower} vs Defense ${defensePower}.`;
     const resolved = write(current, `${tempoBonus ? "Tempo +1 Guard. " : ""}${message}${modifiers.length ? ` ${modifiers.join("; ")}.` : ""}`, { player: nextPlayer, ai: nextAi, pendingStrike: null, pendingChoice: null, pendingCombatContinuation: null, exchangeSequence: (current.exchangeSequence ?? 0) + 1, lastExchange, winner: !nextAi.hp ? "player" : nextPlayer.hp ? null : "ai" });
-    if (!nextPlayer.hp || !nextAi.hp) return resolved;
+    if (!resolved.player.hp || !resolved.ai.hp || resolved.winner) return resolved;
     const forcedTargetDiscard = hit ? targetDiscardOnHitCount(aiCard) : 0;
     if (forcedTargetDiscard && nextPlayer.hand.length) {
       const discardCount = Math.min(forcedTargetDiscard, nextPlayer.hand.length);
@@ -4490,7 +4893,7 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards")
     const attackPower = Math.max(0, baseAttackPower + postDefensePower.amount);
     const defenseModifier = locationDefenseModifier(location, defenseCard, current.ai, zone);
     const defenseCardModifier = defenseCard ? defenseCardRuleModifier(current.ai, current.player, defenseCard, card) : { value: 0, notes: [] as string[] };
-    const defensePower = Math.max(0, fighterStat(current.ai, "DEF") + armorModifier.value + stage3cIncomingAttackDefenseBonus(current.ai) + (defenseCard ? cardPower(defenseCard) + (current.ai.nextDefenseCardBonus ?? 0) + stage3cNextDefenseGuardBonus(current.ai) : 0) + defenseCardModifier.value + defenseModifier.value);
+    const defensePower = Math.max(0, fighterStat(current.ai, "DEF") + bossGuardFor(current.ai, zone, cardFor) + armorModifier.value + stage3cIncomingAttackDefenseBonus(current.ai) + (defenseCard ? cardPower(defenseCard) + (current.ai.nextDefenseCardBonus ?? 0) + stage3cNextDefenseGuardBonus(current.ai) : 0) + defenseCardModifier.value + defenseModifier.value);
     const hit = attackPower > defensePower;
     const rawDamage = hit && !incomingEquipmentResponse.preventAttackDamage ? Math.max(0, attackPower - defensePower + locationModifier.damage + fighterModifier.damage) : 0;
     const reduced = reduceNonCharacterDamageForFighter(current.ai, rawDamage);
@@ -4502,7 +4905,7 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards")
     nextPlayer.focus = Math.max(0, nextPlayer.focus - cardFocus(card));
     let nextAi: Board = { ...optionalReduced.board, hp: Math.max(0, optionalReduced.board.hp - damage), attacksReceivedThisRound: (optionalReduced.board.attacksReceivedThisRound ?? 0) + 1, combatDamageEventsThisRound: (optionalReduced.board.combatDamageEventsThisRound ?? 0) + (reduced.damage > 0 ? 1 : 0), damageTaken: optionalReduced.board.damageTaken + damage, wasHitSinceLastTurn: optionalReduced.board.wasHitSinceLastTurn || hit };
     const thresholdProtection = applyStructuredEquipmentThresholdProtection(nextAi, damage);
-    nextAi = thresholdProtection.board;
+    nextAi = spendBossGuard(thresholdProtection.board, zone, cardFor);
     nextAi = stage3cConsumeIncomingAttackStatuses(nextAi);
     const targetDebuff = hit ? applyTargetHitDebuffs(nextAi, card, { previousCardIsItem }) : { board: nextAi, notes: [] as string[] };
     nextAi = targetDebuff.board;
@@ -4549,7 +4952,7 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards")
     };
     const result = hit ? `Reversal! ${card.name} hits ${cardFor(current.ai.fighterId)?.name ?? "the computer"} for ${damage}.` : `Reversal! ${card.name} is blocked${defenseCard ? ` by ${defenseCard.name}` : " by base DEF"}.`;
     const resolved = write(current, `${result} Attack ${attackPower} vs Defense ${defensePower}.${modifiers.length ? ` ${modifiers.join("; ")}.` : ""}`, { player: nextPlayer, ai: nextAi, selectedAttackId: null, exchangeSequence: (current.exchangeSequence ?? 0) + 1, lastExchange, winner: nextAi.hp ? null : "player" });
-    if (!nextAi.hp) return resolved;
+    if (!resolved.ai.hp || resolved.winner) return resolved;
     if (current.reversalRemainingAiAttacks.length) return openAiStrike(resolved, current.reversalRemainingAiAttacks[0], current.reversalRemainingAiAttacks.slice(1), settings.tempo, settings.locations, settings.houseRuleIds);
     return finishAiTurn(resolved, "Computer finishes its Yell after surviving the Reversal paperwork.", settings.locations, settings.houseRuleIds);
   };
@@ -4591,7 +4994,25 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards")
     else if (!isPermanent(card)) playSupport(id);
   };
 
-  if (!match || !player || !ai || !playerFighter || !aiFighter) return <SetupView selectedId={selectedId} setSelectedId={setSelectedId} settings={settings} setSettings={setSettings} begin={begin} />;
+  // Presentation-only card motion (fold, crumple, draw, restock). Must run before the early return.
+  // Scene reveal (presentation only): the opening Location and every scene change take the stage once.
+  useEffect(() => {
+    if (!match || match.winner || !match.locationId || !settings.locations) return;
+    const seen = sceneSeenRef.current;
+    const serial = duelSerial.current;
+    if (seen && seen.serial === serial && seen.locationId === match.locationId) return;
+    const opening = !seen || seen.serial !== serial;
+    sceneSeenRef.current = { serial, locationId: match.locationId };
+    setSceneReveal({ key: Date.now(), locationId: match.locationId, previousId: opening ? null : seen?.locationId ?? null, round: match.round, opening });
+  }, [match?.locationId, match?.round, match?.winner, settings.locations]); // eslint-disable-line react-hooks/exhaustive-deps
+  const revealedScene = sceneReveal ? cardFor(sceneReveal.locationId) : null;
+  const sceneRevealElement = sceneReveal && revealedScene && !match?.winner ? <SceneReveal key={sceneReveal.key} card={revealedScene} art={artistUrl(revealedScene)} previousName={sceneReveal.previousId ? cardFor(sceneReveal.previousId)?.name : null} round={sceneReveal.round} opening={sceneReveal.opening} targetSelector=".playtest-shell--live .combat-stage-heading > button" reducedMotion={cardMotionDisabled(settings.motion)} onDone={() => setSceneReveal(null)} /> : null;
+  useCardMotion(liveShellRef, match && player ? { deck: player.deck, hand: player.hand, discard: player.discard, playArea: player.playArea, market: match.market } : null, settings.motion, duelSerial.current);
+  if (engineDuel && engineDuel.start !== "resume" && engineDuel.start.event?.kind === "kata" && engineDuel.start.event.id) return <Suspense fallback={<section className="mat-loading paper-stack" aria-live="polite">Setting up the mat…</section>}><KataMat key={engineDuel.key} problemId={engineDuel.start.event.id} guided={settings.guided} motion={settings.motion} /></Suspense>;
+  if (engineDuel && engineDuel.start !== "resume" && engineDuel.start.friends && engineDuel.start.restore) return <Suspense fallback={<section className="mat-loading paper-stack" aria-live="polite">Setting up the mat…</section>}><FriendMat key={engineDuel.key} saved={engineDuel.start.restore} meta={engineDuel.start.friends} viewSeat={engineDuel.start.viewSeat ?? 0} startKey={engineDuel.key} guided={settings.guided} motion={settings.motion} sprites={visualOn(loadExperimentSettings(), "fighter-sprites") ? {} : undefined} /></Suspense>;
+  if (engineDuel) return <Suspense fallback={<section className="mat-loading paper-stack" aria-live="polite">Setting up the mat…</section>}><QuickDuelMat key={engineDuel.key} start={engineDuel.start} startKey={engineDuel.key} rulesVersion={activeRulesRevision} difficulty={settings.difficulty} table={{ tempo: settings.tempo, locations: settings.locations, balancedMarket: settings.balancedMarket, houseRules: settings.houseRuleIds, ...(experimentsTableOption(loadExperimentSettings()) ? { experiments: experimentsTableOption(loadExperimentSettings()) } : {}) }} agentName={agentName} guided={settings.guided} motion={settings.motion} sprites={visualOn(loadExperimentSettings(), "fighter-sprites") ? {} : undefined} onExit={() => setEngineDuel(null)} onRematch={() => engineDuel.start !== "resume" && engineDuel.start.event ? setEngineDuel({ start: engineDuel.start, key: Date.now() }) : begin(engineDuel.start === "resume" ? { fighterId: selectedId } : { mode: engineDuel.start.mode === "dojo-drama" ? "boss-blitz" : engineDuel.start.mode ?? "quick-duel", fighterId: engineDuel.start.fighterId, team: engineDuel.start.team })} /></Suspense>;
+  if (clash) return <Suspense fallback={<section className="mat-loading paper-stack" aria-live="polite">Setting up the Clash table…</section>}><ClashTable key={clash.key} fighterId={clash.fighterId} opponents={clash.opponents} onExit={() => setClash(null)} onRematch={() => setClash({ ...clash, key: clash.key + 1 })} artFor={(card) => artistUrl(card as unknown as CardEntry)} fighterArtFor={(card) => fighterIllustrationUrl(card as unknown as CardEntry)} placeholder={cardPlaceholderUrl} reducedMotion={cardMotionDisabled(settings.motion)} difficulty={settings.difficulty} /></Suspense>;
+  if (!match || !player || !ai || !playerFighter || !aiFighter) return <SetupView selectedId={selectedId} setSelectedId={setSelectedId} settings={settings} setSettings={setSettings} begin={begin} mode={mode} setMode={setMode} goTo={goTo} />;
   const pendingAttack = match.selectedAttackId ? cardFor(match.selectedAttackId) : null;
   const currentLocation = cardFor(match.locationId);
   const comboOffer = match.comboOfferId ? cardFor(match.comboOfferId) : null;
@@ -4701,9 +5122,6 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards")
                   : match.pendingChoice?.kind === "post-block-cycle" ? `${cardFor(match.pendingChoice.sourceCardId)?.name ?? "This Equipment"} triggered after the Block. Exhaust it to draw ${match.pendingChoice.draw}, then choose ${match.pendingChoice.discard} discard${match.pendingChoice.discard === 1 ? "" : "s"}, or decline and continue combat.`
                     : match.pendingChoice?.kind === "ready-equipment" ? `${cardFor(match.pendingChoice.sourceCardId)?.name ?? "This effect"} can ready one exhausted Equipment card you control. You may decline.` : "Resolve the printed effect.";
   const effectChoiceCanSkip = Boolean(characterRuntimePending?.choice.optional) || match.pendingChoice?.kind === "equipment-purchase-card" || match.pendingChoice?.kind === "stage3c-trail-mix" || match.pendingChoice?.kind === "stage3c-discard-focus" || match.pendingChoice?.kind === "stage3c-sparring-junk" || (match.pendingChoice?.kind === "destroy-junk" && Boolean(match.pendingChoice.optional)) || match.pendingChoice?.kind === "prevent-combat-damage" || match.pendingChoice?.kind === "post-block-cycle" || match.pendingChoice?.kind === "discard-draw" || (match.pendingChoice?.kind === "deck-pick" && match.pendingChoice.optional) || (match.pendingChoice?.kind === "ready-equipment" && match.pendingChoice.optional);
-  const inspectedBoard = inspected
-    ? inspected.id === player.fighterId ? player : inspected.id === ai.fighterId ? ai : null
-    : null;
   const learnedComboStates = player.learnedCombos.map((id) => {
     const combo = cardFor(id);
     if (!combo) return null;
@@ -4748,10 +5166,15 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards")
 
   const winnerFighter = match.winner === "ai" ? aiFighter : playerFighter;
   const winnerArt = artistUrl(winnerFighter);
+  const playerHpPercent = Math.max(0, Math.min(100, player.hp / player.maxHp * 100));
+  const aiHpPercent = Math.max(0, Math.min(100, ai.hp / ai.maxHp * 100));
+  // Presentation only: explain an Initiate phase with nothing to equip instead of silently dimming the hand.
+  const initiateHasEquipment = player.hand.some((id) => { const card = cardFor(id); return Boolean(card && isPermanent(card)); });
+  const initiateIdle = match.phase === "player-initiate" && !match.pendingChoice && !match.pendingDiscard && !initiateHasEquipment;
   const phaseActionDock = !match.winner && <nav className={`playtest-action-dock dock-${match.phase}`} aria-label="Next legal action">
     <div>
       <span>{match.pendingDiscard ? "DISCARD" : match.phase === "player-initiate" ? "INITIATE" : match.phase === "player-yell" ? "YELL" : match.phase === "player-ascend" ? "ASCEND" : match.phase === "defense-window" ? "REACTION" : match.phase === "reversal-window" ? "REVERSAL" : "OPPONENT"}</span>
-      <b>{match.pendingDiscard ? "Choose a card from your hand" : match.phase === "player-initiate" ? "Equipment first" : match.phase === "player-yell" ? pendingAttack ? `${pendingAttack.name} selected` : `${player.attacksThisTurn} attack${player.attacksThisTurn === 1 ? "" : "s"} played · no cap` : match.phase === "player-ascend" ? `${player.focus} Focus · Market + Combo → Belt` : match.phase === "defense-window" ? `${match.pendingStrike?.zone} strike incoming` : match.phase === "reversal-window" ? pendingAttack ? `${pendingAttack.name} ready` : "Choose an Attack" : settings.autoAi ? "Clipboard thinking…" : "Computer is waiting"}</b>
+      <b>{match.pendingDiscard ? "Choose a card from your hand" : match.phase === "player-initiate" ? (initiateHasEquipment ? "Equipment first" : "Nothing to equip") : match.phase === "player-yell" ? pendingAttack ? `${pendingAttack.name} selected` : `${player.attacksThisTurn} attack${player.attacksThisTurn === 1 ? "" : "s"} played · no cap` : match.phase === "player-ascend" ? `${player.focus} Focus · Market + Combo → Belt` : match.phase === "defense-window" ? `${match.pendingStrike?.zone} strike incoming` : match.phase === "reversal-window" ? pendingAttack ? `${pendingAttack.name} ready` : "Choose an Attack" : settings.autoAi ? "Clipboard thinking…" : "Computer is waiting"}</b>
     </div>
     {match.phase === "player-initiate" && <button onClick={beginYell}>Proceed to Yell →</button>}
     {match.phase === "player-yell" && !match.pendingDiscard && <div className="dock-action-group">{pendingAttack && <button onClick={declareAttack}>Declare Attack →</button>}<button className={pendingAttack ? "dock-secondary" : ""} onClick={enterAscend}>{pendingAttack ? "Skip selected card · Ascend" : "Proceed to Ascend →"}</button></div>}
@@ -4761,44 +5184,48 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards")
     {match.phase === "ai-ready" && !settings.autoAi && <button onClick={runAiTurn}>Run computer turn →</button>}
   </nav>;
 
-  return <main className={`playtest-shell playtest-shell--live location-${locationTheme(currentLocation)} motion-${settings.motion} ${settings.guided ? "playtest-shell--guided" : ""} ${match.winner ? "playtest-shell--finished" : ""} shell`}><MobilePlaytestNotice />
+  return <main ref={liveShellRef} className={`playtest-shell playtest-shell--live mat-v3 location-${locationTheme(currentLocation)} motion-${settings.motion} ${settings.guided ? "playtest-shell--guided" : ""} ${match.winner ? "playtest-shell--finished" : ""}${matVfx?.screen === "impact" ? " ddb-vfx-screen-impact" : ""}${matVfx?.screen === "scene" ? " ddb-vfx-scene" : ""}${matVfx?.screen === "impact" ? ` ddb-vfx-screen-v${matVfx.id % 5}` : ""} shell`}>
+    {sceneRevealElement}
+    {matVfx && <><div className="playtest-vfx-layer" aria-hidden="true"><div className={`playtest-vfx-cue playtest-vfx-cue--combat playtest-vfx-cue--${matVfx.cueTone}`} style={{ "--cue-scale": matVfx.cueScale ?? 1 } as CSSProperties} key={matVfx.id}><strong>{matVfx.cue}</strong><small>{matVfx.announcement}</small></div>{matVfx.xp && <div className={`playtest-xp-pop playtest-xp-pop--${matVfx.xp.side}`} key={`xp-${matVfx.id}`}>+{matVfx.xp.amount} XP</div>}{matVfx.promotion && <div className={`playtest-belt-promotion playtest-belt-promotion--${matVfx.promotion.side}`} key={`promotion-${matVfx.id}`}><span>{matVfx.promotion.side === "player" ? "CERTIFICATION APPROVED" : "OPPONENT FILING"}</span><strong>{matVfx.promotion.belt} BELT</strong><small>{matVfx.promotion.previousBelt} → {matVfx.promotion.belt} · {matVfx.promotion.side === "player" ? "Your rank has advanced." : "The paperwork got taller."}</small></div>}</div><div className="playtest-vfx-announcer" role="status" aria-live="polite">{matVfx.announcement}</div></>}
+
     <header className="playtest-topbar battle-versus-hud">
-      <div className="battle-hud-fighter battle-hud-fighter--player">
-        <span>YOU · {belts[player.belt].name} BELT</span><b>{playerFighter.name}</b>
-        <div><strong>{player.hp}<small> / {player.maxHp} HP</small></strong><i role="progressbar" aria-label={`${playerFighter.name} health`} aria-valuemin={0} aria-valuemax={player.maxHp} aria-valuenow={player.hp}><em style={{ width: `${Math.max(0, Math.min(100, player.hp / player.maxHp * 100))}%` }} /></i></div>
+      <div className={`battle-hud-fighter battle-hud-fighter--player hp-tier-${healthTier(player.hp, player.maxHp)}`} style={{ "--hp-progress": `${playerHpPercent}%` } as CSSProperties}>
+        <span><small>YOU · {playerFighter.name}</small></span><b>{agentName}</b>
+        <div><strong>{player.hp}<small> HP</small></strong><i role="progressbar" aria-label={`${playerFighter.name} health`} aria-valuemin={0} aria-valuemax={player.maxHp} aria-valuenow={player.hp}><em style={{ width: `${playerHpPercent}%` }} /></i></div>
       </div>
       <div className="versus-center" aria-label={`Round ${match.round}`}><span>ROUND</span><b>{match.round}</b></div>
-      <div className="battle-hud-fighter battle-hud-fighter--ai">
-        <span>COMPUTER · {belts[ai.belt].name} BELT</span><b>{aiFighter.name}</b>
-        <div><strong>{ai.hp}<small> / {ai.maxHp} HP</small></strong><i role="progressbar" aria-label={`${aiFighter.name} health`} aria-valuemin={0} aria-valuemax={ai.maxHp} aria-valuenow={ai.hp}><em style={{ width: `${Math.max(0, Math.min(100, ai.hp / ai.maxHp * 100))}%` }} /></i></div>
+      <div className={`battle-hud-fighter battle-hud-fighter--ai hp-tier-${healthTier(ai.hp, ai.maxHp)}`} style={{ "--hp-progress": `${aiHpPercent}%` } as CSSProperties}>
+        <span><small>{match.mode === "boss-blitz" ? `BOSS · ${stageFor(ai).title}` : "COMPUTER"} · {aiFighter.name}</small></span><b>{match.mode === "boss-blitz" ? stageFor(ai).title.toUpperCase() : "COMPUTER"}</b>
+        <div><strong>{ai.hp}<small> HP</small></strong><i role="progressbar" aria-label={`${aiFighter.name} health`} aria-valuemin={0} aria-valuemax={ai.maxHp} aria-valuenow={ai.hp}><em style={{ width: `${aiHpPercent}%` }} /></i></div>
       </div>
     </header>
     {match.winner && <section className={`match-result paper-stack ${match.winner === "player" ? "is-victory" : "is-defeat"}`}>
-      {match.winner === "player" && <div className="victory-confetti" aria-hidden="true">{Array.from({ length: 28 }, (_, index) => <i style={{ left: `${(index * 37) % 100}%`, animationDelay: `${(index % 8) * .11}s`, animationDuration: `${2.45 + (index % 5) * .2}s` }} key={index} />)}</div>}
+      {match.winner === "player" && <VictoryTape />}
+      <div className="ko-slam" aria-hidden="true"><b>K.O.!</b><span>{match.winner === "player" ? "Opponent filed under defeated" : "You have been filed under defeated"}</span></div>
       <div className="victory-certificate">
         <div className="victory-stamp"><span>{match.winner === "player" ? "VICTORY" : "CLOSED"}</span><b>{match.winner === "player" ? "CERTIFIED" : "FIELD TEST"}</b></div>
         <div className="victory-fighter">
           <div className="victory-art-frame">{winnerArt ? <img src={winnerArt} alt={winnerFighter.name} /> : <NativeCardArt card={winnerFighter} />}<span>{match.winner === "player" ? "OFFICIAL WINNER" : "OFFICIAL PROBLEM"}</span></div>
           <div className="victory-copy"><span className="eyebrow">Department of Questionably Regulated Martial Arts</span><h2>{match.winner === "player" ? `${winnerFighter.name} remains standing!` : `${winnerFighter.name} wins the field test.`}</h2><p>{match.winner === "player" ? "Confetti has been authorized, the clipboard has been impressed against its will, and your victory has been filed in triplicate." : "The result has been stamped, disputed, and filed beneath a suspicious vending-machine receipt. An immediate rematch remains irresponsibly available."}</p><strong>{match.winner === "player" ? "CERTIFICATE OF EXCESSIVE COMPETENCE" : "NOTICE OF TEMPORARY MARTIAL INCONVENIENCE"}</strong></div>
         </div>
-        <div className="match-report"><b>{match.round}<small>ROUNDS</small></b><b>{player.damageDealt}<small>DAMAGE DEALT</small></b><b>{player.cardsBought}<small>CARDS BOUGHT</small></b><b>{player.learnedCombos.length}<small>COMBOS LEARNED</small></b></div>
-        <div className="victory-certificate-footer"><div className="victory-signature"><span>Certified by</span><b>Assistant Deputy Sensei, Filing Division</b><small>No one verified this signature.</small></div><div className="match-result-actions"><button className="button primary" onClick={() => begin(player.fighterId)}>Instant rematch →</button><button className="button ghost" onClick={() => setMatch(null)}>Choose another fighter</button></div></div>
+        <dl className="match-report"><div><dt>{match.round}</dt><dd>Rounds survived</dd></div><div><dt>{player.damageDealt}</dt><dd>Damage dealt</dd></div><div><dt>{player.cardsBought}</dt><dd>Cards acquired</dd></div><div><dt>{player.learnedCombos.length}</dt><dd>Combos learned</dd></div></dl>
+        <div className="victory-certificate-footer"><div className="victory-signature"><span>Certified by</span><b>Assistant Deputy Sensei, Filing Division</b><small>No one verified this signature.</small></div><div className="match-result-actions"><button className="button primary" onClick={() => begin(match.mode === "tag-team" || match.mode === "boss-blitz" ? { mode: match.mode, team: liveRoster(player).map((fighter) => fighter.fighterId) } : { fighterId: player.fighterId })}>Instant rematch →</button><button className="button ghost" onClick={() => setMatch(null)}>{match.mode === "tag-team" || match.mode === "boss-blitz" ? "Choose another team" : "Choose another fighter"}</button></div></div>
       </div>
     </section>}
-    <section className="playtest-arena">{settings.houseRuleIds.length > 0 && <div className="playtest-active-variants"><b>House rules active:</b>{QUICK_DUEL_HOUSE_RULES.filter((rule) => settings.houseRuleIds.includes(rule.id)).map((rule) => <span key={rule.id}>{rule.name}</span>)}</div>}
+    <section className="playtest-arena"><div className="mat-stage" aria-hidden="true">{currentLocation && artistUrl(currentLocation) && <img src={artistUrl(currentLocation)} alt="" decoding="async" />}<span className="mat-stage-burst" /><span className="mat-stage-curtain mat-stage-curtain--left" /><span className="mat-stage-curtain mat-stage-curtain--right" /><span className="mat-stage-floor" /></div>{settings.houseRuleIds.length > 0 && <div className="playtest-active-variants"><b>House rules active:</b>{QUICK_DUEL_HOUSE_RULES.filter((rule) => settings.houseRuleIds.includes(rule.id)).map((rule) => <span key={rule.id}>{rule.name}</span>)}</div>}
       <section className="playtest-table">
-        <div className="fighter-column fighter-column--player"><FighterPanel board={player} label="You" beltThresholds={beltThresholds} onInspect={(card) => setInspectedId(card.id)} onOpenCombo={() => setDeskView("combo")} /><LearnedComboRack states={learnedComboStates} onInspect={(card) => setInspectedId(card.id)} /></div>
+        <div className="fighter-column fighter-column--player">{(match.mode === "tag-team" || match.mode === "boss-blitz") && <RosterRail board={player} side="player" canTagNow={!match.winner && !match.pendingChoice && match.phase === "player-initiate" && canTag(player, true)} onTag={tagFighter} onNextIn={setNextIn} />}<FighterPanel board={player} label="You" vfxKind={matVfx?.player} vfxVariant={matVfx ? matVfx.id % 5 : undefined} beltThresholds={beltThresholds} onInspect={(card) => setInspectedId(card.id)} onOpenCombo={() => setDeskView("combo")} /><LearnedComboRack states={learnedComboStates} onInspect={(card) => setInspectedId(card.id)} /></div>
         <div className="combat-stage-column">
           <CombatStage match={match} currentLocation={currentLocation} selectedAttack={pendingAttack} turnCoach={turnCoach} guided={settings.guided} playerCards={player.playArea} aiCards={ai.playArea} onInspect={(card) => setInspectedId(card.id)} onDropCard={useHandCard} onOpenCoach={() => setCoachOpen(true)} />
           {match.phase === "ai-ready" && !match.winner && !settings.autoAi && <button className="button primary run-opponent-turn" onClick={runAiTurn}>Run computer turn →</button>}
           {match.phase === "ai-ready" && !match.winner && settings.autoAi && <span className="ai-thinking"><i /><i /><i /> Clipboard thinking</span>}
         </div>
-        <div className="fighter-column fighter-column--enemy"><FighterPanel board={ai} label="Computer" enemy beltThresholds={beltThresholds} onInspect={(card) => setInspectedId(card.id)} /></div>
+        <div className={`fighter-column fighter-column--enemy${match.mode === "boss-blitz" ? " fighter-column--boss" : ""}`}>{match.mode === "tag-team" && <RosterRail board={ai} side="ai" canTagNow={false} />}{match.mode === "boss-blitz" && <BossDossier board={ai} skipRound={Boolean(match.bossSkipRound)} />}<FighterPanel board={ai} label={match.mode === "boss-blitz" ? `Boss · ${stageFor(ai).title}` : "Computer"} enemy vfxKind={matVfx?.ai} vfxVariant={matVfx ? matVfx.id % 5 : undefined} beltThresholds={beltThresholds} onInspect={(card) => setInspectedId(card.id)} /></div>
       </section>
     </section>
     <section className="playtest-workspace playtest-workspace--hand">
-      <section className="hand-panel paper-stack">
-        <header><div><span className="eyebrow">Your hand · {player.hand.length} cards</span><h2>{match.pendingChoice ? "Resolve the Equipment decision" : match.pendingDiscard ? `Choose ${match.pendingDiscard.remaining} card to discard` : match.phase === "player-initiate" ? "Equip before the yelling starts" : match.phase === "defense-window" ? `Defend ${match.pendingStrike?.zone} or let it land` : match.phase === "reversal-window" ? "Return the favor immediately" : "Choose your next card"}</h2></div><div className="hand-counters"><span>Deck {player.deck.length}</span><span>Discard {player.discard.length}</span><span>Attacks played {player.attacksThisTurn}</span><span>Flow {player.flowUsedThisTurn ? "used" : "ready"}</span><span>Practice {player.defensePracticeUsed ? "used" : "ready"}</span><span>Habit {player.badHabitFocusUsed ? "used" : "ready"}</span></div>{phaseActionDock}</header>
+      <section className={`hand-panel paper-stack${initiateIdle ? " hand-panel--idle" : ""}`}>
+        <header><div><span className="eyebrow">Your hand · {player.hand.length} cards</span><h2>{match.pendingChoice ? "Resolve the Equipment decision" : match.pendingDiscard ? `Choose ${match.pendingDiscard.remaining} card to discard` : match.phase === "player-initiate" ? (initiateHasEquipment ? "Equip before the yelling starts" : "No Equipment in hand. Proceed to Yell.") : match.phase === "defense-window" ? `Defend ${match.pendingStrike?.zone} or let it land` : match.phase === "reversal-window" ? "Return the favor immediately" : "Choose your next card"}</h2></div><div className="hand-counters"><span>Deck {player.deck.length}</span><span>Discard {player.discard.length}</span><span>Attacks played {player.attacksThisTurn}</span><span>Flow {player.flowUsedThisTurn ? "used" : "ready"}</span><span>Practice {player.defensePracticeUsed ? "used" : "ready"}</span><span>Habit {player.badHabitFocusUsed ? "used" : "ready"}</span></div>{phaseActionDock}</header>
         {match.pendingDiscard && <div className="discard-choice-notice" role="status"><b>{cardFor(match.pendingDiscard.sourceCardId)?.name}</b><span>Select the card you want to discard. The engine will not choose for you.</span></div>}
         {equipmentReactions.length > 0 && <div className="equipment-reaction-strip" aria-label="Available Equipment reactions"><span>Equipment reactions</span>{equipmentReactions.map((item) => <button type="button" disabled={Boolean(match.pendingChoice)} onClick={() => activateEquipment(item.id)} key={item.id}><b>Exhaust {item.name}</b><small>{equipmentActivationSummary(item)}</small></button>)}</div>}
         {equipmentActions.length > 0 && <div className="equipment-reaction-strip equipment-trigger-strip" aria-label="Available Equipment actions"><span>Equipment actions</span>{equipmentActions.map((item) => <button type="button" disabled={Boolean(match.pendingChoice)} onClick={() => activateEquipment(item.id)} key={item.id}><b>Exhaust {item.name}</b><small>{equipmentActivationSummary(item)}</small></button>)}</div>}
@@ -4825,7 +5252,7 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards")
             || match.phase === "reversal-window" && canPlayCoreReactionItem(card, "onBlock", { sameOpponentAsBlockedAttack: true })
           );
           const canReverse = match.phase === "reversal-window" && attack && attackAllowed;
-          return <PlayCard key={`${id}-${index}`} card={card} selected={match.selectedAttackId === id} disabled={choosingEffect ? true : choosingDiscard ? false : match.phase === "defense-window" ? !(canDefend || canReactConsumable || canReactItem) : match.phase === "reversal-window" ? !canReverse : match.phase === "player-initiate" ? !canInitiate : !canUse} onClick={() => useHandCard(id)} onInspect={() => setInspectedId(id)} />;
+          return <PlayCard key={`${id}-${index}`} card={card} handIndex={index} handTotal={player.hand.length} selected={match.selectedAttackId === id} disabled={choosingEffect ? true : choosingDiscard ? false : match.phase === "defense-window" ? !(canDefend || canReactConsumable || canReactItem) : match.phase === "reversal-window" ? !canReverse : match.phase === "player-initiate" ? !canInitiate : !canUse} onClick={() => useHandCard(id)} onInspect={() => setInspectedId(id)} />;
         })}</div>
         {match.phase === "reversal-window" && pendingAttack?.zone?.includes("Any") && <div className="hand-context-strip"><span>Choose reversal zone</span><fieldset className="zone-picker"><legend className="sr-only">Reversal zone</legend>{["High", "Mid", "Low"].map((zone) => <button type="button" className={match.selectedZone === zone ? "is-selected" : ""} onClick={() => setMatch((current) => current ? { ...current, selectedZone: zone } : current)} key={zone}>{zone}</button>)}</fieldset></div>}
         {match.phase === "player-yell" && !match.pendingDiscard && pendingAttack && attackHasFlexibleZone(player, pendingAttack) && <div className="hand-context-strip"><span>Declare zone for {pendingAttack.name}</span><fieldset className="zone-picker"><legend className="sr-only">Attack zone</legend>{["High", "Mid", "Low"].map((zone) => <button type="button" className={match.selectedZone === zone ? "is-selected" : ""} onClick={() => setMatch((current) => current ? { ...current, selectedZone: zone } : current)} key={zone}>{zone}</button>)}</fieldset></div>}
@@ -4870,8 +5297,19 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards")
             <span className="eyebrow">Certification ledger</span><h3>{belts[player.belt].name} Belt · {player.xp} XP</h3>
             <p>{nextBelt ? <><b>Next: {nextBelt.name} · {nextBeltXp} XP.</b> {nextBelt.exam.summary} <em>{nextBelt.reward.summary}</em></> : "Every available Belt has been certified."}</p>
             <div className="belt-track">{belts.map((belt, index) => <span className={index <= player.belt ? "earned" : ""} key={belt.name} style={{ "--belt-rank": belt.color } as CSSProperties} title={`${belt.name} Belt · ${beltThresholds[index]} XP · ${belt.exam.title}`}>{belt.name.slice(0, 1)}</span>)}</div>
+            <TrainingStripeRack board={player} match={match} />
             <div className="belt-ledger-list">{belts.map((belt, index) => <article className={index === player.belt ? "is-current" : index < player.belt ? "is-earned" : ""} key={belt.name} style={{ "--belt-rank": belt.color } as CSSProperties}><span>{index < player.belt ? "✓" : index === player.belt ? "●" : index + 1}</span><div><b>{belt.name} Belt · {belt.exam.title}</b><small>{beltThresholds[index]} XP · {belt.exam.summary}</small><small>{belt.reward.summary}</small></div></article>)}</div>
-            {nextBelt && <button className="button primary" disabled={match.phase !== "player-ascend" || !canPromote} onClick={promote}>{canPromote && match.phase === "player-ascend" ? `Promote to ${nextBelt.name} →` : match.phase !== "player-ascend" ? "Promotion opens during Ascend" : !promotionAction.canUse ? "Belt Check action used · promotion next turn" : `${nextBelt.name}: ${nextBeltXp} XP + completed task`}</button>}
+            {nextBelt && (canPromote && match.phase === "player-ascend"
+              ? <button className="button primary" onClick={promote}>Promote to {nextBelt.name} →</button>
+              : <div className="belt-requirements" role="status" aria-label={`${nextBelt.name} Belt requirements`}>
+                <span>{nextBelt.name} Belt · requirements</span>
+                <ul>
+                  <li className={player.xp >= nextBeltXp ? "is-met" : ""}><i aria-hidden="true">{player.xp >= nextBeltXp ? "✓" : ""}</i>{nextBeltXp} XP <small>{player.xp} filed</small><b className="sr-only">{player.xp >= nextBeltXp ? " (met)" : " (not met)"}</b></li>
+                  <li className={playerTask ? "is-met" : ""}><i aria-hidden="true">{playerTask ? "✓" : ""}</i>Belt Exam task completed<b className="sr-only">{playerTask ? " (met)" : " (not met)"}</b></li>
+                  {match.phase !== "player-ascend" && <li className="is-note"><i aria-hidden="true">!</i>Promotion opens during Ascend</li>}
+                  {match.phase === "player-ascend" && !promotionAction.canUse && <li className="is-note"><i aria-hidden="true">!</i>Belt Check action used. Promotion next turn</li>}
+                </ul>
+              </div>)}
           </section>}
         </div>
         <footer className="ascend-desk-footer"><details><summary>Recent fight filings</summary><ol>{match.log.slice(0, 6).map((line, index) => <li key={`${line}-${index}`}>{line}</li>)}</ol></details>{match.phase === "player-ascend" && <div className="ascend-guide-actions">{deskView === "belt" && <button className="button ghost" onClick={() => setDeskView("market")}>← Previous review</button>}<div><small>{deskView === "belt" ? "Last stop. Hide clears any unspent Focus." : "Next: check Belt progress."}</small><button className="button primary ascend-next" onClick={advanceAscendReview}>{ascendNextLabel}</button></div></div>}</footer>
@@ -4880,25 +5318,7 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards")
     {match.pendingChoice && <div className="playtest-inspector-backdrop effect-choice-backdrop"><section className="effect-choice-dialog paper-stack" role="dialog" aria-modal="true" aria-labelledby="effect-choice-title"><span className="eyebrow">Printed effect · your decision</span><h2 id="effect-choice-title">{effectChoiceTitle}</h2><p>{effectChoicePrompt}</p><div className="effect-choice-options">{characterRuntimePending ? characterRuntimePending.choice.options.filter((option) => !["skip", "decline", "cancel"].includes(option)).map((option) => { const optionCard = cardFor(option); return <button type="button" onClick={() => resolveCharacterRuntimeChoice(option)} key={option}><span>CHARACTER ABILITY</span><b>{optionCard?.name ?? option}</b><small>{optionCard ? `${optionCard.catalogId} · ${optionCard.subtype || optionCard.cardType}` : "Resolve this option"}</small></button>; }) : match.pendingChoice?.kind === "stage3c-raffle" ? <><button type="button" onClick={() => resolveStage3CRaffle(true)}><span>BUY</span><b>{cardFor(match.pendingChoice.revealedCardId)?.name}</b><small>Pay {marketPriceFor(player, cardFor(match.pendingChoice.revealedCardId))} Focus</small></button><button type="button" onClick={() => resolveStage3CRaffle(false)}><span>PASS</span><b>PUT ON BOTTOM</b><small>Do not buy the reveal</small></button></> : match.pendingChoice?.kind === "stage3c-lucky-reveal" ? <><button type="button" onClick={() => resolveStage3CLucky(true)}><span>REACTION</span><b>USE LUCKY DUMPLING</b><small>Discard the reveal and replace it</small></button><button type="button" onClick={() => resolveStage3CLucky(false)}><span>PASS</span><b>KEEP REVEAL</b><small>Save Lucky Dumpling</small></button></> : match.pendingChoice?.kind === "stage3c-zone-ward" ? ["High", "Mid", "Low"].map((zone) => <button type="button" onClick={() => resolveStage3CZoneWard(zone)} key={zone}><span>PROTECT ZONE</span><b>{zone}</b><small>Next matching Attack gets -2 Power</small></button>) : match.pendingChoice?.kind === "stage3c-remove-negative" ? match.pendingChoice.stats.map((stat) => <button type="button" onClick={() => resolveStage3CNegative(stat)} key={stat}><span>REMOVE PENALTY</span><b>-{stat}</b><small>Remove one active temporary penalty</small></button>) : match.pendingChoice?.kind === "stage3c-remove-status" ? match.pendingChoice.statusIds.map((sourceEffectId) => { const status = player.stage3cStatuses?.find((candidate) => candidate.sourceEffectId === sourceEffectId); return <button type="button" onClick={() => resolveStage3CStatusRemoval(sourceEffectId)} key={sourceEffectId}><span>REMOVE STATUS</span><b>{status?.resolver ?? status?.effect ?? "Temporary status"}</b><small>{status ? `${status.effect}${status.amount ? ` ${status.amount > 0 ? "+" : ""}${status.amount}` : ""} · ${status.duration}` : sourceEffectId}</small></button>; }) : match.pendingChoice?.kind === "air-horn-reaction" ? <><button type="button" onClick={() => resolvePlayerAirHornChoice(true)}><span>REACTION</span><b>USE AIR HORN</b><small>Cancel {cardFor(match.pendingChoice.reactionCardId)?.name ?? "the Reaction"} before it resolves</small></button><button type="button" onClick={() => resolvePlayerAirHornChoice(false)}><span>PASS</span><b>ALLOW REACTION</b><small>Keep Air Horn in hand and resolve the announced Reaction</small></button></> : match.pendingChoice?.kind === "prevent-combat-damage" ? <button type="button" onClick={usePendingEquipmentChoice}><span>EXHAUST EQUIPMENT</span><b>Reduce damage</b><small>{match.pendingChoice.damage} → {Math.max(0, match.pendingChoice.damage - match.pendingChoice.reduce)} combat damage</small></button> : match.pendingChoice?.kind === "post-block-cycle" ? <button type="button" onClick={usePendingEquipmentChoice}><span>EXHAUST EQUIPMENT</span><b>Draw {match.pendingChoice.draw}</b><small>Then choose {match.pendingChoice.discard} discard{match.pendingChoice.discard === 1 ? "" : "s"}</small></button> : match.pendingChoice?.kind === "equipment-zone" ? ["High", "Mid", "Low"].map((zone) => <button type="button" onClick={() => chooseEquipmentZone(zone)} key={zone}><span>COMMIT ZONE</span><b>{zone}</b><small>Applies to the next Attack only</small></button>) : match.pendingChoice?.kind === "incoming-equipment-zone" ? ["High", "Mid", "Low"].map((zone) => <button type="button" onClick={() => chooseIncomingEquipmentZone(zone)} key={zone}><span>CALL ZONE</span><b>{zone}</b><small>{zone === match.pendingStrike?.zone ? "Matches the declared Attack" : "Does not match the declared Attack"}</small></button>) : pendingChoiceOptions.map((entry) => { const option = cardFor(entry.id); if (!option) return null; return <button type="button" onClick={() => resolvePendingChoice(entry.id, entry.source)} key={`${entry.source}-${entry.id}-${entry.index}`}><span>{entry.source === "discard" ? "DISCARD PILE" : entry.source === "deck" ? "REVEALED" : entry.source === "equipment" ? "EQUIPMENT" : "HAND"}</span><b>{option.name}</b><small>{option.catalogId} · {option.subtype || option.cardType}</small></button>; })}</div>{effectChoiceCanSkip && <footer><button className="button ghost" onClick={skipPendingChoice}>Skip this optional effect</button></footer>}</section></div>}
     {coachOpen && !match.winner && <div className="playtest-inspector-backdrop coach-backdrop" onMouseDown={(event) => event.target === event.currentTarget && setCoachOpen(false)}><section className="coach-dialog paper-stack" role="dialog" aria-modal="true" aria-labelledby="coach-dialog-title"><button className="modal-close" onClick={() => setCoachOpen(false)} aria-label="Close Decision Coach">×</button><span className="eyebrow">Decision coach · optional guidance</span><h2 id="coach-dialog-title">What should I do now?</h2><div className={`turn-coach turn-coach--${match.phase}`} aria-live="polite"><span>Recommended next step</span><p>{turnCoach}</p></div><div className="coach-dialog-actions"><button className="button primary" onClick={() => setCoachOpen(false)}>Back to the mat →</button><button className="button ghost" onClick={() => { setSettings({ ...settings, guided: false }); setCoachOpen(false); }}>Turn coach off</button></div><small>You can re-enable the Coach from the utility bar at any time.</small></section></div>}
     {logOpen && <div className="playtest-inspector-backdrop" onMouseDown={(event) => event.target === event.currentTarget && setLogOpen(false)}><section className="fight-log-dialog paper-stack" role="dialog" aria-modal="true" aria-labelledby="fight-log-title"><button className="modal-close" onClick={() => setLogOpen(false)} aria-label="Close Fight Log">×</button><span className="eyebrow">Department combat archive</span><h2 id="fight-log-title">Fight Log</h2><p>Newest filing first. Nobody has checked the handwriting.</p><div className="fight-log-groups">{groupedFightLog(match.log).map((group, groupIndex) => <section key={`${group.label}-${groupIndex}`}><h3>{group.label}</h3><ol>{group.lines.map((line, index) => <li key={`${line}-${index}`}><b>{group.lines.length - index}</b><span>{line}</span></li>)}</ol></section>)}</div></section></div>}
-    {inspected && inspectedBoard && <div className="playtest-inspector-backdrop" onMouseDown={(event) => event.target === event.currentTarget && setInspectedId(null)}>
-      <article className={`playtest-inspector paper-stack ${inspectorZoomed ? "is-zoomed" : ""} ${inspectedBoard ? "is-fighter-dossier" : ""}`} role="dialog" aria-modal="true" aria-labelledby="playtest-inspector-title">
-        <button className="modal-close" onClick={() => setInspectedId(null)} aria-label="Close Card Inspector">×</button>
-        <div className="inspector-heading">
-          <button type="button" className="inspector-card-visual" onClick={() => setInspectorZoomed((current) => !current)} aria-label={`${inspectorZoomed ? "Reduce" : "Magnify"} ${inspected.name}`}>
-            {artistUrl(inspected) ? <img src={artistUrl(inspected)} alt={inspected.name} /> : <NativeCardArt card={inspected} />}
-            <span>{inspectorZoomed ? "Return to dossier" : "Click card to zoom"}</span>
-          </button>
-          <div className="inspector-copy"><span className="eyebrow">{inspected.catalogId} · {inspected.cardType} · {inspected.subtype}</span><h2 id="playtest-inspector-title">{inspected.name}</h2><p>{inspected.flavorText}</p></div>
-        </div>
-        {inspectedBoard ? <dl className="fighter-inspector-stats">
-          <div><dt>ATK</dt><dd>{fighterStat(inspectedBoard, "ATK")}</dd></div><div><dt>DEF</dt><dd>{fighterStat(inspectedBoard, "DEF")}</dd></div><div><dt>SPD</dt><dd>{fighterStat(inspectedBoard, "Speed")}</dd></div><div><dt>XP</dt><dd>{inspectedBoard.xp}</dd></div><div><dt>Focus</dt><dd>{inspectedBoard.focus}</dd></div><div><dt>Belt</dt><dd>{belts[inspectedBoard.belt].name}</dd></div>
-        </dl> : <dl><div><dt>Focus Cost</dt><dd>{inspected.fpCost ?? "—"}</dd></div><div><dt>Focus Value</dt><dd>{inspected.focusValue ?? "—"}</dd></div><div><dt>Zone</dt><dd>{inspected.zone ?? "—"}</dd></div><div><dt>Timing</dt><dd>{inspected.timing ?? "—"}</dd></div></dl>}
-        <section className="inspector-rules"><span>Printed rules text</span><p>{inspected.rulesText ?? "No printed rules text."}</p></section>
-        {inspectedBoard && <section className="inspector-loadout"><header><div><span className="eyebrow">Current equipment</span><h3>Fighter loadout</h3></div><small>{inspectedBoard.equipment.length} equipped card{inspectedBoard.equipment.length === 1 ? "" : "s"} · {(inspectedBoard.exhaustedEquipment ?? []).length} exhausted</small></header><div className="inspector-loadout-grid">{LOADOUT_SLOTS.map((slot) => { const equipped = inspectedBoard.equipment.map(cardFor).filter((card): card is CardEntry => Boolean(card && equipmentSlotLabel(card) === slot)); return <article className={`equipment-slot ${equipped.length ? "is-filled" : ""}`} key={slot}><span>{slot}</span>{equipped.length ? <div>{equipped.map((item, index) => { const exhausted = isEquipmentExhausted(inspectedBoard, item.id); const plan = equipmentActivationPlan(item); const ownLoadout = inspectedBoard === player; const legalPhase = plan?.kind === "speed-cycle" ? match.phase === "player-initiate" || match.phase === "player-yell" : plan?.kind === "incoming-zone-penalty" || plan?.kind === "defense-guard" ? match.phase === "defense-window" : plan ? match.phase === "player-yell" : false; return <div className={`equipment-slot-control ${exhausted ? "is-exhausted" : ""}`} key={`${item.id}-${index}`}><button type="button" onClick={() => setInspectedId(item.id)}><span className="equipment-slot-art">{artistUrl(item) ? <img src={artistUrl(item)} alt="" /> : <NativeCardArt card={item} />}</span><b>{item.name}</b><small>{exhausted ? "EXHAUSTED" : "READY"} · {item.details?.Slot ? String(item.details.Slot) : item.subtype}</small></button>{ownLoadout && plan && <button type="button" className="equipment-activate" disabled={exhausted || !legalPhase || Boolean(match.pendingChoice)} onClick={() => activateEquipment(item.id)}>{exhausted ? "Exhausted" : legalPhase ? "Exhaust →" : plan?.kind === "incoming-zone-penalty" || plan?.kind === "defense-guard" ? "Use in Reaction" : "Use during Yell"}</button>}</div>; })}</div> : <em>Empty</em>}</article>; })}</div></section>}
-        <footer>{inspectedBoard ? "Click an equipped card to inspect it. " : `${cardEffectNote(inspected)} `}Click the card image to magnify it. Press Escape to close.</footer>
-      </article>
-    </div>}
-    {inspected && !inspectedBoard && <Suspense fallback={null}><CardInspector
+    {inspected && <Suspense fallback={null}><CardInspector
       card={inspected}
       imageUrl={artistUrl(inspected) ?? cardPlaceholderUrl}
       saved={savedCardIds.has(inspected.catalogId)}
@@ -4931,6 +5351,53 @@ function beltTaskMet(board: Board) {
   return false;
 }
 
+function TrainingStripeRack({ board, match }: { board: Board; match: Match }) {
+  const config = canonicalTrainingStripeConfig;
+  const state = trainingStripeState(board);
+  const spend = config.rule.spend;
+  const maxHeld = Math.max(0, Math.trunc(Number(config.rule.maxHeld) || 0));
+  const availability = quickDuelTrainingStripeHealingAvailability(match, "player", "belt-check");
+  const nextBelt = canonicalTrainingStripeBelts[board.belt + 1];
+  const hidden = !config.rule.enabled || !nextBelt;
+  const status = state.provisional
+    ? "XP cleared the desk. One provisional stripe is waiting for the Belt Check stamp."
+    : state.held > 0
+      ? `${state.held} stripe${state.held === 1 ? "" : "s"} held for recovery or a future certification.`
+      : "No stripes held. The belt has requested more paperwork.";
+  const recoveryLabel = spend?.enabled
+    ? `Spend ${availability.stripeCost} Stripe${availability.stripeCost === 1 ? "" : "s"} · Recover ${availability.healHp} HP`
+    : "Stripe recovery unavailable";
+  const recoveryNote = !spend?.enabled
+    ? "Recovery is disabled for this format."
+    : !availability.timingAllowed
+      ? "Recovery opens during your Belt Check."
+      : !availability.beltCheckAction.canUse
+        ? "Your Belt Check action is already filed this turn."
+        : availability.atFullHp
+          ? "Already at maximum HP. Keep the stripe."
+          : availability.spendableHeld < availability.stripeCost
+            ? "No finalized Stripe is available to spend."
+            : `Recover up to ${availability.healHp} HP without exceeding ${availability.maxHp} Max HP.`;
+
+  return <section className="training-stripe-rack" hidden={hidden} aria-live="polite" aria-label={`${state.held} of ${maxHeld} Training Stripes on ${belts[board.belt]?.name ?? "current"} Belt`}>
+    <div className="training-stripe-copy">
+      <span>Training Stripes</span>
+      <b><strong>{state.held}</strong> / <span>{maxHeld}</span></b>
+      <small>{status}</small>
+      <button type="button" className={`training-stripe-heal${availability.canSpend ? " is-ready" : ""}`} disabled={!availability.canSpend} onClick={() => window.dispatchEvent(new CustomEvent(QUICK_DUEL_TRAINING_STRIPE_HEAL_REQUEST_EVENT))}>
+        <span>{recoveryLabel}</span>
+        <small>{recoveryNote}</small>
+      </button>
+    </div>
+    <div className="training-belt-strip" aria-hidden="true">
+      <i className="training-belt-knot" />
+      <div className="training-stripe-slots">{Array.from({ length: maxHeld }, (_, index) => <i className={index < state.held ? "is-earned" : ""} data-training-stripe-slot={index + 1} key={index} />)}</div>
+      <i className="training-belt-tail training-belt-tail-a" />
+      <i className="training-belt-tail training-belt-tail-b" />
+    </div>
+  </section>;
+}
+
 function markCompletedTask(board: Board) {
   const next = board.belt + 1;
   if (!beltTaskMet(board) || board.completedTasks.includes(next)) return board;
@@ -4944,6 +5411,14 @@ function applyBeltPromotion(board: Board, beltIndex: number) {
 }
 
 function openAiStrike(current: Match, cardId: string, remainingAiAttacks: string[], useTempo: boolean, sceneChanges: boolean, houseRuleIds: readonly string[]) {
+  if (cardId === BOSS_NEXT_ATTACK) {
+    // Enraged second Boss Attack: reveal it only after the first has fully resolved (Ch. 14 step 6).
+    if (current.bossSkipRound || current.ai.hp <= 0 || current.winner) return finishAiTurn(current, "The Boss turn ends.", sceneChanges, houseRuleIds);
+    const reveal = revealBossAttack(current.ai, current.player, cardFor, shuffle);
+    if (!reveal.attackId) return finishAiTurn({ ...current, ai: reveal.boss, player: reveal.player }, "The Boss Arsenal runs dry this turn.", sceneChanges, houseRuleIds);
+    current = { ...current, ai: { ...reveal.boss, hand: [...reveal.boss.hand, reveal.attackId] }, player: reveal.player, log: [...[...reveal.log].reverse(), `Enraged: ${cardFor(current.ai.fighterId)?.name ?? "the Boss"} attacks again with ${cardFor(reveal.attackId)?.name ?? "a Boss Attack"}.`, ...current.log].slice(0, 32) };
+    cardId = reveal.attackId; useTempo = false;
+  }
   const card = cardFor(cardId);
   if (!card || weaponAttackBlocked(current.ai, card)) {
     const nextIndex = remainingAiAttacks.findIndex((candidateId) => {
@@ -4989,7 +5464,7 @@ function openAiStrike(current: Match, cardId: string, remainingAiAttacks: string
   const stage3cAttackBonus = stage3cAttackPowerBonus(activeEquipment.board, card, zone);
   const attackPower = Math.max(0, cardPower(card) + fighterStat(activeEquipment.board, "ATK") + activeEquipment.board.nextAttackBonus + stage3cAttackBonus + tempoBonus + locationModifier.power + fighterModifier.power + printedModifier.power + incomingModifier.power + activeEquipment.power);
   const consumedAttackBoard = stage3cConsumeAttackStatuses(activeEquipment.board, card, zone);
-  let nextAi = applyCardEffects({ ...consumedAttackBoard, hand: removeOne(current.ai.hand, card.id), playArea: [...current.ai.playArea, card.id], xp: current.ai.xp + 1, attacksThisTurn: current.ai.attacksThisTurn + 1, attackedThisRound: true, zonesPlayed: [...current.ai.zonesPlayed, zone], cardsThisTurn: [...current.ai.cardsThisTurn, card.id], nextAttackBonus: 0, nextAttackHasFlow: false, nextAttackAnyZone: false, nextAttackArmorPenalty: 0, tempo: tempoBonus ? false : current.ai.tempo, wasHitSinceLastTurn: current.ai.attacksThisTurn === 0 ? false : current.ai.wasHitSinceLastTurn, triggeredCombos: current.ai.triggeredCombos, comboTriggered: current.ai.comboTriggered }, card, "ai");
+  let nextAi = applyCardEffects({ ...consumedAttackBoard, hand: removeOne(current.ai.hand, card.id), playArea: [...current.ai.playArea, card.id], xp: current.ai.xp + (current.ai.isBoss ? 0 : 1), attacksThisTurn: current.ai.attacksThisTurn + 1, attackedThisRound: true, zonesPlayed: [...current.ai.zonesPlayed, zone], cardsThisTurn: [...current.ai.cardsThisTurn, card.id], nextAttackBonus: 0, nextAttackHasFlow: false, nextAttackAnyZone: false, nextAttackArmorPenalty: 0, tempo: tempoBonus ? false : current.ai.tempo, wasHitSinceLastTurn: current.ai.attacksThisTurn === 0 ? false : current.ai.wasHitSinceLastTurn, triggeredCombos: current.ai.triggeredCombos, comboTriggered: current.ai.comboTriggered }, card, "ai");
   const flowDraw = hasFlow && !current.ai.flowUsedThisTurn;
   if (flowDraw) nextAi = drawCards({ ...nextAi, flowUsedThisTurn: true }, 1);
   if (current.ai.flowAfterFirstAttack && current.ai.attacksThisTurn === 0) nextAi = { ...nextAi, flowAfterFirstAttack: false, nextAttackHasFlow: true };
@@ -4997,7 +5472,129 @@ function openAiStrike(current: Match, cardId: string, remainingAiAttacks: string
   return { ...current, player: { ...current.player, attacksReceivedThisRound: (current.player.attacksReceivedThisRound ?? 0) + 1, offTurnConsumablePlayed: false }, ai: nextAi, phase: "defense-window" as const, pendingChoice: pendingEquipmentResponse, pendingStrike: { cardId, zone, attackPower, damageModifier: locationModifier.damage + fighterModifier.damage, piercing: piercingModifier.value, blockedFocus: activeEquipment.blockedFocus, armorPenalty, conditionalCycle: conditionalCycle.draw || conditionalCycle.discard ? { draw: conditionalCycle.draw, discard: conditionalCycle.discard } : undefined, previousCardWasItem, damagePreventedAtDeclaration: incomingEquipmentResponse.preventAttackDamage, targetExhaustedAtDeclaration: Boolean(current.player.exhaustedEquipment?.length), modifierNotes: modifiers, remainingAiAttacks }, log: [`Computer declares ${card.name} to ${zone}. ${tempoBonus ? "Tempo adds +1. " : ""}${flowDraw ? "Flow draws 1 card. " : ""}${modifiers.length ? `${modifiers.join("; ")}. ` : ""}${pendingEquipmentResponse ? "Discard one card before Defense. " : ""}Choose one matching Defense or pass.`, ...current.log].slice(0, 32) };
 }
 
+// Tag Team knockout settle (Ch. 13, Ch. 16): a knocked-out active fighter is replaced by the
+// owner's chosen conscious benched fighter right after the effect that KO'd it; the side is
+// only defeated when its whole roster is down. One Scene Change follows if the game goes on.
+function settleRoster(match: Match, sceneChanges: boolean): Match {
+  if (match.mode !== "tag-team" && match.mode !== "boss-blitz") return match;
+  let next = match; const lines: string[] = []; let replaced = false;
+  for (const side of ["player", "ai"] as const) {
+    const result = knockOutActive(next[side]);
+    if (!result) continue;
+    next = { ...next, [side]: result.board };
+    const owner = side === "player" ? "Your" : "The computer's";
+    const fallen = cardFor(result.knockedOutId)?.name ?? "fighter";
+    if (result.replacementId) { replaced = true; lines.push(`K.O.! ${owner} ${fallen} is out and their Equipment is discarded. ${cardFor(result.replacementId)?.name ?? "A teammate"} tags in.`); }
+    else lines.push(`K.O.! ${owner} last fighter, ${fallen}, is out.`);
+  }
+  if (!lines.length) return match;
+  const playerStanding = isStanding(next.player); const aiStanding = isStanding(next.ai);
+  const winner: Match["winner"] = !aiStanding ? "player" : !playerStanding ? "ai" : next.blackBeltWinner ?? null;
+  let scene: Partial<Match> = {};
+  if (replaced && !winner && sceneChanges) {
+    const pool = next.locations.length ? next.locations : shuffle(quickDuelLocationPool.map((card) => card.id));
+    const locationId = pool.find((id) => id !== next.locationId) ?? next.locationId;
+    scene = { locationId, locations: pool.filter((id) => id !== locationId), nonHonorSceneChangedThisRound: true };
+    lines.push(`Scene Change: the fight spills into ${cardFor(locationId)?.name ?? "a new Location"}.`);
+  }
+  return { ...next, ...scene, winner, log: [...lines.reverse(), ...next.log].slice(0, 32) };
+}
+
+const BOSS_ARSENAL_IDS = cards.filter((card) => BOSS_RULES.arsenal.subtypes.includes(card.subtype ?? "")).map((card) => card.id);
+const BOSS_PROFILES = cards.filter((card) => card.subtype === "Boss Profile");
+
+function applyBossTableRules(previous: Match, next: Match): Match {
+  let match = next;
+  // Honor: the Boss's temporary DEF, Speed and once-per-round rule usage reset; a waiting Boss steps in.
+  if (match.round !== previous.round) match = { ...match, bossSkipRound: false, ai: { ...match.ai, bossTempDef: 0, tempSpeed: 0, bossRuleUsage: {} } };
+  // A Boss strike just resolved: apply the Boss Attack's printed hit/block effects and Profile rule.
+  const exchange = match.lastExchange;
+  if (exchange && match.exchangeSequence !== previous.exchangeSequence && exchange.actor === "ai") {
+    const attack = cardFor(exchange.attackCardId);
+    if (attack) {
+      const outcome = applyBossStrikeOutcome(match.ai, match.player, attack, exchange.outcome, Boolean(exchange.defenseCardId), cardFor);
+      match = { ...match, ai: outcome.boss, player: outcome.player, log: outcome.note ? [outcome.note, ...match.log].slice(0, 32) : match.log };
+    }
+  }
+  // Profile rules that watch what players do each round.
+  const rule = profileRule(match.ai, cardFor);
+  const fresh = match.player.cardsThisTurn.filter((id, index) => previous.player.cardsThisTurn[index] !== id && !previous.player.cardsThisTurn.includes(id));
+  const usage = { ...(match.ai.bossRuleUsage ?? {}) }; const notes: string[] = []; let ai = match.ai; let player = match.player;
+  for (const id of fresh) {
+    const card = cardFor(id); if (!card) continue;
+    if (rule === "boss.profile.kataDefense" && isKata(card) && !usage.kata) { usage.kata = true; ai = { ...ai, bossTempDef: (ai.bossTempDef ?? 0) + 1 }; notes.push("Boss Rule: your first Kata this round gives the Boss +1 DEF until the next Honor."); }
+    if (rule === "boss.profile.consumableHeal" && card.subtype === "Consumable" && !usage.consumable) { usage.consumable = true; ai = { ...ai, hp: Math.min(ai.maxHp, ai.hp + 2) }; notes.push("Boss Rule: your first Consumable this round heals the Boss 2 HP."); }
+    if (rule === "boss.profile.equipAttackPenalty" && isPermanent(card) && !usage.equip) { usage.equip = true; player = { ...player, nextAttackBonus: player.nextAttackBonus - 1 }; notes.push("Boss Rule: your first Equip this round gives your next Attack −1."); }
+  }
+  if (notes.length) match = { ...match, ai: { ...ai, bossRuleUsage: usage }, player, log: [...notes.reverse(), ...match.log].slice(0, 32) };
+  return match;
+}
+
+function runBossTurn(current: Match, sceneChanges: boolean, houseRuleIds: readonly string[]): Match {
+  if (current.bossSkipRound) return finishAiTurn(current, "The next Boss waits for the bell.", sceneChanges, houseRuleIds);
+  let boss = current.ai; let player = current.player; const lines: string[] = [];
+  const bossName = cardFor(boss.fighterId)?.name ?? "The Boss";
+  // Director Clipwell: the active player may discard 1 card; otherwise the first Boss Attack gets +1.
+  if (profileRule(boss, cardFor) === "boss.profile.startTurnDiscardOrPower") {
+    const junk = player.hand.find((id) => { const card = cardFor(id); return Boolean(card && [card.cardType, card.subtype, card.category].includes("Junk")); });
+    if (junk) { player = { ...player, hand: removeOne(player.hand, junk), discard: [...player.discard, junk] }; lines.push(`Boss Rule: you discard ${cardFor(junk)?.name ?? "a Junk card"} so the first Boss Attack gets no bonus.`); }
+    else { boss = { ...boss, nextAttackBonus: boss.nextAttackBonus + 1 }; lines.push("Boss Rule: you have no Junk to discard, so the first Boss Attack gets +1."); }
+  }
+  const reveal = revealBossAttack(boss, player, cardFor, shuffle);
+  lines.push(...reveal.log);
+  if (!reveal.attackId) return finishAiTurn({ ...current, ai: reveal.boss, player: reveal.player, log: [...lines.reverse(), ...current.log].slice(0, 32) }, `${bossName} reveals no Attack this turn.`, sceneChanges, houseRuleIds);
+  const attacks = bossAttacksAllowed(reveal.boss);
+  lines.push(`${bossName} attacks with ${cardFor(reveal.attackId)?.name ?? "a Boss Attack"}${attacks > 1 ? " (Enraged: two Attacks this turn)" : ""}.`);
+  const prepared: Match = { ...current, ai: { ...reveal.boss, hand: [reveal.attackId], cardsThisTurn: [], attacksThisTurn: 0, tempo: false }, player: reveal.player, log: [...lines.reverse(), ...current.log].slice(0, 32) };
+  return openAiStrike(prepared, reveal.attackId, attacks > 1 ? [BOSS_NEXT_ATTACK] : [], false, sceneChanges, houseRuleIds);
+}
+
+// The Boss never buys, learns, promotes or draws: file its played cards back into the Arsenal.
+function finishBossTurn(current: Match, line: string, sceneChanges: boolean, houseRuleIds: readonly string[]): Match {
+  const arsenal = current.ai.bossArsenal ?? { deck: [], discard: [] };
+  const spent = [...current.ai.playArea, ...current.ai.hand].filter((id) => BOSS_ARSENAL_IDS.includes(id));
+  const ai: Board = { ...current.ai, hand: [], playArea: [], discard: [], cardsThisTurn: [], attacksThisTurn: 0, bossArsenal: { ...arsenal, discard: [...arsenal.discard, ...spent] } };
+  const finished = settleBoss(settleRoster({ ...current, ai, log: [line, ...current.log].slice(0, 32) }, sceneChanges), sceneChanges);
+  if (finished.winner) return finished;
+  if (current.turnIndex === 0) {
+    const hostedFinished = withPlayerCharacterChoice(publishQuickDuelPlaytestLifecycleEvent(finished, "player", "onInitiate", quickDuelHostOperations, cardFor));
+    const player = applyInitiateCarryover(hostedFinished.player);
+    return { ...hostedFinished, player, phase: "player-initiate" as const, turnIndex: 1 as const, log: ["Your turn. Initiate begins now.", ...hostedFinished.log].slice(0, 32) };
+  }
+  return advanceRound(finished, sceneChanges, "The round closes. The Boss cracks its knuckles.", houseRuleIds);
+}
+
+// Stage victory (Ch. 14): +5 XP replacing the +2 KO award, heal the active fighter 8, Scene Change,
+// fresh Market row replacing the end-of-round refresh, next Boss for the next Honor.
+function settleBoss(match: Match, sceneChanges: boolean): Match {
+  if (match.mode !== "boss-blitz" || !match.ai.isBoss || match.ai.hp > 0 || match.bossDefeatedStage === match.ai.bossStage) return match;
+  const stage = stageFor(match.ai); const stageIndex = match.ai.bossStage ?? 0;
+  const bossName = cardFor(match.ai.fighterId)?.name ?? "The Boss";
+  const playerFighter = cardFor(match.player.fighterId)?.name ?? "Your fighter";
+  const heal = BOSS_RULES.stageVictory.healActiveHp;
+  // The strike that caused the KO already filed the normal +2 KO XP; the stage reward replaces it.
+  const player = { ...match.player, xp: match.player.xp + Math.max(0, BOSS_RULES.stageVictory.xp - 2), hp: match.player.hp > 0 ? Math.min(match.player.maxHp, match.player.hp + heal) : match.player.hp };
+  const lines = [`Stage cleared! ${bossName}, the ${stage.title}, is down. +${BOSS_RULES.stageVictory.xp} XP and ${playerFighter} recovers ${heal} HP.`];
+  if (isFinalStage(match.ai)) {
+    lines.push(match.styleVictory ? "Style Victory: you entered the Final Boss stage already at Black Belt." : "Scenario Victory: the Final Boss is defeated.");
+    return { ...match, player, winner: "player", bossDefeatedStage: stageIndex, log: [...lines.reverse(), ...match.log].slice(0, 32) };
+  }
+  const next = stageIndex + 1;
+  const ai = loadBossStage(match.ai, next, BOSS_ARSENAL_IDS, shuffle);
+  const marketState = refreshMarketRow(match.market, match.marketDeck, match.marketDiscard);
+  let scene: Partial<Match> = {};
+  if (sceneChanges) {
+    const pool = match.locations.length ? match.locations : shuffle(quickDuelLocationPool.map((card) => card.id));
+    const locationId = pool.find((id) => id !== match.locationId) ?? match.locationId;
+    scene = { locationId, locations: pool.filter((id) => id !== locationId), nonHonorSceneChangedThisRound: true };
+  }
+  lines.push(`Next up: ${cardFor(ai.fighterId)?.name ?? "a new challenger"}, the ${BOSS_RULES.stages[next].title} (${ai.hp} HP). They step in at the next Honor; the Market row is refreshed.`);
+  const styleVictory = next === BOSS_RULES.stages.length - 1 && player.belt === belts.length - 1;
+  return { ...match, ...marketState, ...scene, marketPurchasedThisRound: true, player, ai, winner: null, bossSkipRound: true, bossDefeatedStage: stageIndex, styleVictory: match.styleVictory || styleVictory, log: [...lines.reverse(), ...match.log].slice(0, 32) };
+}
+
 function finishAiTurn(initial: Match, line: string, sceneChanges: boolean, houseRuleIds: readonly string[]) {
+  if (initial.mode === "boss-blitz") return finishBossTurn(initial, line, sceneChanges, houseRuleIds);
   let current = initial;
   const ascendKataId = current.ai.hand.find((id) => {
     const card = cardFor(id);
@@ -5050,8 +5647,10 @@ function finishAiTurn(initial: Match, line: string, sceneChanges: boolean, house
   const kataHideAi = applyKataHideEffects(hostedHide.ai, "ai");
   const nextAi = playAreaCleanup(kataHideAi);
   const purchaseLog = `${ascendKata ? `Computer plays ${ascendKata.name} during Ascend. ` : ""}${purchasedCard ? `Computer buys ${purchasedCard.name}.` : "Computer buys nothing."}`;
-  const finished = { ...hostedHide, ai: nextAi, market, marketDeck, marketDiscard, marketPurchasedThisRound: current.marketPurchasedThisRound || Boolean(purchasedCard), winner: nextAi.hp ? current.winner : "player" as const, log: [purchaseLog, ...(promotionLog ? [promotionLog] : []), line, ...hostedHide.log].slice(0, 32) };
-  if (!nextAi.hp) return finished;
+  const blackBeltAi = current.mode === "tag-team" && aiAfterPurchase.belt === belts.length - 1 && current.ai.belt < belts.length - 1;
+  const finishedRaw = { ...hostedHide, ai: nextAi, market, marketDeck, marketDiscard, marketPurchasedThisRound: current.marketPurchasedThisRound || Boolean(purchasedCard), winner: blackBeltAi ? "ai" as const : nextAi.hp ? current.winner : "player" as const, ...(blackBeltAi ? { blackBeltWinner: "ai" as const } : {}), log: [purchaseLog, ...(promotionLog ? [promotionLog] : []), line, ...hostedHide.log].slice(0, 32) };
+  const finished = settleRoster(finishedRaw, sceneChanges);
+  if (!finished.ai.hp || finished.winner) return finished;
   if (current.turnIndex === 0) {
     const hostedFinished = withPlayerCharacterChoice(publishQuickDuelPlaytestLifecycleEvent(finished, "player", "onInitiate", quickDuelHostOperations, cardFor));
     const player = applyInitiateCarryover(hostedFinished.player);
@@ -5080,7 +5679,8 @@ function advanceRound(current: Match, sceneChanges: boolean, line: string, house
   const turnOrder: Match["turnOrder"] = playerFirst ? ["player", "ai"] : ["ai", "player"];
   const marketRefreshLabel = marketScramble ? "Market Scramble" : "Market Mercy";
   const marketNote = marketScramble ? "Market Scramble refreshes all seven slots." : current.marketPurchasedThisRound ? "The Shared Market remains in place." : "No one bought a card, so Market Mercy refreshes all seven slots.";
-  const advanced: Match = { ...current, ...marketState, player: initiatedPlayer, ai: initiatedAi, marketPurchasedThisRound: false, pendingDiscard: null, pendingChoice: hostedInitiate.pendingChoice ?? null, pendingCombatContinuation: null, locationId, locations: sceneChanges ? freshLocations.slice(1) : current.locations, round: nextRound, phase: playerFirst ? "player-initiate" as const : "ai-ready" as const, turnOrder, turnIndex: 0 as const, selectedAttackId: null, log: [`Honor ${nextRound}: ${cardFor(locationId)?.name ?? "Tournament Mat"} is active. Both fighters gain 1 XP and refresh Tempo. ${marketNote} ${playerFirst ? "You" : "Computer"} take initiative.`, line, ...current.log].slice(0, 32) };
+  // A new round always starts here, so a Boss waiting for the bell steps in now (it used to stay benched forever).
+  const advanced: Match = { ...current, ...marketState, player: initiatedPlayer, ai: initiatedAi, bossSkipRound: false, marketPurchasedThisRound: false, pendingDiscard: null, pendingChoice: hostedInitiate.pendingChoice ?? null, pendingCombatContinuation: null, locationId, locations: sceneChanges ? freshLocations.slice(1) : current.locations, round: nextRound, phase: playerFirst ? "player-initiate" as const : "ai-ready" as const, turnOrder, turnIndex: 0 as const, selectedAttackId: null, log: [`Honor ${nextRound}: ${cardFor(locationId)?.name ?? "Tournament Mat"} is active. Both fighters gain 1 XP and refresh Tempo. ${marketNote} ${playerFirst ? "You" : "Computer"} take initiative.`, line, ...current.log].slice(0, 32) };
   const lucky = initiatedPlayer.hand.map(cardFor).find((candidate): candidate is CardEntry => Boolean(candidate && candidate.catalogId === "DDB-CON-CORE-033"));
   if (!advanced.pendingChoice && sceneChanges && lucky && locationId !== current.locationId) { const message = `${cardFor(locationId)?.name ?? "A Location"} was revealed. Lucky Dumpling may replace it.`; return { ...advanced, pendingChoice: { kind: "stage3c-lucky-reveal", sourceCardId: lucky.id, revealKind: "location", revealedCardId: locationId } as PendingChoice, log: [message, ...advanced.log].slice(0, 32) }; }
   if (!advanced.pendingChoice && marketRefreshes && lucky) {

@@ -7,7 +7,16 @@ export type SitePage =
   | "cards"
   | "rulings"
   | "glossary"
-  | "search";
+  | "lab"
+  | "settings"
+  | "collection"
+  | "cases"
+  | "personnel"
+  | "kata"
+  | "duel"
+  | "replay"
+  | "search"
+  | "daily";
 
 export type RulingsTab = "official" | "house";
 
@@ -20,7 +29,16 @@ export type SiteRoute =
   | { page: "cards"; cardId?: string }
   | { page: "rulings"; tab?: RulingsTab; query?: string }
   | { page: "glossary"; term?: string }
-  | { page: "search"; query?: string };
+  | { page: "lab" }
+  | { page: "settings" }
+  | { page: "collection" }
+  | { page: "cases" }
+  | { page: "personnel" }
+  | { page: "kata" }
+  | { page: "duel"; code?: string }
+  | { page: "replay"; code?: string }
+  | { page: "search"; query?: string }
+  | { page: "daily" };
 
 const SITE_PAGES = new Set<SitePage>([
   "home",
@@ -31,7 +49,16 @@ const SITE_PAGES = new Set<SitePage>([
   "cards",
   "rulings",
   "glossary",
+  "lab",
+  "settings",
+  "collection",
+  "cases",
+  "personnel",
+  "kata",
+  "duel",
+  "replay",
   "search",
+  "daily",
 ]);
 
 const listeners = new Set<(route: SiteRoute) => void>();
@@ -50,6 +77,12 @@ const nonEmpty = (value: string | undefined) => value?.trim() || undefined;
 
 const fallbackRoute = (): SiteRoute => ({ page: "home" });
 
+// The game page keeps its internal id ("playtest": data-app-route, styles, lazy chunk) but its public
+// address is #play.
+const PLAY_HASH_PAGE = "play";
+const LEGACY_PLAY_HASH_PAGE = "playtest";
+const LEGACY_PLAY_HASH = /^#\/*playtest(?:[/?].*)?$/i;
+
 export function parseRoute(location: string): SiteRoute {
   const rawHash = location.includes("#") ? location.slice(location.indexOf("#") + 1) : location.replace(/^#/, "");
   const raw = rawHash.replace(/^#/, "").replace(/^\/+|\/+$/g, "");
@@ -64,6 +97,10 @@ export function parseRoute(location: string): SiteRoute {
     const cardId = nonEmpty(parts[0]);
     return cardId ? { page: "cards", cardId } : { page: "cards" };
   }
+
+  // The game lives at #play. Old #playtest links and bookmarks (with or without a trailing path) still land
+  // on it; readRoute() rewrites them to #play in the address bar.
+  if (page === PLAY_HASH_PAGE || page === LEGACY_PLAY_HASH_PAGE) return { page: "playtest" };
 
   // Legacy House Rules links pre-date the unified Rulings view.
   if (page === "house-rules") {
@@ -95,6 +132,15 @@ export function parseRoute(location: string): SiteRoute {
       const term = nonEmpty(parts[0]);
       return term ? { page: "glossary", term } : { page: "glossary" };
     }
+    case "lab": return { page: "lab" };
+    case "settings": return { page: "settings" };
+    case "collection": return { page: "collection" };
+    case "cases": return { page: "cases" };
+    case "personnel": return { page: "personnel" };
+    case "kata": return { page: "kata" };
+    case "duel": { const code = nonEmpty(parts.join("/")); return code ? { page: "duel", code } : { page: "duel" }; }
+    case "replay": { const code = nonEmpty(parts.join("/")); return code ? { page: "replay", code } : { page: "replay" }; }
+    case "daily": return { page: "daily" };
     case "search": {
       const query = nonEmpty(parts.join("/"));
       return query ? { page: "search", query } : { page: "search" };
@@ -109,7 +155,7 @@ export function parseRoute(location: string): SiteRoute {
 export function serializeRoute(route: SiteRoute): string {
   switch (route.page) {
     case "home": return "#home";
-    case "playtest": return "#playtest";
+    case "playtest": return `#${PLAY_HASH_PAGE}`;
     case "quickstart": return "#quickstart";
     case "story": return "#story";
     case "rules": return `#rules${route.chapterId ? `/${encodePart(route.chapterId)}` : ""}${route.chapterId && route.sectionId ? `/${encodePart(route.sectionId)}` : ""}`;
@@ -119,12 +165,24 @@ export function serializeRoute(route: SiteRoute): string {
       return `#rulings/${tab}${route.query ? `/${encodePart(route.query)}` : ""}`;
     }
     case "glossary": return `#glossary${route.term ? `/${encodePart(route.term)}` : ""}`;
+    case "lab": return "#lab";
+    case "settings": return "#settings";
+    case "collection": return "#collection";
+    case "cases": return "#cases";
+    case "personnel": return "#personnel";
+    case "kata": return "#kata";
+    case "duel": return `#duel${route.code ? `/${encodePart(route.code)}` : ""}`;
+    case "replay": return `#replay${route.code ? `/${encodePart(route.code)}` : ""}`;
+    case "daily": return "#daily";
     case "search": return `#search${route.query ? `/${encodePart(route.query)}` : ""}`;
   }
 }
 
 export function readRoute(): SiteRoute {
   if (typeof window === "undefined") return fallbackRoute();
+  if (LEGACY_PLAY_HASH.test(window.location.hash)) {
+    window.history.replaceState(window.history.state, "", serializeRoute({ page: "playtest" }));
+  }
   return parseRoute(window.location.hash);
 }
 
@@ -203,6 +261,15 @@ export const topLevelRoute = (page: SitePage): SiteRoute => {
     case "cards": return { page: "cards" };
     case "rulings": return { page: "rulings", tab: "official" };
     case "glossary": return { page: "glossary" };
+    case "lab": return { page: "lab" };
+    case "settings": return { page: "settings" };
+    case "collection": return { page: "collection" };
+    case "cases": return { page: "cases" };
+    case "personnel": return { page: "personnel" };
+    case "kata": return { page: "kata" };
+    case "duel": return { page: "duel" };
+    case "replay": return { page: "replay" };
+    case "daily": return { page: "daily" };
     case "search": return { page: "search" };
   }
 };

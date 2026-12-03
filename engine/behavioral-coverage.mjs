@@ -46,8 +46,13 @@ function setConditionValue(game, player, opponent, context, effect, condition) {
     if (expected) while (player.hand.length >= opponent.hand.length) opponent.hand.push(game.cardInstance(player.character));
     else while (player.hand.length < opponent.hand.length) player.hand.push(game.cardInstance(player.character));
   }
-  else if (["alternateZone", "attackZone", "incomingZones", "attackZones", "incomingAttackZone"].includes(kind)) context.zone = Array.isArray(expected) ? expected[0] : expected;
+  else if (["alternateZone", "attackZone", "incomingZones", "attackZones", "incomingAttackZone", "defenseZone"].includes(kind)) context.zone = Array.isArray(expected) ? expected[0] : expected;
+  else if (kind === "firstLowAttackThisTurn") { context.zone = expected ? "Low" : context.zone; context.firstAttackInZoneThisTurn = Boolean(expected); }
+  else if (kind === "equipmentTagAny") context.sourceCard = { ...context.sourceCard, tags: [...new Set([...(context.sourceCard?.tags ?? []), ...(Array.isArray(expected) ? expected : [expected])])] };
+  else if (kind === "isSlowest") { if (expected) opponent.speed = player.speed + 1; }
+  else if (kind === "selfSpeedAtLeast") player.speed = Math.max(player.speed, atLeast);
   else if (kind === "armedEquipmentZoneMatched") context.sourceCard.zone = context.zone;
+  else if (kind === "resolvedCardType") context.resolvedCard = cardWithType(game.data, expected, player.character);
   else if (kind === "sourceExhausted") {
     if (expected) { if (!player.equipment.includes(context.sourceCard)) player.equipment.push(context.sourceCard); if (!player.exhaustedEquipment.includes(context.sourceCard.instanceId)) player.exhaustedEquipment.push(context.sourceCard.instanceId); }
     else player.exhaustedEquipment = player.exhaustedEquipment.filter((id) => id !== context.sourceCard?.instanceId);
@@ -129,7 +134,8 @@ function setConditionValue(game, player, opponent, context, effect, condition) {
   else if (kind === "attackUsesEquipmentTagAny") context.attackCard = { ...context.attackCard, tags: [...new Set([...(context.attackCard?.tags ?? []), ...(Array.isArray(expected) ? expected : [expected])])] };
   else if (kind === "sourceArmorHelpedBlock") context.block = expected ? 1 : 0;
   else if (kind === "firstArmorBlockThisRound") player.turnStats.armorBlocksThisRound = expected ? 0 : 1;
-  else if (kind === "currentAttackIsNormal") context.attackCard = { ...context.attackCard, tags: expected ? (context.attackCard?.tags ?? []).filter((tag) => tag !== "Reversal") : [...new Set([...(context.attackCard?.tags ?? []), "Reversal"])] };
+  else if (kind === "currentAttackIsNormal") context.isReversal = !(expected ?? true);
+  else if (kind === "playedAsReversal" || kind === "attackIsReversal") context.isReversal = Boolean(expected ?? true);
   else if (kind === "hasNotAttackedThisTurn") player.attackCount = expected ? 1 : 2;
   else if (kind === "firstHighAttackThisTurn") { player.attackCount = expected ? 1 : 2; context.zone = expected ? "High" : "Low"; }
   else if (kind === "afterOpponentCommitsDefense") context.defensePlayed = Boolean(expected);

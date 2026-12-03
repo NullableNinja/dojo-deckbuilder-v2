@@ -1,8 +1,9 @@
 "use client";
 
-import { Component, type ErrorInfo, type ReactNode } from "react";
+import { Component, useEffect, useRef, useState, type ErrorInfo, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import cardEffectsJson from "./data/card-effects.json";
+import { FieldDataPanel } from "./field-data";
 
 type CardEntry = {
   id: string;
@@ -75,9 +76,75 @@ export type CardInspectorProps = {
   onPrevious?: () => void;
   onNext?: () => void;
   onClose: () => void;
+  /** Flip the printed card in when the Dossier opens or pages. Off for game tables. */
+  reveal?: boolean;
+  /** Host-supplied panels: where the card comes from, cards to read next, and an overlay on the printed card. */
+  provenance?: ReactNode;
+  related?: ReactNode;
+  stageOverlay?: ReactNode;
 };
 
 const effectRegistry = cardEffectsJson as unknown as CardEffectRegistry;
+
+type InspectorPaging = { onPrevious?: () => void; onNext?: () => void; previousDisabled?: boolean; nextDisabled?: boolean };
+
+function useInspectorDialog(onClose: () => void, paging: InspectorPaging = {}) {
+  const dialogRef = useRef<HTMLElement>(null);
+  const onCloseRef = useRef(onClose);
+  const pagingRef = useRef(paging);
+  pagingRef.current = paging;
+  onCloseRef.current = onClose;
+
+  useEffect(() => {
+    const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const bodyOverflow = document.body.style.overflow;
+    const bodyPaddingRight = document.body.style.paddingRight;
+    const scrollbarGap = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+    document.body.style.overflow = "hidden";
+    if (scrollbarGap) {
+      const currentPadding = Number.parseFloat(window.getComputedStyle(document.body).paddingRight) || 0;
+      document.body.style.paddingRight = `${currentPadding + scrollbarGap}px`;
+    }
+    const firstControl = dialogRef.current?.querySelector<HTMLElement>("button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])");
+    (firstControl ?? dialogRef.current)?.focus({ preventScroll: true });
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+      if ((event.key === "ArrowLeft" || event.key === "ArrowRight") && !event.altKey && !event.ctrlKey && !event.metaKey) {
+        const target = event.target as HTMLElement | null;
+        if (target?.closest("input, textarea, select, [contenteditable='true']")) return;
+        const { onPrevious, onNext, previousDisabled, nextDisabled } = pagingRef.current;
+        const step = event.key === "ArrowLeft" ? (!previousDisabled ? onPrevious : undefined) : (!nextDisabled ? onNext : undefined);
+        if (step) {
+          event.preventDefault();
+          step();
+        }
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const controls = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>("button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])") ?? [])
+        .filter((element) => element.getAttribute("aria-hidden") !== "true");
+      if (!controls.length) { event.preventDefault(); dialogRef.current?.focus(); return; }
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !dialogRef.current?.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && (document.activeElement === last || !dialogRef.current?.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = bodyOverflow;
+      document.body.style.paddingRight = bodyPaddingRight;
+      if (previouslyFocused?.isConnected) previouslyFocused.focus({ preventScroll: true });
+    };
+  }, []);
+
+  return dialogRef;
+}
 
 const TRIGGER_LABELS: Record<string, string> = {
   passive: "Always active",
@@ -257,24 +324,41 @@ class CardInspectorErrorBoundary extends Component<CardInspectorBoundaryProps, C
 
   render() {
     if (!this.state.failed) return this.props.children;
-    return createPortal(
-      <div className="universal-card-inspector-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && this.props.onClose()}>
-        <article className="universal-card-inspector" role="alertdialog" aria-modal="true" aria-labelledby="universal-card-inspector-error-title">
-          <button className="card-inspector-close" type="button" onClick={this.props.onClose} aria-label="Close card inspector">×</button>
-          <section className="card-inspector-details">
-            <header className="card-inspector-title-block">
-              <span className="eyebrow">Dojo Dossier recovery</span>
-              <h2 id="universal-card-inspector-error-title">The filing cabinet jammed.</h2>
-              <p className="card-inspector-flavor">This card could not be rendered, but the rest of the dojo is still standing.</p>
-            </header>
-            <aside className="card-inspector-rules"><span>Recovery</span><p>Close this Dossier and try the card again. The failure has been contained so it cannot blank the entire Playtest.</p></aside>
-            <button type="button" className="button primary" onClick={this.props.onClose}>Return to the dojo</button>
-          </section>
-        </article>
-      </div>,
-      document.body,
-    );
+    return <CardInspectorErrorDialog onClose={this.props.onClose} />;
   }
+}
+
+function CardInspectorErrorDialog({ onClose }: { onClose: () => void }) {
+  const dialogRef = useInspectorDialog(onClose);
+  return createPortal(
+    <div className="universal-card-inspector-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
+      <article ref={dialogRef} className="universal-card-inspector" role="alertdialog" aria-modal="true" aria-labelledby="universal-card-inspector-error-title" tabIndex={-1}>
+        <button className="card-inspector-close" type="button" onClick={onClose} aria-label="Close card inspector">×</button>
+        <section className="card-inspector-details">
+          <header className="card-inspector-title-block">
+            <span className="eyebrow">Dojo Dossier recovery</span>
+            <h2 id="universal-card-inspector-error-title">The filing cabinet jammed.</h2>
+            <p className="card-inspector-flavor">This card could not be rendered, but the rest of the dojo is still standing.</p>
+          </header>
+          <aside className="card-inspector-rules"><span>Recovery</span><p>Close this Dossier and try the card again. The failure has been contained so it cannot blank the entire Playtest.</p></aside>
+          <button type="button" className="button primary" onClick={onClose}>Return to the dojo</button>
+        </section>
+      </article>
+    </div>,
+    document.body,
+  );
+}
+
+/** A FILED stamp sits on saved cards; it slams down only when the card is saved while you watch. */
+function useFiledStamp(cardId: string, saved: boolean) {
+  const previous = useRef({ cardId, saved });
+  const [fresh, setFresh] = useState(false);
+  useEffect(() => {
+    const justFiled = previous.current.cardId === cardId && !previous.current.saved && saved;
+    previous.current = { cardId, saved };
+    setFresh(justFiled);
+  }, [cardId, saved]);
+  return fresh;
 }
 
 function CardInspectorContent({
@@ -292,7 +376,13 @@ function CardInspectorContent({
   onPrevious,
   onNext,
   onClose,
+  reveal = false,
+  provenance,
+  related,
+  stageOverlay,
 }: CardInspectorProps) {
+  const dialogRef = useInspectorDialog(onClose, { onPrevious, onNext, previousDisabled, nextDisabled });
+  const freshlyFiled = useFiledStamp(card.catalogId, saved);
   const resolvedEffectEntry = effectEntry ?? effectRegistry.cards?.[card.catalogId];
   const resolvedEffectRevision = effectRevision ?? effectRegistry.rulesRevision ?? effectRegistry.rulesVersion;
   const statPairs = Object.entries(card.stats ?? {});
@@ -307,7 +397,7 @@ function CardInspectorContent({
   ].filter((entry): entry is string[] => Boolean(entry));
 
   return createPortal(<div className="universal-card-inspector-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-    <article className="universal-card-inspector" role="dialog" aria-modal="true" aria-labelledby="universal-card-inspector-title" tabIndex={-1}>
+    <article ref={dialogRef} className="universal-card-inspector" role="dialog" aria-modal="true" aria-labelledby="universal-card-inspector-title" tabIndex={-1}>
       <button className="card-inspector-close" type="button" onClick={onClose} aria-label="Close card inspector">×</button>
       <nav className="card-inspector-nav" aria-label="Browse cards">
         <button type="button" onClick={onPrevious} disabled={previousDisabled} aria-label={previousDisabled ? "No previous card" : `Previous card: ${previousName}`}><span aria-hidden="true">←</span><span><small>Previous</small><b>{previousDisabled ? "First card" : previousName}</b></span></button>
@@ -318,7 +408,11 @@ function CardInspectorContent({
       <div className="card-inspector-layout">
         <section className="card-inspector-card-stage" aria-label={`${card.name} card image`}>
           <div className="card-inspector-card-wrap">
-            <img src={imageUrl} alt={card.name} decoding="async" />
+            <span className={`card-inspector-print${reveal ? " is-revealing" : ""}`} key={reveal ? card.catalogId : undefined}>
+              <img src={imageUrl} alt={card.name} decoding="async" />
+              {saved && <span className={`card-inspector-filed${freshlyFiled ? " is-fresh" : ""}`} aria-hidden="true">Filed<small>Dojo Binder</small></span>}
+            </span>
+            {stageOverlay}
             <button type="button" className={`card-inspector-star${saved ? " is-saved" : ""}`} aria-pressed={saved} aria-label={saved ? `Remove ${card.name} from Dojo Binder` : `Add ${card.name} to Dojo Binder`} title={saved ? "Remove from Dojo Binder" : "Add to Dojo Binder"} onClick={onToggleSaved}>{saved ? "★" : "☆"}</button>
           </div>
           <p>Click the star to {saved ? "remove this card from" : "save this card to"} your Dojo Binder.</p>
@@ -332,6 +426,7 @@ function CardInspectorContent({
           </header>
 
           <div className="card-inspector-badges"><span>{card.deck}</span>{card.lineage && <span>{card.lineage}</span>}{card.category && <span>{card.category}</span>}</div>
+          {provenance}
 
           {(primaryFacts.length > 0 || statPairs.length > 0) && <section className="card-inspector-facts" aria-label="Card statistics">
             {primaryFacts.map(([label, value]) => <div key={label}><span>{label}</span><strong>{value}</strong></div>)}
@@ -346,6 +441,8 @@ function CardInspectorContent({
             {buildPaths.length > 0 && <div><span>Build paths</span><p>{buildPaths.map((path) => <b key={path}>{path}</b>)}</p></div>}
           </section>}
 
+          <FieldDataPanel catalogId={card.catalogId} />
+          {related}
           <DesignNotes card={card} entry={resolvedEffectEntry} />
         </section>
       </div>
