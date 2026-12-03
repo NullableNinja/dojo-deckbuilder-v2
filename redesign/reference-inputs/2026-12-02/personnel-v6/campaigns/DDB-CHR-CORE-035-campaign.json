@@ -1,0 +1,763 @@
+{
+  "id": "campaign-035",
+  "title": "Working As Unintended",
+  "status": "proposed",
+  "nodes": [
+    {
+      "id": "035-chapter-1",
+      "order": 1,
+      "title": "One Roll Is Not a Sample",
+      "opponentId": "DDB-CHR-CORE-029",
+      "scene": "Ronin challenges the evidence behind an automatic rank reduction. The two run an exhibition and compare results.",
+      "introLineId": "DDB-CHR-CORE-035-v3-091",
+      "victoryLineId": "DDB-CHR-CORE-035-v3-094",
+      "defeatLineId": "DDB-CHR-CORE-035-v3-097",
+      "requiresNode": null,
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "035-chapter-1",
+        "preMatch": [
+          {
+            "id": "035-chapter-1-setup",
+            "kind": "narration",
+            "text": "Ronin points to a single lucky result on the data sheet. The hammer is already halfway raised.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "035-chapter-1-opponent-intro",
+            "kind": "dialogue",
+            "text": "One roll is not proof of divine intervention. If it were, I'd own a temple.",
+            "speakerId": "DDB-CHR-CORE-029",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "035-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "035-chapter-1-hero-intro",
+            "kind": "dialogue",
+            "text": "I require data, not whatever that hat is doing.",
+            "speakerId": "DDB-CHR-CORE-035",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-035-v3-091",
+            "delivery": "spoken"
+          },
+          {
+            "id": "035-chapter-1-opponent-followup",
+            "kind": "dialogue",
+            "text": "If you decide I'm cheating because of one die, we should probably put your hammer on the same sample size.",
+            "speakerId": "DDB-CHR-CORE-029",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "035-chapter-1",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "035-chapter-1-hero-victory",
+            "kind": "dialogue",
+            "text": "Repeatable evidence. How irritatingly useful.",
+            "speakerId": "DDB-CHR-CORE-035",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-035-v3-094",
+            "delivery": "spoken"
+          },
+          {
+            "id": "035-chapter-1-opponent-victory",
+            "kind": "dialogue",
+            "text": "There. Uncertainty acknowledged. My dice feel less personally persecuted.",
+            "speakerId": "DDB-CHR-CORE-029",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "035-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "035-chapter-1-hero-payoff",
+            "kind": "dialogue",
+            "text": "Agreed. One win does not establish an exploit. I have written that sentence in ink too large to ignore.",
+            "speakerId": "DDB-CHR-CORE-035",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "035-chapter-1",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "035-chapter-1-advance",
+            "kind": "action",
+            "text": "They preserve the result and distinguish random outcomes from unfair rules.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "035-chapter-1-hero-defeat",
+            "kind": "dialogue",
+            "text": "Fine. One loss is not a trend either.",
+            "speakerId": "DDB-CHR-CORE-035",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-035-v3-097",
+            "delivery": "spoken"
+          },
+          {
+            "id": "035-chapter-1-opponent-defeat",
+            "kind": "dialogue",
+            "text": "Collect another sample, chief. Don't delete the one you disliked.",
+            "speakerId": "DDB-CHR-CORE-029",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "035-chapter-1",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "035-chapter-2"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "035-chapter-1",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "035-chapter-2",
+      "order": 2,
+      "title": "The Unclassifiable Technique",
+      "opponentId": "DDB-CHR-CORE-010",
+      "scene": "Doodle's living improvisation is tagged as illegal because it lacks a template; Nerfhammer agrees to observe before ruling.",
+      "introLineId": "DDB-CHR-CORE-035-v3-092",
+      "victoryLineId": "DDB-CHR-CORE-035-v3-095",
+      "defeatLineId": "DDB-CHR-CORE-035-v3-098",
+      "requiresNode": "035-chapter-1",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "035-chapter-2",
+        "preMatch": [
+          {
+            "id": "035-chapter-2-setup",
+            "kind": "narration",
+            "text": "Doodle draws an attack pose that has no approved template and looks suspiciously like a dancing comma.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "035-chapter-2-opponent-intro",
+            "kind": "dialogue",
+            "text": "I didn't break the rules. I broke the outline. The outline had it coming.",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "035-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "035-chapter-2-hero-intro",
+            "kind": "dialogue",
+            "text": "I have no category for that elbow. Proceed.",
+            "speakerId": "DDB-CHR-CORE-035",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-035-v3-092",
+            "delivery": "spoken"
+          },
+          {
+            "id": "035-chapter-2-opponent-followup",
+            "kind": "dialogue",
+            "text": "You want me to have the same elbow as the other drawings? That sounds like a really bad character creator.",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "035-chapter-2",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "035-chapter-2-hero-victory",
+            "kind": "dialogue",
+            "text": "A new move is not necessarily a bug. Noted.",
+            "speakerId": "DDB-CHR-CORE-035",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-035-v3-095",
+            "delivery": "spoken"
+          },
+          {
+            "id": "035-chapter-2-opponent-victory",
+            "kind": "dialogue",
+            "text": "Finally! My eyebrow has been declared legal in three jurisdictions!",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "035-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "035-chapter-2-hero-payoff",
+            "kind": "dialogue",
+            "text": "Patch note: elbow retained. Creative expression is not a bug. The hammer gets a tiny hat. Apparently.",
+            "speakerId": "DDB-CHR-CORE-035",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "035-chapter-2",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "035-chapter-2-advance",
+            "kind": "action",
+            "text": "Nerfhammer records the observed technique instead of deleting the fighter's identity.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "035-chapter-2-hero-defeat",
+            "kind": "dialogue",
+            "text": "Keep the sketchbook. I will strike out the citation.",
+            "speakerId": "DDB-CHR-CORE-035",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-035-v3-098",
+            "delivery": "spoken"
+          },
+          {
+            "id": "035-chapter-2-opponent-defeat",
+            "kind": "dialogue",
+            "text": "Don't erase the test. I'll draw another version and we can compare.",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "035-chapter-2",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "035-chapter-3"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "035-chapter-2",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "035-chapter-3",
+      "order": 3,
+      "title": "The Great Un-Nerf",
+      "opponentId": "DDB-CHR-CORE-034",
+      "scene": "The Collector brings the original and copied rank records. The hammer challenges the resale scheme publicly.",
+      "introLineId": "DDB-CHR-CORE-035-v3-093",
+      "victoryLineId": "DDB-CHR-CORE-035-v3-096",
+      "defeatLineId": "DDB-CHR-CORE-035-v3-099",
+      "requiresNode": "035-chapter-2",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "035-chapter-3",
+        "preMatch": [
+          {
+            "id": "035-chapter-3-setup",
+            "kind": "narration",
+            "text": "The Collector brings the sale register. Several belts have been revoked before their owners received notice.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "035-chapter-3-opponent-intro",
+            "kind": "dialogue",
+            "text": "I bought the belts legally. That is not the same as buying them decently.",
+            "speakerId": "DDB-CHR-CORE-034",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "035-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "035-chapter-3-hero-intro",
+            "kind": "dialogue",
+            "text": "I am going to nerf a policy. Stand clear of the paperwork.",
+            "speakerId": "DDB-CHR-CORE-035",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-035-v3-093",
+            "delivery": "spoken"
+          },
+          {
+            "id": "035-chapter-3-opponent-followup",
+            "kind": "dialogue",
+            "text": "These are the originals and these are the copied ranks. The price of the copied ones went up when the originals were revoked.",
+            "speakerId": "DDB-CHR-CORE-034",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "035-chapter-3",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "035-chapter-3-hero-victory",
+            "kind": "dialogue",
+            "text": "The fraudulent clause is gone. Your rank is yours.",
+            "speakerId": "DDB-CHR-CORE-035",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-035-v3-096",
+            "delivery": "spoken"
+          },
+          {
+            "id": "035-chapter-3-opponent-victory",
+            "kind": "dialogue",
+            "text": "The sale ends here. I will return the ones with living owners.",
+            "speakerId": "DDB-CHR-CORE-034",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "035-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "035-chapter-3-hero-payoff",
+            "kind": "dialogue",
+            "text": "Reversal approved. I am nerfing the only part of this system that was actually overperforming: greed.",
+            "speakerId": "DDB-CHR-CORE-035",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "035-chapter-3",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "035-chapter-3-advance",
+            "kind": "action",
+            "text": "They restore the ordinary review process and stop automatic revocations.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "035-chapter-3-hero-defeat",
+            "kind": "dialogue",
+            "text": "I lost the bout. The copied clause still goes to review.",
+            "speakerId": "DDB-CHR-CORE-035",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-035-v3-099",
+            "delivery": "spoken"
+          },
+          {
+            "id": "035-chapter-3-opponent-defeat",
+            "kind": "dialogue",
+            "text": "We can settle another round. The belts remain frozen from sale.",
+            "speakerId": "DDB-CHR-CORE-034",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "035-chapter-3",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "035-ending"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "035-chapter-3",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    }
+  ],
+  "openingLineId": "DDB-CHR-CORE-035-v3-090",
+  "endingLineId": "DDB-CHR-CORE-035-v3-100",
+  "reward": "Character foil (proposed; no gameplay bonus)",
+  "scriptVersion": 6,
+  "format": "linear_three_encounter_micro_campaign",
+  "contentStatus": "proposed_script_ready_for_review",
+  "estimatedPresentationSeconds": {
+    "opening": [
+      6,
+      12
+    ],
+    "preMatch": [
+      15,
+      25
+    ],
+    "victory": [
+      12,
+      22
+    ],
+    "defeat": [
+      6,
+      12
+    ],
+    "ending": [
+      6,
+      12
+    ],
+    "excludesCombat": true
+  },
+  "presentationPolicy": {
+    "advance": "tap_to_advance; optional auto-advance",
+    "skip": "allow skipping or replaying all story scenes",
+    "loss": "play defeat beats, then retry same node or exit; no irreversible story state change",
+    "match": "existing duel engine, no new combat rules, effects, unlocks or difficulty changes",
+    "sceneArt": "one still per bookend and encounter; reuse encounter still for intro, victory and defeat; no other art required",
+    "caption": "Narrator text and captions render in UI, never baked into image",
+    "mobile": "use object-fit contain; no hard crop; optional blurred fill behind letterbox"
+  },
+  "openingScene": {
+    "id": "035-opening",
+    "imageId": "035-opening",
+    "beats": [
+      {
+        "id": "035-opening-narration",
+        "kind": "narration",
+        "text": "Nerfhammer is offered a rule that lets him mark anybody overtuned. He spends a delightful five minutes before noticing a beginner on the list.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "035-opening-hero",
+        "kind": "dialogue",
+        "text": "A copied rule says I can nerf a human being. That's not a rule.",
+        "speakerId": "DDB-CHR-CORE-035",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-035-v3-090",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "endingScene": {
+    "id": "035-ending",
+    "imageId": "035-ending",
+    "beats": [
+      {
+        "id": "035-ending-narration",
+        "kind": "narration",
+        "text": "Nerfhammer hangs his weapon beside an actual approval form. He is permitted to hit things, but not edit people with it.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "035-ending-hero",
+        "kind": "dialogue",
+        "text": "I have submitted a patch for myself. The hammer stays.",
+        "speakerId": "DDB-CHR-CORE-035",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-035-v3-100",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "artwork": [
+    {
+      "id": "035-opening",
+      "campaignId": "campaign-035",
+      "sceneType": "opening",
+      "title": "Opening",
+      "assetPath": "campaigns/035/035-opening.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "opening"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-035",
+          "name": "The Nerfhammer",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/the-nerfhammer.webp",
+          "repositoryPath": "app/assets/fighters/the-nerfhammer.webp",
+          "localFilename": "the-nerfhammer.webp",
+          "gitBlobSha": "40c7387ee6cbf5474e0fd6cd4e3b83445087a795"
+        }
+      ],
+      "visualBrief": "Rules office, Viking-like fighter with giant down-arrow hammer, duplicated balance notices and one beginner's record.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Rules office, Viking-like fighter with giant down-arrow hammer, duplicated balance notices and one beginner's record.\n\nCOMPOSITION: Establishing narrative tableau that shows the initiating problem, with the protagonist as the focus. Visually readable without words.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- The Nerfhammer: Horned helmet, red tunic, beard, fur-lined boots and enormous hammer stamped with a yellow down arrow. Literal personification of a balance nerf.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Versioned fictional patch notes and before/after claims; no actual balancing changes. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "035-chapter-1",
+      "campaignId": "campaign-035",
+      "sceneType": "encounter",
+      "title": "One Roll Is Not a Sample",
+      "assetPath": "campaigns/035/035-chapter-1.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-035",
+          "name": "The Nerfhammer",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/the-nerfhammer.webp",
+          "repositoryPath": "app/assets/fighters/the-nerfhammer.webp",
+          "localFilename": "the-nerfhammer.webp",
+          "gitBlobSha": "40c7387ee6cbf5474e0fd6cd4e3b83445087a795"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-029",
+          "name": "Ronin Reroll",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/ronin-reroll.webp",
+          "repositoryPath": "app/assets/fighters/ronin-reroll.webp",
+          "localFilename": "ronin-reroll.webp",
+          "gitBlobSha": "250cb473d605a236b208f5ca9aad8f67ba3251cf"
+        }
+      ],
+      "visualBrief": "Testing table, Ronin and hammer-wielding Viking, simple dice and evidence charts.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Testing table, Ronin and hammer-wielding Viking, simple dice and evidence charts.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- The Nerfhammer: Horned helmet, red tunic, beard, fur-lined boots and enormous hammer stamped with a yellow down arrow. Literal personification of a balance nerf.\n- Ronin Reroll: Straw hat, patched blue robes and rust-red vest, floating dice, dice cup, sword and colored dice hanging from belt.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Versioned fictional patch notes and before/after claims; no actual balancing changes. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "035-chapter-2",
+      "campaignId": "campaign-035",
+      "sceneType": "encounter",
+      "title": "The Unclassifiable Technique",
+      "assetPath": "campaigns/035/035-chapter-2.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-035",
+          "name": "The Nerfhammer",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/the-nerfhammer.webp",
+          "repositoryPath": "app/assets/fighters/the-nerfhammer.webp",
+          "localFilename": "the-nerfhammer.webp",
+          "gitBlobSha": "40c7387ee6cbf5474e0fd6cd4e3b83445087a795"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-010",
+          "name": "Doodle Bopper",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/doodle-bopper.webp",
+          "repositoryPath": "app/assets/fighters/doodle-bopper.webp",
+          "localFilename": "doodle-bopper.webp",
+          "gitBlobSha": "d1ed562a93e099e57aaad17bb4e529758416a873"
+        }
+      ],
+      "visualBrief": "Art practice mat, living ruled-paper Doodle and Nerfhammer, wild crayon sketches and template sheet.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Art practice mat, living ruled-paper Doodle and Nerfhammer, wild crayon sketches and template sheet.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- The Nerfhammer: Horned helmet, red tunic, beard, fur-lined boots and enormous hammer stamped with a yellow down arrow. Literal personification of a balance nerf.\n- Doodle Bopper: Living notebook-paper doodle, lined skin, crayon hair, blue colored-in gi with red X/O, tape patches, paperclip belt buckle.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Versioned fictional patch notes and before/after claims; no actual balancing changes. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "035-chapter-3",
+      "campaignId": "campaign-035",
+      "sceneType": "encounter",
+      "title": "The Great Un-Nerf",
+      "assetPath": "campaigns/035/035-chapter-3.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-035",
+          "name": "The Nerfhammer",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/the-nerfhammer.webp",
+          "repositoryPath": "app/assets/fighters/the-nerfhammer.webp",
+          "localFilename": "the-nerfhammer.webp",
+          "gitBlobSha": "40c7387ee6cbf5474e0fd6cd4e3b83445087a795"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-034",
+          "name": "The Belt Collector",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/the-belt-collector.webp",
+          "repositoryPath": "app/assets/fighters/the-belt-collector.webp",
+          "localFilename": "the-belt-collector.webp",
+          "gitBlobSha": "bafc66cae821994c1170a58fb2574ad5fb5a9a1a"
+        }
+      ],
+      "visualBrief": "Public audit mat, Belt Collector wrapped in belts and Viking with down-arrow hammer, return rack and original register.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Public audit mat, Belt Collector wrapped in belts and Viking with down-arrow hammer, return rack and original register.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- The Nerfhammer: Horned helmet, red tunic, beard, fur-lined boots and enormous hammer stamped with a yellow down arrow. Literal personification of a balance nerf.\n- The Belt Collector: Barefoot, balding man wearing a rainbow of martial-arts belts wound around his body; black belt over the rest. The collection is his armor, not a trophy cabinet.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Versioned fictional patch notes and before/after claims; no actual balancing changes. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "035-ending",
+      "campaignId": "campaign-035",
+      "sceneType": "ending",
+      "title": "Ending",
+      "assetPath": "campaigns/035/035-ending.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "ending"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-035",
+          "name": "The Nerfhammer",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/the-nerfhammer.webp",
+          "repositoryPath": "app/assets/fighters/the-nerfhammer.webp",
+          "localFilename": "the-nerfhammer.webp",
+          "gitBlobSha": "40c7387ee6cbf5474e0fd6cd4e3b83445087a795"
+        }
+      ],
+      "visualBrief": "Rules office, Nerfhammer beside wall-mounted hammer and signed review checklist, satisfied scowl.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Rules office, Nerfhammer beside wall-mounted hammer and signed review checklist, satisfied scowl.\n\nCOMPOSITION: Warm, ironic closing tableau emphasizing the changed situation and visual payoff. Keep the protagonist recognizable and the key prop prominent.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- The Nerfhammer: Horned helmet, red tunic, beard, fur-lined boots and enormous hammer stamped with a yellow down arrow. Literal personification of a balance nerf.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Versioned fictional patch notes and before/after claims; no actual balancing changes. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    }
+  ],
+  "scriptCounts": {
+    "encounters": 3,
+    "artPrompts": 5,
+    "newOpponentDialogue": 12,
+    "existingHeroDialogue": 11,
+    "totalDialogueCues": 26,
+    "narrativeCues": 8,
+    "totalBeats": 34,
+    "newHeroDialogue": 3
+  },
+  "rewardStatus": "Proposed character foil, no gameplay bonus; approval and implementation required.",
+  "presentation": {
+    "id": "presentation-035",
+    "style": "Versioned fictional patch notes and before/after claims; no actual balancing changes.",
+    "assetPolicy": "text_and_existing_portraits_first",
+    "useExistingSceneArt": true,
+    "requiredNewImages": 0,
+    "intertitles": {
+      "opening": "Proposed patch: insufficient evidence",
+      "nodes": {
+        "035-chapter-1": "Log 1 · One Roll Is Not a Sample",
+        "035-chapter-2": "Log 2 · The Unclassifiable Technique",
+        "035-chapter-3": "Log 3 · The Great Un-Nerf"
+      },
+      "ending": "Correction: own the error",
+      "postCredits": "Sample request."
+    },
+    "allowSkip": true,
+    "respectReducedMotion": true,
+    "mode": "shared_story_runner_theme",
+    "mechanicalEffect": false,
+    "templateId": "terminal"
+  },
+  "postCredits": {
+    "id": "035-post-credits",
+    "unlock": {
+      "kind": "campaign_completed",
+      "fighterId": "DDB-CHR-CORE-035"
+    },
+    "optional": true,
+    "replayable": true,
+    "imageId": "035-ending",
+    "fallback": "existing_portrait_and_text",
+    "beats": [
+      {
+        "id": "035-post-credits-01",
+        "speakerId": null,
+        "kind": "narration",
+        "text": "A complaint alleges the hammer is too loud. He asks C-07 for a sample size, then puts a felt pad under it.",
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      }
+    ],
+    "newArtworkRequired": false,
+    "relatedCaseFileIds": [
+      "case-belt-auction"
+    ]
+  },
+  "rewardContract": {
+    "status": "proposed_cosmetic_only",
+    "existingRewardLabel": "Character foil (proposed; no gameplay bonus)",
+    "grantOnce": true,
+    "unlockOn": "final_victory_committed",
+    "requiresEngineApproval": true,
+    "gameplayBonus": false
+  },
+  "caseFileIds": [
+    "case-belt-auction"
+  ],
+  "caseClues": [
+    {
+      "caseFileId": "case-belt-auction",
+      "incidentId": "incident-belt-auction",
+      "nodeId": "035-chapter-3",
+      "accountId": "incident-belt-auction-account-035",
+      "unlock": {
+        "kind": "campaign_node_completed",
+        "fighterId": "DDB-CHR-CORE-035",
+        "nodeId": "035-chapter-3"
+      },
+      "presentation": "optional_text_clue_after_win",
+      "newArtworkRequired": false
+    }
+  ]
+}

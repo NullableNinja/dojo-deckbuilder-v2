@@ -1,0 +1,96 @@
+{
+  "version": "paper-fu-combat-v2-playtest-01",
+  "status": "provisional_playtest_proposal_not_canonical_or_implemented",
+  "date": "2026-12-02",
+  "authorization": "User requested archive reconciliation and explicitly selected Draft provisional playtest defaults. Numerical/timing choices below are proposals for inspection, not final approval.",
+  "sources": {
+    "combatDirection": "redesign/reference-inputs/2026-12-02/command-center-v2/Dojo_Deckbuilder_AI_Roadmap_v2.md#COM-01..04",
+    "personnel": "redesign/reference-inputs/2026-12-02/personnel-v6/roster.json",
+    "legacyCore": "content/rules.json v2.3",
+    "boundedStatuses": "redesign/defenses/status-reference.json",
+    "additionalStatuses": "redesign/full-library/design-contract.json newBoundedStatuses"
+  },
+  "preserve": [
+    "H.I.Y.A.H., Focus economy, XP/Belt rules, legal zones, one Defense per strike, current-Speed Tempo once/round, nonchaining normal Reversal, first-Flow Attack draw, equipment slots and fighter-specific printed abilities unless explicitly called out in a reviewed migration.",
+    "All41 fighter identities, portraits, stats and printed abilities remain byte-locked. Compatibility rulings are proposals outside the fighter records.",
+    "Approved tinted Material/paper/felt card look, card-only cast, existing art, 1536x1152 independent-art canvas and original/rebuilt comparisons.",
+    "Established bounded status definitions supersede harsher workbook experiments; no entire-turn Attack ban, four-stack poison DOT, indefinite status lock or automatic extra Reversal is restored."
+  ],
+  "momentum": {
+    "range": [0, 100], "initial": 0, "reset": "match boundary", "scope": "individual fighter; tagging neither transfers nor resets it",
+    "chargeDefaultsFromRoadmap": {"successfulAttack": 10, "successfulBlock": 8, "receivedAttackHit": 5, "successfulNormalCounterattack": 12, "miss": 0, "comboAndDescendants": 0},
+    "chargeUnit": "One resolved Attack action ID, not each strike, animation, status tick or triggered damage packet.",
+    "deduplication": "Per fighter, actionId and role. Counterattack12 replaces ordinary attacker10. A mixed multi-strike action gives defender5 if any strike Hit; otherwise8 if any nondodge strike was Blocked. Never5+8 for the same defender/action. Attacker gains10/12 once if any strike Hits, otherwise0.",
+    "block": "Zero actual strike HP damage after Barrier. Passive DEF/Armor can Block without a Defense card; this can earn block Momentum and Stagger but never grants a normal Reversal by itself.",
+    "dodge": "An explicit resolved dodge can earn the normal block-class8 for this proposal, but generates0 Stagger. A pose/name containing dodge is insufficient.",
+    "suppression": "Combo provenance is inherited by all descendants. No fighter earns Momentum from an action or result descended from a Learned Combo, including nested Attack plays, retaliation, Reversals and secondary effects. Direct/status HP loss never earns hit/received-hit Momentum.",
+    "budget": "One universal ability OR Learned Combo activation per controller action cycle, resetting at that controller's Initiate. The budget follows the controller across tagging. Match setup supplies an unused budget. This does not consume a hand-card play or replace the normal Reversal allowance.",
+    "activation": "Validate phase, target, state, budget and value first; spend atomically only on a legal activation. No duplicate pending enhancement; no spending below cost; no effect from button replays. Normal Attack enhancements may earn their ordinary single charge event.",
+    "abilities": [
+      {"id":"amplify","cost":25,"window":"own Yell, between resolved actions","effect":"The first strike of your next actual Attack card this Yell gets+2 Attack Power.","expiry":"Consumed at legal Attack declaration even if it later misses/Blocks; otherwise Hide. Does not multiply across repeated strikes."},
+      {"id":"reinforce","cost":25,"window":"incoming strike Reaction Window, immediately before committing a legal Defense card","effect":"That Defense gets+2 Guard for this strike.","expiry":"Same window/strike. No Defense Practice, passive Armor or second Defense. If no legal Defense is committed, reject the activation with no spend."},
+      {"id":"second-wind","cost":25,"window":"own Yell, between resolved actions","effect":"Draw1 actual card using normal draw/reshuffle rules. Not a Kata or card play."},
+      {"id":"center-yourself","cost":50,"window":"own Yell, between resolved actions","effect":"Gain3 Focus. This is bonus Focus, not a positive printed Focus Value, and does not trigger Denied or Carbon Copy Clip."},
+      {"id":"recover","cost":50,"window":"own Yell, between resolved actions","effect":"Attempt recovery equal to ceil(Max HP/10), capped at missing HP after recovery modifiers. At25MaxHP the base amount is3.","legality":"Must be missing HP before modifiers. Ink Blot can reduce the result to0 without refunding a valid activation; its normal consumption still occurs."},
+      {"id":"cleanse","cost":50,"window":"own Yell, between resolved actions","effect":"Remove1 stack/token of one existing negative status from your active fighter. Preserve remaining duration/stacks.","excludes":"Positive buffs, Stagger meter, DUR, Scrap and Guard Break are not negative status stacks for this ability. Laminate removal retains its reapplication lock."},
+      {"id":"overpower","cost":75,"window":"own Yell, between resolved actions","effect":"The first strike of your next actual Attack card this Yell ignores floor(25% of applicable Defense), after Armor bypass and other Defense modifiers, excluding Barrier.","expiry":"Consumed on legal declaration or expires at Hide. This is Defense bypass, not an Attack Power modifier or blanket piercing."}
+    ],
+    "noExpansion": "No direct Momentum gain/drain/retention cards, variable activation thresholds, extra Combo Slots or75-point universal Reversal in this baseline. Names/archetype tags containing Momentum do not implement meter gain."
+  },
+  "combos": {
+    "direction": "All59 Learned Combos become equipped ultimates; eliminate their old ordered card-sequence and max-two-known rules.",
+    "market": {"ownership":"shared public market","offers":3,"acquireWindow":"Ascend","currency":"Focus, paying printed acquisition cost after discounts and Red Tape","attemptsPerAscend":1,"replenishment":"Refill the vacated offer immediately from the shuffled separate Combo supply; never from the seven-slot ordinary Market.","duplicates":"One physical source instance per catalog entry in the prototype pool; no offer duplicates of a currently equipped unique instance.","optionalRefresh":"Instead of an acquisition attempt, pay1Focus to bottom-deck one public Combo offer and refill it. Uses the same one-attempt budget; no free unlimited filtering."},
+    "slot": "One dedicated slot per fighter. Immediately slot a purchased Combo. Never put it in a normal hand, deck or discard pile. Replacing requires a legal paid acquisition; return the replaced instance to the bottom of Combo supply. Retain accumulated Momentum.",
+    "activation": {"momentumCost":100,"focusCost":0,"sequenceRequired":false,"defaultWindow":"own Yell between resolved actions","reactiveException":"Only if the individual Combo explicitly prints a legal Reaction Window. It is not automatically a Defense card or normal Reversal.","retainAfterUse":true,"budget":"Shares the single universal/Combo controller-cycle budget.","counterplay":"Offensive Attack effects retain normal legal zones, reactions, DEF/Armor/Guard/Barrier unless an explicit reviewed card changes one component."},
+    "events": "combo_acquired and combo_slotted are distinct from ordinary from-hand card_played/equipment_equipped. Do not generate printed Focus, Flow, Kata counts or Mr. Clip triggers merely by slotting. A Combo that explicitly plays an actual Attack can advance legitimate Attack-play/Flow counters but retains combo Momentum suppression.",
+    "balanceComparison": "Compare each100-Momentum effect to four25s, two50s or75+25 across legal opportunities. Concentration/timing can add value, but no guaranteed victory, unlimited draw/Focus, immunity loop or self-recharge.",
+    "legacyFighterAdapters": {
+      "DDB-CHR-CORE-021": "Librarian Lin may use her existing once/round two-card reveal as an ALTERNATIVE Combo acquisition attempt during Ascend: reveal2 from supply, choose1 to attempt to acquire at its Focus cost, return the other to the bottom; decline also consumes that attempt. This never adds a second slot or a second purchase. Keep her printed record unchanged; owner review of this transition ruling remains required.",
+      "DDB-CHR-CORE-006": "Coupon Carl's once/round Market discount may cover one eligible public Combo Market purchase; no double use with an ordinary Market purchase. Lin's private reveal is learning, not a public Market-card discount target.",
+      "DDB-CHR-CORE-029": "Ronin Reroll's once/game Market-or-Location reveal replacement may affect a public Combo Market reveal in this proposal. The once/game allowance is shared; private Lin reveals are not public Market reveals.",
+      "DDB-CHR-CORE-037": "Dedicated Combo slotting does not count as an ordinary card play/Equip for Three Squirrels. Explicitly replayed Attack cards can count as Attack plays."
+    }
+  },
+  "durability": {
+    "scope": "Classify all69 Weapons,49 Defense Equipment and26 Gear individually. Repeated combat/activated value normally needs DUR; truly passive utility/one-shot exceptions must be explicit and justified. Do not automatically assign DUR to Consumables, Reaction Items, fighters or the Combo Slot.",
+    "defaultsFromRoadmap": {"weaponRange":[3,8],"defensiveEquipmentRange":[4,8],"disposableMinimum":1},
+    "state": "current/max DUR on an item instance ID. A move, discard, retrieval, tag, unequip or ready never resets it. New instances start at their assigned maximum; no cloning by moving zones.",
+    "wear": "Lose1DUR when a weapon actually participates in an Attack on Hit/Block/miss, Armor/Shield supplies positive applicable defense, or the item's printed activated ability resolves. Positive applicable Armor/Shield value counts even on a partial-damage Hit or when other defense would also have sufficed; this proposal does not use a remove-one-item counterfactual. No wear for an unplayed hand card, fully bypassed/nonmatching Armor, ordinary status DOT, or an unused item. Equipment exhaustion alone from an external effect does not count as activating its printed ability.",
+    "deduplication": "One wear per instance per qualifying actionId; repeated strikes do not multiply it. A separately activated preparation and a later Attack are two actions and can each wear the same weapon. Overlapping hooks within one action do not double charge.",
+    "finalUse": "Reserve final-use wear to its qualifying action. Full values remain for that entire action; no midway weakening. A pending-break item cannot lend its final use to a separate nested action or be activated again. At that action's settlement, remove passives, release attachments, emit one break and move the instance to Scrap.",
+    "zones": "Scrap is a separate match-local owner zone. Normal discard retrieval and Sensei Ducktape cannot access it. Broken gear cannot be Equipped or repaired. Discard/unequip preserves remaining DUR; normal destruction/sacrifice and one-shot item return retain their explicit separate destinations until individually migrated.",
+    "repair": "Explicit effects may restore equipped, unbroken items up to max. No unlimited passive corrosion/repair, permanent max-DUR upgrades, automatic salvage or Scrap resurrection. Rebooter's ready effect is not repair.",
+    "delayedEffects": "A finite effect already created by a completed final-use activation keeps its written duration unless explicitly while-equipped. Breaking removes continuing equipment-sourced passives; it does not undo a resolved effect.",
+    "display": "One printed MaxDUR stat plus instance current/max in digital use. Reuse existing illustration with optional condition overlays; no five-condition image-generation requirement. Keep full efficacy until break.",
+    "pilotAssignments": {"DDB-WPN-CORE-001":{"max":4,"policy":"weapon participation and printed activation"},"DDB-DEQ-CORE-001":{"max":6,"policy":"positive matching Armor contribution; filing is maintenance, not a separately paid activated use"},"DDB-GEA-CORE-001":{"max":4,"policy":"printed activated Focus-copy ability"}}
+  },
+  "stagger": {
+    "range":[0,100],"initial":0,"threshold":100,"decayAtOwnHide":15,"resetAtBreak":0,"resetAtMatch":true,
+    "chargeDefaultsFromRoadmap":{"light":5,"standard":10,"heavy":20,"explicitGameplayCritical":25,"dodge":0},
+    "severityProposal": "Use numeric printed base Attack Power for the resolved Attack, excluding Character ATK, Weapons, Amplify and temporary bonuses:0..1light,2..3standard,4+heavy. Copied Power resolves to the copied base value. Non-numeric unknown values require explicit classification, not a guess.25critical is reserved for an explicitly supported gameplay-critical event; Critical Strike art never creates it.",
+    "accumulation": "Once per defender/actionId if at least one nondodge strike was fully Blocked, using the greatest severity among such Blocked strikes. Partial damage that Hits is not a successful Block. Multiple repeated strikes never charge the same action twice.",
+    "guardBreak": {"penalty":2,"component":"total applicable Defense, floor0; not a printed Guard-stat rewrite","activation":"After the triggering attack action and its current defense resolve, reset Stagger to0 and arm one Guard Break. It cannot weaken a later strike of the same triggering action.","consumption":"Apply to the first strike of the next distinct eligible incoming Attack action that actually reaches combat calculation, then remove it, Hit or Block. An explicit pre-combat dodge consumes no penalty and leaves it armed.","expiry":"At the end of the affected controller's next turn whose Initiate begins after application; no stacking, no refresh from another threshold while already armed.","whileArmed":"Do not accumulate additional Stagger while Guard Break is pending. Decay is not a cleanse or a Tempo/initiative refresh."},
+    "watchpoint": "At10per standard Block and15decay, one such Block per own-turn cycle never builds pressure. Keep the roadmap numbers visible as provisional; run cadence probes before choosing stronger accumulation or lower decay. Do not secretly add Stagger to every Attack."
+  },
+  "resolutionOrder": [
+    "Validate action/window/targets and assign unique action, parent, instance and combo-root IDs; commit legal costs.",
+    "Resolve declaration status costs, normal reactions and zone/stat modifications under existing rules.",
+    "For each strike, determine applicable Defense after Armor bypass and temporary modifiers, subtract any eligible GuardBreak penalty to a minimum0, then apply Overpower floor25% bypass. Compute nonnegative damage.",
+    "Only if pre-Barrier strike damage is positive, apply Laminate/Dog-Eared damage bonuses; then strike caps; then Barrier. Actual remaining HP loss decides Hit/Block.",
+    "Resolve source-specific Hit/Block riders, status/XP and KO timing without treating direct damage as another Attack. Record contributions for wear, Momentum and Stagger using canonical events.",
+    "Settle the action's once-only charges/wear and pending breaks without undoing final use; then arm any newly crossed GuardBreak for a later distinct action. Existing normal Reversal requirements/allowance remain; nested action scope cannot reuse an item reserved for final use.",
+    "Honor applies established status ticks and Tempo rules; own Hide applies Stagger decay. No animation event or UI render can mutate these outcomes."
+  ],
+  "statusIntegration": {
+    "aliases":{"Scorched":"Scorch","Burn":"Scorch","Laminated":"Laminate","Haste":"Rush Order","Freeze":"Laminate","Poison":"Ink Blot","Bleed":"Paper Cut","Guarded":"Barrier","Shock":"Static Shock","Brittle":"Dog-Eared"},
+    "coverage": "All12 statuses plus Reimburse keyword must have explicit sources, support/payoffs, answers, caps, durations and counterplay in the final library. Alias mentions never count as additional statuses or independent support cards.",
+    "inkBlot": "Use the later bounded2-stack recovery-reduction proposal, not workbook4-stack Honor poison. It modifies Recover and Reimburse through the same healing pipeline; never creates Momentum or equipment wear.",
+    "redTape": "Surcharge the next paid ordinary Market/public Combo purchase or Lin learning attempt after discounts; never increases100-Momentum activation cost. Declining/unaffordable attempts spend no tape stacks.",
+    "hasteAndSpeed": "Rush Order applies its existing+2Speed and one future Initiate draw; Speed-change character triggers can respond normally. While the same token exists, reapplication refreshes expiry only, never resets its consumed draw flag. A fresh token after expiry/removal can queue a new draw. Never reorder current initiative, restore spent Tempo, or override StaticShock's Tempo lock.",
+    "barrierAndStagger": "An attack absorbed to0HP is a Block for Momentum/Stagger, while direct/status damage bypasses Barrier and generates neither block pressure nor hit Momentum.",
+    "paperCut": "Taxes actual Attack card plays, not repeated strikes; a Combo replaying an actual Attack can pay it, but combo ancestry still prevents Momentum gain."
+  },
+  "modeScope": "Initial defaults target normal player combat and existing delegation/tag timing. Boss modes require explicit deterministic adapters before approval; do not give bosses player Focus/hands, repairable fighter bodies or new discretionary universal-action AI. Boss identity and Stage scaffold remain locked.",
+  "excluded": ["Factions or relationship combat buffs","New fighter abilities from narrative jokes","32pose sprite production in this card task","205optional campaign illustrations","Cloud provisioning","Production JSON replacement, merge or deployment","New range/positioning or stance systems","Universal75MomentumReversal","Unrestricted salvage/recycling or direct Momentum manipulation"],
+  "experimentalReadiness": "Isolated tabletop and deterministic arithmetic/event-fixture review only. No claim of engine integration, full-match simulation, balance approval or production readiness."
+}

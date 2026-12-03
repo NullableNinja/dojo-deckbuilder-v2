@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "paper-fu-v1.7/status-rules@1",
+  "status": "nonproduction review package",
+  "source": "v1.7-card-worklist.xlsx / Statuses tab; normalized against content/rules.json timing",
+  "rules": [
+    {
+      "status": "Scorch",
+      "alsoCalled": "Burn",
+      "type": "Debuff",
+      "maxStacks": 3,
+      "duration": "2 rounds",
+      "definition": "At each Honor, lose 1 HP per stack; DEF, Guard and Armor do not help. Stacks to 3, lasts 2 rounds and refreshes when applied again. Scorch melts Laminate.",
+      "canonicalTiming": "At Honor, after survival XP and before Tempo refresh",
+      "answer": "Remove Scorch with a card or location; DEF, Guard, and Armor do not reduce its damage.",
+      "implementation": "Requires an explicit Honor damage step and cap enforcement.",
+      "proposalStatus": "nonproduction rules proposal"
+    },
+    {
+      "status": "Ink Blot",
+      "alsoCalled": "Poison",
+      "type": "Debuff",
+      "maxStacks": 4,
+      "duration": "until used / fades",
+      "definition": "At each Honor, lose 1 HP per stack, then the ink fades by one stack (3 stacks cost 3 + 2 + 1 = 6 HP). Stacks to 4. A smudged fighter recovers 1 less HP from healing.",
+      "canonicalTiming": "At Honor",
+      "answer": "Healing reduction applies only to recovery; keep stack removal explicit.",
+      "implementation": "Requires a per-stack fade operation and a healing modifier.",
+      "proposalStatus": "nonproduction rules proposal"
+    },
+    {
+      "status": "Laminated",
+      "alsoCalled": "Freeze",
+      "type": "Debuff",
+      "maxStacks": 1,
+      "duration": "1 of your turns",
+      "definition": "Sealed in a laminate pouch until the end of your next turn: you cannot declare Attacks, and your Speed is 2 lower. You can still play Defense cards. The first Hit you take tears the pouch: +2 damage, and Laminate ends. When it ends you cannot be laminated again until after the next Honor.",
+      "canonicalTiming": "Applied on Hit or effect; ends at end of affected controller's next turn",
+      "answer": "The first Hit tears it for +2 damage; then it ends and cannot be reapplied until after the next Honor.",
+      "implementation": "Requires attack declaration restriction plus delayed reapply lockout.",
+      "proposalStatus": "nonproduction rules proposal"
+    },
+    {
+      "status": "Stapled",
+      "alsoCalled": "Pinned",
+      "type": "Debuff",
+      "maxStacks": 1,
+      "duration": "2 rounds",
+      "definition": "Pinned in place. You are stapled to the zone you last attacked: if your last Attack was Low, every Attack you declare must be Low. Cards that cannot hit that zone cannot be played as Attacks. Lasts 2 rounds.",
+      "canonicalTiming": "Applied immediately; expires after 2 rounds",
+      "answer": "Remove with Staple Remover or an explicit status-removal effect.",
+      "implementation": "Requires last-attacked-zone memory.",
+      "proposalStatus": "nonproduction rules proposal"
+    },
+    {
+      "status": "Red Tape",
+      "alsoCalled": null,
+      "type": "Debuff",
+      "maxStacks": 2,
+      "duration": "2 rounds",
+      "definition": "Paperwork slows everything: Market purchases and learning a Combo cost 1 more Focus per stack. Stacks to 2, lasts 2 rounds.",
+      "canonicalTiming": "Applied immediately; expires after 2 rounds",
+      "answer": "Remove with a card effect or let it expire.",
+      "implementation": "Requires cost modifiers for Market purchases and Combo learning.",
+      "proposalStatus": "nonproduction rules proposal"
+    },
+    {
+      "status": "Denied",
+      "alsoCalled": null,
+      "type": "Debuff",
+      "maxStacks": 1,
+      "duration": "until used / fades",
+      "definition": "The next card you play on your turn is stamped DENIED: a Kata, Equipment or Consumable goes to your discard pile and does nothing. An Attack may be kept by discarding another card from your hand; otherwise it is cancelled. The stamp is used up.",
+      "canonicalTiming": "Next card you play on your turn",
+      "answer": "An Attack can be kept by discarding another card; other affected cards are denied and discarded.",
+      "implementation": "Requires a play-replacement choice, not a blanket cancellation parser.",
+      "proposalStatus": "nonproduction rules proposal"
+    },
+    {
+      "status": "Paper Cut",
+      "alsoCalled": "Bleed",
+      "type": "Debuff",
+      "maxStacks": 3,
+      "duration": "3 rounds",
+      "definition": "Bleed. The cut reopens every time you swing: each time you declare an Attack, lose 1 HP per cut. Up to 3 cuts, lasting 3 rounds. Standing still (not attacking) costs nothing.",
+      "canonicalTiming": "When an Attack is declared",
+      "answer": "Standing still avoids the trigger; remove with First-Aid Tape or explicit removal.",
+      "implementation": "Requires attack-declaration damage before combat resolution.",
+      "proposalStatus": "nonproduction rules proposal"
+    },
+    {
+      "status": "Wet Floor",
+      "alsoCalled": null,
+      "type": "Debuff",
+      "maxStacks": 1,
+      "duration": "2 rounds",
+      "definition": "Slippery footing for 2 rounds: Speed 2 lower and DEF 1 lower.",
+      "canonicalTiming": "Applied immediately; expires after 2 rounds",
+      "answer": "Use Cold Storage Kick or let it expire.",
+      "implementation": "Requires Speed and DEF modifiers plus a one-use removal rider.",
+      "proposalStatus": "nonproduction rules proposal"
+    },
+    {
+      "status": "Barrier",
+      "alsoCalled": "Guarded",
+      "type": "Buff",
+      "maxStacks": 3,
+      "duration": "1 of your turns",
+      "definition": "A filed folder of protection: each stack absorbs 1 damage from Hits (after DEF and Guard), and absorbed stacks are used up. Up to 3 stacks. Lasts until used up or the end of your next turn. Damage at Honor is not absorbed.",
+      "canonicalTiming": "Absorbs Hit damage after DEF/Guard",
+      "answer": "Does not absorb Honor or status damage; stacks are consumed by damage.",
+      "implementation": "Requires a separate post-defense damage shield.",
+      "proposalStatus": "nonproduction rules proposal"
+    },
+    {
+      "status": "Static Shock",
+      "alsoCalled": "Shock",
+      "type": "Debuff",
+      "maxStacks": 1,
+      "duration": "1 of your turns",
+      "definition": "Charged with static until the end of your next turn: the first card you play on your turn jolts you for 2 HP, and you cannot gain Tempo.",
+      "canonicalTiming": "First card played on affected controller's next turn",
+      "answer": "After the first card jolts, the status ends; it also blocks Tempo gain while active.",
+      "implementation": "Requires first-card tracking and Tempo-gain prevention.",
+      "proposalStatus": "nonproduction rules proposal"
+    },
+    {
+      "status": "Rush Order",
+      "alsoCalled": "Haste",
+      "type": "Buff",
+      "maxStacks": 1,
+      "duration": "2 rounds",
+      "definition": "A buff. Stamped RUSH for 2 rounds: +2 Speed, and draw 1 extra card at the start of your next turn (once).",
+      "canonicalTiming": "Applied immediately; lasts 2 rounds",
+      "answer": "The extra draw is once on the next turn; the Speed bonus expires normally.",
+      "implementation": "Requires one-shot draw flag separate from Speed modifier.",
+      "proposalStatus": "nonproduction rules proposal"
+    },
+    {
+      "status": "Dog-Eared",
+      "alsoCalled": "Brittle",
+      "type": "Debuff",
+      "maxStacks": 2,
+      "duration": "2 rounds",
+      "definition": "Creased and soft for 2 rounds: Hits against you deal +1 damage per stack, and Defense cards you play give 1 less Guard per stack. Stacks to 2.",
+      "canonicalTiming": "Applied immediately; expires after 2 rounds",
+      "answer": "It increases incoming Hit damage and lowers Defense Guard, but does not affect direct or status damage.",
+      "implementation": "Requires two combat hooks and stack cap 2.",
+      "proposalStatus": "nonproduction rules proposal"
+    },
+    {
+      "status": "Reimburse",
+      "alsoCalled": "Lifesteal",
+      "type": "Keyword",
+      "maxStacks": null,
+      "duration": "once per round",
+      "definition": "A Weapon keyword. When one of your Attacks Hits for 2 or more, file a receipt: recover 1 HP, once per round, never above Max HP. Blocked, prevented and Armor-absorbed damage does not count.",
+      "canonicalTiming": "Once per round on an Attack Hit for 2 or more damage",
+      "answer": "No recovery from blocked, prevented, or Armor-absorbed damage; never above Max HP.",
+      "implementation": "Keyword on Weapon cards, not a standalone status token.",
+      "proposalStatus": "nonproduction rules proposal"
+    }
+  ]
+}

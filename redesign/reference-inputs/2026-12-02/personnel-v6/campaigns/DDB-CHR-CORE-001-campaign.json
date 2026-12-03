@@ -1,0 +1,771 @@
+{
+  "id": "campaign-001",
+  "title": "The Last Clean Casserole Dish",
+  "status": "proposed",
+  "nodes": [
+    {
+      "id": "001-chapter-1",
+      "order": 1,
+      "title": "The Mustard Atrocity",
+      "opponentId": "DDB-CHR-CORE-014",
+      "scene": "Gramma brings the infamous orange dish to class, packed with signed rescue invoices. She wants Parry to stop swooping in whenever a novice trips; Parry demands a demonstration before surrendering the dish.",
+      "introLineId": "DDB-CHR-CORE-001-v3-091",
+      "victoryLineId": "DDB-CHR-CORE-001-v3-094",
+      "defeatLineId": "DDB-CHR-CORE-001-v3-097",
+      "requiresNode": null,
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "001-chapter-1",
+        "preMatch": [
+          {
+            "id": "001-chapter-1-setup",
+            "kind": "narration",
+            "text": "Gramma puts the dish between them like a disputed inheritance, then unrolls a scarf full of invoices.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "001-chapter-1-opponent-intro",
+            "kind": "dialogue",
+            "text": "I put mustard in it this time. That's not a threat. The threat is separate.",
+            "speakerId": "DDB-CHR-CORE-014",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "001-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "001-chapter-1-hero-intro",
+            "kind": "dialogue",
+            "text": "You stole my dish and my parenting philosophy. Pick which one you're giving back.",
+            "speakerId": "DDB-CHR-CORE-001",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-001-v3-091",
+            "delivery": "spoken"
+          },
+          {
+            "id": "001-chapter-1-opponent-followup",
+            "kind": "dialogue",
+            "text": "A bruise heals. Being raised by a woman who won't let you touch the toaster lasts forever.",
+            "speakerId": "DDB-CHR-CORE-014",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "001-chapter-1",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "001-chapter-1-hero-victory",
+            "kind": "dialogue",
+            "text": "Fine. We'll let the kid fall once. You are NOT getting that dish.",
+            "speakerId": "DDB-CHR-CORE-001",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-001-v3-094",
+            "delivery": "spoken"
+          },
+          {
+            "id": "001-chapter-1-opponent-victory",
+            "kind": "dialogue",
+            "text": "I'll return the dish when you stop treating grown men like unattended toddlers.",
+            "speakerId": "DDB-CHR-CORE-014",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "001-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "001-chapter-1-hero-payoff",
+            "kind": "dialogue",
+            "text": "Fine, but I'm putting a mat under the mat. Don't tell her.",
+            "speakerId": "DDB-CHR-CORE-001",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "001-chapter-1",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "001-chapter-1-advance",
+            "kind": "action",
+            "text": "Parry sets aside the invoice for a novice and agrees to let him try first.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "001-chapter-1-hero-defeat",
+            "kind": "dialogue",
+            "text": "Oh, you old menace. You made your point with your fist.",
+            "speakerId": "DDB-CHR-CORE-001",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-001-v3-097",
+            "delivery": "spoken"
+          },
+          {
+            "id": "001-chapter-1-opponent-defeat",
+            "kind": "dialogue",
+            "text": "You can have another go, dear. The casserole has suffered enough.",
+            "speakerId": "DDB-CHR-CORE-014",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "001-chapter-1",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "001-chapter-2"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "001-chapter-1",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "001-chapter-2",
+      "order": 2,
+      "title": "The Buffet With a Body Count",
+      "opponentId": "DDB-CHR-CORE-023",
+      "scene": "The office tries to classify Bento's free meals as paid combat buffs. The two stage a ludicrous kitchen duel in front of the auditor to prove the food is a meal, not a purchase of victory.",
+      "introLineId": "DDB-CHR-CORE-001-v3-092",
+      "victoryLineId": "DDB-CHR-CORE-001-v3-095",
+      "defeatLineId": "DDB-CHR-CORE-001-v3-098",
+      "requiresNode": "001-chapter-1",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "001-chapter-2",
+        "preMatch": [
+          {
+            "id": "001-chapter-2-setup",
+            "kind": "narration",
+            "text": "An auditor's payment terminal sits beside Bento's free lunch tray. Parry lays a coin on the mat, nowhere near the food.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "001-chapter-2-opponent-intro",
+            "kind": "dialogue",
+            "text": "Today's special is a meal with absolutely no financial side effects. The auditor seems allergic.",
+            "speakerId": "DDB-CHR-CORE-023",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "001-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "001-chapter-2-hero-intro",
+            "kind": "dialogue",
+            "text": "If I win, we feed them. If you win, we feed them. Get your spoon.",
+            "speakerId": "DDB-CHR-CORE-001",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-001-v3-092",
+            "delivery": "spoken"
+          },
+          {
+            "id": "001-chapter-2-opponent-followup",
+            "kind": "dialogue",
+            "text": "The auditor brought a calculator. I brought two wooden spoons. One of these things can stir soup.",
+            "speakerId": "DDB-CHR-CORE-023",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "001-chapter-2",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "001-chapter-2-hero-victory",
+            "kind": "dialogue",
+            "text": "Excellent. Put the auditor's receipt underneath the hot dish.",
+            "speakerId": "DDB-CHR-CORE-001",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-001-v3-095",
+            "delivery": "spoken"
+          },
+          {
+            "id": "001-chapter-2-opponent-victory",
+            "kind": "dialogue",
+            "text": "Good. The only thing being charged today is my temper.",
+            "speakerId": "DDB-CHR-CORE-023",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "001-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "001-chapter-2-hero-payoff",
+            "kind": "dialogue",
+            "text": "Here, auditor. Seconds are free. Thirds come with an uncomfortable conversation about your childhood.",
+            "speakerId": "DDB-CHR-CORE-001",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "001-chapter-2",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "001-chapter-2-advance",
+            "kind": "action",
+            "text": "The two slide the terminal away from the serving counter and leave the food available to everyone.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "001-chapter-2-hero-defeat",
+            "kind": "dialogue",
+            "text": "You've beaten me, but those kids are still eating for free.",
+            "speakerId": "DDB-CHR-CORE-001",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-001-v3-098",
+            "delivery": "spoken"
+          },
+          {
+            "id": "001-chapter-2-opponent-defeat",
+            "kind": "dialogue",
+            "text": "Have a dumpling. You don't have to win to qualify. That's rather the point.",
+            "speakerId": "DDB-CHR-CORE-023",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "001-chapter-2",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "001-chapter-3"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "001-chapter-2",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "001-chapter-3",
+      "order": 3,
+      "title": "An Unassisted Steve",
+      "opponentId": "DDB-CHR-CORE-033",
+      "scene": "Steve volunteers for the licensing test while a nervous newcomer waits beside the mat. Parry has to resist interfering; the bout becomes a demonstration of Steve teaching a basic guard afterward, regardless of bruises.",
+      "introLineId": "DDB-CHR-CORE-001-v3-093",
+      "victoryLineId": "DDB-CHR-CORE-001-v3-096",
+      "defeatLineId": "DDB-CHR-CORE-001-v3-099",
+      "requiresNode": "001-chapter-2",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "001-chapter-3",
+        "preMatch": [
+          {
+            "id": "001-chapter-3-setup",
+            "kind": "narration",
+            "text": "Steve arrives with a granola bar and an expression that suggests he has accidentally joined another committee.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "001-chapter-3-opponent-intro",
+            "kind": "dialogue",
+            "text": "If I get this wrong, do I still get to eat? Because I skipped breakfast to be nervous.",
+            "speakerId": "DDB-CHR-CORE-033",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "001-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "001-chapter-3-hero-intro",
+            "kind": "dialogue",
+            "text": "No peeking at my hands, Steve. Show me what you've got in that enormous head.",
+            "speakerId": "DDB-CHR-CORE-001",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-001-v3-093",
+            "delivery": "spoken"
+          },
+          {
+            "id": "001-chapter-3-opponent-followup",
+            "kind": "dialogue",
+            "text": "Wait, am I supposed to be the grown-up in this scenario? That feels like a clerical error.",
+            "speakerId": "DDB-CHR-CORE-033",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "001-chapter-3",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "001-chapter-3-hero-victory",
+            "kind": "dialogue",
+            "text": "Look at you. Now go teach the next one. I'll be right over here, NOT interfering.",
+            "speakerId": "DDB-CHR-CORE-001",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-001-v3-096",
+            "delivery": "spoken"
+          },
+          {
+            "id": "001-chapter-3-opponent-victory",
+            "kind": "dialogue",
+            "text": "I showed somebody the guard! Nobody had to call their aunt!",
+            "speakerId": "DDB-CHR-CORE-033",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "001-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "001-chapter-3-hero-payoff",
+            "kind": "dialogue",
+            "text": "Oh, hell. He did it. Somebody distract me before I congratulate him with a casserole.",
+            "speakerId": "DDB-CHR-CORE-001",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "001-chapter-3",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "001-chapter-3-advance",
+            "kind": "action",
+            "text": "Steve shows the waiting beginner his guard; Parry visibly keeps both hands behind her back.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "001-chapter-3-hero-defeat",
+            "kind": "dialogue",
+            "text": "Well, I suppose I have to stop calling you helpless. I need a new hobby.",
+            "speakerId": "DDB-CHR-CORE-001",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-001-v3-099",
+            "delivery": "spoken"
+          },
+          {
+            "id": "001-chapter-3-opponent-defeat",
+            "kind": "dialogue",
+            "text": "I think that was the first thing I've ever done without supervision. That's unsettling.",
+            "speakerId": "DDB-CHR-CORE-033",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "001-chapter-3",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "001-ending"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "001-chapter-3",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    }
+  ],
+  "openingLineId": "DDB-CHR-CORE-001-v3-090",
+  "endingLineId": "DDB-CHR-CORE-001-v3-100",
+  "reward": "Character foil (proposed; no gameplay bonus)",
+  "scriptVersion": 6,
+  "format": "linear_three_encounter_micro_campaign",
+  "contentStatus": "proposed_script_ready_for_review",
+  "estimatedPresentationSeconds": {
+    "opening": [
+      6,
+      12
+    ],
+    "preMatch": [
+      15,
+      25
+    ],
+    "victory": [
+      12,
+      22
+    ],
+    "defeat": [
+      6,
+      12
+    ],
+    "ending": [
+      6,
+      12
+    ],
+    "excludesCombat": true
+  },
+  "presentationPolicy": {
+    "advance": "tap_to_advance; optional auto-advance",
+    "skip": "allow skipping or replaying all story scenes",
+    "loss": "play defeat beats, then retry same node or exit; no irreversible story state change",
+    "match": "existing duel engine, no new combat rules, effects, unlocks or difficulty changes",
+    "sceneArt": "one still per bookend and encounter; reuse encounter still for intro, victory and defeat; no other art required",
+    "caption": "Narrator text and captions render in UI, never baked into image",
+    "mobile": "use object-fit contain; no hard crop; optional blurred fill behind letterbox"
+  },
+  "openingScene": {
+    "id": "001-opening",
+    "imageId": "001-opening",
+    "beats": [
+      {
+        "id": "001-opening-narration",
+        "kind": "narration",
+        "text": "At the communal kitchen, Parry finds a rescue invoice tucked inside an empty casserole dish. The total is larger than the oven.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "001-opening-hero",
+        "kind": "dialogue",
+        "text": "Someone's started charging for emergency help. Over my dead casserole.",
+        "speakerId": "DDB-CHR-CORE-001",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-001-v3-090",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "endingScene": {
+    "id": "001-ending",
+    "imageId": "001-ending",
+    "beats": [
+      {
+        "id": "001-ending-narration",
+        "kind": "narration",
+        "text": "Parry leaves the extra chair open and puts a small handwritten recipe card where the rescue receipt used to sit.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "001-ending-hero",
+        "kind": "dialogue",
+        "text": "Steve, put that rescue invoice in the bin. You earned your own damn lunch.",
+        "speakerId": "DDB-CHR-CORE-001",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-001-v3-100",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "artwork": [
+    {
+      "id": "001-opening",
+      "campaignId": "campaign-001",
+      "sceneType": "opening",
+      "title": "Opening",
+      "assetPath": "campaigns/001/001-opening.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "opening"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-001",
+          "name": "Auntie Parry",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/auntie-parry.webp",
+          "repositoryPath": "app/assets/fighters/auntie-parry.webp",
+          "localFilename": "auntie-parry.webp",
+          "gitBlobSha": "de0e1a2b93aa96dad67995185cd2a9ae85786671"
+        }
+      ],
+      "visualBrief": "Warm dojo kitchenette, orange casserole dish beside a towering receipt, Parry squinting over glasses, empty chair by potluck table.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Warm dojo kitchenette, orange casserole dish beside a towering receipt, Parry squinting over glasses, empty chair by potluck table.\n\nCOMPOSITION: Establishing narrative tableau that shows the initiating problem, with the protagonist as the focus. Visually readable without words.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Auntie Parry: Gray bun with hair stick, plum gi, teal belt, orange-and-cookie snack pouch, open palm. The snack pouch is her mobile concession stand and emotional leverage.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Potluck recipe cards with crossed-out instructions; reveal the next chapter on the reverse of the recipe. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "001-chapter-1",
+      "campaignId": "campaign-001",
+      "sceneType": "encounter",
+      "title": "The Mustard Atrocity",
+      "assetPath": "campaigns/001/001-chapter-1.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-001",
+          "name": "Auntie Parry",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/auntie-parry.webp",
+          "repositoryPath": "app/assets/fighters/auntie-parry.webp",
+          "localFilename": "auntie-parry.webp",
+          "gitBlobSha": "de0e1a2b93aa96dad67995185cd2a9ae85786671"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-014",
+          "name": "Gramma Uppercut",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/gramma-uppercut.webp",
+          "repositoryPath": "app/assets/fighters/gramma-uppercut.webp",
+          "localFilename": "gramma-uppercut.webp",
+          "gitBlobSha": "0ef4b7a0238acd79e1e7b8daa3331b9cca028c92"
+        }
+      ],
+      "visualBrief": "Community kitchen practice mat, Gramma with knitted scarf and dish of invoices, Parry with open palm, mustard jar between them.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Community kitchen practice mat, Gramma with knitted scarf and dish of invoices, Parry with open palm, mustard jar between them.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Auntie Parry: Gray bun with hair stick, plum gi, teal belt, orange-and-cookie snack pouch, open palm. The snack pouch is her mobile concession stand and emotional leverage.\n- Gramma Uppercut: Round glasses, curled gray hair, pink cardigan, wrapped punching wrist, knitting needles and navy yarn. Not just another food-based grandmother.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Potluck recipe cards with crossed-out instructions; reveal the next chapter on the reverse of the recipe. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "001-chapter-2",
+      "campaignId": "campaign-001",
+      "sceneType": "encounter",
+      "title": "The Buffet With a Body Count",
+      "assetPath": "campaigns/001/001-chapter-2.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-001",
+          "name": "Auntie Parry",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/auntie-parry.webp",
+          "repositoryPath": "app/assets/fighters/auntie-parry.webp",
+          "localFilename": "auntie-parry.webp",
+          "gitBlobSha": "de0e1a2b93aa96dad67995185cd2a9ae85786671"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-023",
+          "name": "Master Bento Blitz",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/master-bento-blitz.webp",
+          "repositoryPath": "app/assets/fighters/master-bento-blitz.webp",
+          "localFilename": "master-bento-blitz.webp",
+          "gitBlobSha": "599bae986c396d29102d438014ced5b31533d8e3"
+        }
+      ],
+      "visualBrief": "Kitchen service hatch, bento boxes and rice paddle, Parry's snack pouch, unplugged payment terminal on distant counter.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Kitchen service hatch, bento boxes and rice paddle, Parry's snack pouch, unplugged payment terminal on distant counter.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Auntie Parry: Gray bun with hair stick, plum gi, teal belt, orange-and-cookie snack pouch, open palm. The snack pouch is her mobile concession stand and emotional leverage.\n- Master Bento Blitz: White/red gi, teal belt, bento box on hip, chopsticks holding dumpling, wooden rice paddle. Food is literal equipment and motivation.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Potluck recipe cards with crossed-out instructions; reveal the next chapter on the reverse of the recipe. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "001-chapter-3",
+      "campaignId": "campaign-001",
+      "sceneType": "encounter",
+      "title": "An Unassisted Steve",
+      "assetPath": "campaigns/001/001-chapter-3.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-001",
+          "name": "Auntie Parry",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/auntie-parry.webp",
+          "repositoryPath": "app/assets/fighters/auntie-parry.webp",
+          "localFilename": "auntie-parry.webp",
+          "gitBlobSha": "de0e1a2b93aa96dad67995185cd2a9ae85786671"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-033",
+          "name": "Some guy named Steve",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/some-guy-named-steve.webp",
+          "repositoryPath": "app/assets/fighters/some-guy-named-steve.webp",
+          "localFilename": "some-guy-named-steve.webp",
+          "gitBlobSha": "48bfe069d6bcb902458c71ab108420507d8b937d"
+        }
+      ],
+      "visualBrief": "Dojo beginner mat, Steve with coffee set safely aside, Parry watching a nervous adult novice imitate an open-hand guard.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Dojo beginner mat, Steve with coffee set safely aside, Parry watching a nervous adult novice imitate an open-hand guard.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Auntie Parry: Gray bun with hair stick, plum gi, teal belt, orange-and-cookie snack pouch, open palm. The snack pouch is her mobile concession stand and emotional leverage.\n- Some guy named Steve: Yellow shirt, coffee marked IT'S STEVE, name tag, sunglasses, phone and granola in belt pouch, beige trousers and sneakers. A genuine civilian, inexplicably wearing a black belt.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Potluck recipe cards with crossed-out instructions; reveal the next chapter on the reverse of the recipe. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "001-ending",
+      "campaignId": "campaign-001",
+      "sceneType": "ending",
+      "title": "Ending",
+      "assetPath": "campaigns/001/001-ending.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "ending"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-001",
+          "name": "Auntie Parry",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/auntie-parry.webp",
+          "repositoryPath": "app/assets/fighters/auntie-parry.webp",
+          "localFilename": "auntie-parry.webp",
+          "gitBlobSha": "de0e1a2b93aa96dad67995185cd2a9ae85786671"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-033",
+          "name": "Some guy named Steve",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/some-guy-named-steve.webp",
+          "repositoryPath": "app/assets/fighters/some-guy-named-steve.webp",
+          "localFilename": "some-guy-named-steve.webp",
+          "gitBlobSha": "48bfe069d6bcb902458c71ab108420507d8b937d"
+        }
+      ],
+      "visualBrief": "After-class potluck, orange casserole dish, empty chair, Parry holding leftovers while Steve helps serve in background.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: After-class potluck, orange casserole dish, empty chair, Parry holding leftovers while Steve helps serve in background.\n\nCOMPOSITION: Warm, ironic closing tableau emphasizing the changed situation and visual payoff. Keep the protagonist recognizable and the key prop prominent.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Auntie Parry: Gray bun with hair stick, plum gi, teal belt, orange-and-cookie snack pouch, open palm. The snack pouch is her mobile concession stand and emotional leverage.\n- Some guy named Steve: Yellow shirt, coffee marked IT'S STEVE, name tag, sunglasses, phone and granola in belt pouch, beige trousers and sneakers. A genuine civilian, inexplicably wearing a black belt.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Potluck recipe cards with crossed-out instructions; reveal the next chapter on the reverse of the recipe. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    }
+  ],
+  "scriptCounts": {
+    "encounters": 3,
+    "artPrompts": 5,
+    "newOpponentDialogue": 12,
+    "existingHeroDialogue": 11,
+    "totalDialogueCues": 26,
+    "narrativeCues": 8,
+    "totalBeats": 34,
+    "newHeroDialogue": 3
+  },
+  "rewardStatus": "Proposed character foil, no gameplay bonus; approval and implementation required.",
+  "presentation": {
+    "id": "presentation-001",
+    "style": "Potluck recipe cards with crossed-out instructions; reveal the next chapter on the reverse of the recipe.",
+    "assetPolicy": "text_and_existing_portraits_first",
+    "useExistingSceneArt": true,
+    "requiredNewImages": 0,
+    "intertitles": {
+      "opening": "Recipe found in the wrong dish",
+      "nodes": {
+        "001-chapter-1": "Recipe step 1 · The Mustard Atrocity",
+        "001-chapter-2": "Recipe step 2 · The Buffet With a Body Count",
+        "001-chapter-3": "Recipe step 3 · An Unassisted Steve"
+      },
+      "ending": "Kitchen closed. Dinner served.",
+      "postCredits": "The lid problem continues."
+    },
+    "allowSkip": true,
+    "respectReducedMotion": true,
+    "mode": "shared_story_runner_theme",
+    "mechanicalEffect": false,
+    "templateId": "domestic"
+  },
+  "postCredits": {
+    "id": "001-post-credits",
+    "unlock": {
+      "kind": "campaign_completed",
+      "fighterId": "DDB-CHR-CORE-001"
+    },
+    "optional": true,
+    "replayable": true,
+    "imageId": "001-ending",
+    "fallback": "existing_portrait_and_text",
+    "beats": [
+      {
+        "id": "001-post-credits-01",
+        "speakerId": null,
+        "kind": "narration",
+        "text": "The lid on her recovered casserole fits a different dish. Parry labels it NOT A CRISIS, then rings Gramma at midnight.",
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      }
+    ],
+    "newArtworkRequired": false,
+    "relatedCaseFileIds": [
+      "case-orange-dish"
+    ]
+  },
+  "rewardContract": {
+    "status": "proposed_cosmetic_only",
+    "existingRewardLabel": "Character foil (proposed; no gameplay bonus)",
+    "grantOnce": true,
+    "unlockOn": "final_victory_committed",
+    "requiresEngineApproval": true,
+    "gameplayBonus": false
+  },
+  "caseFileIds": [
+    "case-orange-dish"
+  ],
+  "caseClues": [
+    {
+      "caseFileId": "case-orange-dish",
+      "incidentId": "incident-orange-dish",
+      "nodeId": "001-chapter-1",
+      "accountId": "incident-orange-dish-account-001",
+      "unlock": {
+        "kind": "campaign_node_completed",
+        "fighterId": "DDB-CHR-CORE-001",
+        "nodeId": "001-chapter-1"
+      },
+      "presentation": "optional_text_clue_after_win",
+      "newArtworkRequired": false
+    }
+  ]
+}

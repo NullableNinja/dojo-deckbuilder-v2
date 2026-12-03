@@ -12,6 +12,7 @@ const KataMat = lazyWithRetry(() => import("./kata-mat.tsx"));
 const ENGINE_DUEL_STORAGE_KEY = "ddb-engine-duel";
 import cardPlaceholderUrl from "./assets/art/card-placeholder-v2.webp";
 import { artistUrl, fighterIllustrationUrl, locationTheme, presentationSlug } from "./card-art";
+export { artistUrl, fighterIllustrationUrl } from "./card-art";
 import cardsJson from "./data/cards.json";
 import gameDefinitionJson from "./data/game-definition.json";
 import { describeEffectPlan, effectPlanForCard, structuredEffectsForCard } from "./card-effects";
@@ -2677,7 +2678,7 @@ function NativeCardArt({ card }: { card: CardEntry }) {
   </span>;
 }
 
-function PlayCard({ card, selected, disabled, onClick, onInspect, handIndex, handTotal }: { card: CardEntry; selected?: boolean; disabled?: boolean; onClick?: () => void; onInspect: () => void; handIndex?: number; handTotal?: number }) {
+export function PlayCard({ card, selected, disabled, onClick, onInspect, handIndex, handTotal }: { card: CardEntry; selected?: boolean; disabled?: boolean; onClick?: () => void; onInspect: () => void; handIndex?: number; handTotal?: number }) {
   const art = artistUrl(card);
   const kind = isAttack(card) ? "attack" : isDefense(card) ? "defense" : isKata(card) ? "kata" : card.cardType.toLocaleLowerCase();
   const canDrag = !disabled && Boolean(onClick);

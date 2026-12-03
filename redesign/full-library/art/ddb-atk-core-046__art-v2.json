@@ -1,0 +1,9 @@
+{
+  "catalogId": "DDB-ATK-CORE-046",
+  "file": "ddb-atk-core-046__art-v2.png",
+  "prompt": "Edit this approved original Paper-Fu illustration, preserving it faithfully. Keep the exact existing adult proportions, face identity, white-and-iris human eyes, expressions, hairstyle, outfit, pose, composition, palette, angular cut-cardstock folds, tactile paper/felt materials, lighting and heavy soft shadows. Keep the same transparent background and 4:3 aspect ratio. Make ONLY these localized changes required by the current card effect: Keep Alice's exact low return-address kick, adult face, hand placing the existing crumpled envelope into the outbound tray, dummy and all body proportions. Add ONE small charcoal ink spot on the dummy's lower folded torso at the kick's contact point, and a tiny related ink smudge on the edge of the existing crumpled envelope. Do not add new Junk or cards; use only the existing envelope and tray. Keep the background completely clear alpha with no gray haze. Do not reinterpret or simplify the figures; do not add oversized heads, dot eyes for humans, generic open smiles, rounded toys, decorative felt display mats, scenery, writing, numbers, card frames or UI. Do not add all-over wrinkled or swirled surface texture; preserve the source's fine felt grain and broad smooth paper planes. Leave unrelated pixels and all existing objects as close to the source as possible.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-790c2858-90d9-412c-a8a6-524ca58ad054.png",
+  "reference": "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/redesign/attacks/art/046-art-v1.png",
+  "generator": "included image_gen edit",
+  "inspection": "Compared with approved original: Alice face, kick and existing crumpled-envelope/tray interaction preserved. Added only small ink marks on dummy and existing envelope; no new Junk created."
+}

@@ -2114,7 +2114,8 @@ export class Game {
     const temporaryAttackBonus = (context.attackPowerModifier ?? 0) - modifierAt(attackContext) + nextAttackStatus + attacker.nextAttackPower + standingAttackStatus + tempo + reversalBonus;
     const answer = this.characterEvent(defender, "incomingAttack", { attacker, card, zone, context: {}, temporaryAttackBonus, modifierBonus: temporaryAttackBonus + modifierAt(attackContext) - nextAttackStatus });
     const defenderCharacter = answer.context.attackPowerAdjustment ?? 0;
-    const attack = attackPower(card) + attacker.atk + weaponBonus + tempo + attacker.nextAttackPower + standingAttackStatus + (context.attackPowerModifier ?? 0) + reactionAttackModifier + reversalBonus + defenderCharacter;
+    const nativeAttack = attackPower(card) + attacker.atk + weaponBonus + tempo + attacker.nextAttackPower + standingAttackStatus + (context.attackPowerModifier ?? 0) + reactionAttackModifier + reversalBonus + defenderCharacter;
+    const attack = this.trainingAttackPower?.(attacker, card, nativeAttack) ?? nativeAttack;
     attackParts.add("Tempo", tempo);
     attackParts.add("Next Attack", attacker.nextAttackPower);
     attackParts.add("Status", standingAttackStatus);
@@ -2144,14 +2145,15 @@ export class Game {
     blockParts.add("Location", counted(defenseBase) - counted(defenseEquipment));
     blockParts.add("Effect", counted(defenseContext) - counted(defenseBase));
     blockParts.add("Guard minimum", cardGuard - (defenseCard ? guardWithModifiers : 0));
-    const unpiercedBlock = defender.def + defenseStatus + (defenseContext.defenseModifier ?? 0) + cardGuard + armor;
+    const unpiercedBlock = (this.trainingCharacterDefense?.(defender) ?? defender.def) + defenseStatus + (defenseContext.defenseModifier ?? 0) + cardGuard + armor;
     const piercing = (context.piercing ?? 0) + this.statusValue(attacker, "piercing");
     const piercedArmor = Math.max(0, Math.min(piercing, armor));
     const prevention = (defenseContext.damagePrevention ?? 0) + this.statusValue(defender, "preventDamage") + reactionPrevention;
     const block = Math.max(0, unpiercedBlock - piercedArmor);
     const unreduced = Math.max(this.definition.combat.damageFloor, attack - block - prevention);
     // Character damage reduction ("when you would take 4 or more damage", "the first time each round you are Hit").
-    const damage = unreduced > 0 ? Math.max(this.definition.combat.damageFloor, this.characterEvent(defender, "damageIncoming", { attacker, card, damage: unreduced }).damage) : unreduced;
+    const nativeDamage = unreduced > 0 ? Math.max(this.definition.combat.damageFloor, this.characterEvent(defender, "damageIncoming", { attacker, card, damage: unreduced }).damage) : unreduced;
+    const damage = this.trainingDamage?.(attacker, defender, card, nativeDamage) ?? nativeDamage;
     defender.hp = Math.max(0, defender.hp - damage); if (damage > 0) { defender.lastDamagedBy = attacker.id; defender.lastTurnWasHit = true; if (!reversal) attacker.turnStats.dealtCombatDamageThisTurn = true; }
     const breakdown = { attackParts: attackParts.list(), blockParts: blockParts.list(), prevented: Math.max(0, Math.min(prevention, attack - block)) + (unreduced - damage), piercing: piercedArmor };
 

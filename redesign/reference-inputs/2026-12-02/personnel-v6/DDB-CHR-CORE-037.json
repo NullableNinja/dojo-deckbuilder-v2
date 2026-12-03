@@ -1,0 +1,2563 @@
+{
+  "schemaVersion": 6,
+  "id": "DDB-CHR-CORE-037",
+  "name": "Three Squirrels in One Gi",
+  "status": "proposed_lore",
+  "portrait": {
+    "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/three-squirrels-in-one-gi.webp",
+    "repositoryPath": "app/assets/fighters/three-squirrels-in-one-gi.webp",
+    "source": "NullableNinja/dojo-deckbuilder@main",
+    "pathVerified": true,
+    "embedded": false,
+    "visuallyInspected": true,
+    "byteLength": 53798,
+    "gitBlobSha": "cc2632c9e5825bc03495c32e4d85c4c84d7e99d2",
+    "repositoryRevision": "a6744179d81c0d84ca58a904f60dd7340dce13f1",
+    "fallbackUrls": [
+      "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/main/app/assets/fighters/three-squirrels-in-one-gi.webp",
+      "https://cdn.jsdelivr.net/gh/NullableNinja/dojo-deckbuilder@main/app/assets/fighters/three-squirrels-in-one-gi.webp"
+    ]
+  },
+  "biography": {
+    "artEvidence": "Three distinct squirrels in a single oversized green gi: red headband leader up top, brown clipboard holder in chest, anxious gray squirrel at the lower opening.",
+    "origin": "Three Squirrels in One Gi are a legal entity only because the dojo charged membership by uniform instead of by mammal. The red squirrel, Chairnut, negotiated the deal; the brown squirrel, Minutes, wrote down a version of events that made it sound legal; the gray squirrel, Bottom, had the misfortune of being the only one who could fit through the trouser legs. Their original home was a tree scheduled for removal to make room for an overpriced parking lot. They pooled their acorns, bought one orange belt, and walked into the dojo as a very strange adult. Nobody questioned the arrangement until the adult requested three bowls of peanuts.",
+    "innerLife": "Their combat style is three simultaneous disagreements expressed through a single body. Chairnut is aggressive, Minutes insists on a vote and Bottom would prefer to be somewhere that is not currently being kicked. Bobby stands at the entrance and counts them every single time, and the raccoon Trash Panda supplies salvage in exchange for their help retrieving keys from places only a squirrel can reach. They have a constitution written on a napkin with a ketchup stain that makes Article Four illegible. Their one genuine virtue is that they never abandon each other, even when the person in charge of the legs has very strong objections.",
+    "campaignArc": "The Carbon Copy ledger offers separate membership credentials in exchange for classifying each squirrel as a separately billable limb. Chairnut wants to accept because individual ranks sound impressive, Minutes notices the clause allowing management to assign Bottom's body to someone else, and Bottom finally vetoes a motion. They petition Bobby to certify that one uniform does not imply one owner, enlist Trash Panda to retrieve the original membership sign and challenge Val's new seating rule. Their final constitution gives each squirrel veto power over dangerous maneuvers. They remain three terrible roommates in a gi, which is substantially better than being three separate assets on a spreadsheet.",
+    "motivation": "Keep their shared home and ensure each squirrel gets a vote.",
+    "flaw": "Everything becomes a committee meeting, including dodging a punch.",
+    "speechPattern": "Explicit speaker prefixes: Chairnut blusters, Minutes records, Bottom panics. Group lines use ALL. No unexplained fourth squirrel.",
+    "signatureConcept": "Committee-approved three-body footwork and the emergency disassembly.",
+    "arcTitle": "Motion Carried, Bottom Carried Harder",
+    "offMat": "Chairnut is the red squirrel at the top and calls himself the chair, despite never doing any of the actual chairing. Minutes, the cheerful brown one with the clipboard, documents everything from motions to disputed snack counts. Bottom, the gray one underneath, has developed both a profound political philosophy and very strong opinions about elastic waistbands. Their shared gi began as a cheap way to enter the tournament, but the agreement became a community when Panda found them an actual home and Val offered them three seats at an event. They argue constantly. The one thing they never disagree on is that if any one of them is in real trouble, the other two are coming. Usually as a single extremely suspicious lump of fabric."
+  },
+  "dialogue": [
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Chairnut: Behold! One extremely normal adult.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-001",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Minutes: The quorum is present. The trousers are nervous.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-002",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Bottom: I am at knee height. This is not a strategic advantage. This is a terrible place to have a face.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-003",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Chairnut: We outnumber your decision-making process.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-004",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Minutes: Please sign the injury minutes.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-005",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Bottom: I requested a transfer. They told me the org chart has no lateral movement.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-006",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "ALL: ONE MEMBERSHIP!",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-007",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Chairnut: You will face our united fury.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-008",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Bottom: I voted against the fury. The fury has ignored the minutes again.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-009",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Minutes: Motion to punch. Seconded. Passed.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-010",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Chairnut: I am the head of this organization. Literally.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-011",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Minutes: The chain of command has an appendix. It's currently in the trousers.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-012",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Bottom: I would like to be reassigned to the hat.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-013",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Chairnut: Tremble before the council of nuts.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-014",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Minutes: We have budgeted two acorns for medical care.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-015",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Bottom: Can I file a complaint from inside the pants?",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-016",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Chairnut: I am the brains! Minutes: We voted on that. You lost.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-017",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Bottom: Whoever invented high kicks did not consult the person downstairs.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-018",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Minutes: We have an acorn deficit and a very strong opinion about it.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-019",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Chairnut: Fear the mighty council! Bottom: I'm afraid of the council.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-020",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "ALL: We are a single adult for billing purposes only.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-021",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Minutes: Our uniform has been listed as a multi-tenant property.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-022",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Bottom: My head is not a load-bearing component!",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-023",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "ALL: The motion is carried. All three of us.",
+      "source": "adapted_production_v1",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-024",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "ALL: Point of order: you're going down.",
+      "source": "adapted_production_v1",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-025",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "first_meeting",
+      "category": "general_trash_talk",
+      "text": "Minutes: Hello. Please do not count us.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-026",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "first_meeting",
+      "category": "general_trash_talk",
+      "text": "Chairnut: We are a single tall squirrel. Normal.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-027",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "first_meeting",
+      "category": "general_trash_talk",
+      "text": "Bottom: Don't look down here.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-028",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "first_meeting",
+      "category": "general_trash_talk",
+      "text": "Chairnut: We are an adult. Minutes: The paperwork is in order. Bottom: The trousers are a lie.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-029",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rematch",
+      "category": "personality",
+      "text": "Chairnut: The committee remembers your insolence.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-030",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rematch",
+      "category": "personality",
+      "text": "Minutes: Last meeting ended in an unscheduled somersault.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-031",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rematch",
+      "category": "personality",
+      "text": "Bottom: Please aim higher this time.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-032",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rematch",
+      "category": "personality",
+      "text": "ALL: New agenda. Same trousers.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-033",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rivalry_intro",
+      "category": "rivalry",
+      "text": "Chairnut: Our headcount is a trade secret. Minutes: It's literally three.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-031",
+      "id": "DDB-CHR-CORE-037-v3-034",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rivalry_intro",
+      "category": "rivalry",
+      "text": "Bottom: Please tell them I am not a shoe.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-031",
+      "id": "DDB-CHR-CORE-037-v3-035",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rivalry_intro",
+      "category": "rivalry",
+      "text": "ALL: One membership, three separate opinions about you!",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-031",
+      "id": "DDB-CHR-CORE-037-v3-036",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "Minutes: The salvage code has been ratified, except the bit Chairnut ate.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-015",
+      "id": "DDB-CHR-CORE-037-v3-037",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "Chairnut: We offer acorns for the evidence, honorable garbage knight.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-015",
+      "id": "DDB-CHR-CORE-037-v3-038",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "Bottom: Thank you for not asking me to climb into the dumpster.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-015",
+      "id": "DDB-CHR-CORE-037-v3-039",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "Minutes: We booked one team seat. We'd like three actual chairs.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-039",
+      "id": "DDB-CHR-CORE-037-v3-040",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "Chairnut: We are a party of one. Bottom: I OBJECT.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-039",
+      "id": "DDB-CHR-CORE-037-v3-041",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "ALL: The refreshments are a constitutional right!",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-039",
+      "id": "DDB-CHR-CORE-037-v3-042",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "tag_team",
+      "category": "alliance",
+      "text": "Chairnut: You may be our fourth committee member, outside the gi.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-043",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "tag_team",
+      "category": "alliance",
+      "text": "Minutes: We have already split the snacks three ways.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-044",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "tag_team",
+      "category": "alliance",
+      "text": "Bottom: Please be in front of us.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-045",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "boss_intro",
+      "category": "general_trash_talk",
+      "text": "Chairnut: We can take him! Bottom: Who's we?",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-046",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "boss_intro",
+      "category": "general_trash_talk",
+      "text": "Minutes: Emergency quorum on impending doom.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-047",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "boss_intro",
+      "category": "general_trash_talk",
+      "text": "Chairnut: We shall vanquish the beast! Minutes: Has the motion been seconded? Bottom: Can the motion please move away from its feet?",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-048",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "mirror_match",
+      "category": "personality",
+      "text": "Minutes: Six squirrels. That's a board meeting.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-049",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "mirror_match",
+      "category": "personality",
+      "text": "Bottom: I'm going to be underneath five people somehow.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-050",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "mirror_match",
+      "category": "personality",
+      "text": "Chairnut: Only one legitimate tall squirrel may prevail!",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-051",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "combat",
+      "category": "response",
+      "text": "Chairnut: Attack!",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-052",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "combat",
+      "category": "response",
+      "text": "Minutes: Recorded!",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-053",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "combat",
+      "category": "response",
+      "text": "Bottom: Wrong leg!",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-054",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "combat",
+      "category": "response",
+      "text": "ALL: DOWN! Bottom: I AM ALREADY DOWN!",
+      "source": "revised_v6",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-055",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "combat",
+      "category": "response",
+      "text": "Minutes: Amendment to motion: ow.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-056",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "taking_damage",
+      "category": "response",
+      "text": "Bottom: THAT WAS THE BOTTOM!",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-057",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "taking_damage",
+      "category": "response",
+      "text": "Chairnut: Who authorized falling?",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-058",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "taking_damage",
+      "category": "response",
+      "text": "Minutes: Casualties: one acorn.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-059",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "taking_damage",
+      "category": "response",
+      "text": "ALL: Emergency recess!",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-060",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "comeback",
+      "category": "response",
+      "text": "Chairnut: We reject your stupid motion.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-061",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "comeback",
+      "category": "response",
+      "text": "Minutes: That comment was not seconded.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-062",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "comeback",
+      "category": "response",
+      "text": "Bottom: I support going home.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-063",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "comeback",
+      "category": "response",
+      "text": "Minutes: Objection entered. Chairnut: Overruled! Bottom: Ow!",
+      "source": "revised_v6",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-064",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "Minutes: Victory recorded, two votes and a squeak.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-065",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "Chairnut: We are three-time champions simultaneously.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-066",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "Bottom: Can I get out now?",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-067",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "ALL: Unanimous!",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-068",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "Minutes: Adjourned before anyone counts.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-069",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "ALL: Minutes recorded: we won.",
+      "source": "adapted_production_v1",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-070",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "ALL: Unanimous decision.",
+      "source": "adapted_production_v1",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-071",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "defeat",
+      "category": "response",
+      "text": "Bottom: Told you.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-072",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "defeat",
+      "category": "response",
+      "text": "Chairnut: The floor has no jurisdiction.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-073",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "defeat",
+      "category": "response",
+      "text": "Minutes: We lost the motion and the left slipper.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-074",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "defeat",
+      "category": "response",
+      "text": "Minutes: Motion defeated. Chairnut: I demand a recount. Bottom: I demand a chair.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-075",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "philosophy",
+      "category": "philosophy_lore",
+      "text": "Minutes: Consent requires three individual yeses.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-076",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "philosophy",
+      "category": "philosophy_lore",
+      "text": "Chairnut: A good leader listens. Allegedly.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-077",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "philosophy",
+      "category": "philosophy_lore",
+      "text": "Bottom: Courage is being allowed to say nope.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-078",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "lore",
+      "category": "philosophy_lore",
+      "text": "Minutes: Article Four is ketchup.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-079",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "lore",
+      "category": "philosophy_lore",
+      "text": "Chairnut: Our tree was condemned for insufficient parking revenue.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-080",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "lore",
+      "category": "philosophy_lore",
+      "text": "Bottom: The last person who called us a centipede got a vote of censure.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-081",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "Minutes: Our accountant is a bird.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-082",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "Bottom: I'm not wearing a shirt under here. There isn't room.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-083",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "Chairnut: The official flag is a stolen napkin.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-084",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "Chairnut: Our official anthem is a tree falling over.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-085",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "Minutes: The constitution is in my left pocket. Bottom: That's my ear.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-086",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "Bottom: We were offered a team-building seminar. I live in the team.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-087",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "Minutes: We are legally forbidden from sharing a shower stall.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-088",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "Chairnut: I won the election by a landslide. Minutes: The other two candidates were physically underneath you.",
+      "source": "revised_v5",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-037-v3-089",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_opening",
+      "category": "campaign",
+      "text": "Minutes: New contract: apparently we are three separately rentable organs.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "id": "DDB-CHR-CORE-037-v3-090",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_intro",
+      "category": "campaign",
+      "text": "Chairnut: Count our votes, not our billable legs!",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-031",
+      "campaignNode": "037-chapter-1",
+      "id": "DDB-CHR-CORE-037-v3-091",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_intro",
+      "category": "campaign",
+      "text": "Minutes: We can pay in acorns, not limbs.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-015",
+      "campaignNode": "037-chapter-2",
+      "id": "DDB-CHR-CORE-037-v3-092",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_intro",
+      "category": "campaign",
+      "text": "Bottom: My vote counts even down here.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-039",
+      "campaignNode": "037-chapter-3",
+      "id": "DDB-CHR-CORE-037-v3-093",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_victory",
+      "category": "campaign",
+      "text": "Minutes: Three signatures accepted. Bottom: Finally.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-031",
+      "campaignNode": "037-chapter-1",
+      "id": "DDB-CHR-CORE-037-v3-094",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_victory",
+      "category": "campaign",
+      "text": "Chairnut: The evidence is ours to present. Thank you, trash knight.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-015",
+      "campaignNode": "037-chapter-2",
+      "id": "DDB-CHR-CORE-037-v3-095",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_victory",
+      "category": "campaign",
+      "text": "ALL: One team. Three chairs. No mandatory stacking.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-039",
+      "campaignNode": "037-chapter-3",
+      "id": "DDB-CHR-CORE-037-v3-096",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_defeat",
+      "category": "campaign",
+      "text": "Bottom: He's right about the count. We need another argument.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-031",
+      "campaignNode": "037-chapter-1",
+      "id": "DDB-CHR-CORE-037-v3-097",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_defeat",
+      "category": "campaign",
+      "text": "Bottom: You earned the acorns. Keep them.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-015",
+      "campaignNode": "037-chapter-2",
+      "id": "DDB-CHR-CORE-037-v3-098",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_defeat",
+      "category": "campaign",
+      "text": "Chairnut: We lost. Bottom: And nobody had to get hurt for the vote.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-039",
+      "campaignNode": "037-chapter-3",
+      "id": "DDB-CHR-CORE-037-v3-099",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_ending",
+      "category": "campaign",
+      "text": "ALL: One gi, three votes, nobody for sale.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "id": "DDB-CHR-CORE-037-v3-100",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus"
+    }
+  ],
+  "relationships": [
+    {
+      "type": "ally",
+      "title": "The Shared Salvage Crate",
+      "sharedHistory": "The squirrels retrieve small items that Panda cannot reach; Panda shares recovered equipment and insists that nobody steal from the shared crate. Acorns are their occasionally disputed currency.",
+      "id": "rel-015-037",
+      "intensity": 2,
+      "existingRuntimeRivalryId": null,
+      "status": "proposed_lore",
+      "gameplayBonus": false,
+      "spoiler": false,
+      "futureTagTeamSynergy": "Narrative cooperation candidate; no mechanical effect approved.",
+      "sourceId": "DDB-CHR-CORE-037",
+      "targetId": "DDB-CHR-CORE-015",
+      "dialogueIds": [
+        "DDB-CHR-CORE-037-v3-037",
+        "DDB-CHR-CORE-037-v3-038",
+        "DDB-CHR-CORE-037-v3-039"
+      ],
+      "campaignNodeIds": [
+        "037-chapter-2"
+      ],
+      "conversationIds": [
+        "rel-015-037-banter-01",
+        "rel-015-037-banter-02"
+      ]
+    },
+    {
+      "type": "rival",
+      "title": "One Membership",
+      "sharedHistory": "The armless torso guards the entrance and counts the three squirrels wearing one gi. They argue over headcounts until they discover the true problem is treating a shared uniform or training bag as a person for billing and property for rights.",
+      "id": "rel-031-037",
+      "intensity": 3,
+      "existingRuntimeRivalryId": null,
+      "status": "proposed_lore",
+      "gameplayBonus": false,
+      "spoiler": false,
+      "futureTagTeamSynergy": null,
+      "sourceId": "DDB-CHR-CORE-037",
+      "targetId": "DDB-CHR-CORE-031",
+      "dialogueIds": [
+        "DDB-CHR-CORE-037-v3-034",
+        "DDB-CHR-CORE-037-v3-035",
+        "DDB-CHR-CORE-037-v3-036"
+      ],
+      "campaignNodeIds": [
+        "037-chapter-1"
+      ],
+      "conversationIds": [
+        "rel-031-037-banter-01",
+        "rel-031-037-banter-02"
+      ]
+    },
+    {
+      "type": "ally",
+      "title": "Three Chairs, One Team",
+      "sharedHistory": "Val's capacity planning must recognize three individuals in one uniform. The squirrels get three chairs, one team entry and veto rights over their own stack.",
+      "id": "rel-037-039",
+      "intensity": 2,
+      "existingRuntimeRivalryId": null,
+      "status": "proposed_lore",
+      "gameplayBonus": false,
+      "spoiler": false,
+      "futureTagTeamSynergy": "Narrative cooperation candidate; no mechanical effect approved.",
+      "sourceId": "DDB-CHR-CORE-037",
+      "targetId": "DDB-CHR-CORE-039",
+      "dialogueIds": [
+        "DDB-CHR-CORE-037-v3-040",
+        "DDB-CHR-CORE-037-v3-041",
+        "DDB-CHR-CORE-037-v3-042"
+      ],
+      "campaignNodeIds": [
+        "037-chapter-3"
+      ],
+      "conversationIds": [
+        "rel-037-039-banter-01",
+        "rel-037-039-banter-02"
+      ]
+    }
+  ],
+  "campaign": {
+    "id": "campaign-037",
+    "title": "Motion Carried, Bottom Carried Harder",
+    "status": "proposed",
+    "nodes": [
+      {
+        "id": "037-chapter-1",
+        "order": 1,
+        "title": "One Membership, Three Citizens",
+        "opponentId": "DDB-CHR-CORE-031",
+        "scene": "Bobby is asked to certify the true headcount while the squirrels demand their personhood, not an extra invoice.",
+        "introLineId": "DDB-CHR-CORE-037-v3-091",
+        "victoryLineId": "DDB-CHR-CORE-037-v3-094",
+        "defeatLineId": "DDB-CHR-CORE-037-v3-097",
+        "requiresNode": null,
+        "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+        "script": {
+          "imageId": "037-chapter-1",
+          "preMatch": [
+            {
+              "id": "037-chapter-1-setup",
+              "kind": "narration",
+              "text": "Bobby counts three heads and one gi. The squirrels open an emergency meeting in the doorway.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "narrator_caption"
+            },
+            {
+              "id": "037-chapter-1-opponent-intro",
+              "kind": "dialogue",
+              "text": "Three heads. One membership. No, I cannot raise a hand to vote.",
+              "speakerId": "DDB-CHR-CORE-031",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "037-chapter-1",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "037-chapter-1-hero-intro",
+              "kind": "dialogue",
+              "text": "Chairnut: Count our votes, not our billable legs!",
+              "speakerId": "DDB-CHR-CORE-037",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-037-v3-091",
+              "delivery": "named_squirrel_speakers_as_written"
+            },
+            {
+              "id": "037-chapter-1-opponent-followup",
+              "kind": "dialogue",
+              "text": "One gi. Three tails. I am not accepting a claim that the third tail is a decorative accessory.",
+              "speakerId": "DDB-CHR-CORE-031",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "037-chapter-1",
+              "source": "new_v5_campaign_script"
+            }
+          ],
+          "victory": [
+            {
+              "id": "037-chapter-1-hero-victory",
+              "kind": "dialogue",
+              "text": "Minutes: Three signatures accepted. Bottom: Finally.",
+              "speakerId": "DDB-CHR-CORE-037",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-037-v3-094",
+              "delivery": "named_squirrel_speakers_as_written"
+            },
+            {
+              "id": "037-chapter-1-opponent-victory",
+              "kind": "dialogue",
+              "text": "Count certified. Three people, not three equipment line items.",
+              "speakerId": "DDB-CHR-CORE-031",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "037-chapter-1",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "037-chapter-1-hero-payoff",
+              "kind": "dialogue",
+              "text": "Minutes: Motion carried. Bottom: Now can I carry something other than two squirrels?",
+              "speakerId": "DDB-CHR-CORE-037",
+              "spoiler": true,
+              "delivery": "named_squirrel_speakers_as_written",
+              "phase": "victory",
+              "campaignNodeId": "037-chapter-1",
+              "source": "new_v5_campaign_script"
+            },
+            {
+              "id": "037-chapter-1-advance",
+              "kind": "action",
+              "text": "Bobby certifies their identities without separate rental charges.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "stage_direction"
+            }
+          ],
+          "defeat": [
+            {
+              "id": "037-chapter-1-hero-defeat",
+              "kind": "dialogue",
+              "text": "Bottom: He's right about the count. We need another argument.",
+              "speakerId": "DDB-CHR-CORE-037",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-037-v3-097",
+              "delivery": "named_squirrel_speakers_as_written"
+            },
+            {
+              "id": "037-chapter-1-opponent-defeat",
+              "kind": "dialogue",
+              "text": "I will remain at this post while you work out the motion. Conveniently.",
+              "speakerId": "DDB-CHR-CORE-031",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "defeat",
+              "campaignNodeId": "037-chapter-1",
+              "source": "new_v4_campaign_script"
+            }
+          ],
+          "matchTransition": {
+            "onWin": {
+              "show": "victory",
+              "next": "037-chapter-2"
+            },
+            "onLoss": {
+              "show": "defeat",
+              "next": "037-chapter-1",
+              "allowRetry": true,
+              "allowExit": true,
+              "commitProgress": false
+            }
+          }
+        }
+      },
+      {
+        "id": "037-chapter-2",
+        "order": 2,
+        "title": "The Salvage of Article Four",
+        "opponentId": "DDB-CHR-CORE-015",
+        "scene": "Trash Panda retrieves the original single-uniform membership notice from the recycling cage. A friendly bout settles a disputed salvage fee.",
+        "introLineId": "DDB-CHR-CORE-037-v3-092",
+        "victoryLineId": "DDB-CHR-CORE-037-v3-095",
+        "defeatLineId": "DDB-CHR-CORE-037-v3-098",
+        "requiresNode": "037-chapter-1",
+        "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+        "script": {
+          "imageId": "037-chapter-2",
+          "preMatch": [
+            {
+              "id": "037-chapter-2-setup",
+              "kind": "narration",
+              "text": "Panda presents the original membership notice recovered from recycling and requests a modest acorn fee.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "narrator_caption"
+            },
+            {
+              "id": "037-chapter-2-opponent-intro",
+              "kind": "dialogue",
+              "text": "The sign was abandoned. Your limbs were not. I shall accept three acorns and a bow.",
+              "speakerId": "DDB-CHR-CORE-015",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "037-chapter-2",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "037-chapter-2-hero-intro",
+              "kind": "dialogue",
+              "text": "Minutes: We can pay in acorns, not limbs.",
+              "speakerId": "DDB-CHR-CORE-037",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-037-v3-092",
+              "delivery": "named_squirrel_speakers_as_written"
+            },
+            {
+              "id": "037-chapter-2-opponent-followup",
+              "kind": "dialogue",
+              "text": "I accept acorns. I do not accept a vote to sell somebody else's kidneys. Your parliament is very strange.",
+              "speakerId": "DDB-CHR-CORE-015",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "037-chapter-2",
+              "source": "new_v5_campaign_script"
+            }
+          ],
+          "victory": [
+            {
+              "id": "037-chapter-2-hero-victory",
+              "kind": "dialogue",
+              "text": "Chairnut: The evidence is ours to present. Thank you, trash knight.",
+              "speakerId": "DDB-CHR-CORE-037",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-037-v3-095",
+              "delivery": "named_squirrel_speakers_as_written"
+            },
+            {
+              "id": "037-chapter-2-opponent-victory",
+              "kind": "dialogue",
+              "text": "A fair exchange. Keep your constitution, and for heaven's sake give Bottom a break.",
+              "speakerId": "DDB-CHR-CORE-015",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "037-chapter-2",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "037-chapter-2-hero-payoff",
+              "kind": "dialogue",
+              "text": "Chairnut: The resolution passes! Bottom: I have introduced an amendment about the number of hours I spend under your butt.",
+              "speakerId": "DDB-CHR-CORE-037",
+              "spoiler": true,
+              "delivery": "named_squirrel_speakers_as_written",
+              "phase": "victory",
+              "campaignNodeId": "037-chapter-2",
+              "source": "new_v5_campaign_script"
+            },
+            {
+              "id": "037-chapter-2-advance",
+              "kind": "action",
+              "text": "The squirrels retain the original notice and pay for salvage voluntarily.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "stage_direction"
+            }
+          ],
+          "defeat": [
+            {
+              "id": "037-chapter-2-hero-defeat",
+              "kind": "dialogue",
+              "text": "Bottom: You earned the acorns. Keep them.",
+              "speakerId": "DDB-CHR-CORE-037",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-037-v3-098",
+              "delivery": "named_squirrel_speakers_as_written"
+            },
+            {
+              "id": "037-chapter-2-opponent-defeat",
+              "kind": "dialogue",
+              "text": "The sign is yours to present. We can dispute the acorns next round.",
+              "speakerId": "DDB-CHR-CORE-015",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "defeat",
+              "campaignNodeId": "037-chapter-2",
+              "source": "new_v4_campaign_script"
+            }
+          ],
+          "matchTransition": {
+            "onWin": {
+              "show": "victory",
+              "next": "037-chapter-3"
+            },
+            "onLoss": {
+              "show": "defeat",
+              "next": "037-chapter-2",
+              "allowRetry": true,
+              "allowExit": true,
+              "commitProgress": false
+            }
+          }
+        }
+      },
+      {
+        "id": "037-chapter-3",
+        "order": 3,
+        "title": "The Seating Arrangement",
+        "opponentId": "DDB-CHR-CORE-039",
+        "scene": "Val stages an exhibition with three individual chairs and one team entry. Bottom refuses an unsafe move and the others respect it.",
+        "introLineId": "DDB-CHR-CORE-037-v3-093",
+        "victoryLineId": "DDB-CHR-CORE-037-v3-096",
+        "defeatLineId": "DDB-CHR-CORE-037-v3-099",
+        "requiresNode": "037-chapter-2",
+        "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+        "script": {
+          "imageId": "037-chapter-3",
+          "preMatch": [
+            {
+              "id": "037-chapter-3-setup",
+              "kind": "narration",
+              "text": "Val places three chairs at the edge of the mat. Bottom has never seen such a radical policy.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "narrator_caption"
+            },
+            {
+              "id": "037-chapter-3-opponent-intro",
+              "kind": "dialogue",
+              "text": "Three chairs. One team entry. No additional seating surcharge for having a spine.",
+              "speakerId": "DDB-CHR-CORE-039",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "037-chapter-3",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "037-chapter-3-hero-intro",
+              "kind": "dialogue",
+              "text": "Bottom: My vote counts even down here.",
+              "speakerId": "DDB-CHR-CORE-037",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-037-v3-093",
+              "delivery": "named_squirrel_speakers_as_written"
+            },
+            {
+              "id": "037-chapter-3-opponent-followup",
+              "kind": "dialogue",
+              "text": "I have booked three chairs, not one chair with two additional passengers on the headrest.",
+              "speakerId": "DDB-CHR-CORE-039",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "037-chapter-3",
+              "source": "new_v5_campaign_script"
+            }
+          ],
+          "victory": [
+            {
+              "id": "037-chapter-3-hero-victory",
+              "kind": "dialogue",
+              "text": "ALL: One team. Three chairs. No mandatory stacking.",
+              "speakerId": "DDB-CHR-CORE-037",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-037-v3-096",
+              "delivery": "named_squirrel_speakers_as_written"
+            },
+            {
+              "id": "037-chapter-3-opponent-victory",
+              "kind": "dialogue",
+              "text": "Capacity confirmed. I refuse to book a person as a folding accessory.",
+              "speakerId": "DDB-CHR-CORE-039",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "037-chapter-3",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "037-chapter-3-hero-payoff",
+              "kind": "dialogue",
+              "text": "ALL: Three chairs! Bottom: The revolution is happening at exactly the correct height.",
+              "speakerId": "DDB-CHR-CORE-037",
+              "spoiler": true,
+              "delivery": "named_squirrel_speakers_as_written",
+              "phase": "victory",
+              "campaignNodeId": "037-chapter-3",
+              "source": "new_v5_campaign_script"
+            },
+            {
+              "id": "037-chapter-3-advance",
+              "kind": "action",
+              "text": "Bottom vetoes an unsafe move, and their constitution recognizes three independent votes.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "stage_direction"
+            }
+          ],
+          "defeat": [
+            {
+              "id": "037-chapter-3-hero-defeat",
+              "kind": "dialogue",
+              "text": "Chairnut: We lost. Bottom: And nobody had to get hurt for the vote.",
+              "speakerId": "DDB-CHR-CORE-037",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-037-v3-099",
+              "delivery": "named_squirrel_speakers_as_written"
+            },
+            {
+              "id": "037-chapter-3-opponent-defeat",
+              "kind": "dialogue",
+              "text": "Keep the chairs. We'll repeat the demonstration when everybody votes yes.",
+              "speakerId": "DDB-CHR-CORE-039",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "defeat",
+              "campaignNodeId": "037-chapter-3",
+              "source": "new_v4_campaign_script"
+            }
+          ],
+          "matchTransition": {
+            "onWin": {
+              "show": "victory",
+              "next": "037-ending"
+            },
+            "onLoss": {
+              "show": "defeat",
+              "next": "037-chapter-3",
+              "allowRetry": true,
+              "allowExit": true,
+              "commitProgress": false
+            }
+          }
+        }
+      }
+    ],
+    "openingLineId": "DDB-CHR-CORE-037-v3-090",
+    "endingLineId": "DDB-CHR-CORE-037-v3-100",
+    "reward": "Character foil (proposed; no gameplay bonus)",
+    "scriptVersion": 6,
+    "format": "linear_three_encounter_micro_campaign",
+    "contentStatus": "proposed_script_ready_for_review",
+    "estimatedPresentationSeconds": {
+      "opening": [
+        6,
+        12
+      ],
+      "preMatch": [
+        15,
+        25
+      ],
+      "victory": [
+        12,
+        22
+      ],
+      "defeat": [
+        6,
+        12
+      ],
+      "ending": [
+        6,
+        12
+      ],
+      "excludesCombat": true
+    },
+    "presentationPolicy": {
+      "advance": "tap_to_advance; optional auto-advance",
+      "skip": "allow skipping or replaying all story scenes",
+      "loss": "play defeat beats, then retry same node or exit; no irreversible story state change",
+      "match": "existing duel engine, no new combat rules, effects, unlocks or difficulty changes",
+      "sceneArt": "one still per bookend and encounter; reuse encounter still for intro, victory and defeat; no other art required",
+      "caption": "Narrator text and captions render in UI, never baked into image",
+      "mobile": "use object-fit contain; no hard crop; optional blurred fill behind letterbox"
+    },
+    "openingScene": {
+      "id": "037-opening",
+      "imageId": "037-opening",
+      "beats": [
+        {
+          "id": "037-opening-narration",
+          "kind": "narration",
+          "text": "The contract offers three individual memberships and separate rental rights over their limbs. Bottom starts reading the page upside down and screaming.",
+          "speakerId": null,
+          "spoiler": true,
+          "delivery": "narrator_caption"
+        },
+        {
+          "id": "037-opening-hero",
+          "kind": "dialogue",
+          "text": "Minutes: New contract: apparently we are three separately rentable organs.",
+          "speakerId": "DDB-CHR-CORE-037",
+          "spoiler": true,
+          "sourceDialogueId": "DDB-CHR-CORE-037-v3-090",
+          "delivery": "named_squirrel_speakers_as_written"
+        }
+      ]
+    },
+    "endingScene": {
+      "id": "037-ending",
+      "imageId": "037-ending",
+      "beats": [
+        {
+          "id": "037-ending-narration",
+          "kind": "narration",
+          "text": "Three chairs are finally occupied by three individual squirrels. The shared gi hangs on a hook, having no vote of its own.",
+          "speakerId": null,
+          "spoiler": true,
+          "delivery": "narrator_caption"
+        },
+        {
+          "id": "037-ending-hero",
+          "kind": "dialogue",
+          "text": "ALL: One gi, three votes, nobody for sale.",
+          "speakerId": "DDB-CHR-CORE-037",
+          "spoiler": true,
+          "sourceDialogueId": "DDB-CHR-CORE-037-v3-100",
+          "delivery": "named_squirrel_speakers_as_written"
+        }
+      ]
+    },
+    "artwork": [
+      {
+        "id": "037-opening",
+        "campaignId": "campaign-037",
+        "sceneType": "opening",
+        "title": "Opening",
+        "assetPath": "campaigns/037/037-opening.webp",
+        "status": "prompt_ready_image_not_generated",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "preferredFormat": "webp",
+        "alternateFormat": "png",
+        "reuseFor": [
+          "opening"
+        ],
+        "referenceFighters": [
+          {
+            "fighterId": "DDB-CHR-CORE-037",
+            "name": "Three Squirrels in One Gi",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/three-squirrels-in-one-gi.webp",
+            "repositoryPath": "app/assets/fighters/three-squirrels-in-one-gi.webp",
+            "localFilename": "three-squirrels-in-one-gi.webp",
+            "gitBlobSha": "cc2632c9e5825bc03495c32e4d85c4c84d7e99d2"
+          }
+        ],
+        "visualBrief": "Dojo locker nook, exactly three squirrels in oversized green gi, red leader, brown clipboard squirrel, anxious gray lower squirrel, contract.",
+        "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Dojo locker nook, exactly three squirrels in oversized green gi, red leader, brown clipboard squirrel, anxious gray lower squirrel, contract.\n\nCOMPOSITION: Establishing narrative tableau that shows the initiating problem, with the protagonist as the focus. Visually readable without words. Exactly three squirrels, not four; red leader Chairnut, brown clipboard holder Minutes, anxious gray Bottom. If the scene calls for separate chairs, show them outside the shared gi; otherwise retain the shared gi silhouette.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Three Squirrels in One Gi: Three distinct squirrels in a single oversized green gi: red headband leader up top, brown clipboard holder in chest, anxious gray squirrel at the lower opening.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Meeting minutes with three named votes, motion cards and dissent footnotes. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+        "generationPriority": "deferred_optional",
+        "requiredForCampaign": false,
+        "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+        "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+      },
+      {
+        "id": "037-chapter-1",
+        "campaignId": "campaign-037",
+        "sceneType": "encounter",
+        "title": "One Membership, Three Citizens",
+        "assetPath": "campaigns/037/037-chapter-1.webp",
+        "status": "prompt_ready_image_not_generated",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "preferredFormat": "webp",
+        "alternateFormat": "png",
+        "reuseFor": [
+          "preMatch",
+          "victory",
+          "defeat"
+        ],
+        "referenceFighters": [
+          {
+            "fighterId": "DDB-CHR-CORE-037",
+            "name": "Three Squirrels in One Gi",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/three-squirrels-in-one-gi.webp",
+            "repositoryPath": "app/assets/fighters/three-squirrels-in-one-gi.webp",
+            "localFilename": "three-squirrels-in-one-gi.webp",
+            "gitBlobSha": "cc2632c9e5825bc03495c32e4d85c4c84d7e99d2"
+          },
+          {
+            "fighterId": "DDB-CHR-CORE-031",
+            "name": "Sentry Bobby",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/sentry-bobby.webp",
+            "repositoryPath": "app/assets/fighters/sentry-bobby.webp",
+            "localFilename": "sentry-bobby.webp",
+            "gitBlobSha": "167d623c4fc693f613893e747623691e3c6fe3ab"
+          }
+        ],
+        "visualBrief": "Entrance mat, fixed armless Bobby torso and precisely three stacked squirrels in green gi, clipboard and three tails.",
+        "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Entrance mat, fixed armless Bobby torso and precisely three stacked squirrels in green gi, clipboard and three tails.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted. Bobby and Davey must remain attached to their weighted bases. Bobby has no arms or legs and a fixed scowl; Davey has no face or limbs and exactly three red cylindrical pads. Do not animate human limbs onto either. Exactly three squirrels, not four; red leader Chairnut, brown clipboard holder Minutes, anxious gray Bottom. If the scene calls for separate chairs, show them outside the shared gi; otherwise retain the shared gi silhouette.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Three Squirrels in One Gi: Three distinct squirrels in a single oversized green gi: red headband leader up top, brown clipboard holder in chest, anxious gray squirrel at the lower opening.\n- Sentry Bobby: Literal body-opponent training bag: bald molded male torso, armless, no legs, white belt around waist, black weighted freestanding base. No receiving clerk, no arms or walking.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Meeting minutes with three named votes, motion cards and dissent footnotes. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+        "generationPriority": "deferred_optional",
+        "requiredForCampaign": false,
+        "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+        "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+      },
+      {
+        "id": "037-chapter-2",
+        "campaignId": "campaign-037",
+        "sceneType": "encounter",
+        "title": "The Salvage of Article Four",
+        "assetPath": "campaigns/037/037-chapter-2.webp",
+        "status": "prompt_ready_image_not_generated",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "preferredFormat": "webp",
+        "alternateFormat": "png",
+        "reuseFor": [
+          "preMatch",
+          "victory",
+          "defeat"
+        ],
+        "referenceFighters": [
+          {
+            "fighterId": "DDB-CHR-CORE-037",
+            "name": "Three Squirrels in One Gi",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/three-squirrels-in-one-gi.webp",
+            "repositoryPath": "app/assets/fighters/three-squirrels-in-one-gi.webp",
+            "localFilename": "three-squirrels-in-one-gi.webp",
+            "gitBlobSha": "cc2632c9e5825bc03495c32e4d85c4c84d7e99d2"
+          },
+          {
+            "fighterId": "DDB-CHR-CORE-015",
+            "name": "Honorable Trash Panda",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/honorable-trash-panda.webp",
+            "repositoryPath": "app/assets/fighters/honorable-trash-panda.webp",
+            "localFilename": "honorable-trash-panda.webp",
+            "gitBlobSha": "83f0c06453206bc46efc462607472a8ba3402e1a"
+          }
+        ],
+        "visualBrief": "Recycling alcove, raccoon and three-squirrel gi beside original membership sign and small acorn pile.",
+        "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Recycling alcove, raccoon and three-squirrel gi beside original membership sign and small acorn pile.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted. Exactly three squirrels, not four; red leader Chairnut, brown clipboard holder Minutes, anxious gray Bottom. If the scene calls for separate chairs, show them outside the shared gi; otherwise retain the shared gi silhouette.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Three Squirrels in One Gi: Three distinct squirrels in a single oversized green gi: red headband leader up top, brown clipboard holder in chest, anxious gray squirrel at the lower opening.\n- Honorable Trash Panda: Actual raccoon in white gi and black belt, ringed tail, natural mask and little grasping paws.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Meeting minutes with three named votes, motion cards and dissent footnotes. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+        "generationPriority": "deferred_optional",
+        "requiredForCampaign": false,
+        "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+        "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+      },
+      {
+        "id": "037-chapter-3",
+        "campaignId": "campaign-037",
+        "sceneType": "encounter",
+        "title": "The Seating Arrangement",
+        "assetPath": "campaigns/037/037-chapter-3.webp",
+        "status": "prompt_ready_image_not_generated",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "preferredFormat": "webp",
+        "alternateFormat": "png",
+        "reuseFor": [
+          "preMatch",
+          "victory",
+          "defeat"
+        ],
+        "referenceFighters": [
+          {
+            "fighterId": "DDB-CHR-CORE-037",
+            "name": "Three Squirrels in One Gi",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/three-squirrels-in-one-gi.webp",
+            "repositoryPath": "app/assets/fighters/three-squirrels-in-one-gi.webp",
+            "localFilename": "three-squirrels-in-one-gi.webp",
+            "gitBlobSha": "cc2632c9e5825bc03495c32e4d85c4c84d7e99d2"
+          },
+          {
+            "fighterId": "DDB-CHR-CORE-039",
+            "name": "Venue Val",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/venue-val.webp",
+            "repositoryPath": "app/assets/fighters/venue-val.webp",
+            "localFilename": "venue-val.webp",
+            "gitBlobSha": "ce5da3b7c4f1eae4f01341ff673d251f1bf6a5af"
+          }
+        ],
+        "visualBrief": "Exhibition room, Venue Val with floor plan and exactly three squirrels near three distinct small chairs, single green gi.",
+        "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Exhibition room, Venue Val with floor plan and exactly three squirrels near three distinct small chairs, single green gi.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted. Exactly three squirrels, not four; red leader Chairnut, brown clipboard holder Minutes, anxious gray Bottom. If the scene calls for separate chairs, show them outside the shared gi; otherwise retain the shared gi silhouette.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Three Squirrels in One Gi: Three distinct squirrels in a single oversized green gi: red headband leader up top, brown clipboard holder in chest, anxious gray squirrel at the lower opening.\n- Venue Val: Plum gi and teal belt, keys, ID badge, folded floor plan and three cards depicting an exit, traffic cone and refreshment table. An event coordinator weaponizing the room itself.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Meeting minutes with three named votes, motion cards and dissent footnotes. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+        "generationPriority": "deferred_optional",
+        "requiredForCampaign": false,
+        "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+        "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+      },
+      {
+        "id": "037-ending",
+        "campaignId": "campaign-037",
+        "sceneType": "ending",
+        "title": "Ending",
+        "assetPath": "campaigns/037/037-ending.webp",
+        "status": "prompt_ready_image_not_generated",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "preferredFormat": "webp",
+        "alternateFormat": "png",
+        "reuseFor": [
+          "ending"
+        ],
+        "referenceFighters": [
+          {
+            "fighterId": "DDB-CHR-CORE-037",
+            "name": "Three Squirrels in One Gi",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/three-squirrels-in-one-gi.webp",
+            "repositoryPath": "app/assets/fighters/three-squirrels-in-one-gi.webp",
+            "localFilename": "three-squirrels-in-one-gi.webp",
+            "gitBlobSha": "cc2632c9e5825bc03495c32e4d85c4c84d7e99d2"
+          }
+        ],
+        "visualBrief": "Cozy meeting nook, red, brown and gray squirrels each in separate chair, oversized green gi hanging nearby, tiny acorn snacks.",
+        "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Cozy meeting nook, red, brown and gray squirrels each in separate chair, oversized green gi hanging nearby, tiny acorn snacks.\n\nCOMPOSITION: Warm, ironic closing tableau emphasizing the changed situation and visual payoff. Keep the protagonist recognizable and the key prop prominent. Exactly three squirrels, not four; red leader Chairnut, brown clipboard holder Minutes, anxious gray Bottom. If the scene calls for separate chairs, show them outside the shared gi; otherwise retain the shared gi silhouette.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Three Squirrels in One Gi: Three distinct squirrels in a single oversized green gi: red headband leader up top, brown clipboard holder in chest, anxious gray squirrel at the lower opening.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Meeting minutes with three named votes, motion cards and dissent footnotes. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+        "generationPriority": "deferred_optional",
+        "requiredForCampaign": false,
+        "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+        "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+      }
+    ],
+    "scriptCounts": {
+      "encounters": 3,
+      "artPrompts": 5,
+      "newOpponentDialogue": 12,
+      "existingHeroDialogue": 11,
+      "totalDialogueCues": 26,
+      "narrativeCues": 8,
+      "totalBeats": 34,
+      "newHeroDialogue": 3
+    },
+    "rewardStatus": "Proposed character foil, no gameplay bonus; approval and implementation required.",
+    "presentation": {
+      "id": "presentation-037",
+      "style": "Meeting minutes with three named votes, motion cards and dissent footnotes.",
+      "assetPolicy": "text_and_existing_portraits_first",
+      "useExistingSceneArt": true,
+      "requiredNewImages": 0,
+      "intertitles": {
+        "opening": "Motion: one gi, three invoices",
+        "nodes": {
+          "037-chapter-1": "Motion 1 · One Membership, Three Citizens",
+          "037-chapter-2": "Motion 2 · The Salvage of Article Four",
+          "037-chapter-3": "Motion 3 · The Seating Arrangement"
+        },
+        "ending": "Resolution: one team, three votes",
+        "postCredits": "Group photograph."
+      },
+      "allowSkip": true,
+      "respectReducedMotion": true,
+      "mode": "shared_story_runner_theme",
+      "mechanicalEffect": false,
+      "templateId": "minutes"
+    },
+    "postCredits": {
+      "id": "037-post-credits",
+      "unlock": {
+        "kind": "campaign_completed",
+        "fighterId": "DDB-CHR-CORE-037"
+      },
+      "optional": true,
+      "replayable": true,
+      "imageId": "037-ending",
+      "fallback": "existing_portrait_and_text",
+      "beats": [
+        {
+          "id": "037-post-credits-01",
+          "speakerId": null,
+          "kind": "narration",
+          "text": "Chairnut calls for a group photograph. Minutes sets the timer. Bottom requests that the camera finally be lowered.",
+          "spoiler": true,
+          "delivery": "narrator_caption"
+        }
+      ],
+      "newArtworkRequired": false,
+      "relatedCaseFileIds": [
+        "case-night-shift",
+        "case-membership-miscalc"
+      ]
+    },
+    "rewardContract": {
+      "status": "proposed_cosmetic_only",
+      "existingRewardLabel": "Character foil (proposed; no gameplay bonus)",
+      "grantOnce": true,
+      "unlockOn": "final_victory_committed",
+      "requiresEngineApproval": true,
+      "gameplayBonus": false
+    },
+    "caseFileIds": [
+      "case-night-shift",
+      "case-membership-miscalc"
+    ],
+    "caseClues": [
+      {
+        "caseFileId": "case-night-shift",
+        "incidentId": "incident-night-shift",
+        "nodeId": "037-chapter-2",
+        "accountId": "incident-night-shift-account-037",
+        "unlock": {
+          "kind": "campaign_node_completed",
+          "fighterId": "DDB-CHR-CORE-037",
+          "nodeId": "037-chapter-2"
+        },
+        "presentation": "optional_text_clue_after_win",
+        "newArtworkRequired": false
+      },
+      {
+        "caseFileId": "case-membership-miscalc",
+        "incidentId": "incident-membership-miscalc",
+        "nodeId": "037-chapter-1",
+        "accountId": "incident-membership-miscalc-account-037",
+        "unlock": {
+          "kind": "campaign_node_completed",
+          "fighterId": "DDB-CHR-CORE-037",
+          "nodeId": "037-chapter-1"
+        },
+        "presentation": "optional_text_clue_after_win",
+        "newArtworkRequired": false
+      }
+    ]
+  },
+  "counts": {
+    "totalDialogue": 100,
+    "newDialogue": 96,
+    "contexts": {
+      "general": 25,
+      "first_meeting": 4,
+      "rematch": 4,
+      "rivalry_intro": 3,
+      "ally_intro": 6,
+      "tag_team": 3,
+      "boss_intro": 3,
+      "mirror_match": 3,
+      "combat": 5,
+      "taking_damage": 4,
+      "comeback": 4,
+      "victory": 7,
+      "defeat": 4,
+      "philosophy": 3,
+      "lore": 3,
+      "rare": 8,
+      "campaign_opening": 1,
+      "campaign_intro": 3,
+      "campaign_victory": 3,
+      "campaign_defeat": 3,
+      "campaign_ending": 1
+    },
+    "biographyWords": 446,
+    "relationshipCount": 3,
+    "campaignScriptDialogueCues": 26,
+    "campaignArtPrompts": 5,
+    "revisedDialogue": 8,
+    "reactiveDialogue": 10,
+    "authoredConversations": 6,
+    "revisedDialogueV6": 2
+  },
+  "coverage": {
+    "fighterId": "DDB-CHR-CORE-037",
+    "name": "Three Squirrels in One Gi",
+    "lines": 100,
+    "rivals": 1,
+    "allies": 2,
+    "relationships": 3,
+    "stages": 3,
+    "artPrompts": 5,
+    "cameos": [
+      {
+        "fighterId": "DDB-CHR-CORE-031",
+        "nodeId": "031-chapter-1",
+        "title": "Three Bodies, One Membership"
+      },
+      {
+        "fighterId": "DDB-CHR-CORE-039",
+        "nodeId": "039-chapter-3",
+        "title": "Three Chairs, One Team"
+      }
+    ],
+    "threads": [
+      "The small claims apocalypse"
+    ],
+    "editedLines": 8,
+    "authoredConversations": 6,
+    "reactiveLines": 10,
+    "caseFiles": 2,
+    "incidents": 2,
+    "cardLoreLinks": 2,
+    "classifiedRecords": 2,
+    "postCredits": true,
+    "editedLinesV6": 2
+  },
+  "personalProfile": {
+    "public": {
+      "routine": "Chairnut runs meetings, Minutes keeps receipts, Bottom gets the low shelf and a veto.",
+      "greatestFear": "Being billed as separate limbs or mistaken for one person.",
+      "favoritePossession": "The first shared green gi with its original seam repairs.",
+      "guiltyPleasure": "Hold quarterly elections about which nut counts as a snack.",
+      "favoriteSnackOrRitual": "Acorns. Minutes keeps count; Bottom requests a separate portion.",
+      "worstHabit": "Takes a vote after the necessary action is already obvious.",
+      "embarrassingMemory": "Chairnut held a leadership election while Bottom was trying to get down from the stack.",
+      "emergencyContact": {
+        "fighterId": "DDB-CHR-CORE-015",
+        "reason": "Panda can provide a legitimate shared crate without treating three occupants as one owner."
+      }
+    },
+    "classified": [
+      {
+        "id": "DDB-CHR-CORE-037-confidential-01",
+        "classification": "confidential",
+        "unlock": {
+          "kind": "campaign_completed",
+          "fighterId": "DDB-CHR-CORE-037"
+        },
+        "text": "Bottom's unofficial constitution is written on a tiny card hidden in the waistband.",
+        "spoiler": true
+      },
+      {
+        "id": "DDB-CHR-CORE-037-classified-01",
+        "classification": "highly_classified",
+        "unlock": {
+          "kind": "fighter_mastered",
+          "fighterId": "DDB-CHR-CORE-037",
+          "requiresCampaignCompleted": true
+        },
+        "text": "An old form contains a smudged fourth count. All three deny a fourth occupant; it is an unresolved accounting rumor, not a new squirrel.",
+        "spoiler": true
+      }
+    ],
+    "voiceGuide": "Chairnut blusters; Minutes records; Bottom panics or vetoes; ALL only by agreement",
+    "profileStatus": "proposed_lore"
+  },
+  "authoredConversations": [
+    {
+      "id": "rel-015-037-banter-01",
+      "relationshipId": "rel-015-037",
+      "fighters": [
+        "DDB-CHR-CORE-015",
+        "DDB-CHR-CORE-037"
+      ],
+      "context": "pre_match",
+      "variant": "first_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 0
+      },
+      "turns": [
+        {
+          "id": "rel-015-037-banter-01-turn-01",
+          "speakerId": "DDB-CHR-CORE-015",
+          "targetId": "DDB-CHR-CORE-037",
+          "text": "The salvage crate is open to all three of you.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-015-037-banter-01-turn-02",
+          "speakerId": "DDB-CHR-CORE-037",
+          "targetId": "DDB-CHR-CORE-015",
+          "text": "Minutes: Request to exchange acorns for spoons.",
+          "delivery": "named_squirrel_speakers_as_written"
+        },
+        {
+          "id": "rel-015-037-banter-01-turn-03",
+          "speakerId": "DDB-CHR-CORE-015",
+          "targetId": "DDB-CHR-CORE-037",
+          "text": "The spoons are not edible. I tested that.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-015-037-banter-02",
+      "relationshipId": "rel-015-037",
+      "fighters": [
+        "DDB-CHR-CORE-015",
+        "DDB-CHR-CORE-037"
+      ],
+      "context": "pre_match",
+      "variant": "rematch_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 1
+      },
+      "turns": [
+        {
+          "id": "rel-015-037-banter-02-turn-01",
+          "speakerId": "DDB-CHR-CORE-037",
+          "targetId": "DDB-CHR-CORE-015",
+          "text": "Chairnut: We offer three nuts for one noble relic.",
+          "delivery": "named_squirrel_speakers_as_written"
+        },
+        {
+          "id": "rel-015-037-banter-02-turn-02",
+          "speakerId": "DDB-CHR-CORE-015",
+          "targetId": "DDB-CHR-CORE-037",
+          "text": "The relic is a yogurt cup. Make it four.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-015-037-banter-02-turn-03",
+          "speakerId": "DDB-CHR-CORE-037",
+          "targetId": "DDB-CHR-CORE-015",
+          "text": "Bottom: We can't afford the yogurt tax!",
+          "delivery": "named_squirrel_speakers_as_written"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-031-037-banter-01",
+      "relationshipId": "rel-031-037",
+      "fighters": [
+        "DDB-CHR-CORE-031",
+        "DDB-CHR-CORE-037"
+      ],
+      "context": "pre_match",
+      "variant": "first_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 0
+      },
+      "turns": [
+        {
+          "id": "rel-031-037-banter-01-turn-01",
+          "speakerId": "DDB-CHR-CORE-031",
+          "targetId": "DDB-CHR-CORE-037",
+          "text": "I count three bodies.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-031-037-banter-01-turn-02",
+          "speakerId": "DDB-CHR-CORE-037",
+          "targetId": "DDB-CHR-CORE-031",
+          "text": "Chairnut: Objection! One gi! Minutes: Three signatures.",
+          "delivery": "named_squirrel_speakers_as_written"
+        },
+        {
+          "id": "rel-031-037-banter-01-turn-03",
+          "speakerId": "DDB-CHR-CORE-031",
+          "targetId": "DDB-CHR-CORE-037",
+          "text": "Good. The gi does not get a vote.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-031-037-banter-02",
+      "relationshipId": "rel-031-037",
+      "fighters": [
+        "DDB-CHR-CORE-031",
+        "DDB-CHR-CORE-037"
+      ],
+      "context": "pre_match",
+      "variant": "rematch_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 1
+      },
+      "turns": [
+        {
+          "id": "rel-031-037-banter-02-turn-01",
+          "speakerId": "DDB-CHR-CORE-037",
+          "targetId": "DDB-CHR-CORE-031",
+          "text": "Bottom: Can you see me down here?",
+          "delivery": "named_squirrel_speakers_as_written"
+        },
+        {
+          "id": "rel-031-037-banter-02-turn-02",
+          "speakerId": "DDB-CHR-CORE-031",
+          "targetId": "DDB-CHR-CORE-037",
+          "text": "I can see the waistband. I cannot bend down.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-031-037-banter-02-turn-03",
+          "speakerId": "DDB-CHR-CORE-037",
+          "targetId": "DDB-CHR-CORE-031",
+          "text": "Minutes: Motion to lower the official attendance register.",
+          "delivery": "named_squirrel_speakers_as_written"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-037-039-banter-01",
+      "relationshipId": "rel-037-039",
+      "fighters": [
+        "DDB-CHR-CORE-037",
+        "DDB-CHR-CORE-039"
+      ],
+      "context": "pre_match",
+      "variant": "first_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 0
+      },
+      "turns": [
+        {
+          "id": "rel-037-039-banter-01-turn-01",
+          "speakerId": "DDB-CHR-CORE-037",
+          "targetId": "DDB-CHR-CORE-039",
+          "text": "Minutes: Three attendees, one uniform, three chairs.",
+          "delivery": "named_squirrel_speakers_as_written"
+        },
+        {
+          "id": "rel-037-039-banter-01-turn-02",
+          "speakerId": "DDB-CHR-CORE-039",
+          "targetId": "DDB-CHR-CORE-037",
+          "text": "Correct. I am booking people, not sleeves.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-037-039-banter-01-turn-03",
+          "speakerId": "DDB-CHR-CORE-037",
+          "targetId": "DDB-CHR-CORE-039",
+          "text": "Bottom: Finally, a seat at a reasonable height!",
+          "delivery": "named_squirrel_speakers_as_written"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-037-039-banter-02",
+      "relationshipId": "rel-037-039",
+      "fighters": [
+        "DDB-CHR-CORE-037",
+        "DDB-CHR-CORE-039"
+      ],
+      "context": "pre_match",
+      "variant": "rematch_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 1
+      },
+      "turns": [
+        {
+          "id": "rel-037-039-banter-02-turn-01",
+          "speakerId": "DDB-CHR-CORE-039",
+          "targetId": "DDB-CHR-CORE-037",
+          "text": "Your team is assigned three places at the table.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-037-039-banter-02-turn-02",
+          "speakerId": "DDB-CHR-CORE-037",
+          "targetId": "DDB-CHR-CORE-039",
+          "text": "Chairnut: We demand executive seating! Bottom: I demand normal seating.",
+          "delivery": "named_squirrel_speakers_as_written"
+        },
+        {
+          "id": "rel-037-039-banter-02-turn-03",
+          "speakerId": "DDB-CHR-CORE-039",
+          "targetId": "DDB-CHR-CORE-037",
+          "text": "All three chairs are normal. Please enjoy the radical equality.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    }
+  ],
+  "reactiveDialogue": [
+    {
+      "id": "DDB-CHR-CORE-037-v6-reactive-first_win",
+      "fighterId": "DDB-CHR-CORE-037",
+      "triggerId": "first_win",
+      "event": "post_win",
+      "text": "Chairnut: First victory! Minutes: Recorded. Bottom: Are we allowed to sit yet?",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-037-v6-reactive-loss_streak",
+      "fighterId": "DDB-CHR-CORE-037",
+      "triggerId": "loss_streak",
+      "event": "post_loss",
+      "text": "Minutes: Motion to stop losing. Bottom: Passed yesterday.",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-037-v6-reactive-rival_win_streak",
+      "fighterId": "DDB-CHR-CORE-037",
+      "triggerId": "rival_win_streak",
+      "event": "post_win",
+      "text": "Chairnut: A recurring adversary! Bottom: A recurring knee in my ribs.",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-037-v6-reactive-one_hp_win",
+      "fighterId": "DDB-CHR-CORE-037",
+      "triggerId": "one_hp_win",
+      "event": "post_win",
+      "text": "Bottom: One HP is NOT enough for three people! Minutes: Objection recorded.",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-037-v6-reactive-defensive_opponent",
+      "fighterId": "DDB-CHR-CORE-037",
+      "triggerId": "defensive_opponent",
+      "event": "in_match",
+      "text": "Chairnut: They have built a fortress! Bottom: At least it has room.",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-037-v6-reactive-long_match",
+      "fighterId": "DDB-CHR-CORE-037",
+      "triggerId": "long_match",
+      "event": "in_match",
+      "text": "Minutes: Meeting extended. Bottom: This is a hostage situation with snacks.",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-037-v6-reactive-mastered_opponent",
+      "fighterId": "DDB-CHR-CORE-037",
+      "triggerId": "mastered_opponent",
+      "event": "post_win",
+      "text": "Chairnut: We defeated a master! Minutes: Please don't claim three separate wins.",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-037-v6-reactive-opponent_campaign_complete",
+      "fighterId": "DDB-CHR-CORE-037",
+      "triggerId": "opponent_campaign_complete",
+      "event": "pre_match",
+      "text": "Minutes: We reviewed your story. Bottom: The credits didn't list the trousers.",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-037-v6-reactive-returning_player",
+      "fighterId": "DDB-CHR-CORE-037",
+      "triggerId": "returning_player",
+      "event": "pre_match",
+      "text": "Chairnut: Welcome back! Minutes: Attendance noted. Bottom: Finally a new conversation.",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-037-v6-reactive-comeback_win",
+      "fighterId": "DDB-CHR-CORE-037",
+      "triggerId": "comeback_win",
+      "event": "post_win",
+      "text": "ALL: Motion carried. Bottom: Can we stop carrying Chairnut now?",
+      "delivery": "named_squirrel_speakers_as_written",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    }
+  ],
+  "incidentIds": [
+    "incident-night-shift",
+    "incident-membership-miscalc"
+  ],
+  "caseFileIds": [
+    "case-night-shift",
+    "case-membership-miscalc"
+  ],
+  "cardLoreLinks": [
+    {
+      "id": "card-lore-037-cmb-core-041",
+      "fighterId": "DDB-CHR-CORE-037",
+      "cardCatalogId": "DDB-CMB-CORE-041",
+      "cardNameHint": "Shell Company",
+      "relationship": "namesake",
+      "lore": "The phrase appears in the squirrels' questionable membership records; all three named occupants retain individual rights.",
+      "evidence": {
+        "repository": "NullableNinja/dojo-deckbuilder",
+        "ref": "main",
+        "artPath": "app/assets/cards/combos/ddb-cmb-core-041_shell-company.webp",
+        "artFilenameListed": true,
+        "canonicalCatalogMembershipVerified": false
+      },
+      "status": "proposed_pending_canonical_catalog_validation",
+      "mechanicalEffect": false,
+      "unlock": {
+        "kind": "fighter_discovered",
+        "fighterId": "DDB-CHR-CORE-037"
+      }
+    },
+    {
+      "id": "card-lore-037-gea-core-007",
+      "fighterId": "DDB-CHR-CORE-037",
+      "cardCatalogId": "DDB-GEA-CORE-007",
+      "cardNameHint": "Dojo Suggestion Slot",
+      "relationship": "participant",
+      "lore": "Minutes submits motions for three seats and one uniform, with Bottom's dissent preserved.",
+      "evidence": {
+        "repository": "NullableNinja/dojo-deckbuilder",
+        "ref": "main",
+        "artPath": "app/assets/cards/gear/ddb-gea-core-007_dojo-suggestion-slot.webp",
+        "artFilenameListed": true,
+        "canonicalCatalogMembershipVerified": false
+      },
+      "status": "proposed_pending_canonical_catalog_validation",
+      "mechanicalEffect": false,
+      "unlock": {
+        "kind": "fighter_discovered",
+        "fighterId": "DDB-CHR-CORE-037"
+      }
+    }
+  ]
+}

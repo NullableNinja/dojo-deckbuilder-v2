@@ -1,0 +1,5830 @@
+{
+  "totalSlots": 646,
+  "retainedFighters": 41,
+  "individuallyDesigned": 605,
+  "remaining": 0,
+  "pendingFreshIllustrationIds": [],
+  "implementedInRuntime": 0,
+  "userAuthorizedAllRemaining": true,
+  "userReviewedCategories": [
+    "Attack",
+    "Defense"
+  ],
+  "feedback": "Continue every remaining category without approval pauses; included image allowance only; parallel design helpers authorized. Fresh artwork and complete PNG/QA evidence still govern completion.",
+  "slots": [
+    {
+      "id": "DDB-DEF-CORE-001",
+      "sourceName": "Accordion-Folder Guard",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-P04",
+      "redesignedName": "Triplicate Parry"
+    },
+    {
+      "id": "DDB-KAT-CORE-001",
+      "sourceName": "Advanced Snack Accounting",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-P06",
+      "redesignedName": "Collate and Conquer"
+    },
+    {
+      "id": "DDB-KAT-CORE-002",
+      "sourceName": "After-Action Huddle",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-P07",
+      "redesignedName": "Exit Interview"
+    },
+    {
+      "id": "DDB-DEF-CORE-002",
+      "sourceName": "After-Hours Counterform",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-P05",
+      "redesignedName": "Return to Sender"
+    },
+    {
+      "id": "DDB-LOC-CORE-001",
+      "sourceName": "After-Hours Equipment Cage",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L001",
+      "redesignedName": "After-Hours Equipment Cage"
+    },
+    {
+      "id": "DDB-ATK-CORE-001",
+      "sourceName": "Aftermarket Uppercut",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-P01",
+      "redesignedName": "Priority Stamp"
+    },
+    {
+      "id": "DDB-CON-CORE-001",
+      "sourceName": "Air Horn",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-P11",
+      "redesignedName": "Emergency Coffee"
+    },
+    {
+      "id": "DDB-ATK-CORE-002",
+      "sourceName": "Aisle-Seven Sweep",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-P02",
+      "redesignedName": "Margin Cutter"
+    },
+    {
+      "id": "DDB-CMB-CORE-001",
+      "sourceName": "Aisle-Three Ambush",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-P12",
+      "redesignedName": "Per My Last Elbow"
+    },
+    {
+      "id": "DDB-ATK-CORE-003",
+      "sourceName": "Ankle Invoice",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-P03",
+      "redesignedName": "Follow-up Memo"
+    },
+    {
+      "id": "DDB-BAT-CORE-001",
+      "sourceName": "Ankle-Biter Express",
+      "family": "Boss Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BA001",
+      "redesignedName": "Caster-Lock Sweep"
+    },
+    {
+      "id": "DDB-CMB-CORE-002",
+      "sourceName": "Appeal Denied",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M002",
+      "redesignedName": "Appeal Denied"
+    },
+    {
+      "id": "DDB-BPR-CORE-001",
+      "sourceName": "Archive of Practical Fighting Wisdom, Now Upright",
+      "family": "Boss Profile",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BP001",
+      "redesignedName": "Archive of Practical Fighting Wisdom, Now Upright"
+    },
+    {
+      "id": "DDB-LOC-CORE-002",
+      "sourceName": "Astral Training Plane",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L002",
+      "redesignedName": "Projection Training Suite"
+    },
+    {
+      "id": "DDB-CHR-CORE-001",
+      "sourceName": "Auntie Parry",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F001",
+      "redesignedName": "Auntie Parry"
+    },
+    {
+      "id": "DDB-ATK-CORE-004",
+      "sourceName": "Axe Kick",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A004",
+      "redesignedName": "Redundancy Axe Kick"
+    },
+    {
+      "id": "DDB-LOC-CORE-003",
+      "sourceName": "Back Alley",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L003",
+      "redesignedName": "Service Alley Behind Payroll"
+    },
+    {
+      "id": "DDB-ATK-CORE-005",
+      "sourceName": "Back Kick",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A005",
+      "redesignedName": "Out-of-Office Back Kick"
+    },
+    {
+      "id": "DDB-ATK-CORE-006",
+      "sourceName": "Backfist",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A006",
+      "redesignedName": "Blind-Copy Backfist"
+    },
+    {
+      "id": "DDB-ATK-CORE-007",
+      "sourceName": "Backleg Side, Turning Side",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A007",
+      "redesignedName": "Swivel-Chair Side Kick"
+    },
+    {
+      "id": "DDB-LOC-CORE-004",
+      "sourceName": "Backyard Belt Mill",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L004",
+      "redesignedName": "Accreditation Stamp Room"
+    },
+    {
+      "id": "DDB-STA-CORE-001",
+      "sourceName": "Bad Habit",
+      "family": "Starter",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-S001",
+      "redesignedName": "Bad Habit"
+    },
+    {
+      "id": "DDB-CON-CORE-002",
+      "sourceName": "Banana Peel",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C002",
+      "redesignedName": "Banana Peel"
+    },
+    {
+      "id": "DDB-CON-CORE-003",
+      "sourceName": "Bandages",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C003",
+      "redesignedName": "Bandages"
+    },
+    {
+      "id": "DDB-CHR-CORE-002",
+      "sourceName": "Baron von Backflip",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F002",
+      "redesignedName": "Baron von Backflip"
+    },
+    {
+      "id": "DDB-WPN-CORE-001",
+      "sourceName": "Baseball Bat",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-P08",
+      "redesignedName": "Desktop Guillotine"
+    },
+    {
+      "id": "DDB-STA-CORE-002",
+      "sourceName": "Basic Body Kick",
+      "family": "Starter",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-S002",
+      "redesignedName": "Basic Body Kick"
+    },
+    {
+      "id": "DDB-STA-CORE-003",
+      "sourceName": "Basic Jab",
+      "family": "Starter",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-S003",
+      "redesignedName": "Basic Jab"
+    },
+    {
+      "id": "DDB-STA-CORE-004",
+      "sourceName": "Basic Shin Kick",
+      "family": "Starter",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-S004",
+      "redesignedName": "Basic Shin Kick"
+    },
+    {
+      "id": "DDB-KAT-CORE-003",
+      "sourceName": "Bassai Dai",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K003",
+      "redesignedName": "Fortress Evacuation Drill"
+    },
+    {
+      "id": "DDB-GEA-CORE-001",
+      "sourceName": "Battery-Powered Incense Fan",
+      "family": "Gear",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-P10",
+      "redesignedName": "Carbon Copy Clip"
+    },
+    {
+      "id": "DDB-LOC-CORE-005",
+      "sourceName": "Beach Training Montage",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L005",
+      "redesignedName": "Indoor Sandbox Wellness Room"
+    },
+    {
+      "id": "DDB-BTQ-CORE-001",
+      "sourceName": "Bell of the Final Round",
+      "family": "Boss Technique",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BT001",
+      "redesignedName": "Final-Notice Bell"
+    },
+    {
+      "id": "DDB-BAT-CORE-002",
+      "sourceName": "Bell Tower Bomb",
+      "family": "Boss Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BA002",
+      "redesignedName": "Ceiling-Fan Incident"
+    },
+    {
+      "id": "DDB-LOC-CORE-006",
+      "sourceName": "Belt Testing Annex, Room 4",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L006",
+      "redesignedName": "Belt Testing Annex, Room 4"
+    },
+    {
+      "id": "DDB-GEA-CORE-002",
+      "sourceName": "Belt-Exam Punch Card",
+      "family": "Gear",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-G002",
+      "redesignedName": "Belt-Exam Punch Card"
+    },
+    {
+      "id": "DDB-CMB-CORE-003",
+      "sourceName": "Bird Law",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M003",
+      "redesignedName": "Bird Law"
+    },
+    {
+      "id": "DDB-KAT-CORE-004",
+      "sourceName": "Black-Belt Budget Hearing",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K004",
+      "redesignedName": "Capital Expenditure Hearing"
+    },
+    {
+      "id": "DDB-BAT-CORE-003",
+      "sourceName": "Black-Gi Belt Crusher",
+      "family": "Boss Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BA003",
+      "redesignedName": "Belt-Loop Eviction"
+    },
+    {
+      "id": "DDB-CMB-CORE-004",
+      "sourceName": "Blitzed Expectations",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M004",
+      "redesignedName": "Blitzed Expectations"
+    },
+    {
+      "id": "DDB-CMB-CORE-005",
+      "sourceName": "Block, Stock, and Barrel",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M005",
+      "redesignedName": "Block, Stock, and Barrel"
+    },
+    {
+      "id": "DDB-GEA-CORE-003",
+      "sourceName": "Blue Belt Equipment Trolley",
+      "family": "Gear",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-G003",
+      "redesignedName": "Blue Belt Equipment Trolley"
+    },
+    {
+      "id": "DDB-DEF-CORE-003",
+      "sourceName": "Blue Belt Inventory Audit",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D003",
+      "redesignedName": "Asset-Register Brace"
+    },
+    {
+      "id": "DDB-CMB-CORE-006",
+      "sourceName": "Blunt Force Seminar",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M006",
+      "redesignedName": "Blunt Force Seminar"
+    },
+    {
+      "id": "DDB-CHR-CORE-003",
+      "sourceName": "Blurred Monk",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F003",
+      "redesignedName": "Blurred Monk"
+    },
+    {
+      "id": "DDB-WPN-CORE-002",
+      "sourceName": "Bo Staff (Long Staff)",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W002",
+      "redesignedName": "Telescoping Presentation Pointer"
+    },
+    {
+      "id": "DDB-WPN-CORE-003",
+      "sourceName": "Bo-Shuriken (Throwing Spikes)",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W003",
+      "redesignedName": "Thumbtack Dispenser"
+    },
+    {
+      "id": "DDB-DEF-CORE-004",
+      "sourceName": "Bob and Weave",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D004",
+      "redesignedName": "Bob and Weave"
+    },
+    {
+      "id": "DDB-DEQ-CORE-001",
+      "sourceName": "Body Shield",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-P09",
+      "redesignedName": "Personnel File Fortress"
+    },
+    {
+      "id": "DDB-CMB-CORE-007",
+      "sourceName": "Body Shop Special",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M007",
+      "redesignedName": "Body Shop Special"
+    },
+    {
+      "id": "DDB-WPN-CORE-004",
+      "sourceName": "Bokken (Wooden Sword)",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W004",
+      "redesignedName": "Proofreader's Ruler"
+    },
+    {
+      "id": "DDB-DEF-CORE-005",
+      "sourceName": "Bong Sao",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D005",
+      "redesignedName": "Carbon-Wing Bong Sao"
+    },
+    {
+      "id": "DDB-CHR-CORE-004",
+      "sourceName": "Boo-Fu",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F004",
+      "redesignedName": "Boo-Fu"
+    },
+    {
+      "id": "DDB-CON-CORE-004",
+      "sourceName": "Boxing Gloves",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C004",
+      "redesignedName": "Carbon-Knuckle Boxing Gloves"
+    },
+    {
+      "id": "DDB-WPN-CORE-005",
+      "sourceName": "Brass Knuckles",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W005",
+      "redesignedName": "Binder-Ring Knuckles"
+    },
+    {
+      "id": "DDB-DEQ-CORE-002",
+      "sourceName": "Breakroom Apron Plating",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E002",
+      "redesignedName": "Breakroom Apron Plating"
+    },
+    {
+      "id": "DDB-KAT-CORE-005",
+      "sourceName": "Breakroom Box Breathing",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K005",
+      "redesignedName": "Lunchbox Breathing"
+    },
+    {
+      "id": "DDB-KAT-CORE-006",
+      "sourceName": "Breakroom Mobility Drill",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K006",
+      "redesignedName": "Water-Cooler Sidestep"
+    },
+    {
+      "id": "DDB-KAT-CORE-007",
+      "sourceName": "Breath Control",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K007",
+      "redesignedName": "Bellows in the Breakroom"
+    },
+    {
+      "id": "DDB-CMB-CORE-008",
+      "sourceName": "Breathe In, Violence Out",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M008",
+      "redesignedName": "Breathe In, Violence Out"
+    },
+    {
+      "id": "DDB-STA-CORE-005",
+      "sourceName": "Breathing Drill",
+      "family": "Starter",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-S005",
+      "redesignedName": "Breathing Drill"
+    },
+    {
+      "id": "DDB-WPN-CORE-006",
+      "sourceName": "Broken Bottle",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W006",
+      "redesignedName": "Chipped Coffee Mug"
+    },
+    {
+      "id": "DDB-KAT-CORE-008",
+      "sourceName": "Broken Rhythm Drill",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K008",
+      "redesignedName": "Syncopated Paper Jam"
+    },
+    {
+      "id": "DDB-WPN-CORE-007",
+      "sourceName": "Museum-Gift Nunchaku",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W007",
+      "redesignedName": "Badge-Reel Flail"
+    },
+    {
+      "id": "DDB-CON-CORE-005",
+      "sourceName": "Bubble Wrap",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C005",
+      "redesignedName": "Bubble Wrap"
+    },
+    {
+      "id": "DDB-DEQ-CORE-003",
+      "sourceName": "Bubble Wrap Gi",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E003",
+      "redesignedName": "Bubble Wrap Gi"
+    },
+    {
+      "id": "DDB-DEQ-CORE-004",
+      "sourceName": "Buckler",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E004",
+      "redesignedName": "Buckler"
+    },
+    {
+      "id": "DDB-DEQ-CORE-005",
+      "sourceName": "Budget Bike Helmet",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E005",
+      "redesignedName": "Budget Bike Helmet"
+    },
+    {
+      "id": "DDB-CMB-CORE-009",
+      "sourceName": "Budget, Breathe, Bonk",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M009",
+      "redesignedName": "Budget, Breathe, Bonk"
+    },
+    {
+      "id": "DDB-ATK-CORE-008",
+      "sourceName": "Budget-Cut Backfist",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A008",
+      "redesignedName": "Budget-Cut Backfist"
+    },
+    {
+      "id": "DDB-DEF-CORE-006",
+      "sourceName": "Bus-Shelter Slip",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D006",
+      "redesignedName": "Last-Bus Sidestep"
+    },
+    {
+      "id": "DDB-WPN-CORE-008",
+      "sourceName": "Butterfly Knife (Balisong)",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W008",
+      "redesignedName": "Folding Desk Scissors"
+    },
+    {
+      "id": "DDB-CON-CORE-006",
+      "sourceName": "Caffeinated Mochi",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C006",
+      "redesignedName": "Caffeinated Mochi"
+    },
+    {
+      "id": "DDB-DEF-CORE-007",
+      "sourceName": "Calculated Flinch",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D007",
+      "redesignedName": "Calculated Flinch"
+    },
+    {
+      "id": "DDB-BPR-CORE-002",
+      "sourceName": "Captain Cone, Prophet of the Double-Parked Path",
+      "family": "Boss Profile",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BP002",
+      "redesignedName": "Captain Cone, Prophet of the Double-Parked Path"
+    },
+    {
+      "id": "DDB-CON-CORE-007",
+      "sourceName": "Carbonated Confidence",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C007",
+      "redesignedName": "Carbonated Confidence"
+    },
+    {
+      "id": "DDB-DEQ-CORE-006",
+      "sourceName": "Cardboard Chestplate",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E006",
+      "redesignedName": "Cardboard Chestplate"
+    },
+    {
+      "id": "DDB-DEQ-CORE-007",
+      "sourceName": "Cardboard Cutout of Yourself",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E007",
+      "redesignedName": "Cardboard Cutout of Yourself"
+    },
+    {
+      "id": "DDB-CMB-CORE-010",
+      "sourceName": "Catch and Release Program",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M010",
+      "redesignedName": "Catch and Release Program"
+    },
+    {
+      "id": "DDB-DEF-CORE-008",
+      "sourceName": "Catch and Sweep",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D008",
+      "redesignedName": "Catch-and-File Sweep"
+    },
+    {
+      "id": "DDB-CMB-CORE-011",
+      "sourceName": "Catch These Hands",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M011",
+      "redesignedName": "Catch These Hands"
+    },
+    {
+      "id": "DDB-GEA-CORE-004",
+      "sourceName": "Caution-Tape Spool",
+      "family": "Gear",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-G004",
+      "redesignedName": "Caution-Tape Spool"
+    },
+    {
+      "id": "DDB-RIT-CORE-001",
+      "sourceName": "Caution: Wet Floor",
+      "family": "Reaction Item",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-R001",
+      "redesignedName": "Caution: Wet Floor"
+    },
+    {
+      "id": "DDB-STA-CORE-006",
+      "sourceName": "Center Guard",
+      "family": "Starter",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-S006",
+      "redesignedName": "Center Guard"
+    },
+    {
+      "id": "DDB-ATK-CORE-009",
+      "sourceName": "Centerline Breaker",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A009",
+      "redesignedName": "Three-Hole Breach"
+    },
+    {
+      "id": "DDB-BAT-CORE-004",
+      "sourceName": "Centerline Cataclysm",
+      "family": "Boss Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BA004",
+      "redesignedName": "Duplicate-Form Press"
+    },
+    {
+      "id": "DDB-ATK-CORE-010",
+      "sourceName": "Certified Palm Stamp",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A010",
+      "redesignedName": "Notarized Palm"
+    },
+    {
+      "id": "DDB-WPN-CORE-009",
+      "sourceName": "Chain Whip",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W009",
+      "redesignedName": "Queue-Belt Chain"
+    },
+    {
+      "id": "DDB-BPR-CORE-003",
+      "sourceName": "Chairman Foldwell, Supreme Director of Seating",
+      "family": "Boss Profile",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BP003",
+      "redesignedName": "Chairman Foldwell, Supreme Director of Seating"
+    },
+    {
+      "id": "DDB-DEQ-CORE-008",
+      "sourceName": "Chest Protector",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E008",
+      "redesignedName": "Chest Protector"
+    },
+    {
+      "id": "DDB-BPR-CORE-004",
+      "sourceName": "Chief Inspector Buffer, Keeper of the Wet Floor",
+      "family": "Boss Profile",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BP004",
+      "redesignedName": "Chief Inspector Buffer, Keeper of the Wet Floor"
+    },
+    {
+      "id": "DDB-KAT-CORE-009",
+      "sourceName": "Chinto",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K009",
+      "redesignedName": "Night-Shift Listening Form"
+    },
+    {
+      "id": "DDB-LOC-CORE-007",
+      "sourceName": "City Bus in Motion",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L007",
+      "redesignedName": "Pneumatic Records Transfer Room"
+    },
+    {
+      "id": "DDB-KAT-CORE-010",
+      "sourceName": "Clean Slate Drill",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K010",
+      "redesignedName": "Desktop Spring Cleaning"
+    },
+    {
+      "id": "DDB-GEA-CORE-005",
+      "sourceName": "Clip-On Tempo Meter",
+      "family": "Gear",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-G005",
+      "redesignedName": "Clip-On Tempo Meter"
+    },
+    {
+      "id": "DDB-DEF-CORE-009",
+      "sourceName": "Clipboard Cover",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D009",
+      "redesignedName": "Clipboard Cover"
+    },
+    {
+      "id": "DDB-CMB-CORE-012",
+      "sourceName": "Clock In, Block Out",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M012",
+      "redesignedName": "Clock In, Block Out"
+    },
+    {
+      "id": "DDB-KAT-CORE-011",
+      "sourceName": "Closing-Time Concentration",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K011",
+      "redesignedName": "Last Customer Meditation"
+    },
+    {
+      "id": "DDB-WPN-CORE-010",
+      "sourceName": "Club",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W010",
+      "redesignedName": "Rubber Mallet of Calibration"
+    },
+    {
+      "id": "DDB-CHR-CORE-005",
+      "sourceName": "Coach Karen",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F005",
+      "redesignedName": "Coach Karen"
+    },
+    {
+      "id": "DDB-BAT-CORE-005",
+      "sourceName": "Coffin-Lid Chop",
+      "family": "Boss Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BA005",
+      "redesignedName": "Archive-Lid Guillotine"
+    },
+    {
+      "id": "DDB-WPN-CORE-011",
+      "sourceName": "Collapsible Queue Pole",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W011",
+      "redesignedName": "Collapsible Queue Pole"
+    },
+    {
+      "id": "DDB-CMB-CORE-013",
+      "sourceName": "Comment Period Closed",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M013",
+      "redesignedName": "Comment Period Closed"
+    },
+    {
+      "id": "DDB-LOC-CORE-008",
+      "sourceName": "Community Ice Rink",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L008",
+      "redesignedName": "Freezer-Storage Annex"
+    },
+    {
+      "id": "DDB-KAT-CORE-012",
+      "sourceName": "Compliance Shopping List",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K012",
+      "redesignedName": "Two-Item Shopping Pilgrimage"
+    },
+    {
+      "id": "DDB-CON-CORE-008",
+      "sourceName": "Complimentary Fruit Cup",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C008",
+      "redesignedName": "Complimentary Fruit Cup"
+    },
+    {
+      "id": "DDB-LOC-CORE-009",
+      "sourceName": "Concrete Stairwell",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L009",
+      "redesignedName": "Concrete Stairwell Between Departments"
+    },
+    {
+      "id": "DDB-CON-CORE-009",
+      "sourceName": "Confetti Cannon",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C009",
+      "redesignedName": "Toner Confetti Cannon"
+    },
+    {
+      "id": "DDB-LOC-CORE-010",
+      "sourceName": "Construction Site",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L010",
+      "redesignedName": "Renovation Procurement Bay"
+    },
+    {
+      "id": "DDB-DEQ-CORE-009",
+      "sourceName": "Cookie Sheet Bracer",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E009",
+      "redesignedName": "Cookie Sheet Bracer"
+    },
+    {
+      "id": "DDB-LOC-CORE-011",
+      "sourceName": "Corporate Conference Room",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L011",
+      "redesignedName": "Corporate Conference Room"
+    },
+    {
+      "id": "DDB-CHR-CORE-006",
+      "sourceName": "Coupon Carl, Black Belt in Fine Print",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F006",
+      "redesignedName": "Coupon Carl, Black Belt in Fine Print"
+    },
+    {
+      "id": "DDB-KAT-CORE-013",
+      "sourceName": "Coupon-Stack Stance",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K013",
+      "redesignedName": "Industrial Coupon Origami"
+    },
+    {
+      "id": "DDB-ATK-CORE-011",
+      "sourceName": "Courtesy-Counter Knee",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A011",
+      "redesignedName": "Service-Desk Knee"
+    },
+    {
+      "id": "DDB-ATK-CORE-012",
+      "sourceName": "Courtesy-Notice Knee",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A012",
+      "redesignedName": "Final Notice Knee"
+    },
+    {
+      "id": "DDB-STA-CORE-007",
+      "sourceName": "Cover Up",
+      "family": "Starter",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-S007",
+      "redesignedName": "Cover Up"
+    },
+    {
+      "id": "DDB-BDF-CORE-001",
+      "sourceName": "Cranium Fortress",
+      "family": "Boss Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BD001",
+      "redesignedName": "Hard-Hat Complaint Box"
+    },
+    {
+      "id": "DDB-CHR-CORE-007",
+      "sourceName": "Crash Test Dummy",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F007",
+      "redesignedName": "Crash Test Dummy"
+    },
+    {
+      "id": "DDB-BAT-CORE-006",
+      "sourceName": "Crater-Maker Sweep",
+      "family": "Boss Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BA006",
+      "redesignedName": "Loading-Dock Landslide"
+    },
+    {
+      "id": "DDB-DEF-CORE-010",
+      "sourceName": "Cross Block (X-Block)",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D010",
+      "redesignedName": "Crossed-Out X-Block"
+    },
+    {
+      "id": "DDB-CMB-CORE-014",
+      "sourceName": "Curriculum Vitae",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M014",
+      "redesignedName": "Curriculum Vitae"
+    },
+    {
+      "id": "DDB-CHR-CORE-008",
+      "sourceName": "Custodian Kwon",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F008",
+      "redesignedName": "Custodian Kwon"
+    },
+    {
+      "id": "DDB-WPN-CORE-012",
+      "sourceName": "Dao (Chinese Saber)",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W012",
+      "redesignedName": "Letter-Sorter Saber"
+    },
+    {
+      "id": "DDB-WPN-CORE-013",
+      "sourceName": "Deer Horn Knives",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W013",
+      "redesignedName": "Staple-Remover Antlers"
+    },
+    {
+      "id": "DDB-ATK-CORE-013",
+      "sourceName": "Defensive Front Kick",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A013",
+      "redesignedName": "Doorstop Front Kick"
+    },
+    {
+      "id": "DDB-ATK-CORE-014",
+      "sourceName": "Defensive Side Kick",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A014",
+      "redesignedName": "Reply-All Side Kick"
+    },
+    {
+      "id": "DDB-BAT-CORE-007",
+      "sourceName": "Demon Crown Hammer",
+      "family": "Boss Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BA007",
+      "redesignedName": "Rubber-Stamp Halo"
+    },
+    {
+      "id": "DDB-LOC-CORE-012",
+      "sourceName": "Department Lobby During a Fire Drill",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L012",
+      "redesignedName": "Department Lobby During a Fire Drill"
+    },
+    {
+      "id": "DDB-GEA-CORE-006",
+      "sourceName": "Department-Issue Stopwatch",
+      "family": "Gear",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-G006",
+      "redesignedName": "Department-Issue Stopwatch"
+    },
+    {
+      "id": "DDB-CON-CORE-010",
+      "sourceName": "Department-Issue Trail Mix",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C010",
+      "redesignedName": "Department-Issue Trail Mix"
+    },
+    {
+      "id": "DDB-BPR-CORE-005",
+      "sourceName": "Director Clipwell and the Three Staplers of Doom",
+      "family": "Boss Profile",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BP005",
+      "redesignedName": "Director Clipwell and the Three Staplers of Doom"
+    },
+    {
+      "id": "DDB-CHR-CORE-009",
+      "sourceName": "Disco Dojo Dan",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F009",
+      "redesignedName": "Disco Dojo Dan"
+    },
+    {
+      "id": "DDB-ATK-CORE-015",
+      "sourceName": "Discount Dim Mak",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A015",
+      "redesignedName": "Discount Dim Mak"
+    },
+    {
+      "id": "DDB-LOC-CORE-013",
+      "sourceName": "Discount Dojo Grand Reopening",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L013",
+      "redesignedName": "Surplus Supply Grand Reopening"
+    },
+    {
+      "id": "DDB-RIT-CORE-002",
+      "sourceName": "Disposable Elbow Pad",
+      "family": "Reaction Item",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-R002",
+      "redesignedName": "Disposable Elbow Pad"
+    },
+    {
+      "id": "DDB-DEF-CORE-011",
+      "sourceName": "Do Not Enter Stance",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D011",
+      "redesignedName": "Do-Not-Enter Stance"
+    },
+    {
+      "id": "DDB-CON-CORE-011",
+      "sourceName": "Dojo Coupon",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C011",
+      "redesignedName": "Dojo Coupon"
+    },
+    {
+      "id": "DDB-DEQ-CORE-010",
+      "sourceName": "Dojo Door",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E010",
+      "redesignedName": "Dojo Door"
+    },
+    {
+      "id": "DDB-RIT-CORE-003",
+      "sourceName": "Dojo Folding Mat",
+      "family": "Reaction Item",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-R003",
+      "redesignedName": "Dojo Folding Mat"
+    },
+    {
+      "id": "DDB-WPN-CORE-014",
+      "sourceName": "Dojo Mop",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W014",
+      "redesignedName": "Dojo Mop"
+    },
+    {
+      "id": "DDB-CON-CORE-012",
+      "sourceName": "Dojo Raffle Ticket",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C012",
+      "redesignedName": "Dojo Raffle Ticket"
+    },
+    {
+      "id": "DDB-GEA-CORE-007",
+      "sourceName": "Dojo Suggestion Slot",
+      "family": "Gear",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-G007",
+      "redesignedName": "Dojo Suggestion Slot"
+    },
+    {
+      "id": "DDB-CHR-CORE-010",
+      "sourceName": "Doodle Bopper",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F010",
+      "redesignedName": "Doodle Bopper"
+    },
+    {
+      "id": "DDB-DEF-CORE-012",
+      "sourceName": "Double Forearm Guard",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D012",
+      "redesignedName": "Two-Forearm Filing"
+    },
+    {
+      "id": "DDB-ATK-CORE-016",
+      "sourceName": "Double Punch",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A016",
+      "redesignedName": "Two-Factor Punch"
+    },
+    {
+      "id": "DDB-DEF-CORE-013",
+      "sourceName": "Downward Block (Gedan Barai)",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D013",
+      "redesignedName": "Desk-Sweep Down Block"
+    },
+    {
+      "id": "DDB-WPN-CORE-015",
+      "sourceName": "Dragon Sword",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W015",
+      "redesignedName": "Boardroom Dragon Gavel"
+    },
+    {
+      "id": "DDB-ATK-CORE-017",
+      "sourceName": "Dragon Tail Sweep",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A017",
+      "redesignedName": "Cable-Management Sweep"
+    },
+    {
+      "id": "DDB-BAT-CORE-008",
+      "sourceName": "Dragon's Tax Kick",
+      "family": "Boss Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BA008",
+      "redesignedName": "Parking-Meter Punt"
+    },
+    {
+      "id": "DDB-LOC-CORE-014",
+      "sourceName": "Dumpster Behind the Dojo",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L014",
+      "redesignedName": "Shredding Bay Behind Records"
+    },
+    {
+      "id": "DDB-BDF-CORE-002",
+      "sourceName": "Earth-Grip Shell",
+      "family": "Boss Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BD002",
+      "redesignedName": "Ballast-Paper Cocoon"
+    },
+    {
+      "id": "DDB-BAT-CORE-009",
+      "sourceName": "Earthquake Heel Drop",
+      "family": "Boss Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BA009",
+      "redesignedName": "Raised-Floor Collapse"
+    },
+    {
+      "id": "DDB-BAT-CORE-010",
+      "sourceName": "Eight-Count Body Blitz",
+      "family": "Boss Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BA010",
+      "redesignedName": "Eight-Hour Mandatory Meeting"
+    },
+    {
+      "id": "DDB-WPN-CORE-016",
+      "sourceName": "Eko Bo (Short Staff)",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W016",
+      "redesignedName": "Telescoping Desk Leg"
+    },
+    {
+      "id": "DDB-WPN-CORE-017",
+      "sourceName": "Eku (Okinawan Oar)",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W017",
+      "redesignedName": "Inbox Snow-Shovel Paddle"
+    },
+    {
+      "id": "DDB-CHR-CORE-011",
+      "sourceName": "El Pollo Rojo",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F011",
+      "redesignedName": "El Pollo Rojo"
+    },
+    {
+      "id": "DDB-CON-CORE-013",
+      "sourceName": "Electrolyte Popsicle",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C013",
+      "redesignedName": "Electrolyte Popsicle"
+    },
+    {
+      "id": "DDB-LOC-CORE-015",
+      "sourceName": "Elevator of Poor Decisions",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L015",
+      "redesignedName": "Elevator of Poor Decisions"
+    },
+    {
+      "id": "DDB-KAT-CORE-014",
+      "sourceName": "Emergency Breathing Memorandum",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K014",
+      "redesignedName": "Emergency Oxygen Circular"
+    },
+    {
+      "id": "DDB-CON-CORE-014",
+      "sourceName": "Emergency Burrito",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C014",
+      "redesignedName": "Emergency Burrito"
+    },
+    {
+      "id": "DDB-CON-CORE-015",
+      "sourceName": "Emergency Bus Fare",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C015",
+      "redesignedName": "Emergency Bus Fare"
+    },
+    {
+      "id": "DDB-DEQ-CORE-011",
+      "sourceName": "Emergency Clipboard",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E011",
+      "redesignedName": "Emergency Clipboard"
+    },
+    {
+      "id": "DDB-RIT-CORE-004",
+      "sourceName": "Emergency Coupon Override",
+      "family": "Reaction Item",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-R004",
+      "redesignedName": "Emergency Coupon Override"
+    },
+    {
+      "id": "DDB-DEQ-CORE-012",
+      "sourceName": "Emergency Exit Sign",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E012",
+      "redesignedName": "Emergency Exit Sign"
+    },
+    {
+      "id": "DDB-CON-CORE-016",
+      "sourceName": "Emergency Ice Pack",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C016",
+      "redesignedName": "Emergency Ice Pack"
+    },
+    {
+      "id": "DDB-CON-CORE-017",
+      "sourceName": "Emergency Shoelace",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C017",
+      "redesignedName": "Emergency Shoelace"
+    },
+    {
+      "id": "DDB-DEF-CORE-014",
+      "sourceName": "Emergency Turtling",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D014",
+      "redesignedName": "Emergency Cubicle"
+    },
+    {
+      "id": "DDB-GEA-CORE-008",
+      "sourceName": "Emergency Whistle Lanyard",
+      "family": "Gear",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-G008",
+      "redesignedName": "Emergency Whistle Lanyard"
+    },
+    {
+      "id": "DDB-WPN-CORE-018",
+      "sourceName": "Emotional Support Brick",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W018",
+      "redesignedName": "Emotional Support Brick"
+    },
+    {
+      "id": "DDB-ATK-CORE-018",
+      "sourceName": "Emotional Support Headbutt",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A018",
+      "redesignedName": "Emotional Support Headbutt"
+    },
+    {
+      "id": "DDB-DEQ-CORE-013",
+      "sourceName": "Emotional Support Pillow",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E013",
+      "redesignedName": "Emotional Support Pillow"
+    },
+    {
+      "id": "DDB-KAT-CORE-015",
+      "sourceName": "Empi",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K015",
+      "redesignedName": "Upwardly Mobile Swallow"
+    },
+    {
+      "id": "DDB-KAT-CORE-016",
+      "sourceName": "Empty Hand Form",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K016",
+      "redesignedName": "Empty-Hand Expense Account"
+    },
+    {
+      "id": "DDB-CMB-CORE-015",
+      "sourceName": "Empty Hands, Full Problems",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M015",
+      "redesignedName": "Empty Hands, Full Problems"
+    },
+    {
+      "id": "DDB-CON-CORE-018",
+      "sourceName": "Energy Gel of Questionable Origin",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C018",
+      "redesignedName": "Leaking Energy Gel"
+    },
+    {
+      "id": "DDB-KAT-CORE-017",
+      "sourceName": "Equipment-Manual Mudra",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K017",
+      "redesignedName": "Read the Exploded Diagram"
+    },
+    {
+      "id": "DDB-ATK-CORE-019",
+      "sourceName": "Escalator Dropkick",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A019",
+      "redesignedName": "Upward Mobility Dropkick"
+    },
+    {
+      "id": "DDB-WPN-CORE-019",
+      "sourceName": "Escrima Sticks",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W019",
+      "redesignedName": "Paired Highlighters"
+    },
+    {
+      "id": "DDB-DEF-CORE-015",
+      "sourceName": "Evade and Pivot",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D015",
+      "redesignedName": "Pivot-Table Evade"
+    },
+    {
+      "id": "DDB-WPN-CORE-020",
+      "sourceName": "Executive Foam Sword",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W020",
+      "redesignedName": "Executive Foam Sword"
+    },
+    {
+      "id": "DDB-KAT-CORE-018",
+      "sourceName": "Exhibit A: Your Own Footwork",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K018",
+      "redesignedName": "Exhibit A: Excellent Posture"
+    },
+    {
+      "id": "DDB-CON-CORE-019",
+      "sourceName": "Expired Protein Shake",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C019",
+      "redesignedName": "Expired Protein Shake"
+    },
+    {
+      "id": "DDB-WPN-CORE-021",
+      "sourceName": "Extension-Cord Nunchaku",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W021",
+      "redesignedName": "Extension-Cord Nunchaku"
+    },
+    {
+      "id": "DDB-LOC-CORE-016",
+      "sourceName": "Family Pizza Arcade",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L016",
+      "redesignedName": "Employee Recreation Cabinet Room"
+    },
+    {
+      "id": "DDB-WPN-CORE-022",
+      "sourceName": "Fan (Tessen)",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W022",
+      "redesignedName": "Folding Payroll Fan"
+    },
+    {
+      "id": "DDB-LOC-CORE-017",
+      "sourceName": "Farmers Market",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L017",
+      "redesignedName": "Wellness Produce Counter"
+    },
+    {
+      "id": "DDB-BST-CORE-001",
+      "sourceName": "Final Boss",
+      "family": "Boss Stage",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BS001",
+      "redesignedName": "Final Boss"
+    },
+    {
+      "id": "DDB-DEF-CORE-016",
+      "sourceName": "Final-Notice Shell",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D016",
+      "redesignedName": "Final-Notice Shell"
+    },
+    {
+      "id": "DDB-CON-CORE-020",
+      "sourceName": "Fine-Print Fortune Cookie",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C020",
+      "redesignedName": "Fine-Print Fortune Cookie"
+    },
+    {
+      "id": "DDB-LOC-CORE-018",
+      "sourceName": "Fire Exit Between Two Gyms",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L018",
+      "redesignedName": "Fire Exit Between Two Training Rooms"
+    },
+    {
+      "id": "DDB-DEQ-CORE-014",
+      "sourceName": "Fire-Code Padded Vest",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E014",
+      "redesignedName": "Fire-Code Padded Vest"
+    },
+    {
+      "id": "DDB-ATK-CORE-020",
+      "sourceName": "Fire-Drill Feint",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A020",
+      "redesignedName": "Fire-Drill Feint"
+    },
+    {
+      "id": "DDB-ATK-CORE-021",
+      "sourceName": "Fire-Exit Flying Elbow",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A021",
+      "redesignedName": "Emergency Exit Elbow"
+    },
+    {
+      "id": "DDB-KAT-CORE-019",
+      "sourceName": "Five-Minute Training Montage",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K019",
+      "redesignedName": "Mandatory Training Video"
+    },
+    {
+      "id": "DDB-CHR-CORE-012",
+      "sourceName": "Flaming Monk Dude Broski",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F012",
+      "redesignedName": "Flaming Monk Dude Broski"
+    },
+    {
+      "id": "DDB-CMB-CORE-016",
+      "sourceName": "Flexible Schedule",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M016",
+      "redesignedName": "Flexible Schedule"
+    },
+    {
+      "id": "DDB-BAT-CORE-011",
+      "sourceName": "Floor-Is-Lava Feint",
+      "family": "Boss Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BA011",
+      "redesignedName": "Wet-Paint Hopscotch"
+    },
+    {
+      "id": "DDB-ATK-CORE-022",
+      "sourceName": "Flying Front Kick",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A022",
+      "redesignedName": "Air-Mail Front Kick"
+    },
+    {
+      "id": "DDB-ATK-CORE-023",
+      "sourceName": "Flying Knee",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A023",
+      "redesignedName": "Ceiling-Tile Knee"
+    },
+    {
+      "id": "DDB-ATK-CORE-024",
+      "sourceName": "Flying Spin Crescent Kick",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A024",
+      "redesignedName": "Revolving-Door Crescent"
+    },
+    {
+      "id": "DDB-CON-CORE-021",
+      "sourceName": "Foam Finger",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C021",
+      "redesignedName": "Paper-Edge Foam Finger"
+    },
+    {
+      "id": "DDB-WPN-CORE-023",
+      "sourceName": "Folding Chair of Destiny",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W023",
+      "redesignedName": "Folding Chair of Destiny"
+    },
+    {
+      "id": "DDB-DEF-CORE-017",
+      "sourceName": "Folding Screen",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D017",
+      "redesignedName": "Folding-Screen Guard"
+    },
+    {
+      "id": "DDB-KAT-CORE-020",
+      "sourceName": "Folding-Rulebook Stance",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K020",
+      "redesignedName": "Fold the Safety Manual"
+    },
+    {
+      "id": "DDB-WPN-CORE-024",
+      "sourceName": "Folding-Sign Staff",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W024",
+      "redesignedName": "Folding-Sign Staff"
+    },
+    {
+      "id": "DDB-DEQ-CORE-015",
+      "sourceName": "Foot Guards",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E015",
+      "redesignedName": "Foot Guards"
+    },
+    {
+      "id": "DDB-KAT-CORE-021",
+      "sourceName": "Footwork Drill",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K021",
+      "redesignedName": "Fast Lane, Slow Paperwork"
+    },
+    {
+      "id": "DDB-STA-CORE-008",
+      "sourceName": "Footwork Drill",
+      "family": "Starter",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-S008",
+      "redesignedName": "Footwork Drill"
+    },
+    {
+      "id": "DDB-DEF-CORE-018",
+      "sourceName": "Forearm Frame",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D018",
+      "redesignedName": "Desktop Forearm Frame"
+    },
+    {
+      "id": "DDB-DEQ-CORE-016",
+      "sourceName": "Forearm Guards",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E016",
+      "redesignedName": "Forearm Guards"
+    },
+    {
+      "id": "DDB-KAT-CORE-022",
+      "sourceName": "Form 27B: Administrative Fury",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K022",
+      "redesignedName": "Form 27B: Replace the Problem"
+    },
+    {
+      "id": "DDB-KAT-CORE-023",
+      "sourceName": "Form 82-C: Controlled Escalation",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K023",
+      "redesignedName": "Form 82-C: Scheduled Escalation"
+    },
+    {
+      "id": "DDB-DEF-CORE-019",
+      "sourceName": "Form-Triplicate Parry",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D019",
+      "redesignedName": "Duplicate-Receipt Parry"
+    },
+    {
+      "id": "DDB-KAT-CORE-024",
+      "sourceName": "Formal Apology Form",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K024",
+      "redesignedName": "Apology With Attachments"
+    },
+    {
+      "id": "DDB-CON-CORE-022",
+      "sourceName": "Fortune Cookie",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C022",
+      "redesignedName": "Fortune Cookie"
+    },
+    {
+      "id": "DDB-CON-CORE-023",
+      "sourceName": "Fresh Fruit",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C023",
+      "redesignedName": "Fresh Fruit"
+    },
+    {
+      "id": "DDB-CON-CORE-024",
+      "sourceName": "Fresh Martial Arts Gi",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C024",
+      "redesignedName": "Fresh Martial Arts Gi"
+    },
+    {
+      "id": "DDB-ATK-CORE-025",
+      "sourceName": "Front Jab",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A025",
+      "redesignedName": "First Draft Jab"
+    },
+    {
+      "id": "DDB-ATK-CORE-026",
+      "sourceName": "Front Ridgehand",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A026",
+      "redesignedName": "Folder-Tab Ridgehand"
+    },
+    {
+      "id": "DDB-WPN-CORE-025",
+      "sourceName": "Frozen Burrito",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W025",
+      "redesignedName": "Frozen Burrito"
+    },
+    {
+      "id": "DDB-LOC-CORE-019",
+      "sourceName": "Furniture Showroom Maze",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L019",
+      "redesignedName": "Ergonomics Test Lab"
+    },
+    {
+      "id": "DDB-LOC-CORE-020",
+      "sourceName": "Gas Station at 2 A.M.",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L020",
+      "redesignedName": "Night-Shift Reception Kiosk"
+    },
+    {
+      "id": "DDB-KAT-CORE-025",
+      "sourceName": "Gekisai Dai Ichi",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K025",
+      "redesignedName": "First Drawer, Best Drawer"
+    },
+    {
+      "id": "DDB-WPN-CORE-026",
+      "sourceName": "Giant Foam Finger",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W026",
+      "redesignedName": "Giant Foam Finger"
+    },
+    {
+      "id": "DDB-WPN-CORE-027",
+      "sourceName": "Gladius",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W027",
+      "redesignedName": "Inbox-Divider Gladius"
+    },
+    {
+      "id": "DDB-CHR-CORE-013",
+      "sourceName": "Glitterpunch",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F013",
+      "redesignedName": "Glitterpunch"
+    },
+    {
+      "id": "DDB-CHR-CORE-014",
+      "sourceName": "Gramma Uppercut",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F014",
+      "redesignedName": "Gramma Uppercut"
+    },
+    {
+      "id": "DDB-WPN-CORE-028",
+      "sourceName": "Grandma's Wooden Spoon",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W028",
+      "redesignedName": "Grandma's Wooden Spoon"
+    },
+    {
+      "id": "DDB-GEA-CORE-009",
+      "sourceName": "Green Counter-Signature",
+      "family": "Gear",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-G009",
+      "redesignedName": "Green Counter-Signature"
+    },
+    {
+      "id": "DDB-CON-CORE-025",
+      "sourceName": "Green Tea",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C025",
+      "redesignedName": "Green Tea"
+    },
+    {
+      "id": "DDB-DEQ-CORE-017",
+      "sourceName": "Groin Guard",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E017",
+      "redesignedName": "Groin Guard"
+    },
+    {
+      "id": "DDB-CMB-CORE-017",
+      "sourceName": "Guarded Optimism",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M017",
+      "redesignedName": "Guarded Optimism"
+    },
+    {
+      "id": "DDB-ATK-CORE-027",
+      "sourceName": "Hammerfist",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A027",
+      "redesignedName": "Stapler Hammerfist"
+    },
+    {
+      "id": "DDB-WPN-CORE-029",
+      "sourceName": "Hand Axe",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W029",
+      "redesignedName": "Fire-Door Hatchet"
+    },
+    {
+      "id": "DDB-CMB-CORE-018",
+      "sourceName": "Hands, Feet, Repeat",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M018",
+      "redesignedName": "Hands, Feet, Repeat"
+    },
+    {
+      "id": "DDB-LOC-CORE-021",
+      "sourceName": "Hardware Store Aisle 12",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L021",
+      "redesignedName": "Fastener Supply Counter"
+    },
+    {
+      "id": "DDB-LOC-CORE-022",
+      "sourceName": "Haunted Dojo",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L022",
+      "redesignedName": "Basement Lost-Property Office"
+    },
+    {
+      "id": "DDB-CMB-CORE-019",
+      "sourceName": "Head, Shoulders, Knees & Regret",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M019",
+      "redesignedName": "Head, Shoulders, Knees & Regret"
+    },
+    {
+      "id": "DDB-KAT-CORE-026",
+      "sourceName": "Heian Shodan",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K026",
+      "redesignedName": "Beginner's Zoning Permit"
+    },
+    {
+      "id": "DDB-ATK-CORE-028",
+      "sourceName": "Helmet Check",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A028",
+      "redesignedName": "Helmet Check"
+    },
+    {
+      "id": "DDB-DEQ-CORE-018",
+      "sourceName": "Helmet Made of Smaller Helmets",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E018",
+      "redesignedName": "Helmet Made of Smaller Helmets"
+    },
+    {
+      "id": "DDB-CON-CORE-026",
+      "sourceName": "Herbal Tea",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C026",
+      "redesignedName": "Herbal Carbon Tea"
+    },
+    {
+      "id": "DDB-STA-CORE-009",
+      "sourceName": "High Guard",
+      "family": "Starter",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-S009",
+      "redesignedName": "High Guard"
+    },
+    {
+      "id": "DDB-CMB-CORE-020",
+      "sourceName": "High-Low Budget Cut",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M020",
+      "redesignedName": "High-Low Budget Cut"
+    },
+    {
+      "id": "DDB-DEF-CORE-020",
+      "sourceName": "Hip Escape (Shrimp)",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D020",
+      "redesignedName": "Shrimp Under the Desk"
+    },
+    {
+      "id": "DDB-CHR-CORE-015",
+      "sourceName": "Honorable Trash Panda",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F015",
+      "redesignedName": "Honorable Trash Panda"
+    },
+    {
+      "id": "DDB-ATK-CORE-029",
+      "sourceName": "Hook Kick",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A029",
+      "redesignedName": "Binder-Ring Hook Kick"
+    },
+    {
+      "id": "DDB-ATK-CORE-030",
+      "sourceName": "Hook Punch",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A030",
+      "redesignedName": "Callback Hook"
+    },
+    {
+      "id": "DDB-WPN-CORE-030",
+      "sourceName": "Hook Swords",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W030",
+      "redesignedName": "Coat-Hook Swords"
+    },
+    {
+      "id": "DDB-ATK-CORE-031",
+      "sourceName": "Horizontal Elbow",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A031",
+      "redesignedName": "Desk-Clearing Elbow"
+    },
+    {
+      "id": "DDB-BAT-CORE-012",
+      "sourceName": "Hundred-Handed Drumbeat",
+      "family": "Boss Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BA012",
+      "redesignedName": "Triplicate Impact Notice"
+    },
+    {
+      "id": "DDB-CMB-CORE-021",
+      "sourceName": "I Meant To Do That",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M021",
+      "redesignedName": "I Meant To Do That"
+    },
+    {
+      "id": "DDB-CON-CORE-027",
+      "sourceName": "Ice Pack",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C027",
+      "redesignedName": "Ice Pack"
+    },
+    {
+      "id": "DDB-CMB-CORE-022",
+      "sourceName": "Improvised Curriculum",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M022",
+      "redesignedName": "Improvised Curriculum"
+    },
+    {
+      "id": "DDB-DEQ-CORE-019",
+      "sourceName": "Inflatable Sumo Suit",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E019",
+      "redesignedName": "Inflatable Sumo Suit"
+    },
+    {
+      "id": "DDB-CHR-CORE-016",
+      "sourceName": "Ink Fist",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F016",
+      "redesignedName": "Ink Fist"
+    },
+    {
+      "id": "DDB-CMB-CORE-023",
+      "sourceName": "Inner Peace Was a Mistake",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M023",
+      "redesignedName": "Inner Peace Was a Mistake"
+    },
+    {
+      "id": "DDB-KAT-CORE-027",
+      "sourceName": "Inner Peace, Outer Violence",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K027",
+      "redesignedName": "Peaceful Retirement of the Fist"
+    },
+    {
+      "id": "DDB-DEF-CORE-021",
+      "sourceName": "Inside Block (Uchi Uke)",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D021",
+      "redesignedName": "Internal-Mail Block"
+    },
+    {
+      "id": "DDB-ATK-CORE-032",
+      "sourceName": "Inside Crescent Kick",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A032",
+      "redesignedName": "In-Tray Crescent"
+    },
+    {
+      "id": "DDB-DEF-CORE-022",
+      "sourceName": "Inspection-Grade Head Tilt",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D022",
+      "redesignedName": "Inspection-Grade Tilt"
+    },
+    {
+      "id": "DDB-DEQ-CORE-020",
+      "sourceName": "Inspection-Grade Headgear",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E020",
+      "redesignedName": "Inspection-Grade Headgear"
+    },
+    {
+      "id": "DDB-RIT-CORE-005",
+      "sourceName": "Instant Noodle Smokescreen",
+      "family": "Reaction Item",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-R005",
+      "redesignedName": "Instant Noodle Smokescreen"
+    },
+    {
+      "id": "DDB-CON-CORE-028",
+      "sourceName": "Instant Noodles",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C028",
+      "redesignedName": "Instant Noodles"
+    },
+    {
+      "id": "DDB-BDF-CORE-003",
+      "sourceName": "Iron Centerline",
+      "family": "Boss Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BD003",
+      "redesignedName": "Self-Addressed Torso Envelope"
+    },
+    {
+      "id": "DDB-BAT-CORE-013",
+      "sourceName": "Iron Horse Body Blow",
+      "family": "Boss Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BA013",
+      "redesignedName": "Delivery-Window Body Check"
+    },
+    {
+      "id": "DDB-DEF-CORE-023",
+      "sourceName": "Jam the Kick",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D023",
+      "redesignedName": "Kick-Jam Doorstop"
+    },
+    {
+      "id": "DDB-CHR-CORE-017",
+      "sourceName": "Janitor Joe",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F017",
+      "redesignedName": "Janitor Joe"
+    },
+    {
+      "id": "DDB-WPN-CORE-031",
+      "sourceName": "Jian (Straight Sword)",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W031",
+      "redesignedName": "Letter-Opening Foil"
+    },
+    {
+      "id": "DDB-KAT-CORE-028",
+      "sourceName": "Jion",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K028",
+      "redesignedName": "The Patient In-Tray"
+    },
+    {
+      "id": "DDB-WPN-CORE-032",
+      "sourceName": "Jo Staff (Short Staff)",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W032",
+      "redesignedName": "Whiteboard Marker Staff"
+    },
+    {
+      "id": "DDB-WPN-CORE-033",
+      "sourceName": "Kali Sticks (Arnis)",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W033",
+      "redesignedName": "Correction-Tape Batons"
+    },
+    {
+      "id": "DDB-WPN-CORE-034",
+      "sourceName": "Kama (Sickle)",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W034",
+      "redesignedName": "Staple-Lifter Sickle"
+    },
+    {
+      "id": "DDB-WPN-CORE-035",
+      "sourceName": "Kampalan (Southeast Asian Weapon)",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W035",
+      "redesignedName": "Breakroom Bench Plank"
+    },
+    {
+      "id": "DDB-KAT-CORE-029",
+      "sourceName": "Kanku Dai",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K029",
+      "redesignedName": "Skylight Filing Method"
+    },
+    {
+      "id": "DDB-WPN-CORE-036",
+      "sourceName": "Karambit (Hooked Dagger)",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W036",
+      "redesignedName": "Box-Cutter Hook"
+    },
+    {
+      "id": "DDB-CHR-CORE-018",
+      "sourceName": "Karatesaurus",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F018",
+      "redesignedName": "Karatesaurus"
+    },
+    {
+      "id": "DDB-KAT-CORE-030",
+      "sourceName": "Kata of the Lost Car Keys",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K030",
+      "redesignedName": "Where Did I Park My Gear?"
+    },
+    {
+      "id": "DDB-KAT-CORE-031",
+      "sourceName": "Kata of the Unlearned Bad Habit",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K031",
+      "redesignedName": "Bad-Habit Buyback Scheme"
+    },
+    {
+      "id": "DDB-CMB-CORE-024",
+      "sourceName": "Kata-lytic Converter",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M024",
+      "redesignedName": "Kata-lytic Converter"
+    },
+    {
+      "id": "DDB-WPN-CORE-037",
+      "sourceName": "Katana (Japanese Sword)",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W037",
+      "redesignedName": "Boardroom Paper Katana"
+    },
+    {
+      "id": "DDB-DEQ-CORE-021",
+      "sourceName": "Kendo Do",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E021",
+      "redesignedName": "Kendo Do"
+    },
+    {
+      "id": "DDB-DEQ-CORE-022",
+      "sourceName": "Kendo Men",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E022",
+      "redesignedName": "Kendo Men"
+    },
+    {
+      "id": "DDB-LOC-CORE-023",
+      "sourceName": "Kids' Birthday Party",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L023",
+      "redesignedName": "Staff Birthday Party Room"
+    },
+    {
+      "id": "DDB-DEQ-CORE-023",
+      "sourceName": "Knee Pads",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E023",
+      "redesignedName": "Knee Pads"
+    },
+    {
+      "id": "DDB-DEF-CORE-024",
+      "sourceName": "Knee Shield",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D024",
+      "redesignedName": "Knee-High Privacy Screen"
+    },
+    {
+      "id": "DDB-ATK-CORE-033",
+      "sourceName": "Knee Strike",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A033",
+      "redesignedName": "Under-Desk Knee"
+    },
+    {
+      "id": "DDB-BAT-CORE-014",
+      "sourceName": "Kneequake Stampede",
+      "family": "Boss Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BA014",
+      "redesignedName": "Queue-Rope Sweep"
+    },
+    {
+      "id": "DDB-DEF-CORE-025",
+      "sourceName": "Knife-Hand Block (Shuto Uke)",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D025",
+      "redesignedName": "Letter-Opener Block"
+    },
+    {
+      "id": "DDB-ATK-CORE-034",
+      "sourceName": "Knifehand Strike",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A034",
+      "redesignedName": "Letter-Opener Chop"
+    },
+    {
+      "id": "DDB-CHR-CORE-019",
+      "sourceName": "Knuckleton the Brawler",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F019",
+      "redesignedName": "Knuckleton the Brawler"
+    },
+    {
+      "id": "DDB-CON-CORE-029",
+      "sourceName": "Kombucha",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C029",
+      "redesignedName": "Kombucha"
+    },
+    {
+      "id": "DDB-DEQ-CORE-024",
+      "sourceName": "Kote",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E024",
+      "redesignedName": "Kote"
+    },
+    {
+      "id": "DDB-WPN-CORE-038",
+      "sourceName": "Kris (Curved Dagger)",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W038",
+      "redesignedName": "Ribbon-Cutting Scissors"
+    },
+    {
+      "id": "DDB-WPN-CORE-039",
+      "sourceName": "Kubotan",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W039",
+      "redesignedName": "Keychain Kubotan"
+    },
+    {
+      "id": "DDB-WPN-CORE-040",
+      "sourceName": "Kunai (Throwing Knives)",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W040",
+      "redesignedName": "Pushpin Throwing Kit"
+    },
+    {
+      "id": "DDB-KAT-CORE-032",
+      "sourceName": "Kusanku",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K032",
+      "redesignedName": "Look Up, File Down"
+    },
+    {
+      "id": "DDB-GEA-CORE-010",
+      "sourceName": "Laminated Floor Plan",
+      "family": "Gear",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-G010",
+      "redesignedName": "Laminated Floor Plan"
+    },
+    {
+      "id": "DDB-CON-CORE-030",
+      "sourceName": "Laminated Lunch Voucher",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C030",
+      "redesignedName": "Laminated Lunch Voucher"
+    },
+    {
+      "id": "DDB-CON-CORE-031",
+      "sourceName": "Laminated Pep Talk",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C031",
+      "redesignedName": "Laminated Pep Talk"
+    },
+    {
+      "id": "DDB-CON-CORE-032",
+      "sourceName": "Last-Call Electrolytes",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C032",
+      "redesignedName": "Last-Call Electrolytes"
+    },
+    {
+      "id": "DDB-CHR-CORE-020",
+      "sourceName": "Late Bell Lee",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F020",
+      "redesignedName": "Late Bell Lee"
+    },
+    {
+      "id": "DDB-GEA-CORE-011",
+      "sourceName": "Late-Fee Wrist Counter",
+      "family": "Gear",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-G011",
+      "redesignedName": "Late-Fee Wrist Counter"
+    },
+    {
+      "id": "DDB-LOC-CORE-024",
+      "sourceName": "Laundromat of Pain",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L024",
+      "redesignedName": "Uniform Laundry Room"
+    },
+    {
+      "id": "DDB-DEQ-CORE-025",
+      "sourceName": "Layers of Hoodies",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E025",
+      "redesignedName": "Layers of Hoodies"
+    },
+    {
+      "id": "DDB-DEQ-CORE-026",
+      "sourceName": "Leather Bracers",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E026",
+      "redesignedName": "Leather Bracers"
+    },
+    {
+      "id": "DDB-KAT-CORE-033",
+      "sourceName": "Ledger-Line Footwork",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K033",
+      "redesignedName": "Ledger-Line Footwork"
+    },
+    {
+      "id": "DDB-BAT-CORE-015",
+      "sourceName": "Leg-Sweeping Guillotine",
+      "family": "Boss Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BA015",
+      "redesignedName": "Floor-Plan Guillotine"
+    },
+    {
+      "id": "DDB-CHR-CORE-021",
+      "sourceName": "Librarian Lin",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F021",
+      "redesignedName": "Librarian Lin"
+    },
+    {
+      "id": "DDB-ATK-CORE-035",
+      "sourceName": "Liver Shot",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A035",
+      "redesignedName": "Expense-Report Body Shot"
+    },
+    {
+      "id": "DDB-ATK-CORE-036",
+      "sourceName": "Loading-Dock Lunge",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A036",
+      "redesignedName": "Loading-Dock Lunge"
+    },
+    {
+      "id": "DDB-KAT-CORE-034",
+      "sourceName": "Loading-Screen Kata",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K034",
+      "redesignedName": "Please Remain on This Screen"
+    },
+    {
+      "id": "DDB-LOC-CORE-025",
+      "sourceName": "Local-Access Television Studio",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L025",
+      "redesignedName": "Compliance Recording Studio"
+    },
+    {
+      "id": "DDB-LOC-CORE-026",
+      "sourceName": "Locker Room",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L026",
+      "redesignedName": "Equipment Locker Room"
+    },
+    {
+      "id": "DDB-DEF-CORE-026",
+      "sourceName": "Long Guard",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D026",
+      "redesignedName": "Long-Reach Desk Guard"
+    },
+    {
+      "id": "DDB-BPR-CORE-006",
+      "sourceName": "Lord Leasehold, Parking-Lot Dragon and Commercial Landlord",
+      "family": "Boss Profile",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BP006",
+      "redesignedName": "Lord Leasehold, Parking-Lot Dragon and Commercial Landlord"
+    },
+    {
+      "id": "DDB-KAT-CORE-035",
+      "sourceName": "Lost-and-Found Meditation",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K035",
+      "redesignedName": "Lost-Property Exchange Stance"
+    },
+    {
+      "id": "DDB-STA-CORE-010",
+      "sourceName": "Low Guard",
+      "family": "Starter",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-S010",
+      "redesignedName": "Low Guard"
+    },
+    {
+      "id": "DDB-CMB-CORE-025",
+      "sourceName": "Low-Hanging Fruit",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M025",
+      "redesignedName": "Low-Hanging Fruit"
+    },
+    {
+      "id": "DDB-CMB-CORE-026",
+      "sourceName": "Lowered Expectations",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M026",
+      "redesignedName": "Lowered Expectations"
+    },
+    {
+      "id": "DDB-CON-CORE-033",
+      "sourceName": "Lucky Dumpling",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C033",
+      "redesignedName": "Stapled Fortune Dumpling"
+    },
+    {
+      "id": "DDB-DEF-CORE-027",
+      "sourceName": "Lunch-Tray Cover",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D027",
+      "redesignedName": "Lunch-Tray Lid"
+    },
+    {
+      "id": "DDB-BPR-CORE-007",
+      "sourceName": "Madam Misdemeanor, Leaseholder of the Unlicensed Trolley",
+      "family": "Boss Profile",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BP007",
+      "redesignedName": "Madam Misdemeanor, Leaseholder of the Unlicensed Trolley"
+    },
+    {
+      "id": "DDB-KAT-CORE-036",
+      "sourceName": "Mall Dojo Demonstration Form",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K036",
+      "redesignedName": "Mall Demonstration Waiver"
+    },
+    {
+      "id": "DDB-LOC-CORE-027",
+      "sourceName": "Mall Food Court",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L027",
+      "redesignedName": "Canteen Tray-Return Conveyor"
+    },
+    {
+      "id": "DDB-ATK-CORE-037",
+      "sourceName": "Mall Ninja Flying Side Kick",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A037",
+      "redesignedName": "Mall Ninja Flying Side Kick"
+    },
+    {
+      "id": "DDB-CON-CORE-034",
+      "sourceName": "Manager-Approved Trail Mix",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C034",
+      "redesignedName": "Manager-Approved Trail Mix"
+    },
+    {
+      "id": "DDB-KAT-CORE-037",
+      "sourceName": "Margin-of-Error Meditation",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K037",
+      "redesignedName": "Margin-of-Error Insurance"
+    },
+    {
+      "id": "DDB-CHR-CORE-022",
+      "sourceName": "Margo Two-Forms",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F022",
+      "redesignedName": "Margo Two-Forms"
+    },
+    {
+      "id": "DDB-GEA-CORE-012",
+      "sourceName": "Market Aisle Map",
+      "family": "Gear",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-G012",
+      "redesignedName": "Market Aisle Map"
+    },
+    {
+      "id": "DDB-CHR-CORE-023",
+      "sourceName": "Master Bento Blitz",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F023",
+      "redesignedName": "Master Bento Blitz"
+    },
+    {
+      "id": "DDB-CHR-CORE-024",
+      "sourceName": "Master Mimen",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F024",
+      "redesignedName": "Master Mimen"
+    },
+    {
+      "id": "DDB-CMB-CORE-027",
+      "sourceName": "Maximum Overdojo",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M027",
+      "redesignedName": "Maximum Overdojo"
+    },
+    {
+      "id": "DDB-LOC-CORE-028",
+      "sourceName": "Meditation Garden",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L028",
+      "redesignedName": "Interior Zen Atrium"
+    },
+    {
+      "id": "DDB-BAT-CORE-016",
+      "sourceName": "Meteor Fist",
+      "family": "Boss Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BA016",
+      "redesignedName": "Meteorology Stapler"
+    },
+    {
+      "id": "DDB-WPN-CORE-041",
+      "sourceName": "Meteor Hammer",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W041",
+      "redesignedName": "Suspended Desk Pendulum"
+    },
+    {
+      "id": "DDB-BST-CORE-002",
+      "sourceName": "Mini-Boss",
+      "family": "Boss Stage",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BS002",
+      "redesignedName": "Mini-Boss"
+    },
+    {
+      "id": "DDB-KAT-CORE-038",
+      "sourceName": "Mirror Form",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K038",
+      "redesignedName": "Mirror the Overflowing Inbox"
+    },
+    {
+      "id": "DDB-CHR-CORE-025",
+      "sourceName": "Miss Direction",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F025",
+      "redesignedName": "Miss Direction"
+    },
+    {
+      "id": "DDB-WPN-CORE-042",
+      "sourceName": "Parking-Lot Patience Stick",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W042",
+      "redesignedName": "Parking-Lot Patience Stick"
+    },
+    {
+      "id": "DDB-DEQ-CORE-027",
+      "sourceName": "Mom's Tupperware Lid",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E027",
+      "redesignedName": "Mom's Tupperware Lid"
+    },
+    {
+      "id": "DDB-LOC-CORE-029",
+      "sourceName": "Moonlit Bamboo Grove",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L029",
+      "redesignedName": "Bamboo-Partition Design Studio"
+    },
+    {
+      "id": "DDB-KAT-CORE-039",
+      "sourceName": "Morning-Shift Meditation",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K039",
+      "redesignedName": "Morning-Shift Waste Sorting"
+    },
+    {
+      "id": "DDB-DEQ-CORE-028",
+      "sourceName": "Mouthguard",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E028",
+      "redesignedName": "Mouthguard"
+    },
+    {
+      "id": "DDB-CHR-CORE-026",
+      "sourceName": "Mr. Clip",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F026",
+      "redesignedName": "Mr. Clip"
+    },
+    {
+      "id": "DDB-LOC-CORE-030",
+      "sourceName": "Municipal Budget Hearing Mat",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L030",
+      "redesignedName": "Municipal Budget Hearing Mat"
+    },
+    {
+      "id": "DDB-GEA-CORE-013",
+      "sourceName": "Municipal Lanyard of Authority",
+      "family": "Gear",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-G013",
+      "redesignedName": "Municipal Lanyard of Authority"
+    },
+    {
+      "id": "DDB-LOC-CORE-031",
+      "sourceName": "Municipal Pool After Closing",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L031",
+      "redesignedName": "Janitorial Hydrotherapy Room"
+    },
+    {
+      "id": "DDB-WPN-CORE-043",
+      "sourceName": "Municipal Training Tonfa",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W043",
+      "redesignedName": "Municipal Training Tonfa"
+    },
+    {
+      "id": "DDB-CON-CORE-035",
+      "sourceName": "Muscle Ointment",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C035",
+      "redesignedName": "Solvent Muscle Ointment"
+    },
+    {
+      "id": "DDB-CON-CORE-036",
+      "sourceName": "Muscle Relaxant",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C036",
+      "redesignedName": "Muscle Relaxant"
+    },
+    {
+      "id": "DDB-DEQ-CORE-029",
+      "sourceName": "Museum Rope Barrier",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E029",
+      "redesignedName": "Museum Rope Barrier"
+    },
+    {
+      "id": "DDB-CON-CORE-037",
+      "sourceName": "Mystery Dojo Jerky",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C037",
+      "redesignedName": "Mystery Dojo Jerky"
+    },
+    {
+      "id": "DDB-WPN-CORE-044",
+      "sourceName": "Naginata (Polearm)",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W044",
+      "redesignedName": "Mop-Handle Polearm"
+    },
+    {
+      "id": "DDB-KAT-CORE-040",
+      "sourceName": "Naihanchi",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K040",
+      "redesignedName": "Persistent Knocking Stance"
+    },
+    {
+      "id": "DDB-LOC-CORE-032",
+      "sourceName": "Night Market",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L032",
+      "redesignedName": "Under-Desk Night Exchange"
+    },
+    {
+      "id": "DDB-CON-CORE-038",
+      "sourceName": "Night-Shift Noodles",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C038",
+      "redesignedName": "Night-Shift Noodles"
+    },
+    {
+      "id": "DDB-DEQ-CORE-030",
+      "sourceName": "No Soliciting Sign",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E030",
+      "redesignedName": "No Soliciting Sign"
+    },
+    {
+      "id": "DDB-CMB-CORE-028",
+      "sourceName": "No, YOU Come Here",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M028",
+      "redesignedName": "No, YOU Come Here"
+    },
+    {
+      "id": "DDB-LOC-CORE-033",
+      "sourceName": "No-Parking Loading Dock",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L033",
+      "redesignedName": "No-Parking Loading Dock"
+    },
+    {
+      "id": "DDB-BTQ-CORE-002",
+      "sourceName": "No-Sell the Pain",
+      "family": "Boss Technique",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BT002",
+      "redesignedName": "Unscheduled Repair Break"
+    },
+    {
+      "id": "DDB-GEA-CORE-014",
+      "sourceName": "Noise-Cancelling Headband",
+      "family": "Gear",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-G014",
+      "redesignedName": "Noise-Cancelling Headband"
+    },
+    {
+      "id": "DDB-DEF-CORE-028",
+      "sourceName": "Not the Face!",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D028",
+      "redesignedName": "Not the Face!"
+    },
+    {
+      "id": "DDB-CMB-CORE-029",
+      "sourceName": "Not Today, Gravity",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M029",
+      "redesignedName": "Not Today, Gravity"
+    },
+    {
+      "id": "DDB-WPN-CORE-045",
+      "sourceName": "Nunchaku",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W045",
+      "redesignedName": "Telephone-Cord Nunchaku"
+    },
+    {
+      "id": "DDB-KAT-CORE-041",
+      "sourceName": "Off-Peak Enlightenment",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K041",
+      "redesignedName": "Off-Peak Enlightenment"
+    },
+    {
+      "id": "DDB-LOC-CORE-034",
+      "sourceName": "Office Cubicle Maze",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L034",
+      "redesignedName": "Office Cubicle Maze"
+    },
+    {
+      "id": "DDB-DEF-CORE-029",
+      "sourceName": "Office-Chair Rollaway",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D029",
+      "redesignedName": "Office-Chair Rollaway"
+    },
+    {
+      "id": "DDB-RIT-CORE-006",
+      "sourceName": "Official Time-Out Card",
+      "family": "Reaction Item",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-R006",
+      "redesignedName": "Official Time-Out Card"
+    },
+    {
+      "id": "DDB-LOC-CORE-035",
+      "sourceName": "Old Train Yard",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L035",
+      "redesignedName": "Rail Archive Mezzanine"
+    },
+    {
+      "id": "DDB-KAT-CORE-042",
+      "sourceName": "One More Time From the Top",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K042",
+      "redesignedName": "One More Time From the Top"
+    },
+    {
+      "id": "DDB-CMB-CORE-030",
+      "sourceName": "One-Two-Oh-No",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M030",
+      "redesignedName": "One-Two-Oh-No"
+    },
+    {
+      "id": "DDB-WPN-CORE-046",
+      "sourceName": "Orange Permit Puncher",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W046",
+      "redesignedName": "Orange Permit Puncher"
+    },
+    {
+      "id": "DDB-DEF-CORE-030",
+      "sourceName": "Outside Block (Soto Uke)",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D030",
+      "redesignedName": "Outgoing-Mail Block"
+    },
+    {
+      "id": "DDB-ATK-CORE-038",
+      "sourceName": "Outside Crescent Kick",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A038",
+      "redesignedName": "Out-Tray Crescent"
+    },
+    {
+      "id": "DDB-CON-CORE-039",
+      "sourceName": "Overbooked Protein Shake",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C039",
+      "redesignedName": "Overbooked Protein Shake"
+    },
+    {
+      "id": "DDB-ATK-CORE-039",
+      "sourceName": "Overhand Right",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A039",
+      "redesignedName": "Overhead Allocation"
+    },
+    {
+      "id": "DDB-CON-CORE-040",
+      "sourceName": "Overtime Espresso",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C040",
+      "redesignedName": "Overtime Espresso"
+    },
+    {
+      "id": "DDB-ATK-CORE-040",
+      "sourceName": "Overtime Open-Palm",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A040",
+      "redesignedName": "Overtime Open-Palm"
+    },
+    {
+      "id": "DDB-DEQ-CORE-031",
+      "sourceName": "Padded Gi",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E031",
+      "redesignedName": "Padded Gi"
+    },
+    {
+      "id": "DDB-CON-CORE-041",
+      "sourceName": "Painkiller",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C041",
+      "redesignedName": "Painkiller"
+    },
+    {
+      "id": "DDB-DEF-CORE-031",
+      "sourceName": "Pak Sao",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D031",
+      "redesignedName": "Palm-Receipt Parry"
+    },
+    {
+      "id": "DDB-ATK-CORE-041",
+      "sourceName": "Palm Heel Strike",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A041",
+      "redesignedName": "Severance Palm"
+    },
+    {
+      "id": "DDB-CMB-CORE-031",
+      "sourceName": "Panic Into Purpose",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M031",
+      "redesignedName": "Panic Into Purpose"
+    },
+    {
+      "id": "DDB-CHR-CORE-027",
+      "sourceName": "Paper Crane",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F027",
+      "redesignedName": "Paper Crane"
+    },
+    {
+      "id": "DDB-CMB-CORE-032",
+      "sourceName": "Paperwork and Pain",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M032",
+      "redesignedName": "Paperwork and Pain"
+    },
+    {
+      "id": "DDB-LOC-CORE-036",
+      "sourceName": "Parking Garage Spiral",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L036",
+      "redesignedName": "Spiral Records Ramp"
+    },
+    {
+      "id": "DDB-LOC-CORE-037",
+      "sourceName": "Parking Lot Behind the Dojo",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L037",
+      "redesignedName": "Visitor Parking Validation Booth"
+    },
+    {
+      "id": "DDB-RIT-CORE-007",
+      "sourceName": "Parking Validation Stub",
+      "family": "Reaction Item",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-R007",
+      "redesignedName": "Parking Validation Stub"
+    },
+    {
+      "id": "DDB-KAT-CORE-043",
+      "sourceName": "Parking-Lot Physics",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K043",
+      "redesignedName": "Parking-Lot Physics Seminar"
+    },
+    {
+      "id": "DDB-DEF-CORE-032",
+      "sourceName": "Parry",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D032",
+      "redesignedName": "Rubber-Stamp Parry"
+    },
+    {
+      "id": "DDB-DEQ-CORE-032",
+      "sourceName": "Participation Trophy Shield",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E032",
+      "redesignedName": "Participation Trophy Shield"
+    },
+    {
+      "id": "DDB-LOC-CORE-038",
+      "sourceName": "Permit Office Rooftop Garden",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L038",
+      "redesignedName": "Permit Office Rooftop Garden"
+    },
+    {
+      "id": "DDB-DEF-CORE-033",
+      "sourceName": "Permit-Pending Posture",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D033",
+      "redesignedName": "Permit-Pending Posture"
+    },
+    {
+      "id": "DDB-CMB-CORE-033",
+      "sourceName": "Personal Space Violation",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M033",
+      "redesignedName": "Personal Space Violation"
+    },
+    {
+      "id": "DDB-DEQ-CORE-033",
+      "sourceName": "Phone Book Chest Guard",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E033",
+      "redesignedName": "Phone Book Chest Guard"
+    },
+    {
+      "id": "DDB-KAT-CORE-044",
+      "sourceName": "Pinan Nidan",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K044",
+      "redesignedName": "Pinan: Advance Deposit"
+    },
+    {
+      "id": "DDB-GEA-CORE-015",
+      "sourceName": "Plastic Medal Rack",
+      "family": "Gear",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-G015",
+      "redesignedName": "Plastic Medal Rack"
+    },
+    {
+      "id": "DDB-CON-CORE-042",
+      "sourceName": "Plum Wine",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C042",
+      "redesignedName": "Flambé Plum Wine"
+    },
+    {
+      "id": "DDB-GEA-CORE-016",
+      "sourceName": "Pocket Abacus of Pain",
+      "family": "Gear",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-G016",
+      "redesignedName": "Pocket Abacus of Pain"
+    },
+    {
+      "id": "DDB-CON-CORE-043",
+      "sourceName": "Pocket Sand",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C043",
+      "redesignedName": "Toner Pocket Sand"
+    },
+    {
+      "id": "DDB-CMB-CORE-034",
+      "sourceName": "Pocket Snack Tactics",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M034",
+      "redesignedName": "Pocket Snack Tactics"
+    },
+    {
+      "id": "DDB-WPN-CORE-047",
+      "sourceName": "Pocket Stick",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W047",
+      "redesignedName": "Pocket Mechanical Pencil"
+    },
+    {
+      "id": "DDB-CON-CORE-044",
+      "sourceName": "Pocket Thermos of Resolve",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C044",
+      "redesignedName": "Pocket Thermos of Resolve"
+    },
+    {
+      "id": "DDB-KAT-CORE-045",
+      "sourceName": "Pocket-Change Breathing",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K045",
+      "redesignedName": "Pocket-Change Breathing"
+    },
+    {
+      "id": "DDB-RIT-CORE-008",
+      "sourceName": "Pocket-Sand Receipt",
+      "family": "Reaction Item",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-R008",
+      "redesignedName": "Pocket-Sand Receipt"
+    },
+    {
+      "id": "DDB-CMB-CORE-035",
+      "sourceName": "Pointy End Forward",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M035",
+      "redesignedName": "Pointy End Forward"
+    },
+    {
+      "id": "DDB-WPN-CORE-048",
+      "sourceName": "Pool Noodle of Shame",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W048",
+      "redesignedName": "Pool Noodle of Shame"
+    },
+    {
+      "id": "DDB-DEQ-CORE-034",
+      "sourceName": "Pool Noodle Shield",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E034",
+      "redesignedName": "Pool Noodle Shield"
+    },
+    {
+      "id": "DDB-ATK-CORE-042",
+      "sourceName": "Pop-up Roundhouse Kick",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A042",
+      "redesignedName": "Pop-Up Roundhouse"
+    },
+    {
+      "id": "DDB-RIT-CORE-009",
+      "sourceName": "Pop-Up Safety Seminar",
+      "family": "Reaction Item",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-R009",
+      "redesignedName": "Pop-Up Safety Seminar"
+    },
+    {
+      "id": "DDB-GEA-CORE-017",
+      "sourceName": "Portable Belt-Exam Bell",
+      "family": "Gear",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-G017",
+      "redesignedName": "Portable Belt-Exam Bell"
+    },
+    {
+      "id": "DDB-GEA-CORE-018",
+      "sourceName": "Portable Suggestion Box",
+      "family": "Gear",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-G018",
+      "redesignedName": "Portable Suggestion Box"
+    },
+    {
+      "id": "DDB-BTQ-CORE-003",
+      "sourceName": "Pressure-Point Lecture",
+      "family": "Boss Technique",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BT003",
+      "redesignedName": "Compulsory Demonstration"
+    },
+    {
+      "id": "DDB-KAT-CORE-046",
+      "sourceName": "Provisional Equipment Seminar",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K046",
+      "redesignedName": "Provisional Equipment Seminar"
+    },
+    {
+      "id": "DDB-LOC-CORE-039",
+      "sourceName": "Public Library",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L039",
+      "redesignedName": "Policy Reference Library"
+    },
+    {
+      "id": "DDB-ATK-CORE-043",
+      "sourceName": "Punch-Clock Uppercut",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A043",
+      "redesignedName": "Punch-Clock Uppercut"
+    },
+    {
+      "id": "DDB-CHR-CORE-028",
+      "sourceName": "Punchline Pete",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F028",
+      "redesignedName": "Punchline Pete"
+    },
+    {
+      "id": "DDB-CMB-CORE-036",
+      "sourceName": "Purchase Order of Pain",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M036",
+      "redesignedName": "Purchase Order of Pain"
+    },
+    {
+      "id": "DDB-WPN-CORE-049",
+      "sourceName": "Qiang (Spear)",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W049",
+      "redesignedName": "Retractable Laser Pointer"
+    },
+    {
+      "id": "DDB-ATK-CORE-044",
+      "sourceName": "Question Mark Kick",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A044",
+      "redesignedName": "Clarification Kick"
+    },
+    {
+      "id": "DDB-CMB-CORE-037",
+      "sourceName": "Questionable Geometry",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M037",
+      "redesignedName": "Questionable Geometry"
+    },
+    {
+      "id": "DDB-BAT-CORE-017",
+      "sourceName": "Railroad Roundhouse",
+      "family": "Boss Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BA017",
+      "redesignedName": "Parallel-Track Roundhouse"
+    },
+    {
+      "id": "DDB-LOC-CORE-040",
+      "sourceName": "Rain-Slick Alley",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L040",
+      "redesignedName": "Rain-Slick Service Corridor"
+    },
+    {
+      "id": "DDB-ATK-CORE-045",
+      "sourceName": "Rear Hand Punch",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A045",
+      "redesignedName": "Carbon-Back Straight"
+    },
+    {
+      "id": "DDB-ATK-CORE-046",
+      "sourceName": "Rear Thrust Kick",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A046",
+      "redesignedName": "Return-Address Thrust"
+    },
+    {
+      "id": "DDB-DEF-CORE-034",
+      "sourceName": "Receipt-Check Guard",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D034",
+      "redesignedName": "Receipt-Check Guard"
+    },
+    {
+      "id": "DDB-CON-CORE-045",
+      "sourceName": "Receipt-Printer Ribbon",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C045",
+      "redesignedName": "Receipt-Printer Ribbon"
+    },
+    {
+      "id": "DDB-ATK-CORE-047",
+      "sourceName": "Receipt-Roll Jab",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A047",
+      "redesignedName": "Receipt-Roll Jab"
+    },
+    {
+      "id": "DDB-WPN-CORE-050",
+      "sourceName": "Receipt-Spindle Sai",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W050",
+      "redesignedName": "Receipt-Spindle Sai"
+    },
+    {
+      "id": "DDB-KAT-CORE-047",
+      "sourceName": "Recovery Stance",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K047",
+      "redesignedName": "Recovery Stance: Desk Duty"
+    },
+    {
+      "id": "DDB-CMB-CORE-038",
+      "sourceName": "Red Tape and Roundhouse",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M038",
+      "redesignedName": "Card revision DDB-CMB-CORE-038"
+    },
+    {
+      "id": "DDB-KAT-CORE-048",
+      "sourceName": "Red-Stamp Finish",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K048",
+      "redesignedName": "Red-Stamp Graduation"
+    },
+    {
+      "id": "DDB-GEA-CORE-019",
+      "sourceName": "Refillable Punch Card",
+      "family": "Gear",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-G019",
+      "redesignedName": "Refillable Punch Card"
+    },
+    {
+      "id": "DDB-DEQ-CORE-035",
+      "sourceName": "Reflective Safety Vest",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E035",
+      "redesignedName": "Reflective Safety Vest"
+    },
+    {
+      "id": "DDB-ATK-CORE-048",
+      "sourceName": "Refundable Elbow",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A048",
+      "redesignedName": "Refundable Elbow"
+    },
+    {
+      "id": "DDB-GEA-CORE-020",
+      "sourceName": "Rental Chair Recoil",
+      "family": "Gear",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-G020",
+      "redesignedName": "Rental Chair Recoil"
+    },
+    {
+      "id": "DDB-CMB-CORE-039",
+      "sourceName": "Return Receipt",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M039",
+      "redesignedName": "Return Receipt"
+    },
+    {
+      "id": "DDB-ATK-CORE-049",
+      "sourceName": "Reverse Punch",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A049",
+      "redesignedName": "Reverse-Charge Punch"
+    },
+    {
+      "id": "DDB-BAT-CORE-018",
+      "sourceName": "Ribcage Rattler",
+      "family": "Boss Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BA018",
+      "redesignedName": "Accordion-Rib Compression"
+    },
+    {
+      "id": "DDB-DEF-CORE-035",
+      "sourceName": "Rising Block (Age Uke)",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D035",
+      "redesignedName": "Top-Shelf Rising Block"
+    },
+    {
+      "id": "DDB-BST-CORE-003",
+      "sourceName": "Rival",
+      "family": "Boss Stage",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BS003",
+      "redesignedName": "Rival"
+    },
+    {
+      "id": "DDB-LOC-CORE-041",
+      "sourceName": "River Dock",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L041",
+      "redesignedName": "Mail-Canal Sorting Dock"
+    },
+    {
+      "id": "DDB-BTQ-CORE-004",
+      "sourceName": "Roar of the Old Master",
+      "family": "Boss Technique",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BT004",
+      "redesignedName": "Emergency Air-Horn Drill"
+    },
+    {
+      "id": "DDB-WPN-CORE-051",
+      "sourceName": "Rolled-Up Rulebook",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W051",
+      "redesignedName": "Rolled-Up Rulebook"
+    },
+    {
+      "id": "DDB-DEF-CORE-036",
+      "sourceName": "Rolling-Chair Retreat",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D036",
+      "redesignedName": "Rolling-Chair Retreat"
+    },
+    {
+      "id": "DDB-CHR-CORE-029",
+      "sourceName": "Ronin Reroll",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F029",
+      "redesignedName": "Ronin Reroll"
+    },
+    {
+      "id": "DDB-LOC-CORE-042",
+      "sourceName": "Rooftop at Sunset",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L042",
+      "redesignedName": "Skylight Pitch Terrace"
+    },
+    {
+      "id": "DDB-BDF-CORE-004",
+      "sourceName": "Rooted Mountain Stance",
+      "family": "Boss Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BD004",
+      "redesignedName": "Root-Directory Barricade"
+    },
+    {
+      "id": "DDB-WPN-CORE-052",
+      "sourceName": "Rope Dart",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W052",
+      "redesignedName": "Charging-Cable Rope Dart"
+    },
+    {
+      "id": "DDB-CMB-CORE-040",
+      "sourceName": "Rope-a-Dope-a-Dojo",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M040",
+      "redesignedName": "Rope-a-Dope-a-Dojo"
+    },
+    {
+      "id": "DDB-ATK-CORE-050",
+      "sourceName": "Roundhouse Kick",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A050",
+      "redesignedName": "Circular Memo Kick"
+    },
+    {
+      "id": "DDB-CON-CORE-046",
+      "sourceName": "Rubber Chicken",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C046",
+      "redesignedName": "Rubber Chicken"
+    },
+    {
+      "id": "DDB-DEQ-CORE-036",
+      "sourceName": "Rush-Hour Shin Guards",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E036",
+      "redesignedName": "Rush-Hour Shin Guards"
+    },
+    {
+      "id": "DDB-WPN-CORE-053",
+      "sourceName": "Sai (Trident)",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W053",
+      "redesignedName": "Binder-Clip Trident"
+    },
+    {
+      "id": "DDB-KAT-CORE-049",
+      "sourceName": "Saifa",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K049",
+      "redesignedName": "Saifa: Unpick the Binder"
+    },
+    {
+      "id": "DDB-KAT-CORE-050",
+      "sourceName": "Sanchin",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K050",
+      "redesignedName": "Sanchin: Lock the Desk"
+    },
+    {
+      "id": "DDB-GEA-CORE-021",
+      "sourceName": "Scene-Change Clapperboard",
+      "family": "Gear",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-G021",
+      "redesignedName": "Scene-Change Clapperboard"
+    },
+    {
+      "id": "DDB-LOC-CORE-043",
+      "sourceName": "School Gymnasium",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L043",
+      "redesignedName": "First-Aid Certification Classroom"
+    },
+    {
+      "id": "DDB-WPN-CORE-054",
+      "sourceName": "Scythe",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W054",
+      "redesignedName": "Paper-Ream Scythe"
+    },
+    {
+      "id": "DDB-DEF-CORE-037",
+      "sourceName": "Seatbelt Block",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D037",
+      "redesignedName": "Quick-Release Guard"
+    },
+    {
+      "id": "DDB-CON-CORE-047",
+      "sourceName": "Seaweed Wrap",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C047",
+      "redesignedName": "Seaweed Wrap"
+    },
+    {
+      "id": "DDB-ATK-CORE-051",
+      "sourceName": "Second Opinion Straight",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A051",
+      "redesignedName": "Second Opinion Straight"
+    },
+    {
+      "id": "DDB-KAT-CORE-051",
+      "sourceName": "Second Wind Form",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K051",
+      "redesignedName": "Second Wind, First Form"
+    },
+    {
+      "id": "DDB-KAT-CORE-052",
+      "sourceName": "Second-Cup Centering",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K052",
+      "redesignedName": "Second-Cup Centering"
+    },
+    {
+      "id": "DDB-WPN-CORE-055",
+      "sourceName": "Sectional Staff",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W055",
+      "redesignedName": "Three-Section Tripod Staff"
+    },
+    {
+      "id": "DDB-KAT-CORE-053",
+      "sourceName": "Seipai",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K053",
+      "redesignedName": "Seipai: Browse the Syllabus"
+    },
+    {
+      "id": "DDB-KAT-CORE-054",
+      "sourceName": "Seisan",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K054",
+      "redesignedName": "Seisan: Count the Bruises"
+    },
+    {
+      "id": "DDB-CHR-CORE-030",
+      "sourceName": "Sensei Ducktape",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F030",
+      "redesignedName": "Sensei Ducktape"
+    },
+    {
+      "id": "DDB-DEF-CORE-038",
+      "sourceName": "Sensei Said Hands Up",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D038",
+      "redesignedName": "Hands-Up Roll Call"
+    },
+    {
+      "id": "DDB-CON-CORE-048",
+      "sourceName": "Sensei's Advice",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C048",
+      "redesignedName": "Sensei's Advice"
+    },
+    {
+      "id": "DDB-DEQ-CORE-037",
+      "sourceName": "Sensei's Disapproving Stare",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E037",
+      "redesignedName": "Sensei's Disapproving Stare"
+    },
+    {
+      "id": "DDB-CHR-CORE-031",
+      "sourceName": "Sentry Bobby",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F031",
+      "redesignedName": "Sentry Bobby"
+    },
+    {
+      "id": "DDB-KAT-CORE-055",
+      "sourceName": "Shadowboxing",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K055",
+      "redesignedName": "Shadowboxing the Backlog"
+    },
+    {
+      "id": "DDB-CMB-CORE-041",
+      "sourceName": "Shell Company",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M041",
+      "redesignedName": "Shell Company"
+    },
+    {
+      "id": "DDB-DEF-CORE-039",
+      "sourceName": "Shell Guard",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D039",
+      "redesignedName": "In-Tray Shell Guard"
+    },
+    {
+      "id": "DDB-DEF-CORE-040",
+      "sourceName": "Shin Check",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D040",
+      "redesignedName": "Shin-Splint Check"
+    },
+    {
+      "id": "DDB-DEQ-CORE-038",
+      "sourceName": "Shin Guards",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E038",
+      "redesignedName": "Shin Guards"
+    },
+    {
+      "id": "DDB-CMB-CORE-042",
+      "sourceName": "Shin Happens",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M042",
+      "redesignedName": "Shin Happens"
+    },
+    {
+      "id": "DDB-WPN-CORE-056",
+      "sourceName": "Short Sword",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W056",
+      "redesignedName": "Utility-Knife Shortsword"
+    },
+    {
+      "id": "DDB-DEF-CORE-041",
+      "sourceName": "Shoulder Roll",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D041",
+      "redesignedName": "Liability Shoulder Roll"
+    },
+    {
+      "id": "DDB-WPN-CORE-057",
+      "sourceName": "Shuriken (Throwing Stars)",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W057",
+      "redesignedName": "Bulldog-Clip Throwing Star"
+    },
+    {
+      "id": "DDB-ATK-CORE-052",
+      "sourceName": "Side Kick",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A052",
+      "redesignedName": "Partition Side Kick"
+    },
+    {
+      "id": "DDB-CHR-CORE-032",
+      "sourceName": "Sir Kixalot",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F032",
+      "redesignedName": "Sir Kixalot"
+    },
+    {
+      "id": "DDB-BPR-CORE-008",
+      "sourceName": "Sister Cinder, Court-Appointed Counsel for the Flaming Monks",
+      "family": "Boss Profile",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BP008",
+      "redesignedName": "Sister Cinder, Court-Appointed Counsel for the Flaming Monks"
+    },
+    {
+      "id": "DDB-BAT-CORE-019",
+      "sourceName": "Skybreaker Elbow",
+      "family": "Boss Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BA019",
+      "redesignedName": "Elevator-Door Elbow"
+    },
+    {
+      "id": "DDB-DEF-CORE-042",
+      "sourceName": "Slip",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D042",
+      "redesignedName": "Out-of-Office Slip"
+    },
+    {
+      "id": "DDB-CON-CORE-049",
+      "sourceName": "Smoke Bomb",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C049",
+      "redesignedName": "Smoke Bomb"
+    },
+    {
+      "id": "DDB-BPR-CORE-009",
+      "sourceName": "Snack-Fu 5000: Vending Machine of Refund Denial",
+      "family": "Boss Profile",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BP009",
+      "redesignedName": "Snack-Fu 5000: Vending Machine of Refund Denial"
+    },
+    {
+      "id": "DDB-ATK-CORE-053",
+      "sourceName": "Snap Front Kick",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A053",
+      "redesignedName": "Rubber-Band Snap Kick"
+    },
+    {
+      "id": "DDB-CHR-CORE-033",
+      "sourceName": "Some guy named Steve",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F033",
+      "redesignedName": "Some guy named Steve"
+    },
+    {
+      "id": "DDB-CON-CORE-050",
+      "sourceName": "Spare Wrap",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C050",
+      "redesignedName": "Spare Wrap"
+    },
+    {
+      "id": "DDB-CON-CORE-051",
+      "sourceName": "Sparring Dummy",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C051",
+      "redesignedName": "Sparring Dummy"
+    },
+    {
+      "id": "DDB-DEQ-CORE-039",
+      "sourceName": "Sparring Headgear",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E039",
+      "redesignedName": "Sparring Headgear"
+    },
+    {
+      "id": "DDB-CON-CORE-052",
+      "sourceName": "Spinach",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C052",
+      "redesignedName": "Sizzling Spinach"
+    },
+    {
+      "id": "DDB-ATK-CORE-054",
+      "sourceName": "Spinning Backfist",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A054",
+      "redesignedName": "Pivot-Table Backfist"
+    },
+    {
+      "id": "DDB-ATK-CORE-055",
+      "sourceName": "Spinning Elbow",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A055",
+      "redesignedName": "Office-Chair Elbow"
+    },
+    {
+      "id": "DDB-ATK-CORE-056",
+      "sourceName": "Spinning Hook Kick",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A056",
+      "redesignedName": "Lanyard Hook Kick"
+    },
+    {
+      "id": "DDB-CON-CORE-053",
+      "sourceName": "Sports Drink",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C053",
+      "redesignedName": "Sports Drink"
+    },
+    {
+      "id": "DDB-DEF-CORE-043",
+      "sourceName": "Sprawl",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D043",
+      "redesignedName": "Sprawl on the Backlog"
+    },
+    {
+      "id": "DDB-WPN-CORE-058",
+      "sourceName": "Staff of Questionable Lineage",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W058",
+      "redesignedName": "Staff of Questionable Lineage"
+    },
+    {
+      "id": "DDB-DEF-CORE-044",
+      "sourceName": "Step Back",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D044",
+      "redesignedName": "Step-Back Revision"
+    },
+    {
+      "id": "DDB-CMB-CORE-043",
+      "sourceName": "Stick Around",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M043",
+      "redesignedName": "Stick Around"
+    },
+    {
+      "id": "DDB-BDF-CORE-005",
+      "sourceName": "Stone Rib Bastion",
+      "family": "Boss Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BD005",
+      "redesignedName": "Ribbed-Inbox Baffle"
+    },
+    {
+      "id": "DDB-BTQ-CORE-005",
+      "sourceName": "Stone-Faced Defiance",
+      "family": "Boss Technique",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BT005",
+      "redesignedName": "Two-Sided Inspection Screen"
+    },
+    {
+      "id": "DDB-LOC-CORE-044",
+      "sourceName": "Strip-Mall McDojo",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L044",
+      "redesignedName": "Certification Franchise Office"
+    },
+    {
+      "id": "DDB-DEQ-CORE-040",
+      "sourceName": "Stunt Double",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E040",
+      "redesignedName": "Stunt Double"
+    },
+    {
+      "id": "DDB-LOC-CORE-045",
+      "sourceName": "Subway Platform",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L045",
+      "redesignedName": "Executive Skybridge Queue"
+    },
+    {
+      "id": "DDB-ATK-CORE-057",
+      "sourceName": "Superman Punch",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A057",
+      "redesignedName": "Executive Fly-In"
+    },
+    {
+      "id": "DDB-ATK-CORE-058",
+      "sourceName": "Swan Kick",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A058",
+      "redesignedName": "Letterhead Swan Kick"
+    },
+    {
+      "id": "DDB-KAT-CORE-056",
+      "sourceName": "Swan Lake Kata",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K056",
+      "redesignedName": "Swan Lake in the Supply Closet"
+    },
+    {
+      "id": "DDB-CMB-CORE-044",
+      "sourceName": "Swan Song",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M044",
+      "redesignedName": "Swan Song"
+    },
+    {
+      "id": "DDB-DEF-CORE-045",
+      "sourceName": "Swan Wing Guard",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D045",
+      "redesignedName": "Expense-Account Wing"
+    },
+    {
+      "id": "DDB-CON-CORE-054",
+      "sourceName": "Sweat Towel",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C054",
+      "redesignedName": "Sweat Towel"
+    },
+    {
+      "id": "DDB-CON-CORE-055",
+      "sourceName": "Sweatband",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C055",
+      "redesignedName": "Paper-Seam Sweatband"
+    },
+    {
+      "id": "DDB-CMB-CORE-045",
+      "sourceName": "Sweep Dreams",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M045",
+      "redesignedName": "Sweep Dreams"
+    },
+    {
+      "id": "DDB-ATK-CORE-059",
+      "sourceName": "Switching Axe Kick",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A059",
+      "redesignedName": "Change-Order Axe Kick"
+    },
+    {
+      "id": "DDB-WPN-CORE-059",
+      "sourceName": "Tactical Baguette",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W059",
+      "redesignedName": "Tactical Baguette"
+    },
+    {
+      "id": "DDB-DEQ-CORE-041",
+      "sourceName": "Taekwondo Hogu",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E041",
+      "redesignedName": "Taekwondo Hogu"
+    },
+    {
+      "id": "DDB-DEF-CORE-046",
+      "sourceName": "Tan Sao",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D046",
+      "redesignedName": "Palm-Up Paperwork"
+    },
+    {
+      "id": "DDB-WPN-CORE-060",
+      "sourceName": "Tanto (Dagger)",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W060",
+      "redesignedName": "Capped Letter Opener"
+    },
+    {
+      "id": "DDB-DEF-CORE-047",
+      "sourceName": "Technical Stand-Up",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D047",
+      "redesignedName": "Stand-Up Reassessment"
+    },
+    {
+      "id": "DDB-ATK-CORE-060",
+      "sourceName": "Teep (Push Kick)",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A060",
+      "redesignedName": "Do-Not-Disturb Teep"
+    },
+    {
+      "id": "DDB-KAT-CORE-057",
+      "sourceName": "Tekki Shodan",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K057",
+      "redesignedName": "Tekki: Low Drawer Rhythm"
+    },
+    {
+      "id": "DDB-WPN-CORE-061",
+      "sourceName": "Tekko (Brass Knuckles)",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W061",
+      "redesignedName": "Stapler-Grip Tekko"
+    },
+    {
+      "id": "DDB-BDF-CORE-006",
+      "sourceName": "Temple Roof Guard",
+      "family": "Boss Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BD006",
+      "redesignedName": "Folded-Roof Escape Hatch"
+    },
+    {
+      "id": "DDB-RIT-CORE-010",
+      "sourceName": "Temporary Tattoo Pass",
+      "family": "Reaction Item",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-R010",
+      "redesignedName": "Temporary Tattoo Pass"
+    },
+    {
+      "id": "DDB-KAT-CORE-058",
+      "sourceName": "Tensho",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K058",
+      "redesignedName": "Tensho: Rotate the In-Trays"
+    },
+    {
+      "id": "DDB-DEF-CORE-048",
+      "sourceName": "The Ancient Art of No, You",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D048",
+      "redesignedName": "Department of No, You"
+    },
+    {
+      "id": "DDB-CHR-CORE-034",
+      "sourceName": "The Belt Collector",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F034",
+      "redesignedName": "The Belt Collector"
+    },
+    {
+      "id": "DDB-ATK-CORE-061",
+      "sourceName": "The Blitz",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A061",
+      "redesignedName": "Inbox Blitz"
+    },
+    {
+      "id": "DDB-LOC-CORE-046",
+      "sourceName": "The Demonstration of Unnecessary Confidence",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L046",
+      "redesignedName": "Live-Demo Boardroom"
+    },
+    {
+      "id": "DDB-CMB-CORE-046",
+      "sourceName": "The Full Tax Audit",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M046",
+      "redesignedName": "The Full Tax Audit"
+    },
+    {
+      "id": "DDB-CHR-CORE-035",
+      "sourceName": "The Nerfhammer",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F035",
+      "redesignedName": "The Nerfhammer"
+    },
+    {
+      "id": "DDB-CHR-CORE-036",
+      "sourceName": "The Rebooter",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F036",
+      "redesignedName": "The Rebooter"
+    },
+    {
+      "id": "DDB-BPR-CORE-010",
+      "sourceName": "The Warranty Void: Combat Robot Sold Some Assembly Required",
+      "family": "Boss Profile",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BP010",
+      "redesignedName": "The Warranty Void: Combat Robot Sold Some Assembly Required"
+    },
+    {
+      "id": "DDB-CMB-CORE-047",
+      "sourceName": "Three Breaths, One Regret",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M047",
+      "redesignedName": "Three Breaths, One Regret"
+    },
+    {
+      "id": "DDB-CMB-CORE-048",
+      "sourceName": "Three Forms, No Refunds",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M048",
+      "redesignedName": "Three Forms, No Refunds"
+    },
+    {
+      "id": "DDB-CHR-CORE-037",
+      "sourceName": "Three Squirrels in One Gi",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F037",
+      "redesignedName": "Three Squirrels in One Gi"
+    },
+    {
+      "id": "DDB-ATK-CORE-062",
+      "sourceName": "Three-Gate Tour",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A062",
+      "redesignedName": "Three-Gate Tour"
+    },
+    {
+      "id": "DDB-GEA-CORE-022",
+      "sourceName": "Three-Hole Punch Holster",
+      "family": "Gear",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-G022",
+      "redesignedName": "Three-Hole Punch Holster"
+    },
+    {
+      "id": "DDB-CMB-CORE-049",
+      "sourceName": "Three-Piece & Hydration",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M049",
+      "redesignedName": "Three-Piece & Hydration"
+    },
+    {
+      "id": "DDB-CMB-CORE-050",
+      "sourceName": "Three-Piece, No Biscuit",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M050",
+      "redesignedName": "Three-Piece, No Biscuit"
+    },
+    {
+      "id": "DDB-KAT-CORE-059",
+      "sourceName": "Three-Receipt Rhythm",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K059",
+      "redesignedName": "Three-Receipt Rhythm"
+    },
+    {
+      "id": "DDB-DEQ-CORE-042",
+      "sourceName": "Three-Ring Binder Cuirass",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E042",
+      "redesignedName": "Three-Ring Binder Cuirass"
+    },
+    {
+      "id": "DDB-KAT-CORE-060",
+      "sourceName": "Three-Ring Focus",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K060",
+      "redesignedName": "Three-Ring Attendance Form"
+    },
+    {
+      "id": "DDB-ATK-CORE-063",
+      "sourceName": "Three-Stamp Roundhouse",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A063",
+      "redesignedName": "Three-Stamp Roundhouse"
+    },
+    {
+      "id": "DDB-BAT-CORE-020",
+      "sourceName": "Thunderclap Shoulder",
+      "family": "Boss Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BA020",
+      "redesignedName": "Lunch-Bell Shoulder"
+    },
+    {
+      "id": "DDB-CHR-CORE-038",
+      "sourceName": "Tia Three Gates",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F038",
+      "redesignedName": "Tia Three Gates"
+    },
+    {
+      "id": "DDB-CON-CORE-056",
+      "sourceName": "Tiger Balm",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C056",
+      "redesignedName": "Tiger Balm"
+    },
+    {
+      "id": "DDB-GEA-CORE-023",
+      "sourceName": "Tiny Lockbox of Momentum",
+      "family": "Gear",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-G023",
+      "redesignedName": "Tiny Lockbox of Momentum"
+    },
+    {
+      "id": "DDB-WPN-CORE-062",
+      "sourceName": "Tonfa (Police Baton)",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W062",
+      "redesignedName": "Stapler-Handle Tonfa"
+    },
+    {
+      "id": "DDB-ATK-CORE-064",
+      "sourceName": "Tornado Crescent Kick",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A064",
+      "redesignedName": "Shredder-Vortex Crescent"
+    },
+    {
+      "id": "DDB-ATK-CORE-065",
+      "sourceName": "Tornado Round Kick",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A065",
+      "redesignedName": "Paper-Storm Round Kick"
+    },
+    {
+      "id": "DDB-LOC-CORE-047",
+      "sourceName": "Tournament Mat",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L047",
+      "redesignedName": "Armor Inspection Turntable"
+    },
+    {
+      "id": "DDB-LOC-CORE-048",
+      "sourceName": "Traditional Dojo",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L048",
+      "redesignedName": "Heritage Training Office"
+    },
+    {
+      "id": "DDB-WPN-CORE-063",
+      "sourceName": "Traffic Cone",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W063",
+      "redesignedName": "Traffic Cone"
+    },
+    {
+      "id": "DDB-DEQ-CORE-043",
+      "sourceName": "Traffic Cone Helmet",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E043",
+      "redesignedName": "Traffic Cone Helmet"
+    },
+    {
+      "id": "DDB-DEQ-CORE-044",
+      "sourceName": "Trash Can Lid",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E044",
+      "redesignedName": "Trash Can Lid"
+    },
+    {
+      "id": "DDB-ATK-CORE-066",
+      "sourceName": "Triple Round Kick",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A066",
+      "redesignedName": "Three-Copy Round Kick"
+    },
+    {
+      "id": "DDB-ATK-CORE-067",
+      "sourceName": "Turning Side Kick",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A067",
+      "redesignedName": "Turn-the-Page Side Kick"
+    },
+    {
+      "id": "DDB-ATK-CORE-068",
+      "sourceName": "Turnstile Side Kick",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A068",
+      "redesignedName": "Turnstile Side Kick"
+    },
+    {
+      "id": "DDB-CMB-CORE-051",
+      "sourceName": "Two Sticks, No Plan",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M051",
+      "redesignedName": "Two Sticks, No Plan"
+    },
+    {
+      "id": "DDB-DEF-CORE-049",
+      "sourceName": "Two-Handrail Tuck",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D049",
+      "redesignedName": "Two-Handrail Tuck"
+    },
+    {
+      "id": "DDB-DEQ-CORE-045",
+      "sourceName": "Two-Way Mirror Bracer",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E045",
+      "redesignedName": "Two-Way Mirror Bracer"
+    },
+    {
+      "id": "DDB-LOC-CORE-049",
+      "sourceName": "Unattended Folding-Chair Warehouse",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L049",
+      "redesignedName": "Assembly-Chair Storage Room"
+    },
+    {
+      "id": "DDB-LOC-CORE-050",
+      "sourceName": "Underground Fight Club",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L050",
+      "redesignedName": "After-Hours Disciplinary Pit"
+    },
+    {
+      "id": "DDB-ATK-CORE-069",
+      "sourceName": "Uppercut",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A069",
+      "redesignedName": "Staple-Lifter Uppercut"
+    },
+    {
+      "id": "DDB-ATK-CORE-070",
+      "sourceName": "Upward Elbow",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A070",
+      "redesignedName": "Raised-Exception Elbow"
+    },
+    {
+      "id": "DDB-LOC-CORE-051",
+      "sourceName": "Vending-Machine Meditation Nook",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L051",
+      "redesignedName": "Vending-Machine Meditation Nook"
+    },
+    {
+      "id": "DDB-BTQ-CORE-006",
+      "sourceName": "Vengeful Footwork",
+      "family": "Boss Technique",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-BT006",
+      "redesignedName": "Return-Route Drill"
+    },
+    {
+      "id": "DDB-CHR-CORE-039",
+      "sourceName": "Venue Val",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F039",
+      "redesignedName": "Venue Val"
+    },
+    {
+      "id": "DDB-CON-CORE-057",
+      "sourceName": "Vitamins",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C057",
+      "redesignedName": "Vitamins"
+    },
+    {
+      "id": "DDB-LOC-CORE-052",
+      "sourceName": "Warehouse After Hours",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L052",
+      "redesignedName": "Bulk Records Pallet Bay"
+    },
+    {
+      "id": "DDB-CON-CORE-058",
+      "sourceName": "Warranty-Approved Ice Pop",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C058",
+      "redesignedName": "Warranty-Approved Ice Pop"
+    },
+    {
+      "id": "DDB-CON-CORE-059",
+      "sourceName": "Water Balloon",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C059",
+      "redesignedName": "Water Balloon"
+    },
+    {
+      "id": "DDB-CON-CORE-060",
+      "sourceName": "Water Bottle",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C060",
+      "redesignedName": "Water Bottle"
+    },
+    {
+      "id": "DDB-CHR-CORE-040",
+      "sourceName": "Wavey Davey",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F040",
+      "redesignedName": "Wavey Davey"
+    },
+    {
+      "id": "DDB-KAT-CORE-061",
+      "sourceName": "Weapon Familiarization",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K061",
+      "redesignedName": "Weapon Familiarization: Appendix B"
+    },
+    {
+      "id": "DDB-KAT-CORE-062",
+      "sourceName": "Weapon Form",
+      "family": "Kata",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-K062",
+      "redesignedName": "Weapon Form: Rest the Implement"
+    },
+    {
+      "id": "DDB-CMB-CORE-052",
+      "sourceName": "Weaponized Serenity",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M052",
+      "redesignedName": "Weaponized Serenity"
+    },
+    {
+      "id": "DDB-CON-CORE-061",
+      "sourceName": "Weighted Vest",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C061",
+      "redesignedName": "Weighted Vest"
+    },
+    {
+      "id": "DDB-ATK-CORE-071",
+      "sourceName": "Wheel Kick",
+      "family": "Attack",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-A071",
+      "redesignedName": "Caster-Wheel Kick"
+    },
+    {
+      "id": "DDB-WPN-CORE-064",
+      "sourceName": "Whip",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W064",
+      "redesignedName": "Retractable Lanyard Whip"
+    },
+    {
+      "id": "DDB-CHR-CORE-041",
+      "sourceName": "Whirlwind Wynn",
+      "family": "Fighter",
+      "origin": "canonical",
+      "designStatus": "retained; locked to source",
+      "prototypeId": "PF-F041",
+      "redesignedName": "Whirlwind Wynn"
+    },
+    {
+      "id": "DDB-STA-CORE-011",
+      "sourceName": "Wild Swing",
+      "family": "Starter",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-S011",
+      "redesignedName": "Wild Swing"
+    },
+    {
+      "id": "DDB-CMB-CORE-053",
+      "sourceName": "Wing It",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M053",
+      "redesignedName": "Wing It"
+    },
+    {
+      "id": "DDB-DEF-CORE-050",
+      "sourceName": "Witness Protection Stance",
+      "family": "Defense",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-D050",
+      "redesignedName": "Witness-Protection Posture"
+    },
+    {
+      "id": "DDB-RIT-CORE-011",
+      "sourceName": "Witness Statement in Crayon",
+      "family": "Reaction Item",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-R011",
+      "redesignedName": "Witness Statement in Crayon"
+    },
+    {
+      "id": "DDB-CMB-CORE-054",
+      "sourceName": "Wrong Door, Right Elbow",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M054",
+      "redesignedName": "Wrong Door, Right Elbow"
+    },
+    {
+      "id": "DDB-RIT-CORE-012",
+      "sourceName": "X-Ray Paper",
+      "family": "Reaction Item",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-R012",
+      "redesignedName": "X-Ray Paper"
+    },
+    {
+      "id": "DDB-GEA-CORE-024",
+      "sourceName": "Yellow Tape Measure",
+      "family": "Gear",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-G024",
+      "redesignedName": "Yellow Tape Measure"
+    },
+    {
+      "id": "DDB-WPN-CORE-065",
+      "sourceName": "Yo-Yo",
+      "family": "Weapon",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-W065",
+      "redesignedName": "Badge-Reel Yo-Yo"
+    },
+    {
+      "id": "DDB-DEQ-CORE-046",
+      "sourceName": "Yoga Mat Cape",
+      "family": "Defense Equipment",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-E046",
+      "redesignedName": "Yoga Mat Cape"
+    },
+    {
+      "id": "DDB-LOC-CORE-053",
+      "sourceName": "Yoga Studio",
+      "family": "Location",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-L053",
+      "redesignedName": "Wellness Stretch Office"
+    },
+    {
+      "id": "DDB-CMB-CORE-055",
+      "sourceName": "You Missed, Congratulations",
+      "family": "Learned Combo",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-M055",
+      "redesignedName": "You Missed, Congratulations"
+    },
+    {
+      "id": "DDB-CON-CORE-062",
+      "sourceName": "Pocket Yoyo",
+      "family": "Consumable",
+      "origin": "canonical",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-C062",
+      "redesignedName": "Pocket Yoyo"
+    },
+    {
+      "id": "DDB-KAT-PPR-001",
+      "sourceName": "Hot Coffee Spill",
+      "family": "Kata",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-KP001",
+      "redesignedName": "Hot Coffee Spill"
+    },
+    {
+      "id": "DDB-ATK-PPR-001",
+      "sourceName": "Toaster Uppercut",
+      "family": "Attack",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-AP001",
+      "redesignedName": "Toaster Uppercut"
+    },
+    {
+      "id": "DDB-RIT-PPR-001",
+      "sourceName": "Burn After Reading",
+      "family": "Reaction Item",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-RP001",
+      "redesignedName": "Burn After Reading"
+    },
+    {
+      "id": "DDB-WPN-PPR-001",
+      "sourceName": "Leaky Fountain Pen",
+      "family": "Weapon",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-WP001",
+      "redesignedName": "Leaky Fountain Pen"
+    },
+    {
+      "id": "DDB-CON-PPR-001",
+      "sourceName": "Toner Cloud",
+      "family": "Consumable",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-CP001",
+      "redesignedName": "Toner Cloud"
+    },
+    {
+      "id": "DDB-CON-PPR-002",
+      "sourceName": "Correction Fluid",
+      "family": "Consumable",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-CP002",
+      "redesignedName": "Correction Fluid"
+    },
+    {
+      "id": "DDB-KAT-PPR-002",
+      "sourceName": "Laminating Press",
+      "family": "Kata",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-KP002",
+      "redesignedName": "Laminating Press"
+    },
+    {
+      "id": "DDB-ATK-PPR-002",
+      "sourceName": "Cold Storage Kick",
+      "family": "Attack",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-AP002",
+      "redesignedName": "Cold Storage Kick"
+    },
+    {
+      "id": "DDB-ATK-PPR-003",
+      "sourceName": "Laminate Ripper",
+      "family": "Attack",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-AP003",
+      "redesignedName": "Laminate Ripper"
+    },
+    {
+      "id": "DDB-GEA-PPR-001",
+      "sourceName": "Industrial Stapler",
+      "family": "Gear",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-GP001",
+      "redesignedName": "Industrial Stapler"
+    },
+    {
+      "id": "DDB-DEF-PPR-001",
+      "sourceName": "Pinning Stance",
+      "family": "Defense",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-DP001",
+      "redesignedName": "Pinning Stance"
+    },
+    {
+      "id": "DDB-CON-PPR-003",
+      "sourceName": "Form 27-B",
+      "family": "Consumable",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-CP003",
+      "redesignedName": "Form 27-B"
+    },
+    {
+      "id": "DDB-DEQ-PPR-001",
+      "sourceName": "Bureaucratic Wall",
+      "family": "Defense Equipment",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-EP001",
+      "redesignedName": "Bureaucratic Wall"
+    },
+    {
+      "id": "DDB-RIT-PPR-002",
+      "sourceName": "Rubber Stamp of Refusal",
+      "family": "Reaction Item",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-RP002",
+      "redesignedName": "Rubber Stamp of Refusal"
+    },
+    {
+      "id": "DDB-ATK-PPR-004",
+      "sourceName": "Appeal Rejected",
+      "family": "Attack",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-AP004",
+      "redesignedName": "Appeal Rejected"
+    },
+    {
+      "id": "DDB-ATK-PPR-005",
+      "sourceName": "Sharp Memo",
+      "family": "Attack",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-AP005",
+      "redesignedName": "Sharp Memo"
+    },
+    {
+      "id": "DDB-WPN-PPR-002",
+      "sourceName": "Envelope Edge",
+      "family": "Weapon",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-WP002",
+      "redesignedName": "Envelope Edge"
+    },
+    {
+      "id": "DDB-CON-PPR-004",
+      "sourceName": "First-Aid Tape",
+      "family": "Consumable",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-CP004",
+      "redesignedName": "First-Aid Tape"
+    },
+    {
+      "id": "DDB-CON-PPR-005",
+      "sourceName": "Mop Bucket",
+      "family": "Consumable",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-CP005",
+      "redesignedName": "Mop Bucket"
+    },
+    {
+      "id": "DDB-ATK-PPR-006",
+      "sourceName": "Slip Sweep",
+      "family": "Attack",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-AP006",
+      "redesignedName": "Slip Sweep"
+    },
+    {
+      "id": "DDB-DEF-PPR-002",
+      "sourceName": "File in Triplicate",
+      "family": "Defense",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-DP002",
+      "redesignedName": "File in Triplicate"
+    },
+    {
+      "id": "DDB-DEQ-PPR-002",
+      "sourceName": "Accordion Folder",
+      "family": "Defense Equipment",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-EP002",
+      "redesignedName": "Accordion Folder"
+    },
+    {
+      "id": "DDB-KAT-PPR-003",
+      "sourceName": "Carpet Shuffle",
+      "family": "Kata",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-KP003",
+      "redesignedName": "Carpet Shuffle"
+    },
+    {
+      "id": "DDB-ATK-PPR-007",
+      "sourceName": "Photocopier Jam",
+      "family": "Attack",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-AP007",
+      "redesignedName": "Photocopier Jam"
+    },
+    {
+      "id": "DDB-CON-PPR-006",
+      "sourceName": "Express Courier",
+      "family": "Consumable",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-CP006",
+      "redesignedName": "Express Courier"
+    },
+    {
+      "id": "DDB-ATK-PPR-008",
+      "sourceName": "Overnight Delivery Kick",
+      "family": "Attack",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-AP008",
+      "redesignedName": "Overnight Delivery Kick"
+    },
+    {
+      "id": "DDB-ATK-PPR-009",
+      "sourceName": "Crumple Zone",
+      "family": "Attack",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-AP009",
+      "redesignedName": "Crumple Zone"
+    },
+    {
+      "id": "DDB-ATK-PPR-010",
+      "sourceName": "Paper Shredder",
+      "family": "Attack",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-AP010",
+      "redesignedName": "Paper Shredder"
+    },
+    {
+      "id": "DDB-WPN-PPR-003",
+      "sourceName": "Petty Cash Letter Opener",
+      "family": "Weapon",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-WP003",
+      "redesignedName": "Petty Cash Letter Opener"
+    },
+    {
+      "id": "DDB-DEQ-PPR-003",
+      "sourceName": "Expense Report Buckler",
+      "family": "Defense Equipment",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-EP003",
+      "redesignedName": "Expense Report Buckler"
+    },
+    {
+      "id": "DDB-CMB-PPR-001",
+      "sourceName": "Slip and Seal",
+      "family": "Learned Combo",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-MP001",
+      "redesignedName": "Slip and Seal"
+    },
+    {
+      "id": "DDB-CMB-PPR-002",
+      "sourceName": "Inkfire",
+      "family": "Learned Combo",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-MP002",
+      "redesignedName": "Inkfire"
+    },
+    {
+      "id": "DDB-CMB-PPR-003",
+      "sourceName": "Red Tape Bonfire",
+      "family": "Learned Combo",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-MP003",
+      "redesignedName": "Card revision DDB-CMB-PPR-003"
+    },
+    {
+      "id": "DDB-CMB-PPR-004",
+      "sourceName": "Paper Trail",
+      "family": "Learned Combo",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-MP004",
+      "redesignedName": "Paper Trail"
+    },
+    {
+      "id": "DDB-LOC-PPR-001",
+      "sourceName": "Server Room",
+      "family": "Location",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-LP001",
+      "redesignedName": "Server Room"
+    },
+    {
+      "id": "DDB-LOC-PPR-002",
+      "sourceName": "Break Room Sink",
+      "family": "Location",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-LP002",
+      "redesignedName": "Break Room Sink"
+    },
+    {
+      "id": "DDB-LOC-PPR-003",
+      "sourceName": "Archive Basement",
+      "family": "Location",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-LP003",
+      "redesignedName": "Archive Basement"
+    },
+    {
+      "id": "DDB-CON-PPR-007",
+      "sourceName": "Margin Notes",
+      "family": "Consumable",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-CP007",
+      "redesignedName": "Margin Notes"
+    },
+    {
+      "id": "DDB-KAT-PPR-004",
+      "sourceName": "Index Finger Feng Shui",
+      "family": "Kata",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-KP004",
+      "redesignedName": "Index Finger Feng Shui"
+    },
+    {
+      "id": "DDB-DEF-PPR-003",
+      "sourceName": "Carbon Copy",
+      "family": "Defense",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-DP003",
+      "redesignedName": "Carbon Copy"
+    },
+    {
+      "id": "DDB-ATK-PPR-011",
+      "sourceName": "Footnote Feint",
+      "family": "Attack",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-AP011",
+      "redesignedName": "Footnote Feint"
+    },
+    {
+      "id": "DDB-KAT-PPR-005",
+      "sourceName": "Archive Dive",
+      "family": "Kata",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-KP005",
+      "redesignedName": "Archive Dive"
+    },
+    {
+      "id": "DDB-CON-PPR-008",
+      "sourceName": "Staple Remover",
+      "family": "Consumable",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-CP008",
+      "redesignedName": "Staple Remover"
+    },
+    {
+      "id": "DDB-WPN-PPR-004",
+      "sourceName": "Red Pen",
+      "family": "Weapon",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-WP004",
+      "redesignedName": "Red Pen"
+    },
+    {
+      "id": "DDB-GEA-PPR-002",
+      "sourceName": "Binder Clip",
+      "family": "Gear",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-GP002",
+      "redesignedName": "Binder Clip"
+    },
+    {
+      "id": "DDB-ATK-PPR-012",
+      "sourceName": "Recycling Kick",
+      "family": "Attack",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-AP012",
+      "redesignedName": "Recycling Kick"
+    },
+    {
+      "id": "DDB-RIT-PPR-003",
+      "sourceName": "Unfiled Appeal",
+      "family": "Reaction Item",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-RP003",
+      "redesignedName": "Unfiled Appeal"
+    },
+    {
+      "id": "DDB-KAT-PPR-006",
+      "sourceName": "Open-Hand Ledger",
+      "family": "Kata",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-KP006",
+      "redesignedName": "Open-Hand Ledger"
+    },
+    {
+      "id": "DDB-CON-PPR-009",
+      "sourceName": "Clean Counter",
+      "family": "Consumable",
+      "origin": "worklist candidate",
+      "designStatus": "individually authored proposal",
+      "prototypeId": "PF-CP009",
+      "redesignedName": "Clean Counter"
+    }
+  ]
+}

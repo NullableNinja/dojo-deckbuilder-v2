@@ -1,0 +1,22 @@
+{
+  "repository": "NullableNinja/dojo-deckbuilder",
+  "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+  "originalBlobs": {
+    "app/arena-card-fx.css": "da3f558a355e9f2b92b0b425c460cbe08e264442",
+    "app/arena-card-fx.tsx": "1e37049c752015ab5b5104dca817375e60e2590e",
+    "app/foley-cues.ts": "42a42cd38a5065c41fd5a869f84ba393bc8426fe",
+    "app/hit-feedback.css": "aa5dfcd80322be8e241a8b791484e8fb3dc1d361",
+    "app/hit-feedback.tsx": "7ffa9e9cf46697dd147be524f37c35839b202ee9",
+    "app/paper-foley.ts": "80b652592c4e9b77a75c46cba6f4f83a4319f5d1",
+    "content/experimental/status-effects.json": "18f3d5cad20a8b62bb1820a3d555a45c55a1b737"
+  },
+  "cueSource": "app/quick-duel-table.tsx:566-596 (original event words/ranking; type annotations removed)",
+  "adaptations": [
+    "arena-card-fx.css: host, motion selector and HUD target only; original keyframes unchanged",
+    "hit-feedback.css: lab host selector",
+    "paper-foley.ts: isolated preferences",
+    "status-effects.json: display names only",
+    "experimental cues: original words and priority, adapted placement in lab"
+  ],
+  "build": "experimental-fx-original-v1.7"
+}

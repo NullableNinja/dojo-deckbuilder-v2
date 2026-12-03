@@ -1,0 +1,10 @@
+{
+  "pass": true,
+  "pages": 2,
+  "uniquePrintedCards": 12,
+  "renderedSheets": [
+    "sheet-1.png",
+    "sheet-2.png"
+  ],
+  "visualReview": "Separate inspection of the rendered sheets is required."
+}

@@ -1,5 +1,5 @@
-const CACHE_NAME = "dojo-deckbuilder-companion-v4";
-const CACHE_PREFIX = "dojo-deckbuilder-companion-";
+const CACHE_NAME = "dojo-deckbuilder-v2-companion-v1";
+const CACHE_PREFIX = "dojo-deckbuilder-v2-companion-";
 const scopeUrl = new URL(self.registration.scope);
 const scoped = (path) => new URL(path, scopeUrl).toString();
 const PRECACHE = [scoped("./"), scoped("favicon.svg")];

@@ -1,0 +1,763 @@
+{
+  "id": "campaign-021",
+  "title": "The Library Is Not a Mausoleum",
+  "status": "proposed",
+  "nodes": [
+    {
+      "id": "021-chapter-1",
+      "order": 1,
+      "title": "The Dead Borrower's File",
+      "opponentId": "DDB-CHR-CORE-004",
+      "scene": "Boo's original waiver is under destruction order. Lin fights a formal challenge to justify keeping it and entering Boo's testimony.",
+      "introLineId": "DDB-CHR-CORE-021-v3-091",
+      "victoryLineId": "DDB-CHR-CORE-021-v3-094",
+      "defeatLineId": "DDB-CHR-CORE-021-v3-097",
+      "requiresNode": null,
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "021-chapter-1",
+        "preMatch": [
+          {
+            "id": "021-chapter-1-setup",
+            "kind": "narration",
+            "text": "Boo-Fu peers through the cabinet rather than opening it.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "021-chapter-1-opponent-intro",
+            "kind": "dialogue",
+            "text": "If you burn the waiver, do I get a second afterlife? I haven't even furnished this one.",
+            "speakerId": "DDB-CHR-CORE-004",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "021-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "021-chapter-1-hero-intro",
+            "kind": "dialogue",
+            "text": "Boo, stand near the book. No, don't stand inside it.",
+            "speakerId": "DDB-CHR-CORE-021",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-021-v3-091",
+            "delivery": "spoken"
+          },
+          {
+            "id": "021-chapter-1-opponent-followup",
+            "kind": "dialogue",
+            "text": "I died, I think, and the paperwork still followed me here. What sort of subscription is this?",
+            "speakerId": "DDB-CHR-CORE-004",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "021-chapter-1",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "021-chapter-1-hero-victory",
+            "kind": "dialogue",
+            "text": "Your name is preserved. You are not an accident of the catalog.",
+            "speakerId": "DDB-CHR-CORE-021",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-021-v3-094",
+            "delivery": "spoken"
+          },
+          {
+            "id": "021-chapter-1-opponent-victory",
+            "kind": "dialogue",
+            "text": "Thank you. A library card is the closest thing I have to a heartbeat.",
+            "speakerId": "DDB-CHR-CORE-004",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "021-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "021-chapter-1-hero-payoff",
+            "kind": "dialogue",
+            "text": "Your file can stay. The late notice can go in the trash, where its prose belongs.",
+            "speakerId": "DDB-CHR-CORE-021",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "021-chapter-1",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "021-chapter-1-advance",
+            "kind": "action",
+            "text": "Lin preserves the waiver and registers Boo's testimony.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "021-chapter-1-hero-defeat",
+            "kind": "dialogue",
+            "text": "You can have the original in supervised custody. No haunting the shredder.",
+            "speakerId": "DDB-CHR-CORE-021",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-021-v3-097",
+            "delivery": "spoken"
+          },
+          {
+            "id": "021-chapter-1-opponent-defeat",
+            "kind": "dialogue",
+            "text": "I'm not going anywhere. That is both comforting and legally inconvenient.",
+            "speakerId": "DDB-CHR-CORE-004",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "021-chapter-1",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "021-chapter-2"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "021-chapter-1",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "021-chapter-2",
+      "order": 2,
+      "title": "A Signature Is Not a Verdict",
+      "opponentId": "DDB-CHR-CORE-016",
+      "scene": "Ink Fist produces the forged copies; Lin tests the sequence of original dates and refuses to let the false signatures stand.",
+      "introLineId": "DDB-CHR-CORE-021-v3-092",
+      "victoryLineId": "DDB-CHR-CORE-021-v3-095",
+      "defeatLineId": "DDB-CHR-CORE-021-v3-098",
+      "requiresNode": "021-chapter-1",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "021-chapter-2",
+        "preMatch": [
+          {
+            "id": "021-chapter-2-setup",
+            "kind": "narration",
+            "text": "Ink Fist sets a stack of signed verdicts on the desk. Lin opens the original register.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "021-chapter-2-opponent-intro",
+            "kind": "dialogue",
+            "text": "The ink is mine. The decision is somebody else's. I find that offensive.",
+            "speakerId": "DDB-CHR-CORE-016",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "021-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "021-chapter-2-hero-intro",
+            "kind": "dialogue",
+            "text": "Ink, show me where the signature begins and the lie ends.",
+            "speakerId": "DDB-CHR-CORE-021",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-021-v3-092",
+            "delivery": "spoken"
+          },
+          {
+            "id": "021-chapter-2-opponent-followup",
+            "kind": "dialogue",
+            "text": "My signature is real. That is exactly why the fake verdict is so damn convincing.",
+            "speakerId": "DDB-CHR-CORE-016",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "021-chapter-2",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "021-chapter-2-hero-victory",
+            "kind": "dialogue",
+            "text": "Evidence verified. I will put the false copies beside the original.",
+            "speakerId": "DDB-CHR-CORE-021",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-021-v3-095",
+            "delivery": "spoken"
+          },
+          {
+            "id": "021-chapter-2-opponent-victory",
+            "kind": "dialogue",
+            "text": "I will sign the correction and leave the false mark visible.",
+            "speakerId": "DDB-CHR-CORE-016",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "021-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "021-chapter-2-hero-payoff",
+            "kind": "dialogue",
+            "text": "Then we shall preserve the original and shelve the copy under fraudulent fiction. The distinction matters.",
+            "speakerId": "DDB-CHR-CORE-021",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "021-chapter-2",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "021-chapter-2-advance",
+            "kind": "action",
+            "text": "They distinguish original records from copied signatures.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "021-chapter-2-hero-defeat",
+            "kind": "dialogue",
+            "text": "Your mark is strong. Our evidence will be stronger.",
+            "speakerId": "DDB-CHR-CORE-021",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-021-v3-098",
+            "delivery": "spoken"
+          },
+          {
+            "id": "021-chapter-2-opponent-defeat",
+            "kind": "dialogue",
+            "text": "A wrong verdict deserves a second reading. Not a new victim.",
+            "speakerId": "DDB-CHR-CORE-016",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "021-chapter-2",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "021-chapter-3"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "021-chapter-2",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "021-chapter-3",
+      "order": 3,
+      "title": "The Illustrated Archive",
+      "opponentId": "DDB-CHR-CORE-010",
+      "scene": "Doodle creates an accessible zine from the verified records. The two spar to check the safety of the technique illustrations before opening the reading room.",
+      "introLineId": "DDB-CHR-CORE-021-v3-093",
+      "victoryLineId": "DDB-CHR-CORE-021-v3-096",
+      "defeatLineId": "DDB-CHR-CORE-021-v3-099",
+      "requiresNode": "021-chapter-2",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "021-chapter-3",
+        "preMatch": [
+          {
+            "id": "021-chapter-3-setup",
+            "kind": "narration",
+            "text": "Doodle brings a zine with a margin note explaining the guard in a way even Steve can understand.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "021-chapter-3-opponent-intro",
+            "kind": "dialogue",
+            "text": "I drew the forbidden technique as a stick figure. It's still got better posture than management.",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "021-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "021-chapter-3-hero-intro",
+            "kind": "dialogue",
+            "text": "Doodle, please do not draw the forbidden move on the cover.",
+            "speakerId": "DDB-CHR-CORE-021",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-021-v3-093",
+            "delivery": "spoken"
+          },
+          {
+            "id": "021-chapter-3-opponent-followup",
+            "kind": "dialogue",
+            "text": "I drew the technique in little boxes! I also drew your face on the book that says NO CHEWING.",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "021-chapter-3",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "021-chapter-3-hero-victory",
+            "kind": "dialogue",
+            "text": "Readable, reproducible, appallingly colorful. Approved.",
+            "speakerId": "DDB-CHR-CORE-021",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-021-v3-096",
+            "delivery": "spoken"
+          },
+          {
+            "id": "021-chapter-3-opponent-victory",
+            "kind": "dialogue",
+            "text": "The pages are going on an actual public shelf! Nobody lick them.",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "021-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "021-chapter-3-hero-payoff",
+            "kind": "dialogue",
+            "text": "Very good. We have expanded the readership without reducing the building to confetti. A first for this dojo.",
+            "speakerId": "DDB-CHR-CORE-021",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "021-chapter-3",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "021-chapter-3-advance",
+            "kind": "action",
+            "text": "Lin opens the supervised reading room and shelves the accessible zine.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "021-chapter-3-hero-defeat",
+            "kind": "dialogue",
+            "text": "Fine. The fridge will get a copy too.",
+            "speakerId": "DDB-CHR-CORE-021",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-021-v3-099",
+            "delivery": "spoken"
+          },
+          {
+            "id": "021-chapter-3-opponent-defeat",
+            "kind": "dialogue",
+            "text": "I'll correct the illustration, not erase the lesson. Another round?",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "021-chapter-3",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "021-ending"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "021-chapter-3",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    }
+  ],
+  "openingLineId": "DDB-CHR-CORE-021-v3-090",
+  "endingLineId": "DDB-CHR-CORE-021-v3-100",
+  "reward": "Character foil (proposed; no gameplay bonus)",
+  "scriptVersion": 6,
+  "format": "linear_three_encounter_micro_campaign",
+  "contentStatus": "proposed_script_ready_for_review",
+  "estimatedPresentationSeconds": {
+    "opening": [
+      6,
+      12
+    ],
+    "preMatch": [
+      15,
+      25
+    ],
+    "victory": [
+      12,
+      22
+    ],
+    "defeat": [
+      6,
+      12
+    ],
+    "ending": [
+      6,
+      12
+    ],
+    "excludesCombat": true
+  },
+  "presentationPolicy": {
+    "advance": "tap_to_advance; optional auto-advance",
+    "skip": "allow skipping or replaying all story scenes",
+    "loss": "play defeat beats, then retry same node or exit; no irreversible story state change",
+    "match": "existing duel engine, no new combat rules, effects, unlocks or difficulty changes",
+    "sceneArt": "one still per bookend and encounter; reuse encounter still for intro, victory and defeat; no other art required",
+    "caption": "Narrator text and captions render in UI, never baked into image",
+    "mobile": "use object-fit contain; no hard crop; optional blurred fill behind letterbox"
+  },
+  "openingScene": {
+    "id": "021-opening",
+    "imageId": "021-opening",
+    "beats": [
+      {
+        "id": "021-opening-narration",
+        "kind": "narration",
+        "text": "Lin discovers a catalog card marked for destruction. It is attached to the only surviving record of a person's existence.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "021-opening-hero",
+        "kind": "dialogue",
+        "text": "They are offering to replace the archive with a brochure. I am about to be very loud.",
+        "speakerId": "DDB-CHR-CORE-021",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-021-v3-090",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "endingScene": {
+    "id": "021-ending",
+    "imageId": "021-ending",
+    "beats": [
+      {
+        "id": "021-ending-narration",
+        "kind": "narration",
+        "text": "Lin files Boo's borrower card under B, then puts a particularly loud book trolley on a disciplinary warning.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "021-ending-hero",
+        "kind": "dialogue",
+        "text": "Read the copies. Preserve the originals. And stop eating the corners.",
+        "speakerId": "DDB-CHR-CORE-021",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-021-v3-100",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "artwork": [
+    {
+      "id": "021-opening",
+      "campaignId": "campaign-021",
+      "sceneType": "opening",
+      "title": "Opening",
+      "assetPath": "campaigns/021/021-opening.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "opening"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-021",
+          "name": "Librarian Lin",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/librarian-lin.webp",
+          "repositoryPath": "app/assets/fighters/librarian-lin.webp",
+          "localFilename": "librarian-lin.webp",
+          "gitBlobSha": "07ef6ad9c31e88d54871478ed2a1dacfc745aa9a"
+        }
+      ],
+      "visualBrief": "Restricted archive, navy-gi librarian with scrolls and glasses, cabinet of yellowing cards and one red-tagged waiver.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Restricted archive, navy-gi librarian with scrolls and glasses, cabinet of yellowing cards and one red-tagged waiver.\n\nCOMPOSITION: Establishing narrative tableau that shows the initiating problem, with the protagonist as the focus. Visually readable without words.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Librarian Lin: Glasses, dark bob, navy gi, burgundy sash, shushing finger, scroll and illustrated technique cards.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Library catalog drawers, original-versus-copy evidence, final return slip. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "021-chapter-1",
+      "campaignId": "campaign-021",
+      "sceneType": "encounter",
+      "title": "The Dead Borrower's File",
+      "assetPath": "campaigns/021/021-chapter-1.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-021",
+          "name": "Librarian Lin",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/librarian-lin.webp",
+          "repositoryPath": "app/assets/fighters/librarian-lin.webp",
+          "localFilename": "librarian-lin.webp",
+          "gitBlobSha": "07ef6ad9c31e88d54871478ed2a1dacfc745aa9a"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-004",
+          "name": "Boo-Fu",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/boo-fu.webp",
+          "repositoryPath": "app/assets/fighters/boo-fu.webp",
+          "localFilename": "boo-fu.webp",
+          "gitBlobSha": "683a3b9bb75920a64585d204261ce27fe3448207"
+        }
+      ],
+      "visualBrief": "Archive reading table, hovering white ghost and Lin beside preserved waiver under glass.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Archive reading table, hovering white ghost and Lin beside preserved waiver under glass.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted. Boo-Fu has a spectral tail rather than legs and floats.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Librarian Lin: Glasses, dark bob, navy gi, burgundy sash, shushing finger, scroll and illustrated technique cards.\n- Boo-Fu: Literal white spectral fighter in a white gi, floating tail instead of legs; punches are ectoplasmic, not a costume.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Library catalog drawers, original-versus-copy evidence, final return slip. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "021-chapter-2",
+      "campaignId": "campaign-021",
+      "sceneType": "encounter",
+      "title": "A Signature Is Not a Verdict",
+      "assetPath": "campaigns/021/021-chapter-2.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-021",
+          "name": "Librarian Lin",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/librarian-lin.webp",
+          "repositoryPath": "app/assets/fighters/librarian-lin.webp",
+          "localFilename": "librarian-lin.webp",
+          "gitBlobSha": "07ef6ad9c31e88d54871478ed2a1dacfc745aa9a"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-016",
+          "name": "Ink Fist",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/ink-fist.webp",
+          "repositoryPath": "app/assets/fighters/ink-fist.webp",
+          "localFilename": "ink-fist.webp",
+          "gitBlobSha": "046988aa983b36010bf1dac658a137a2d2a8f49b"
+        }
+      ],
+      "visualBrief": "Archive table, Lin and Ink Fist with dark stylized ink, sealed original and stacked copies.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Archive table, Lin and Ink Fist with dark stylized ink, sealed original and stacked copies.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Librarian Lin: Glasses, dark bob, navy gi, burgundy sash, shushing finger, scroll and illustrated technique cards.\n- Ink Fist: Dark blue tattered gi, beard, literal black ink flowing over both fists and trailing around his body.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Library catalog drawers, original-versus-copy evidence, final return slip. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "021-chapter-3",
+      "campaignId": "campaign-021",
+      "sceneType": "encounter",
+      "title": "The Illustrated Archive",
+      "assetPath": "campaigns/021/021-chapter-3.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-021",
+          "name": "Librarian Lin",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/librarian-lin.webp",
+          "repositoryPath": "app/assets/fighters/librarian-lin.webp",
+          "localFilename": "librarian-lin.webp",
+          "gitBlobSha": "07ef6ad9c31e88d54871478ed2a1dacfc745aa9a"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-010",
+          "name": "Doodle Bopper",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/doodle-bopper.webp",
+          "repositoryPath": "app/assets/fighters/doodle-bopper.webp",
+          "localFilename": "doodle-bopper.webp",
+          "gitBlobSha": "d1ed562a93e099e57aaad17bb4e529758416a873"
+        }
+      ],
+      "visualBrief": "Open reading room, Lin and living ruled-paper Doodle, colorful zines on shelves and practice diagrams.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Open reading room, Lin and living ruled-paper Doodle, colorful zines on shelves and practice diagrams.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Librarian Lin: Glasses, dark bob, navy gi, burgundy sash, shushing finger, scroll and illustrated technique cards.\n- Doodle Bopper: Living notebook-paper doodle, lined skin, crayon hair, blue colored-in gi with red X/O, tape patches, paperclip belt buckle.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Library catalog drawers, original-versus-copy evidence, final return slip. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "021-ending",
+      "campaignId": "campaign-021",
+      "sceneType": "ending",
+      "title": "Ending",
+      "assetPath": "campaigns/021/021-ending.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "ending"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-021",
+          "name": "Librarian Lin",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/librarian-lin.webp",
+          "repositoryPath": "app/assets/fighters/librarian-lin.webp",
+          "localFilename": "librarian-lin.webp",
+          "gitBlobSha": "07ef6ad9c31e88d54871478ed2a1dacfc745aa9a"
+        }
+      ],
+      "visualBrief": "Library after hours, Lin arranging borrower card in open drawer, quiet shelves and book trolley.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Library after hours, Lin arranging borrower card in open drawer, quiet shelves and book trolley.\n\nCOMPOSITION: Warm, ironic closing tableau emphasizing the changed situation and visual payoff. Keep the protagonist recognizable and the key prop prominent.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Librarian Lin: Glasses, dark bob, navy gi, burgundy sash, shushing finger, scroll and illustrated technique cards.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Library catalog drawers, original-versus-copy evidence, final return slip. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    }
+  ],
+  "scriptCounts": {
+    "encounters": 3,
+    "artPrompts": 5,
+    "newOpponentDialogue": 12,
+    "existingHeroDialogue": 11,
+    "totalDialogueCues": 26,
+    "narrativeCues": 8,
+    "totalBeats": 34,
+    "newHeroDialogue": 3
+  },
+  "rewardStatus": "Proposed character foil, no gameplay bonus; approval and implementation required.",
+  "presentation": {
+    "id": "presentation-021",
+    "style": "Library catalog drawers, original-versus-copy evidence, final return slip.",
+    "assetPolicy": "text_and_existing_portraits_first",
+    "useExistingSceneArt": true,
+    "requiredNewImages": 0,
+    "intertitles": {
+      "opening": "Accession: an endangered original",
+      "nodes": {
+        "021-chapter-1": "Record 1 · The Dead Borrower's File",
+        "021-chapter-2": "Record 2 · A Signature Is Not a Verdict",
+        "021-chapter-3": "Record 3 · The Illustrated Archive"
+      },
+      "ending": "Return slip: preserve, do not replace",
+      "postCredits": "Book returned."
+    },
+    "allowSkip": true,
+    "respectReducedMotion": true,
+    "mode": "shared_story_runner_theme",
+    "mechanicalEffect": false,
+    "templateId": "archive"
+  },
+  "postCredits": {
+    "id": "021-post-credits",
+    "unlock": {
+      "kind": "campaign_completed",
+      "fighterId": "DDB-CHR-CORE-021"
+    },
+    "optional": true,
+    "replayable": true,
+    "imageId": "021-ending",
+    "fallback": "existing_portrait_and_text",
+    "beats": [
+      {
+        "id": "021-post-credits-01",
+        "speakerId": null,
+        "kind": "narration",
+        "text": "A book on boundaries comes back with a note from Clip: UNREQUESTED HELP. She adds it to the collection under autobiography.",
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      }
+    ],
+    "newArtworkRequired": false,
+    "relatedCaseFileIds": [
+      "case-unattached-original"
+    ]
+  },
+  "rewardContract": {
+    "status": "proposed_cosmetic_only",
+    "existingRewardLabel": "Character foil (proposed; no gameplay bonus)",
+    "grantOnce": true,
+    "unlockOn": "final_victory_committed",
+    "requiresEngineApproval": true,
+    "gameplayBonus": false
+  },
+  "caseFileIds": [
+    "case-unattached-original"
+  ],
+  "caseClues": [
+    {
+      "caseFileId": "case-unattached-original",
+      "incidentId": "incident-unattached-original",
+      "nodeId": "021-chapter-2",
+      "accountId": "incident-unattached-original-account-021",
+      "unlock": {
+        "kind": "campaign_node_completed",
+        "fighterId": "DDB-CHR-CORE-021",
+        "nodeId": "021-chapter-2"
+      },
+      "presentation": "optional_text_clue_after_win",
+      "newArtworkRequired": false
+    }
+  ]
+}

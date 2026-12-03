@@ -1,0 +1,100 @@
+{
+  "pass": true,
+  "revision": "0.3 illustrated inspection set",
+  "drafts": 12,
+  "illustrations": 12,
+  "libraryDrafts": 143,
+  "retainedFighters": 41,
+  "retainedFighterAssets": 82,
+  "illustrationOnlyCast": 4,
+  "remaining": 462,
+  "completeness": "12/12 have individual rules, decisions, counterplay, flavor, finished illustrations, examples and rulings.",
+  "workedExamples": [
+    {
+      "id": "PF-P01",
+      "kind": "stamp",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "id": "PF-P02",
+      "kind": "attack",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "id": "PF-P03",
+      "kind": "attack",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "id": "PF-P04",
+      "kind": "copies",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "id": "PF-P05",
+      "kind": "return",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "id": "PF-P06",
+      "kind": "collate",
+      "expected": 6,
+      "actual": 6,
+      "pass": true
+    },
+    {
+      "id": "PF-P07",
+      "kind": "severance",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "id": "PF-P08",
+      "kind": "halve",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "id": "PF-P09",
+      "kind": "files",
+      "expected": 7,
+      "actual": 7,
+      "pass": true
+    },
+    {
+      "id": "PF-P10",
+      "kind": "copyFocus",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "id": "PF-P11",
+      "kind": "coffee",
+      "expected": 6,
+      "actual": 6,
+      "pass": true
+    },
+    {
+      "id": "PF-P12",
+      "kind": "attack",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    }
+  ],
+  "boundaryCases": 9,
+  "scope": "Checks cover narrow tabletop resolution models, retained fighter records and artwork, separate illustration-cast assignments, source coverage and arithmetic. They are not application-runtime implementation, completed matches or balance certification."
+}

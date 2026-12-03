@@ -1,0 +1,778 @@
+{
+  "id": "campaign-010",
+  "title": "Please Do Not Erase Me",
+  "status": "proposed",
+  "nodes": [
+    {
+      "id": "010-chapter-1",
+      "order": 1,
+      "title": "The Unauthorized Color Palette",
+      "opponentId": "DDB-CHR-CORE-013",
+      "scene": "Glitterpunch finds a pile of rejected sketches headed for disposal. A messy exhibition duel raises attention for the rescue.",
+      "introLineId": "DDB-CHR-CORE-010-v3-091",
+      "victoryLineId": "DDB-CHR-CORE-010-v3-094",
+      "defeatLineId": "DDB-CHR-CORE-010-v3-097",
+      "requiresNode": null,
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "010-chapter-1",
+        "preMatch": [
+          {
+            "id": "010-chapter-1-setup",
+            "kind": "narration",
+            "text": "Glitterpunch opens a drawer containing rejected sketches. One is just a very angry eyebrow.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "010-chapter-1-opponent-intro",
+            "kind": "dialogue",
+            "text": "They rejected the pink one because it was emotionally fluorescent. I took that personally!",
+            "speakerId": "DDB-CHR-CORE-013",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "010-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "010-chapter-1-hero-intro",
+            "kind": "dialogue",
+            "text": "Glitter, I need maximum sparkle. We're making a terrible decision in full color.",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-010-v3-091",
+            "delivery": "spoken"
+          },
+          {
+            "id": "010-chapter-1-opponent-followup",
+            "kind": "dialogue",
+            "text": "Okay, sweetie, I brought sparkle with a containment lid. I hate that we live like this now.",
+            "speakerId": "DDB-CHR-CORE-013",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "010-chapter-1",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "010-chapter-1-hero-victory",
+            "kind": "dialogue",
+            "text": "Look at that! A whole audience for the rejected pages.",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-010-v3-094",
+            "delivery": "spoken"
+          },
+          {
+            "id": "010-chapter-1-opponent-victory",
+            "kind": "dialogue",
+            "text": "Zine fund unlocked! Let's print something the sponsor can't monetize.",
+            "speakerId": "DDB-CHR-CORE-013",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "010-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "010-chapter-1-hero-payoff",
+            "kind": "dialogue",
+            "text": "We're giving the ugly drawings top billing. Anyone who complains gets drawn as a decorative turnip.",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "010-chapter-1",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "010-chapter-1-advance",
+            "kind": "action",
+            "text": "The pair gather the rejected sketches into a collective art exhibition.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "010-chapter-1-hero-defeat",
+            "kind": "dialogue",
+            "text": "Okay, yours is shinier. Mine has a punchable plot.",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-010-v3-097",
+            "delivery": "spoken"
+          },
+          {
+            "id": "010-chapter-1-opponent-defeat",
+            "kind": "dialogue",
+            "text": "Nobody's erasing anybody. We can redraw the plan and try again.",
+            "speakerId": "DDB-CHR-CORE-013",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "010-chapter-1",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "010-chapter-2"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "010-chapter-1",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "010-chapter-2",
+      "order": 2,
+      "title": "Permanent Red Ink",
+      "opponentId": "DDB-CHR-CORE-016",
+      "scene": "Ink Fist is ordered to sign the revised character sheet. Doodle challenges him to distinguish the official correction from an unwanted overwrite.",
+      "introLineId": "DDB-CHR-CORE-010-v3-092",
+      "victoryLineId": "DDB-CHR-CORE-010-v3-095",
+      "defeatLineId": "DDB-CHR-CORE-010-v3-098",
+      "requiresNode": "010-chapter-1",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "010-chapter-2",
+        "preMatch": [
+          {
+            "id": "010-chapter-2-setup",
+            "kind": "narration",
+            "text": "Ink Fist holds a revision stamp over Doodle's face on a proof sheet.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "010-chapter-2-opponent-intro",
+            "kind": "dialogue",
+            "text": "They want my mark on a replacement, not a correction. There is a difference.",
+            "speakerId": "DDB-CHR-CORE-016",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "010-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "010-chapter-2-hero-intro",
+            "kind": "dialogue",
+            "text": "Don't make me permanent if I'm not done being me.",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-010-v3-092",
+            "delivery": "spoken"
+          },
+          {
+            "id": "010-chapter-2-opponent-followup",
+            "kind": "dialogue",
+            "text": "A pencil mark can be revised. The shame of a bad permanent signature cannot.",
+            "speakerId": "DDB-CHR-CORE-016",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "010-chapter-2",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "010-chapter-2-hero-victory",
+            "kind": "dialogue",
+            "text": "Stamp the rejection, not my forehead. We've got work to do.",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-010-v3-095",
+            "delivery": "spoken"
+          },
+          {
+            "id": "010-chapter-2-opponent-victory",
+            "kind": "dialogue",
+            "text": "The pencil version stays. My signature will not erase your mouth.",
+            "speakerId": "DDB-CHR-CORE-016",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "010-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "010-chapter-2-hero-payoff",
+            "kind": "dialogue",
+            "text": "Look! I changed the line and nobody's face got erased. That's called an editing tool, not a judicial system.",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "010-chapter-2",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "010-chapter-2-advance",
+            "kind": "action",
+            "text": "Ink leaves the original unsigned and preserves the temporary reconstruction.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "010-chapter-2-hero-defeat",
+            "kind": "dialogue",
+            "text": "Ouch. That was a permanent lesson. Please don't erase the draft.",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-010-v3-098",
+            "delivery": "spoken"
+          },
+          {
+            "id": "010-chapter-2-opponent-defeat",
+            "kind": "dialogue",
+            "text": "A bad draft is still a draft. Make another one.",
+            "speakerId": "DDB-CHR-CORE-016",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "010-chapter-2",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "010-chapter-3"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "010-chapter-2",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "010-chapter-3",
+      "order": 3,
+      "title": "Intended Feature",
+      "opponentId": "DDB-CHR-CORE-035",
+      "scene": "Nerfhammer holds the last clean copy. Doodle offers a duel to prove an odd fighter need not be standardized; the rejected sketches form the new zine.",
+      "introLineId": "DDB-CHR-CORE-010-v3-093",
+      "victoryLineId": "DDB-CHR-CORE-010-v3-096",
+      "defeatLineId": "DDB-CHR-CORE-010-v3-099",
+      "requiresNode": "010-chapter-2",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "010-chapter-3",
+        "preMatch": [
+          {
+            "id": "010-chapter-3-setup",
+            "kind": "narration",
+            "text": "Nerfhammer brings the clean copy to the exhibit. Doodle presents a page so crooked it looks like a threat.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "010-chapter-3-opponent-intro",
+            "kind": "dialogue",
+            "text": "Unregistered eyebrow angle. Unlicensed smile. Hm. These regulations are becoming embarrassing.",
+            "speakerId": "DDB-CHR-CORE-035",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "010-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "010-chapter-3-hero-intro",
+            "kind": "dialogue",
+            "text": "Nerf me and you have to explain why a paperclip has a medical plan.",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-010-v3-093",
+            "delivery": "spoken"
+          },
+          {
+            "id": "010-chapter-3-opponent-followup",
+            "kind": "dialogue",
+            "text": "Patch note: existing proportions will be retained unless the proportions themselves request a change.",
+            "speakerId": "DDB-CHR-CORE-035",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "010-chapter-3",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "010-chapter-3-hero-victory",
+            "kind": "dialogue",
+            "text": "Patch note: Doodle remains a glorious mess. First issue's free!",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-010-v3-096",
+            "delivery": "spoken"
+          },
+          {
+            "id": "010-chapter-3-opponent-victory",
+            "kind": "dialogue",
+            "text": "Patch note: being weird is now working as intended.",
+            "speakerId": "DDB-CHR-CORE-035",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "010-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "010-chapter-3-hero-payoff",
+            "kind": "dialogue",
+            "text": "My weird elbow stays. Also, I drew the hammer a tiny little hat. That's a feature.",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "010-chapter-3",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "010-chapter-3-advance",
+            "kind": "action",
+            "text": "The rejected pages become a zine; the sterile model goes into the recycling tray.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "010-chapter-3-hero-defeat",
+            "kind": "dialogue",
+            "text": "Fine, but I'm drawing myself in the margins of your next patch.",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-010-v3-099",
+            "delivery": "spoken"
+          },
+          {
+            "id": "010-chapter-3-opponent-defeat",
+            "kind": "dialogue",
+            "text": "I haven't deleted the page. Show me what it can do next round.",
+            "speakerId": "DDB-CHR-CORE-035",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "010-chapter-3",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "010-ending"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "010-chapter-3",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    }
+  ],
+  "openingLineId": "DDB-CHR-CORE-010-v3-090",
+  "endingLineId": "DDB-CHR-CORE-010-v3-100",
+  "reward": "Character foil (proposed; no gameplay bonus)",
+  "scriptVersion": 6,
+  "format": "linear_three_encounter_micro_campaign",
+  "contentStatus": "proposed_script_ready_for_review",
+  "estimatedPresentationSeconds": {
+    "opening": [
+      6,
+      12
+    ],
+    "preMatch": [
+      15,
+      25
+    ],
+    "victory": [
+      12,
+      22
+    ],
+    "defeat": [
+      6,
+      12
+    ],
+    "ending": [
+      6,
+      12
+    ],
+    "excludesCombat": true
+  },
+  "presentationPolicy": {
+    "advance": "tap_to_advance; optional auto-advance",
+    "skip": "allow skipping or replaying all story scenes",
+    "loss": "play defeat beats, then retry same node or exit; no irreversible story state change",
+    "match": "existing duel engine, no new combat rules, effects, unlocks or difficulty changes",
+    "sceneArt": "one still per bookend and encounter; reuse encounter still for intro, victory and defeat; no other art required",
+    "caption": "Narrator text and captions render in UI, never baked into image",
+    "mobile": "use object-fit contain; no hard crop; optional blurred fill behind letterbox"
+  },
+  "openingScene": {
+    "id": "010-opening",
+    "imageId": "010-opening",
+    "beats": [
+      {
+        "id": "010-opening-narration",
+        "kind": "narration",
+        "text": "Doodle finds its cleaner replacement on the copier glass. The new face has no teeth, no wrinkles and the charisma of a tax form.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "010-opening-hero",
+        "kind": "dialogue",
+        "text": "They want to redraw me with approved proportions. I'm gonna make their approval stamp into a butt.",
+        "speakerId": "DDB-CHR-CORE-010",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-010-v3-090",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "endingScene": {
+    "id": "010-ending",
+    "imageId": "010-ending",
+    "beats": [
+      {
+        "id": "010-ending-narration",
+        "kind": "narration",
+        "text": "Doodle draws a new panel that ends with the paper character drawing the next panel, which annoys the copier immensely.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "010-ending-hero",
+        "kind": "dialogue",
+        "text": "Print run complete! Forty pages of terrible art, and every one of us is still here.",
+        "speakerId": "DDB-CHR-CORE-010",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-010-v3-100",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "artwork": [
+    {
+      "id": "010-opening",
+      "campaignId": "campaign-010",
+      "sceneType": "opening",
+      "title": "Opening",
+      "assetPath": "campaigns/010/010-opening.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "opening"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-010",
+          "name": "Doodle Bopper",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/doodle-bopper.webp",
+          "repositoryPath": "app/assets/fighters/doodle-bopper.webp",
+          "localFilename": "doodle-bopper.webp",
+          "gitBlobSha": "d1ed562a93e099e57aaad17bb4e529758416a873"
+        }
+      ],
+      "visualBrief": "Art room copier, living ruled-paper Doodle with crayon marks staring at sterile duplicate sheet.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Art room copier, living ruled-paper Doodle with crayon marks staring at sterile duplicate sheet.\n\nCOMPOSITION: Establishing narrative tableau that shows the initiating problem, with the protagonist as the focus. Visually readable without words.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Doodle Bopper: Living notebook-paper doodle, lined skin, crayon hair, blue colored-in gi with red X/O, tape patches, paperclip belt buckle.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Comic panels, rough pencil borders, handwritten sound-effect captions rendered by UI. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "010-chapter-1",
+      "campaignId": "campaign-010",
+      "sceneType": "encounter",
+      "title": "The Unauthorized Color Palette",
+      "assetPath": "campaigns/010/010-chapter-1.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-010",
+          "name": "Doodle Bopper",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/doodle-bopper.webp",
+          "repositoryPath": "app/assets/fighters/doodle-bopper.webp",
+          "localFilename": "doodle-bopper.webp",
+          "gitBlobSha": "d1ed562a93e099e57aaad17bb4e529758416a873"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-013",
+          "name": "Glitterpunch",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/glitterpunch.webp",
+          "repositoryPath": "app/assets/fighters/glitterpunch.webp",
+          "localFilename": "glitterpunch.webp",
+          "gitBlobSha": "44e78827e29158c4d8bb25be21462cf2303a00dc"
+        }
+      ],
+      "visualBrief": "Craft closet, crayon Doodle and glittery fighter amid sketch pages, craft paper, tiny sealed glitter jars.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Craft closet, crayon Doodle and glittery fighter amid sketch pages, craft paper, tiny sealed glitter jars.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Doodle Bopper: Living notebook-paper doodle, lined skin, crayon hair, blue colored-in gi with red X/O, tape patches, paperclip belt buckle.\n- Glitterpunch: Gold glitter gloves, huge sparkling ponytail, pink bow and star accents. The glitter is a supernatural persistent contaminant.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Comic panels, rough pencil borders, handwritten sound-effect captions rendered by UI. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "010-chapter-2",
+      "campaignId": "campaign-010",
+      "sceneType": "encounter",
+      "title": "Permanent Red Ink",
+      "assetPath": "campaigns/010/010-chapter-2.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-010",
+          "name": "Doodle Bopper",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/doodle-bopper.webp",
+          "repositoryPath": "app/assets/fighters/doodle-bopper.webp",
+          "localFilename": "doodle-bopper.webp",
+          "gitBlobSha": "d1ed562a93e099e57aaad17bb4e529758416a873"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-016",
+          "name": "Ink Fist",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/ink-fist.webp",
+          "repositoryPath": "app/assets/fighters/ink-fist.webp",
+          "localFilename": "ink-fist.webp",
+          "gitBlobSha": "046988aa983b36010bf1dac658a137a2d2a8f49b"
+        }
+      ],
+      "visualBrief": "Print workshop, dark ink-swirled fighter and notebook-paper Doodle, unmarked proof sheet, pencil and stamp.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Print workshop, dark ink-swirled fighter and notebook-paper Doodle, unmarked proof sheet, pencil and stamp.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Doodle Bopper: Living notebook-paper doodle, lined skin, crayon hair, blue colored-in gi with red X/O, tape patches, paperclip belt buckle.\n- Ink Fist: Dark blue tattered gi, beard, literal black ink flowing over both fists and trailing around his body.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Comic panels, rough pencil borders, handwritten sound-effect captions rendered by UI. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "010-chapter-3",
+      "campaignId": "campaign-010",
+      "sceneType": "encounter",
+      "title": "Intended Feature",
+      "assetPath": "campaigns/010/010-chapter-3.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-010",
+          "name": "Doodle Bopper",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/doodle-bopper.webp",
+          "repositoryPath": "app/assets/fighters/doodle-bopper.webp",
+          "localFilename": "doodle-bopper.webp",
+          "gitBlobSha": "d1ed562a93e099e57aaad17bb4e529758416a873"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-035",
+          "name": "The Nerfhammer",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/the-nerfhammer.webp",
+          "repositoryPath": "app/assets/fighters/the-nerfhammer.webp",
+          "localFilename": "the-nerfhammer.webp",
+          "gitBlobSha": "40c7387ee6cbf5474e0fd6cd4e3b83445087a795"
+        }
+      ],
+      "visualBrief": "Art exhibition practice mat, giant down-arrow hammer held by Viking fighter, Doodle and wildly varied drawings on display.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Art exhibition practice mat, giant down-arrow hammer held by Viking fighter, Doodle and wildly varied drawings on display.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Doodle Bopper: Living notebook-paper doodle, lined skin, crayon hair, blue colored-in gi with red X/O, tape patches, paperclip belt buckle.\n- The Nerfhammer: Horned helmet, red tunic, beard, fur-lined boots and enormous hammer stamped with a yellow down arrow. Literal personification of a balance nerf.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Comic panels, rough pencil borders, handwritten sound-effect captions rendered by UI. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "010-ending",
+      "campaignId": "campaign-010",
+      "sceneType": "ending",
+      "title": "Ending",
+      "assetPath": "campaigns/010/010-ending.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "ending"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-010",
+          "name": "Doodle Bopper",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/doodle-bopper.webp",
+          "repositoryPath": "app/assets/fighters/doodle-bopper.webp",
+          "localFilename": "doodle-bopper.webp",
+          "gitBlobSha": "d1ed562a93e099e57aaad17bb4e529758416a873"
+        }
+      ],
+      "visualBrief": "Cozy zine table, notebook-paper Doodle drawing a comic, open pages and crayon stubs, copier in distance.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Cozy zine table, notebook-paper Doodle drawing a comic, open pages and crayon stubs, copier in distance.\n\nCOMPOSITION: Warm, ironic closing tableau emphasizing the changed situation and visual payoff. Keep the protagonist recognizable and the key prop prominent.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Doodle Bopper: Living notebook-paper doodle, lined skin, crayon hair, blue colored-in gi with red X/O, tape patches, paperclip belt buckle.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Comic panels, rough pencil borders, handwritten sound-effect captions rendered by UI. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    }
+  ],
+  "scriptCounts": {
+    "encounters": 3,
+    "artPrompts": 5,
+    "newOpponentDialogue": 12,
+    "existingHeroDialogue": 11,
+    "totalDialogueCues": 26,
+    "narrativeCues": 8,
+    "totalBeats": 34,
+    "newHeroDialogue": 3
+  },
+  "rewardStatus": "Proposed character foil, no gameplay bonus; approval and implementation required.",
+  "presentation": {
+    "id": "presentation-010",
+    "style": "Comic panels, rough pencil borders, handwritten sound-effect captions rendered by UI.",
+    "assetPolicy": "text_and_existing_portraits_first",
+    "useExistingSceneArt": true,
+    "requiredNewImages": 0,
+    "intertitles": {
+      "opening": "Issue one: the eraser",
+      "nodes": {
+        "010-chapter-1": "Panel 1 · The Unauthorized Color Palette",
+        "010-chapter-2": "Panel 2 · Permanent Red Ink",
+        "010-chapter-3": "Panel 3 · Intended Feature"
+      },
+      "ending": "Last panel: still here",
+      "postCredits": "Bonus sketch."
+    },
+    "allowSkip": true,
+    "respectReducedMotion": true,
+    "mode": "shared_story_runner_theme",
+    "mechanicalEffect": false,
+    "templateId": "comic"
+  },
+  "postCredits": {
+    "id": "010-post-credits",
+    "unlock": {
+      "kind": "campaign_completed",
+      "fighterId": "DDB-CHR-CORE-010"
+    },
+    "optional": true,
+    "replayable": true,
+    "imageId": "010-ending",
+    "fallback": "existing_portrait_and_text",
+    "beats": [
+      {
+        "id": "010-post-credits-01",
+        "speakerId": null,
+        "kind": "narration",
+        "text": "Doodle inks a heroic panel of a completely ordinary bin. Panda calls it a portrait and asks for a signature.",
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      }
+    ],
+    "newArtworkRequired": false,
+    "relatedCaseFileIds": [
+      "case-carbon-copy",
+      "case-unattached-original"
+    ]
+  },
+  "rewardContract": {
+    "status": "proposed_cosmetic_only",
+    "existingRewardLabel": "Character foil (proposed; no gameplay bonus)",
+    "grantOnce": true,
+    "unlockOn": "final_victory_committed",
+    "requiresEngineApproval": true,
+    "gameplayBonus": false
+  },
+  "caseFileIds": [
+    "case-carbon-copy",
+    "case-unattached-original"
+  ],
+  "caseClues": [
+    {
+      "caseFileId": "case-carbon-copy",
+      "incidentId": "incident-carbon-copy",
+      "nodeId": "010-chapter-3",
+      "accountId": "incident-carbon-copy-account-010",
+      "unlock": {
+        "kind": "campaign_node_completed",
+        "fighterId": "DDB-CHR-CORE-010",
+        "nodeId": "010-chapter-3"
+      },
+      "presentation": "optional_text_clue_after_win",
+      "newArtworkRequired": false
+    },
+    {
+      "caseFileId": "case-unattached-original",
+      "incidentId": "incident-unattached-original",
+      "nodeId": "010-chapter-2",
+      "accountId": "incident-unattached-original-account-010",
+      "unlock": {
+        "kind": "campaign_node_completed",
+        "fighterId": "DDB-CHR-CORE-010",
+        "nodeId": "010-chapter-2"
+      },
+      "presentation": "optional_text_clue_after_win",
+      "newArtworkRequired": false
+    }
+  ]
+}

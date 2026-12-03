@@ -1,0 +1,60 @@
+{
+  "pass": true,
+  "screen": [
+    {
+      "width": 1140,
+      "pageOverflow": false,
+      "cards": [
+        {
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        }
+      ],
+      "missingImages": 0
+    },
+    {
+      "width": 736,
+      "pageOverflow": false,
+      "cards": [
+        {
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        }
+      ],
+      "missingImages": 0
+    },
+    {
+      "width": 375,
+      "pageOverflow": false,
+      "cards": [
+        {
+          "overflow": false,
+          "height": 439,
+          "content": 439
+        }
+      ],
+      "missingImages": 0
+    },
+    {
+      "width": 320,
+      "pageOverflow": false,
+      "cards": [
+        {
+          "overflow": false,
+          "height": 362,
+          "content": 362
+        }
+      ],
+      "missingImages": 0
+    }
+  ],
+  "print": [
+    {
+      "overflow": false,
+      "height": 331,
+      "content": 331
+    }
+  ]
+}

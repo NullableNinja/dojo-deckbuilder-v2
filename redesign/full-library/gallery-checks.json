@@ -1,0 +1,44 @@
+{
+  "pass": true,
+  "scope": "Review gallery behavior, responsive overflow and real independent-image HTTP links; no runtime/balance claim",
+  "artworkUrlsChecked": 184,
+  "checks": [
+    {
+      "width": 1140,
+      "pageOverflow": false,
+      "missingImages": 0,
+      "cards": 9
+    },
+    {
+      "width": 736,
+      "pageOverflow": false,
+      "missingImages": 0,
+      "cards": 9
+    },
+    {
+      "width": 375,
+      "pageOverflow": false,
+      "missingImages": 0,
+      "cards": 9
+    },
+    {
+      "width": 320,
+      "pageOverflow": false,
+      "missingImages": 0,
+      "cards": 9
+    },
+    {
+      "dialog": {
+        "open": true,
+        "title": "Priority Stamp",
+        "downloads": [
+          "attacks/output/originals/DDB-ATK-CORE-001__aftermarket-uppercut__original.png",
+          "attacks/output/rebuilt/DDB-ATK-CORE-001__priority-stamp__new.png",
+          "attacks/output/comparisons/DDB-ATK-CORE-001__comparison.png",
+          "artwork/DDB-ATK-CORE-001.png"
+        ],
+        "jsonButton": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,1108 @@
+{
+  "version": "Paper-Fu full-library review 03",
+  "category": "Boss Profile",
+  "label": "Boss Profiles",
+  "expected": 10,
+  "total": 10,
+  "existing": 10,
+  "candidates": 0,
+  "retunesIncluded": 0,
+  "completedArtwork": 0,
+  "pendingFreshIllustrations": 10,
+  "artifactStatus": "Work in progress; authored designs shown separately from missing illustrations and unexported PNGs",
+  "canonical": {
+    "remote": "https://github.com/NullableNinja/dojo-deckbuilder.git",
+    "count": 597,
+    "version": "v2.3 — definitive Core catalog",
+    "cardsSha256": "3c1ad654d2c96cc3b4f24d49fb1a7b371a404ee18bf8e3fd390c60aeff327935",
+    "rulesVersion": "v2.3 — Official Rules",
+    "rulesSha256": "21d9ac04e026a8877c668a86c4b3978108944b93befe5905179a87991b53ad70"
+  },
+  "workbook": {
+    "file": "C:/Users/Thoma/Downloads/v1.7-card-worklist.xlsx",
+    "sha256": "30bf0d8dceb57517fda53c698f3c6c50d35d5944b73ce016e0b2731a6ce173b1",
+    "candidateTotal": 49,
+    "retuneTotal": 26
+  },
+  "productionDeployed": false,
+  "runtimeImplemented": false,
+  "cards": [
+    {
+      "index": 0,
+      "id": "DDB-BPR-CORE-001",
+      "origin": "existing",
+      "category": "Boss Profile",
+      "folder": "boss-profiles",
+      "baseline": {
+        "name": "Archive of Practical Fighting Wisdom, Now Upright",
+        "cost": "—",
+        "focus": "—",
+        "stats": {
+          "ATK": "3",
+          "DEF": "4",
+          "Speed": "1"
+        },
+        "zone": "—",
+        "timing": "Boss Setup",
+        "rules": "Stage Fit: Mini-Boss or Final Boss. The first time each player plays a Kata each round, this Boss gets +1 DEF until the next Honor Phase.",
+        "flavor": "The cabinet has learned to walk, remembers every filing error, and still insists that it is not a monster.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-BP001",
+        "artFile": "ddb-bpr-core-001__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-BPR-CORE-001",
+        "sourceCategory": "Boss Profile",
+        "name": "Archive of Practical Fighting Wisdom, Now Upright",
+        "type": "Boss Profile",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Setup / after a player plays a Kata",
+        "bossStats": {
+          "atk": 3,
+          "def": 4,
+          "speed": 1,
+          "stageFit": [
+            "Mini-Boss",
+            "Final Boss"
+          ]
+        },
+        "rules": "Stage Fit: Mini-Boss or Final Boss. After each player's first Kata play each round, the Boss gains 1 Barrier (max 3). These Barrier stacks expire at the next Honor.",
+        "triggerLabel": "FIRST KATA PER PLAYER",
+        "limitLabel": "ONCE PER PLAYER / ROUND",
+        "rail": [
+          {
+            "label": "ATK / DEF",
+            "value": "3 / 4",
+            "role": "power"
+          },
+          {
+            "label": "Speed",
+            "value": 1,
+            "role": "utility"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "ATK",
+            "value": 3,
+            "role": "power"
+          },
+          {
+            "label": "DEF",
+            "value": 4,
+            "role": "power"
+          },
+          {
+            "label": "Speed",
+            "value": 1,
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Boss Profile",
+          "Mini-Boss",
+          "Final Boss",
+          "Barrier",
+          "Kata"
+        ],
+        "archetypes": [
+          "Anti-Setup",
+          "Fortress Puzzle"
+        ],
+        "flavor": "Every useful lesson becomes another sheet between you and the management.",
+        "decision": "Attack before filing a Kata, or accept one extra sheet in exchange for your setup. Co-op partners can sequence their training around the same Barrier pool.",
+        "weakness": "Only the first actual Kata per player adds a sheet. Barrier is finite, expires at Honor, and cannot stop direct HP loss.",
+        "ruling": "Defense Practice and learned Combos are not Kata plays. Barrier is consumed after strike caps; a fully absorbed strike is Blocked. Reapplication refreshes the expiry of the Boss's Barrier pool to next Honor, with the normal maximum of 3. This is a triggered rule, not a Boss decision.",
+        "example": "A Kata gives the Archive 1 Barrier. A strike totaling 6 against its DEF 4 would deal 2; Barrier absorbs 1, so it actually loses 1 HP and the Barrier is gone.",
+        "artMode": "boss-profile",
+        "artCastIds": [],
+        "artBrief": "The Archive itself: an upright rust-red filing cabinet balancing on two bent drawer runners, with a snarling folder mouth and one newly filed sheet hovering as a little shield. Low camera, cabinet filling the portrait, manila spill at its feet. Tinted Material geometry, tactile cardstock and felt, heavy soft shadows; no lettering, UI, frame, or borrowed playable fighter.",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/bosses/ddb-bpr-core-001_archive-of-practical-fighting-wisdom-now-upright.webp",
+      "originalImageSha256": "d93ab97f3791604c6a627b9917a75a234ae913f51178e5cb36fc6da02df61270",
+      "oldPng": "output/originals/DDB-BPR-CORE-001__archive-of-practical-fighting-wisdom-now-upright__original.png",
+      "newPng": "output/rebuilt/DDB-BPR-CORE-001__archive-of-practical-fighting-wisdom-now-upright__new.png",
+      "comparisonPng": "output/comparisons/DDB-BPR-CORE-001__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Boss Profiles",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 1,
+      "id": "DDB-BPR-CORE-002",
+      "origin": "existing",
+      "category": "Boss Profile",
+      "folder": "boss-profiles",
+      "baseline": {
+        "name": "Captain Cone, Prophet of the Double-Parked Path",
+        "cost": "—",
+        "focus": "—",
+        "stats": {
+          "ATK": "2",
+          "DEF": "2",
+          "Speed": "5"
+        },
+        "zone": "—",
+        "timing": "Boss Setup",
+        "rules": "Stage Fit: Rival. The first time each player changes an Attack's zone each round, that Attack gets −1 Attack Power.",
+        "flavor": "He sees the future in orange plastic. The future is double-parked and blocking a fire lane.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-BP002",
+        "artFile": "ddb-bpr-core-002__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-BPR-CORE-002",
+        "sourceCategory": "Boss Profile",
+        "name": "Captain Cone, Prophet of the Double-Parked Path",
+        "type": "Boss Profile",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Setup / second player Attack each round",
+        "bossStats": {
+          "atk": 2,
+          "def": 2,
+          "speed": 5,
+          "stageFit": [
+            "Rival"
+          ]
+        },
+        "rules": "Stage Fit: Rival. Each player's second Attack against this Boss each round gets -2 Attack Power on its first strike if it uses the same declared zone as their first.",
+        "triggerLabel": "SECOND ATTACK",
+        "limitLabel": "ONE COMPARISON PER PLAYER / ROUND",
+        "rail": [
+          {
+            "label": "ATK / DEF",
+            "value": "2 / 2",
+            "role": "power"
+          },
+          {
+            "label": "Speed",
+            "value": 5,
+            "role": "utility"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "ATK",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "DEF",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Speed",
+            "value": 5,
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Boss Profile",
+          "Rival",
+          "Zone",
+          "Sequence"
+        ],
+        "archetypes": [
+          "Zone Routing",
+          "Anti-Repetition"
+        ],
+        "flavor": "The second vehicle in the same lane is a spiritual violation.",
+        "decision": "Plan two different heights, or use a modest second Attack to absorb the lane penalty before your strongest follow-up.",
+        "weakness": "Attacks three onward are unaffected. Changing zones or leading with an off-turn Reversal can establish a useful first lane.",
+        "ruling": "Count actual Attack card plays against this Boss, including Reversals, separately for each player. Repeated strikes from one card do not advance the count. Compare zones as declared, before later redirection. Reset both records at Honor.",
+        "example": "Your first Attack is High. Your second is another High: Power 2 + ATK 3 - 2 = 3, dealing 1 through DEF 2. A Mid second Attack would total 5 and deal 3.",
+        "artMode": "boss-profile",
+        "artCastIds": [],
+        "artBrief": "Captain Cone alone, a spindly municipal prophet in a huge orange cone hat, solemnly straddling two tiny painted parking spaces while pointing two batons into different lanes. One shoe is trapped under his own cone. Distinct original Boss face, warm paper/felt relief, navy and safety orange, substantial soft shadows; no text, UI, frame, or playable-fighter likeness.",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/bosses/ddb-bpr-core-002_captain-cone-prophet-of-the-double-parked-path.webp",
+      "originalImageSha256": "94c21663778b5df75d295df59c7672e9f34b40e8bdfdafc28084b3db4385ba44",
+      "oldPng": "output/originals/DDB-BPR-CORE-002__captain-cone-prophet-of-the-double-parked-path__original.png",
+      "newPng": "output/rebuilt/DDB-BPR-CORE-002__captain-cone-prophet-of-the-double-parked-path__new.png",
+      "comparisonPng": "output/comparisons/DDB-BPR-CORE-002__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Boss Profiles",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 2,
+      "id": "DDB-BPR-CORE-003",
+      "origin": "existing",
+      "category": "Boss Profile",
+      "folder": "boss-profiles",
+      "baseline": {
+        "name": "Chairman Foldwell, Supreme Director of Seating",
+        "cost": "—",
+        "focus": "—",
+        "stats": {
+          "ATK": "3",
+          "DEF": "4",
+          "Speed": "1"
+        },
+        "zone": "—",
+        "timing": "Boss Setup",
+        "rules": "Stage Fit: Final Boss. The first time each player exhausts Equipment each round, that player discards 1 card.",
+        "flavor": "He has never met a folding chair he could not promote to executive seating or hurl through a wall.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-BP003",
+        "artFile": "ddb-bpr-core-003__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-BPR-CORE-003",
+        "sourceCategory": "Boss Profile",
+        "name": "Chairman Foldwell, Supreme Director of Seating",
+        "type": "Boss Profile",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Setup / first Boss Guard replacement each round",
+        "bossStats": {
+          "atk": 3,
+          "def": 4,
+          "speed": 1,
+          "stageFit": [
+            "Final Boss"
+          ]
+        },
+        "rules": "Stage Fit: Final Boss. The first time Boss Guard is replaced each round, the Boss's next Attack before the next Honor gets +2 Attack Power. Placing the first Guard is not a replacement.",
+        "triggerLabel": "GUARD REPLACED",
+        "limitLabel": "ONCE / ROUND; NEXT ATTACK",
+        "rail": [
+          {
+            "label": "ATK / DEF",
+            "value": "3 / 4",
+            "role": "power"
+          },
+          {
+            "label": "Speed",
+            "value": 1,
+            "role": "utility"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "ATK",
+            "value": 3,
+            "role": "power"
+          },
+          {
+            "label": "DEF",
+            "value": 4,
+            "role": "power"
+          },
+          {
+            "label": "Speed",
+            "value": 1,
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Boss Profile",
+          "Final Boss",
+          "Boss Guard",
+          "Replacement"
+        ],
+        "archetypes": [
+          "Guard Management",
+          "Burst Threat"
+        ],
+        "flavor": "A change in seating arrangements is always followed by an impact assessment.",
+        "decision": "Spend an Attack in the guarded zone to empty the chair, or bypass it and risk a later reshuffle powering the chairman.",
+        "weakness": "An empty Guard area cannot trigger this rule. The power bonus is consumed by one Attack, even on a Block, and expires at Honor.",
+        "ruling": "Only replacing a face-up Boss Defense with another Boss Defense triggers this rule. Consumption, a card effect discarding Guard, and stage cleanup do not count. Store one public +2 marker; no Boss choice, extra Attack, or Reversal is granted.",
+        "example": "A Mid Guard is still up when a Low Guard is revealed. Foldwell gains the marker. A Power-2 Final Boss Attack totals 2 + ATK 3 + stage 2 + marker 2 = 9, then spends the marker.",
+        "artMode": "boss-profile",
+        "artCastIds": [],
+        "artBrief": "Foldwell, a severe original Boss with an accordion-fold suit, perched on an absurd stack of folding office chairs. He kicks one chair out while catching another as if conducting a board meeting. Isolated three-quarter portrait, chair shadows like a throne, ochre/navy/manila paper layers and felt depth; no lettering, UI, frame, or roster-fighter reuse.",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/bosses/ddb-bpr-core-003_chairman-foldwell-supreme-director-of-seating.webp",
+      "originalImageSha256": "063c673045b7c6dbcc9fba88317349a9229707be8905a455ff5a19f391da32e2",
+      "oldPng": "output/originals/DDB-BPR-CORE-003__chairman-foldwell-supreme-director-of-seating__original.png",
+      "newPng": "output/rebuilt/DDB-BPR-CORE-003__chairman-foldwell-supreme-director-of-seating__new.png",
+      "comparisonPng": "output/comparisons/DDB-BPR-CORE-003__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Boss Profiles",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 3,
+      "id": "DDB-BPR-CORE-004",
+      "origin": "existing",
+      "category": "Boss Profile",
+      "folder": "boss-profiles",
+      "baseline": {
+        "name": "Chief Inspector Buffer, Keeper of the Wet Floor",
+        "cost": "—",
+        "focus": "—",
+        "stats": {
+          "ATK": "3",
+          "DEF": "3",
+          "Speed": "3"
+        },
+        "zone": "—",
+        "timing": "Boss Setup",
+        "rules": "Stage Fit: Rival or Mini-Boss. The first time each player changes an Attack's zone after it is declared each round, that fighter gets −1 Speed until the next Honor Phase.",
+        "flavor": "He placed the sign there for your safety. He also placed the floor there for your inconvenience.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-BP004",
+        "artFile": "ddb-bpr-core-004__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-BPR-CORE-004",
+        "sourceCategory": "Boss Profile",
+        "name": "Chief Inspector Buffer, Keeper of the Wet Floor",
+        "type": "Boss Profile",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Setup / after a player Flow Hit",
+        "bossStats": {
+          "atk": 3,
+          "def": 3,
+          "speed": 3,
+          "stageFit": [
+            "Rival",
+            "Mini-Boss"
+          ]
+        },
+        "rules": "Stage Fit: Rival or Mini-Boss. Once per player per round, after their Flow Attack Hits this Boss, apply Wet Floor to that attacking fighter until the end of their controller's next turn.",
+        "triggerLabel": "PLAYER FLOW HIT",
+        "limitLabel": "ONCE PER PLAYER / ROUND",
+        "rail": [
+          {
+            "label": "ATK / DEF",
+            "value": "3 / 3",
+            "role": "power"
+          },
+          {
+            "label": "Speed",
+            "value": 3,
+            "role": "utility"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "ATK",
+            "value": 3,
+            "role": "power"
+          },
+          {
+            "label": "DEF",
+            "value": 3,
+            "role": "power"
+          },
+          {
+            "label": "Speed",
+            "value": 3,
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Boss Profile",
+          "Rival",
+          "Mini-Boss",
+          "Wet Floor",
+          "Flow"
+        ],
+        "archetypes": [
+          "Anti-Flow",
+          "Status Hazard"
+        ],
+        "flavor": "Flowing movement has been classified as an unauthorized liquid.",
+        "decision": "Take the normal Flow draw and its slippery aftermath, or use non-Flow attacks while your defenses are vulnerable.",
+        "weakness": "Only a Flow Attack that causes actual HP loss triggers the spill. It cannot stack, removes no Armor or Guard, and never cancels the Flow draw.",
+        "ruling": "Wet Floor means Speed -2 and Character DEF -1, each minimum 0. Reapplication refreshes the shared expiry; it grants no second token. Tagging leaves the status on the original fighter. Initiative remains locked for the round.",
+        "example": "A Flow Attack deals 1 HP to Buffer. Its attacker draws if this was their first Flow Attack that turn, then has Speed 4 become 2 and DEF 3 become 2 while Wet Floor lasts.",
+        "artMode": "boss-profile",
+        "artCastIds": [],
+        "artBrief": "Inspector Buffer, an original fussy custodian Boss with a waxed curled mustache, rides one enormous circular floor-polisher pad. His polished shoes slide apart while he proudly presents a blank caution placard. A single crescent puddle mirrors his panic. Sage, yellow and charcoal tactile paper/felt, heavy soft shadows; no text, UI, frame, or playable-fighter borrowing.",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/bosses/ddb-bpr-core-004_chief-inspector-buffer-keeper-of-the-wet-floor.webp",
+      "originalImageSha256": "9537fb0cc85deda46b7986ba951dbcf8504d4876a95fee6947529e58820bf5bf",
+      "oldPng": "output/originals/DDB-BPR-CORE-004__chief-inspector-buffer-keeper-of-the-wet-floor__original.png",
+      "newPng": "output/rebuilt/DDB-BPR-CORE-004__chief-inspector-buffer-keeper-of-the-wet-floor__new.png",
+      "comparisonPng": "output/comparisons/DDB-BPR-CORE-004__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Boss Profiles",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 4,
+      "id": "DDB-BPR-CORE-005",
+      "origin": "existing",
+      "category": "Boss Profile",
+      "folder": "boss-profiles",
+      "baseline": {
+        "name": "Director Clipwell and the Three Staplers of Doom",
+        "cost": "—",
+        "focus": "—",
+        "stats": {
+          "ATK": "2",
+          "DEF": "3",
+          "Speed": "3"
+        },
+        "zone": "—",
+        "timing": "Boss Setup",
+        "rules": "Stage Fit: Rival or Mini-Boss. At the start of each Boss Turn, the active player may discard 1 card. If they do not, the Boss's first Boss Attack this turn gets +1 Attack Power.",
+        "flavor": "He does not threaten anyone. He just produces Form 11-B in triplicate and waits for courage to become paperwork.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-BP005",
+        "artFile": "ddb-bpr-core-005__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-BPR-CORE-005",
+        "sourceCategory": "Boss Profile",
+        "name": "Director Clipwell and the Three Staplers of Doom",
+        "type": "Boss Profile",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Setup / after the third player Attack each round",
+        "bossStats": {
+          "atk": 2,
+          "def": 3,
+          "speed": 3,
+          "stageFit": [
+            "Rival",
+            "Mini-Boss"
+          ]
+        },
+        "rules": "Stage Fit: Rival or Mini-Boss. After the third Attack card played against this Boss each round resolves, apply Stapled (Mid) to its attacker until the end of their controller's next turn. Once per round.",
+        "triggerLabel": "THIRD ATTACK CARD",
+        "limitLabel": "ONCE / ROUND; FIXED MID",
+        "rail": [
+          {
+            "label": "ATK / DEF",
+            "value": "2 / 3",
+            "role": "power"
+          },
+          {
+            "label": "Speed",
+            "value": 3,
+            "role": "utility"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "ATK",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "DEF",
+            "value": 3,
+            "role": "power"
+          },
+          {
+            "label": "Speed",
+            "value": 3,
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Boss Profile",
+          "Rival",
+          "Mini-Boss",
+          "Stapled",
+          "Sequence"
+        ],
+        "archetypes": [
+          "Anti-Swarm",
+          "Co-op Coordination"
+        ],
+        "flavor": "The first two forms are acknowledgments. The third is attached to you.",
+        "decision": "Choose who delivers the third Attack and have a Mid follow-up ready, a spare card to discard, or a plan to stop attacking.",
+        "weakness": "Only one attacker is stapled per round. The normal discard escape, a legal Mid Attack, cleansing, or waiting answers the token.",
+        "ruling": "Count actual player Attack cards against this Boss across both co-op players; repeated strikes do not count again. Stapled is nonstacking and records Mid without a Boss choice. Before the next Attack declaration its controller may discard one card to remove it. KO handling finishes before any replacement fighter acts.",
+        "example": "One player makes two Attacks; their partner makes the third. The partner gains Stapled (Mid). They may discard one card before declaring a High follow-up, or declare a legal Mid Attack to consume the token.",
+        "artMode": "boss-profile",
+        "artCastIds": [],
+        "artBrief": "Director Clipwell, a narrow-faced original paper bureaucrat Boss, balances three differently sized staplers on a velvet presentation cushion; the largest has just stapled his own sleeve to it. Three descending diagonals make the count readable without numbers. Maroon/manila/slate paper and felt, deep soft contact shadows; no lettering, UI, frame, or playable-fighter likeness.",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/bosses/ddb-bpr-core-005_director-clipwell-and-the-three-staplers-of-doom.webp",
+      "originalImageSha256": "afd4cec79df2bbbcd5b52bd6263de0e4e2c04ceef79cbaf2fa5277a5618867d3",
+      "oldPng": "output/originals/DDB-BPR-CORE-005__director-clipwell-and-the-three-staplers-of-doom__original.png",
+      "newPng": "output/rebuilt/DDB-BPR-CORE-005__director-clipwell-and-the-three-staplers-of-doom__new.png",
+      "comparisonPng": "output/comparisons/DDB-BPR-CORE-005__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Boss Profiles",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 5,
+      "id": "DDB-BPR-CORE-006",
+      "origin": "existing",
+      "category": "Boss Profile",
+      "folder": "boss-profiles",
+      "baseline": {
+        "name": "Lord Leasehold, Parking-Lot Dragon and Commercial Landlord",
+        "cost": "—",
+        "focus": "—",
+        "stats": {
+          "ATK": "4",
+          "DEF": "3",
+          "Speed": "2"
+        },
+        "zone": "—",
+        "timing": "Boss Setup",
+        "rules": "Stage Fit: Mini-Boss. The first time each player equips an Item each round, that player's next Attack this round gets −1 Attack Power.",
+        "flavor": "His lease contains a dragon clause, a parking clause, and a clause explaining why those are the same clause.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-BP006",
+        "artFile": "ddb-bpr-core-006__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-BPR-CORE-006",
+        "sourceCategory": "Boss Profile",
+        "name": "Lord Leasehold, Parking-Lot Dragon and Commercial Landlord",
+        "type": "Boss Profile",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Setup / each Boss Attack",
+        "bossStats": {
+          "atk": 4,
+          "def": 3,
+          "speed": 2,
+          "stageFit": [
+            "Mini-Boss"
+          ]
+        },
+        "rules": "Stage Fit: Mini-Boss. Boss Attacks get +1 Attack Power against a fighter with at least 3 permanent Equipment cards equipped. This bonus is never greater than +1.",
+        "triggerLabel": "THREE EQUIPPED CARDS",
+        "limitLabel": "MAX +1 PER STRIKE",
+        "rail": [
+          {
+            "label": "ATK / DEF",
+            "value": "4 / 3",
+            "role": "power"
+          },
+          {
+            "label": "Speed",
+            "value": 2,
+            "role": "utility"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "ATK",
+            "value": 4,
+            "role": "power"
+          },
+          {
+            "label": "DEF",
+            "value": 3,
+            "role": "power"
+          },
+          {
+            "label": "Speed",
+            "value": 2,
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Boss Profile",
+          "Mini-Boss",
+          "Equipment",
+          "Pressure"
+        ],
+        "archetypes": [
+          "Anti-Equipment",
+          "Loadout Puzzle"
+        ],
+        "flavor": "Every occupied slot has been rezoned as a premium commercial unit.",
+        "decision": "Keep a lean two-card loadout or pay the combat surcharge to field a larger suit. Tagging changes which fighter's property is assessed.",
+        "weakness": "Nothing is discarded, disabled, or taxed as Focus. Three cards only add one point; effective Armor can still exceed the surcharge.",
+        "ruling": "Count equipped permanent cards on the targeted fighter at final combat calculation. One two-Hand Weapon is one card, shields count if permanent, exhausted Equipment still counts, and filed cards or benched loadouts do not count.",
+        "example": "The target has a Weapon, Chest Armor and an Accessory. A Power-2 Mini-Boss Attack totals 2 + ATK 4 + stage 1 + surcharge 1 = 8. With only the Weapon and Armor, it totals 7.",
+        "artMode": "boss-profile",
+        "artCastIds": [],
+        "artBrief": "Leasehold is a squat original cardstock dragon wearing a pinstriped waistcoat, curled around a miniature parking-lot model. Three tiny office sheds sit on his back and he taps each with a possessive claw; a parking meter serves as his scepter. Muted green, ochre and navy paper/felt with thick soft shadows; no writing, UI, frame, or borrowed fighter.",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/bosses/ddb-bpr-core-006_lord-leasehold-parking-lot-dragon-and-commercial-landlord.webp",
+      "originalImageSha256": "23d9a6c4dbe74d279ab5c5239b35e635c4e4200f0a8c7a9588be7a0d5aa9e780",
+      "oldPng": "output/originals/DDB-BPR-CORE-006__lord-leasehold-parking-lot-dragon-and-commercial-landlord__original.png",
+      "newPng": "output/rebuilt/DDB-BPR-CORE-006__lord-leasehold-parking-lot-dragon-and-commercial-landlord__new.png",
+      "comparisonPng": "output/comparisons/DDB-BPR-CORE-006__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Boss Profiles",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 6,
+      "id": "DDB-BPR-CORE-007",
+      "origin": "existing",
+      "category": "Boss Profile",
+      "folder": "boss-profiles",
+      "baseline": {
+        "name": "Madam Misdemeanor, Leaseholder of the Unlicensed Trolley",
+        "cost": "—",
+        "focus": "—",
+        "stats": {
+          "ATK": "4",
+          "DEF": "2",
+          "Speed": "3"
+        },
+        "zone": "—",
+        "timing": "Boss Setup",
+        "rules": "Stage Fit: Final Boss. Once per round, the first time each player readies Equipment outside their Initiate Phase, the Boss's next Boss Attack against that player gets +1 Attack Power.",
+        "flavor": "The trolley is not abandoned. It is subleased, armed, and somehow eligible for tax relief.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-BP007",
+        "artFile": "ddb-bpr-core-007__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-BPR-CORE-007",
+        "sourceCategory": "Boss Profile",
+        "name": "Madam Misdemeanor, Leaseholder of the Unlicensed Trolley",
+        "type": "Boss Profile",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Setup / each Boss Attack",
+        "bossStats": {
+          "atk": 4,
+          "def": 2,
+          "speed": 3,
+          "stageFit": [
+            "Final Boss"
+          ]
+        },
+        "rules": "Stage Fit: Final Boss. A Boss Attack gets +1 Attack Power if its target's controller paid at least 5 Focus for a single Market purchase this round. Maximum +1 per strike.",
+        "triggerLabel": "LARGE PURCHASE THIS ROUND",
+        "limitLabel": "MAX +1 PER STRIKE",
+        "rail": [
+          {
+            "label": "ATK / DEF",
+            "value": "4 / 2",
+            "role": "power"
+          },
+          {
+            "label": "Speed",
+            "value": 3,
+            "role": "utility"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "ATK",
+            "value": 4,
+            "role": "power"
+          },
+          {
+            "label": "DEF",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Speed",
+            "value": 3,
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Boss Profile",
+          "Final Boss",
+          "Market",
+          "Pressure"
+        ],
+        "archetypes": [
+          "Purchase Timing",
+          "Economy Pressure"
+        ],
+        "flavor": "She can hear an expensive trolley wheel from three departments away.",
+        "decision": "Buy the big upgrade before her turn and absorb one extra point, buy several smaller cards, or prioritize the separate Combo attempt.",
+        "weakness": "Only actual payment of 5 or more for one Market card qualifies. Discounts, cheaper purchases, and Combo learning can avoid the flag.",
+        "ruling": "Set one public flag per player after a qualifying payment; clear it at Honor. Count the actual Focus paid after all discounts and surcharges, not printed cost. Multiple purchases never multiply the bonus. This rule does not give the Boss Focus or a shopping action.",
+        "example": "A printed-cost-6 card discounted to 4 does not flag you. Paying 5 for a later card does: Madam's Power-2 Final Boss Attack then totals 2 + 4 + 2 + 1 = 9 against your active fighter.",
+        "artMode": "boss-profile",
+        "artCastIds": [],
+        "artBrief": "Madam Misdemeanor, an original imperious older Boss in a plum cape made from folded receipts, stands on a wildly overloaded office trolley. One squeaking gold caster is larger than the others and she listens through a paper ear trumpet aimed at it. Purple/manila/brass tactile paper geometry and felt, large soft shadows; no text, UI, frame, or roster likeness.",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/bosses/ddb-bpr-core-007_madam-misdemeanor-leaseholder-of-the-unlicensed-trolley.webp",
+      "originalImageSha256": "2aad2b153214c78c9adc73f3401bf6c37ec8fa9da8f44e1a7564fc6c953648ad",
+      "oldPng": "output/originals/DDB-BPR-CORE-007__madam-misdemeanor-leaseholder-of-the-unlicensed-trolley__original.png",
+      "newPng": "output/rebuilt/DDB-BPR-CORE-007__madam-misdemeanor-leaseholder-of-the-unlicensed-trolley__new.png",
+      "comparisonPng": "output/comparisons/DDB-BPR-CORE-007__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Boss Profiles",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 7,
+      "id": "DDB-BPR-CORE-008",
+      "origin": "existing",
+      "category": "Boss Profile",
+      "folder": "boss-profiles",
+      "baseline": {
+        "name": "Sister Cinder, Court-Appointed Counsel for the Flaming Monks",
+        "cost": "—",
+        "focus": "—",
+        "stats": {
+          "ATK": "3",
+          "DEF": "3",
+          "Speed": "3"
+        },
+        "zone": "—",
+        "timing": "Boss Setup",
+        "rules": "Stage Fit: Mini-Boss. When a Defense Blocks a Boss Attack, that fighter gets −1 Speed until the next Honor Phase.",
+        "flavor": "Her opening argument is admissible. Her closing argument is still on fire.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-BP008",
+        "artFile": "ddb-bpr-core-008__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-BPR-CORE-008",
+        "sourceCategory": "Boss Profile",
+        "name": "Sister Cinder, Court-Appointed Counsel for the Flaming Monks",
+        "type": "Boss Profile",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Setup / after a Defense Blocks a Boss Attack",
+        "bossStats": {
+          "atk": 3,
+          "def": 3,
+          "speed": 3,
+          "stageFit": [
+            "Mini-Boss"
+          ]
+        },
+        "rules": "Stage Fit: Mini-Boss. Once per player per round, after a Defense they played Blocks a Boss Attack, apply 1 Scorch to that defending fighter (max 3 stacks; two future Honor ticks).",
+        "triggerLabel": "DEFENSE CARD BLOCKS",
+        "limitLabel": "ONCE PER PLAYER / ROUND",
+        "rail": [
+          {
+            "label": "ATK / DEF",
+            "value": "3 / 3",
+            "role": "power"
+          },
+          {
+            "label": "Speed",
+            "value": 3,
+            "role": "utility"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "ATK",
+            "value": 3,
+            "role": "power"
+          },
+          {
+            "label": "DEF",
+            "value": 3,
+            "role": "power"
+          },
+          {
+            "label": "Speed",
+            "value": 3,
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Boss Profile",
+          "Mini-Boss",
+          "Scorch",
+          "Block"
+        ],
+        "archetypes": [
+          "Anti-Fortress",
+          "Cleanse Test"
+        ],
+        "flavor": "The injunction is fireproof. Your copy is not.",
+        "decision": "A full card Block avoids the strike but accepts a bounded burn; plan cleansing, a counterattack, or protection that Blocks without playing a Defense.",
+        "weakness": "Barrier or passive DEF alone can Block without triggering her rule. It triggers only once per player per round and does not cancel a normal Reversal.",
+        "ruling": "Use the shared Scorch rule: at each of the next two Honor steps lose 1 HP per stack, then reduce the shared tick counter. Reapplication refreshes that counter to two; applying Scorch removes Laminate without a tear bonus. The burn is direct status HP loss, not another strike.",
+        "example": "A player Blocks with Center Guard and gains 1 Scorch. With no reapplication, they lose 1 HP at the next Honor and 1 at the following Honor, then remove the status. A second Block that round adds nothing.",
+        "artMode": "boss-profile",
+        "artCastIds": [],
+        "artBrief": "Sister Cinder, a stern original advocate Boss in charcoal paper robes and a singed ivory legal collar, holds a blank injunction with tiny orange felt flames along its bottom edge. Her thick oven mitt protects only her own copy. A rolled fire blanket hangs unused at her belt. Heavy soft paper shadows, restrained ember colors; no lettering, UI, frame, or playable-fighter reuse.",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/bosses/ddb-bpr-core-008_sister-cinder-court-appointed-counsel-for-the-flaming-monks.webp",
+      "originalImageSha256": "7eac7028685c1cd9cd6de5e774d70ace66e49ce0999acc4f623dab40d875a6e0",
+      "oldPng": "output/originals/DDB-BPR-CORE-008__sister-cinder-court-appointed-counsel-for-the-flaming-monks__original.png",
+      "newPng": "output/rebuilt/DDB-BPR-CORE-008__sister-cinder-court-appointed-counsel-for-the-flaming-monks__new.png",
+      "comparisonPng": "output/comparisons/DDB-BPR-CORE-008__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Boss Profiles",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 8,
+      "id": "DDB-BPR-CORE-009",
+      "origin": "existing",
+      "category": "Boss Profile",
+      "folder": "boss-profiles",
+      "baseline": {
+        "name": "Snack-Fu 5000: Vending Machine of Refund Denial",
+        "cost": "—",
+        "focus": "—",
+        "stats": {
+          "ATK": "3",
+          "DEF": "2",
+          "Speed": "2"
+        },
+        "zone": "—",
+        "timing": "Boss Setup",
+        "rules": "Stage Fit: Rival. The first time each player uses a Consumable each round, this Boss heals 2 HP, up to its stage HP.",
+        "flavor": "It accepts coins, coupons, and heroic backstories. It refunds nothing but judgment.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-BP009",
+        "artFile": "ddb-bpr-core-009__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-BPR-CORE-009",
+        "sourceCategory": "Boss Profile",
+        "name": "Snack-Fu 5000: Vending Machine of Refund Denial",
+        "type": "Boss Profile",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Setup / after a heavy actual Hit",
+        "bossStats": {
+          "atk": 3,
+          "def": 2,
+          "speed": 2,
+          "stageFit": [
+            "Rival"
+          ]
+        },
+        "rules": "Stage Fit: Rival. Once per round, after one strike deals at least 3 actual HP loss to this Boss, it loses 1 more HP as direct damage and discards its face-up Boss Guard, if any.",
+        "triggerLabel": "TAKES 3+ HP IN ONE STRIKE",
+        "limitLabel": "ONCE / ROUND",
+        "rail": [
+          {
+            "label": "ATK / DEF",
+            "value": "3 / 2",
+            "role": "power"
+          },
+          {
+            "label": "Speed",
+            "value": 2,
+            "role": "utility"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "ATK",
+            "value": 3,
+            "role": "power"
+          },
+          {
+            "label": "DEF",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Speed",
+            "value": 2,
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Boss Profile",
+          "Rival",
+          "Direct Damage",
+          "Boss Guard"
+        ],
+        "archetypes": [
+          "Burst Reward",
+          "Guard Break"
+        ],
+        "flavor": "Refund denied. Machine rocked. Refund reconsidered.",
+        "decision": "Concentrate enough power into one real Hit to shake loose the refund, ideally through a zone the current Guard does not cover.",
+        "weakness": "Small pokes, direct damage, and pre-Barrier damage cannot trigger the refund. The reward is only one HP and one Guard removal per round.",
+        "ruling": "Check one strike's actual HP loss after all prevention. A repeat strike may qualify, but several small Hits are never added together. Discarding an unmatched Guard is removal, not consumption or replacement. If the strike KOs the Boss, finish this after-hit text before stage transition.",
+        "example": "A High strike totaling 5 against DEF 2 deals 3 while a Low Guard waits. The machine loses 1 additional HP and discards that Low Guard: 4 total HP lost, one once-round trigger used.",
+        "artMode": "boss-profile",
+        "artCastIds": [],
+        "artBrief": "Snack-Fu 5000 is a brick-red vending machine Boss on tiny rubber feet, with a furious snack spiral face behind its glass. One oversized blank refund token is wedged halfway out of the return slot as the cabinet tilts. Front three-quarter view and separate trembling paper layers, tactile felt snacks, heavy shadows; no lettering, branding, UI, frame, or fighter body.",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/bosses/ddb-bpr-core-009_snack-fu-5000-vending-machine-of-refund-denial.webp",
+      "originalImageSha256": "de9af65b8cc3223882483c81e98421e5d0607fe83cefbdfb74a7c3bd0f91a607",
+      "oldPng": "output/originals/DDB-BPR-CORE-009__snack-fu-5000-vending-machine-of-refund-denial__original.png",
+      "newPng": "output/rebuilt/DDB-BPR-CORE-009__snack-fu-5000-vending-machine-of-refund-denial__new.png",
+      "comparisonPng": "output/comparisons/DDB-BPR-CORE-009__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Boss Profiles",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 9,
+      "id": "DDB-BPR-CORE-010",
+      "origin": "existing",
+      "category": "Boss Profile",
+      "folder": "boss-profiles",
+      "baseline": {
+        "name": "The Warranty Void: Combat Robot Sold Some Assembly Required",
+        "cost": "—",
+        "focus": "—",
+        "stats": {
+          "ATK": "4",
+          "DEF": "2",
+          "Speed": "2"
+        },
+        "zone": "—",
+        "timing": "Boss Setup",
+        "rules": "Stage Fit: Final Boss. Once per round, after a Boss Attack is Blocked, this Boss gets +2 DEF until the next Honor Phase.",
+        "flavor": "The warranty excludes water damage, fire damage, combat damage, and the unusually specific damage it is currently causing.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-BP010",
+        "artFile": "ddb-bpr-core-010__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-BPR-CORE-010",
+        "sourceCategory": "Boss Profile",
+        "name": "The Warranty Void: Combat Robot Sold Some Assembly Required",
+        "type": "Boss Profile",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Setup / first Blocked Boss Attack each round",
+        "bossStats": {
+          "atk": 4,
+          "def": 2,
+          "speed": 2,
+          "stageFit": [
+            "Final Boss"
+          ]
+        },
+        "rules": "Stage Fit: Final Boss. The first time a Boss Attack is Blocked each round, its next Boss Attack before the next Honor gains Piercing 2. The Blocked Attack gains nothing.",
+        "triggerLabel": "FIRST BOSS ATTACK BLOCKED",
+        "limitLabel": "ONCE / ROUND; NEXT ATTACK",
+        "rail": [
+          {
+            "label": "ATK / DEF",
+            "value": "4 / 2",
+            "role": "power"
+          },
+          {
+            "label": "Speed",
+            "value": 2,
+            "role": "utility"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "ATK",
+            "value": 4,
+            "role": "power"
+          },
+          {
+            "label": "DEF",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Speed",
+            "value": 2,
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Boss Profile",
+          "Final Boss",
+          "Piercing",
+          "Block"
+        ],
+        "archetypes": [
+          "Adaptive Pressure",
+          "Anti-Armor"
+        ],
+        "flavor": "It has learned from its mistake. The replacement part is your problem.",
+        "decision": "Block the first swing with cards and preserve another answer for the adapted swing, or spend the solo non-Enraged round denying any useful follow-up.",
+        "weakness": "Piercing ignores only Armor. DEF, Guard and Barrier still apply, and a marker left after the last scheduled Attack expires at Honor.",
+        "ruling": "A Block from any legal protection can trigger the rule, using actual HP loss. Consume the marker on declaration of the next Boss Attack, even if its target has no Armor. It grants no additional Attack; the standard solo/co-op Stage count still controls the turn.",
+        "example": "The first Final Boss Attack is Blocked. Its next Attack totals 8 against DEF 3, Armor 2 and Guard 3. Piercing ignores the 2 Armor, leaving 2 damage rather than a Block.",
+        "artMode": "boss-profile",
+        "artCastIds": [],
+        "artBrief": "The Warranty Void is an original boxy flat-pack robot Boss, assembled with one mismatched elbow and a conspicuous bag of spare cardboard screws. It studies a dented foam fist and replaces one knuckle with a tiny paper screwdriver tip. Charcoal, muted blue and packing-manila layers, heavy felt/paper shadows; no text, diagram lettering, UI, frame, or playable-fighter likeness.",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/bosses/ddb-bpr-core-010_the-warranty-void-combat-robot-sold-some-assembly-required.webp",
+      "originalImageSha256": "f413b72a3ffd9fc8186a59246d68aab9ccd6c78260415d69c5548f03884961d2",
+      "oldPng": "output/originals/DDB-BPR-CORE-010__the-warranty-void-combat-robot-sold-some-assembly-required__original.png",
+      "newPng": "output/rebuilt/DDB-BPR-CORE-010__the-warranty-void-combat-robot-sold-some-assembly-required__new.png",
+      "comparisonPng": "output/comparisons/DDB-BPR-CORE-010__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Boss Profiles",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    }
+  ],
+  "pngReady": 0
+}

@@ -1,0 +1,101 @@
+{
+  "published": true,
+  "loaded": [
+    {
+      "module": "../full-library/designs/consumables-complete.mjs",
+      "count": 56
+    },
+    {
+      "module": "./consumable-overrides.mjs",
+      "count": 15
+    },
+    {
+      "module": "./attack-defense-overrides.mjs",
+      "count": 83
+    },
+    {
+      "module": "./defense-overrides.mjs",
+      "count": 53
+    },
+    {
+      "module": "./kata-gear-overrides.mjs",
+      "count": 52
+    },
+    {
+      "module": "./equipment-reaction-overrides.mjs",
+      "count": 85
+    },
+    {
+      "module": "./combo-overrides.mjs",
+      "count": 20
+    }
+  ],
+  "pending": [
+    {
+      "module": "./scenario-overrides.mjs",
+      "reason": "Cannot find module 'C:\\Users\\Thoma\\OneDrive\\Web Design\\Dojo Deckbuilder v2\\redesign\\combat-v3\\scenario-overrides.mjs' imported from C:\\Users\\Thoma\\OneDrive\\Web Design\\Dojo Deckbuilder v2\\redesign\\combat-v3\\publish-snapshot.mjs"
+    }
+  ],
+  "detailsPending": [
+    "DDB-BAT-CORE-008",
+    "DDB-BTQ-CORE-002",
+    "DDB-CMB-CORE-021",
+    "DDB-CMB-CORE-022",
+    "DDB-CMB-CORE-023",
+    "DDB-CMB-CORE-024",
+    "DDB-CMB-CORE-025",
+    "DDB-CMB-CORE-026",
+    "DDB-CMB-CORE-027",
+    "DDB-CMB-CORE-028",
+    "DDB-CMB-CORE-029",
+    "DDB-CMB-CORE-030",
+    "DDB-CMB-CORE-031",
+    "DDB-CMB-CORE-032",
+    "DDB-CMB-CORE-033",
+    "DDB-CMB-CORE-034",
+    "DDB-CMB-CORE-035",
+    "DDB-CMB-CORE-036",
+    "DDB-CMB-CORE-037",
+    "DDB-CMB-CORE-038",
+    "DDB-CMB-CORE-039",
+    "DDB-CMB-CORE-040",
+    "DDB-CMB-CORE-041",
+    "DDB-CMB-CORE-042",
+    "DDB-CMB-CORE-043",
+    "DDB-CMB-CORE-044",
+    "DDB-CMB-CORE-045",
+    "DDB-CMB-CORE-046",
+    "DDB-CMB-CORE-047",
+    "DDB-CMB-CORE-048",
+    "DDB-CMB-CORE-049",
+    "DDB-CMB-CORE-050",
+    "DDB-CMB-CORE-051",
+    "DDB-CMB-CORE-052",
+    "DDB-CMB-CORE-053",
+    "DDB-CMB-CORE-054",
+    "DDB-CMB-CORE-055",
+    "DDB-CMB-PPR-001",
+    "DDB-CMB-PPR-002",
+    "DDB-CMB-PPR-003",
+    "DDB-CMB-PPR-004",
+    "DDB-DEQ-CORE-030",
+    "DDB-DEQ-CORE-036",
+    "DDB-DEQ-CORE-037",
+    "DDB-DEQ-PPR-001",
+    "DDB-DEQ-PPR-003",
+    "DDB-GEA-CORE-001",
+    "DDB-GEA-CORE-014",
+    "DDB-GEA-CORE-015",
+    "DDB-KAT-PPR-003",
+    "DDB-LOC-CORE-004",
+    "DDB-LOC-CORE-017",
+    "DDB-LOC-CORE-030",
+    "DDB-LOC-CORE-032",
+    "DDB-LOC-CORE-042",
+    "DDB-LOC-CORE-053",
+    "DDB-LOC-PPR-001",
+    "DDB-LOC-PPR-002",
+    "DDB-LOC-PPR-003",
+    "DDB-RIT-CORE-004"
+  ]
+}

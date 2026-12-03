@@ -1,0 +1,2551 @@
+{
+  "schemaVersion": 6,
+  "id": "DDB-CHR-CORE-016",
+  "name": "Ink Fist",
+  "status": "proposed_lore",
+  "portrait": {
+    "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/ink-fist.webp",
+    "repositoryPath": "app/assets/fighters/ink-fist.webp",
+    "source": "NullableNinja/dojo-deckbuilder@main",
+    "pathVerified": true,
+    "embedded": false,
+    "visuallyInspected": true,
+    "byteLength": 182042,
+    "gitBlobSha": "046988aa983b36010bf1dac658a137a2d2a8f49b",
+    "repositoryRevision": "a6744179d81c0d84ca58a904f60dd7340dce13f1",
+    "fallbackUrls": [
+      "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/main/app/assets/fighters/ink-fist.webp",
+      "https://cdn.jsdelivr.net/gh/NullableNinja/dojo-deckbuilder@main/app/assets/fighters/ink-fist.webp"
+    ]
+  },
+  "biography": {
+    "artEvidence": "Dark blue tattered gi, beard, literal black ink flowing over both fists and trailing around his body.",
+    "origin": "Ink Fist once worked as an official calligrapher, responsible for signing tournament verdicts with an ink guaranteed to survive floods, fires and the occasional change of management. During a disputed final, the office ordered him to sign a result he knew was false. He refused and struck the desk; the cursed ink climbed into both his fists. It has never dried. His uniform is permanently stained, his palms leave involuntary signatures on objects, and he has been banned from every white-sofa household within walking distance. The first wall he punched after the curse still carries a signature so large that the landlord has to disclose it to prospective tenants.",
+    "innerLife": "His temper is quiet because he knows one impulsive decision can be permanent. Lin stores the documents he refused to sign, Doodle annoys and fascinates him by revising his own face whenever he likes, and Crane understands what it means to have a mark change the shape of a body. Ink Fist does not hate pencils, but considers their ability to erase a form of moral decadence. He keeps his first rejected verdict folded against his chest. It was the last time his hands were clean, and the first time he used them to defy an order.",
+    "campaignArc": "The Carbon Copy Incident produced dozens of false verdicts bearing his unmistakable mark. The office insists that an authentic signature guarantees an authentic result. To expose the fraud, he must work with Lin, accept Doodle's temporary methods, and sign a statement that permanently records his own past mistakes along with the institution's. He ends up producing a new stamp with one carefully designed blank: a space where a fighter can challenge the result. The ink will not stop flowing. He finally has a reason to use it.",
+    "motivation": "Restore meaning to his signature and stop false permanent verdicts.",
+    "flaw": "Treats every error as irreversible, including his own.",
+    "speechPattern": "Severe calligraphic brevity, permanent-record threats, dry ink stains and guilt.",
+    "signatureConcept": "Cursed living ink fists and sweeping brush-stroke attacks.",
+    "arcTitle": "In Permanent Ink, Against Orders",
+    "offMat": "Ink Fist never writes his name on a blank sheet. He knows what a blank sheet can become in the wrong hands. He practices calligraphy on washable tiles and collects the water in a jar rather than letting it stain the dojo's floor, though Joe insists one jar is responsible for a stain shaped like a small disappointed pope. Lin keeps the original evidence behind glass; Doodle keeps the imperfect sketch on the fridge. He visits both. He is not ashamed of making marks anymore, only of pretending a mark is the last word. He also has a collection of terrible novelty pens, because apparently guilt does not cure a stationery addiction."
+  },
+  "dialogue": [
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "This bruise will not wash out.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-001",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I sign all my work. Open your guard.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-002",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Your stance is a spelling error in a very expensive gravestone.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-003",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I have ruined more shirts than you have won matches.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-004",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "My hands are permanent. Your confidence is washable.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-005",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "The ink is thirsty. That is not a metaphor.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-006",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I don't sign blank checks. Or your victory certificate.",
+      "source": "revised_v6",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-007",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I have signed fewer bad decisions than you've made. The number is still embarrassing.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-008",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I was offered a desk job. The desk disagreed.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-009",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "You look like a forged signature on a bad check.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-010",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "The ink does not care which belt you wear.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-011",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I leave marks, not excuses.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-012",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "This is a very expensive pen with anger problems.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-013",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "You have submitted a defense in disappearing ink.",
+      "source": "revised_v6",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-014",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Do not bring a white gi to this fight unless you want a custom print.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-015",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "One line. One result. Try not to smudge it.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-016",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Your argument would be stronger if it wasn't written in disappearing ink.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-017",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I have carried signatures heavier than your fists.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-018",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "You cannot cross me out without leaving evidence.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-019",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "The office has tried to redact me. I am an unusually persistent stain.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-020",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Your first draft has already requested a change of author.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-021",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "My fists are permanent. Your dental arrangement is negotiable.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-022",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "The last man who asked for my autograph had a subpoena.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-023",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I do not need a pen. I need a reason.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-024",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Every hit is signed. Here's my autograph.",
+      "source": "production_v1",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-025",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I write in permanent marker.",
+      "source": "production_v1",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-026",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "first_meeting",
+      "category": "general_trash_talk",
+      "text": "Name? I'll need it for the inscription.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-027",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "first_meeting",
+      "category": "general_trash_talk",
+      "text": "Keep your hands away from the paper until you're ready.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-028",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "first_meeting",
+      "category": "general_trash_talk",
+      "text": "My ink is not a costume effect.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-029",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "first_meeting",
+      "category": "general_trash_talk",
+      "text": "Tell me your name. I prefer to know what I am signing before I make a mark.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-030",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rematch",
+      "category": "personality",
+      "text": "The last mark is still visible.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-031",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rematch",
+      "category": "personality",
+      "text": "I have not crossed your name out.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-032",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rematch",
+      "category": "personality",
+      "text": "You brought a darker uniform. Sensible.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-033",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rematch",
+      "category": "personality",
+      "text": "Another edition. No corrections without evidence.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-034",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rivalry_intro",
+      "category": "rivalry",
+      "text": "You draw over mistakes. I have spent years living inside one.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-010",
+      "id": "DDB-CHR-CORE-016-v3-035",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rivalry_intro",
+      "category": "rivalry",
+      "text": "Doodle, keep your pencil away from my original signature.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-010",
+      "id": "DDB-CHR-CORE-016-v3-036",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rivalry_intro",
+      "category": "rivalry",
+      "text": "Your face changes. Your testimony does not have to.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-010",
+      "id": "DDB-CHR-CORE-016-v3-037",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "Lin, preserve the blot. It proves they changed the page.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-021",
+      "id": "DDB-CHR-CORE-016-v3-038",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "They can burn my old signature, but they cannot make it theirs.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-021",
+      "id": "DDB-CHR-CORE-016-v3-039",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "A record is not clean just because the truth is missing.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-021",
+      "id": "DDB-CHR-CORE-016-v3-040",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "Crane, your crease survives the ink. Hold it steady.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-027",
+      "id": "DDB-CHR-CORE-016-v3-041",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "The fold and the signature belong to the same witness.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-027",
+      "id": "DDB-CHR-CORE-016-v3-042",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "Do not let them flatten you just to make the filing easier.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-027",
+      "id": "DDB-CHR-CORE-016-v3-043",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "tag_team",
+      "category": "alliance",
+      "text": "You create the opening. I will mark it.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-044",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "tag_team",
+      "category": "alliance",
+      "text": "We sign together, or not at all.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-045",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "tag_team",
+      "category": "alliance",
+      "text": "Do not touch the white furniture afterward.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-046",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "boss_intro",
+      "category": "general_trash_talk",
+      "text": "Your reign ends with an honest record.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-047",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "boss_intro",
+      "category": "general_trash_talk",
+      "text": "That throne is already stained. I can add one more.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-048",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "boss_intro",
+      "category": "general_trash_talk",
+      "text": "Your final decree is a masterpiece of bad penmanship and worse ethics.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-049",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "mirror_match",
+      "category": "personality",
+      "text": "Same signature. Different author. Dangerous.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-050",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "mirror_match",
+      "category": "personality",
+      "text": "Which of us signed the false verdict?",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-051",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "mirror_match",
+      "category": "personality",
+      "text": "No duplicate can certify itself.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-052",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "combat",
+      "category": "response",
+      "text": "Signed.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-053",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "combat",
+      "category": "response",
+      "text": "Stroke completed.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-054",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "combat",
+      "category": "response",
+      "text": "Black mark.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-055",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "combat",
+      "category": "response",
+      "text": "No erasing that.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-056",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "combat",
+      "category": "response",
+      "text": "The line continues.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-057",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "taking_damage",
+      "category": "response",
+      "text": "The ink recoils.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-058",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "taking_damage",
+      "category": "response",
+      "text": "That was a messy correction.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-059",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "taking_damage",
+      "category": "response",
+      "text": "My grip slipped. Unacceptable.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-060",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "taking_damage",
+      "category": "response",
+      "text": "The stain has reached the other sleeve.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-061",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "comeback",
+      "category": "response",
+      "text": "Your statement requires evidence.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-062",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "comeback",
+      "category": "response",
+      "text": "Do not mistake a loud voice for a signature.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-063",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "comeback",
+      "category": "response",
+      "text": "I have seen fraud with better penmanship.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-064",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "comeback",
+      "category": "response",
+      "text": "I will not put my name under that nonsense.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-065",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "Verdict recorded.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-066",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "Permanent result. Temporary bruise, hopefully.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-067",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "The original is on file.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-068",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "I have signed enough for today.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-069",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "The stain belongs to you. The decision belongs to both of us.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-070",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "Signed, sealed, delivered.",
+      "source": "production_v1",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-071",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "That bruise is notarised.",
+      "source": "production_v1",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-072",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "defeat",
+      "category": "response",
+      "text": "I must amend the record.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-073",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "defeat",
+      "category": "response",
+      "text": "The ink is not a shield against error.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-074",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "defeat",
+      "category": "response",
+      "text": "A black mark, and mine alone.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-075",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "defeat",
+      "category": "response",
+      "text": "The page remains. The mistake is mine. I will correct it without pretending it was never there.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-076",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "philosophy",
+      "category": "philosophy_lore",
+      "text": "A permanent mark deserves a careful decision.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-077",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "philosophy",
+      "category": "philosophy_lore",
+      "text": "Honesty is not the absence of mistakes. It is the refusal to hide them.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-078",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "lore",
+      "category": "philosophy_lore",
+      "text": "I refused to sign a false verdict. The ink chose my hands.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-079",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "lore",
+      "category": "philosophy_lore",
+      "text": "Lin kept the paper. I kept the guilt.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-080",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "lore",
+      "category": "philosophy_lore",
+      "text": "I have not worn a clean sleeve in years.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-081",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "I once shook hands with a priest. The robe never recovered.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-082",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "My palm print has been mistaken for a small abstract painting.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-083",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "The ink hates soap. I hate expensive soap.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-084",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "I remember every document I ever signed. That is not a blessing.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-085",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "Cheap ink washes out. The guilt comes in the archival-grade bottle and costs twice as much.",
+      "source": "revised_v5",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-086",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "My original brush is in Lin's restricted collection.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-087",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "A black stain on the floor is not always mine. Joe insists otherwise.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-088",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "I signed a blank sheet once. It came back with a five-year contract and a drawing of my disappointed face.",
+      "source": "revised_v5",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-016-v3-089",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_opening",
+      "category": "campaign",
+      "text": "My signature is on forty lies. I will add one truth that they cannot shred.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "id": "DDB-CHR-CORE-016-v3-090",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_intro",
+      "category": "campaign",
+      "text": "Lin, open the sealed file. I will stand by what I did NOT sign.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-021",
+      "campaignNode": "016-chapter-1",
+      "id": "DDB-CHR-CORE-016-v3-091",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_intro",
+      "category": "campaign",
+      "text": "Draw the lie in pencil. I need to see where it changes.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-010",
+      "campaignNode": "016-chapter-2",
+      "id": "DDB-CHR-CORE-016-v3-092",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_intro",
+      "category": "campaign",
+      "text": "Crane, hold the crease. I will sign the truth beside it.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-027",
+      "campaignNode": "016-chapter-3",
+      "id": "DDB-CHR-CORE-016-v3-093",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_victory",
+      "category": "campaign",
+      "text": "The date proves it. They copied the mark, not the decision.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-021",
+      "campaignNode": "016-chapter-1",
+      "id": "DDB-CHR-CORE-016-v3-094",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_victory",
+      "category": "campaign",
+      "text": "Your messy draft just exposed a perfect forgery.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-010",
+      "campaignNode": "016-chapter-2",
+      "id": "DDB-CHR-CORE-016-v3-095",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_victory",
+      "category": "campaign",
+      "text": "There. Both records survive. Nobody gets erased.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-027",
+      "campaignNode": "016-chapter-3",
+      "id": "DDB-CHR-CORE-016-v3-096",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_defeat",
+      "category": "campaign",
+      "text": "I owe you the truth, not a better-looking signature.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-021",
+      "campaignNode": "016-chapter-1",
+      "id": "DDB-CHR-CORE-016-v3-097",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_defeat",
+      "category": "campaign",
+      "text": "Very well. I will wait until the sketch is finished.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-010",
+      "campaignNode": "016-chapter-2",
+      "id": "DDB-CHR-CORE-016-v3-098",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_defeat",
+      "category": "campaign",
+      "text": "Keep the fold intact. I will sign after I admit my part.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-027",
+      "campaignNode": "016-chapter-3",
+      "id": "DDB-CHR-CORE-016-v3-099",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_ending",
+      "category": "campaign",
+      "text": "Verdict amended. My name is mine again. Leave a blank for the next appeal.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "id": "DDB-CHR-CORE-016-v3-100",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    }
+  ],
+  "relationships": [
+    {
+      "type": "professional_rival",
+      "title": "Ink and Margin",
+      "sharedHistory": "Doodle can redraw its own face, while Ink Fist lives with permanent marks. Each recognizes the other's fear of being revised or made permanent against their will.",
+      "id": "rel-010-016",
+      "intensity": 2,
+      "existingRuntimeRivalryId": null,
+      "status": "proposed_lore",
+      "gameplayBonus": false,
+      "spoiler": false,
+      "futureTagTeamSynergy": null,
+      "sourceId": "DDB-CHR-CORE-016",
+      "targetId": "DDB-CHR-CORE-010",
+      "dialogueIds": [
+        "DDB-CHR-CORE-016-v3-035",
+        "DDB-CHR-CORE-016-v3-036",
+        "DDB-CHR-CORE-016-v3-037"
+      ],
+      "campaignNodeIds": [
+        "016-chapter-2"
+      ],
+      "conversationIds": [
+        "rel-010-016-banter-01",
+        "rel-010-016-banter-02"
+      ]
+    },
+    {
+      "type": "ally",
+      "title": "Permanent Record",
+      "sharedHistory": "Lin safeguards documents Ink Fist refused to sign. She preserves the original marks and corrections instead of allowing an amended record to erase inconvenient evidence.",
+      "id": "rel-016-021",
+      "intensity": 2,
+      "existingRuntimeRivalryId": null,
+      "status": "proposed_lore",
+      "gameplayBonus": false,
+      "spoiler": false,
+      "futureTagTeamSynergy": "Narrative cooperation candidate; no mechanical effect approved.",
+      "sourceId": "DDB-CHR-CORE-016",
+      "targetId": "DDB-CHR-CORE-021",
+      "dialogueIds": [
+        "DDB-CHR-CORE-016-v3-038",
+        "DDB-CHR-CORE-016-v3-039",
+        "DDB-CHR-CORE-016-v3-040"
+      ],
+      "campaignNodeIds": [
+        "016-chapter-1"
+      ],
+      "conversationIds": [
+        "rel-016-021-banter-01",
+        "rel-016-021-banter-02"
+      ]
+    },
+    {
+      "type": "ally",
+      "title": "The Creased Signature",
+      "sharedHistory": "Crane's body carries an original folded record. Ink learns that a truthful correction can sit next to the crease without hiding the history that made it necessary.",
+      "id": "rel-016-027",
+      "intensity": 2,
+      "existingRuntimeRivalryId": null,
+      "status": "proposed_lore",
+      "gameplayBonus": false,
+      "spoiler": false,
+      "futureTagTeamSynergy": "Narrative cooperation candidate; no mechanical effect approved.",
+      "sourceId": "DDB-CHR-CORE-016",
+      "targetId": "DDB-CHR-CORE-027",
+      "dialogueIds": [
+        "DDB-CHR-CORE-016-v3-041",
+        "DDB-CHR-CORE-016-v3-042",
+        "DDB-CHR-CORE-016-v3-043"
+      ],
+      "campaignNodeIds": [
+        "016-chapter-3"
+      ],
+      "conversationIds": [
+        "rel-016-027-banter-01",
+        "rel-016-027-banter-02"
+      ]
+    }
+  ],
+  "campaign": {
+    "id": "campaign-016",
+    "title": "In Permanent Ink, Against Orders",
+    "status": "proposed",
+    "nodes": [
+      {
+        "id": "016-chapter-1",
+        "order": 1,
+        "title": "The Original Verdict",
+        "opponentId": "DDB-CHR-CORE-021",
+        "scene": "Lin shows Ink Fist the sealed original document. A formal archive challenge establishes that the copied marks are not the original.",
+        "introLineId": "DDB-CHR-CORE-016-v3-091",
+        "victoryLineId": "DDB-CHR-CORE-016-v3-094",
+        "defeatLineId": "DDB-CHR-CORE-016-v3-097",
+        "requiresNode": null,
+        "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+        "script": {
+          "imageId": "016-chapter-1",
+          "preMatch": [
+            {
+              "id": "016-chapter-1-setup",
+              "kind": "narration",
+              "text": "Lin places the original beside a copied verdict. Same signature, different date.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "narrator_caption"
+            },
+            {
+              "id": "016-chapter-1-opponent-intro",
+              "kind": "dialogue",
+              "text": "Your mark is authentic. The decision is not. Apparently ink can commit identity theft.",
+              "speakerId": "DDB-CHR-CORE-021",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "016-chapter-1",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "016-chapter-1-hero-intro",
+              "kind": "dialogue",
+              "text": "Lin, open the sealed file. I will stand by what I did NOT sign.",
+              "speakerId": "DDB-CHR-CORE-016",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-016-v3-091",
+              "delivery": "spoken"
+            },
+            {
+              "id": "016-chapter-1-opponent-followup",
+              "kind": "dialogue",
+              "text": "You signed the original. The copied verdict is signed by your name, not your hand.",
+              "speakerId": "DDB-CHR-CORE-021",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "016-chapter-1",
+              "source": "new_v5_campaign_script"
+            }
+          ],
+          "victory": [
+            {
+              "id": "016-chapter-1-hero-victory",
+              "kind": "dialogue",
+              "text": "The date proves it. They copied the mark, not the decision.",
+              "speakerId": "DDB-CHR-CORE-016",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-016-v3-094",
+              "delivery": "spoken"
+            },
+            {
+              "id": "016-chapter-1-opponent-victory",
+              "kind": "dialogue",
+              "text": "Keep the original in sight. We have enough evidence to challenge the copy.",
+              "speakerId": "DDB-CHR-CORE-021",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "016-chapter-1",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "016-chapter-1-hero-payoff",
+              "kind": "dialogue",
+              "text": "Then let the originals remain under glass. I am no longer putting my shame on every page that asks for a signature.",
+              "speakerId": "DDB-CHR-CORE-016",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "016-chapter-1",
+              "source": "new_v5_campaign_script"
+            },
+            {
+              "id": "016-chapter-1-advance",
+              "kind": "action",
+              "text": "Lin seals the original and marks the duplicate disputed.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "stage_direction"
+            }
+          ],
+          "defeat": [
+            {
+              "id": "016-chapter-1-hero-defeat",
+              "kind": "dialogue",
+              "text": "I owe you the truth, not a better-looking signature.",
+              "speakerId": "DDB-CHR-CORE-016",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-016-v3-097",
+              "delivery": "spoken"
+            },
+            {
+              "id": "016-chapter-1-opponent-defeat",
+              "kind": "dialogue",
+              "text": "The dates haven't changed because you lost a round. Let's examine them again.",
+              "speakerId": "DDB-CHR-CORE-021",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "defeat",
+              "campaignNodeId": "016-chapter-1",
+              "source": "new_v4_campaign_script"
+            }
+          ],
+          "matchTransition": {
+            "onWin": {
+              "show": "victory",
+              "next": "016-chapter-2"
+            },
+            "onLoss": {
+              "show": "defeat",
+              "next": "016-chapter-1",
+              "allowRetry": true,
+              "allowExit": true,
+              "commitProgress": false
+            }
+          }
+        }
+      },
+      {
+        "id": "016-chapter-2",
+        "order": 2,
+        "title": "The Temporary Truth",
+        "opponentId": "DDB-CHR-CORE-010",
+        "scene": "Doodle proposes a pencil reconstruction of the verdict sequence. Ink Fist must test the sketch without permanently fixing its errors.",
+        "introLineId": "DDB-CHR-CORE-016-v3-092",
+        "victoryLineId": "DDB-CHR-CORE-016-v3-095",
+        "defeatLineId": "DDB-CHR-CORE-016-v3-098",
+        "requiresNode": "016-chapter-1",
+        "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+        "script": {
+          "imageId": "016-chapter-2",
+          "preMatch": [
+            {
+              "id": "016-chapter-2-setup",
+              "kind": "narration",
+              "text": "Doodle reconstructs the sequence in pencil and draws the auditor as a very constipated rectangle.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "narrator_caption"
+            },
+            {
+              "id": "016-chapter-2-opponent-intro",
+              "kind": "dialogue",
+              "text": "Don't stamp it yet! My pencil has an undo button that smells like rubber.",
+              "speakerId": "DDB-CHR-CORE-010",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "016-chapter-2",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "016-chapter-2-hero-intro",
+              "kind": "dialogue",
+              "text": "Draw the lie in pencil. I need to see where it changes.",
+              "speakerId": "DDB-CHR-CORE-016",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-016-v3-092",
+              "delivery": "spoken"
+            },
+            {
+              "id": "016-chapter-2-opponent-followup",
+              "kind": "dialogue",
+              "text": "I drew you an eraser wearing a cape! It's the superhero this situation deserves.",
+              "speakerId": "DDB-CHR-CORE-010",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "016-chapter-2",
+              "source": "new_v5_campaign_script"
+            }
+          ],
+          "victory": [
+            {
+              "id": "016-chapter-2-hero-victory",
+              "kind": "dialogue",
+              "text": "Your messy draft just exposed a perfect forgery.",
+              "speakerId": "DDB-CHR-CORE-016",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-016-v3-095",
+              "delivery": "spoken"
+            },
+            {
+              "id": "016-chapter-2-opponent-victory",
+              "kind": "dialogue",
+              "text": "See? We can fix the picture without murdering the page.",
+              "speakerId": "DDB-CHR-CORE-010",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "016-chapter-2",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "016-chapter-2-hero-payoff",
+              "kind": "dialogue",
+              "text": "I am keeping that sketch. Do not put it on the front of the restricted cabinet.",
+              "speakerId": "DDB-CHR-CORE-016",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "016-chapter-2",
+              "source": "new_v5_campaign_script"
+            },
+            {
+              "id": "016-chapter-2-advance",
+              "kind": "action",
+              "text": "Ink allows the erasable reconstruction to stand as a working draft.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "stage_direction"
+            }
+          ],
+          "defeat": [
+            {
+              "id": "016-chapter-2-hero-defeat",
+              "kind": "dialogue",
+              "text": "Very well. I will wait until the sketch is finished.",
+              "speakerId": "DDB-CHR-CORE-016",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-016-v3-098",
+              "delivery": "spoken"
+            },
+            {
+              "id": "016-chapter-2-opponent-defeat",
+              "kind": "dialogue",
+              "text": "That's a sketch, not a sentence. We get to try another version.",
+              "speakerId": "DDB-CHR-CORE-010",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "defeat",
+              "campaignNodeId": "016-chapter-2",
+              "source": "new_v4_campaign_script"
+            }
+          ],
+          "matchTransition": {
+            "onWin": {
+              "show": "victory",
+              "next": "016-chapter-3"
+            },
+            "onLoss": {
+              "show": "defeat",
+              "next": "016-chapter-2",
+              "allowRetry": true,
+              "allowExit": true,
+              "commitProgress": false
+            }
+          }
+        }
+      },
+      {
+        "id": "016-chapter-3",
+        "order": 3,
+        "title": "The Folded Appeal",
+        "opponentId": "DDB-CHR-CORE-027",
+        "scene": "Crane reveals an appeal folded into the duplicate paperwork. The two spar to prove that a document can carry an honest correction without concealing the original.",
+        "introLineId": "DDB-CHR-CORE-016-v3-093",
+        "victoryLineId": "DDB-CHR-CORE-016-v3-096",
+        "defeatLineId": "DDB-CHR-CORE-016-v3-099",
+        "requiresNode": "016-chapter-2",
+        "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+        "script": {
+          "imageId": "016-chapter-3",
+          "preMatch": [
+            {
+              "id": "016-chapter-3-setup",
+              "kind": "narration",
+              "text": "Crane angles one folded wing toward Ink Fist, exposing the appeal hidden in the crease.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "narrator_caption"
+            },
+            {
+              "id": "016-chapter-3-opponent-intro",
+              "kind": "dialogue",
+              "text": "The fold conceals a sentence, not a crime. Read it before you stain it.",
+              "speakerId": "DDB-CHR-CORE-027",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "016-chapter-3",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "016-chapter-3-hero-intro",
+              "kind": "dialogue",
+              "text": "Crane, hold the crease. I will sign the truth beside it.",
+              "speakerId": "DDB-CHR-CORE-016",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-016-v3-093",
+              "delivery": "spoken"
+            },
+            {
+              "id": "016-chapter-3-opponent-followup",
+              "kind": "dialogue",
+              "text": "The crease is mine. The ink can speak without taking ownership of the sheet.",
+              "speakerId": "DDB-CHR-CORE-027",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "016-chapter-3",
+              "source": "new_v5_campaign_script"
+            }
+          ],
+          "victory": [
+            {
+              "id": "016-chapter-3-hero-victory",
+              "kind": "dialogue",
+              "text": "There. Both records survive. Nobody gets erased.",
+              "speakerId": "DDB-CHR-CORE-016",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-016-v3-096",
+              "delivery": "spoken"
+            },
+            {
+              "id": "016-chapter-3-opponent-victory",
+              "kind": "dialogue",
+              "text": "Leave the old mark visible. A correction does not require amnesia.",
+              "speakerId": "DDB-CHR-CORE-027",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "016-chapter-3",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "016-chapter-3-hero-payoff",
+              "kind": "dialogue",
+              "text": "Amended, not erased. A mistake can survive without being allowed to run the entire damn world.",
+              "speakerId": "DDB-CHR-CORE-016",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "016-chapter-3",
+              "source": "new_v5_campaign_script"
+            },
+            {
+              "id": "016-chapter-3-advance",
+              "kind": "action",
+              "text": "Ink signs a transparent correction that includes his own errors and the right to appeal.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "stage_direction"
+            }
+          ],
+          "defeat": [
+            {
+              "id": "016-chapter-3-hero-defeat",
+              "kind": "dialogue",
+              "text": "Keep the fold intact. I will sign after I admit my part.",
+              "speakerId": "DDB-CHR-CORE-016",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-016-v3-099",
+              "delivery": "spoken"
+            },
+            {
+              "id": "016-chapter-3-opponent-defeat",
+              "kind": "dialogue",
+              "text": "The crease is still there. We may unfold it another way.",
+              "speakerId": "DDB-CHR-CORE-027",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "defeat",
+              "campaignNodeId": "016-chapter-3",
+              "source": "new_v4_campaign_script"
+            }
+          ],
+          "matchTransition": {
+            "onWin": {
+              "show": "victory",
+              "next": "016-ending"
+            },
+            "onLoss": {
+              "show": "defeat",
+              "next": "016-chapter-3",
+              "allowRetry": true,
+              "allowExit": true,
+              "commitProgress": false
+            }
+          }
+        }
+      }
+    ],
+    "openingLineId": "DDB-CHR-CORE-016-v3-090",
+    "endingLineId": "DDB-CHR-CORE-016-v3-100",
+    "reward": "Character foil (proposed; no gameplay bonus)",
+    "scriptVersion": 6,
+    "format": "linear_three_encounter_micro_campaign",
+    "contentStatus": "proposed_script_ready_for_review",
+    "estimatedPresentationSeconds": {
+      "opening": [
+        6,
+        12
+      ],
+      "preMatch": [
+        15,
+        25
+      ],
+      "victory": [
+        12,
+        22
+      ],
+      "defeat": [
+        6,
+        12
+      ],
+      "ending": [
+        6,
+        12
+      ],
+      "excludesCombat": true
+    },
+    "presentationPolicy": {
+      "advance": "tap_to_advance; optional auto-advance",
+      "skip": "allow skipping or replaying all story scenes",
+      "loss": "play defeat beats, then retry same node or exit; no irreversible story state change",
+      "match": "existing duel engine, no new combat rules, effects, unlocks or difficulty changes",
+      "sceneArt": "one still per bookend and encounter; reuse encounter still for intro, victory and defeat; no other art required",
+      "caption": "Narrator text and captions render in UI, never baked into image",
+      "mobile": "use object-fit contain; no hard crop; optional blurred fill behind letterbox"
+    },
+    "openingScene": {
+      "id": "016-opening",
+      "imageId": "016-opening",
+      "beats": [
+        {
+          "id": "016-opening-narration",
+          "kind": "narration",
+          "text": "Ink Fist finds his mark on a verdict he never signed. The ink on his knuckles runs cold.",
+          "speakerId": null,
+          "spoiler": true,
+          "delivery": "narrator_caption"
+        },
+        {
+          "id": "016-opening-hero",
+          "kind": "dialogue",
+          "text": "My signature is on forty lies. I will add one truth that they cannot shred.",
+          "speakerId": "DDB-CHR-CORE-016",
+          "spoiler": true,
+          "sourceDialogueId": "DDB-CHR-CORE-016-v3-090",
+          "delivery": "spoken"
+        }
+      ]
+    },
+    "endingScene": {
+      "id": "016-ending",
+      "imageId": "016-ending",
+      "beats": [
+        {
+          "id": "016-ending-narration",
+          "kind": "narration",
+          "text": "Ink Fist puts a new stamp in the rack. For the first time it has a deliberate blank in the middle.",
+          "speakerId": null,
+          "spoiler": true,
+          "delivery": "narrator_caption"
+        },
+        {
+          "id": "016-ending-hero",
+          "kind": "dialogue",
+          "text": "Verdict amended. My name is mine again. Leave a blank for the next appeal.",
+          "speakerId": "DDB-CHR-CORE-016",
+          "spoiler": true,
+          "sourceDialogueId": "DDB-CHR-CORE-016-v3-100",
+          "delivery": "spoken"
+        }
+      ]
+    },
+    "artwork": [
+      {
+        "id": "016-opening",
+        "campaignId": "campaign-016",
+        "sceneType": "opening",
+        "title": "Opening",
+        "assetPath": "campaigns/016/016-opening.webp",
+        "status": "prompt_ready_image_not_generated",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "preferredFormat": "webp",
+        "alternateFormat": "png",
+        "reuseFor": [
+          "opening"
+        ],
+        "referenceFighters": [
+          {
+            "fighterId": "DDB-CHR-CORE-016",
+            "name": "Ink Fist",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/ink-fist.webp",
+            "repositoryPath": "app/assets/fighters/ink-fist.webp",
+            "localFilename": "ink-fist.webp",
+            "gitBlobSha": "046988aa983b36010bf1dac658a137a2d2a8f49b"
+          }
+        ],
+        "visualBrief": "Print room, ink-coated fighter staring at a stack of identical verdicts, dark ink pooling in stylized swirls.",
+        "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Print room, ink-coated fighter staring at a stack of identical verdicts, dark ink pooling in stylized swirls.\n\nCOMPOSITION: Establishing narrative tableau that shows the initiating problem, with the protagonist as the focus. Visually readable without words.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Ink Fist: Dark blue tattered gi, beard, literal black ink flowing over both fists and trailing around his body.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Redacted legal folio with brush strokes revealing marginal testimony. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+        "generationPriority": "deferred_optional",
+        "requiredForCampaign": false,
+        "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+        "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+      },
+      {
+        "id": "016-chapter-1",
+        "campaignId": "campaign-016",
+        "sceneType": "encounter",
+        "title": "The Original Verdict",
+        "assetPath": "campaigns/016/016-chapter-1.webp",
+        "status": "prompt_ready_image_not_generated",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "preferredFormat": "webp",
+        "alternateFormat": "png",
+        "reuseFor": [
+          "preMatch",
+          "victory",
+          "defeat"
+        ],
+        "referenceFighters": [
+          {
+            "fighterId": "DDB-CHR-CORE-016",
+            "name": "Ink Fist",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/ink-fist.webp",
+            "repositoryPath": "app/assets/fighters/ink-fist.webp",
+            "localFilename": "ink-fist.webp",
+            "gitBlobSha": "046988aa983b36010bf1dac658a137a2d2a8f49b"
+          },
+          {
+            "fighterId": "DDB-CHR-CORE-021",
+            "name": "Librarian Lin",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/librarian-lin.webp",
+            "repositoryPath": "app/assets/fighters/librarian-lin.webp",
+            "localFilename": "librarian-lin.webp",
+            "gitBlobSha": "07ef6ad9c31e88d54871478ed2a1dacfc745aa9a"
+          }
+        ],
+        "visualBrief": "Archive desk, Lin with scroll and Ink Fist with liquid dark fists, two documents under glass.",
+        "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Archive desk, Lin with scroll and Ink Fist with liquid dark fists, two documents under glass.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Ink Fist: Dark blue tattered gi, beard, literal black ink flowing over both fists and trailing around his body.\n- Librarian Lin: Glasses, dark bob, navy gi, burgundy sash, shushing finger, scroll and illustrated technique cards.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Redacted legal folio with brush strokes revealing marginal testimony. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+        "generationPriority": "deferred_optional",
+        "requiredForCampaign": false,
+        "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+        "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+      },
+      {
+        "id": "016-chapter-2",
+        "campaignId": "campaign-016",
+        "sceneType": "encounter",
+        "title": "The Temporary Truth",
+        "assetPath": "campaigns/016/016-chapter-2.webp",
+        "status": "prompt_ready_image_not_generated",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "preferredFormat": "webp",
+        "alternateFormat": "png",
+        "reuseFor": [
+          "preMatch",
+          "victory",
+          "defeat"
+        ],
+        "referenceFighters": [
+          {
+            "fighterId": "DDB-CHR-CORE-016",
+            "name": "Ink Fist",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/ink-fist.webp",
+            "repositoryPath": "app/assets/fighters/ink-fist.webp",
+            "localFilename": "ink-fist.webp",
+            "gitBlobSha": "046988aa983b36010bf1dac658a137a2d2a8f49b"
+          },
+          {
+            "fighterId": "DDB-CHR-CORE-010",
+            "name": "Doodle Bopper",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/doodle-bopper.webp",
+            "repositoryPath": "app/assets/fighters/doodle-bopper.webp",
+            "localFilename": "doodle-bopper.webp",
+            "gitBlobSha": "d1ed562a93e099e57aaad17bb4e529758416a873"
+          }
+        ],
+        "visualBrief": "Art room, living lined-paper Doodle and dark ink fighter examining penciled timeline and eraser.",
+        "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Art room, living lined-paper Doodle and dark ink fighter examining penciled timeline and eraser.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Ink Fist: Dark blue tattered gi, beard, literal black ink flowing over both fists and trailing around his body.\n- Doodle Bopper: Living notebook-paper doodle, lined skin, crayon hair, blue colored-in gi with red X/O, tape patches, paperclip belt buckle.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Redacted legal folio with brush strokes revealing marginal testimony. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+        "generationPriority": "deferred_optional",
+        "requiredForCampaign": false,
+        "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+        "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+      },
+      {
+        "id": "016-chapter-3",
+        "campaignId": "campaign-016",
+        "sceneType": "encounter",
+        "title": "The Folded Appeal",
+        "assetPath": "campaigns/016/016-chapter-3.webp",
+        "status": "prompt_ready_image_not_generated",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "preferredFormat": "webp",
+        "alternateFormat": "png",
+        "reuseFor": [
+          "preMatch",
+          "victory",
+          "defeat"
+        ],
+        "referenceFighters": [
+          {
+            "fighterId": "DDB-CHR-CORE-016",
+            "name": "Ink Fist",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/ink-fist.webp",
+            "repositoryPath": "app/assets/fighters/ink-fist.webp",
+            "localFilename": "ink-fist.webp",
+            "gitBlobSha": "046988aa983b36010bf1dac658a137a2d2a8f49b"
+          },
+          {
+            "fighterId": "DDB-CHR-CORE-027",
+            "name": "Paper Crane",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/paper-crane.webp",
+            "repositoryPath": "app/assets/fighters/paper-crane.webp",
+            "localFilename": "paper-crane.webp",
+            "gitBlobSha": "40cfd16f92930cb858a2bd90cee677ff7f335c3e"
+          }
+        ],
+        "visualBrief": "Tribunal desk, origami Crane extending angular wing, Ink Fist holding new stamp above an open appeal.",
+        "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Tribunal desk, origami Crane extending angular wing, Ink Fist holding new stamp above an open appeal.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Ink Fist: Dark blue tattered gi, beard, literal black ink flowing over both fists and trailing around his body.\n- Paper Crane: Literal origami crane, angular paper wings, pointed beak, red headband and black belt. Body is folded paper, not a bird costume.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Redacted legal folio with brush strokes revealing marginal testimony. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+        "generationPriority": "deferred_optional",
+        "requiredForCampaign": false,
+        "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+        "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+      },
+      {
+        "id": "016-ending",
+        "campaignId": "campaign-016",
+        "sceneType": "ending",
+        "title": "Ending",
+        "assetPath": "campaigns/016/016-ending.webp",
+        "status": "prompt_ready_image_not_generated",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "preferredFormat": "webp",
+        "alternateFormat": "png",
+        "reuseFor": [
+          "ending"
+        ],
+        "referenceFighters": [
+          {
+            "fighterId": "DDB-CHR-CORE-016",
+            "name": "Ink Fist",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/ink-fist.webp",
+            "repositoryPath": "app/assets/fighters/ink-fist.webp",
+            "localFilename": "ink-fist.webp",
+            "gitBlobSha": "046988aa983b36010bf1dac658a137a2d2a8f49b"
+          }
+        ],
+        "visualBrief": "Print workshop at dusk, ink fighter beside new stamp and document with an empty field, restrained ink swirls.",
+        "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Print workshop at dusk, ink fighter beside new stamp and document with an empty field, restrained ink swirls.\n\nCOMPOSITION: Warm, ironic closing tableau emphasizing the changed situation and visual payoff. Keep the protagonist recognizable and the key prop prominent.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Ink Fist: Dark blue tattered gi, beard, literal black ink flowing over both fists and trailing around his body.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Redacted legal folio with brush strokes revealing marginal testimony. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+        "generationPriority": "deferred_optional",
+        "requiredForCampaign": false,
+        "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+        "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+      }
+    ],
+    "scriptCounts": {
+      "encounters": 3,
+      "artPrompts": 5,
+      "newOpponentDialogue": 12,
+      "existingHeroDialogue": 11,
+      "totalDialogueCues": 26,
+      "narrativeCues": 8,
+      "totalBeats": 34,
+      "newHeroDialogue": 3
+    },
+    "rewardStatus": "Proposed character foil, no gameplay bonus; approval and implementation required.",
+    "presentation": {
+      "id": "presentation-016",
+      "style": "Redacted legal folio with brush strokes revealing marginal testimony.",
+      "assetPolicy": "text_and_existing_portraits_first",
+      "useExistingSceneArt": true,
+      "requiredNewImages": 0,
+      "intertitles": {
+        "opening": "Original verdict, disputed",
+        "nodes": {
+          "016-chapter-1": "Record 1 · The Original Verdict",
+          "016-chapter-2": "Record 2 · The Temporary Truth",
+          "016-chapter-3": "Record 3 · The Folded Appeal"
+        },
+        "ending": "Correction entered beside original",
+        "postCredits": "An amended signature."
+      },
+      "allowSkip": true,
+      "respectReducedMotion": true,
+      "mode": "shared_story_runner_theme",
+      "mechanicalEffect": false,
+      "templateId": "archive"
+    },
+    "postCredits": {
+      "id": "016-post-credits",
+      "unlock": {
+        "kind": "campaign_completed",
+        "fighterId": "DDB-CHR-CORE-016"
+      },
+      "optional": true,
+      "replayable": true,
+      "imageId": "016-ending",
+      "fallback": "existing_portrait_and_text",
+      "beats": [
+        {
+          "id": "016-post-credits-01",
+          "speakerId": null,
+          "kind": "narration",
+          "text": "He writes CORRECTION beside an old signature. The paper absorbs the new ink without hiding the original.",
+          "spoiler": true,
+          "delivery": "narrator_caption"
+        }
+      ],
+      "newArtworkRequired": false,
+      "relatedCaseFileIds": [
+        "case-unattached-original"
+      ]
+    },
+    "rewardContract": {
+      "status": "proposed_cosmetic_only",
+      "existingRewardLabel": "Character foil (proposed; no gameplay bonus)",
+      "grantOnce": true,
+      "unlockOn": "final_victory_committed",
+      "requiresEngineApproval": true,
+      "gameplayBonus": false
+    },
+    "caseFileIds": [
+      "case-unattached-original"
+    ],
+    "caseClues": [
+      {
+        "caseFileId": "case-unattached-original",
+        "incidentId": "incident-unattached-original",
+        "nodeId": "016-chapter-1",
+        "accountId": "incident-unattached-original-account-016",
+        "unlock": {
+          "kind": "campaign_node_completed",
+          "fighterId": "DDB-CHR-CORE-016",
+          "nodeId": "016-chapter-1"
+        },
+        "presentation": "optional_text_clue_after_win",
+        "newArtworkRequired": false
+      }
+    ]
+  },
+  "counts": {
+    "totalDialogue": 100,
+    "newDialogue": 96,
+    "contexts": {
+      "general": 26,
+      "first_meeting": 4,
+      "rematch": 4,
+      "rivalry_intro": 3,
+      "ally_intro": 6,
+      "tag_team": 3,
+      "boss_intro": 3,
+      "mirror_match": 3,
+      "combat": 5,
+      "taking_damage": 4,
+      "comeback": 4,
+      "victory": 7,
+      "defeat": 4,
+      "philosophy": 2,
+      "lore": 3,
+      "rare": 8,
+      "campaign_opening": 1,
+      "campaign_intro": 3,
+      "campaign_victory": 3,
+      "campaign_defeat": 3,
+      "campaign_ending": 1
+    },
+    "biographyWords": 405,
+    "relationshipCount": 3,
+    "campaignScriptDialogueCues": 26,
+    "campaignArtPrompts": 5,
+    "revisedDialogue": 8,
+    "reactiveDialogue": 10,
+    "authoredConversations": 6,
+    "revisedDialogueV6": 2
+  },
+  "coverage": {
+    "fighterId": "DDB-CHR-CORE-016",
+    "name": "Ink Fist",
+    "lines": 100,
+    "rivals": 1,
+    "allies": 2,
+    "relationships": 3,
+    "stages": 3,
+    "artPrompts": 5,
+    "cameos": [
+      {
+        "fighterId": "DDB-CHR-CORE-010",
+        "nodeId": "010-chapter-2",
+        "title": "Permanent Red Ink"
+      },
+      {
+        "fighterId": "DDB-CHR-CORE-021",
+        "nodeId": "021-chapter-2",
+        "title": "A Signature Is Not a Verdict"
+      },
+      {
+        "fighterId": "DDB-CHR-CORE-027",
+        "nodeId": "027-chapter-2",
+        "title": "The Creased Signature"
+      }
+    ],
+    "threads": [
+      "The impossible archive"
+    ],
+    "editedLines": 8,
+    "authoredConversations": 6,
+    "reactiveLines": 10,
+    "caseFiles": 1,
+    "incidents": 1,
+    "cardLoreLinks": 2,
+    "classifiedRecords": 2,
+    "postCredits": true,
+    "editedLinesV6": 2
+  },
+  "personalProfile": {
+    "public": {
+      "routine": "Practices calligraphy with washable ink beside an archive of original documents.",
+      "greatestFear": "A signature surviving longer than the truth it certified.",
+      "favoritePossession": "A brush that he no longer uses for official verdicts.",
+      "guiltyPleasure": "Restores crooked handwritten recipes.",
+      "favoriteSnackOrRitual": "Plain tea near a very washable mat.",
+      "worstHabit": "Corrects an inaccurate signature before explaining why.",
+      "embarrassingMemory": "Stamped his own glove during an especially stern demonstration.",
+      "emergencyContact": {
+        "fighterId": "DDB-CHR-CORE-021",
+        "reason": "Lin preserves evidence without using it to erase its author."
+      }
+    },
+    "classified": [
+      {
+        "id": "DDB-CHR-CORE-016-confidential-01",
+        "classification": "confidential",
+        "unlock": {
+          "kind": "campaign_completed",
+          "fighterId": "DDB-CHR-CORE-016"
+        },
+        "text": "He keeps copies of the false signatures he once made so nobody can pretend he never made them.",
+        "spoiler": true
+      },
+      {
+        "id": "DDB-CHR-CORE-016-classified-01",
+        "classification": "highly_classified",
+        "unlock": {
+          "kind": "fighter_mastered",
+          "fighterId": "DDB-CHR-CORE-016",
+          "requiresCampaignCompleted": true
+        },
+        "text": "One old verdict includes a deliberately blank line for the testimony he was not allowed to hear. He will not fill it with his own words.",
+        "spoiler": true
+      }
+    ],
+    "voiceGuide": "severe, spare, permanent versus correct; not generic administrative punning",
+    "profileStatus": "proposed_lore"
+  },
+  "authoredConversations": [
+    {
+      "id": "rel-010-016-banter-01",
+      "relationshipId": "rel-010-016",
+      "fighters": [
+        "DDB-CHR-CORE-010",
+        "DDB-CHR-CORE-016"
+      ],
+      "context": "pre_match",
+      "variant": "first_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 0
+      },
+      "turns": [
+        {
+          "id": "rel-010-016-banter-01-turn-01",
+          "speakerId": "DDB-CHR-CORE-010",
+          "targetId": "DDB-CHR-CORE-016",
+          "text": "Can I fix your signature? It needs eyebrows.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-010-016-banter-01-turn-02",
+          "speakerId": "DDB-CHR-CORE-016",
+          "targetId": "DDB-CHR-CORE-010",
+          "text": "Absolutely not.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-010-016-banter-01-turn-03",
+          "speakerId": "DDB-CHR-CORE-010",
+          "targetId": "DDB-CHR-CORE-016",
+          "text": "Fine. Your NO needs eyebrows.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-010-016-banter-02",
+      "relationshipId": "rel-010-016",
+      "fighters": [
+        "DDB-CHR-CORE-010",
+        "DDB-CHR-CORE-016"
+      ],
+      "context": "pre_match",
+      "variant": "rematch_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 1
+      },
+      "turns": [
+        {
+          "id": "rel-010-016-banter-02-turn-01",
+          "speakerId": "DDB-CHR-CORE-016",
+          "targetId": "DDB-CHR-CORE-010",
+          "text": "You put a red mark on my original.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-010-016-banter-02-turn-02",
+          "speakerId": "DDB-CHR-CORE-010",
+          "targetId": "DDB-CHR-CORE-016",
+          "text": "It says DO NOT ERASE THIS!",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-010-016-banter-02-turn-03",
+          "speakerId": "DDB-CHR-CORE-016",
+          "targetId": "DDB-CHR-CORE-010",
+          "text": "Then leave it. It is accurate.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-016-021-banter-01",
+      "relationshipId": "rel-016-021",
+      "fighters": [
+        "DDB-CHR-CORE-016",
+        "DDB-CHR-CORE-021"
+      ],
+      "context": "pre_match",
+      "variant": "first_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 0
+      },
+      "turns": [
+        {
+          "id": "rel-016-021-banter-01-turn-01",
+          "speakerId": "DDB-CHR-CORE-016",
+          "targetId": "DDB-CHR-CORE-021",
+          "text": "This signature is mine. The verdict is not.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-016-021-banter-01-turn-02",
+          "speakerId": "DDB-CHR-CORE-021",
+          "targetId": "DDB-CHR-CORE-016",
+          "text": "Then I will preserve both records.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-016-021-banter-01-turn-03",
+          "speakerId": "DDB-CHR-CORE-016",
+          "targetId": "DDB-CHR-CORE-021",
+          "text": "Leave the space between them visible.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-016-021-banter-02",
+      "relationshipId": "rel-016-021",
+      "fighters": [
+        "DDB-CHR-CORE-016",
+        "DDB-CHR-CORE-021"
+      ],
+      "context": "pre_match",
+      "variant": "rematch_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 1
+      },
+      "turns": [
+        {
+          "id": "rel-016-021-banter-02-turn-01",
+          "speakerId": "DDB-CHR-CORE-021",
+          "targetId": "DDB-CHR-CORE-016",
+          "text": "The original cannot be quietly removed.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-016-021-banter-02-turn-02",
+          "speakerId": "DDB-CHR-CORE-016",
+          "targetId": "DDB-CHR-CORE-021",
+          "text": "Write the correction in the margin.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-016-021-banter-02-turn-03",
+          "speakerId": "DDB-CHR-CORE-021",
+          "targetId": "DDB-CHR-CORE-016",
+          "text": "I will catalogue the margin as part of the original.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-016-027-banter-01",
+      "relationshipId": "rel-016-027",
+      "fighters": [
+        "DDB-CHR-CORE-016",
+        "DDB-CHR-CORE-027"
+      ],
+      "context": "pre_match",
+      "variant": "first_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 0
+      },
+      "turns": [
+        {
+          "id": "rel-016-027-banter-01-turn-01",
+          "speakerId": "DDB-CHR-CORE-016",
+          "targetId": "DDB-CHR-CORE-027",
+          "text": "A crease does not invalidate the words.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-016-027-banter-01-turn-02",
+          "speakerId": "DDB-CHR-CORE-027",
+          "targetId": "DDB-CHR-CORE-016",
+          "text": "Nor does ink create their truth.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-016-027-banter-01-turn-03",
+          "speakerId": "DDB-CHR-CORE-016",
+          "targetId": "DDB-CHR-CORE-027",
+          "text": "Then we preserve both.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-016-027-banter-02",
+      "relationshipId": "rel-016-027",
+      "fighters": [
+        "DDB-CHR-CORE-016",
+        "DDB-CHR-CORE-027"
+      ],
+      "context": "pre_match",
+      "variant": "rematch_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 1
+      },
+      "turns": [
+        {
+          "id": "rel-016-027-banter-02-turn-01",
+          "speakerId": "DDB-CHR-CORE-027",
+          "targetId": "DDB-CHR-CORE-016",
+          "text": "My fold obscures a line.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-016-027-banter-02-turn-02",
+          "speakerId": "DDB-CHR-CORE-016",
+          "targetId": "DDB-CHR-CORE-027",
+          "text": "I can write beside it.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-016-027-banter-02-turn-03",
+          "speakerId": "DDB-CHR-CORE-027",
+          "targetId": "DDB-CHR-CORE-016",
+          "text": "Write nothing that makes the crease disappear.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    }
+  ],
+  "reactiveDialogue": [
+    {
+      "id": "DDB-CHR-CORE-016-v6-reactive-first_win",
+      "fighterId": "DDB-CHR-CORE-016",
+      "triggerId": "first_win",
+      "event": "post_win",
+      "text": "First mark. Let it stand.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-016-v6-reactive-loss_streak",
+      "fighterId": "DDB-CHR-CORE-016",
+      "triggerId": "loss_streak",
+      "event": "post_loss",
+      "text": "Erase the method. Not the evidence.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-016-v6-reactive-rival_win_streak",
+      "fighterId": "DDB-CHR-CORE-016",
+      "triggerId": "rival_win_streak",
+      "event": "post_win",
+      "text": "A recurring signature on an old mistake.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-016-v6-reactive-one_hp_win",
+      "fighterId": "DDB-CHR-CORE-016",
+      "triggerId": "one_hp_win",
+      "event": "post_win",
+      "text": "One line remains. It is enough.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-016-v6-reactive-defensive_opponent",
+      "fighterId": "DDB-CHR-CORE-016",
+      "triggerId": "defensive_opponent",
+      "event": "in_match",
+      "text": "You have drawn a border around nothing.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-016-v6-reactive-long_match",
+      "fighterId": "DDB-CHR-CORE-016",
+      "triggerId": "long_match",
+      "event": "in_match",
+      "text": "The ink dried before the argument did.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-016-v6-reactive-mastered_opponent",
+      "fighterId": "DDB-CHR-CORE-016",
+      "triggerId": "mastered_opponent",
+      "event": "post_win",
+      "text": "Their seal was genuine. The verdict changed.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-016-v6-reactive-opponent_campaign_complete",
+      "fighterId": "DDB-CHR-CORE-016",
+      "triggerId": "opponent_campaign_complete",
+      "event": "pre_match",
+      "text": "I read your correction. Keep the original.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-016-v6-reactive-returning_player",
+      "fighterId": "DDB-CHR-CORE-016",
+      "triggerId": "returning_player",
+      "event": "pre_match",
+      "text": "A long absence. A fresh page.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-016-v6-reactive-comeback_win",
+      "fighterId": "DDB-CHR-CORE-016",
+      "triggerId": "comeback_win",
+      "event": "post_win",
+      "text": "Amended. Not concealed.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    }
+  ],
+  "incidentIds": [
+    "incident-unattached-original"
+  ],
+  "caseFileIds": [
+    "case-unattached-original"
+  ],
+  "cardLoreLinks": [
+    {
+      "id": "card-lore-016-atk-core-010",
+      "fighterId": "DDB-CHR-CORE-016",
+      "cardCatalogId": "DDB-ATK-CORE-010",
+      "cardNameHint": "Certified Palm Stamp",
+      "relationship": "practitioner",
+      "lore": "His early official demonstrations were recorded with ink-stained seals; the original reports remain preserved.",
+      "evidence": {
+        "repository": "NullableNinja/dojo-deckbuilder",
+        "ref": "main",
+        "artPath": "app/assets/cards/attacks/ddb-atk-core-010_certified-palm-stamp.webp",
+        "artFilenameListed": true,
+        "canonicalCatalogMembershipVerified": false
+      },
+      "status": "proposed_pending_canonical_catalog_validation",
+      "mechanicalEffect": false,
+      "unlock": {
+        "kind": "fighter_discovered",
+        "fighterId": "DDB-CHR-CORE-016"
+      }
+    },
+    {
+      "id": "card-lore-016-kat-core-048",
+      "fighterId": "DDB-CHR-CORE-016",
+      "cardCatalogId": "DDB-KAT-CORE-048",
+      "cardNameHint": "Red Stamp Finish",
+      "relationship": "study",
+      "lore": "He keeps the lesson next to an amended verdict to remember that a signature is not proof of truth.",
+      "evidence": {
+        "repository": "NullableNinja/dojo-deckbuilder",
+        "ref": "main",
+        "artPath": "app/assets/cards/katas/DDB-KAT-CORE-048_Red_Stamp_Finish.webp",
+        "artFilenameListed": true,
+        "canonicalCatalogMembershipVerified": false
+      },
+      "status": "proposed_pending_canonical_catalog_validation",
+      "mechanicalEffect": false,
+      "unlock": {
+        "kind": "fighter_discovered",
+        "fighterId": "DDB-CHR-CORE-016"
+      }
+    }
+  ]
+}

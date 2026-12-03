@@ -1,0 +1,118 @@
+{
+  "set": "Paper-Fu prototype review 01",
+  "version": "0.3",
+  "cards": [
+    {
+      "id": "PF-P01",
+      "name": "Priority Stamp",
+      "type": "Attack",
+      "sourceCatalogId": "DDB-ATK-CORE-001",
+      "artFile": "art/priority-stamp-alice-v1.png",
+      "frontFile": "output/card-fronts/PF-P01.png",
+      "decision": "awaiting user review"
+    },
+    {
+      "id": "PF-P02",
+      "name": "Margin Cutter",
+      "type": "Attack",
+      "sourceCatalogId": "DDB-ATK-CORE-002",
+      "artFile": "art/margin-cutter-review-v1.png",
+      "frontFile": "output/card-fronts/PF-P02.png",
+      "decision": "awaiting user review"
+    },
+    {
+      "id": "PF-P03",
+      "name": "Follow-up Memo",
+      "type": "Attack",
+      "sourceCatalogId": "DDB-ATK-CORE-003",
+      "artFile": "art/follow-up-memo-review-v1.png",
+      "frontFile": "output/card-fronts/PF-P03.png",
+      "decision": "awaiting user review"
+    },
+    {
+      "id": "PF-P04",
+      "name": "Triplicate Parry",
+      "type": "Defense",
+      "sourceCatalogId": "DDB-DEF-CORE-001",
+      "artFile": "art/triplicate-parry-review-v1.png",
+      "frontFile": "output/card-fronts/PF-P04.png",
+      "decision": "awaiting user review"
+    },
+    {
+      "id": "PF-P05",
+      "name": "Return to Sender",
+      "type": "Defense",
+      "sourceCatalogId": "DDB-DEF-CORE-002",
+      "artFile": "art/return-to-sender-review-v1.png",
+      "frontFile": "output/card-fronts/PF-P05.png",
+      "decision": "awaiting user review"
+    },
+    {
+      "id": "PF-P06",
+      "name": "Collate and Conquer",
+      "type": "Kata",
+      "sourceCatalogId": "DDB-KAT-CORE-001",
+      "artFile": "art/collate-conquer-review-v1.png",
+      "frontFile": "output/card-fronts/PF-P06.png",
+      "decision": "awaiting user review"
+    },
+    {
+      "id": "PF-P07",
+      "name": "Exit Interview",
+      "type": "Kata",
+      "sourceCatalogId": "DDB-KAT-CORE-002",
+      "artFile": "art/exit-interview-review-v1.png",
+      "frontFile": "output/card-fronts/PF-P07.png",
+      "decision": "awaiting user review"
+    },
+    {
+      "id": "PF-P08",
+      "name": "Desktop Guillotine",
+      "type": "Weapon",
+      "sourceCatalogId": "DDB-WPN-CORE-001",
+      "artFile": "art/desktop-guillotine-review-v1.png",
+      "frontFile": "output/card-fronts/PF-P08.png",
+      "decision": "awaiting user review"
+    },
+    {
+      "id": "PF-P09",
+      "name": "Personnel File Fortress",
+      "type": "Armor",
+      "sourceCatalogId": "DDB-DEQ-CORE-001",
+      "artFile": "art/personnel-file-fortress-review-v1.png",
+      "frontFile": "output/card-fronts/PF-P09.png",
+      "decision": "awaiting user review"
+    },
+    {
+      "id": "PF-P10",
+      "name": "Carbon Copy Clip",
+      "type": "Gear",
+      "sourceCatalogId": "DDB-GEA-CORE-001",
+      "artFile": "art/carbon-copy-clip-review-v1.png",
+      "frontFile": "output/card-fronts/PF-P10.png",
+      "decision": "awaiting user review"
+    },
+    {
+      "id": "PF-P11",
+      "name": "Emergency Coffee",
+      "type": "Consumable",
+      "sourceCatalogId": "DDB-CON-CORE-001",
+      "artFile": "art/emergency-coffee-review-v1.png",
+      "frontFile": "output/card-fronts/PF-P11.png",
+      "decision": "awaiting user review"
+    },
+    {
+      "id": "PF-P12",
+      "name": "Per My Last Elbow",
+      "type": "Learned Combo",
+      "sourceCatalogId": "DDB-CMB-CORE-001",
+      "artFile": "art/per-my-last-elbow-review-v1.png",
+      "frontFile": "output/card-fronts/PF-P12.png",
+      "decision": "awaiting user review"
+    }
+  ],
+  "pdf": "output/pdf/paper-fu-prototypes-review-01.pdf",
+  "productionDeployed": false,
+  "runtimeImplemented": false,
+  "retainedFighters": 41
+}

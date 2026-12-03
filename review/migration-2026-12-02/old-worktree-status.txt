@@ -1,0 +1,9 @@
+## paper-fu-card-rebuild-v1.7...origin/main [ahead 13]
+ M redesign/handoff/CONTINUE-PAPER-FU.md
+?? engine/paper-fu-durability.mjs
+?? redesign/combat-v3/
+?? redesign/full-library/art/ddb-con-ppr-001__art-v1.json
+?? redesign/full-library/art/ddb-con-ppr-001__art-v1.png
+?? redesign/full-library/designs/consumables-complete.mjs
+?? redesign/handoff/latest-steering.json
+?? tests/paper-fu-durability.test.mjs

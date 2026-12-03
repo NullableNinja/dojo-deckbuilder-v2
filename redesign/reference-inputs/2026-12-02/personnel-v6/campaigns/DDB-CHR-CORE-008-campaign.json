@@ -1,0 +1,763 @@
+{
+  "id": "campaign-008",
+  "title": "The Floor Is Not Your Mother",
+  "status": "proposed",
+  "nodes": [
+    {
+      "id": "008-chapter-1",
+      "order": 1,
+      "title": "The Mop Wars: Overtime Edition",
+      "opponentId": "DDB-CHR-CORE-017",
+      "scene": "Joe discovers the cursed duplicate slips produce a new stain after each cleaning. They spar over whether to follow the checklist or break the pattern.",
+      "introLineId": "DDB-CHR-CORE-008-v3-091",
+      "victoryLineId": "DDB-CHR-CORE-008-v3-094",
+      "defeatLineId": "DDB-CHR-CORE-008-v3-097",
+      "requiresNode": null,
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "008-chapter-1",
+        "preMatch": [
+          {
+            "id": "008-chapter-1-setup",
+            "kind": "narration",
+            "text": "Joe rolls in his mop bucket and counts the stains like a man counting unpaid grandchildren.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "008-chapter-1-opponent-intro",
+            "kind": "dialogue",
+            "text": "I mopped it twice. It's reproducing. I'm not paid to be a father.",
+            "speakerId": "DDB-CHR-CORE-017",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "008-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "008-chapter-1-hero-intro",
+            "kind": "dialogue",
+            "text": "Joe, you have used the wrong solution. Again. The stain is laughing.",
+            "speakerId": "DDB-CHR-CORE-008",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-008-v3-091",
+            "delivery": "spoken"
+          },
+          {
+            "id": "008-chapter-1-opponent-followup",
+            "kind": "dialogue",
+            "text": "The list says the spill's finished. The spill says otherwise. One of us has a better union rep.",
+            "speakerId": "DDB-CHR-CORE-017",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "008-chapter-1",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "008-chapter-1-hero-victory",
+            "kind": "dialogue",
+            "text": "Fine. We are ignoring the duplicate checklist. Write that down once.",
+            "speakerId": "DDB-CHR-CORE-008",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-008-v3-094",
+            "delivery": "spoken"
+          },
+          {
+            "id": "008-chapter-1-opponent-victory",
+            "kind": "dialogue",
+            "text": "Fine. We stop feeding the damn checklist.",
+            "speakerId": "DDB-CHR-CORE-017",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "008-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "008-chapter-1-hero-payoff",
+            "kind": "dialogue",
+            "text": "We will present a unified front. We will NOT share a mop head.",
+            "speakerId": "DDB-CHR-CORE-008",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "008-chapter-1",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "008-chapter-1-advance",
+            "kind": "action",
+            "text": "They suspend the copied inspection routine and retrieve the original checklist.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "008-chapter-1-hero-defeat",
+            "kind": "dialogue",
+            "text": "I concede the method, not the quality of your bucket.",
+            "speakerId": "DDB-CHR-CORE-008",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-008-v3-097",
+            "delivery": "spoken"
+          },
+          {
+            "id": "008-chapter-1-opponent-defeat",
+            "kind": "dialogue",
+            "text": "You can win the next round. The stain will still be here. It's apparently management.",
+            "speakerId": "DDB-CHR-CORE-017",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "008-chapter-1",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "008-chapter-2"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "008-chapter-1",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "008-chapter-2",
+      "order": 2,
+      "title": "The Salvage Tribunal",
+      "opponentId": "DDB-CHR-CORE-015",
+      "scene": "Panda has rescued the original citation from the trash. Kwon must separate hazardous debris from the student's cherished salvage before destroying it.",
+      "introLineId": "DDB-CHR-CORE-008-v3-092",
+      "victoryLineId": "DDB-CHR-CORE-008-v3-095",
+      "defeatLineId": "DDB-CHR-CORE-008-v3-098",
+      "requiresNode": "008-chapter-1",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "008-chapter-2",
+        "preMatch": [
+          {
+            "id": "008-chapter-2-setup",
+            "kind": "narration",
+            "text": "Panda has separated a rusted can from a cracked mug and is arguing that one has a soul.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "008-chapter-2-opponent-intro",
+            "kind": "dialogue",
+            "text": "The cup is a relic. The mold is a separate, much less honorable civilization.",
+            "speakerId": "DDB-CHR-CORE-015",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "008-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "008-chapter-2-hero-intro",
+            "kind": "dialogue",
+            "text": "That is not garbage if it belongs to you. Except the mold. We fight the mold.",
+            "speakerId": "DDB-CHR-CORE-008",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-008-v3-092",
+            "delivery": "spoken"
+          },
+          {
+            "id": "008-chapter-2-opponent-followup",
+            "kind": "dialogue",
+            "text": "I have rescued twelve things from the condemned crate. Only one has tried to bite me.",
+            "speakerId": "DDB-CHR-CORE-015",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "008-chapter-2",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "008-chapter-2-hero-victory",
+            "kind": "dialogue",
+            "text": "Keep the original scuff plate. Throw away the cursed slip.",
+            "speakerId": "DDB-CHR-CORE-008",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-008-v3-095",
+            "delivery": "spoken"
+          },
+          {
+            "id": "008-chapter-2-opponent-victory",
+            "kind": "dialogue",
+            "text": "A wise verdict. I shall remove the civilization, not the relic.",
+            "speakerId": "DDB-CHR-CORE-015",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "008-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "008-chapter-2-hero-payoff",
+            "kind": "dialogue",
+            "text": "Fine, the mug stays. If it grows legs I am not responsible for its footwear.",
+            "speakerId": "DDB-CHR-CORE-008",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "008-chapter-2",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "008-chapter-2-advance",
+            "kind": "action",
+            "text": "Kwon identifies genuinely unsafe debris while preserving the named lost-property items.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "008-chapter-2-hero-defeat",
+            "kind": "dialogue",
+            "text": "You have the worse standards and the better judgment. Annoying.",
+            "speakerId": "DDB-CHR-CORE-008",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-008-v3-098",
+            "delivery": "spoken"
+          },
+          {
+            "id": "008-chapter-2-opponent-defeat",
+            "kind": "dialogue",
+            "text": "I yield the hazardous crate. The mug has requested an appeal.",
+            "speakerId": "DDB-CHR-CORE-015",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "008-chapter-2",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "008-chapter-3"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "008-chapter-2",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "008-chapter-3",
+      "order": 3,
+      "title": "A Glitter Exception",
+      "opponentId": "DDB-CHR-CORE-013",
+      "scene": "Glitterpunch volunteers to test the new cleanup rules. A final spar challenges Kwon to keep the space safe without banning the spectacle.",
+      "introLineId": "DDB-CHR-CORE-008-v3-093",
+      "victoryLineId": "DDB-CHR-CORE-008-v3-096",
+      "defeatLineId": "DDB-CHR-CORE-008-v3-099",
+      "requiresNode": "008-chapter-2",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "008-chapter-3",
+        "preMatch": [
+          {
+            "id": "008-chapter-3-setup",
+            "kind": "narration",
+            "text": "Glitterpunch arrives carrying a tiny sealed tub as if it contains a newborn sun.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "008-chapter-3-opponent-intro",
+            "kind": "dialogue",
+            "text": "I brought containment glitter! It's like normal glitter but it has boundaries! Allegedly!",
+            "speakerId": "DDB-CHR-CORE-013",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "008-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "008-chapter-3-hero-intro",
+            "kind": "dialogue",
+            "text": "I will allow precisely this much sparkle. Do not make me regret quantifying it.",
+            "speakerId": "DDB-CHR-CORE-008",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-008-v3-093",
+            "delivery": "spoken"
+          },
+          {
+            "id": "008-chapter-3-opponent-followup",
+            "kind": "dialogue",
+            "text": "I brought an actual sealed glitter tray! Please admire how deeply inconvenient this was for me.",
+            "speakerId": "DDB-CHR-CORE-013",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "008-chapter-3",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "008-chapter-3-hero-victory",
+            "kind": "dialogue",
+            "text": "Safe, occupied, imperfect. Approved. Do not tell Joe I said that.",
+            "speakerId": "DDB-CHR-CORE-008",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-008-v3-096",
+            "delivery": "spoken"
+          },
+          {
+            "id": "008-chapter-3-opponent-victory",
+            "kind": "dialogue",
+            "text": "See? I can sparkle without becoming a geological layer.",
+            "speakerId": "DDB-CHR-CORE-013",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "008-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "008-chapter-3-hero-payoff",
+            "kind": "dialogue",
+            "text": "A clean-enough floor. My ancestors have stopped speaking to me. I can finally take a lunch break.",
+            "speakerId": "DDB-CHR-CORE-008",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "008-chapter-3",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "008-chapter-3-advance",
+            "kind": "action",
+            "text": "Kwon leaves a harmless ceremonial mark on the otherwise clean floor.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "008-chapter-3-hero-defeat",
+            "kind": "dialogue",
+            "text": "I can live with the stars. You are vacuuming them up with me.",
+            "speakerId": "DDB-CHR-CORE-008",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-008-v3-099",
+            "delivery": "spoken"
+          },
+          {
+            "id": "008-chapter-3-opponent-defeat",
+            "kind": "dialogue",
+            "text": "Ooh, okay. I'll clean the test square and we can try again.",
+            "speakerId": "DDB-CHR-CORE-013",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "008-chapter-3",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "008-ending"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "008-chapter-3",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    }
+  ],
+  "openingLineId": "DDB-CHR-CORE-008-v3-090",
+  "endingLineId": "DDB-CHR-CORE-008-v3-100",
+  "reward": "Character foil (proposed; no gameplay bonus)",
+  "scriptVersion": 6,
+  "format": "linear_three_encounter_micro_campaign",
+  "contentStatus": "proposed_script_ready_for_review",
+  "estimatedPresentationSeconds": {
+    "opening": [
+      6,
+      12
+    ],
+    "preMatch": [
+      15,
+      25
+    ],
+    "victory": [
+      12,
+      22
+    ],
+    "defeat": [
+      6,
+      12
+    ],
+    "ending": [
+      6,
+      12
+    ],
+    "excludesCombat": true
+  },
+  "presentationPolicy": {
+    "advance": "tap_to_advance; optional auto-advance",
+    "skip": "allow skipping or replaying all story scenes",
+    "loss": "play defeat beats, then retry same node or exit; no irreversible story state change",
+    "match": "existing duel engine, no new combat rules, effects, unlocks or difficulty changes",
+    "sceneArt": "one still per bookend and encounter; reuse encounter still for intro, victory and defeat; no other art required",
+    "caption": "Narrator text and captions render in UI, never baked into image",
+    "mobile": "use object-fit contain; no hard crop; optional blurred fill behind letterbox"
+  },
+  "openingScene": {
+    "id": "008-opening",
+    "imageId": "008-opening",
+    "beats": [
+      {
+        "id": "008-opening-narration",
+        "kind": "narration",
+        "text": "Kwon cleans a coffee ring. A copied inspection slip promptly produces two more.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "008-opening-hero",
+        "kind": "dialogue",
+        "text": "Every citation has spawned another mess. I am going to kill the copier. Metaphorically. Probably.",
+        "speakerId": "DDB-CHR-CORE-008",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-008-v3-090",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "endingScene": {
+    "id": "008-ending",
+    "imageId": "008-ending",
+    "beats": [
+      {
+        "id": "008-ending-narration",
+        "kind": "narration",
+        "text": "Kwon posts an inspection exception for the first class's old scuff, then issues a citation for a chair used as a footrest.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "008-ending-hero",
+        "kind": "dialogue",
+        "text": "The floor is clean enough. That sentence hurt more than the fight.",
+        "speakerId": "DDB-CHR-CORE-008",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-008-v3-100",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "artwork": [
+    {
+      "id": "008-opening",
+      "campaignId": "campaign-008",
+      "sceneType": "opening",
+      "title": "Opening",
+      "assetPath": "campaigns/008/008-opening.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "opening"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-008",
+          "name": "Custodian Kwon",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/custodian-kwon.webp",
+          "repositoryPath": "app/assets/fighters/custodian-kwon.webp",
+          "localFilename": "custodian-kwon.webp",
+          "gitBlobSha": "41919e55d4c66396fb433dda64cb9a2ecaf8b00b"
+        }
+      ],
+      "visualBrief": "Dojo tile floor, teal-robed Kwon with broom and inspection slips, identical coffee rings appearing behind him.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Dojo tile floor, teal-robed Kwon with broom and inspection slips, identical coffee rings appearing behind him.\n\nCOMPOSITION: Establishing narrative tableau that shows the initiating problem, with the protagonist as the focus. Visually readable without words.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Custodian Kwon: Teal gi, yellow belt, glasses, broom, gloves, tiny dustpan pouch, slips marked with an X. Precise custodian, distinct from uniformed Janitor Joe.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Inspection report with danger versus harmless dirt classifications. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "008-chapter-1",
+      "campaignId": "campaign-008",
+      "sceneType": "encounter",
+      "title": "The Mop Wars: Overtime Edition",
+      "assetPath": "campaigns/008/008-chapter-1.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-008",
+          "name": "Custodian Kwon",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/custodian-kwon.webp",
+          "repositoryPath": "app/assets/fighters/custodian-kwon.webp",
+          "localFilename": "custodian-kwon.webp",
+          "gitBlobSha": "41919e55d4c66396fb433dda64cb9a2ecaf8b00b"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-017",
+          "name": "Janitor Joe",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/janitor-joe.webp",
+          "repositoryPath": "app/assets/fighters/janitor-joe.webp",
+          "localFilename": "janitor-joe.webp",
+          "gitBlobSha": "f3a8d4f52bf789558cfddea306a7804ce50b714d"
+        }
+      ],
+      "visualBrief": "Maintenance hallway, Joe with mop and wet-floor sign, Kwon with broom and inspection slip, repeating stains.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Maintenance hallway, Joe with mop and wet-floor sign, Kwon with broom and inspection slip, repeating stains.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Custodian Kwon: Teal gi, yellow belt, glasses, broom, gloves, tiny dustpan pouch, slips marked with an X. Precise custodian, distinct from uniformed Janitor Joe.\n- Janitor Joe: Blue work uniform with JOE name tag, keys, rag, mop, boots, CLEAN HANDS / DIRTY FIGHTS sign. Not a monk in disguise.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Inspection report with danger versus harmless dirt classifications. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "008-chapter-2",
+      "campaignId": "campaign-008",
+      "sceneType": "encounter",
+      "title": "The Salvage Tribunal",
+      "assetPath": "campaigns/008/008-chapter-2.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-008",
+          "name": "Custodian Kwon",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/custodian-kwon.webp",
+          "repositoryPath": "app/assets/fighters/custodian-kwon.webp",
+          "localFilename": "custodian-kwon.webp",
+          "gitBlobSha": "41919e55d4c66396fb433dda64cb9a2ecaf8b00b"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-015",
+          "name": "Honorable Trash Panda",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/honorable-trash-panda.webp",
+          "repositoryPath": "app/assets/fighters/honorable-trash-panda.webp",
+          "localFilename": "honorable-trash-panda.webp",
+          "gitBlobSha": "83f0c06453206bc46efc462607472a8ba3402e1a"
+        }
+      ],
+      "visualBrief": "Recycling alcove, raccoon martial artist and Kwon, two sorted crates, cracked mug on safe shelf.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Recycling alcove, raccoon martial artist and Kwon, two sorted crates, cracked mug on safe shelf.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Custodian Kwon: Teal gi, yellow belt, glasses, broom, gloves, tiny dustpan pouch, slips marked with an X. Precise custodian, distinct from uniformed Janitor Joe.\n- Honorable Trash Panda: Actual raccoon in white gi and black belt, ringed tail, natural mask and little grasping paws.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Inspection report with danger versus harmless dirt classifications. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "008-chapter-3",
+      "campaignId": "campaign-008",
+      "sceneType": "encounter",
+      "title": "A Glitter Exception",
+      "assetPath": "campaigns/008/008-chapter-3.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-008",
+          "name": "Custodian Kwon",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/custodian-kwon.webp",
+          "repositoryPath": "app/assets/fighters/custodian-kwon.webp",
+          "localFilename": "custodian-kwon.webp",
+          "gitBlobSha": "41919e55d4c66396fb433dda64cb9a2ecaf8b00b"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-013",
+          "name": "Glitterpunch",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/glitterpunch.webp",
+          "repositoryPath": "app/assets/fighters/glitterpunch.webp",
+          "localFilename": "glitterpunch.webp",
+          "gitBlobSha": "44e78827e29158c4d8bb25be21462cf2303a00dc"
+        }
+      ],
+      "visualBrief": "Contained stage test square, gold-and-pink Glitterpunch, Kwon with broom, bright glitter confined to marked area.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Contained stage test square, gold-and-pink Glitterpunch, Kwon with broom, bright glitter confined to marked area.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Custodian Kwon: Teal gi, yellow belt, glasses, broom, gloves, tiny dustpan pouch, slips marked with an X. Precise custodian, distinct from uniformed Janitor Joe.\n- Glitterpunch: Gold glitter gloves, huge sparkling ponytail, pink bow and star accents. The glitter is a supernatural persistent contaminant.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Inspection report with danger versus harmless dirt classifications. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "008-ending",
+      "campaignId": "campaign-008",
+      "sceneType": "ending",
+      "title": "Ending",
+      "assetPath": "campaigns/008/008-ending.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "ending"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-008",
+          "name": "Custodian Kwon",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/custodian-kwon.webp",
+          "repositoryPath": "app/assets/fighters/custodian-kwon.webp",
+          "localFilename": "custodian-kwon.webp",
+          "gitBlobSha": "41919e55d4c66396fb433dda64cb9a2ecaf8b00b"
+        }
+      ],
+      "visualBrief": "Clean dojo floor with one deliberate scuff, Kwon proudly beside broom and old class photograph.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Clean dojo floor with one deliberate scuff, Kwon proudly beside broom and old class photograph.\n\nCOMPOSITION: Warm, ironic closing tableau emphasizing the changed situation and visual payoff. Keep the protagonist recognizable and the key prop prominent.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Custodian Kwon: Teal gi, yellow belt, glasses, broom, gloves, tiny dustpan pouch, slips marked with an X. Precise custodian, distinct from uniformed Janitor Joe.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Inspection report with danger versus harmless dirt classifications. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    }
+  ],
+  "scriptCounts": {
+    "encounters": 3,
+    "artPrompts": 5,
+    "newOpponentDialogue": 12,
+    "existingHeroDialogue": 11,
+    "totalDialogueCues": 26,
+    "narrativeCues": 8,
+    "totalBeats": 34,
+    "newHeroDialogue": 3
+  },
+  "rewardStatus": "Proposed character foil, no gameplay bonus; approval and implementation required.",
+  "presentation": {
+    "id": "presentation-008",
+    "style": "Inspection report with danger versus harmless dirt classifications.",
+    "assetPolicy": "text_and_existing_portraits_first",
+    "useExistingSceneArt": true,
+    "requiredNewImages": 0,
+    "intertitles": {
+      "opening": "Initial finding: multiplying messes",
+      "nodes": {
+        "008-chapter-1": "Finding 1 · The Mop Wars: Overtime Edition",
+        "008-chapter-2": "Finding 2 · The Salvage Tribunal",
+        "008-chapter-3": "Finding 3 · A Glitter Exception"
+      },
+      "ending": "Final finding: clean enough",
+      "postCredits": "Inspection of learning."
+    },
+    "allowSkip": true,
+    "respectReducedMotion": true,
+    "mode": "shared_story_runner_theme",
+    "mechanicalEffect": false,
+    "templateId": "inspection"
+  },
+  "postCredits": {
+    "id": "008-post-credits",
+    "unlock": {
+      "kind": "campaign_completed",
+      "fighterId": "DDB-CHR-CORE-008"
+    },
+    "optional": true,
+    "replayable": true,
+    "imageId": "008-ending",
+    "fallback": "existing_portrait_and_text",
+    "beats": [
+      {
+        "id": "008-post-credits-01",
+        "speakerId": null,
+        "kind": "narration",
+        "text": "A learner spills water, wipes it up, and asks if it passed. Kwon ticks the box that says LEARNED SOMETHING.",
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      }
+    ],
+    "newArtworkRequired": false,
+    "relatedCaseFileIds": [
+      "case-night-shift"
+    ]
+  },
+  "rewardContract": {
+    "status": "proposed_cosmetic_only",
+    "existingRewardLabel": "Character foil (proposed; no gameplay bonus)",
+    "grantOnce": true,
+    "unlockOn": "final_victory_committed",
+    "requiresEngineApproval": true,
+    "gameplayBonus": false
+  },
+  "caseFileIds": [
+    "case-night-shift"
+  ],
+  "caseClues": [
+    {
+      "caseFileId": "case-night-shift",
+      "incidentId": "incident-night-shift",
+      "nodeId": "008-chapter-1",
+      "accountId": "incident-night-shift-account-008",
+      "unlock": {
+        "kind": "campaign_node_completed",
+        "fighterId": "DDB-CHR-CORE-008",
+        "nodeId": "008-chapter-1"
+      },
+      "presentation": "optional_text_clue_after_win",
+      "newArtworkRequired": false
+    }
+  ]
+}

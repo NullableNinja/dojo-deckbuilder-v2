@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "browser": "Chromium",
+  "fighterCount": 41,
+  "tabsPerFighterTested": [
+    "personal",
+    "banter",
+    "reactive",
+    "lore",
+    "campaign",
+    "art",
+    "json"
+  ],
+  "globalViews": [
+    "caseIndex",
+    "planIndex"
+  ],
+  "mobileWidth": 390,
+  "runtimeErrors": 0,
+  "remoteArt": "blocked during test",
+  "localFileNavigation": "blocked by environment; HTML tested via set_content"
+}

@@ -1,0 +1,575 @@
+{
+  "pass": true,
+  "count": 71,
+  "method": "WebP decode to PNG; original dimensions and decoded pixels preserved",
+  "cards": [
+    {
+      "id": "DDB-ATK-CORE-001",
+      "source": "app/assets/cards/attacks/ddb-atk-core-001_aftermarket-uppercut.webp",
+      "output": "output/originals/DDB-ATK-CORE-001__aftermarket-uppercut__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-002",
+      "source": "app/assets/cards/attacks/ddb-atk-core-002_aisle-seven-sweep.webp",
+      "output": "output/originals/DDB-ATK-CORE-002__aisle-seven-sweep__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-003",
+      "source": "app/assets/cards/attacks/ddb-atk-core-003_ankle-invoice.webp",
+      "output": "output/originals/DDB-ATK-CORE-003__ankle-invoice__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-004",
+      "source": "app/assets/cards/attacks/ddb-atk-core-004_axe-kick.webp",
+      "output": "output/originals/DDB-ATK-CORE-004__axe-kick__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-005",
+      "source": "app/assets/cards/attacks/ddb-atk-core-005_back-kick.webp",
+      "output": "output/originals/DDB-ATK-CORE-005__back-kick__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-006",
+      "source": "app/assets/cards/attacks/ddb-atk-core-006_backfist.webp",
+      "output": "output/originals/DDB-ATK-CORE-006__backfist__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-007",
+      "source": "app/assets/cards/attacks/ddb-atk-core-007_backleg-side-turning-side.webp",
+      "output": "output/originals/DDB-ATK-CORE-007__backleg-side-turning-side__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-008",
+      "source": "app/assets/cards/attacks/ddb-atk-core-008_budget-cut-backfist.webp",
+      "output": "output/originals/DDB-ATK-CORE-008__budget-cut-backfist__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-009",
+      "source": "app/assets/cards/attacks/ddb-atk-core-009_centerline-breaker.webp",
+      "output": "output/originals/DDB-ATK-CORE-009__centerline-breaker__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-010",
+      "source": "app/assets/cards/attacks/ddb-atk-core-010_certified-palm-stamp.webp",
+      "output": "output/originals/DDB-ATK-CORE-010__certified-palm-stamp__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-011",
+      "source": "app/assets/cards/attacks/ddb-atk-core-011_courtesy-counter-knee.webp",
+      "output": "output/originals/DDB-ATK-CORE-011__courtesy-counter-knee__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-012",
+      "source": "app/assets/cards/attacks/ddb-atk-core-012_courtesy-notice-knee.webp",
+      "output": "output/originals/DDB-ATK-CORE-012__courtesy-notice-knee__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-013",
+      "source": "app/assets/cards/attacks/ddb-atk-core-013_defensive-front-kick.webp",
+      "output": "output/originals/DDB-ATK-CORE-013__defensive-front-kick__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-014",
+      "source": "app/assets/cards/attacks/ddb-atk-core-014_defensive-side-kick.webp",
+      "output": "output/originals/DDB-ATK-CORE-014__defensive-side-kick__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-015",
+      "source": "app/assets/cards/attacks/ddb-atk-core-015_discount-dim-mak.webp",
+      "output": "output/originals/DDB-ATK-CORE-015__discount-dim-mak__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-016",
+      "source": "app/assets/cards/attacks/ddb-atk-core-016_double-punch.webp",
+      "output": "output/originals/DDB-ATK-CORE-016__double-punch__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-017",
+      "source": "app/assets/cards/attacks/ddb-atk-core-017_dragon-tail-sweep.webp",
+      "output": "output/originals/DDB-ATK-CORE-017__dragon-tail-sweep__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-018",
+      "source": "app/assets/cards/attacks/ddb-atk-core-018_emotional-support-headbutt.webp",
+      "output": "output/originals/DDB-ATK-CORE-018__emotional-support-headbutt__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-019",
+      "source": "app/assets/cards/attacks/ddb-atk-core-019_escalator-dropkick.webp",
+      "output": "output/originals/DDB-ATK-CORE-019__escalator-dropkick__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-020",
+      "source": "app/assets/cards/attacks/ddb-atk-core-020_fire-drill-feint.webp",
+      "output": "output/originals/DDB-ATK-CORE-020__fire-drill-feint__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-021",
+      "source": "app/assets/cards/attacks/ddb-atk-core-021_fire-exit-flying-elbow.webp",
+      "output": "output/originals/DDB-ATK-CORE-021__fire-exit-flying-elbow__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-022",
+      "source": "app/assets/cards/attacks/ddb-atk-core-022_flying-front-kick.webp",
+      "output": "output/originals/DDB-ATK-CORE-022__flying-front-kick__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-023",
+      "source": "app/assets/cards/attacks/ddb-atk-core-023_flying-knee.webp",
+      "output": "output/originals/DDB-ATK-CORE-023__flying-knee__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-024",
+      "source": "app/assets/cards/attacks/ddb-atk-core-024_flying-spin-crescent-kick.webp",
+      "output": "output/originals/DDB-ATK-CORE-024__flying-spin-crescent-kick__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-025",
+      "source": "app/assets/cards/attacks/ddb-atk-core-025_front-jab.webp",
+      "output": "output/originals/DDB-ATK-CORE-025__front-jab__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-026",
+      "source": "app/assets/cards/attacks/ddb-atk-core-026_front-ridgehand.webp",
+      "output": "output/originals/DDB-ATK-CORE-026__front-ridgehand__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-027",
+      "source": "app/assets/cards/attacks/ddb-atk-core-027_hammerfist.webp",
+      "output": "output/originals/DDB-ATK-CORE-027__hammerfist__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-028",
+      "source": "app/assets/cards/attacks/ddb-atk-core-028_helmet-check.webp",
+      "output": "output/originals/DDB-ATK-CORE-028__helmet-check__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-029",
+      "source": "app/assets/cards/attacks/ddb-atk-core-029_hook-kick.webp",
+      "output": "output/originals/DDB-ATK-CORE-029__hook-kick__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-030",
+      "source": "app/assets/cards/attacks/ddb-atk-core-030_hook-punch.webp",
+      "output": "output/originals/DDB-ATK-CORE-030__hook-punch__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-031",
+      "source": "app/assets/cards/attacks/ddb-atk-core-031_horizontal-elbow.webp",
+      "output": "output/originals/DDB-ATK-CORE-031__horizontal-elbow__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-032",
+      "source": "app/assets/cards/attacks/ddb-atk-core-032_inside-crescent-kick.webp",
+      "output": "output/originals/DDB-ATK-CORE-032__inside-crescent-kick__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-033",
+      "source": "app/assets/cards/attacks/ddb-atk-core-033_knee-strike.webp",
+      "output": "output/originals/DDB-ATK-CORE-033__knee-strike__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-034",
+      "source": "app/assets/cards/attacks/ddb-atk-core-034_knifehand-strike.webp",
+      "output": "output/originals/DDB-ATK-CORE-034__knifehand-strike__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-035",
+      "source": "app/assets/cards/attacks/ddb-atk-core-035_liver-shot.webp",
+      "output": "output/originals/DDB-ATK-CORE-035__liver-shot__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-036",
+      "source": "app/assets/cards/attacks/ddb-atk-core-036_loading-dock-lunge.webp",
+      "output": "output/originals/DDB-ATK-CORE-036__loading-dock-lunge__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-037",
+      "source": "app/assets/cards/attacks/ddb-atk-core-037_mall-ninja-flying-side-kick.webp",
+      "output": "output/originals/DDB-ATK-CORE-037__mall-ninja-flying-side-kick__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-038",
+      "source": "app/assets/cards/attacks/ddb-atk-core-038_outside-crescent-kick.webp",
+      "output": "output/originals/DDB-ATK-CORE-038__outside-crescent-kick__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-039",
+      "source": "app/assets/cards/attacks/ddb-atk-core-039_overhand-right.webp",
+      "output": "output/originals/DDB-ATK-CORE-039__overhand-right__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-040",
+      "source": "app/assets/cards/attacks/ddb-atk-core-040_overtime-open-palm.webp",
+      "output": "output/originals/DDB-ATK-CORE-040__overtime-open-palm__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-041",
+      "source": "app/assets/cards/attacks/ddb-atk-core-041_palm-heel-strike.webp",
+      "output": "output/originals/DDB-ATK-CORE-041__palm-heel-strike__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-042",
+      "source": "app/assets/cards/attacks/ddb-atk-core-042_pop-up-roundhouse-kick.webp",
+      "output": "output/originals/DDB-ATK-CORE-042__pop-up-roundhouse-kick__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-043",
+      "source": "app/assets/cards/attacks/ddb-atk-core-043_punch-clock-uppercut.webp",
+      "output": "output/originals/DDB-ATK-CORE-043__punch-clock-uppercut__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-044",
+      "source": "app/assets/cards/attacks/ddb-atk-core-044_question-mark-kick.webp",
+      "output": "output/originals/DDB-ATK-CORE-044__question-mark-kick__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-045",
+      "source": "app/assets/cards/attacks/ddb-atk-core-045_rear-hand-punch.webp",
+      "output": "output/originals/DDB-ATK-CORE-045__rear-hand-punch__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-046",
+      "source": "app/assets/cards/attacks/ddb-atk-core-046_rear-thrust-kick.webp",
+      "output": "output/originals/DDB-ATK-CORE-046__rear-thrust-kick__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-047",
+      "source": "app/assets/cards/attacks/ddb-atk-core-047_receipt-roll-jab.webp",
+      "output": "output/originals/DDB-ATK-CORE-047__receipt-roll-jab__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-048",
+      "source": "app/assets/cards/attacks/ddb-atk-core-048_refundable-elbow.webp",
+      "output": "output/originals/DDB-ATK-CORE-048__refundable-elbow__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-049",
+      "source": "app/assets/cards/attacks/ddb-atk-core-049_reverse-punch.webp",
+      "output": "output/originals/DDB-ATK-CORE-049__reverse-punch__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-050",
+      "source": "app/assets/cards/attacks/ddb-atk-core-050_roundhouse-kick.webp",
+      "output": "output/originals/DDB-ATK-CORE-050__roundhouse-kick__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-051",
+      "source": "app/assets/cards/attacks/ddb-atk-core-051_second-opinion-straight.webp",
+      "output": "output/originals/DDB-ATK-CORE-051__second-opinion-straight__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-052",
+      "source": "app/assets/cards/attacks/ddb-atk-core-052_side-kick.webp",
+      "output": "output/originals/DDB-ATK-CORE-052__side-kick__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-053",
+      "source": "app/assets/cards/attacks/ddb-atk-core-053_snap-front-kick.webp",
+      "output": "output/originals/DDB-ATK-CORE-053__snap-front-kick__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-054",
+      "source": "app/assets/cards/attacks/ddb-atk-core-054_spinning-backfist.webp",
+      "output": "output/originals/DDB-ATK-CORE-054__spinning-backfist__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-055",
+      "source": "app/assets/cards/attacks/ddb-atk-core-055_spinning-elbow.webp",
+      "output": "output/originals/DDB-ATK-CORE-055__spinning-elbow__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-056",
+      "source": "app/assets/cards/attacks/ddb-atk-core-056_spinning-hook-kick.webp",
+      "output": "output/originals/DDB-ATK-CORE-056__spinning-hook-kick__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-057",
+      "source": "app/assets/cards/attacks/ddb-atk-core-057_superman-punch.webp",
+      "output": "output/originals/DDB-ATK-CORE-057__superman-punch__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-058",
+      "source": "app/assets/cards/attacks/ddb-atk-core-058_swan-kick.webp",
+      "output": "output/originals/DDB-ATK-CORE-058__swan-kick__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-059",
+      "source": "app/assets/cards/attacks/ddb-atk-core-059_switching-axe-kick.webp",
+      "output": "output/originals/DDB-ATK-CORE-059__switching-axe-kick__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-060",
+      "source": "app/assets/cards/attacks/ddb-atk-core-060_teep-push-kick.webp",
+      "output": "output/originals/DDB-ATK-CORE-060__teep-push-kick__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-061",
+      "source": "app/assets/cards/attacks/ddb-atk-core-061_the-blitz.webp",
+      "output": "output/originals/DDB-ATK-CORE-061__the-blitz__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-062",
+      "source": "app/assets/cards/attacks/ddb-atk-core-062_three-gate-tour.webp",
+      "output": "output/originals/DDB-ATK-CORE-062__three-gate-tour__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-063",
+      "source": "app/assets/cards/attacks/ddb-atk-core-063_three-stamp-roundhouse.webp",
+      "output": "output/originals/DDB-ATK-CORE-063__three-stamp-roundhouse__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-064",
+      "source": "app/assets/cards/attacks/ddb-atk-core-064_tornado-crescent-kick.webp",
+      "output": "output/originals/DDB-ATK-CORE-064__tornado-crescent-kick__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-065",
+      "source": "app/assets/cards/attacks/ddb-atk-core-065_tornado-round-kick.webp",
+      "output": "output/originals/DDB-ATK-CORE-065__tornado-round-kick__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-066",
+      "source": "app/assets/cards/attacks/ddb-atk-core-066_triple-round-kick.webp",
+      "output": "output/originals/DDB-ATK-CORE-066__triple-round-kick__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-067",
+      "source": "app/assets/cards/attacks/ddb-atk-core-067_turning-side-kick.webp",
+      "output": "output/originals/DDB-ATK-CORE-067__turning-side-kick__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-068",
+      "source": "app/assets/cards/attacks/ddb-atk-core-068_turnstile-side-kick.webp",
+      "output": "output/originals/DDB-ATK-CORE-068__turnstile-side-kick__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-069",
+      "source": "app/assets/cards/attacks/ddb-atk-core-069_uppercut.webp",
+      "output": "output/originals/DDB-ATK-CORE-069__uppercut__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-070",
+      "source": "app/assets/cards/attacks/ddb-atk-core-070_upward-elbow.webp",
+      "output": "output/originals/DDB-ATK-CORE-070__upward-elbow__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-ATK-CORE-071",
+      "source": "app/assets/cards/attacks/ddb-atk-core-071_wheel-kick.webp",
+      "output": "output/originals/DDB-ATK-CORE-071__wheel-kick__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    }
+  ]
+}

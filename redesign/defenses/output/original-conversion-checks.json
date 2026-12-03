@@ -1,0 +1,407 @@
+{
+  "pass": true,
+  "count": 50,
+  "method": "WebP decode to PNG; original dimensions and decoded pixels preserved",
+  "cards": [
+    {
+      "id": "DDB-DEF-CORE-001",
+      "source": "app/assets/cards/defenses/ddb-def-core-001_accordion-folder-guard.webp",
+      "output": "output/originals/DDB-DEF-CORE-001__accordion-folder-guard__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-002",
+      "source": "app/assets/cards/defenses/ddb-def-core-002_after-hours-counterform.webp",
+      "output": "output/originals/DDB-DEF-CORE-002__after-hours-counterform__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-003",
+      "source": "app/assets/cards/defenses/ddb-def-core-003_blue-belt-inventory-audit.webp",
+      "output": "output/originals/DDB-DEF-CORE-003__blue-belt-inventory-audit__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-004",
+      "source": "app/assets/cards/defenses/ddb-def-core-004_bob-and-weave.webp",
+      "output": "output/originals/DDB-DEF-CORE-004__bob-and-weave__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-005",
+      "source": "app/assets/cards/defenses/ddb-def-core-005_bong-sao.webp",
+      "output": "output/originals/DDB-DEF-CORE-005__bong-sao__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-006",
+      "source": "app/assets/cards/defenses/ddb-def-core-006_bus-shelter-slip.webp",
+      "output": "output/originals/DDB-DEF-CORE-006__bus-shelter-slip__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-007",
+      "source": "app/assets/cards/defenses/ddb-def-core-007_calculated-flinch.webp",
+      "output": "output/originals/DDB-DEF-CORE-007__calculated-flinch__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-008",
+      "source": "app/assets/cards/defenses/ddb-def-core-008_catch-and-sweep.webp",
+      "output": "output/originals/DDB-DEF-CORE-008__catch-and-sweep__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-009",
+      "source": "app/assets/cards/defenses/ddb-def-core-009_clipboard-cover.webp",
+      "output": "output/originals/DDB-DEF-CORE-009__clipboard-cover__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-010",
+      "source": "app/assets/cards/defenses/ddb-def-core-010_cross-block-x-block.webp",
+      "output": "output/originals/DDB-DEF-CORE-010__cross-block-x-block__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-011",
+      "source": "app/assets/cards/defenses/ddb-def-core-011_do-not-enter-stance.webp",
+      "output": "output/originals/DDB-DEF-CORE-011__do-not-enter-stance__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-012",
+      "source": "app/assets/cards/defenses/ddb-def-core-012_double-forearm-guard.webp",
+      "output": "output/originals/DDB-DEF-CORE-012__double-forearm-guard__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-013",
+      "source": "app/assets/cards/defenses/ddb-def-core-013_downward-block-gedan-barai.webp",
+      "output": "output/originals/DDB-DEF-CORE-013__downward-block-gedan-barai__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-014",
+      "source": "app/assets/cards/defenses/ddb-def-core-014_emergency-turtling.webp",
+      "output": "output/originals/DDB-DEF-CORE-014__emergency-turtling__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-015",
+      "source": "app/assets/cards/defenses/ddb-def-core-015_evade-and-pivot.webp",
+      "output": "output/originals/DDB-DEF-CORE-015__evade-and-pivot__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-016",
+      "source": "app/assets/cards/defenses/ddb-def-core-016_final-notice-shell.webp",
+      "output": "output/originals/DDB-DEF-CORE-016__final-notice-shell__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-017",
+      "source": "app/assets/cards/defenses/ddb-def-core-017_folding-screen.webp",
+      "output": "output/originals/DDB-DEF-CORE-017__folding-screen__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-018",
+      "source": "app/assets/cards/defenses/ddb-def-core-018_forearm-frame.webp",
+      "output": "output/originals/DDB-DEF-CORE-018__forearm-frame__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-019",
+      "source": "app/assets/cards/defenses/ddb-def-core-019_form-triplicate-parry.webp",
+      "output": "output/originals/DDB-DEF-CORE-019__form-triplicate-parry__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-020",
+      "source": "app/assets/cards/defenses/ddb-def-core-020_hip-escape-shrimp.webp",
+      "output": "output/originals/DDB-DEF-CORE-020__hip-escape-shrimp__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-021",
+      "source": "app/assets/cards/defenses/ddb-def-core-021_inside-block-uchi-uke.webp",
+      "output": "output/originals/DDB-DEF-CORE-021__inside-block-uchi-uke__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-022",
+      "source": "app/assets/cards/defenses/ddb-def-core-022_inspection-grade-head-tilt.webp",
+      "output": "output/originals/DDB-DEF-CORE-022__inspection-grade-head-tilt__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-023",
+      "source": "app/assets/cards/defenses/ddb-def-core-023_jam-the-kick.webp",
+      "output": "output/originals/DDB-DEF-CORE-023__jam-the-kick__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-024",
+      "source": "app/assets/cards/defenses/ddb-def-core-024_knee-shield.webp",
+      "output": "output/originals/DDB-DEF-CORE-024__knee-shield__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-025",
+      "source": "app/assets/cards/defenses/ddb-def-core-025_knife-hand-block-shuto-uke.webp",
+      "output": "output/originals/DDB-DEF-CORE-025__knife-hand-block-shuto-uke__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-026",
+      "source": "app/assets/cards/defenses/ddb-def-core-026_long-guard.webp",
+      "output": "output/originals/DDB-DEF-CORE-026__long-guard__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-027",
+      "source": "app/assets/cards/defenses/ddb-def-core-027_lunch-tray-cover.webp",
+      "output": "output/originals/DDB-DEF-CORE-027__lunch-tray-cover__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-028",
+      "source": "app/assets/cards/defenses/ddb-def-core-028_not-the-face.webp",
+      "output": "output/originals/DDB-DEF-CORE-028__not-the-face__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-029",
+      "source": "app/assets/cards/defenses/ddb-def-core-029_office-chair-rollaway.webp",
+      "output": "output/originals/DDB-DEF-CORE-029__office-chair-rollaway__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-030",
+      "source": "app/assets/cards/defenses/ddb-def-core-030_outside-block-soto-uke.webp",
+      "output": "output/originals/DDB-DEF-CORE-030__outside-block-soto-uke__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-031",
+      "source": "app/assets/cards/defenses/ddb-def-core-031_pak-sao.webp",
+      "output": "output/originals/DDB-DEF-CORE-031__pak-sao__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-032",
+      "source": "app/assets/cards/defenses/ddb-def-core-032_parry.webp",
+      "output": "output/originals/DDB-DEF-CORE-032__parry__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-033",
+      "source": "app/assets/cards/defenses/ddb-def-core-033_permit-pending-posture.webp",
+      "output": "output/originals/DDB-DEF-CORE-033__permit-pending-posture__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-034",
+      "source": "app/assets/cards/defenses/ddb-def-core-034_receipt-check-guard.webp",
+      "output": "output/originals/DDB-DEF-CORE-034__receipt-check-guard__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-035",
+      "source": "app/assets/cards/defenses/ddb-def-core-035_rising-block-age-uke.webp",
+      "output": "output/originals/DDB-DEF-CORE-035__rising-block-age-uke__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-036",
+      "source": "app/assets/cards/defenses/ddb-def-core-036_rolling-chair-retreat.webp",
+      "output": "output/originals/DDB-DEF-CORE-036__rolling-chair-retreat__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-037",
+      "source": "app/assets/cards/defenses/ddb-def-core-037_seatbelt-block.webp",
+      "output": "output/originals/DDB-DEF-CORE-037__seatbelt-block__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-038",
+      "source": "app/assets/cards/defenses/ddb-def-core-038_sensei-said-hands-up.webp",
+      "output": "output/originals/DDB-DEF-CORE-038__sensei-said-hands-up__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-039",
+      "source": "app/assets/cards/defenses/ddb-def-core-039_shell-guard.webp",
+      "output": "output/originals/DDB-DEF-CORE-039__shell-guard__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-040",
+      "source": "app/assets/cards/defenses/ddb-def-core-040_shin-check.webp",
+      "output": "output/originals/DDB-DEF-CORE-040__shin-check__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-041",
+      "source": "app/assets/cards/defenses/ddb-def-core-041_shoulder-roll.webp",
+      "output": "output/originals/DDB-DEF-CORE-041__shoulder-roll__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-042",
+      "source": "app/assets/cards/defenses/ddb-def-core-042_slip.webp",
+      "output": "output/originals/DDB-DEF-CORE-042__slip__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-043",
+      "source": "app/assets/cards/defenses/ddb-def-core-043_sprawl.webp",
+      "output": "output/originals/DDB-DEF-CORE-043__sprawl__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-044",
+      "source": "app/assets/cards/defenses/ddb-def-core-044_step-back.webp",
+      "output": "output/originals/DDB-DEF-CORE-044__step-back__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-045",
+      "source": "app/assets/cards/defenses/ddb-def-core-045_swan-wing-guard.webp",
+      "output": "output/originals/DDB-DEF-CORE-045__swan-wing-guard__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-046",
+      "source": "app/assets/cards/defenses/ddb-def-core-046_tan-sao.webp",
+      "output": "output/originals/DDB-DEF-CORE-046__tan-sao__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-047",
+      "source": "app/assets/cards/defenses/ddb-def-core-047_technical-stand-up.webp",
+      "output": "output/originals/DDB-DEF-CORE-047__technical-stand-up__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-048",
+      "source": "app/assets/cards/defenses/ddb-def-core-048_the-ancient-art-of-no-you.webp",
+      "output": "output/originals/DDB-DEF-CORE-048__the-ancient-art-of-no-you__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-049",
+      "source": "app/assets/cards/defenses/ddb-def-core-049_two-handrail-tuck.webp",
+      "output": "output/originals/DDB-DEF-CORE-049__two-handrail-tuck__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    },
+    {
+      "id": "DDB-DEF-CORE-050",
+      "source": "app/assets/cards/defenses/ddb-def-core-050_witness-protection-stance.webp",
+      "output": "output/originals/DDB-DEF-CORE-050__witness-protection-stance__original.png",
+      "width": 550,
+      "height": 750,
+      "pixelsPreserved": true
+    }
+  ]
+}

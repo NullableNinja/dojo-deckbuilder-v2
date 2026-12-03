@@ -1,0 +1,104 @@
+{
+  "pass": true,
+  "rendered": [
+    {
+      "id": "DDB-ATK-CORE-042",
+      "category": "Attack",
+      "front": {
+        "file": "output/rebuilt/DDB-ATK-CORE-042__pop-up-roundhouse__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 224.015625
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-ATK-CORE-042__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 224.015625
+      }
+    },
+    {
+      "id": "DDB-ATK-CORE-043",
+      "category": "Attack",
+      "front": {
+        "file": "output/rebuilt/DDB-ATK-CORE-043__punch-clock-uppercut__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 224.015625
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-ATK-CORE-043__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 224.015625
+      }
+    },
+    {
+      "id": "DDB-ATK-CORE-046",
+      "category": "Attack",
+      "front": {
+        "file": "output/rebuilt/DDB-ATK-CORE-046__return-address-thrust__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 228.609375
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-ATK-CORE-046__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 228.609375
+      }
+    },
+    {
+      "id": "DDB-ATK-CORE-051",
+      "category": "Attack",
+      "front": {
+        "file": "output/rebuilt/DDB-ATK-CORE-051__second-opinion-straight__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 228.609375
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-ATK-CORE-051__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 228.609375
+      }
+    },
+    {
+      "id": "DDB-ATK-CORE-052",
+      "category": "Attack",
+      "front": {
+        "file": "output/rebuilt/DDB-ATK-CORE-052__partition-side-kick__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 240.75
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-ATK-CORE-052__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 240.75
+      }
+    },
+    {
+      "id": "DDB-ATK-CORE-055",
+      "category": "Attack",
+      "front": {
+        "file": "output/rebuilt/DDB-ATK-CORE-055__office-chair-elbow__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 207.28125
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-ATK-CORE-055__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 207.28125
+      }
+    }
+  ],
+  "baselines": [],
+  "failures": [],
+  "mode": "Actual card-face and comparison PNG export; no gameplay simulation"
+}

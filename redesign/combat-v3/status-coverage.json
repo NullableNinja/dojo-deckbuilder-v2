@@ -1,0 +1,213 @@
+{
+  "scope": "current ordinary-Market proposals",
+  "statuses": {
+    "Ink Blot": {
+      "printedApplicationCandidates": 21,
+      "catalogIds": [
+        "DDB-ATK-CORE-010",
+        "DDB-ATK-CORE-025",
+        "DDB-ATK-CORE-042",
+        "DDB-ATK-CORE-046",
+        "DDB-ATK-PPR-011",
+        "DDB-CON-CORE-009",
+        "DDB-CON-CORE-018",
+        "DDB-CON-CORE-026",
+        "DDB-CON-CORE-037",
+        "DDB-CON-CORE-043",
+        "DDB-CON-PPR-001",
+        "DDB-DEF-CORE-007",
+        "DDB-DEF-CORE-019",
+        "DDB-DEF-CORE-034",
+        "DDB-KAT-CORE-039",
+        "DDB-WPN-CORE-012",
+        "DDB-WPN-CORE-032",
+        "DDB-WPN-CORE-040",
+        "DDB-WPN-CORE-047",
+        "DDB-WPN-CORE-054",
+        "DDB-WPN-PPR-001"
+      ],
+      "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
+    },
+    "Scorch": {
+      "printedApplicationCandidates": 16,
+      "catalogIds": [
+        "DDB-ATK-CORE-020",
+        "DDB-ATK-CORE-033",
+        "DDB-ATK-CORE-043",
+        "DDB-ATK-CORE-065",
+        "DDB-ATK-PPR-001",
+        "DDB-CON-CORE-038",
+        "DDB-CON-CORE-042",
+        "DDB-CON-CORE-052",
+        "DDB-DEF-CORE-039",
+        "DDB-DEF-CORE-043",
+        "DDB-KAT-CORE-007",
+        "DDB-KAT-CORE-052",
+        "DDB-WPN-CORE-021",
+        "DDB-WPN-CORE-029",
+        "DDB-WPN-CORE-046",
+        "DDB-WPN-CORE-061"
+      ],
+      "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
+    },
+    "Laminate": {
+      "printedApplicationCandidates": 10,
+      "catalogIds": [
+        "DDB-ATK-CORE-067",
+        "DDB-ATK-PPR-002",
+        "DDB-CON-CORE-014",
+        "DDB-CON-CORE-030",
+        "DDB-CON-CORE-031",
+        "DDB-DEF-CORE-017",
+        "DDB-KAT-CORE-020",
+        "DDB-WPN-CORE-019",
+        "DDB-WPN-CORE-049",
+        "DDB-WPN-CORE-053"
+      ],
+      "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
+    },
+    "Stapled": {
+      "printedApplicationCandidates": 13,
+      "catalogIds": [
+        "DDB-ATK-CORE-012",
+        "DDB-ATK-CORE-017",
+        "DDB-ATK-CORE-027",
+        "DDB-CON-CORE-033",
+        "DDB-CON-CORE-046",
+        "DDB-CON-PPR-003",
+        "DDB-DEF-CORE-011",
+        "DDB-DEF-PPR-001",
+        "DDB-KAT-CORE-026",
+        "DDB-WPN-CORE-003",
+        "DDB-WPN-CORE-030",
+        "DDB-WPN-CORE-050",
+        "DDB-WPN-CORE-057"
+      ],
+      "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
+    },
+    "Denied": {
+      "printedApplicationCandidates": 11,
+      "catalogIds": [
+        "DDB-ATK-PPR-004",
+        "DDB-ATK-PPR-007",
+        "DDB-CON-CORE-009",
+        "DDB-CON-CORE-034",
+        "DDB-CON-CORE-039",
+        "DDB-CON-PPR-003",
+        "DDB-DEF-CORE-032",
+        "DDB-KAT-CORE-004",
+        "DDB-KAT-CORE-036",
+        "DDB-WPN-CORE-045",
+        "DDB-WPN-CORE-051"
+      ],
+      "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
+    },
+    "Paper Cut": {
+      "printedApplicationCandidates": 13,
+      "catalogIds": [
+        "DDB-ATK-CORE-060",
+        "DDB-ATK-PPR-005",
+        "DDB-ATK-PPR-010",
+        "DDB-CON-CORE-004",
+        "DDB-CON-CORE-021",
+        "DDB-CON-CORE-037",
+        "DDB-CON-CORE-055",
+        "DDB-DEF-CORE-025",
+        "DDB-DEF-CORE-040",
+        "DDB-KAT-CORE-018",
+        "DDB-WPN-CORE-006",
+        "DDB-WPN-CORE-056",
+        "DDB-WPN-PPR-002"
+      ],
+      "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
+    },
+    "Wet Floor": {
+      "printedApplicationCandidates": 11,
+      "catalogIds": [
+        "DDB-ATK-CORE-007",
+        "DDB-ATK-CORE-056",
+        "DDB-ATK-PPR-006",
+        "DDB-CON-CORE-002",
+        "DDB-CON-CORE-023",
+        "DDB-CON-CORE-059",
+        "DDB-CON-PPR-005",
+        "DDB-DEF-CORE-013",
+        "DDB-KAT-CORE-043",
+        "DDB-WPN-CORE-014",
+        "DDB-WPN-CORE-052"
+      ],
+      "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
+    },
+    "Barrier": {
+      "printedApplicationCandidates": 19,
+      "catalogIds": [
+        "DDB-ATK-CORE-018",
+        "DDB-ATK-CORE-052",
+        "DDB-CON-CORE-005",
+        "DDB-CON-CORE-010",
+        "DDB-CON-CORE-034",
+        "DDB-CON-CORE-036",
+        "DDB-CON-CORE-043",
+        "DDB-DEF-CORE-003",
+        "DDB-DEF-CORE-018",
+        "DDB-DEF-CORE-028",
+        "DDB-DEF-CORE-036",
+        "DDB-DEF-PPR-002",
+        "DDB-DEQ-CORE-003",
+        "DDB-DEQ-CORE-006",
+        "DDB-KAT-CORE-005",
+        "DDB-KAT-CORE-037",
+        "DDB-KAT-CORE-050",
+        "DDB-WPN-CORE-018",
+        "DDB-WPN-CORE-035"
+      ],
+      "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
+    },
+    "Rush Order": {
+      "printedApplicationCandidates": 18,
+      "catalogIds": [
+        "DDB-ATK-CORE-022",
+        "DDB-ATK-CORE-068",
+        "DDB-CON-CORE-006",
+        "DDB-CON-CORE-015",
+        "DDB-CON-CORE-032",
+        "DDB-CON-CORE-040",
+        "DDB-CON-CORE-043",
+        "DDB-CON-PPR-006",
+        "DDB-DEF-CORE-015",
+        "DDB-DEF-CORE-029",
+        "DDB-KAT-CORE-006",
+        "DDB-KAT-CORE-015",
+        "DDB-KAT-CORE-021",
+        "DDB-KAT-CORE-044",
+        "DDB-WPN-CORE-024",
+        "DDB-WPN-CORE-038",
+        "DDB-WPN-CORE-059",
+        "DDB-WPN-CORE-065"
+      ],
+      "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
+    },
+    "Crumpled": {
+      "printedApplicationCandidates": 15,
+      "catalogIds": [
+        "DDB-ATK-CORE-004",
+        "DDB-ATK-CORE-031",
+        "DDB-ATK-CORE-055",
+        "DDB-ATK-PPR-009",
+        "DDB-CON-CORE-042",
+        "DDB-CON-CORE-051",
+        "DDB-CON-CORE-062",
+        "DDB-DEF-CORE-023",
+        "DDB-DEF-CORE-031",
+        "DDB-KAT-CORE-024",
+        "DDB-KAT-CORE-048",
+        "DDB-WPN-CORE-010",
+        "DDB-WPN-CORE-048",
+        "DDB-WPN-CORE-062",
+        "DDB-WPN-PPR-004"
+      ],
+      "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
+    }
+  },
+  "finalDensityCertified": false
+}

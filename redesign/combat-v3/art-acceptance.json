@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "cards": {
+    "DDB-ATK-CORE-007": {
+      "artFile": "ddb-atk-core-007__art-v3.png",
+      "modelArtIdentity": "de247ef45853b3df56c91b9a4452e92c85cf764c6affafeeefe22e1e1bbfb8b7",
+      "rawSha256": "3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared directly to approved original: adult proportions, white-and-iris eyes, closed expression, angular folded gi and kick/chair/dummy composition preserved. Only small blank cup and pale-blue spill added; no decorative display mat. Replaces rejected chibi-style v2 proposal.",
+      "provenance": "redesign/full-library/art/ddb-atk-core-007__art-v3.json"
+    },
+    "DDB-ATK-CORE-004": {
+      "artFile": "ddb-atk-core-004__art-v3.png",
+      "modelArtIdentity": "918d6593515932af645e30ece7e6baed55458d075660cc0da40ecc722e9a23b5",
+      "rawSha256": "c81f3c9cbe6e1f2a9cc6f079a34c740672975c6134c886476077334512bdd821",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared directly with approved original: Alice proportions, eyes, expression, stance, costume and paper dummy unchanged; added only split shoulder-armor seam and one folded corner. Preserves user-confirmed reference-edit style.",
+      "provenance": "redesign/full-library/art/ddb-atk-core-004__art-v3.json"
+    },
+    "DDB-ATK-CORE-010": {
+      "artFile": "ddb-atk-core-010__art-v3.png",
+      "modelArtIdentity": "7e32d138566da40e68f2638cacb011ecb4309ba2aa335de8258b4b020a3f4731",
+      "rawSha256": "541da47c26289af3d8f349dcdd8b96c28042e35a25e4c143a4e8062429715ba4",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared with approved original: same adult faces, proportions, restrained expressions, pose, folded clothing and paper dummy. Only one ink blot and blue certificate added. Matches user-confirmed reference-edit approach.",
+      "provenance": "redesign/full-library/art/ddb-atk-core-010__art-v3.json"
+    },
+    "DDB-ATK-CORE-012": {
+      "artFile": "ddb-atk-core-012__art-v2.png",
+      "modelArtIdentity": "acb0e9f4a0c80f0350240b676dbc0b8f9be032cc8bbfe280a952e81dd9f853d4",
+      "rawSha256": "92307868cdd27ce92608dea455aa262167d7be6817e5164de2a411815b5c67bb",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared with approved original: identical Alice/Bob faces, adult scale, knee/pad pose, paper folds and palette. Only a blank notice stapled to the existing envelope was added; no style or anatomy drift.",
+      "provenance": "redesign/full-library/art/ddb-atk-core-012__art-v2.json"
+    },
+    "DDB-ATK-CORE-017": {
+      "artFile": "ddb-atk-core-017__art-v2.png",
+      "modelArtIdentity": "3a30c11fb73bd6fd4afaf09e8442c57b19eb525f67b553e26e41fbca2462e639",
+      "rawSha256": "ed5b2c2acbd8b758639bd19e72da7b6625c6bf95bb83a5aa5faa26f3307182ac",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared with approved original: Alice face, scale, low sweeping pose, folds and cable/dummy silhouette retained. Added an intact gray desk gadget and small brass fastener only; no electrical or removed-status imagery.",
+      "provenance": "redesign/full-library/art/ddb-atk-core-017__art-v2.json"
+    },
+    "DDB-ATK-CORE-018": {
+      "artFile": "ddb-atk-core-018__art-v2.png",
+      "modelArtIdentity": "2030139db874a2bfa10de9e7894f7752b236dd7b9405b4190b08c07677cd7abb",
+      "rawSha256": "1afd6b40730bcc479aadbe455cdc0c7cbe37b120fb81331b90fd0df92f09b499",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared with approved original: same Bob/Alice faces, adult scale, gentle headbutt, cushion and paper dummy. Added one curled translucent paper layer for Barrier; no toy/chibi restyling.",
+      "provenance": "redesign/full-library/art/ddb-atk-core-018__art-v2.json"
+    },
+    "DDB-ATK-CORE-020": {
+      "artFile": "ddb-atk-core-020__art-v2.png",
+      "modelArtIdentity": "6b8846536a0181cc2b55254bbd729caac6728bc262f5ab87ba6bf4f3b22c8298",
+      "rawSha256": "eb7118311e3a40a5e8fd86df111bfa9494ede8d9bbb293b0c6e5af840b8381c0",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared with approved original: Bob face, proportions, feint, alarm and paper motion preserved. Added one rust paper ember and browned fold only; restrained Scorch cue, no restyling.",
+      "provenance": "redesign/full-library/art/ddb-atk-core-020__art-v2.json"
+    },
+    "DDB-ATK-CORE-022": {
+      "artFile": "ddb-atk-core-022__art-v2.png",
+      "modelArtIdentity": "4f2c42440510706b345f5b2a3644a2672075ea1d2e6440308dacb823340a8b10",
+      "rawSha256": "bda687be0b99315ce09359ed42ec8e443b1013c335c83643cf01f49564e9d572",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared with approved original: Alice face, adult proportions, airborne kick, dummy, envelope and tray preserved. Added one ivory/teal paper speed strip at the ankle, no extra characters or stage.",
+      "provenance": "redesign/full-library/art/ddb-atk-core-022__art-v2.json"
+    },
+    "DDB-ATK-CORE-025": {
+      "artFile": "ddb-atk-core-025__art-v2.png",
+      "modelArtIdentity": "d1882f58230bad8bdeb5a859484a9c4326ff887b4668c757ecc7ee5bcfc87620",
+      "rawSha256": "98c06f79e91a91d00ef2169203b5f219357cafd23827fa1b28162db8144c7f57",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared with approved original: Alice face, stance, pencil and rough draft sketch preserved. Added one small ink droplet and two compact document trays; consistent established proportions and material lighting.",
+      "provenance": "redesign/full-library/art/ddb-atk-core-025__art-v2.json"
+    },
+    "DDB-ATK-CORE-027": {
+      "artFile": "ddb-atk-core-027__retained-art-v1.png",
+      "modelArtIdentity": "fc64acbb7c8d03195fdec606e426d74846571b0025b245f2c7d998f71341d0be",
+      "rawSha256": "2657478f866d7d9f78e12fbc856517dc232dacff51ed49bfdc13d8b90de252b2",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared directly with current Stapler Hammerfist rules: the already-approved original clearly depicts the Mid-zone staple application and unchanged Alice/dummy identity. No redraw required; retain original pixels. This is retained artwork, not newly generated art.",
+      "method": "Existing approved illustration retained after current-effect inspection; no new generation",
+      "provenance": "redesign/full-library/art/ddb-atk-core-027__retained-art-v1.json"
+    },
+    "DDB-ATK-CORE-031": {
+      "artFile": "ddb-atk-core-031__art-v3.png",
+      "modelArtIdentity": "7290ce6c60297fd9125f6ef650f7177b3003de74e050052743e11e63314078d3",
+      "rawSha256": "e5cedaa7c1e6eec83e71bd31b67969dfc53845cd6052873296b3c231741ade36",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared with approved original: adult Alice identity, elbow pose, desk and dummy retained; one folded face-sheet corner expresses Crumpled. Broad gray background haze has been removed in this v3 correction; separate alpha-ready illustration.",
+      "provenance": "redesign/full-library/art/ddb-atk-core-031__art-v3.json"
+    },
+    "DDB-ATK-CORE-033": {
+      "artFile": "ddb-atk-core-033__art-v2.png",
+      "modelArtIdentity": "74c49f56c7bd1a9f86c1c7e9a60b290ad8d08cd059e3ab88b76154d180b51615",
+      "rawSha256": "17703e83b57a0578c04d29e23bd2f121d4049369bcab1017ccdeabc372e25b2d",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared with approved original: Bob face, adult proportions, knee/pad/table pose and dummy retained. Added only a small warm desk vent and browned practice-sheet corner for Scorch. Clear alpha backdrop, no fire or electrical effects.",
+      "provenance": "redesign/full-library/art/ddb-atk-core-033__art-v2.json"
+    },
+    "DDB-ATK-CORE-042": {
+      "artFile": "ddb-atk-core-042__art-v2.png",
+      "modelArtIdentity": "4e93a6612e432a5e6ead5c67f9cd577c1c3f76a1c10faeb77c859b0e3712d770",
+      "rawSha256": "a565b660424b2e4caa47588c64804617bb77d1373547915fd6b72a6847291ddc",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared with approved original: Alice and pop-up-book roundhouse retain adult scale, expression and cut-paper folds. Added only one ink droplet and one top-hinge sheet; clean alpha.",
+      "method": "included image_gen edit",
+      "provenance": "redesign/full-library/art/ddb-atk-core-042__art-v2.json"
+    },
+    "DDB-ATK-CORE-043": {
+      "artFile": "ddb-atk-core-043__art-v2.png",
+      "modelArtIdentity": "5301a19c2a5fa2a09528a892c87291bd0a6e801aa21cb8ff7a89ea50fa65d13d",
+      "rawSha256": "c9c9a3630468dd0e8e42b694da2da3e943f794ace9b24686ba277c30e41300c8",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared with approved original: Bob face, uppercut, clock, timecards and dummy preserved. Added one browned corner and blank preparation tab. No new lettering or style change.",
+      "method": "included image_gen edit",
+      "provenance": "redesign/full-library/art/ddb-atk-core-043__art-v2.json"
+    },
+    "DDB-ATK-CORE-046": {
+      "artFile": "ddb-atk-core-046__art-v2.png",
+      "modelArtIdentity": "c66b8c8f9b208730dbf6b2cf22db91794fda2176d963e4f6dfc8e535afebedb9",
+      "rawSha256": "99428d54c915b095db6830973a3c0a045deffb05f36264087a88f7d721e4bda5",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared with approved original: Alice face, kick and existing crumpled-envelope/tray interaction preserved. Added only small ink marks on dummy and existing envelope; no new Junk created.",
+      "method": "included image_gen edit",
+      "provenance": "redesign/full-library/art/ddb-atk-core-046__art-v2.json"
+    },
+    "DDB-ATK-CORE-052": {
+      "artFile": "ddb-atk-core-052__retained-art-v1.png",
+      "modelArtIdentity": "e7393419d490d29d00a910b9fa90bbb09ab7059a2d77801a66fa6ed1b40f60f4",
+      "rawSha256": "53ee676f77f093bc471362df769d47eb522acd9d1069a351142e1307c1e4532e",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "The approved original already depicts Bob creating a physical cubicle partition between himself and the target. That directly fits gaining Barrier and ending further Attacks this Yell. Preserve exact original pixels, cast, materials and composition; no new generation needed.",
+      "method": "Existing approved illustration retained after current-effect inspection; no new generation",
+      "provenance": "redesign/full-library/art/ddb-atk-core-052__retained-art-v1.json"
+    },
+    "DDB-ATK-CORE-051": {
+      "artFile": "ddb-atk-core-051__art-v2.png",
+      "modelArtIdentity": "804c1145051f3bc697eb43472584064d4fe44051e98e2d772fa98b421a19215d",
+      "rawSha256": "d3ec33ebc03618c90c091d95bb7e2b2551f575eae2aa04c2bfe7e9c39403c436",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared with approved original: Alice/Bob adult identities, straight punch and two-form selection scene retained. Added one small ink-marked blotting cloth on the sleeve edge for cleansing; no anatomy or style changes.",
+      "method": "included image_gen edit",
+      "provenance": "redesign/full-library/art/ddb-atk-core-051__art-v2.json"
+    },
+    "DDB-ATK-CORE-055": {
+      "artFile": "ddb-atk-core-055__art-v2.png",
+      "modelArtIdentity": "5eafbd31be707d38e417baf1a6c006e51f5c6dbc3afea82a036f4e6c058e5d9b",
+      "rawSha256": "26e6a4cfae865b47f873d75deabadf10a0aa0bc1b77f389a68d187d41ecef001",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared with approved original: Alice face, adult scale, chair/elbow pose and physical hanging gear retained. Added a folded torso corner for Crumpled and slight gear tilt; same paper/felt rendering and clear alpha.",
+      "method": "included image_gen edit",
+      "provenance": "redesign/full-library/art/ddb-atk-core-055__art-v2.json"
+    }
+  },
+  "rejectedStyleExamples": {
+    "DDB-ATK-CORE-004": {
+      "artFile": "ddb-atk-core-004__art-v2.png",
+      "modelArtIdentity": "918d6593515932af645e30ece7e6baed55458d075660cc0da40ecc722e9a23b5",
+      "rawSha256": "177d2a52eb0b538656bab01be67ec3e3267a326a38e027736f9736ec42201792",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Approved: Alice anatomy and outfit, one heel striking cardboard helmet, paper-only dummy, clear Crumpled fold, no text/frame or retired-status imagery.",
+      "provenance": "redesign/full-library/art/ddb-atk-core-004__art-v2.json",
+      "reason": "User flagged the new batch as style drift; held out pending reference-led correction."
+    }
+  }
+}

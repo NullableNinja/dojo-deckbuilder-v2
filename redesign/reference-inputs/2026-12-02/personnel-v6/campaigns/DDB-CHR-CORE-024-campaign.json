@@ -1,0 +1,763 @@
+{
+  "id": "campaign-024",
+  "title": "The Quietest Riot in History",
+  "status": "proposed",
+  "nodes": [
+    {
+      "id": "024-chapter-1",
+      "order": 1,
+      "title": "Silence Versus Comedy",
+      "opponentId": "DDB-CHR-CORE-028",
+      "scene": "Pete is hired to host the interview. Mimen challenges him to perform without interpreting Mimen's gestures on his behalf.",
+      "introLineId": "DDB-CHR-CORE-024-v3-091",
+      "victoryLineId": "DDB-CHR-CORE-024-v3-094",
+      "defeatLineId": "DDB-CHR-CORE-024-v3-097",
+      "requiresNode": null,
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "024-chapter-1",
+        "preMatch": [
+          {
+            "id": "024-chapter-1-setup",
+            "kind": "narration",
+            "text": "Pete sets two stools and a microphone on the stage. Mimen places the microphone in an invisible box.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "024-chapter-1-opponent-intro",
+            "kind": "dialogue",
+            "text": "I can fill five minutes of dead air. The question is whether I should. The answer is probably no.",
+            "speakerId": "DDB-CHR-CORE-028",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "024-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "024-chapter-1-hero-intro",
+            "kind": "dialogue",
+            "text": "(mimes giving Pete a microphone, then gently lowering it)",
+            "speakerId": "DDB-CHR-CORE-024",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-024-v3-091",
+            "delivery": "silent_gesture_or_written_note"
+          },
+          {
+            "id": "024-chapter-1-opponent-followup",
+            "kind": "dialogue",
+            "text": "I promise not to interpret your gestures. That's a difficult promise for a man who narrates his own breakfast.",
+            "speakerId": "DDB-CHR-CORE-028",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "024-chapter-1",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "024-chapter-1-hero-victory",
+            "kind": "dialogue",
+            "text": "(hands Pete a card reading THANK YOU FOR THE QUIET)",
+            "speakerId": "DDB-CHR-CORE-024",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-024-v3-094",
+            "delivery": "silent_gesture_or_written_note"
+          },
+          {
+            "id": "024-chapter-1-opponent-victory",
+            "kind": "dialogue",
+            "text": "Okay. I heard you. Without making you sound like me.",
+            "speakerId": "DDB-CHR-CORE-028",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "024-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "024-chapter-1-hero-payoff",
+            "kind": "dialogue",
+            "text": "(mimes removing a microphone from Pete's mouth, places it in a tiny imaginary museum and locks the door)",
+            "speakerId": "DDB-CHR-CORE-024",
+            "spoiler": true,
+            "delivery": "silent_gesture_or_written_note",
+            "phase": "victory",
+            "campaignNodeId": "024-chapter-1",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "024-chapter-1-advance",
+            "kind": "action",
+            "text": "Pete agrees not to interpret gestures on Mimen's behalf.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "024-chapter-1-hero-defeat",
+            "kind": "dialogue",
+            "text": "(offers Pete an invisible applause sign, points to the consent form)",
+            "speakerId": "DDB-CHR-CORE-024",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-024-v3-097",
+            "delivery": "silent_gesture_or_written_note"
+          },
+          {
+            "id": "024-chapter-1-opponent-defeat",
+            "kind": "dialogue",
+            "text": "Another take. This time I will shut my spectacularly heroic mouth.",
+            "speakerId": "DDB-CHR-CORE-028",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "024-chapter-1",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "024-chapter-2"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "024-chapter-1",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "024-chapter-2",
+      "order": 2,
+      "title": "Behind the Curtain",
+      "opponentId": "DDB-CHR-CORE-025",
+      "scene": "Miss Direction retrieves their old stage contract. Mimen challenges her to help demonstrate the original voluntary performance conditions.",
+      "introLineId": "DDB-CHR-CORE-024-v3-092",
+      "victoryLineId": "DDB-CHR-CORE-024-v3-095",
+      "defeatLineId": "DDB-CHR-CORE-024-v3-098",
+      "requiresNode": "024-chapter-1",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "024-chapter-2",
+        "preMatch": [
+          {
+            "id": "024-chapter-2-setup",
+            "kind": "narration",
+            "text": "Miss Direction produces the old stage contract from a prop trunk. Mimen mimes lifting the weight of the entire theater off it.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "024-chapter-2-opponent-intro",
+            "kind": "dialogue",
+            "text": "One original, one copy. The trick was hiding the original, not signing the copy.",
+            "speakerId": "DDB-CHR-CORE-025",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "024-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "024-chapter-2-hero-intro",
+            "kind": "dialogue",
+            "text": "(mimes unpacking their old shared prop box, offers a bow)",
+            "speakerId": "DDB-CHR-CORE-024",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-024-v3-092",
+            "delivery": "silent_gesture_or_written_note"
+          },
+          {
+            "id": "024-chapter-2-opponent-followup",
+            "kind": "dialogue",
+            "text": "I found the old contract in a cabinet marked MAGIC EQUIPMENT. They confused unpaid performers with furniture.",
+            "speakerId": "DDB-CHR-CORE-025",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "024-chapter-2",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "024-chapter-2-hero-victory",
+            "kind": "dialogue",
+            "text": "(holds up the original contract, taps the signature)",
+            "speakerId": "DDB-CHR-CORE-024",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-024-v3-095",
+            "delivery": "silent_gesture_or_written_note"
+          },
+          {
+            "id": "024-chapter-2-opponent-victory",
+            "kind": "dialogue",
+            "text": "Perfect cue. Nobody needs a line read for that.",
+            "speakerId": "DDB-CHR-CORE-025",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "024-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "024-chapter-2-hero-payoff",
+            "kind": "dialogue",
+            "text": "(mimes reading the signature, tearing an invisible price tag off his own chest, and carefully returning the contract)",
+            "speakerId": "DDB-CHR-CORE-024",
+            "spoiler": true,
+            "delivery": "silent_gesture_or_written_note",
+            "phase": "victory",
+            "campaignNodeId": "024-chapter-2",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "024-chapter-2-advance",
+            "kind": "action",
+            "text": "They restore the original voluntary performance conditions.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "024-chapter-2-hero-defeat",
+            "kind": "dialogue",
+            "text": "(pantomimes agreeing to another rehearsal, then shakes her hand)",
+            "speakerId": "DDB-CHR-CORE-024",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-024-v3-098",
+            "delivery": "silent_gesture_or_written_note"
+          },
+          {
+            "id": "024-chapter-2-opponent-defeat",
+            "kind": "dialogue",
+            "text": "Reset the cue. I'll wait until you signal.",
+            "speakerId": "DDB-CHR-CORE-025",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "024-chapter-2",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "024-chapter-3"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "024-chapter-2",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "024-chapter-3",
+      "order": 3,
+      "title": "The Silent Hearing",
+      "opponentId": "DDB-CHR-CORE-028",
+      "scene": "Pete hosts a silent showcase where Mimen supplies his own written statement. The final bout becomes testimony that speaking is not required to participate.",
+      "introLineId": "DDB-CHR-CORE-024-v3-093",
+      "victoryLineId": "DDB-CHR-CORE-024-v3-096",
+      "defeatLineId": "DDB-CHR-CORE-024-v3-099",
+      "requiresNode": "024-chapter-2",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "024-chapter-3",
+        "preMatch": [
+          {
+            "id": "024-chapter-3-setup",
+            "kind": "narration",
+            "text": "Pete reads the sponsor's introduction, stops halfway through and turns the page over. Mimen offers a handwritten statement.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "024-chapter-3-opponent-intro",
+            "kind": "dialogue",
+            "text": "Ladies and gentlemen, this next performer has requested that I do the hardest thing in show business: nothing.",
+            "speakerId": "DDB-CHR-CORE-028",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "024-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "024-chapter-3-hero-intro",
+            "kind": "dialogue",
+            "text": "(places the written testimony on a stand, mimes a judge reading it)",
+            "speakerId": "DDB-CHR-CORE-024",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-024-v3-093",
+            "delivery": "silent_gesture_or_written_note"
+          },
+          {
+            "id": "024-chapter-3-opponent-followup",
+            "kind": "dialogue",
+            "text": "The sponsor says we need an interview. I think the sponsor needs a very long period of quiet reflection.",
+            "speakerId": "DDB-CHR-CORE-028",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "024-chapter-3",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "024-chapter-3-hero-victory",
+            "kind": "dialogue",
+            "text": "(mimes ripping up the compulsory interview clause, bows)",
+            "speakerId": "DDB-CHR-CORE-024",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-024-v3-096",
+            "delivery": "silent_gesture_or_written_note"
+          },
+          {
+            "id": "024-chapter-3-opponent-victory",
+            "kind": "dialogue",
+            "text": "That was the first standing ovation I didn't talk over.",
+            "speakerId": "DDB-CHR-CORE-028",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "024-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "024-chapter-3-hero-payoff",
+            "kind": "dialogue",
+            "text": "(sets the imaginary microphone on a chair, gives the audience a small bow and lets the applause finish)",
+            "speakerId": "DDB-CHR-CORE-024",
+            "spoiler": true,
+            "delivery": "silent_gesture_or_written_note",
+            "phase": "victory",
+            "campaignNodeId": "024-chapter-3",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "024-chapter-3-advance",
+            "kind": "action",
+            "text": "The witnesses accept Mimen's written testimony and the audience applauds on its own.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "024-chapter-3-hero-defeat",
+            "kind": "dialogue",
+            "text": "(hands Pete a sign reading I CHOOSE SILENCE)",
+            "speakerId": "DDB-CHR-CORE-024",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-024-v3-099",
+            "delivery": "silent_gesture_or_written_note"
+          },
+          {
+            "id": "024-chapter-3-opponent-defeat",
+            "kind": "dialogue",
+            "text": "I'll give you the stage again. No commentary, no translation.",
+            "speakerId": "DDB-CHR-CORE-028",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "024-chapter-3",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "024-ending"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "024-chapter-3",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    }
+  ],
+  "openingLineId": "DDB-CHR-CORE-024-v3-090",
+  "endingLineId": "DDB-CHR-CORE-024-v3-100",
+  "reward": "Character foil (proposed; no gameplay bonus)",
+  "scriptVersion": 6,
+  "format": "linear_three_encounter_micro_campaign",
+  "contentStatus": "proposed_script_ready_for_review",
+  "estimatedPresentationSeconds": {
+    "opening": [
+      6,
+      12
+    ],
+    "preMatch": [
+      15,
+      25
+    ],
+    "victory": [
+      12,
+      22
+    ],
+    "defeat": [
+      6,
+      12
+    ],
+    "ending": [
+      6,
+      12
+    ],
+    "excludesCombat": true
+  },
+  "presentationPolicy": {
+    "advance": "tap_to_advance; optional auto-advance",
+    "skip": "allow skipping or replaying all story scenes",
+    "loss": "play defeat beats, then retry same node or exit; no irreversible story state change",
+    "match": "existing duel engine, no new combat rules, effects, unlocks or difficulty changes",
+    "sceneArt": "one still per bookend and encounter; reuse encounter still for intro, victory and defeat; no other art required",
+    "caption": "Narrator text and captions render in UI, never baked into image",
+    "mobile": "use object-fit contain; no hard crop; optional blurred fill behind letterbox"
+  },
+  "openingScene": {
+    "id": "024-opening",
+    "imageId": "024-opening",
+    "beats": [
+      {
+        "id": "024-opening-narration",
+        "kind": "narration",
+        "text": "The interview contract demands a spoken statement. Mimen slowly unfolds an imaginary newspaper and performs the act of cancelling it.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "024-opening-hero",
+        "kind": "dialogue",
+        "text": "(reads the compulsory interview notice, mimes throwing a microphone into a volcano)",
+        "speakerId": "DDB-CHR-CORE-024",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-024-v3-090",
+        "delivery": "silent_gesture_or_written_note"
+      }
+    ]
+  },
+  "endingScene": {
+    "id": "024-ending",
+    "imageId": "024-ending",
+    "beats": [
+      {
+        "id": "024-ending-narration",
+        "kind": "narration",
+        "text": "Mimen mimes feeding a microphone to a shredder, then bows to the people who waited for the gesture.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "024-ending-hero",
+        "kind": "dialogue",
+        "text": "(holds a sign reading YOU HEARD ME, gives a deep silent bow)",
+        "speakerId": "DDB-CHR-CORE-024",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-024-v3-100",
+        "delivery": "silent_gesture_or_written_note"
+      }
+    ]
+  },
+  "artwork": [
+    {
+      "id": "024-opening",
+      "campaignId": "campaign-024",
+      "sceneType": "opening",
+      "title": "Opening",
+      "assetPath": "campaigns/024/024-opening.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "opening"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-024",
+          "name": "Master Mimen",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/master-mimen.webp",
+          "repositoryPath": "app/assets/fighters/master-mimen.webp",
+          "localFilename": "master-mimen.webp",
+          "gitBlobSha": "86b9127b6f6780ecb07abeeca19d47e24382d623"
+        }
+      ],
+      "visualBrief": "Small theater backstage, striped silent mime with crossed face marks and chest sign, microphone and folded interview contract.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Small theater backstage, striped silent mime with crossed face marks and chest sign, microphone and folded interview contract.\n\nCOMPOSITION: Establishing narrative tableau that shows the initiating problem, with the protagonist as the focus. Visually readable without words. Mimen communicates silently; do not show him speaking. Preserve his striped outfit, beret, and graphic face marks; no readable text.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Master Mimen: Black beret, striped shirt, white gloves, X-shaped face paint, sign reads I don't talk, I punch. No spoken dialogue ever.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Silent film intertitles and stage directions, no voice acting for Mimen. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "024-chapter-1",
+      "campaignId": "campaign-024",
+      "sceneType": "encounter",
+      "title": "Silence Versus Comedy",
+      "assetPath": "campaigns/024/024-chapter-1.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-024",
+          "name": "Master Mimen",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/master-mimen.webp",
+          "repositoryPath": "app/assets/fighters/master-mimen.webp",
+          "localFilename": "master-mimen.webp",
+          "gitBlobSha": "86b9127b6f6780ecb07abeeca19d47e24382d623"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-028",
+          "name": "Punchline Pete",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/punchline-pete.webp",
+          "repositoryPath": "app/assets/fighters/punchline-pete.webp",
+          "localFilename": "punchline-pete.webp",
+          "gitBlobSha": "f885e6b34c06494cd366457b0a341b5d800a7c57"
+        }
+      ],
+      "visualBrief": "Variety stage, caped Punchline Pete and striped Master Mimen holding imaginary box, microphone aside.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Variety stage, caped Punchline Pete and striped Master Mimen holding imaginary box, microphone aside.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted. Mimen communicates silently; do not show him speaking. Preserve his striped outfit, beret, and graphic face marks; no readable text.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Master Mimen: Black beret, striped shirt, white gloves, X-shaped face paint, sign reads I don't talk, I punch. No spoken dialogue ever.\n- Punchline Pete: Blond superhero parody in blue/red costume, cape, blank chest emblem, big red gloves, wink. A wannabe hero-comedian, not a licensed superhero.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Silent film intertitles and stage directions, no voice acting for Mimen. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "024-chapter-2",
+      "campaignId": "campaign-024",
+      "sceneType": "encounter",
+      "title": "Behind the Curtain",
+      "assetPath": "campaigns/024/024-chapter-2.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-024",
+          "name": "Master Mimen",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/master-mimen.webp",
+          "repositoryPath": "app/assets/fighters/master-mimen.webp",
+          "localFilename": "master-mimen.webp",
+          "gitBlobSha": "86b9127b6f6780ecb07abeeca19d47e24382d623"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-025",
+          "name": "Miss Direction",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/miss-direction.webp",
+          "repositoryPath": "app/assets/fighters/miss-direction.webp",
+          "localFilename": "miss-direction.webp",
+          "gitBlobSha": "74be5cbccde0319c8e4ca5a6d4ce7be7103598eb"
+        }
+      ],
+      "visualBrief": "Backstage prop trunk, masked red-haired ninja and silent mime, original contract and curtains.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Backstage prop trunk, masked red-haired ninja and silent mime, original contract and curtains.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted. Mimen communicates silently; do not show him speaking. Preserve his striped outfit, beret, and graphic face marks; no readable text.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Master Mimen: Black beret, striped shirt, white gloves, X-shaped face paint, sign reads I don't talk, I punch. No spoken dialogue ever.\n- Miss Direction: Red ponytail, wink, black face mask, white/black ninja gi, multiple shuriken. A magician-ninja who directs attention, not literally teleporting.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Silent film intertitles and stage directions, no voice acting for Mimen. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "024-chapter-3",
+      "campaignId": "campaign-024",
+      "sceneType": "encounter",
+      "title": "The Silent Hearing",
+      "assetPath": "campaigns/024/024-chapter-3.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-024",
+          "name": "Master Mimen",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/master-mimen.webp",
+          "repositoryPath": "app/assets/fighters/master-mimen.webp",
+          "localFilename": "master-mimen.webp",
+          "gitBlobSha": "86b9127b6f6780ecb07abeeca19d47e24382d623"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-028",
+          "name": "Punchline Pete",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/punchline-pete.webp",
+          "repositoryPath": "app/assets/fighters/punchline-pete.webp",
+          "localFilename": "punchline-pete.webp",
+          "gitBlobSha": "f885e6b34c06494cd366457b0a341b5d800a7c57"
+        }
+      ],
+      "visualBrief": "Quiet stage with two spotlights, mime holding written page, superhero host lowering microphone, audience silhouettes.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Quiet stage with two spotlights, mime holding written page, superhero host lowering microphone, audience silhouettes.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted. Mimen communicates silently; do not show him speaking. Preserve his striped outfit, beret, and graphic face marks; no readable text.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Master Mimen: Black beret, striped shirt, white gloves, X-shaped face paint, sign reads I don't talk, I punch. No spoken dialogue ever.\n- Punchline Pete: Blond superhero parody in blue/red costume, cape, blank chest emblem, big red gloves, wink. A wannabe hero-comedian, not a licensed superhero.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Silent film intertitles and stage directions, no voice acting for Mimen. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "024-ending",
+      "campaignId": "campaign-024",
+      "sceneType": "ending",
+      "title": "Ending",
+      "assetPath": "campaigns/024/024-ending.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "ending"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-024",
+          "name": "Master Mimen",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/master-mimen.webp",
+          "repositoryPath": "app/assets/fighters/master-mimen.webp",
+          "localFilename": "master-mimen.webp",
+          "gitBlobSha": "86b9127b6f6780ecb07abeeca19d47e24382d623"
+        }
+      ],
+      "visualBrief": "Theater finale, silent mime bowing beside imaginary shredder gesture, actual microphone untouched on stand.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Theater finale, silent mime bowing beside imaginary shredder gesture, actual microphone untouched on stand.\n\nCOMPOSITION: Warm, ironic closing tableau emphasizing the changed situation and visual payoff. Keep the protagonist recognizable and the key prop prominent. Mimen communicates silently; do not show him speaking. Preserve his striped outfit, beret, and graphic face marks; no readable text.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Master Mimen: Black beret, striped shirt, white gloves, X-shaped face paint, sign reads I don't talk, I punch. No spoken dialogue ever.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Silent film intertitles and stage directions, no voice acting for Mimen. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    }
+  ],
+  "scriptCounts": {
+    "encounters": 3,
+    "artPrompts": 5,
+    "newOpponentDialogue": 12,
+    "existingHeroDialogue": 11,
+    "totalDialogueCues": 26,
+    "narrativeCues": 8,
+    "totalBeats": 34,
+    "newHeroDialogue": 3
+  },
+  "rewardStatus": "Proposed character foil, no gameplay bonus; approval and implementation required.",
+  "presentation": {
+    "id": "presentation-024",
+    "style": "Silent film intertitles and stage directions, no voice acting for Mimen.",
+    "assetPolicy": "text_and_existing_portraits_first",
+    "useExistingSceneArt": true,
+    "requiredNewImages": 0,
+    "intertitles": {
+      "opening": "COMPULSORY INTERVIEW",
+      "nodes": {
+        "024-chapter-1": "Scene 1 · Silence Versus Comedy",
+        "024-chapter-2": "Scene 2 · Behind the Curtain",
+        "024-chapter-3": "Scene 3 · The Silent Hearing"
+      },
+      "ending": "YOU HEARD ME",
+      "postCredits": "[silent extra scene]"
+    },
+    "allowSkip": true,
+    "respectReducedMotion": true,
+    "mode": "shared_story_runner_theme",
+    "mechanicalEffect": false,
+    "templateId": "silent"
+  },
+  "postCredits": {
+    "id": "024-post-credits",
+    "unlock": {
+      "kind": "campaign_completed",
+      "fighterId": "DDB-CHR-CORE-024"
+    },
+    "optional": true,
+    "replayable": true,
+    "imageId": "024-ending",
+    "fallback": "existing_portrait_and_text",
+    "beats": [
+      {
+        "id": "024-post-credits-01",
+        "speakerId": "DDB-CHR-CORE-024",
+        "kind": "dialogue",
+        "text": "(mimes picking up a microphone, pauses, then uses it as a tiny imaginary flowerpot)",
+        "spoiler": true,
+        "delivery": "silent_gesture_or_written_note"
+      }
+    ],
+    "newArtworkRequired": false,
+    "relatedCaseFileIds": [
+      "case-last-dance"
+    ]
+  },
+  "rewardContract": {
+    "status": "proposed_cosmetic_only",
+    "existingRewardLabel": "Character foil (proposed; no gameplay bonus)",
+    "grantOnce": true,
+    "unlockOn": "final_victory_committed",
+    "requiresEngineApproval": true,
+    "gameplayBonus": false
+  },
+  "caseFileIds": [
+    "case-last-dance"
+  ],
+  "caseClues": [
+    {
+      "caseFileId": "case-last-dance",
+      "incidentId": "incident-last-dance",
+      "nodeId": "024-chapter-2",
+      "accountId": "incident-last-dance-account-024",
+      "unlock": {
+        "kind": "campaign_node_completed",
+        "fighterId": "DDB-CHR-CORE-024",
+        "nodeId": "024-chapter-2"
+      },
+      "presentation": "optional_text_clue_after_win",
+      "newArtworkRequired": false
+    }
+  ]
+}

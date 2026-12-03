@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-03",
+  "priority": "Every card must have complete playable wording and coherent mechanics; finish working-game behavior before any further image generation.",
+  "userApproval": "Assume proposed cards are approved for continued development; provide every card for inspection at least once. Do not stop for per-card approval.",
+  "sourceComparison": "Use CURRENT NullableNinja/dojo-deckbuilder main, verified b06fb4f9642b3f551b3084c4b4104911b3d67aed,597v2.3. All597original image Git blobs match local originals. Use direct side-by-side current rules/images, not collapsed historical-only reference. All49new candidates have no original counterpart.",
+  "governingCurrentRules": "redesign/comparison/current-main/rules.json",
+  "missingTextExample": "DDB-LOC-CORE-004 Accreditation Stamp Room was incorrectly published as a pending placeholder after an obsolete clause was detected in old commentary. It must be replaced with complete individually reviewed rules, not merely relabeled complete.",
+  "artGenerationPaused": true,
+  "artResumeGate": ["605nonfighters have individually authored/reviewed current effects with no pending placeholders", "41retainedfighters preserved", "646nativeJSONrecords and current-original comparison available", "Runtime support and unresolved mechanics tested and honestly reported"],
+  "savedUnpublishedArt": ["redesign/full-library/art/ddb-atk-core-056__art-v2.png", "redesign/full-library/art/ddb-atk-core-060__art-v2.png"],
+  "style": "User confirmed reference edits of approved originals. Never resume chibi/toy text-only generation; read art-style-lock.json.",
+  "production": "No merge/deployment; work only in Dojo Deckbuilder v2 review branch. Preserve canonical content and unrelated user changes."
+}

@@ -1,0 +1,968 @@
+{
+  "pass": true,
+  "archive": "downloads\\paper-fu-defenses-png-review-01.zip",
+  "bytes": 95532468,
+  "sha256": "2431f110a7336c45679d7f823989fbdcefa7bbeff20fc9ff9d501f0b9ad7b445",
+  "pngs": 159,
+  "newCards": 53,
+  "originalCards": 50,
+  "workbookReferences": 3,
+  "comparisons": 53,
+  "archiveEntries": 167,
+  "images": [
+    {
+      "file": "output/originals/DDB-DEF-CORE-001__accordion-folder-guard__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "1ca6a6d7c56f6394ca19234ff33b160147303c12fc206fec97ae5cceb335f358"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-001__triplicate-parry__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "76f3535da282b02992e32929b4a9ed56bb6452b552c7431f984749d0daa87b28"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-001__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "396c7de6032b466cc9445cdda1ad47448118f6999d33dcdeba99e13a2a68d169"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-002__after-hours-counterform__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "7c84679817146cf8f07fb9319be492b074c877cebdcfeb03b65939d83c49ff38"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-002__return-to-sender__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "b6b7388fe7128a7db655c8ef432c6650582a57be3422ec0b637fed691756968b"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-002__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "9eb69f0e6ffc1d9e104a589fd55e48bf17d32f85482dd966f4d515aca91a3bdd"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-003__blue-belt-inventory-audit__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "be6b4aa4a25e74fb176e9268bef01624ed9e03065d4cc1ca5d1964491a176fb0"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-003__asset-register-brace__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "8021633fa2fb7e96aefe663d692c2eba4ab22a17e73a3e7920cc94be81fc873c"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-003__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "ffa5cd2ddb34b7d84a15445195c05bb7bc43b90816808015d66aae44b926feaf"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-004__bob-and-weave__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "eb947276f8f12196c2eb0bbaa1e2d414c2c41da64a4399e8a2ae893d16772832"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-004__bob-and-weave__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "9de66f45c71fca167f07748097b4e5340827c4c49c52df2aa4ac9593e8b47692"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-004__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "1aabb68160fca943dc101f2a328a9afedb4c2719090754be27b26bea4d20954b"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-005__bong-sao__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "f7e2c5b5cb6cd5ac0efa258e1bb3890bb0adc184cfaea59e74e4311141d9dd71"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-005__carbon-wing-bong-sao__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "7a6bd250ea9364feb43f9fbb2f681db6001370138e743e31ebf2b9f2a00d29d3"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-005__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "4908f16055f06a006976216d860783d7b06edadacbb43d09ef9fb08cd761efcc"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-006__bus-shelter-slip__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "e5b5c9ce79904e5ceeabef3a75eeccabf9b8febd72bdf716cc23735b20d5a278"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-006__last-bus-sidestep__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "b3fcb5e9d799484360e5b029d5f512d57577eed95448db89202c4c6b6d949de9"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-006__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "3c8f40cb57f5bd0f134e0de61dbd316ccda8254ee6c705e8312dc179537fef00"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-007__calculated-flinch__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "56e1bf468adfa15c944e530f554336c5626ad98ac35670665b0207ee19384e65"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-007__calculated-flinch__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "6e886f64fe3a46a29bcc1c8d06c738b234b8817ac2e062125ac2d1c2a94fd73d"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-007__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "bd3b51b5ff45988ee1c846efb203abbecc5dc8b34b632208d3584c1d1de8f7ff"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-008__catch-and-sweep__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "d58c300ce255d8c9a365be12dea700566d7f3e3e6109043cdd7dba5377261bd8"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-008__catch-and-file-sweep__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "0da1fdaebf90076b2db53eec9be17a60b3449265c1b818167c4f3cdf7254874a"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-008__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "64dd1371471833760b1cddc9c096e34bb535cb6e31f9466e1bd64f839e255cb2"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-009__clipboard-cover__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "6dcd9955e86a6b76f943db6f740f4a09ec64e828a0d7d2a59aa172aa129dc1ad"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-009__clipboard-cover__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "629844607ee24b39aa5e471c169e1b1af3447778934ca3f917a3e3b3e528c71f"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-009__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "1efc7dd9d648dc4b628376eeee50e16925204f7a3f100170a744af46d8aa5747"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-010__cross-block-x-block__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "af977c7023ce3c8318a180fc10292e6f3597b1729cbd4a3c46d70be2ed8850ba"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-010__crossed-out-x-block__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "2606279d471de70a89ad9e0e2a0e541ab2f749ede641737b332cc43a873bc8ad"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-010__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "5258450ba2d100f291a9641d8529ddbeee7e71377db252783f3602b31cfdb10c"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-011__do-not-enter-stance__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "c80ddbcfd761a6f8fb98fef05eaf88d1f525481da8928a597c92113ae3f7fa40"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-011__do-not-enter-stance__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "d17f95c6c5e7041153513bb903929357797a6b114a81b791775459daacc67f25"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-011__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "1d8003060386f9cf2849225122773205ff2f6a8b716ad8c0d1ac382bb363d8d5"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-012__double-forearm-guard__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "edade821cfea5503f36be2c41e0fac6339404447c973f5582e2ec5c34668fc3a"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-012__two-forearm-filing__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "5ab4e51ed72214d07d8289a2385b57875efc0f2a97a5dfeadad97b3a8d09eadb"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-012__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "812cb6f9f9b1daf23007630cefc2283942a27c6dee450b9eccf3b21ef7a1d0b3"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-013__downward-block-gedan-barai__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "df267755a15c0e59c7e07ea5678adc9cfed23c691bd5363e8b1f71d6d81b4b3d"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-013__desk-sweep-down-block__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "72c44c420cdd04d23a86568492e37893d7727b8873299043d0428f2a56c96a75"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-013__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "0315bb56ca97a4ecca2124885f366db4a38eeffec43357a5df99576c731098cc"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-014__emergency-turtling__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "8763448fab9d3d88597a1f8151bf8bcf92fc0adb4c3a04f2582ba64f0a23bd31"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-014__emergency-cubicle__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "ada4f5e3b271477e84a0acaf21142cfc4289d1d9a215c5376a5b20cfff406511"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-014__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "cbfbe8839661e32f842d56db242bb57a5b213f30fe77e2ea97659ab40ee4b40c"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-015__evade-and-pivot__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "96da96644eeb706177e8c5151490d971b6836416d2f3ff2ff18c9a993d4046c0"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-015__pivot-table-evade__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "fed8cae5f7ece96b3257492a42131659689838bbc5d3409d3b104f3a33424fc2"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-015__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "0063faba4b4e68f620bd75c6a3beb8371fd6165820be28d5f1cfacb492a77288"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-016__final-notice-shell__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "964680b63d6ac5f3da173a91e24c1f097f71de9f33a477a6d2c0e9b10e8d1948"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-016__final-notice-shell__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "ba88f6b25488f9a42ea41cb281dd096a64dd36cdcf6d7055de913274ccd75bb1"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-016__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "8b5666513a2b46b31ca33bb414f2be05ce0374357eafaadcc735abd289f1b42c"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-017__folding-screen__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "6976ce41000d5b0103c0aeec3999b92f76fa7f90f636993dd41802ebd12456f5"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-017__folding-screen-guard__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "e0baf3977ccc4fc6d558f8a6a04e72a29a28a268537071ab4233b811b60dd548"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-017__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "60830dd9c31ad79950a51935c20dfd2424c73d5f0be228a58c48b3b05f5a2c3a"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-018__forearm-frame__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "2e29455ed8d3c1d2521bc17adc9906e6db39cd9cb60be2a11e216ed04e76b498"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-018__desktop-forearm-frame__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "86f7405d6a82b374c2610a4da411b19a4d57cae7b432ac68896f916f55452b62"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-018__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "eec19b0e68b5ca38cfec12a07da7b2660cef1abc7dd5dc0cb1405e43137e3bf6"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-019__form-triplicate-parry__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "0f41b64890193a1091ac32333f082673abc7af3f216a98e9076263e5baceb2f1"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-019__duplicate-receipt-parry__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "c555b10cb5652303541bf6fcf6f591a7b4d7b73e3610dc266d97c41d63ec272e"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-019__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "f815d4de58e5ea4a25ca1129a37b8ec43e27fd44da7bdb492784750503f4edf7"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-020__hip-escape-shrimp__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "356a011e6d0b7c82277e87c3922a062151fa73c5fcc6edc4ab2de9461dbd46a3"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-020__shrimp-under-the-desk__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "17e58cc6ab6ae9c96143c43e1428cacf569f37adaf6804053b1f1dd1fd90f475"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-020__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "f4cb7cea53aefe617260c53d8a75d457949ba0b74027869f6db4e3726ee416ec"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-021__inside-block-uchi-uke__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "40a96b62ef1efacb65c77088d0df72038a97317d1ebd0fe33932d29a1bbffe69"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-021__internal-mail-block__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "9979e04f3edb99613557ebdd7442130216fcfb2f27864b06000be465681e82a4"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-021__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "2b761141d1f85a9a24e4ffa2a9814e38182e6500a568d15865c42239225cb4b1"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-022__inspection-grade-head-tilt__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "a46d1b0872ef1f4976aefc3a519d4c31bce65ad5c9eb3dc905ca245b8cf1c988"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-022__inspection-grade-tilt__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "8ba515c433df3544da1885d7fa367375fa407c01e3369c63d39344a3c1ed024d"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-022__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "9d2e2d5c810572cd7b58596635e19a6cddd0a3053f9fecccf85f87d581697d54"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-023__jam-the-kick__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "f29404463612244be2517f54696018110e02a274d960c98d94f95935c78dfe46"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-023__kick-jam-doorstop__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "8d0261c4ff70230aed05e6f1fbfe34836e3d91f3cc7705c27dbbe8309a2a3cfa"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-023__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "c699ad19c9a628fe1fbdf8e535b4c24e7c5a890407fdd041cdf33dee63f56468"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-024__knee-shield__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "a52000608ce87599ccbc837ab08310233cd98055b53d6be13a63542718671b27"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-024__knee-high-privacy-screen__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "5c992f0bdd1bc972abbff894f8d66e61f1e45d73592b53a33736b806a55230ac"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-024__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "a3f666c91cc4a644ba358dd68291cd45f2416e2789d02acfc910bc171103e6b6"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-025__knife-hand-block-shuto-uke__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "8f96084d095f9f152b1dca66418c60c3690de88498d235d3a5475d8cd77ff6c6"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-025__letter-opener-block__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "eccd1bfaefc20dd67b687a2d28ce6d14ebe48a5f9d115f61b833f646b706ebed"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-025__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "4362812d39e43c22912084581631c39154e60565a550400d35514f7c4319a57a"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-026__long-guard__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "fff3e2aedb98027f0501b263fa6bd04d79374882858a07a13f7df15486fba4fc"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-026__long-reach-desk-guard__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "010da0232fbb97ceee93756560c85dcefb0bc815b95b25d3c7fc824dfccfeb94"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-026__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "8c2c4c86cb677529fb6fff43f06f327d61064b840335c3af512addf3e2dfb62e"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-027__lunch-tray-cover__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "3482b32b331cf8107bd1edccc1aeb3d5dd5ce8686a7ed6221587f563107dfb1e"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-027__lunch-tray-lid__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "bd9cff328ff6f3416c2fd821cd3f3a2171d4ba67685bc7e42a53cc4cee6e2631"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-027__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "363560b50d53ef3e3d8e51bbb61a079f34ea8f696ef7c9bc7c6efec54a4b9cf3"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-028__not-the-face__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "e808aba49a1be20471c002a5fe3512ae9353a10133c91889503618ad1212a197"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-028__not-the-face__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "d4d5198f8cac3f1bc5d6f05cc5f19e36f34907cd878c06f0e98514a7760c698c"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-028__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "38687ce4eb8d15a483a9c5b4168bf05deafd0337f1389cc7027fa22786bf646c"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-029__office-chair-rollaway__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "5af300f35fd53b99ebeec07ba82e2ce9bf0cc57dc136c88fa0ba5d94d84c82b1"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-029__office-chair-rollaway__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "6eb915ab215e99a5d62fac2c077abf75276cfbf0a22c730d1ef4e34604c71e7c"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-029__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "1e556d3f7498466517307ac43f814eb17103eb739595d5f5f9b58b3b1f622887"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-030__outside-block-soto-uke__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "6321453f83ded471b6f16fab02c1efd6a6f8ebea69c61ab2fdc882ced9da6213"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-030__outgoing-mail-block__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "83abcab5f4f09cb3e24f6d3a48657a2da1e9531413ff471ac3763ebb26babbbb"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-030__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "dc045d9430bd2153a6675c0c2c33aac137fdf98596d55c71c3ba6be5e9afae96"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-031__pak-sao__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "bf76c023fe0ec5b1cf99c65c542b4d32f575d93d02f9c54b4be6081d772d0d63"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-031__palm-receipt-parry__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "5b3320b973e3d0518ddd4c7d360a40c3b1f2e56c557b05d4a90967ae75e02785"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-031__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "989b48dcb9ba19e3b42307e92fbef694aacc8f099d7c3b0cbe9a9d9325807d40"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-032__parry__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "6adb43337bac75a7f7e91cf63a77fb4195d404bb36d63e9649e49abf2301519c"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-032__rubber-stamp-parry__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "5d8086f22be0c36d5fb1412c0321912f41a9b72d0a54741e521e6818175c0219"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-032__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "be0168e8be91ff20fd6ad0e5e34b30ca4fa5b11c7ef226bbb99fd865e14a18f9"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-033__permit-pending-posture__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "cdd2c50283ee4664f686affb8247fbc453aaf9bcf259490dd4a0cb1bd0c91025"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-033__permit-pending-posture__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "20990c64346cd44f793e050a73462cbc8282e8234f090473d1d2b0b7387566e6"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-033__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "09afdcf726f334219ce1fc3b7d373e3b463810aaba3a1641d807687793e86090"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-034__receipt-check-guard__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "b6bd4c4f0ab0998670e6d70a6b06fb66793a7c65cbfdc4fa5a3749d5f6d05b4b"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-034__receipt-check-guard__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "5a7c457349cec267827996024a832368e0fe31ffd8a48ee9a8693541ff9dda17"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-034__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "bd0c370e10176df3a481f3955ddf58a2a56d07b15cf8b68f144f7b78a574beb2"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-035__rising-block-age-uke__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "276b80ca3b2bea3b0c5f9b5da00c2d06c738f8103c3a93d70fd945a7cbd9f367"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-035__top-shelf-rising-block__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "9a57e8f1a63910459dd1fa530e06b34e75d4f4221c3aa7598285ecb9af2fee7a"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-035__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "ecc66a23b375e613e4f3cd1a3e3d10bac2ad9738d5e4bdd059fdd3aa2fafd346"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-036__rolling-chair-retreat__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "d8a77981d123d6dbb84ee7255107afb7804927691e5a756bc8dd7afe6e43be47"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-036__rolling-chair-retreat__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "d1d3b4dc18006bfa066dcee4e8970a6862d8a430162da797bbddda114af0142c"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-036__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "4c2e47ba6c6d04638b7a098b344c70caa374219e2890044775b8dfa02a8d85ef"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-037__seatbelt-block__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "b5c9720f85c9ee57b0ccc5fe7c0c6d056bfe892b958bcd595fff814ab0841b2a"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-037__quick-release-guard__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "58730474423a10bba712940c762b59422e3922a79ad187f29235b207caf1bce2"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-037__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "0dbf98ab9efdc3a86b6d9f243c6945f34d842524ccfb8ec2a907043955b635e2"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-038__sensei-said-hands-up__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "8dacce0be237ba0146751e26e7f1ec4e18d8f0bfa1e3b30ab6a9b76badf29458"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-038__hands-up-roll-call__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "b7cc590606c62727c2c55641bb6db907ab9a03c3752e1e99104f3b27ebc01abd"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-038__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "a4c2b6c22aa81d220b8eae44e0e315654f4f90f1aa9181ca8e33d522d54d5e71"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-039__shell-guard__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "1fef5971990e25058d46c13ff648c02e15421e1ee38630eb5ef8a84f71c0ba31"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-039__in-tray-shell-guard__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "b729af860e22fb3f3b3d6536f7b409bfb964ead7cb210ff7a6cb5d69cea5aa5d"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-039__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "f92f9c51efc736b8cb0e3338bd9b69b3246cfdf276c6dc0ad2f4f00dd0668582"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-040__shin-check__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "05518d7a24c812cc03511ca5a22241277f3109de31369644568a087a9abca317"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-040__shin-splint-check__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "2b9dd9a674e24ef8dc639b37ba69087883c296f1174c330d994877f0419a1b3d"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-040__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "a1fe455c5b67cb2132baf6c78fee8a0c0fa1e6108fe492970317553c0574a454"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-041__shoulder-roll__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "9d33a5c8d1a7e7e6003ff493013f1f51090558de3d36f4fda09435682585c90b"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-041__liability-shoulder-roll__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "c4cc009a45dca101d685af97d0ccd987bdcdf633f585a2bcacbeda690683db9c"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-041__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "ffa815c68f63d2c0d704296d0fcf03029611cadfa407d6f9b09907ff6846d961"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-042__slip__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "66383f72e8861ebc5b10f5270d095afa91483d03d17a43203d26c683137ec84c"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-042__out-of-office-slip__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "b5063c2aecc02555b668d1aa4eea6b225ebef03c7c0c9e9e08bc82f583e639bd"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-042__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "a6a8eb2dfbeab0aaea35b6d3659a376adeb2e39898ffce3c2a4c386f90b5fbae"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-043__sprawl__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "8045968552853b541ea43a3e3a6e9c3910c685977649d9de07b68512c41316f8"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-043__sprawl-on-the-backlog__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "c233b154ae50733e8c537e2a0300a6e8df95afc59884020e499b72a9bece3ab0"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-043__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "3a3878e84c1df107346f8c3450ad7af45273b6a5589b37a93b59957c345e4b75"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-044__step-back__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "35b4dcb733750b89d07ecd7636f0776a832598dc5bc146d8f0b535676fb3f338"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-044__step-back-revision__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "cc2afa556f13650d4d008bbc2d90b275bc2b69bcc9de77c29609bbd654819ee6"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-044__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "1a3a79c4c16b77ad8df14fc6ffbd816d65a9c561898a3439beba352946d1d759"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-045__swan-wing-guard__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "f76819889c8df8762f1d52a84c68a016561d9d648d56f0c6c787142d0561f4dd"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-045__expense-account-wing__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "ed12353a725ea862a9d8dc2c039ec7e1f7099eeeccb692e30102517faa071b95"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-045__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "73ea961448070a9dcb37b4268c2e24cc132568c4fcf2c761e2677a342db2d4ce"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-046__tan-sao__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "372d0c0cb12702f98081b333643e8db0104c8eecfc2993df810acccfd1a480ea"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-046__palm-up-paperwork__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "f63f9d2f451e387c50d0f2c5c18712d9d683eeca7d9e1dc77b106d1f742e4885"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-046__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "4ad3097a6d224989532c70fdcd4546929aa7a811797f9f4481dac54afa0d9406"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-047__technical-stand-up__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "ae51c4cfd03d553531879ebf0f69a7052d4487b4288d58e484884871688a8170"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-047__stand-up-reassessment__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "f03e97bd015e5feb03385561d2a4be1252491b28814405d81241090be53972b4"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-047__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "b229b6d2855adcc49343e67b6577df443c601dbd689dbc611c25c8bf0bad67ce"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-048__the-ancient-art-of-no-you__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "565639f9b7b36c5cd0358148e3bd8b3fd93984dbb60b704f78d7a9ca0bf51b00"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-048__department-of-no-you__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "8c70ed02a5e71d790b1595a1ce5e1fab4f37e288e0d8133c768990d4ba05152b"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-048__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "ffc922fb433cd56a632a00ad027aaab08df4f21244119b171ef20d6e08f88883"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-049__two-handrail-tuck__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "8de4a72fd8723d808b2eeef39805429e04af2c925435b7d594cff5d0f5cbfbb2"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-049__two-handrail-tuck__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "24626900a57ed69270102b9ed7d79506834366561309a6dc643d9fd3d4936bc9"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-049__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "07a7d42d0ea0d9a072a553e1858df3e24981f6cd548e51a23fcfed9f3ef013c9"
+    },
+    {
+      "file": "output/originals/DDB-DEF-CORE-050__witness-protection-stance__original.png",
+      "width": 550,
+      "height": 750,
+      "sha256": "3823f445717ae6b036bc6af7cd942d6fd9095f04010a3585ce3c8d14bb12abae"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-CORE-050__witness-protection-posture__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "a411d503f119ffb846d9b6c075355a797b554306c49398dc0b52bed80fc48110"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-CORE-050__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "2cd88e5d191100764c83692d40d6c3da3cb6a673f522163811d6a306be2ca232"
+    },
+    {
+      "file": "output/worklist-drafts/DDB-DEF-PPR-001__pinning-stance__worklist-draft.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "dac322d3caabdef214fbd7948934cebb1d5949bd442930084ae0323c1c1c32ea"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-PPR-001__pinning-stance__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "5e0e2af4f339732609305904465b9f619a13476536f356fdb84c0cd74d80204b"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-PPR-001__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "94da4d207c85ca21662ed394570b2c4a0fea7e66a9de0da78fe3daed036083b4"
+    },
+    {
+      "file": "output/worklist-drafts/DDB-DEF-PPR-002__file-in-triplicate__worklist-draft.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "efec92337f98028e3a091708495e564ca70cacef9a2ac57e0aaacc488fdd1704"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-PPR-002__file-in-triplicate__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "1816757cc398ac79bc02d4bdb192c680d86e580e1924ddb76eb1e3c52f44355a"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-PPR-002__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "5f99811b13614995ecd8d781ef4d09b50f6d6ecc70301f79f91e8cd8e950a431"
+    },
+    {
+      "file": "output/worklist-drafts/DDB-DEF-PPR-003__carbon-copy__worklist-draft.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "8a4ae843e2da2e46a45ed0079ad437b0f8b0dfe42d372e2d08b66ef6cdbd849a"
+    },
+    {
+      "file": "output/rebuilt/DDB-DEF-PPR-003__carbon-copy__new.png",
+      "width": 1146,
+      "height": 1572,
+      "sha256": "eda39b68abb84cd72a588388c7d39aa1c6bd7a9d1208ed566a61ded2bd0f2bb2"
+    },
+    {
+      "file": "output/comparisons/DDB-DEF-PPR-003__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "sha256": "fec4a6ddf6f3d5d05feb0281589a07ee95b7c3fcfd37c269bfc668b83bdd54a1"
+    }
+  ]
+}

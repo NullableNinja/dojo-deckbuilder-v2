@@ -1,0 +1,778 @@
+{
+  "id": "campaign-033",
+  "title": "Some Guy Saves the Day (Against His Better Judgment)",
+  "status": "proposed",
+  "nodes": [
+    {
+      "id": "033-chapter-1",
+      "order": 1,
+      "title": "A One in Steve Chance",
+      "opponentId": "DDB-CHR-CORE-029",
+      "scene": "Ronin stages a test of luck with no wagers; Steve must admit that practice, not the dice, saved him.",
+      "introLineId": "DDB-CHR-CORE-033-v3-091",
+      "victoryLineId": "DDB-CHR-CORE-033-v3-094",
+      "defeatLineId": "DDB-CHR-CORE-033-v3-097",
+      "requiresNode": null,
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "033-chapter-1",
+        "preMatch": [
+          {
+            "id": "033-chapter-1-setup",
+            "kind": "narration",
+            "text": "Ronin rolls a die and asks Steve whether he knows why he won last time.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "033-chapter-1-opponent-intro",
+            "kind": "dialogue",
+            "text": "Your luck is astonishing. Your stance is considerably less so.",
+            "speakerId": "DDB-CHR-CORE-029",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "033-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "033-chapter-1-hero-intro",
+            "kind": "dialogue",
+            "text": "Can we roll for a smaller fight?",
+            "speakerId": "DDB-CHR-CORE-033",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-033-v3-091",
+            "delivery": "spoken"
+          },
+          {
+            "id": "033-chapter-1-opponent-followup",
+            "kind": "dialogue",
+            "text": "One roll. No wagers. If you lose, nothing changes except your opinion of the floor.",
+            "speakerId": "DDB-CHR-CORE-029",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "033-chapter-1",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "033-chapter-1-hero-victory",
+            "kind": "dialogue",
+            "text": "Hey, I did a thing without falling over. That's new.",
+            "speakerId": "DDB-CHR-CORE-033",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-033-v3-094",
+            "delivery": "spoken"
+          },
+          {
+            "id": "033-chapter-1-opponent-victory",
+            "kind": "dialogue",
+            "text": "A single honest result. I am beginning to find that refreshing.",
+            "speakerId": "DDB-CHR-CORE-029",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "033-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "033-chapter-1-hero-payoff",
+            "kind": "dialogue",
+            "text": "I didn't die, nobody asked me to pay the house, and I learned something. Is this what a hobby is supposed to feel like?",
+            "speakerId": "DDB-CHR-CORE-033",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "033-chapter-1",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "033-chapter-1-advance",
+            "kind": "action",
+            "text": "Steve recognizes the small amount of practice that actually helped him.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "033-chapter-1-hero-defeat",
+            "kind": "dialogue",
+            "text": "See? That's the normal amount of luck I have.",
+            "speakerId": "DDB-CHR-CORE-033",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-033-v3-097",
+            "delivery": "spoken"
+          },
+          {
+            "id": "033-chapter-1-opponent-defeat",
+            "kind": "dialogue",
+            "text": "The dice haven't changed, Steve. Try another guard instead of another miracle.",
+            "speakerId": "DDB-CHR-CORE-029",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "033-chapter-1",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "033-chapter-2"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "033-chapter-1",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "033-chapter-2",
+      "order": 2,
+      "title": "The Free Coffee That Ate Accounting",
+      "opponentId": "DDB-CHR-CORE-006",
+      "scene": "Carl shows Steve the copied voucher that attached his rank to a coffee order; they stage a refund demonstration.",
+      "introLineId": "DDB-CHR-CORE-033-v3-092",
+      "victoryLineId": "DDB-CHR-CORE-033-v3-095",
+      "defeatLineId": "DDB-CHR-CORE-033-v3-098",
+      "requiresNode": "033-chapter-1",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "033-chapter-2",
+        "preMatch": [
+          {
+            "id": "033-chapter-2-setup",
+            "kind": "narration",
+            "text": "Carl unrolls a voucher long enough to encircle Steve twice. The rank award is attached to a coffee discount.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "033-chapter-2-opponent-intro",
+            "kind": "dialogue",
+            "text": "You didn't earn a black belt with a latte. You activated a loyalty program from hell.",
+            "speakerId": "DDB-CHR-CORE-006",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "033-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "033-chapter-2-hero-intro",
+            "kind": "dialogue",
+            "text": "I don't want a refund for my personality, Carl. Just the coffee.",
+            "speakerId": "DDB-CHR-CORE-033",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-033-v3-092",
+            "delivery": "spoken"
+          },
+          {
+            "id": "033-chapter-2-opponent-followup",
+            "kind": "dialogue",
+            "text": "The coffee was free. The copied voucher says you're entitled to a premium combat identity for six monthly payments.",
+            "speakerId": "DDB-CHR-CORE-006",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "033-chapter-2",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "033-chapter-2-hero-victory",
+            "kind": "dialogue",
+            "text": "Wait, am I legally a beginner now?",
+            "speakerId": "DDB-CHR-CORE-033",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-033-v3-095",
+            "delivery": "spoken"
+          },
+          {
+            "id": "033-chapter-2-opponent-victory",
+            "kind": "dialogue",
+            "text": "Refund issued. Please keep your coffee, your dignity and none of the fraudulent qualifications.",
+            "speakerId": "DDB-CHR-CORE-006",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "033-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "033-chapter-2-hero-payoff",
+            "kind": "dialogue",
+            "text": "I knew the rewards program was getting a little aggressive. Can they just give me another stamp instead?",
+            "speakerId": "DDB-CHR-CORE-033",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "033-chapter-2",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "033-chapter-2-advance",
+            "kind": "action",
+            "text": "They separate the coffee order from the rank record.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "033-chapter-2-hero-defeat",
+            "kind": "dialogue",
+            "text": "Keep the dime. I need the mistake corrected.",
+            "speakerId": "DDB-CHR-CORE-033",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-033-v3-098",
+            "delivery": "spoken"
+          },
+          {
+            "id": "033-chapter-2-opponent-defeat",
+            "kind": "dialogue",
+            "text": "The voucher is still wrong. Another round won't increase its validity.",
+            "speakerId": "DDB-CHR-CORE-006",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "033-chapter-2",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "033-chapter-3"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "033-chapter-2",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "033-chapter-3",
+      "order": 3,
+      "title": "The Accidental Instructor",
+      "opponentId": "DDB-CHR-CORE-001",
+      "scene": "Parry brings a nervous newcomer and asks Steve to show one honest guard before refusing the executive-class contract.",
+      "introLineId": "DDB-CHR-CORE-033-v3-093",
+      "victoryLineId": "DDB-CHR-CORE-033-v3-096",
+      "defeatLineId": "DDB-CHR-CORE-033-v3-099",
+      "requiresNode": "033-chapter-2",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "033-chapter-3",
+        "preMatch": [
+          {
+            "id": "033-chapter-3-setup",
+            "kind": "narration",
+            "text": "Parry introduces a nervous adult beginner. Steve starts to explain he is not the teacher; the beginner looks relieved.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "033-chapter-3-opponent-intro",
+            "kind": "dialogue",
+            "text": "Sweetheart, you know one guard. Teach that one. Don't make up the other seven.",
+            "speakerId": "DDB-CHR-CORE-001",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "033-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "033-chapter-3-hero-intro",
+            "kind": "dialogue",
+            "text": "I'm not a master, kid. I can show you where your hands go.",
+            "speakerId": "DDB-CHR-CORE-033",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-033-v3-093",
+            "delivery": "spoken"
+          },
+          {
+            "id": "033-chapter-3-opponent-followup",
+            "kind": "dialogue",
+            "text": "Sweetheart, you don't have to be the expert. You only have to show the next kid the thing you actually know.",
+            "speakerId": "DDB-CHR-CORE-001",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "033-chapter-3",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "033-chapter-3-hero-victory",
+            "kind": "dialogue",
+            "text": "We both learned one thing. That's enough for today.",
+            "speakerId": "DDB-CHR-CORE-033",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-033-v3-096",
+            "delivery": "spoken"
+          },
+          {
+            "id": "033-chapter-3-opponent-victory",
+            "kind": "dialogue",
+            "text": "There you go. You helped without lying about your belt. Now eat something.",
+            "speakerId": "DDB-CHR-CORE-001",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "033-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "033-chapter-3-hero-payoff",
+            "kind": "dialogue",
+            "text": "I taught one thing and nobody got injured. My annual performance review is going to be extremely confusing.",
+            "speakerId": "DDB-CHR-CORE-033",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "033-chapter-3",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "033-chapter-3-advance",
+            "kind": "action",
+            "text": "Steve teaches one honest guard and refuses the executive-class contract.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "033-chapter-3-hero-defeat",
+            "kind": "dialogue",
+            "text": "Okay, you teach me again. I'll show the next person tomorrow.",
+            "speakerId": "DDB-CHR-CORE-033",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-033-v3-099",
+            "delivery": "spoken"
+          },
+          {
+            "id": "033-chapter-3-opponent-defeat",
+            "kind": "dialogue",
+            "text": "Well done for trying. Show them again, slower. I'll keep my hands to myself.",
+            "speakerId": "DDB-CHR-CORE-001",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "033-chapter-3",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "033-ending"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "033-chapter-3",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    }
+  ],
+  "openingLineId": "DDB-CHR-CORE-033-v3-090",
+  "endingLineId": "DDB-CHR-CORE-033-v3-100",
+  "reward": "Character foil (proposed; no gameplay bonus)",
+  "scriptVersion": 6,
+  "format": "linear_three_encounter_micro_campaign",
+  "contentStatus": "proposed_script_ready_for_review",
+  "estimatedPresentationSeconds": {
+    "opening": [
+      6,
+      12
+    ],
+    "preMatch": [
+      15,
+      25
+    ],
+    "victory": [
+      12,
+      22
+    ],
+    "defeat": [
+      6,
+      12
+    ],
+    "ending": [
+      6,
+      12
+    ],
+    "excludesCombat": true
+  },
+  "presentationPolicy": {
+    "advance": "tap_to_advance; optional auto-advance",
+    "skip": "allow skipping or replaying all story scenes",
+    "loss": "play defeat beats, then retry same node or exit; no irreversible story state change",
+    "match": "existing duel engine, no new combat rules, effects, unlocks or difficulty changes",
+    "sceneArt": "one still per bookend and encounter; reuse encounter still for intro, victory and defeat; no other art required",
+    "caption": "Narrator text and captions render in UI, never baked into image",
+    "mobile": "use object-fit contain; no hard crop; optional blurred fill behind letterbox"
+  },
+  "openingScene": {
+    "id": "033-opening",
+    "imageId": "033-opening",
+    "beats": [
+      {
+        "id": "033-opening-narration",
+        "kind": "narration",
+        "text": "Steve receives an invitation to teach executives karate. He was trying to redeem a coffee voucher. The email has the word 'synergy' in it four times.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "033-opening-hero",
+        "kind": "dialogue",
+        "text": "Apparently I'm teaching an advanced class. I learned the guard on Tuesday.",
+        "speakerId": "DDB-CHR-CORE-033",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-033-v3-090",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "endingScene": {
+    "id": "033-ending",
+    "imageId": "033-ending",
+    "beats": [
+      {
+        "id": "033-ending-narration",
+        "kind": "narration",
+        "text": "Steve attempts to leave unnoticed. Someone puts his name on a thank-you card. He considers changing his name to Other Steve.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "033-ending-hero",
+        "kind": "dialogue",
+        "text": "Okay. I told them the truth. Does anyone know where the exit is?",
+        "speakerId": "DDB-CHR-CORE-033",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-033-v3-100",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "artwork": [
+    {
+      "id": "033-opening",
+      "campaignId": "campaign-033",
+      "sceneType": "opening",
+      "title": "Opening",
+      "assetPath": "campaigns/033/033-opening.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "opening"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-033",
+          "name": "Some guy named Steve",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/some-guy-named-steve.webp",
+          "repositoryPath": "app/assets/fighters/some-guy-named-steve.webp",
+          "localFilename": "some-guy-named-steve.webp",
+          "gitBlobSha": "48bfe069d6bcb902458c71ab108420507d8b937d"
+        }
+      ],
+      "visualBrief": "Office break room, yellow-shirt Steve with name badge and fanny pack, coffee and executive class invitation.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Office break room, yellow-shirt Steve with name badge and fanny pack, coffee and executive class invitation.\n\nCOMPOSITION: Establishing narrative tableau that shows the initiating problem, with the protagonist as the focus. Visually readable without words.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Some guy named Steve: Yellow shirt, coffee marked IT'S STEVE, name tag, sunglasses, phone and granola in belt pouch, beige trousers and sneakers. A genuine civilian, inexplicably wearing a black belt.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Office orientation slideshow with mistaken participant labels and an accidental closing certificate. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "033-chapter-1",
+      "campaignId": "campaign-033",
+      "sceneType": "encounter",
+      "title": "A One in Steve Chance",
+      "assetPath": "campaigns/033/033-chapter-1.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-033",
+          "name": "Some guy named Steve",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/some-guy-named-steve.webp",
+          "repositoryPath": "app/assets/fighters/some-guy-named-steve.webp",
+          "localFilename": "some-guy-named-steve.webp",
+          "gitBlobSha": "48bfe069d6bcb902458c71ab108420507d8b937d"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-029",
+          "name": "Ronin Reroll",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/ronin-reroll.webp",
+          "repositoryPath": "app/assets/fighters/ronin-reroll.webp",
+          "localFilename": "ronin-reroll.webp",
+          "gitBlobSha": "250cb473d605a236b208f5ca9aad8f67ba3251cf"
+        }
+      ],
+      "visualBrief": "Dice table beside mat, Steve with coffee set aside, straw-hatted Ronin with dice and cup.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Dice table beside mat, Steve with coffee set aside, straw-hatted Ronin with dice and cup.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Some guy named Steve: Yellow shirt, coffee marked IT'S STEVE, name tag, sunglasses, phone and granola in belt pouch, beige trousers and sneakers. A genuine civilian, inexplicably wearing a black belt.\n- Ronin Reroll: Straw hat, patched blue robes and rust-red vest, floating dice, dice cup, sword and colored dice hanging from belt.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Office orientation slideshow with mistaken participant labels and an accidental closing certificate. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "033-chapter-2",
+      "campaignId": "campaign-033",
+      "sceneType": "encounter",
+      "title": "The Free Coffee That Ate Accounting",
+      "assetPath": "campaigns/033/033-chapter-2.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-033",
+          "name": "Some guy named Steve",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/some-guy-named-steve.webp",
+          "repositoryPath": "app/assets/fighters/some-guy-named-steve.webp",
+          "localFilename": "some-guy-named-steve.webp",
+          "gitBlobSha": "48bfe069d6bcb902458c71ab108420507d8b937d"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-006",
+          "name": "Coupon Carl, Black Belt in Fine Print",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/coupon-carl-black-belt-in-fine-print.webp",
+          "repositoryPath": "app/assets/fighters/coupon-carl-black-belt-in-fine-print.webp",
+          "localFilename": "coupon-carl-black-belt-in-fine-print.webp",
+          "gitBlobSha": "e8889d2a1e7f240afa9dfcf82b75a9b07bcaef43"
+        }
+      ],
+      "visualBrief": "Discount counter, Coupon Carl with long receipt and Steve holding paper coffee cup, absurd voucher coil.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Discount counter, Coupon Carl with long receipt and Steve holding paper coffee cup, absurd voucher coil.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Some guy named Steve: Yellow shirt, coffee marked IT'S STEVE, name tag, sunglasses, phone and granola in belt pouch, beige trousers and sneakers. A genuine civilian, inexplicably wearing a black belt.\n- Coupon Carl, Black Belt in Fine Print: Green-and-gold gi, black belt, glasses, pencil behind ear, fanned coupons and a receipt long enough to trip on.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Office orientation slideshow with mistaken participant labels and an accidental closing certificate. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "033-chapter-3",
+      "campaignId": "campaign-033",
+      "sceneType": "encounter",
+      "title": "The Accidental Instructor",
+      "assetPath": "campaigns/033/033-chapter-3.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-033",
+          "name": "Some guy named Steve",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/some-guy-named-steve.webp",
+          "repositoryPath": "app/assets/fighters/some-guy-named-steve.webp",
+          "localFilename": "some-guy-named-steve.webp",
+          "gitBlobSha": "48bfe069d6bcb902458c71ab108420507d8b937d"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-001",
+          "name": "Auntie Parry",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/auntie-parry.webp",
+          "repositoryPath": "app/assets/fighters/auntie-parry.webp",
+          "localFilename": "auntie-parry.webp",
+          "gitBlobSha": "de0e1a2b93aa96dad67995185cd2a9ae85786671"
+        }
+      ],
+      "visualBrief": "Beginner mat, Steve demonstrating simple open palm with Parry watching, nervous adult novice copying safely.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Beginner mat, Steve demonstrating simple open palm with Parry watching, nervous adult novice copying safely.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Some guy named Steve: Yellow shirt, coffee marked IT'S STEVE, name tag, sunglasses, phone and granola in belt pouch, beige trousers and sneakers. A genuine civilian, inexplicably wearing a black belt.\n- Auntie Parry: Gray bun with hair stick, plum gi, teal belt, orange-and-cookie snack pouch, open palm. The snack pouch is her mobile concession stand and emotional leverage.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Office orientation slideshow with mistaken participant labels and an accidental closing certificate. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "033-ending",
+      "campaignId": "campaign-033",
+      "sceneType": "ending",
+      "title": "Ending",
+      "assetPath": "campaigns/033/033-ending.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "ending"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-033",
+          "name": "Some guy named Steve",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/some-guy-named-steve.webp",
+          "repositoryPath": "app/assets/fighters/some-guy-named-steve.webp",
+          "localFilename": "some-guy-named-steve.webp",
+          "gitBlobSha": "48bfe069d6bcb902458c71ab108420507d8b937d"
+        }
+      ],
+      "visualBrief": "Snack table, embarrassed Steve with lukewarm coffee and handmade thank-you card, name sticker visible.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Snack table, embarrassed Steve with lukewarm coffee and handmade thank-you card, name sticker visible.\n\nCOMPOSITION: Warm, ironic closing tableau emphasizing the changed situation and visual payoff. Keep the protagonist recognizable and the key prop prominent.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Some guy named Steve: Yellow shirt, coffee marked IT'S STEVE, name tag, sunglasses, phone and granola in belt pouch, beige trousers and sneakers. A genuine civilian, inexplicably wearing a black belt.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Office orientation slideshow with mistaken participant labels and an accidental closing certificate. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    }
+  ],
+  "scriptCounts": {
+    "encounters": 3,
+    "artPrompts": 5,
+    "newOpponentDialogue": 12,
+    "existingHeroDialogue": 11,
+    "totalDialogueCues": 26,
+    "narrativeCues": 8,
+    "totalBeats": 34,
+    "newHeroDialogue": 3
+  },
+  "rewardStatus": "Proposed character foil, no gameplay bonus; approval and implementation required.",
+  "presentation": {
+    "id": "presentation-033",
+    "style": "Office orientation slideshow with mistaken participant labels and an accidental closing certificate.",
+    "assetPolicy": "text_and_existing_portraits_first",
+    "useExistingSceneArt": true,
+    "requiredNewImages": 0,
+    "intertitles": {
+      "opening": "Welcome to the wrong training seminar",
+      "nodes": {
+        "033-chapter-1": "Slot 1 · A One in Steve Chance",
+        "033-chapter-2": "Slot 2 · The Free Coffee That Ate Accounting",
+        "033-chapter-3": "Slot 3 · The Accidental Instructor"
+      },
+      "ending": "Certificate: honest participant",
+      "postCredits": "The snack table."
+    },
+    "allowSkip": true,
+    "respectReducedMotion": true,
+    "mode": "shared_story_runner_theme",
+    "mechanicalEffect": false,
+    "templateId": "shift"
+  },
+  "postCredits": {
+    "id": "033-post-credits",
+    "unlock": {
+      "kind": "campaign_completed",
+      "fighterId": "DDB-CHR-CORE-033"
+    },
+    "optional": true,
+    "replayable": true,
+    "imageId": "033-ending",
+    "fallback": "existing_portrait_and_text",
+    "beats": [
+      {
+        "id": "033-post-credits-01",
+        "speakerId": null,
+        "kind": "narration",
+        "text": "The exit sign leads to the snack table. Steve looks relieved for the first time all day.",
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      }
+    ],
+    "newArtworkRequired": false,
+    "relatedCaseFileIds": [
+      "case-orange-dish",
+      "case-belt-auction"
+    ]
+  },
+  "rewardContract": {
+    "status": "proposed_cosmetic_only",
+    "existingRewardLabel": "Character foil (proposed; no gameplay bonus)",
+    "grantOnce": true,
+    "unlockOn": "final_victory_committed",
+    "requiresEngineApproval": true,
+    "gameplayBonus": false
+  },
+  "caseFileIds": [
+    "case-orange-dish",
+    "case-belt-auction"
+  ],
+  "caseClues": [
+    {
+      "caseFileId": "case-orange-dish",
+      "incidentId": "incident-orange-dish",
+      "nodeId": "033-chapter-3",
+      "accountId": "incident-orange-dish-account-033",
+      "unlock": {
+        "kind": "campaign_node_completed",
+        "fighterId": "DDB-CHR-CORE-033",
+        "nodeId": "033-chapter-3"
+      },
+      "presentation": "optional_text_clue_after_win",
+      "newArtworkRequired": false
+    },
+    {
+      "caseFileId": "case-belt-auction",
+      "incidentId": "incident-belt-auction",
+      "nodeId": "033-chapter-3",
+      "accountId": "incident-belt-auction-account-033",
+      "unlock": {
+        "kind": "campaign_node_completed",
+        "fighterId": "DDB-CHR-CORE-033",
+        "nodeId": "033-chapter-3"
+      },
+      "presentation": "optional_text_clue_after_win",
+      "newArtworkRequired": false
+    }
+  ]
+}

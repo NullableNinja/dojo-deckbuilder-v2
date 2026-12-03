@@ -1,0 +1,771 @@
+{
+  "id": "campaign-006",
+  "title": "Buy One, Get Your Soul Back",
+  "status": "proposed",
+  "nodes": [
+    {
+      "id": "006-chapter-1",
+      "order": 1,
+      "title": "The Coupon Inquisition",
+      "opponentId": "DDB-CHR-CORE-005",
+      "scene": "Karen confiscates the duplicate coupons; Carl challenges her to let him show which original terms can cancel the new memberships.",
+      "introLineId": "DDB-CHR-CORE-006-v3-091",
+      "victoryLineId": "DDB-CHR-CORE-006-v3-094",
+      "defeatLineId": "DDB-CHR-CORE-006-v3-097",
+      "requiresNode": null,
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "006-chapter-1",
+        "preMatch": [
+          {
+            "id": "006-chapter-1-setup",
+            "kind": "narration",
+            "text": "Karen has impounded the coupon book in a binder labelled only with an angry red mark.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "006-chapter-1-opponent-intro",
+            "kind": "dialogue",
+            "text": "This coupon has terms so small I need a telescope and a priest.",
+            "speakerId": "DDB-CHR-CORE-005",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "006-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "006-chapter-1-hero-intro",
+            "kind": "dialogue",
+            "text": "Ma'am, we're about to void your blood pressure surcharge.",
+            "speakerId": "DDB-CHR-CORE-006",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-006-v3-091",
+            "delivery": "spoken"
+          },
+          {
+            "id": "006-chapter-1-opponent-followup",
+            "kind": "dialogue",
+            "text": "If that receipt reaches the fire exit, I am adding a second complaint.",
+            "speakerId": "DDB-CHR-CORE-005",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "006-chapter-1",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "006-chapter-1-hero-victory",
+            "kind": "dialogue",
+            "text": "There's your refund. Don't enjoy agreeing with me too much.",
+            "speakerId": "DDB-CHR-CORE-006",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-006-v3-094",
+            "delivery": "spoken"
+          },
+          {
+            "id": "006-chapter-1-opponent-victory",
+            "kind": "dialogue",
+            "text": "Show me the cancellation clause. I want the original, not a photocopy of your excuse.",
+            "speakerId": "DDB-CHR-CORE-005",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "006-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "006-chapter-1-hero-payoff",
+            "kind": "dialogue",
+            "text": "Don't be ridiculous, Karen. The second complaint is free with the first.",
+            "speakerId": "DDB-CHR-CORE-006",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "006-chapter-1",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "006-chapter-1-advance",
+            "kind": "action",
+            "text": "Carl isolates the original terms that void the copied memberships.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "006-chapter-1-hero-defeat",
+            "kind": "dialogue",
+            "text": "Read the bottom line, Karen. I promise it's not another promotion.",
+            "speakerId": "DDB-CHR-CORE-006",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-006-v3-097",
+            "delivery": "spoken"
+          },
+          {
+            "id": "006-chapter-1-opponent-defeat",
+            "kind": "dialogue",
+            "text": "You lose the bout, not your right to contest the fee. Try it again.",
+            "speakerId": "DDB-CHR-CORE-005",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "006-chapter-1",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "006-chapter-2"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "006-chapter-1",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "006-chapter-2",
+      "order": 2,
+      "title": "The Gift With No Barcode",
+      "opponentId": "DDB-CHR-CORE-033",
+      "scene": "Steve refuses a coupon and offers Carl his spare granola bar for nothing. A friendly match forces Carl to confront what counts as value.",
+      "introLineId": "DDB-CHR-CORE-006-v3-092",
+      "victoryLineId": "DDB-CHR-CORE-006-v3-095",
+      "defeatLineId": "DDB-CHR-CORE-006-v3-098",
+      "requiresNode": "006-chapter-1",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "006-chapter-2",
+        "preMatch": [
+          {
+            "id": "006-chapter-2-setup",
+            "kind": "narration",
+            "text": "Steve pulls an unwrapped spare granola bar out of his fanny pack and refuses to scan it.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "006-chapter-2-opponent-intro",
+            "kind": "dialogue",
+            "text": "It's a granola bar, Carl. Not an investment vehicle.",
+            "speakerId": "DDB-CHR-CORE-033",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "006-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "006-chapter-2-hero-intro",
+            "kind": "dialogue",
+            "text": "You didn't scan that granola bar. How do I know it's mine?",
+            "speakerId": "DDB-CHR-CORE-006",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-006-v3-092",
+            "delivery": "spoken"
+          },
+          {
+            "id": "006-chapter-2-opponent-followup",
+            "kind": "dialogue",
+            "text": "It's a granola bar, Carl. I got two. That's the whole business model.",
+            "speakerId": "DDB-CHR-CORE-033",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "006-chapter-2",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "006-chapter-2-hero-victory",
+            "kind": "dialogue",
+            "text": "You were serious. A gift. Damn. Let me buy you dinner— no, wait.",
+            "speakerId": "DDB-CHR-CORE-006",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-006-v3-095",
+            "delivery": "spoken"
+          },
+          {
+            "id": "006-chapter-2-opponent-victory",
+            "kind": "dialogue",
+            "text": "You're welcome. Please don't create a loyalty program for this.",
+            "speakerId": "DDB-CHR-CORE-033",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "006-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "006-chapter-2-hero-payoff",
+            "kind": "dialogue",
+            "text": "I received a thing and nobody suffered an administrative consequence. I'm calling that a miracle.",
+            "speakerId": "DDB-CHR-CORE-006",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "006-chapter-2",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "006-chapter-2-advance",
+            "kind": "action",
+            "text": "Carl accepts a gift without producing a second receipt.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "006-chapter-2-hero-defeat",
+            "kind": "dialogue",
+            "text": "Okay, I owe you nothing. That's a deeply unsettling number.",
+            "speakerId": "DDB-CHR-CORE-006",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-006-v3-098",
+            "delivery": "spoken"
+          },
+          {
+            "id": "006-chapter-2-opponent-defeat",
+            "kind": "dialogue",
+            "text": "You can still have it. That's what free means, I think.",
+            "speakerId": "DDB-CHR-CORE-033",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "006-chapter-2",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "006-chapter-3"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "006-chapter-2",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "006-chapter-3",
+      "order": 3,
+      "title": "The Last Receipt",
+      "opponentId": "DDB-CHR-CORE-001",
+      "scene": "Parry discovers the original receipt is the only thing the office will accept as proof of the predatory copies. Carl spars to decide whether he is willing to relinquish it.",
+      "introLineId": "DDB-CHR-CORE-006-v3-093",
+      "victoryLineId": "DDB-CHR-CORE-006-v3-096",
+      "defeatLineId": "DDB-CHR-CORE-006-v3-099",
+      "requiresNode": "006-chapter-2",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "006-chapter-3",
+        "preMatch": [
+          {
+            "id": "006-chapter-3-setup",
+            "kind": "narration",
+            "text": "Parry finds Carl clutching the last original like a tiny, financially literate teddy bear.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "006-chapter-3-opponent-intro",
+            "kind": "dialogue",
+            "text": "Sweetheart, it's four cents. You have spent more than that crying over it.",
+            "speakerId": "DDB-CHR-CORE-001",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "006-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "006-chapter-3-hero-intro",
+            "kind": "dialogue",
+            "text": "This receipt is my life's work. Your lunch table is a better use for it.",
+            "speakerId": "DDB-CHR-CORE-006",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-006-v3-093",
+            "delivery": "spoken"
+          },
+          {
+            "id": "006-chapter-3-opponent-followup",
+            "kind": "dialogue",
+            "text": "If you try to put a loyalty number on my casserole, I will put your glasses in the casserole.",
+            "speakerId": "DDB-CHR-CORE-001",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "006-chapter-3",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "006-chapter-3-hero-victory",
+            "kind": "dialogue",
+            "text": "There. Tear it. I can't watch. Actually, I need to watch.",
+            "speakerId": "DDB-CHR-CORE-006",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-006-v3-096",
+            "delivery": "spoken"
+          },
+          {
+            "id": "006-chapter-3-opponent-victory",
+            "kind": "dialogue",
+            "text": "I'll save the sleeve. The receipt can go where it belongs.",
+            "speakerId": "DDB-CHR-CORE-001",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "006-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "006-chapter-3-hero-payoff",
+            "kind": "dialogue",
+            "text": "I let go of a receipt. Somebody call my cardiologist. I think I'm experiencing generosity.",
+            "speakerId": "DDB-CHR-CORE-006",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "006-chapter-3",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "006-chapter-3-advance",
+            "kind": "action",
+            "text": "He submits the original, then keeps the harmless shredded remains as a souvenir.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "006-chapter-3-hero-defeat",
+            "kind": "dialogue",
+            "text": "You've got me, Auntie. Take the original. Feed the kids.",
+            "speakerId": "DDB-CHR-CORE-006",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-006-v3-099",
+            "delivery": "spoken"
+          },
+          {
+            "id": "006-chapter-3-opponent-defeat",
+            "kind": "dialogue",
+            "text": "Nobody's taking it by force. Come back when you're ready to let it go.",
+            "speakerId": "DDB-CHR-CORE-001",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "006-chapter-3",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "006-ending"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "006-chapter-3",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    }
+  ],
+  "openingLineId": "DDB-CHR-CORE-006-v3-090",
+  "endingLineId": "DDB-CHR-CORE-006-v3-100",
+  "reward": "Character foil (proposed; no gameplay bonus)",
+  "scriptVersion": 6,
+  "format": "linear_three_encounter_micro_campaign",
+  "contentStatus": "proposed_script_ready_for_review",
+  "estimatedPresentationSeconds": {
+    "opening": [
+      6,
+      12
+    ],
+    "preMatch": [
+      15,
+      25
+    ],
+    "victory": [
+      12,
+      22
+    ],
+    "defeat": [
+      6,
+      12
+    ],
+    "ending": [
+      6,
+      12
+    ],
+    "excludesCombat": true
+  },
+  "presentationPolicy": {
+    "advance": "tap_to_advance; optional auto-advance",
+    "skip": "allow skipping or replaying all story scenes",
+    "loss": "play defeat beats, then retry same node or exit; no irreversible story state change",
+    "match": "existing duel engine, no new combat rules, effects, unlocks or difficulty changes",
+    "sceneArt": "one still per bookend and encounter; reuse encounter still for intro, victory and defeat; no other art required",
+    "caption": "Narrator text and captions render in UI, never baked into image",
+    "mobile": "use object-fit contain; no hard crop; optional blurred fill behind letterbox"
+  },
+  "openingScene": {
+    "id": "006-opening",
+    "imageId": "006-opening",
+    "beats": [
+      {
+        "id": "006-opening-narration",
+        "kind": "narration",
+        "text": "Carl finds a coupon promising a lifetime of karate for four cents. On the back, the lifetime renews every twelve minutes.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "006-opening-hero",
+        "kind": "dialogue",
+        "text": "Someone stole my terms and monetized the damn beginner class. That's MY loophole.",
+        "speakerId": "DDB-CHR-CORE-006",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-006-v3-090",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "endingScene": {
+    "id": "006-ending",
+    "imageId": "006-ending",
+    "beats": [
+      {
+        "id": "006-ending-narration",
+        "kind": "narration",
+        "text": "Carl puts the receipt fragments in the sleeve and offers Steve lunch. The till stays closed.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "006-ending-hero",
+        "kind": "dialogue",
+        "text": "No lifetime debt. No cancellation charge. The receipt is gone. The pickles remain legendary.",
+        "speakerId": "DDB-CHR-CORE-006",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-006-v3-100",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "artwork": [
+    {
+      "id": "006-opening",
+      "campaignId": "campaign-006",
+      "sceneType": "opening",
+      "title": "Opening",
+      "assetPath": "campaigns/006/006-opening.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "opening"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-006",
+          "name": "Coupon Carl, Black Belt in Fine Print",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/coupon-carl-black-belt-in-fine-print.webp",
+          "repositoryPath": "app/assets/fighters/coupon-carl-black-belt-in-fine-print.webp",
+          "localFilename": "coupon-carl-black-belt-in-fine-print.webp",
+          "gitBlobSha": "e8889d2a1e7f240afa9dfcf82b75a9b07bcaef43"
+        }
+      ],
+      "visualBrief": "Discount counter, Carl holding impossible long receipt and tiny four-cent original in plastic sleeve.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Discount counter, Carl holding impossible long receipt and tiny four-cent original in plastic sleeve.\n\nCOMPOSITION: Establishing narrative tableau that shows the initiating problem, with the protagonist as the focus. Visually readable without words.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Coupon Carl, Black Belt in Fine Print: Green-and-gold gi, black belt, glasses, pencil behind ear, fanned coupons and a receipt long enough to trip on.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Retail heist as receipt strips, transaction totals and an absurd return authorization. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "006-chapter-1",
+      "campaignId": "campaign-006",
+      "sceneType": "encounter",
+      "title": "The Coupon Inquisition",
+      "assetPath": "campaigns/006/006-chapter-1.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-006",
+          "name": "Coupon Carl, Black Belt in Fine Print",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/coupon-carl-black-belt-in-fine-print.webp",
+          "repositoryPath": "app/assets/fighters/coupon-carl-black-belt-in-fine-print.webp",
+          "localFilename": "coupon-carl-black-belt-in-fine-print.webp",
+          "gitBlobSha": "e8889d2a1e7f240afa9dfcf82b75a9b07bcaef43"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-005",
+          "name": "Coach Karen",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/coach-karen.webp",
+          "repositoryPath": "app/assets/fighters/coach-karen.webp",
+          "localFilename": "coach-karen.webp",
+          "gitBlobSha": "c859694cdf50a895a601c53e03ccf812b11f6ec4"
+        }
+      ],
+      "visualBrief": "Complaint desk with stacks of colored coupons, Karen glaring, Carl displaying receipt strip and pencil.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Complaint desk with stacks of colored coupons, Karen glaring, Carl displaying receipt strip and pencil.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Coupon Carl, Black Belt in Fine Print: Green-and-gold gi, black belt, glasses, pencil behind ear, fanned coupons and a receipt long enough to trip on.\n- Coach Karen: Pink polo, khakis, green belt, judgmental finger and clipboard. Not a gi: she is perpetually on duty.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Retail heist as receipt strips, transaction totals and an absurd return authorization. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "006-chapter-2",
+      "campaignId": "campaign-006",
+      "sceneType": "encounter",
+      "title": "The Gift With No Barcode",
+      "assetPath": "campaigns/006/006-chapter-2.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-006",
+          "name": "Coupon Carl, Black Belt in Fine Print",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/coupon-carl-black-belt-in-fine-print.webp",
+          "repositoryPath": "app/assets/fighters/coupon-carl-black-belt-in-fine-print.webp",
+          "localFilename": "coupon-carl-black-belt-in-fine-print.webp",
+          "gitBlobSha": "e8889d2a1e7f240afa9dfcf82b75a9b07bcaef43"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-033",
+          "name": "Some guy named Steve",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/some-guy-named-steve.webp",
+          "repositoryPath": "app/assets/fighters/some-guy-named-steve.webp",
+          "localFilename": "some-guy-named-steve.webp",
+          "gitBlobSha": "48bfe069d6bcb902458c71ab108420507d8b937d"
+        }
+      ],
+      "visualBrief": "Snack table at practice mat, Steve holding granola bar, Carl holding a useless barcode scanner with puzzled expression.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Snack table at practice mat, Steve holding granola bar, Carl holding a useless barcode scanner with puzzled expression.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Coupon Carl, Black Belt in Fine Print: Green-and-gold gi, black belt, glasses, pencil behind ear, fanned coupons and a receipt long enough to trip on.\n- Some guy named Steve: Yellow shirt, coffee marked IT'S STEVE, name tag, sunglasses, phone and granola in belt pouch, beige trousers and sneakers. A genuine civilian, inexplicably wearing a black belt.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Retail heist as receipt strips, transaction totals and an absurd return authorization. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "006-chapter-3",
+      "campaignId": "campaign-006",
+      "sceneType": "encounter",
+      "title": "The Last Receipt",
+      "assetPath": "campaigns/006/006-chapter-3.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-006",
+          "name": "Coupon Carl, Black Belt in Fine Print",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/coupon-carl-black-belt-in-fine-print.webp",
+          "repositoryPath": "app/assets/fighters/coupon-carl-black-belt-in-fine-print.webp",
+          "localFilename": "coupon-carl-black-belt-in-fine-print.webp",
+          "gitBlobSha": "e8889d2a1e7f240afa9dfcf82b75a9b07bcaef43"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-001",
+          "name": "Auntie Parry",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/auntie-parry.webp",
+          "repositoryPath": "app/assets/fighters/auntie-parry.webp",
+          "localFilename": "auntie-parry.webp",
+          "gitBlobSha": "de0e1a2b93aa96dad67995185cd2a9ae85786671"
+        }
+      ],
+      "visualBrief": "Kitchen hearing table, Parry's snack pouch, Carl and tiny receipt beside closed shredder, warm overhead light.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Kitchen hearing table, Parry's snack pouch, Carl and tiny receipt beside closed shredder, warm overhead light.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Coupon Carl, Black Belt in Fine Print: Green-and-gold gi, black belt, glasses, pencil behind ear, fanned coupons and a receipt long enough to trip on.\n- Auntie Parry: Gray bun with hair stick, plum gi, teal belt, orange-and-cookie snack pouch, open palm. The snack pouch is her mobile concession stand and emotional leverage.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Retail heist as receipt strips, transaction totals and an absurd return authorization. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "006-ending",
+      "campaignId": "campaign-006",
+      "sceneType": "ending",
+      "title": "Ending",
+      "assetPath": "campaigns/006/006-ending.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "ending"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-006",
+          "name": "Coupon Carl, Black Belt in Fine Print",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/coupon-carl-black-belt-in-fine-print.webp",
+          "repositoryPath": "app/assets/fighters/coupon-carl-black-belt-in-fine-print.webp",
+          "localFilename": "coupon-carl-black-belt-in-fine-print.webp",
+          "gitBlobSha": "e8889d2a1e7f240afa9dfcf82b75a9b07bcaef43"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-033",
+          "name": "Some guy named Steve",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/some-guy-named-steve.webp",
+          "repositoryPath": "app/assets/fighters/some-guy-named-steve.webp",
+          "localFilename": "some-guy-named-steve.webp",
+          "gitBlobSha": "48bfe069d6bcb902458c71ab108420507d8b937d"
+        }
+      ],
+      "visualBrief": "Snack counter, Carl showing tiny empty-looking plastic sleeve, Steve holding a free sandwich and coffee.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Snack counter, Carl showing tiny empty-looking plastic sleeve, Steve holding a free sandwich and coffee.\n\nCOMPOSITION: Warm, ironic closing tableau emphasizing the changed situation and visual payoff. Keep the protagonist recognizable and the key prop prominent.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Coupon Carl, Black Belt in Fine Print: Green-and-gold gi, black belt, glasses, pencil behind ear, fanned coupons and a receipt long enough to trip on.\n- Some guy named Steve: Yellow shirt, coffee marked IT'S STEVE, name tag, sunglasses, phone and granola in belt pouch, beige trousers and sneakers. A genuine civilian, inexplicably wearing a black belt.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Retail heist as receipt strips, transaction totals and an absurd return authorization. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    }
+  ],
+  "scriptCounts": {
+    "encounters": 3,
+    "artPrompts": 5,
+    "newOpponentDialogue": 12,
+    "existingHeroDialogue": 11,
+    "totalDialogueCues": 26,
+    "narrativeCues": 8,
+    "totalBeats": 34,
+    "newHeroDialogue": 3
+  },
+  "rewardStatus": "Proposed character foil, no gameplay bonus; approval and implementation required.",
+  "presentation": {
+    "id": "presentation-006",
+    "style": "Retail heist as receipt strips, transaction totals and an absurd return authorization.",
+    "assetPolicy": "text_and_existing_portraits_first",
+    "useExistingSceneArt": true,
+    "requiredNewImages": 0,
+    "intertitles": {
+      "opening": "Transaction initiated under protest",
+      "nodes": {
+        "006-chapter-1": "Entry 1 · The Coupon Inquisition",
+        "006-chapter-2": "Entry 2 · The Gift With No Barcode",
+        "006-chapter-3": "Entry 3 · The Last Receipt"
+      },
+      "ending": "Refund processed. Receipt surrendered.",
+      "postCredits": "Complimentary biscuit."
+    },
+    "allowSkip": true,
+    "respectReducedMotion": true,
+    "mode": "shared_story_runner_theme",
+    "mechanicalEffect": false,
+    "templateId": "receipt"
+  },
+  "postCredits": {
+    "id": "006-post-credits",
+    "unlock": {
+      "kind": "campaign_completed",
+      "fighterId": "DDB-CHR-CORE-006"
+    },
+    "optional": true,
+    "replayable": true,
+    "imageId": "006-ending",
+    "fallback": "existing_portrait_and_text",
+    "beats": [
+      {
+        "id": "006-post-credits-01",
+        "speakerId": null,
+        "kind": "narration",
+        "text": "Parry offers him a free biscuit. The register in his head makes a noise; he accepts it without asking the tax rate. The biscuit is offended by his restraint.",
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      }
+    ],
+    "newArtworkRequired": false,
+    "relatedCaseFileIds": [
+      "case-orange-dish"
+    ]
+  },
+  "rewardContract": {
+    "status": "proposed_cosmetic_only",
+    "existingRewardLabel": "Character foil (proposed; no gameplay bonus)",
+    "grantOnce": true,
+    "unlockOn": "final_victory_committed",
+    "requiresEngineApproval": true,
+    "gameplayBonus": false
+  },
+  "caseFileIds": [
+    "case-orange-dish"
+  ],
+  "caseClues": [
+    {
+      "caseFileId": "case-orange-dish",
+      "incidentId": "incident-orange-dish",
+      "nodeId": "006-chapter-3",
+      "accountId": "incident-orange-dish-account-006",
+      "unlock": {
+        "kind": "campaign_node_completed",
+        "fighterId": "DDB-CHR-CORE-006",
+        "nodeId": "006-chapter-3"
+      },
+      "presentation": "optional_text_clue_after_win",
+      "newArtworkRequired": false
+    }
+  ]
+}

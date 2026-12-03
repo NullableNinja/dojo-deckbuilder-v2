@@ -1,0 +1,15 @@
+{
+  "id": "DDB-DEF-CORE-036",
+  "file": "036-art-v1.png",
+  "art": "Bob rolls backward in an ordinary caster chair beneath Alice's padded practice glove, holding one folded blue-gray guard form in a small appointment envelope. A single curved paper trail leads toward an empty incoming tray. Clear retreat and intact chair wheels.",
+  "cast": [
+    "ILL-BOB",
+    "ILL-ALICE"
+  ],
+  "prompt": "Use case: compositing / identity-preserve. Finished isolated illustration for approved Paper-Fu cards. Use supplied references only for the specifically listed actors' identities and paper materials. Tactile layered cut cardstock/felt paper with fine matte texture, softly beveled edges, shallow relief, strong soft cast shadows and contact shadows. Clear Material geometry and playful paper-RPG silhouettes; restrained ivory, manila, slate teal, brick red, navy, blue-gray and charcoal. Landscape 4:3 composition on genuine transparency, comfortable crop margins, readable martial-arts action and a single physical office joke at small card scale. No background scene, card frame, writing, words, digits, logos, watermark, playable fighter, magic aura, thick black outline, white sticker rim, glossy plastic, photorealism, extra people, ghost people, spare heads, extra limbs or gore. No actors or props beyond the specific action. Keep separate bodies anatomically sound. \nEXACT actors: Bob: stocky tan adult man, chestnut wavy hair, brick-red gi, navy trousers, ivory sash. Alice: medium-brown adult woman, lean build, curly high puff, ivory/slate-teal gi and rust sash.\nReference images follow this actor order. No other figures. Specific action and joke: Bob rolls backward in an ordinary caster chair beneath Alice's padded practice glove, holding one folded blue-gray guard form in a small appointment envelope. A single curved paper trail leads toward an empty incoming tray. Clear retreat and intact chair wheels.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-e844c3c1-2055-4b05-a046-346bf64c90e5.png",
+  "references": [
+    "../prototype/art/cast/bob-master-v1.png",
+    "../prototype/art/cast/alice-master-v1.png"
+  ]
+}

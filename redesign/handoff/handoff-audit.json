@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "observedAtUtc": "2026-11-30T14:05:15.150Z",
+  "auditedPrompt": "redesign/handoff/CONTINUE-PAPER-FU.md",
+  "auditedPromptSha256": "7af9ee181f035f215e923c79f2039118f85fbd96515b4c503875e6b27f41d130",
+  "repositoryRoot": "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder Paper-Fu v1.7 Review",
+  "scope": {
+    "mode": "Read-only workspace audit; this JSON is the only authorized write",
+    "promptEdited": false,
+    "locationsModuleEdited": false,
+    "cardsAuthored": 0,
+    "imagesGenerated": 0,
+    "gitOrGitHubMutations": 0,
+    "networkVerificationPerformed": false,
+    "pipelineCommandsExecuted": false,
+    "note": "Imported source/design modules for read-only inventory checks. Did not run prepare/build/render/conversion/package entry points, which write shared files. Parent may be changing catch-up files concurrently; recheck evidence hashes before integration."
+  },
+  "verifiedSnapshot": {
+    "reviewBranchFromWorktreeMetadata": "paper-fu-card-rebuild-v1.7",
+    "reviewHeadFromRefFile": "575ae47230531f643a47d33f1a89b83471c2b351",
+    "lockedSource": {
+      "cards": 597,
+      "version": "v2.3 — definitive Core catalog",
+      "cardsSha256": "3c1ad654d2c96cc3b4f24d49fb1a7b371a404ee18bf8e3fd390c60aeff327935",
+      "rulesSha256": "21d9ac04e026a8877c668a86c4b3978108944b93befe5905179a87991b53ad70",
+      "candidates": 49,
+      "overlappingRetunes": 26,
+      "scope": 646,
+      "fighterLockCheck": {"records": 41, "sourceAssets": 82, "pass": true}
+    },
+    "savedMainSchemaReference": {
+      "reference": "redesign/compatibility/schema-reference.json",
+      "revision": "a6744179d81c0d84ca58a904f60dd7340dce13f1",
+      "snapshot": "redesign/compatibility/current-main/a6744179d81c0d84ca58a904f60dd7340dce13f1/cards.json",
+      "bytes": 1133137,
+      "sha256": "02560a69d96c05eb09c303380b4c62fd0969c69b9e30a9bc0e0cd605caed6e9c",
+      "matchesSavedReferenceHash": true,
+      "cardCount": 597,
+      "missingLockedCatalogIds": 0,
+      "additionalCatalogIds": 0,
+      "caveat": "Validated the saved pinned file, not the present remote main HEAD. This is a separate compatibility reference, not a replacement for the locked design catalog."
+    },
+    "distinctProgressMeasures": {
+      "loadedRendererModels": 184,
+      "loadedNonfighterModels": 143,
+      "retainedFighters": 41,
+      "currentFrontFiles": 184,
+      "currentComparisonFiles": 184,
+      "currentBaselineReferenceFiles": 184,
+      "uniqueAuthoredOrRetainedDraftModelsOnDisk": 576,
+      "draftNonfighterModelsOnDisk": 535,
+      "artSourcesForLoadedModels": 184,
+      "additionalKataArtSources": 8,
+      "availableSelectedArtSources": 192,
+      "draftModelsWithoutSelectedArtSources": 384,
+      "unauthoredAdditionalConsumables": 70,
+      "consumableTargetIncludingRetainedPrototype": 71,
+      "standardizedArtworkOutputsVerified": 0,
+      "compatibleRebuiltCardJsonOutputsVerified": 0,
+      "cardsVerifiedCompletelyCompleteUnderNewRequirements": 0,
+      "readyModules": [],
+      "warning": "These are separate measures. Neither 576 models nor 192 source images is a reviewed, balanced, illustrated, standardized, JSON-compatible or fully complete card count. Zero fully complete is an evidence result under the new gates, not a claim that the existing fronts or art are worthless."
+    },
+    "draftModules": [
+      {"file": "redesign/full-library/designs/kata-gear.mjs", "models": 94, "retainedPrototypes": 3},
+      {"file": "redesign/full-library/designs/weapons.mjs", "models": 69, "retainedPrototypes": 1},
+      {"file": "redesign/full-library/designs/armor-reactions.mjs", "models": 64, "retainedPrototypes": 1},
+      {"file": "redesign/full-library/designs/combos.mjs", "models": 59, "retainedPrototypes": 1},
+      {"file": "redesign/full-library/designs/locations.mjs", "models": 56, "retainedPrototypes": 0},
+      {"file": "redesign/full-library/designs/bosses-starters.mjs", "models": 56, "retainedPrototypes": 0}
+    ],
+    "artworkJobs": {
+      "file": "redesign/full-library/artwork-jobs.json",
+      "jobs": 192,
+      "uniqueCatalogIds": 192,
+      "existingSourceFiles": 192,
+      "existingOutputFiles": 0,
+      "canvas": {"width": 1536, "height": 1152, "mode": "RGBA", "background": "transparent", "policy": "contain without cropping or upscaling; keep raw originals"},
+      "rawPngDimensions": {"1448x1086": 151, "720x1080": 38, "720x864": 1, "720x799": 1, "720x741": 1},
+      "invalidDoubledCategoryFrontLinks": 184,
+      "legitimatelyNullFrontLinksForUnrenderedKatas": 8
+    },
+    "renderEvidence": {
+      "frontDimensions": {"1146x1572": 184},
+      "comparisonDimensions": {"1668x1288": 184},
+      "renderStateEntries": 184,
+      "explicitGenericFrontAndComparisonCaptures": 50,
+      "inheritedCategoryExportEntries": 134,
+      "latestRenderReport": {"pass": true, "rendered": 50, "failures": 0},
+      "caveat": "Read PNG headers and existing reports; did not perform new visual inspection or execute rendering. Geometry/fingerprint evidence is not full-match balance or the new all-deliverables completion gate."
+    },
+    "otherVerifiedFacts": [
+      "All 597 canonical originals and 41 retained portraits have successful existing decoded-pixel preservation reports; those are reference/portrait conversions, not 638 new independent illustrations.",
+      "DDB-DEF-PPR-002 and DDB-DEF-PPR-003 currently select p002-art-v2.png and p003-art-v2.png through refreshedArt. Preserve these; older v1 reuse entries are history.",
+      "Kata CORE-003 through CORE-010 each have a PNG and generation/provenance JSON in redesign/full-library/art. Their sidecars still say finished-face visual inspection pending.",
+      "Only the historical paper-fu-attacks-and-defenses-png-review-02.zip exists in redesign/downloads; it is 238494338 bytes. paper-fu-library-review-03.zip is absent.",
+      "No redesign/artwork directory, standardized artwork manifest, compatible rebuilt cards output at redesign/compatibility/cards.json, or full-library completion-ledger.json existed at inspection time. No replacement exporter/normalizer entry point was found among the inspected pipeline files."
+    ]
+  },
+  "findings": [
+    {
+      "id": "H001",
+      "severity": "high",
+      "kind": "missing_takeover_fact",
+      "anchor": {"section": "Immediate takeover sequence", "line": 171, "text": "Pin and inspect CURRENT main cards JSON through read-only GitHub/CLI; save a schema/reference snapshot outside content/."},
+      "issue": "A pinned current-main schema snapshot has already been saved after the handoff was written. Omitting it invites redundant work or accidentally using the older 93f5e65 baseline for compatibility.",
+      "evidence": ["redesign/compatibility/schema-reference.json", "redesign/compatibility/current-main/a6744179d81c0d84ca58a904f60dd7340dce13f1/cards.json"],
+      "exactCorrection": "A separate main-schema reference is already saved at redesign/compatibility/schema-reference.json, pinned to a6744179d81c0d84ca58a904f60dd7340dce13f1. Its snapshot is redesign/compatibility/current-main/a6744179d81c0d84ca58a904f60dd7340dce13f1/cards.json, SHA256 02560a69d96c05eb09c303380b4c62fd0969c69b9e30a9bc0e0cd605caed6e9c, 1133137 bytes, 597 cards and the same 597 canonical catalog IDs as the locked source. Verify the saved hash first; recheck remote main read-only if a fresher reference is needed. The audit did not reverify live HEAD. Keep 93f5e65 as historical design-baseline provenance and do not replace content/cards.json."
+    },
+    {
+      "id": "H002",
+      "severity": "high",
+      "kind": "misleading_count_and_missing_artifact",
+      "anchor": {"section": "Actual progress at this handoff's creation", "line": 116, "text": "If all six modules are integrated, available authored/retained scope becomes 576"},
+      "issue": "576 is already the unique available draft-model inventory on disk, not a future availability count. Integration remains pending. The prepared 576-model export input is omitted from the handoff.",
+      "evidence": ["redesign/full-library/export-models.json: models.length = 576 and 576 unique sourceCatalogId values", "redesign/full-library/source.mjs: designs() returns 184 because readyModules is empty", "All six saved designs modules imported read-only and merged by sourceCatalogId: 576 unique models"],
+      "exactCorrection": "576 unique authored/retained draft models are already available in the saved modules and redesign/full-library/export-models.json: 535 nonfighter proposals plus 41 locked fighters. Only 184 models are loaded into the current renderer: 143 nonfighters plus 41 fighters. No helper module is registered in readyModules. Parent mechanical review, stat/schema mapping, illustration and presentation QA remain pending for the helper drafts; file presence is not review or balance approval. Seventy additional Consumable designs are still unauthored, beyond the one retained Consumable prototype."
+    },
+    {
+      "id": "H003",
+      "severity": "critical",
+      "kind": "incomplete_retroactive_backfill_scope",
+      "anchor": {"section": "Immediate takeover sequence", "line": 174, "text": "Backfill and QA all currently rendered 184 cards, plus the eight already generated Kata illustrations where applicable."},
+      "issue": "Backfilling only renderer rows would omit compatible JSON and tracking for the other existing draft models. Catch-up must cover all already-created artifacts without pretending missing art exists.",
+      "evidence": ["redesign/full-library/export-models.json: 576 draft/retained models", "redesign/full-library/artwork-jobs.json: 192 selected existing art sources", "redesign/full-library/manifest.json: 184 currently rendered rows"],
+      "exactCorrection": "Before new card design or new illustration generation, retroactively backfill the new formats for everything already created: all 192 existing selected art sources into independent standardized artwork PNGs and a provenance manifest; all 576 existing authored/retained models into current-main-compatible card JSON with honest draft/art/runtime status in sidecars; and all 184 existing fronts, references and comparisons with correct asset/JSON links and a new cumulative package. Include the eight existing Kata art sources without regenerating them. Their finished fronts and comparisons require their own design and visual QA; do not claim they are already rendered. The remaining 384 draft models currently have no selected art source: expose that pending state rather than inventing image links or counting them complete. Catch-up does not mean generating those missing illustrations before format backfill is finished."
+    },
+    {
+      "id": "H004",
+      "severity": "high",
+      "kind": "stale_normalization_status",
+      "anchor": {"section": "Approved visual direction — no new style exploration", "line": 60, "text": "A planned normalization target is 1536x1152 transparent RGBA (4:3)"},
+      "issue": "The normalization specification now exists in artwork-jobs.json, including no-upscaling, but the standardized outputs do not. It is important to distinguish prepared jobs from implementation and completed exports.",
+      "evidence": ["redesign/full-library/artwork-jobs.json: canvas = 1536x1152, RGBA, transparent, contain without cropping or upscaling", "192 source paths exist; 0 job output paths exist; redesign/artwork is absent", "convert-assets.py converts canonical reference faces/portraits at original dimensions and does not normalize artwork"],
+      "exactCorrection": "The prepared normalization job contract is in redesign/full-library/artwork-jobs.json: 1536x1152 transparent RGBA, contain without cropping or upscaling, preserve raw originals. It contains 192 jobs, but no standardized artwork outputs had been written at this checkpoint. Implement and verify this export stage; do not count convert-assets.py's original-card/portrait conversions as the new uniform independent-artwork deliverable. Preserve aspect ratio and the selected composition, downscale only when needed, and center/pad transparently without cropping, redrawing or repainting."
+    },
+    {
+      "id": "H005",
+      "severity": "critical",
+      "kind": "missing_known_link_defect",
+      "anchor": {"section": "Current pipeline and pitfalls", "line": 127},
+      "issue": "The new artwork job file contains 184 broken front links with the category folder duplicated. Its imageUrl also assumes a mount that differs from the repository-root review URL. These paths must not be promoted unchanged into an asset manifest or compatible JSON.",
+      "evidence": ["artwork-jobs.json first job cardPng = attacks/attacks/output/rebuilt/DDB-ATK-CORE-001__priority-stamp__new.png", "All 184 non-null cardPng values have duplicated first path components and resolve to missing files under redesign", "The other 8 Kata cardPng values are null because no fronts exist yet", "build.mjs already prefixes aggregate manifest newPng paths with category.folder", "Job imageUrl = /artwork/DDB-ATK-CORE-001.png while output = redesign/artwork/DDB-ATK-CORE-001.png"],
+      "exactCorrection": "Known catch-up blocker: repair artwork-jobs.json link construction before using it as a manifest. For a loaded card use the combined manifest's already-prefixed newPng directly: attacks/output/rebuilt/DDB-ATK-CORE-001__priority-stamp__new.png relative to redesign, or redesign/attacks/output/rebuilt/DDB-ATK-CORE-001__priority-stamp__new.png relative to the repository, never attacks/attacks/.... Keep the eight not-yet-rendered Kata front links null until genuine outputs exist. Define one explicit path base for each field. The repository-root review server needs /redesign/artwork/<CATALOG-ID>.png; /artwork/<CATALOG-ID>.png is valid only with an explicitly configured artwork mount. Validate every non-null art, front, JSON and archive-relative link against that declared base."
+    },
+    {
+      "id": "H006",
+      "severity": "critical",
+      "kind": "missing_json_compatibility_boundary",
+      "anchor": {"section": "Immediate takeover sequence", "line": 173},
+      "issue": "export-models.json is a useful full draft inventory, not the requested current-main-compatible cards JSON. Passing it off as the compatible export would lose main's root/card structure, IDs and duplicated detail fields.",
+      "evidence": ["export-models.json root keys are version, scope, models; entries use PF-* id, sourceCatalogId, type, cost, focus and rules", "Pinned main root keys are version, cards, counts, total, decks, catalogSystem, economy", "Pinned main entries use canonical id/catalogId, cardType/subtype/category, fpCost/focusValue, rulesText/flavorText, stats and details", "The first draft model lacks 22 keys present on the corresponding main record", "No compatible rebuilt cards exporter/output is wired into the inspected source/prepare/build/render files"],
+      "exactCorrection": "Treat redesign/full-library/export-models.json as an intermediate 576-model draft inventory only. Build a separate exporter against the pinned main structure and publish its actual output path and validation report in the next handoff. Preserve each canonical record's current-main id and catalogId; keep PF review IDs in sidecars. Map type/cost/focus/rules/flavor/stat values to main's cardType, subtype, category, fpCost, focusValue, rulesText, flavorText, stats and the corresponding details aliases without leaving old names or effects behind. Preserve supported field types and root shapes; do not put the display type Armor into subtype where main expects Defense Equipment. Candidates need unique traceable IDs and candidate provenance. Report actual exported membership for partial outputs; scope 646 is not a record count of 576. Missing artwork must remain explicitly pending, not a fabricated successful URL. Schema compatibility does not implement gameplay; do not carry stale runtime/structured effects alongside new prose as if supported. Keep production content and GitHub unchanged."
+    },
+    {
+      "id": "H007",
+      "severity": "high",
+      "kind": "misleading_pipeline_completeness",
+      "anchor": {"section": "Current pipeline and pitfalls", "line": 143, "text": "Commands from review root:"},
+      "issue": "The listed five-command flow is only the existing front-render pipeline. It contains none of the new normalization, compatible JSON, complete-card ledger or cumulative-package gates, and its source loader ignores the prepared export inventory.",
+      "evidence": ["source.mjs:48 loads only workplan.readyModules, currently []", "prepare.mjs:39-42 rewrites coverage/progress from the 184 loaded models", "build.mjs:39 rewrites progress/aggregate manifest from loaded models and category manifests", "No reference to export-models.json, artwork-jobs.json or schema-reference.json in the inspected source/prepare/build/render entry points", "render.mjs exports fronts/baselines/comparisons only", "No current generic cumulative ZIP exists"],
+      "exactCorrection": "The prepare → convert-assets → build → render → build commands are the existing render subpipeline, not an end-to-end catch-up or completion check. They do not consume export-models.json/artwork-jobs.json, normalize independent artwork, export main-compatible cards, update a complete-card ledger, or build the new cumulative ZIP. Implement and record the missing stages and their actual entry points before advertising a complete workflow. Preserve the distinction between all saved draft models and reviewed registered renderer models; do not set readyModules merely to make counts look complete. Do not run legacy build-library.mjs/package-library.py/check-library.mjs as a substitute; those retain the 136-card historical contract."
+    },
+    {
+      "id": "H008",
+      "severity": "high",
+      "kind": "misleading_progress_field_semantics",
+      "anchor": {"section": "Current pipeline and pitfalls", "line": 140, "text": "manifest.json, progress.json, render-checks-latest.json — evidence, not assumptions."},
+      "issue": "The existing progress names look global but measure only the loaded renderer subset. Empty pendingIllustrations and 462 remainingDesigns are not the full saved-work backlog.",
+      "evidence": ["progress.json: authoredCards 184, remainingDesigns 462, readyPngCards 184, pendingIllustrations []", "build.mjs:39 derives pendingIllustrations only from allRows and authoredCards only from designs()", "The saved unique draft union is 576, leaving 70 unauthored; art jobs cover 192, leaving 384 authored models without selected art"],
+      "exactCorrection": "Interpret progress.json as loaded-renderer progress only: authoredCards=184, remainingDesigns=462 and pendingIllustrations=[] do not describe all saved work. The cross-workspace inventory is 576 authored/retained draft models, 70 additional unauthored Consumables, 192 selected art sources and 384 authored models without selected art. Maintain separate counts for authored proposals, reviewed designs, raw art available, standardized artwork verified, compatible JSON verified, fronts exported, visual QA passed and completely complete cards. Existing completedArtwork means file presence and pngReady means the old render fingerprint gate; neither is a complete-card count."
+    },
+    {
+      "id": "H009",
+      "severity": "medium",
+      "kind": "overbroad_qa_implication",
+      "anchor": {"section": "Actual progress at this handoff's creation", "line": 92, "text": "All 184 current fronts/comparisons exported. New generic export passed its geometry gates."},
+      "issue": "The files exist, but the newest generic report covers 50 fresh captures, with 134 entries inherited from earlier verified category exports. Its pass is neither all-new capture evidence nor standardized-art/JSON/visual/balance QA.",
+      "evidence": ["184 front files have PNG dimensions 1146x1572; 184 comparison files have dimensions 1668x1288", "render-state.json: 50 entries with explicit front/comparison capture objects; 134 inheritedFromVerifiedCategoryExport entries", "render-checks-latest.json: pass true, rendered 50, failures []", "build.mjs:26 pngReady checks art presence, front/comparison presence and fingerprint equality only", "Eight Kata generation sidecars say finished-face visual inspection pending"],
+      "exactCorrection": "184 fronts and 184 comparisons exist at the stated dimensions. The latest generic render report passed for 50 fresh front/comparison captures; 134 render-state entries inherit earlier verified category exports. Retain that provenance instead of presenting all 184 as newly inspected by the latest run. None of these old gates verifies uniform independent artwork, compatible JSON, all linked artifacts, fresh visual acceptance, complete matches or balance. Preserve the fresh Defense v2 selections and inspect the eight additional Kata illustrations before counting their finished faces."
+    },
+    {
+      "id": "H010",
+      "severity": "high",
+      "kind": "missing_checkpoint_accounting",
+      "anchor": {"section": "Immediate takeover sequence", "line": 176, "text": "After each further 100–125 completely finished cards since catch-up"},
+      "issue": "The cadence is stated correctly but no durable per-card completion ledger, catch-up boundary or checkpoint delta exists. Existing frontend counts cannot safely drive the required handoffs.",
+      "evidence": ["redesign/full-library/completion-ledger.json is absent", "workplan.json has readyModules/workers/queuedModules but no complete-card/checkpoint accounting", "progress.json has no completely-complete or last-checkpoint fields", "No completion/checkpoint gate is implemented in source/prepare/build/render"],
+      "exactCorrection": "After retroactive format catch-up is actually verified, record a durable catch-up boundary and per-source-ID completion ledger. A card counts once only after its design/numbers/rulings, accepted artwork, standardized PNG, main-compatible JSON, front, baseline reference, comparison, asset links and required QA all pass; retained fighters must also pass their unchanged record/portrait locks. Store evidence paths/hashes and lastCheckpointCompletedCount. Create a fresh timestamped handoff and update the stable prompt after 100–125 additional unique completely complete cards after the catch-up checkpoint, never from authored models, generated images, rerenders or repeated repairs. Before that boundary is established, report the catch-up as pending, not a milestone already earned."
+    },
+    {
+      "id": "H011",
+      "severity": "medium",
+      "kind": "missing_provenance_and_export_acceptance_details",
+      "anchor": {"section": "Immediate takeover sequence", "line": 172},
+      "issue": "The prepared jobs identify source/output paths but are not yet a verified provenance and transformation manifest. Without explicit proof, canvas dimensions alone could mask crops, overwritten masters, full-front crops or wrong selected revisions.",
+      "evidence": ["artwork-jobs.json job fields: catalogId, name, category, source, output, imageUrl, cardPng, retained", "Raw sources vary from 1448x1086 to multiple portrait sizes", "convert-assets.py's decoded-pixel checks apply to canonical reference images and portraits, not the new normalized output stage"],
+      "exactCorrection": "The standardized artwork manifest must record stable catalog ID, selected raw repository path and SHA256, generation/provenance sidecar when available, raw dimensions, normalized path/SHA256/dimensions/mode, contain scale and padding, no-crop/no-upscale policy, declared URL/path bases and linked compatible JSON/front/reference/comparison. Preserve the selected raw files and locked fighter source assets byte-for-byte. Export independent illustrations from selected raw art or retained portraits, never by screenshotting/cropping a flattened front or repainting it. Verify alpha/canvas and nontransparent bounds, ID/path bijections and links, then include the assets and manifest in an integrity-checked cumulative ZIP. A job manifest or RGBA header alone is not evidence of a completed normalization."
+    },
+    {
+      "id": "H012",
+      "severity": "medium",
+      "kind": "stale_session_specific_resume_instruction",
+      "anchor": {"section": "Actual progress at this handoff's creation", "line": 104, "text": "The last image batch was functions exec cell g6:21 ... may need a final wait"},
+      "issue": "A historical execution cell is not a durable takeover handle. All eight output PNG/JSON pairs are already present, so blindly trying to resume that cell is not the next useful action.",
+      "evidence": ["redesign/full-library/art contains all eight ddb-kat-core-003 through ddb-kat-core-010 PNG/JSON pairs", "All eight PNG source files are included in the 192 existing artwork jobs", "Tool wait is valid only for an actually running exec cell reported in the current session"],
+      "exactCorrection": "All eight Kata CORE-003–010 PNGs and their generation/provenance JSON files are present in redesign/full-library/art. Preserve and inspect them; do not regenerate them blindly. The g6:21 identifier is historical session context, not a resumable handoff instruction. Only wait on a running cell if the active tool session explicitly reports that it is still running. Finished-face visual QA and integration remain pending for these eight illustrations."
+    },
+    {
+      "id": "H013",
+      "severity": "medium",
+      "kind": "current_instruction_scope_clarification",
+      "anchor": {"section": "Workspace and source invariants", "line": 28, "text": "Local review-branch commits are allowed."},
+      "issue": "The stable prompt contains historical broad permissions. Current audit steering specifically forbids card/art creation, locations changes and Git/GitHub mutations; a takeover must not treat the older sentence as overriding newer restrictions.",
+      "evidence": ["Current user request: write ONLY redesign/handoff/handoff-audit.json; do not modify locations.mjs or the prompt; no new design/images or GitHub/git mutations", "Handoff priorities correctly put catch-up before continuation, but later permission statements are unconditional"],
+      "exactCorrection": "Always apply the newest user steering before historical continuation permissions. During this handoff audit the only authorized write is redesign/handoff/handoff-audit.json: do not edit the stable prompt, locations.mjs, shared scripts, production or another worker's files, and do not create cards/art or mutate Git/GitHub. The parent will integrate audit corrections. Broader continuation or local-commit permissions in earlier context are not permission to bypass a current audit/catch-up restriction. Finish the requested handoff/format backfill before restarting new card or art work."
+    }
+  ],
+  "integrationOrder": [
+    "Preserve the stable prompt and Locations module while the parent reviews this audit; re-read any files the parent is concurrently updating.",
+    "Update the handoff's factual snapshot with the saved pinned main reference, 576-model intermediate inventory and 192-art job inventory, keeping 184 current fronts separate.",
+    "Repair the declared path bases and 184 doubled-category front links before publishing new asset/JSON manifests.",
+    "Complete and verify standardized independent artwork export for existing sources and compatible JSON backfill for all existing draft/retained models, with honest pending states.",
+    "Reconcile front/reference/comparison links, provenance, gallery and new cumulative package; retain old artifacts as explicitly historical.",
+    "Establish verified per-card completion/checkpoint accounting, then resume review/continuation under the user's current priority order."
+  ],
+  "evidenceFingerprints": [
+    {"file": "redesign/full-library/workplan.json", "sha256": "46c8a2015a49f8c544c5c75ab08bcd319e54d9949802c494e344ef9f5868ab6a"},
+    {"file": "redesign/full-library/progress.json", "sha256": "0db8caf66c03b7014c3bd3f947da4aa166aaf3d5ead8ccf7922c9d00ef52bc40"},
+    {"file": "redesign/full-library/source.mjs", "sha256": "26a13da4ead896addac23c307c85e9763f2f1f9868a644d5bd1f95efe166bf09"},
+    {"file": "redesign/full-library/prepare.mjs", "sha256": "fc0c71fe3634f9e9c4889f167cb12c96d8cfde4bec28f36c785261fce3543117"},
+    {"file": "redesign/full-library/build.mjs", "sha256": "c87fcbebfd049ac9d4bdc1a7c192015b8ff4909011d0b66c445b1ceffde1f613"},
+    {"file": "redesign/full-library/render.mjs", "sha256": "cb7a098d80a4cdc231eec77336bb37ec191300101390c28acdeb96ff89e0deb2"},
+    {"file": "redesign/full-library/artwork-jobs.json", "sha256": "bd3a34517916d833f694f24ca4de01076d84511add925127ef48bb747baa9952"},
+    {"file": "redesign/full-library/export-models.json", "sha256": "4169f808b59dca965e99018abc3e1591dc5655ae69ccc1bc40cb88346cfbede1"},
+    {"file": "redesign/compatibility/schema-reference.json", "sha256": "8ec3e96c82ee60bf37511f0c8bf94b43a13b2f7770b1f51840d3c9a4f3553bd6"},
+    {"file": "redesign/full-library/designs/locations.mjs", "sha256": "be1429b980778a3e77a62cce7b20d705e83995ee96ec565877eff3cd42f87f2f"}
+  ],
+  "validation": {
+    "method": "Read-only imports, inventory unions, source/snapshot SHA256 checks, artifact existence checks, PNG-header dimensions, existing render/conversion reports and static pipeline inspection",
+    "newVisualInspectionPerformed": false,
+    "fullMatchBalanceClaimed": false,
+    "runtimeImplementationClaimed": false,
+    "completionClaimedForDrafts": false,
+    "handoffPromptChangedByAuditor": false
+  }
+}

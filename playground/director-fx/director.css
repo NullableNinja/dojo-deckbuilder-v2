@@ -1,0 +1,99 @@
+/* Paper-Fu Director's Cut — isolated from production and original Laminate. */
+.training-app[data-experimental-fx="director"] .arena-card-fx > .card-fx:not(.cond-lam):not(.mom-roller):not(.mom-tear):not(.mom-resist){display:none}
+.training-app[data-experimental-fx="director"] .training-hud.fx-inked .hud-stats span{filter:none!important;color:inherit!important}
+.pf-director-fx{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:visible;isolation:isolate;font-family:system-ui,sans-serif;}
+.pf-director-fx .pf-fx-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block;}
+
+.pf-director-fx .pf-prop{filter:drop-shadow(2px 4px 1px #16272d55);}
+.pf-director-fx .pf-scene{animation:pf-scene-life 2.15s linear both;}
+.pf-director-fx .pf-ink-bottle{transform-origin:55px 32px;animation:pf-bottle 1.1s cubic-bezier(.24,.73,.25,1) both;}
+.pf-director-fx .pf-ink-stream{animation:pf-stream .84s .24s both;transform-origin:80px 75px;}
+.pf-director-fx .pf-splat-impact{transform-origin:144px 108px;animation:pf-splat .85s .44s both;}
+.pf-director-fx .pf-liquid-drop{animation:pf-drop .55s calc(.29s + var(--delay,0s)) both;}
+.pf-director-fx .pf-drip{animation:pf-drip 2.8s var(--delay,0s) ease-in-out infinite;}
+.pf-director-fx .pf-tick-drip{animation:pf-tick 1.2s both;}
+.pf-director-fx .pf-ink-pool{animation:pf-pool .7s both;transform-origin:160px 365px;}
+.pf-director-fx .pf-match{animation:pf-match 1.1s both;transform-origin:0 0;}
+.pf-director-fx .pf-ignition{animation:pf-ignition 1.45s .16s both;transform-origin:145px 280px;}
+.pf-director-fx .pf-flame{animation:pf-flame .55s var(--delay,0s) ease-in-out infinite alternate;}
+.pf-director-fx .pf-ember-edge{animation:pf-edge .7s ease-in-out infinite alternate;}
+.pf-director-fx .pf-ember{animation:pf-ember 1.6s var(--delay,0s) infinite both;}
+.pf-director-fx .pf-paper-blade{animation:pf-blade .72s both;transform-origin:160px 164px;}
+.pf-director-fx .pf-crush-jaw.left{animation:pf-crush-left 1s both;}
+.pf-director-fx .pf-crush-jaw.right{animation:pf-crush-right 1s both;}
+.training-app[data-experimental-fx="director"][data-fx-mode="full"] .fighter-visual.pf-crumple-hit .fighter-cutout{animation:pf-crumple-body .82s cubic-bezier(.2,.8,.3,1) both;}
+.pf-director-fx .pf-folder-in.left{animation:pf-folder-left .92s both;}
+.pf-director-fx .pf-folder-in.right{animation:pf-folder-right .92s both;}
+.pf-director-fx .pf-ring-impact{transform-origin:160px 211px;animation:pf-ring .85s .22s both;}
+.pf-director-fx .pf-shield-sheet{animation:pf-shield-in .48s var(--delay,0s) both;}
+.pf-director-fx .pf-sheet-spent{animation:pf-sheet-out .95s var(--delay,0s) both;}
+.pf-director-fx .pf-water-ripple{transform-origin:0 0;animation:pf-ripple 1.7s var(--delay,0s) infinite both;}
+.pf-director-fx .pf-bucket{animation:pf-bucket 1.35s both;transform-origin:0 -33px;}
+.pf-director-fx .pf-water-stream{transform-origin:116px 109px;animation:pf-pour 1s .32s both;}
+.pf-director-fx .pf-water-splash{transform-origin:160px 357px;animation:pf-splash .85s .5s both;}
+.pf-director-fx .pf-speed{animation:pf-speed 1.2s var(--delay,0s) infinite both;}
+.pf-director-fx .pf-rush-line{animation:pf-rush-line .65s var(--delay,0s) both;}
+.pf-director-fx .pf-rush-ticket{animation:pf-ticket 1.3s .2s both;transform-origin:0 0;}
+.pf-director-fx .pf-stapler{animation:pf-stapler 1s both;transform-origin:-42px 12px;}
+.pf-director-fx .pf-staple-impact{animation:pf-impact .68s .35s both;transform-origin:160px 110px;}
+.pf-director-fx .pf-stamp{animation:pf-stamp .95s both;transform-origin:0 0;}
+.pf-director-fx .pf-stamp-impression{animation:pf-impression 1.25s .38s both;transform-origin:160px 136px;}
+.pf-director-fx .pf-print-receipt{animation:pf-receipt 1.6s .25s both;}
+.pf-director-fx .pf-printer{animation:pf-printer 1.6s both;}
+.pf-director-fx .pf-coin{animation:pf-coin 1s calc(.55s + var(--delay,0s)) both;}
+.pf-director-fx .pf-tape-launch{animation:pf-tape .95s both;transform-origin:160px 205px;}
+.pf-director-fx .pf-electric{animation:pf-electric .85s steps(5,end) infinite;transform-origin:0 0;}
+.pf-director-fx .pf-shock-hit{animation:pf-shock 1.1s steps(6,end) both;}
+.pf-director-fx .pf-fleck{animation:pf-fleck .75s calc(.42s + var(--delay,0s)) both;}
+.pf-director-fx .pf-number{animation:pf-number 1.4s .16s both;}
+@keyframes pf-scene-life{0%,86%{opacity:1}100%{opacity:0}}
+@keyframes pf-bottle{0%{opacity:0;transform:translate(-80px,-55px) rotate(-25deg)}20%{opacity:1;transform:translate(0,0) rotate(0)}43%,67%{transform:translate(5px,0) rotate(103deg);opacity:1}100%{transform:translate(-70px,-90px) rotate(125deg);opacity:0}}
+@keyframes pf-stream{0%{opacity:0;transform:scale(.1)}22%,55%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.13)}}
+@keyframes pf-splat{0%{opacity:0;transform:scale(.08) rotate(-14deg)}22%{opacity:1;transform:scale(1.22) rotate(5deg)}50%{opacity:1;transform:scale(.94)}100%{opacity:0;transform:scale(1.08)}}
+@keyframes pf-drop{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.1)}}
+@keyframes pf-drip{0%{transform:scaleY(.6)}65%,100%{transform:scaleY(1.04)}}
+@keyframes pf-tick{0%{opacity:0;transform:translateY(-22px)}18%{opacity:1}70%{opacity:1;transform:translateY(45px)}100%{opacity:0;transform:translateY(120px)}}
+@keyframes pf-pool{from{transform:scale(.35,.5)}to{transform:scale(1)}}
+@keyframes pf-match{0%{opacity:0;transform:translate(-100px,55px) rotate(-30deg)}28%{opacity:1;transform:translate(0,0) rotate(0)}50%{transform:translate(40px,40px) rotate(28deg);opacity:1}100%{opacity:0;transform:translate(-65px,110px) rotate(40deg)}}
+@keyframes pf-ignition{0%{opacity:0;transform:scale(.6)}25%{opacity:1;transform:scale(1.15)}55%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.22)}}
+@keyframes pf-flame{0%{transform:scale(.91,.85) rotate(-5deg)}100%{transform:scale(1.03,1.13) rotate(4deg)}}
+@keyframes pf-edge{from{opacity:.65}to{opacity:1}}
+@keyframes pf-ember{0%{opacity:0;transform:translate(0,0)}18%{opacity:1}100%{opacity:0;transform:translate(13px,var(--rise))}}
+@keyframes pf-blade{0%{opacity:0;transform:translate(-220px,80px) rotate(-15deg)}18%{opacity:1}48%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(230px,-70px) rotate(12deg)}}
+@keyframes pf-crush-left{0%{opacity:0;transform:translateX(-120px)}25%{opacity:1;transform:translateX(0)}48%{transform:translateX(33px);opacity:1}75%{transform:translateX(4px);opacity:1}100%{transform:translateX(-120px);opacity:0}}
+@keyframes pf-crush-right{0%{opacity:0;transform:translateX(120px)}25%{opacity:1;transform:translateX(0)}48%{transform:translateX(-33px);opacity:1}75%{transform:translateX(-4px);opacity:1}100%{transform:translateX(120px);opacity:0}}
+@keyframes pf-crumple-body{0%,100%{transform:scale(1)}38%{transform:scale(.79,.91) rotate(-3deg)}63%{transform:scale(1.045,.99) rotate(1deg)}}
+@keyframes pf-folder-left{0%{opacity:0;transform:translateX(-110px) rotate(-55deg)}45%{opacity:1;transform:translateX(14px) rotate(8deg)}66%{transform:translateX(0)}100%{opacity:0;transform:translateX(0)}}
+@keyframes pf-folder-right{0%{opacity:0;transform:translateX(110px) rotate(55deg)}45%{opacity:1;transform:translateX(-14px) rotate(-8deg)}66%{transform:translateX(0)}100%{opacity:0;transform:translateX(0)}}
+@keyframes pf-ring{0%{opacity:0;transform:scale(.58)}32%{opacity:1;transform:scale(.92)}100%{opacity:0;transform:scale(1.48)}}
+@keyframes pf-shield-in{0%{opacity:0;transform:translateY(-18px) scale(.7)}70%{opacity:1;transform:translateY(2px) scale(1.06)}100%{opacity:1;transform:none}}
+@keyframes pf-sheet-out{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),85px) rotate(40deg)}}
+@keyframes pf-ripple{0%{opacity:.8;transform:scale(.65)}100%{opacity:0;transform:scale(1.15)}}
+@keyframes pf-bucket{0%{opacity:0;transform:translate(-40px,-130px) rotate(-16deg)}23%{opacity:1;transform:translate(0,0) rotate(0)}46%,70%{opacity:1;transform:rotate(115deg)}100%{opacity:0;transform:translate(-80px,-100px) rotate(130deg)}}
+@keyframes pf-pour{0%{opacity:0;transform:scaleY(.05)}35%,63%{opacity:1;transform:scaleY(1)}100%{opacity:0;transform:translateY(40px)}}
+@keyframes pf-splash{0%{opacity:0;transform:scale(.25,.4)}35%{opacity:1;transform:scale(1.12,1.4)}100%{opacity:0;transform:scale(1.3,.7)}}
+@keyframes pf-speed{0%{opacity:0;transform:translateX(60px)}30%{opacity:.85}100%{opacity:0;transform:translateX(-65px)}}
+@keyframes pf-rush-line{0%{opacity:0;transform:translateX(160px)}20%{opacity:1}100%{opacity:0;transform:translateX(-190px)}}
+@keyframes pf-ticket{0%{opacity:0;transform:translate(-110px,-45px) scale(.55) rotate(-18deg)}36%{opacity:1;transform:scale(1.15) rotate(4deg)}60%{transform:scale(1)}100%{opacity:0;transform:translate(65px,-70px) scale(.75) rotate(12deg)}}
+@keyframes pf-stapler{0%{opacity:0;transform:translateY(-100px) rotate(-18deg)}30%{opacity:1;transform:translateY(-15px) rotate(-12deg)}47%{transform:translateY(5px) rotate(2deg);opacity:1}62%{transform:translateY(-6px) rotate(-6deg)}100%{opacity:0;transform:translateY(-100px) rotate(-17deg)}}
+@keyframes pf-impact{0%{opacity:0;transform:scale(1.6)}35%{opacity:1;transform:scale(.94)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@keyframes pf-stamp{0%{opacity:0;transform:translateY(-125px) scale(1.3)}34%{opacity:1;transform:translateY(-12px) scale(1.12)}49%{opacity:1;transform:translateY(11px) scale(1)}100%{opacity:0;transform:translateY(-100px) scale(.94)}}
+@keyframes pf-impression{0%{opacity:0;transform:scale(1.24)}20%{opacity:1;transform:scale(.96)}60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@keyframes pf-printer{0%{opacity:0;transform:translateY(50px)}20%,75%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(45px)}}
+@keyframes pf-receipt{0%{opacity:0;clip-path:inset(85% 0 0 0);transform:translateY(-50px)}45%{opacity:1;clip-path:inset(0);transform:translateY(-84px)}72%{opacity:1;transform:translate(0,-104px) rotate(-5deg)}100%{opacity:0;transform:translate(65px,-153px) rotate(18deg)}}
+@keyframes pf-coin{0%{opacity:0;transform:translate(0,0) scale(.5)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.8)}}
+@keyframes pf-tape{0%{opacity:0;clip-path:inset(0 100% 0 0)}35%{opacity:1;clip-path:inset(0)}80%{opacity:1}100%{opacity:0}}
+@keyframes pf-electric{0%,100%{opacity:.75;transform:scale(.95)}50%{opacity:1;transform:scale(1.06) rotate(5deg)}75%{opacity:.25;transform:scale(.89)}}
+@keyframes pf-shock{0%,100%{opacity:0}15%,45%,75%{opacity:1}30%,60%{opacity:.35}}
+@keyframes pf-fleck{0%{opacity:0;transform:translate(0,0) scale(.3)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(.75)}}
+@keyframes pf-number{0%{opacity:0;transform:translateY(16px) scale(.82)}20%{opacity:1;transform:translateY(0) scale(1.07)}64%{opacity:1}100%{opacity:0;transform:translateY(-52px) scale(.96)}}
+/* Conditions remain legible with reduced motion. No moving props or flashes. */
+.training-app[data-fx-mode="off"] .pf-director-fx{display:none}
+.training-app[data-fx-mode="reduced"] .pf-director-fx *{animation:none!important}
+.training-app[data-fx-mode="reduced"] .pf-director-fx .pf-moment{display:none}
+@media(prefers-reduced-motion:reduce){.training-app:not([data-fx-mode="full"]) .pf-director-fx *{animation:none!important}}
+.pf-director-fx > span{display:contents}
+.pf-director-fx .pf-ambient.is-arriving .pf-fx-svg{animation:pf-condition-arrive .36s .35s both;}
+@keyframes pf-condition-arrive{from{opacity:0}to{opacity:1}}
+
+.pf-director-fx > .pf-masked-holder{display:block;position:absolute;inset:0;mask-image:var(--pf-fighter-mask);mask-size:contain;mask-repeat:no-repeat;mask-position:center bottom;mask-mode:alpha;}

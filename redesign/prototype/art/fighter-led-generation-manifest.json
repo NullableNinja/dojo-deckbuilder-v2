@@ -1,0 +1,18 @@
+{
+  "mode": "Built-in image generation; referenced character identity and card style",
+  "status": "New technique illustration for discussion; original fighter artwork remains unchanged",
+  "file": "priority-stamp-ink-fist-v3.png",
+  "referenceFighter": "DDB-CHR-CORE-016",
+  "referenceImages": [
+    {
+      "path": "app/assets/fighters/ink-fist.webp",
+      "role": "Existing fighter identity and paper construction; exact character authority"
+    },
+    {
+      "path": "app/assets/cards/characters/ink-fist.webp",
+      "role": "Existing fighter card palette, composition and library context"
+    }
+  ],
+  "transparentBackground": true,
+  "prompt": "Use case: identity-preserve and compositing. Edit target, Image 1: the EXISTING Ink Fist fighter cutout from the user's game. Supporting style reference, Image 2: his existing printed fighter card. Create a new technique illustration of THIS EXACT FIGHTER performing Priority Stamp, while keeping the character's existing identity and established illustration style. This is not a redesign of the fighter. Preserve his black spiky hair, full short black beard and mustache, determined brows and recognizable eye shape, broad muscular compact body proportions, torn sleeveless navy martial-arts gi, black belt, black shoes, and thick dark navy wet-ink coating on both fists. Keep his mature face and the exact feel of his layered cut-paper construction and modest surface texture from Image 1. Repose him into a dynamic forward punch: his lead ink-coated hand grips an oversized blocky RED rubber approval stamp and drives it into a small floating ivory stack of paperwork at about head height. The office prop supplies the absurdity; he remains a serious trained martial artist. One ivory paper impact burst and a few flat ink droplets, with natural cut-paper contact shadows and a heavy soft offset shadow immediately behind the separated figure and stamp. Use the source's warm cream, muted brick red, navy, black and restrained yellow palette. All elements rendered as tactile overlapping paper pieces, with thin natural edge definition and relief depth matching the existing fighter; do not add a thick black cartoon outline or bright white sticker rim. Transparent background, isolated complete action silhouette, no office-room background. Landscape 4:3 composition, whole body visible with safe margins, actor and prop large and readable; no extra limbs or distorted hands. NO letters, numbers, typography, card frame, UI, logos, watermarks. No generic office clerk, teal tie, costume change, new face, smiling child, giant screaming mouth, glossy plastic, flat vector icon style, or 3D sculpted toy. The existing fighter in Image 1 is the character authority; Image 2 only supports palette and context."
+}

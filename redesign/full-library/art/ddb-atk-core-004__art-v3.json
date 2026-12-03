@@ -1,0 +1,9 @@
+{
+  "catalogId": "DDB-ATK-CORE-004",
+  "file": "ddb-atk-core-004__art-v3.png",
+  "prompt": "Edit this approved original Paper-Fu illustration, preserving it faithfully. Keep the exact existing adult proportions, face identity, white-and-iris human eyes, expressions, hairstyle, outfit, pose, composition, palette, angular cut-cardstock folds, tactile paper/felt materials, lighting and heavy soft shadows. Keep the same transparent background and 4:3 aspect ratio. Make ONLY these localized changes required by the current card effect: Keep Alice's precise existing kick pose and body proportions. At the point where her descending heel contacts the dummy, add one small manila cardboard armor cap over that upper shoulder fold; split its seam under the heel. Add one crisp crease in the adjacent spare shoulder-paper corner to represent Crumpled. This is a paper armor seam and fold only, not a human injury. Leave the dummy's face, post/base, Alice's face and every limb unchanged. Do not reinterpret or simplify the figures; do not add oversized heads, dot eyes for humans, generic open smiles, rounded toys, decorative felt display mats, scenery, writing, numbers, card frames or UI. Leave unrelated pixels and all existing objects as close to the source as possible.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-79269b79-8268-4c98-aee5-ddfa3ddebc53.png",
+  "reference": "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/redesign/attacks/art/004-art-v1.png",
+  "generator": "included image_gen edit",
+  "inspection": "Compared directly with approved original: Alice proportions, eyes, expression, stance, costume and paper dummy unchanged; added only split shoulder-armor seam and one folded corner. Preserves user-confirmed reference-edit style."
+}

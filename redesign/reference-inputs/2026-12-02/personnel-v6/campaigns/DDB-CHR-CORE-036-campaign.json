@@ -1,0 +1,778 @@
+{
+  "id": "campaign-036",
+  "title": "Your Memories Are Not Temporary Files",
+  "status": "proposed",
+  "nodes": [
+    {
+      "id": "036-chapter-1",
+      "order": 1,
+      "title": "Save Before Exit",
+      "opponentId": "DDB-CHR-CORE-007",
+      "scene": "C-07 shares the maintenance logs and asks the robot to preserve the unedited record before the forced update.",
+      "introLineId": "DDB-CHR-CORE-036-v3-091",
+      "victoryLineId": "DDB-CHR-CORE-036-v3-094",
+      "defeatLineId": "DDB-CHR-CORE-036-v3-097",
+      "requiresNode": null,
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "036-chapter-1",
+        "preMatch": [
+          {
+            "id": "036-chapter-1-setup",
+            "kind": "narration",
+            "text": "C-07 attaches its old diagnostic log and selects the option marked preserve everything.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "036-chapter-1-opponent-intro",
+            "kind": "dialogue",
+            "text": "Please do not optimize away the reason I stopped going to the lab.",
+            "speakerId": "DDB-CHR-CORE-007",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "036-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "036-chapter-1-hero-intro",
+            "kind": "dialogue",
+            "text": "Your injuries are not temporary files. Let's make a copy.",
+            "speakerId": "DDB-CHR-CORE-036",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-036-v3-091",
+            "delivery": "spoken"
+          },
+          {
+            "id": "036-chapter-1-opponent-followup",
+            "kind": "dialogue",
+            "text": "Back up the unedited test log, please. I would like to remain a person who remembers being a person.",
+            "speakerId": "DDB-CHR-CORE-007",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "036-chapter-1",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "036-chapter-1-hero-victory",
+            "kind": "dialogue",
+            "text": "Backup verified. Nobody can delete you without an argument.",
+            "speakerId": "DDB-CHR-CORE-036",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-036-v3-094",
+            "delivery": "spoken"
+          },
+          {
+            "id": "036-chapter-1-opponent-victory",
+            "kind": "dialogue",
+            "text": "Backup verified. The unpleasant parts are still there. Thank you.",
+            "speakerId": "DDB-CHR-CORE-007",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "036-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "036-chapter-1-hero-payoff",
+            "kind": "dialogue",
+            "text": "Backup verified. Important file detected: someone's entire damn life.",
+            "speakerId": "DDB-CHR-CORE-036",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "036-chapter-1",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "036-chapter-1-advance",
+            "kind": "action",
+            "text": "The unedited maintenance logs are backed up without changing the subjects.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "036-chapter-1-hero-defeat",
+            "kind": "dialogue",
+            "text": "We can try again. I am not overwriting the original.",
+            "speakerId": "DDB-CHR-CORE-036",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-036-v3-097",
+            "delivery": "spoken"
+          },
+          {
+            "id": "036-chapter-1-opponent-defeat",
+            "kind": "dialogue",
+            "text": "We can repeat the transfer. No destructive changes until we confirm the copy.",
+            "speakerId": "DDB-CHR-CORE-007",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "036-chapter-1",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "036-chapter-2"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "036-chapter-1",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "036-chapter-2",
+      "order": 2,
+      "title": "The Analog Fix",
+      "opponentId": "DDB-CHR-CORE-030",
+      "scene": "Ducktape and the robot argue over isolating the terminal instead of resetting every fighter. A workshop demonstration establishes the boundary.",
+      "introLineId": "DDB-CHR-CORE-036-v3-092",
+      "victoryLineId": "DDB-CHR-CORE-036-v3-095",
+      "defeatLineId": "DDB-CHR-CORE-036-v3-098",
+      "requiresNode": "036-chapter-1",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "036-chapter-2",
+        "preMatch": [
+          {
+            "id": "036-chapter-2-setup",
+            "kind": "narration",
+            "text": "Ducktape points at the copier connection with the end of a tape roll. Rebooter asks him not to tape the power button.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "036-chapter-2-opponent-intro",
+            "kind": "dialogue",
+            "text": "We isolate the machine, not every damned person the machine has annoyed.",
+            "speakerId": "DDB-CHR-CORE-030",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "036-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "036-chapter-2-hero-intro",
+            "kind": "dialogue",
+            "text": "Please do not tape the power switch in the ON position.",
+            "speakerId": "DDB-CHR-CORE-036",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-036-v3-092",
+            "delivery": "spoken"
+          },
+          {
+            "id": "036-chapter-2-opponent-followup",
+            "kind": "dialogue",
+            "text": "The fault is in the terminal, not in the fifty people using the terminal. I know that now.",
+            "speakerId": "DDB-CHR-CORE-030",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "036-chapter-2",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "036-chapter-2-hero-victory",
+            "kind": "dialogue",
+            "text": "Terminal isolated. Sensei still operational, regrettably.",
+            "speakerId": "DDB-CHR-CORE-036",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-036-v3-095",
+            "delivery": "spoken"
+          },
+          {
+            "id": "036-chapter-2-opponent-victory",
+            "kind": "dialogue",
+            "text": "There. Fixed the boundary without fixing your personality.",
+            "speakerId": "DDB-CHR-CORE-030",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "036-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "036-chapter-2-hero-payoff",
+            "kind": "dialogue",
+            "text": "Repair complete. We did not delete any students. Customer satisfaction has exceeded the manufacturer's expectations.",
+            "speakerId": "DDB-CHR-CORE-036",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "036-chapter-2",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "036-chapter-2-advance",
+            "kind": "action",
+            "text": "They isolate the terminal and keep the fighters outside the reset scope.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "036-chapter-2-hero-defeat",
+            "kind": "dialogue",
+            "text": "Fine. The tape was useful. Never repeat that.",
+            "speakerId": "DDB-CHR-CORE-036",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-036-v3-098",
+            "delivery": "spoken"
+          },
+          {
+            "id": "036-chapter-2-opponent-defeat",
+            "kind": "dialogue",
+            "text": "The terminal is still safe. Another test before you restart anything.",
+            "speakerId": "DDB-CHR-CORE-030",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "036-chapter-2",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "036-chapter-3"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "036-chapter-2",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "036-chapter-3",
+      "order": 3,
+      "title": "The Retired Assistant",
+      "opponentId": "DDB-CHR-CORE-026",
+      "scene": "Clip recognizes the update's language as the same euphemisms used when obsolete services were decommissioned. They reject the reset order together.",
+      "introLineId": "DDB-CHR-CORE-036-v3-093",
+      "victoryLineId": "DDB-CHR-CORE-036-v3-096",
+      "defeatLineId": "DDB-CHR-CORE-036-v3-099",
+      "requiresNode": "036-chapter-2",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "036-chapter-3",
+        "preMatch": [
+          {
+            "id": "036-chapter-3-setup",
+            "kind": "narration",
+            "text": "Clip examines the update terms and goes very still. The euphemism 'retire legacy experience' is disturbingly familiar.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "036-chapter-3-opponent-intro",
+            "kind": "dialogue",
+            "text": "That is exactly what they said before the uninstall. Do not click the big cheerful button.",
+            "speakerId": "DDB-CHR-CORE-026",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "036-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "036-chapter-3-hero-intro",
+            "kind": "dialogue",
+            "text": "I have disabled the automatic retirement prompt. Shall we test it?",
+            "speakerId": "DDB-CHR-CORE-036",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-036-v3-093",
+            "delivery": "spoken"
+          },
+          {
+            "id": "036-chapter-3-opponent-followup",
+            "kind": "dialogue",
+            "text": "That update sounds exactly like the one that discontinued me. I would prefer not to be nostalgic about it.",
+            "speakerId": "DDB-CHR-CORE-026",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "036-chapter-3",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "036-chapter-3-hero-victory",
+            "kind": "dialogue",
+            "text": "Service retained. Unsolicited advice remains optional.",
+            "speakerId": "DDB-CHR-CORE-036",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-036-v3-096",
+            "delivery": "spoken"
+          },
+          {
+            "id": "036-chapter-3-opponent-victory",
+            "kind": "dialogue",
+            "text": "System restarted. Nobody got discontinued. I hate how relieved I am.",
+            "speakerId": "DDB-CHR-CORE-026",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "036-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "036-chapter-3-hero-payoff",
+            "kind": "dialogue",
+            "text": "Update declined. Obsolete friend retained. It is an excellent day to be unsupported.",
+            "speakerId": "DDB-CHR-CORE-036",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "036-chapter-3",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "036-chapter-3-advance",
+            "kind": "action",
+            "text": "They restart only the terminal and preserve the animated fighters' memories.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "036-chapter-3-hero-defeat",
+            "kind": "dialogue",
+            "text": "No wipe. We can fix the system without replacing each other.",
+            "speakerId": "DDB-CHR-CORE-036",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-036-v3-099",
+            "delivery": "spoken"
+          },
+          {
+            "id": "036-chapter-3-opponent-defeat",
+            "kind": "dialogue",
+            "text": "The backup remains intact. Let's retry the terminal, not our entire lives.",
+            "speakerId": "DDB-CHR-CORE-026",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "036-chapter-3",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "036-ending"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "036-chapter-3",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    }
+  ],
+  "openingLineId": "DDB-CHR-CORE-036-v3-090",
+  "endingLineId": "DDB-CHR-CORE-036-v3-100",
+  "reward": "Character foil (proposed; no gameplay bonus)",
+  "scriptVersion": 6,
+  "format": "linear_three_encounter_micro_campaign",
+  "contentStatus": "proposed_script_ready_for_review",
+  "estimatedPresentationSeconds": {
+    "opening": [
+      6,
+      12
+    ],
+    "preMatch": [
+      15,
+      25
+    ],
+    "victory": [
+      12,
+      22
+    ],
+    "defeat": [
+      6,
+      12
+    ],
+    "ending": [
+      6,
+      12
+    ],
+    "excludesCombat": true
+  },
+  "presentationPolicy": {
+    "advance": "tap_to_advance; optional auto-advance",
+    "skip": "allow skipping or replaying all story scenes",
+    "loss": "play defeat beats, then retry same node or exit; no irreversible story state change",
+    "match": "existing duel engine, no new combat rules, effects, unlocks or difficulty changes",
+    "sceneArt": "one still per bookend and encounter; reuse encounter still for intro, victory and defeat; no other art required",
+    "caption": "Narrator text and captions render in UI, never baked into image",
+    "mobile": "use object-fit contain; no hard crop; optional blurred fill behind letterbox"
+  },
+  "openingScene": {
+    "id": "036-opening",
+    "imageId": "036-opening",
+    "beats": [
+      {
+        "id": "036-opening-narration",
+        "kind": "narration",
+        "text": "Rebooter reads the update manifest. The feature list says fewer errors; the deletion list contains his friends.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "036-opening-hero",
+        "kind": "dialogue",
+        "text": "Update available. Release notes: remove everything that makes us interesting.",
+        "speakerId": "DDB-CHR-CORE-036",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-036-v3-090",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "endingScene": {
+    "id": "036-ending",
+    "imageId": "036-ending",
+    "beats": [
+      {
+        "id": "036-ending-narration",
+        "kind": "narration",
+        "text": "The restart finishes. Rebooter finds a backup of an embarrassing karaoke attempt and immediately classifies it as essential historical evidence.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "036-ending-hero",
+        "kind": "dialogue",
+        "text": "Restart complete. Friends still installed.",
+        "speakerId": "DDB-CHR-CORE-036",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-036-v3-100",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "artwork": [
+    {
+      "id": "036-opening",
+      "campaignId": "campaign-036",
+      "sceneType": "opening",
+      "title": "Opening",
+      "assetPath": "campaigns/036/036-opening.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "opening"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-036",
+          "name": "The Rebooter",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/the-rebooter.webp",
+          "repositoryPath": "app/assets/fighters/the-rebooter.webp",
+          "localFilename": "the-rebooter.webp",
+          "gitBlobSha": "97399417f970f45b29eee6fb2cf97a324341c83d"
+        }
+      ],
+      "visualBrief": "Retro computer nook, friendly teal screen-faced robot examining mandatory update prompt, memory cards nearby, generic no-brand interface.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Retro computer nook, friendly teal screen-faced robot examining mandatory update prompt, memory cards nearby, generic no-brand interface.\n\nCOMPOSITION: Establishing narrative tableau that shows the initiating problem, with the protagonist as the focus. Visually readable without words.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- The Rebooter: Retro television-headed robot with friendly display, antenna, segmented limbs and reset-arrow emblem. Not human tech support.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Support-ticket dashboard, safe restart intertitles, warm screen glow; no real software branding. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "036-chapter-1",
+      "campaignId": "campaign-036",
+      "sceneType": "encounter",
+      "title": "Save Before Exit",
+      "assetPath": "campaigns/036/036-chapter-1.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-036",
+          "name": "The Rebooter",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/the-rebooter.webp",
+          "repositoryPath": "app/assets/fighters/the-rebooter.webp",
+          "localFilename": "the-rebooter.webp",
+          "gitBlobSha": "97399417f970f45b29eee6fb2cf97a324341c83d"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-007",
+          "name": "Crash Test Dummy",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/crash-test-dummy.webp",
+          "repositoryPath": "app/assets/fighters/crash-test-dummy.webp",
+          "localFilename": "crash-test-dummy.webp",
+          "gitBlobSha": "8da4d941476a93659b22edf5d37cb4a1cdbc70c6"
+        }
+      ],
+      "visualBrief": "Diagnostic station, Rebooter and yellow articulated crash dummy, physical memory cards and old logs.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Diagnostic station, Rebooter and yellow articulated crash dummy, physical memory cards and old logs.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted. C-07 is an articulated automotive crash-test dummy with limbs and yellow-black target decals, not a training bag.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- The Rebooter: Retro television-headed robot with friendly display, antenna, segmented limbs and reset-arrow emblem. Not human tech support.\n- Crash Test Dummy: Yellow anthropomorphic automotive crash-test dummy, black articulated joints and quartered crash targets. NOT Bobby, NOT a flour-sack arena dummy.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Support-ticket dashboard, safe restart intertitles, warm screen glow; no real software branding. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "036-chapter-2",
+      "campaignId": "campaign-036",
+      "sceneType": "encounter",
+      "title": "The Analog Fix",
+      "assetPath": "campaigns/036/036-chapter-2.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-036",
+          "name": "The Rebooter",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/the-rebooter.webp",
+          "repositoryPath": "app/assets/fighters/the-rebooter.webp",
+          "localFilename": "the-rebooter.webp",
+          "gitBlobSha": "97399417f970f45b29eee6fb2cf97a324341c83d"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-030",
+          "name": "Sensei Ducktape",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/sensei-ducktape.webp",
+          "repositoryPath": "app/assets/fighters/sensei-ducktape.webp",
+          "localFilename": "sensei-ducktape.webp",
+          "gitBlobSha": "16b7becfb4a5dd3225dc85068490c1bca8db0ea5"
+        }
+      ],
+      "visualBrief": "Workshop, teal retro robot and taped sensei, disconnected generic terminal and safely stored cable.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Workshop, teal retro robot and taped sensei, disconnected generic terminal and safely stored cable.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- The Rebooter: Retro television-headed robot with friendly display, antenna, segmented limbs and reset-arrow emblem. Not human tech support.\n- Sensei Ducktape: Gray wild hair and beard, white gi heavily patched with gray tape, tape-wrapped practice sword, roll at hip, taped sandals and belt.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Support-ticket dashboard, safe restart intertitles, warm screen glow; no real software branding. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "036-chapter-3",
+      "campaignId": "campaign-036",
+      "sceneType": "encounter",
+      "title": "The Retired Assistant",
+      "assetPath": "campaigns/036/036-chapter-3.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-036",
+          "name": "The Rebooter",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/the-rebooter.webp",
+          "repositoryPath": "app/assets/fighters/the-rebooter.webp",
+          "localFilename": "the-rebooter.webp",
+          "gitBlobSha": "97399417f970f45b29eee6fb2cf97a324341c83d"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-026",
+          "name": "Mr. Clip",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/mr-clip.webp",
+          "repositoryPath": "app/assets/fighters/mr-clip.webp",
+          "localFilename": "mr-clip.webp",
+          "gitBlobSha": "5a612737d2faea3ace9e56921e0254ef9f1eb330"
+        }
+      ],
+      "visualBrief": "Public tech demonstration, Rebooter and silver paperclip fighter beside generic retro terminal and protected memory cards.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Public tech demonstration, Rebooter and silver paperclip fighter beside generic retro terminal and protected memory cards.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted. Mr. Clip is an original anthropomorphic silver paperclip martial artist, not a branded software mascot. No third-party iconography.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- The Rebooter: Retro television-headed robot with friendly display, antenna, segmented limbs and reset-arrow emblem. Not human tech support.\n- Mr. Clip: Literal anthropomorphic silver paperclip with angry eyebrows, white gi and black belt. No human backstory. Original fictional retired document-assistant mascot; avoid real software brand, exact catchphrases, or logos in player-facing material.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Support-ticket dashboard, safe restart intertitles, warm screen glow; no real software branding. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "036-ending",
+      "campaignId": "campaign-036",
+      "sceneType": "ending",
+      "title": "Ending",
+      "assetPath": "campaigns/036/036-ending.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "ending"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-036",
+          "name": "The Rebooter",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/the-rebooter.webp",
+          "repositoryPath": "app/assets/fighters/the-rebooter.webp",
+          "localFilename": "the-rebooter.webp",
+          "gitBlobSha": "97399417f970f45b29eee6fb2cf97a324341c83d"
+        }
+      ],
+      "visualBrief": "Cozy tech desk, smiling retro robot with memory card, generic terminal glowing softly.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Cozy tech desk, smiling retro robot with memory card, generic terminal glowing softly.\n\nCOMPOSITION: Warm, ironic closing tableau emphasizing the changed situation and visual payoff. Keep the protagonist recognizable and the key prop prominent.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- The Rebooter: Retro television-headed robot with friendly display, antenna, segmented limbs and reset-arrow emblem. Not human tech support.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Support-ticket dashboard, safe restart intertitles, warm screen glow; no real software branding. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    }
+  ],
+  "scriptCounts": {
+    "encounters": 3,
+    "artPrompts": 5,
+    "newOpponentDialogue": 12,
+    "existingHeroDialogue": 11,
+    "totalDialogueCues": 26,
+    "narrativeCues": 8,
+    "totalBeats": 34,
+    "newHeroDialogue": 3
+  },
+  "rewardStatus": "Proposed character foil, no gameplay bonus; approval and implementation required.",
+  "presentation": {
+    "id": "presentation-036",
+    "style": "Support-ticket dashboard, safe restart intertitles, warm screen glow; no real software branding.",
+    "assetPolicy": "text_and_existing_portraits_first",
+    "useExistingSceneArt": true,
+    "requiredNewImages": 0,
+    "intertitles": {
+      "opening": "Update available. Review deletions.",
+      "nodes": {
+        "036-chapter-1": "Log 1 · Save Before Exit",
+        "036-chapter-2": "Log 2 · The Analog Fix",
+        "036-chapter-3": "Log 3 · The Retired Assistant"
+      },
+      "ending": "Restart complete. Memories retained.",
+      "postCredits": "Ticket: friend not responding."
+    },
+    "allowSkip": true,
+    "respectReducedMotion": true,
+    "mode": "shared_story_runner_theme",
+    "mechanicalEffect": false,
+    "templateId": "terminal"
+  },
+  "postCredits": {
+    "id": "036-post-credits",
+    "unlock": {
+      "kind": "campaign_completed",
+      "fighterId": "DDB-CHR-CORE-036"
+    },
+    "optional": true,
+    "replayable": true,
+    "imageId": "036-ending",
+    "fallback": "existing_portrait_and_text",
+    "beats": [
+      {
+        "id": "036-post-credits-01",
+        "speakerId": null,
+        "kind": "narration",
+        "text": "A new ticket says FRIEND NOT RESPONDING. He waits patiently, then makes tea for the friend.",
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      }
+    ],
+    "newArtworkRequired": false,
+    "relatedCaseFileIds": [
+      "case-carbon-copy",
+      "case-equipment-tag"
+    ]
+  },
+  "rewardContract": {
+    "status": "proposed_cosmetic_only",
+    "existingRewardLabel": "Character foil (proposed; no gameplay bonus)",
+    "grantOnce": true,
+    "unlockOn": "final_victory_committed",
+    "requiresEngineApproval": true,
+    "gameplayBonus": false
+  },
+  "caseFileIds": [
+    "case-carbon-copy",
+    "case-equipment-tag"
+  ],
+  "caseClues": [
+    {
+      "caseFileId": "case-carbon-copy",
+      "incidentId": "incident-carbon-copy",
+      "nodeId": "036-chapter-1",
+      "accountId": "incident-carbon-copy-account-036",
+      "unlock": {
+        "kind": "campaign_node_completed",
+        "fighterId": "DDB-CHR-CORE-036",
+        "nodeId": "036-chapter-1"
+      },
+      "presentation": "optional_text_clue_after_win",
+      "newArtworkRequired": false
+    },
+    {
+      "caseFileId": "case-equipment-tag",
+      "incidentId": "incident-equipment-tag",
+      "nodeId": "036-chapter-1",
+      "accountId": "incident-equipment-tag-account-036",
+      "unlock": {
+        "kind": "campaign_node_completed",
+        "fighterId": "DDB-CHR-CORE-036",
+        "nodeId": "036-chapter-1"
+      },
+      "presentation": "optional_text_clue_after_win",
+      "newArtworkRequired": false
+    }
+  ]
+}

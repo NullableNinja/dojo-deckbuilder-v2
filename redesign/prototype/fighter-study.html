@@ -1,0 +1,155 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paper-Fu — illustration cast</title><style>* { box-sizing: border-box; }
+body { margin: 0; color: #263b36; background: #e9e8e1; font-family: 'Segoe UI', Arial, sans-serif; }
+main { max-width: 1080px; margin: auto; padding: 30px 28px 48px; }
+.page-heading { max-width: 780px; margin-bottom: 28px; }
+.page-heading > p { margin: 0 0 9px; color: #a15443; font-size: 10px; font-weight: 700; letter-spacing: 1.9px; }
+.page-heading h1 { margin: 0 0 10px; font-size: 29px; line-height: 1.15; letter-spacing: -.7px; }
+.page-heading > div { color: #626c63; font-size: 14px; line-height: 1.6; }
+.comparison { display: grid; grid-template-columns: 390px minmax(0, 1fr); gap: 48px; align-items: center; padding: 12px 20px 38px; }
+figure { margin: 0; min-width: 0; }
+.comparison > figure { display: flex; flex-direction: column; align-items: center; }
+.comparison figcaption { width: 350px; max-width: 100%; margin-bottom: 19px; }
+.comparison figcaption strong { display: block; font-size: 15px; }
+.comparison figcaption span { display: block; margin-top: 4px; color: #687368; font-size: 11px; }
+.study-card { position: relative; width: 350px; max-width: 100%; height: 490px; isolation: isolate; }
+.sheet-back { position: absolute; inset: 5px -5px -6px 5px; background: #d6c7a6; border-radius: 9px; transform: rotate(1.1deg); box-shadow: 5px 10px 7px #34322842, 9px 17px 25px #3432282b; }
+.sheet-front { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; padding: 12px 13px 9px; background: #fff5dc; border: 1px solid #9a9e8b; border-radius: 9px; box-shadow: 0 2px 3px #373a2e28; }
+.card-heading { position: relative; z-index: 3; flex-shrink: 0; padding: 11px 13px 12px; margin: -3px -5px 0; background: #fffae9; border-radius: 4px 12px 4px 4px; box-shadow: 0 3px 2px #6e604c28, 0 5px 9px #5c50351c; }
+.card-heading::before { content: ''; position: absolute; left: 12px; right: 12px; bottom: 5px; height: 3px; border-radius: 1px; background: #bd5b48; opacity: .82; }
+.card-heading::after { content: ''; position: absolute; right: 0; top: 0; width: 13px; height: 13px; border-radius: 0 10px 0 3px; background: #e6d4a7; box-shadow: -2px 2px 2px #584f3424; }
+.series { display: block; margin-bottom: 5px; color: #7c7966; font-size: 6.5px; font-weight: 700; letter-spacing: 1.4px; }
+.card-heading h2 { margin: 0; color: #243f38; font-family: 'Trebuchet MS', 'Segoe UI', Arial, sans-serif; font-size: 25px; font-weight: 900; line-height: 1.02; letter-spacing: -.8px; text-transform: uppercase; }
+.quote { flex-shrink: 0; margin: 8px 4px 0; color: #766958; font: italic 9px/1.3 Georgia, serif; text-align: center; }
+.family-tab { position: absolute; z-index: 4; top: 107px; left: -9px; display: flex; align-items: center; justify-content: center; width: 23px; height: 70px; color: #fff7e4; background: #bd5b48; border-radius: 2px 0 0 2px; font-size: 9px; font-weight: 800; letter-spacing: 1.3px; writing-mode: vertical-rl; transform: rotate(180deg); box-shadow: -3px -3px 5px #42352936; }
+.art-stage { position: relative; flex: 1; min-height: 0; margin: 1px -4px 0; }
+.art-stage img { position: absolute; width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(3px 5px 2px #36332320); }
+.stats { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 6px; position: relative; z-index: 2; flex-shrink: 0; margin-top: 1px; }
+.stats > div { min-height: 36px; display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 7px 9px; color: #fff9e9; border-radius: 4px; box-shadow: 0 3px 2px #4c493c38, 1px 5px 6px #4c493c1b; }
+.stats .buy { background: #348d80; }
+.stats .power { background: #bd5b48; }
+.stats .zone { background: #668f9f; }
+.stats span { display: flex; flex-direction: column; font-size: 6.6px; font-weight: 800; letter-spacing: .7px; line-height: 1.3; }
+.stats small { font-size: 5.5px; font-weight: 400; letter-spacing: .5px; opacity: .9; }
+.stats strong { font-size: 22px; font-family: 'Trebuchet MS', Arial, sans-serif; font-weight: 800; line-height: 1; }
+.stats .zone strong { font-size: 16px; letter-spacing: .1px; }
+.rule-sheet { flex-shrink: 0; margin-top: 9px; padding: 9px 10px 10px; background: #fffcf2; border-radius: 4px; box-shadow: 0 2px 2px #6e604c28; }
+.rule-sheet h3 { display: flex; justify-content: space-between; align-items: center; gap: 7px; margin: 0 0 7px; color: #a65240; font-size: 7px; font-weight: 800; letter-spacing: 1px; }
+.rule-sheet h3 span { color: #858676; font-size: 6px; font-weight: 400; letter-spacing: .6px; }
+.rule-sheet p { margin: 0; font-size: 11.7px; line-height: 1.43; color: #293d36; }
+.study-card footer { flex-shrink: 0; display: flex; justify-content: space-between; align-items: end; gap: 8px; margin: 8px 1px 0; }
+.study-card footer > span { color: #7a7d6e; font-size: 6px; line-height: 1.4; }
+.study-card footer .focus-value { display: flex; flex-direction: column; align-items: end; gap: 1px; white-space: nowrap; }
+.focus-value small { font-size: 5px; letter-spacing: .7px; }
+.focus-value strong { color: #26786a; font-size: 9px; font-weight: 800; }
+.blend-notes { max-width: 430px; padding-top: 25px; }
+.blend-notes .label { margin: 0 0 12px; font-size: 10px; color: #a15443; font-weight: 700; letter-spacing: 1.3px; }
+.blend-notes h2 { font-family: 'Trebuchet MS', Arial, sans-serif; margin: 0 0 20px; font-size: 24px; line-height: 1.15; letter-spacing: -.6px; }
+.blend-notes dl { margin: 0; }
+.blend-notes dt { margin-top: 17px; font-weight: 700; font-size: 13px; }
+.blend-notes dd { margin: 5px 0 0; color: #697267; font-size: 12px; line-height: 1.6; }
+.blend-notes .preserved { font-size: 11px; color: #788071; margin: 22px 0 0; padding-top: 14px; border-top: 1px solid #cfcebf; }
+.mechanics-study { margin-top: 18px; border-top: 1px solid #cfcebf; padding-top: 24px; }
+.mechanics-study > h2 { margin: 0 0 20px; font-size: 18px; }
+.mechanics-study dl { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 36px; margin: 0; }
+.mechanics-study dt { font-size: 14px; font-weight: 700; }
+.mechanics-study dt span { display: block; margin-top: 4px; font-size: 10px; font-weight: 400; color: #70766a; }
+.mechanics-study dd { margin: 7px 0 0; }
+.mechanics-study dd p { margin: 0; font-size: 12px; line-height: 1.55; max-width: 66ch; }
+.mechanics-study dd .purpose { font-size: 11px; color: #70766a; margin-top: 7px; }
+.roster { margin-top: 30px; padding: 15px 0; border-top: 1px solid #cfcebf; }
+.roster summary { font-size: 13px; cursor: pointer; font-weight: 700; }
+.roster-grid { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 22px 16px; margin-top: 22px; }
+.roster-grid img { display: block; width: 100%; height: 160px; object-fit: contain; }
+.roster-grid figcaption { font-size: 10px; line-height: 1.4; text-align: center; margin-top: 6px; }
+.links { margin: 20px 0 0; font-size: 11px; }
+.links a { color: #7e4d3d; }
+a:focus-visible, summary:focus-visible { outline: 2px solid #b95545; outline-offset: 3px; }
+@media (max-width: 850px) {
+  .comparison { grid-template-columns: 1fr; gap: 23px; padding-left: 10px; padding-right: 10px; }
+  .blend-notes { max-width: 540px; padding-top: 0; margin: auto; }
+  .blend-notes h2 { font-size: 22px; }
+  .roster-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
+@media (max-width: 600px) {
+  main { padding: 24px 20px 35px; }
+  .page-heading h1 { font-size: 25px; }
+  .mechanics-study dl { grid-template-columns: 1fr; }
+  .roster-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .roster-grid img { height: 145px; }
+}
+@media (max-width: 409px) {
+  .study-card { width: 100%; height: calc((100vw - 60px)*1.4); }
+  .sheet-front { padding: 10px 11px 8px; }
+  .card-heading { padding: 9px 10px 11px; }
+  .card-heading h2 { font-size: 22px; }
+  .series { font-size: 5.8px; margin-bottom: 4px; }
+  .quote { font-size: 8px; margin-top: 7px; }
+  .family-tab { top: 97px; width: 20px; height: 61px; font-size: 8px; }
+  .stats { gap: 5px; }
+  .stats > div { padding: 6px; min-height: 32px; }
+  .stats strong { font-size: 20px; }
+  .stats .zone strong { font-size: 14px; }
+  .stats span { font-size: 5.8px; }
+  .rule-sheet { padding: 8px; margin-top: 8px; }
+  .rule-sheet p { font-size: 11px; line-height: 1.4; }
+  .study-card footer { margin-top: 6px; }
+}
+@media print {
+  @page { size: A4; margin: 10mm; }
+  body { background: #fff; }
+  main { padding: 0; }
+  .page-heading, .blend-notes, .comparison figcaption, .mechanics-study, .roster, .links { display: none; }
+  .comparison { display: block; padding: 0; }
+  .study-card { width: 63mm; height: 88mm; margin: 4mm; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .sheet-back { inset: 1mm -1mm -1.3mm 1mm; border-radius: 1.6mm; box-shadow: 1mm 2mm 1.5mm #34322842, 2mm 3mm 4mm #3432282b; }
+  .sheet-front { padding: 2mm 2.2mm 1.5mm; border-radius: 1.6mm; }
+  .card-heading { padding: 2mm 2mm 2.3mm; margin: -.5mm -.7mm 0; border-radius: 1mm 2.2mm 1mm 1mm; }
+  .card-heading::before { left: 2mm; right: 2mm; bottom: 1mm; height: .6mm; }
+  .card-heading::after { width: 2.5mm; height: 2.5mm; }
+  .series { font-size: 4pt; letter-spacing: .7px; margin-bottom: 1mm; }
+  .card-heading h2 { font-size: 14pt; letter-spacing: -.4px; }
+  .quote { margin-top: 1.4mm; font-size: 5.5pt; }
+  .family-tab { left: -1.5mm; top: 19mm; width: 4mm; height: 12.5mm; font-size: 5.5pt; letter-spacing: .7px; }
+  .stats { gap: 1mm; }
+  .stats > div { padding: 1.3mm 1.4mm; min-height: 6.5mm; border-radius: .8mm; }
+  .stats span { font-size: 4pt; letter-spacing: .3px; }
+  .stats small { font-size: 3.6pt; }
+  .stats strong { font-size: 13pt; }
+  .stats .zone strong { font-size: 9pt; }
+  .rule-sheet { margin-top: 1.7mm; padding: 1.6mm; border-radius: .8mm; }
+  .rule-sheet h3 { font-size: 4.7pt; margin-bottom: 1.2mm; letter-spacing: .5px; }
+  .rule-sheet h3 span { font-size: 4pt; letter-spacing: .3px; }
+  .rule-sheet p { font-size: 7.5pt; line-height: 1.4; }
+  .study-card footer { margin-top: 1.3mm; }
+  .study-card footer > span { font-size: 3.8pt; }
+  .focus-value small { font-size: 3.3pt; }
+  .focus-value strong { font-size: 5.7pt; }
+}
+
+.cast-study { margin-top: 20px; padding-top: 24px; border-top: 1px solid #cfcebf; }
+.cast-study h2 { margin: 0 0 8px; font-size: 18px; }
+.cast-study > p { margin: 0 0 22px; max-width: 76ch; font-size: 12px; line-height: 1.6; color: #697267; }
+.cast-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.cast-grid img { display: block; width: 100%; height: 220px; object-fit: contain; }
+.cast-grid figcaption { margin-top: 12px; font-size: 13px; font-weight: 700; }
+.cast-grid figcaption span { display: block; font-weight: 400; font-size: 11px; line-height: 1.5; color: #697267; margin-top: 4px; }
+.cast-grid .role { font-size: 11px; line-height: 1.5; color: #697267; margin: 7px 0 0; }
+@media(max-width:700px) { .cast-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 18px; } .cast-grid img { height: 190px; } }
+@media(max-width:380px) { .cast-grid img { height: 155px; } }
+@media print { .cast-study { display: none; } }
+</style></head><body><main><header class="page-heading"><p>DOJO DECKBUILDER · DESIGN SESSION</p><h1>Same frame. A cast just for the cards.</h1><div>Alice and Bob carry the expressive action, with a paper dummy for impacts and an anonymous form for clear diagrams. These are illustration performers, separate from the playable fighters.</div></header>
+  <section class="comparison" id="comparison" aria-label="Hybrid card frame with illustration-only cast"><figure><figcaption><strong>Priority Stamp</strong><span>The same hybrid frame · Alice and the paper dummy</span></figcaption><article class="study-card hybrid" aria-label="Merged Paper-Fu frame proposal: Priority Stamp">
+  <div class="sheet-back" aria-hidden="true"></div><div class="sheet-front">
+  <header class="card-heading"><span class="series">PAPER-FU · TECHNIQUE</span><h2>Priority Stamp</h2></header>
+  <div class="family-tab">ATTACK</div>
+  <p class="quote">“Your request has been escalated to the forehead.”</p>
+  <div class="art-stage"><img src="art/priority-stamp-alice-v1.png" alt="Alice, a recurring card-only performer, stamps the paper training dummy with an oversized red approval stamp"></div>
+  <div class="stats"><div class="buy"><span>BUY<small>FOCUS</small></span><strong>4</strong></div><div class="power"><span>POWER</span><strong>2</strong></div><div class="zone"><span>ZONE</span><strong>High</strong></div></div>
+  <section class="rule-sheet"><h3>IF BLOCKED <span>RESUBMIT ONCE</span></h3><p>If this is Blocked, you may immediately make one more strike with this card against the same opponent and zone, with +1 Attack Power. That strike cannot repeat this effect.</p></section>
+  <footer><span>Punch · Hand · Improvised · Repeat Strike<br>PF-P01 · DRAFT</span><span class="focus-value"><small>WHEN PLAYED</small><strong>FOCUS +1</strong></span></footer>
+  </div></article></figure><aside class="blend-notes"><p class="label">A RECURRING ILLUSTRATION CAST</p><h2>Alice and Bob, with room for the joke.</h2><dl><dt>Expressive action</dt><dd>The two human trainees rotate through attacks, defenses, equipment mishaps and reaction scenes. Neither is always the winner or the victim.</dd><dt>Clear demonstrations</dt><dd>The paper dummy carries impacts and hazards. The anonymous form keeps Kata and Combo body lines easy to read.</dd><dt>Object-first cards</dt><dd>Weapons, tools and consumables can stand alone when a person would only distract. Add hands or a performer when the use or punchline needs it.</dd></dl><p class="preserved">The hybrid frame, all 41 playable fighters and the twelve revision-0.2 rules are unchanged. Alice Reed and Robert “Bob” Ledger are working full-name suggestions.</p></aside></section>
+  <section class="cast-study" id="cast-study"><h2>The card-only cast</h2><p>First character studies for discussion. Alice and Bob’s first names carry the subtle security nod; the full names below are proposals. No cast member adds a card to the game catalog or grants an ability.</p><div class="cast-grid"><figure><img src="art/cast/alice-master-v1.png" alt="Lean adult woman, warm medium-brown skin, dark curled high puff, ivory gi with slate-teal sleeves and trousers, plain rust-red sash, charcoal training shoes."><figcaption>Alice<span>Alice Reed</span></figcaption><p class="role">Expressive technique and reaction scenes; earnest, agile, occasionally overconfident. Can be attacker or defender.</p></figure><figure><img src="art/cast/bob-master-v1.png" alt="Broad stocky adult man, warm light-tan skin, short wavy chestnut hair, clean-shaven face, brick-red gi, navy trousers, plain ivory sash, charcoal shoes."><figcaption>Bob<span>Robert “Bob” Ledger</span></figcaption><p class="role">Equipment, defense, and physical-comedy scenes; confident and sturdy. Rotate attacker/defender roles with Alice.</p></figure><figure><img src="art/cast/paper-dummy-master-v1.png" alt="Blank cream form-stack head with punched-paper eyes and a folded mouth, manila accordion torso, brass binder clips, charcoal post and square base; no arms, legs, costume or belt."><figcaption>Paper dummy<span>training prop</span></figcaption><p class="role">Impact targets, hazards, and reaction gags when the prop should carry the joke.</p></figure><figure><img src="art/cast/anonymous-form-master-v1.png" alt="Featureless ivory oval head, pale gray articulated paper body, mitten-like hands and flat feet, no face, hair, costume identity or sash."><figcaption>Anonymous form<span>instructional figure</span></figcaption><p class="role">Kata, position, and Combo diagrams when a clear body line matters more than personality.</p></figure></div></section>
+  <section class="mechanics-study"><h2>Twelve revised rules — the joke does the work</h2><dl><div><dt>Priority Stamp <span>Attack · Acquire 4 · Focus 1</span></dt><dd><p>If this is Blocked, you may immediately make one more strike with this card against the same opponent and zone, with +1 Attack Power. That strike cannot repeat this effect.</p><p class="purpose">A rejected application comes straight back: force the defender to cover two strikes, or accept a small first Hit that prevents resubmission.</p></dd></div><div><dt>Margin Cutter <span>Attack · Acquire 4 · Focus 1</span></dt><dd><p>When you declare this Attack, you may choose 1 Armor card protecting its zone. Ignore the Armor DEF from that card for this strike.</p><p class="purpose">Cut around one panel rather than through the entire suit: select the largest matching Armor contribution.</p></dd></div><div><dt>Follow-up Memo <span>Attack · Acquire 4 · Focus 0</span></dt><dd><p>Choose a non-Follow-up Memo Attack you resolved earlier this Yell against this opponent. Use its printed Power and the zone you declared instead of this card&#39;s Power and zone. Do not copy its rules.</p><p class="purpose">A real follow-up repeats the substance of an earlier message: invest in one strong printed Attack and send its power again.</p></dd></div><div><dt>Triplicate Parry <span>Defense · Acquire 4 · Focus 1</span></dt><dd><p>After this Attack, keep this in play with 2 copy tokens. Until your next Initiate, remove 1 token when a High or Mid Attack targets you: gain +1 Guard against it. Discard this after its last token or at your next Initiate.</p><p class="purpose">One original and two copies: spend one Defense now to cover a sequence of later attacks with smaller paper guards.</p></dd></div><div><dt>Return to Sender <span>Defense · Acquire 4 · Focus 1</span></dt><dd><p>If this Blocks, deal direct damage to the attacker equal to the Attack card&#39;s printed Power, to a maximum of 3.</p><p class="purpose">Build enough protection to return a large printed attack to its sender; its own printed Power determines the returned damage.</p></dd></div><div><dt>Collate and Conquer <span>Kata · Acquire 4 · Focus 1</span></dt><dd><p>Look at up to 4 cards from the top of your deck. Choose Attack, Defense or Kata. Reveal up to 2 cards of that kind and put them in your hand. Discard the rest.</p><p class="purpose">Collate a matching packet of attacks, defenses, or drills instead of blindly drawing. Build enough of one subtype to make real pairs.</p></dd></div><div><dt>Exit Interview <span>Kata · Acquire 4 · Focus 0</span></dt><dd><p>Destroy 1 other card from your hand: gain Focus equal to its printed Focus Value plus 1.</p><p class="purpose">Retire baggage for a small payout, or sacrifice a valuable employee for a larger one-time purchasing burst.</p></dd></div><div><dt>Desktop Guillotine <span>Weapon · Acquire 5 · Focus 1</span></dt><dd><p>Once during your Yell, exhaust this Weapon and discard 1 card: your next Attack this turn treats the defender&#39;s total Armor DEF as half its value, rounded down.</p><p class="purpose">Feed a sheet into the cutter to slice an entire armor stack in half for one strike. Decide whether that cut is worth a card now.</p></dd></div><div><dt>Personnel File Fortress <span>Armor · Acquire 5 · Focus 1</span></dt><dd><p>At your Initiate, discard cards filed here, then you may file up to 2 cards from hand face down beneath this Armor. It gives +1 additional Mid Armor DEF per filed card.</p><p class="purpose">A thicker file is literally better armor. Commit playable hand cards to its bulk instead of using them for attacks, Focus, or reactions.</p></dd></div><div><dt>Carbon Copy Clip <span>Gear · Acquire 4 · Focus 1</span></dt><dd><p>Once during your Yell, after you play a Kata from hand, you may exhaust this Gear to gain that Kata&#39;s printed Focus Value again.</p><p class="purpose">Carbon-copy the purchasing paperwork of your best drill. Hold the activation for a higher-Focus Kata or take a smaller payout now.</p></dd></div><div><dt>Emergency Coffee <span>Consumable · Acquire 3 · Focus 0</span></dt><dd><p>Draw 3 cards. Set this beside your deck. During this turn&#39;s Hide, draw 1 fewer card for your new hand, then return this to the box.</p><p class="purpose">Borrow cards from your next hand to finish a big turn now. The physical coffee card beside your deck is the crash reminder.</p></dd></div><div><dt>Per My Last Elbow <span>Learned Combo · Acquire 4 · Focus —</span></dt><dd><p>Sequence: Play two Attacks in the same zone against one opponent, then a third against them in a different zone. Modifier: The third ignores up to 3 Character DEF. Limit: Once per turn.</p><p class="purpose">Send the same request twice, then escalate somewhere else. Telegraph two attacks in one zone to earn a fighter-defense bypass on the third.</p></dd></div></dl></section>
+  <details class="roster"><summary>Inspect the existing 41 fighters</summary><div class="roster-grid"><figure><img loading="lazy" src="../../app/assets/fighters/auntie-parry.webp" alt="Auntie Parry — existing fighter artwork"><figcaption>Auntie Parry</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/baron-von-backflip.webp" alt="Baron von Backflip — existing fighter artwork"><figcaption>Baron von Backflip</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/blurred-monk.webp" alt="Blurred Monk — existing fighter artwork"><figcaption>Blurred Monk</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/boo-fu.webp" alt="Boo-Fu — existing fighter artwork"><figcaption>Boo-Fu</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/coach-karen.webp" alt="Coach Karen — existing fighter artwork"><figcaption>Coach Karen</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/coupon-carl-black-belt-in-fine-print.webp" alt="Coupon Carl, Black Belt in Fine Print — existing fighter artwork"><figcaption>Coupon Carl, Black Belt in Fine Print</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/crash-test-dummy.webp" alt="Crash Test Dummy — existing fighter artwork"><figcaption>Crash Test Dummy</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/custodian-kwon.webp" alt="Custodian Kwon — existing fighter artwork"><figcaption>Custodian Kwon</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/disco-dojo-dan.webp" alt="Disco Dojo Dan — existing fighter artwork"><figcaption>Disco Dojo Dan</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/doodle-bopper.webp" alt="Doodle Bopper — existing fighter artwork"><figcaption>Doodle Bopper</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/el-pollo-rojo.webp" alt="El Pollo Rojo — existing fighter artwork"><figcaption>El Pollo Rojo</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/flaming-monk-dude-broski.webp" alt="Flaming Monk Dude Broski — existing fighter artwork"><figcaption>Flaming Monk Dude Broski</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/glitterpunch.webp" alt="Glitterpunch — existing fighter artwork"><figcaption>Glitterpunch</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/gramma-uppercut.webp" alt="Gramma Uppercut — existing fighter artwork"><figcaption>Gramma Uppercut</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/honorable-trash-panda.webp" alt="Honorable Trash Panda — existing fighter artwork"><figcaption>Honorable Trash Panda</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/ink-fist.webp" alt="Ink Fist — existing fighter artwork"><figcaption>Ink Fist</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/janitor-joe.webp" alt="Janitor Joe — existing fighter artwork"><figcaption>Janitor Joe</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/karatesaurus.webp" alt="Karatesaurus — existing fighter artwork"><figcaption>Karatesaurus</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/knuckleton-the-brawler.webp" alt="Knuckleton the Brawler — existing fighter artwork"><figcaption>Knuckleton the Brawler</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/late-bell-lee.webp" alt="Late Bell Lee — existing fighter artwork"><figcaption>Late Bell Lee</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/librarian-lin.webp" alt="Librarian Lin — existing fighter artwork"><figcaption>Librarian Lin</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/margo-two-forms.webp" alt="Margo Two-Forms — existing fighter artwork"><figcaption>Margo Two-Forms</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/master-bento-blitz.webp" alt="Master Bento Blitz — existing fighter artwork"><figcaption>Master Bento Blitz</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/master-mimen.webp" alt="Master Mimen — existing fighter artwork"><figcaption>Master Mimen</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/miss-direction.webp" alt="Miss Direction — existing fighter artwork"><figcaption>Miss Direction</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/mr-clip.webp" alt="Mr. Clip — existing fighter artwork"><figcaption>Mr. Clip</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/paper-crane.webp" alt="Paper Crane — existing fighter artwork"><figcaption>Paper Crane</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/punchline-pete.webp" alt="Punchline Pete — existing fighter artwork"><figcaption>Punchline Pete</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/ronin-reroll.webp" alt="Ronin Reroll — existing fighter artwork"><figcaption>Ronin Reroll</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/sensei-ducktape.webp" alt="Sensei Ducktape — existing fighter artwork"><figcaption>Sensei Ducktape</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/sentry-bobby.webp" alt="Sentry Bobby — existing fighter artwork"><figcaption>Sentry Bobby</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/sir-kixalot.webp" alt="Sir Kixalot — existing fighter artwork"><figcaption>Sir Kixalot</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/some-guy-named-steve.webp" alt="Some guy named Steve — existing fighter artwork"><figcaption>Some guy named Steve</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/the-belt-collector.webp" alt="The Belt Collector — existing fighter artwork"><figcaption>The Belt Collector</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/the-nerfhammer.webp" alt="The Nerfhammer — existing fighter artwork"><figcaption>The Nerfhammer</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/the-rebooter.webp" alt="The Rebooter — existing fighter artwork"><figcaption>The Rebooter</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/three-squirrels-in-one-gi.webp" alt="Three Squirrels in One Gi — existing fighter artwork"><figcaption>Three Squirrels in One Gi</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/tia-three-gates.webp" alt="Tia Three Gates — existing fighter artwork"><figcaption>Tia Three Gates</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/venue-val.webp" alt="Venue Val — existing fighter artwork"><figcaption>Venue Val</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/wavey-davey.webp" alt="Wavey Davey — existing fighter artwork"><figcaption>Wavey Davey</figcaption></figure><figure><img loading="lazy" src="../../app/assets/fighters/whirlwind-wynn.webp" alt="Whirlwind Wynn — existing fighter artwork"><figcaption>Whirlwind Wynn</figcaption></figure></div></details>
+  <p class="links"><a href="prototype.html">Twelve-card mechanics draft</a> · <a href="../VISUAL-DIRECTION.md">Current art direction</a></p>
+</main></body></html>

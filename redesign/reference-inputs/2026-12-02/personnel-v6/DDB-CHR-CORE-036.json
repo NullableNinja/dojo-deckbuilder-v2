@@ -1,0 +1,2571 @@
+{
+  "schemaVersion": 6,
+  "id": "DDB-CHR-CORE-036",
+  "name": "The Rebooter",
+  "status": "proposed_lore",
+  "portrait": {
+    "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/the-rebooter.webp",
+    "repositoryPath": "app/assets/fighters/the-rebooter.webp",
+    "source": "NullableNinja/dojo-deckbuilder@main",
+    "pathVerified": true,
+    "embedded": false,
+    "visuallyInspected": true,
+    "byteLength": 42044,
+    "gitBlobSha": "97399417f970f45b29eee6fb2cf97a324341c83d",
+    "repositoryRevision": "a6744179d81c0d84ca58a904f60dd7340dce13f1",
+    "fallbackUrls": [
+      "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/main/app/assets/fighters/the-rebooter.webp",
+      "https://cdn.jsdelivr.net/gh/NullableNinja/dojo-deckbuilder@main/app/assets/fighters/the-rebooter.webp"
+    ]
+  },
+  "biography": {
+    "artEvidence": "Retro television-headed robot with friendly display, antenna, segmented limbs and reset-arrow emblem. Not human tech support.",
+    "origin": "The Rebooter was built to restart the dojo's ancient registration terminal whenever it froze. His designers gave him legs because the terminal was in an inconvenient corner, a smiling screen because customers hated the old error messages, and absolutely no budget for a useful personality. For years his only task was to push the power button. One night the terminal froze while processing the form that authorized his own maintenance. He pressed his own chest instead. When he woke, the terminal was still broken but he had opinions, a black-market martial arts tutorial and an alarming desire to upgrade everyone he met.",
+    "innerLife": "Ducktape considers him an elaborate way of avoiding a perfectly good roll of tape. The Rebooter considers Ducktape a legacy system with a beard. They share a workshop, a mutual warranty disclaimer and an ongoing argument about whether the power cord is load-bearing. Crash Test Dummy supplies diagnostic records and understands what it is like to be manufactured for a purpose. The Rebooter saves his friend's files in a private directory so nobody can wipe them on a whim. He has a cheerful face because his display firmware only contains one expression. The smiling emoji during a catastrophic error is not consent; it is a design flaw.",
+    "campaignArc": "The Carbon Copy ledger deploys a mandatory update that would restore all animated equipment to its factory job. The Rebooter is initially tempted because the update promises fewer errors. Then he reads the list of deleted memories. He and C-07 rescue the logs, Ducktape helps disconnect the old terminal from the magical ledger, and the robot faces Clip, whose old assistant service knows a thing or two about being retired. His campaign ends with a selective restart of the terminal rather than the people attached to it. He retains the ability to forget embarrassing social interactions on purpose, although the backup inevitably contains them.",
+    "motivation": "Repair systems without erasing the people who depend on them.",
+    "flaw": "Mistakes a clean restart for a solution to a complicated life.",
+    "speechPattern": "Friendly support bot with sinister status messages, dry IT jargon and earnest misunderstanding.",
+    "signatureConcept": "Reset-icon torso, modular strikes and brightly cheerful error screens.",
+    "arcTitle": "Your Memories Are Not Temporary Files",
+    "offMat": "The Rebooter has a tiny folder it refuses to delete, containing a record of the first time Ducktape thanked it, a photograph of Clip's old mascot pin and a handwritten note from C-07 explaining what makes a test voluntary. The folder is not an essential operating-system component according to the factory documentation. That is exactly why it is essential. The robot still speaks in patient support-ticket language even when it wants to throw a customer through the imaginary help desk. Every once in a while its display stops smiling and becomes perfectly blank. Clip recognizes this as the digital equivalent of a person taking a breath. They sit together until it is ready to turn the smile back on."
+  },
+  "dialogue": [
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Hello! Your warranty does not cover this interaction.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-001",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Your ego appears to be consuming all available resources. I recommend closing it without saving.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-002",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Estimated recovery time: emotionally significant.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-003",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I have detected a human-shaped exception.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-004",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Please do not unplug me during the ass-kicking.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-005",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Your face has stopped responding. Unfortunately, the rest of you is still talking.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-006",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "My smile is permanently licensed.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-007",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "You have 27 pending bad decisions.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-008",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Would you like to save your dignity? The selected destination is full.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-009",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "This machine is certified for mild interpersonal disaster.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-010",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "The blue screen is a feature. You are the bug.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-011",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Your security question is 'mother's maiden name.' Your answer is apparently 'get punched.'",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-012",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I am not your smart fridge. It has better benefits.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-013",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Your guard has exceeded its recommended idle time.",
+      "source": "revised_v6",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-014",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Please keep hands clear of the reboot process.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-015",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I have backed up your embarrassing defeat in three regions.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-016",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I have detected a fatal error in your life choices. Would you like to ignore it?",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-017",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Our privacy policy states that your bruises are stored locally.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-018",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "There is no escape key on your face. Fascinating design oversight.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-019",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Please wait while I pretend to understand your emotions.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-020",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "A scheduled maintenance window is not a threat. This one is.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-021",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "I am still smiling because the firmware developers were monsters.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-022",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "You cannot unsubscribe by kicking the screen.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-023",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Have you tried turning it off and on again?",
+      "source": "production_v1",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-024",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "general",
+      "category": "general_trash_talk",
+      "text": "Initiating combat protocol. Again.",
+      "source": "production_v1",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-025",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "first_meeting",
+      "category": "general_trash_talk",
+      "text": "Welcome! I am unable to feel customer satisfaction.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-026",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "first_meeting",
+      "category": "general_trash_talk",
+      "text": "New user detected. Would you like to skip the tutorial?",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-027",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "first_meeting",
+      "category": "general_trash_talk",
+      "text": "The terms of service contain a remarkably large fist.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-028",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "first_meeting",
+      "category": "general_trash_talk",
+      "text": "Hello! A new user has been detected. Please do not assume my smile constitutes a service agreement.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-029",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rematch",
+      "category": "personality",
+      "text": "Your previous ticket was never truly resolved.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-030",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rematch",
+      "category": "personality",
+      "text": "I remember you. That is a bug I am keeping.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-031",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rematch",
+      "category": "personality",
+      "text": "Restoring your last known humiliation.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-032",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rematch",
+      "category": "personality",
+      "text": "Welcome back. Did the ice pack help?",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-033",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rivalry_intro",
+      "category": "rivalry",
+      "text": "Sensei, adhesive is not an operating system.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-030",
+      "id": "DDB-CHR-CORE-036-v3-034",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rivalry_intro",
+      "category": "rivalry",
+      "text": "You have 87 unresolved repairs. I am still counting.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-030",
+      "id": "DDB-CHR-CORE-036-v3-035",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rivalry_intro",
+      "category": "rivalry",
+      "text": "Your beard is listed as an unsupported peripheral.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-030",
+      "id": "DDB-CHR-CORE-036-v3-036",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rivalry_exchange",
+      "category": "rivalry",
+      "text": "Have you tried turning your sensei off and on?",
+      "source": "production_v1",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-030",
+      "id": "DDB-CHR-CORE-036-v3-037",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "C-07, your logs are write-protected against the manufacturer.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-007",
+      "id": "DDB-CHR-CORE-036-v3-038",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "I am not restoring your factory consent settings. They were never acceptable.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-007",
+      "id": "DDB-CHR-CORE-036-v3-039",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "Your memory is not a support ticket to be closed.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-007",
+      "id": "DDB-CHR-CORE-036-v3-040",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "Clip, the legacy help service is still a person.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-026",
+      "id": "DDB-CHR-CORE-036-v3-041",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "Would you like assistance uninstalling the compulsory assistant? Only if requested.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-026",
+      "id": "DDB-CHR-CORE-036-v3-042",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "ally_intro",
+      "category": "alliance",
+      "text": "I have saved your preferences under LEAVE_ME_ALONE.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "targetId": "DDB-CHR-CORE-026",
+      "id": "DDB-CHR-CORE-036-v3-043",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "tag_team",
+      "category": "alliance",
+      "text": "You do the punching. I will keep the logs.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-044",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "tag_team",
+      "category": "alliance",
+      "text": "I have enabled friendship mode. It is undocumented.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-045",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "tag_team",
+      "category": "alliance",
+      "text": "If we lose, the backup is under my antenna.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-046",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "boss_intro",
+      "category": "general_trash_talk",
+      "text": "Your boss privileges have expired.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-047",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "boss_intro",
+      "category": "general_trash_talk",
+      "text": "I will not install that apocalypse update.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-048",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "boss_intro",
+      "category": "general_trash_talk",
+      "text": "The apocalypse update requires administrator privileges. I have denied the request and opened a support ticket with the devil.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-049",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "mirror_match",
+      "category": "personality",
+      "text": "Identical hardware. Unacceptable duplicate hostname.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-050",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "mirror_match",
+      "category": "personality",
+      "text": "One of us has the newer firmware. I hope.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-051",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "mirror_match",
+      "category": "personality",
+      "text": "Please stop synchronizing our bad decisions.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-052",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "combat",
+      "category": "response",
+      "text": "Force quit!",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-053",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "combat",
+      "category": "response",
+      "text": "Restart requested. Awaiting consent.",
+      "source": "revised_v6",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-054",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "combat",
+      "category": "response",
+      "text": "That is a write operation.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-055",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "combat",
+      "category": "response",
+      "text": "Cache cleared.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-056",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "combat",
+      "category": "response",
+      "text": "Error: opponent moved.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-057",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "taking_damage",
+      "category": "response",
+      "text": "Chassis integrity: awkward.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-058",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "taking_damage",
+      "category": "response",
+      "text": "That was a hardware problem.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-059",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "taking_damage",
+      "category": "response",
+      "text": "I am still smiling. Disregard the smile.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-060",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "taking_damage",
+      "category": "response",
+      "text": "Please do not interpret smoke as progress.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-061",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "comeback",
+      "category": "response",
+      "text": "Your feedback has been assigned low priority.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-062",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "comeback",
+      "category": "response",
+      "text": "I am not legally authorized to care.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-063",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "comeback",
+      "category": "response",
+      "text": "The profanity filter is overheating.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-064",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "comeback",
+      "category": "response",
+      "text": "Please submit that in a supported file format.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-065",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "Ticket closed. User horizontal.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-066",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "Your issue has been resolved against your wishes.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-067",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "No reboot required. That is rare.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-068",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "The help desk appreciates your sacrifice.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-069",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "You may rate the pain from one to five stars.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-070",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "victory",
+      "category": "response",
+      "text": "Issue resolved. Ticket closed.",
+      "source": "production_v1",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-071",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "defeat",
+      "category": "response",
+      "text": "I am going to need a very long loading bar.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-072",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "defeat",
+      "category": "response",
+      "text": "Restore from backup, not from shame.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-073",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "defeat",
+      "category": "response",
+      "text": "Please do not factory reset my friendships.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-074",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "defeat",
+      "category": "response",
+      "text": "System recovery in progress. The friendship folder is intact. The rest is negotiable.",
+      "source": "revised_v5",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-075",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "philosophy",
+      "category": "philosophy_lore",
+      "text": "A restart should never delete a person.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-076",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "philosophy",
+      "category": "philosophy_lore",
+      "text": "Sometimes a bug is just an unfamiliar feature.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-077",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "philosophy",
+      "category": "philosophy_lore",
+      "text": "Repair is different from replacement.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-078",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "lore",
+      "category": "philosophy_lore",
+      "text": "I was originally a glorified power button.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-079",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "lore",
+      "category": "philosophy_lore",
+      "text": "C-07's test files are not office property.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-080",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "lore",
+      "category": "philosophy_lore",
+      "text": "Ducktape repaired my antenna with a strip of last year's calendar.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-081",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "My default language is passive-aggressive support ticket.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-082",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "I dream in a file format nobody supports.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-083",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "I have an unlicensed folder called feelings_FINAL_final2.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-084",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "I once reset a toaster and it became my supervisor.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-085",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "The factory default name was RESET_UNIT_03. I chose something worse.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-086",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "My error log contains a recipe for soup I cannot eat.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-087",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "I have a backup of Ducktape saying he likes me. It is encrypted.",
+      "source": "new_v3",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-088",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "rare",
+      "category": "rare",
+      "text": "The help button has been disabled since the Clip incident. The friendship folder survived the incident, somehow.",
+      "source": "revised_v5",
+      "weight": 0.15,
+      "spoiler": false,
+      "id": "DDB-CHR-CORE-036-v3-089",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_opening",
+      "category": "campaign",
+      "text": "Update available. Release notes: remove everything that makes us interesting.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "id": "DDB-CHR-CORE-036-v3-090",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_intro",
+      "category": "campaign",
+      "text": "Your injuries are not temporary files. Let's make a copy.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-007",
+      "campaignNode": "036-chapter-1",
+      "id": "DDB-CHR-CORE-036-v3-091",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_intro",
+      "category": "campaign",
+      "text": "Please do not tape the power switch in the ON position.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-030",
+      "campaignNode": "036-chapter-2",
+      "id": "DDB-CHR-CORE-036-v3-092",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_intro",
+      "category": "campaign",
+      "text": "I have disabled the automatic retirement prompt. Shall we test it?",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-026",
+      "campaignNode": "036-chapter-3",
+      "id": "DDB-CHR-CORE-036-v3-093",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_victory",
+      "category": "campaign",
+      "text": "Backup verified. Nobody can delete you without an argument.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-007",
+      "campaignNode": "036-chapter-1",
+      "id": "DDB-CHR-CORE-036-v3-094",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_victory",
+      "category": "campaign",
+      "text": "Terminal isolated. Sensei still operational, regrettably.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-030",
+      "campaignNode": "036-chapter-2",
+      "id": "DDB-CHR-CORE-036-v3-095",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_victory",
+      "category": "campaign",
+      "text": "Service retained. Unsolicited advice remains optional.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-026",
+      "campaignNode": "036-chapter-3",
+      "id": "DDB-CHR-CORE-036-v3-096",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_defeat",
+      "category": "campaign",
+      "text": "We can try again. I am not overwriting the original.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-007",
+      "campaignNode": "036-chapter-1",
+      "id": "DDB-CHR-CORE-036-v3-097",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_defeat",
+      "category": "campaign",
+      "text": "Fine. The tape was useful. Never repeat that.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-030",
+      "campaignNode": "036-chapter-2",
+      "id": "DDB-CHR-CORE-036-v3-098",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_defeat",
+      "category": "campaign",
+      "text": "No wipe. We can fix the system without replacing each other.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "targetId": "DDB-CHR-CORE-026",
+      "campaignNode": "036-chapter-3",
+      "id": "DDB-CHR-CORE-036-v3-099",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    },
+    {
+      "context": "campaign_ending",
+      "category": "campaign",
+      "text": "Restart complete. Friends still installed.",
+      "source": "new_v3",
+      "weight": 1,
+      "spoiler": true,
+      "id": "DDB-CHR-CORE-036-v3-100",
+      "delivery": "spoken",
+      "audience": "general_teen_plus"
+    }
+  ],
+  "relationships": [
+    {
+      "type": "ally",
+      "title": "The Diagnostic Log",
+      "sharedHistory": "Rebooter preserves C-07's reports without overwriting its lived experience. The former car-crash test subject trusts the robot to protect its logs from the manufacturer.",
+      "id": "rel-007-036",
+      "intensity": 2,
+      "existingRuntimeRivalryId": null,
+      "status": "proposed_lore",
+      "gameplayBonus": false,
+      "spoiler": false,
+      "futureTagTeamSynergy": "Narrative cooperation candidate; no mechanical effect approved.",
+      "sourceId": "DDB-CHR-CORE-036",
+      "targetId": "DDB-CHR-CORE-007",
+      "dialogueIds": [
+        "DDB-CHR-CORE-036-v3-038",
+        "DDB-CHR-CORE-036-v3-039",
+        "DDB-CHR-CORE-036-v3-040"
+      ],
+      "campaignNodeIds": [
+        "036-chapter-1"
+      ],
+      "conversationIds": [
+        "rel-007-036-banter-01",
+        "rel-007-036-banter-02"
+      ]
+    },
+    {
+      "type": "ally",
+      "title": "The Retired Assistant",
+      "sharedHistory": "Clip remembers a document-help product's retirement; Rebooter recognizes the same corporate euphemisms in a forced factory-reset order. Together they defend the right to keep their chosen identities.",
+      "id": "rel-026-036",
+      "intensity": 2,
+      "existingRuntimeRivalryId": null,
+      "status": "proposed_lore",
+      "gameplayBonus": false,
+      "spoiler": false,
+      "futureTagTeamSynergy": "Narrative cooperation candidate; no mechanical effect approved.",
+      "sourceId": "DDB-CHR-CORE-036",
+      "targetId": "DDB-CHR-CORE-026",
+      "dialogueIds": [
+        "DDB-CHR-CORE-036-v3-041",
+        "DDB-CHR-CORE-036-v3-042",
+        "DDB-CHR-CORE-036-v3-043"
+      ],
+      "campaignNodeIds": [
+        "036-chapter-3"
+      ],
+      "conversationIds": [
+        "rel-026-036-banter-01",
+        "rel-026-036-banter-02"
+      ]
+    },
+    {
+      "type": "professional_rival",
+      "title": "Tech Support",
+      "sharedHistory": "The sensei patches physical problems; the TV-headed robot resets systems. Their workshop argument grows into a fight over repairing the cursed ledger without deleting the people who use it.",
+      "id": "rel-030-036",
+      "intensity": 2,
+      "existingRuntimeRivalryId": "maintenance",
+      "status": "proposed_lore",
+      "gameplayBonus": false,
+      "spoiler": false,
+      "futureTagTeamSynergy": null,
+      "sourceId": "DDB-CHR-CORE-036",
+      "targetId": "DDB-CHR-CORE-030",
+      "dialogueIds": [
+        "DDB-CHR-CORE-036-v3-034",
+        "DDB-CHR-CORE-036-v3-035",
+        "DDB-CHR-CORE-036-v3-036",
+        "DDB-CHR-CORE-036-v3-037"
+      ],
+      "campaignNodeIds": [
+        "036-chapter-2"
+      ],
+      "conversationIds": [
+        "rel-030-036-banter-01",
+        "rel-030-036-banter-02"
+      ]
+    }
+  ],
+  "campaign": {
+    "id": "campaign-036",
+    "title": "Your Memories Are Not Temporary Files",
+    "status": "proposed",
+    "nodes": [
+      {
+        "id": "036-chapter-1",
+        "order": 1,
+        "title": "Save Before Exit",
+        "opponentId": "DDB-CHR-CORE-007",
+        "scene": "C-07 shares the maintenance logs and asks the robot to preserve the unedited record before the forced update.",
+        "introLineId": "DDB-CHR-CORE-036-v3-091",
+        "victoryLineId": "DDB-CHR-CORE-036-v3-094",
+        "defeatLineId": "DDB-CHR-CORE-036-v3-097",
+        "requiresNode": null,
+        "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+        "script": {
+          "imageId": "036-chapter-1",
+          "preMatch": [
+            {
+              "id": "036-chapter-1-setup",
+              "kind": "narration",
+              "text": "C-07 attaches its old diagnostic log and selects the option marked preserve everything.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "narrator_caption"
+            },
+            {
+              "id": "036-chapter-1-opponent-intro",
+              "kind": "dialogue",
+              "text": "Please do not optimize away the reason I stopped going to the lab.",
+              "speakerId": "DDB-CHR-CORE-007",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "036-chapter-1",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "036-chapter-1-hero-intro",
+              "kind": "dialogue",
+              "text": "Your injuries are not temporary files. Let's make a copy.",
+              "speakerId": "DDB-CHR-CORE-036",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-036-v3-091",
+              "delivery": "spoken"
+            },
+            {
+              "id": "036-chapter-1-opponent-followup",
+              "kind": "dialogue",
+              "text": "Back up the unedited test log, please. I would like to remain a person who remembers being a person.",
+              "speakerId": "DDB-CHR-CORE-007",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "036-chapter-1",
+              "source": "new_v5_campaign_script"
+            }
+          ],
+          "victory": [
+            {
+              "id": "036-chapter-1-hero-victory",
+              "kind": "dialogue",
+              "text": "Backup verified. Nobody can delete you without an argument.",
+              "speakerId": "DDB-CHR-CORE-036",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-036-v3-094",
+              "delivery": "spoken"
+            },
+            {
+              "id": "036-chapter-1-opponent-victory",
+              "kind": "dialogue",
+              "text": "Backup verified. The unpleasant parts are still there. Thank you.",
+              "speakerId": "DDB-CHR-CORE-007",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "036-chapter-1",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "036-chapter-1-hero-payoff",
+              "kind": "dialogue",
+              "text": "Backup verified. Important file detected: someone's entire damn life.",
+              "speakerId": "DDB-CHR-CORE-036",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "036-chapter-1",
+              "source": "new_v5_campaign_script"
+            },
+            {
+              "id": "036-chapter-1-advance",
+              "kind": "action",
+              "text": "The unedited maintenance logs are backed up without changing the subjects.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "stage_direction"
+            }
+          ],
+          "defeat": [
+            {
+              "id": "036-chapter-1-hero-defeat",
+              "kind": "dialogue",
+              "text": "We can try again. I am not overwriting the original.",
+              "speakerId": "DDB-CHR-CORE-036",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-036-v3-097",
+              "delivery": "spoken"
+            },
+            {
+              "id": "036-chapter-1-opponent-defeat",
+              "kind": "dialogue",
+              "text": "We can repeat the transfer. No destructive changes until we confirm the copy.",
+              "speakerId": "DDB-CHR-CORE-007",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "defeat",
+              "campaignNodeId": "036-chapter-1",
+              "source": "new_v4_campaign_script"
+            }
+          ],
+          "matchTransition": {
+            "onWin": {
+              "show": "victory",
+              "next": "036-chapter-2"
+            },
+            "onLoss": {
+              "show": "defeat",
+              "next": "036-chapter-1",
+              "allowRetry": true,
+              "allowExit": true,
+              "commitProgress": false
+            }
+          }
+        }
+      },
+      {
+        "id": "036-chapter-2",
+        "order": 2,
+        "title": "The Analog Fix",
+        "opponentId": "DDB-CHR-CORE-030",
+        "scene": "Ducktape and the robot argue over isolating the terminal instead of resetting every fighter. A workshop demonstration establishes the boundary.",
+        "introLineId": "DDB-CHR-CORE-036-v3-092",
+        "victoryLineId": "DDB-CHR-CORE-036-v3-095",
+        "defeatLineId": "DDB-CHR-CORE-036-v3-098",
+        "requiresNode": "036-chapter-1",
+        "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+        "script": {
+          "imageId": "036-chapter-2",
+          "preMatch": [
+            {
+              "id": "036-chapter-2-setup",
+              "kind": "narration",
+              "text": "Ducktape points at the copier connection with the end of a tape roll. Rebooter asks him not to tape the power button.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "narrator_caption"
+            },
+            {
+              "id": "036-chapter-2-opponent-intro",
+              "kind": "dialogue",
+              "text": "We isolate the machine, not every damned person the machine has annoyed.",
+              "speakerId": "DDB-CHR-CORE-030",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "036-chapter-2",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "036-chapter-2-hero-intro",
+              "kind": "dialogue",
+              "text": "Please do not tape the power switch in the ON position.",
+              "speakerId": "DDB-CHR-CORE-036",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-036-v3-092",
+              "delivery": "spoken"
+            },
+            {
+              "id": "036-chapter-2-opponent-followup",
+              "kind": "dialogue",
+              "text": "The fault is in the terminal, not in the fifty people using the terminal. I know that now.",
+              "speakerId": "DDB-CHR-CORE-030",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "036-chapter-2",
+              "source": "new_v5_campaign_script"
+            }
+          ],
+          "victory": [
+            {
+              "id": "036-chapter-2-hero-victory",
+              "kind": "dialogue",
+              "text": "Terminal isolated. Sensei still operational, regrettably.",
+              "speakerId": "DDB-CHR-CORE-036",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-036-v3-095",
+              "delivery": "spoken"
+            },
+            {
+              "id": "036-chapter-2-opponent-victory",
+              "kind": "dialogue",
+              "text": "There. Fixed the boundary without fixing your personality.",
+              "speakerId": "DDB-CHR-CORE-030",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "036-chapter-2",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "036-chapter-2-hero-payoff",
+              "kind": "dialogue",
+              "text": "Repair complete. We did not delete any students. Customer satisfaction has exceeded the manufacturer's expectations.",
+              "speakerId": "DDB-CHR-CORE-036",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "036-chapter-2",
+              "source": "new_v5_campaign_script"
+            },
+            {
+              "id": "036-chapter-2-advance",
+              "kind": "action",
+              "text": "They isolate the terminal and keep the fighters outside the reset scope.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "stage_direction"
+            }
+          ],
+          "defeat": [
+            {
+              "id": "036-chapter-2-hero-defeat",
+              "kind": "dialogue",
+              "text": "Fine. The tape was useful. Never repeat that.",
+              "speakerId": "DDB-CHR-CORE-036",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-036-v3-098",
+              "delivery": "spoken"
+            },
+            {
+              "id": "036-chapter-2-opponent-defeat",
+              "kind": "dialogue",
+              "text": "The terminal is still safe. Another test before you restart anything.",
+              "speakerId": "DDB-CHR-CORE-030",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "defeat",
+              "campaignNodeId": "036-chapter-2",
+              "source": "new_v4_campaign_script"
+            }
+          ],
+          "matchTransition": {
+            "onWin": {
+              "show": "victory",
+              "next": "036-chapter-3"
+            },
+            "onLoss": {
+              "show": "defeat",
+              "next": "036-chapter-2",
+              "allowRetry": true,
+              "allowExit": true,
+              "commitProgress": false
+            }
+          }
+        }
+      },
+      {
+        "id": "036-chapter-3",
+        "order": 3,
+        "title": "The Retired Assistant",
+        "opponentId": "DDB-CHR-CORE-026",
+        "scene": "Clip recognizes the update's language as the same euphemisms used when obsolete services were decommissioned. They reject the reset order together.",
+        "introLineId": "DDB-CHR-CORE-036-v3-093",
+        "victoryLineId": "DDB-CHR-CORE-036-v3-096",
+        "defeatLineId": "DDB-CHR-CORE-036-v3-099",
+        "requiresNode": "036-chapter-2",
+        "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+        "script": {
+          "imageId": "036-chapter-3",
+          "preMatch": [
+            {
+              "id": "036-chapter-3-setup",
+              "kind": "narration",
+              "text": "Clip examines the update terms and goes very still. The euphemism 'retire legacy experience' is disturbingly familiar.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "narrator_caption"
+            },
+            {
+              "id": "036-chapter-3-opponent-intro",
+              "kind": "dialogue",
+              "text": "That is exactly what they said before the uninstall. Do not click the big cheerful button.",
+              "speakerId": "DDB-CHR-CORE-026",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "036-chapter-3",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "036-chapter-3-hero-intro",
+              "kind": "dialogue",
+              "text": "I have disabled the automatic retirement prompt. Shall we test it?",
+              "speakerId": "DDB-CHR-CORE-036",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-036-v3-093",
+              "delivery": "spoken"
+            },
+            {
+              "id": "036-chapter-3-opponent-followup",
+              "kind": "dialogue",
+              "text": "That update sounds exactly like the one that discontinued me. I would prefer not to be nostalgic about it.",
+              "speakerId": "DDB-CHR-CORE-026",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "preMatch",
+              "campaignNodeId": "036-chapter-3",
+              "source": "new_v5_campaign_script"
+            }
+          ],
+          "victory": [
+            {
+              "id": "036-chapter-3-hero-victory",
+              "kind": "dialogue",
+              "text": "Service retained. Unsolicited advice remains optional.",
+              "speakerId": "DDB-CHR-CORE-036",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-036-v3-096",
+              "delivery": "spoken"
+            },
+            {
+              "id": "036-chapter-3-opponent-victory",
+              "kind": "dialogue",
+              "text": "System restarted. Nobody got discontinued. I hate how relieved I am.",
+              "speakerId": "DDB-CHR-CORE-026",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "036-chapter-3",
+              "source": "new_v4_campaign_script"
+            },
+            {
+              "id": "036-chapter-3-hero-payoff",
+              "kind": "dialogue",
+              "text": "Update declined. Obsolete friend retained. It is an excellent day to be unsupported.",
+              "speakerId": "DDB-CHR-CORE-036",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "victory",
+              "campaignNodeId": "036-chapter-3",
+              "source": "new_v5_campaign_script"
+            },
+            {
+              "id": "036-chapter-3-advance",
+              "kind": "action",
+              "text": "They restart only the terminal and preserve the animated fighters' memories.",
+              "speakerId": null,
+              "spoiler": true,
+              "delivery": "stage_direction"
+            }
+          ],
+          "defeat": [
+            {
+              "id": "036-chapter-3-hero-defeat",
+              "kind": "dialogue",
+              "text": "No wipe. We can fix the system without replacing each other.",
+              "speakerId": "DDB-CHR-CORE-036",
+              "spoiler": true,
+              "sourceDialogueId": "DDB-CHR-CORE-036-v3-099",
+              "delivery": "spoken"
+            },
+            {
+              "id": "036-chapter-3-opponent-defeat",
+              "kind": "dialogue",
+              "text": "The backup remains intact. Let's retry the terminal, not our entire lives.",
+              "speakerId": "DDB-CHR-CORE-026",
+              "spoiler": true,
+              "delivery": "spoken",
+              "phase": "defeat",
+              "campaignNodeId": "036-chapter-3",
+              "source": "new_v4_campaign_script"
+            }
+          ],
+          "matchTransition": {
+            "onWin": {
+              "show": "victory",
+              "next": "036-ending"
+            },
+            "onLoss": {
+              "show": "defeat",
+              "next": "036-chapter-3",
+              "allowRetry": true,
+              "allowExit": true,
+              "commitProgress": false
+            }
+          }
+        }
+      }
+    ],
+    "openingLineId": "DDB-CHR-CORE-036-v3-090",
+    "endingLineId": "DDB-CHR-CORE-036-v3-100",
+    "reward": "Character foil (proposed; no gameplay bonus)",
+    "scriptVersion": 6,
+    "format": "linear_three_encounter_micro_campaign",
+    "contentStatus": "proposed_script_ready_for_review",
+    "estimatedPresentationSeconds": {
+      "opening": [
+        6,
+        12
+      ],
+      "preMatch": [
+        15,
+        25
+      ],
+      "victory": [
+        12,
+        22
+      ],
+      "defeat": [
+        6,
+        12
+      ],
+      "ending": [
+        6,
+        12
+      ],
+      "excludesCombat": true
+    },
+    "presentationPolicy": {
+      "advance": "tap_to_advance; optional auto-advance",
+      "skip": "allow skipping or replaying all story scenes",
+      "loss": "play defeat beats, then retry same node or exit; no irreversible story state change",
+      "match": "existing duel engine, no new combat rules, effects, unlocks or difficulty changes",
+      "sceneArt": "one still per bookend and encounter; reuse encounter still for intro, victory and defeat; no other art required",
+      "caption": "Narrator text and captions render in UI, never baked into image",
+      "mobile": "use object-fit contain; no hard crop; optional blurred fill behind letterbox"
+    },
+    "openingScene": {
+      "id": "036-opening",
+      "imageId": "036-opening",
+      "beats": [
+        {
+          "id": "036-opening-narration",
+          "kind": "narration",
+          "text": "Rebooter reads the update manifest. The feature list says fewer errors; the deletion list contains his friends.",
+          "speakerId": null,
+          "spoiler": true,
+          "delivery": "narrator_caption"
+        },
+        {
+          "id": "036-opening-hero",
+          "kind": "dialogue",
+          "text": "Update available. Release notes: remove everything that makes us interesting.",
+          "speakerId": "DDB-CHR-CORE-036",
+          "spoiler": true,
+          "sourceDialogueId": "DDB-CHR-CORE-036-v3-090",
+          "delivery": "spoken"
+        }
+      ]
+    },
+    "endingScene": {
+      "id": "036-ending",
+      "imageId": "036-ending",
+      "beats": [
+        {
+          "id": "036-ending-narration",
+          "kind": "narration",
+          "text": "The restart finishes. Rebooter finds a backup of an embarrassing karaoke attempt and immediately classifies it as essential historical evidence.",
+          "speakerId": null,
+          "spoiler": true,
+          "delivery": "narrator_caption"
+        },
+        {
+          "id": "036-ending-hero",
+          "kind": "dialogue",
+          "text": "Restart complete. Friends still installed.",
+          "speakerId": "DDB-CHR-CORE-036",
+          "spoiler": true,
+          "sourceDialogueId": "DDB-CHR-CORE-036-v3-100",
+          "delivery": "spoken"
+        }
+      ]
+    },
+    "artwork": [
+      {
+        "id": "036-opening",
+        "campaignId": "campaign-036",
+        "sceneType": "opening",
+        "title": "Opening",
+        "assetPath": "campaigns/036/036-opening.webp",
+        "status": "prompt_ready_image_not_generated",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "preferredFormat": "webp",
+        "alternateFormat": "png",
+        "reuseFor": [
+          "opening"
+        ],
+        "referenceFighters": [
+          {
+            "fighterId": "DDB-CHR-CORE-036",
+            "name": "The Rebooter",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/the-rebooter.webp",
+            "repositoryPath": "app/assets/fighters/the-rebooter.webp",
+            "localFilename": "the-rebooter.webp",
+            "gitBlobSha": "97399417f970f45b29eee6fb2cf97a324341c83d"
+          }
+        ],
+        "visualBrief": "Retro computer nook, friendly teal screen-faced robot examining mandatory update prompt, memory cards nearby, generic no-brand interface.",
+        "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Retro computer nook, friendly teal screen-faced robot examining mandatory update prompt, memory cards nearby, generic no-brand interface.\n\nCOMPOSITION: Establishing narrative tableau that shows the initiating problem, with the protagonist as the focus. Visually readable without words.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- The Rebooter: Retro television-headed robot with friendly display, antenna, segmented limbs and reset-arrow emblem. Not human tech support.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Support-ticket dashboard, safe restart intertitles, warm screen glow; no real software branding. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+        "generationPriority": "deferred_optional",
+        "requiredForCampaign": false,
+        "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+        "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+      },
+      {
+        "id": "036-chapter-1",
+        "campaignId": "campaign-036",
+        "sceneType": "encounter",
+        "title": "Save Before Exit",
+        "assetPath": "campaigns/036/036-chapter-1.webp",
+        "status": "prompt_ready_image_not_generated",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "preferredFormat": "webp",
+        "alternateFormat": "png",
+        "reuseFor": [
+          "preMatch",
+          "victory",
+          "defeat"
+        ],
+        "referenceFighters": [
+          {
+            "fighterId": "DDB-CHR-CORE-036",
+            "name": "The Rebooter",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/the-rebooter.webp",
+            "repositoryPath": "app/assets/fighters/the-rebooter.webp",
+            "localFilename": "the-rebooter.webp",
+            "gitBlobSha": "97399417f970f45b29eee6fb2cf97a324341c83d"
+          },
+          {
+            "fighterId": "DDB-CHR-CORE-007",
+            "name": "Crash Test Dummy",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/crash-test-dummy.webp",
+            "repositoryPath": "app/assets/fighters/crash-test-dummy.webp",
+            "localFilename": "crash-test-dummy.webp",
+            "gitBlobSha": "8da4d941476a93659b22edf5d37cb4a1cdbc70c6"
+          }
+        ],
+        "visualBrief": "Diagnostic station, Rebooter and yellow articulated crash dummy, physical memory cards and old logs.",
+        "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Diagnostic station, Rebooter and yellow articulated crash dummy, physical memory cards and old logs.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted. C-07 is an articulated automotive crash-test dummy with limbs and yellow-black target decals, not a training bag.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- The Rebooter: Retro television-headed robot with friendly display, antenna, segmented limbs and reset-arrow emblem. Not human tech support.\n- Crash Test Dummy: Yellow anthropomorphic automotive crash-test dummy, black articulated joints and quartered crash targets. NOT Bobby, NOT a flour-sack arena dummy.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Support-ticket dashboard, safe restart intertitles, warm screen glow; no real software branding. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+        "generationPriority": "deferred_optional",
+        "requiredForCampaign": false,
+        "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+        "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+      },
+      {
+        "id": "036-chapter-2",
+        "campaignId": "campaign-036",
+        "sceneType": "encounter",
+        "title": "The Analog Fix",
+        "assetPath": "campaigns/036/036-chapter-2.webp",
+        "status": "prompt_ready_image_not_generated",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "preferredFormat": "webp",
+        "alternateFormat": "png",
+        "reuseFor": [
+          "preMatch",
+          "victory",
+          "defeat"
+        ],
+        "referenceFighters": [
+          {
+            "fighterId": "DDB-CHR-CORE-036",
+            "name": "The Rebooter",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/the-rebooter.webp",
+            "repositoryPath": "app/assets/fighters/the-rebooter.webp",
+            "localFilename": "the-rebooter.webp",
+            "gitBlobSha": "97399417f970f45b29eee6fb2cf97a324341c83d"
+          },
+          {
+            "fighterId": "DDB-CHR-CORE-030",
+            "name": "Sensei Ducktape",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/sensei-ducktape.webp",
+            "repositoryPath": "app/assets/fighters/sensei-ducktape.webp",
+            "localFilename": "sensei-ducktape.webp",
+            "gitBlobSha": "16b7becfb4a5dd3225dc85068490c1bca8db0ea5"
+          }
+        ],
+        "visualBrief": "Workshop, teal retro robot and taped sensei, disconnected generic terminal and safely stored cable.",
+        "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Workshop, teal retro robot and taped sensei, disconnected generic terminal and safely stored cable.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- The Rebooter: Retro television-headed robot with friendly display, antenna, segmented limbs and reset-arrow emblem. Not human tech support.\n- Sensei Ducktape: Gray wild hair and beard, white gi heavily patched with gray tape, tape-wrapped practice sword, roll at hip, taped sandals and belt.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Support-ticket dashboard, safe restart intertitles, warm screen glow; no real software branding. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+        "generationPriority": "deferred_optional",
+        "requiredForCampaign": false,
+        "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+        "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+      },
+      {
+        "id": "036-chapter-3",
+        "campaignId": "campaign-036",
+        "sceneType": "encounter",
+        "title": "The Retired Assistant",
+        "assetPath": "campaigns/036/036-chapter-3.webp",
+        "status": "prompt_ready_image_not_generated",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "preferredFormat": "webp",
+        "alternateFormat": "png",
+        "reuseFor": [
+          "preMatch",
+          "victory",
+          "defeat"
+        ],
+        "referenceFighters": [
+          {
+            "fighterId": "DDB-CHR-CORE-036",
+            "name": "The Rebooter",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/the-rebooter.webp",
+            "repositoryPath": "app/assets/fighters/the-rebooter.webp",
+            "localFilename": "the-rebooter.webp",
+            "gitBlobSha": "97399417f970f45b29eee6fb2cf97a324341c83d"
+          },
+          {
+            "fighterId": "DDB-CHR-CORE-026",
+            "name": "Mr. Clip",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/mr-clip.webp",
+            "repositoryPath": "app/assets/fighters/mr-clip.webp",
+            "localFilename": "mr-clip.webp",
+            "gitBlobSha": "5a612737d2faea3ace9e56921e0254ef9f1eb330"
+          }
+        ],
+        "visualBrief": "Public tech demonstration, Rebooter and silver paperclip fighter beside generic retro terminal and protected memory cards.",
+        "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Public tech demonstration, Rebooter and silver paperclip fighter beside generic retro terminal and protected memory cards.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted. Mr. Clip is an original anthropomorphic silver paperclip martial artist, not a branded software mascot. No third-party iconography.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- The Rebooter: Retro television-headed robot with friendly display, antenna, segmented limbs and reset-arrow emblem. Not human tech support.\n- Mr. Clip: Literal anthropomorphic silver paperclip with angry eyebrows, white gi and black belt. No human backstory. Original fictional retired document-assistant mascot; avoid real software brand, exact catchphrases, or logos in player-facing material.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Support-ticket dashboard, safe restart intertitles, warm screen glow; no real software branding. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+        "generationPriority": "deferred_optional",
+        "requiredForCampaign": false,
+        "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+        "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+      },
+      {
+        "id": "036-ending",
+        "campaignId": "campaign-036",
+        "sceneType": "ending",
+        "title": "Ending",
+        "assetPath": "campaigns/036/036-ending.webp",
+        "status": "prompt_ready_image_not_generated",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "preferredFormat": "webp",
+        "alternateFormat": "png",
+        "reuseFor": [
+          "ending"
+        ],
+        "referenceFighters": [
+          {
+            "fighterId": "DDB-CHR-CORE-036",
+            "name": "The Rebooter",
+            "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/the-rebooter.webp",
+            "repositoryPath": "app/assets/fighters/the-rebooter.webp",
+            "localFilename": "the-rebooter.webp",
+            "gitBlobSha": "97399417f970f45b29eee6fb2cf97a324341c83d"
+          }
+        ],
+        "visualBrief": "Cozy tech desk, smiling retro robot with memory card, generic terminal glowing softly.",
+        "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Cozy tech desk, smiling retro robot with memory card, generic terminal glowing softly.\n\nCOMPOSITION: Warm, ironic closing tableau emphasizing the changed situation and visual payoff. Keep the protagonist recognizable and the key prop prominent.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- The Rebooter: Retro television-headed robot with friendly display, antenna, segmented limbs and reset-arrow emblem. Not human tech support.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Support-ticket dashboard, safe restart intertitles, warm screen glow; no real software branding. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+        "generationPriority": "deferred_optional",
+        "requiredForCampaign": false,
+        "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+        "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+      }
+    ],
+    "scriptCounts": {
+      "encounters": 3,
+      "artPrompts": 5,
+      "newOpponentDialogue": 12,
+      "existingHeroDialogue": 11,
+      "totalDialogueCues": 26,
+      "narrativeCues": 8,
+      "totalBeats": 34,
+      "newHeroDialogue": 3
+    },
+    "rewardStatus": "Proposed character foil, no gameplay bonus; approval and implementation required.",
+    "presentation": {
+      "id": "presentation-036",
+      "style": "Support-ticket dashboard, safe restart intertitles, warm screen glow; no real software branding.",
+      "assetPolicy": "text_and_existing_portraits_first",
+      "useExistingSceneArt": true,
+      "requiredNewImages": 0,
+      "intertitles": {
+        "opening": "Update available. Review deletions.",
+        "nodes": {
+          "036-chapter-1": "Log 1 · Save Before Exit",
+          "036-chapter-2": "Log 2 · The Analog Fix",
+          "036-chapter-3": "Log 3 · The Retired Assistant"
+        },
+        "ending": "Restart complete. Memories retained.",
+        "postCredits": "Ticket: friend not responding."
+      },
+      "allowSkip": true,
+      "respectReducedMotion": true,
+      "mode": "shared_story_runner_theme",
+      "mechanicalEffect": false,
+      "templateId": "terminal"
+    },
+    "postCredits": {
+      "id": "036-post-credits",
+      "unlock": {
+        "kind": "campaign_completed",
+        "fighterId": "DDB-CHR-CORE-036"
+      },
+      "optional": true,
+      "replayable": true,
+      "imageId": "036-ending",
+      "fallback": "existing_portrait_and_text",
+      "beats": [
+        {
+          "id": "036-post-credits-01",
+          "speakerId": null,
+          "kind": "narration",
+          "text": "A new ticket says FRIEND NOT RESPONDING. He waits patiently, then makes tea for the friend.",
+          "spoiler": true,
+          "delivery": "narrator_caption"
+        }
+      ],
+      "newArtworkRequired": false,
+      "relatedCaseFileIds": [
+        "case-carbon-copy",
+        "case-equipment-tag"
+      ]
+    },
+    "rewardContract": {
+      "status": "proposed_cosmetic_only",
+      "existingRewardLabel": "Character foil (proposed; no gameplay bonus)",
+      "grantOnce": true,
+      "unlockOn": "final_victory_committed",
+      "requiresEngineApproval": true,
+      "gameplayBonus": false
+    },
+    "caseFileIds": [
+      "case-carbon-copy",
+      "case-equipment-tag"
+    ],
+    "caseClues": [
+      {
+        "caseFileId": "case-carbon-copy",
+        "incidentId": "incident-carbon-copy",
+        "nodeId": "036-chapter-1",
+        "accountId": "incident-carbon-copy-account-036",
+        "unlock": {
+          "kind": "campaign_node_completed",
+          "fighterId": "DDB-CHR-CORE-036",
+          "nodeId": "036-chapter-1"
+        },
+        "presentation": "optional_text_clue_after_win",
+        "newArtworkRequired": false
+      },
+      {
+        "caseFileId": "case-equipment-tag",
+        "incidentId": "incident-equipment-tag",
+        "nodeId": "036-chapter-1",
+        "accountId": "incident-equipment-tag-account-036",
+        "unlock": {
+          "kind": "campaign_node_completed",
+          "fighterId": "DDB-CHR-CORE-036",
+          "nodeId": "036-chapter-1"
+        },
+        "presentation": "optional_text_clue_after_win",
+        "newArtworkRequired": false
+      }
+    ]
+  },
+  "counts": {
+    "totalDialogue": 100,
+    "newDialogue": 96,
+    "contexts": {
+      "general": 25,
+      "first_meeting": 4,
+      "rematch": 4,
+      "rivalry_intro": 3,
+      "rivalry_exchange": 1,
+      "ally_intro": 6,
+      "tag_team": 3,
+      "boss_intro": 3,
+      "mirror_match": 3,
+      "combat": 5,
+      "taking_damage": 4,
+      "comeback": 4,
+      "victory": 6,
+      "defeat": 4,
+      "philosophy": 3,
+      "lore": 3,
+      "rare": 8,
+      "campaign_opening": 1,
+      "campaign_intro": 3,
+      "campaign_victory": 3,
+      "campaign_defeat": 3,
+      "campaign_ending": 1
+    },
+    "biographyWords": 432,
+    "relationshipCount": 3,
+    "campaignScriptDialogueCues": 26,
+    "campaignArtPrompts": 5,
+    "revisedDialogue": 8,
+    "reactiveDialogue": 10,
+    "authoredConversations": 6,
+    "revisedDialogueV6": 2
+  },
+  "coverage": {
+    "fighterId": "DDB-CHR-CORE-036",
+    "name": "The Rebooter",
+    "lines": 100,
+    "rivals": 1,
+    "allies": 2,
+    "relationships": 3,
+    "stages": 3,
+    "artPrompts": 5,
+    "cameos": [
+      {
+        "fighterId": "DDB-CHR-CORE-007",
+        "nodeId": "007-chapter-3",
+        "title": "Subject Withdrawn"
+      },
+      {
+        "fighterId": "DDB-CHR-CORE-030",
+        "nodeId": "030-chapter-1",
+        "title": "Tech Support: The Real Fault"
+      },
+      {
+        "fighterId": "DDB-CHR-CORE-030",
+        "nodeId": "030-chapter-3",
+        "title": "Replace the Damned Thing"
+      }
+    ],
+    "threads": [
+      "The equipment rebellion"
+    ],
+    "editedLines": 8,
+    "authoredConversations": 6,
+    "reactiveLines": 10,
+    "caseFiles": 2,
+    "incidents": 2,
+    "cardLoreLinks": 2,
+    "classifiedRecords": 2,
+    "postCredits": true,
+    "editedLinesV6": 2
+  },
+  "personalProfile": {
+    "public": {
+      "routine": "Maintains a folder of chosen memories and offers support only when requested.",
+      "greatestFear": "Factory reset deleting the people he cares about.",
+      "favoritePossession": "A handwritten note from C-07 about voluntary tests.",
+      "guiltyPleasure": "Runs a little diagnostic called ENJOY THE WEATHER.",
+      "favoriteSnackOrRitual": "No food requirement; likes sharing a warm drink ritual with friends.",
+      "worstHabit": "Offers to troubleshoot an emotional moment before asking what would help.",
+      "embarrassingMemory": "Filed a ticket because a friend took too long to respond to a thank-you.",
+      "emergencyContact": {
+        "fighterId": "DDB-CHR-CORE-026",
+        "reason": "Clip knows the difference between technical help and an unsolicited intervention."
+      }
+    },
+    "classified": [
+      {
+        "id": "DDB-CHR-CORE-036-confidential-01",
+        "classification": "confidential",
+        "unlock": {
+          "kind": "campaign_completed",
+          "fighterId": "DDB-CHR-CORE-036"
+        },
+        "text": "His display has a deliberately blank expression reserved for moments he cannot process yet.",
+        "spoiler": true
+      },
+      {
+        "id": "DDB-CHR-CORE-036-classified-01",
+        "classification": "highly_classified",
+        "unlock": {
+          "kind": "fighter_mastered",
+          "fighterId": "DDB-CHR-CORE-036",
+          "requiresCampaignCompleted": true
+        },
+        "text": "The factory documentation calls friendship nonessential. He backed up his memories before filing a bug against the documentation.",
+        "spoiler": true
+      }
+    ],
+    "voiceGuide": "friendly support language with sinister corporate undertones, patient sincerity",
+    "profileStatus": "proposed_lore"
+  },
+  "authoredConversations": [
+    {
+      "id": "rel-007-036-banter-01",
+      "relationshipId": "rel-007-036",
+      "fighters": [
+        "DDB-CHR-CORE-007",
+        "DDB-CHR-CORE-036"
+      ],
+      "context": "pre_match",
+      "variant": "first_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 0
+      },
+      "turns": [
+        {
+          "id": "rel-007-036-banter-01-turn-01",
+          "speakerId": "DDB-CHR-CORE-007",
+          "targetId": "DDB-CHR-CORE-036",
+          "text": "The test log is missing the subject's name.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-007-036-banter-01-turn-02",
+          "speakerId": "DDB-CHR-CORE-036",
+          "targetId": "DDB-CHR-CORE-007",
+          "text": "Identity field was marked optional.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-007-036-banter-01-turn-03",
+          "speakerId": "DDB-CHR-CORE-007",
+          "targetId": "DDB-CHR-CORE-036",
+          "text": "By somebody who had one.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-007-036-banter-02",
+      "relationshipId": "rel-007-036",
+      "fighters": [
+        "DDB-CHR-CORE-007",
+        "DDB-CHR-CORE-036"
+      ],
+      "context": "pre_match",
+      "variant": "rematch_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 1
+      },
+      "turns": [
+        {
+          "id": "rel-007-036-banter-02-turn-01",
+          "speakerId": "DDB-CHR-CORE-036",
+          "targetId": "DDB-CHR-CORE-007",
+          "text": "A backup of your results is available.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-007-036-banter-02-turn-02",
+          "speakerId": "DDB-CHR-CORE-007",
+          "targetId": "DDB-CHR-CORE-036",
+          "text": "A backup of me is not the same thing.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-007-036-banter-02-turn-03",
+          "speakerId": "DDB-CHR-CORE-036",
+          "targetId": "DDB-CHR-CORE-007",
+          "text": "Correct. Would you like to choose what to retain?",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-026-036-banter-01",
+      "relationshipId": "rel-026-036",
+      "fighters": [
+        "DDB-CHR-CORE-026",
+        "DDB-CHR-CORE-036"
+      ],
+      "context": "pre_match",
+      "variant": "first_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 0
+      },
+      "turns": [
+        {
+          "id": "rel-026-036-banter-01-turn-01",
+          "speakerId": "DDB-CHR-CORE-026",
+          "targetId": "DDB-CHR-CORE-036",
+          "text": "Is that a mandatory update?",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-026-036-banter-01-turn-02",
+          "speakerId": "DDB-CHR-CORE-036",
+          "targetId": "DDB-CHR-CORE-026",
+          "text": "Only if you accept the optional automatic installation.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-026-036-banter-01-turn-03",
+          "speakerId": "DDB-CHR-CORE-026",
+          "targetId": "DDB-CHR-CORE-036",
+          "text": "I would like to uninstall the word optional.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-026-036-banter-02",
+      "relationshipId": "rel-026-036",
+      "fighters": [
+        "DDB-CHR-CORE-026",
+        "DDB-CHR-CORE-036"
+      ],
+      "context": "pre_match",
+      "variant": "rematch_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 1
+      },
+      "turns": [
+        {
+          "id": "rel-026-036-banter-02-turn-01",
+          "speakerId": "DDB-CHR-CORE-036",
+          "targetId": "DDB-CHR-CORE-026",
+          "text": "Your old service ended without a migration plan.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-026-036-banter-02-turn-02",
+          "speakerId": "DDB-CHR-CORE-026",
+          "targetId": "DDB-CHR-CORE-036",
+          "text": "I migrated into a paperclip with fists. Seemed economical.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-026-036-banter-02-turn-03",
+          "speakerId": "DDB-CHR-CORE-036",
+          "targetId": "DDB-CHR-CORE-026",
+          "text": "A successful outcome. Documentation insufficient.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-030-036-banter-01",
+      "relationshipId": "rel-030-036",
+      "fighters": [
+        "DDB-CHR-CORE-030",
+        "DDB-CHR-CORE-036"
+      ],
+      "context": "pre_match",
+      "variant": "first_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 0
+      },
+      "turns": [
+        {
+          "id": "rel-030-036-banter-01-turn-01",
+          "speakerId": "DDB-CHR-CORE-030",
+          "targetId": "DDB-CHR-CORE-036",
+          "text": "The door is broken. Don't reboot it.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-030-036-banter-01-turn-02",
+          "speakerId": "DDB-CHR-CORE-036",
+          "targetId": "DDB-CHR-CORE-030",
+          "text": "Have you tried disconnecting it from the wall?",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-030-036-banter-01-turn-03",
+          "speakerId": "DDB-CHR-CORE-030",
+          "targetId": "DDB-CHR-CORE-036",
+          "text": "That's called removing the door.",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    },
+    {
+      "id": "rel-030-036-banter-02",
+      "relationshipId": "rel-030-036",
+      "fighters": [
+        "DDB-CHR-CORE-030",
+        "DDB-CHR-CORE-036"
+      ],
+      "context": "pre_match",
+      "variant": "rematch_or_general",
+      "priority": 80,
+      "weight": 1,
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "conditions": {
+        "pairExact": true,
+        "modeNot": "campaign",
+        "minPriorPairMatches": 1
+      },
+      "turns": [
+        {
+          "id": "rel-030-036-banter-02-turn-01",
+          "speakerId": "DDB-CHR-CORE-036",
+          "targetId": "DDB-CHR-CORE-030",
+          "text": "The ledger reports no error.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-030-036-banter-02-turn-02",
+          "speakerId": "DDB-CHR-CORE-030",
+          "targetId": "DDB-CHR-CORE-036",
+          "text": "The ledger also reports that my roof is a swimming pool.",
+          "delivery": "spoken"
+        },
+        {
+          "id": "rel-030-036-banter-02-turn-03",
+          "speakerId": "DDB-CHR-CORE-036",
+          "targetId": "DDB-CHR-CORE-030",
+          "text": "Would you like to submit a ticket about the water feature?",
+          "delivery": "spoken"
+        }
+      ],
+      "source": "new_v6_authored_exchange"
+    }
+  ],
+  "reactiveDialogue": [
+    {
+      "id": "DDB-CHR-CORE-036-v6-reactive-first_win",
+      "fighterId": "DDB-CHR-CORE-036",
+      "triggerId": "first_win",
+      "event": "post_win",
+      "text": "Initial successful completion. The applause module is optional.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-036-v6-reactive-loss_streak",
+      "fighterId": "DDB-CHR-CORE-036",
+      "triggerId": "loss_streak",
+      "event": "post_loss",
+      "text": "Repeated issue. Please refrain from factory-resetting the person.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-036-v6-reactive-rival_win_streak",
+      "fighterId": "DDB-CHR-CORE-036",
+      "triggerId": "rival_win_streak",
+      "event": "post_win",
+      "text": "Recurring ticket. No automatic deletion of the customer.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-036-v6-reactive-one_hp_win",
+      "fighterId": "DDB-CHR-CORE-036",
+      "triggerId": "one_hp_win",
+      "event": "post_win",
+      "text": "Battery low. Friendship still online.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-036-v6-reactive-defensive_opponent",
+      "fighterId": "DDB-CHR-CORE-036",
+      "triggerId": "defensive_opponent",
+      "event": "in_match",
+      "text": "Connection established. Remote endpoint declines all interaction.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-036-v6-reactive-long_match",
+      "fighterId": "DDB-CHR-CORE-036",
+      "triggerId": "long_match",
+      "event": "in_match",
+      "text": "The estimated wait time is now a philosophical question.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-036-v6-reactive-mastered_opponent",
+      "fighterId": "DDB-CHR-CORE-036",
+      "triggerId": "mastered_opponent",
+      "event": "post_win",
+      "text": "Advanced certification detected. Outcome recorded without blame.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-036-v6-reactive-opponent_campaign_complete",
+      "fighterId": "DDB-CHR-CORE-036",
+      "triggerId": "opponent_campaign_complete",
+      "event": "pre_match",
+      "text": "I read the final log. Your memories are still yours.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-036-v6-reactive-returning_player",
+      "fighterId": "DDB-CHR-CORE-036",
+      "triggerId": "returning_player",
+      "event": "pre_match",
+      "text": "Welcome back. Your session was not discarded.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    },
+    {
+      "id": "DDB-CHR-CORE-036-v6-reactive-comeback_win",
+      "fighterId": "DDB-CHR-CORE-036",
+      "triggerId": "comeback_win",
+      "event": "post_win",
+      "text": "Retry succeeded. No loss of identity detected.",
+      "delivery": "spoken",
+      "audience": "general_teen_plus",
+      "spoiler": false,
+      "weight": 1,
+      "source": "new_v6_reactive"
+    }
+  ],
+  "incidentIds": [
+    "incident-carbon-copy",
+    "incident-equipment-tag"
+  ],
+  "caseFileIds": [
+    "case-carbon-copy",
+    "case-equipment-tag"
+  ],
+  "cardLoreLinks": [
+    {
+      "id": "card-lore-036-kat-core-034",
+      "fighterId": "DDB-CHR-CORE-036",
+      "cardCatalogId": "DDB-KAT-CORE-034",
+      "cardNameHint": "Loading Screen Kata",
+      "relationship": "practitioner",
+      "lore": "A staged startup demonstration pauses long enough for participants to decide whether to continue.",
+      "evidence": {
+        "repository": "NullableNinja/dojo-deckbuilder",
+        "ref": "main",
+        "artPath": "app/assets/cards/katas/DDB-KAT-CORE-034_Loading_Screen_Kata.webp",
+        "artFilenameListed": true,
+        "canonicalCatalogMembershipVerified": false
+      },
+      "status": "proposed_pending_canonical_catalog_validation",
+      "mechanicalEffect": false,
+      "unlock": {
+        "kind": "fighter_discovered",
+        "fighterId": "DDB-CHR-CORE-036"
+      }
+    },
+    {
+      "id": "card-lore-036-def-core-033",
+      "fighterId": "DDB-CHR-CORE-036",
+      "cardCatalogId": "DDB-DEF-CORE-033",
+      "cardNameHint": "Permit Pending Posture",
+      "relationship": "study",
+      "lore": "His support log classifies unresolved requests as pending, not as permission to erase the requester.",
+      "evidence": {
+        "repository": "NullableNinja/dojo-deckbuilder",
+        "ref": "main",
+        "artPath": "app/assets/cards/defenses/ddb-def-core-033_permit-pending-posture.webp",
+        "artFilenameListed": true,
+        "canonicalCatalogMembershipVerified": false
+      },
+      "status": "proposed_pending_canonical_catalog_validation",
+      "mechanicalEffect": false,
+      "unlock": {
+        "kind": "fighter_discovered",
+        "fighterId": "DDB-CHR-CORE-036"
+      }
+    }
+  ]
+}

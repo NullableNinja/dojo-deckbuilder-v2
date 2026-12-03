@@ -1,0 +1,32 @@
+(()=>{
+ const rows=window.LIBRARY_ROWS,faces=window.LIBRARY_FACES,$=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const key=type=>type==='Attack'?'paper-fu-attack-review-01':'paper-fu-defense-review-01';
+ const labels={unreviewed:'Not reviewed',keep:'Keep',revise:'Revise',cut:'Set aside'};let reviews={},page=0,selection=0,opener;
+ for(const type of ['Attack','Defense'])try{Object.assign(reviews,JSON.parse(localStorage.getItem(key(type))||'{}'));}catch{}
+ const initial=new URLSearchParams(location.search).get('category');if(['Attack','Defense'].includes(initial))$('category').value=initial;
+ const filtered=()=>rows.filter(r=>($('category').value==='all'||r.category===$('category').value)&&($('origin').value==='all'||r.origin===$('origin').value)&&[r.id,r.baseline.name,r.card.name,r.card.rules,...r.card.archetypes].join(' ').toLowerCase().includes($('search').value.toLowerCase().trim()));
+ function render(){
+  const list=filtered(),pages=Math.max(1,Math.ceil(list.length/9));page=Math.max(0,Math.min(page,pages-1));const visible=list.slice(page*9,page*9+9),pairs=$('view').value==='pairs';$('review-grid').classList.toggle('pair-mode',pairs);
+  $('review-grid').innerHTML=visible.length?visible.map(r=>`<section class="review-entry" data-entry-id="${r.id}"><h2 class="entry-heading">${r.category} · ${r.id} · ${r.origin==='existing'?'Existing source slot':'New v1.7 candidate'}<small>${esc(r.baseline.name)} → ${esc(r.card.name)}</small>${r.card.artReused?'<small class="art-reuse-note">Illustration reused · fresh art pending</small>':''}</h2>${pairs?`<div class="pair-faces"><figure><figcaption>${r.origin==='existing'?'Original card art':'Original workbook draft · no legacy art'}</figcaption><img class="original-thumb" src="${r.oldPng}" alt="${esc(r.baseline.name)} original reference" loading="lazy"></figure><figure><figcaption>Rebuilt · proposed rules</figcaption>${faces[r.index]}</figure></div>`:faces[r.index].replace('<img ','<img loading="lazy" ')}<div class="review-entry-footer"><strong>${labels[reviews[r.id]?.verdict]||labels.unreviewed}</strong><button class="inspect-button" type="button" data-inspect="${r.index}">Inspect card</button></div></section>`).join(''):'<p class="empty-results">No matching cards.</p>';
+  $('result-count').textContent=`${list.length} matching cards · showing ${visible.length?page*9+1:0}–${Math.min(page*9+9,list.length)}`;$('review-progress').textContent=`${list.filter(r=>reviews[r.id]?.verdict&&reviews[r.id].verdict!=='unreviewed').length} of ${list.length} reviewed`;$('page-label').textContent=`Page ${page+1} of ${pages}`;$('previous-page').disabled=page===0;$('next-page').disabled=page===pages-1;
+  document.querySelectorAll('[data-inspect]').forEach(b=>b.onclick=()=>openCard(Number(b.dataset.inspect)));document.querySelectorAll('[data-category]').forEach(a=>a.setAttribute('aria-current',String(a.dataset.category===$('category').value)));
+ }
+ function openCard(i){
+  selection=i;const r=rows[i],c=r.card;$('detail-card').innerHTML=faces[i];$('detail-index').textContent=`${i+1} / ${rows.length} · ${r.category} · ${r.id}`;$('detail-title').textContent=c.name;$('detail-family').textContent=`${c.type} · ${c.archetypes.join(' / ')}`;
+  for(const [id,field] of [['detail-rules','rules'],['detail-decision','decision'],['detail-counterplay','weakness'],['detail-example','example'],['detail-ruling','ruling']])$(id).textContent=c[field];
+  $('baseline-heading').textContent=r.origin==='existing'?'Canonical v2.3 source wording':'Original workbook draft wording';$('detail-baseline').textContent=r.baseline.rules;$('baseline-note').textContent=r.baselineNote;
+  $('detail-downloads').innerHTML=`<a href="${r.oldPng}" download>${r.origin==='existing'?'Original PNG':'Workbook draft PNG'}</a><a href="${r.newPng}" download>New PNG</a><a href="${r.comparisonPng}" download>Comparison PNG</a>`;
+  $('review-verdict').value=reviews[r.id]?.verdict||'unreviewed';$('review-notes').value=reviews[r.id]?.notes||'';$('save-state').textContent='Notes stay in this browser until exported.';if(!$('card-detail').open){opener=document.activeElement;$('card-detail').showModal();}
+ }
+ const closeCard=()=>$('card-detail').close();
+ $('card-detail').addEventListener('close',()=>{(opener?.isConnected?opener:document.querySelector('[data-inspect="'+selection+'"]'))?.focus();});
+ function shiftCard(delta){const list=filtered();if(!list.length)return;const at=list.findIndex(r=>r.index===selection);openCard(list[(Math.max(0,at)+delta+list.length)%list.length].index);}
+ function save(){
+  const r=rows[selection];reviews[r.id]={verdict:$('review-verdict').value,notes:$('review-notes').value};const subset=Object.fromEntries(rows.filter(x=>x.category===r.category&&reviews[x.id]).map(x=>[x.id,reviews[x.id]]));
+  try{localStorage.setItem(key(r.category),JSON.stringify(subset));$('save-state').textContent='Saved in this browser. Export notes to share them.';}catch{$('save-state').textContent='Kept for this visit; export to save.';}render();
+ }
+ for(const id of ['category','origin','view'])$(id).onchange=()=>{page=0;render();};$('search').oninput=()=>{page=0;render();};$('previous-page').onclick=()=>{page--;render();window.scrollTo(0,0);};$('next-page').onclick=()=>{page++;render();window.scrollTo(0,0);};$('previous-card').onclick=()=>shiftCard(-1);$('next-card').onclick=()=>shiftCard(1);$('close-detail').onclick=closeCard;$('review-verdict').onchange=save;$('review-notes').oninput=save;
+ for(const a of document.querySelectorAll('[data-category]'))a.onclick=e=>{e.preventDefault();$('category').value=a.dataset.category;page=0;const url=new URL(location.href);url.searchParams.set('category',a.dataset.category);history.replaceState(null,'',url);render();};
+ $('export-notes').onclick=()=>{const data={set:'Paper-Fu Attack + Defense review 02',exportedAt:new Date().toISOString(),cards:rows.map(r=>({id:r.id,oldName:r.baseline.name,newName:r.card.name,category:r.category,origin:r.origin,...reviews[r.id]}))},url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='paper-fu-attacks-and-defenses-review-notes.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+ window.libraryReview={rows,faces,render,openCard,closeCard,filtered,get reviews(){return reviews;}};render();
+})();

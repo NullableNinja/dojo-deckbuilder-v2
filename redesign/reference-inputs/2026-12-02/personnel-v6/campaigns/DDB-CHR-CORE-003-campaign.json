@@ -1,0 +1,763 @@
+{
+  "id": "campaign-003",
+  "title": "The Man Who Missed His Own Hearing",
+  "status": "proposed",
+  "nodes": [
+    {
+      "id": "003-chapter-1",
+      "order": 1,
+      "title": "The Wrong Silhouette",
+      "opponentId": "DDB-CHR-CORE-025",
+      "scene": "Miss Direction has been hired to stage a disappearance for the hearing and discovers his echoes have already stolen her blocking marks. She challenges him to remain within her planned illusion.",
+      "introLineId": "DDB-CHR-CORE-003-v3-091",
+      "victoryLineId": "DDB-CHR-CORE-003-v3-094",
+      "defeatLineId": "DDB-CHR-CORE-003-v3-097",
+      "requiresNode": null,
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "003-chapter-1",
+        "preMatch": [
+          {
+            "id": "003-chapter-1-setup",
+            "kind": "narration",
+            "text": "Miss Direction marks an exit with chalk. An afterimage appears in the spot reserved for her grand reveal.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "003-chapter-1-opponent-intro",
+            "kind": "dialogue",
+            "text": "Darling, if you're going to steal my vanishing act, at least steal the invoice as well.",
+            "speakerId": "DDB-CHR-CORE-025",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "003-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "003-chapter-1-hero-intro",
+            "kind": "dialogue",
+            "text": "You have put an exit where I was planning to be. How intrusive.",
+            "speakerId": "DDB-CHR-CORE-003",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-003-v3-091",
+            "delivery": "spoken"
+          },
+          {
+            "id": "003-chapter-1-opponent-followup",
+            "kind": "dialogue",
+            "text": "If that second silhouette takes a bow, I am sending it a separate invoice.",
+            "speakerId": "DDB-CHR-CORE-025",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "003-chapter-1",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "003-chapter-1-hero-victory",
+            "kind": "dialogue",
+            "text": "Your trick works when I choose to stay. Interesting.",
+            "speakerId": "DDB-CHR-CORE-003",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-003-v3-094",
+            "delivery": "spoken"
+          },
+          {
+            "id": "003-chapter-1-opponent-victory",
+            "kind": "dialogue",
+            "text": "You stayed in my sightline. I nearly forgot what that felt like.",
+            "speakerId": "DDB-CHR-CORE-025",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "003-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "003-chapter-1-hero-payoff",
+            "kind": "dialogue",
+            "text": "I think I have just been upstaged by myself. Again.",
+            "speakerId": "DDB-CHR-CORE-003",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "003-chapter-1",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "003-chapter-1-advance",
+            "kind": "action",
+            "text": "The Monk deliberately occupies the chalk mark until all echoes fade.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "003-chapter-1-hero-defeat",
+            "kind": "dialogue",
+            "text": "I have been successfully misdirected into the present.",
+            "speakerId": "DDB-CHR-CORE-003",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-003-v3-097",
+            "delivery": "spoken"
+          },
+          {
+            "id": "003-chapter-1-opponent-defeat",
+            "kind": "dialogue",
+            "text": "A disappearance is only clever if somebody knows where to look for you.",
+            "speakerId": "DDB-CHR-CORE-025",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "003-chapter-1",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "003-chapter-2"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "003-chapter-1",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "003-chapter-2",
+      "order": 2,
+      "title": "The Blank Register",
+      "opponentId": "DDB-CHR-CORE-021",
+      "scene": "Lin produces the original attendance slip from the locked shelf. He must finish a formal spar without leaving the space designated on it, or the hearing will accept the copy as the original.",
+      "introLineId": "DDB-CHR-CORE-003-v3-092",
+      "victoryLineId": "DDB-CHR-CORE-003-v3-095",
+      "defeatLineId": "DDB-CHR-CORE-003-v3-098",
+      "requiresNode": "003-chapter-1",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "003-chapter-2",
+        "preMatch": [
+          {
+            "id": "003-chapter-2-setup",
+            "kind": "narration",
+            "text": "Lin turns the original register toward him, then sets a single cushion inside a designated square.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "003-chapter-2-opponent-intro",
+            "kind": "dialogue",
+            "text": "You have three library accounts. Two of them owe me money. Neither has your good manners.",
+            "speakerId": "DDB-CHR-CORE-021",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "003-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "003-chapter-2-hero-intro",
+            "kind": "dialogue",
+            "text": "Please keep the book open. I will be on this page.",
+            "speakerId": "DDB-CHR-CORE-003",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-003-v3-092",
+            "delivery": "spoken"
+          },
+          {
+            "id": "003-chapter-2-opponent-followup",
+            "kind": "dialogue",
+            "text": "There is a receipt for a book you returned tomorrow. I am going to pretend I didn't see it.",
+            "speakerId": "DDB-CHR-CORE-021",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "003-chapter-2",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "003-chapter-2-hero-victory",
+            "kind": "dialogue",
+            "text": "One name is sufficient. I have no intention of borrowing another.",
+            "speakerId": "DDB-CHR-CORE-003",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-003-v3-095",
+            "delivery": "spoken"
+          },
+          {
+            "id": "003-chapter-2-opponent-victory",
+            "kind": "dialogue",
+            "text": "One record, one monk. The other two accounts are hereby closed.",
+            "speakerId": "DDB-CHR-CORE-021",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "003-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "003-chapter-2-hero-payoff",
+            "kind": "dialogue",
+            "text": "Please close the other accounts before they discover they can vote.",
+            "speakerId": "DDB-CHR-CORE-003",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "003-chapter-2",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "003-chapter-2-advance",
+            "kind": "action",
+            "text": "Lin crosses out the duplicate entries rather than the person.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "003-chapter-2-hero-defeat",
+            "kind": "dialogue",
+            "text": "The record is correct. I would prefer to be elsewhere.",
+            "speakerId": "DDB-CHR-CORE-003",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-003-v3-098",
+            "delivery": "spoken"
+          },
+          {
+            "id": "003-chapter-2-opponent-defeat",
+            "kind": "dialogue",
+            "text": "The book is still open. So is your opportunity to try again.",
+            "speakerId": "DDB-CHR-CORE-021",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "003-chapter-2",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "003-chapter-3"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "003-chapter-2",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "003-chapter-3",
+      "order": 3,
+      "title": "A Voluntary Appearance",
+      "opponentId": "DDB-CHR-CORE-025",
+      "scene": "The final exhibition is a public demonstration with Miss Direction; the monk refuses to let an afterimage accept his place. His admission is entered into the record in front of the crowd.",
+      "introLineId": "DDB-CHR-CORE-003-v3-093",
+      "victoryLineId": "DDB-CHR-CORE-003-v3-096",
+      "defeatLineId": "DDB-CHR-CORE-003-v3-099",
+      "requiresNode": "003-chapter-2",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "003-chapter-3",
+        "preMatch": [
+          {
+            "id": "003-chapter-3-setup",
+            "kind": "narration",
+            "text": "Miss Direction has arranged a circle of folding chairs. The Monk looks at the chairs with considerably more fear than her shuriken.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "003-chapter-3-opponent-intro",
+            "kind": "dialogue",
+            "text": "You can vanish after the hearing. Preferably after the refreshments.",
+            "speakerId": "DDB-CHR-CORE-025",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "003-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "003-chapter-3-hero-intro",
+            "kind": "dialogue",
+            "text": "No doubles. No exits. I owe you an actual opponent.",
+            "speakerId": "DDB-CHR-CORE-003",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-003-v3-093",
+            "delivery": "spoken"
+          },
+          {
+            "id": "003-chapter-3-opponent-followup",
+            "kind": "dialogue",
+            "text": "You have one job. Sit. I have trained a rabbit to do this.",
+            "speakerId": "DDB-CHR-CORE-025",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "003-chapter-3",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "003-chapter-3-hero-victory",
+            "kind": "dialogue",
+            "text": "There. I stayed. The bell can ring whenever it wishes.",
+            "speakerId": "DDB-CHR-CORE-003",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-003-v3-096",
+            "delivery": "spoken"
+          },
+          {
+            "id": "003-chapter-3-opponent-victory",
+            "kind": "dialogue",
+            "text": "You stayed through the whole thing. That was disgustingly brave.",
+            "speakerId": "DDB-CHR-CORE-025",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "003-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "003-chapter-3-hero-payoff",
+            "kind": "dialogue",
+            "text": "I remained. The refreshments were disappointing. I will remember both things.",
+            "speakerId": "DDB-CHR-CORE-003",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "003-chapter-3",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "003-chapter-3-advance",
+            "kind": "action",
+            "text": "The witnesses record one voluntary appearance and one occupied chair.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "003-chapter-3-hero-defeat",
+            "kind": "dialogue",
+            "text": "I did not disappear. It is a better result than it sounds.",
+            "speakerId": "DDB-CHR-CORE-003",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-003-v3-099",
+            "delivery": "spoken"
+          },
+          {
+            "id": "003-chapter-3-opponent-defeat",
+            "kind": "dialogue",
+            "text": "Look at that. You lost and you're still here. That's rather useful evidence.",
+            "speakerId": "DDB-CHR-CORE-025",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "003-chapter-3",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "003-ending"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "003-chapter-3",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    }
+  ],
+  "openingLineId": "DDB-CHR-CORE-003-v3-090",
+  "endingLineId": "DDB-CHR-CORE-003-v3-100",
+  "reward": "Character foil (proposed; no gameplay bonus)",
+  "scriptVersion": 6,
+  "format": "linear_three_encounter_micro_campaign",
+  "contentStatus": "proposed_script_ready_for_review",
+  "estimatedPresentationSeconds": {
+    "opening": [
+      6,
+      12
+    ],
+    "preMatch": [
+      15,
+      25
+    ],
+    "victory": [
+      12,
+      22
+    ],
+    "defeat": [
+      6,
+      12
+    ],
+    "ending": [
+      6,
+      12
+    ],
+    "excludesCombat": true
+  },
+  "presentationPolicy": {
+    "advance": "tap_to_advance; optional auto-advance",
+    "skip": "allow skipping or replaying all story scenes",
+    "loss": "play defeat beats, then retry same node or exit; no irreversible story state change",
+    "match": "existing duel engine, no new combat rules, effects, unlocks or difficulty changes",
+    "sceneArt": "one still per bookend and encounter; reuse encounter still for intro, victory and defeat; no other art required",
+    "caption": "Narrator text and captions render in UI, never baked into image",
+    "mobile": "use object-fit contain; no hard crop; optional blurred fill behind letterbox"
+  },
+  "openingScene": {
+    "id": "003-opening",
+    "imageId": "003-opening",
+    "beats": [
+      {
+        "id": "003-opening-narration",
+        "kind": "narration",
+        "text": "Three attendance cards arrive bearing the Monk's face at slightly different offsets. One has a sympathy card attached.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "003-opening-hero",
+        "kind": "dialogue",
+        "text": "The ledger says I attended three funerals. I was late to none of them.",
+        "speakerId": "DDB-CHR-CORE-003",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-003-v3-090",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "endingScene": {
+    "id": "003-ending",
+    "imageId": "003-ending",
+    "beats": [
+      {
+        "id": "003-ending-narration",
+        "kind": "narration",
+        "text": "He sits in the only chair assigned to him, while the attendance clerk watches the seat as if it might become a portal.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "003-ending-hero",
+        "kind": "dialogue",
+        "text": "I am here. One name. One chair. Please do not schedule a second meeting.",
+        "speakerId": "DDB-CHR-CORE-003",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-003-v3-100",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "artwork": [
+    {
+      "id": "003-opening",
+      "campaignId": "campaign-003",
+      "sceneType": "opening",
+      "title": "Opening",
+      "assetPath": "campaigns/003/003-opening.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "opening"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-003",
+          "name": "Blurred Monk",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/blurred-monk.webp",
+          "repositoryPath": "app/assets/fighters/blurred-monk.webp",
+          "localFilename": "blurred-monk.webp",
+          "gitBlobSha": "a5d7930679759cac626c039b3ca8b30926b89476"
+        }
+      ],
+      "visualBrief": "Quiet blue training hall, monk with faint motion echoes, three conflicting attendance slips and one empty chair.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Quiet blue training hall, monk with faint motion echoes, three conflicting attendance slips and one empty chair.\n\nCOMPOSITION: Establishing narrative tableau that shows the initiating problem, with the protagonist as the focus. Visually readable without words. Any afterimages are offset motion echoes, not additional independent characters.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Blurred Monk: Blue gi with pale offset silhouettes; apparent afterimages are literal movement echoes, not separate people.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Attendance register with one moving ink silhouette; leave negative space instead of jump scares. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "003-chapter-1",
+      "campaignId": "campaign-003",
+      "sceneType": "encounter",
+      "title": "The Wrong Silhouette",
+      "assetPath": "campaigns/003/003-chapter-1.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-003",
+          "name": "Blurred Monk",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/blurred-monk.webp",
+          "repositoryPath": "app/assets/fighters/blurred-monk.webp",
+          "localFilename": "blurred-monk.webp",
+          "gitBlobSha": "a5d7930679759cac626c039b3ca8b30926b89476"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-025",
+          "name": "Miss Direction",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/miss-direction.webp",
+          "repositoryPath": "app/assets/fighters/miss-direction.webp",
+          "localFilename": "miss-direction.webp",
+          "gitBlobSha": "74be5cbccde0319c8e4ca5a6d4ce7be7103598eb"
+        }
+      ],
+      "visualBrief": "Small stage rehearsal, red-haired masked ninja beside chalk exit mark, blue monk and translucent offset silhouettes.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Small stage rehearsal, red-haired masked ninja beside chalk exit mark, blue monk and translucent offset silhouettes.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted. Any afterimages are offset motion echoes, not additional independent characters.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Blurred Monk: Blue gi with pale offset silhouettes; apparent afterimages are literal movement echoes, not separate people.\n- Miss Direction: Red ponytail, wink, black face mask, white/black ninja gi, multiple shuriken. A magician-ninja who directs attention, not literally teleporting.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Attendance register with one moving ink silhouette; leave negative space instead of jump scares. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "003-chapter-2",
+      "campaignId": "campaign-003",
+      "sceneType": "encounter",
+      "title": "The Blank Register",
+      "assetPath": "campaigns/003/003-chapter-2.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-003",
+          "name": "Blurred Monk",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/blurred-monk.webp",
+          "repositoryPath": "app/assets/fighters/blurred-monk.webp",
+          "localFilename": "blurred-monk.webp",
+          "gitBlobSha": "a5d7930679759cac626c039b3ca8b30926b89476"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-021",
+          "name": "Librarian Lin",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/librarian-lin.webp",
+          "repositoryPath": "app/assets/fighters/librarian-lin.webp",
+          "localFilename": "librarian-lin.webp",
+          "gitBlobSha": "07ef6ad9c31e88d54871478ed2a1dacfc745aa9a"
+        }
+      ],
+      "visualBrief": "Quiet archive practice alcove, Lin with scrolls and open register, monk inside one floor square, soft blue echoes.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Quiet archive practice alcove, Lin with scrolls and open register, monk inside one floor square, soft blue echoes.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted. Any afterimages are offset motion echoes, not additional independent characters.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Blurred Monk: Blue gi with pale offset silhouettes; apparent afterimages are literal movement echoes, not separate people.\n- Librarian Lin: Glasses, dark bob, navy gi, burgundy sash, shushing finger, scroll and illustrated technique cards.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Attendance register with one moving ink silhouette; leave negative space instead of jump scares. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "003-chapter-3",
+      "campaignId": "campaign-003",
+      "sceneType": "encounter",
+      "title": "A Voluntary Appearance",
+      "assetPath": "campaigns/003/003-chapter-3.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-003",
+          "name": "Blurred Monk",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/blurred-monk.webp",
+          "repositoryPath": "app/assets/fighters/blurred-monk.webp",
+          "localFilename": "blurred-monk.webp",
+          "gitBlobSha": "a5d7930679759cac626c039b3ca8b30926b89476"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-025",
+          "name": "Miss Direction",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/miss-direction.webp",
+          "repositoryPath": "app/assets/fighters/miss-direction.webp",
+          "localFilename": "miss-direction.webp",
+          "gitBlobSha": "74be5cbccde0319c8e4ca5a6d4ce7be7103598eb"
+        }
+      ],
+      "visualBrief": "Community hearing room, empty folding chairs in circle, monk standing centered without duplicate figures, Miss Direction beside witness table.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Community hearing room, empty folding chairs in circle, monk standing centered without duplicate figures, Miss Direction beside witness table.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted. Any afterimages are offset motion echoes, not additional independent characters.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Blurred Monk: Blue gi with pale offset silhouettes; apparent afterimages are literal movement echoes, not separate people.\n- Miss Direction: Red ponytail, wink, black face mask, white/black ninja gi, multiple shuriken. A magician-ninja who directs attention, not literally teleporting.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Attendance register with one moving ink silhouette; leave negative space instead of jump scares. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "003-ending",
+      "campaignId": "campaign-003",
+      "sceneType": "ending",
+      "title": "Ending",
+      "assetPath": "campaigns/003/003-ending.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "ending"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-003",
+          "name": "Blurred Monk",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/blurred-monk.webp",
+          "repositoryPath": "app/assets/fighters/blurred-monk.webp",
+          "localFilename": "blurred-monk.webp",
+          "gitBlobSha": "a5d7930679759cac626c039b3ca8b30926b89476"
+        }
+      ],
+      "visualBrief": "Silent hall after hearing, single monk sitting in folding chair, one name card, faint harmless motion echo behind.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Silent hall after hearing, single monk sitting in folding chair, one name card, faint harmless motion echo behind.\n\nCOMPOSITION: Warm, ironic closing tableau emphasizing the changed situation and visual payoff. Keep the protagonist recognizable and the key prop prominent. Any afterimages are offset motion echoes, not additional independent characters.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Blurred Monk: Blue gi with pale offset silhouettes; apparent afterimages are literal movement echoes, not separate people.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Attendance register with one moving ink silhouette; leave negative space instead of jump scares. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    }
+  ],
+  "scriptCounts": {
+    "encounters": 3,
+    "artPrompts": 5,
+    "newOpponentDialogue": 12,
+    "existingHeroDialogue": 11,
+    "totalDialogueCues": 26,
+    "narrativeCues": 8,
+    "totalBeats": 34,
+    "newHeroDialogue": 3
+  },
+  "rewardStatus": "Proposed character foil, no gameplay bonus; approval and implementation required.",
+  "presentation": {
+    "id": "presentation-003",
+    "style": "Attendance register with one moving ink silhouette; leave negative space instead of jump scares.",
+    "assetPolicy": "text_and_existing_portraits_first",
+    "useExistingSceneArt": true,
+    "requiredNewImages": 0,
+    "intertitles": {
+      "opening": "Attendance discrepancy no. 1",
+      "nodes": {
+        "003-chapter-1": "Record 1 · The Wrong Silhouette",
+        "003-chapter-2": "Record 2 · The Blank Register",
+        "003-chapter-3": "Record 3 · A Voluntary Appearance"
+      },
+      "ending": "One record, one person",
+      "postCredits": "Supplemental attendance."
+    },
+    "allowSkip": true,
+    "respectReducedMotion": true,
+    "mode": "shared_story_runner_theme",
+    "mechanicalEffect": false,
+    "templateId": "archive"
+  },
+  "postCredits": {
+    "id": "003-post-credits",
+    "unlock": {
+      "kind": "campaign_completed",
+      "fighterId": "DDB-CHR-CORE-003"
+    },
+    "optional": true,
+    "replayable": true,
+    "imageId": "003-ending",
+    "fallback": "existing_portrait_and_text",
+    "beats": [
+      {
+        "id": "003-post-credits-01",
+        "speakerId": null,
+        "kind": "narration",
+        "text": "A photocopy of his signed attendance sheet arrives empty. The monk places the original beside it and pours exactly one cup.",
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      }
+    ],
+    "newArtworkRequired": false,
+    "relatedCaseFileIds": [
+      "case-unattached-original"
+    ]
+  },
+  "rewardContract": {
+    "status": "proposed_cosmetic_only",
+    "existingRewardLabel": "Character foil (proposed; no gameplay bonus)",
+    "grantOnce": true,
+    "unlockOn": "final_victory_committed",
+    "requiresEngineApproval": true,
+    "gameplayBonus": false
+  },
+  "caseFileIds": [
+    "case-unattached-original"
+  ],
+  "caseClues": [
+    {
+      "caseFileId": "case-unattached-original",
+      "incidentId": "incident-unattached-original",
+      "nodeId": "003-chapter-2",
+      "accountId": "incident-unattached-original-account-003",
+      "unlock": {
+        "kind": "campaign_node_completed",
+        "fighterId": "DDB-CHR-CORE-003",
+        "nodeId": "003-chapter-2"
+      },
+      "presentation": "optional_text_clue_after_win",
+      "newArtworkRequired": false
+    }
+  ]
+}

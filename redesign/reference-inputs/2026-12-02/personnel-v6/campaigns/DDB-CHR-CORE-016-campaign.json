@@ -1,0 +1,763 @@
+{
+  "id": "campaign-016",
+  "title": "In Permanent Ink, Against Orders",
+  "status": "proposed",
+  "nodes": [
+    {
+      "id": "016-chapter-1",
+      "order": 1,
+      "title": "The Original Verdict",
+      "opponentId": "DDB-CHR-CORE-021",
+      "scene": "Lin shows Ink Fist the sealed original document. A formal archive challenge establishes that the copied marks are not the original.",
+      "introLineId": "DDB-CHR-CORE-016-v3-091",
+      "victoryLineId": "DDB-CHR-CORE-016-v3-094",
+      "defeatLineId": "DDB-CHR-CORE-016-v3-097",
+      "requiresNode": null,
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "016-chapter-1",
+        "preMatch": [
+          {
+            "id": "016-chapter-1-setup",
+            "kind": "narration",
+            "text": "Lin places the original beside a copied verdict. Same signature, different date.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "016-chapter-1-opponent-intro",
+            "kind": "dialogue",
+            "text": "Your mark is authentic. The decision is not. Apparently ink can commit identity theft.",
+            "speakerId": "DDB-CHR-CORE-021",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "016-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "016-chapter-1-hero-intro",
+            "kind": "dialogue",
+            "text": "Lin, open the sealed file. I will stand by what I did NOT sign.",
+            "speakerId": "DDB-CHR-CORE-016",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-016-v3-091",
+            "delivery": "spoken"
+          },
+          {
+            "id": "016-chapter-1-opponent-followup",
+            "kind": "dialogue",
+            "text": "You signed the original. The copied verdict is signed by your name, not your hand.",
+            "speakerId": "DDB-CHR-CORE-021",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "016-chapter-1",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "016-chapter-1-hero-victory",
+            "kind": "dialogue",
+            "text": "The date proves it. They copied the mark, not the decision.",
+            "speakerId": "DDB-CHR-CORE-016",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-016-v3-094",
+            "delivery": "spoken"
+          },
+          {
+            "id": "016-chapter-1-opponent-victory",
+            "kind": "dialogue",
+            "text": "Keep the original in sight. We have enough evidence to challenge the copy.",
+            "speakerId": "DDB-CHR-CORE-021",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "016-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "016-chapter-1-hero-payoff",
+            "kind": "dialogue",
+            "text": "Then let the originals remain under glass. I am no longer putting my shame on every page that asks for a signature.",
+            "speakerId": "DDB-CHR-CORE-016",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "016-chapter-1",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "016-chapter-1-advance",
+            "kind": "action",
+            "text": "Lin seals the original and marks the duplicate disputed.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "016-chapter-1-hero-defeat",
+            "kind": "dialogue",
+            "text": "I owe you the truth, not a better-looking signature.",
+            "speakerId": "DDB-CHR-CORE-016",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-016-v3-097",
+            "delivery": "spoken"
+          },
+          {
+            "id": "016-chapter-1-opponent-defeat",
+            "kind": "dialogue",
+            "text": "The dates haven't changed because you lost a round. Let's examine them again.",
+            "speakerId": "DDB-CHR-CORE-021",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "016-chapter-1",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "016-chapter-2"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "016-chapter-1",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "016-chapter-2",
+      "order": 2,
+      "title": "The Temporary Truth",
+      "opponentId": "DDB-CHR-CORE-010",
+      "scene": "Doodle proposes a pencil reconstruction of the verdict sequence. Ink Fist must test the sketch without permanently fixing its errors.",
+      "introLineId": "DDB-CHR-CORE-016-v3-092",
+      "victoryLineId": "DDB-CHR-CORE-016-v3-095",
+      "defeatLineId": "DDB-CHR-CORE-016-v3-098",
+      "requiresNode": "016-chapter-1",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "016-chapter-2",
+        "preMatch": [
+          {
+            "id": "016-chapter-2-setup",
+            "kind": "narration",
+            "text": "Doodle reconstructs the sequence in pencil and draws the auditor as a very constipated rectangle.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "016-chapter-2-opponent-intro",
+            "kind": "dialogue",
+            "text": "Don't stamp it yet! My pencil has an undo button that smells like rubber.",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "016-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "016-chapter-2-hero-intro",
+            "kind": "dialogue",
+            "text": "Draw the lie in pencil. I need to see where it changes.",
+            "speakerId": "DDB-CHR-CORE-016",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-016-v3-092",
+            "delivery": "spoken"
+          },
+          {
+            "id": "016-chapter-2-opponent-followup",
+            "kind": "dialogue",
+            "text": "I drew you an eraser wearing a cape! It's the superhero this situation deserves.",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "016-chapter-2",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "016-chapter-2-hero-victory",
+            "kind": "dialogue",
+            "text": "Your messy draft just exposed a perfect forgery.",
+            "speakerId": "DDB-CHR-CORE-016",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-016-v3-095",
+            "delivery": "spoken"
+          },
+          {
+            "id": "016-chapter-2-opponent-victory",
+            "kind": "dialogue",
+            "text": "See? We can fix the picture without murdering the page.",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "016-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "016-chapter-2-hero-payoff",
+            "kind": "dialogue",
+            "text": "I am keeping that sketch. Do not put it on the front of the restricted cabinet.",
+            "speakerId": "DDB-CHR-CORE-016",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "016-chapter-2",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "016-chapter-2-advance",
+            "kind": "action",
+            "text": "Ink allows the erasable reconstruction to stand as a working draft.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "016-chapter-2-hero-defeat",
+            "kind": "dialogue",
+            "text": "Very well. I will wait until the sketch is finished.",
+            "speakerId": "DDB-CHR-CORE-016",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-016-v3-098",
+            "delivery": "spoken"
+          },
+          {
+            "id": "016-chapter-2-opponent-defeat",
+            "kind": "dialogue",
+            "text": "That's a sketch, not a sentence. We get to try another version.",
+            "speakerId": "DDB-CHR-CORE-010",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "016-chapter-2",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "016-chapter-3"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "016-chapter-2",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "016-chapter-3",
+      "order": 3,
+      "title": "The Folded Appeal",
+      "opponentId": "DDB-CHR-CORE-027",
+      "scene": "Crane reveals an appeal folded into the duplicate paperwork. The two spar to prove that a document can carry an honest correction without concealing the original.",
+      "introLineId": "DDB-CHR-CORE-016-v3-093",
+      "victoryLineId": "DDB-CHR-CORE-016-v3-096",
+      "defeatLineId": "DDB-CHR-CORE-016-v3-099",
+      "requiresNode": "016-chapter-2",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "016-chapter-3",
+        "preMatch": [
+          {
+            "id": "016-chapter-3-setup",
+            "kind": "narration",
+            "text": "Crane angles one folded wing toward Ink Fist, exposing the appeal hidden in the crease.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "016-chapter-3-opponent-intro",
+            "kind": "dialogue",
+            "text": "The fold conceals a sentence, not a crime. Read it before you stain it.",
+            "speakerId": "DDB-CHR-CORE-027",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "016-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "016-chapter-3-hero-intro",
+            "kind": "dialogue",
+            "text": "Crane, hold the crease. I will sign the truth beside it.",
+            "speakerId": "DDB-CHR-CORE-016",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-016-v3-093",
+            "delivery": "spoken"
+          },
+          {
+            "id": "016-chapter-3-opponent-followup",
+            "kind": "dialogue",
+            "text": "The crease is mine. The ink can speak without taking ownership of the sheet.",
+            "speakerId": "DDB-CHR-CORE-027",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "016-chapter-3",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "016-chapter-3-hero-victory",
+            "kind": "dialogue",
+            "text": "There. Both records survive. Nobody gets erased.",
+            "speakerId": "DDB-CHR-CORE-016",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-016-v3-096",
+            "delivery": "spoken"
+          },
+          {
+            "id": "016-chapter-3-opponent-victory",
+            "kind": "dialogue",
+            "text": "Leave the old mark visible. A correction does not require amnesia.",
+            "speakerId": "DDB-CHR-CORE-027",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "016-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "016-chapter-3-hero-payoff",
+            "kind": "dialogue",
+            "text": "Amended, not erased. A mistake can survive without being allowed to run the entire damn world.",
+            "speakerId": "DDB-CHR-CORE-016",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "016-chapter-3",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "016-chapter-3-advance",
+            "kind": "action",
+            "text": "Ink signs a transparent correction that includes his own errors and the right to appeal.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "016-chapter-3-hero-defeat",
+            "kind": "dialogue",
+            "text": "Keep the fold intact. I will sign after I admit my part.",
+            "speakerId": "DDB-CHR-CORE-016",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-016-v3-099",
+            "delivery": "spoken"
+          },
+          {
+            "id": "016-chapter-3-opponent-defeat",
+            "kind": "dialogue",
+            "text": "The crease is still there. We may unfold it another way.",
+            "speakerId": "DDB-CHR-CORE-027",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "016-chapter-3",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "016-ending"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "016-chapter-3",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    }
+  ],
+  "openingLineId": "DDB-CHR-CORE-016-v3-090",
+  "endingLineId": "DDB-CHR-CORE-016-v3-100",
+  "reward": "Character foil (proposed; no gameplay bonus)",
+  "scriptVersion": 6,
+  "format": "linear_three_encounter_micro_campaign",
+  "contentStatus": "proposed_script_ready_for_review",
+  "estimatedPresentationSeconds": {
+    "opening": [
+      6,
+      12
+    ],
+    "preMatch": [
+      15,
+      25
+    ],
+    "victory": [
+      12,
+      22
+    ],
+    "defeat": [
+      6,
+      12
+    ],
+    "ending": [
+      6,
+      12
+    ],
+    "excludesCombat": true
+  },
+  "presentationPolicy": {
+    "advance": "tap_to_advance; optional auto-advance",
+    "skip": "allow skipping or replaying all story scenes",
+    "loss": "play defeat beats, then retry same node or exit; no irreversible story state change",
+    "match": "existing duel engine, no new combat rules, effects, unlocks or difficulty changes",
+    "sceneArt": "one still per bookend and encounter; reuse encounter still for intro, victory and defeat; no other art required",
+    "caption": "Narrator text and captions render in UI, never baked into image",
+    "mobile": "use object-fit contain; no hard crop; optional blurred fill behind letterbox"
+  },
+  "openingScene": {
+    "id": "016-opening",
+    "imageId": "016-opening",
+    "beats": [
+      {
+        "id": "016-opening-narration",
+        "kind": "narration",
+        "text": "Ink Fist finds his mark on a verdict he never signed. The ink on his knuckles runs cold.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "016-opening-hero",
+        "kind": "dialogue",
+        "text": "My signature is on forty lies. I will add one truth that they cannot shred.",
+        "speakerId": "DDB-CHR-CORE-016",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-016-v3-090",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "endingScene": {
+    "id": "016-ending",
+    "imageId": "016-ending",
+    "beats": [
+      {
+        "id": "016-ending-narration",
+        "kind": "narration",
+        "text": "Ink Fist puts a new stamp in the rack. For the first time it has a deliberate blank in the middle.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "016-ending-hero",
+        "kind": "dialogue",
+        "text": "Verdict amended. My name is mine again. Leave a blank for the next appeal.",
+        "speakerId": "DDB-CHR-CORE-016",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-016-v3-100",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "artwork": [
+    {
+      "id": "016-opening",
+      "campaignId": "campaign-016",
+      "sceneType": "opening",
+      "title": "Opening",
+      "assetPath": "campaigns/016/016-opening.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "opening"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-016",
+          "name": "Ink Fist",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/ink-fist.webp",
+          "repositoryPath": "app/assets/fighters/ink-fist.webp",
+          "localFilename": "ink-fist.webp",
+          "gitBlobSha": "046988aa983b36010bf1dac658a137a2d2a8f49b"
+        }
+      ],
+      "visualBrief": "Print room, ink-coated fighter staring at a stack of identical verdicts, dark ink pooling in stylized swirls.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Print room, ink-coated fighter staring at a stack of identical verdicts, dark ink pooling in stylized swirls.\n\nCOMPOSITION: Establishing narrative tableau that shows the initiating problem, with the protagonist as the focus. Visually readable without words.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Ink Fist: Dark blue tattered gi, beard, literal black ink flowing over both fists and trailing around his body.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Redacted legal folio with brush strokes revealing marginal testimony. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "016-chapter-1",
+      "campaignId": "campaign-016",
+      "sceneType": "encounter",
+      "title": "The Original Verdict",
+      "assetPath": "campaigns/016/016-chapter-1.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-016",
+          "name": "Ink Fist",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/ink-fist.webp",
+          "repositoryPath": "app/assets/fighters/ink-fist.webp",
+          "localFilename": "ink-fist.webp",
+          "gitBlobSha": "046988aa983b36010bf1dac658a137a2d2a8f49b"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-021",
+          "name": "Librarian Lin",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/librarian-lin.webp",
+          "repositoryPath": "app/assets/fighters/librarian-lin.webp",
+          "localFilename": "librarian-lin.webp",
+          "gitBlobSha": "07ef6ad9c31e88d54871478ed2a1dacfc745aa9a"
+        }
+      ],
+      "visualBrief": "Archive desk, Lin with scroll and Ink Fist with liquid dark fists, two documents under glass.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Archive desk, Lin with scroll and Ink Fist with liquid dark fists, two documents under glass.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Ink Fist: Dark blue tattered gi, beard, literal black ink flowing over both fists and trailing around his body.\n- Librarian Lin: Glasses, dark bob, navy gi, burgundy sash, shushing finger, scroll and illustrated technique cards.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Redacted legal folio with brush strokes revealing marginal testimony. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "016-chapter-2",
+      "campaignId": "campaign-016",
+      "sceneType": "encounter",
+      "title": "The Temporary Truth",
+      "assetPath": "campaigns/016/016-chapter-2.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-016",
+          "name": "Ink Fist",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/ink-fist.webp",
+          "repositoryPath": "app/assets/fighters/ink-fist.webp",
+          "localFilename": "ink-fist.webp",
+          "gitBlobSha": "046988aa983b36010bf1dac658a137a2d2a8f49b"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-010",
+          "name": "Doodle Bopper",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/doodle-bopper.webp",
+          "repositoryPath": "app/assets/fighters/doodle-bopper.webp",
+          "localFilename": "doodle-bopper.webp",
+          "gitBlobSha": "d1ed562a93e099e57aaad17bb4e529758416a873"
+        }
+      ],
+      "visualBrief": "Art room, living lined-paper Doodle and dark ink fighter examining penciled timeline and eraser.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Art room, living lined-paper Doodle and dark ink fighter examining penciled timeline and eraser.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Ink Fist: Dark blue tattered gi, beard, literal black ink flowing over both fists and trailing around his body.\n- Doodle Bopper: Living notebook-paper doodle, lined skin, crayon hair, blue colored-in gi with red X/O, tape patches, paperclip belt buckle.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Redacted legal folio with brush strokes revealing marginal testimony. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "016-chapter-3",
+      "campaignId": "campaign-016",
+      "sceneType": "encounter",
+      "title": "The Folded Appeal",
+      "assetPath": "campaigns/016/016-chapter-3.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-016",
+          "name": "Ink Fist",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/ink-fist.webp",
+          "repositoryPath": "app/assets/fighters/ink-fist.webp",
+          "localFilename": "ink-fist.webp",
+          "gitBlobSha": "046988aa983b36010bf1dac658a137a2d2a8f49b"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-027",
+          "name": "Paper Crane",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/paper-crane.webp",
+          "repositoryPath": "app/assets/fighters/paper-crane.webp",
+          "localFilename": "paper-crane.webp",
+          "gitBlobSha": "40cfd16f92930cb858a2bd90cee677ff7f335c3e"
+        }
+      ],
+      "visualBrief": "Tribunal desk, origami Crane extending angular wing, Ink Fist holding new stamp above an open appeal.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Tribunal desk, origami Crane extending angular wing, Ink Fist holding new stamp above an open appeal.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Ink Fist: Dark blue tattered gi, beard, literal black ink flowing over both fists and trailing around his body.\n- Paper Crane: Literal origami crane, angular paper wings, pointed beak, red headband and black belt. Body is folded paper, not a bird costume.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Redacted legal folio with brush strokes revealing marginal testimony. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "016-ending",
+      "campaignId": "campaign-016",
+      "sceneType": "ending",
+      "title": "Ending",
+      "assetPath": "campaigns/016/016-ending.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "ending"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-016",
+          "name": "Ink Fist",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/ink-fist.webp",
+          "repositoryPath": "app/assets/fighters/ink-fist.webp",
+          "localFilename": "ink-fist.webp",
+          "gitBlobSha": "046988aa983b36010bf1dac658a137a2d2a8f49b"
+        }
+      ],
+      "visualBrief": "Print workshop at dusk, ink fighter beside new stamp and document with an empty field, restrained ink swirls.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Print workshop at dusk, ink fighter beside new stamp and document with an empty field, restrained ink swirls.\n\nCOMPOSITION: Warm, ironic closing tableau emphasizing the changed situation and visual payoff. Keep the protagonist recognizable and the key prop prominent.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Ink Fist: Dark blue tattered gi, beard, literal black ink flowing over both fists and trailing around his body.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Redacted legal folio with brush strokes revealing marginal testimony. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    }
+  ],
+  "scriptCounts": {
+    "encounters": 3,
+    "artPrompts": 5,
+    "newOpponentDialogue": 12,
+    "existingHeroDialogue": 11,
+    "totalDialogueCues": 26,
+    "narrativeCues": 8,
+    "totalBeats": 34,
+    "newHeroDialogue": 3
+  },
+  "rewardStatus": "Proposed character foil, no gameplay bonus; approval and implementation required.",
+  "presentation": {
+    "id": "presentation-016",
+    "style": "Redacted legal folio with brush strokes revealing marginal testimony.",
+    "assetPolicy": "text_and_existing_portraits_first",
+    "useExistingSceneArt": true,
+    "requiredNewImages": 0,
+    "intertitles": {
+      "opening": "Original verdict, disputed",
+      "nodes": {
+        "016-chapter-1": "Record 1 · The Original Verdict",
+        "016-chapter-2": "Record 2 · The Temporary Truth",
+        "016-chapter-3": "Record 3 · The Folded Appeal"
+      },
+      "ending": "Correction entered beside original",
+      "postCredits": "An amended signature."
+    },
+    "allowSkip": true,
+    "respectReducedMotion": true,
+    "mode": "shared_story_runner_theme",
+    "mechanicalEffect": false,
+    "templateId": "archive"
+  },
+  "postCredits": {
+    "id": "016-post-credits",
+    "unlock": {
+      "kind": "campaign_completed",
+      "fighterId": "DDB-CHR-CORE-016"
+    },
+    "optional": true,
+    "replayable": true,
+    "imageId": "016-ending",
+    "fallback": "existing_portrait_and_text",
+    "beats": [
+      {
+        "id": "016-post-credits-01",
+        "speakerId": null,
+        "kind": "narration",
+        "text": "He writes CORRECTION beside an old signature. The paper absorbs the new ink without hiding the original.",
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      }
+    ],
+    "newArtworkRequired": false,
+    "relatedCaseFileIds": [
+      "case-unattached-original"
+    ]
+  },
+  "rewardContract": {
+    "status": "proposed_cosmetic_only",
+    "existingRewardLabel": "Character foil (proposed; no gameplay bonus)",
+    "grantOnce": true,
+    "unlockOn": "final_victory_committed",
+    "requiresEngineApproval": true,
+    "gameplayBonus": false
+  },
+  "caseFileIds": [
+    "case-unattached-original"
+  ],
+  "caseClues": [
+    {
+      "caseFileId": "case-unattached-original",
+      "incidentId": "incident-unattached-original",
+      "nodeId": "016-chapter-1",
+      "accountId": "incident-unattached-original-account-016",
+      "unlock": {
+        "kind": "campaign_node_completed",
+        "fighterId": "DDB-CHR-CORE-016",
+        "nodeId": "016-chapter-1"
+      },
+      "presentation": "optional_text_clue_after_win",
+      "newArtworkRequired": false
+    }
+  ]
+}

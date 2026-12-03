@@ -1,0 +1,48 @@
+{
+  "pass": true,
+  "url": "http://127.0.0.1:50679/redesign/combat-v2/index.html",
+  "localPreview": true,
+  "publicDeployment": false,
+  "livePageHTTP": 200,
+  "downloadHTTP": 200,
+  "detailsTogglesPassed": true,
+  "localLinksVerified": true,
+  "checks": [
+    {
+      "width": 1140,
+      "horizontalOverflow": false,
+      "missingImages": 0,
+      "cardPreviews": 12,
+      "supportDesigns": 14,
+      "statusDetails": 13,
+      "fighterDetails": 41
+    },
+    {
+      "width": 736,
+      "horizontalOverflow": false,
+      "missingImages": 0,
+      "cardPreviews": 12,
+      "supportDesigns": 14,
+      "statusDetails": 13,
+      "fighterDetails": 41
+    },
+    {
+      "width": 390,
+      "horizontalOverflow": false,
+      "missingImages": 0,
+      "cardPreviews": 12,
+      "supportDesigns": 14,
+      "statusDetails": 13,
+      "fighterDetails": 41
+    },
+    {
+      "width": 320,
+      "horizontalOverflow": false,
+      "missingImages": 0,
+      "cardPreviews": 12,
+      "supportDesigns": 14,
+      "statusDetails": 13,
+      "fighterDetails": 41
+    }
+  ]
+}

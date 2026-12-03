@@ -1,0 +1,16 @@
+{
+  "id": "DDB-KAT-CORE-005",
+  "file": "ddb-kat-core-005__art-v1.png",
+  "name": "Lunchbox Breathing",
+  "art": "A featureless paper form sits in a square breathing posture beside a bento box: one open compartment spills two blank cards, the closed lid forms a little shield. Teal felt mat, ivory folds, warm contact shadows, no lettering.",
+  "mode": "instruction",
+  "cast": [
+    "ILL-FORM"
+  ],
+  "prompt": "Use case: compositing / identity-preserve. Finished isolated illustration for approved Paper-Fu cards. Use supplied references only for the specifically listed actors' identities and paper materials. Tactile layered cut cardstock/felt paper with fine matte texture, softly beveled edges, shallow relief, strong soft cast shadows and contact shadows. Clear Material geometry and playful paper-RPG silhouettes; restrained ivory, manila, slate teal, brick red, navy, blue-gray and charcoal. Landscape 4:3 composition on genuine transparency, comfortable crop margins, readable martial-arts action and a single physical office joke at small card scale. No background scene, card frame, writing, words, digits, logos, watermark, playable fighter, magic aura, thick black outline, white sticker rim, glossy plastic, photorealism, extra people, ghost people, spare heads, extra limbs or gore. No actors or props beyond the specific action. Keep separate bodies anatomically sound. \nEXACT actors: Featureless cream folded-paper instructional mannequin: human-shaped body, no facial features, no fighter identity.\nReferences follow this actor order; no other figures. Specific action and office joke: A featureless paper form sits in a square breathing posture beside a bento box: one open compartment spills two blank cards, the closed lid forms a little shield. Teal felt mat, ivory folds, warm contact shadows, no lettering.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-660124da-c843-4c82-83eb-1b0df7910ab0.png",
+  "references": [
+    "../../prototype/art/cast/anonymous-form-master-v1.png"
+  ],
+  "reviewStatus": "Generated; finished-face visual inspection pending"
+}

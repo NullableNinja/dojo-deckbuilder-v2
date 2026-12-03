@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "phase": "preliminary-export-rawJob-links-not-used-as-input",
+  "returnCode": 1,
+  "stdout": [
+    "{\"verified\": 16, \"available\": 192}",
+    "{\"verified\": 32, \"available\": 192}",
+    "{\"verified\": 48, \"available\": 192}",
+    "{\"verified\": 64, \"available\": 192}",
+    "{\"verified\": 80, \"available\": 192}",
+    "{\"verified\": 96, \"available\": 192}",
+    "{\"verified\": 112, \"available\": 192}",
+    "{\"verified\": 128, \"available\": 192}",
+    "{\"verified\": 144, \"available\": 192}",
+    "{\"verified\": 160, \"available\": 192}",
+    "{\"verified\": 176, \"available\": 192}",
+    "{\"verified\": 192, \"available\": 192}"
+  ],
+  "stderr": [
+    "{\"schemaVersion\": 1, \"pass\": false, \"scope\": \"Selected artwork jobs only\", \"errorType\": \"ValueError\", \"error\": \"Original input changed: redesign/full-library/artwork-jobs.json\"}"
+  ]
+}

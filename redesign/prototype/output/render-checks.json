@@ -1,0 +1,747 @@
+{
+  "screen": [
+    {
+      "width": 1240,
+      "pageOverflow": false,
+      "cards": [
+        {
+          "id": "PF-P01",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P02",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P03",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P04",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P05",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P06",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P07",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P08",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P09",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P10",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P11",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P12",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        }
+      ],
+      "missingImages": 0
+    },
+    {
+      "width": 1140,
+      "pageOverflow": false,
+      "cards": [
+        {
+          "id": "PF-P01",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P02",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P03",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P04",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P05",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P06",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P07",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P08",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P09",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P10",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P11",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P12",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        }
+      ],
+      "missingImages": 0
+    },
+    {
+      "width": 736,
+      "pageOverflow": false,
+      "cards": [
+        {
+          "id": "PF-P01",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P02",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P03",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P04",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P05",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P06",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P07",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P08",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P09",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P10",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P11",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        },
+        {
+          "id": "PF-P12",
+          "overflow": false,
+          "height": 488,
+          "content": 488
+        }
+      ],
+      "missingImages": 0
+    },
+    {
+      "width": 375,
+      "pageOverflow": false,
+      "cards": [
+        {
+          "id": "PF-P01",
+          "overflow": false,
+          "height": 447,
+          "content": 447
+        },
+        {
+          "id": "PF-P02",
+          "overflow": false,
+          "height": 447,
+          "content": 447
+        },
+        {
+          "id": "PF-P03",
+          "overflow": false,
+          "height": 447,
+          "content": 447
+        },
+        {
+          "id": "PF-P04",
+          "overflow": false,
+          "height": 447,
+          "content": 447
+        },
+        {
+          "id": "PF-P05",
+          "overflow": false,
+          "height": 447,
+          "content": 447
+        },
+        {
+          "id": "PF-P06",
+          "overflow": false,
+          "height": 447,
+          "content": 447
+        },
+        {
+          "id": "PF-P07",
+          "overflow": false,
+          "height": 447,
+          "content": 447
+        },
+        {
+          "id": "PF-P08",
+          "overflow": false,
+          "height": 447,
+          "content": 447
+        },
+        {
+          "id": "PF-P09",
+          "overflow": false,
+          "height": 447,
+          "content": 447
+        },
+        {
+          "id": "PF-P10",
+          "overflow": false,
+          "height": 447,
+          "content": 447
+        },
+        {
+          "id": "PF-P11",
+          "overflow": false,
+          "height": 447,
+          "content": 447
+        },
+        {
+          "id": "PF-P12",
+          "overflow": false,
+          "height": 447,
+          "content": 447
+        }
+      ],
+      "missingImages": 0
+    },
+    {
+      "width": 320,
+      "pageOverflow": false,
+      "cards": [
+        {
+          "id": "PF-P01",
+          "overflow": false,
+          "height": 370,
+          "content": 370
+        },
+        {
+          "id": "PF-P02",
+          "overflow": false,
+          "height": 370,
+          "content": 370
+        },
+        {
+          "id": "PF-P03",
+          "overflow": false,
+          "height": 370,
+          "content": 370
+        },
+        {
+          "id": "PF-P04",
+          "overflow": false,
+          "height": 370,
+          "content": 370
+        },
+        {
+          "id": "PF-P05",
+          "overflow": false,
+          "height": 370,
+          "content": 370
+        },
+        {
+          "id": "PF-P06",
+          "overflow": false,
+          "height": 370,
+          "content": 370
+        },
+        {
+          "id": "PF-P07",
+          "overflow": false,
+          "height": 370,
+          "content": 370
+        },
+        {
+          "id": "PF-P08",
+          "overflow": false,
+          "height": 370,
+          "content": 370
+        },
+        {
+          "id": "PF-P09",
+          "overflow": false,
+          "height": 370,
+          "content": 370
+        },
+        {
+          "id": "PF-P10",
+          "overflow": false,
+          "height": 370,
+          "content": 370
+        },
+        {
+          "id": "PF-P11",
+          "overflow": false,
+          "height": 370,
+          "content": 370
+        },
+        {
+          "id": "PF-P12",
+          "overflow": false,
+          "height": 370,
+          "content": 370
+        }
+      ],
+      "missingImages": 0
+    }
+  ],
+  "dialogs": [
+    {
+      "width": 1140,
+      "index": 0,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Priority Stamp"
+    },
+    {
+      "width": 1140,
+      "index": 1,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Margin Cutter"
+    },
+    {
+      "width": 1140,
+      "index": 2,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Follow-up Memo"
+    },
+    {
+      "width": 1140,
+      "index": 3,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Triplicate Parry"
+    },
+    {
+      "width": 1140,
+      "index": 4,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Return to Sender"
+    },
+    {
+      "width": 1140,
+      "index": 5,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Collate and Conquer"
+    },
+    {
+      "width": 1140,
+      "index": 6,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Exit Interview"
+    },
+    {
+      "width": 1140,
+      "index": 7,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Desktop Guillotine"
+    },
+    {
+      "width": 1140,
+      "index": 8,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Personnel File Fortress"
+    },
+    {
+      "width": 1140,
+      "index": 9,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Carbon Copy Clip"
+    },
+    {
+      "width": 1140,
+      "index": 10,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Emergency Coffee"
+    },
+    {
+      "width": 1140,
+      "index": 11,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Per My Last Elbow"
+    },
+    {
+      "width": 375,
+      "index": 0,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Priority Stamp"
+    },
+    {
+      "width": 375,
+      "index": 1,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Margin Cutter"
+    },
+    {
+      "width": 375,
+      "index": 2,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Follow-up Memo"
+    },
+    {
+      "width": 375,
+      "index": 3,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Triplicate Parry"
+    },
+    {
+      "width": 375,
+      "index": 4,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Return to Sender"
+    },
+    {
+      "width": 375,
+      "index": 5,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Collate and Conquer"
+    },
+    {
+      "width": 375,
+      "index": 6,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Exit Interview"
+    },
+    {
+      "width": 375,
+      "index": 7,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Desktop Guillotine"
+    },
+    {
+      "width": 375,
+      "index": 8,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Personnel File Fortress"
+    },
+    {
+      "width": 375,
+      "index": 9,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Carbon Copy Clip"
+    },
+    {
+      "width": 375,
+      "index": 10,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Emergency Coffee"
+    },
+    {
+      "width": 375,
+      "index": 11,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Per My Last Elbow"
+    },
+    {
+      "width": 320,
+      "index": 0,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Priority Stamp"
+    },
+    {
+      "width": 320,
+      "index": 1,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Margin Cutter"
+    },
+    {
+      "width": 320,
+      "index": 2,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Follow-up Memo"
+    },
+    {
+      "width": 320,
+      "index": 3,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Triplicate Parry"
+    },
+    {
+      "width": 320,
+      "index": 4,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Return to Sender"
+    },
+    {
+      "width": 320,
+      "index": 5,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Collate and Conquer"
+    },
+    {
+      "width": 320,
+      "index": 6,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Exit Interview"
+    },
+    {
+      "width": 320,
+      "index": 7,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Desktop Guillotine"
+    },
+    {
+      "width": 320,
+      "index": 8,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Personnel File Fortress"
+    },
+    {
+      "width": 320,
+      "index": 9,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Carbon Copy Clip"
+    },
+    {
+      "width": 320,
+      "index": 10,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Emergency Coffee"
+    },
+    {
+      "width": 320,
+      "index": 11,
+      "open": true,
+      "cardOverflow": false,
+      "title": "Per My Last Elbow"
+    }
+  ],
+  "print": [
+    {
+      "id": "PF-P01",
+      "overflow": false,
+      "width": 238.109375,
+      "height": 332.59375
+    },
+    {
+      "id": "PF-P02",
+      "overflow": false,
+      "width": 238.109375,
+      "height": 332.59375
+    },
+    {
+      "id": "PF-P03",
+      "overflow": false,
+      "width": 238.109375,
+      "height": 332.59375
+    },
+    {
+      "id": "PF-P04",
+      "overflow": false,
+      "width": 238.109375,
+      "height": 332.59375
+    },
+    {
+      "id": "PF-P05",
+      "overflow": false,
+      "width": 238.109375,
+      "height": 332.59375
+    },
+    {
+      "id": "PF-P06",
+      "overflow": false,
+      "width": 238.109375,
+      "height": 332.59375
+    },
+    {
+      "id": "PF-P07",
+      "overflow": false,
+      "width": 238.109375,
+      "height": 332.59375
+    },
+    {
+      "id": "PF-P08",
+      "overflow": false,
+      "width": 238.109375,
+      "height": 332.59375
+    },
+    {
+      "id": "PF-P09",
+      "overflow": false,
+      "width": 238.109375,
+      "height": 332.59375
+    },
+    {
+      "id": "PF-P10",
+      "overflow": false,
+      "width": 238.109375,
+      "height": 332.59375
+    },
+    {
+      "id": "PF-P11",
+      "overflow": false,
+      "width": 238.109375,
+      "height": 332.59375
+    },
+    {
+      "id": "PF-P12",
+      "overflow": false,
+      "width": 238.109375,
+      "height": 332.59375
+    }
+  ],
+  "feedback": {
+    "save": true,
+    "reload": true,
+    "export": true
+  },
+  "exports": [
+    "C:\\Users\\Thoma\\OneDrive\\Web Design\\Dojo Deckbuilder Paper-Fu v1.7 Review\\redesign\\prototype\\output\\card-fronts\\PF-P01.png",
+    "C:\\Users\\Thoma\\OneDrive\\Web Design\\Dojo Deckbuilder Paper-Fu v1.7 Review\\redesign\\prototype\\output\\card-fronts\\PF-P02.png",
+    "C:\\Users\\Thoma\\OneDrive\\Web Design\\Dojo Deckbuilder Paper-Fu v1.7 Review\\redesign\\prototype\\output\\card-fronts\\PF-P03.png",
+    "C:\\Users\\Thoma\\OneDrive\\Web Design\\Dojo Deckbuilder Paper-Fu v1.7 Review\\redesign\\prototype\\output\\card-fronts\\PF-P04.png",
+    "C:\\Users\\Thoma\\OneDrive\\Web Design\\Dojo Deckbuilder Paper-Fu v1.7 Review\\redesign\\prototype\\output\\card-fronts\\PF-P05.png",
+    "C:\\Users\\Thoma\\OneDrive\\Web Design\\Dojo Deckbuilder Paper-Fu v1.7 Review\\redesign\\prototype\\output\\card-fronts\\PF-P06.png",
+    "C:\\Users\\Thoma\\OneDrive\\Web Design\\Dojo Deckbuilder Paper-Fu v1.7 Review\\redesign\\prototype\\output\\card-fronts\\PF-P07.png",
+    "C:\\Users\\Thoma\\OneDrive\\Web Design\\Dojo Deckbuilder Paper-Fu v1.7 Review\\redesign\\prototype\\output\\card-fronts\\PF-P08.png",
+    "C:\\Users\\Thoma\\OneDrive\\Web Design\\Dojo Deckbuilder Paper-Fu v1.7 Review\\redesign\\prototype\\output\\card-fronts\\PF-P09.png",
+    "C:\\Users\\Thoma\\OneDrive\\Web Design\\Dojo Deckbuilder Paper-Fu v1.7 Review\\redesign\\prototype\\output\\card-fronts\\PF-P10.png",
+    "C:\\Users\\Thoma\\OneDrive\\Web Design\\Dojo Deckbuilder Paper-Fu v1.7 Review\\redesign\\prototype\\output\\card-fronts\\PF-P11.png",
+    "C:\\Users\\Thoma\\OneDrive\\Web Design\\Dojo Deckbuilder Paper-Fu v1.7 Review\\redesign\\prototype\\output\\card-fronts\\PF-P12.png"
+  ],
+  "pass": true
+}

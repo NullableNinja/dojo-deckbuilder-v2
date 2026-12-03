@@ -1,0 +1,9 @@
+{
+  "catalogId": "DDB-ATK-CORE-017",
+  "file": "ddb-atk-core-017__art-v2.png",
+  "prompt": "Edit this approved original Paper-Fu illustration, preserving it faithfully. Keep the exact existing adult proportions, face identity, white-and-iris human eyes, expressions, hairstyle, outfit, pose, composition, palette, angular cut-cardstock folds, tactile paper/felt materials, lighting and heavy soft shadows. Keep the same transparent background and 4:3 aspect ratio. Make ONLY these localized changes required by the current card effect: Keep Alice's exact low sweep, face, posture and cable loop around the dummy base. Add a very small slate-gray folded-paper desktop gadget tipped safely onto its side beside the dummy's base, touching the existing cable, to suggest exhausted equipment without breakage. Add one small brass staple fastening the existing blank cable flag near the base. The gadget is unbroken, with no sparks or electricity. Keep the cable, USB plug, paper dummy and all character details otherwise unchanged. Do not reinterpret or simplify the figures; do not add oversized heads, dot eyes for humans, generic open smiles, rounded toys, decorative felt display mats, scenery, writing, numbers, card frames or UI. Leave unrelated pixels and all existing objects as close to the source as possible.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-28af380f-2ba1-45db-8725-9b5b54f26ceb.png",
+  "reference": "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/redesign/attacks/art/017-art-v1.png",
+  "generator": "included image_gen edit",
+  "inspection": "Compared with approved original: Alice face, scale, low sweeping pose, folds and cable/dummy silhouette retained. Added an intact gray desk gadget and small brass fastener only; no electrical or removed-status imagery."
+}

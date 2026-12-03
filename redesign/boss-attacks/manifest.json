@@ -1,0 +1,1719 @@
+{
+  "version": "Paper-Fu full-library review 03",
+  "category": "Boss Attack",
+  "label": "Boss Attacks",
+  "expected": 20,
+  "total": 20,
+  "existing": 20,
+  "candidates": 0,
+  "retunesIncluded": 0,
+  "completedArtwork": 0,
+  "pendingFreshIllustrations": 20,
+  "artifactStatus": "Work in progress; authored designs shown separately from missing illustrations and unexported PNGs",
+  "canonical": {
+    "remote": "https://github.com/NullableNinja/dojo-deckbuilder.git",
+    "count": 597,
+    "version": "v2.3 — definitive Core catalog",
+    "cardsSha256": "3c1ad654d2c96cc3b4f24d49fb1a7b371a404ee18bf8e3fd390c60aeff327935",
+    "rulesVersion": "v2.3 — Official Rules",
+    "rulesSha256": "21d9ac04e026a8877c668a86c4b3978108944b93befe5905179a87991b53ad70"
+  },
+  "workbook": {
+    "file": "C:/Users/Thoma/Downloads/v1.7-card-worklist.xlsx",
+    "sha256": "30bf0d8dceb57517fda53c698f3c6c50d35d5944b73ce016e0b2731a6ce173b1",
+    "candidateTotal": 49,
+    "retuneTotal": 26
+  },
+  "productionDeployed": false,
+  "runtimeImplemented": false,
+  "cards": [
+    {
+      "index": 0,
+      "id": "DDB-BAT-CORE-001",
+      "origin": "existing",
+      "category": "Boss Attack",
+      "folder": "boss-attacks",
+      "baseline": {
+        "name": "Ankle-Biter Express",
+        "cost": "—",
+        "focus": "—",
+        "stats": {
+          "Attack Power": "2"
+        },
+        "zone": "Low",
+        "timing": "—",
+        "rules": "Resolve as a normal Attack. If this Attack Hits, the target's active Character gets −1 Speed until the next Honor Phase.",
+        "flavor": "The Boss attacks the ankles because dignity is a privilege of the upright.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-BA001",
+        "artFile": "ddb-bat-core-001__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-BAT-CORE-001",
+        "sourceCategory": "Boss Attack",
+        "name": "Caster-Lock Sweep",
+        "type": "Boss Attack",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Turn / scheduled Attack",
+        "power": 2,
+        "zone": "Low",
+        "rules": "If the target has no Feet Armor equipped, this strike has Piercing 1. On Hit, exhaust their Feet Armor, if any.",
+        "triggerLabel": "CHECK FEET / ON HIT",
+        "limitLabel": "ONE LOW STRIKE",
+        "rail": [
+          {
+            "label": "Power",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Low",
+            "role": "zone"
+          }
+        ],
+        "tags": [
+          "Boss Arsenal",
+          "Sweep",
+          "Low",
+          "Piercing",
+          "Exhaust"
+        ],
+        "archetypes": [
+          "Anti-Equipment",
+          "Low Pressure"
+        ],
+        "flavor": "The trolley brake has found a more ambitious ankle.",
+        "decision": "Feet Armor closes the seam but risks its ready activation; an uncovered foot leaves other Low Armor exposed to a small bypass.",
+        "weakness": "Piercing ignores at most one Armor DEF. Exhaustion never switches off passive Armor, and no exhaust occurs on a Block.",
+        "ruling": "Check equipped Feet Armor at final combat calculation for Piercing. On actual Hit exhaust any Feet Armor on the original target, without discarding it. Ready and exhausted Feet Armor both close the seam; an already exhausted card has no further exhaust consequence. Boss ATK and stage bonus apply normally.",
+        "example": "Power 2 + Profile ATK 3 + Mini-Boss bonus 1 = 6. Against DEF 3 and Legs Armor 2, with no Feet Armor, Piercing 1 leaves 2 damage. Equipped Feet Armor would instead be exhausted on a Hit.",
+        "artMode": "scene",
+        "artCastIds": [
+          "ILL-FORM",
+          "ILL-BOB"
+        ],
+        "artBrief": "The featureless ivory instructional form pushes a tiny hand trolley sideways so one locked caster hooks the edge of Bob's padded paper shoe armor. Bob balances indignantly on his other foot; the trolley brake is oversized and unmistakable. Low close-up, brick-red/navy Bob and manila trolley, tactile Material paper/felt with heavy soft shadows; no text, UI, frame, or playable fighter.",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/bosses/ddb-bat-core-001_ankle-biter-express.webp",
+      "originalImageSha256": "b43e046adc83eaf078ed61149728790b0fbecb498d5065d3711e76bcde84cccd",
+      "oldPng": "output/originals/DDB-BAT-CORE-001__ankle-biter-express__original.png",
+      "newPng": "output/rebuilt/DDB-BAT-CORE-001__caster-lock-sweep__new.png",
+      "comparisonPng": "output/comparisons/DDB-BAT-CORE-001__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Boss Attacks",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 1,
+      "id": "DDB-BAT-CORE-002",
+      "origin": "existing",
+      "category": "Boss Attack",
+      "folder": "boss-attacks",
+      "baseline": {
+        "name": "Bell Tower Bomb",
+        "cost": "—",
+        "focus": "—",
+        "stats": {
+          "Attack Power": "3"
+        },
+        "zone": "High",
+        "timing": "—",
+        "rules": "Resolve as a normal Attack. If this Attack is Blocked, the Boss's next Boss Attack gets +1 Attack Power.",
+        "flavor": "The impact rings out three neighborhoods away. The dojo insurance adjuster is already en route.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-BA002",
+        "artFile": "ddb-bat-core-002__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-BAT-CORE-002",
+        "sourceCategory": "Boss Attack",
+        "name": "Ceiling-Fan Incident",
+        "type": "Boss Attack",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Turn / scheduled Attack",
+        "power": 3,
+        "zone": "High",
+        "rules": "A Defense card played against this strike gets -1 Guard (minimum 0). If no Defense card is played, this strike gets -1 Attack Power.",
+        "triggerLabel": "DEFENSE OR OPEN AIR",
+        "limitLabel": "FIRST STRIKE ONLY",
+        "rail": [
+          {
+            "label": "Power",
+            "value": 3,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "High",
+            "role": "zone"
+          }
+        ],
+        "tags": [
+          "Boss Arsenal",
+          "High",
+          "Guard Pressure",
+          "Improvised"
+        ],
+        "archetypes": [
+          "Defense Decision",
+          "Passive Defense Test"
+        ],
+        "flavor": "Raising a form into the fan only creates more forms.",
+        "decision": "Accept the smaller unopposed swing, or play a Defense whose paper edge will lose one point of Guard.",
+        "weakness": "Character DEF, Armor and separate ongoing Guard are untouched. A strong Defense can still Block after losing one Guard.",
+        "ruling": "Count an actual Defense play, not Defense Practice or a Reaction Item. The penalty applies to that Defense card's Guard contribution after its modifiers, minimum zero; it never reduces separate ongoing Guard. Recalculate after the Reaction Window. There is no extra strike or automatic card destruction.",
+        "example": "Power 3 + ATK 2 = 5 at Rival. With no Defense it becomes 4, dealing 1 through DEF 3. A Guard-3 High Defense contributes 2 instead and Blocks the total of 5.",
+        "artMode": "scene",
+        "artCastIds": [
+          "ILL-ALICE"
+        ],
+        "artBrief": "Alice ducks beneath a low office ceiling fan whose harmless cardstock blade has snagged the blank guard sheet she raised overhead. Her free hand presses down her curly puff while small paper strips flutter. Tilted upward view with a single readable fan sweep, ivory/slate-teal/rust, tactile paper/felt and deep soft shadows; no lettering, UI, frame, or playable-fighter likeness.",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/bosses/ddb-bat-core-002_bell-tower-bomb.webp",
+      "originalImageSha256": "471cce670e8e7aea79f1bd2f106d98c4ed6489da9699badccc5f7ee95e3990e8",
+      "oldPng": "output/originals/DDB-BAT-CORE-002__bell-tower-bomb__original.png",
+      "newPng": "output/rebuilt/DDB-BAT-CORE-002__ceiling-fan-incident__new.png",
+      "comparisonPng": "output/comparisons/DDB-BAT-CORE-002__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Boss Attacks",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 2,
+      "id": "DDB-BAT-CORE-003",
+      "origin": "existing",
+      "category": "Boss Attack",
+      "folder": "boss-attacks",
+      "baseline": {
+        "name": "Black-Gi Belt Crusher",
+        "cost": "—",
+        "focus": "—",
+        "stats": {
+          "Attack Power": "4"
+        },
+        "zone": "Mid",
+        "timing": "—",
+        "rules": "Resolve as a normal Attack. If this Attack Hits, the target's active Character gets −1 Speed until the next Honor Phase.",
+        "flavor": "The belt is black. The impact is darker.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-BA003",
+        "artFile": "ddb-bat-core-003__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-BAT-CORE-003",
+        "sourceCategory": "Boss Attack",
+        "name": "Belt-Loop Eviction",
+        "type": "Boss Attack",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Turn / scheduled Attack",
+        "power": 4,
+        "zone": "Mid",
+        "rules": "If the target has both Hands occupied, this strike gets +1 Attack Power. On Hit, exhaust their equipped Accessory, if any.",
+        "triggerLabel": "BOTH HANDS OCCUPIED",
+        "limitLabel": "MAX +1; ONE ACCESSORY",
+        "rail": [
+          {
+            "label": "Power",
+            "value": 4,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "tags": [
+          "Boss Arsenal",
+          "Mid",
+          "Equipment",
+          "Exhaust"
+        ],
+        "archetypes": [
+          "Loadout Pressure",
+          "Anti-Accessory"
+        ],
+        "flavor": "All items must be removed from the belt before the belt removes you.",
+        "decision": "A fully occupied loadout earns more pressure; save a reaction or keep an Accessory activation available before the Boss reaches the belt.",
+        "weakness": "The extra point requires two actual occupied Hands. Passive Accessory text still works while exhausted, and a Block prevents the exhaust.",
+        "ruling": "Two one-Hand cards or one two-Hand card occupy both Hands. Check that condition at final combat calculation. The ordinary one-Accessory limit identifies the exhaust target without a Boss choice. This Attack never discards Weapons or changes slot limits.",
+        "example": "With a two-Hand Weapon equipped, the target faces Power 4 + ATK 2 + Mini-Boss bonus 1 + occupied-Hands bonus 1 = 8. DEF 3 and Guard 3 leave 2 HP loss; their Accessory is exhausted.",
+        "artMode": "scene",
+        "artCastIds": [
+          "ILL-FORM",
+          "ILL-BOB"
+        ],
+        "artBrief": "The anonymous form hooks a padded office lanyard across Bob's waist while Bob struggles to keep both hands on an absurdly wide practice binder. A small belt-mounted paper clip flips sideways from the jolt. Clear Mid contact and intact sash, no injury. Tactile manila, brick red and navy Material planes, heavy soft shadows; no lettering, UI, frame, or roster fighter.",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/bosses/ddb-bat-core-003_black-gi-belt-crusher.webp",
+      "originalImageSha256": "99a3dba0769da04f1551d7881a49ac91eb07f77dd0e9f697f35ba5dedda5a5f1",
+      "oldPng": "output/originals/DDB-BAT-CORE-003__black-gi-belt-crusher__original.png",
+      "newPng": "output/rebuilt/DDB-BAT-CORE-003__belt-loop-eviction__new.png",
+      "comparisonPng": "output/comparisons/DDB-BAT-CORE-003__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Boss Attacks",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 3,
+      "id": "DDB-BAT-CORE-004",
+      "origin": "existing",
+      "category": "Boss Attack",
+      "folder": "boss-attacks",
+      "baseline": {
+        "name": "Centerline Cataclysm",
+        "cost": "—",
+        "focus": "—",
+        "stats": {
+          "Attack Power": "4"
+        },
+        "zone": "Mid",
+        "timing": "—",
+        "rules": "Resolve as a normal Attack. If this Attack Hits, the target discards 1 card.",
+        "flavor": "The centerline was supposed to be sacred. Then the Boss arrived.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-BA004",
+        "artFile": "ddb-bat-core-004__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-BAT-CORE-004",
+        "sourceCategory": "Boss Attack",
+        "name": "Duplicate-Form Press",
+        "type": "Boss Attack",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Turn / scheduled Attack",
+        "power": 2,
+        "zone": "Mid",
+        "rules": "On declaration, if the target's controller has at least 6 cards in hand, this strike gets +2 Attack Power.",
+        "triggerLabel": "SIX OR MORE IN HAND",
+        "limitLabel": "CHECK ON DECLARATION; MAX +2",
+        "rail": [
+          {
+            "label": "Power",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "tags": [
+          "Boss Arsenal",
+          "Mid",
+          "Hand Pressure",
+          "Improvised"
+        ],
+        "archetypes": [
+          "Anti-Hoarding",
+          "Reaction Timing"
+        ],
+        "flavor": "A thicker packet requires a firmer impression.",
+        "decision": "A large refreshed hand attracts the press. Choose whether to spend reactive options earlier in the round or meet the stronger strike with that large hand.",
+        "weakness": "A five-card hand shuts off the bonus. The Attack has no discard rider, so a successful Block preserves every remaining hand option.",
+        "ruling": "Hand size is public. Lock this one +2 modifier when the Attack is declared, before any Defense or Reaction is played. Later draws or discards do not change the modifier. Each scheduled Attack is evaluated independently.",
+        "example": "The target holds 6 cards at declaration. Power 2 becomes 4; Profile ATK 3 makes 7 at Rival. Playing a Defense reduces the hand to 5 but does not remove the +2 already earned.",
+        "artMode": "scene",
+        "artCastIds": [
+          "ILL-ALICE",
+          "ILL-FORM"
+        ],
+        "artBrief": "Alice clutches a comically thick fan of blank forms against her middle as the anonymous form lowers a broad padded duplicating press onto that packet. A much thinner spare packet sits safely outside the press. Frontal Mid composition, slate-teal sleeves and rust sash, manila layers with strong soft paper shadows; no lettering, UI, frame, or playable fighter.",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/bosses/ddb-bat-core-004_centerline-cataclysm.webp",
+      "originalImageSha256": "02b4572fa60058f7302d5995d3efcecf33792d66b5302596cd69a37dc61f943e",
+      "oldPng": "output/originals/DDB-BAT-CORE-004__centerline-cataclysm__original.png",
+      "newPng": "output/rebuilt/DDB-BAT-CORE-004__duplicate-form-press__new.png",
+      "comparisonPng": "output/comparisons/DDB-BAT-CORE-004__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Boss Attacks",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 4,
+      "id": "DDB-BAT-CORE-005",
+      "origin": "existing",
+      "category": "Boss Attack",
+      "folder": "boss-attacks",
+      "baseline": {
+        "name": "Coffin-Lid Chop",
+        "cost": "—",
+        "focus": "—",
+        "stats": {
+          "Attack Power": "3"
+        },
+        "zone": "High",
+        "timing": "—",
+        "rules": "Resolve as a normal Attack. If this Attack is Blocked, the Boss's next Boss Attack gets +1 Attack Power.",
+        "flavor": "The Boss does not knock. The Boss removes the door from the building.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-BA005",
+        "artFile": "ddb-bat-core-005__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-BAT-CORE-005",
+        "sourceCategory": "Boss Attack",
+        "name": "Archive-Lid Guillotine",
+        "type": "Boss Attack",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Turn / scheduled Attack",
+        "power": 3,
+        "zone": "High",
+        "rules": "If the face-up Boss Guard protects High, this strike gets +1 Attack Power. After this strike resolves, discard the face-up Boss Guard, if any.",
+        "triggerLabel": "BORROW THE GUARD LID",
+        "limitLabel": "GUARD IS SPENT AFTERWARD",
+        "rail": [
+          {
+            "label": "Power",
+            "value": 3,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "High",
+            "role": "zone"
+          }
+        ],
+        "tags": [
+          "Boss Arsenal",
+          "High",
+          "Boss Guard",
+          "Tradeoff"
+        ],
+        "archetypes": [
+          "Offense for Defense",
+          "Counter Opportunity"
+        ],
+        "flavor": "The lid cannot cover the filing cabinet while it is covering your meeting.",
+        "decision": "Brace for the heavier High blow when a High Guard is visible, then exploit the newly empty Guard area with a legal counter or your next turn.",
+        "weakness": "Every Guard is lost after the strike, even if it did not provide the power bonus. A Block spends the Boss's protection for no damage.",
+        "ruling": "Check the face-up Guard at final combat calculation. Its Guard value is never added to Boss Attack Power; only the printed +1 here applies. Discard it as after-attack text before a normal Reversal. This removal is not replacement, and grants no Boss Reversal.",
+        "example": "A High Guard is face up. Power 3 + ATK 2 + High-lid bonus 1 = 6 at Rival. DEF 3 and Guard 3 Block it; the Boss then discards its Guard, leaving a normal Reversal an open route.",
+        "artMode": "scene",
+        "artCastIds": [
+          "ILL-FORM",
+          "ILL-DUMMY"
+        ],
+        "artBrief": "The featureless form swings a detached ordinary archive-box lid down onto the square paper dummy's form-stack head. The lid leaves an obviously uncovered box behind the form, making the defensive sacrifice visible. Dummy has only post and square base, no limbs. Tactile ochre/manila/slate Material geometry, heavy soft shadows; no text, UI, frame, or named Boss cameo.",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/bosses/ddb-bat-core-005_coffin-lid-chop.webp",
+      "originalImageSha256": "095fc8a9b90d1440c0787d26c129fa5fc591518b74b9e713d66a0bdb41f7a792",
+      "oldPng": "output/originals/DDB-BAT-CORE-005__coffin-lid-chop__original.png",
+      "newPng": "output/rebuilt/DDB-BAT-CORE-005__archive-lid-guillotine__new.png",
+      "comparisonPng": "output/comparisons/DDB-BAT-CORE-005__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Boss Attacks",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 5,
+      "id": "DDB-BAT-CORE-006",
+      "origin": "existing",
+      "category": "Boss Attack",
+      "folder": "boss-attacks",
+      "baseline": {
+        "name": "Crater-Maker Sweep",
+        "cost": "—",
+        "focus": "—",
+        "stats": {
+          "Attack Power": "4"
+        },
+        "zone": "Low",
+        "timing": "—",
+        "rules": "Resolve as a normal Attack. If this Attack Hits, the target discards 1 card.",
+        "flavor": "The Boss sweeps the leg, the floor, and several unresolved emotional issues.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-BA006",
+        "artFile": "ddb-bat-core-006__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-BAT-CORE-006",
+        "sourceCategory": "Boss Attack",
+        "name": "Loading-Dock Landslide",
+        "type": "Boss Attack",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Turn / scheduled Attack",
+        "power": 4,
+        "zone": "Low",
+        "rules": "This strike deals at most 3 damage before Barrier. On Hit, the target's controller discards 1 card from hand, if able.",
+        "triggerLabel": "ON HIT",
+        "limitLabel": "DAMAGE CAP 3 BEFORE BARRIER",
+        "rail": [
+          {
+            "label": "Power",
+            "value": 4,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Low",
+            "role": "zone"
+          }
+        ],
+        "tags": [
+          "Boss Arsenal",
+          "Low",
+          "Discard",
+          "Damage Cap"
+        ],
+        "archetypes": [
+          "Hand Attrition",
+          "Bounded Heavy Strike"
+        ],
+        "flavor": "The boxes stop at your knees. The paperwork keeps falling.",
+        "decision": "A full Block saves a card; taking the capped Hit may preserve a strong Defense if you can spare a weaker hand card instead.",
+        "weakness": "No strike damage above three gets through before Barrier. Complete absorption counts as a Block and prevents the discard.",
+        "ruling": "Compute strike damage and damage amplifiers, cap it at 3, then spend Barrier. Only positive final HP loss causes the target's controller to choose and discard one hand card. This discard grants no Focus by itself and is not a cost to play the Attack.",
+        "example": "A Final Boss total of 10 faces Defense 4: raw damage 6 is capped at 3. Two Barrier absorb 2, leaving a 1-HP Hit and one discarded card. Three Barrier would Block it and prevent the discard.",
+        "artMode": "scene",
+        "artCastIds": [
+          "ILL-BOB"
+        ],
+        "artBrief": "A squat avalanche of soft archive boxes tumbles from a tiny loading-dock ramp into Bob's shins; an intact safety rail visibly limits the fall height. One blank sheet pops from Bob's hand as he hops backward. Low wide composition, red/navy human master, ochre boxes and heavy tactile paper/felt shadows; no writing, UI, frame, or playable-fighter likeness.",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/bosses/ddb-bat-core-006_crater-maker-sweep.webp",
+      "originalImageSha256": "a24bee453b0f131a51582b56faad97e759c9f96d1907f578c9ed4ee4711f17fd",
+      "oldPng": "output/originals/DDB-BAT-CORE-006__crater-maker-sweep__original.png",
+      "newPng": "output/rebuilt/DDB-BAT-CORE-006__loading-dock-landslide__new.png",
+      "comparisonPng": "output/comparisons/DDB-BAT-CORE-006__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Boss Attacks",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 6,
+      "id": "DDB-BAT-CORE-007",
+      "origin": "existing",
+      "category": "Boss Attack",
+      "folder": "boss-attacks",
+      "baseline": {
+        "name": "Demon Crown Hammer",
+        "cost": "—",
+        "focus": "—",
+        "stats": {
+          "Attack Power": "2"
+        },
+        "zone": "High",
+        "timing": "—",
+        "rules": "Resolve as a normal Attack. If this Attack Hits, the target's next Attack this round has −1 Attack Power.",
+        "flavor": "The Boss rises above the rules, the roof, and occasionally the ceiling fan.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-BA007",
+        "artFile": "ddb-bat-core-007__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-BAT-CORE-007",
+        "sourceCategory": "Boss Attack",
+        "name": "Rubber-Stamp Halo",
+        "type": "Boss Attack",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Turn / scheduled Attack",
+        "power": 2,
+        "zone": "High",
+        "rules": "On Hit, apply Denied (max 1): the target controller's next positive printed Focus gain on their turn is reduced by 1, then remove it. Expires at the end of their next turn.",
+        "triggerLabel": "ON HIT: DENIED",
+        "limitLabel": "ONE PRINTED FOCUS GAIN",
+        "rail": [
+          {
+            "label": "Power",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "High",
+            "role": "zone"
+          }
+        ],
+        "tags": [
+          "Boss Arsenal",
+          "High",
+          "Denied",
+          "Economy Pressure"
+        ],
+        "archetypes": [
+          "Status",
+          "Small Economic Tax"
+        ],
+        "flavor": "Approval has been placed just above your reach.",
+        "decision": "Block the stamp, cleanse Denied, or spend its single-point reduction on a modest printed Focus gain before your key economy card.",
+        "weakness": "The status never cancels plays or reduces explicit Focus bonuses. It cannot stack and affects only one positive printed gain.",
+        "ruling": "Use the shared Denied definition, including on-turn Equip and Defense Practice as eligible printed gains. Off-turn cards grant no ordinary printed Focus and cannot spend the token. Reapplication refreshes its normal expiry. Bad Habit's special discard bonus is not printed Focus and does not consume Denied.",
+        "example": "The Hit applies Denied. Next turn a Defense Practice with printed Focus 1 generates 0 and removes Denied. A later legally played Focus-2 Attack generates its full 2.",
+        "artMode": "scene",
+        "artCastIds": [
+          "ILL-ALICE",
+          "ILL-FORM"
+        ],
+        "artBrief": "An anonymous form taps a ring-shaped padded rubber stamp just above Alice's brow, leaving a hovering blank red paper halo instead of an injury. Alice reaches for a single small focus bead caught on that halo. Ivory/slate-teal/rust human master, tactile layered paper and felt with heavy soft shadows; no words, letters, UI, frame, or roster fighter.",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/bosses/ddb-bat-core-007_demon-crown-hammer.webp",
+      "originalImageSha256": "5c846c3dfd856b68cf55ea422d5b1bc0eef1af8032b57856bb88b01886d97879",
+      "oldPng": "output/originals/DDB-BAT-CORE-007__demon-crown-hammer__original.png",
+      "newPng": "output/rebuilt/DDB-BAT-CORE-007__rubber-stamp-halo__new.png",
+      "comparisonPng": "output/comparisons/DDB-BAT-CORE-007__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Boss Attacks",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 7,
+      "id": "DDB-BAT-CORE-008",
+      "origin": "existing",
+      "category": "Boss Attack",
+      "folder": "boss-attacks",
+      "baseline": {
+        "name": "Dragon's Tax Kick",
+        "cost": "—",
+        "focus": "—",
+        "stats": {
+          "Attack Power": "3"
+        },
+        "zone": "Low",
+        "timing": "—",
+        "rules": "Resolve as a normal Attack. If this Attack Hits, the target's next Attack this round has −1 Attack Power.",
+        "flavor": "The Boss collects a tax on every bad decision made within kicking distance.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-BA008",
+        "artFile": "ddb-bat-core-008__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-BAT-CORE-008",
+        "sourceCategory": "Boss Attack",
+        "name": "Parking-Meter Punt",
+        "type": "Boss Attack",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Turn / scheduled Attack",
+        "power": 3,
+        "zone": "Low",
+        "rules": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
+        "triggerLabel": "DESIGN REVISION PENDING",
+        "limitLabel": "NOT PLAYABLE YET",
+        "rail": [],
+        "tags": [
+          "Revision pending"
+        ],
+        "archetypes": [
+          "Revision pending"
+        ],
+        "flavor": "",
+        "decision": "This slot is reserved while its replacement is finished.",
+        "weakness": "Not ready for playtesting.",
+        "ruling": "No replacement effect has been approved for this slot.",
+        "example": "Awaiting the authored replacement.",
+        "artMode": "scene",
+        "artCastIds": [
+          "ILL-FORM",
+          "ILL-BOB"
+        ],
+        "artBrief": "Historical illustration reference; replacement art awaits the final effect.",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true,
+        "detailsPending": true,
+        "effectProgram": [],
+        "artNeedsRevision": true
+      },
+      "originalImage": "app/assets/cards/bosses/ddb-bat-core-008_dragon-s-tax-kick.webp",
+      "originalImageSha256": "1835e0dabba2c4f8df341f67e4658214b91476ee08b87be5bd66dcff2faa194b",
+      "oldPng": "output/originals/DDB-BAT-CORE-008__dragon-s-tax-kick__original.png",
+      "newPng": "output/rebuilt/DDB-BAT-CORE-008__parking-meter-punt__new.png",
+      "comparisonPng": "output/comparisons/DDB-BAT-CORE-008__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Boss Attacks",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 8,
+      "id": "DDB-BAT-CORE-009",
+      "origin": "existing",
+      "category": "Boss Attack",
+      "folder": "boss-attacks",
+      "baseline": {
+        "name": "Earthquake Heel Drop",
+        "cost": "—",
+        "focus": "—",
+        "stats": {
+          "Attack Power": "4"
+        },
+        "zone": "Low",
+        "timing": "—",
+        "rules": "Resolve as a normal Attack. If this Attack Hits, the target discards 1 card.",
+        "flavor": "One heel. One crater. Several questions from the building inspector.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-BA009",
+        "artFile": "ddb-bat-core-009__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-BAT-CORE-009",
+        "sourceCategory": "Boss Attack",
+        "name": "Raised-Floor Collapse",
+        "type": "Boss Attack",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Turn / scheduled Attack",
+        "power": 4,
+        "zone": "Low",
+        "rules": "Ignore Guard granted by Ongoing effects for this strike. Character DEF, matching Armor, and the Guard of a Defense card played against this strike still apply.",
+        "triggerLabel": "UNDER THE PAPER WALL",
+        "limitLabel": "ONE STRIKE; ONGOING GUARD ONLY",
+        "rail": [
+          {
+            "label": "Power",
+            "value": 4,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Low",
+            "role": "zone"
+          }
+        ],
+        "tags": [
+          "Boss Arsenal",
+          "Low",
+          "Anti-Ongoing",
+          "Guard Pressure"
+        ],
+        "archetypes": [
+          "Anti-Fortress",
+          "Layered Defense Test"
+        ],
+        "flavor": "The barricade is excellent. The floor was leased separately.",
+        "decision": "Save an actual Low Defense for this structural fault instead of relying solely on ongoing paper guards.",
+        "weakness": "It bypasses no Armor, base DEF or newly played Defense Guard. Barrier still absorbs damage normally after the calculation.",
+        "ruling": "Ignore only separate Guard contributions sourced by Ongoing effects, such as later copy tokens from Triplicate Parry. The initial Guard of a Defense played for this strike remains legal even if that card will become Ongoing afterward. This is not Piercing and removes no effect or token by itself.",
+        "example": "A total of 8 faces DEF 3, Low Armor 1, ongoing Guard 2 and a played Guard-2 Defense. Ignore only ongoing Guard 2: Defense is 6, so the strike deals 2 before Barrier.",
+        "artMode": "scene",
+        "artCastIds": [
+          "ILL-ALICE"
+        ],
+        "artBrief": "Alice stands behind a proud waist-high wall of blank forms as a single raised office floor tile flips up under her forward foot. The paper wall remains perfectly intact while her low stance buckles in surprise. Clearly show the tile hinge and protected upper body. Slate-teal, rust and manila Material paper/felt, heavy soft shadows; no text, UI, frame, or playable fighter.",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/bosses/ddb-bat-core-009_earthquake-heel-drop.webp",
+      "originalImageSha256": "f9d231308702ef8965582f9613fc56f77e6969dde169b45ccc4406efa7f87444",
+      "oldPng": "output/originals/DDB-BAT-CORE-009__earthquake-heel-drop__original.png",
+      "newPng": "output/rebuilt/DDB-BAT-CORE-009__raised-floor-collapse__new.png",
+      "comparisonPng": "output/comparisons/DDB-BAT-CORE-009__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Boss Attacks",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 9,
+      "id": "DDB-BAT-CORE-010",
+      "origin": "existing",
+      "category": "Boss Attack",
+      "folder": "boss-attacks",
+      "baseline": {
+        "name": "Eight-Count Body Blitz",
+        "cost": "—",
+        "focus": "—",
+        "stats": {
+          "Attack Power": "3"
+        },
+        "zone": "Mid",
+        "timing": "—",
+        "rules": "Resolve as a normal Attack. If this Attack is Blocked, the Boss's next Boss Attack gets +1 Attack Power.",
+        "flavor": "The referee counts to eight. The Boss uses all eight counts to reload.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-BA010",
+        "artFile": "ddb-bat-core-010__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-BAT-CORE-010",
+        "sourceCategory": "Boss Attack",
+        "name": "Eight-Hour Mandatory Meeting",
+        "type": "Boss Attack",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Turn / scheduled Attack",
+        "power": 3,
+        "zone": "Mid",
+        "rules": "On Hit, the target's controller may discard 1 card from hand. If they do not, that fighter cannot make a Reversal before the next Honor.",
+        "triggerLabel": "ON HIT: ATTEND OR FILE",
+        "limitLabel": "UNTIL NEXT HONOR",
+        "rail": [
+          {
+            "label": "Power",
+            "value": 3,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "tags": [
+          "Boss Arsenal",
+          "Mid",
+          "Discard",
+          "Counter Pressure"
+        ],
+        "archetypes": [
+          "Hand Decision",
+          "Anti-Counter"
+        ],
+        "flavor": "You may submit written comments. You may not interrupt the chair.",
+        "decision": "Discard a spare card to keep your normal counterattack option, or keep the card and accept the meeting's short-lived silence.",
+        "weakness": "A Block applies no meeting restriction. The payment is optional, and the effect neither removes an unused Tempo nor prevents ordinary on-turn Attacks.",
+        "ruling": "The defending player chooses the payment; the Boss makes no choice. If the hand is empty, no payment is possible. Keep a marker on the original fighter until Honor; tagging does not move it. It grants no extra Reversal when paid and never refreshes an already spent normal Reversal.",
+        "example": "The strike deals 1 HP. You keep your last Attack rather than discarding it, so that fighter cannot Reversal against a later Boss Attack this round. At Honor the restriction ends and normal round limits refresh.",
+        "artMode": "scene",
+        "artCastIds": [
+          "ILL-FORM",
+          "ILL-BOB"
+        ],
+        "artBrief": "The anonymous form drives an oversized padded conference-table edge into Bob's practice pad at Mid height, while an absurdly long blank meeting scroll unrolls around Bob's chair. Bob holds one small comment slip and stares at the endless roll. Brick-red/navy, muted blue and manila tactile paper/felt, heavy soft shadows; no lettering, UI, frame, or named Boss.",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/bosses/ddb-bat-core-010_eight-count-body-blitz.webp",
+      "originalImageSha256": "b50ea8f7c783bca9995c64789d29fa33d7312ba73e6f0087da16a7f869e500ef",
+      "oldPng": "output/originals/DDB-BAT-CORE-010__eight-count-body-blitz__original.png",
+      "newPng": "output/rebuilt/DDB-BAT-CORE-010__eight-hour-mandatory-meeting__new.png",
+      "comparisonPng": "output/comparisons/DDB-BAT-CORE-010__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Boss Attacks",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 10,
+      "id": "DDB-BAT-CORE-011",
+      "origin": "existing",
+      "category": "Boss Attack",
+      "folder": "boss-attacks",
+      "baseline": {
+        "name": "Floor-Is-Lava Feint",
+        "cost": "—",
+        "focus": "—",
+        "stats": {
+          "Attack Power": "3"
+        },
+        "zone": "Low",
+        "timing": "—",
+        "rules": "Resolve as a normal Attack. If this Attack is Blocked, the Boss's next Boss Attack gets +1 Attack Power.",
+        "flavor": "The floor is not lava. The floor is merely where your hopes go to die.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-BA011",
+        "artFile": "ddb-bat-core-011__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-BAT-CORE-011",
+        "sourceCategory": "Boss Attack",
+        "name": "Wet-Paint Hopscotch",
+        "type": "Boss Attack",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Turn / scheduled Attack",
+        "power": 2,
+        "zone": "Low",
+        "rules": "On declaration, if the target's controller has spent Tempo this round, this strike gets +2 Attack Power.",
+        "triggerLabel": "TEMPO ALREADY SPENT",
+        "limitLabel": "MAX +2; NO TEMPO RESET",
+        "rail": [
+          {
+            "label": "Power",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Low",
+            "role": "zone"
+          }
+        ],
+        "tags": [
+          "Boss Arsenal",
+          "Low",
+          "Tempo",
+          "Pressure"
+        ],
+        "archetypes": [
+          "Tempo Timing",
+          "Low Threat"
+        ],
+        "flavor": "Your earlier burst of speed left extremely convenient footprints.",
+        "decision": "Spend Tempo early for a known benefit and risk the painted route, or keep it for this strike and avoid its bonus at declaration.",
+        "weakness": "Unused Tempo gives no power bonus. Spending Tempo in this strike's Reaction Window comes after the one-time check and does not retroactively empower it.",
+        "ruling": "Check actual use of the player's once-round Tempo, not current Speed or whether a status prevents Tempo. A tag does not erase an earlier spend. Lock the bonus before the Reaction Window. The Boss never gains or spends Tempo itself.",
+        "example": "You have not spent Tempo. Power 2 + ATK 3 = 5 at Rival. A faster defender may now spend Tempo on Guard without raising the strike to 7. If Tempo was spent earlier, the declared total would already be 7.",
+        "artMode": "scene",
+        "artCastIds": [
+          "ILL-ALICE"
+        ],
+        "artBrief": "Alice tries to retrace a fast zigzag of fresh rust-red paint footprints while a padded low practice bar sweeps exactly along that route. One clean unpainted landing tile remains beside her. The joke is visible in the matching footprint path, not lettering. Ivory/slate-teal/rust master, tactile paper floor and felt paint, heavy soft shadows; no UI, frame, or playable fighter.",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/bosses/ddb-bat-core-011_floor-is-lava-feint.webp",
+      "originalImageSha256": "8b69442f6e8b52e07a409ec70fb9f6dcbcb7e7a26cc5489c6ba539893a01aee7",
+      "oldPng": "output/originals/DDB-BAT-CORE-011__floor-is-lava-feint__original.png",
+      "newPng": "output/rebuilt/DDB-BAT-CORE-011__wet-paint-hopscotch__new.png",
+      "comparisonPng": "output/comparisons/DDB-BAT-CORE-011__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Boss Attacks",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 11,
+      "id": "DDB-BAT-CORE-012",
+      "origin": "existing",
+      "category": "Boss Attack",
+      "folder": "boss-attacks",
+      "baseline": {
+        "name": "Hundred-Handed Drumbeat",
+        "cost": "—",
+        "focus": "—",
+        "stats": {
+          "Attack Power": "3"
+        },
+        "zone": "Mid",
+        "timing": "—",
+        "rules": "Resolve as a normal Attack. If this Attack is Blocked, the Boss's next Boss Attack gets +1 Attack Power.",
+        "flavor": "One fist is a warning. The other ninety-nine are a scheduling problem.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-BA012",
+        "artFile": "ddb-bat-core-012__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-BAT-CORE-012",
+        "sourceCategory": "Boss Attack",
+        "name": "Triplicate Impact Notice",
+        "type": "Boss Attack",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Turn / scheduled Attack",
+        "power": 2,
+        "zone": "Mid",
+        "rules": "On Hit, the target's controller reveals their hand and discards 1 Defense from it, if able. They choose which Defense.",
+        "triggerLabel": "ON HIT: SHOW THE PACKET",
+        "limitLabel": "ONE DEFENSE DISCARDED",
+        "rail": [
+          {
+            "label": "Power",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "tags": [
+          "Boss Arsenal",
+          "Mid",
+          "Reveal",
+          "Discard"
+        ],
+        "archetypes": [
+          "Anti-Guard Stockpile",
+          "Information Pressure"
+        ],
+        "flavor": "The impact report requires a copy of your remaining objections.",
+        "decision": "Protect a hand rich in Defenses with a full Block, or select the least valuable guard to surrender after a Hit.",
+        "weakness": "No Attack, Kata or Item can be discarded by this rider. An empty or Defense-free hand loses no card, and the low base Power is easier to Block.",
+        "ruling": "Resolve the reveal and forced discard after actual HP loss, within the current effect. Starter Guards count as Defenses; Defense Practice cannot be selected because it is not in hand. The defending player chooses, never the Boss. Revealing is not playing and gives no Focus or XP.",
+        "example": "After a 1-HP Hit, the defender reveals an Attack, a Kata and High Guard. High Guard is the only Defense, so it is discarded. With two Defenses, the player would choose one and keep the other.",
+        "artMode": "scene",
+        "artCastIds": [
+          "ILL-FORM",
+          "ILL-BOB"
+        ],
+        "artBrief": "The anonymous form lands a gentle padded Mid palm into Bob's practice pad while unfolding Bob's previously concealed packet into a three-panel blank triplicate fan. One blue guard sheet slips into an outgoing tray; two differently shaped forms remain. Tactile manila/slate/brick-red paper and felt, heavy soft shadows; no lettering, UI, frame, or Boss portrait.",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/bosses/ddb-bat-core-012_hundred-handed-drumbeat.webp",
+      "originalImageSha256": "8f08906a91f26d444c56d8f4a18bb2342bafc73922a7ffc6de11154188021164",
+      "oldPng": "output/originals/DDB-BAT-CORE-012__hundred-handed-drumbeat__original.png",
+      "newPng": "output/rebuilt/DDB-BAT-CORE-012__triplicate-impact-notice__new.png",
+      "comparisonPng": "output/comparisons/DDB-BAT-CORE-012__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Boss Attacks",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 12,
+      "id": "DDB-BAT-CORE-013",
+      "origin": "existing",
+      "category": "Boss Attack",
+      "folder": "boss-attacks",
+      "baseline": {
+        "name": "Iron Horse Body Blow",
+        "cost": "—",
+        "focus": "—",
+        "stats": {
+          "Attack Power": "3"
+        },
+        "zone": "Mid",
+        "timing": "—",
+        "rules": "Resolve as a normal Attack. If this Attack Hits, the target cannot use Tempo Advantage on its next turn.",
+        "flavor": "The Boss turns momentum into a blunt instrument and then files the paperwork later.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-BA013",
+        "artFile": "ddb-bat-core-013__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-BAT-CORE-013",
+        "sourceCategory": "Boss Attack",
+        "name": "Delivery-Window Body Check",
+        "type": "Boss Attack",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Turn / scheduled Attack",
+        "power": 3,
+        "zone": "Mid",
+        "rules": "On declaration, if the target's controller has not begun a turn this round, this strike gets +2 Attack Power.",
+        "triggerLabel": "BEFORE YOUR APPOINTMENT",
+        "limitLabel": "CHECK ON DECLARATION; MAX +2",
+        "rail": [
+          {
+            "label": "Power",
+            "value": 3,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "tags": [
+          "Boss Arsenal",
+          "Mid",
+          "Initiative",
+          "Pressure"
+        ],
+        "archetypes": [
+          "Fast Boss",
+          "Initiative Preparation"
+        ],
+        "flavor": "Your parcel arrived before you were ready to receive it.",
+        "decision": "Use the hand you saved from the previous round to cover an early delivery; future Speed investment can move your actual turn ahead of this check next round.",
+        "weakness": "Once the targeted player begins their turn, the bonus is unavailable for the rest of that round. It cannot move the Boss in locked initiative.",
+        "ruling": "Record whether that player's Initiate has begun this round. An off-turn Reversal does not count as taking a turn. A tag changes the active fighter but not the player's turn record. Lock the +2 at declaration before Reactions.",
+        "example": "The Boss acts before you. Power 3 + Profile ATK 2 + Mini-Boss bonus 1 + early-delivery bonus 2 = 8. Against your co-op partner who already took a turn, the same card would total 6.",
+        "artMode": "scene",
+        "artCastIds": [
+          "ILL-ALICE",
+          "ILL-FORM"
+        ],
+        "artBrief": "Alice has only one sleeve properly on as the anonymous form rolls a padded parcel counter into her Mid practice pad. An unopened blank appointment envelope dangles from the door behind her. Strong side-on body check, unmistakable surprised preparation, ivory/slate-teal and ochre layered paper/felt with heavy soft shadows; no lettering, UI, frame, or playable-fighter likeness.",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/bosses/ddb-bat-core-013_iron-horse-body-blow.webp",
+      "originalImageSha256": "edc954f8abb6c8209b81190e5dac21681ff449a5cf7e307b1488d68532c99166",
+      "oldPng": "output/originals/DDB-BAT-CORE-013__iron-horse-body-blow__original.png",
+      "newPng": "output/rebuilt/DDB-BAT-CORE-013__delivery-window-body-check__new.png",
+      "comparisonPng": "output/comparisons/DDB-BAT-CORE-013__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Boss Attacks",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 13,
+      "id": "DDB-BAT-CORE-014",
+      "origin": "existing",
+      "category": "Boss Attack",
+      "folder": "boss-attacks",
+      "baseline": {
+        "name": "Kneequake Stampede",
+        "cost": "—",
+        "focus": "—",
+        "stats": {
+          "Attack Power": "2"
+        },
+        "zone": "Low",
+        "timing": "—",
+        "rules": "Resolve as a normal Attack. If this Attack Hits, the target cannot use Tempo Advantage on its next turn.",
+        "flavor": "The Boss attacks below the guard and above the panic threshold.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-BA014",
+        "artFile": "ddb-bat-core-014__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-BAT-CORE-014",
+        "sourceCategory": "Boss Attack",
+        "name": "Queue-Rope Sweep",
+        "type": "Boss Attack",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Turn / scheduled Attack",
+        "power": 2,
+        "zone": "Low",
+        "rules": "On Hit, the target cannot voluntarily tag at their controller's next Initiate. Remove this restriction after that Initiate.",
+        "triggerLabel": "ON HIT: HOLD YOUR PLACE",
+        "limitLabel": "ONE INITIATE; NO STACKING",
+        "rail": [
+          {
+            "label": "Power",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Low",
+            "role": "zone"
+          }
+        ],
+        "tags": [
+          "Boss Arsenal",
+          "Low",
+          "Tag Pressure",
+          "Temporary"
+        ],
+        "archetypes": [
+          "Roster Pressure",
+          "Anti-Rotation"
+        ],
+        "flavor": "Leaving the queue forfeits your appointment and possibly your ankles.",
+        "decision": "A wounded active fighter may need to Block this small sweep to preserve a planned escape at the next Initiate.",
+        "weakness": "It stops only one voluntary Initiate tag by the affected fighter. KO replacement, explicit tags at other timings, and a conscious bench remain governed by their normal rules.",
+        "ruling": "Put one marker on the original target, not on its player's roster. Reapplication before the next Initiate does not add more skipped tags. If that fighter is already benched, another active fighter may tag normally. The marker expires after that controller's next Initiate even on the bench; KO clears it normally.",
+        "example": "The active fighter takes 1 HP and gains the queue marker. At their next Initiate they cannot use the normal voluntary tag, then remove the marker. A KO before that turn still causes normal replacement.",
+        "artMode": "scene",
+        "artCastIds": [
+          "ILL-BOB"
+        ],
+        "artBrief": "A low velvet queue rope loops gently around Bob's forward ankle just as he tries to step toward an empty bench. The rope's brass stanchion is absurdly tiny, making his solemn inability to leave funnier. One readable low foot entanglement, Bob's red/navy/ivory master, tactile paper and felt with deep soft shadows; no writing, UI, frame, or roster fighter.",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/bosses/ddb-bat-core-014_kneequake-stampede.webp",
+      "originalImageSha256": "efc6647f5694af6ab6ce6eadbb232ee044f65d9025c84ce97c6fdfad3a027547",
+      "oldPng": "output/originals/DDB-BAT-CORE-014__kneequake-stampede__original.png",
+      "newPng": "output/rebuilt/DDB-BAT-CORE-014__queue-rope-sweep__new.png",
+      "comparisonPng": "output/comparisons/DDB-BAT-CORE-014__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Boss Attacks",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 14,
+      "id": "DDB-BAT-CORE-015",
+      "origin": "existing",
+      "category": "Boss Attack",
+      "folder": "boss-attacks",
+      "baseline": {
+        "name": "Leg-Sweeping Guillotine",
+        "cost": "—",
+        "focus": "—",
+        "stats": {
+          "Attack Power": "3"
+        },
+        "zone": "Low",
+        "timing": "—",
+        "rules": "Resolve as a normal Attack. If this Attack Hits, the target's next Attack this round has −1 Attack Power.",
+        "flavor": "A low sweep with the emotional subtlety of a falling piano.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-BA015",
+        "artFile": "ddb-bat-core-015__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-BAT-CORE-015",
+        "sourceCategory": "Boss Attack",
+        "name": "Floor-Plan Guillotine",
+        "type": "Boss Attack",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Turn / scheduled Attack",
+        "power": 3,
+        "zone": "Low",
+        "rules": "If the previous Boss Attack this Boss Turn was declared High, this strike gets +2 Attack Power. Otherwise, it has Piercing 1.",
+        "triggerLabel": "AFTER HIGH / OTHERWISE",
+        "limitLabel": "ONE BRANCH; ONE STRIKE",
+        "rail": [
+          {
+            "label": "Power",
+            "value": 3,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Low",
+            "role": "zone"
+          }
+        ],
+        "tags": [
+          "Boss Arsenal",
+          "Low",
+          "Sequence",
+          "Piercing"
+        ],
+        "archetypes": [
+          "High-Low Sequence",
+          "Armor Pressure"
+        ],
+        "flavor": "The ceiling inspection was a distraction. The floor plan has teeth.",
+        "decision": "After a High Boss Attack, hold a strong Low answer for the possible follow-through; otherwise expect a smaller seam-cutting threat.",
+        "weakness": "It never receives both its +2 and its own Piercing 1. A first Attack has no previous High and uses only the Piercing branch.",
+        "ruling": "Use the most recent earlier scheduled Boss Attack's declared zone during this same Boss Turn. Arsenal Defenses and Techniques between Attacks do not change that record. A player Reversal is not a Boss Attack. Later zone changes do not rewrite the recorded declaration; other named sources can still grant their own modifiers.",
+        "example": "A High Attack has just resolved. This Low card totals Power 3 + ATK 3 + Final Boss bonus 2 + sequence 2 = 10, without its own Piercing. As the first Attack, it would total 8 with Piercing 1.",
+        "artMode": "scene",
+        "artCastIds": [
+          "ILL-FORM",
+          "ILL-DUMMY"
+        ],
+        "artBrief": "The anonymous form rolls a stiff blank floor-plan tube horizontally under the square paper dummy while a harmless dangling ceiling tile draws the dummy's punched eyes upward. Strong diagonal from high distraction to low sweep, dummy remains on its post and square base with no limbs. Tactile manila/charcoal/red paper/felt, heavy soft shadows; no text, UI, frame, or Boss likeness.",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/bosses/ddb-bat-core-015_leg-sweeping-guillotine.webp",
+      "originalImageSha256": "7383931ec6a9fc0291036f139438f55fbf7c92cb8c9240c8407408807f2fe79b",
+      "oldPng": "output/originals/DDB-BAT-CORE-015__leg-sweeping-guillotine__original.png",
+      "newPng": "output/rebuilt/DDB-BAT-CORE-015__floor-plan-guillotine__new.png",
+      "comparisonPng": "output/comparisons/DDB-BAT-CORE-015__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Boss Attacks",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 15,
+      "id": "DDB-BAT-CORE-016",
+      "origin": "existing",
+      "category": "Boss Attack",
+      "folder": "boss-attacks",
+      "baseline": {
+        "name": "Meteor Fist",
+        "cost": "—",
+        "focus": "—",
+        "stats": {
+          "Attack Power": "4"
+        },
+        "zone": "High",
+        "timing": "—",
+        "rules": "Resolve as a normal Attack. If this Attack Hits, the target's active Character gets −1 Speed until the next Honor Phase.",
+        "flavor": "It comes down from the heavens, the rafters, or just an alarmingly high chair.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-BA016",
+        "artFile": "ddb-bat-core-016__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-BAT-CORE-016",
+        "sourceCategory": "Boss Attack",
+        "name": "Meteorology Stapler",
+        "type": "Boss Attack",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Turn / scheduled Attack",
+        "power": 4,
+        "zone": "High",
+        "rules": "After this strike resolves, the Boss gets -1 DEF until the next Honor (minimum 0). This penalty does not stack across copies.",
+        "triggerLabel": "AFTER THE DOWNSWING",
+        "limitLabel": "ONE OPEN SEAM UNTIL HONOR",
+        "rail": [
+          {
+            "label": "Power",
+            "value": 4,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "High",
+            "role": "zone"
+          }
+        ],
+        "tags": [
+          "Boss Arsenal",
+          "High",
+          "Heavy Strike",
+          "Vulnerability"
+        ],
+        "archetypes": [
+          "Risky Offense",
+          "Counter Opportunity"
+        ],
+        "flavor": "A falling stapler produces a short, highly localized weather event.",
+        "decision": "Meet the heavy overhead swing, then exploit the open stance with your unused normal Reversal or a later Attack.",
+        "weakness": "The Boss exposes itself even if the strike is Blocked. The DEF reduction benefits every player Attack while it lasts.",
+        "ruling": "Apply the penalty as after-attack text before a normal Reversal. It changes Profile DEF, not a face-up Guard's Guard value, and never creates negative DEF. Reapplication refreshes the same -1 marker to next Honor. A KO-causing swing still finishes this text before replacing its target.",
+        "example": "The Boss has DEF 3. Its overhead strike is Blocked; DEF becomes 2. A normal Reversal totaling 5 now deals 3 before any matching Boss Guard, rather than 2. At Honor the penalty ends.",
+        "artMode": "scene",
+        "artCastIds": [
+          "ILL-FORM",
+          "ILL-ALICE"
+        ],
+        "artBrief": "A featureless form overcommits to a huge overhead padded stapler swing toward Alice's raised practice pad. The form's long open side is visibly exposed under the lifted elbow, while a tiny cloud of blank paper stars follows the stapler. No injury. Tactile ivory, slate-teal and brick-red Material paper/felt, heavy soft shadows; no words, UI, frame, or playable fighter.",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/bosses/ddb-bat-core-016_meteor-fist.webp",
+      "originalImageSha256": "5bb70e1a8fcfabe5c48081c0ca73303a9a792792305ed25d91ec84bfe2732fd2",
+      "oldPng": "output/originals/DDB-BAT-CORE-016__meteor-fist__original.png",
+      "newPng": "output/rebuilt/DDB-BAT-CORE-016__meteorology-stapler__new.png",
+      "comparisonPng": "output/comparisons/DDB-BAT-CORE-016__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Boss Attacks",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 16,
+      "id": "DDB-BAT-CORE-017",
+      "origin": "existing",
+      "category": "Boss Attack",
+      "folder": "boss-attacks",
+      "baseline": {
+        "name": "Railroad Roundhouse",
+        "cost": "—",
+        "focus": "—",
+        "stats": {
+          "Attack Power": "3"
+        },
+        "zone": "Mid",
+        "timing": "—",
+        "rules": "Resolve as a normal Attack. If this Attack Hits, the target discards 1 card.",
+        "flavor": "The Boss swings once and sends the entire train schedule into the discard pile.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-BA017",
+        "artFile": "ddb-bat-core-017__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-BAT-CORE-017",
+        "sourceCategory": "Boss Attack",
+        "name": "Parallel-Track Roundhouse",
+        "type": "Boss Attack",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Turn / scheduled Attack",
+        "power": 3,
+        "zone": "Mid",
+        "rules": "On Hit, deal 1 direct damage to each other active player fighter. Benched fighters are unaffected.",
+        "triggerLabel": "ON HIT: ADJACENT TRACK",
+        "limitLabel": "ONE DIRECT HP PER OTHER ACTIVE FIGHTER",
+        "rail": [
+          {
+            "label": "Power",
+            "value": 3,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "tags": [
+          "Boss Arsenal",
+          "Mid",
+          "Spin",
+          "Direct Damage",
+          "Co-op"
+        ],
+        "archetypes": [
+          "Co-op Pressure",
+          "Team Protection"
+        ],
+        "flavor": "The train is on time in both directions. Neither direction is comfortable.",
+        "decision": "The targeted player can protect their partner by Blocking the strike; co-op may spend a stronger Defense to avoid the extra team HP loss.",
+        "weakness": "A Block prevents every splash. Solo has no other active player fighter to damage, and the bench is always outside this rider.",
+        "ruling": "The original target is excluded. This rider is global direct HP loss to the other active player fighters: it does not target them or open another Defense window, and Armor, Guard and Barrier do not absorb it. Finish all resulting KOs from this effect before replacement and victory checks.",
+        "example": "In two-player co-op the target loses 2 HP to the Mid strike. Their partner's active fighter then loses 1 HP directly, even with Barrier; both benches are untouched. A full Block would leave the partner unharmed.",
+        "artMode": "scene",
+        "artCastIds": [
+          "ILL-FORM",
+          "ILL-ALICE",
+          "ILL-BOB"
+        ],
+        "artBrief": "The anonymous form performs one broad padded roundhouse into Alice's Mid pad, and its trailing harmless rolled timetable knocks a single paper cup out of Bob's hand on the adjacent floor lane. Two parallel floor strips make the co-op splash clear. Distinct correct Alice and Bob masters, tactile paper/felt and heavy shadows; no text, UI, frame, or named Boss.",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/bosses/ddb-bat-core-017_railroad-roundhouse.webp",
+      "originalImageSha256": "8dc53b4ae4ce9cb1bfca513ff0642e9a0951c4249e64de850f5a339a5a60aac0",
+      "oldPng": "output/originals/DDB-BAT-CORE-017__railroad-roundhouse__original.png",
+      "newPng": "output/rebuilt/DDB-BAT-CORE-017__parallel-track-roundhouse__new.png",
+      "comparisonPng": "output/comparisons/DDB-BAT-CORE-017__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Boss Attacks",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 17,
+      "id": "DDB-BAT-CORE-018",
+      "origin": "existing",
+      "category": "Boss Attack",
+      "folder": "boss-attacks",
+      "baseline": {
+        "name": "Ribcage Rattler",
+        "cost": "—",
+        "focus": "—",
+        "stats": {
+          "Attack Power": "2"
+        },
+        "zone": "Mid",
+        "timing": "—",
+        "rules": "Resolve as a normal Attack. If this Attack Hits, the target's next Defense card provides −1 Defense.",
+        "flavor": "A body shot so deep it briefly introduces itself to the target's ancestors.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-BA018",
+        "artFile": "ddb-bat-core-018__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-BAT-CORE-018",
+        "sourceCategory": "Boss Attack",
+        "name": "Accordion-Rib Compression",
+        "type": "Boss Attack",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Turn / scheduled Attack",
+        "power": 2,
+        "zone": "Mid",
+        "rules": "On Hit, apply 1 Paper Cut (max 2; until end of the target controller's next turn). On each actual Attack card play, that fighter loses HP equal to its stacks, then removes 1 stack; continue only if conscious.",
+        "triggerLabel": "ON HIT: PAPER CUT",
+        "limitLabel": "MAX 2 STACKS; ATTACK PLAYS ONLY",
+        "rail": [
+          {
+            "label": "Power",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "tags": [
+          "Boss Arsenal",
+          "Mid",
+          "Paper Cut",
+          "Status"
+        ],
+        "archetypes": [
+          "Anti-Swarm",
+          "Attack Timing"
+        ],
+        "flavor": "The accordion folder has remembered that every fold is an edge.",
+        "decision": "Block the compression, cleanse the token, pay its bounded HP tax to attack, or spend the next turn on non-Attack actions.",
+        "weakness": "Defenses and Katas pay no Paper Cut tax. Repeated strikes from one card do not pay again, and the status expires normally.",
+        "ruling": "Use the shared Paper Cut definition: the HP loss occurs on an actual Attack card play, including a normal Reversal, and is direct status loss rather than a general play cost. Two stacks can cost at most 2 then 1 HP over two plays. Reapplication refreshes expiry. A KO from the tax stops the Attack as specified by the shared rule.",
+        "example": "The fighter has 2 Paper Cut stacks. Playing an Attack loses 2 HP and removes one stack. If still conscious the Attack continues; its repeat strike pays nothing. The next actual Attack card loses 1 HP and clears the status.",
+        "artMode": "scene",
+        "artCastIds": [
+          "ILL-FORM",
+          "ILL-BOB"
+        ],
+        "artBrief": "An anonymous form compresses a harmless accordion folder into Bob's padded Mid target so its many crisp paper ribs spring outward. Bob studies one tiny nick in a separate practice sheet with exaggerated concern; show no blood or injured skin. Red/navy Bob, manila ribs and restrained charcoal, tactile paper/felt with heavy soft shadows; no lettering, UI, frame, or fighter reuse.",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/bosses/ddb-bat-core-018_ribcage-rattler.webp",
+      "originalImageSha256": "078323a602d7626007a1c7538d30a431cfd3df9fe59d2f35ee4afdd8370af70e",
+      "oldPng": "output/originals/DDB-BAT-CORE-018__ribcage-rattler__original.png",
+      "newPng": "output/rebuilt/DDB-BAT-CORE-018__accordion-rib-compression__new.png",
+      "comparisonPng": "output/comparisons/DDB-BAT-CORE-018__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Boss Attacks",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 18,
+      "id": "DDB-BAT-CORE-019",
+      "origin": "existing",
+      "category": "Boss Attack",
+      "folder": "boss-attacks",
+      "baseline": {
+        "name": "Skybreaker Elbow",
+        "cost": "—",
+        "focus": "—",
+        "stats": {
+          "Attack Power": "3"
+        },
+        "zone": "High",
+        "timing": "—",
+        "rules": "Resolve as a normal Attack. If this Attack Hits, the target discards 1 card.",
+        "flavor": "A perfectly legal elbow delivered with profoundly illegal enthusiasm.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-BA019",
+        "artFile": "ddb-bat-core-019__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-BAT-CORE-019",
+        "sourceCategory": "Boss Attack",
+        "name": "Elevator-Door Elbow",
+        "type": "Boss Attack",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Turn / scheduled Attack",
+        "power": 3,
+        "zone": "High",
+        "rules": "Piercing 1. If this strike is Blocked, the Boss loses 1 HP as direct damage after the strike resolves.",
+        "triggerLabel": "PIERCING / IF BLOCKED",
+        "limitLabel": "ONE SELF-INFLICTED HP",
+        "rail": [
+          {
+            "label": "Power",
+            "value": 3,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "High",
+            "role": "zone"
+          }
+        ],
+        "tags": [
+          "Boss Arsenal",
+          "High",
+          "Elbow",
+          "Piercing",
+          "Self-Damage"
+        ],
+        "archetypes": [
+          "Risky Offense",
+          "Block Reward"
+        ],
+        "flavor": "The door reopened. The elbow filed a separate complaint.",
+        "decision": "Commit enough Guard to turn the armored-door breach into a guaranteed point of Boss HP loss, then consider the normal Reversal.",
+        "weakness": "A full Block rebounds the elbow even through Barrier. Its Piercing is only one Armor DEF and never removes ordinary Guard.",
+        "ruling": "Determine Block from actual HP loss after all modifiers, caps and Barrier. The one direct HP loss to the Boss bypasses its DEF, Boss Guard and Barrier and opens no new Attack window. Finish this after-attack text before any Reversal; a KO'd Boss is no longer a legal Reversal target.",
+        "example": "A total of 8 ignores 1 of the target's Armor 2. DEF 3 + remaining Armor 1 + Guard 4 still Blocks all 8. The Boss then loses 1 HP directly, regardless of its own Guard.",
+        "artMode": "scene",
+        "artCastIds": [
+          "ILL-FORM",
+          "ILL-ALICE"
+        ],
+        "artBrief": "The featureless form wedges a padded elbow through closing cardboard elevator doors toward Alice's High practice guard. Alice braces calmly; the doors pinch only the form's oversized foam elbow pad, sending a tiny paper spring backward. High contact remains clear. Ivory/slate-teal, navy and manila paper/felt, heavy soft shadows; no lettering, UI, frame, or playable fighter.",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/bosses/ddb-bat-core-019_skybreaker-elbow.webp",
+      "originalImageSha256": "53bc4c53df4fe1b412ffef4b9a98a6464405c2ff2265f96c02aa4daf755f0e28",
+      "oldPng": "output/originals/DDB-BAT-CORE-019__skybreaker-elbow__original.png",
+      "newPng": "output/rebuilt/DDB-BAT-CORE-019__elevator-door-elbow__new.png",
+      "comparisonPng": "output/comparisons/DDB-BAT-CORE-019__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Boss Attacks",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    },
+    {
+      "index": 19,
+      "id": "DDB-BAT-CORE-020",
+      "origin": "existing",
+      "category": "Boss Attack",
+      "folder": "boss-attacks",
+      "baseline": {
+        "name": "Thunderclap Shoulder",
+        "cost": "—",
+        "focus": "—",
+        "stats": {
+          "Attack Power": "2"
+        },
+        "zone": "High",
+        "timing": "—",
+        "rules": "Resolve as a normal Attack. If this Attack Hits, the target's next Defense card provides −1 Defense.",
+        "flavor": "The Boss turns a shoulder check into a thunderstorm with paperwork.",
+        "row": null,
+        "workbookTestVersionNote": null
+      },
+      "card": {
+        "id": "PF-BA020",
+        "artFile": "ddb-bat-core-020__art-v1.png",
+        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "sourceCatalogId": "DDB-BAT-CORE-020",
+        "sourceCategory": "Boss Attack",
+        "name": "Lunch-Bell Shoulder",
+        "type": "Boss Attack",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Turn / scheduled Attack",
+        "power": 2,
+        "zone": "High",
+        "rules": "On declaration, if the target's controller has 3 or fewer cards in hand, this strike gets +2 Attack Power. On Hit, that player draws 1 card.",
+        "triggerLabel": "SMALL HAND / ON HIT",
+        "limitLabel": "MAX +2; ONE COMPENSATION DRAW",
+        "rail": [
+          {
+            "label": "Power",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "High",
+            "role": "zone"
+          }
+        ],
+        "tags": [
+          "Boss Arsenal",
+          "High",
+          "Hand Pressure",
+          "Draw"
+        ],
+        "archetypes": [
+          "Attrition Check",
+          "Compensated Threat"
+        ],
+        "flavor": "You have been released for lunch by force.",
+        "decision": "A shrinking hand attracts a harder check, but taking a Hit replenishes one option. Decide whether the HP trade is worth saving a remaining guard.",
+        "weakness": "A four-card hand avoids the bonus at declaration. Every actual Hit gives the defender one real draw, even without the power bonus.",
+        "ruling": "Lock the hand-size bonus before Reactions. The draw is mandatory after-hit text and uses normal reshuffling only if needed; it is not a new hand refill or a Boss draw. Complete it before resolving a KO replacement. A Block grants no compensation draw.",
+        "example": "With 3 cards in hand, the target faces Power 2 + ATK 3 + Mini-Boss 1 + bonus 2 = 8. They play Guard 3 with DEF 3, take 2 HP, then draw one: their hand goes from 3 to 2 to 3.",
+        "artMode": "scene",
+        "artCastIds": [
+          "ILL-BOB",
+          "ILL-FORM"
+        ],
+        "artBrief": "The anonymous form bumps Bob's upper padded shoulder as a tiny desk lunch bell tips over. Bob's nearly empty hand holds a single blank form; a fresh folded lunch napkin sails toward his free hand as comic compensation. Clearly a controlled shoulder check, Bob's red/navy/ivory master, tactile paper/felt and heavy soft shadows; no words, UI, frame, or Boss cameo.",
+        "parentReviewPending": false,
+        "mechanicsReviewPending": true
+      },
+      "originalImage": "app/assets/cards/bosses/ddb-bat-core-020_thunderclap-shoulder.webp",
+      "originalImageSha256": "25d121e0e512ee23b58e96879aeb57d5a76fd5a90ed01b10b09db2e747cfe79c",
+      "oldPng": "output/originals/DDB-BAT-CORE-020__thunderclap-shoulder__original.png",
+      "newPng": "output/rebuilt/DDB-BAT-CORE-020__lunch-bell-shoulder__new.png",
+      "comparisonPng": "output/comparisons/DDB-BAT-CORE-020__comparison.png",
+      "retune": null,
+      "artReady": false,
+      "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
+      "categoryLabel": "Boss Attacks",
+      "pngReady": false,
+      "renderFingerprint": null,
+      "baselineReady": true
+    }
+  ],
+  "pngReady": 0
+}

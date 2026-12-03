@@ -1,0 +1,763 @@
+{
+  "id": "campaign-020",
+  "title": "Better Late Than Eternally Employed",
+  "status": "proposed",
+  "nodes": [
+    {
+      "id": "020-chapter-1",
+      "order": 1,
+      "title": "Yesterday's Reservation",
+      "opponentId": "DDB-CHR-CORE-039",
+      "scene": "Val has conflicting booking slips and needs Lee to deliver an original in the right order; a timed spar tests the schedule.",
+      "introLineId": "DDB-CHR-CORE-020-v3-091",
+      "victoryLineId": "DDB-CHR-CORE-020-v3-094",
+      "defeatLineId": "DDB-CHR-CORE-020-v3-097",
+      "requiresNode": null,
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "020-chapter-1",
+        "preMatch": [
+          {
+            "id": "020-chapter-1-setup",
+            "kind": "narration",
+            "text": "Val lays conflicting time slips beside a single working clock.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "020-chapter-1-opponent-intro",
+            "kind": "dialogue",
+            "text": "Lee, if Tuesday has two Tuesdays, I am not paying rent twice.",
+            "speakerId": "DDB-CHR-CORE-039",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "020-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "020-chapter-1-hero-intro",
+            "kind": "dialogue",
+            "text": "Val, I promise I'm only late in one of these timelines.",
+            "speakerId": "DDB-CHR-CORE-020",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-020-v3-091",
+            "delivery": "spoken"
+          },
+          {
+            "id": "020-chapter-1-opponent-followup",
+            "kind": "dialogue",
+            "text": "If you ring a bell for yesterday again, I am booking the past as a separate venue.",
+            "speakerId": "DDB-CHR-CORE-039",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "020-chapter-1",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "020-chapter-1-hero-victory",
+            "kind": "dialogue",
+            "text": "One route, one deadline. No more imaginary errands.",
+            "speakerId": "DDB-CHR-CORE-020",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-020-v3-094",
+            "delivery": "spoken"
+          },
+          {
+            "id": "020-chapter-1-opponent-victory",
+            "kind": "dialogue",
+            "text": "Good. We found the actual appointment before it fossilized.",
+            "speakerId": "DDB-CHR-CORE-039",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "020-chapter-1",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "020-chapter-1-hero-payoff",
+            "kind": "dialogue",
+            "text": "One original time stamp! For a second there I thought I was going to have to apologize to a weekday.",
+            "speakerId": "DDB-CHR-CORE-020",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "020-chapter-1",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "020-chapter-1-advance",
+            "kind": "action",
+            "text": "They isolate the actual booking and discard the duplicate reminders.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "020-chapter-1-hero-defeat",
+            "kind": "dialogue",
+            "text": "I'll take the later slot. I'm done apologizing for physics.",
+            "speakerId": "DDB-CHR-CORE-020",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-020-v3-097",
+            "delivery": "spoken"
+          },
+          {
+            "id": "020-chapter-1-opponent-defeat",
+            "kind": "dialogue",
+            "text": "Come back to the clock. The schedule can wait for you for once.",
+            "speakerId": "DDB-CHR-CORE-039",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "020-chapter-1",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "020-chapter-2"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "020-chapter-1",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "020-chapter-2",
+      "order": 2,
+      "title": "The Last Bus",
+      "opponentId": "DDB-CHR-CORE-017",
+      "scene": "Joe is trapped on the duplicate night shift; Lee gives him the closing bell and challenges him to practice leaving on time.",
+      "introLineId": "DDB-CHR-CORE-020-v3-092",
+      "victoryLineId": "DDB-CHR-CORE-020-v3-095",
+      "defeatLineId": "DDB-CHR-CORE-020-v3-098",
+      "requiresNode": "020-chapter-1",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "020-chapter-2",
+        "preMatch": [
+          {
+            "id": "020-chapter-2-setup",
+            "kind": "narration",
+            "text": "Joe waits by the exit with a mop he cannot legally put down.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "020-chapter-2-opponent-intro",
+            "kind": "dialogue",
+            "text": "I can't leave until the closing bell. Apparently the bell is on salary.",
+            "speakerId": "DDB-CHR-CORE-017",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "020-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "020-chapter-2-hero-intro",
+            "kind": "dialogue",
+            "text": "Joe, I'm not fetching another form after closing. You want coffee on the bus?",
+            "speakerId": "DDB-CHR-CORE-020",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-020-v3-092",
+            "delivery": "spoken"
+          },
+          {
+            "id": "020-chapter-2-opponent-followup",
+            "kind": "dialogue",
+            "text": "Lee, the floor's clean. The door's open. Run toward the one that isn't metaphorical.",
+            "speakerId": "DDB-CHR-CORE-017",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "020-chapter-2",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "020-chapter-2-hero-victory",
+            "kind": "dialogue",
+            "text": "Ding! Clock out! You're not a piece of the building.",
+            "speakerId": "DDB-CHR-CORE-020",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-020-v3-095",
+            "delivery": "spoken"
+          },
+          {
+            "id": "020-chapter-2-opponent-victory",
+            "kind": "dialogue",
+            "text": "Finally. I'll ring it myself if I have to put it on the mop.",
+            "speakerId": "DDB-CHR-CORE-017",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "020-chapter-2",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "020-chapter-2-hero-payoff",
+            "kind": "dialogue",
+            "text": "Joe, you have no idea how good it feels to be late for something that actually hasn't happened yet.",
+            "speakerId": "DDB-CHR-CORE-020",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "020-chapter-2",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "020-chapter-2-advance",
+            "kind": "action",
+            "text": "Lee hands Joe the closing bell so the worker can control his own shift.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "020-chapter-2-hero-defeat",
+            "kind": "dialogue",
+            "text": "Fine, old man. I'm staying until you hand me the keys.",
+            "speakerId": "DDB-CHR-CORE-020",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-020-v3-098",
+            "delivery": "spoken"
+          },
+          {
+            "id": "020-chapter-2-opponent-defeat",
+            "kind": "dialogue",
+            "text": "We'll try again, kid. No bus should be a boss fight.",
+            "speakerId": "DDB-CHR-CORE-017",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "020-chapter-2",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "020-chapter-3"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "020-chapter-2",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "020-chapter-3",
+      "order": 3,
+      "title": "A Two-Minute Miracle",
+      "opponentId": "DDB-CHR-CORE-039",
+      "scene": "Val approves a buffer between events and Lee gets a chance to leave without another summons. The final match is an exhibition with an explicit end time.",
+      "introLineId": "DDB-CHR-CORE-020-v3-093",
+      "victoryLineId": "DDB-CHR-CORE-020-v3-096",
+      "defeatLineId": "DDB-CHR-CORE-020-v3-099",
+      "requiresNode": "020-chapter-2",
+      "outcome": "Victory advances; defeat plays the encounter-specific response and allows retry. No mechanical changes.",
+      "script": {
+        "imageId": "020-chapter-3",
+        "preMatch": [
+          {
+            "id": "020-chapter-3-setup",
+            "kind": "narration",
+            "text": "Val checks the new buffer time. There is a whole two-minute gap. Lee regards it as a luxury holiday.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "narrator_caption"
+          },
+          {
+            "id": "020-chapter-3-opponent-intro",
+            "kind": "dialogue",
+            "text": "You are not booked for the next two minutes. I checked every version of the universe.",
+            "speakerId": "DDB-CHR-CORE-039",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "020-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "020-chapter-3-hero-intro",
+            "kind": "dialogue",
+            "text": "Val, if that clock runs backward, I'm putting it in the bin.",
+            "speakerId": "DDB-CHR-CORE-020",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-020-v3-093",
+            "delivery": "spoken"
+          },
+          {
+            "id": "020-chapter-3-opponent-followup",
+            "kind": "dialogue",
+            "text": "I have found the fake event. Let's check the final time stamp before I cross it out with immense personal satisfaction.",
+            "speakerId": "DDB-CHR-CORE-039",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "preMatch",
+            "campaignNodeId": "020-chapter-3",
+            "source": "new_v5_campaign_script"
+          }
+        ],
+        "victory": [
+          {
+            "id": "020-chapter-3-hero-victory",
+            "kind": "dialogue",
+            "text": "Two minutes to spare! Everybody out!",
+            "speakerId": "DDB-CHR-CORE-020",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-020-v3-096",
+            "delivery": "spoken"
+          },
+          {
+            "id": "020-chapter-3-opponent-victory",
+            "kind": "dialogue",
+            "text": "Go! Your bus isn't an opponent. Don't challenge the driver.",
+            "speakerId": "DDB-CHR-CORE-039",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "020-chapter-3",
+            "source": "new_v4_campaign_script"
+          },
+          {
+            "id": "020-chapter-3-hero-payoff",
+            "kind": "dialogue",
+            "text": "Look! I'm early! I should probably wait a few minutes so nobody suspects identity theft.",
+            "speakerId": "DDB-CHR-CORE-020",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "victory",
+            "campaignNodeId": "020-chapter-3",
+            "source": "new_v5_campaign_script"
+          },
+          {
+            "id": "020-chapter-3-advance",
+            "kind": "action",
+            "text": "The exhibition ends at the booked time, and Lee leaves for the bus.",
+            "speakerId": null,
+            "spoiler": true,
+            "delivery": "stage_direction"
+          }
+        ],
+        "defeat": [
+          {
+            "id": "020-chapter-3-hero-defeat",
+            "kind": "dialogue",
+            "text": "Good fight. I'm still catching that bus.",
+            "speakerId": "DDB-CHR-CORE-020",
+            "spoiler": true,
+            "sourceDialogueId": "DDB-CHR-CORE-020-v3-099",
+            "delivery": "spoken"
+          },
+          {
+            "id": "020-chapter-3-opponent-defeat",
+            "kind": "dialogue",
+            "text": "We can repeat tomorrow. Right now the buffer is still yours.",
+            "speakerId": "DDB-CHR-CORE-039",
+            "spoiler": true,
+            "delivery": "spoken",
+            "phase": "defeat",
+            "campaignNodeId": "020-chapter-3",
+            "source": "new_v4_campaign_script"
+          }
+        ],
+        "matchTransition": {
+          "onWin": {
+            "show": "victory",
+            "next": "020-ending"
+          },
+          "onLoss": {
+            "show": "defeat",
+            "next": "020-chapter-3",
+            "allowRetry": true,
+            "allowExit": true,
+            "commitProgress": false
+          }
+        }
+      }
+    }
+  ],
+  "openingLineId": "DDB-CHR-CORE-020-v3-090",
+  "endingLineId": "DDB-CHR-CORE-020-v3-100",
+  "reward": "Character foil (proposed; no gameplay bonus)",
+  "scriptVersion": 6,
+  "format": "linear_three_encounter_micro_campaign",
+  "contentStatus": "proposed_script_ready_for_review",
+  "estimatedPresentationSeconds": {
+    "opening": [
+      6,
+      12
+    ],
+    "preMatch": [
+      15,
+      25
+    ],
+    "victory": [
+      12,
+      22
+    ],
+    "defeat": [
+      6,
+      12
+    ],
+    "ending": [
+      6,
+      12
+    ],
+    "excludesCombat": true
+  },
+  "presentationPolicy": {
+    "advance": "tap_to_advance; optional auto-advance",
+    "skip": "allow skipping or replaying all story scenes",
+    "loss": "play defeat beats, then retry same node or exit; no irreversible story state change",
+    "match": "existing duel engine, no new combat rules, effects, unlocks or difficulty changes",
+    "sceneArt": "one still per bookend and encounter; reuse encounter still for intro, victory and defeat; no other art required",
+    "caption": "Narrator text and captions render in UI, never baked into image",
+    "mobile": "use object-fit contain; no hard crop; optional blurred fill behind letterbox"
+  },
+  "openingScene": {
+    "id": "020-opening",
+    "imageId": "020-opening",
+    "beats": [
+      {
+        "id": "020-opening-narration",
+        "kind": "narration",
+        "text": "Lee's bell rings by itself. The appointment it announces was apparently yesterday, next Thursday and five minutes ago.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "020-opening-hero",
+        "kind": "dialogue",
+        "text": "The closing notice says the next shift started last Thursday. Oh, for crying out loud.",
+        "speakerId": "DDB-CHR-CORE-020",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-020-v3-090",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "endingScene": {
+    "id": "020-ending",
+    "imageId": "020-ending",
+    "beats": [
+      {
+        "id": "020-ending-narration",
+        "kind": "narration",
+        "text": "Lee takes a seat on the last bus with two minutes to spare. The driver looks at his bell with professional dread.",
+        "speakerId": null,
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      },
+      {
+        "id": "020-ending-hero",
+        "kind": "dialogue",
+        "text": "Two minutes early. I might actually buy a lottery ticket.",
+        "speakerId": "DDB-CHR-CORE-020",
+        "spoiler": true,
+        "sourceDialogueId": "DDB-CHR-CORE-020-v3-100",
+        "delivery": "spoken"
+      }
+    ]
+  },
+  "artwork": [
+    {
+      "id": "020-opening",
+      "campaignId": "campaign-020",
+      "sceneType": "opening",
+      "title": "Opening",
+      "assetPath": "campaigns/020/020-opening.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "opening"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-020",
+          "name": "Late Bell Lee",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/late-bell-lee.webp",
+          "repositoryPath": "app/assets/fighters/late-bell-lee.webp",
+          "localFilename": "late-bell-lee.webp",
+          "gitBlobSha": "9bdf20aff62ba0d37419f982fedd34105f4fb2f6"
+        }
+      ],
+      "visualBrief": "Dojo entrance, blue-gi Lee holding brass bell, overlapping calendar pages and anxious expression.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Dojo entrance, blue-gi Lee holding brass bell, overlapping calendar pages and anxious expression.\n\nCOMPOSITION: Establishing narrative tableau that shows the initiating problem, with the protagonist as the focus. Visually readable without words.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Late Bell Lee: Brass handbell, blue gi, sweat drop, tucked appointment slip, sprinting posture. Bell is both official timing device and cursed object.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Clock cards, timestamp contradictions, a deadline that finally stops moving. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "020-chapter-1",
+      "campaignId": "campaign-020",
+      "sceneType": "encounter",
+      "title": "Yesterday's Reservation",
+      "assetPath": "campaigns/020/020-chapter-1.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-020",
+          "name": "Late Bell Lee",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/late-bell-lee.webp",
+          "repositoryPath": "app/assets/fighters/late-bell-lee.webp",
+          "localFilename": "late-bell-lee.webp",
+          "gitBlobSha": "9bdf20aff62ba0d37419f982fedd34105f4fb2f6"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-039",
+          "name": "Venue Val",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/venue-val.webp",
+          "repositoryPath": "app/assets/fighters/venue-val.webp",
+          "localFilename": "venue-val.webp",
+          "gitBlobSha": "ce5da3b7c4f1eae4f01341ff673d251f1bf6a5af"
+        }
+      ],
+      "visualBrief": "Scheduling desk, Val with floor plan and Lee with bell, clock and overlapping calendar slips.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Scheduling desk, Val with floor plan and Lee with bell, clock and overlapping calendar slips.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Late Bell Lee: Brass handbell, blue gi, sweat drop, tucked appointment slip, sprinting posture. Bell is both official timing device and cursed object.\n- Venue Val: Plum gi and teal belt, keys, ID badge, folded floor plan and three cards depicting an exit, traffic cone and refreshment table. An event coordinator weaponizing the room itself.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Clock cards, timestamp contradictions, a deadline that finally stops moving. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "020-chapter-2",
+      "campaignId": "campaign-020",
+      "sceneType": "encounter",
+      "title": "The Last Bus",
+      "assetPath": "campaigns/020/020-chapter-2.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-020",
+          "name": "Late Bell Lee",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/late-bell-lee.webp",
+          "repositoryPath": "app/assets/fighters/late-bell-lee.webp",
+          "localFilename": "late-bell-lee.webp",
+          "gitBlobSha": "9bdf20aff62ba0d37419f982fedd34105f4fb2f6"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-017",
+          "name": "Janitor Joe",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/janitor-joe.webp",
+          "repositoryPath": "app/assets/fighters/janitor-joe.webp",
+          "localFilename": "janitor-joe.webp",
+          "gitBlobSha": "f3a8d4f52bf789558cfddea306a7804ce50b714d"
+        }
+      ],
+      "visualBrief": "Evening exit corridor, Lee offering brass bell to uniformed Joe, keys and bus headlights outside.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Evening exit corridor, Lee offering brass bell to uniformed Joe, keys and bus headlights outside.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Late Bell Lee: Brass handbell, blue gi, sweat drop, tucked appointment slip, sprinting posture. Bell is both official timing device and cursed object.\n- Janitor Joe: Blue work uniform with JOE name tag, keys, rag, mop, boots, CLEAN HANDS / DIRTY FIGHTS sign. Not a monk in disguise.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Clock cards, timestamp contradictions, a deadline that finally stops moving. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "020-chapter-3",
+      "campaignId": "campaign-020",
+      "sceneType": "encounter",
+      "title": "A Two-Minute Miracle",
+      "assetPath": "campaigns/020/020-chapter-3.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "preMatch",
+        "victory",
+        "defeat"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-020",
+          "name": "Late Bell Lee",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/late-bell-lee.webp",
+          "repositoryPath": "app/assets/fighters/late-bell-lee.webp",
+          "localFilename": "late-bell-lee.webp",
+          "gitBlobSha": "9bdf20aff62ba0d37419f982fedd34105f4fb2f6"
+        },
+        {
+          "fighterId": "DDB-CHR-CORE-039",
+          "name": "Venue Val",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/venue-val.webp",
+          "repositoryPath": "app/assets/fighters/venue-val.webp",
+          "localFilename": "venue-val.webp",
+          "gitBlobSha": "ce5da3b7c4f1eae4f01341ff673d251f1bf6a5af"
+        }
+      ],
+      "visualBrief": "Dojo exit and practice mat, Val with calendar and Lee ready to leave, bus visible through doorway.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Dojo exit and practice mat, Val with calendar and Lee ready to leave, bus visible through doorway.\n\nCOMPOSITION: Wide two-character narrative tableau at the stated location, before the duel. Both fighters clearly visible in readable poses; props support the story. Keep expressions and positions neutral enough that the still can also accompany a victory or retry caption. No combat result depicted.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Late Bell Lee: Brass handbell, blue gi, sweat drop, tucked appointment slip, sprinting posture. Bell is both official timing device and cursed object.\n- Venue Val: Plum gi and teal belt, keys, ID badge, folded floor plan and three cards depicting an exit, traffic cone and refreshment table. An event coordinator weaponizing the room itself.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Clock cards, timestamp contradictions, a deadline that finally stops moving. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    },
+    {
+      "id": "020-ending",
+      "campaignId": "campaign-020",
+      "sceneType": "ending",
+      "title": "Ending",
+      "assetPath": "campaigns/020/020-ending.webp",
+      "status": "prompt_ready_image_not_generated",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "preferredFormat": "webp",
+      "alternateFormat": "png",
+      "reuseFor": [
+        "ending"
+      ],
+      "referenceFighters": [
+        {
+          "fighterId": "DDB-CHR-CORE-020",
+          "name": "Late Bell Lee",
+          "url": "https://raw.githubusercontent.com/NullableNinja/dojo-deckbuilder/a6744179d81c0d84ca58a904f60dd7340dce13f1/app/assets/fighters/late-bell-lee.webp",
+          "repositoryPath": "app/assets/fighters/late-bell-lee.webp",
+          "localFilename": "late-bell-lee.webp",
+          "gitBlobSha": "9bdf20aff62ba0d37419f982fedd34105f4fb2f6"
+        }
+      ],
+      "visualBrief": "Evening bus interior, Lee smiling in seat with brass bell, concerned driver silhouette, city lights.",
+      "prompt": "Create a single original 1920 × 1080 px (16:9) Paper-Fu campaign story illustration. Layered cut-paper and cardstock shapes, tactile matte texture, crisp silhouettes, restrained offset shadows, simple expressive faces, clean flat Material-inspired composition, dimensional paper layers, warm cinematic lighting and playful visual absurdity. Match the supplied original Dojo Deckbuilder fighter reference images exactly for silhouettes, faces, colors, clothing, accessories and anatomy. No redesign, no extra limbs, no real-world brands, no logos, no lettering, no speech bubbles, no subtitles, no UI, no gore. Use symbolic marks or blank paper for any documents or signs; the game renders all wording separately. Keep all key faces, props and bodies inside the central 76% of the frame with generous margins; composition must work on mobile in contain mode without cropping. Leave the bottom 23% low-detail for an optional dialogue panel. Export a full-bleed opaque image, WebP preferred (PNG acceptable).\n\nSCENE: Evening bus interior, Lee smiling in seat with brass bell, concerned driver silhouette, city lights.\n\nCOMPOSITION: Warm, ironic closing tableau emphasizing the changed situation and visual payoff. Keep the protagonist recognizable and the key prop prominent.\n\nCHARACTER REFERENCES (attach these exact original portraits before generation):\n- Late Bell Lee: Brass handbell, blue gi, sweat drop, tucked appointment slip, sprinting posture. Bell is both official timing device and cursed object.\n\nDeliver one finished background illustration, not a character sheet, collage, mockup or multi-panel comic.\n\nPRODUCTION NOTE: Optional illustration; campaign remains fully functional with existing fighter portraits and text. Generate one scene at a time only when assigned. Do not render the intertitle, UI, credits, or written dialogue into the image. Narrative presentation treatment: Clock cards, timestamp contradictions, a deadline that finally stops moving. Keep this a single illustration rather than a UI screenshot. Preserve the exact reference assets, and use no extra artwork for post-credits. Do not invent an additional squirrel or give Bobby or Davey limbs.",
+      "generationPriority": "deferred_optional",
+      "requiredForCampaign": false,
+      "fallback": "Use existing verified protagonist/opponent portraits, text card and a neutral Paper-Fu backdrop; no scene artwork needed to run.",
+      "generator": "generator_neutral (ChatGPT Image or other approved generator)"
+    }
+  ],
+  "scriptCounts": {
+    "encounters": 3,
+    "artPrompts": 5,
+    "newOpponentDialogue": 12,
+    "existingHeroDialogue": 11,
+    "totalDialogueCues": 26,
+    "narrativeCues": 8,
+    "totalBeats": 34,
+    "newHeroDialogue": 3
+  },
+  "rewardStatus": "Proposed character foil, no gameplay bonus; approval and implementation required.",
+  "presentation": {
+    "id": "presentation-020",
+    "style": "Clock cards, timestamp contradictions, a deadline that finally stops moving.",
+    "assetPolicy": "text_and_existing_portraits_first",
+    "useExistingSceneArt": true,
+    "requiredNewImages": 0,
+    "intertitles": {
+      "opening": "Time stamp: yesterday, apparently",
+      "nodes": {
+        "020-chapter-1": "Slot 1 · Yesterday's Reservation",
+        "020-chapter-2": "Slot 2 · The Last Bus",
+        "020-chapter-3": "Slot 3 · A Two-Minute Miracle"
+      },
+      "ending": "Two minutes early",
+      "postCredits": "Unscheduled nap."
+    },
+    "allowSkip": true,
+    "respectReducedMotion": true,
+    "mode": "shared_story_runner_theme",
+    "mechanicalEffect": false,
+    "templateId": "shift"
+  },
+  "postCredits": {
+    "id": "020-post-credits",
+    "unlock": {
+      "kind": "campaign_completed",
+      "fighterId": "DDB-CHR-CORE-020"
+    },
+    "optional": true,
+    "replayable": true,
+    "imageId": "020-ending",
+    "fallback": "existing_portrait_and_text",
+    "beats": [
+      {
+        "id": "020-post-credits-01",
+        "speakerId": null,
+        "kind": "narration",
+        "text": "His calendar shows a free afternoon. He checks it for a trap, then takes a nap.",
+        "spoiler": true,
+        "delivery": "narrator_caption"
+      }
+    ],
+    "newArtworkRequired": false,
+    "relatedCaseFileIds": [
+      "case-night-shift"
+    ]
+  },
+  "rewardContract": {
+    "status": "proposed_cosmetic_only",
+    "existingRewardLabel": "Character foil (proposed; no gameplay bonus)",
+    "grantOnce": true,
+    "unlockOn": "final_victory_committed",
+    "requiresEngineApproval": true,
+    "gameplayBonus": false
+  },
+  "caseFileIds": [
+    "case-night-shift"
+  ],
+  "caseClues": [
+    {
+      "caseFileId": "case-night-shift",
+      "incidentId": "incident-night-shift",
+      "nodeId": "020-chapter-2",
+      "accountId": "incident-night-shift-account-020",
+      "unlock": {
+        "kind": "campaign_node_completed",
+        "fighterId": "DDB-CHR-CORE-020",
+        "nodeId": "020-chapter-2"
+      },
+      "presentation": "optional_text_clue_after_win",
+      "newArtworkRequired": false
+    }
+  ]
+}

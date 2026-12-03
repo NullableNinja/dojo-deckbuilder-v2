@@ -12,6 +12,7 @@ export default defineConfig(({ mode }) => {
       outDir: "dist",
       emptyOutDir: true,
       rolldownOptions: {
+        input: mode === "offline" ? undefined : { main: "index.html", playground: "playground/index.html" },
         output: {
           codeSplitting: {
             // Do not force app/playtest.tsx into a named group: a group pulls every module it shares
