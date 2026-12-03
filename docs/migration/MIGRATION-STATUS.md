@@ -18,17 +18,8 @@
 - The 200 pose images include six 32-pose character sets and eight Custodian Kwon poses. Hashes, dimensions, sizes, and backup availability are recorded.
 - Seventeen ignored files include nine playground install-backup files, seven review ZIPs, and one review-history bundle. They exist locally and are not in either Git backup ref. Their hashes are recorded so accidental changes can be detected.
 
-## Network limitation
+## Published branch
 
-The shell cannot reach a DNS server: its configured resolver at `127.0.0.1`, the router at `192.168.1.1`, and public resolvers `1.1.1.1` and `8.8.8.8` timed out. The browser can reach GitHub. This is shell network isolation rather than a DNS setting that can be safely repaired in this environment. No adapter or DNS settings were changed.
-
-## Current stage
-
-- The user paused ongoing Custodian Kwon image generation to prioritize this migration. Ten changed/new Kwon files were captured in LOCAL-ASSET-UPDATES.json; all current versions are being preserved before branch operations.
-
-
-- Forensics and asset hashing: complete.
-- Current production source verification: complete.
-- Migration branch and source-tree comparison: pending.
-- Integration and validation: pending.
-- Deployment: blocked until shell Git network access is available.
+- The GitHub branch `dojo-deckbuilder-v2` contains the production import (`44f303e`), V2 merge (`417f8d7`), and sprite and site integration (`3957c16`).
+- The V2 roster includes all 41 fighters in the production snapshot. Six fighters have complete 32-pose V2 sets. Custodian Kwon has nine poses and a review sheet from the paused batch.
+- GitHub confirmed the branch at `3957c16`. This branch publication did not deploy GitHub Pages. The V2 repository's Pages workflow deploys from `main`.
