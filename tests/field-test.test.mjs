@@ -4,6 +4,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { boutSetup, currentStop, FLOORS, newRun, offersFor, opponentFor, passStop, recordBout, shreddable, STOPS, takeOffer } from "../app/field-test.ts";
 import { EngineSession } from "../app/engine-session.ts";
+import { matchReceipt } from "../app/career-match.ts";
+import { withEdition } from "../app/editions.ts";
 
 const FIGHTER = "DDB-CHR-CORE-001";
 
@@ -73,4 +75,22 @@ test("an auto-battle plays the whole bout on the engine, both seats by the compu
   const session = new EngineSession({ mode: "quick-duel", seed: setup.seed, fighters: [setup.fighterId, setup.opponentId], humanSeats: [], rulesVersion: "test", difficulty: setup.difficulty, position: setup.position, table: { cardPool: null } });
   for (let guard = 0; guard < 400 && session.game.winner === null; guard += 1) session.stepBots(200);
   assert.notEqual(session.game.winner, null);
+});
+
+test("a run with finds plays on the First Printing table the Field Test uses, and its auto receipt pays on the auto-battle table", () => {
+  let run = newRun(FIGHTER, 21);
+  // Walk to the first bout after a find, taking every offer, so the deck and Locker carry First Printing cards.
+  while (run.status === "active" && !(run.added.length + run.equipment.length > 0 && ["bout", "boss"].includes(currentStop(run).kind))) {
+    const stop = currentStop(run);
+    if (stop.kind === "bout" || stop.kind === "boss") run = recordBout(run, { stop: run.stop, won: true, hpAfter: run.hp, opponentId: opponentFor(run), auto: true });
+    else { const offers = offersFor(run); run = offers.length ? takeOffer(run, offers[0]) : passStop(run); }
+  }
+  const setup = boutSetup(run);
+  const table = withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] }, "first-printing");
+  const session = new EngineSession({ mode: "quick-duel", seed: setup.seed, fighters: [setup.fighterId, setup.opponentId], humanSeats: [], rulesVersion: "test", difficulty: setup.difficulty, position: setup.position, event: setup.event, table });
+  for (let guard = 0; guard < 400 && session.game.winner === null; guard += 1) session.stepBots(200);
+  const receipt = matchReceipt(session, { auto: true });
+  assert.equal(receipt.table, "auto-battle");
+  assert.deepEqual(receipt.played, {}, "the computer's plays stamp no cards");
+  assert.equal(receipt.result, session.game.winner === 0 ? "win" : "loss");
 });

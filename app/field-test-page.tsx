@@ -4,13 +4,15 @@
 import { useEffect, useMemo, useState } from "react";
 import cardsJson from "./data/cards.json";
 import { artistUrl, fighterIllustrationUrl } from "./card-art";
-import { careerStore } from "./career";
+import { careerStore, type MatchReceipt } from "./career";
+import { matchReceipt } from "./career-match";
 import { readCollection } from "./collection";
-import { readEdition, withEdition } from "./editions";
+import { withEdition } from "./editions";
 import { EngineSession, type BotPolicy } from "./engine-session";
 import { difficultyPolicy } from "../engine/difficulty.mjs";
 import { boutSetup, cardName, currentStop, flavorFor, FLOORS, INFIRMARY_HEAL, newRun, offersFor, passStop, readFieldTest, recordBout, STOPS, takeOffer, writeFieldTest, type FieldRun, type Offer, type StopKind } from "./field-test";
 import { queueLaunch } from "./launch-queue";
+import { usePaperToast } from "./paper-toast-context";
 import { navigate } from "./routing";
 import "./field-test.css";
 
@@ -20,10 +22,12 @@ const BY_ID = new Map(CARDS.map((card) => [card.catalogId, card]));
 const FIGHTERS = CARDS.filter((card) => card.cardType === "Character");
 const STOP_LABEL: Record<StopKind, string> = { bout: "Bout", boon: "Lucky find", supply: "Supply Closet", infirmary: "Infirmary", boss: "Floor boss" };
 const STOP_MARK: Record<StopKind, string> = { bout: "⚔", boon: "✦", supply: "▣", infirmary: "✚", boss: "★" };
-const TABLE = () => withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] as string[] }, readEdition());
+// The Field Test is dealt from the First Printing: its finds, Locker and shredder use that catalog, which the Second
+// Printing table does not carry yet, so a run plays the same whichever edition the rest of the site is set to.
+const TABLE = () => withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] as string[] }, "first-printing");
 const portrait = (id: string) => { const card = BY_ID.get(id); return card ? fighterIllustrationUrl(card) ?? artistUrl(card) : undefined; };
 
-type Report = { won: boolean; hpAfter: number; rounds: number; lines: string[] };
+type Report = { won: boolean; hpAfter: number; rounds: number; lines: string[]; receipt: Omit<MatchReceipt, "day" | "at"> | null };
 
 /** Play a whole bout on the engine with the computer on both seats. */
 /** Your agent plays its best on auto ("master"); the opponent plays at its floor's difficulty. */
@@ -44,7 +48,7 @@ function autoBattle(run: FieldRun): Report {
   const names = game.players.map((seat) => seat.character.name.split(",")[0]);
   const hits = game.events.filter((event) => event.type === "attack" && Number(event.damage) > 0).sort((a, b) => Number(b.damage) - Number(a.damage)).slice(0, 3);
   const lines = hits.map((event) => `Round ${event.round}: ${names[Number(event.attacker)]} lands ${cardName(String(event.card))} for ${event.damage}.`);
-  return { won: game.winner === 0, hpAfter: game.players[0].hp, rounds: game.round, lines };
+  return { won: game.winner === 0, hpAfter: game.players[0].hp, rounds: game.round, lines, receipt: matchReceipt(session, { auto: true }) };
 }
 
 function RunTrack({ run }: { run: FieldRun }) {
@@ -105,6 +109,8 @@ export function FieldTestPage() {
   const [report, setReport] = useState<Report | null>(null);
   const [battling, setBattling] = useState(false);
   const [abandoning, setAbandoning] = useState(false);
+  const [autoError, setAutoError] = useState(false);
+  const onToast = usePaperToast();
   const run = saved.run;
   const save = (next: FieldRun | null) => setSaved(writeFieldTest(next));
   const stop = run ? currentStop(run) : null;
@@ -122,14 +128,19 @@ export function FieldTestPage() {
     setBattling(true);
     // Let the "battling" stamp paint before the engine runs the bout.
     window.setTimeout(() => {
-      const result = autoBattle(run);
-      setBattling(false);
-      setReport(result);
+      try { setReport(autoBattle(run)); setAutoError(false); }
+      catch (error) { console.error("Field Test auto-battle", error); setAutoError(true); }
+      finally { setBattling(false); }
     }, 60);
   };
   const fileReport = () => {
     if (!run || !report) return;
     save(recordBout(run, { stop: run.stop, won: report.won, hpAfter: report.hpAfter, opponentId: boutSetup(run).opponentId, auto: true }));
+    // Auto-battles pay too, at the auto-battle table's share (content/packs.json), once per bout.
+    if (report.receipt && careerStore.get().status === "career") {
+      const payroll = careerStore.recordMatch(report.receipt);
+      if (payroll.merit > 0) onToast({ kind: "stamp", eyebrow: "Field Test", title: `+${payroll.merit} Merit`, message: "Auto-battles pay half of what a bout fought on the mat pays.", duration: 2800 });
+    }
     setReport(null);
   };
 
@@ -166,6 +177,8 @@ export function FieldTestPage() {
               {!report && <div className="field-actions">
                 <button type="button" className="button primary" onClick={auto} disabled={battling}>{battling ? "Battling…" : "Auto-battle"}</button>
                 <button type="button" className="button ghost" onClick={fightYourself} disabled={battling}>Fight it yourself</button>
+                <small className="field-pay-note">Fighting it yourself pays full Merit; an auto-battle pays half.</small>
+                {autoError && <p className="field-auto-error" role="alert">That auto-battle could not finish. Nothing was filed: try again, or fight it yourself.</p>}
               </div>}
               {report && <div className={`field-report ${report.won ? "is-won" : "is-lost"}`}>
                 <span className="field-stamp">{report.won ? "Won" : "Lost"}</span>

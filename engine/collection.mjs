@@ -280,6 +280,8 @@ export function createEconomy(packs, cards, stamps = null) {
 
   // ---- Matches ------------------------------------------------------------------------------
   const tableRule = (table) => earn.tables.find((entry) => entry.id === table)?.rewards ?? "none";
+  /** The share of Merit a table pays (an auto-battled bout pays part of what fighting it yourself pays). */
+  const tableShare = (table) => Math.min(1, Math.max(0, earn.tables.find((entry) => entry.id === table)?.meritShare ?? 1));
   const modeRule = (mode) => earn.modes.find((entry) => entry.mode === mode) ?? {};
 
   /** Bonuses a receipt qualifies for, by the earn rules' `when` vocabulary. */
@@ -333,6 +335,8 @@ export function createEconomy(packs, cards, stamps = null) {
     }
     const meritOnly = tableRewards === "merit-only";
     if (meritOnly) for (const line of lines) { line.tickets = 0; line.stubs = 0; }
+    const share = tableShare(receipt.table);
+    if (share < 1) for (const line of lines) line.merit = wholeMerit(line.merit * share);
 
     const merit = lines.reduce((sum, line) => sum + line.merit, 0);
     const tickets = lines.reduce((sum, line) => sum + line.tickets, 0);

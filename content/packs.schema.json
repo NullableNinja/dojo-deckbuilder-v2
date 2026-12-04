@@ -206,8 +206,9 @@
             "required": ["id", "rewards"],
             "additionalProperties": false,
             "properties": {
-              "id": { "enum": ["vs-bots", "online-lockstep", "local-hot-seat", "open-dojo"] },
-              "rewards": { "enum": ["none", "merit-only", "full"] }
+              "id": { "enum": ["vs-bots", "online-lockstep", "local-hot-seat", "auto-battle", "open-dojo"] },
+              "rewards": { "enum": ["none", "merit-only", "full"] },
+              "meritShare": { "type": "number", "exclusiveMinimum": 0, "maximum": 1, "description": "The share of a match's Merit this table pays (auto-battled Field Test bouts pay half). Default 1." }
             }
           }
         },

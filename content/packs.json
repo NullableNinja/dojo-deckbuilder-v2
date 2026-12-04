@@ -278,6 +278,11 @@
         "rewards": "merit-only"
       },
       {
+        "id": "auto-battle",
+        "rewards": "merit-only",
+        "meritShare": 0.5
+      },
+      {
         "id": "open-dojo",
         "rewards": "none"
       }

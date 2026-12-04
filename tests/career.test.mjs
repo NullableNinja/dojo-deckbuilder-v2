@@ -431,3 +431,13 @@ test("longer modes pay more, never less: an effort line on top of the result's o
   assert.ok(effort(pay({ event: "field-test" })) > 0, "Field Test bouts pay a little more");
   for (const mode of ["standard-clash", "tag-team", "dojo-drama"]) assert.ok(pay({ mode }).merit >= quick.merit, `${mode} pays at least a Quick Duel`);
 });
+
+test("an auto-battled bout pays half the Merit of the same bout fought yourself, and no tickets", () => {
+  const event = { mode: "quick-duel", event: "field-test", difficulty: "certified" };
+  const fought = economy.applyMatchResult(fresh(), receipt({ ...event, table: "vs-bots" })).payroll;
+  const auto = economy.applyMatchResult(fresh(), receipt({ ...event, table: "auto-battle" })).payroll;
+  assert.ok(auto.eligible && auto.merit > 0);
+  assert.ok(Math.abs(auto.merit - fought.merit / 2) <= auto.lines.length, `${auto.merit} is about half of ${fought.merit}`);
+  assert.equal(auto.tickets, 0);
+  assert.equal(auto.stubs, 0);
+});

@@ -27,10 +27,14 @@ export function cardsPlayed(session: EngineSession, seat: number): Record<string
   return played;
 }
 
-export function matchReceipt(session: EngineSession): Omit<MatchReceipt, "day" | "at"> | null {
+/**
+ * `auto`: the computer played your seat (a Field Test auto-battle). It files on the auto-battle table, which pays part
+ * of the Merit and no tickets, and stamps no cards, since you did not play them.
+ */
+export function matchReceipt(session: EngineSession, { auto = false }: { auto?: boolean } = {}): Omit<MatchReceipt, "day" | "at"> | null {
   const { game, setup } = session;
   if (game.winner === null) return null;
-  const humans = setup.humanSeats;
+  const humans = auto ? [0] : setup.humanSeats;
   const seats = game.players as unknown as SeatFacts[];
   const winner = seats[game.winner];
   const humanTeam = seats[humans[0] ?? 0]?.team;
@@ -41,8 +45,8 @@ export function matchReceipt(session: EngineSession): Omit<MatchReceipt, "day" |
     mode: setup.mode,
     // A table with a card pool is a career table; without one it is Open Dojo (earns nothing).
     // The Daily Bout and Orientation Day use the full catalog (the same table for everyone) and still pay.
-    table: setup.career || setup.table?.cardPool || PAYING_EVENTS.has(setup.event?.kind ?? "") ? "vs-bots" : "open-dojo",
-    played: cardsPlayed(session, humans[0] ?? 0),
+    table: auto ? "auto-battle" : setup.career || setup.table?.cardPool || PAYING_EVENTS.has(setup.event?.kind ?? "") ? "vs-bots" : "open-dojo",
+    played: auto ? {} : cardsPlayed(session, humans[0] ?? 0),
     ...(setup.event?.kind ? { event: setup.event.kind } : {}),
     result: won ? "win" : "loss",
     rounds: game.round,
