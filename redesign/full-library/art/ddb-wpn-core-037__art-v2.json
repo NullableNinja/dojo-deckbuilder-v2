@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-CORE-037",
+  "file": "ddb-wpn-core-037__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-ecb3d442-e38d-4341-bfab-f998d5241948.png",
+  "prompt": "Use case: stylized-concept. New independent Paper-Fu card illustration BOARDROOM PAPER KATANA. Reference is ONLY the exact approved layered cut-paper/felt construction, warm manila/navy/teal/rust palette and heavy localized soft shadows; replace the reference props and arrangement. ONE long ivory folded-paper katana with an unmistakably extra-long navy wrapped hilt sized for TWO separate hand grips rests diagonally across ONE enormous rust-red blank Attack practice sheet. Its narrow navy scabbard lies alongside, with exactly TWO much smaller rust-red unused folded Attack sheets trapped closed under the scabbard's retaining band. A single decisive cut, the other two options shut away. Object only, no hands or characters. Complete sword tip and all props visible. No envelope, bows, coins, numerals, lettering, title, UI, border, room or broad stage. Compact landscape4:3 true transparent-alpha cutout, angular folds, tactile matte paper texture and soft contact shadows.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+  ],
+  "generator": "included image_gen reference-based illustration",
+  "inspection": "Pass: one long folded-paper katana with two grip wraps, one oversized rust practice sheet and two smaller rust sheets closed under the scabbard band; complete angular matte-paper props with no broad stage.",
+  "publicationGate": "Inspected; ready for next Weapon checkpoint."
+}

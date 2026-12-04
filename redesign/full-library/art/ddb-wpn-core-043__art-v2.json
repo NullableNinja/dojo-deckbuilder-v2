@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-CORE-043",
+  "file": "ddb-wpn-core-043__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-c5f148d6-d93d-4748-960d-2e495dc5247c.png",
+  "prompt": "Use case: stylized-concept. New Paper-Fu artwork MUNICIPAL TRAINING TONFA. Reference ONLY for exact tactile cut-paper/felt material, muted ivory/teal/rust/navy and heavy localized soft shadows; replace all its props. One short navy padded TONFA baton with perpendicular side handle. The side handle is a curved hook leading directly from ONE small rust discard tray and lifts ONE rust-red Attack form toward a small manila practice parcel. Beside it, a narrow ivory RETURN CHUTE visibly runs to the BOTTOM of a stack of ivory cards, all ivory deck sheets resting above the red sheet at the chute's lower end. An upright small blue Guard form near the parcel is intact, implying the block that enabled a reused counterattack. No arrows or recycling glyph, no text, coins, people, hands, card frame, room, stage or large base. Compact landscape4:3 transparent-alpha complete isolated props, crisp angular paper folds, restrained comic office martial arts.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "generator": "included image_gen reference-based illustration",
+  "inspection": "Pass: padded tonfa lifts one Attack form from rust discard tray toward guarded practice parcel; separate narrow return chute leads below the ivory deck with red sheet underneath.",
+  "publicationGate": "Inspected; ready for next Weapon checkpoint."
+}

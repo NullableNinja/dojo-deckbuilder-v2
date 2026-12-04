@@ -2,7 +2,7 @@
 
 These redesigned card data and reusable assets are published on the repository's `main` branch for review and downstream use. They live separately under `redesign/`; the canonical catalog and the default game's generated data are unchanged.
 
-`cards.json` is the full 646-card catalog: 605 redesigned nonfighters and 41 retained fighters, including all 49 new candidates. Every record has written rules and compatible card fields; there are no pending-wording slots. `cards.complete.json` is only the 284-card subset with current matching illustrations and card fronts, not the full catalog. All 83 Attacks, 53 Defenses, 68 Kata and the first 35 Weapons are illustrated; 362 cards still need current artwork. These are the December 4, 2026 checkpoint counts.
+`cards.json` is the full 646-card catalog: 605 redesigned nonfighters and 41 retained fighters, including all 49 new candidates. Every record has written rules and compatible card fields; there are no pending-wording slots. `cards.complete.json` is only the 296-card subset with current matching illustrations and card fronts, not the full catalog. All 83 Attacks, 53 Defenses, 68 Kata and the first 47 Weapons are illustrated; 350 cards still need current artwork. These are the December 4, 2026 checkpoint counts.
 
 Both card documents use the pinned current main catalog's root/card structure. Canonical internal IDs and catalog IDs are retained. Native subtype Defense Equipment is printed as Armor on the card face. `details`, public rules, flavor, costs, Focus and stats are regenerated together to avoid stale original effects or numbers. Candidate IDs begin `paper-fu-proposal-`; candidate catalog IDs remain the reconciled PPR IDs.
 
@@ -10,7 +10,7 @@ Both card documents use the pinned current main catalog's root/card structure. C
 
 Every non-null `image` names an independent illustration: `/artwork/<CATALOG-ID>.png`. Each image is1536×1152, transparent RGBA, with centered padding and no crop/upscale. Raw masters remain separate. Geometry, content bounds, source/output hashes and provenance are in `../artwork/manifest.json`. No card frame, title or rules is baked into these images.
 
-There are 286 normalized illustration files, of which 284 match the current designs. Use `review-data.json`'s `cards[].artwork.current` flag to select approved current illustrations; the other two are retained historical images awaiting revision. A non-null image URL alone does not promise current artwork. Matching card fronts are 1146×1572 PNGs and comparisons are 1668×1288 PNGs; use the paths in `review-data.json` to locate them.
+There are 298 normalized illustration files, of which 296 match the current designs. Use `review-data.json`'s `cards[].artwork.current` flag to select approved current illustrations; the other two are retained historical images awaiting revision. A non-null image URL alone does not promise current artwork. Matching card fronts are 1146×1572 PNGs and comparisons are 1668×1288 PNGs; use the paths in `review-data.json` to locate them.
 
 The download archives place `artwork/` at their root. When using the files on a website, mount that directory at `/artwork/` or adjust the image URL prefix for your hosting base path. The review server `node redesign/full-library/serve.mjs --port=50679` supplies that mount without changing production routes. Card-front screenshots are supplementary assets, separate from reusable illustrations.
 

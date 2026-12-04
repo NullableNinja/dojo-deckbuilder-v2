@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-CORE-038",
+  "file": "ddb-wpn-core-038__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-d438304c-95ed-4460-b390-c63568bc3aec.png",
+  "prompt": "Use case: stylized-concept. New independent Paper-Fu illustration RIBBON-CUTTING SCISSORS. Use reference ONLY for its precise muted ivory/teal/rust/navy layered-paper/felt material and heavy localized soft shadows; remove ALL reference props. One oversized ceremonial pair of scissors with navy paper handles and ivory/brass folded-paper blades snips exactly ONE narrow teal express ribbon physically attached to ONE small padded manila practice parcel. Two separated ribbon ends at the actual crossing blades make the removal readable. Exactly ONE blank ivory payment form falls into a small rust waste tray below; ONE compact rust folded impact wedge continues from the scissor tip toward that SAME package. This is an office martial-arts visual joke, not a UI diagram. No people, hands, arrows, coins, letters, numbers, card frame, extra ribbons, room or broad platform. Whole scissors and parcel visible, landscape4:3 transparent-alpha cutout, crisp angular folds, matte tactile texture.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "generator": "included image_gen reference-based illustration",
+  "inspection": "Pass: ceremonial scissors interrupt one teal ribbon on the same padded package; one ivory payment form falls into a small rust tray and one rust impact wedge stays on target.",
+  "publicationGate": "Inspected; ready for next Weapon checkpoint."
+}
