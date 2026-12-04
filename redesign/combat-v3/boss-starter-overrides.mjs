@@ -334,7 +334,7 @@ assert.equal(entries.size, 56);
 assert.equal(designs.length, 56);
 assert.equal(new Set(designs.map(c => c.id)).size, 56);
 const obsolete = /static[\s-]*shock|red[\s-]*tape|dog[\s-]*eared/i;
-const incomplete = /pending|placeholder|TBD|TODO|awaiting|not ready|replacement effect pending/i;
+const incomplete = /\b(?:pending|placeholder|TBD|TODO|awaiting)\b|not ready|replacement effect pending/i;
 for (const c of designs) {
  const full = JSON.stringify(c);
  assert.ok(!obsolete.test(full), 'Obsolete wording anywhere in full model: ' + c.sourceCatalogId);

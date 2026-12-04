@@ -20,7 +20,7 @@
           "sha256": "122d5536e88f896896085ab64bf189f79b1f4b5473d000c27e5c5bc8d0bdf8c5"
         },
         {
-          "path": "app/assets/fighters/auntie-parry.webp",
+          "path": "app/assets/fighters/auntie-parry/portrait.webp",
           "sha256": "968486c1383f6a7f30aba13d30c00d9412906ab1ed4460cfa834db99708a179e"
         }
       ]
@@ -42,7 +42,7 @@
           "sha256": "0009d30609109840066453de89efac223f4220f54180a536ce652b5812e39c06"
         },
         {
-          "path": "app/assets/fighters/baron-von-backflip.webp",
+          "path": "app/assets/fighters/baron-von-backflip/portrait.webp",
           "sha256": "390ea18997e33cccabd719adc5543639ae3faf063e3038af51011bd2d114f544"
         }
       ]
@@ -64,7 +64,7 @@
           "sha256": "0708b44e12e54f919482adbea0b89c7157bfab61b16c1d1e8a62fafea6996053"
         },
         {
-          "path": "app/assets/fighters/blurred-monk.webp",
+          "path": "app/assets/fighters/blurred-monk/portrait.webp",
           "sha256": "c8e6d5027a7819f0dd68b73d9a8989ffb0aa1eb237af3ee33ca61ab24d2c9f03"
         }
       ]
@@ -86,7 +86,7 @@
           "sha256": "6e0ad08ad8fa043d34244a19fe67403272c81e3438ab8af9d4a744a0e11751f2"
         },
         {
-          "path": "app/assets/fighters/boo-fu.webp",
+          "path": "app/assets/fighters/boo-fu/portrait.webp",
           "sha256": "ee0a6425754390d8b100ac362d45add642eb3698c5a1684782c0c06e696c8bbd"
         }
       ]
@@ -108,7 +108,7 @@
           "sha256": "2a2300a55b8fdb86d74355b7843bd57d30ce42214d7a049364cbe5071ac7ceb2"
         },
         {
-          "path": "app/assets/fighters/coach-karen.webp",
+          "path": "app/assets/fighters/coach-karen/portrait.webp",
           "sha256": "8d8ba2a4db3f5b34e30e2d094335ca628836a32cfc6e7d77cc2e6f22a76561d8"
         }
       ]
@@ -130,7 +130,7 @@
           "sha256": "12ce084daebeb46c29aba6b918a1a39b5ec38fc362334fd905bab33870962517"
         },
         {
-          "path": "app/assets/fighters/coupon-carl-black-belt-in-fine-print.webp",
+          "path": "app/assets/fighters/coupon-carl-black-belt-in-fine-print/portrait.webp",
           "sha256": "a2da4b8536d0703365cccd5a7fe4ae9be421a2d1610118b5ae339ff174a9f1ae"
         }
       ]
@@ -152,7 +152,7 @@
           "sha256": "05f31c892967eee970d86e3e77027ee98a6006be87fe6e483ffc2b29256be09f"
         },
         {
-          "path": "app/assets/fighters/crash-test-dummy.webp",
+          "path": "app/assets/fighters/crash-test-dummy/portrait.webp",
           "sha256": "154f9fbf9384e2bf07f856a50e3c780bcd61c069ab25d28e43b1233707850e3f"
         }
       ]
@@ -174,7 +174,7 @@
           "sha256": "5494d2c0f1b72e0458b01ad34be09ade1762f24b578ab772cfaddf358335563f"
         },
         {
-          "path": "app/assets/fighters/custodian-kwon.webp",
+          "path": "app/assets/fighters/custodian-kwon/portrait.webp",
           "sha256": "0267ec91d35fe90760ca6f251752d1d3af61c84987e9f4154e828faa42388bfb"
         }
       ]
@@ -196,7 +196,7 @@
           "sha256": "64dbf98299073859e30e71ab95da050fdfef7d35b2f31c814bcf0b906c26adc6"
         },
         {
-          "path": "app/assets/fighters/disco-dojo-dan.webp",
+          "path": "app/assets/fighters/disco-dojo-dan/portrait.webp",
           "sha256": "65415adc4591efcc1a8ccf19739d98addbb103f964a5294578e9daa37879c2b0"
         }
       ]
@@ -218,7 +218,7 @@
           "sha256": "0b173758d2a78be5167077a0918830900212a828dd7d281bc70d1dcae8a0fc58"
         },
         {
-          "path": "app/assets/fighters/doodle-bopper.webp",
+          "path": "app/assets/fighters/doodle-bopper/portrait.webp",
           "sha256": "339cb010258888895d712270ab53069ebb2a331ee25fa319745da4db76345a46"
         }
       ]
@@ -240,7 +240,7 @@
           "sha256": "363f7cf778248179a3e308ea92c40335550e0ceac4e4559b674ce2560b4f687d"
         },
         {
-          "path": "app/assets/fighters/el-pollo-rojo.webp",
+          "path": "app/assets/fighters/el-pollo-rojo/portrait.webp",
           "sha256": "b5663e16b26c9e49bbabb80a0a546380e6a6540741679b46e370029baaecf334"
         }
       ]
@@ -262,7 +262,7 @@
           "sha256": "6e0723256101a6f5c508e26958575da7ba86807d0cc1d3a2a531aa4ae78c6e51"
         },
         {
-          "path": "app/assets/fighters/flaming-monk-dude-broski.webp",
+          "path": "app/assets/fighters/flaming-monk-dude-broski/portrait.webp",
           "sha256": "56902b6805295555cfa03d5f92d5640771f340465e88a3710cca5c901dc24d30"
         }
       ]
@@ -284,7 +284,7 @@
           "sha256": "3cb8b541b4f42369d2a039ffc1fefddb52b5474bda2fde6a7fbdef4ee709d3f0"
         },
         {
-          "path": "app/assets/fighters/glitterpunch.webp",
+          "path": "app/assets/fighters/glitterpunch/portrait.webp",
           "sha256": "85395fb3813af338020a7862fd6797617757b4151771709aa3f6950c8d935b3f"
         }
       ]
@@ -306,7 +306,7 @@
           "sha256": "c2df1354184828d3a7aa4d3b1c320f5ab9238c6f391b9b2e6fe409ad672dda50"
         },
         {
-          "path": "app/assets/fighters/gramma-uppercut.webp",
+          "path": "app/assets/fighters/gramma-uppercut/portrait.webp",
           "sha256": "dff7312b28f7ec9b7e033998803bb63ad8291bd127e73f308cc93d42fe33e3f7"
         }
       ]
@@ -328,7 +328,7 @@
           "sha256": "79099faaf1e07cce9e94fac9dc9da43e3443597de0e8a9714a0a1507ca89b6ce"
         },
         {
-          "path": "app/assets/fighters/honorable-trash-panda.webp",
+          "path": "app/assets/fighters/honorable-trash-panda/portrait.webp",
           "sha256": "739a2c0f1f42bb8d578f3a94109d10801c6d96221ddadcf80c1f9eb4bdfc195d"
         }
       ]
@@ -350,7 +350,7 @@
           "sha256": "c08fd06f928f91bbc7fde38b92414ebe3c0ab9918c20a972d47a872aed135398"
         },
         {
-          "path": "app/assets/fighters/ink-fist.webp",
+          "path": "app/assets/fighters/ink-fist/portrait.webp",
           "sha256": "3b39c168e8e88d609e111276eccc947fc61463ac33de2bd10c0f5e26c7a72f09"
         }
       ]
@@ -372,7 +372,7 @@
           "sha256": "aff660f48a4bd14098925cf2e0920d8f8c8885c570cbeede1e71f36164082c58"
         },
         {
-          "path": "app/assets/fighters/janitor-joe.webp",
+          "path": "app/assets/fighters/janitor-joe/portrait.webp",
           "sha256": "b2bc9bde5dc72299e5865d0bbcf7856aea0f66eb58063e33a17bf9281f37e5b5"
         }
       ]
@@ -394,7 +394,7 @@
           "sha256": "477fa80b1d8e89daf8542caa6d1925dfb696ca8b6b6d9f807a2a36119075c0fb"
         },
         {
-          "path": "app/assets/fighters/karatesaurus.webp",
+          "path": "app/assets/fighters/karatesaurus/portrait.webp",
           "sha256": "72597c186a3924680c27bc3fcd68de7af9835165e78c5c329555820719eefeca"
         }
       ]
@@ -416,7 +416,7 @@
           "sha256": "00d4854eb65838539fae37a796f17532e3ae0ef616129e2393951cb186edbe27"
         },
         {
-          "path": "app/assets/fighters/knuckleton-the-brawler.webp",
+          "path": "app/assets/fighters/knuckleton-the-brawler/portrait.webp",
           "sha256": "9ffdd7fe6dc43265fee79b3f1d8e88dfb6cde865db17d0a312062f03e43bc226"
         }
       ]
@@ -438,7 +438,7 @@
           "sha256": "fd277f81d65da7c08adf1796e00b018bd4e6da2eafefc4442cf5a2db5325980b"
         },
         {
-          "path": "app/assets/fighters/late-bell-lee.webp",
+          "path": "app/assets/fighters/late-bell-lee/portrait.webp",
           "sha256": "92c486533760f49bf06593c4adcd5714ed76b6fafca140c7b11ab27a83016936"
         }
       ]
@@ -460,7 +460,7 @@
           "sha256": "b3dc7594be4909f6aa3e44ce8eb462085a2e3c136dd945fe9f324d308193528e"
         },
         {
-          "path": "app/assets/fighters/librarian-lin.webp",
+          "path": "app/assets/fighters/librarian-lin/portrait.webp",
           "sha256": "efd5adaf4a95472c0f31240f892f1f3bf82812310220bf2a9c5abb418d4c5965"
         }
       ]
@@ -482,7 +482,7 @@
           "sha256": "87c156aaf15a27e134c98583b6e014aa4cb10ed98c9ffa51e816dd8c7dde0421"
         },
         {
-          "path": "app/assets/fighters/margo-two-forms.webp",
+          "path": "app/assets/fighters/margo-two-forms/portrait.webp",
           "sha256": "1ea69135b358a543bb0a359a32adcab4438b46e9d667f4ddfbe5c613ce58ad41"
         }
       ]
@@ -504,7 +504,7 @@
           "sha256": "c832d8625771d4f9fc4169524b56f573058e8945e257fd33cf5742e2fde1b444"
         },
         {
-          "path": "app/assets/fighters/master-bento-blitz.webp",
+          "path": "app/assets/fighters/master-bento-blitz/portrait.webp",
           "sha256": "0001a6d2686f2699ff109354867d386c8e45b5867f520ee2822e0df05b9e2506"
         }
       ]
@@ -526,7 +526,7 @@
           "sha256": "e0ad3419c93fb646e82021b09e09c06f5c89f5b621349a35f39d4890b07c7886"
         },
         {
-          "path": "app/assets/fighters/master-mimen.webp",
+          "path": "app/assets/fighters/master-mimen/portrait.webp",
           "sha256": "a387240bbf224a9f3603087dd5a13d29e2e762fcf6507eaa2597b15a31959333"
         }
       ]
@@ -548,7 +548,7 @@
           "sha256": "9af4b469e763eb483396078be1b9ae7da8d3871df18acaee33e0acec6059e065"
         },
         {
-          "path": "app/assets/fighters/miss-direction.webp",
+          "path": "app/assets/fighters/miss-direction/portrait.webp",
           "sha256": "faf9f82d41c8587c4f0d46d424334db97c427423538f06fd27343841f1e0cfd2"
         }
       ]
@@ -570,7 +570,7 @@
           "sha256": "92861a820e5e377861505123a5966e0e215963fe8931efc5e2c142f4f18f8523"
         },
         {
-          "path": "app/assets/fighters/mr-clip.webp",
+          "path": "app/assets/fighters/mr-clip/portrait.webp",
           "sha256": "f9d51f23d655f133759e0da2f873320d77b512bf09bc13a6548615fa7c0c68ec"
         }
       ]
@@ -592,7 +592,7 @@
           "sha256": "24be1e6f9a638c2019fbaae7b02d49cad13bf33cb5654030b3da91a117a2f61f"
         },
         {
-          "path": "app/assets/fighters/paper-crane.webp",
+          "path": "app/assets/fighters/paper-crane/portrait.webp",
           "sha256": "cb4305b2b08315980e9e8d435dcb3bd74d73f816739ef8b96a91c083f8004865"
         }
       ]
@@ -614,7 +614,7 @@
           "sha256": "a199e45807d61607cb504cc79e76cbb5da561c335045cbda3605579725e23438"
         },
         {
-          "path": "app/assets/fighters/punchline-pete.webp",
+          "path": "app/assets/fighters/punchline-pete/portrait.webp",
           "sha256": "643432342a8de4efbd2bf92f2940be31745b93aba62c592f4064a2c9c90cc580"
         }
       ]
@@ -636,7 +636,7 @@
           "sha256": "870eef4071d8f9a8b0559dacac03b1971bb234ecacad8787280330458dddf6e9"
         },
         {
-          "path": "app/assets/fighters/ronin-reroll.webp",
+          "path": "app/assets/fighters/ronin-reroll/portrait.webp",
           "sha256": "88dad196d4e9f083c4efcd2e3cecaf7623f74a148a43ca76c5c90875e02f6100"
         }
       ]
@@ -658,7 +658,7 @@
           "sha256": "b70e573651decf248dc0143f7ac12362de3e9582e97a807d3bfa3792ddecdbef"
         },
         {
-          "path": "app/assets/fighters/sensei-ducktape.webp",
+          "path": "app/assets/fighters/sensei-ducktape/portrait.webp",
           "sha256": "53b06770cecea1b1800d5baf78c53fc373c3faaf2952fb790cfd5174f8a8a1fd"
         }
       ]
@@ -680,7 +680,7 @@
           "sha256": "bbcbcbb13d722bf82bbd79b85cd9301a53cb938a42d3a03cd74f346459d415d0"
         },
         {
-          "path": "app/assets/fighters/sentry-bobby.webp",
+          "path": "app/assets/fighters/sentry-bobby/portrait.webp",
           "sha256": "538fedc44a74175b36675599e39f55e5043705d4550eaeb085b76c62ea203483"
         }
       ]
@@ -702,7 +702,7 @@
           "sha256": "c9b692e229ee087e58672e4dd25ea9a13787d226daa165e8ca8111202c98d974"
         },
         {
-          "path": "app/assets/fighters/sir-kixalot.webp",
+          "path": "app/assets/fighters/sir-kixalot/portrait.webp",
           "sha256": "80c91e870bb588c40c65d19e481155960be5dd872a76a6aad3fbab7dd19408bb"
         }
       ]
@@ -724,7 +724,7 @@
           "sha256": "45ea69248f90a0a833d6afca5e3f5df4b7c5497672b501a3c5d77bb6348776b1"
         },
         {
-          "path": "app/assets/fighters/some-guy-named-steve.webp",
+          "path": "app/assets/fighters/some-guy-named-steve/portrait.webp",
           "sha256": "075319b6c1627ef60ae5c195ce81a98aee0f4c1277f01b9793a0faf8c4df5469"
         }
       ]
@@ -746,7 +746,7 @@
           "sha256": "96cfc3125c492a6bc77adee6bd0ea57436c1e4c465c2c73ec25ce4ffc72ba679"
         },
         {
-          "path": "app/assets/fighters/the-belt-collector.webp",
+          "path": "app/assets/fighters/the-belt-collector/portrait.webp",
           "sha256": "b3f774c924cd6034c707c0e17a1f57ea13320939e860b03cf571a6b72518a1f6"
         }
       ]
@@ -768,7 +768,7 @@
           "sha256": "e61089e2efd56c60f5a8f056003d815e37a99664e00d8da1bfdefb0f90dc0c90"
         },
         {
-          "path": "app/assets/fighters/the-nerfhammer.webp",
+          "path": "app/assets/fighters/the-nerfhammer/portrait.webp",
           "sha256": "7d1e664383e90acccdaee5f4b8a8018e3769e6750f1d7ba29161ed60a7584752"
         }
       ]
@@ -790,7 +790,7 @@
           "sha256": "e52bfe9eb5d4e0b75d5ba684631ae7118e726ef953134209c5050bb7f5cb8f7d"
         },
         {
-          "path": "app/assets/fighters/the-rebooter.webp",
+          "path": "app/assets/fighters/the-rebooter/portrait.webp",
           "sha256": "377da0a1f7fe517e595ce850306ac7378449c80522942f918e3a37e51057c6a4"
         }
       ]
@@ -812,7 +812,7 @@
           "sha256": "79e4e612b3a34b14376496ff10cd52310099ef0c0ebbeacc3389a75ed8f513c9"
         },
         {
-          "path": "app/assets/fighters/three-squirrels-in-one-gi.webp",
+          "path": "app/assets/fighters/three-squirrels-in-one-gi/portrait.webp",
           "sha256": "91a29b5a2d9de83f1d2017455577e293043fd18fffd488d4a1f49a8e80f7f444"
         }
       ]
@@ -834,7 +834,7 @@
           "sha256": "38933419850005ef9f69b0d56e802f510a46219bb9b8a8a0f468ac93a9c8d175"
         },
         {
-          "path": "app/assets/fighters/tia-three-gates.webp",
+          "path": "app/assets/fighters/tia-three-gates/portrait.webp",
           "sha256": "b25835fd1527b21bdb1795a1fa7f18b35895adf2e9dd7e9bfe1535feefd8407a"
         }
       ]
@@ -856,7 +856,7 @@
           "sha256": "0ecfb7a4440132d06427407bb1ec6ae8e81ee987f5cb5972ec5f866548e0c738"
         },
         {
-          "path": "app/assets/fighters/venue-val.webp",
+          "path": "app/assets/fighters/venue-val/portrait.webp",
           "sha256": "3594aab319ce3b80cf59ff08ca6562a8b6a3402374baf9b107435d943d546f17"
         }
       ]
@@ -878,7 +878,7 @@
           "sha256": "35e86a3623f1479e7afc3fd17e3ea3ad2bf177cb3448b6ec9d86dbf2565aaccb"
         },
         {
-          "path": "app/assets/fighters/wavey-davey.webp",
+          "path": "app/assets/fighters/wavey-davey/portrait.webp",
           "sha256": "7662eda38b27e44958495b88930e0a8673f6c7c428543ae2d74bc64d3c9ab257"
         }
       ]
@@ -900,7 +900,7 @@
           "sha256": "058dffeabe188bb027dad3332292e1883e3099d0b68e63ff841d8c40d9097578"
         },
         {
-          "path": "app/assets/fighters/whirlwind-wynn.webp",
+          "path": "app/assets/fighters/whirlwind-wynn/portrait.webp",
           "sha256": "c2bb88c143efc2c92fe659373bc9e06a79ed1ad6799da69c1aeaccaa7570b082"
         }
       ]

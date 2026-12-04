@@ -14,9 +14,9 @@
     "remote": "https://github.com/NullableNinja/dojo-deckbuilder.git",
     "count": 597,
     "version": "v2.3 — definitive Core catalog",
-    "cardsSha256": "3c1ad654d2c96cc3b4f24d49fb1a7b371a404ee18bf8e3fd390c60aeff327935",
+    "cardsSha256": "02560a69d96c05eb09c303380b4c62fd0969c69b9e30a9bc0e0cd605caed6e9c",
     "rulesVersion": "v2.3 — Official Rules",
-    "rulesSha256": "21d9ac04e026a8877c668a86c4b3978108944b93befe5905179a87991b53ad70"
+    "rulesSha256": "b201684769f8a29ded334483e8abcdc92755fd1725becd664b5bbcb8dcfe8f48"
   },
   "workbook": {
     "file": "C:/Users/Thoma/Downloads/v1.7-card-worklist.xlsx",
@@ -50,7 +50,7 @@
       "card": {
         "id": "PF-BA001",
         "artFile": "ddb-bat-core-001__art-v1.png",
-        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "reviewStatus": "Individually reviewed combat-v3 wording and mechanics specification; engine integration and match balance unverified",
         "sourceCatalogId": "DDB-BAT-CORE-001",
         "sourceCategory": "Boss Attack",
         "name": "Caster-Lock Sweep",
@@ -89,7 +89,7 @@
         "flavor": "The trolley brake has found a more ambitious ankle.",
         "decision": "Feet Armor closes the seam but risks its ready activation; an uncovered foot leaves other Low Armor exposed to a small bypass.",
         "weakness": "Piercing ignores at most one Armor DEF. Exhaustion never switches off passive Armor, and no exhaust occurs on a Block.",
-        "ruling": "Check equipped Feet Armor at final combat calculation for Piercing. On actual Hit exhaust any Feet Armor on the original target, without discarding it. Ready and exhausted Feet Armor both close the seam; an already exhausted card has no further exhaust consequence. Boss ATK and stage bonus apply normally.",
+        "ruling": "Check Feet Armor at final calculation; ready and exhausted Feet Armor both close the Piercing seam. On an actual Hit, exhaust the original target's Feet Armor if present, without discarding it or switching off passive Armor. This forced exhaust is not the item's own activation, grants no repair, and does not independently trigger quality wear. Any use the item actually contributed to the combat follows the normal after-full-action wear rule. No Boss selection is needed. The scenario chooses the legal active target under RUL-109 before declaration: solo uses its only eligible active fighter; co-op uses lowest current HP first (ties randomized by the scenario's seeded replay source), then a different eligible player's active fighter when possible. Complete each Attack and all riders before replacement and the next scheduled Attack. Fighter-specific riders stay on their recorded fighter and never jump to a replacement; controller-specific hand/economy riders belong to the recorded player. The Boss has no hand, personal draw deck, Focus, XP, Equipment, player decisions or playable-fighter powers; only Profiles supply its identity rule. Global effects use RUL-110's combat-value, damage and healing scope. A normal player Reversal uses its existing once-round nonchaining allowance; the Boss gains none.",
         "example": "Power 2 + Profile ATK 3 + Mini-Boss bonus 1 = 6. Against DEF 3 and Legs Armor 2, with no Feet Armor, Piercing 1 leaves 2 damage. Equipped Feet Armor would instead be exhausted on a Hit.",
         "artMode": "scene",
         "artCastIds": [
@@ -98,7 +98,69 @@
         ],
         "artBrief": "The featureless ivory instructional form pushes a tiny hand trolley sideways so one locked caster hooks the edge of Bob's padded paper shoe armor. Bob balances indignantly on his other foot; the trolley brake is oversized and unmistakable. Low close-up, brick-red/navy Bob and manila trolley, tactile Material paper/felt with heavy soft shadows; no text, UI, frame, or playable fighter.",
         "parentReviewPending": false,
-        "mechanicsReviewPending": true
+        "effectProgram": [
+          {
+            "trigger": "passive",
+            "action": "conditional",
+            "target": "self",
+            "conditions": [
+              {
+                "kind": "targetHasFeetArmor",
+                "operator": "==",
+                "value": false
+              }
+            ],
+            "then": [
+              {
+                "action": "piercing",
+                "target": "source",
+                "amount": 1,
+                "options": {
+                  "strike": "first",
+                  "check": "finalCombatCalculation",
+                  "nativeEffect": "combat.piercing"
+                }
+              }
+            ]
+          },
+          {
+            "trigger": "onHit",
+            "action": "conditional",
+            "target": "opponent",
+            "options": {
+              "procedure": "exhaustRecordedTargetEquipmentSlot",
+              "automatic": true,
+              "descriptiveOnly": true,
+              "slot": "Feet Armor",
+              "maximum": 1,
+              "ifPresent": true,
+              "alreadyExhausted": "noAdditionalEffect",
+              "passiveArmorRemains": true
+            }
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "governingRules": {
+          "snapshot": "redesign/comparison/current-main/rules.json",
+          "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+          "rulings": [
+            "DDB-RUL-003",
+            "DDB-RUL-004",
+            "DDB-RUL-109",
+            "DDB-RUL-110",
+            "DDB-RUL-117",
+            "DDB-RUL-118"
+          ]
+        },
+        "mechanicsReviewPending": false,
+        "detailsPending": false,
+        "runtimeImplemented": false,
+        "runtimeNotes": [
+          "The effectProgram is a complete authored specification, not an engine implementation or a runtime coverage claim. Native effect references identify existing vocabulary; event binding, timing and commands still require integration and tests.",
+          "Host event facts requiring explicit bindings: targetHasFeetArmor.",
+          "Descriptive operations requiring host integration: exhaustRecordedTargetEquipmentSlot. These are not registered executable resolvers.",
+          "Shared status applications/removals require the combat-v3 status host and its caps, expiry, KO ordering and consumption rules. No printed text is parsed to execute effects."
+        ]
       },
       "originalImage": "app/assets/cards/bosses/ddb-bat-core-001_ankle-biter-express.webp",
       "originalImageSha256": "b43e046adc83eaf078ed61149728790b0fbecb498d5065d3711e76bcde84cccd",
@@ -136,7 +198,7 @@
       "card": {
         "id": "PF-BA002",
         "artFile": "ddb-bat-core-002__art-v1.png",
-        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "reviewStatus": "Individually reviewed combat-v3 wording and mechanics specification; engine integration and match balance unverified",
         "sourceCatalogId": "DDB-BAT-CORE-002",
         "sourceCategory": "Boss Attack",
         "name": "Ceiling-Fan Incident",
@@ -146,7 +208,7 @@
         "timing": "Boss Turn / scheduled Attack",
         "power": 3,
         "zone": "High",
-        "rules": "A Defense card played against this strike gets -1 Guard (minimum 0). If no Defense card is played, this strike gets -1 Attack Power.",
+        "rules": "A Defense card played against this strike gets -1 Guard (floor 0). If no Defense card is played, this strike gets -1 Power.",
         "triggerLabel": "DEFENSE OR OPEN AIR",
         "limitLabel": "FIRST STRIKE ONLY",
         "rail": [
@@ -174,7 +236,7 @@
         "flavor": "Raising a form into the fan only creates more forms.",
         "decision": "Accept the smaller unopposed swing, or play a Defense whose paper edge will lose one point of Guard.",
         "weakness": "Character DEF, Armor and separate ongoing Guard are untouched. A strong Defense can still Block after losing one Guard.",
-        "ruling": "Count an actual Defense play, not Defense Practice or a Reaction Item. The penalty applies to that Defense card's Guard contribution after its modifiers, minimum zero; it never reduces separate ongoing Guard. Recalculate after the Reaction Window. There is no extra strike or automatic card destruction.",
+        "ruling": "Count an actual Defense play, not Defense Practice or a Reaction Item. The penalty applies to that Defense card's Guard contribution after its modifiers, minimum zero; it never reduces separate ongoing Guard. Recalculate after the Reaction Window. There is no extra strike or automatic card destruction. The scenario chooses the legal active target under RUL-109 before declaration: solo uses its only eligible active fighter; co-op uses lowest current HP first (ties randomized by the scenario's seeded replay source), then a different eligible player's active fighter when possible. Complete each Attack and all riders before replacement and the next scheduled Attack. Fighter-specific riders stay on their recorded fighter and never jump to a replacement; controller-specific hand/economy riders belong to the recorded player. The Boss has no hand, personal draw deck, Focus, XP, Equipment, player decisions or playable-fighter powers; only Profiles supply its identity rule. Global effects use RUL-110's combat-value, damage and healing scope. A normal player Reversal uses its existing once-round nonchaining allowance; the Boss gains none.",
         "example": "Power 3 + ATK 2 = 5 at Rival. With no Defense it becomes 4, dealing 1 through DEF 3. A Guard-3 High Defense contributes 2 instead and Blocks the total of 5.",
         "artMode": "scene",
         "artCastIds": [
@@ -182,7 +244,64 @@
         ],
         "artBrief": "Alice ducks beneath a low office ceiling fan whose harmless cardstock blade has snagged the blank guard sheet she raised overhead. Her free hand presses down her curly puff while small paper strips flutter. Tilted upward view with a single readable fan sweep, ivory/slate-teal/rust, tactile paper/felt and deep soft shadows; no lettering, UI, frame, or playable-fighter likeness.",
         "parentReviewPending": false,
-        "mechanicsReviewPending": true
+        "effectProgram": [
+          {
+            "trigger": "onDefenseDeclared",
+            "action": "conditional",
+            "target": "self",
+            "conditions": [
+              {
+                "kind": "defenderPlayedDefense",
+                "operator": "==",
+                "value": true
+              }
+            ],
+            "then": [
+              {
+                "action": "modifyGuard",
+                "target": "opponent",
+                "amount": -1,
+                "options": {
+                  "component": "playedDefenseOnly",
+                  "floor": 0,
+                  "duration": "currentStrike",
+                  "nativeEffect": "combat.modifyGuard"
+                }
+              }
+            ],
+            "else": [
+              {
+                "action": "modifyAttackPower",
+                "target": "source",
+                "amount": -1,
+                "options": {
+                  "strike": "first",
+                  "nativeEffect": "combat.modifyAttackPower"
+                }
+              }
+            ]
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "governingRules": {
+          "snapshot": "redesign/comparison/current-main/rules.json",
+          "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+          "rulings": [
+            "DDB-RUL-003",
+            "DDB-RUL-004",
+            "DDB-RUL-109",
+            "DDB-RUL-110",
+            "DDB-RUL-117",
+            "DDB-RUL-118"
+          ]
+        },
+        "mechanicsReviewPending": false,
+        "detailsPending": false,
+        "runtimeImplemented": false,
+        "runtimeNotes": [
+          "The effectProgram is a complete authored specification, not an engine implementation or a runtime coverage claim. Native effect references identify existing vocabulary; event binding, timing and commands still require integration and tests.",
+          "Shared status applications/removals require the combat-v3 status host and its caps, expiry, KO ordering and consumption rules. No printed text is parsed to execute effects."
+        ]
       },
       "originalImage": "app/assets/cards/bosses/ddb-bat-core-002_bell-tower-bomb.webp",
       "originalImageSha256": "471cce670e8e7aea79f1bd2f106d98c4ed6489da9699badccc5f7ee95e3990e8",
@@ -220,7 +339,7 @@
       "card": {
         "id": "PF-BA003",
         "artFile": "ddb-bat-core-003__art-v1.png",
-        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "reviewStatus": "Individually reviewed combat-v3 wording and mechanics specification; engine integration and match balance unverified",
         "sourceCatalogId": "DDB-BAT-CORE-003",
         "sourceCategory": "Boss Attack",
         "name": "Belt-Loop Eviction",
@@ -258,7 +377,7 @@
         "flavor": "All items must be removed from the belt before the belt removes you.",
         "decision": "A fully occupied loadout earns more pressure; save a reaction or keep an Accessory activation available before the Boss reaches the belt.",
         "weakness": "The extra point requires two actual occupied Hands. Passive Accessory text still works while exhausted, and a Block prevents the exhaust.",
-        "ruling": "Two one-Hand cards or one two-Hand card occupy both Hands. Check that condition at final combat calculation. The ordinary one-Accessory limit identifies the exhaust target without a Boss choice. This Attack never discards Weapons or changes slot limits.",
+        "ruling": "Two one-Hand cards or one two-Hand card occupy both Hands; check at final calculation. On a Hit, exhaust the original target's equipped Accessory if any. An already exhausted Accessory has no further exhaust consequence. Forced exhaustion is not an activation or an extra wear event, never resets condition, and leaves passive contributions active. No Weapon is discarded and slot limits are unchanged. The scenario chooses the legal active target under RUL-109 before declaration: solo uses its only eligible active fighter; co-op uses lowest current HP first (ties randomized by the scenario's seeded replay source), then a different eligible player's active fighter when possible. Complete each Attack and all riders before replacement and the next scheduled Attack. Fighter-specific riders stay on their recorded fighter and never jump to a replacement; controller-specific hand/economy riders belong to the recorded player. The Boss has no hand, personal draw deck, Focus, XP, Equipment, player decisions or playable-fighter powers; only Profiles supply its identity rule. Global effects use RUL-110's combat-value, damage and healing scope. A normal player Reversal uses its existing once-round nonchaining allowance; the Boss gains none.",
         "example": "With a two-Hand Weapon equipped, the target faces Power 4 + ATK 2 + Mini-Boss bonus 1 + occupied-Hands bonus 1 = 8. DEF 3 and Guard 3 leave 2 HP loss; their Accessory is exhausted.",
         "artMode": "scene",
         "artCastIds": [
@@ -267,7 +386,69 @@
         ],
         "artBrief": "The anonymous form hooks a padded office lanyard across Bob's waist while Bob struggles to keep both hands on an absurdly wide practice binder. A small belt-mounted paper clip flips sideways from the jolt. Clear Mid contact and intact sash, no injury. Tactile manila, brick red and navy Material planes, heavy soft shadows; no lettering, UI, frame, or roster fighter.",
         "parentReviewPending": false,
-        "mechanicsReviewPending": true
+        "effectProgram": [
+          {
+            "trigger": "passive",
+            "action": "conditional",
+            "target": "self",
+            "conditions": [
+              {
+                "kind": "targetOccupiedHands",
+                "operator": "==",
+                "value": 2
+              }
+            ],
+            "then": [
+              {
+                "action": "modifyAttackPower",
+                "target": "source",
+                "amount": 1,
+                "options": {
+                  "strike": "first",
+                  "check": "finalCombatCalculation",
+                  "nativeEffect": "combat.modifyAttackPower"
+                }
+              }
+            ]
+          },
+          {
+            "trigger": "onHit",
+            "action": "conditional",
+            "target": "opponent",
+            "options": {
+              "procedure": "exhaustRecordedTargetEquipmentSlot",
+              "automatic": true,
+              "descriptiveOnly": true,
+              "slot": "Accessory",
+              "maximum": 1,
+              "ifPresent": true,
+              "passiveEquipmentRemains": true,
+              "forcedExhaustIsNotUse": true
+            }
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "governingRules": {
+          "snapshot": "redesign/comparison/current-main/rules.json",
+          "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+          "rulings": [
+            "DDB-RUL-003",
+            "DDB-RUL-004",
+            "DDB-RUL-109",
+            "DDB-RUL-110",
+            "DDB-RUL-117",
+            "DDB-RUL-118"
+          ]
+        },
+        "mechanicsReviewPending": false,
+        "detailsPending": false,
+        "runtimeImplemented": false,
+        "runtimeNotes": [
+          "The effectProgram is a complete authored specification, not an engine implementation or a runtime coverage claim. Native effect references identify existing vocabulary; event binding, timing and commands still require integration and tests.",
+          "Host event facts requiring explicit bindings: targetOccupiedHands.",
+          "Descriptive operations requiring host integration: exhaustRecordedTargetEquipmentSlot. These are not registered executable resolvers.",
+          "Shared status applications/removals require the combat-v3 status host and its caps, expiry, KO ordering and consumption rules. No printed text is parsed to execute effects."
+        ]
       },
       "originalImage": "app/assets/cards/bosses/ddb-bat-core-003_black-gi-belt-crusher.webp",
       "originalImageSha256": "99a3dba0769da04f1551d7881a49ac91eb07f77dd0e9f697f35ba5dedda5a5f1",
@@ -305,7 +486,7 @@
       "card": {
         "id": "PF-BA004",
         "artFile": "ddb-bat-core-004__art-v1.png",
-        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "reviewStatus": "Individually reviewed combat-v3 wording and mechanics specification; engine integration and match balance unverified",
         "sourceCatalogId": "DDB-BAT-CORE-004",
         "sourceCategory": "Boss Attack",
         "name": "Duplicate-Form Press",
@@ -343,7 +524,7 @@
         "flavor": "A thicker packet requires a firmer impression.",
         "decision": "A large refreshed hand attracts the press. Choose whether to spend reactive options earlier in the round or meet the stronger strike with that large hand.",
         "weakness": "A five-card hand shuts off the bonus. The Attack has no discard rider, so a successful Block preserves every remaining hand option.",
-        "ruling": "Hand size is public. Lock this one +2 modifier when the Attack is declared, before any Defense or Reaction is played. Later draws or discards do not change the modifier. Each scheduled Attack is evaluated independently.",
+        "ruling": "Hand size is public. Lock this one +2 modifier when the Attack is declared, before any Defense or Reaction is played. Later draws or discards do not change the modifier. Each scheduled Attack is evaluated independently. The scenario chooses the legal active target under RUL-109 before declaration: solo uses its only eligible active fighter; co-op uses lowest current HP first (ties randomized by the scenario's seeded replay source), then a different eligible player's active fighter when possible. Complete each Attack and all riders before replacement and the next scheduled Attack. Fighter-specific riders stay on their recorded fighter and never jump to a replacement; controller-specific hand/economy riders belong to the recorded player. The Boss has no hand, personal draw deck, Focus, XP, Equipment, player decisions or playable-fighter powers; only Profiles supply its identity rule. Global effects use RUL-110's combat-value, damage and healing scope. A normal player Reversal uses its existing once-round nonchaining allowance; the Boss gains none.",
         "example": "The target holds 6 cards at declaration. Power 2 becomes 4; Profile ATK 3 makes 7 at Rival. Playing a Defense reduces the hand to 5 but does not remove the +2 already earned.",
         "artMode": "scene",
         "artCastIds": [
@@ -352,7 +533,53 @@
         ],
         "artBrief": "Alice clutches a comically thick fan of blank forms against her middle as the anonymous form lowers a broad padded duplicating press onto that packet. A much thinner spare packet sits safely outside the press. Frontal Mid composition, slate-teal sleeves and rust sash, manila layers with strong soft paper shadows; no lettering, UI, frame, or playable fighter.",
         "parentReviewPending": false,
-        "mechanicsReviewPending": true
+        "effectProgram": [
+          {
+            "trigger": "onAttackDeclared",
+            "action": "conditional",
+            "target": "self",
+            "conditions": [
+              {
+                "kind": "targetControllerHandSizeAtDeclaration",
+                "operator": ">=",
+                "value": 6
+              }
+            ],
+            "then": [
+              {
+                "action": "modifyAttackPower",
+                "target": "source",
+                "amount": 2,
+                "options": {
+                  "strike": "first",
+                  "lockAtDeclaration": true,
+                  "nativeEffect": "combat.modifyAttackPower"
+                }
+              }
+            ]
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "governingRules": {
+          "snapshot": "redesign/comparison/current-main/rules.json",
+          "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+          "rulings": [
+            "DDB-RUL-003",
+            "DDB-RUL-004",
+            "DDB-RUL-109",
+            "DDB-RUL-110",
+            "DDB-RUL-117",
+            "DDB-RUL-118"
+          ]
+        },
+        "mechanicsReviewPending": false,
+        "detailsPending": false,
+        "runtimeImplemented": false,
+        "runtimeNotes": [
+          "The effectProgram is a complete authored specification, not an engine implementation or a runtime coverage claim. Native effect references identify existing vocabulary; event binding, timing and commands still require integration and tests.",
+          "Host event facts requiring explicit bindings: targetControllerHandSizeAtDeclaration.",
+          "Shared status applications/removals require the combat-v3 status host and its caps, expiry, KO ordering and consumption rules. No printed text is parsed to execute effects."
+        ]
       },
       "originalImage": "app/assets/cards/bosses/ddb-bat-core-004_centerline-cataclysm.webp",
       "originalImageSha256": "02b4572fa60058f7302d5995d3efcecf33792d66b5302596cd69a37dc61f943e",
@@ -390,7 +617,7 @@
       "card": {
         "id": "PF-BA005",
         "artFile": "ddb-bat-core-005__art-v1.png",
-        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "reviewStatus": "Individually reviewed combat-v3 wording and mechanics specification; engine integration and match balance unverified",
         "sourceCatalogId": "DDB-BAT-CORE-005",
         "sourceCategory": "Boss Attack",
         "name": "Archive-Lid Guillotine",
@@ -428,7 +655,7 @@
         "flavor": "The lid cannot cover the filing cabinet while it is covering your meeting.",
         "decision": "Brace for the heavier High blow when a High Guard is visible, then exploit the newly empty Guard area with a legal counter or your next turn.",
         "weakness": "Every Guard is lost after the strike, even if it did not provide the power bonus. A Block spends the Boss's protection for no damage.",
-        "ruling": "Check the face-up Guard at final combat calculation. Its Guard value is never added to Boss Attack Power; only the printed +1 here applies. Discard it as after-attack text before a normal Reversal. This removal is not replacement, and grants no Boss Reversal.",
+        "ruling": "Check the waiting Boss Defense's zone at final calculation. Its printed damage-reduction amount never adds to Boss Attack Power; only this card's +1 applies. After this Attack and riders, discard the face-up Guard even on a Block, before a normal Reversal. This is direct removal, not matching consumption or replacement, and does not trigger replacement-only healing. The scenario chooses the legal active target under RUL-109 before declaration: solo uses its only eligible active fighter; co-op uses lowest current HP first (ties randomized by the scenario's seeded replay source), then a different eligible player's active fighter when possible. Complete each Attack and all riders before replacement and the next scheduled Attack. Fighter-specific riders stay on their recorded fighter and never jump to a replacement; controller-specific hand/economy riders belong to the recorded player. The Boss has no hand, personal draw deck, Focus, XP, Equipment, player decisions or playable-fighter powers; only Profiles supply its identity rule. Global effects use RUL-110's combat-value, damage and healing scope. A normal player Reversal uses its existing once-round nonchaining allowance; the Boss gains none.",
         "example": "A High Guard is face up. Power 3 + ATK 2 + High-lid bonus 1 = 6 at Rival. DEF 3 and Guard 3 Block it; the Boss then discards its Guard, leaving a normal Reversal an open route.",
         "artMode": "scene",
         "artCastIds": [
@@ -437,7 +664,67 @@
         ],
         "artBrief": "The featureless form swings a detached ordinary archive-box lid down onto the square paper dummy's form-stack head. The lid leaves an obviously uncovered box behind the form, making the defensive sacrifice visible. Dummy has only post and square base, no limbs. Tactile ochre/manila/slate Material geometry, heavy soft shadows; no text, UI, frame, or named Boss cameo.",
         "parentReviewPending": false,
-        "mechanicsReviewPending": true
+        "effectProgram": [
+          {
+            "trigger": "passive",
+            "action": "conditional",
+            "target": "self",
+            "conditions": [
+              {
+                "kind": "faceUpBossGuardZone",
+                "operator": "==",
+                "value": "High"
+              }
+            ],
+            "then": [
+              {
+                "action": "modifyAttackPower",
+                "target": "source",
+                "amount": 1,
+                "options": {
+                  "strike": "first",
+                  "check": "finalCombatCalculation",
+                  "nativeEffect": "combat.modifyAttackPower"
+                }
+              }
+            ]
+          },
+          {
+            "trigger": "afterResolve",
+            "action": "conditional",
+            "target": "self",
+            "options": {
+              "procedure": "discardFaceUpBossGuard",
+              "automatic": true,
+              "descriptiveOnly": true,
+              "ifPresent": true,
+              "beforeNormalReversal": true,
+              "reason": "directRemoval"
+            }
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "governingRules": {
+          "snapshot": "redesign/comparison/current-main/rules.json",
+          "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+          "rulings": [
+            "DDB-RUL-003",
+            "DDB-RUL-004",
+            "DDB-RUL-109",
+            "DDB-RUL-110",
+            "DDB-RUL-117",
+            "DDB-RUL-118"
+          ]
+        },
+        "mechanicsReviewPending": false,
+        "detailsPending": false,
+        "runtimeImplemented": false,
+        "runtimeNotes": [
+          "The effectProgram is a complete authored specification, not an engine implementation or a runtime coverage claim. Native effect references identify existing vocabulary; event binding, timing and commands still require integration and tests.",
+          "Host event facts requiring explicit bindings: faceUpBossGuardZone.",
+          "Descriptive operations requiring host integration: discardFaceUpBossGuard. These are not registered executable resolvers.",
+          "Shared status applications/removals require the combat-v3 status host and its caps, expiry, KO ordering and consumption rules. No printed text is parsed to execute effects."
+        ]
       },
       "originalImage": "app/assets/cards/bosses/ddb-bat-core-005_coffin-lid-chop.webp",
       "originalImageSha256": "095fc8a9b90d1440c0787d26c129fa5fc591518b74b9e713d66a0bdb41f7a792",
@@ -475,7 +762,7 @@
       "card": {
         "id": "PF-BA006",
         "artFile": "ddb-bat-core-006__art-v1.png",
-        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "reviewStatus": "Individually reviewed combat-v3 wording and mechanics specification; engine integration and match balance unverified",
         "sourceCatalogId": "DDB-BAT-CORE-006",
         "sourceCategory": "Boss Attack",
         "name": "Loading-Dock Landslide",
@@ -513,7 +800,7 @@
         "flavor": "The boxes stop at your knees. The paperwork keeps falling.",
         "decision": "A full Block saves a card; taking the capped Hit may preserve a strong Defense if you can spare a weaker hand card instead.",
         "weakness": "No strike damage above three gets through before Barrier. Complete absorption counts as a Block and prevents the discard.",
-        "ruling": "Compute strike damage and damage amplifiers, cap it at 3, then spend Barrier. Only positive final HP loss causes the target's controller to choose and discard one hand card. This discard grants no Focus by itself and is not a cost to play the Attack.",
+        "ruling": "Compute strike damage and damage amplifiers, cap it at 3, then spend Barrier. Only positive final HP loss causes the target's controller to choose and discard one hand card. This discard grants no Focus by itself and is not a cost to play the Attack. The scenario chooses the legal active target under RUL-109 before declaration: solo uses its only eligible active fighter; co-op uses lowest current HP first (ties randomized by the scenario's seeded replay source), then a different eligible player's active fighter when possible. Complete each Attack and all riders before replacement and the next scheduled Attack. Fighter-specific riders stay on their recorded fighter and never jump to a replacement; controller-specific hand/economy riders belong to the recorded player. The Boss has no hand, personal draw deck, Focus, XP, Equipment, player decisions or playable-fighter powers; only Profiles supply its identity rule. Global effects use RUL-110's combat-value, damage and healing scope. A normal player Reversal uses its existing once-round nonchaining allowance; the Boss gains none.",
         "example": "A Final Boss total of 10 faces Defense 4: raw damage 6 is capped at 3. Two Barrier absorb 2, leaving a 1-HP Hit and one discarded card. Three Barrier would Block it and prevent the discard.",
         "artMode": "scene",
         "artCastIds": [
@@ -521,7 +808,54 @@
         ],
         "artBrief": "A squat avalanche of soft archive boxes tumbles from a tiny loading-dock ramp into Bob's shins; an intact safety rail visibly limits the fall height. One blank sheet pops from Bob's hand as he hops backward. Low wide composition, red/navy human master, ochre boxes and heavy tactile paper/felt shadows; no writing, UI, frame, or playable-fighter likeness.",
         "parentReviewPending": false,
-        "mechanicsReviewPending": true
+        "effectProgram": [
+          {
+            "trigger": "passive",
+            "action": "conditional",
+            "target": "self",
+            "options": {
+              "procedure": "capCurrentStrikeDamage",
+              "automatic": true,
+              "descriptiveOnly": true,
+              "maximum": 3,
+              "order": "afterPreCapBonusesBeforeBarrier"
+            }
+          },
+          {
+            "trigger": "onHit",
+            "action": "discard",
+            "target": "opponent",
+            "amount": 1,
+            "options": {
+              "from": "hand",
+              "controllerChooses": true,
+              "ifAble": true,
+              "owner": "originalTargetController",
+              "nativeEffect": "core.discard"
+            }
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "governingRules": {
+          "snapshot": "redesign/comparison/current-main/rules.json",
+          "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+          "rulings": [
+            "DDB-RUL-003",
+            "DDB-RUL-004",
+            "DDB-RUL-109",
+            "DDB-RUL-110",
+            "DDB-RUL-117",
+            "DDB-RUL-118"
+          ]
+        },
+        "mechanicsReviewPending": false,
+        "detailsPending": false,
+        "runtimeImplemented": false,
+        "runtimeNotes": [
+          "The effectProgram is a complete authored specification, not an engine implementation or a runtime coverage claim. Native effect references identify existing vocabulary; event binding, timing and commands still require integration and tests.",
+          "Descriptive operations requiring host integration: capCurrentStrikeDamage. These are not registered executable resolvers.",
+          "Shared status applications/removals require the combat-v3 status host and its caps, expiry, KO ordering and consumption rules. No printed text is parsed to execute effects."
+        ]
       },
       "originalImage": "app/assets/cards/bosses/ddb-bat-core-006_crater-maker-sweep.webp",
       "originalImageSha256": "a24bee453b0f131a51582b56faad97e759c9f96d1907f578c9ed4ee4711f17fd",
@@ -559,7 +893,7 @@
       "card": {
         "id": "PF-BA007",
         "artFile": "ddb-bat-core-007__art-v1.png",
-        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "reviewStatus": "Individually reviewed combat-v3 wording and mechanics specification; engine integration and match balance unverified",
         "sourceCatalogId": "DDB-BAT-CORE-007",
         "sourceCategory": "Boss Attack",
         "name": "Rubber-Stamp Halo",
@@ -569,7 +903,7 @@
         "timing": "Boss Turn / scheduled Attack",
         "power": 2,
         "zone": "High",
-        "rules": "On Hit, apply Denied (max 1): the target controller's next positive printed Focus gain on their turn is reduced by 1, then remove it. Expires at the end of their next turn.",
+        "rules": "On Hit, apply Denied (cap 1) to the target. Their next positive own-turn printed Focus gain is reduced by 1, then the token is removed. Bonus Focus is unaffected. Expires at their controller's next-turn Hide.",
         "triggerLabel": "ON HIT: DENIED",
         "limitLabel": "ONE PRINTED FOCUS GAIN",
         "rail": [
@@ -597,7 +931,7 @@
         "flavor": "Approval has been placed just above your reach.",
         "decision": "Block the stamp, cleanse Denied, or spend its single-point reduction on a modest printed Focus gain before your key economy card.",
         "weakness": "The status never cancels plays or reduces explicit Focus bonuses. It cannot stack and affects only one positive printed gain.",
-        "ruling": "Use the shared Denied definition, including on-turn Equip and Defense Practice as eligible printed gains. Off-turn cards grant no ordinary printed Focus and cannot spend the token. Reapplication refreshes its normal expiry. Bad Habit's special discard bonus is not printed Focus and does not consume Denied.",
+        "ruling": "A legally played own-turn card, Equip or Defense Practice can supply the positive printed Focus gain that consumes Denied. A printed gain already reduced to zero does not. Off-turn ordinary plays grant no printed Focus. Denied never cancels a play, taxes bonus Focus or consumes the core Bad Habit discard reward. Apply to the original conscious target; reapplication refreshes the one shared token's normal expiry. The scenario chooses the legal active target under RUL-109 before declaration: solo uses its only eligible active fighter; co-op uses lowest current HP first (ties randomized by the scenario's seeded replay source), then a different eligible player's active fighter when possible. Complete each Attack and all riders before replacement and the next scheduled Attack. Fighter-specific riders stay on their recorded fighter and never jump to a replacement; controller-specific hand/economy riders belong to the recorded player. The Boss has no hand, personal draw deck, Focus, XP, Equipment, player decisions or playable-fighter powers; only Profiles supply its identity rule. Global effects use RUL-110's combat-value, damage and healing scope. A normal player Reversal uses its existing once-round nonchaining allowance; the Boss gains none.",
         "example": "The Hit applies Denied. Next turn a Defense Practice with printed Focus 1 generates 0 and removes Denied. A later legally played Focus-2 Attack generates its full 2.",
         "artMode": "scene",
         "artCastIds": [
@@ -606,7 +940,56 @@
         ],
         "artBrief": "An anonymous form taps a ring-shaped padded rubber stamp just above Alice's brow, leaving a hovering blank red paper halo instead of an injury. Alice reaches for a single small focus bead caught on that halo. Ivory/slate-teal/rust human master, tactile layered paper and felt with heavy soft shadows; no words, letters, UI, frame, or roster fighter.",
         "parentReviewPending": false,
-        "mechanicsReviewPending": true
+        "effectProgram": [
+          {
+            "trigger": "onHit",
+            "action": "conditional",
+            "target": "self",
+            "conditions": [
+              {
+                "kind": "recordedTargetConscious",
+                "operator": "==",
+                "value": true
+              }
+            ],
+            "then": [
+              {
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 1,
+                "options": {
+                  "statusDefinition": "authoring-contract.statuses",
+                  "targetFighter": "recordedTarget",
+                  "cap": 1,
+                  "expires": "affectedControllerNextTurnHide",
+                  "printedOwnTurnGainOnly": true
+                },
+                "status": "Denied"
+              }
+            ]
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "governingRules": {
+          "snapshot": "redesign/comparison/current-main/rules.json",
+          "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+          "rulings": [
+            "DDB-RUL-003",
+            "DDB-RUL-004",
+            "DDB-RUL-109",
+            "DDB-RUL-110",
+            "DDB-RUL-117",
+            "DDB-RUL-118"
+          ]
+        },
+        "mechanicsReviewPending": false,
+        "detailsPending": false,
+        "runtimeImplemented": false,
+        "runtimeNotes": [
+          "The effectProgram is a complete authored specification, not an engine implementation or a runtime coverage claim. Native effect references identify existing vocabulary; event binding, timing and commands still require integration and tests.",
+          "Host event facts requiring explicit bindings: recordedTargetConscious.",
+          "Shared status applications/removals require the combat-v3 status host and its caps, expiry, KO ordering and consumption rules. No printed text is parsed to execute effects."
+        ]
       },
       "originalImage": "app/assets/cards/bosses/ddb-bat-core-007_demon-crown-hammer.webp",
       "originalImageSha256": "5c846c3dfd856b68cf55ea422d5b1bc0eef1af8032b57856bb88b01886d97879",
@@ -644,7 +1027,7 @@
       "card": {
         "id": "PF-BA008",
         "artFile": "ddb-bat-core-008__art-v1.png",
-        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "reviewStatus": "Individually reviewed combat-v3 wording and mechanics specification; engine integration and match balance unverified",
         "sourceCatalogId": "DDB-BAT-CORE-008",
         "sourceCategory": "Boss Attack",
         "name": "Parking-Meter Punt",
@@ -654,32 +1037,89 @@
         "timing": "Boss Turn / scheduled Attack",
         "power": 3,
         "zone": "Low",
-        "rules": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "triggerLabel": "DESIGN REVISION PENDING",
-        "limitLabel": "NOT PLAYABLE YET",
-        "rail": [],
+        "rules": "On Hit, the target's next paid Market purchase this round costs +1 Focus after discounts. Minimum final cost 1. One surcharge per player from this card; paying it or reaching Honor removes it.",
+        "triggerLabel": "ON HIT: PARKING SURCHARGE",
+        "limitLabel": "NEXT PAID MARKET PURCHASE / THIS ROUND",
+        "rail": [
+          {
+            "label": "Power",
+            "value": 3,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Low",
+            "role": "zone"
+          }
+        ],
         "tags": [
-          "Revision pending"
+          "Boss Arsenal",
+          "Low",
+          "Market",
+          "Surcharge"
         ],
         "archetypes": [
-          "Revision pending"
+          "Economy Pressure",
+          "Purchase Timing"
         ],
-        "flavor": "",
-        "decision": "This slot is reserved while its replacement is finished.",
-        "weakness": "Not ready for playtesting.",
-        "ruling": "No replacement effect has been approved for this slot.",
-        "example": "Awaiting the authored replacement.",
+        "flavor": "The meter charges for every minute your foot occupies municipal air.",
+        "decision": "Block the punt, buy before the Boss acts, pay one extra for the next purchase, or wait until Honor. The charge is visible and cannot multiply across copies.",
+        "weakness": "Only one additional Focus on one paid Market purchase. Combo learning, free acquisitions and future rounds are unaffected; it cannot stop cards already in hand from being played.",
+        "ruling": "After a real Hit, mark the original target's controller, even if the fighter is then KO'd. This is a card-specific purchase modifier, not a status. It is nonstacking across this catalog ID and persists through tags. Discounts resolve before the +1; final cost has a floor of 1. A zero-cost purchase made through the normal payment procedure costs 1, but a free gain is not a paid purchase. Consume only on actual Market payment, never on inspection, declining a buy, or Combo learning; expire at next Honor. The Boss never receives Focus or makes an acquisition. The scenario chooses the legal active target under RUL-109 before declaration: solo uses its only eligible active fighter; co-op uses lowest current HP first (ties randomized by the scenario's seeded replay source), then a different eligible player's active fighter when possible. Complete each Attack and all riders before replacement and the next scheduled Attack. Fighter-specific riders stay on their recorded fighter and never jump to a replacement; controller-specific hand/economy riders belong to the recorded player. The Boss has no hand, personal draw deck, Focus, XP, Equipment, player decisions or playable-fighter powers; only Profiles supply its identity rule. Global effects use RUL-110's combat-value, damage and healing scope. A normal player Reversal uses its existing once-round nonchaining allowance; the Boss gains none.",
+        "example": "A marked player wants a cost-4 Market card discounted to 3. They pay 4 and remove the charge. A second purchase is normal. If they learn a Combo instead, it has no surcharge and the mark waits until a Market payment or Honor.",
         "artMode": "scene",
         "artCastIds": [
           "ILL-FORM",
           "ILL-BOB"
         ],
-        "artBrief": "Historical illustration reference; replacement art awaits the final effect.",
+        "artBrief": "The anonymous paper form punts a tiny bent parking meter toward Bob's padded Low leg; one oversized blank brass payment token tumbles toward a shallow municipal tray. Show one visible fee token, not binding paper or restraints. Bob's red gi/navy trousers remain clear; tactile manila, brass and slate cardstock/felt with heavy soft shadows; no lettering, UI, frame, named Boss or playable-fighter likeness.",
         "parentReviewPending": false,
-        "mechanicsReviewPending": true,
-        "detailsPending": true,
-        "effectProgram": [],
-        "artNeedsRevision": true
+        "artNeedsRevision": true,
+        "effectProgram": [
+          {
+            "trigger": "onHit",
+            "action": "conditional",
+            "target": "self",
+            "options": {
+              "procedure": "nextPaidMarketPurchaseSurcharge",
+              "automatic": true,
+              "descriptiveOnly": true,
+              "stacking": "replaceSameCatalogMarker",
+              "nativeEffect": "economy.modifyCost",
+              "amount": 1,
+              "targetController": "originalTargetController",
+              "afterDiscounts": true,
+              "minimumFinalCost": 1,
+              "paidMarketOnly": true,
+              "freeAcquisitionsUnaffected": true,
+              "comboLearningUnaffected": true,
+              "consume": "actualMarketPayment",
+              "expires": "nextHonor",
+              "sharedBy": "targetPlayer+catalogId"
+            }
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "governingRules": {
+          "snapshot": "redesign/comparison/current-main/rules.json",
+          "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+          "rulings": [
+            "DDB-RUL-003",
+            "DDB-RUL-004",
+            "DDB-RUL-109",
+            "DDB-RUL-110",
+            "DDB-RUL-117",
+            "DDB-RUL-118"
+          ]
+        },
+        "mechanicsReviewPending": false,
+        "detailsPending": false,
+        "runtimeImplemented": false,
+        "runtimeNotes": [
+          "The effectProgram is a complete authored specification, not an engine implementation or a runtime coverage claim. Native effect references identify existing vocabulary; event binding, timing and commands still require integration and tests.",
+          "Descriptive operations requiring host integration: nextPaidMarketPurchaseSurcharge. These are not registered executable resolvers.",
+          "Shared status applications/removals require the combat-v3 status host and its caps, expiry, KO ordering and consumption rules. No printed text is parsed to execute effects."
+        ]
       },
       "originalImage": "app/assets/cards/bosses/ddb-bat-core-008_dragon-s-tax-kick.webp",
       "originalImageSha256": "1835e0dabba2c4f8df341f67e4658214b91476ee08b87be5bd66dcff2faa194b",
@@ -717,7 +1157,7 @@
       "card": {
         "id": "PF-BA009",
         "artFile": "ddb-bat-core-009__art-v1.png",
-        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "reviewStatus": "Individually reviewed combat-v3 wording and mechanics specification; engine integration and match balance unverified",
         "sourceCatalogId": "DDB-BAT-CORE-009",
         "sourceCategory": "Boss Attack",
         "name": "Raised-Floor Collapse",
@@ -755,7 +1195,7 @@
         "flavor": "The barricade is excellent. The floor was leased separately.",
         "decision": "Save an actual Low Defense for this structural fault instead of relying solely on ongoing paper guards.",
         "weakness": "It bypasses no Armor, base DEF or newly played Defense Guard. Barrier still absorbs damage normally after the calculation.",
-        "ruling": "Ignore only separate Guard contributions sourced by Ongoing effects, such as later copy tokens from Triplicate Parry. The initial Guard of a Defense played for this strike remains legal even if that card will become Ongoing afterward. This is not Piercing and removes no effect or token by itself.",
+        "ruling": "Ignore only ongoing Guard contributions for this strike. A Defense's Guard played for this strike remains, even if it becomes Ongoing afterward. Character DEF, matching Armor, and other damage prevention remain. This is not Piercing and neither removes the ongoing source nor bypasses a Boss Defense's separate damage-reduction procedure. The scenario chooses the legal active target under RUL-109 before declaration: solo uses its only eligible active fighter; co-op uses lowest current HP first (ties randomized by the scenario's seeded replay source), then a different eligible player's active fighter when possible. Complete each Attack and all riders before replacement and the next scheduled Attack. Fighter-specific riders stay on their recorded fighter and never jump to a replacement; controller-specific hand/economy riders belong to the recorded player. The Boss has no hand, personal draw deck, Focus, XP, Equipment, player decisions or playable-fighter powers; only Profiles supply its identity rule. Global effects use RUL-110's combat-value, damage and healing scope. A normal player Reversal uses its existing once-round nonchaining allowance; the Boss gains none.",
         "example": "A total of 8 faces DEF 3, Low Armor 1, ongoing Guard 2 and a played Guard-2 Defense. Ignore only ongoing Guard 2: Defense is 6, so the strike deals 2 before Barrier.",
         "artMode": "scene",
         "artCastIds": [
@@ -763,7 +1203,44 @@
         ],
         "artBrief": "Alice stands behind a proud waist-high wall of blank forms as a single raised office floor tile flips up under her forward foot. The paper wall remains perfectly intact while her low stance buckles in surprise. Clearly show the tile hinge and protected upper body. Slate-teal, rust and manila Material paper/felt, heavy soft shadows; no text, UI, frame, or playable fighter.",
         "parentReviewPending": false,
-        "mechanicsReviewPending": true
+        "effectProgram": [
+          {
+            "trigger": "passive",
+            "action": "conditional",
+            "target": "self",
+            "options": {
+              "procedure": "ignoreGuardComponent",
+              "automatic": true,
+              "descriptiveOnly": true,
+              "component": "ongoingGuardOnly",
+              "duration": "currentStrike",
+              "preserveCharacterDEF": true,
+              "preserveArmor": true,
+              "preservePlayedDefenseGuard": true
+            }
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "governingRules": {
+          "snapshot": "redesign/comparison/current-main/rules.json",
+          "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+          "rulings": [
+            "DDB-RUL-003",
+            "DDB-RUL-004",
+            "DDB-RUL-109",
+            "DDB-RUL-110",
+            "DDB-RUL-117",
+            "DDB-RUL-118"
+          ]
+        },
+        "mechanicsReviewPending": false,
+        "detailsPending": false,
+        "runtimeImplemented": false,
+        "runtimeNotes": [
+          "The effectProgram is a complete authored specification, not an engine implementation or a runtime coverage claim. Native effect references identify existing vocabulary; event binding, timing and commands still require integration and tests.",
+          "Descriptive operations requiring host integration: ignoreGuardComponent. These are not registered executable resolvers.",
+          "Shared status applications/removals require the combat-v3 status host and its caps, expiry, KO ordering and consumption rules. No printed text is parsed to execute effects."
+        ]
       },
       "originalImage": "app/assets/cards/bosses/ddb-bat-core-009_earthquake-heel-drop.webp",
       "originalImageSha256": "f9d231308702ef8965582f9613fc56f77e6969dde169b45ccc4406efa7f87444",
@@ -801,7 +1278,7 @@
       "card": {
         "id": "PF-BA010",
         "artFile": "ddb-bat-core-010__art-v1.png",
-        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "reviewStatus": "Individually reviewed combat-v3 wording and mechanics specification; engine integration and match balance unverified",
         "sourceCatalogId": "DDB-BAT-CORE-010",
         "sourceCategory": "Boss Attack",
         "name": "Eight-Hour Mandatory Meeting",
@@ -839,7 +1316,7 @@
         "flavor": "You may submit written comments. You may not interrupt the chair.",
         "decision": "Discard a spare card to keep your normal counterattack option, or keep the card and accept the meeting's short-lived silence.",
         "weakness": "A Block applies no meeting restriction. The payment is optional, and the effect neither removes an unused Tempo nor prevents ordinary on-turn Attacks.",
-        "ruling": "The defending player chooses the payment; the Boss makes no choice. If the hand is empty, no payment is possible. Keep a marker on the original fighter until Honor; tagging does not move it. It grants no extra Reversal when paid and never refreshes an already spent normal Reversal.",
+        "ruling": "The original defending player may discard one actual hand card after the Hit. With no card, they cannot pay. Otherwise the original fighter cannot make a normal Reversal until Honor; if already KO'd, the restriction never transfers to the replacement. This restricts only the normal Reversal and neither erases a spent allowance nor grants another. The Boss makes no choice. The scenario chooses the legal active target under RUL-109 before declaration: solo uses its only eligible active fighter; co-op uses lowest current HP first (ties randomized by the scenario's seeded replay source), then a different eligible player's active fighter when possible. Complete each Attack and all riders before replacement and the next scheduled Attack. Fighter-specific riders stay on their recorded fighter and never jump to a replacement; controller-specific hand/economy riders belong to the recorded player. The Boss has no hand, personal draw deck, Focus, XP, Equipment, player decisions or playable-fighter powers; only Profiles supply its identity rule. Global effects use RUL-110's combat-value, damage and healing scope. A normal player Reversal uses its existing once-round nonchaining allowance; the Boss gains none.",
         "example": "The strike deals 1 HP. You keep your last Attack rather than discarding it, so that fighter cannot Reversal against a later Boss Attack this round. At Honor the restriction ends and normal round limits refresh.",
         "artMode": "scene",
         "artCastIds": [
@@ -848,7 +1325,78 @@
         ],
         "artBrief": "The anonymous form drives an oversized padded conference-table edge into Bob's practice pad at Mid height, while an absurdly long blank meeting scroll unrolls around Bob's chair. Bob holds one small comment slip and stares at the endless roll. Brick-red/navy, muted blue and manila tactile paper/felt, heavy soft shadows; no lettering, UI, frame, or named Boss.",
         "parentReviewPending": false,
-        "mechanicsReviewPending": true
+        "effectProgram": [
+          {
+            "trigger": "onHit",
+            "action": "choice",
+            "target": "self",
+            "options": {
+              "chooser": "playerController",
+              "options": [
+                {
+                  "label": "Discard one card",
+                  "costs": [
+                    {
+                      "action": "discard",
+                      "target": "self",
+                      "amount": 1,
+                      "options": {
+                        "from": "hand",
+                        "controllerChooses": true,
+                        "ifAble": false,
+                        "nativeEffect": "core.discard"
+                      }
+                    }
+                  ],
+                  "effects": []
+                },
+                {
+                  "label": "Keep your hand",
+                  "costs": [],
+                  "effects": [
+                    {
+                      "action": "conditional",
+                      "target": "self",
+                      "options": {
+                        "procedure": "preventRecordedFighterNormalReversal",
+                        "automatic": true,
+                        "descriptiveOnly": true,
+                        "stacking": "refresh",
+                        "targetFighter": "recordedTarget",
+                        "expires": "nextHonor",
+                        "grantsExtraReversal": false
+                      }
+                    }
+                  ]
+                }
+              ],
+              "actingController": "originalTargetController",
+              "noCardAvailable": "Keep your hand",
+              "optionalCostBeforeBenefit": true
+            }
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "governingRules": {
+          "snapshot": "redesign/comparison/current-main/rules.json",
+          "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+          "rulings": [
+            "DDB-RUL-003",
+            "DDB-RUL-004",
+            "DDB-RUL-109",
+            "DDB-RUL-110",
+            "DDB-RUL-117",
+            "DDB-RUL-118"
+          ]
+        },
+        "mechanicsReviewPending": false,
+        "detailsPending": false,
+        "runtimeImplemented": false,
+        "runtimeNotes": [
+          "The effectProgram is a complete authored specification, not an engine implementation or a runtime coverage claim. Native effect references identify existing vocabulary; event binding, timing and commands still require integration and tests.",
+          "Descriptive operations requiring host integration: preventRecordedFighterNormalReversal. These are not registered executable resolvers.",
+          "Shared status applications/removals require the combat-v3 status host and its caps, expiry, KO ordering and consumption rules. No printed text is parsed to execute effects."
+        ]
       },
       "originalImage": "app/assets/cards/bosses/ddb-bat-core-010_eight-count-body-blitz.webp",
       "originalImageSha256": "b50ea8f7c783bca9995c64789d29fa33d7312ba73e6f0087da16a7f869e500ef",
@@ -886,7 +1434,7 @@
       "card": {
         "id": "PF-BA011",
         "artFile": "ddb-bat-core-011__art-v1.png",
-        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "reviewStatus": "Individually reviewed combat-v3 wording and mechanics specification; engine integration and match balance unverified",
         "sourceCatalogId": "DDB-BAT-CORE-011",
         "sourceCategory": "Boss Attack",
         "name": "Wet-Paint Hopscotch",
@@ -924,7 +1472,7 @@
         "flavor": "Your earlier burst of speed left extremely convenient footprints.",
         "decision": "Spend Tempo early for a known benefit and risk the painted route, or keep it for this strike and avoid its bonus at declaration.",
         "weakness": "Unused Tempo gives no power bonus. Spending Tempo in this strike's Reaction Window comes after the one-time check and does not retroactively empower it.",
-        "ruling": "Check actual use of the player's once-round Tempo, not current Speed or whether a status prevents Tempo. A tag does not erase an earlier spend. Lock the bonus before the Reaction Window. The Boss never gains or spends Tempo itself.",
+        "ruling": "Check actual use of the player's once-round Tempo, not current Speed or whether a status prevents Tempo. A tag does not erase an earlier spend. Lock the bonus before the Reaction Window. The Boss never gains or spends Tempo itself. The scenario chooses the legal active target under RUL-109 before declaration: solo uses its only eligible active fighter; co-op uses lowest current HP first (ties randomized by the scenario's seeded replay source), then a different eligible player's active fighter when possible. Complete each Attack and all riders before replacement and the next scheduled Attack. Fighter-specific riders stay on their recorded fighter and never jump to a replacement; controller-specific hand/economy riders belong to the recorded player. The Boss has no hand, personal draw deck, Focus, XP, Equipment, player decisions or playable-fighter powers; only Profiles supply its identity rule. Global effects use RUL-110's combat-value, damage and healing scope. A normal player Reversal uses its existing once-round nonchaining allowance; the Boss gains none.",
         "example": "You have not spent Tempo. Power 2 + ATK 3 = 5 at Rival. A faster defender may now spend Tempo on Guard without raising the strike to 7. If Tempo was spent earlier, the declared total would already be 7.",
         "artMode": "scene",
         "artCastIds": [
@@ -932,7 +1480,52 @@
         ],
         "artBrief": "Alice tries to retrace a fast zigzag of fresh rust-red paint footprints while a padded low practice bar sweeps exactly along that route. One clean unpainted landing tile remains beside her. The joke is visible in the matching footprint path, not lettering. Ivory/slate-teal/rust master, tactile paper floor and felt paint, heavy soft shadows; no UI, frame, or playable fighter.",
         "parentReviewPending": false,
-        "mechanicsReviewPending": true
+        "effectProgram": [
+          {
+            "trigger": "onAttackDeclared",
+            "action": "conditional",
+            "target": "self",
+            "conditions": [
+              {
+                "kind": "targetTempoUsed",
+                "operator": "==",
+                "value": true
+              }
+            ],
+            "then": [
+              {
+                "action": "modifyAttackPower",
+                "target": "source",
+                "amount": 2,
+                "options": {
+                  "strike": "first",
+                  "lockAtDeclaration": true,
+                  "nativeEffect": "combat.modifyAttackPower"
+                }
+              }
+            ]
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "governingRules": {
+          "snapshot": "redesign/comparison/current-main/rules.json",
+          "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+          "rulings": [
+            "DDB-RUL-003",
+            "DDB-RUL-004",
+            "DDB-RUL-109",
+            "DDB-RUL-110",
+            "DDB-RUL-117",
+            "DDB-RUL-118"
+          ]
+        },
+        "mechanicsReviewPending": false,
+        "detailsPending": false,
+        "runtimeImplemented": false,
+        "runtimeNotes": [
+          "The effectProgram is a complete authored specification, not an engine implementation or a runtime coverage claim. Native effect references identify existing vocabulary; event binding, timing and commands still require integration and tests.",
+          "Shared status applications/removals require the combat-v3 status host and its caps, expiry, KO ordering and consumption rules. No printed text is parsed to execute effects."
+        ]
       },
       "originalImage": "app/assets/cards/bosses/ddb-bat-core-011_floor-is-lava-feint.webp",
       "originalImageSha256": "8b69442f6e8b52e07a409ec70fb9f6dcbcb7e7a26cc5489c6ba539893a01aee7",
@@ -970,7 +1563,7 @@
       "card": {
         "id": "PF-BA012",
         "artFile": "ddb-bat-core-012__art-v1.png",
-        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "reviewStatus": "Individually reviewed combat-v3 wording and mechanics specification; engine integration and match balance unverified",
         "sourceCatalogId": "DDB-BAT-CORE-012",
         "sourceCategory": "Boss Attack",
         "name": "Triplicate Impact Notice",
@@ -1008,7 +1601,7 @@
         "flavor": "The impact report requires a copy of your remaining objections.",
         "decision": "Protect a hand rich in Defenses with a full Block, or select the least valuable guard to surrender after a Hit.",
         "weakness": "No Attack, Kata or Item can be discarded by this rider. An empty or Defense-free hand loses no card, and the low base Power is easier to Block.",
-        "ruling": "Resolve the reveal and forced discard after actual HP loss, within the current effect. Starter Guards count as Defenses; Defense Practice cannot be selected because it is not in hand. The defending player chooses, never the Boss. Revealing is not playing and gives no Focus or XP.",
+        "ruling": "Resolve the reveal and forced discard after actual HP loss, within the current effect. Starter Guards count as Defenses; Defense Practice cannot be selected because it is not in hand. The defending player chooses, never the Boss. Revealing is not playing and gives no Focus or XP. The scenario chooses the legal active target under RUL-109 before declaration: solo uses its only eligible active fighter; co-op uses lowest current HP first (ties randomized by the scenario's seeded replay source), then a different eligible player's active fighter when possible. Complete each Attack and all riders before replacement and the next scheduled Attack. Fighter-specific riders stay on their recorded fighter and never jump to a replacement; controller-specific hand/economy riders belong to the recorded player. The Boss has no hand, personal draw deck, Focus, XP, Equipment, player decisions or playable-fighter powers; only Profiles supply its identity rule. Global effects use RUL-110's combat-value, damage and healing scope. A normal player Reversal uses its existing once-round nonchaining allowance; the Boss gains none.",
         "example": "After a 1-HP Hit, the defender reveals an Attack, a Kata and High Guard. High Guard is the only Defense, so it is discarded. With two Defenses, the player would choose one and keep the other.",
         "artMode": "scene",
         "artCastIds": [
@@ -1017,7 +1610,49 @@
         ],
         "artBrief": "The anonymous form lands a gentle padded Mid palm into Bob's practice pad while unfolding Bob's previously concealed packet into a three-panel blank triplicate fan. One blue guard sheet slips into an outgoing tray; two differently shaped forms remain. Tactile manila/slate/brick-red paper and felt, heavy soft shadows; no lettering, UI, frame, or Boss portrait.",
         "parentReviewPending": false,
-        "mechanicsReviewPending": true
+        "effectProgram": [
+          {
+            "trigger": "onHit",
+            "action": "conditional",
+            "target": "opponent",
+            "options": {
+              "procedure": "revealAndDiscardRecordedDefenderHandCard",
+              "automatic": true,
+              "descriptiveOnly": true,
+              "owner": "originalTargetController",
+              "revealWholeHand": true,
+              "filter": {
+                "type": "Defense"
+              },
+              "amount": 1,
+              "ifAble": true,
+              "chooser": "defendingPlayer",
+              "revealAndDiscardAtomic": true,
+              "noPrintedFocus": true
+            }
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "governingRules": {
+          "snapshot": "redesign/comparison/current-main/rules.json",
+          "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+          "rulings": [
+            "DDB-RUL-003",
+            "DDB-RUL-004",
+            "DDB-RUL-109",
+            "DDB-RUL-110",
+            "DDB-RUL-117",
+            "DDB-RUL-118"
+          ]
+        },
+        "mechanicsReviewPending": false,
+        "detailsPending": false,
+        "runtimeImplemented": false,
+        "runtimeNotes": [
+          "The effectProgram is a complete authored specification, not an engine implementation or a runtime coverage claim. Native effect references identify existing vocabulary; event binding, timing and commands still require integration and tests.",
+          "Descriptive operations requiring host integration: revealAndDiscardRecordedDefenderHandCard. These are not registered executable resolvers.",
+          "Shared status applications/removals require the combat-v3 status host and its caps, expiry, KO ordering and consumption rules. No printed text is parsed to execute effects."
+        ]
       },
       "originalImage": "app/assets/cards/bosses/ddb-bat-core-012_hundred-handed-drumbeat.webp",
       "originalImageSha256": "8f08906a91f26d444c56d8f4a18bb2342bafc73922a7ffc6de11154188021164",
@@ -1055,7 +1690,7 @@
       "card": {
         "id": "PF-BA013",
         "artFile": "ddb-bat-core-013__art-v1.png",
-        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "reviewStatus": "Individually reviewed combat-v3 wording and mechanics specification; engine integration and match balance unverified",
         "sourceCatalogId": "DDB-BAT-CORE-013",
         "sourceCategory": "Boss Attack",
         "name": "Delivery-Window Body Check",
@@ -1093,7 +1728,7 @@
         "flavor": "Your parcel arrived before you were ready to receive it.",
         "decision": "Use the hand you saved from the previous round to cover an early delivery; future Speed investment can move your actual turn ahead of this check next round.",
         "weakness": "Once the targeted player begins their turn, the bonus is unavailable for the rest of that round. It cannot move the Boss in locked initiative.",
-        "ruling": "Record whether that player's Initiate has begun this round. An off-turn Reversal does not count as taking a turn. A tag changes the active fighter but not the player's turn record. Lock the +2 at declaration before Reactions.",
+        "ruling": "Record whether that player's Initiate has begun this round. An off-turn Reversal does not count as taking a turn. A tag changes the active fighter but not the player's turn record. Lock the +2 at declaration before Reactions. The scenario chooses the legal active target under RUL-109 before declaration: solo uses its only eligible active fighter; co-op uses lowest current HP first (ties randomized by the scenario's seeded replay source), then a different eligible player's active fighter when possible. Complete each Attack and all riders before replacement and the next scheduled Attack. Fighter-specific riders stay on their recorded fighter and never jump to a replacement; controller-specific hand/economy riders belong to the recorded player. The Boss has no hand, personal draw deck, Focus, XP, Equipment, player decisions or playable-fighter powers; only Profiles supply its identity rule. Global effects use RUL-110's combat-value, damage and healing scope. A normal player Reversal uses its existing once-round nonchaining allowance; the Boss gains none.",
         "example": "The Boss acts before you. Power 3 + Profile ATK 2 + Mini-Boss bonus 1 + early-delivery bonus 2 = 8. Against your co-op partner who already took a turn, the same card would total 6.",
         "artMode": "scene",
         "artCastIds": [
@@ -1102,7 +1737,53 @@
         ],
         "artBrief": "Alice has only one sleeve properly on as the anonymous form rolls a padded parcel counter into her Mid practice pad. An unopened blank appointment envelope dangles from the door behind her. Strong side-on body check, unmistakable surprised preparation, ivory/slate-teal and ochre layered paper/felt with heavy soft shadows; no lettering, UI, frame, or playable-fighter likeness.",
         "parentReviewPending": false,
-        "mechanicsReviewPending": true
+        "effectProgram": [
+          {
+            "trigger": "onAttackDeclared",
+            "action": "conditional",
+            "target": "self",
+            "conditions": [
+              {
+                "kind": "targetControllerInitiateBegunThisRound",
+                "operator": "==",
+                "value": false
+              }
+            ],
+            "then": [
+              {
+                "action": "modifyAttackPower",
+                "target": "source",
+                "amount": 2,
+                "options": {
+                  "strike": "first",
+                  "lockAtDeclaration": true,
+                  "nativeEffect": "combat.modifyAttackPower"
+                }
+              }
+            ]
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "governingRules": {
+          "snapshot": "redesign/comparison/current-main/rules.json",
+          "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+          "rulings": [
+            "DDB-RUL-003",
+            "DDB-RUL-004",
+            "DDB-RUL-109",
+            "DDB-RUL-110",
+            "DDB-RUL-117",
+            "DDB-RUL-118"
+          ]
+        },
+        "mechanicsReviewPending": false,
+        "detailsPending": false,
+        "runtimeImplemented": false,
+        "runtimeNotes": [
+          "The effectProgram is a complete authored specification, not an engine implementation or a runtime coverage claim. Native effect references identify existing vocabulary; event binding, timing and commands still require integration and tests.",
+          "Host event facts requiring explicit bindings: targetControllerInitiateBegunThisRound.",
+          "Shared status applications/removals require the combat-v3 status host and its caps, expiry, KO ordering and consumption rules. No printed text is parsed to execute effects."
+        ]
       },
       "originalImage": "app/assets/cards/bosses/ddb-bat-core-013_iron-horse-body-blow.webp",
       "originalImageSha256": "edc954f8abb6c8209b81190e5dac21681ff449a5cf7e307b1488d68532c99166",
@@ -1140,7 +1821,7 @@
       "card": {
         "id": "PF-BA014",
         "artFile": "ddb-bat-core-014__art-v1.png",
-        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "reviewStatus": "Individually reviewed combat-v3 wording and mechanics specification; engine integration and match balance unverified",
         "sourceCatalogId": "DDB-BAT-CORE-014",
         "sourceCategory": "Boss Attack",
         "name": "Queue-Rope Sweep",
@@ -1178,7 +1859,7 @@
         "flavor": "Leaving the queue forfeits your appointment and possibly your ankles.",
         "decision": "A wounded active fighter may need to Block this small sweep to preserve a planned escape at the next Initiate.",
         "weakness": "It stops only one voluntary Initiate tag by the affected fighter. KO replacement, explicit tags at other timings, and a conscious bench remain governed by their normal rules.",
-        "ruling": "Put one marker on the original target, not on its player's roster. Reapplication before the next Initiate does not add more skipped tags. If that fighter is already benched, another active fighter may tag normally. The marker expires after that controller's next Initiate even on the bench; KO clears it normally.",
+        "ruling": "Put one marker on the original target, not on its player's roster. Reapplication before the next Initiate does not add more skipped tags. If that fighter is already benched, another active fighter may tag normally. The marker expires after that controller's next Initiate even on the bench; KO clears it normally. The scenario chooses the legal active target under RUL-109 before declaration: solo uses its only eligible active fighter; co-op uses lowest current HP first (ties randomized by the scenario's seeded replay source), then a different eligible player's active fighter when possible. Complete each Attack and all riders before replacement and the next scheduled Attack. Fighter-specific riders stay on their recorded fighter and never jump to a replacement; controller-specific hand/economy riders belong to the recorded player. The Boss has no hand, personal draw deck, Focus, XP, Equipment, player decisions or playable-fighter powers; only Profiles supply its identity rule. Global effects use RUL-110's combat-value, damage and healing scope. A normal player Reversal uses its existing once-round nonchaining allowance; the Boss gains none.",
         "example": "The active fighter takes 1 HP and gains the queue marker. At their next Initiate they cannot use the normal voluntary tag, then remove the marker. A KO before that turn still causes normal replacement.",
         "artMode": "scene",
         "artCastIds": [
@@ -1186,7 +1867,59 @@
         ],
         "artBrief": "A low velvet queue rope loops gently around Bob's forward ankle just as he tries to step toward an empty bench. The rope's brass stanchion is absurdly tiny, making his solemn inability to leave funnier. One readable low foot entanglement, Bob's red/navy/ivory master, tactile paper and felt with deep soft shadows; no writing, UI, frame, or roster fighter.",
         "parentReviewPending": false,
-        "mechanicsReviewPending": true
+        "effectProgram": [
+          {
+            "trigger": "onHit",
+            "action": "conditional",
+            "target": "self",
+            "conditions": [
+              {
+                "kind": "recordedTargetConscious",
+                "operator": "==",
+                "value": true
+              }
+            ],
+            "then": [
+              {
+                "action": "conditional",
+                "target": "self",
+                "options": {
+                  "procedure": "preventNextVoluntaryInitiateTagByRecordedFighter",
+                  "automatic": true,
+                  "descriptiveOnly": true,
+                  "stacking": "refreshSameRestriction",
+                  "targetFighter": "recordedTarget",
+                  "expires": "afterAffectedControllerNextInitiate",
+                  "mandatoryKOReplacementUnaffected": true,
+                  "otherTimingsUnaffected": true,
+                  "expiresEvenOnBench": true
+                }
+              }
+            ]
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "governingRules": {
+          "snapshot": "redesign/comparison/current-main/rules.json",
+          "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+          "rulings": [
+            "DDB-RUL-003",
+            "DDB-RUL-004",
+            "DDB-RUL-109",
+            "DDB-RUL-110",
+            "DDB-RUL-117",
+            "DDB-RUL-118"
+          ]
+        },
+        "mechanicsReviewPending": false,
+        "detailsPending": false,
+        "runtimeImplemented": false,
+        "runtimeNotes": [
+          "The effectProgram is a complete authored specification, not an engine implementation or a runtime coverage claim. Native effect references identify existing vocabulary; event binding, timing and commands still require integration and tests.",
+          "Host event facts requiring explicit bindings: recordedTargetConscious.",
+          "Descriptive operations requiring host integration: preventNextVoluntaryInitiateTagByRecordedFighter. These are not registered executable resolvers.",
+          "Shared status applications/removals require the combat-v3 status host and its caps, expiry, KO ordering and consumption rules. No printed text is parsed to execute effects."
+        ]
       },
       "originalImage": "app/assets/cards/bosses/ddb-bat-core-014_kneequake-stampede.webp",
       "originalImageSha256": "efc6647f5694af6ab6ce6eadbb232ee044f65d9025c84ce97c6fdfad3a027547",
@@ -1224,7 +1957,7 @@
       "card": {
         "id": "PF-BA015",
         "artFile": "ddb-bat-core-015__art-v1.png",
-        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "reviewStatus": "Individually reviewed combat-v3 wording and mechanics specification; engine integration and match balance unverified",
         "sourceCatalogId": "DDB-BAT-CORE-015",
         "sourceCategory": "Boss Attack",
         "name": "Floor-Plan Guillotine",
@@ -1262,7 +1995,7 @@
         "flavor": "The ceiling inspection was a distraction. The floor plan has teeth.",
         "decision": "After a High Boss Attack, hold a strong Low answer for the possible follow-through; otherwise expect a smaller seam-cutting threat.",
         "weakness": "It never receives both its +2 and its own Piercing 1. A first Attack has no previous High and uses only the Piercing branch.",
-        "ruling": "Use the most recent earlier scheduled Boss Attack's declared zone during this same Boss Turn. Arsenal Defenses and Techniques between Attacks do not change that record. A player Reversal is not a Boss Attack. Later zone changes do not rewrite the recorded declaration; other named sources can still grant their own modifiers.",
+        "ruling": "Use the most recent earlier scheduled Boss Attack's declared zone during this same Boss Turn. Arsenal Defenses and Techniques between Attacks do not change that record. A player Reversal is not a Boss Attack. Later zone changes do not rewrite the recorded declaration; other named sources can still grant their own modifiers. The scenario chooses the legal active target under RUL-109 before declaration: solo uses its only eligible active fighter; co-op uses lowest current HP first (ties randomized by the scenario's seeded replay source), then a different eligible player's active fighter when possible. Complete each Attack and all riders before replacement and the next scheduled Attack. Fighter-specific riders stay on their recorded fighter and never jump to a replacement; controller-specific hand/economy riders belong to the recorded player. The Boss has no hand, personal draw deck, Focus, XP, Equipment, player decisions or playable-fighter powers; only Profiles supply its identity rule. Global effects use RUL-110's combat-value, damage and healing scope. A normal player Reversal uses its existing once-round nonchaining allowance; the Boss gains none.",
         "example": "A High Attack has just resolved. This Low card totals Power 3 + ATK 3 + Final Boss bonus 2 + sequence 2 = 10, without its own Piercing. As the first Attack, it would total 8 with Piercing 1.",
         "artMode": "scene",
         "artCastIds": [
@@ -1271,7 +2004,64 @@
         ],
         "artBrief": "The anonymous form rolls a stiff blank floor-plan tube horizontally under the square paper dummy while a harmless dangling ceiling tile draws the dummy's punched eyes upward. Strong diagonal from high distraction to low sweep, dummy remains on its post and square base with no limbs. Tactile manila/charcoal/red paper/felt, heavy soft shadows; no text, UI, frame, or Boss likeness.",
         "parentReviewPending": false,
-        "mechanicsReviewPending": true
+        "effectProgram": [
+          {
+            "trigger": "onAttackDeclared",
+            "action": "conditional",
+            "target": "self",
+            "conditions": [
+              {
+                "kind": "previousBossAttackDeclaredZoneThisBossTurn",
+                "operator": "==",
+                "value": "High"
+              }
+            ],
+            "then": [
+              {
+                "action": "modifyAttackPower",
+                "target": "source",
+                "amount": 2,
+                "options": {
+                  "strike": "first",
+                  "lockAtDeclaration": true,
+                  "nativeEffect": "combat.modifyAttackPower"
+                }
+              }
+            ],
+            "else": [
+              {
+                "action": "piercing",
+                "target": "source",
+                "amount": 1,
+                "options": {
+                  "strike": "first",
+                  "nativeEffect": "combat.piercing"
+                }
+              }
+            ]
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "governingRules": {
+          "snapshot": "redesign/comparison/current-main/rules.json",
+          "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+          "rulings": [
+            "DDB-RUL-003",
+            "DDB-RUL-004",
+            "DDB-RUL-109",
+            "DDB-RUL-110",
+            "DDB-RUL-117",
+            "DDB-RUL-118"
+          ]
+        },
+        "mechanicsReviewPending": false,
+        "detailsPending": false,
+        "runtimeImplemented": false,
+        "runtimeNotes": [
+          "The effectProgram is a complete authored specification, not an engine implementation or a runtime coverage claim. Native effect references identify existing vocabulary; event binding, timing and commands still require integration and tests.",
+          "Host event facts requiring explicit bindings: previousBossAttackDeclaredZoneThisBossTurn.",
+          "Shared status applications/removals require the combat-v3 status host and its caps, expiry, KO ordering and consumption rules. No printed text is parsed to execute effects."
+        ]
       },
       "originalImage": "app/assets/cards/bosses/ddb-bat-core-015_leg-sweeping-guillotine.webp",
       "originalImageSha256": "7383931ec6a9fc0291036f139438f55fbf7c92cb8c9240c8407408807f2fe79b",
@@ -1309,7 +2099,7 @@
       "card": {
         "id": "PF-BA016",
         "artFile": "ddb-bat-core-016__art-v1.png",
-        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "reviewStatus": "Individually reviewed combat-v3 wording and mechanics specification; engine integration and match balance unverified",
         "sourceCatalogId": "DDB-BAT-CORE-016",
         "sourceCategory": "Boss Attack",
         "name": "Meteorology Stapler",
@@ -1347,7 +2137,7 @@
         "flavor": "A falling stapler produces a short, highly localized weather event.",
         "decision": "Meet the heavy overhead swing, then exploit the open stance with your unused normal Reversal or a later Attack.",
         "weakness": "The Boss exposes itself even if the strike is Blocked. The DEF reduction benefits every player Attack while it lasts.",
-        "ruling": "Apply the penalty as after-attack text before a normal Reversal. It changes Profile DEF, not a face-up Guard's Guard value, and never creates negative DEF. Reapplication refreshes the same -1 marker to next Honor. A KO-causing swing still finishes this text before replacing its target.",
+        "ruling": "Apply after the full Attack even when Blocked, before any normal Reversal. One marker lowers only Profile DEF by 1, floor 0, until Honor. It does not change a face-up Boss Defense's damage reduction. Reapplication refreshes rather than stacks. Finish this text before replacement if the Attack caused a player KO. The scenario chooses the legal active target under RUL-109 before declaration: solo uses its only eligible active fighter; co-op uses lowest current HP first (ties randomized by the scenario's seeded replay source), then a different eligible player's active fighter when possible. Complete each Attack and all riders before replacement and the next scheduled Attack. Fighter-specific riders stay on their recorded fighter and never jump to a replacement; controller-specific hand/economy riders belong to the recorded player. The Boss has no hand, personal draw deck, Focus, XP, Equipment, player decisions or playable-fighter powers; only Profiles supply its identity rule. Global effects use RUL-110's combat-value, damage and healing scope. A normal player Reversal uses its existing once-round nonchaining allowance; the Boss gains none.",
         "example": "The Boss has DEF 3. Its overhead strike is Blocked; DEF becomes 2. A normal Reversal totaling 5 now deals 3 before any matching Boss Guard, rather than 2. At Honor the penalty ends.",
         "artMode": "scene",
         "artCastIds": [
@@ -1356,7 +2146,46 @@
         ],
         "artBrief": "A featureless form overcommits to a huge overhead padded stapler swing toward Alice's raised practice pad. The form's long open side is visibly exposed under the lifted elbow, while a tiny cloud of blank paper stars follows the stapler. No injury. Tactile ivory, slate-teal and brick-red Material paper/felt, heavy soft shadows; no words, UI, frame, or playable fighter.",
         "parentReviewPending": false,
-        "mechanicsReviewPending": true
+        "effectProgram": [
+          {
+            "trigger": "afterResolve",
+            "action": "conditional",
+            "target": "self",
+            "options": {
+              "procedure": "modifyBossProfileDEF",
+              "automatic": true,
+              "descriptiveOnly": true,
+              "stacking": "replaceSameCatalogMarker",
+              "nativeEffect": "combat.modifyDefense",
+              "amount": -1,
+              "floor": 0,
+              "expires": "nextHonor",
+              "beforeNormalReversal": true,
+              "affectsBossGuardReduction": false
+            }
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "governingRules": {
+          "snapshot": "redesign/comparison/current-main/rules.json",
+          "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+          "rulings": [
+            "DDB-RUL-003",
+            "DDB-RUL-004",
+            "DDB-RUL-109",
+            "DDB-RUL-110",
+            "DDB-RUL-117",
+            "DDB-RUL-118"
+          ]
+        },
+        "mechanicsReviewPending": false,
+        "detailsPending": false,
+        "runtimeImplemented": false,
+        "runtimeNotes": [
+          "The effectProgram is a complete authored specification, not an engine implementation or a runtime coverage claim. Native effect references identify existing vocabulary; event binding, timing and commands still require integration and tests.",
+          "Descriptive operations requiring host integration: modifyBossProfileDEF. These are not registered executable resolvers.",
+          "Shared status applications/removals require the combat-v3 status host and its caps, expiry, KO ordering and consumption rules. No printed text is parsed to execute effects."
+        ]
       },
       "originalImage": "app/assets/cards/bosses/ddb-bat-core-016_meteor-fist.webp",
       "originalImageSha256": "5bb70e1a8fcfabe5c48081c0ca73303a9a792792305ed25d91ec84bfe2732fd2",
@@ -1394,7 +2223,7 @@
       "card": {
         "id": "PF-BA017",
         "artFile": "ddb-bat-core-017__art-v1.png",
-        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "reviewStatus": "Individually reviewed combat-v3 wording and mechanics specification; engine integration and match balance unverified",
         "sourceCatalogId": "DDB-BAT-CORE-017",
         "sourceCategory": "Boss Attack",
         "name": "Parallel-Track Roundhouse",
@@ -1433,8 +2262,8 @@
         "flavor": "The train is on time in both directions. Neither direction is comfortable.",
         "decision": "The targeted player can protect their partner by Blocking the strike; co-op may spend a stronger Defense to avoid the extra team HP loss.",
         "weakness": "A Block prevents every splash. Solo has no other active player fighter to damage, and the bench is always outside this rider.",
-        "ruling": "The original target is excluded. This rider is global direct HP loss to the other active player fighters: it does not target them or open another Defense window, and Armor, Guard and Barrier do not absorb it. Finish all resulting KOs from this effect before replacement and victory checks.",
-        "example": "In two-player co-op the target loses 2 HP to the Mid strike. Their partner's active fighter then loses 1 HP directly, even with Barrier; both benches are untouched. A full Block would leave the partner unharmed.",
+        "ruling": "Snapshot the other conscious active player fighters when the on-Hit rider begins, excluding the original target. In ordinary solo there are none; in two-player co-op this is at most the partner. Each loses exactly 1 direct HP, bypassing Armor, Guard and Barrier, with no new Attack, targeting choice, Reaction window or Momentum. Benches and replacements are never included. Finish all losses from this effect before any KO replacement or victory check. The scenario chooses the legal active target under RUL-109 before declaration: solo uses its only eligible active fighter; co-op uses lowest current HP first (ties randomized by the scenario's seeded replay source), then a different eligible player's active fighter when possible. Complete each Attack and all riders before replacement and the next scheduled Attack. Fighter-specific riders stay on their recorded fighter and never jump to a replacement; controller-specific hand/economy riders belong to the recorded player. The Boss has no hand, personal draw deck, Focus, XP, Equipment, player decisions or playable-fighter powers; only Profiles supply its identity rule. Global effects use RUL-110's combat-value, damage and healing scope. A normal player Reversal uses its existing once-round nonchaining allowance; the Boss gains none.",
+        "example": "In co-op the target loses 2 HP to the Mid strike. Their partner's active fighter then loses 1 directly despite Barrier. Benches are untouched. In solo the same Hit has no splash recipient; a Block causes no splash in either mode.",
         "artMode": "scene",
         "artCastIds": [
           "ILL-FORM",
@@ -1443,7 +2272,48 @@
         ],
         "artBrief": "The anonymous form performs one broad padded roundhouse into Alice's Mid pad, and its trailing harmless rolled timetable knocks a single paper cup out of Bob's hand on the adjacent floor lane. Two parallel floor strips make the co-op splash clear. Distinct correct Alice and Bob masters, tactile paper/felt and heavy shadows; no text, UI, frame, or named Boss.",
         "parentReviewPending": false,
-        "mechanicsReviewPending": true
+        "effectProgram": [
+          {
+            "trigger": "onHit",
+            "action": "conditional",
+            "target": "self",
+            "options": {
+              "procedure": "directHPToOtherActivePlayerFighters",
+              "automatic": true,
+              "descriptiveOnly": true,
+              "amount": 1,
+              "snapshot": "otherConsciousActivePlayerFightersAtRiderStart",
+              "exclude": "originalTargetFighter",
+              "solo": "noRecipients",
+              "benchesExcluded": true,
+              "bypassArmorGuardBarrier": true,
+              "generatesMomentum": false,
+              "simultaneousRecipients": true,
+              "completeBeforeKOReplacement": true
+            }
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "governingRules": {
+          "snapshot": "redesign/comparison/current-main/rules.json",
+          "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+          "rulings": [
+            "DDB-RUL-003",
+            "DDB-RUL-004",
+            "DDB-RUL-109",
+            "DDB-RUL-110",
+            "DDB-RUL-117",
+            "DDB-RUL-118"
+          ]
+        },
+        "mechanicsReviewPending": false,
+        "detailsPending": false,
+        "runtimeImplemented": false,
+        "runtimeNotes": [
+          "The effectProgram is a complete authored specification, not an engine implementation or a runtime coverage claim. Native effect references identify existing vocabulary; event binding, timing and commands still require integration and tests.",
+          "Descriptive operations requiring host integration: directHPToOtherActivePlayerFighters. These are not registered executable resolvers.",
+          "Shared status applications/removals require the combat-v3 status host and its caps, expiry, KO ordering and consumption rules. No printed text is parsed to execute effects."
+        ]
       },
       "originalImage": "app/assets/cards/bosses/ddb-bat-core-017_railroad-roundhouse.webp",
       "originalImageSha256": "8dc53b4ae4ce9cb1bfca513ff0642e9a0951c4249e64de850f5a339a5a60aac0",
@@ -1481,7 +2351,7 @@
       "card": {
         "id": "PF-BA018",
         "artFile": "ddb-bat-core-018__art-v1.png",
-        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "reviewStatus": "Individually reviewed combat-v3 wording and mechanics specification; engine integration and match balance unverified",
         "sourceCatalogId": "DDB-BAT-CORE-018",
         "sourceCategory": "Boss Attack",
         "name": "Accordion-Rib Compression",
@@ -1491,7 +2361,7 @@
         "timing": "Boss Turn / scheduled Attack",
         "power": 2,
         "zone": "Mid",
-        "rules": "On Hit, apply 1 Paper Cut (max 2; until end of the target controller's next turn). On each actual Attack card play, that fighter loses HP equal to its stacks, then removes 1 stack; continue only if conscious.",
+        "rules": "On Hit, apply 1 Paper Cut to the target (cap 2), expiring at their controller's next-turn Hide. On each actual Attack-card play, lose HP equal to stacks and remove 1 stack; continue only if conscious.",
         "triggerLabel": "ON HIT: PAPER CUT",
         "limitLabel": "MAX 2 STACKS; ATTACK PLAYS ONLY",
         "rail": [
@@ -1519,7 +2389,7 @@
         "flavor": "The accordion folder has remembered that every fold is an edge.",
         "decision": "Block the compression, cleanse the token, pay its bounded HP tax to attack, or spend the next turn on non-Attack actions.",
         "weakness": "Defenses and Katas pay no Paper Cut tax. Repeated strikes from one card do not pay again, and the status expires normally.",
-        "ruling": "Use the shared Paper Cut definition: the HP loss occurs on an actual Attack card play, including a normal Reversal, and is direct status loss rather than a general play cost. Two stacks can cost at most 2 then 1 HP over two plays. Reapplication refreshes expiry. A KO from the tax stops the Attack as specified by the shared rule.",
+        "ruling": "Paper Cut causes direct status HP loss on each actual Attack-card play, including a normal Reversal, with no Momentum. It is not a general play cost. Two stacks cost at most 2 then 1 HP over two plays; a repeated strike is not a new play. If this loss KOs the attacker, stop that Attack. Apply only to the original conscious target, with no transfer to a KO replacement. Reapplication uses the shared cap and expiry. The scenario chooses the legal active target under RUL-109 before declaration: solo uses its only eligible active fighter; co-op uses lowest current HP first (ties randomized by the scenario's seeded replay source), then a different eligible player's active fighter when possible. Complete each Attack and all riders before replacement and the next scheduled Attack. Fighter-specific riders stay on their recorded fighter and never jump to a replacement; controller-specific hand/economy riders belong to the recorded player. The Boss has no hand, personal draw deck, Focus, XP, Equipment, player decisions or playable-fighter powers; only Profiles supply its identity rule. Global effects use RUL-110's combat-value, damage and healing scope. A normal player Reversal uses its existing once-round nonchaining allowance; the Boss gains none.",
         "example": "The fighter has 2 Paper Cut stacks. Playing an Attack loses 2 HP and removes one stack. If still conscious the Attack continues; its repeat strike pays nothing. The next actual Attack card loses 1 HP and clears the status.",
         "artMode": "scene",
         "artCastIds": [
@@ -1528,7 +2398,56 @@
         ],
         "artBrief": "An anonymous form compresses a harmless accordion folder into Bob's padded Mid target so its many crisp paper ribs spring outward. Bob studies one tiny nick in a separate practice sheet with exaggerated concern; show no blood or injured skin. Red/navy Bob, manila ribs and restrained charcoal, tactile paper/felt with heavy soft shadows; no lettering, UI, frame, or fighter reuse.",
         "parentReviewPending": false,
-        "mechanicsReviewPending": true
+        "effectProgram": [
+          {
+            "trigger": "onHit",
+            "action": "conditional",
+            "target": "self",
+            "conditions": [
+              {
+                "kind": "recordedTargetConscious",
+                "operator": "==",
+                "value": true
+              }
+            ],
+            "then": [
+              {
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 1,
+                "options": {
+                  "statusDefinition": "authoring-contract.statuses",
+                  "targetFighter": "recordedTarget",
+                  "cap": 2,
+                  "expires": "affectedControllerNextTurnHide",
+                  "actualAttackCardPlayOnly": true
+                },
+                "status": "Paper Cut"
+              }
+            ]
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "governingRules": {
+          "snapshot": "redesign/comparison/current-main/rules.json",
+          "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+          "rulings": [
+            "DDB-RUL-003",
+            "DDB-RUL-004",
+            "DDB-RUL-109",
+            "DDB-RUL-110",
+            "DDB-RUL-117",
+            "DDB-RUL-118"
+          ]
+        },
+        "mechanicsReviewPending": false,
+        "detailsPending": false,
+        "runtimeImplemented": false,
+        "runtimeNotes": [
+          "The effectProgram is a complete authored specification, not an engine implementation or a runtime coverage claim. Native effect references identify existing vocabulary; event binding, timing and commands still require integration and tests.",
+          "Host event facts requiring explicit bindings: recordedTargetConscious.",
+          "Shared status applications/removals require the combat-v3 status host and its caps, expiry, KO ordering and consumption rules. No printed text is parsed to execute effects."
+        ]
       },
       "originalImage": "app/assets/cards/bosses/ddb-bat-core-018_ribcage-rattler.webp",
       "originalImageSha256": "078323a602d7626007a1c7538d30a431cfd3df9fe59d2f35ee4afdd8370af70e",
@@ -1566,7 +2485,7 @@
       "card": {
         "id": "PF-BA019",
         "artFile": "ddb-bat-core-019__art-v1.png",
-        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "reviewStatus": "Individually reviewed combat-v3 wording and mechanics specification; engine integration and match balance unverified",
         "sourceCatalogId": "DDB-BAT-CORE-019",
         "sourceCategory": "Boss Attack",
         "name": "Elevator-Door Elbow",
@@ -1605,7 +2524,7 @@
         "flavor": "The door reopened. The elbow filed a separate complaint.",
         "decision": "Commit enough Guard to turn the armored-door breach into a guaranteed point of Boss HP loss, then consider the normal Reversal.",
         "weakness": "A full Block rebounds the elbow even through Barrier. Its Piercing is only one Armor DEF and never removes ordinary Guard.",
-        "ruling": "Determine Block from actual HP loss after all modifiers, caps and Barrier. The one direct HP loss to the Boss bypasses its DEF, Boss Guard and Barrier and opens no new Attack window. Finish this after-attack text before any Reversal; a KO'd Boss is no longer a legal Reversal target.",
+        "ruling": "Determine Block from actual HP loss after all modifiers, caps and Barrier. The one direct HP loss to the Boss bypasses its DEF, Boss Guard and Barrier and opens no new Attack window. Finish this after-attack text before any Reversal; a KO'd Boss is no longer a legal Reversal target. The scenario chooses the legal active target under RUL-109 before declaration: solo uses its only eligible active fighter; co-op uses lowest current HP first (ties randomized by the scenario's seeded replay source), then a different eligible player's active fighter when possible. Complete each Attack and all riders before replacement and the next scheduled Attack. Fighter-specific riders stay on their recorded fighter and never jump to a replacement; controller-specific hand/economy riders belong to the recorded player. The Boss has no hand, personal draw deck, Focus, XP, Equipment, player decisions or playable-fighter powers; only Profiles supply its identity rule. Global effects use RUL-110's combat-value, damage and healing scope. A normal player Reversal uses its existing once-round nonchaining allowance; the Boss gains none.",
         "example": "A total of 8 ignores 1 of the target's Armor 2. DEF 3 + remaining Armor 1 + Guard 4 still Blocks all 8. The Boss then loses 1 HP directly, regardless of its own Guard.",
         "artMode": "scene",
         "artCastIds": [
@@ -1614,7 +2533,64 @@
         ],
         "artBrief": "The featureless form wedges a padded elbow through closing cardboard elevator doors toward Alice's High practice guard. Alice braces calmly; the doors pinch only the form's oversized foam elbow pad, sending a tiny paper spring backward. High contact remains clear. Ivory/slate-teal, navy and manila paper/felt, heavy soft shadows; no lettering, UI, frame, or playable fighter.",
         "parentReviewPending": false,
-        "mechanicsReviewPending": true
+        "effectProgram": [
+          {
+            "trigger": "onAttackDeclared",
+            "action": "piercing",
+            "target": "source",
+            "amount": 1,
+            "options": {
+              "strike": "first",
+              "nativeEffect": "combat.piercing"
+            }
+          },
+          {
+            "trigger": "afterResolve",
+            "action": "conditional",
+            "target": "self",
+            "conditions": [
+              {
+                "kind": "attackBlocked",
+                "operator": "==",
+                "value": true
+              }
+            ],
+            "then": [
+              {
+                "action": "loseHP",
+                "target": "self",
+                "amount": 1,
+                "options": {
+                  "damageClass": "direct",
+                  "bypassArmorGuardBarrier": true,
+                  "generatesMomentum": false,
+                  "beforeNormalReversal": true,
+                  "nativeEffect": "combat.dealDamage"
+                }
+              }
+            ]
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "governingRules": {
+          "snapshot": "redesign/comparison/current-main/rules.json",
+          "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+          "rulings": [
+            "DDB-RUL-003",
+            "DDB-RUL-004",
+            "DDB-RUL-109",
+            "DDB-RUL-110",
+            "DDB-RUL-117",
+            "DDB-RUL-118"
+          ]
+        },
+        "mechanicsReviewPending": false,
+        "detailsPending": false,
+        "runtimeImplemented": false,
+        "runtimeNotes": [
+          "The effectProgram is a complete authored specification, not an engine implementation or a runtime coverage claim. Native effect references identify existing vocabulary; event binding, timing and commands still require integration and tests.",
+          "Shared status applications/removals require the combat-v3 status host and its caps, expiry, KO ordering and consumption rules. No printed text is parsed to execute effects."
+        ]
       },
       "originalImage": "app/assets/cards/bosses/ddb-bat-core-019_skybreaker-elbow.webp",
       "originalImageSha256": "53bc4c53df4fe1b412ffef4b9a98a6464405c2ff2265f96c02aa4daf755f0e28",
@@ -1652,7 +2628,7 @@
       "card": {
         "id": "PF-BA020",
         "artFile": "ddb-bat-core-020__art-v1.png",
-        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "reviewStatus": "Individually reviewed combat-v3 wording and mechanics specification; engine integration and match balance unverified",
         "sourceCatalogId": "DDB-BAT-CORE-020",
         "sourceCategory": "Boss Attack",
         "name": "Lunch-Bell Shoulder",
@@ -1690,7 +2666,7 @@
         "flavor": "You have been released for lunch by force.",
         "decision": "A shrinking hand attracts a harder check, but taking a Hit replenishes one option. Decide whether the HP trade is worth saving a remaining guard.",
         "weakness": "A four-card hand avoids the bonus at declaration. Every actual Hit gives the defender one real draw, even without the power bonus.",
-        "ruling": "Lock the hand-size bonus before Reactions. The draw is mandatory after-hit text and uses normal reshuffling only if needed; it is not a new hand refill or a Boss draw. Complete it before resolving a KO replacement. A Block grants no compensation draw.",
+        "ruling": "Lock the hand-size bonus before Reactions. The draw is mandatory after-hit text and uses normal reshuffling only if needed; it is not a new hand refill or a Boss draw. Complete it before resolving a KO replacement. A Block grants no compensation draw. The scenario chooses the legal active target under RUL-109 before declaration: solo uses its only eligible active fighter; co-op uses lowest current HP first (ties randomized by the scenario's seeded replay source), then a different eligible player's active fighter when possible. Complete each Attack and all riders before replacement and the next scheduled Attack. Fighter-specific riders stay on their recorded fighter and never jump to a replacement; controller-specific hand/economy riders belong to the recorded player. The Boss has no hand, personal draw deck, Focus, XP, Equipment, player decisions or playable-fighter powers; only Profiles supply its identity rule. Global effects use RUL-110's combat-value, damage and healing scope. A normal player Reversal uses its existing once-round nonchaining allowance; the Boss gains none.",
         "example": "With 3 cards in hand, the target faces Power 2 + ATK 3 + Mini-Boss 1 + bonus 2 = 8. They play Guard 3 with DEF 3, take 2 HP, then draw one: their hand goes from 3 to 2 to 3.",
         "artMode": "scene",
         "artCastIds": [
@@ -1699,7 +2675,68 @@
         ],
         "artBrief": "The anonymous form bumps Bob's upper padded shoulder as a tiny desk lunch bell tips over. Bob's nearly empty hand holds a single blank form; a fresh folded lunch napkin sails toward his free hand as comic compensation. Clearly a controlled shoulder check, Bob's red/navy/ivory master, tactile paper/felt and heavy soft shadows; no words, UI, frame, or Boss cameo.",
         "parentReviewPending": false,
-        "mechanicsReviewPending": true
+        "effectProgram": [
+          {
+            "trigger": "onAttackDeclared",
+            "action": "conditional",
+            "target": "self",
+            "conditions": [
+              {
+                "kind": "targetControllerHandSizeAtDeclaration",
+                "operator": "<=",
+                "value": 3
+              }
+            ],
+            "then": [
+              {
+                "action": "modifyAttackPower",
+                "target": "source",
+                "amount": 2,
+                "options": {
+                  "strike": "first",
+                  "lockAtDeclaration": true,
+                  "nativeEffect": "combat.modifyAttackPower"
+                }
+              }
+            ]
+          },
+          {
+            "trigger": "onHit",
+            "action": "conditional",
+            "target": "opponent",
+            "options": {
+              "procedure": "drawForRecordedDefendingController",
+              "automatic": true,
+              "descriptiveOnly": true,
+              "amount": 1,
+              "owner": "originalTargetController",
+              "normalReshuffle": true,
+              "beforeKOReplacement": true
+            }
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "governingRules": {
+          "snapshot": "redesign/comparison/current-main/rules.json",
+          "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+          "rulings": [
+            "DDB-RUL-003",
+            "DDB-RUL-004",
+            "DDB-RUL-109",
+            "DDB-RUL-110",
+            "DDB-RUL-117",
+            "DDB-RUL-118"
+          ]
+        },
+        "mechanicsReviewPending": false,
+        "detailsPending": false,
+        "runtimeImplemented": false,
+        "runtimeNotes": [
+          "The effectProgram is a complete authored specification, not an engine implementation or a runtime coverage claim. Native effect references identify existing vocabulary; event binding, timing and commands still require integration and tests.",
+          "Host event facts requiring explicit bindings: targetControllerHandSizeAtDeclaration.",
+          "Descriptive operations requiring host integration: drawForRecordedDefendingController. These are not registered executable resolvers.",
+          "Shared status applications/removals require the combat-v3 status host and its caps, expiry, KO ordering and consumption rules. No printed text is parsed to execute effects."
+        ]
       },
       "originalImage": "app/assets/cards/bosses/ddb-bat-core-020_thunderclap-shoulder.webp",
       "originalImageSha256": "25d121e0e512ee23b58e96879aeb57d5a76fd5a90ed01b10b09db2e747cfe79c",

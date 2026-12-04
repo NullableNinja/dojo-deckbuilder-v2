@@ -1,0 +1,11 @@
+:root{--review-page:#eae9e2;--review-surface:#fffcf2;--review-panel:#f7f5e9;--review-source:#eae8de;--review-text:#263d49;--review-muted:#566573;--review-line:#aab4ba;--review-link:#274f72;--review-notice:#fff0d4;--review-badge:#e9eef1;color-scheme:light}
+:root[data-ui-theme="dark"]{--review-page:#172129;--review-surface:#24333e;--review-panel:#202e39;--review-source:#293640;--review-text:#f0ede2;--review-muted:#b7c5d0;--review-line:#687b8b;--review-link:#b7d9f8;--review-notice:#40362b;--review-badge:#314555;color-scheme:dark}
+body,.filters{background:var(--review-page);color:var(--review-text)}
+.intro>p:not(.eyebrow),.metric span,.tile-info p,.source-note,.page-footer,#viewed-count{color:var(--review-muted)}
+a,button{color:var(--review-link)}nav a,button,input,select,textarea,.metric,.status-item{background:var(--review-surface);color:var(--review-text);border-color:var(--review-line)}
+button,input,select{min-height:44px}.tile{background:var(--review-panel);border-color:var(--review-line)}.source-panel{background:var(--review-source);border-color:var(--review-line)}.proposal-panel,dialog{background:var(--review-panel);color:var(--review-text);border-color:var(--review-line)}
+.notice,.missing,.art-warning{background:var(--review-notice)}.badge{background:var(--review-badge);border-color:var(--review-line)}.badge.pending{background:var(--review-notice);border-color:var(--review-line)}
+.card-comparison .rules,.original-rules{background:var(--review-surface);border-left-color:var(--review-line)}.eyebrow{color:var(--review-muted)}
+.theme-button{margin-left:auto}.design-detail .detail-links a{display:inline-flex;align-items:center;min-height:44px}.page-footer{border-color:var(--review-line)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:440px){main{padding-inline:10px}.source-panel,.proposal-panel{padding:10px}.card-comparison{gap:12px}.proposal-face{height:470px;overflow:hidden}.proposal-face>.study-card{transform:scale(.9);transform-origin:top center}.source-face{height:auto;min-height:410px}.design-detail{padding-inline:4px}dialog{padding:12px}.face-shell{width:280px}}

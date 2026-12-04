@@ -6,8 +6,31 @@
   "governingCurrentRules": "redesign/comparison/current-main/rules.json",
   "missingTextExample": "DDB-LOC-CORE-004 Accreditation Stamp Room was incorrectly published as a pending placeholder after an obsolete clause was detected in old commentary. It must be replaced with complete individually reviewed rules, not merely relabeled complete.",
   "artGenerationPaused": true,
-  "artResumeGate": ["605nonfighters have individually authored/reviewed current effects with no pending placeholders", "41retainedfighters preserved", "646nativeJSONrecords and current-original comparison available", "Runtime support and unresolved mechanics tested and honestly reported"],
-  "savedUnpublishedArt": ["redesign/full-library/art/ddb-atk-core-056__art-v2.png", "redesign/full-library/art/ddb-atk-core-060__art-v2.png"],
+  "artResumeGate": [
+    "605nonfighters have individually authored/reviewed current effects with no pending placeholders",
+    "41retainedfighters preserved",
+    "646nativeJSONrecords and current-original comparison available",
+    "Runtime support and unresolved mechanics tested and honestly reported"
+  ],
+  "savedUnpublishedArt": [
+    "redesign/full-library/art/ddb-atk-core-056__art-v2.png",
+    "redesign/full-library/art/ddb-atk-core-060__art-v2.png"
+  ],
   "style": "User confirmed reference edits of approved originals. Never resume chibi/toy text-only generation; read art-style-lock.json.",
-  "production": "No merge/deployment; work only in Dojo Deckbuilder v2 review branch. Preserve canonical content and unrelated user changes."
+  "production": "No merge/deployment; work only in Dojo Deckbuilder v2 review branch. Preserve canonical content and unrelated user changes.",
+  "checkpoint": {
+    "date": "2026-12-03",
+    "writtenDesigns": 646,
+    "redesignedNonfighters": 605,
+    "pendingWording": 0,
+    "currentOriginals": 597,
+    "newCandidates": 49,
+    "compiledRedesigns": 5,
+    "unsupportedRedesigns": 589,
+    "retainedCanonicalRuntimeRecords": 52,
+    "currentIllustrations": 159,
+    "matchingProposedPngs": 159,
+    "fullDigitalPlaytestReady": false
+  },
+  "nextPriority": "Implement and test the redesigned starter deck and shared generic effect/choice continuations. Keep every proposed card visible for review. No further artwork until working mechanics are validated."
 }

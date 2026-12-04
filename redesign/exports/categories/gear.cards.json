@@ -17,20 +17,21 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Initiate · Equip; triggered activation on active fighter",
-        "Rules Text": "Once per round across copies, when you mark your current promotion task complete, you may exhaust this to draw 2 cards, then discard 1 card.",
+        "Rules Text": "Once per round across copies, when your current promotion task is newly marked PASSED, you may exhaust this to draw 2 cards, then discard 1 card.",
         "Flavor Text": "One more hole and the Department owes you a seminar.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Keep the Accessory installed during the task's final action to convert certification into hand selection.",
-        "Playtest Focus": "Partial requirements and tasks already passed before installation give no reward.",
-        "Trigger / Requirement": "TASK NEWLY COMPLETE",
-        "Limit": "ONCE / ROUND ACROSS COPIES",
-        "Slot": "Accessory"
+        "Design Purpose": "Wear the card for the final qualifying action rather than spend the Legs slot on protection.",
+        "Playtest Focus": "An old passed task, partial requirement or later promotion earns nothing.",
+        "Trigger / Requirement": "PUNCH THE COMPLETED TASK",
+        "Limit": "PRINTED EVENT · SHARED LIMIT",
+        "Slot": "Legs",
+        "Quality": "Flimsy"
       },
       "buildPaths": [
         "Progression",
-        "Cycle"
+        "Off-Turn Draw"
       ],
       "rulesVersion": "v2.3",
       "name": "Belt-Exam Punch Card",
@@ -41,16 +42,17 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Initiate · Equip; triggered activation on active fighter",
-      "rulesText": "Once per round across copies, when you mark your current promotion task complete, you may exhaust this to draw 2 cards, then discard 1 card.",
+      "rulesText": "Once per round across copies, when your current promotion task is newly marked PASSED, you may exhaust this to draw 2 cards, then discard 1 card.",
       "flavorText": "One more hole and the Department owes you a seminar.",
       "tags": [
-        "Gear",
         "Exhaust",
         "Belt",
-        "Draw"
+        "Draw",
+        "Discard"
       ],
       "stats": {
-        "Slot": "Accessory"
+        "Slot": "Legs",
+        "Quality": "Flimsy"
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Item Deck",
@@ -58,7 +60,7 @@
       "catalogId": "DDB-GEA-CORE-002",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "paper-fu-proposal-ddb-gea-ppr-002",
@@ -76,20 +78,21 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Initiate · Equip; Yell activation on active fighter",
-        "Rules Text": "Once per round across copies, after one effect actually draws you at least 2 cards during Yell, exhaust and put 1 of those drawn cards from hand on the bottom of your deck: gain 2 Focus.",
+        "Rules Text": "Once per round across copies during your Yell, after one effect actually draws at least 2 cards and finishes all its instructions, you may exhaust this and bottom-deck 1 of those drawn physical cards still in your hand to gain 2 Focus.",
         "Flavor Text": "Keep one useful idea. Clip the rest to the expense account.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Convert part of a real multi-card draw into money, sacrificing the immediate use of a selected replacement.",
-        "Playtest Focus": "Inspecting cards into hand and two separate one-card draws do not qualify.",
-        "Trigger / Requirement": "ONE EFFECT DRAWS TWO OR MORE",
-        "Limit": "FILE ONE OF THOSE CARDS",
-        "Slot": "Accessory"
+        "Design Purpose": "Convert part of a real multi-card draw into buying power after seeing all filtering costs.",
+        "Playtest Focus": "Inspection, retrieval and two separate one-card draw effects do not qualify; no drawn card left in hand means no activation.",
+        "Trigger / Requirement": "CLIP ONE REAL DRAWN CARD",
+        "Limit": "PRINTED EVENT · SHARED LIMIT",
+        "Slot": "Accessory",
+        "Quality": "Office Grade"
       },
       "buildPaths": [
-        "Cycle",
-        "Economy"
+        "Draw Economy",
+        "Hand Conversion"
       ],
       "rulesVersion": "v2.3",
       "name": "Binder Clip",
@@ -100,16 +103,17 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Initiate · Equip; Yell activation on active fighter",
-      "rulesText": "Once per round across copies, after one effect actually draws you at least 2 cards during Yell, exhaust and put 1 of those drawn cards from hand on the bottom of your deck: gain 2 Focus.",
+      "rulesText": "Once per round across copies during your Yell, after one effect actually draws at least 2 cards and finishes all its instructions, you may exhaust this and bottom-deck 1 of those drawn physical cards still in your hand to gain 2 Focus.",
       "flavorText": "Keep one useful idea. Clip the rest to the expense account.",
       "tags": [
-        "Gear",
         "Exhaust",
-        "Draw",
+        "Draw Provenance",
+        "Bottom-Deck",
         "Focus"
       ],
       "stats": {
-        "Slot": "Accessory"
+        "Slot": "Accessory",
+        "Quality": "Office Grade"
       },
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "deck": "Item Deck",
@@ -117,7 +121,7 @@
       "catalogId": "DDB-GEA-PPR-002",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "v20-gear-004-blue-belt-equipment-trolley",
@@ -134,20 +138,20 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Initiate · Equip; Yell activation on active fighter",
-      "rulesText": "Once per round across copies, exhaust: return 1 other permanent Equipment on your fighter to your hand, then you may Equip 1 different permanent Equipment from hand, respecting slots and Hands.",
+      "rulesText": "Once per round across copies during your Yell, exhaust: return 1 other permanent Equipment from your active fighter to hand. You may then Equip 1 different physical permanent Equipment from hand, respecting slots and Hands.",
       "flavorText": "Everything has a place. Unfortunately, the place has wheels.",
       "tags": [
-        "Gear",
         "Exhaust",
-        "Equipment",
+        "Equip",
         "Return"
       ],
       "buildPaths": [
-        "Equipment",
+        "Equipment Exchange",
         "Hand Planning"
       ],
       "stats": {
-        "Slot": "Accessory"
+        "Slot": "Accessory",
+        "Quality": "Reinforced"
       },
       "image": null,
       "sourceSheet": "v2.0 Belt Support",
@@ -162,21 +166,22 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Initiate · Equip; Yell activation on active fighter",
-        "Rules Text": "Once per round across copies, exhaust: return 1 other permanent Equipment on your fighter to your hand, then you may Equip 1 different permanent Equipment from hand, respecting slots and Hands.",
+        "Rules Text": "Once per round across copies during your Yell, exhaust: return 1 other permanent Equipment from your active fighter to hand. You may then Equip 1 different physical permanent Equipment from hand, respecting slots and Hands.",
         "Flavor Text": "Everything has a place. Unfortunately, the place has wheels.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Withdraw an installed tool to preserve it and replace it with a different asset after seeing Yell draws.",
-        "Playtest Focus": "Requires another installed permanent; the trolley itself cannot be returned by its activation.",
-        "Trigger / Requirement": "YELL · EXHAUST",
-        "Limit": "ONE EXCHANGE / ROUND",
-        "Slot": "Accessory"
+        "Design Purpose": "Withdraw an installed tool and replace it with a different one after seeing your new hand.",
+        "Playtest Focus": "Needs another installed permanent; the returned card cannot be the immediate replacement.",
+        "Trigger / Requirement": "EXCHANGE THE IMPLEMENT",
+        "Limit": "PRINTED EVENT · SHARED LIMIT",
+        "Slot": "Accessory",
+        "Quality": "Reinforced"
       },
       "deck": "Item Deck",
       "catalogOrder": 3,
       "catalogId": "DDB-GEA-CORE-003",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-588-battery-powered-incense-fan",
@@ -194,19 +199,21 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Initiate · Equip",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Rules Text": "Once per turn across copies, after a Kata you played from hand resolves during your Yell, you may exhaust this to gain that Kata's numeric printed Focus Value again, minimum 0.",
+        "Flavor Text": "A second opinion, held together under pressure.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Slot": "Accessory"
+        "Design Purpose": "Hold the carbon copy for a stronger printed payer or accept the available income now.",
+        "Playtest Focus": "Occupies the exclusive Accessory slot; a zero-Focus Kata provides no bonus.",
+        "Trigger / Requirement": "CARBON-COPY PRINTED FOCUS",
+        "Limit": "PRINTED EVENT · SHARED LIMIT",
+        "Slot": "Accessory",
+        "Quality": "Office Grade"
       },
       "buildPaths": [
-        "Revision pending"
+        "Kata Economy",
+        "Printed Focus Engine"
       ],
       "rulesVersion": "v2.3",
       "name": "Carbon Copy Clip",
@@ -217,13 +224,16 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Initiate · Equip",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "rulesText": "Once per turn across copies, after a Kata you played from hand resolves during your Yell, you may exhaust this to gain that Kata's numeric printed Focus Value again, minimum 0.",
+      "flavorText": "A second opinion, held together under pressure.",
       "tags": [
-        "Revision pending"
+        "Exhaust",
+        "Focus",
+        "Kata"
       ],
       "stats": {
-        "Slot": "Accessory"
+        "Slot": "Accessory",
+        "Quality": "Office Grade"
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Item Deck",
@@ -231,7 +241,7 @@
       "catalogId": "DDB-GEA-CORE-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "paper-fu-combat-v2-playtest-01"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-523-caution-tape-spool",
@@ -249,19 +259,20 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Initiate · Equip; Yell activation on active fighter",
-        "Rules Text": "Once per round across copies, exhaust: name High, Mid or Low. Before your next Initiate, the first strike targeting your fighter in that zone gets -2 Attack Power, then this effect ends.",
+        "Rules Text": "Once per round across copies during your Yell, exhaust and name High, Mid or Low. Before your next Initiate, the first strike targeting this fighter in that zone gets −2 Attack Power. Then end the ward.",
         "Flavor Text": "A restricted area is any area you are currently worried about.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Warn off the zone you expect the opponent to need for their sequence.",
-        "Playtest Focus": "Other zones bypass the tape, and a small matching strike can consume it.",
-        "Trigger / Requirement": "YELL · MARK A ZONE",
-        "Limit": "FIRST MATCHING STRIKE",
-        "Slot": "Accessory"
+        "Design Purpose": "Warn off a zone the opponent needs for a sequence, leaving other approaches open.",
+        "Playtest Focus": "Other zones bypass it; even a weak matching strike consumes the ward.",
+        "Trigger / Requirement": "CORDON ONE ZONE",
+        "Limit": "PRINTED EVENT · SHARED LIMIT",
+        "Slot": "Feet",
+        "Quality": "Flimsy"
       },
       "buildPaths": [
-        "Control",
+        "Zone Control",
         "Fortress"
       ],
       "rulesVersion": "v2.3",
@@ -273,16 +284,16 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Initiate · Equip; Yell activation on active fighter",
-      "rulesText": "Once per round across copies, exhaust: name High, Mid or Low. Before your next Initiate, the first strike targeting your fighter in that zone gets -2 Attack Power, then this effect ends.",
+      "rulesText": "Once per round across copies during your Yell, exhaust and name High, Mid or Low. Before your next Initiate, the first strike targeting this fighter in that zone gets −2 Attack Power. Then end the ward.",
       "flavorText": "A restricted area is any area you are currently worried about.",
       "tags": [
-        "Gear",
         "Exhaust",
         "Zone",
-        "Prevention"
+        "Power Reduction"
       ],
       "stats": {
-        "Slot": "Accessory"
+        "Slot": "Feet",
+        "Quality": "Flimsy"
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Item Deck",
@@ -290,7 +301,7 @@
       "catalogId": "DDB-GEA-CORE-004",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-592-clip-on-tempo-meter",
@@ -313,15 +324,16 @@
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Use a real current-Speed advantage to improve hand quality during combat.",
-        "Playtest Focus": "Alternate Tempo costs and merely holding unused Tempo do not trigger it.",
-        "Trigger / Requirement": "NORMAL TEMPO SPEND",
-        "Limit": "ONE MEASURE / ROUND",
-        "Slot": "Accessory"
+        "Design Purpose": "Turn a genuine Speed advantage into better card selection at a combat window.",
+        "Playtest Focus": "No net hand growth; alternate Tempo payments and merely holding Tempo do not qualify.",
+        "Trigger / Requirement": "MEASURE A REAL TEMPO SPEND",
+        "Limit": "PRINTED EVENT · SHARED LIMIT",
+        "Slot": "Chest",
+        "Quality": "Office Grade"
       },
       "buildPaths": [
         "Tempo",
-        "Cycle"
+        "Hand Sculpting"
       ],
       "rulesVersion": "v2.3",
       "name": "Clip-On Tempo Meter",
@@ -335,13 +347,14 @@
       "rulesText": "Once per round across copies, after you spend Tempo for its normal Attack Power or Defense Guard bonus, you may exhaust this to draw 1 card, then discard 1 card.",
       "flavorText": "Measures momentum. Cannot explain where you left it.",
       "tags": [
-        "Gear",
         "Exhaust",
         "Tempo",
-        "Draw"
+        "Draw",
+        "Discard"
       ],
       "stats": {
-        "Slot": "Accessory"
+        "Slot": "Chest",
+        "Quality": "Office Grade"
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Item Deck",
@@ -349,7 +362,7 @@
       "catalogId": "DDB-GEA-CORE-005",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-517-department-issue-stopwatch",
@@ -367,20 +380,21 @@
         "Focus Value": 0,
         "Zone": "—",
         "Timing": "Initiate · Equip; Yell activation on active fighter",
-        "Rules Text": "Once per round across copies, exhaust: choose an opposing active fighter and gain +2 Speed until Hide. If your fighter is still slower than the chosen fighter, draw 1 card.",
+        "Rules Text": "Once per round across copies during your Yell, exhaust: choose an opposing active fighter and gain +2 Speed until this Hide. If you are still strictly slower than that fighter after the gain, draw 1 card.",
         "Flavor Text": "Certified accurate to within one very important excuse.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Catch a reachable Speed rival or take a compensating card against someone still out of reach.",
-        "Playtest Focus": "The Speed gain ends at Hide and does not grant another Tempo use or move your turn.",
-        "Trigger / Requirement": "YELL · EXHAUST",
-        "Limit": "DRAW ONLY IF STILL SLOWER",
-        "Slot": "Accessory"
+        "Design Purpose": "Catch a reachable rival or take a compensating card when the gap stays too large.",
+        "Playtest Focus": "A tie gives no draw; the temporary Speed cannot reorder initiative or restore Tempo.",
+        "Trigger / Requirement": "TIME THE CATCH-UP",
+        "Limit": "PRINTED EVENT · SHARED LIMIT",
+        "Slot": "Arms",
+        "Quality": "Reinforced"
       },
       "buildPaths": [
-        "Tempo",
-        "Catch-Up"
+        "Speed Catch-Up",
+        "Tempo"
       ],
       "rulesVersion": "v2.3",
       "name": "Department-Issue Stopwatch",
@@ -391,16 +405,16 @@
       "focusValue": 0,
       "zone": "—",
       "timing": "Initiate · Equip; Yell activation on active fighter",
-      "rulesText": "Once per round across copies, exhaust: choose an opposing active fighter and gain +2 Speed until Hide. If your fighter is still slower than the chosen fighter, draw 1 card.",
+      "rulesText": "Once per round across copies during your Yell, exhaust: choose an opposing active fighter and gain +2 Speed until this Hide. If you are still strictly slower than that fighter after the gain, draw 1 card.",
       "flavorText": "Certified accurate to within one very important excuse.",
       "tags": [
-        "Gear",
         "Exhaust",
         "Speed",
         "Draw"
       ],
       "stats": {
-        "Slot": "Accessory"
+        "Slot": "Arms",
+        "Quality": "Reinforced"
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Item Deck",
@@ -408,7 +422,7 @@
       "catalogId": "DDB-GEA-CORE-006",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-593-dojo-suggestion-slot",
@@ -426,20 +440,21 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Initiate · Equip; Yell activation on active fighter",
-        "Rules Text": "Once per round across copies, exhaust and put 1 card from hand on the bottom of your deck: look at up to 3 top cards. Take up to 1 with numeric printed Focus Value 2 or more into hand; return the rest on top in any order.",
+        "Rules Text": "Once per round across copies during your Yell, exhaust and bottom-deck 1 hand card: inspect up to 3 top cards without reshuffling. Reveal up to 1 with numeric printed Focus Value 2 or more into hand; return the rest on top in any order. If you took a card, you may apply Denied to an opposing active fighter.",
         "Flavor Text": "Your suggestion has been escalated to someone with a budget.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Replace a current card with a likely payer while arranging the next draw.",
-        "Playtest Focus": "Can miss after paying the deposit; no general discard-for-Focus or bonus currency is created.",
-        "Trigger / Requirement": "EXHAUST + BOTTOM-DECK AS COST",
-        "Limit": "ONE PRINTED PAYER",
-        "Slot": "Accessory"
+        "Design Purpose": "Trade a present card for a printed payer, arrange future draws and optionally impede one opposing printed gain.",
+        "Playtest Focus": "Can miss after paying; Denied does not cancel a play or affect bonus Focus.",
+        "Trigger / Requirement": "ESCALATE THE SUGGESTION",
+        "Limit": "PRINTED EVENT · SHARED LIMIT",
+        "Slot": "Chest",
+        "Quality": "Office Grade"
       },
       "buildPaths": [
-        "Economy",
-        "Deck Control"
+        "Economy Selection",
+        "Economic Control"
       ],
       "rulesVersion": "v2.3",
       "name": "Dojo Suggestion Slot",
@@ -450,16 +465,17 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Initiate · Equip; Yell activation on active fighter",
-      "rulesText": "Once per round across copies, exhaust and put 1 card from hand on the bottom of your deck: look at up to 3 top cards. Take up to 1 with numeric printed Focus Value 2 or more into hand; return the rest on top in any order.",
+      "rulesText": "Once per round across copies during your Yell, exhaust and bottom-deck 1 hand card: inspect up to 3 top cards without reshuffling. Reveal up to 1 with numeric printed Focus Value 2 or more into hand; return the rest on top in any order. If you took a card, you may apply Denied to an opposing active fighter.",
       "flavorText": "Your suggestion has been escalated to someone with a budget.",
       "tags": [
-        "Gear",
         "Exhaust",
         "Inspect",
-        "Bottom-Deck"
+        "Bottom-Deck",
+        "Denied"
       ],
       "stats": {
-        "Slot": "Accessory"
+        "Slot": "Chest",
+        "Quality": "Office Grade"
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Item Deck",
@@ -467,7 +483,7 @@
       "catalogId": "DDB-GEA-CORE-007",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-518-emergency-whistle-lanyard",
@@ -485,20 +501,21 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Initiate · Equip; Reaction activation on active fighter",
-        "Rules Text": "Once per round across copies, when an opponent's effect would make you discard from hand, exhaust and discard 1 card from hand: prevent that forced hand discard and draw 1 card.",
+        "Rules Text": "Once per round across copies, when an opponent's effect would force you to discard from hand, you may exhaust this and discard 1 hand card: prevent that one forced hand-discard instruction, then draw 1 card.",
         "Flavor Text": "One shrill note and the paperwork becomes someone else's problem.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Sacrifice one chosen card to save the rest of a hand from a larger forced discard.",
-        "Playtest Focus": "Cannot pay with an empty hand and cannot stop destruction, bottom-decking or self-chosen costs.",
-        "Trigger / Requirement": "OPPONENT FORCES A DISCARD",
-        "Limit": "ONE INTERRUPTION / ROUND",
-        "Slot": "Accessory"
+        "Design Purpose": "Sacrifice one selected card to preserve the rest of a hand against a large discard.",
+        "Playtest Focus": "Requires a card to pay; cannot stop destruction, bottom-decking, costs or cleanup.",
+        "Trigger / Requirement": "WHISTLE AT FORCED DISCARD",
+        "Limit": "PRINTED EVENT · SHARED LIMIT",
+        "Slot": "Accessory",
+        "Quality": "Reinforced"
       },
       "buildPaths": [
-        "Control",
-        "Hand Protection"
+        "Anti-Discard",
+        "Reaction Utility"
       ],
       "rulesVersion": "v2.3",
       "name": "Emergency Whistle Lanyard",
@@ -509,16 +526,17 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Initiate · Equip; Reaction activation on active fighter",
-      "rulesText": "Once per round across copies, when an opponent's effect would make you discard from hand, exhaust and discard 1 card from hand: prevent that forced hand discard and draw 1 card.",
+      "rulesText": "Once per round across copies, when an opponent's effect would force you to discard from hand, you may exhaust this and discard 1 hand card: prevent that one forced hand-discard instruction, then draw 1 card.",
       "flavorText": "One shrill note and the paperwork becomes someone else's problem.",
       "tags": [
-        "Gear",
         "Exhaust",
-        "Reaction",
-        "Draw"
+        "Discard Cost",
+        "Draw",
+        "Hand Protection"
       ],
       "stats": {
-        "Slot": "Accessory"
+        "Slot": "Accessory",
+        "Quality": "Reinforced"
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Item Deck",
@@ -526,7 +544,7 @@
       "catalogId": "DDB-GEA-CORE-008",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "v20-gear-003-green-counter-signature",
@@ -543,20 +561,21 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Initiate · Equip; Reaction activation on active fighter",
-      "rulesText": "Once per round across copies, when you play a Defense, exhaust and reveal 1 Attack from hand: that Defense gets +2 Guard. Keep that Attack in hand during this combat. Your next normal Reversal this round may use only that card.",
+      "rulesText": "Once per round across copies, when you play a Defense, you may exhaust this and reveal 1 Attack from hand: that Defense gets +2 Guard. Keep the Attack in hand through this combat. Your next normal Reversal this round may use only that physical card.",
       "flavorText": "Both parties must sign. One signature may be a kick.",
       "tags": [
-        "Gear",
         "Exhaust",
+        "Reveal",
         "Guard",
         "Reversal"
       ],
       "buildPaths": [
-        "Counter",
+        "Committed Counter",
         "Fortress"
       ],
       "stats": {
-        "Slot": "Accessory"
+        "Slot": "Arms",
+        "Quality": "Office Grade"
       },
       "image": null,
       "sourceSheet": "v2.0 Belt Support",
@@ -571,21 +590,22 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Initiate · Equip; Reaction activation on active fighter",
-        "Rules Text": "Once per round across copies, when you play a Defense, exhaust and reveal 1 Attack from hand: that Defense gets +2 Guard. Keep that Attack in hand during this combat. Your next normal Reversal this round may use only that card.",
+        "Rules Text": "Once per round across copies, when you play a Defense, you may exhaust this and reveal 1 Attack from hand: that Defense gets +2 Guard. Keep the Attack in hand through this combat. Your next normal Reversal this round may use only that physical card.",
         "Flavor Text": "Both parties must sign. One signature may be a kick.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Publish your intended counterattack to strengthen one guard.",
-        "Playtest Focus": "The revealed Attack may be a poor legal Reversal later, and no extra Reversal is granted.",
-        "Trigger / Requirement": "PLAY A REAL DEFENSE",
-        "Limit": "DECLARE THE COUNTER IN ADVANCE",
-        "Slot": "Accessory"
+        "Design Purpose": "Expose the intended counterattack to strengthen this one Defense.",
+        "Playtest Focus": "The revealed card may become an illegal or poor Reversal; declining the counter does not remove the round-long restriction.",
+        "Trigger / Requirement": "PUBLISH THE COUNTER",
+        "Limit": "PRINTED EVENT · SHARED LIMIT",
+        "Slot": "Arms",
+        "Quality": "Office Grade"
       },
       "deck": "Item Deck",
       "catalogOrder": 10,
       "catalogId": "DDB-GEA-CORE-009",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "paper-fu-proposal-ddb-gea-ppr-001",
@@ -603,20 +623,21 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Initiate · Equip; Reaction activation on active fighter",
-        "Rules Text": "Once per round across copies, after a Defense you played Blocks a strike, you may exhaust this to apply Stapled to the attacker, recording that strike's zone, until the end of their next turn.",
+        "Rules Text": "Once per round across copies, after a Defense you actually played Blocks a strike, you may exhaust this to apply Stapled to the surviving attacker, recording that strike's final zone.",
         "Flavor Text": "Holds two hundred sheets and one very specific grudge.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Turn a successful guard into a narrow future attack route the opponent can pay to escape.",
-        "Playtest Focus": "Needs a real Defense Block; the opponent can discard a card, use the recorded zone or wait for expiry.",
-        "Trigger / Requirement": "YOUR DEFENSE BLOCKS",
-        "Limit": "ONE RECORDED ZONE",
-        "Slot": "Accessory"
+        "Design Purpose": "Turn a successful guard into a narrow future route the attacker can pay to escape.",
+        "Playtest Focus": "Needs a real Defense-card Block; the attacker can discard, legally use the recorded zone or wait for expiry.",
+        "Trigger / Requirement": "STAPLE THE BLOCKED ZONE",
+        "Limit": "PRINTED EVENT · SHARED LIMIT",
+        "Slot": "Accessory",
+        "Quality": "Industrial"
       },
       "buildPaths": [
         "Counter",
-        "Control"
+        "Zone Control"
       ],
       "rulesVersion": "v2.3",
       "name": "Industrial Stapler",
@@ -627,16 +648,16 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Initiate · Equip; Reaction activation on active fighter",
-      "rulesText": "Once per round across copies, after a Defense you played Blocks a strike, you may exhaust this to apply Stapled to the attacker, recording that strike's zone, until the end of their next turn.",
+      "rulesText": "Once per round across copies, after a Defense you actually played Blocks a strike, you may exhaust this to apply Stapled to the surviving attacker, recording that strike's final zone.",
       "flavorText": "Holds two hundred sheets and one very specific grudge.",
       "tags": [
-        "Gear",
         "Exhaust",
         "Stapled",
-        "Counter"
+        "Block"
       ],
       "stats": {
-        "Slot": "Accessory"
+        "Slot": "Accessory",
+        "Quality": "Industrial"
       },
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "deck": "Item Deck",
@@ -644,7 +665,7 @@
       "catalogId": "DDB-GEA-PPR-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-519-laminated-floor-plan",
@@ -662,19 +683,20 @@
         "Focus Value": 0,
         "Zone": "—",
         "Timing": "Initiate · Equip; Yell activation on active fighter",
-        "Rules Text": "Once per round across copies, exhaust: choose 1 Armor on an opposing active fighter. Until Hide, your Attacks ignore 1 Armor DEF supplied by that card, minimum 0.",
+        "Rules Text": "Once per round across copies during your Yell, exhaust: choose 1 Armor on an opposing active fighter. Until this Hide, your Attacks ignore up to 1 matching Armor DEF supplied by that physical card on each strike.",
         "Flavor Text": "The blueprint clearly marks the load-bearing ankle.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Study one real armor panel and repeatedly route attacks through that small seam.",
-        "Playtest Focus": "No effect on Character DEF, Guard, Barrier or armor in another piece.",
-        "Trigger / Requirement": "YELL · CHOOSE AN ARMOR PIECE",
-        "Limit": "ONE POINT FROM ONE PIECE",
-        "Slot": "Accessory"
+        "Design Purpose": "Study one panel and route repeated attacks through its small structural seam.",
+        "Playtest Focus": "No effect on Character DEF, played Guard, Barrier, Boss Guard damage reduction or another Armor piece.",
+        "Trigger / Requirement": "STUDY ONE ARMOR SEAM",
+        "Limit": "PRINTED EVENT · SHARED LIMIT",
+        "Slot": "Head",
+        "Quality": "Reinforced"
       },
       "buildPaths": [
-        "Anti-Tank",
+        "Anti-Armor",
         "Precision"
       ],
       "rulesVersion": "v2.3",
@@ -686,16 +708,16 @@
       "focusValue": 0,
       "zone": "—",
       "timing": "Initiate · Equip; Yell activation on active fighter",
-      "rulesText": "Once per round across copies, exhaust: choose 1 Armor on an opposing active fighter. Until Hide, your Attacks ignore 1 Armor DEF supplied by that card, minimum 0.",
+      "rulesText": "Once per round across copies during your Yell, exhaust: choose 1 Armor on an opposing active fighter. Until this Hide, your Attacks ignore up to 1 matching Armor DEF supplied by that physical card on each strike.",
       "flavorText": "The blueprint clearly marks the load-bearing ankle.",
       "tags": [
-        "Gear",
         "Exhaust",
-        "Armor",
-        "Piercing"
+        "Armor Bypass",
+        "Target Binding"
       ],
       "stats": {
-        "Slot": "Accessory"
+        "Slot": "Head",
+        "Quality": "Reinforced"
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Item Deck",
@@ -703,7 +725,7 @@
       "catalogId": "DDB-GEA-CORE-010",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-595-late-fee-wrist-counter",
@@ -721,20 +743,21 @@
         "Focus Value": 0,
         "Zone": "—",
         "Timing": "Initiate · Equip; Hide and Yell activations on active fighter",
-        "Rules Text": "Once per round across copies, at Hide if you bought no Market card this turn, you may exhaust this to store 1 token here, maximum 1. During Yell, remove that token to gain 2 Focus. Tokens are lost if this leaves play.",
+        "Rules Text": "Once per round across copies at your Hide before cleanup, if you bought no Market card this turn and this holds no fee token, you may exhaust this to store 1 fee token. Once per round across copies during your Yell, remove its token: choose gain 2 Focus or apply 2 Ink Blot to an opposing active fighter, maximum 3. Redemption works while exhausted. Lose its token if this leaves play.",
         "Flavor Text": "Nothing was purchased, so naturally there is an administrative fee.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Give up shopping now to finance a later acquisition burst.",
-        "Playtest Focus": "Delayed income occupies the Accessory slot and is lost if the Gear is removed before redemption.",
-        "Trigger / Requirement": "SKIP MARKET PURCHASES",
-        "Limit": "STORE ONE TOKEN",
-        "Slot": "Accessory"
+        "Design Purpose": "Forgo Market shopping to bank one later purchasing rebate or a bounded poison bill.",
+        "Playtest Focus": "The deposit is delayed, takes the Arms slot and can be lost when the counter leaves play or breaks.",
+        "Trigger / Requirement": "SAVE OR COLLECT THE LATE FEE",
+        "Limit": "PRINTED EVENT · SHARED LIMIT",
+        "Slot": "Arms",
+        "Quality": "Office Grade"
       },
       "buildPaths": [
-        "Economy",
-        "Control"
+        "Deferred Economy",
+        "Poison Control"
       ],
       "rulesVersion": "v2.3",
       "name": "Late-Fee Wrist Counter",
@@ -745,16 +768,17 @@
       "focusValue": 0,
       "zone": "—",
       "timing": "Initiate · Equip; Hide and Yell activations on active fighter",
-      "rulesText": "Once per round across copies, at Hide if you bought no Market card this turn, you may exhaust this to store 1 token here, maximum 1. During Yell, remove that token to gain 2 Focus. Tokens are lost if this leaves play.",
+      "rulesText": "Once per round across copies at your Hide before cleanup, if you bought no Market card this turn and this holds no fee token, you may exhaust this to store 1 fee token. Once per round across copies during your Yell, remove its token: choose gain 2 Focus or apply 2 Ink Blot to an opposing active fighter, maximum 3. Redemption works while exhausted. Lose its token if this leaves play.",
       "flavorText": "Nothing was purchased, so naturally there is an administrative fee.",
       "tags": [
-        "Gear",
         "Exhaust",
+        "Stored Token",
         "Focus",
-        "Storage"
+        "Ink Blot"
       ],
       "stats": {
-        "Slot": "Accessory"
+        "Slot": "Arms",
+        "Quality": "Office Grade"
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Item Deck",
@@ -762,7 +786,7 @@
       "catalogId": "DDB-GEA-CORE-011",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-591-market-aisle-map",
@@ -780,19 +804,20 @@
         "Focus Value": 0,
         "Zone": "—",
         "Timing": "Initiate · Equip; Ascend activation on active fighter",
-        "Rules Text": "Once per round across copies, after you buy a card from either end Market slot, you may exhaust this to put that purchased card from your discard pile on top of your deck.",
+        "Rules Text": "Once per round across copies, after you buy a card from either end Market slot and finish its refill, you may exhaust this to put that purchased physical card from your discard on top of your deck.",
         "Flavor Text": "Shop the perimeter. Avoid the central display of questionable nunchucks.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Choose a perimeter purchase to guarantee access in the next Hide hand.",
-        "Playtest Focus": "Center-slot bargains do not qualify, and this grants no discount or immediate Equip.",
-        "Trigger / Requirement": "BUY AN END-SLOT CARD",
-        "Limit": "ONE TOP-DECKED PURCHASE",
-        "Slot": "Accessory"
+        "Design Purpose": "Favor a perimeter purchase to guarantee its place in the next hand.",
+        "Playtest Focus": "Center-slot buys, Combo learning and purchases no longer in discard do not qualify.",
+        "Trigger / Requirement": "SHOP THE PERIMETER",
+        "Limit": "PRINTED EVENT · SHARED LIMIT",
+        "Slot": "Legs",
+        "Quality": "Flimsy"
       },
       "buildPaths": [
-        "Economy",
+        "Purchase Planning",
         "Deck Control"
       ],
       "rulesVersion": "v2.3",
@@ -804,16 +829,16 @@
       "focusValue": 0,
       "zone": "—",
       "timing": "Initiate · Equip; Ascend activation on active fighter",
-      "rulesText": "Once per round across copies, after you buy a card from either end Market slot, you may exhaust this to put that purchased card from your discard pile on top of your deck.",
+      "rulesText": "Once per round across copies, after you buy a card from either end Market slot and finish its refill, you may exhaust this to put that purchased physical card from your discard on top of your deck.",
       "flavorText": "Shop the perimeter. Avoid the central display of questionable nunchucks.",
       "tags": [
-        "Gear",
         "Exhaust",
         "Market",
         "Top-Deck"
       ],
       "stats": {
-        "Slot": "Accessory"
+        "Slot": "Legs",
+        "Quality": "Flimsy"
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Item Deck",
@@ -821,7 +846,7 @@
       "catalogId": "DDB-GEA-CORE-012",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-525-municipal-lanyard-of-authority",
@@ -839,20 +864,21 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Initiate · Equip; Yell activation on active fighter",
-        "Rules Text": "Once per round across copies, exhaust and spend 1 Focus: Equip 1 Gear or Armor from your hand, respecting slots. Draw 1 card.",
+        "Rules Text": "Once per round across copies during your Yell, exhaust and spend 1 Focus: Equip 1 Gear or Armor from hand, respecting slots and Hands. If that Equip succeeds, draw 1 card.",
         "Flavor Text": "The badge says you may attach a different badge.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Spend a point of buying power to install a newly drawn protective tool and replace its hand space.",
-        "Playtest Focus": "Weapons are excluded, and replacing the Accessory can discard this lanyard.",
-        "Trigger / Requirement": "EXHAUST + PAY ONE FOCUS",
-        "Limit": "ONE LATE INSTALLATION",
-        "Slot": "Accessory"
+        "Design Purpose": "Spend purchasing power to install a newly drawn protective tool and replace its hand space.",
+        "Playtest Focus": "Weapons are excluded; an Accessory replacement can displace this lanyard.",
+        "Trigger / Requirement": "AUTHORIZE AN INSTALLATION",
+        "Limit": "PRINTED EVENT · SHARED LIMIT",
+        "Slot": "Accessory",
+        "Quality": "Reinforced"
       },
       "buildPaths": [
-        "Equipment",
-        "Cycle"
+        "Equipment Setup",
+        "Economy Conversion"
       ],
       "rulesVersion": "v2.3",
       "name": "Municipal Lanyard of Authority",
@@ -863,16 +889,17 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Initiate · Equip; Yell activation on active fighter",
-      "rulesText": "Once per round across copies, exhaust and spend 1 Focus: Equip 1 Gear or Armor from your hand, respecting slots. Draw 1 card.",
+      "rulesText": "Once per round across copies during your Yell, exhaust and spend 1 Focus: Equip 1 Gear or Armor from hand, respecting slots and Hands. If that Equip succeeds, draw 1 card.",
       "flavorText": "The badge says you may attach a different badge.",
       "tags": [
-        "Gear",
         "Exhaust",
-        "Equipment",
+        "Focus Cost",
+        "Equip",
         "Draw"
       ],
       "stats": {
-        "Slot": "Accessory"
+        "Slot": "Accessory",
+        "Quality": "Reinforced"
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Item Deck",
@@ -880,7 +907,7 @@
       "catalogId": "DDB-GEA-CORE-013",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-520-noise-cancelling-headband",
@@ -898,19 +925,21 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Initiate · Equip; Reaction activation on active fighter",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Rules Text": "Once per round across copies, after a negative status is applied to this fighter, you may exhaust this and discard 1 Kata from hand to remove all stacks of that status from this fighter.",
+        "Flavor Text": "Filters out distractions, bad advice and most of the department.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Slot": "Head"
+        "Design Purpose": "Hold a Kata as an emergency filter at the cost of the Head slot.",
+        "Playtest Focus": "Cannot cleanse an old status at will or reverse damage and removals already resolved.",
+        "Trigger / Requirement": "FILTER THE NEW STATUS",
+        "Limit": "PRINTED EVENT · SHARED LIMIT",
+        "Slot": "Head",
+        "Quality": "Reinforced"
       },
       "buildPaths": [
-        "Revision pending"
+        "Status Answer",
+        "Hand Planning"
       ],
       "rulesVersion": "v2.3",
       "name": "Noise-Cancelling Headband",
@@ -921,13 +950,16 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Initiate · Equip; Reaction activation on active fighter",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "rulesText": "Once per round across copies, after a negative status is applied to this fighter, you may exhaust this and discard 1 Kata from hand to remove all stacks of that status from this fighter.",
+      "flavorText": "Filters out distractions, bad advice and most of the department.",
       "tags": [
-        "Revision pending"
+        "Exhaust",
+        "Kata Cost",
+        "Cleanse"
       ],
       "stats": {
-        "Slot": "Head"
+        "Slot": "Head",
+        "Quality": "Reinforced"
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Item Deck",
@@ -935,7 +967,7 @@
       "catalogId": "DDB-GEA-CORE-014",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-524-plastic-medal-rack",
@@ -953,19 +985,21 @@
         "Focus Value": 0,
         "Zone": "—",
         "Timing": "Initiate · Equip; triggered activation on active fighter",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Rules Text": "Once per round across copies, after your legal Attack or Defense grants its normal card-play XP, you may exhaust this and spend your unused Tempo to gain 1 additional XP.",
+        "Flavor Text": "Participation has been upgraded to a measurable liability.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Slot": "Accessory"
+        "Design Purpose": "Trade this round's remaining combat Tempo for one extra certification point.",
+        "Playtest Focus": "Needs both unused Tempo and a genuine normal combat XP grant; Practice and replay without XP cannot qualify.",
+        "Trigger / Requirement": "CERTIFY THE COMBAT RECEIPT",
+        "Limit": "PRINTED EVENT · SHARED LIMIT",
+        "Slot": "Chest",
+        "Quality": "Flimsy"
       },
       "buildPaths": [
-        "Revision pending"
+        "Progression",
+        "Tempo Trade"
       ],
       "rulesVersion": "v2.3",
       "name": "Plastic Medal Rack",
@@ -976,13 +1010,16 @@
       "focusValue": 0,
       "zone": "—",
       "timing": "Initiate · Equip; triggered activation on active fighter",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "rulesText": "Once per round across copies, after your legal Attack or Defense grants its normal card-play XP, you may exhaust this and spend your unused Tempo to gain 1 additional XP.",
+      "flavorText": "Participation has been upgraded to a measurable liability.",
       "tags": [
-        "Revision pending"
+        "Exhaust",
+        "Tempo Cost",
+        "XP"
       ],
       "stats": {
-        "Slot": "Accessory"
+        "Slot": "Chest",
+        "Quality": "Flimsy"
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Item Deck",
@@ -990,7 +1027,7 @@
       "catalogId": "DDB-GEA-CORE-015",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-586-pocket-abacus-of-pain",
@@ -1004,44 +1041,46 @@
         "Card Type": "Item",
         "Subtype": "Gear",
         "Category": "Gear",
-        "Focus Cost": 3,
+        "Focus Cost": 4,
         "Focus Value": 0,
         "Zone": "—",
         "Timing": "Initiate · Equip; Yell activation on active fighter",
-        "Rules Text": "Once per round across copies, after a strike of your Attack causes at least 2 actual HP loss during your Yell, you may exhaust this to gain 1 Focus per 2 HP actually lost to that strike, maximum 2 Focus.",
+        "Rules Text": "Once per round across copies during your Yell, after one strike of your Attack causes at least 2 actual HP loss, you may exhaust this. Choose one: gain 1 Focus per 2 HP lost to that strike, maximum 2; or apply that many Paper Cut to the struck fighter, maximum 2 stacks.",
         "Flavor Text": "The figures are bruising. The accounts are immaculate.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Cash in a modest Hit now or wait for a larger single strike that pays twice.",
-        "Playtest Focus": "Blocks, direct riders and status ticks pay nothing; separate small strikes cannot be summed.",
-        "Trigger / Requirement": "ACTUAL STRIKE HP LOSS",
-        "Limit": "MAXIMUM TWO FOCUS",
-        "Slot": "Accessory"
+        "Design Purpose": "Cash in the Hit now or leave a cutting bill for the opponent's next Attack plays.",
+        "Playtest Focus": "No payout from Blocks, direct riders, status ticks or summed small strikes; Paper Cut can be cleansed or waited out.",
+        "Trigger / Requirement": "ACCOUNT FOR ONE REAL HIT",
+        "Limit": "PRINTED EVENT · SHARED LIMIT",
+        "Slot": "Accessory",
+        "Quality": "Office Grade"
       },
       "buildPaths": [
-        "Aggro",
-        "Economy"
+        "Hit Economy",
+        "Attack Tax"
       ],
       "rulesVersion": "v2.3",
       "name": "Pocket Abacus of Pain",
       "cardType": "Item",
       "subtype": "Gear",
       "category": "Gear",
-      "fpCost": 3,
+      "fpCost": 4,
       "focusValue": 0,
       "zone": "—",
       "timing": "Initiate · Equip; Yell activation on active fighter",
-      "rulesText": "Once per round across copies, after a strike of your Attack causes at least 2 actual HP loss during your Yell, you may exhaust this to gain 1 Focus per 2 HP actually lost to that strike, maximum 2 Focus.",
+      "rulesText": "Once per round across copies during your Yell, after one strike of your Attack causes at least 2 actual HP loss, you may exhaust this. Choose one: gain 1 Focus per 2 HP lost to that strike, maximum 2; or apply that many Paper Cut to the struck fighter, maximum 2 stacks.",
       "flavorText": "The figures are bruising. The accounts are immaculate.",
       "tags": [
-        "Gear",
         "Exhaust",
         "Hit",
-        "Focus"
+        "Focus",
+        "Paper Cut"
       ],
       "stats": {
-        "Slot": "Accessory"
+        "Slot": "Accessory",
+        "Quality": "Office Grade"
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Item Deck",
@@ -1049,7 +1088,7 @@
       "catalogId": "DDB-GEA-CORE-016",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-590-portable-belt-exam-bell",
@@ -1072,15 +1111,16 @@
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Dedicate the Accessory slot to a larger hand on promotion turns rather than a steady combat activation.",
-        "Playtest Focus": "Passing a task without promoting gives nothing; the effect is infrequent and requires XP.",
-        "Trigger / Requirement": "ACTUAL BELT PROMOTION",
-        "Limit": "TWO EXTRA HIDE DRAWS",
-        "Slot": "Accessory"
+        "Design Purpose": "Spend the Legs slot on a larger promotion-turn hand rather than a steady defensive effect.",
+        "Playtest Focus": "A passed task without the XP or an actual promotion earns nothing.",
+        "Trigger / Requirement": "RING AFTER PROMOTION",
+        "Limit": "PRINTED EVENT · SHARED LIMIT",
+        "Slot": "Legs",
+        "Quality": "Reinforced"
       },
       "buildPaths": [
         "Progression",
-        "Hand Planning"
+        "Delayed Draw"
       ],
       "rulesVersion": "v2.3",
       "name": "Portable Belt-Exam Bell",
@@ -1094,13 +1134,13 @@
       "rulesText": "Once per round across copies, when you promote, you may exhaust this to draw 2 extra cards after this Hide's normal hand.",
       "flavorText": "Ring once for success. Ring twice for the room-booking fee.",
       "tags": [
-        "Gear",
         "Exhaust",
-        "Belt",
-        "Draw"
+        "Promotion",
+        "Delayed Draw"
       ],
       "stats": {
-        "Slot": "Accessory"
+        "Slot": "Legs",
+        "Quality": "Reinforced"
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Item Deck",
@@ -1108,7 +1148,7 @@
       "catalogId": "DDB-GEA-CORE-017",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-521-portable-suggestion-box",
@@ -1126,20 +1166,21 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Initiate · Equip; Yell activation on active fighter",
-        "Rules Text": "Once per round across copies, exhaust: store 1 card from hand face down under this, maximum 1. At your next Initiate, return it to hand and draw 1 card. If this leaves play first, discard the stored card.",
+        "Rules Text": "Once per round across copies during your Yell, exhaust: store 1 hand card face down under this, capacity 1. At your next Initiate, if this has stayed equipped, return that card to hand and draw 1 card. If this leaves play first, discard the stored card and cancel its reward.",
         "Flavor Text": "A safe place for ideas that require a less flammable meeting.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Protect a future combo piece from cleanup and current hand pressure, at the risk of equipment removal.",
-        "Playtest Focus": "The stored card cannot defend or pay costs now, and losing the box discards it.",
-        "Trigger / Requirement": "YELL · STORE A CARD",
-        "Limit": "ONE CARD; NEXT INITIATE",
-        "Slot": "Accessory"
+        "Design Purpose": "Protect a future sequence piece from cleanup while risking it on a removable box.",
+        "Playtest Focus": "The stored card is unavailable now; a break on the storing use immediately discards it.",
+        "Trigger / Requirement": "FILE ONE FUTURE IDEA",
+        "Limit": "PRINTED EVENT · SHARED LIMIT",
+        "Slot": "Accessory",
+        "Quality": "Office Grade"
       },
       "buildPaths": [
-        "Hand Planning",
-        "Combo"
+        "Card Retention",
+        "Equipment Risk"
       ],
       "rulesVersion": "v2.3",
       "name": "Portable Suggestion Box",
@@ -1150,16 +1191,16 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Initiate · Equip; Yell activation on active fighter",
-      "rulesText": "Once per round across copies, exhaust: store 1 card from hand face down under this, maximum 1. At your next Initiate, return it to hand and draw 1 card. If this leaves play first, discard the stored card.",
+      "rulesText": "Once per round across copies during your Yell, exhaust: store 1 hand card face down under this, capacity 1. At your next Initiate, if this has stayed equipped, return that card to hand and draw 1 card. If this leaves play first, discard the stored card and cancel its reward.",
       "flavorText": "A safe place for ideas that require a less flammable meeting.",
       "tags": [
-        "Gear",
         "Exhaust",
-        "Retain",
-        "Draw"
+        "Reserve",
+        "Delayed Draw"
       ],
       "stats": {
-        "Slot": "Accessory"
+        "Slot": "Accessory",
+        "Quality": "Office Grade"
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Item Deck",
@@ -1167,7 +1208,7 @@
       "catalogId": "DDB-GEA-CORE-018",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-587-refillable-punch-card",
@@ -1185,20 +1226,21 @@
         "Focus Value": 0,
         "Zone": "—",
         "Timing": "Initiate · Equip; Ascend activation on active fighter",
-        "Rules Text": "Once per round across copies, after your second paid Market purchase this Ascend (each paid at least 1 Focus), you may exhaust this to gain 2 Focus.",
+        "Rules Text": "Once per round across copies, after your second Market purchase this Ascend for which you actually paid at least 1 Focus, and after its refill, you may exhaust this to gain 2 Focus.",
         "Flavor Text": "Buy two questionable lessons. Receive the next mistake partially funded.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Buy two affordable useful cards to finance another purchase, or save for one premium centerpiece.",
-        "Playtest Focus": "One expensive buy gives nothing; buying weak cards merely to trigger it dilutes the deck.",
-        "Trigger / Requirement": "SECOND PAID MARKET PURCHASE",
-        "Limit": "TWO FOCUS ONCE",
-        "Slot": "Accessory"
+        "Design Purpose": "Use two useful small purchases to finance part of another, instead of saving for one premium card.",
+        "Playtest Focus": "One large buy, free purchases and Combo learning do not advance its paid-purchase count.",
+        "Trigger / Requirement": "PUNCH THE SECOND PAID PURCHASE",
+        "Limit": "PRINTED EVENT · SHARED LIMIT",
+        "Slot": "Chest",
+        "Quality": "Flimsy"
       },
       "buildPaths": [
-        "Economy",
-        "Wide Curriculum"
+        "Purchase Chain",
+        "Economy"
       ],
       "rulesVersion": "v2.3",
       "name": "Refillable Punch Card",
@@ -1209,16 +1251,16 @@
       "focusValue": 0,
       "zone": "—",
       "timing": "Initiate · Equip; Ascend activation on active fighter",
-      "rulesText": "Once per round across copies, after your second paid Market purchase this Ascend (each paid at least 1 Focus), you may exhaust this to gain 2 Focus.",
+      "rulesText": "Once per round across copies, after your second Market purchase this Ascend for which you actually paid at least 1 Focus, and after its refill, you may exhaust this to gain 2 Focus.",
       "flavorText": "Buy two questionable lessons. Receive the next mistake partially funded.",
       "tags": [
-        "Gear",
         "Exhaust",
         "Market",
         "Focus"
       ],
       "stats": {
-        "Slot": "Accessory"
+        "Slot": "Chest",
+        "Quality": "Flimsy"
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Item Deck",
@@ -1226,7 +1268,7 @@
       "catalogId": "DDB-GEA-CORE-019",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "v20-armor-001-rental-chair-recoil",
@@ -1243,20 +1285,21 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Initiate · Equip; Reaction activation on active fighter",
-      "rulesText": "Once per round across copies, after your Defense Blocks, exhaust: you may make your normal Reversal with 1 Attack from your discard pile instead of hand. After it resolves, bottom-deck that Attack if it is still in your play area.",
+      "rulesText": "Once per round across copies, after your played Defense Blocks, you may exhaust this to use 1 legal Attack from your discard for your immediate normal Reversal instead of a hand Attack. After it resolves, bottom that card if it is still in your play area.",
       "flavorText": "Please return the chair in the condition in which it struck you.",
       "tags": [
-        "Gear",
         "Exhaust",
         "Reversal",
-        "Recursion"
+        "Recursion",
+        "Bottom-Deck"
       ],
       "buildPaths": [
-        "Counter",
-        "Hand Planning"
+        "Discard Counter",
+        "Fortress"
       ],
       "stats": {
-        "Slot": "Arms"
+        "Slot": "Arms",
+        "Quality": "Reinforced"
       },
       "image": null,
       "sourceSheet": "v2.0 Reversal Package",
@@ -1271,21 +1314,22 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Initiate · Equip; Reaction activation on active fighter",
-        "Rules Text": "Once per round across copies, after your Defense Blocks, exhaust: you may make your normal Reversal with 1 Attack from your discard pile instead of hand. After it resolves, bottom-deck that Attack if it is still in your play area.",
+        "Rules Text": "Once per round across copies, after your played Defense Blocks, you may exhaust this to use 1 legal Attack from your discard for your immediate normal Reversal instead of a hand Attack. After it resolves, bottom that card if it is still in your play area.",
         "Flavor Text": "Please return the chair in the condition in which it struck you.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Use an exact discarded attack as the counter rather than spending the attack you kept in hand.",
-        "Playtest Focus": "Takes the Arms slot, needs a real played Defense Block and does not grant another Reversal.",
-        "Trigger / Requirement": "YOUR DEFENSE BLOCKS",
-        "Limit": "NORMAL REVERSAL ONLY",
-        "Slot": "Arms"
+        "Design Purpose": "Counter with the exact discarded Attack while preserving an Attack in hand.",
+        "Playtest Focus": "Needs a real Defense-card Block and an unused legal normal Reversal; the Arms slot and discarded Attack can both be unavailable.",
+        "Trigger / Requirement": "RECOIL FROM THE DISCARD",
+        "Limit": "PRINTED EVENT · SHARED LIMIT",
+        "Slot": "Arms",
+        "Quality": "Reinforced"
       },
       "deck": "Item Deck",
       "catalogOrder": 22,
       "catalogId": "DDB-GEA-CORE-020",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-594-scene-change-clapperboard",
@@ -1303,20 +1347,21 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Initiate · Equip; triggered activation on active fighter",
-        "Rules Text": "Once per round across copies, after a Scene Change outside Honor fully resolves, you may exhaust this to draw 2 cards, then put 1 card from your hand on the bottom of your deck.",
+        "Rules Text": "Once per round across copies, after a Scene Change outside Honor and all its immediate chained Scene Changes fully resolve, you may exhaust this to draw 2 cards, then bottom-deck 1 hand card.",
         "Flavor Text": "New set. Same unpaid cast.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Invest in a refill when combat or location triggers move the fight, instead of relying on the automatic Honor change.",
-        "Playtest Focus": "No activation during the routine round reveal; a game with few extra Scene Changes gives little return.",
-        "Trigger / Requirement": "AFTER NON-HONOR SCENE CHANGE",
-        "Limit": "ONE TAKE / ROUND",
-        "Slot": "Accessory"
+        "Design Purpose": "Reserve a Hand for a refill when the fight actually changes sets.",
+        "Playtest Focus": "Routine Honor reveals do not qualify; the occupied Hand cannot hold a Weapon or shield.",
+        "Trigger / Requirement": "CUT AFTER THE WHOLE SCENE CHANGE",
+        "Limit": "PRINTED EVENT · SHARED LIMIT",
+        "Slot": "1 Hand",
+        "Quality": "Office Grade"
       },
       "buildPaths": [
-        "Control",
-        "Cycle"
+        "Scene Engine",
+        "Hand Growth"
       ],
       "rulesVersion": "v2.3",
       "name": "Scene-Change Clapperboard",
@@ -1327,16 +1372,17 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Initiate · Equip; triggered activation on active fighter",
-      "rulesText": "Once per round across copies, after a Scene Change outside Honor fully resolves, you may exhaust this to draw 2 cards, then put 1 card from your hand on the bottom of your deck.",
+      "rulesText": "Once per round across copies, after a Scene Change outside Honor and all its immediate chained Scene Changes fully resolve, you may exhaust this to draw 2 cards, then bottom-deck 1 hand card.",
       "flavorText": "New set. Same unpaid cast.",
       "tags": [
-        "Gear",
         "Exhaust",
         "Scene Change",
-        "Draw"
+        "Draw",
+        "Bottom-Deck"
       ],
       "stats": {
-        "Slot": "Accessory"
+        "Slot": "1 Hand",
+        "Quality": "Office Grade"
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Item Deck",
@@ -1344,7 +1390,7 @@
       "catalogId": "DDB-GEA-CORE-021",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-516-three-hole-punch-holster",
@@ -1362,20 +1408,21 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Initiate · Equip; Yell activation on active fighter",
-        "Rules Text": "Once per round across copies, after your third Attack card this Yell resolves, if your first 3 attacked the same fighter in 3 different zones, exhaust: draw 1 card. You may search your hand or discard to destroy 1 Junk.",
+        "Rules Text": "Once per round across copies, after your third Attack card this Yell resolves, if your first 3 resolved against the same fighter in 3 different declared zones, you may exhaust this to draw 1 card. You may then destroy 1 Junk from your hand or discard.",
         "Flavor Text": "One hole per zone. Keep the loose habits out of the mechanism.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Keep the first three attack plays focused and varied to earn a draw and permanent cleanup.",
-        "Playtest Focus": "A repeated zone or different target in the opening three attacks closes the opportunity for that Yell.",
-        "Trigger / Requirement": "THIRD ATTACK COMPLETES THREE ZONES",
-        "Limit": "ONE FULL DEMONSTRATION",
-        "Slot": "Accessory"
+        "Design Purpose": "Keep the opening three attacks varied and focused to earn a draw and permanent cleanup.",
+        "Playtest Focus": "A repeated zone, cancelled Attack or different target in the opening three closes the opportunity.",
+        "Trigger / Requirement": "PUNCH THE OPENING THREE ZONES",
+        "Limit": "PRINTED EVENT · SHARED LIMIT",
+        "Slot": "Legs",
+        "Quality": "Reinforced"
       },
       "buildPaths": [
-        "Combo",
-        "Deck-Thin"
+        "Zone Sequence",
+        "Deck Thinning"
       ],
       "rulesVersion": "v2.3",
       "name": "Three-Hole Punch Holster",
@@ -1386,16 +1433,17 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Initiate · Equip; Yell activation on active fighter",
-      "rulesText": "Once per round across copies, after your third Attack card this Yell resolves, if your first 3 attacked the same fighter in 3 different zones, exhaust: draw 1 card. You may search your hand or discard to destroy 1 Junk.",
+      "rulesText": "Once per round across copies, after your third Attack card this Yell resolves, if your first 3 resolved against the same fighter in 3 different declared zones, you may exhaust this to draw 1 card. You may then destroy 1 Junk from your hand or discard.",
       "flavorText": "One hole per zone. Keep the loose habits out of the mechanism.",
       "tags": [
-        "Gear",
         "Exhaust",
-        "Zone",
-        "Destroy"
+        "Sequence",
+        "Draw",
+        "Destroy Junk"
       ],
       "stats": {
-        "Slot": "Accessory"
+        "Slot": "Legs",
+        "Quality": "Reinforced"
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Item Deck",
@@ -1403,7 +1451,7 @@
       "catalogId": "DDB-GEA-CORE-022",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-589-tiny-lockbox-of-momentum",
@@ -1421,20 +1469,21 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Initiate · Equip; Yell activation on active fighter",
-        "Rules Text": "Once per round across copies, exhaust and spend 1 or 2 Focus: store that many tokens here, maximum 2. At your next Initiate remove them and gain that much Focus. Tokens are lost if this leaves play.",
+        "Rules Text": "Once per round across copies during your Yell, if this holds no deposit, exhaust and spend 1 or 2 Focus: store that many tokens here, maximum 2. At your next Initiate, if this stayed equipped, remove them and gain that much Focus. Lose the deposit if this leaves play.",
         "Flavor Text": "Momentum cannot be banked. The box has obtained an exemption.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Move up to two existing Focus past Hide to arrange a larger future purchase.",
-        "Playtest Focus": "Creates no net currency and risks losing the deposit to Gear removal or KO.",
-        "Trigger / Requirement": "PAY NOW; OPEN NEXT INITIATE",
-        "Limit": "STORE AT MOST TWO",
-        "Slot": "Accessory"
+        "Design Purpose": "Carry a small amount of existing purchasing power past Hide, at a risk of loss.",
+        "Playtest Focus": "Creates no net Focus; removal or a deposit-use break forfeits the banked value.",
+        "Trigger / Requirement": "BANK EXISTING FOCUS",
+        "Limit": "PRINTED EVENT · SHARED LIMIT",
+        "Slot": "Chest",
+        "Quality": "Industrial"
       },
       "buildPaths": [
-        "Economy",
-        "Hand Planning"
+        "Focus Banking",
+        "Equipment Risk"
       ],
       "rulesVersion": "v2.3",
       "name": "Tiny Lockbox of Momentum",
@@ -1445,16 +1494,16 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Initiate · Equip; Yell activation on active fighter",
-      "rulesText": "Once per round across copies, exhaust and spend 1 or 2 Focus: store that many tokens here, maximum 2. At your next Initiate remove them and gain that much Focus. Tokens are lost if this leaves play.",
+      "rulesText": "Once per round across copies during your Yell, if this holds no deposit, exhaust and spend 1 or 2 Focus: store that many tokens here, maximum 2. At your next Initiate, if this stayed equipped, remove them and gain that much Focus. Lose the deposit if this leaves play.",
       "flavorText": "Momentum cannot be banked. The box has obtained an exemption.",
       "tags": [
-        "Gear",
         "Exhaust",
-        "Focus",
-        "Storage"
+        "Focus Cost",
+        "Stored Focus"
       ],
       "stats": {
-        "Slot": "Accessory"
+        "Slot": "Chest",
+        "Quality": "Industrial"
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Item Deck",
@@ -1462,7 +1511,7 @@
       "catalogId": "DDB-GEA-CORE-023",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "v20-gear-002-yellow-tape-measure",
@@ -1479,20 +1528,21 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Initiate · Equip; Yell activation on active fighter",
-      "rulesText": "Once per round across copies, after you play High and Low Attacks against the same fighter this Yell, exhaust: your next Mid Attack against that fighter this Yell ignores up to 2 Character DEF on its first strike.",
+      "rulesText": "Once per round across copies during your Yell, after you have resolved High and Low Attack cards against the same fighter this Yell, exhaust: your next Mid Attack against that fighter this Yell ignores up to 2 Character DEF on its first strike. If that Attack Hits, apply 1 Crumpled to that fighter after the Attack fully resolves, maximum 2.",
       "flavorText": "Measure the ceiling. Measure the floor. Find the middle manager.",
       "tags": [
-        "Gear",
         "Exhaust",
-        "Zone",
-        "Character DEF"
+        "Sequence",
+        "Character DEF Bypass",
+        "Crumpled"
       ],
       "buildPaths": [
-        "Combo",
-        "Anti-Tank"
+        "Zone Sequence",
+        "Vulnerability"
       ],
       "stats": {
-        "Slot": "Accessory"
+        "Slot": "1 Hand",
+        "Quality": "Office Grade"
       },
       "image": null,
       "sourceSheet": "v2.0 Belt Support",
@@ -1507,21 +1557,22 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Initiate · Equip; Yell activation on active fighter",
-        "Rules Text": "Once per round across copies, after you play High and Low Attacks against the same fighter this Yell, exhaust: your next Mid Attack against that fighter this Yell ignores up to 2 Character DEF on its first strike.",
+        "Rules Text": "Once per round across copies during your Yell, after you have resolved High and Low Attack cards against the same fighter this Yell, exhaust: your next Mid Attack against that fighter this Yell ignores up to 2 Character DEF on its first strike. If that Attack Hits, apply 1 Crumpled to that fighter after the Attack fully resolves, maximum 2.",
         "Flavor Text": "Measure the ceiling. Measure the floor. Find the middle manager.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Build two distinct zone steps before measuring a narrow opening through innate defense.",
-        "Playtest Focus": "Armor, Guard and Barrier remain; the Mid payoff expires at Hide and needs the same fighter.",
-        "Trigger / Requirement": "HIGH + LOW AGAINST ONE FIGHTER",
-        "Limit": "ONE MID SEAM",
-        "Slot": "Accessory"
+        "Design Purpose": "Measure both extremes before exploiting a middle opening and leaving a fold for a later Hit.",
+        "Playtest Focus": "Needs three actual cards and one surviving target; Armor, Guard, Barrier and Boss Guard reduction remain.",
+        "Trigger / Requirement": "MEASURE HIGH, LOW, THEN MID",
+        "Limit": "PRINTED EVENT · SHARED LIMIT",
+        "Slot": "1 Hand",
+        "Quality": "Office Grade"
       },
       "deck": "Item Deck",
       "catalogOrder": 26,
       "catalogId": "DDB-GEA-CORE-024",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     }
   ],
   "counts": {

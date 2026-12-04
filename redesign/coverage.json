@@ -3898,7 +3898,7 @@
       "origin": "canonical",
       "designStatus": "individually authored proposal",
       "prototypeId": "PF-M038",
-      "redesignedName": "Card revision DDB-CMB-CORE-038"
+      "redesignedName": "Permit and Roundhouse"
     },
     {
       "id": "DDB-KAT-CORE-048",
@@ -5680,7 +5680,7 @@
       "origin": "worklist candidate",
       "designStatus": "individually authored proposal",
       "prototypeId": "PF-MP003",
-      "redesignedName": "Card revision DDB-CMB-PPR-003"
+      "redesignedName": "Carbon-Copy Bonfire"
     },
     {
       "id": "DDB-CMB-PPR-004",

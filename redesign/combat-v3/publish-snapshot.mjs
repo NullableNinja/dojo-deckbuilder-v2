@@ -4,6 +4,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {applyAcceptedArt} from './art-registry.mjs';
+import {catalog,retainedFighter} from '../full-library/source.mjs';
 const dir=path.dirname(fileURLToPath(import.meta.url)),root=path.resolve(dir,'../..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const write=(p,v)=>fs.writeFileSync(path.join(root,p),typeof v==='string'?v:JSON.stringify(v,null,2)+'\n');
@@ -20,7 +21,7 @@ const obsolete=/static[\s-]*shock|red[\s-]*tape/i;
 const checkKeys=['name','rules','flavor','ruling','example','weakness','decision','tags','archetypes','artBrief','effectProgram','rail','fullRail','triggerLabel','limitLabel'];
 const current=[];
 for(const c of map.values()){
- const clean=JSON.parse(JSON.stringify(c).replace(/dog[ -]?eared/gi,'Crumpled'));
+ const clean=JSON.parse(JSON.stringify(c.retained?retainedFighter(catalog.cards.find(source=>source.catalogId===c.sourceCatalogId)):c).replace(/dog[ -]?eared/gi,'Crumpled'));
  if(!clean.retained){
   const old=clean.mechanicsContract!=='paper-fu-combat-v3-playtest-01';
   clean.mechanicsReviewPending=old;
@@ -38,6 +39,7 @@ for(const c of map.values()){
  current.push(applyAcceptedArt(clean));
 }
 const unfinished=current.filter(c=>!c.retained&&(c.detailsPending||c.mechanicsReviewPending||/replacement effect pending|awaiting the authored|\bTBD\b|\bTODO\b/i.test(c.rules)));
+if(process.argv.includes('--require-complete')&&pending.length)throw Error('Required authoring module failed: '+JSON.stringify(pending));
 if(process.argv.includes('--require-complete'))assert.equal(unfinished.length,0,'STOP: complete wording gate failed: '+unfinished.map(c=>c.sourceCatalogId).join(', '));
 write('redesign/combat-v3/published-models.json',{version:'paper-fu-combat-v3-playtest-01',scope:646,models:current});
 write('redesign/combat-v3/published-models.mjs',"import fs from 'node:fs'; export const designs=JSON.parse(fs.readFileSync(new URL('./published-models.json',import.meta.url),'utf8')).models;\n");

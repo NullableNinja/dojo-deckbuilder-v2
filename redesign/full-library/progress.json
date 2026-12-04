@@ -1,13 +1,13 @@
 {
   "version": 4,
   "totalSlots": 646,
-  "authoredCards": 405,
+  "authoredCards": 646,
   "savedDraftModels": 646,
   "remainingUnauthored": 0,
   "completeForReview": null,
   "designedNonfighters": 605,
   "retainedFighters": 41,
-  "remainingDesigns": 241,
+  "remainingDesigns": 0,
   "readyPngCards": 159,
   "pendingIllustrations": [
     "DDB-ATK-CORE-056",
@@ -673,7 +673,7 @@
   "productionDeployed": false,
   "runtimeImplemented": false,
   "modelSlots": 646,
-  "currentMechanicsProposals": 364,
-  "pendingCurrentMechanics": 241,
-  "replacementDetailsPending": 60
+  "currentMechanicsProposals": 605,
+  "pendingCurrentMechanics": 0,
+  "replacementDetailsPending": 0
 }

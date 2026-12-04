@@ -542,3 +542,97 @@ reaction('PF-R007', {
   art: 'A perforated parking stub lifts one blue-gray guard form into a tiny paper garage above a discard chute where another sheet still falls.',
   program: [respond('beforeOpponentForcedHandDiscard', [destroySource()], [x('storeHandCard', { count: 1, excludeSource: true, binding: 'parkedCard', faceDown: true, cardsUnavailableWhileStored: true }), defer('causingEffectResolvedOrCancelled', [x('returnStoredCard', { binding: 'parkedCard', destination: 'hand', notDraw: true })], { noPayoffOnCancelledEvent: false })], [test('opponentForcedDiscard'), test('otherHandCardsAtLeast', 1)], { explicitlyOpensWindow: 'immediatelyBeforeOpponentForcedHandDiscard', excludesOwnOptionalCostsAndHide: true })],
 });
+
+export const authoredRows = rows;
+
+// A slotted ultimate has no legacy Modifier/Aftermath sequence. Interrupt its
+// explicitly announced numerical enhancement without refunding its real cost.
+Object.assign(rows.find(r=>r.id==='PF-R006'),{
+ timing:'Reaction · an ultimate-enhanced strike targeting you',
+ limitLabel:'DESTROY · ONE ULTIMATE ENHANCEMENT',tags:['Anti-Ultimate','Numeric Suppression'],
+ rules:'Reaction to a strike targeting you that has an announced ultimate enhancement. Destroy this: suppress the numeric Power, Piercing and damage bonuses from that one ultimate on this strike. Its costs and use remain spent.',
+ decision:'Spend a finite time-out on an actual announced burst instead of cancelling an entire opposing turn.',
+ weakness:'Ordinary Attack Power, fighter stats, equipment and nonnumeric ultimate effects remain. It cannot undo earlier strikes.',
+ ruling:'Bind one announced ultimate and this one strike. Suppress only positive numeric benefits from that ultimate; do not undo its costs, physical card movement, legal zone choices or status application. The incoming Attack still resolves with ordinary Defense and Reactions.',
+ example:'An ultimate adds four Power and Piercing two to a Kick. Destroy this to suppress those two bonuses for this strike; keep the Kick’s own Power, Character ATK and Weapon bonus.',
+ program:[respond('incomingUltimateEnhancedStrike',[destroySource()],[x('suppressBoundUltimateNumericEnhancements',{components:['AttackPower','Piercing','damageBonus'],oneAnnouncedUltimate:true,currentStrikeOnly:true,retainCostsAndNonNumericEffects:true})],[test('incomingAttackTargetsSelf'),test('hasAnnouncedUltimateEnhancement')])]
+});
+e('PF-E046',{
+ cost:4,focus:1,armor:1,quality:'Office Grade',triggerLabel:'STRETCH BETWEEN SWINGS',timing:'Initiate · Equip; after a passive Block',
+ rules:'Accessory. High/Low Armor DEF 1. Once/round after a strike against you is Blocked without a Defense card played against it, exhaust this: draw 1 card, then bottom-deck 1 card from hand.',
+ decision:'Use a modest passive stop to improve the hand without spending a Defense.',weakness:'An actual played Defense disables the filter; using the cape consumes readiness and condition, and creates no Reversal.',
+ ruling:'Check zero actual HP loss and no played Defense on the exact strike. Exhaust before drawing. The passive contribution and activation share one natural wear/check for that item and enclosing Attack. A passive Block creates no new normal Reversal permission.',
+ example:'A weak High strike is stopped by Character DEF and the cape. Exhaust it, draw one and bottom one. Its Armor remains while exhausted, but its printed filter cannot activate again this round.',
+ tags:['Armor','Passive Block','Cycling'],archetypes:['Fortress','Hand Quality'],art:'Bob drapes a rolled exercise mat as a modest cape and sorts a blank form between two trays while an incoming paper jab stops short.',
+ program:[{trigger:'passive',...armor(1,'High / Low')},use('afterResolve','afterIncomingStrikeBlockedWithoutPlayedDefense',[exhaust()],[draw(1),bottom()],[test('attackBlocked'),test('playedDefense',false)])]
+});
+reaction('PF-R008',{
+ cost:3,zone:'High',triggerLabel:'FLING THE FINE PRINT',limitLabel:'DISCARD · INSPECT TWO',timing:'Reaction · incoming High strike',disposal:'personalDiscard',
+ rules:'Reaction to a High strike targeting you. Discard this: that strike gets −1 Power. Inspect up to 2 top deck cards without reshuffling. Destroy 1 Junk among them or bottom 1 inspected card; return the rest to the top in any order.',
+ decision:'Spend a real receipt to soften a High blow and route the next draw.',weakness:'No direct draw or extra Defense; the inspection may find no Junk.',ruling:'Bind the inspected snapshot. Take one mode only and move only an inspected instance. Inspection neither draws nor reshuffles. Return unchosen cards after the chosen move.',example:'Inspect Junk and a Kata: destroy the Junk, top-deck the Kata, and resolve the High strike at one less Power.',
+ tags:['Inspect','Junk','Power Reduction'],archetypes:['Anti-High','Deck Control'],art:'Bob flicks tiny blank receipt scraps across a High practice lane while two loose deck sheets wait in a small inspection tray.',
+ program:[respond('incomingHighStrike',[n('discard','source',1)],[n('modifyAttackPower','opponent',-1,{scope:'boundStrike'}),inspect(2,{choice:'destroyOneJunkOrBottomOne',remainder:'deckTopControllerOrder'})],[test('attackZone','High')])]
+});
+reaction('PF-R009',{
+ cost:3,zone:'Any',triggerLabel:'ATTEND BEFORE IMPACT',limitLabel:'DESTROY · ONE PLAYED DEFENSE',timing:'Reaction · after your Defense declaration, before damage',disposal:'Destroyed',
+ rules:'After you declare a Defense against a strike, you may open a Reaction Window. Destroy this: that Defense gains +1 Guard. After the strike, bottom it if still in play or your discard. If it Blocked, draw 1 card.',
+ decision:'Invest a one-use seminar in the Defense you actually committed.',weakness:'Requires a real legal Defense; passive Armor alone cannot use it. The item is destroyed even if damage gets through.',ruling:'Bind the exact played Defense and current strike before payment. It gains no second play or Defense window. Bottom only the still-eligible bound instance after its normal riders; do not reach into Scrap, Destroyed or another fighter’s zones.',example:'Play a Guard-two parry and destroy this for Guard three. A Block draws one; bottom the parry if it remains in play/discard.',
+ tags:['Guard','Draw','Defense Recycling'],archetypes:['Active Defense','Cycling'],art:'A small paper safety lectern pops open beside one blue guard form, then funnels that same form toward a bottom tray.',
+ program:[respond('afterOwnDefenseDeclaredBeforeDamage',[destroySource()],[n('modifyGuard','self',1,{boundPlayedDefense:true}),defer('boundStrikeResolved',[x('bottomBoundDefenseIfEligible',{from:['play','personalDiscard']}),x('drawIfBoundDefenseBlocked',{amount:1})])],[test('actualPlayedDefensePresent')],{explicitlyOpensWindow:true})]
+});
+reaction('PF-R010',{
+ cost:3,zone:'Any',triggerLabel:'EXPRESS ENTRY, FRAIL PAPER',limitLabel:'DESTROY · AFTER THIS STRIKE',timing:'Reaction · incoming strike',disposal:'Destroyed',
+ rules:'Reaction to a strike targeting you. Destroy this: after that strike, if you are conscious, gain Rush Order. If the strike Hit, also gain 1 Crumpled, up to 2.',
+ decision:'Buy next-hand speed at the risk of making the next successful hit worse.',weakness:'Prevents no immediate damage; a Hit leaves a real vulnerability, and a KO gains nothing.',ruling:'Use actual final HP loss for Hit/Block. Statuses apply after the bound strike. Rush refresh never duplicates a scheduled draw or resets Tempo/initiative. Crumpled is a negative status on your own fighter.',example:'Survive two damage: gain Rush Order and one Crumpled. If the strike was fully Blocked, gain Rush Order without the crease.',
+ tags:['Rush Order','Crumpled','Risk'],archetypes:['Tempo','Risk Defense'],art:'An unlettered temporary pass peels from a backing sheet beside Bob’s sleeve, leaving one folded crease when a paper strike gets through.',
+ program:[respond('incomingStrike',[destroySource()],[defer('boundStrikeResolved',[x('gainRushAndConditionalSelfCrumpled',{requireConscious:true,onHitCrumpled:1})])],[test('incomingAttackTargetsSelf')])]
+});
+reaction('PF-R011',{
+ cost:4,zone:'Any',triggerLabel:'STATE WHAT YOU SAW',limitLabel:'ONCE / ROUND · DISCARD',timing:'Reaction · second opposing Attack, before other Reactions',disposal:'personalDiscard',
+ rules:'Once/round across copies. Reaction to an opponent’s second Attack card this turn targeting you, before other Reactions to its first strike. Discard this and predict Hit or Block. After that strike, draw 2 if correct; otherwise discard 1 card.',
+ decision:'Commit your prediction before the opponent’s later responses can change the result.',weakness:'Only the second actual Attack-card play qualifies; a repeat is not a new card and a wrong prediction loses another card.',ruling:'Reserve the player+catalog round allowance when the receipt is discarded. Lock the prediction before any other first-strike Reaction. Use actual final HP loss, not pre-Barrier damage. Never change a prediction afterward.',example:'Predict Block before the second Attack’s other Reactions. If its final damage is zero, draw two; if any HP is lost, discard one instead.',
+ tags:['Prediction','Draw','Risk'],archetypes:['Hand Economy','Read the Opponent'],art:'Alice commits one blank crayon testimony card face down before a second paper jab reaches a practice shield.',
+ program:[{...respond('secondOpposingAttackFirstStrikeBeforeOtherReactions',[n('discard','source',1)],[x('commitHitBlockPrediction',{resolveAt:'boundStrikeResult',correctDraw:2,wrongDiscard:1})],[test('opponentAttackCardOrdinal',2)]),limit:{count:1,period:'round',scope:'playerCatalog'}}]
+});
+reaction('PF-R012',{
+ cost:4,zone:'Any',triggerLabel:'SEE THROUGH THE TOOL',limitLabel:'DESTROY · WEAPON BONUS ONLY',timing:'Reaction · incoming Weapon-enhanced strike',disposal:'Destroyed',
+ rules:'Reaction to a strike targeting you with a positive Weapon ATK contribution. Destroy this: ignore up to 3 total Weapon ATK bonus for that strike. Its printed Power, Character ATK and other effects remain.',
+ decision:'Strip a tool’s numerical advantage while leaving the actual Attack and fighter to be defended normally.',weakness:'Does nothing against an unarmed strike, Guard bypass or the card’s printed Power.',ruling:'Attribute contributions to real equipped Weapon instances and remove at most three total points. Do not reduce any other component below its normal value. Suppression does not undo a committed qualifying Weapon use or its final wear.',example:'A strike has printed Power two, Character ATK three and Weapon bonus four. Ignore three Weapon points; compare total six rather than nine.',
+ tags:['Anti-Weapon','Component Suppression'],archetypes:['Anti-Equipment','Control'],art:'A translucent unlettered paper scan sheet reveals a ruler-shaped office weapon while the trainee’s ordinary fist remains solid.',
+ program:[respond('incomingWeaponEnhancedStrike',[destroySource()],[x('ignoreContributingWeaponAttackBonus',{maximumTotal:3,preserveAllOtherComponents:true,preserveCommittedWeaponUse:true})],[test('positiveWeaponContribution')])]
+});
+reaction('PF-RP001',{
+ cost:3,zone:'Any',triggerLabel:'FILE IT IN THE ASHES',limitLabel:'DESTROY · BLOCK PAYOFF',timing:'Reaction · incoming strike',disposal:'Destroyed',
+ rules:'Reaction to a strike targeting you. Destroy this: if it is Blocked, apply 1 Scorch to its attacker, then draw 1 card and discard 1 card.',
+ decision:'Bet a finite burn notice on completing a real Block.',weakness:'A Hit earns no burn or cycle; the item was still destroyed.',ruling:'Bind the original attacker and strike. Determine Block after all prevention. Complete the burn and draw-discard once for this strike, never a later repeat. Scorch keeps its cap-three, two-Honor duration.',example:'Destroy this before a parry. If the strike deals zero, scorch the attacker once and cycle one card. If it deals one HP, gain neither benefit.',
+ tags:['Scorch','Block','Cycling'],archetypes:['Burn Counter','Active Defense'],art:'One blank burn notice curls at its brown edge behind a successfully held paper shield.',
+ program:[respond('incomingStrike',[destroySource()],[defer('boundStrikeBlocked',[status('Scorch'),draw(1),n('discard','self',1)])],[test('incomingAttackTargetsSelf')])]
+});
+reaction('PF-RP002',{
+ cost:3,zone:'Any',triggerLabel:'DECLINE THE EXPRESS LANE',limitLabel:'DESTROY · TWO TOKEN EFFECTS',timing:'Reaction · incoming strike',disposal:'Destroyed',
+ rules:'Reaction to a strike targeting you. Destroy this: apply Denied to its attacker and remove their Rush Order.',
+ decision:'Cancel an actual rush plan while reducing one later printed Focus gain.',weakness:'Does not cancel the Attack, remove existing Power bonuses or refund already spent Tempo.',ruling:'Both effects bind the incoming attacker. Removing Rush Order cancels any unused scheduled extra draw; it never undoes an already-taken draw or changes locked initiative. Denied never cancels a play.',example:'Remove a fresh Rush Order token before its pending Initiate draw and apply Denied. The current Attack still resolves normally.',
+ tags:['Denied','Rush Order','Tempo Answer'],archetypes:['Tempo Control','Economy Control'],art:'A round navy rubber stamp pins one blank express envelope while its folded speed ribbon comes loose.',
+ program:[respond('incomingStrike',[destroySource()],[status('Denied'),remove('Rush Order','all','opponent')],[test('incomingAttackTargetsSelf')])]
+});
+reaction('PF-RP003',{
+ cost:3,zone:null,triggerLabel:'APPEAL ONE PAGE',limitLabel:'ONCE / ROUND · DISCARD',timing:'Reaction · before an opponent-forced hand discard',disposal:'personalDiscard',
+ rules:'Before an opponent’s effect makes you discard from hand, you may open a Reaction Window. Once/round across copies, discard this: reduce that effect’s pending hand-discard count by 1, minimum 0. Draw 1 after that effect resolves.',
+ decision:'Protect one hand choice from a real hostile discard and replace the appeal afterward.',weakness:'The appeal’s own discard is a separate cost; it cannot reduce your own costs or Hide discard.',ruling:'Require a positive pending opponent-caused discard count. Reserve the round use and pay before reducing only that bound instruction. No replacement draw if the entire causing effect is cancelled. The cost does not satisfy the remaining forced discards.',example:'An opponent demands two discards. Discard the appeal to reduce the demand to one, pay that remaining discard, then draw one after the effect finishes.',
+ tags:['Anti-Discard','Draw','Reaction'],archetypes:['Hand Protection','Anti-Control'],art:'A blank appeal sheet slips beneath a discard stamp, letting exactly one other form remain outside the chute.',
+ program:[{...respond('beforeOpponentForcedHandDiscard',[n('discard','source',1)],[x('reduceBoundForcedDiscard',{amount:1,floor:0}),defer('causingEffectResolved',[draw(1)])],[test('opponentForcedDiscardPositive')],{explicitlyOpensWindow:true}),limit:{count:1,period:'round',scope:'playerCatalog'}}]
+});
+
+const previous=new Set(earlierDesigns.map(c=>c.sourceCatalogId));
+const assigned=baseline.models.filter(c=>['Defense Equipment','Reaction Item'].includes(c.sourceCategory)&&!previous.has(c.sourceCatalogId));
+export const designs=rows.map(r=>{
+ const b=originals.get(r.id);assert.ok(b,r.id);const c={...structuredClone(b),...r,effectProgram:r.program,artBrief:r.art??b.artBrief,mechanicsContract:VERSION,detailsPending:false,mechanicsReviewPending:false,parentReviewPending:false,
+  reviewStatus:'Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified',runtimeNotes:['Named procedures and event windows are explicit implementation specifications, not installed handlers.'],artNeedsRevision:true};
+ c.ruling+=' Preserve bound physical instances and shared limits through moves, readying and tags. Item condition starts hidden at 100; settle quality wear/check once per qualifying item/action after final resolution. No ordinary Scrap retrieval or repair. Reaction plays grant no off-turn printed Focus, extra Defense or extra normal Reversal.';
+ delete c.maxDurability;delete c.fullRail;
+ c.rail=b.sourceCategory==='Defense Equipment'?[{label:'Armor DEF',value:c.armor,role:'zone'},{label:'Quality',value:c.quality,role:'utility'}]:[{label:'Disposal',value:c.disposal==='Destroyed'?'Destroy':'Discard',role:'utility'},{label:'Window',value:'Reaction',role:'zone'}];
+ if(b.sourceCategory==='Defense Equipment')assert.ok(Object.hasOwn(contract.qualityWear,c.quality),c.sourceCatalogId+' quality');
+ return c;
+});
+assert.equal(designs.length,48);assert.deepEqual(designs.map(c=>c.sourceCatalogId).sort(),assigned.map(c=>c.sourceCatalogId).sort());
+for(const c of designs){for(const k of ['name','rules','timing','decision','weakness','ruling','example','flavor','artBrief'])assert.ok(c[k]?.trim(),c.sourceCatalogId+' '+k);assert.ok(!/static[ -]?shock|red[ -]?tape|dog[ -]?eared/i.test(JSON.stringify(c)),c.sourceCatalogId+' obsolete status');}

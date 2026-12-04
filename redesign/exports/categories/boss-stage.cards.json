@@ -14,7 +14,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Stage setup / each Boss Turn",
-      "rulesText": "Solo: 60 HP, +2 Boss ATK bonus, 1 Attack per Boss Turn; while at 30 HP or less, Enraged: 2 Attacks. Co-op: 85 HP, +2 bonus, 2 Attacks per round; no Enrage. Use the paired Boss Profile.",
+      "rulesText": "Solo: 60 HP, +2 Boss ATK bonus, 1 Attack per Boss Turn; while at 30 HP or less, Enraged: 2 Attacks. Co-op: 85 HP, +2 bonus, 2 Attacks per round; no Enrage. Use the paired Boss Profile. Stage KO reward: 2 XP (normal KO award); then check Scenario Victory.",
       "flavorText": "The last appointment has no cancellation policy.",
       "tags": [
         "Boss Stage",
@@ -48,7 +48,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Stage setup / each Boss Turn",
-        "Rules Text": "Solo: 60 HP, +2 Boss ATK bonus, 1 Attack per Boss Turn; while at 30 HP or less, Enraged: 2 Attacks. Co-op: 85 HP, +2 bonus, 2 Attacks per round; no Enrage. Use the paired Boss Profile.",
+        "Rules Text": "Solo: 60 HP, +2 Boss ATK bonus, 1 Attack per Boss Turn; while at 30 HP or less, Enraged: 2 Attacks. Co-op: 85 HP, +2 bonus, 2 Attacks per round; no Enrage. Use the paired Boss Profile. Stage KO reward: 2 XP (normal KO award); then check Scenario Victory.",
         "Flavor Text": "The last appointment has no cancellation policy.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -70,7 +70,7 @@
       "catalogId": "DDB-BST-CORE-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "boss-stages-3-mini-boss",
@@ -85,7 +85,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Stage setup / each Boss Turn",
-      "rulesText": "Solo: 45 HP, +1 Boss ATK bonus, 1 Attack per Boss Turn. Co-op: 65 HP, +1 bonus, 2 Attacks per round. No Enrage. Use the paired Boss Profile's stats and Boss Rule, never Character abilities.",
+      "rulesText": "Solo: 45 HP, +1 Boss ATK bonus, 1 Attack per Boss Turn. Co-op: 65 HP, +1 bonus, 2 Attacks per round. No Enrage. Use the paired Boss Profile's stats and Boss Rule, never Character abilities. Stage KO reward: 5 XP instead of the normal +2 KO award.",
       "flavorText": "Acting deputy assistant to the final problem.",
       "tags": [
         "Boss Stage",
@@ -118,7 +118,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Stage setup / each Boss Turn",
-        "Rules Text": "Solo: 45 HP, +1 Boss ATK bonus, 1 Attack per Boss Turn. Co-op: 65 HP, +1 bonus, 2 Attacks per round. No Enrage. Use the paired Boss Profile's stats and Boss Rule, never Character abilities.",
+        "Rules Text": "Solo: 45 HP, +1 Boss ATK bonus, 1 Attack per Boss Turn. Co-op: 65 HP, +1 bonus, 2 Attacks per round. No Enrage. Use the paired Boss Profile's stats and Boss Rule, never Character abilities. Stage KO reward: 5 XP instead of the normal +2 KO award.",
         "Flavor Text": "Acting deputy assistant to the final problem.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -140,7 +140,7 @@
       "catalogId": "DDB-BST-CORE-002",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "boss-stages-2-rival",
@@ -155,7 +155,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Stage setup / each Boss Turn",
-      "rulesText": "Solo: 30 HP, +0 Boss ATK bonus, 1 Attack per Boss Turn. Co-op: 45 HP, +0 bonus, 2 Attacks per round. No Enrage. Use the paired Boss Profile's stats and Boss Rule, never Character abilities.",
+      "rulesText": "Solo: 30 HP, +0 Boss ATK bonus, 1 Attack per Boss Turn. Co-op: 45 HP, +0 bonus, 2 Attacks per round. No Enrage. Use the paired Boss Profile's stats and Boss Rule, never Character abilities. Stage KO reward: 5 XP instead of the normal +2 KO award.",
       "flavorText": "Someone else booked this practice room. They brought a stamp.",
       "tags": [
         "Boss Stage",
@@ -188,7 +188,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Stage setup / each Boss Turn",
-        "Rules Text": "Solo: 30 HP, +0 Boss ATK bonus, 1 Attack per Boss Turn. Co-op: 45 HP, +0 bonus, 2 Attacks per round. No Enrage. Use the paired Boss Profile's stats and Boss Rule, never Character abilities.",
+        "Rules Text": "Solo: 30 HP, +0 Boss ATK bonus, 1 Attack per Boss Turn. Co-op: 45 HP, +0 bonus, 2 Attacks per round. No Enrage. Use the paired Boss Profile's stats and Boss Rule, never Character abilities. Stage KO reward: 5 XP instead of the normal +2 KO award.",
         "Flavor Text": "Someone else booked this practice room. They brought a stamp.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -210,7 +210,7 @@
       "catalogId": "DDB-BST-CORE-003",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     }
   ],
   "counts": {

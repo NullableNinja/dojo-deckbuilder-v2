@@ -14,7 +14,7 @@
       "focusValue": "—",
       "zone": "Low",
       "timing": "Boss reveal / automatic Boss Guard",
-      "rulesText": "Replace old Boss Guard. The next Low Attack against the Boss adds Guard 4; discard this after it resolves. While this is face up, Boss Attacks get -1 Attack Power.",
+      "rulesText": "Replace old Boss Guard. Reduce damage from the next Low Attack by up to 4, then discard this. While this is face up, Boss Attacks get -1 Power.",
       "flavorText": "A thousand archived invoices make a superb anchor and a terrible stance.",
       "tags": [
         "Boss Arsenal",
@@ -42,7 +42,7 @@
         "Focus Value": "—",
         "Zone": "Low",
         "Timing": "Boss reveal / automatic Boss Guard",
-        "Rules Text": "Replace old Boss Guard. The next Low Attack against the Boss adds Guard 4; discard this after it resolves. While this is face up, Boss Attacks get -1 Attack Power.",
+        "Rules Text": "Replace old Boss Guard. Reduce damage from the next Low Attack by up to 4, then discard this. While this is face up, Boss Attacks get -1 Power.",
         "Flavor Text": "A thousand archived invoices make a superb anchor and a terrible stance.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -50,7 +50,7 @@
         "Design Purpose": "Leave the Low cocoon in place to slow Boss damage while you attack High or Mid, or break through it when your Low sequence matters more.",
         "Playtest Focus": "The heavy protection taxes every Boss Attack while it remains. Other zones and direct HP loss never receive its Guard.",
         "Trigger / Requirement": "FIRST LOW ATTACK",
-        "Limit": "HEAVY GUARD; OFFENSE -1 WHILE UP",
+        "Limit": "HEAVY DAMAGE REDUCTION; OFFENSE -1 WHILE UP",
         "Guard": "4"
       },
       "deck": "Boss Arsenal Deck",
@@ -58,7 +58,7 @@
       "catalogId": "DDB-BDF-CORE-002",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "boss-arsenal-21-temple-roof-guard",
@@ -73,7 +73,7 @@
       "focusValue": "—",
       "zone": "High",
       "timing": "Boss reveal / automatic Boss Guard",
-      "rulesText": "Replace old Boss Guard. The next High Attack against the Boss adds Guard 2; discard this after it resolves. If another Boss Defense replaces this, the Boss heals 1 HP, capped at stage Max HP.",
+      "rulesText": "Replace old Boss Guard. Reduce damage from the next High Attack by up to 2, then discard this. If another Boss Defense replaces this while face up, the Boss heals 1 HP, capped at stage Max HP.",
       "flavorText": "Every replacement roof includes one complimentary emergency patch.",
       "tags": [
         "Boss Arsenal",
@@ -101,7 +101,7 @@
         "Focus Value": "—",
         "Zone": "High",
         "Timing": "Boss reveal / automatic Boss Guard",
-        "Rules Text": "Replace old Boss Guard. The next High Attack against the Boss adds Guard 2; discard this after it resolves. If another Boss Defense replaces this, the Boss heals 1 HP, capped at stage Max HP.",
+        "Rules Text": "Replace old Boss Guard. Reduce damage from the next High Attack by up to 2, then discard this. If another Boss Defense replaces this while face up, the Boss heals 1 HP, capped at stage Max HP.",
         "Flavor Text": "Every replacement roof includes one complimentary emergency patch.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -117,7 +117,7 @@
       "catalogId": "DDB-BDF-CORE-006",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "boss-arsenal-22-cranium-fortress",
@@ -132,7 +132,7 @@
       "focusValue": "—",
       "zone": "High",
       "timing": "Boss reveal / automatic Boss Guard",
-      "rulesText": "Replace old Boss Guard. The next High Attack against the Boss adds Guard 3; discard this after it resolves. If Blocked, the Boss's next Attack before Honor gets -1 Attack Power (nonstacking).",
+      "rulesText": "Replace old Boss Guard. Reduce damage from the next High Attack by up to 3, then discard this. If the Attack is Blocked, the next Boss Attack before Honor gets -1 Power on its first strike (nonstacking).",
       "flavorText": "The complaint is safely inside. So is the next punch.",
       "tags": [
         "Boss Arsenal",
@@ -160,7 +160,7 @@
         "Focus Value": "—",
         "Zone": "High",
         "Timing": "Boss reveal / automatic Boss Guard",
-        "Rules Text": "Replace old Boss Guard. The next High Attack against the Boss adds Guard 3; discard this after it resolves. If Blocked, the Boss's next Attack before Honor gets -1 Attack Power (nonstacking).",
+        "Rules Text": "Replace old Boss Guard. Reduce damage from the next High Attack by up to 3, then discard this. If the Attack is Blocked, the next Boss Attack before Honor gets -1 Power on its first strike (nonstacking).",
         "Flavor Text": "The complaint is safely inside. So is the next punch.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -168,7 +168,7 @@
         "Design Purpose": "Attack another zone to avoid the box, or spend a High Attack into it to soften the Boss's next scheduled swing.",
         "Playtest Focus": "It covers only High once. A successful Block jams the Boss's next offense; leaving it unmatched keeps only a narrow shield.",
         "Trigger / Requirement": "FIRST HIGH ATTACK",
-        "Limit": "REPLACE OLD GUARD; CONSUME ON MATCH",
+        "Limit": "REPLACE OLD DAMAGE REDUCTION; CONSUME ON MATCH",
         "Guard": "3"
       },
       "deck": "Boss Arsenal Deck",
@@ -176,7 +176,7 @@
       "catalogId": "DDB-BDF-CORE-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "boss-arsenal-24-stone-rib-bastion",
@@ -191,7 +191,7 @@
       "focusValue": "—",
       "zone": "Mid",
       "timing": "Boss reveal / automatic Boss Guard",
-      "rulesText": "Replace old Boss Guard. The next Mid Attack against the Boss adds Guard 3; discard this after it resolves. If Blocked, remove 1 Barrier from the attacker, if any.",
+      "rulesText": "Replace old Boss Guard. Reduce damage from the next Mid Attack by up to 3, then discard this. If the Attack is Blocked, remove 1 Barrier from its attacker, if any.",
       "flavorText": "Its corrugated reply arrives with one protective bubble missing.",
       "tags": [
         "Boss Arsenal",
@@ -219,7 +219,7 @@
         "Focus Value": "—",
         "Zone": "Mid",
         "Timing": "Boss reveal / automatic Boss Guard",
-        "Rules Text": "Replace old Boss Guard. The next Mid Attack against the Boss adds Guard 3; discard this after it resolves. If Blocked, remove 1 Barrier from the attacker, if any.",
+        "Rules Text": "Replace old Boss Guard. Reduce damage from the next Mid Attack by up to 3, then discard this. If the Attack is Blocked, remove 1 Barrier from its attacker, if any.",
         "Flavor Text": "Its corrugated reply arrives with one protective bubble missing.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -235,7 +235,7 @@
       "catalogId": "DDB-BDF-CORE-005",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "boss-arsenal-25-rooted-mountain-stance",
@@ -250,7 +250,7 @@
       "focusValue": "—",
       "zone": "Low",
       "timing": "Boss reveal / automatic Boss Guard",
-      "rulesText": "Replace old Boss Guard. The next Low Attack against the Boss adds Guard 2; discard this after it resolves. A Kick against this Guard also gets -1 Attack Power.",
+      "rulesText": "Replace old Boss Guard. Reduce damage from the next Low Attack by up to 2, then discard this. If that Attack is a Kick, its first strike gets -1 Power.",
       "flavorText": "The directory tree has developed actual roots.",
       "tags": [
         "Boss Arsenal",
@@ -278,7 +278,7 @@
         "Focus Value": "—",
         "Zone": "Low",
         "Timing": "Boss reveal / automatic Boss Guard",
-        "Rules Text": "Replace old Boss Guard. The next Low Attack against the Boss adds Guard 2; discard this after it resolves. A Kick against this Guard also gets -1 Attack Power.",
+        "Rules Text": "Replace old Boss Guard. Reduce damage from the next Low Attack by up to 2, then discard this. If that Attack is a Kick, its first strike gets -1 Power.",
         "Flavor Text": "The directory tree has developed actual roots.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -294,7 +294,7 @@
       "catalogId": "DDB-BDF-CORE-004",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "boss-arsenal-23-iron-centerline",
@@ -309,7 +309,7 @@
       "focusValue": "—",
       "zone": "Mid",
       "timing": "Boss reveal / automatic Boss Guard",
-      "rulesText": "Replace old Boss Guard. The next Mid Attack against the Boss adds Guard 2; discard this after it resolves. If Blocked, the attacker loses 1 HP as direct damage.",
+      "rulesText": "Replace old Boss Guard. Reduce damage from the next Mid Attack by up to 2, then discard this. If the Attack is Blocked, its attacker loses 1 HP directly.",
       "flavorText": "The envelope is addressed to whoever insists on hitting it.",
       "tags": [
         "Boss Arsenal",
@@ -337,7 +337,7 @@
         "Focus Value": "—",
         "Zone": "Mid",
         "Timing": "Boss reveal / automatic Boss Guard",
-        "Rules Text": "Replace old Boss Guard. The next Mid Attack against the Boss adds Guard 2; discard this after it resolves. If Blocked, the attacker loses 1 HP as direct damage.",
+        "Rules Text": "Replace old Boss Guard. Reduce damage from the next Mid Attack by up to 2, then discard this. If the Attack is Blocked, its attacker loses 1 HP directly.",
         "Flavor Text": "The envelope is addressed to whoever insists on hitting it.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -353,7 +353,7 @@
       "catalogId": "DDB-BDF-CORE-003",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     }
   ],
   "counts": {

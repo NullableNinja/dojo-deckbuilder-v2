@@ -14,9 +14,9 @@
     "remote": "https://github.com/NullableNinja/dojo-deckbuilder.git",
     "count": 597,
     "version": "v2.3 — definitive Core catalog",
-    "cardsSha256": "3c1ad654d2c96cc3b4f24d49fb1a7b371a404ee18bf8e3fd390c60aeff327935",
+    "cardsSha256": "02560a69d96c05eb09c303380b4c62fd0969c69b9e30a9bc0e0cd605caed6e9c",
     "rulesVersion": "v2.3 — Official Rules",
-    "rulesSha256": "21d9ac04e026a8877c668a86c4b3978108944b93befe5905179a87991b53ad70"
+    "rulesSha256": "b201684769f8a29ded334483e8abcdc92755fd1725becd664b5bbcb8dcfe8f48"
   },
   "workbook": {
     "file": "C:/Users/Thoma/Downloads/v1.7-card-worklist.xlsx",
@@ -114,6 +114,9 @@
               "once": true
             }
           }
+        ],
+        "playWindows": [
+          "Yell"
         ],
         "sourceCategory": "Consumable",
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -2153,6 +2156,9 @@
             ]
           }
         ],
+        "playWindows": [
+          "Yell"
+        ],
         "sourceCategory": "Consumable",
         "parentReviewPending": false,
         "runtimeNotes": [
@@ -2724,6 +2730,9 @@
           }
         ],
         "artNeedsRevision": true,
+        "playWindows": [
+          "Yell"
+        ],
         "sourceCategory": "Consumable",
         "parentReviewPending": false,
         "runtimeNotes": [
@@ -6330,6 +6339,9 @@
             }
           }
         ],
+        "playWindows": [
+          "Yell"
+        ],
         "sourceCategory": "Consumable",
         "parentReviewPending": false,
         "runtimeNotes": [
@@ -7061,6 +7073,9 @@
               }
             ]
           }
+        ],
+        "playWindows": [
+          "Yell"
         ],
         "sourceCategory": "Consumable",
         "parentReviewPending": false,
@@ -8269,6 +8284,9 @@
             ]
           }
         ],
+        "playWindows": [
+          "Yell"
+        ],
         "sourceCategory": "Consumable",
         "parentReviewPending": false,
         "runtimeNotes": [
@@ -8980,6 +8998,9 @@
         "ruling": "At each Honor, Ink Blot deals direct HP loss equal to its current stacks, then removes one stack. It has no healing modifier. Resolve application, self-loss and any KO replacement in that order. Return this to Supply.",
         "example": "A clean target receives two stacks: absent cleansing or reapplication, their next Honors lose two HP then one HP. A target already at two rises only to three.",
         "artBrief": "An empty charcoal toner cartridge coughs two separate folded-paper black puffs across a square cream training target on a small slate-teal felt mat. One ivory cap lies beside the cartridge. Strong soft shadows, tactile cardstock, no lettering, card frame, UI or people. Transparent 4:3 illustration.",
+        "playWindows": [
+          "Yell"
+        ],
         "effectProgram": [
           {
             "trigger": "onPlay",
@@ -9077,6 +9098,10 @@
         "ruling": "Cleanse before recovering. Ink Blot never reduces healing; the order prevents its next Honor tick. In the printed Reaction window, gain no printed Focus and no Defense/Guard. Return this to Supply.",
         "example": "At 18/25 HP with three Ink Blot, clear the poison and recover to 20 HP. The next Honor deals no poison damage unless ink is reapplied.",
         "artBrief": "An ivory correction-fluid bottle with a short brush paints one clean removable paper patch over two black ink spots on a blank manila recovery form. A small sealed bandage sits beside it; no medical logos, writing or people. Material-like shapes, paper/felt texture, heavy contact shadows.",
+        "playWindows": [
+          "Yell",
+          "incoming-attack"
+        ],
         "effectProgram": [
           {
             "trigger": "onPlay",
@@ -9229,6 +9254,9 @@
           }
         ],
         "artNeedsRevision": false,
+        "playWindows": [
+          "Yell"
+        ],
         "sourceCategory": "Consumable",
         "parentReviewPending": false,
         "runtimeNotes": [
@@ -9371,6 +9399,9 @@
               }
             ]
           }
+        ],
+        "playWindows": [
+          "Yell"
         ],
         "sourceCategory": "Consumable",
         "parentReviewPending": false,
@@ -9516,6 +9547,9 @@
             ]
           }
         ],
+        "playWindows": [
+          "Yell"
+        ],
         "sourceCategory": "Consumable",
         "parentReviewPending": false,
         "runtimeNotes": [
@@ -9607,6 +9641,9 @@
             "amount": 1,
             "status": "Rush Order"
           }
+        ],
+        "playWindows": [
+          "Yell"
         ],
         "sourceCategory": "Consumable",
         "parentReviewPending": false,
@@ -9744,6 +9781,9 @@
             ]
           }
         ],
+        "playWindows": [
+          "Yell"
+        ],
         "sourceCategory": "Consumable",
         "parentReviewPending": false,
         "runtimeNotes": [
@@ -9879,6 +9919,9 @@
             ]
           }
         ],
+        "playWindows": [
+          "Yell"
+        ],
         "sourceCategory": "Consumable",
         "parentReviewPending": false,
         "runtimeNotes": [
@@ -9994,6 +10037,9 @@
               "sharedBy": "player+catalogId"
             }
           }
+        ],
+        "playWindows": [
+          "Yell"
         ],
         "sourceCategory": "Consumable",
         "parentReviewPending": false,

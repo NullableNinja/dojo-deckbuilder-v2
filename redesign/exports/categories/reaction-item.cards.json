@@ -16,21 +16,21 @@
         "Focus Cost": 3,
         "Focus Value": 0,
         "Zone": "Any",
-        "Timing": "Reaction · strike targeting you",
-        "Rules Text": "Reaction to a strike targeting you. Destroy this: if that strike is Blocked, apply 1 Scorch to its attacker, to the status maximum of 3, then draw 1 card and discard 1 card.",
+        "Timing": "Reaction · incoming strike",
+        "Rules Text": "Reaction to a strike targeting you. Destroy this: if it is Blocked, apply 1 Scorch to its attacker, then draw 1 card and discard 1 card.",
         "Flavor Text": "The attached copy is warm for legal reasons.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Commit the hot page before damage and earn both a burn and a hand filter only if the final strike is actually Blocked.",
-        "Playtest Focus": "A single point of actual HP loss spends the page for no reward. Scorch is delayed Honor loss, not immediate return damage.",
-        "Trigger / Requirement": "RETURN THE HOT COPY",
-        "Limit": "DESTROY · REQUIRES A BLOCK",
+        "Design Purpose": "Bet a finite burn notice on completing a real Block.",
+        "Playtest Focus": "A Hit earns no burn or cycle; the item was still destroyed.",
+        "Trigger / Requirement": "FILE IT IN THE ASHES",
+        "Limit": "DESTROY · BLOCK PAYOFF",
         "Guard": "0"
       },
       "buildPaths": [
-        "Status Counter",
-        "Fortress"
+        "Burn Counter",
+        "Active Defense"
       ],
       "rulesVersion": "v2.3",
       "name": "Burn After Reading",
@@ -40,14 +40,13 @@
       "fpCost": 3,
       "focusValue": 0,
       "zone": "Any",
-      "timing": "Reaction · strike targeting you",
-      "rulesText": "Reaction to a strike targeting you. Destroy this: if that strike is Blocked, apply 1 Scorch to its attacker, to the status maximum of 3, then draw 1 card and discard 1 card.",
+      "timing": "Reaction · incoming strike",
+      "rulesText": "Reaction to a strike targeting you. Destroy this: if it is Blocked, apply 1 Scorch to its attacker, then draw 1 card and discard 1 card.",
       "flavorText": "The attached copy is warm for legal reasons.",
       "tags": [
-        "Reaction Item",
         "Scorch",
-        "Block Trigger",
-        "Cycle"
+        "Block",
+        "Cycling"
       ],
       "stats": {
         "Guard": "0"
@@ -58,7 +57,7 @@
       "catalogId": "DDB-RIT-PPR-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-526-caution-wet-floor",
@@ -75,14 +74,14 @@
         "Focus Cost": 3,
         "Focus Value": 0,
         "Zone": "Low",
-        "Timing": "Reaction · Low strike targeting you",
-        "Rules Text": "Reaction to a Low strike targeting you. Destroy this: that strike gets -1 Attack Power; apply Wet Floor to the attacker.",
+        "Timing": "Reaction · incoming Low strike targeting you",
+        "Rules Text": "Reaction to a Low strike targeting you. Destroy this: that strike gets -1 Attack Power; apply Wet Floor to its attacker.",
         "Flavor Text": "The warning is late. The floor is punctual.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Unfold the floor sign before a low blow lands to trade one item for a small power reduction and a temporary speed/DEF opening.",
-        "Playtest Focus": "High and Mid cannot trigger it. The attacker still resolves the strike and Wet Floor does not lower their ATK.",
+        "Design Purpose": "Spend the warning sign on a Low blow to open a short Speed and Character DEF weakness.",
+        "Playtest Focus": "High and Mid cannot trigger it. Wet Floor does not lower the attacker's current Attack Power.",
         "Trigger / Requirement": "UNFOLD THE WARNING",
         "Limit": "DESTROY AFTER ONE USE",
         "Guard": "0"
@@ -99,12 +98,12 @@
       "fpCost": 3,
       "focusValue": 0,
       "zone": "Low",
-      "timing": "Reaction · Low strike targeting you",
-      "rulesText": "Reaction to a Low strike targeting you. Destroy this: that strike gets -1 Attack Power; apply Wet Floor to the attacker.",
+      "timing": "Reaction · incoming Low strike targeting you",
+      "rulesText": "Reaction to a Low strike targeting you. Destroy this: that strike gets -1 Attack Power; apply Wet Floor to its attacker.",
       "flavorText": "The warning is late. The floor is punctual.",
       "tags": [
-        "Reaction Item",
         "Wet Floor",
+        "Low Counter",
         "Power Reduction"
       ],
       "stats": {
@@ -116,7 +115,7 @@
       "catalogId": "DDB-RIT-CORE-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-527-disposable-elbow-pad",
@@ -133,14 +132,14 @@
         "Focus Cost": 3,
         "Focus Value": 0,
         "Zone": "High, Mid",
-        "Timing": "Reaction · High or Mid strike targeting you",
-        "Rules Text": "Reaction to a High or Mid strike targeting you. Destroy this: gain 3 High/Mid Armor DEF for that strike. If its final Piercing is positive, draw 1 card after it resolves.",
+        "Timing": "Reaction · incoming High or Mid strike targeting you",
+        "Rules Text": "Reaction to a High or Mid strike targeting you. Destroy this: gain 3 High/Mid Armor DEF for that strike. If its final Piercing is positive, draw 1 card after the strike.",
         "Flavor Text": "Pierce the warranty and receive one replacement thought.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Use a disposable layer as real Armor, knowing that a piercing strike can bypass it but will at least replace the spent idea afterward.",
-        "Playtest Focus": "Piercing ignores this Armor normally, zone changes can make it stop matching, and direct HP loss bypasses it.",
+        "Design Purpose": "Add real temporary Armor with a replacement thought if Piercing is present.",
+        "Playtest Focus": "Piercing can bypass the pad. A later Low zone change makes the temporary Armor stop matching.",
         "Trigger / Requirement": "FIT THE LAST PAD",
         "Limit": "DESTROY AFTER ONE USE",
         "Guard": "0"
@@ -157,12 +156,12 @@
       "fpCost": 3,
       "focusValue": 0,
       "zone": "High, Mid",
-      "timing": "Reaction · High or Mid strike targeting you",
-      "rulesText": "Reaction to a High or Mid strike targeting you. Destroy this: gain 3 High/Mid Armor DEF for that strike. If its final Piercing is positive, draw 1 card after it resolves.",
+      "timing": "Reaction · incoming High or Mid strike targeting you",
+      "rulesText": "Reaction to a High or Mid strike targeting you. Destroy this: gain 3 High/Mid Armor DEF for that strike. If its final Piercing is positive, draw 1 card after the strike.",
       "flavorText": "Pierce the warranty and receive one replacement thought.",
       "tags": [
-        "Reaction Item",
         "Temporary Armor",
+        "Piercing Insurance",
         "Draw"
       ],
       "stats": {
@@ -174,7 +173,7 @@
       "catalogId": "DDB-RIT-CORE-002",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-26-dojo-folding-mat",
@@ -188,13 +187,13 @@
       "chiCost": null,
       "focusValue": 0,
       "zone": "Mid, Low",
-      "timing": "Reaction · Mid or Low strike targeting you",
-      "rulesText": "Reaction to a Mid or Low strike targeting you. Destroy this: set aside up to 2 cards from hand. That strike gets -1 Attack Power per card set aside. Return those cards to hand after the strike.",
+      "timing": "Reaction · incoming Mid or Low strike targeting you",
+      "rulesText": "Reaction to a Mid or Low strike targeting you. Destroy this: set aside up to 2 hand cards. That strike gets -1 Attack Power per card set aside. Return those cards after the strike.",
       "flavorText": "Please remove your options before entering the mat.",
       "tags": [
-        "Reaction Item",
         "Set Aside",
-        "Power Reduction"
+        "Power Reduction",
+        "Hand Commitment"
       ],
       "buildPaths": [
         "Hand Commitment",
@@ -215,14 +214,14 @@
         "Focus Cost": 3,
         "Focus Value": 0,
         "Zone": "Mid, Low",
-        "Timing": "Reaction · Mid or Low strike targeting you",
-        "Rules Text": "Reaction to a Mid or Low strike targeting you. Destroy this: set aside up to 2 cards from hand. That strike gets -1 Attack Power per card set aside. Return those cards to hand after the strike.",
+        "Timing": "Reaction · incoming Mid or Low strike targeting you",
+        "Rules Text": "Reaction to a Mid or Low strike targeting you. Destroy this: set aside up to 2 hand cards. That strike gets -1 Attack Power per card set aside. Return those cards after the strike.",
         "Flavor Text": "Please remove your options before entering the mat.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Temporarily tuck up to two options into the mat, trading access during this very strike for a controlled reduction in its Power.",
-        "Playtest Focus": "The tucked cards cannot defend this strike or pay its costs. Only two power can be removed, and the mat is permanently spent.",
+        "Design Purpose": "Temporarily give up access to one or two real hand options for controlled Power reduction.",
+        "Playtest Focus": "Stored cards cannot defend or pay costs during this strike. It removes at most two Power.",
         "Trigger / Requirement": "TUCK INTO THE FOLDS",
         "Limit": "DESTROY · STORE UP TO TWO",
         "Guard": "0"
@@ -232,7 +231,7 @@
       "catalogId": "DDB-RIT-CORE-003",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-596-emergency-coupon-override",
@@ -249,20 +248,21 @@
         "Focus Cost": 3,
         "Focus Value": 0,
         "Zone": "—",
-        "Timing": "Reaction · window before your Market payment",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Reaction · your Ascend immediately before a Market payment",
+        "Rules Text": "Before paying for a Market purchase during your Ascend, you may open a Reaction Window. Destroy this: that purchase costs 1 less Focus, minimum 1. If completed, put that bought card on top of your deck instead of in discard.",
+        "Flavor Text": "This coupon has permission to annoy the coupon department.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
+        "Design Purpose": "Commit the coupon before payment to combine a small discount with a planned next draw.",
+        "Playtest Focus": "It supplies no Focus, helps no Combo lesson and is lost if the purchase fails.",
+        "Trigger / Requirement": "FILE THE FAST RECEIPT",
+        "Limit": "DESTROY BEFORE PAYMENT",
         "Guard": "0"
       },
       "buildPaths": [
-        "Revision pending"
+        "Purchase Setup",
+        "Economy"
       ],
       "rulesVersion": "v2.3",
       "name": "Emergency Coupon Override",
@@ -272,11 +272,13 @@
       "fpCost": 3,
       "focusValue": 0,
       "zone": "—",
-      "timing": "Reaction · window before your Market payment",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Reaction · your Ascend immediately before a Market payment",
+      "rulesText": "Before paying for a Market purchase during your Ascend, you may open a Reaction Window. Destroy this: that purchase costs 1 less Focus, minimum 1. If completed, put that bought card on top of your deck instead of in discard.",
+      "flavorText": "This coupon has permission to annoy the coupon department.",
       "tags": [
-        "Revision pending"
+        "Market",
+        "Discount",
+        "Top Deck"
       ],
       "stats": {
         "Guard": "0"
@@ -287,7 +289,7 @@
       "catalogId": "DDB-RIT-CORE-004",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-599-instant-noodle-smokescreen",
@@ -304,14 +306,14 @@
         "Focus Cost": 2,
         "Focus Value": 0,
         "Zone": "Any",
-        "Timing": "Reaction · strike targeting you",
-        "Rules Text": "Reaction to a strike targeting you. Discard this and return 1 Consumable from hand to its supply unused: that strike gets -2 Attack Power. Draw 1 card after the strike resolves.",
+        "Timing": "Reaction · incoming strike targeting you",
+        "Rules Text": "Reaction to a strike targeting you. Discard this and return 1 Consumable from hand to its supply unused: that strike gets -2 Attack Power. Draw 1 card after the strike.",
         "Flavor Text": "Lunch is cancelled due to atmospheric conditions.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Sacrifice a real unopened Consumable as the steam source, keeping the noodle trick reusable in your discard pile.",
-        "Playtest Focus": "Requires two hand cards and forfeits the Consumable's actual use. The replacement card arrives after damage.",
+        "Design Purpose": "Sacrifice a sealed Consumable as the steam source while keeping the noodle trick reusable.",
+        "Playtest Focus": "It costs two real hand cards and forfeits the Consumable's actual effect. The draw arrives after damage.",
         "Trigger / Requirement": "SACRIFICE THE LUNCH",
         "Limit": "DISCARD + UNUSED CONSUMABLE",
         "Guard": "0"
@@ -328,12 +330,12 @@
       "fpCost": 2,
       "focusValue": 0,
       "zone": "Any",
-      "timing": "Reaction · strike targeting you",
-      "rulesText": "Reaction to a strike targeting you. Discard this and return 1 Consumable from hand to its supply unused: that strike gets -2 Attack Power. Draw 1 card after the strike resolves.",
+      "timing": "Reaction · incoming strike targeting you",
+      "rulesText": "Reaction to a strike targeting you. Discard this and return 1 Consumable from hand to its supply unused: that strike gets -2 Attack Power. Draw 1 card after the strike.",
       "flavorText": "Lunch is cancelled due to atmospheric conditions.",
       "tags": [
-        "Reaction Item",
         "Consumable Cost",
+        "Power Reduction",
         "Draw"
       ],
       "stats": {
@@ -345,7 +347,7 @@
       "catalogId": "DDB-RIT-CORE-005",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-528-official-time-out-card",
@@ -362,16 +364,16 @@
         "Focus Cost": 4,
         "Focus Value": 0,
         "Zone": "Any",
-        "Timing": "Reaction · opponent's learned Combo final strike targeting you",
-        "Rules Text": "Reaction to a learned Combo's final strike targeting you. Destroy this: ignore the numerical combat modifiers of 1 announced Modifier Combo for this strike. That Combo's use stays spent.",
+        "Timing": "Reaction · an ultimate-enhanced strike targeting you",
+        "Rules Text": "Reaction to a strike targeting you that has an announced ultimate enhancement. Destroy this: suppress the numeric Power, Piercing and damage bonuses from that one ultimate on this strike. Its costs and use remain spent.",
         "Flavor Text": "The foot may continue. The presentation has exceeded its time.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Interrupt the numerical flourish of one announced finisher while preserving the underlying attack and the completed sequence.",
-        "Playtest Focus": "Does nothing to Aftermath Combos, another simultaneous Modifier Combo, or the Attack's own rules and base combat values.",
+        "Design Purpose": "Spend a finite time-out on an actual announced burst instead of cancelling an entire opposing turn.",
+        "Playtest Focus": "Ordinary Attack Power, fighter stats, equipment and nonnumeric ultimate effects remain. It cannot undo earlier strikes.",
         "Trigger / Requirement": "PAUSE THE FLOURISH",
-        "Limit": "DESTROY · ONE MODIFIER",
+        "Limit": "DESTROY · ONE ULTIMATE ENHANCEMENT",
         "Guard": "0"
       },
       "buildPaths": [
@@ -386,13 +388,12 @@
       "fpCost": 4,
       "focusValue": 0,
       "zone": "Any",
-      "timing": "Reaction · opponent's learned Combo final strike targeting you",
-      "rulesText": "Reaction to a learned Combo's final strike targeting you. Destroy this: ignore the numerical combat modifiers of 1 announced Modifier Combo for this strike. That Combo's use stays spent.",
+      "timing": "Reaction · an ultimate-enhanced strike targeting you",
+      "rulesText": "Reaction to a strike targeting you that has an announced ultimate enhancement. Destroy this: suppress the numeric Power, Piercing and damage bonuses from that one ultimate on this strike. Its costs and use remain spent.",
       "flavorText": "The foot may continue. The presentation has exceeded its time.",
       "tags": [
-        "Reaction Item",
-        "Anti-Combo",
-        "Modifier"
+        "Anti-Ultimate",
+        "Numeric Suppression"
       ],
       "stats": {
         "Guard": "0"
@@ -403,7 +404,7 @@
       "catalogId": "DDB-RIT-CORE-006",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-529-parking-validation-stub",
@@ -420,14 +421,14 @@
         "Focus Cost": 2,
         "Focus Value": 0,
         "Zone": "—",
-        "Timing": "Reaction · window before opponent-caused discard",
-        "Rules Text": "Before an opponent's effect makes you discard, you may open a Reaction Window. Destroy this: set aside 1 other hand card face down. Return it after that effect; it cannot be selected for its discards while aside.",
+        "Timing": "Reaction · immediately before an opponent-caused hand discard",
+        "Rules Text": "Before an opponent's effect makes you discard from hand, you may open a Reaction Window. Destroy this: set aside 1 other hand card face down. Return it after that effect; it cannot be chosen for its discards while aside.",
         "Flavor Text": "Your form was not in the building when the audit arrived.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Park one irreplaceable card outside the hand while the discard instruction resolves, accepting losses among the remaining cards.",
-        "Playtest Focus": "Does not lower the discard count. If you have other cards, the opponent's effect can still take them, and the stub is Destroyed.",
+        "Design Purpose": "Park one irreplaceable option outside the hand while hostile discards resolve.",
+        "Playtest Focus": "It does not lower the discard count and cannot protect several cards or your own costs.",
         "Trigger / Requirement": "PARK ONE IMPORTANT FORM",
         "Limit": "DESTROY · ONE CARD ASIDE",
         "Guard": "0"
@@ -444,13 +445,13 @@
       "fpCost": 2,
       "focusValue": 0,
       "zone": "—",
-      "timing": "Reaction · window before opponent-caused discard",
-      "rulesText": "Before an opponent's effect makes you discard, you may open a Reaction Window. Destroy this: set aside 1 other hand card face down. Return it after that effect; it cannot be selected for its discards while aside.",
+      "timing": "Reaction · immediately before an opponent-caused hand discard",
+      "rulesText": "Before an opponent's effect makes you discard from hand, you may open a Reaction Window. Destroy this: set aside 1 other hand card face down. Return it after that effect; it cannot be chosen for its discards while aside.",
       "flavorText": "Your form was not in the building when the audit arrived.",
       "tags": [
-        "Reaction Item",
+        "Anti-Discard",
         "Set Aside",
-        "Anti-Discard"
+        "Hand Protection"
       ],
       "stats": {
         "Guard": "0"
@@ -461,7 +462,7 @@
       "catalogId": "DDB-RIT-CORE-007",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-597-pocket-sand-receipt",
@@ -475,40 +476,40 @@
         "Card Type": "Item",
         "Subtype": "Reaction Item",
         "Category": "Reaction Item",
-        "Focus Cost": 2,
+        "Focus Cost": 3,
         "Focus Value": 0,
         "Zone": "High",
-        "Timing": "Reaction · High strike targeting you",
-        "Rules Text": "Reaction to a High strike targeting you. Discard this: that strike gets -1 Attack Power. Look at up to 2 top cards of your deck. Destroy 1 Junk among them or bottom 1 inspected card. Return the rest to the top in any order.",
+        "Timing": "Reaction · incoming High strike",
+        "Rules Text": "Reaction to a High strike targeting you. Discard this: that strike gets −1 Power. Inspect up to 2 top deck cards without reshuffling. Destroy 1 Junk among them or bottom 1 inspected card; return the rest to the top in any order.",
         "Flavor Text": "Keep the receipt. Lose the contents of the pocket.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Shake a little power out of a High attack while sifting the top of your own deck for one bad habit to remove.",
-        "Playtest Focus": "Only one power is prevented. A deck without nearby Junk offers only rearrangement, and inspection never shuffles.",
-        "Trigger / Requirement": "SHAKE OUT THE GRIT",
-        "Limit": "DISCARD AFTER USE",
+        "Design Purpose": "Spend a real receipt to soften a High blow and route the next draw.",
+        "Playtest Focus": "No direct draw or extra Defense; the inspection may find no Junk.",
+        "Trigger / Requirement": "FLING THE FINE PRINT",
+        "Limit": "DISCARD · INSPECT TWO",
         "Guard": "0"
       },
       "buildPaths": [
-        "Deck-Thin",
-        "High Counter"
+        "Anti-High",
+        "Deck Control"
       ],
       "rulesVersion": "v2.3",
       "name": "Pocket-Sand Receipt",
       "cardType": "Item",
       "subtype": "Reaction Item",
       "category": "Reaction Item",
-      "fpCost": 2,
+      "fpCost": 3,
       "focusValue": 0,
       "zone": "High",
-      "timing": "Reaction · High strike targeting you",
-      "rulesText": "Reaction to a High strike targeting you. Discard this: that strike gets -1 Attack Power. Look at up to 2 top cards of your deck. Destroy 1 Junk among them or bottom 1 inspected card. Return the rest to the top in any order.",
+      "timing": "Reaction · incoming High strike",
+      "rulesText": "Reaction to a High strike targeting you. Discard this: that strike gets −1 Power. Inspect up to 2 top deck cards without reshuffling. Destroy 1 Junk among them or bottom 1 inspected card; return the rest to the top in any order.",
       "flavorText": "Keep the receipt. Lose the contents of the pocket.",
       "tags": [
-        "Reaction Item",
         "Inspect",
-        "Junk Destruction"
+        "Junk",
+        "Power Reduction"
       ],
       "stats": {
         "Guard": "0"
@@ -519,7 +520,7 @@
       "catalogId": "DDB-RIT-CORE-008",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-598-pop-up-safety-seminar",
@@ -536,21 +537,21 @@
         "Focus Cost": 3,
         "Focus Value": 0,
         "Zone": "Any",
-        "Timing": "Reaction · strike targeting you",
-        "Rules Text": "Reaction to a strike targeting you. Destroy this: your one legal non-Ongoing Defense against this strike gets +1 Guard. After the strike, bottom-deck that Defense; if that Defense Blocked, draw 1 card.",
+        "Timing": "Reaction · after your Defense declaration, before damage",
+        "Rules Text": "After you declare a Defense against a strike, you may open a Reaction Window. Destroy this: that Defense gains +1 Guard. After the strike, bottom it if still in play or your discard. If it Blocked, draw 1 card.",
         "Flavor Text": "Attendance requires bringing your own defense.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Attach a miniature lesson to a Defense you actually play, making it stronger and cycling it only after the strike is finished.",
-        "Playtest Focus": "The seminar alone supplies zero Guard. It cannot bypass Unblockable, a zone mismatch or the one-Defense limit, and cannot support Ongoing Defenses.",
-        "Trigger / Requirement": "SUPPORT A REAL GUARD",
-        "Limit": "DESTROY · NO EXTRA DEFENSE",
+        "Design Purpose": "Invest a one-use seminar in the Defense you actually committed.",
+        "Playtest Focus": "Requires a real legal Defense; passive Armor alone cannot use it. The item is destroyed even if damage gets through.",
+        "Trigger / Requirement": "ATTEND BEFORE IMPACT",
+        "Limit": "DESTROY · ONE PLAYED DEFENSE",
         "Guard": "0"
       },
       "buildPaths": [
-        "Counter",
-        "Guard Cycling"
+        "Active Defense",
+        "Cycling"
       ],
       "rulesVersion": "v2.3",
       "name": "Pop-Up Safety Seminar",
@@ -560,14 +561,13 @@
       "fpCost": 3,
       "focusValue": 0,
       "zone": "Any",
-      "timing": "Reaction · strike targeting you",
-      "rulesText": "Reaction to a strike targeting you. Destroy this: your one legal non-Ongoing Defense against this strike gets +1 Guard. After the strike, bottom-deck that Defense; if that Defense Blocked, draw 1 card.",
+      "timing": "Reaction · after your Defense declaration, before damage",
+      "rulesText": "After you declare a Defense against a strike, you may open a Reaction Window. Destroy this: that Defense gains +1 Guard. After the strike, bottom it if still in play or your discard. If it Blocked, draw 1 card.",
       "flavorText": "Attendance requires bringing your own defense.",
       "tags": [
-        "Reaction Item",
-        "Defense Support",
-        "Bottom Deck",
-        "Draw"
+        "Guard",
+        "Draw",
+        "Defense Recycling"
       ],
       "stats": {
         "Guard": "0"
@@ -578,7 +578,7 @@
       "catalogId": "DDB-RIT-CORE-009",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "paper-fu-proposal-ddb-rit-ppr-002",
@@ -592,40 +592,40 @@
         "Card Type": "Item",
         "Subtype": "Reaction Item",
         "Category": "Reaction Item",
-        "Focus Cost": 2,
+        "Focus Cost": 3,
         "Focus Value": 0,
         "Zone": "Any",
-        "Timing": "Reaction · strike targeting you",
-        "Rules Text": "Reaction to a strike targeting you. Destroy this: apply Denied to the attacker and remove Rush Order from them.",
+        "Timing": "Reaction · incoming strike",
+        "Rules Text": "Reaction to a strike targeting you. Destroy this: apply Denied to its attacker and remove their Rush Order.",
         "Flavor Text": "Expedited rejection is still rejection.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Stamp out a pending rush benefit and attach one bounded Focus reduction while letting the incoming technique resolve.",
-        "Playtest Focus": "Provides no direct damage reduction. Denied cannot reclaim Focus already generated, and removing Rush Order does not refund spent Tempo.",
-        "Trigger / Requirement": "REFUSE THE RUSH",
-        "Limit": "DESTROY AFTER ONE USE",
+        "Design Purpose": "Cancel an actual rush plan while reducing one later printed Focus gain.",
+        "Playtest Focus": "Does not cancel the Attack, remove existing Power bonuses or refund already spent Tempo.",
+        "Trigger / Requirement": "DECLINE THE EXPRESS LANE",
+        "Limit": "DESTROY · TWO TOKEN EFFECTS",
         "Guard": "0"
       },
       "buildPaths": [
-        "Economy Control",
-        "Anti-Tempo"
+        "Tempo Control",
+        "Economy Control"
       ],
       "rulesVersion": "v2.3",
       "name": "Rubber Stamp of Refusal",
       "cardType": "Item",
       "subtype": "Reaction Item",
       "category": "Reaction Item",
-      "fpCost": 2,
+      "fpCost": 3,
       "focusValue": 0,
       "zone": "Any",
-      "timing": "Reaction · strike targeting you",
-      "rulesText": "Reaction to a strike targeting you. Destroy this: apply Denied to the attacker and remove Rush Order from them.",
+      "timing": "Reaction · incoming strike",
+      "rulesText": "Reaction to a strike targeting you. Destroy this: apply Denied to its attacker and remove their Rush Order.",
       "flavorText": "Expedited rejection is still rejection.",
       "tags": [
-        "Reaction Item",
         "Denied",
-        "Rush Order Removal"
+        "Rush Order",
+        "Tempo Answer"
       ],
       "stats": {
         "Guard": "0"
@@ -636,7 +636,7 @@
       "catalogId": "DDB-RIT-PPR-002",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-530-temporary-tattoo-pass",
@@ -653,21 +653,21 @@
         "Focus Cost": 3,
         "Focus Value": 0,
         "Zone": "Any",
-        "Timing": "Reaction · strike targeting you",
-        "Rules Text": "Reaction to a strike targeting you. Destroy this: after that strike resolves, if your fighter is conscious, gain Rush Order. If it Hit, also apply 1 Crumpled to your fighter, to the status maximum of 2.",
+        "Timing": "Reaction · incoming strike",
+        "Rules Text": "Reaction to a strike targeting you. Destroy this: after that strike, if you are conscious, gain Rush Order. If the strike Hit, also gain 1 Crumpled, up to 2.",
         "Flavor Text": "Temporary confidence. The weak spot lasts just as long.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Commit to a delayed adrenaline pass before seeing the result, earning haste but advertising a weak spot if the blow gets through.",
-        "Playtest Focus": "Provides no protection against the current strike. A Hit adds vulnerability, and a KO gives no Rush Order or rescue.",
-        "Trigger / Requirement": "WEAR THE RUSH",
-        "Limit": "DESTROY · RISK Crumpled",
+        "Design Purpose": "Buy next-hand speed at the risk of making the next successful hit worse.",
+        "Playtest Focus": "Prevents no immediate damage; a Hit leaves a real vulnerability, and a KO gains nothing.",
+        "Trigger / Requirement": "EXPRESS ENTRY, FRAIL PAPER",
+        "Limit": "DESTROY · AFTER THIS STRIKE",
         "Guard": "0"
       },
       "buildPaths": [
-        "Risk Tempo",
-        "Next-Turn Draw"
+        "Tempo",
+        "Risk Defense"
       ],
       "rulesVersion": "v2.3",
       "name": "Temporary Tattoo Pass",
@@ -677,13 +677,13 @@
       "fpCost": 3,
       "focusValue": 0,
       "zone": "Any",
-      "timing": "Reaction · strike targeting you",
-      "rulesText": "Reaction to a strike targeting you. Destroy this: after that strike resolves, if your fighter is conscious, gain Rush Order. If it Hit, also apply 1 Crumpled to your fighter, to the status maximum of 2.",
+      "timing": "Reaction · incoming strike",
+      "rulesText": "Reaction to a strike targeting you. Destroy this: after that strike, if you are conscious, gain Rush Order. If the strike Hit, also gain 1 Crumpled, up to 2.",
       "flavorText": "Temporary confidence. The weak spot lasts just as long.",
       "tags": [
-        "Reaction Item",
         "Rush Order",
-        "Crumpled"
+        "Crumpled",
+        "Risk"
       ],
       "stats": {
         "Guard": "0"
@@ -694,7 +694,7 @@
       "catalogId": "DDB-RIT-CORE-010",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "paper-fu-proposal-ddb-rit-ppr-003",
@@ -711,21 +711,21 @@
         "Focus Cost": 3,
         "Focus Value": 0,
         "Zone": "—",
-        "Timing": "Reaction · window before opponent-caused discard",
-        "Rules Text": "Before an opponent's effect makes you discard, you may open a Reaction Window. Once/round, discard this in that window: reduce that effect's pending hand-discard count by 1, minimum 0. Draw 1 after that effect resolves.",
+        "Timing": "Reaction · before an opponent-forced hand discard",
+        "Rules Text": "Before an opponent’s effect makes you discard from hand, you may open a Reaction Window. Once/round across copies, discard this: reduce that effect’s pending hand-discard count by 1, minimum 0. Draw 1 after that effect resolves.",
         "Flavor Text": "It arrived before anyone could file it incorrectly.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Spend the appeal itself to preserve one other hand option, then collect a real replacement draw after the hostile effect has finished.",
-        "Playtest Focus": "Only one required discard is appealed. All remaining discards and other hostile text still resolve; your own optional costs are not eligible.",
-        "Trigger / Requirement": "APPEAL ONE DISCARD",
-        "Limit": "ONCE/ROUND · DISCARD THIS",
+        "Design Purpose": "Protect one hand choice from a real hostile discard and replace the appeal afterward.",
+        "Playtest Focus": "The appeal’s own discard is a separate cost; it cannot reduce your own costs or Hide discard.",
+        "Trigger / Requirement": "APPEAL ONE PAGE",
+        "Limit": "ONCE / ROUND · DISCARD",
         "Guard": "0"
       },
       "buildPaths": [
-        "Anti-Control",
-        "Hand Recovery"
+        "Hand Protection",
+        "Anti-Control"
       ],
       "rulesVersion": "v2.3",
       "name": "Unfiled Appeal",
@@ -735,13 +735,13 @@
       "fpCost": 3,
       "focusValue": 0,
       "zone": "—",
-      "timing": "Reaction · window before opponent-caused discard",
-      "rulesText": "Before an opponent's effect makes you discard, you may open a Reaction Window. Once/round, discard this in that window: reduce that effect's pending hand-discard count by 1, minimum 0. Draw 1 after that effect resolves.",
+      "timing": "Reaction · before an opponent-forced hand discard",
+      "rulesText": "Before an opponent’s effect makes you discard from hand, you may open a Reaction Window. Once/round across copies, discard this: reduce that effect’s pending hand-discard count by 1, minimum 0. Draw 1 after that effect resolves.",
       "flavorText": "It arrived before anyone could file it incorrectly.",
       "tags": [
-        "Reaction Item",
         "Anti-Discard",
-        "Draw"
+        "Draw",
+        "Reaction"
       ],
       "stats": {
         "Guard": "0"
@@ -752,7 +752,7 @@
       "catalogId": "DDB-RIT-PPR-003",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-531-witness-statement-in-crayon",
@@ -766,40 +766,40 @@
         "Card Type": "Item",
         "Subtype": "Reaction Item",
         "Category": "Reaction Item",
-        "Focus Cost": 3,
+        "Focus Cost": 4,
         "Focus Value": 0,
         "Zone": "Any",
-        "Timing": "Reaction · first response to opponent's second Attack card this turn",
-        "Rules Text": "Reaction to an opponent's second Attack card this turn targeting you, before any other Reaction to its first strike. Discard this: predict Hit or Block. After that strike, draw 2 if correct; otherwise discard 1 card.",
+        "Timing": "Reaction · second opposing Attack, before other Reactions",
+        "Rules Text": "Once/round across copies. Reaction to an opponent’s second Attack card this turn targeting you, before other Reactions to its first strike. Discard this and predict Hit or Block. After that strike, draw 2 if correct; otherwise discard 1 card.",
         "Flavor Text": "The witness is confident and has selected the purple crayon.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Commit your account before defenses and reactive boosts are known, betting one card on the final HP result of the second real Attack.",
-        "Playtest Focus": "Cannot be played after another Reaction reveals the answer. A wrong prediction costs another hand card, and repeat strikes are not second Attack card plays.",
-        "Trigger / Requirement": "PREDICT THE INCIDENT",
-        "Limit": "DISCARD · BEFORE OTHER REACTIONS",
+        "Design Purpose": "Commit your prediction before the opponent’s later responses can change the result.",
+        "Playtest Focus": "Only the second actual Attack-card play qualifies; a repeat is not a new card and a wrong prediction loses another card.",
+        "Trigger / Requirement": "STATE WHAT YOU SAW",
+        "Limit": "ONCE / ROUND · DISCARD",
         "Guard": "0"
       },
       "buildPaths": [
-        "Hand Reading",
-        "Counter Draw"
+        "Hand Economy",
+        "Read the Opponent"
       ],
       "rulesVersion": "v2.3",
       "name": "Witness Statement in Crayon",
       "cardType": "Item",
       "subtype": "Reaction Item",
       "category": "Reaction Item",
-      "fpCost": 3,
+      "fpCost": 4,
       "focusValue": 0,
       "zone": "Any",
-      "timing": "Reaction · first response to opponent's second Attack card this turn",
-      "rulesText": "Reaction to an opponent's second Attack card this turn targeting you, before any other Reaction to its first strike. Discard this: predict Hit or Block. After that strike, draw 2 if correct; otherwise discard 1 card.",
+      "timing": "Reaction · second opposing Attack, before other Reactions",
+      "rulesText": "Once/round across copies. Reaction to an opponent’s second Attack card this turn targeting you, before other Reactions to its first strike. Discard this and predict Hit or Block. After that strike, draw 2 if correct; otherwise discard 1 card.",
       "flavorText": "The witness is confident and has selected the purple crayon.",
       "tags": [
-        "Reaction Item",
         "Prediction",
-        "Draw"
+        "Draw",
+        "Risk"
       ],
       "stats": {
         "Guard": "0"
@@ -810,7 +810,7 @@
       "catalogId": "DDB-RIT-CORE-011",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-18-x-ray-paper",
@@ -820,21 +820,20 @@
       "category": "Reaction Item",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 4,
       "chiCost": null,
       "focusValue": 0,
       "zone": "Any",
-      "timing": "Reaction · Weapon-assisted strike targeting you",
-      "rulesText": "Reaction to a strike targeting you with a Weapon ATK bonus. Destroy this: ignore up to 3 total Weapon ATK bonus for that strike. Keep its printed Power, Character ATK and other effects.",
+      "timing": "Reaction · incoming Weapon-enhanced strike",
+      "rulesText": "Reaction to a strike targeting you with a positive Weapon ATK contribution. Destroy this: ignore up to 3 total Weapon ATK bonus for that strike. Its printed Power, Character ATK and other effects remain.",
       "flavorText": "The scan reveals that the weapon is mostly budget.",
       "tags": [
-        "Reaction Item",
         "Anti-Weapon",
-        "Bonus Isolation"
+        "Component Suppression"
       ],
       "buildPaths": [
         "Anti-Equipment",
-        "Counter"
+        "Control"
       ],
       "stats": {
         "Guard": "0"
@@ -848,19 +847,19 @@
         "Card Type": "Item",
         "Subtype": "Reaction Item",
         "Category": "Reaction Item",
-        "Focus Cost": 3,
+        "Focus Cost": 4,
         "Focus Value": 0,
         "Zone": "Any",
-        "Timing": "Reaction · Weapon-assisted strike targeting you",
-        "Rules Text": "Reaction to a strike targeting you with a Weapon ATK bonus. Destroy this: ignore up to 3 total Weapon ATK bonus for that strike. Keep its printed Power, Character ATK and other effects.",
+        "Timing": "Reaction · incoming Weapon-enhanced strike",
+        "Rules Text": "Reaction to a strike targeting you with a positive Weapon ATK contribution. Destroy this: ignore up to 3 total Weapon ATK bonus for that strike. Its printed Power, Character ATK and other effects remain.",
         "Flavor Text": "The scan reveals that the weapon is mostly budget.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Strip the numerical equipment layer from one dangerous attack while leaving the fighter and technique themselves fully accountable.",
-        "Playtest Focus": "A weaponless strike cannot trigger it. It ignores at most three across the whole loadout and does not remove any Weapon.",
-        "Trigger / Requirement": "SEE PAST THE EQUIPMENT",
-        "Limit": "DESTROY · MAX 3 WEAPON ATK",
+        "Design Purpose": "Strip a tool’s numerical advantage while leaving the actual Attack and fighter to be defended normally.",
+        "Playtest Focus": "Does nothing against an unarmed strike, Guard bypass or the card’s printed Power.",
+        "Trigger / Requirement": "SEE THROUGH THE TOOL",
+        "Limit": "DESTROY · WEAPON BONUS ONLY",
         "Guard": "0"
       },
       "deck": "Item Deck",
@@ -868,7 +867,7 @@
       "catalogId": "DDB-RIT-CORE-012",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     }
   ],
   "counts": {

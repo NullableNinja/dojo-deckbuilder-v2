@@ -96,6 +96,8 @@ export function inspectPaperFuModel(model) {
   if (model.type === 'Attack' && (!integer(model.power) || model.power < 1)) reasons.push('Attack needs numeric printed Power');
   if (model.type === 'Defense' && (!integer(model.guard) || model.guard < 1)) reasons.push('Defense needs numeric printed Guard');
   if (['Attack', 'Defense'].includes(model.type) && !parseZones(model.zone).length) reasons.push('No explicit legal combat zones');
+  if (model.type === 'Consumable' && (!Array.isArray(model.playWindows) || !model.playWindows.length ||
+    model.playWindows.some(window => !['Yell', 'incoming-attack'].includes(window)))) reasons.push('Consumable needs explicit supported playWindows');
   // Optional costs, selections, repeated strikes, Bosses, Locations, ultimates
   // and the complete Reversal window intentionally fail closed in this adapter.
   return { catalogId: model.sourceCatalogId, name: model.name, supported: reasons.length === 0, reasons };
@@ -248,7 +250,7 @@ export class PaperFuGame extends Game {
       (this.statusStacks(player, 'Rush Order') ? 2 : 0) - (this.statusStacks(player, 'Wet Floor') ? 2 : 0) - (this.statusStacks(player, 'Laminate') ? 2 : 0));
   }
   trainingCharacterDefense(player) { return Math.max(0, player.def - (this.statusStacks(player, 'Wet Floor') ? 1 : 0)); }
-  trainingAttackPower(player, card, power) { return power - (this.paper().combat?.laminatePenalty ?? 0); }
+  trainingAttackPower(player, card, power) { return Math.max(0, power - (this.paper().combat?.laminatePenalty ?? 0)); }
   trainingDamage(attacker, defender, card, damage) {
     const crumpled = this.statusStacks(defender, 'Crumpled'); const laminate = this.statusStacks(defender, 'Laminate');
     let beforeBarrier = damage > 0 ? damage + crumpled + (laminate ? 1 : 0) : 0;
@@ -308,8 +310,10 @@ export class PaperFuGame extends Game {
   }
 
   queuePrintedFocus(player, card) {
+    // The shared engine already suppresses printed Focus for off-turn combat.
+    if (player.id !== this.activePlayer) return;
     const printed = Math.max(0, focus(card));
-    const reduction = player.id !== this.activePlayer ? printed : this.statusStacks(player, 'Denied') && printed > 0 ? 1 : 0;
+    const reduction = this.statusStacks(player, 'Denied') && printed > 0 ? 1 : 0;
     if (player.id === this.activePlayer && reduction) this.removePaperFuStatus(player, 'Denied');
     this.paper().printed.push({ player, card, reduction });
   }
@@ -319,12 +323,12 @@ export class PaperFuGame extends Game {
     for (const entry of entries) { player.focus -= entry.reduction; this.telemetry.focusGenerated -= entry.reduction; }
   }
 
-  playCard(player, card) {
+  playCard(player, card, options = {}) {
     if (!card || !player.hand.includes(card) || !this.canPlayCard(player, card)) return false;
     this.assertSupported(card);
     return this.withAction(() => {
       this.queuePrintedFocus(player, card);
-      const result = super.playCard(player, card); this.flushPrintedFocus(player);
+      const result = super.playCard(player, card, options); this.flushPrintedFocus(player);
       if (result && equipment(card)) { this.itemState(player, card); this.emit({ type: 'paper-fu-equipped', player: player.id, card: card.catalogId, instanceId: card.instanceId }); }
       if (result && card.subtype === 'Consumable') { super.removeFromPlayerZones(player, card); player.supply.push(card); }
       if (result) this.checkWinner(); return result;
@@ -422,7 +426,9 @@ export class PaperFuGame extends Game {
     }
     let result = { player, opponent: this.players[1 - player.id], sourceCard: card, ...context };
     for (const [index, op] of program.entries()) {
-      const event = op.trigger === 'onPlay' && attackPower(card) > 0 ? 'onAttackDeclared' : op.trigger;
+      const blockedAttack = op.trigger === 'onBlock' && attackPower(card) > 0;
+      const event = blockedAttack ? 'afterResolve' : op.trigger === 'onPlay' && attackPower(card) > 0 ? 'onAttackDeclared' : op.trigger;
+      if (blockedAttack && context.damage !== 0) continue;
       if (event !== trigger || !(op.conditions ?? []).every((condition) => this.conditionPass(condition, player, result))) continue;
       const limit = this.programLimit(player, card, op, index);
       if (limit && this.paper().usage.has(limit)) continue;
@@ -504,7 +510,7 @@ export class PaperFuGame extends Game {
   playerZones(player) { return super.playerZones(player); } // Scrap/Supply intentionally excluded from ordinary movement/retrieval.
 
   resolveChoice(value) {
-    const pending = this.pendingChoice; const selected = typeof value === 'object' ? value?.id : value;
+    const pending = this.pendingChoice; const selected = typeof value === 'object' ? value?.optionId ?? value?.id : value;
     if (!pending || !pending.options.some((option) => option.id === selected)) return false;
     if (pending.kind === 'paper-fu-stapled') {
       const player = this.players[pending.playerId]; const card = player.hand.find((entry) => entry.instanceId === pending.cardId);
@@ -519,16 +525,32 @@ export class PaperFuGame extends Game {
       this.discardCard(player, costCard); this.removePaperFuStatus(player, 'Stapled'); this.pendingChoice = null;
       return this.beginAttack(player.id, card, { zone: pending.zone, stapledPaid: true });
     }
-    // Correction Fluid has a supported reaction program independent of subtype.
+    // Structured windows, rather than card identity, authorize this response.
     if (pending.kind === 'reaction' && selected !== 'pass') {
       const player = this.players[pending.playerId]; const card = player.hand.find((entry) => entry.instanceId === selected);
-      if (card?.catalogId === 'DDB-CON-PPR-002') {
+      if (card && this.data.paperFu.programs.has(card.catalogId) && this.consumablePlayableIn(card, 'incoming-attack')) {
         this.withAction(() => { super.removeFromPlayerZones(player, card); this.track(card, 'played', player); this.applyCardEffects(player, card, 'onPlay'); player.supply.push(card); });
-        this.pendingChoice = { ...pending, kind: 'defense', options: pending.defenseOptions };
-        delete this.pendingChoice.defenseOptions; return true;
+        this.pendingChoice = this.defenseChoiceFor({ ...pending, paperFuReactionDone: true });
+        if (this.pendingChoice) this.filterDefenseOptions(this.pendingChoice);
+        this.checkWinner(); return true;
       }
     }
     return super.resolveChoice(value);
+  }
+
+  consumablePlayableIn(card, window) {
+    const model = this.data.paperFu.designById.get(card?.catalogId);
+    if (this.data.paperFu.programs.has(card?.catalogId) && model?.type === 'Consumable') return model.playWindows.includes(window);
+    return super.consumablePlayableIn(card, window);
+  }
+
+  reactionOptions(player, window) {
+    const options = super.reactionOptions(player, window);
+    if (window.reactionsSuppressed || window.paperFuReactionDone) return options.filter(option =>
+      !this.data.paperFu.programs.has(player.hand.find(card => card.instanceId === option.id)?.catalogId));
+    for (const card of player.hand) if (this.canPlayCard(player, card) && this.data.paperFu.programs.has(card.catalogId) &&
+      this.consumablePlayableIn(card, 'incoming-attack') && !options.some(option => option.id === card.instanceId)) options.push({id:card.instanceId,label:card.name});
+    return options;
   }
 
   getLegalActions(playerId = this.activePlayer) {
@@ -541,13 +563,6 @@ export class PaperFuGame extends Game {
     if (!this.pendingChoice && !this.getLegalActions(action?.playerId ?? this.activePlayer).some((legal) => legal.type === action?.type && legal.cardId === action?.cardId)) return false;
     this.enterInitiate();
     const result = super.applyAction(action);
-    // Add the explicitly implemented consumable to the actual response window.
-    if (result && this.pendingChoice?.kind === 'defense') {
-      const pending = this.pendingChoice; const defender = this.players[pending.playerId];
-      const fluids = defender.hand.filter((card) => card.catalogId === 'DDB-CON-PPR-002' && this.data.paperFu.programs.has(card.catalogId));
-      if (fluids.length && !pending.paperFuReactionDone) this.pendingChoice = { ...pending, kind: 'reaction', paperFuReactionDone: true,
-        defenseOptions: pending.options, options: [{ id: 'pass', label: 'Do not play a Reaction' }, ...fluids.map((card) => ({ id: card.instanceId, label: card.name }))] };
-    }
     this.enterInitiate(); return result;
   }
 

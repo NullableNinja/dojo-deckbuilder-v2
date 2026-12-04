@@ -3,9 +3,9 @@
     "remote": "https://github.com/NullableNinja/dojo-deckbuilder.git",
     "count": 597,
     "version": "v2.3 — definitive Core catalog",
-    "cardsSha256": "3c1ad654d2c96cc3b4f24d49fb1a7b371a404ee18bf8e3fd390c60aeff327935",
+    "cardsSha256": "02560a69d96c05eb09c303380b4c62fd0969c69b9e30a9bc0e0cd605caed6e9c",
     "rulesVersion": "v2.3 — Official Rules",
-    "rulesSha256": "21d9ac04e026a8877c668a86c4b3978108944b93befe5905179a87991b53ad70"
+    "rulesSha256": "b201684769f8a29ded334483e8abcdc92755fd1725becd664b5bbcb8dcfe8f48"
   },
   "workbook": {
     "file": "C:/Users/Thoma/Downloads/v1.7-card-worklist.xlsx",
@@ -3003,207 +3003,207 @@
   "portraits": [
     {
       "id": "DDB-CHR-CORE-001",
-      "source": "app/assets/fighters/auntie-parry.webp",
+      "source": "app/assets/fighters/auntie-parry/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-001__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-002",
-      "source": "app/assets/fighters/baron-von-backflip.webp",
+      "source": "app/assets/fighters/baron-von-backflip/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-002__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-003",
-      "source": "app/assets/fighters/blurred-monk.webp",
+      "source": "app/assets/fighters/blurred-monk/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-003__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-004",
-      "source": "app/assets/fighters/boo-fu.webp",
+      "source": "app/assets/fighters/boo-fu/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-004__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-005",
-      "source": "app/assets/fighters/coach-karen.webp",
+      "source": "app/assets/fighters/coach-karen/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-005__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-006",
-      "source": "app/assets/fighters/coupon-carl-black-belt-in-fine-print.webp",
+      "source": "app/assets/fighters/coupon-carl-black-belt-in-fine-print/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-006__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-007",
-      "source": "app/assets/fighters/crash-test-dummy.webp",
+      "source": "app/assets/fighters/crash-test-dummy/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-007__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-008",
-      "source": "app/assets/fighters/custodian-kwon.webp",
+      "source": "app/assets/fighters/custodian-kwon/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-008__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-009",
-      "source": "app/assets/fighters/disco-dojo-dan.webp",
+      "source": "app/assets/fighters/disco-dojo-dan/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-009__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-010",
-      "source": "app/assets/fighters/doodle-bopper.webp",
+      "source": "app/assets/fighters/doodle-bopper/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-010__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-011",
-      "source": "app/assets/fighters/el-pollo-rojo.webp",
+      "source": "app/assets/fighters/el-pollo-rojo/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-011__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-012",
-      "source": "app/assets/fighters/flaming-monk-dude-broski.webp",
+      "source": "app/assets/fighters/flaming-monk-dude-broski/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-012__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-013",
-      "source": "app/assets/fighters/glitterpunch.webp",
+      "source": "app/assets/fighters/glitterpunch/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-013__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-014",
-      "source": "app/assets/fighters/gramma-uppercut.webp",
+      "source": "app/assets/fighters/gramma-uppercut/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-014__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-015",
-      "source": "app/assets/fighters/honorable-trash-panda.webp",
+      "source": "app/assets/fighters/honorable-trash-panda/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-015__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-016",
-      "source": "app/assets/fighters/ink-fist.webp",
+      "source": "app/assets/fighters/ink-fist/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-016__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-017",
-      "source": "app/assets/fighters/janitor-joe.webp",
+      "source": "app/assets/fighters/janitor-joe/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-017__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-018",
-      "source": "app/assets/fighters/karatesaurus.webp",
+      "source": "app/assets/fighters/karatesaurus/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-018__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-019",
-      "source": "app/assets/fighters/knuckleton-the-brawler.webp",
+      "source": "app/assets/fighters/knuckleton-the-brawler/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-019__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-020",
-      "source": "app/assets/fighters/late-bell-lee.webp",
+      "source": "app/assets/fighters/late-bell-lee/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-020__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-021",
-      "source": "app/assets/fighters/librarian-lin.webp",
+      "source": "app/assets/fighters/librarian-lin/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-021__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-022",
-      "source": "app/assets/fighters/margo-two-forms.webp",
+      "source": "app/assets/fighters/margo-two-forms/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-022__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-023",
-      "source": "app/assets/fighters/master-bento-blitz.webp",
+      "source": "app/assets/fighters/master-bento-blitz/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-023__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-024",
-      "source": "app/assets/fighters/master-mimen.webp",
+      "source": "app/assets/fighters/master-mimen/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-024__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-025",
-      "source": "app/assets/fighters/miss-direction.webp",
+      "source": "app/assets/fighters/miss-direction/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-025__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-026",
-      "source": "app/assets/fighters/mr-clip.webp",
+      "source": "app/assets/fighters/mr-clip/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-026__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-027",
-      "source": "app/assets/fighters/paper-crane.webp",
+      "source": "app/assets/fighters/paper-crane/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-027__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-028",
-      "source": "app/assets/fighters/punchline-pete.webp",
+      "source": "app/assets/fighters/punchline-pete/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-028__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-029",
-      "source": "app/assets/fighters/ronin-reroll.webp",
+      "source": "app/assets/fighters/ronin-reroll/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-029__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-030",
-      "source": "app/assets/fighters/sensei-ducktape.webp",
+      "source": "app/assets/fighters/sensei-ducktape/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-030__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-031",
-      "source": "app/assets/fighters/sentry-bobby.webp",
+      "source": "app/assets/fighters/sentry-bobby/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-031__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-032",
-      "source": "app/assets/fighters/sir-kixalot.webp",
+      "source": "app/assets/fighters/sir-kixalot/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-032__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-033",
-      "source": "app/assets/fighters/some-guy-named-steve.webp",
+      "source": "app/assets/fighters/some-guy-named-steve/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-033__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-034",
-      "source": "app/assets/fighters/the-belt-collector.webp",
+      "source": "app/assets/fighters/the-belt-collector/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-034__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-035",
-      "source": "app/assets/fighters/the-nerfhammer.webp",
+      "source": "app/assets/fighters/the-nerfhammer/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-035__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-036",
-      "source": "app/assets/fighters/the-rebooter.webp",
+      "source": "app/assets/fighters/the-rebooter/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-036__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-037",
-      "source": "app/assets/fighters/three-squirrels-in-one-gi.webp",
+      "source": "app/assets/fighters/three-squirrels-in-one-gi/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-037__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-038",
-      "source": "app/assets/fighters/tia-three-gates.webp",
+      "source": "app/assets/fighters/tia-three-gates/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-038__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-039",
-      "source": "app/assets/fighters/venue-val.webp",
+      "source": "app/assets/fighters/venue-val/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-039__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-040",
-      "source": "app/assets/fighters/wavey-davey.webp",
+      "source": "app/assets/fighters/wavey-davey/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-040__portrait.png"
     },
     {
       "id": "DDB-CHR-CORE-041",
-      "source": "app/assets/fighters/whirlwind-wynn.webp",
+      "source": "app/assets/fighters/whirlwind-wynn/portrait.webp",
       "target": "redesign/fighters/art/ddb-chr-core-041__portrait.png"
     }
   ]
