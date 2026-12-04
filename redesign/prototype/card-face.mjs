@@ -38,8 +38,10 @@ export const cardFront = c => {
   if(!s)throw new Error('Unknown prototype family '+c.type);
   if(!c.artFile)throw new Error(c.id+' has no completed illustration');
   const acquisition=c.cost===null?{label:c.starterCount?'DECK COPIES':'TYPE',value:c.starterCount?'×'+c.starterCount:c.type==='Location'?'Scene':c.type.startsWith('Boss')?'Boss':c.type,role:'utility'}:{label:'BUY',small:'FOCUS',value:c.cost,role:'buy'};
-  const stats=c.fullRail??[acquisition,...cardStats(c)];
-  const columns=Array.isArray(c.statColumns)&&c.statColumns.length===stats.length&&c.statColumns.every(n=>Number.isFinite(n)&&n>0)?c.statColumns.map(n=>n+'fr').join(' '):stats.length!==3?`repeat(${stats.length},minmax(0,1fr))`:null;
+  const stats=c.fullRail??[acquisition,...cardStats(c).filter(t=>String(t.label).toUpperCase()!=='BUY')];
+  const compactStats=!c.fullRail&&stats.length>3;
+  const columns=Array.isArray(c.statColumns)&&c.statColumns.length===stats.length&&c.statColumns.every(n=>Number.isFinite(n)&&n>0)?c.statColumns.map(n=>n+'fr').join(' '):stats.length!==3?`repeat(${compactStats?Math.min(stats.length,4):stats.length},minmax(0,1fr))`:null;
+  const tileStyle=compactStats?' style="min-width:0;min-height:44px;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:5px 6px;gap:3px"':'';
   const classes=['study-card','hybrid',c.name.length>20?'long-title':'',c.rules.length>235?'long-rule':''].filter(Boolean).join(' ');
   return `<article class="${classes}" data-card-id="${c.id}" data-card-type="${escapeHtml(c.type)}" aria-label="${escapeHtml(c.name)} ${escapeHtml(c.type)} prototype card" style="--card-family:${s.family};--card-tint:${s.tint};--card-back:${s.back};--card-ink:${s.ink}">
   <div class="sheet-back" aria-hidden="true"></div><div class="sheet-front">
@@ -47,7 +49,7 @@ export const cardFront = c => {
   <div class="family-tab">${escapeHtml(c.tabLabel??s.tab)}</div>
   <p class="quote">“${escapeHtml(c.flavor)}”</p>
   <div class="art-stage"><img src="art/${escapeHtml(c.artFile)}" alt="${escapeHtml(c.artBrief)}" decoding="async"></div>
-  <div class="stats"${columns?` style="grid-template-columns:${columns}"`:''}>${stats.map(t=>`<div class="${t.role}"><span>${escapeHtml(t.label)}${t.small?`<small>${escapeHtml(t.small)}</small>`:''}</span><strong class="${String(t.value).length>5?'word-value':''}">${escapeHtml(t.value)}</strong></div>`).join('')}</div>
+  <div class="stats"${columns?` style="grid-template-columns:${columns}"`:''}>${stats.map(t=>`<div class="${t.role}"${tileStyle}><span>${escapeHtml(t.label)}${t.small?`<small>${escapeHtml(t.small)}</small>`:''}</span><strong class="${String(t.value).length>5?'word-value':''}"${compactStats&&String(t.value).length>5?' style="font-size:12px;white-space:normal;overflow-wrap:anywhere;max-width:100%"':''}>${escapeHtml(t.value)}</strong></div>`).join('')}</div>
   <section class="rule-sheet"><h3>${escapeHtml(c.triggerLabel)} <span>${escapeHtml(c.limitLabel)}</span></h3><p>${escapeHtml(c.rules)}</p></section>
   <footer><span>${escapeHtml(c.tags.join(' · '))}<br>${c.id} · ${escapeHtml(c.identityFooter??(c.artReused?'REUSED ART':'REVIEW 01'))}</span><span class="focus-value"><small>${escapeHtml(c.footerLabel??(c.focus===null?(c.type==='Learned Combo'?'LEARNED AREA':'SCENARIO CARD'):['Weapon','Armor','Gear'].includes(c.type)?'ON EQUIP':'WHEN PLAYED'))}</small><strong>${escapeHtml(c.footerValue??(c.focus===null?'NO FOCUS VALUE':'FOCUS +'+c.focus))}</strong></span></footer>
   </div></article>`;

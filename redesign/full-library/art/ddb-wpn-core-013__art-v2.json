@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-CORE-013",
+  "file": "ddb-wpn-core-013__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-0873b84f-aba8-4459-99ff-620da250d68a.png",
+  "prompt": "Use case: stylized-concept. A small rust/teal STAPLE REMOVER has oversized comically ANTLER-LIKE rounded ivory jaws. It lifts ONE brass staple out of an empty rolled PAPER CUFF, no wrist or person. Beside the cuff lies ONE tiny removable curled paper-nick tab as the alternative cleanup. The newly freed end of the cuff folds into a small forward-pointing paper wedge. Hero prop recognizable as a spring staple remover with two pinch handles, gentle stationery maintenance, no sharp animal antlers or magic. Reference ONLY for tactile layered cut-paper/felt, muted ivory/teal/rust/navy/brass paper, crisp geometry and heavy local soft shadows. No cutter, blade or arms from it. New office-prop still life, no human figure, face or injury. Compact complete 4:3 transparent-alpha cutout with all props inside and margins. No broad stage, room, text, numbers, UI, arrows or glossy plastic.",
+  "references": [
+    "redesign/prototype/art/desktop-guillotine-review-v1.png"
+  ],
+  "generator": "included image_gen reference-based illustration",
+  "inspection": "Pass: recognizable spring staple-remover with antler-like jaws lifting one staple from an empty paper cuff, alternative nick tab and freed forward fold.",
+  "publicationGate": "Inspected; register after249all-Kata checkpoint is saved."
+}

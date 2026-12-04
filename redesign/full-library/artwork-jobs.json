@@ -2384,13 +2384,493 @@
       "retained": false
     },
     {
+      "catalogId": "DDB-KAT-CORE-055",
+      "name": "Shadowboxing the Backlog",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-055__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-055.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-055.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-055__shadowboxing-the-backlog__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-056",
+      "name": "Swan Lake in the Supply Closet",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-056__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-056.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-056.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-056__swan-lake-in-the-supply-closet__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-057",
+      "name": "Tekki: Low Drawer Rhythm",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-057__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-057.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-057.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-057__tekki-low-drawer-rhythm__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-058",
+      "name": "Tensho: Rotate the In-Trays",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-058__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-058.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-058.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-058__tensho-rotate-the-in-trays__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-059",
+      "name": "Three-Receipt Rhythm",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-059__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-059.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-059.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-059__three-receipt-rhythm__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-060",
+      "name": "Three-Ring Attendance Form",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-060__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-060.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-060.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-060__three-ring-attendance-form__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-061",
+      "name": "Weapon Familiarization: Appendix B",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-061__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-061.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-061.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-061__weapon-familiarization-appendix-b__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-062",
+      "name": "Weapon Form: Rest the Implement",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-062__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-062.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-062.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-062__weapon-form-rest-the-implement__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-001",
+      "name": "Hot Coffee Spill",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-ppr-001__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-PPR-001.png",
+      "imageUrl": "/artwork/DDB-KAT-PPR-001.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-PPR-001__hot-coffee-spill__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-002",
+      "name": "Laminating Press",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-ppr-002__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-PPR-002.png",
+      "imageUrl": "/artwork/DDB-KAT-PPR-002.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-PPR-002__laminating-press__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-003",
+      "name": "Carpet Shuffle",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-ppr-003__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-PPR-003.png",
+      "imageUrl": "/artwork/DDB-KAT-PPR-003.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-PPR-003__carpet-shuffle__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-004",
+      "name": "Index Finger Feng Shui",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-ppr-004__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-PPR-004.png",
+      "imageUrl": "/artwork/DDB-KAT-PPR-004.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-PPR-004__index-finger-feng-shui__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-005",
+      "name": "Archive Dive",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-ppr-005__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-PPR-005.png",
+      "imageUrl": "/artwork/DDB-KAT-PPR-005.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-PPR-005__archive-dive__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-006",
+      "name": "Open-Hand Ledger",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-ppr-006__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-PPR-006.png",
+      "imageUrl": "/artwork/DDB-KAT-PPR-006.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-PPR-006__open-hand-ledger__new.png",
+      "retained": false
+    },
+    {
       "catalogId": "DDB-WPN-CORE-001",
       "name": "Desktop Guillotine",
       "category": "Weapon",
-      "source": "redesign/weapons/art/desktop-guillotine-review-v1.png",
+      "source": "redesign/weapons/art/ddb-wpn-core-001__art-v2.png",
       "output": "redesign/artwork/DDB-WPN-CORE-001.png",
       "imageUrl": "/artwork/DDB-WPN-CORE-001.png",
-      "cardPng": null,
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-001__desktop-guillotine__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-002",
+      "name": "Telescoping Presentation Pointer",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-002__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-002.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-002.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-002__telescoping-presentation-pointer__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-003",
+      "name": "Thumbtack Dispenser",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-003__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-003.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-003.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-003__thumbtack-dispenser__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-004",
+      "name": "Proofreader's Ruler",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-004__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-004.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-004.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-004__proofreader-s-ruler__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-005",
+      "name": "Binder-Ring Knuckles",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-005__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-005.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-005.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-005__binder-ring-knuckles__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-006",
+      "name": "Chipped Coffee Mug",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-006__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-006.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-006.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-006__chipped-coffee-mug__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-007",
+      "name": "Badge-Reel Flail",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-007__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-007.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-007.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-007__badge-reel-flail__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-008",
+      "name": "Folding Desk Scissors",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-008__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-008.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-008.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-008__folding-desk-scissors__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-009",
+      "name": "Queue-Belt Chain",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-009__art-v3.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-009.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-009.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-009__queue-belt-chain__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-010",
+      "name": "Rubber Mallet of Calibration",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-010__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-010.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-010.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-010__rubber-mallet-of-calibration__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-011",
+      "name": "Collapsible Queue Pole",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-011__art-v3.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-011.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-011.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-011__collapsible-queue-pole__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-012",
+      "name": "Letter-Sorter Saber",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-012__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-012.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-012.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-012__letter-sorter-saber__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-013",
+      "name": "Staple-Remover Antlers",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-013__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-013.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-013.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-013__staple-remover-antlers__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-014",
+      "name": "Dojo Mop",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-014__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-014.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-014.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-014__dojo-mop__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-015",
+      "name": "Boardroom Dragon Gavel",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-015__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-015.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-015.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-015__boardroom-dragon-gavel__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-016",
+      "name": "Telescoping Desk Leg",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-016__art-v3.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-016.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-016.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-016__telescoping-desk-leg__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-017",
+      "name": "Inbox Snow-Shovel Paddle",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-017__art-v3.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-017.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-017.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-017__inbox-snow-shovel-paddle__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-018",
+      "name": "Emotional Support Brick",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-018__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-018.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-018.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-018__emotional-support-brick__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-019",
+      "name": "Paired Highlighters",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-019__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-019.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-019.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-019__paired-highlighters__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-020",
+      "name": "Executive Foam Sword",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-020__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-020.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-020.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-020__executive-foam-sword__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-021",
+      "name": "Extension-Cord Nunchaku",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-021__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-021.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-021.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-021__extension-cord-nunchaku__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-022",
+      "name": "Folding Payroll Fan",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-022__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-022.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-022.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-022__folding-payroll-fan__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-023",
+      "name": "Folding Chair of Destiny",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-023__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-023.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-023.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-023__folding-chair-of-destiny__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-024",
+      "name": "Folding-Sign Staff",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-024__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-024.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-024.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-024__folding-sign-staff__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-025",
+      "name": "Frozen Burrito",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-025__art-v3.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-025.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-025.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-025__frozen-burrito__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-026",
+      "name": "Giant Foam Finger",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-026__art-v3.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-026.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-026.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-026__giant-foam-finger__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-027",
+      "name": "Inbox-Divider Gladius",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-027__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-027.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-027.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-027__inbox-divider-gladius__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-028",
+      "name": "Grandma's Wooden Spoon",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-028__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-028.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-028.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-028__grandma-s-wooden-spoon__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-029",
+      "name": "Fire-Door Hatchet",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-029__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-029.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-029.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-029__fire-door-hatchet__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-030",
+      "name": "Coat-Hook Swords",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-030__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-030.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-030.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-030__coat-hook-swords__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-031",
+      "name": "Letter-Opening Foil",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-031__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-031.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-031.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-031__letter-opening-foil__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-032",
+      "name": "Whiteboard Marker Staff",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-032__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-032.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-032.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-032__whiteboard-marker-staff__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-033",
+      "name": "Correction-Tape Batons",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-033__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-033.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-033.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-033__correction-tape-batons__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-034",
+      "name": "Staple-Lifter Sickle",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-034__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-034.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-034.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-034__staple-lifter-sickle__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-035",
+      "name": "Breakroom Bench Plank",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-035__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-035.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-035.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-035__breakroom-bench-plank__new.png",
       "retained": false
     }
   ]

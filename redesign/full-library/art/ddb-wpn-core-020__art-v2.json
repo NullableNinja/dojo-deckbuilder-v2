@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-CORE-020",
+  "file": "ddb-wpn-core-020__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-187e774e-05d6-46a4-b880-5717398f275b.png",
+  "prompt": "Use case: stylized-concept. Use reference ONLY for tactile paper/felt style, no cutter/hands. An EXECUTIVE FOAM SWORD, soft navy/teal rounded foam-paper blade with an ivory/rust handle, barely makes ONE tiny shallow dent in an upright small felt practice pad. Exactly TWO plain brass BUDGET DISKS tumble toward a little teal desk payment tray. ONE intact pale translucent folded-paper protective buffer stands nearby, visibly unused. The ridiculously soft executive sword is the focal prop, full hilt/blade visible, no sharp edge or injury. Physical office playtesting comedy, no suit/character or damage numbers. Exact tactile layered cut-paper/felt construction, muted ivory/teal/rust/navy/brass, crisp angular folds and heavy localized soft shadows. Compact complete4:3 transparent-alpha prop illustration with margins. No broad mat/platform, room, text, numbers, UI, arrows, human face/injury or glossy plastic.",
+  "references": [
+    "redesign/prototype/art/desktop-guillotine-review-v1.png"
+  ],
+  "generator": "included image_gen reference-based illustration",
+  "inspection": "Pass: whole soft foam sword makes a shallow practice-pad dent, exactly two blank brass disks, separate unused translucent buffer and no human injury.",
+  "publicationGate": "Inspected; register after249all-Kata checkpoint is saved."
+}

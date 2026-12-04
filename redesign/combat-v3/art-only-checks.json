@@ -24,8 +24,8 @@
     "fighters": 41,
     "assets": 82
   },
-  "currentIllustrations": 235,
-  "matchingCardPngs": 235,
+  "currentIllustrations": 284,
+  "matchingCardPngs": 284,
   "byCategory": {
     "Attack": {
       "total": 83,
@@ -89,8 +89,8 @@
     },
     "Kata": {
       "total": 68,
-      "currentArt": 54,
-      "currentPngs": 54
+      "currentArt": 68,
+      "currentPngs": 68
     },
     "Location": {
       "total": 56,
@@ -109,10 +109,10 @@
     },
     "Weapon": {
       "total": 69,
-      "currentArt": 0,
-      "currentPngs": 0
+      "currentArt": 35,
+      "currentPngs": 35
     }
   },
-  "modelsSha256": "71332f7ceddf57387390d09575912d833359f560f923b4dd8748e4cb9894c274",
+  "modelsSha256": "05d6c8f9cd5ba609340f8fa5e29b57fd6fc28a7a9a1c13392e37a5b1c2d785c7",
   "productionChanged": false
 }

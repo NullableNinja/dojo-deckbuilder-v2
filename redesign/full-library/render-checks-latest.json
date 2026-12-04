@@ -2,163 +2,179 @@
   "pass": true,
   "rendered": [
     {
-      "id": "DDB-KAT-CORE-045",
-      "category": "Kata",
+      "id": "DDB-WPN-CORE-025",
+      "category": "Weapon",
       "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-045__pocket-change-breathing__new.png",
+        "file": "output/rebuilt/DDB-WPN-CORE-025__frozen-burrito__new.png",
         "width": 1146,
         "height": 1572,
-        "artHeight": 201.859375
+        "artHeight": 192.578125
       },
       "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-045__comparison.png",
+        "file": "output/comparisons/DDB-WPN-CORE-025__comparison.png",
         "width": 1668,
         "height": 1288,
-        "artHeight": 201.859375
+        "artHeight": 192.578125
       }
     },
     {
-      "id": "DDB-KAT-CORE-046",
-      "category": "Kata",
+      "id": "DDB-WPN-CORE-026",
+      "category": "Weapon",
       "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-046__provisional-equipment-seminar__new.png",
+        "file": "output/rebuilt/DDB-WPN-CORE-026__giant-foam-finger__new.png",
         "width": 1146,
         "height": 1572,
-        "artHeight": 190.96875
+        "artHeight": 182.5625
       },
       "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-046__comparison.png",
+        "file": "output/comparisons/DDB-WPN-CORE-026__comparison.png",
         "width": 1668,
         "height": 1288,
-        "artHeight": 190.96875
+        "artHeight": 182.5625
       }
     },
     {
-      "id": "DDB-KAT-CORE-047",
-      "category": "Kata",
+      "id": "DDB-WPN-CORE-027",
+      "category": "Weapon",
       "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-047__recovery-stance-desk-duty__new.png",
+        "file": "output/rebuilt/DDB-WPN-CORE-027__inbox-divider-gladius__new.png",
         "width": 1146,
         "height": 1572,
-        "artHeight": 228.609375
+        "artHeight": 197.171875
       },
       "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-047__comparison.png",
+        "file": "output/comparisons/DDB-WPN-CORE-027__comparison.png",
         "width": 1668,
         "height": 1288,
-        "artHeight": 228.609375
+        "artHeight": 197.171875
       }
     },
     {
-      "id": "DDB-KAT-CORE-048",
-      "category": "Kata",
+      "id": "DDB-WPN-CORE-028",
+      "category": "Weapon",
       "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-048__red-stamp-graduation__new.png",
+        "file": "output/rebuilt/DDB-WPN-CORE-028__grandma-s-wooden-spoon__new.png",
         "width": 1146,
         "height": 1572,
-        "artHeight": 197.265625
+        "artHeight": 187.15625
       },
       "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-048__comparison.png",
+        "file": "output/comparisons/DDB-WPN-CORE-028__comparison.png",
         "width": 1668,
         "height": 1288,
-        "artHeight": 197.265625
+        "artHeight": 187.15625
       }
     },
     {
-      "id": "DDB-KAT-CORE-049",
-      "category": "Kata",
+      "id": "DDB-WPN-CORE-029",
+      "category": "Weapon",
       "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-049__saifa-unpick-the-binder__new.png",
+        "file": "output/rebuilt/DDB-WPN-CORE-029__fire-door-hatchet__new.png",
         "width": 1146,
         "height": 1572,
-        "artHeight": 211.875
+        "artHeight": 192.578125
       },
       "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-049__comparison.png",
+        "file": "output/comparisons/DDB-WPN-CORE-029__comparison.png",
         "width": 1668,
         "height": 1288,
-        "artHeight": 211.875
+        "artHeight": 192.578125
       }
     },
     {
-      "id": "DDB-KAT-CORE-050",
-      "category": "Kata",
+      "id": "DDB-WPN-CORE-030",
+      "category": "Weapon",
       "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-050__sanchin-lock-the-desk__new.png",
+        "file": "output/rebuilt/DDB-WPN-CORE-030__coat-hook-swords__new.png",
         "width": 1146,
         "height": 1572,
-        "artHeight": 228.609375
+        "artHeight": 192.578125
       },
       "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-050__comparison.png",
+        "file": "output/comparisons/DDB-WPN-CORE-030__comparison.png",
         "width": 1668,
         "height": 1288,
-        "artHeight": 228.609375
+        "artHeight": 192.578125
       }
     },
     {
-      "id": "DDB-KAT-CORE-051",
-      "category": "Kata",
+      "id": "DDB-WPN-CORE-031",
+      "category": "Weapon",
       "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-051__second-wind-first-form__new.png",
+        "file": "output/rebuilt/DDB-WPN-CORE-031__letter-opening-foil__new.png",
         "width": 1146,
         "height": 1572,
-        "artHeight": 228.609375
+        "artHeight": 182.5625
       },
       "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-051__comparison.png",
+        "file": "output/comparisons/DDB-WPN-CORE-031__comparison.png",
         "width": 1668,
         "height": 1288,
-        "artHeight": 228.609375
+        "artHeight": 182.5625
       }
     },
     {
-      "id": "DDB-KAT-CORE-052",
-      "category": "Kata",
+      "id": "DDB-WPN-CORE-032",
+      "category": "Weapon",
       "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-052__second-cup-centering__new.png",
+        "file": "output/rebuilt/DDB-WPN-CORE-032__whiteboard-marker-staff__new.png",
         "width": 1146,
         "height": 1572,
-        "artHeight": 224.015625
+        "artHeight": 187.15625
       },
       "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-052__comparison.png",
+        "file": "output/comparisons/DDB-WPN-CORE-032__comparison.png",
         "width": 1668,
         "height": 1288,
-        "artHeight": 224.015625
+        "artHeight": 187.15625
       }
     },
     {
-      "id": "DDB-KAT-CORE-053",
-      "category": "Kata",
+      "id": "DDB-WPN-CORE-033",
+      "category": "Weapon",
       "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-053__seipai-browse-the-syllabus__new.png",
+        "file": "output/rebuilt/DDB-WPN-CORE-033__correction-tape-batons__new.png",
         "width": 1146,
         "height": 1572,
-        "artHeight": 186.46875
+        "artHeight": 187.15625
       },
       "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-053__comparison.png",
+        "file": "output/comparisons/DDB-WPN-CORE-033__comparison.png",
         "width": 1668,
         "height": 1288,
-        "artHeight": 186.46875
+        "artHeight": 187.15625
       }
     },
     {
-      "id": "DDB-KAT-CORE-054",
-      "category": "Kata",
+      "id": "DDB-WPN-CORE-034",
+      "category": "Weapon",
       "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-054__seisan-count-the-bruises__new.png",
+        "file": "output/rebuilt/DDB-WPN-CORE-034__staple-lifter-sickle__new.png",
         "width": 1146,
         "height": 1572,
-        "artHeight": 228.609375
+        "artHeight": 192.578125
       },
       "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-054__comparison.png",
+        "file": "output/comparisons/DDB-WPN-CORE-034__comparison.png",
         "width": 1668,
         "height": 1288,
-        "artHeight": 228.609375
+        "artHeight": 192.578125
+      }
+    },
+    {
+      "id": "DDB-WPN-CORE-035",
+      "category": "Weapon",
+      "front": {
+        "file": "output/rebuilt/DDB-WPN-CORE-035__breakroom-bench-plank__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 197.171875
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-WPN-CORE-035__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 197.171875
       }
     }
   ],

@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-CORE-002",
+  "file": "ddb-wpn-core-002__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-03c8a303-f090-4182-bc6f-01dad8c263e1.png",
+  "prompt": "Use case: identity-preserve. Keep exact anonymous ivory folded-paper martial artist with rust joints, slate shin plates and an absolutely BLANK FACELESS oval head, no eyes/mouth/nose. Remove bellows/target. It holds a long telescoping BRASS presentation pointer with TWO visibly distinct grip sections in BOTH connected hands, full standing body and feet. The pointer extends from one blue folded guard/practice sheet that has stopped a padded cue toward one waiting rust-red blank counterattack form on a tiny teal in-tray. The pointer is the hero, extended polished brass-colored PAPER sections, ivory bands, rounded harmless cap, no sharp tip. Exact adult angular paper proportions, tactile layered paper/felt, muted ivory/teal/rust/navy, crisp folds and heavy local soft shadows. Complete compact 4:3 transparent-alpha cutout, no broad mat/stage/room, text, numbers, UI, extra limbs or toy/chibi/plastic style.",
+  "references": [
+    "redesign/full-library/art/ddb-kat-core-007__art-v2.png"
+  ],
+  "generator": "included image_gen reference edit",
+  "inspection": "Pass: completely faceless anonymous form, two connected hands on distinct pointer grips, blocked guard sheet and waiting counterattack folder. Single layered paper cue arrow is a physical illustration prop, no UI.",
+  "publicationGate": "Inspected; register after249all-Kata checkpoint is saved."
+}

@@ -1,0 +1,12 @@
+{
+  "pass": true,
+  "date": "2026-12-04",
+  "fixed": "Duplicated acquisition cost and horizontal overflow of long equipment quality values.",
+  "cardMechanicsChanged": false,
+  "sourceRailsChanged": false,
+  "previousCardHtmlUnchanged": 249,
+  "weaponFrontsExported": 24,
+  "failedExports": 0,
+  "qualityNames": "Full text preserved; no abbreviations.",
+  "reviewLayouts": "4 passed"
+}

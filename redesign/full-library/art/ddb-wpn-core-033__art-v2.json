@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-CORE-033",
+  "file": "ddb-wpn-core-033__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-b231cf27-2b43-46d1-813f-231c02ff67ae.png",
+  "prompt": "Use case: precise-object-edit. Preserve the EXACT two approved folded-paper hands/ivory sleeves from reference and their connected construction. Replace the left-hand marker pair with TWO small CORRECTION-TAPE ROLLERS taped into ONE navy baton/one-hand grip. Their tips apply ONE white correction strip across a BLUE guard folder, reinforcing it; remove the reference target's clear laminate sleeve. The right hand's different capped navy ruler Weapon is now poised over a tiny EMPTY rust discard tray, with a clear physical paper return channel from the blue guard folder to a small ivory receiving tray. Remove the old paid loose form. Two hands/two equipped tools, no extra fingers/rollers or drawn correction symbols. Exact approved tactile layered cut-paper/felt, muted ivory/teal/rust/navy/brass, crisp angular folds and heavy local soft shadows. Complete compact4:3transparent-alpha cutout with whole hero props/margins. No broad stage/mat/platform, room, text, numbers, UI, arrows, injury or glossy plastic.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-019__art-v2.png"
+  ],
+  "generator": "included image_gen reference-based illustration",
+  "inspection": "Pass: two approved connected paper hands, two correction rollers in one baton grip, white reinforcing strip on blue guard, partner tool poised over discard and independent return channel.",
+  "publicationGate": "Inspected; ready for next Weapon checkpoint."
+}

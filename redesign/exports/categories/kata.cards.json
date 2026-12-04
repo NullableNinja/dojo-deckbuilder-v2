@@ -63,7 +63,7 @@
     },
     {
       "id": "paper-fu-proposal-ddb-kat-ppr-005",
-      "image": null,
+      "image": "/artwork/DDB-KAT-PPR-005.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -357,7 +357,7 @@
     },
     {
       "id": "paper-fu-proposal-ddb-kat-ppr-003",
-      "image": null,
+      "image": "/artwork/DDB-KAT-PPR-003.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -1123,7 +1123,7 @@
     },
     {
       "id": "paper-fu-proposal-ddb-kat-ppr-001",
-      "image": null,
+      "image": "/artwork/DDB-KAT-PPR-001.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -1181,7 +1181,7 @@
     },
     {
       "id": "paper-fu-proposal-ddb-kat-ppr-004",
-      "image": null,
+      "image": "/artwork/DDB-KAT-PPR-004.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -1298,7 +1298,7 @@
     },
     {
       "id": "paper-fu-proposal-ddb-kat-ppr-002",
-      "image": null,
+      "image": "/artwork/DDB-KAT-PPR-002.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -2122,7 +2122,7 @@
     },
     {
       "id": "paper-fu-proposal-ddb-kat-ppr-006",
-      "image": null,
+      "image": "/artwork/DDB-KAT-PPR-006.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -3147,7 +3147,7 @@
       "stats": {
         "Value": "—"
       },
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-055.png",
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-055",
@@ -3263,7 +3263,7 @@
       "stats": {
         "Value": "—"
       },
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-056.png",
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-056",
@@ -3381,7 +3381,7 @@
       "stats": {
         "Value": "—"
       },
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-057.png",
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-057",
@@ -3439,7 +3439,7 @@
       "stats": {
         "Value": "—"
       },
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-058.png",
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-058",
@@ -3530,7 +3530,7 @@
     },
     {
       "id": "technique-deck-556-three-receipt-rhythm",
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-059.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -3589,7 +3589,7 @@
     },
     {
       "id": "technique-deck-508-three-ring-focus",
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-060.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -3847,7 +3847,7 @@
       "stats": {
         "Value": "—"
       },
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-061.png",
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-061",
@@ -3905,7 +3905,7 @@
       "stats": {
         "Value": "—"
       },
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-062.png",
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-062",

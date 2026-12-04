@@ -1,123 +1,131 @@
-# Continue Paper-Fu artwork — Claude owns runtime
+# Continue Paper-Fu artwork from the 284-card checkpoint
 
-## Latest user direction
-The user confirmed Claude is implementing the redesigned game runtime: focus on artwork now, with more canon discussion coming later. Artwork is RESUMED. Keep working category by category with the approved reference-based style; do not ask for individual card approvals. Do not change engine implementation or card mechanics to do artwork. Future canon additions await the user's direction.
+## Mission and current authorization
+Continue actual card artwork in the existing Dojo Deckbuilder v2 project. The user has Claude building the redesigned game runtime. Keep this work focused on artwork, card presentation, asset exports and compatible JSON links. Do not change card mechanics, costs, effects, archetypes, status rules, fighter identities or engine implementation. Future canon discussion awaits the user; do not invent new canon now.
 
-The user explicitly authorized committing/pushing the assets and merging to production for access by another project. This supersedes older no-production-merge instructions. Preserve concurrent Claude work and unrelated local changes. Use normal Git workflows, no force pushes.
+The user approved the reference-based visual style and continued generation without individual-card approval. They authorized parallel review helpers, the included image allowance, committing/pushing the work and merging it to production main for another project. That explicit production authorization supersedes old no-merge instructions. Do not ask for the same permission again. Preserve concurrent Claude work and unrelated user changes. No paid image API fallback.
 
-## Current verified checkpoint
-There are 646 complete written/native card records: 605 redesigned nonfighters, including 49 candidates, plus 41 retained fighters. No pending wording. The 26 workbook retunes overlap existing cards.
+## Verified milestone
+646 complete written/native records:605 redesigned nonfighters, including49new candidates, plus41retained fighters. No pending wording. The26workbook retunes overlap existing cards.
 
-235 current illustrations have matching card-front and comparison PNGs. All 83 Attacks, all 53 Defenses and the first 54 canonical Kata are illustrated. 411 art jobs remain, including 14 Kata. There are 238 normalized separate illustration PNGs; three are historical/revision-needed. Never count every saved image as current.
+284 current illustrations have matching card-front/comparison PNGs:83Attacks,53Defenses,68Kata,35Weapons,3Consumables,1Combo and41retained fighters. Kata is complete:CORE001–062 plusPPR001–006. WeaponCORE001–035 is complete;34Weapons remain. There are362total remaining art jobs. There are286normalized independent illustration PNGs, of which two are historical/revision-needed. Non-null image alone does not mean current art.
 
-This batch completed 21 Kata: CORE003,004,006 through024. Existing CORE001,002,005 were already illustrated. The next batch completed CORE025 through034, adding ten more for215total. CORE035v3 through044v2 are now exported, with ten new illustrations for225total. CORE045 through054 are now fully exported for235total. Selected050v3 corrects unwanted eyes on held050v2. CORE055 through062 are inspected but not registered; candidate PPR001–006 are in progress. Register the next batch only after the235checkpoint is saved. CORE035v2 is held for a disconnected-looking cabinet hand; v3 fixes the anatomy. Always read actual review-checks.json, art-queue.json and art-acceptance.json before choosing work; this checkpoint may be superseded.
+This is100additional matched art/front/JSON sets since the184-card checkpoint1f39770. All184earlier sets remain current. See combat-v3/artwork-100-card-milestone-284.json for the exact100IDs. Shared card-back artwork remains pending and is not counted as finished. Whole-library runtime and match balance are not established by written specs or image completion.
 
-All 486 repository tests and the application build passed in this artwork round. The full art-only check preserves all646mechanical records and41fighters/82sourceimages. Native JSON compatibility and four browser layouts pass. Full redesigned-game implementation belongs to Claude; written procedure specs alone are not executable engine support.
+Counts may be superseded. Before selecting work, read combat-v3/review-checks.json, art-only-checks.json, art-queue.json and art-acceptance.json. Inspect any already-saved unregistered raw files before generating duplicates. The next art job is WeaponCORE036 unless later work has advanced it.
 
-## Workspace and branches
-Active project:
+## Workspace and Git
+Active user project:
 C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2
 
 Isolated artwork worktree:
 C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7
-Branch: paper-fu-card-rebuild-v1.7
-Remote: https://github.com/NullableNinja/dojo-deckbuilder-v2.git
+Branch:paper-fu-card-rebuild-v1.7
+Remote:https://github.com/NullableNinja/dojo-deckbuilder-v2.git
 
-The review branch was fast-forwarded to origin/main 2ed77d2 before this artwork batch. The previously saved production milestone is e3a94bb, followed by Claude's runtime-planning commits. Check actual current Git refs before saving/merging; do not assume these remain latest.
-
-An isolated production integration worktree already exists at:
+Production integration worktree:
 C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-production-merge-2026-12-03
-Preserve newer upstream changes when integrating. Do not merge into or reset the user's active development checkout.
+Branch:paper-fu-production-merge-2026-12-03
 
-The sibling Dojo Deckbuilder checkout and the inactive old Paper-Fu Review folder are separate. Do not use 2a/2b as catalog sources or delete the inactive folder: transfer was verified, but its earlier deletion was blocked. Archived migration data and Git bundle remain preserved.
+Use the isolated artwork worktree for all work. Do not switch/reset the user's active development checkout. Fetch current origin/main before integration, preserve newer upstream commits and use normal pushes. Never force push. The273checkpoint is main a881fd1; its CI may have advanced. Read actual Git refs and workflow results before reporting a deployment. The284checkpoint may be uncommitted/in progress if this prompt is reached during saving; finish preserving it before registering more artwork.
 
-## Source and mechanics locks
-Canonical source is content/cards.json, exactly597cards, version2.3, governed by content/rules.json. Never use generated app/data as the catalog source. Stop without changes if the canonical count differs from597.
+The sibling Dojo Deckbuilder checkout and inactive old Paper-Fu Review folder are separate. Do not use2a/2b as catalog sources. Do not delete the inactive folder: its earlier transfer was verified but deletion was blocked. Existing archive/Git bundle remains preserved.
 
-Saved CURRENT-original comparison snapshot:
-redesign/comparison/current-main/
-Revision b06fb4f9642b3f551b3084c4b4104911b3d67aed; all597original image Git blobs matched the saved originals at verification. Do not describe a newer external main as verified without checking it.
+## Canonical and mechanics locks
+Canonical source is content/cards.json, exactly597cards, version2.3, governed by content/rules.json. Source is content/, never generated app/data/. Stop without changes if the canonical count differs from597.
 
-Canonical foundation formatting can differ: review worktree SHA256 3c1ad654d2c96cc3b4f24d49fb1a7b371a404ee18bf8e3fd390c60aeff327935; parent foundation may use02560a69d96c05eb09c303380b4c62fd0969c69b9e30a9bc0e0cd605caed6e9c. Both have597v2.3. Never overwrite canonical files while syncing art.
+Original comparison snapshot: redesign/comparison/current-main/, revisionb06fb4f9642b3f551b3084c4b4104911b3d67aed. All597original image Git blobs matched at verification. Native compatibility reference isa6744179d81c0d84ca58a904f60dd7340dce13f1. These are pinned verified snapshots; do not claim a newer external original main was verified without checking it.
 
-41 fighter identities/stats/powers and82sourceimage hashes are locked. Portraits moved to app/assets/fighters/<slug>/portrait.webp with exact hash matches. Never redraw them. Only Alice, Bob, square paper dummy and anonymous paper forms perform on ordinary card art.
+All646mechanical fields must remain equal to f49bb84 during artwork. Also preserve rail/fullRail, timing and printed stats.41fighters and82sourceimages are locked. Do not redraw them. Ordinary card art uses illustration-only Alice, Bob, square paper dummy and anonymous forms.
 
-Keep card name, rules, costs, printed Focus, stats, effect programs, play windows and tags unchanged from f49bb84 during artwork. check-art-only.mjs enforces this. Claude owns the rewritten runtime; no extra runtime implementation here.
+Read combat-v3/authoring-contract.json for actual status and durability definitions. Ink Blot is bounded decaying poison; Dog-Eared is renamed Crumpled; Static Shock and Red Tape are removed from active proposals. Historical originals retain their original wording. Equipment condition begins at hidden100 with quality-based final-use wear/check and persistent instances/Scrap. Do not retune these while illustrating.
 
-Shared provisional status/durability rules are in combat-v3/authoring-contract.json. Ink Blot is bounded decaying poison, Scorch is two Honor ticks, Dog-Eared is renamed Crumpled, Static Shock and Red Tape are removed from active proposals. Historical originals may retain their old wording. Equipment starts at hidden100condition with final-use wear/check, persistent instances and terminal Scrap. Do not alter these mechanics while drawing.
+Published authoring models join by models[].sourceCatalogId. Native/review card records join by cards[].catalogId. WPN020/024 inherit an original internal-ID collision; use unique catalogId for assets and joins, not the duplicate internal id.
 
-## Approved style — strict continuity
-Read redesign/combat-v3/art-style-lock.json.
-Google Material geometry merged with Paper Mario-like layered tactile paper/felt, muted ivory/teal/rust/navy colors, crisp angular folds and heavy soft shadows. Approved category tint, cream sheets, labeled side tab and frame stay unchanged.
+## Strict visual continuity
+Read combat-v3/art-style-lock.json. The approved look merges Google Material geometry with Paper Mario-like tactile layered cut paper/felt, absurd office martial arts, muted ivory/teal/rust/navy, crisp angular folds and heavy localized soft shadows. Preserve the approved category tint, cream heading/rule sheets, side tabs and frame.
 
-Preserve adult angular faces and body proportions, visible eye whites/irises, restrained expressions, established costumes and skin tones. No baby/chibi heads, toy bodies, solid oval human eyes, plastic rendering, generic wide smiles, added room backgrounds or broad decorative felt stages.
+Humans keep exact adult proportions, established skin tones/costumes/faces, white-and-iris eyes and restrained expressions. No chibi/toy proportions, solid oval human eyes, plastic figures, generic wide smiles or room backgrounds. The anonymous paper form must have a completely blank faceless head; the square paper dummy keeps its established paper face.
 
-For existing art, edit the actual approved original and change only props/details needed by current rules. New scenes must use approved character/style references; preserve identities. Read each card's complete rules/art brief first. Use the included image generator only; no paid API fallback.
+Existing approved art: edit the actual original, preserving pose/identity/composition and changing only necessary props/details. New scenes: use approved identity/material references. Read the card's complete rules and art brief first. Do not merely illustrate the title generically: props should express the card's choices, costs, target and payoff.
 
-References:
-- redesign/full-library/art/ddb-atk-core-007__art-v3.png
-- redesign/attacks/art/001-art-v1.png and002-art-v1.png
-- redesign/full-library/art/ddb-kat-core-003__art-v2.png (Alice/dummy)
-- ddb-kat-core-006__art-v2.png (Alice)
-- ddb-kat-core-004__art-v2.png and017__art-v1.png (Bob)
-- ddb-kat-core-007__art-v2.png (anonymous form)
-- redesign/prototype/art/cast/alice-master-v1.png andbob-master-v1.png
+Key references and finished examples:
+- full-library/art/ddb-atk-core-007__art-v3.png:approved Swivel-Chair Side Kick.
+- full-library/art/ddb-kat-core-003__art-v2.png:Alice and square dummy.
+- full-library/art/ddb-kat-core-006__art-v2.png:Alice.
+- prototype/art/cast/bob-master-v1.png:Bob identity.
+- full-library/art/ddb-kat-core-007__art-v2.png:faceless form.
+- full-library/art/ddb-wpn-core-004__art-v2.png:compact object material/style reference.
+- prototype/art/desktop-guillotine-review-v1.png:approved paper hands/tool construction; beware copied broad bases.
+- weapons/output/rebuilt/DDB-WPN-CORE-001__desktop-guillotine__new.png and DDB-WPN-CORE-019__paired-highlighters__new.png:finished gold Weapon frame and full quality labels.
+All paths above are relative to redesign/.
 
-Local reference images must be viewed before editing. Inspect every generated result for face/body/limb continuity and card-specific props before registration. Save versioned raw PNGs and exact prompt, references, generator path and truthful inspection in adjacent JSON. Keep generator originals under .codex; copy selected outputs into the workspace.
+View a local reference before using it. Use the included image_gen tool, one distinct image per card, with transparent background. Save each raw PNG immediately into full-library/art/ with a versioned filename and adjacent JSON containing exact prompt, reference paths, generator source path and truthful inspection. Keep generator originals under .codex; copy them, do not move/delete them. Never leave a project asset only in the generator folder. Inspect every result before registering it.
 
-Transparency lesson: generator previews can expose arbitrary RGB data beneath alpha-zero pixels. That is NOT visible haze. Judge actual browser composites on light and dark backgrounds before rejecting or regenerating. See combat-v3/alpha-inspection-2026-12-03-kata-011-013.png. Earlier concerns for Kata011/013 were corrected after these composites passed. Selected011v3 has closer approved identity/framing; selected013v1 already has clean real alpha.
+Alpha previews can expose arbitrary RGB beneath alpha0. That is not visible haze. Inspect real light/dark composites before rejecting. See combat-v3/alpha-inspection-2026-12-03-kata-011-013.png. Do not waste regeneration on invisible RGB.
 
-## Export pipeline and concurrency gate
-Separate art canvas:1536x1152 RGBA, contain, no crop/upscale; necessary downsampling allowed. Fronts1146x1572; comparisons1668x1288. Raw masters remain independent. Keep common backs honestly pending until designed; no type-revealing back for hidden piles.
+Held variants are listed in art-style-lock.json and raw provenance. Weapon009v3 fixes a disconnected belt;011v3/016v3 remove broad stages;017v3 isolates the single scooped bottom card;025v3 removes unearned loose Focus coins;026v3 moves the paid Attack under the deck. Use these selected versions. Do not reselect heldv2 files.
 
-IMPORTANT: freeze the art-acceptance registry during the ENTIRE normalization/render/refresh/check sequence. source.designs() applies the live registry, so registering the next batch early makes later build steps select art that has not been normalized. This happened once and QA correctly stopped publication. Do not repeat it.
+## Export pipeline and race gate
+Freeze art-acceptance for the entire publish/normalize/render/refresh/QA sequence. source.designs() reads the LIVE registry; registering the next batch early makes later steps select unnormalized art and correctly fails QA. Do not mutate selected raw PNGs/provenance or artwork-jobs.json during an export.
 
-New default art-v1 files can also become auto-selected by existence. While another batch exports, save future unregistered images with a different versioned filename (025/026 use art-v2), or in a staging folder. Do not register until the previous checkpoint fully passes.
+Future unregistered raw images may be generated while a batch exports, but use a different filename from the model's default (usually art-v2 rather than default art-v1), or stage outside discovery. Mere default-file existence can auto-select it. Register only after the previous checkpoint is verified and saved.
 
-After visual inspection and while no batch is exporting:
-1. Write positive exact inspection into raw provenance.
-2. node redesign/combat-v3/art-registry.mjs --id=DDB-KAT-CORE-NNN --file=ddb-kat-core-NNN__art-vN.png
-3. node redesign/combat-v3/publish-snapshot.mjs --require-complete
-4. Run redesign/full-library/export-artwork.py using the bundled Pillow Python below.
-5. node redesign/full-library/render.mjs --category=Kata (or affected category)
-6. node redesign/full-library/build.mjs
-7. node redesign/full-library/prepare-deliverables.mjs
-8. node redesign/full-library/export-compatible.mjs
-9. node redesign/combat-v3/build-review.mjs
-10. node redesign/combat-v3/art-queue.mjs
-11. node redesign/combat-v3/check-art-only.mjs --require-matching
-12. node redesign/review-v3/verify-page.mjs --require-complete
+After positive raw inspection:
+1. node redesign/combat-v3/art-registry.mjs --id=DDB-WPN-CORE-NNN --file=ddb-wpn-core-NNN__art-vN.png
+2. node redesign/combat-v3/publish-snapshot.mjs --require-complete
+3. Run redesign/full-library/export-artwork.py using the bundled Pillow Python below.
+4. node redesign/full-library/render.mjs --category=Weapon
+5. node redesign/full-library/build.mjs
+6. node redesign/full-library/prepare-deliverables.mjs
+7. node redesign/full-library/export-compatible.mjs
+8. node redesign/combat-v3/build-review.mjs
+9. node redesign/combat-v3/art-queue.mjs
+10. node redesign/combat-v3/check-art-only.mjs --require-matching
+11. node redesign/review-v3/verify-page.mjs --require-complete
 
-Bundled Python with Pillow:
+Bundled Pillow Python:
 C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt/dependencies/python/python.exe
-Use the quoted absolute executable in PowerShell. Default python lacks Pillow. Do not install a new global dependency unnecessarily.
+Default python lacks Pillow. Do not install a new global dependency unnecessarily.
 
-The renderer's old generic default invented Retire1/PayoutFV+1 labels on Kata with no authored rail. card-face.mjs now returns an empty fallback rail; BUY and actual printed Focus remain. Six existing Kata PNGs were regenerated. No rule, native mechanic or engine code changed. Emergency Coffee's explicit Draw3/Crash1 fallback still matches its actual rule.
+Independent canvas:1536x1152RGBA, contain with centered padding, no crop/upscale; necessary downsampling allowed. Fronts:1146x1572. Comparisons:1668x1288. Raw masters remain independent. One old wide Kata source is downsampled; other selected sources retain original pixels.
 
-Before mirroring, compare the parent preview's mechanical model fields with the worktree. Preserve concurrent edits; do not overwrite Claude's rules or engine work. Then:
+The exporter now filters unrelated provenance candidates before filesystem lookups. Pixel/alpha/source checks are unchanged; before/after evidence matched real Attack/Kata/fighter examples. Do not revert the performance fix. See art-export-provenance-check-2026-12-04.json.
+
+The renderer prints acquisition cost once and stacks labels/values for four-column item rails so full quality names fit. All249previous card HTML strings stayed identical. Shared CSS was not changed. Do not reintroduce generic Kata Retire/Payout labels; only authored stats print. Accepted artStatus is now updated truthfully by the registry. Non-null image without artwork.current is still historical/unapproved.
+
+If export fails, fix the actual presentation/asset defect before publishing. Never change source mechanics merely to fit the frame. Fingerprints include rendered HTML, shared CSS and raw image hash; rerender all genuinely affected cards if changing a shared dependency.
+
+## Runtime integration belongs to Claude
+After each published-model refresh run node scripts/build-second-printing.mjs. Include generated art-reference/source-hash updates in content/editions/second-printing/cards.json, manifest.json and runtime.json. Verify all card fields except art, runtime programs, effects, statuses and capability coverage remain semantically equal to current upstream. Normalize/ignore line-ending-only working-copy changes; do not overwrite Claude's engine work.
+
+Run the edition/pack tests after this regeneration. Read current coverage.json for actual runtime coverage; old combat-v3/runtime-support.json describes the earlier experimental five-card adapter. The273generator reported47running Market cards and its10edition/pack tests passed. This is not proof of full646runtime support or balance; coverage can advance with Claude's commits.
+
+## Preview, package, saving and handoff
+Before mirroring compare all646parent authoring models' mechanical fields and rails against the worktree, keyed by sourceCatalogId. Preserve concurrent edits. Then:
 node redesign/combat-v3/sync-review-preview.mjs --target="C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2"
-This script only mirrors owned redesign files, excludes app/content/engine/Git and unrelated fighter review output.
+Only owned redesign files are mirrored; app/content/engine/Git and unrelated fighter work stay separate.
 
-Live local review:
-http://127.0.0.1:50679/redesign/index.html
-It redirects to review-v3. Keep the existing managed foreground server; do not kill unrelated Node processes or create duplicate listeners. Every597original has direct side-by-side current image/rules;49new candidates say no original. Viewed tracking and notes persist in the browser.
+Live review:http://127.0.0.1:50679/redesign/index.html
+Keep the existing managed server. Do not kill unrelated Node processes or start duplicate listeners. Verify actual live JSON counts and sample front/art URLs. Browser notes/viewed tracking persist in the user's browser.
 
-## Deliverables, saving and next steps
-Full646native catalog: redesign/exports/cards.json
+Full646native JSON: redesign/exports/cards.json
 Full646sidecars: redesign/exports/presentation.json
-Full authored specs: redesign/combat-v3/published-models.json
-Current-art/PNG flags: redesign/exports/review-data.json
-Only fully illustrated subset: redesign/exports/cards.complete.json
-Independent images/manifests: redesign/artwork/
-Raw masters/provenance: redesign/full-library/art/
-QA: combat-v3/review-checks.json, art-only-checks.json, review-v3/browser-checks.json
-Read exports/README.md for import paths and the inherited internal-ID collision. Always join by unique catalogId; WPN020/024 share an inherited internal id.
+Authored models: redesign/combat-v3/published-models.json
+Current-art/front/comparison flags: redesign/exports/review-data.json
+Illustrated subset only: redesign/exports/cards.complete.json
+Independent art/manifests: redesign/artwork/
+Raw masters/prompts: redesign/full-library/art/
+Import guide: redesign/exports/README.md
 
-Native image URLs are /artwork/<catalogId>.png; hosting must mount redesign/artwork there or adjust the prefix. Never use card screenshots as reusable illustration sources.
+Native image URLs are /artwork/<catalogId>.png; mount redesign/artwork there or adjust the prefix. Do not use card screenshots as reusable illustrations.
 
-After a complete batch, update checkpoint counts and this prompt; package with combat-v3/package-review.py, CRC-check the ignored ZIP, and mirror it to the parent's redesign/downloads. Individual assets/JSON must be committed/pushed; ZIP is too large and remains Git-ignored. Save only owned artwork/review changes and preserve concurrent work.
+Update verified counts, latest-priority and the continuation prompt after a checkpoint. Package with combat-v3/package-review.py. It includes all597originals, matching fronts/comparisons, normalized art, full JSON, import guide, QA and current engine coverage/status audits. It CRC-checks a .partial archive before replacing the stable ZIP. Normalize package-checks.json line endings before git diff --check. Mirror ZIP/receipt to the parent downloads folder. ZIP is too large and Git-ignored; individual PNGs/JSON must be committed/pushed.
 
-Next: save the235checkpoint, then register the inspected CORE055–062 and all six PPR Kata after inspection; completing these14 yields249current illustrations and all68Kata. The215checkpoint is already committed/pushed to production main as cfec4ec; full CI and Pages deployment passed. Independent visual QA passed the final fronts for035,038,042,043,044; see combat-v3/visual-review-225.json. The user expects ongoing work until blocked or usage runs out. Update the standalone continuation prompt every100–125fully completed cards after catch-up, and whenever priorities change. Do not infer new canon from the user's mention that canon work is coming.
+Stable download:
+redesign/downloads/paper-fu-v3-current-review-2026-12-03.zip
+The filename stays stable; internal snapshot date follows the current checkpoint.
 
-## New Second Printing generated-data dependency
-Claude added scripts/build-second-printing.mjs and a source-hash consistency test. After every published-model refresh, run the normal generator and verify content/editions/second-printing/cards.json changed only art fields, effects/coverage remain identical, and manifest.json only updates its model hash. Include these generated asset-reference/hash changes with the artwork commit. Do not change engine implementation, source rules, canonical content/cards.json or capabilities. The225production CI failed solely on this stale generated pack fingerprint (493/494tests passed); the235checkpoint regenerates it. Run the edition/pack tests and verify deployment again.
+Commit only owned art/review changes and generated asset-reference/hash files. While generations run, exclude their in-flight files from staging; stage raw files only after completed positive/held inspection. Fetch/integrate main in the isolated production worktree, preserve newer upstream commits, check allowed deltas and push normally. Verify CI/Pages rather than assuming success. A previous failure was solely a stale generated Second Printing fingerprint and was fixed by the normal generator.
+
+This prompt is the requested fresh100-card handoff. Keep its current alias CONTINUE-PAPER-FU-V3-2026-12-03.md updated as work advances. Create another standalone checkpoint prompt after100–125more fully matched art/front/JSON sets, or earlier if priorities change. Continue until an actual blocker/allowance limit or the user's instruction to stop; do not invent a need for per-card approval.

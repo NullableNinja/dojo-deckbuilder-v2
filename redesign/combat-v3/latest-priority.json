@@ -28,11 +28,13 @@
     "compiledRedesigns": 5,
     "unsupportedRedesigns": 589,
     "retainedCanonicalRuntimeRecords": 52,
-    "currentIllustrations": 235,
-    "matchingProposedPngs": 235,
-    "fullDigitalPlaytestReady": false
+    "currentIllustrations": 284,
+    "matchingProposedPngs": 284,
+    "fullDigitalPlaytestReady": false,
+    "legacyAdapterMetricsOnly": true,
+    "currentRuntimeCoverage": "content/editions/second-printing/coverage.json"
   },
-  "nextPriority": "Finish the remaining Kata illustrations, saving independent 1536x1152 RGBA art, matching fronts/comparisons and compatible JSON asset links. Preserve all existing gameplay fields and locked fighters.",
+  "nextPriority": "100new matched art/front/JSON sets are complete since184. Continue WeaponCORE036 onward, with34Weapons and362total art jobs remaining. Read the fresh284handoff and preserve mechanics/fighters/Claude engine.",
   "previousMechanicsPriority": "Every card must have complete playable wording and coherent mechanics; finish working-game behavior before any further image generation.",
   "artResumeAuthorization": {
     "date": "2026-12-03",
@@ -57,8 +59,10 @@
   },
   "runtimeImplementationOwner": "Claude, as confirmed by the user on 2026-12-03",
   "lastPublishedArtwork": {
-    "currentArt": 225,
-    "commit": "96ab7b1cc12116e902c3c404ad1fb349a588261d",
-    "branch": "main"
+    "currentArt": 273,
+    "commit": "a881fd172a1d8cf746c7e39719b861dfd0231dc2",
+    "branch": "main",
+    "ci": "passed",
+    "workflowRun": 47387623462
   }
 }
