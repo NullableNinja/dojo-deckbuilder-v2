@@ -26,9 +26,19 @@ const wholeMerit = (value) => Math.round(value);
 export function createEconomy(packs, cards, stamps = null) {
   const ladder = stamps ? stampLadder(stamps) : null;
   const cardsById = new Map(cards.map((card) => [card.catalogId, card]));
-  const packById = new Map(packs.packs.map((pack) => [pack.id, pack]));
+  // The Second Printing is collected in packs too: each First Printing booster gets a mirror series of the same cards'
+  // redesigned versions (collection keys "SP:" + catalog ID), opening a few Clearance Levels after the original. Only
+  // cards the catalog holds are dealt, so the mirrors follow content/editions/second-printing/collectible.json.
+  const mirrorRules = packs.secondPrinting ?? null;
+  const mirrors = !mirrorRules ? [] : packs.packs.filter((pack) => pack.kind === "booster").map((pack) => ({
+    id: `${pack.id}${mirrorRules.idSuffix}`, kind: "booster", edition: "second-printing", mirrorOf: pack.id,
+    name: `${pack.name}${mirrorRules.nameSuffix}`, tagline: pack.tagline, description: pack.description, themeBuildPaths: pack.themeBuildPaths,
+    cards: pack.cards.map((entry) => ({ catalogId: `${mirrorRules.keyPrefix}${entry.catalogId}`, name: entry.name })).filter((entry) => cardsById.has(entry.catalogId)),
+  })).filter((pack) => pack.cards.length);
+  const allPacks = [...packs.packs, ...mirrors];
+  const packById = new Map(allPacks.map((pack) => [pack.id, pack]));
   const packIds = (pack) => pack.cards.map((entry) => entry.catalogId);
-  const boosters = packs.packs.filter((pack) => pack.kind === "booster");
+  const boosters = allPacks.filter((pack) => pack.kind === "booster");
   const everyProfile = packs.packs.filter((pack) => pack.grant === "every-profile");
   const kits = packs.packs.filter((pack) => pack.grant === "choose-one");
   const levels = [...packs.levelTrack.levels].sort((left, right) => left.level - right.level);
@@ -51,7 +61,8 @@ export function createEconomy(packs, cards, stamps = null) {
   for (const pack of boosters) if (pack.completionReward?.catalogId) rosterSource.set(pack.completionReward.catalogId, { kind: "series", series: pack.id });
   const seriesLevel = new Map();
   for (const { level, rewards } of levels) for (const reward of rewards) if (reward.kind === "unlock-booster" && !seriesLevel.has(reward.pack)) seriesLevel.set(reward.pack, level);
-  const packOfCard = new Map(packs.packs.flatMap((pack) => packIds(pack).map((catalogId) => [catalogId, pack])));
+  for (const mirror of mirrors) if (seriesLevel.has(mirror.mirrorOf)) seriesLevel.set(mirror.id, Math.min(finalLevel.level, seriesLevel.get(mirror.mirrorOf) + mirrorRules.unlockLevelOffset));
+  const packOfCard = new Map(allPacks.flatMap((pack) => packIds(pack).map((catalogId) => [catalogId, pack])));
 
   // ---- Levels -------------------------------------------------------------------------------
   /** Clearance Level for a Merit total. */

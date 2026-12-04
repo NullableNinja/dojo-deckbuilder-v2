@@ -1,6 +1,6 @@
 .sp-page { max-width: 1180px; margin: 0 auto; padding: 32px 24px 72px; }
 .sp-head { max-width: 760px; margin-bottom: 22px; }
-.sp-head h1 { margin: 6px 0 10px; font-family: var(--pf-display); font-size: clamp(28px, 4vw, 40px); line-height: 1.05; }
+.sp-head :is(h1, h2) { margin: 6px 0 10px; font-family: var(--pf-display); font-size: clamp(28px, 4vw, 40px); line-height: 1.05; }
 .sp-head p { margin: 0 0 10px; color: var(--pf-muted); line-height: 1.55; }
 .sp-head-links { margin-top: 14px; }
 .sp-filters { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: end; margin-bottom: 10px; }
@@ -47,3 +47,37 @@
 .sp-style-pick button small { color: var(--pf-muted); font-size: 11px; }
 .sp-style-pick button:focus-visible { outline: 3px solid var(--pf-action); outline-offset: 2px; }
 .sp-style-progress { margin: 10px 0 0; font-size: 13px; line-height: 1.45; color: var(--pf-ink-soft); }
+
+/* Collecting the Second Printing (in the Card Library): the pack shelf and what you have not collected yet. Tokens
+   only, both themes. */
+.sp-page.is-embedded { padding-top: 0; }
+.sp-packs { margin: 0 0 22px; padding: 16px; background: var(--pf-surface-raised); border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius); box-shadow: var(--pf-stack-sheets); }
+.sp-packs > header { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.sp-packs h2 { margin: 2px 0 0; font: 400 22px/1.1 var(--pf-display); }
+.sp-packs-tickets { padding: 6px 12px; color: var(--pf-ink-panel); background: var(--pf-brass-on-ink); border: 2px solid var(--pf-brass); border-radius: 999px; font: 400 20px/1 var(--pf-display); white-space: nowrap; }
+.sp-packs-tickets small { font: 800 10px/1 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; }
+.sp-packs ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.sp-packs li { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; align-items: center; gap: 6px 10px; padding: 10px 12px; background: var(--pf-surface); border: 1px solid var(--pf-line); border-left: 4px solid var(--pf-action); border-radius: var(--pf-radius-small); }
+.sp-packs li.is-locked { border-left-color: var(--pf-line-strong); }
+.sp-packs li.is-complete { border-left-color: var(--pf-brass); }
+.sp-pack-name { display: grid; min-width: 0; }
+.sp-pack-name b { overflow: hidden; font: 400 16px/1.15 var(--pf-display); text-overflow: ellipsis; white-space: nowrap; }
+.sp-pack-name small { color: var(--pf-muted); font-size: 12px; font-weight: 700; }
+.sp-packs li .button { grid-row: 1 / 3; grid-column: 2; min-height: 44px; }
+.sp-pack-meter { position: relative; height: 6px; overflow: hidden; background: var(--pf-surface-dim); border-radius: 3px; }
+.sp-pack-meter em { position: absolute; inset: 0 auto 0 0; background: var(--pf-brass); }
+.sp-tile { position: relative; }
+.sp-tile.is-uncollected .pf-face { filter: saturate(.25) brightness(.92); opacity: .72; }
+:root[data-theme="dark"] .sp-tile.is-uncollected .pf-face { filter: saturate(.25) brightness(.7); }
+.sp-tile-source { position: absolute; left: 50%; bottom: 10%; translate: -50% 0; max-width: 90%; padding: 3px 9px; color: #fffaf0; background: var(--pf-ink-panel); border-radius: 999px; font: 800 10px/1.3 var(--pf-label); letter-spacing: .05em; text-align: center; text-transform: uppercase; }
+.sp-packs li .sp-pack-state { grid-row: 1 / 3; grid-column: 2; padding: 6px 10px; color: var(--pf-muted); border: 1.5px dashed var(--pf-line-strong); border-radius: var(--pf-radius-small); font: 800 12px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; }
+.sp-packs li .sp-pack-state.is-complete { color: var(--pf-brass-text); border-style: solid; border-color: var(--pf-brass); }
+
+/* Phones: two compact pack cards per row, so the shelf costs one screen, not three. */
+@media (max-width: 560px) {
+  .sp-packs { padding: 12px; }
+  .sp-packs ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .sp-packs li { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; padding: 8px 10px; }
+  .sp-packs li .button, .sp-packs li .sp-pack-state { grid-row: auto; grid-column: 1; justify-self: stretch; text-align: center; }
+  .sp-pack-name b { white-space: normal; font-size: 15px; }
+}

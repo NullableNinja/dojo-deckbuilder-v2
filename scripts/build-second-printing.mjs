@@ -154,6 +154,10 @@ const MARKET_TYPES = new Set(["Attack", "Defense", "Kata", "Consumable", "Weapon
 const running = perCard.filter((card) => card.status === "runs" && MARKET_TYPES.has(card.type)).map((card) => card.catalogId);
 write("runtime.json", { schemaVersion: 1, edition: "second-printing", source: sha256, cards: cards.filter((card) => running.includes(card.catalogId)), programs: Object.fromEntries(running.map((id) => [id, effects[id]])) });
 write("statuses.json", { schemaVersion: 1, edition: "second-printing", statuses: contract.statuses, removed: contract.removedActiveStatuses ?? [] });
+// What the collection deals in packs (engine/collection.mjs mirrors each First Printing booster): every printed card
+// a player can own, under its own collection key ("SP:" + catalog ID), small enough for the main bundle.
+const DECK_OF = { Attack: "Technique Deck", Defense: "Technique Deck", Kata: "Technique Deck", Consumable: "Item Deck", Weapon: "Item Deck", Armor: "Item Deck", Gear: "Item Deck", "Reaction Item": "Item Deck", "Learned Combo": "Combo Deck", Location: "Location Deck" };
+write("collectible.json", { schemaVersion: 1, edition: "second-printing", keyPrefix: "SP:", cards: cards.filter((card) => DECK_OF[card.designType] && !card.catalogId.startsWith("DDB-STA-")).map((card) => ({ catalogId: `SP:${card.catalogId}`, sourceCatalogId: card.catalogId, name: card.name, designType: card.designType, deck: DECK_OF[card.designType], edition: "second-printing" })) });
 write("manifest.json", { schemaVersion: 1, edition: "second-printing", source: SOURCE, sha256, counts: { cards: cards.length, programs: Object.keys(effects).length, customResolvers: resolverCards.size }, vocabulary: { triggers: [...vocabulary.triggers], actions: [...vocabulary.actions], targets: [...vocabulary.targets], statuses: [...vocabulary.statuses] } });
 // A readable summary next to the JSON, for people following along.
 const table = (rows, head) => [`| ${head.join(" | ")} |`, `|${head.map(() => "---").join("|")}|`, ...rows.map((row) => `| ${row.join(" | ")} |`)].join("\n");

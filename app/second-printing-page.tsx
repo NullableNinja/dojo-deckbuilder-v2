@@ -1,9 +1,15 @@
-// The Second Printing proofs: every card of the redesigned edition as a digital card (app/card-face.tsx), with a
-// family filter, a search, and a detail view with rulings. Presentation only; the data is the edition pack.
+// The Second Printing in the Card Library: every card of the redesigned edition as a digital card (app/card-face.tsx),
+// with a family filter, a search and a detail view with rulings; which ones you have collected; and the Second Printing
+// booster series (the mirrors of each First Printing series, engine/collection.mjs) to open with Booster Tickets.
+// Collecting, not gating: every card is playable.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CardFace, familyOf, hasFinishedArt, RulesText, type FaceCard } from "./card-face";
-import { navigate } from "./routing";
-import { economy } from "./career";
+import { careerStore, economy, TICKET } from "./career";
+import { useCareer } from "./use-career";
+import { PackCeremony } from "./pack-ceremony";
+import { usePaperToast } from "./paper-toast-context";
+import type { CardEntry } from "./search";
+import type { UnlockSource } from "./collection";
 import { CARD_LAYOUTS, pickCardLayout, useCardLook, type CardLayout } from "./card-style";
 import "./second-printing-page.css";
 
@@ -89,8 +95,44 @@ function ProofDetail({ card, onClose }: { card: ProofCard; onClose: () => void }
   </div>;
 }
 
-export function SecondPrintingPage() {
+const KEY = (catalogId: string) => `SP:${catalogId}`;
+const PACK_REFUSAL: Record<string, string> = { "no-ticket": "No Booster Ticket to spend. Finish matches to earn one.", locked: "This series opens at a later Clearance Level.", complete: "You already hold every card in this series.", "no-career": "Start a Dojo Record to collect cards." };
+
+/** The Second Printing booster series and your progress in each (career only). */
+function SecondPrintingPacks({ onOpen }: { onOpen: (seriesId: string) => void }) {
+  const career = useCareer();
+  const state = career.state;
+  if (!state) return null;
+  const series = economy.seriesStatus(state).filter((entry) => economy.boosters.find((pack) => pack.id === entry.id)?.edition === "second-printing");
+  const tickets = state.wallet?.[TICKET] ?? 0;
+  return <section className="sp-packs" aria-labelledby="sp-packs-title">
+    <header><div><span className="eyebrow">Second Printing · packs</span><h2 id="sp-packs-title">Collect the redesigned cards</h2></div><b className="sp-packs-tickets">{tickets} <small>{tickets === 1 ? "ticket" : "tickets"}</small></b></header>
+    <ul>{series.map((entry) => <li key={entry.id} className={`${entry.unlocked ? "" : "is-locked"}${entry.complete ? " is-complete" : ""}`}>
+      <span className="sp-pack-name"><b>{entry.name.replace(" · Second Printing", "")}</b><small>{entry.complete ? "Complete" : entry.unlocked ? `${entry.owned} of ${entry.total} collected` : `Opens at Clearance Level ${entry.unlockLevel}`}</small></span>
+      <i className="sp-pack-meter" aria-hidden="true"><em style={{ width: `${(entry.owned / Math.max(1, entry.total)) * 100}%` }} /></i>
+      {!entry.unlocked ? <span className="sp-pack-state">Locked</span>
+        : entry.complete ? <span className="sp-pack-state is-complete">Complete</span>
+        : <button type="button" className={`button ${tickets ? "primary" : "ghost"}`} disabled={tickets < 1} onClick={() => onOpen(entry.id)}>{tickets ? "Open a pack" : "No ticket"}</button>}
+    </li>)}</ul>
+  </section>;
+}
+
+export function SecondPrintingPage({ embedded = false }: { embedded?: boolean }) {
   const cards = useProofs();
+  const career = useCareer();
+  const owned = useMemo(() => (career.state ? economy.ownedCards(career.state) : null), [career.state]);
+  const foils = useMemo(() => (career.state ? economy.ownedFoils(career.state) : null), [career.state]);
+  const byId = useMemo(() => new Map((cards ?? []).map((card) => [card.catalogId, card])), [cards]);
+  const seriesOf = useMemo(() => new Map(economy.boosters.filter((pack) => pack.edition === "second-printing").flatMap((pack) => pack.cards.map((entry) => [entry.catalogId, pack.name.replace(" · Second Printing", "")]))), []);
+  const toast = usePaperToast();
+  const [ceremony, setCeremony] = useState<{ source: UnlockSource; ids: string[]; foils: string[]; number: number } | null>(null);
+  const openPack = (seriesId: string) => {
+    const opened = careerStore.openBooster(seriesId);
+    if (opened.error) { toast({ kind: "note", eyebrow: "Second Printing", title: "That pack stays sealed", message: PACK_REFUSAL[opened.error] ?? "Try again later.", duration: 3600 }); return; }
+    const pack = economy.boosters.find((entry) => entry.id === seriesId)!;
+    setCeremony((current) => ({ source: { id: pack.id, kind: "booster", name: pack.name, tagline: pack.tagline, catalogIds: pack.cards.map((entry) => entry.catalogId) }, ids: opened.cards, foils: opened.foils, number: current?.source.id === seriesId ? current.number + 1 : 1 }));
+  };
+  const ceremonyCards = (ceremony?.ids ?? []).map((key) => { const card = byId.get(key.replace(/^SP:/, "")); return { id: key, catalogId: key, name: card?.name ?? key } as unknown as CardEntry; });
   const [family, setFamily] = useState("all");
   const [query, setQuery] = useState("");
   const [shown, setShown] = useState(PAGE);
@@ -101,13 +143,15 @@ export function SecondPrintingPage() {
   }, [cards, family, query]);
   useEffect(() => { setShown(PAGE); }, [family, query]);
   const finished = cards ? cards.filter(hasFinishedArt).length : 0;
-  return <section className="sp-page" aria-labelledby="sp-title">
+  const collected = owned ? (cards ?? []).filter((card) => owned.has(KEY(card.catalogId))).length : null;
+  const Title = embedded ? "h2" : "h1";
+  return <section className={`sp-page${embedded ? " is-embedded" : ""}`} aria-labelledby="sp-title">
     <header className="sp-head">
-      <span className="eyebrow">Second Printing · preview</span>
-      <h1 id="sp-title">The Second Printing proofs</h1>
-      <p>Every redesigned card as a digital card, straight from the card data. {cards ? `${cards.length} cards; ${finished} with finished illustrations, the rest wait under a cast sketch.` : "Loading the proofs…"}</p>
-      <p className="sp-head-links"><button type="button" className="button ghost" onClick={() => navigate({ page: "cards" })}>Back to the First Printing Library</button></p>
+      <span className="eyebrow">Second Printing</span>
+      <Title id="sp-title">The redesigned cards</Title>
+      <p>Every redesigned card as a digital card. {cards ? `${cards.length} cards${collected !== null ? `, ${collected} collected` : ""}; ${finished} with finished illustrations, the rest wait under a cast sketch.` : "Loading the cards…"} Every card is playable in a Second Printing match; collecting them earns stamps, styles and foils.</p>
     </header>
+    <SecondPrintingPacks onOpen={openPack} />
     <div className="sp-filters">
       <label className="sp-search"><span>Search the proofs</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Name, rules or tag" /></label>
       <div className="sp-families" role="group" aria-label="Card family">
@@ -117,13 +161,19 @@ export function SecondPrintingPage() {
     {cards && <p className="sp-count" aria-live="polite">{filtered.length} {filtered.length === 1 ? "card" : "cards"}</p>}
     <ul className="sp-grid">
       {filtered.slice(0, shown).map((card) => <li key={card.catalogId}>
-        <button type="button" className="sp-tile" onClick={() => setOpen(card)} aria-label={`Open ${card.name}`}>
-          <CardFace card={card} stampKey={stampKeyOf(card)} />
+        <button type="button" className={`sp-tile${owned && !owned.has(KEY(card.catalogId)) ? " is-uncollected" : ""}`} onClick={() => setOpen(card)} aria-label={`Open ${card.name}${owned ? (owned.has(KEY(card.catalogId)) ? ", collected" : ", not collected yet") : ""}`}>
+          <CardFace card={card} stampKey={stampKeyOf(card)} finish={foils?.has(KEY(card.catalogId)) ? "foil" : undefined} />
+          {owned && !owned.has(KEY(card.catalogId)) && seriesOf.get(KEY(card.catalogId)) && <span className="sp-tile-source">In {seriesOf.get(KEY(card.catalogId))} packs</span>}
         </button>
       </li>)}
     </ul>
     {filtered.length > shown && <div className="sp-more"><button type="button" className="button ghost" onClick={() => setShown(shown + PAGE)}>Show {Math.min(PAGE, filtered.length - shown)} more</button></div>}
     {open && <ProofDetail card={open} onClose={() => setOpen(null)} />}
+    {ceremony && <PackCeremony source={ceremony.source} cards={ceremonyCards} packNumber={ceremony.number} mode="career" foils={ceremony.foils}
+      remaining={(() => { const series = economy.seriesStatus(careerStore.get().state!).find((entry) => entry.id === ceremony.source.id); return series ? series.total - series.owned : 0; })()}
+      tickets={careerStore.get().state?.wallet?.[TICKET] ?? 0} imageUrlFor={() => ""}
+      faceFor={(card) => { const face = byId.get(card.catalogId.replace(/^SP:/, "")); return face ? <CardFace card={face} /> : null; }}
+      onKeepGoing={() => openPack(ceremony.source.id)} onDone={() => setCeremony(null)} />}
   </section>;
 }
 

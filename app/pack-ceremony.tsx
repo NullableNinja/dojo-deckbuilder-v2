@@ -1,7 +1,7 @@
 // Pack-opening ceremony: one click tears the wrapper, the cards fan out and flip in a quick cascade.
 // "Keep going" opens the next pack of the same series; "Done" closes. In the career the pack has
 // already been saved (a ticket spent, the cards filed) before the ceremony starts; in preview nothing is.
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import type { UnlockSource } from "./collection";
 import { prefersReducedMotion } from "./paper-toast-context";
@@ -21,6 +21,8 @@ type PackCeremonyProps = {
   /** Booster Tickets left after this pack (career only). */
   tickets?: number;
   imageUrlFor: (card: CardEntry) => string;
+  /** A card drawn as its digital face instead of an image (Second Printing cards). */
+  faceFor?: (card: CardEntry) => ReactNode | null;
   onKeepGoing: () => void;
   onDone: () => void;
   /** One special card from the Card of the Day: no ticket, no "keep going". */
@@ -33,7 +35,7 @@ type PackCeremonyProps = {
 
 const FOCUSABLE = "button:not([disabled]), [href], [tabindex]:not([tabindex='-1'])";
 
-export function PackCeremony({ source, cards, packNumber, remaining, mode, tickets = 0, imageUrlFor, onKeepGoing, onDone, daily = false, foils = [], reprint = false }: PackCeremonyProps) {
+export function PackCeremony({ source, cards, packNumber, remaining, mode, tickets = 0, imageUrlFor, faceFor, onKeepGoing, onDone, daily = false, foils = [], reprint = false }: PackCeremonyProps) {
   const career = mode === "career";
   const canKeepGoing = !daily && remaining > 0 && (!career || tickets > 0);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -87,7 +89,7 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
           {cards.map((card, index) => <li key={card.id} className={`pack-card${foils.includes(card.catalogId) ? " is-foil" : ""}`} style={{ ["--i" as string]: index, ["--offset" as string]: index - (cards.length - 1) / 2 }}>
             <span className="pack-card-inner">
               <span className="pack-card-back" aria-hidden="true"><b>Paper-Fu</b><small>Department issue</small></span>
-              <img className="pack-card-front" src={imageUrlFor(card)} alt="" decoding="async" />
+              {faceFor?.(card) ? <span className="pack-card-front pack-card-face">{faceFor(card)}</span> : <img className="pack-card-front" src={imageUrlFor(card)} alt="" decoding="async" />}
               {foils.includes(card.catalogId) && <span className="foil-sheen pack-card-foil" aria-hidden="true" />}
             </span>
             <span className="pack-card-name">{card.name}</span>

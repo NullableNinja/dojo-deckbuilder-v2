@@ -139,16 +139,6 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     order: 56.7,
   },
   {
-    page: "printing",
-    label: "Second Printing proofs",
-    shortLabel: "Proofs",
-    description: "Preview every redesigned card as a digital card.",
-    desktop: false,
-    mobileMenu: true,
-    mobileBottom: false,
-    order: 56.5,
-  },
-  {
     page: "kata",
     label: "Kata Problems",
     shortLabel: "Puzzles",
@@ -207,4 +197,6 @@ export const DESKTOP_NAVIGATION = SITE_NAVIGATION.filter((item) => item.desktop)
 export const MOBILE_MENU_NAVIGATION = SITE_NAVIGATION.filter((item) => item.mobileMenu);
 export const MOBILE_BOTTOM_NAVIGATION = SITE_NAVIGATION.filter((item) => item.mobileBottom);
 
-export const navigationItemIsActive = (item: SiteNavigationItem, route: SiteRoute) => route.page === item.page;
+/** Pages that live inside another page's entry: the Second Printing is a tab of the Card Library. */
+const PARENT_PAGE: Partial<Record<SiteRoute["page"], SiteRoute["page"]>> = { printing: "cards" };
+export const navigationItemIsActive = (item: SiteNavigationItem, route: SiteRoute) => (PARENT_PAGE[route.page] ?? route.page) === item.page;

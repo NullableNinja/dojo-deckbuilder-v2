@@ -8,6 +8,7 @@ import { careerStore, economy, walletOf, type CareerSnapshot } from "./career";
 import { stampOf } from "../engine/card-stamps.mjs";
 import { COLLECTION_STATUS, drawPreviewPack, isUnlockable, readCollection, sourceFor, sourceProgress, unlockHint, UNLOCK_SOURCES, type CollectionSnapshot, type CollectionView, type UnlockSource } from "./collection";
 import { PackCeremony } from "./pack-ceremony";
+const SecondPrintingPage = lazyWithRetry(() => import("./second-printing-page"));
 import { DailyClaim } from "./daily-claim";
 import { dayNumber, isFeaturable, pickBySeed } from "./daily-card";
 import { prefersReducedMotion, usePaperToast, type ToastInput } from "./paper-toast-context";
@@ -292,7 +293,15 @@ function SealedEnvelope({ card, hint, rip }: { card: CardEntry; hint: string; ri
   </div>;
 }
 
-export function CardLibrary({ cardId = "", headerArt, imageUrlFor, hasArt }: { cardId?: string; headerArt: string } & CardArt) {
+/** The Card Library's two printings: the First Printing catalog and the Second Printing's digital cards. */
+function PrintingSwitch({ edition }: { edition: "first-printing" | "second-printing" }) {
+  return <nav className="library-printings" aria-label="Printing">
+    {([["first-printing", "First Printing", "The printed catalog"], ["second-printing", "Second Printing", "Redesigned digital cards and packs"]] as const).map(([id, label, note]) =>
+      <button type="button" key={id} aria-current={edition === id ? "page" : undefined} onClick={() => navigate(id === "first-printing" ? { page: "cards" } : { page: "printing" })}><b>{label}</b><small>{note}</small></button>)}
+  </nav>;
+}
+
+export function CardLibrary({ cardId = "", headerArt, imageUrlFor, hasArt, edition = "first-printing" }: { cardId?: string; headerArt: string; edition?: "first-printing" | "second-printing" } & CardArt) {
   const art = useMemo<CardArt>(() => ({ imageUrlFor, hasArt }), [imageUrlFor, hasArt]);
   const [query, setQuery] = useState(""); const [type, setType] = useState(ALL); const [deck, setDeck] = useState(ALL);
   const [subtype, setSubtype] = useState(ALL); const [timing, setTiming] = useState(ALL); const [focusCost, setFocusCost] = useState(ALL);
@@ -454,8 +463,12 @@ export function CardLibrary({ cardId = "", headerArt, imageUrlFor, hasArt }: { c
   const ledgerSnapshot: CollectionSnapshot = snapshot.mode === "preview" ? { ...snapshot, owns: (catalogId) => snapshot.owns(catalogId) || unsealed.has(catalogId) } : snapshot;
   const ceremonyRemaining = !ceremony ? 0 : ceremony.reprint ? ceremony.source.catalogIds.filter((catalogId) => !snapshot.foil(catalogId)).length : ceremony.source.catalogIds.filter(isSealedId).length;
 
+  if (edition === "second-printing") return <main className="page-shell shell card-library-page is-second-printing"><SectionHeader eyebrow="Card Library" title="The Second Printing. Same dojo, new paperwork." intro="Every redesigned card as a digital card. Collect them in their own booster series with the same Booster Tickets; every card is playable either way." art={headerArt} />
+    <PrintingSwitch edition={edition} />
+    <Suspense fallback={<p className="sp-loading" aria-live="polite">Loading the Second Printing…</p>}><SecondPrintingPage embedded /></Suspense>
+  </main>;
   return <main className="page-shell shell card-library-page"><SectionHeader eyebrow="Card Library" title={`${cardData.total} cards. One awkward curriculum.`} intro="Search the complete Core catalog by ID, deck, type, rules text, or Focus Cost. The 500-card main pool excludes Starter, Character, and Boss-module cards." art={headerArt} />
-    <a className="library-proofs-link" href="#printing"><span className="eyebrow">Second Printing · preview</span><strong>See the redesigned cards as digital cards</strong><span aria-hidden="true">→</span></a>
+    <PrintingSwitch edition={edition} />
     <div className="library-desk">
       <DailyFiling card={featured} art={art} onOpen={() => openCard(featured)} onRandom={openRandom} />
       <CollectionLedger snapshot={ledgerSnapshot} viewLocked={career.status === "everything"} sourceFilter={sourceFilter} onView={changeView} onSource={chooseSource} actions={ledgerActions} />

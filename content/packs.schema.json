@@ -16,6 +16,19 @@
     "unlockEverything": { "type": "boolean", "description": "true makes every collectible card, Character and Boss Profile available to everyone, with no packs and no unlocks. The single switch for forks." },
     "collection": { "$ref": "#/$defs/collection" },
     "unlockables": { "$ref": "#/$defs/unlockables" },
+    "secondPrinting": {
+      "type": "object",
+      "description": "Second Printing mirrors of every booster series (engine/collection.mjs): ids, names and keys of the mirror series and how many Clearance Levels after the original each opens.",
+      "required": ["keyPrefix", "idSuffix", "nameSuffix", "unlockLevelOffset"],
+      "additionalProperties": false,
+      "properties": {
+        "summary": { "type": "string" },
+        "keyPrefix": { "type": "string", "minLength": 1 },
+        "idSuffix": { "type": "string", "minLength": 1 },
+        "nameSuffix": { "type": "string", "minLength": 1 },
+        "unlockLevelOffset": { "type": "integer", "minimum": 0 }
+      }
+    },
     "boosterRules": { "$ref": "#/$defs/boosterRules" },
     "earnRules": { "$ref": "#/$defs/earnRules" },
     "levelTrack": { "$ref": "#/$defs/levelTrack" },

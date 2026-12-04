@@ -452,3 +452,22 @@ test("finishing a fighter's campaign awards that fighter's foil once, cosmetic o
   assert.equal(store.get().state.foils.filter((key) => key === "DDB-CHR-CORE-001").length, 1);
   assert.equal(store.get().state.merit, before.merit, "no Merit, tickets or stats come with it");
 });
+
+test("each booster series has a Second Printing mirror: the same cards redesigned, opening a few levels later", async () => {
+  const collectible = JSON.parse(readFileSync(new URL("../content/editions/second-printing/collectible.json", import.meta.url), "utf8")).cards;
+  const both = createEconomy(packs, [...cards, ...collectible]);
+  const mirror = both.boosters.find((pack) => pack.id === "iron-wall-second-printing");
+  const original = both.boosters.find((pack) => pack.id === "iron-wall");
+  assert.ok(mirror && mirror.edition === "second-printing");
+  assert.deepEqual(mirror.cards.map((entry) => entry.catalogId), original.cards.map((entry) => `SP:${entry.catalogId}`).filter((key) => collectible.some((card) => card.catalogId === key)));
+  const fresh = both.newCareer({ profileId: "sp", createdAt: "2026-12-04T00:00:00Z", rngSeed: 9 });
+  const status = (state) => both.seriesStatus(state).find((series) => series.id === mirror.id);
+  assert.equal(status(fresh).unlockLevel, both.seriesStatus(fresh).find((series) => series.id === "iron-wall").unlockLevel + packs.secondPrinting.unlockLevelOffset);
+  assert.equal(both.openBooster(withTickets(fresh, 1), mirror.id).error, "locked", "closed until its level");
+  const later = { ...withTickets(fresh, 1), merit: level(status(fresh).unlockLevel).meritTotal };
+  const opened = both.openBooster(later, mirror.id);
+  assert.equal(opened.error, null);
+  assert.ok(opened.cards.length > 0 && opened.cards.every((key) => key.startsWith("SP:")));
+  assert.ok(opened.cards.every((key) => both.ownedCards(opened.state).has(key)), "collected under their own keys");
+  assert.ok(!both.ownedCards(opened.state).has(opened.cards[0].slice(3)), "the First Printing card is a separate collectible");
+});

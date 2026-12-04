@@ -170,6 +170,13 @@
       "reprintCost": 1
     }
   },
+  "secondPrinting": {
+    "summary": "Each booster series has a Second Printing mirror: the same cards, redesigned, collected under their own keys (\"SP:\" + catalog ID). A mirror opens a few Clearance Levels after its original. Collecting, not gating: every card is playable.",
+    "keyPrefix": "SP:",
+    "idSuffix": "-second-printing",
+    "nameSuffix": " · Second Printing",
+    "unlockLevelOffset": 2
+  },
   "earnRules": {
     "currencies": [
       {

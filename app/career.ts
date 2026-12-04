@@ -12,6 +12,7 @@
 //     the career opens read-only so it can still be exported.
 import packsJson from "../content/packs.json" with { type: "json" };
 import cardsJson from "./data/cards.json" with { type: "json" };
+import secondPrintingCollectible from "../content/editions/second-printing/collectible.json" with { type: "json" };
 import cardStamps from "../content/card-stamps.json" with { type: "json" };
 import { CAREER_SCHEMA, createEconomy } from "../engine/collection.mjs";
 
@@ -72,7 +73,7 @@ export type UnlockSourceInfo =
 export type LevelProgress = { level: number; maxed: boolean; floor: number; next: number | null; into: number; span: number };
 type Manifest = { cards: string[]; bosses: string[] };
 type Diploma = { id: string; name: string; belt: string; fromLevel: number };
-type PackDefinition = { id: string; kind: string; name: string; tagline: string; grant?: string; themeBuildPaths: string[]; cards: { catalogId: string; name: string }[]; completionReward?: Reward };
+type PackDefinition = { id: string; kind: string; name: string; tagline: string; grant?: string; themeBuildPaths: string[]; cards: { catalogId: string; name: string }[]; completionReward?: Reward; edition?: string; mirrorOf?: string };
 
 /** The economy bound to content/packs.json and the card catalog (engine/collection.mjs). */
 export type Economy = {
@@ -113,7 +114,8 @@ export type Economy = {
 };
 
 type CatalogCard = { catalogId: string; deck: string; subtype?: string; zone?: string; name: string };
-export const economy = createEconomy(packsJson, (cardsJson as unknown as { cards: CatalogCard[] }).cards, cardStamps) as Economy;
+// The Second Printing is collected too: its cards (keys "SP:" + catalog ID) fill the mirror booster series.
+export const economy = createEconomy(packsJson, [...(cardsJson as unknown as { cards: CatalogCard[] }).cards, ...(secondPrintingCollectible as unknown as { cards: CatalogCard[] }).cards], cardStamps) as Economy;
 export const TICKET = "booster-ticket";
 export const STUB = "ticket-stub";
 
