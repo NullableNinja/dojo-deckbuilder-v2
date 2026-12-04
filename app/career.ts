@@ -174,6 +174,7 @@ export async function exportCode(state: CareerState) {
     v: state.schema, id: state.profileId, c: state.createdAt, r: state.packsRevision, s: state.rngSeed, n: state.packSerial,
     k: state.starterKits, o: encodeCardSet(state.opened), w: state.wallet, m: state.merit, l: state.claimedLevels,
     b: state.bonusRewards, st: state.streak, x: state.stats,
+    ...(state.foils?.length ? { f: state.foils } : {}), ...(state.usage && Object.keys(state.usage).length ? { u: state.usage } : {}),
   });
   const bytes = new TextEncoder().encode(payload);
   const [mode, body] = canCompress() ? ["z", await pipeBytes(bytes, new CompressionStream("deflate-raw"))] : ["j", bytes];
@@ -184,6 +185,16 @@ const asNumber = (value: unknown, fallback = 0) => (typeof value === "number" &&
 const asStrings = (value: unknown) => (Array.isArray(value) ? value.filter((entry): entry is string => typeof entry === "string") : []);
 
 /** Read a Dojo Record code. Throws with a player-readable message when the code is damaged. */
+/** A career as stored on a device ({ checksum, data }); null when missing or damaged. */
+export function parseStoredRecord(text: string | null | undefined): CareerState | null {
+  if (!text) return null;
+  try {
+    const record = JSON.parse(text) as { checksum?: string; data?: Record<string, unknown> };
+    if (!record?.data || record.checksum !== crc32(JSON.stringify(record.data))) return null;
+    return asNumber(record.data.schema) > CAREER_SCHEMA ? null : normalizeState(record.data);
+  } catch { return null; }
+}
+
 export async function parseCode(code: string): Promise<CareerState> {
   const [prefix, mode, body, checksum] = code.trim().replace(/\s+/g, "").split(".");
   if (prefix !== CODE_PREFIX || !body || !checksum || !["z", "j"].includes(mode)) throw new Error("That is not a Dojo Record code.");
@@ -200,7 +211,7 @@ export async function parseCode(code: string): Promise<CareerState> {
   return normalizeState({
     schema: CAREER_SCHEMA, profileId: data.id, createdAt: data.c, packsRevision: data.r, rngSeed: data.s, packSerial: data.n,
     starterKits: data.k, opened: decodeCardSet((data.o ?? {}) as { bits?: Record<string, string>; loose?: string[] }), wallet: data.w,
-    merit: data.m, claimedLevels: data.l, bonusRewards: data.b, streak: data.st, stats: data.x,
+    merit: data.m, claimedLevels: data.l, bonusRewards: data.b, streak: data.st, stats: data.x, foils: data.f, usage: data.u,
   });
 }
 
@@ -373,6 +384,12 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
       return payroll;
     },
     async exportCode() { const state = get().state; return state ? exportCode(state) : null; },
+    /** Merge another copy of a career (a profile bundle) into this one: nothing is ever removed. */
+    importState(imported: CareerState) {
+      const before = get().state;
+      const merged = update((state) => economy.mergeCareers(state, imported));
+      return { before, after: merged };
+    },
     async importCode(code: string) {
       const imported = await parseCode(code);
       const before = get().state;

@@ -2,6 +2,7 @@
 
 import { EDITIONS, EDITION_IDS, editionName, saveEdition, useEdition } from "./editions";
 import { CardStyleSettings } from "./card-style-settings";
+import { ProfileSave } from "./profile-save";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { AVATAR_IMAGES } from "./avatar-catalog";
 import { economy, walletOf } from "./career";
@@ -17,7 +18,7 @@ import { ACCENT_OPTIONS, AVATAR_OPTIONS, DEFAULT_USER_PREFERENCES, type AccentKe
 
 type Theme = "light" | "dark";
 
-type SettingsPageProps = {
+type SettingsPageProps = { /** A transfer code from a #save/<code> link, ready to load. */ saveCode?: string;
   theme: Theme;
   accent: AccentKey;
   displayName: string;
@@ -44,7 +45,7 @@ function SettingChoice({ label, detail, selected, onClick }: { label: string; de
   return <button type="button" className={`settings-choice${selected ? " is-selected" : ""}`} aria-pressed={selected} onClick={onClick}><strong>{label}</strong><span>{detail}</span>{selected && <b aria-hidden="true">✓</b>}</button>;
 }
 
-export default function SettingsPage({ theme, accent, displayName, avatar, presentationPreferences, onToggleTheme, onAccentChange, onNameChange, onAvatarChange, onPresentationPreferencesChange, onToast }: SettingsPageProps) {
+export default function SettingsPage({ theme, accent, displayName, avatar, presentationPreferences, onToggleTheme, onAccentChange, onNameChange, onAvatarChange, onPresentationPreferencesChange, onToast, saveCode }: SettingsPageProps) {
   const edition = useEdition();
   const [savedNotice, setSavedNotice] = useState("Profile loaded from this browser.");
   const selectedAccent = useMemo(() => ACCENT_OPTIONS.find((option) => option.id === accent) ?? ACCENT_OPTIONS[0], [accent]);
@@ -128,6 +129,7 @@ export default function SettingsPage({ theme, accent, displayName, avatar, prese
       {career.state && career.status !== "unavailable" ? <button type="button" onClick={() => navigate({ page: "cards" })}><strong>{economy.levelFor(career.state.merit)}<small> CL · {walletOf(career.state).tickets} tickets</small></strong><span>Clearance Level · {career.state.merit.toLocaleString()} Merit</span><i aria-hidden="true">→</i></button> : <div><strong>OPEN</strong><span>Dojo: the full catalog is on loan</span></div>}
     </div><div className="settings-profile-actions"><button type="button" className="button ghost" onClick={resetPreferences}>Restore style defaults</button></div></section>
 
+    <ProfileSave onToast={onToast} initialCode={saveCode} />
     <CareerRecord onToast={onToast} />
   </main>;
 }

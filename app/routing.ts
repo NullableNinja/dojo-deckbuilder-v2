@@ -16,6 +16,7 @@ export type SitePage =
   | "printing"
   | "fieldtest"
   | "forge"
+  | "save"
   | "duel"
   | "replay"
   | "search"
@@ -41,6 +42,7 @@ export type SiteRoute =
   | { page: "printing" }
   | { page: "fieldtest" }
   | { page: "forge"; code?: string }
+  | { page: "save"; code?: string }
   | { page: "duel"; code?: string }
   | { page: "replay"; code?: string }
   | { page: "search"; query?: string }
@@ -64,6 +66,7 @@ const SITE_PAGES = new Set<SitePage>([
   "printing",
   "fieldtest",
   "forge",
+  "save",
   "duel",
   "replay",
   "search",
@@ -150,6 +153,7 @@ export function parseRoute(location: string): SiteRoute {
     case "printing": return { page: "printing" };
     case "fieldtest": return { page: "fieldtest" };
     case "forge": { const code = nonEmpty(parts.join("/")); return code ? { page: "forge", code } : { page: "forge" }; }
+    case "save": { const code = nonEmpty(parts.join("/")); return code ? { page: "save", code } : { page: "save" }; }
     case "duel": { const code = nonEmpty(parts.join("/")); return code ? { page: "duel", code } : { page: "duel" }; }
     case "replay": { const code = nonEmpty(parts.join("/")); return code ? { page: "replay", code } : { page: "replay" }; }
     case "daily": return { page: "daily" };
@@ -186,6 +190,7 @@ export function serializeRoute(route: SiteRoute): string {
     case "printing": return "#printing";
     case "fieldtest": return "#fieldtest";
     case "forge": return `#forge${route.code ? `/${encodePart(route.code)}` : ""}`;
+    case "save": return `#save${route.code ? `/${encodePart(route.code)}` : ""}`;
     case "duel": return `#duel${route.code ? `/${encodePart(route.code)}` : ""}`;
     case "replay": return `#replay${route.code ? `/${encodePart(route.code)}` : ""}`;
     case "daily": return "#daily";
@@ -285,6 +290,7 @@ export const topLevelRoute = (page: SitePage): SiteRoute => {
     case "printing": return { page: "printing" };
     case "fieldtest": return { page: "fieldtest" };
     case "forge": return { page: "forge" };
+    case "save": return { page: "save" };
     case "duel": return { page: "duel" };
     case "replay": return { page: "replay" };
     case "daily": return { page: "daily" };
