@@ -432,14 +432,37 @@ test("longer modes pay more, never less: an effort line on top of the result's o
   for (const mode of ["standard-clash", "tag-team", "dojo-drama"]) assert.ok(pay({ mode }).merit >= quick.merit, `${mode} pays at least a Quick Duel`);
 });
 
-test("an auto-battled bout pays half the Merit of the same bout fought yourself, and no tickets", () => {
+test("an auto-battled bout pays only the result at the auto-battle share: no bonuses, no tickets, and no streak", () => {
+  const table = packs.earnRules.tables.find((entry) => entry.id === "auto-battle");
   const event = { mode: "quick-duel", event: "field-test", difficulty: "certified" };
   const fought = economy.applyMatchResult(fresh(), receipt({ ...event, table: "vs-bots" })).payroll;
-  const auto = economy.applyMatchResult(fresh(), receipt({ ...event, table: "auto-battle" })).payroll;
+  const paid = economy.applyMatchResult(fresh(), receipt({ ...event, table: "auto-battle", promotions: 3 }));
+  const auto = paid.payroll;
   assert.ok(auto.eligible && auto.merit > 0);
-  assert.ok(Math.abs(auto.merit - fought.merit / 2) <= auto.lines.length, `${auto.merit} is about half of ${fought.merit}`);
+  assert.deepEqual(auto.lines.map((line) => line.id), ["win"], "no effort bonus, Belt promotions or first-win bonus");
+  assert.ok(auto.merit < fought.merit * table.meritShare + 1 && auto.merit < fought.lines[0].merit);
   assert.equal(auto.tickets, 0);
   assert.equal(auto.stubs, 0);
+  assert.equal(paid.state.streak.current, 0, "an auto win does not build a win streak");
+});
+
+test("auto-battles stop paying Merit at the daily cap, bouts and run commendations together, and pay again the next day", () => {
+  const cap = packs.earnRules.tables.find((entry) => entry.id === "auto-battle").dailyMeritCap;
+  let state = fresh();
+  let paidToday = 0;
+  for (let bout = 0; bout < 40; bout += 1) {
+    const paid = economy.applyMatchResult(state, receipt({ mode: "quick-duel", event: "field-test", difficulty: "master", table: "auto-battle", matchId: `auto-${bout}`, day: "2026-12-04" }));
+    state = paid.state; paidToday += paid.payroll.merit;
+  }
+  assert.equal(paidToday, cap);
+  const commendation = economy.applyFieldTestRun(state, { runId: "spam", floorsCleared: 6, passed: true, firstPassWithFighter: true, foughtShare: 0, day: "2026-12-04" }).payroll;
+  assert.equal(commendation.merit, 0, "an auto-played run's commendation is under the same cap");
+  assert.equal(commendation.tickets, 0, "and pays no tickets");
+  assert.ok(commendation.lines.some((line) => line.id === "daily-cap"));
+  const tomorrow = economy.applyMatchResult(state, receipt({ mode: "quick-duel", event: "field-test", difficulty: "master", table: "auto-battle", matchId: "auto-next", day: "2026-12-05" })).payroll;
+  assert.ok(tomorrow.merit > 0);
+  const foughtRun = economy.applyFieldTestRun(state, { runId: "fought", floorsCleared: 6, passed: true, foughtShare: 1, day: "2026-12-04" }).payroll;
+  assert.ok(foughtRun.merit > 0 && foughtRun.tickets > 0, "a run you fought yourself is never capped");
 });
 
 test("finishing a fighter's campaign awards that fighter's foil once, cosmetic only", () => {

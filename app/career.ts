@@ -45,9 +45,11 @@ export type CareerState = {
   receipts: { matchId: string; mode: string; result: string; merit: number; tickets: number; stubs: number; at: string | null }[];
   /** The player's Open Dojo switch: play with the full catalog, earn nothing. */
   openDojo: boolean;
+  /** Merit paid today by tables with a daily cap (packs.json earnRules.tables dailyMeritCap), by table id. */
+  capped?: Record<string, { day: string | null; merit: number }>;
 };
 export type Reward = { kind: string; count?: number; pack?: string; catalogId?: string; name?: string; id?: string; choiceGroup?: string };
-export type PayrollLine = { id: string; merit: number; tickets: number; stubs: number; times?: number; multiplier?: { kind: "difficulty" | "stage" | "effort"; key: string; value: number } | null };
+export type PayrollLine = { id: string; merit: number; tickets: number; stubs: number; times?: number; cap?: number; multiplier?: { kind: "difficulty" | "stage" | "effort"; key: string; value: number } | null };
 export type StampEarned = { key: string; stamp: string; unlocks: string };
 export type StampRung = { id: string; name: string; plays: number; wins: number; unlocks: string };
 export type Payroll = {
@@ -107,7 +109,7 @@ export type Economy = {
   isCollectible(catalogId: string): boolean;
   claimCard(state: CareerState, catalogId: string): { state: CareerState; cards: string[]; error: "not-collectible" | "owned" | null };
   applyMatchResult(state: CareerState, receipt: MatchReceipt): { state: CareerState; payroll: Payroll };
-  applyFieldTestRun(state: CareerState, run: { runId: string; floorsCleared: number; passed: boolean; firstPassWithFighter?: boolean; at?: string | null }): { state: CareerState; payroll: Payroll };
+  applyFieldTestRun(state: CareerState, run: { runId: string; floorsCleared: number; passed: boolean; firstPassWithFighter?: boolean; foughtShare?: number; day?: string | null; at?: string | null }): { state: CareerState; payroll: Payroll };
   manifest(state: CareerState): Manifest;
   poolIsPlayable(catalogIds: string[]): boolean;
   resolveMatchPool(manifests: Manifest[]): string[] | null;
@@ -244,6 +246,7 @@ export function normalizeState(raw: Record<string, unknown>): CareerState {
     foils: [...new Set(asStrings(raw.foils))],
     usage: Object.fromEntries(Object.entries((raw.usage && typeof raw.usage === "object" ? raw.usage : {}) as Record<string, { plays?: unknown; wins?: unknown }>).map(([key, entry]) => [key, { plays: Math.max(0, Math.floor(asNumber(entry?.plays))), wins: Math.max(0, Math.floor(asNumber(entry?.wins))) }])),
     openDojo: raw.openDojo === true,
+    capped: Object.fromEntries(Object.entries((raw.capped && typeof raw.capped === "object" ? raw.capped : {}) as Record<string, { day?: unknown; merit?: unknown }>).map(([table, entry]) => [table, { day: typeof entry?.day === "string" ? entry.day : null, merit: Math.max(0, Math.floor(asNumber(entry?.merit))) }])),
   };
 }
 
@@ -400,12 +403,13 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
       return payroll;
     },
     /** File a finished Field Test run's commendation once (packs.json earnRules.fieldTestRun). */
-    recordFieldTestRun(run: { runId: string; floorsCleared: number; passed: boolean; firstPassWithFighter?: boolean }): Payroll {
+    recordFieldTestRun(run: { runId: string; floorsCleared: number; passed: boolean; firstPassWithFighter?: boolean; foughtShare?: number }): Payroll {
       const current = get();
       if (current.status !== "career" || !current.state) return emptyPayroll(current.status === "everything" ? "unlock-everything" : "no-career");
       let payroll = emptyPayroll("no-career");
       update((state) => {
-        const paid = economy.applyFieldTestRun(state, { ...run, at: now().toISOString() });
+        const date = now();
+        const paid = economy.applyFieldTestRun(state, { ...run, day: localDay(date), at: date.toISOString() });
         payroll = paid.payroll;
         return paid.state;
       });

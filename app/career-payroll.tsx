@@ -31,6 +31,7 @@ function lineLabel(line: PayrollLine) {
     const base = line.id === "win" ? "Match won" : "Match closed";
     return line.multiplier && line.multiplier.value !== 1 ? `${base} · ${titleCase(line.multiplier.key)} ×${line.multiplier.value}` : base;
   }
+  if (line.id === "daily-cap") return `Daily auto-battle limit reached (${line.cap ?? 0} Merit)`;
   if (line.id === "field-floors") return `Floors cleared ×${line.times ?? 1}`;
   if (line.id === "field-pass") return "Field Test passed";
   if (line.id === "field-first-pass") return "First pass with this fighter";

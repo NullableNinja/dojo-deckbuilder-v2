@@ -7,7 +7,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import cardsJson from "./data/cards.json";
 import { artistUrl, fighterIllustrationUrl } from "./card-art";
-import { careerStore, matchIdFor, type MatchReceipt, type Payroll } from "./career";
+import { careerStore, economy, matchIdFor, type MatchReceipt, type Payroll } from "./career";
 import { matchReceipt } from "./career-match";
 import { PayrollReceipt } from "./career-payroll";
 import { useFaceOffBanter } from "./banter-runtime";
@@ -32,6 +32,7 @@ const STOP_MARK: Record<StopKind, string> = { bout: "⚔", boon: "✦", supply: 
 // Printing table does not carry yet, so a run plays the same whichever edition the rest of the site is set to.
 const TABLE = () => withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] as string[] }, "first-printing");
 const portrait = (id: string) => { const card = BY_ID.get(id); return card ? fighterIllustrationUrl(card) ?? artistUrl(card) : undefined; };
+const AUTO_CAP = economy.packs.earnRules.tables.find((table) => table.id === "auto-battle")?.dailyMeritCap ?? 0;
 const shortName = (id: string) => (BY_ID.get(id)?.name ?? id).split(",")[0];
 
 /** An auto-battled bout, already filed: what happened, the story, and what it paid. */
@@ -98,7 +99,7 @@ function ReferencesNote({ best }: { best: FieldBest }) {
   return <p className="field-references">
     <b>Department references{refs.bonusHp ? `: +${refs.bonusHp} Max HP` : ""}.</b>{" "}
     {refs.fighters.length ? <>Vouching for you: {refs.fighters.map(shortName).join(", ")}. </> : null}
-    {refs.bonusHp < refs.cap ? <>Every different fighter who reaches Floor {refs.floor} adds +{refs.each} Max HP to every new run (up to +{refs.cap}). Each fighter's first pass also pays a Booster Ticket.</> : <>References are maxed. Each fighter's first pass still pays a Booster Ticket.</>}
+    {refs.bonusHp < refs.cap ? <>Every different fighter who reaches Floor {refs.floor} adds +{refs.each} Max HP to every new run (up to +{refs.cap}). Each fighter's first pass also pays a Booster Ticket when you fought at least half the bouts yourself.</> : <>References are maxed. Each fighter's first pass still pays a Booster Ticket when you fought at least half the bouts yourself.</>}
   </p>;
 }
 
@@ -214,7 +215,8 @@ export function FieldTestPage() {
     commendedRun.current = run.id;
     const passed = run.status === "won";
     const firstPassWithFighter = passed && saved.best.byFighter[run.fighterId]?.passed === 1;
-    setCommendation(careerStore.get().status === "career" ? careerStore.recordFieldTestRun({ runId: run.id, floorsCleared: floorsCleared(run), passed, firstPassWithFighter }) : null);
+    const foughtShare = run.bouts.length ? run.bouts.filter((bout) => !bout.auto).length / run.bouts.length : 0;
+    setCommendation(careerStore.get().status === "career" ? careerStore.recordFieldTestRun({ runId: run.id, floorsCleared: floorsCleared(run), passed, firstPassWithFighter, foughtShare }) : null);
     save({ ...run, commended: true });
   }, [run?.id, run?.status]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -280,7 +282,7 @@ export function FieldTestPage() {
               <div className="field-actions">
                 <button type="button" className="button primary" onClick={auto} disabled={battling}>{battling ? "Battling…" : "Auto-battle"}</button>
                 <button type="button" className="button ghost" onClick={fightYourself} disabled={battling}>Fight it yourself</button>
-                <small className="field-pay-note">Fighting it yourself pays full Merit and stamps the cards you play; an auto-battle pays half. Both count as a match for {shortName(run.fighterId)}.</small>
+                <small className="field-pay-note">Fighting it yourself pays full Merit and stamps the cards you play. An auto-battle pays a fifth, with no bonuses, up to {AUTO_CAP} Merit a day. Both count as a match for {shortName(run.fighterId)}.</small>
                 {autoError && <p className="field-auto-error" role="alert">That auto-battle could not finish. Nothing was filed: try again, or fight it yourself.</p>}
               </div>
             </div>;

@@ -292,7 +292,20 @@ export function createEconomy(packs, cards, stamps = null) {
   // ---- Matches ------------------------------------------------------------------------------
   const tableRule = (table) => earn.tables.find((entry) => entry.id === table)?.rewards ?? "none";
   /** The share of Merit a table pays (an auto-battled bout pays part of what fighting it yourself pays). */
+  const tableEntry = (table) => earn.tables.find((entry) => entry.id === table) ?? {};
   const tableShare = (table) => Math.min(1, Math.max(0, earn.tables.find((entry) => entry.id === table)?.meritShare ?? 1));
+  /** Merit a capped table may still pay today (Infinity without a cap), and the record after paying `merit` more. */
+  const allowanceToday = (state, table, day) => {
+    const cap = tableEntry(table).dailyMeritCap;
+    if (cap === undefined) return Infinity;
+    const entry = state.capped?.[table];
+    return Math.max(0, cap - (entry?.day === day ? entry.merit : 0));
+  };
+  const withCapped = (state, table, day, merit) => {
+    if (tableEntry(table).dailyMeritCap === undefined) return {};
+    const entry = state.capped?.[table];
+    return { capped: { ...state.capped, [table]: { day, merit: (entry?.day === day ? entry.merit : 0) + merit } } };
+  };
   const modeRule = (mode) => earn.modes.find((entry) => entry.mode === mode) ?? {};
 
   /** Bonuses a receipt qualifies for, by the earn rules' `when` vocabulary. */
@@ -336,18 +349,28 @@ export function createEconomy(packs, cards, stamps = null) {
     lines.push({ id: won ? "win" : "loss", merit: wholeMerit((base.merit ?? 0) * multiplier), tickets: base[TICKET] ?? 0, stubs: base[STUB] ?? 0, multiplier: multiplierLabel });
     // Effort: longer modes and special events pay more (packs.json effortMeritMultiplier, eventMeritMultipliers), as
     // their own line, on top of the result's own Merit. Never below 1, so nothing pays less than Quick Duel.
-    const effort = Math.max(1, mode.effortMeritMultiplier ?? 1) * Math.max(1, earn.eventMeritMultipliers?.[receipt.event] ?? 1);
+    // A table without bonuses (auto-battles: the computer played your seat) pays the result alone.
+    const extras = tableEntry(receipt.table).bonuses !== false;
+    const effort = extras ? Math.max(1, mode.effortMeritMultiplier ?? 1) * Math.max(1, earn.eventMeritMultipliers?.[receipt.event] ?? 1) : 1;
     if (effort > 1) lines.push({ id: "effort", merit: wholeMerit(lines[0].merit * (effort - 1)), tickets: 0, stubs: 0, multiplier: { kind: "effort", key: receipt.event && earn.eventMeritMultipliers?.[receipt.event] ? receipt.event : receipt.mode, value: effort } });
-    if ((!won || mode.extraMeritOnWin) && mode.extraMeritPerOpponent && Number(receipt.opponents) > 1) lines.push({ id: "extra-opponents", merit: mode.extraMeritPerOpponent * (Number(receipt.opponents) - 1), tickets: 0, stubs: 0, times: Number(receipt.opponents) - 1 });
+    if (extras && (!won || mode.extraMeritOnWin) && mode.extraMeritPerOpponent && Number(receipt.opponents) > 1) lines.push({ id: "extra-opponents", merit: mode.extraMeritPerOpponent * (Number(receipt.opponents) - 1), tickets: 0, stubs: 0, times: Number(receipt.opponents) - 1 });
 
-    const streakCurrent = won ? state.streak.current + 1 : 0;
-    for (const { bonus, times } of qualifyingBonuses(state, receipt, streakCurrent)) {
+    const streakCurrent = !extras ? state.streak.current : won ? state.streak.current + 1 : 0;
+    for (const { bonus, times } of extras ? qualifyingBonuses(state, receipt, streakCurrent) : []) {
       lines.push({ id: bonus.id, merit: (bonus.grants.merit ?? 0) * times, tickets: (bonus.grants[TICKET] ?? 0) * times, stubs: (bonus.grants[STUB] ?? 0) * times, times });
     }
     const meritOnly = tableRewards === "merit-only";
     if (meritOnly) for (const line of lines) { line.tickets = 0; line.stubs = 0; }
     const share = tableShare(receipt.table);
     if (share < 1) for (const line of lines) line.merit = wholeMerit(line.merit * share);
+    // A daily Merit cap (auto-battles): lines are paid in order until today's allowance runs out.
+    const day = receipt.day ?? null;
+    let allowance = allowanceToday(state, receipt.table, day);
+    if (allowance !== Infinity) {
+      const asked = lines.reduce((sum, line) => sum + line.merit, 0);
+      for (const line of lines) { const paid = Math.min(line.merit, allowance); allowance -= paid; line.merit = paid; }
+      if (asked > lines.reduce((sum, line) => sum + line.merit, 0)) lines.push({ id: "daily-cap", merit: 0, tickets: 0, stubs: 0, cap: tableEntry(receipt.table).dailyMeritCap });
+    }
 
     const merit = lines.reduce((sum, line) => sum + line.merit, 0);
     const tickets = lines.reduce((sum, line) => sum + line.tickets, 0);
@@ -361,6 +384,7 @@ export function createEconomy(packs, cards, stamps = null) {
       streak: { current: streakCurrent, best: Math.max(state.streak.best, streakCurrent), lastWinDay: won ? receipt.day ?? state.streak.lastWinDay : state.streak.lastWinDay },
       stats: { wins: state.stats.wins + (won ? 1 : 0), losses: state.stats.losses + (won ? 0 : 1), byMode: { ...state.stats.byMode, [receipt.mode]: { wins: byMode.wins + (won ? 1 : 0), losses: byMode.losses + (won ? 0 : 1) } } },
       receipts: [...state.receipts, { matchId: receipt.matchId, mode: receipt.mode, result: receipt.result, merit, tickets, stubs, at: receipt.at ?? null }].slice(-100),
+      ...withCapped(state, receipt.table, day, merit),
     };
     // Card stamps (content/card-stamps.json): the cards played in a match that pays climb their ladders; a Gold
     // Seal files that card's foil printing.
@@ -382,14 +406,28 @@ export function createEconomy(packs, cards, stamps = null) {
    * bonus for passing, and a first-pass bonus the first time a fighter passes (the caller knows the fighter's record).
    * Paid once per run id, like a match. The bouts themselves are paid as matches.
    */
-  function applyFieldTestRun(state, { runId, floorsCleared, passed, firstPassWithFighter = false, at = null }) {
+  function applyFieldTestRun(state, { runId, floorsCleared, passed, firstPassWithFighter = false, foughtShare = 1, day = null, at = null }) {
     const rules = earn.fieldTestRun;
     const level = levelFor(state.merit);
     const none = (reason) => ({ state, payroll: { eligible: false, reason, lines: [], merit: 0, tickets: 0, stubs: 0, levelBefore: level, levelAfter: level, levels: [], stubsExchanged: 0, ticketsConverted: 0, meritFromTickets: 0, unlocked: { characters: [], bosses: [] } } });
     if (unlockEverything) return none("unlock-everything");
     const matchId = `field-run:${runId}`;
     if (!rules || state.receipts.some((entry) => entry.matchId === matchId)) return none("already-paid");
-    const grant = (id, amounts, times) => ({ id, merit: (amounts.merit ?? 0) * times, tickets: (amounts[TICKET] ?? 0) * times, stubs: (amounts[STUB] ?? 0) * times, times });
+    // The commendation scales with the bouts you fought yourself. The auto-battled share pays at the auto-battle
+    // table's rate and counts toward its daily cap, so auto-played runs cannot farm Merit past it.
+    const fought = Math.min(1, Math.max(0, Number(foughtShare) || 0));
+    const autoRate = (1 - fought) * tableShare("auto-battle");
+    const ticketsEarned = fought >= (rules.ticketsNeedFoughtShare ?? 0);
+    let allowance = allowanceToday(state, "auto-battle", day);
+    let autoPaid = 0;
+    let capped = false;
+    const grant = (id, amounts, times) => {
+      const base = (amounts.merit ?? 0) * times;
+      const auto = wholeMerit(base * autoRate);
+      const autoNow = Math.min(auto, allowance);
+      allowance -= autoNow; autoPaid += autoNow; capped ||= autoNow < auto;
+      return { id, merit: wholeMerit(base * fought) + autoNow, tickets: ticketsEarned ? (amounts[TICKET] ?? 0) * times : 0, stubs: ticketsEarned ? (amounts[STUB] ?? 0) * times : 0, times };
+    };
     const floors = Math.max(0, Math.floor(Number(floorsCleared) || 0));
     const lines = [
       ...(floors ? [grant("field-floors", { merit: rules.meritPerFloorCleared }, floors)] : []),
@@ -397,6 +435,7 @@ export function createEconomy(packs, cards, stamps = null) {
       ...(passed && firstPassWithFighter ? [grant("field-first-pass", rules.firstPassWithFighter, 1)] : []),
     ];
     if (!lines.length) return none("too-short");
+    if (capped) lines.push({ id: "daily-cap", merit: 0, tickets: 0, stubs: 0, cap: tableEntry("auto-battle").dailyMeritCap });
     const merit = lines.reduce((sum, line) => sum + line.merit, 0);
     const tickets = lines.reduce((sum, line) => sum + line.tickets, 0);
     const stubs = lines.reduce((sum, line) => sum + line.stubs, 0);
@@ -406,6 +445,7 @@ export function createEconomy(packs, cards, stamps = null) {
       merit: state.merit + merit,
       wallet: addWallet(addWallet(state.wallet, TICKET, tickets), STUB, stubs),
       receipts: [...state.receipts, { matchId, mode: "field-test", result: passed ? "win" : "loss", merit, tickets, stubs, at }].slice(-100),
+      ...withCapped(state, "auto-battle", day, autoPaid),
     });
     const after = unlockedRoster(settled.state);
     const fresh = (key) => [...after[key]].filter((id) => !before[key].has(id));
@@ -452,6 +492,17 @@ export function createEconomy(packs, cards, stamps = null) {
    * unioned, the higher Merit wins, and unspent wallets are added together only when the two
    * records are different profiles (the same profile keeps the larger of each).
    */
+  /** Daily caps: the later day wins; on the same day, the larger amount already paid. */
+  function mergeCapped(local = {}, imported = {}) {
+    const tables = new Set([...Object.keys(local), ...Object.keys(imported)]);
+    return Object.fromEntries([...tables].map((table) => {
+      const [mine, theirs] = [local[table], imported[table]];
+      if (!mine || !theirs) return [table, mine ?? theirs];
+      if (mine.day !== theirs.day) return [table, String(mine.day) > String(theirs.day) ? mine : theirs];
+      return [table, { day: mine.day, merit: Math.max(mine.merit, theirs.merit) }];
+    }));
+  }
+
   function mergeCareers(local, imported) {
     const sameProfile = local.profileId === imported.profileId;
     const currencies = new Set([...Object.keys(local.wallet), ...Object.keys(imported.wallet)]);
@@ -478,6 +529,7 @@ export function createEconomy(packs, cards, stamps = null) {
       streak: { current: Math.max(local.streak.current, imported.streak.current), best: Math.max(local.streak.best, imported.streak.best), lastWinDay: [local.streak.lastWinDay, imported.streak.lastWinDay].filter(Boolean).sort().pop() ?? null },
       stats: { wins: Math.max(local.stats.wins, imported.stats.wins), losses: Math.max(local.stats.losses, imported.stats.losses), byMode: Object.fromEntries([...modes].map((mode) => [mode, maxStats(local.stats.byMode[mode], imported.stats.byMode[mode])])) },
       receipts,
+      capped: mergeCapped(local.capped, imported.capped),
     };
     return settle(merged).state;
   }
