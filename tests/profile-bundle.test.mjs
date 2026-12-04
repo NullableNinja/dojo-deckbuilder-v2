@@ -1,7 +1,7 @@
 // The profile bundle (app/profile-bundle.ts): one portable package of everything this browser keeps.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { bundleFromFile, bundleToFile, collectBundle, decodeTransfer, describeBundle, encodeTransfer, loadBundle, PREFIX } from "../app/profile-bundle.ts";
+import { bundleFromFile, bundleToFile, collectBundle, decodeTransfer, describeBundle, encodeTransfer, isBundle, LIMITS, loadBundle, PREFIX } from "../app/profile-bundle.ts";
 import { economy, exportCode, parseCode } from "../app/career.ts";
 
 function fakeStorage(entries = {}) {
@@ -43,4 +43,26 @@ test("the Dojo Record code now keeps foils and card stamps", async () => {
   const back = await parseCode(await exportCode(state));
   assert.deepEqual(back.foils, state.foils);
   assert.deepEqual(back.usage, state.usage);
+});
+
+test("a save is untrusted: odd record names, oversized records and too many records are refused", () => {
+  const bundle = (keys) => ({ format: "paper-fu-profile", version: 1, savedAt: "2026-12-04T00:00:00Z", keys });
+  assert.ok(isBundle(bundle({ "paper-fu-career-v1": "{}" })));
+  assert.ok(!isBundle(bundle({ "../evil": "x" })), "a record name outside the site's pattern");
+  assert.ok(!isBundle(bundle({ "paper-fu-kata-v1": 7 })), "a record that is not text");
+  assert.ok(!isBundle(bundle({ "paper-fu-kata-v1": "x".repeat(LIMITS.recordBytes + 1) })), "one record too large");
+  assert.ok(!isBundle(bundle(Object.fromEntries(Array.from({ length: LIMITS.records + 1 }, (_, index) => [`record-${index}`, "x"])))), "too many records");
+  assert.throws(() => bundleFromFile("x".repeat(LIMITS.fileBytes + 1)), /too large/);
+});
+
+test("loading is staged: if the browser runs out of room part-way, every record is put back as it was", async () => {
+  const storage = fakeStorage({ [`${PREFIX}paper-fu-kata-v1`]: "old kata" });
+  let writes = 0;
+  const original = storage.setItem;
+  storage.setItem = (key, value) => { writes += 1; if (writes === 2) throw new Error("QuotaExceededError"); return original(key, value); };
+  const bundle = { format: "paper-fu-profile", version: 1, savedAt: "2026-12-04T00:00:00Z", keys: { "paper-fu-kata-v1": "new kata", "paper-fu-forge-v1": "new forge" } };
+  await assert.rejects(loadBundle(bundle, storage), /ran out of room/);
+  storage.setItem = original;
+  assert.equal(storage.getItem(`${PREFIX}paper-fu-kata-v1`), "old kata", "restored");
+  assert.equal(storage.getItem(`${PREFIX}paper-fu-forge-v1`), null, "the half-written record is removed");
 });

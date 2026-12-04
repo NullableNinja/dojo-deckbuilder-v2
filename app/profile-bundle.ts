@@ -13,6 +13,13 @@ const HEAVY = new Set(["paper-fu-replays-v1", "ddb-engine-duel", "ddb-field-matc
 const CAREER = CAREER_KEY.slice(PREFIX.length);
 
 export type ProfileBundle = { format: "paper-fu-profile"; version: 1; savedAt: string; keys: Record<string, string> };
+
+// ---------- Limits ----------
+// A save is untrusted input (a file or a pasted code from anywhere), so its shape and size are checked before anything
+// is read into memory or written. Generous for real saves (a long replay archive is well under 1 MB).
+export const LIMITS = { fileBytes: 8_000_000, codeChars: 4_000_000, payloadBytes: 8_000_000, records: 200, recordBytes: 4_000_000 };
+/** A record name as the site writes them ("paper-fu-career-v1", "ddb-field-match"). */
+const KEY_PATTERN = /^[a-z0-9][a-z0-9._-]{0,79}$/;
 type StorageLike = Pick<Storage, "getItem" | "setItem" | "length" | "key">;
 
 export function collectBundle(storage: StorageLike, { light = false } = {}, now = new Date()): ProfileBundle {
@@ -30,7 +37,15 @@ export function collectBundle(storage: StorageLike, { light = false } = {}, now 
 
 export function isBundle(value: unknown): value is ProfileBundle {
   const bundle = value as ProfileBundle;
-  return Boolean(bundle && bundle.format === "paper-fu-profile" && bundle.version === 1 && bundle.keys && typeof bundle.keys === "object" && Object.values(bundle.keys).every((entry) => typeof entry === "string"));
+  if (!bundle || bundle.format !== "paper-fu-profile" || bundle.version !== 1 || !bundle.keys || typeof bundle.keys !== "object" || Array.isArray(bundle.keys)) return false;
+  const entries = Object.entries(bundle.keys);
+  if (entries.length > LIMITS.records) return false;
+  let total = 0;
+  for (const [key, entry] of entries) {
+    if (!KEY_PATTERN.test(key) || typeof entry !== "string" || entry.length > LIMITS.recordBytes) return false;
+    total += entry.length;
+  }
+  return total <= LIMITS.payloadBytes;
 }
 
 /** What a bundle holds, in words, for the confirmation before loading it. */
@@ -44,6 +59,7 @@ export function describeBundle(bundle: ProfileBundle) {
 export const saveFileName = (now = new Date()) => `paper-fu-save-${now.toISOString().slice(0, 10)}.json`;
 export const bundleToFile = (bundle: ProfileBundle) => JSON.stringify(bundle);
 export function bundleFromFile(text: string): ProfileBundle {
+  if (text.length > LIMITS.fileBytes) throw new Error("That save file is too large to be a Paper-Fu save.");
   let parsed: unknown;
   try { parsed = JSON.parse(text); } catch { throw new Error("That file is not a Paper-Fu save."); }
   if (!isBundle(parsed)) throw new Error("That file is not a Paper-Fu save.");
@@ -53,9 +69,23 @@ export function bundleFromFile(text: string): ProfileBundle {
 // ---------- Transfer code: PFP1.<z|j>.<base64url>.<crc32> ----------
 
 const canCompress = () => typeof CompressionStream === "function" && typeof DecompressionStream === "function";
-async function pipe(bytes: Uint8Array, stream: CompressionStream | DecompressionStream) {
+/** Run bytes through a (de)compression stream, refusing output past `limit` bytes (a code that inflates without end). */
+async function pipe(bytes: Uint8Array, stream: CompressionStream | DecompressionStream, limit = Infinity) {
   const output = new Blob([bytes as BlobPart]).stream().pipeThrough(stream as unknown as ReadableWritablePair<Uint8Array, Uint8Array>);
-  return new Uint8Array(await new Response(output).arrayBuffer());
+  const reader = output.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.length;
+    if (size > limit) { await reader.cancel(); throw new Error("too large"); }
+    chunks.push(value);
+  }
+  const joined = new Uint8Array(size);
+  let at = 0;
+  for (const chunk of chunks) { joined.set(chunk, at); at += chunk.length; }
+  return joined;
 }
 const toBase64Url = (bytes: Uint8Array) => { let text = ""; for (const byte of bytes) text += String.fromCharCode(byte); return btoa(text).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
 const fromBase64Url = (code: string) => Uint8Array.from(atob(code.replace(/-/g, "+").replace(/_/g, "/")), (char) => char.charCodeAt(0));
@@ -67,10 +97,11 @@ export async function encodeTransfer(bundle: ProfileBundle) {
   return `PFP1.${mode}.${toBase64Url(body)}.${crc32(payload)}`;
 }
 export async function decodeTransfer(code: string): Promise<ProfileBundle> {
+  if (code.length > LIMITS.codeChars) throw new Error("That code is too long to be a Paper-Fu transfer code.");
   const [prefix, mode, body, checksum] = code.trim().replace(/\s+/g, "").split(".");
   if (prefix !== "PFP1" || !body || !checksum || !["z", "j"].includes(mode)) throw new Error("That is not a Paper-Fu transfer code.");
   let payload: string;
-  try { const bytes = fromBase64Url(body); payload = new TextDecoder().decode(mode === "z" ? await pipe(bytes, new DecompressionStream("deflate-raw")) : bytes); }
+  try { const bytes = fromBase64Url(body); payload = new TextDecoder().decode(mode === "z" ? await pipe(bytes, new DecompressionStream("deflate-raw"), LIMITS.payloadBytes) : bytes); }
   catch { throw new Error("The code is damaged. Copy it again in one piece."); }
   if (crc32(payload) !== checksum) throw new Error("The code failed its checksum. Copy it again in one piece.");
   return bundleFromFile(payload);
@@ -83,10 +114,16 @@ export async function decodeTransfer(code: string): Promise<ProfileBundle> {
  * replace everything else. The page reloads afterwards so every screen reads the new records.
  */
 export async function loadBundle(bundle: ProfileBundle, storage: Storage = window.localStorage) {
+  if (!isBundle(bundle)) throw new Error("That is not a Paper-Fu save.");
   await saveBackup("before-load");
-  for (const [key, value] of Object.entries(bundle.keys)) {
-    if (key === CAREER || SKIP.has(key)) continue;
-    storage.setItem(PREFIX + key, value);
+  // Staged: remember what each record held, and if any write fails (storage full) put every record back as it was.
+  const writes = Object.entries(bundle.keys).filter(([key]) => key !== CAREER && !SKIP.has(key));
+  const previous = writes.map(([key]) => [key, storage.getItem(PREFIX + key)] as const);
+  try {
+    for (const [key, value] of writes) storage.setItem(PREFIX + key, value);
+  } catch (error) {
+    for (const [key, value] of previous) { try { if (value === null) storage.removeItem(PREFIX + key); else storage.setItem(PREFIX + key, value); } catch { /* best effort */ } }
+    throw new Error("This browser ran out of room for that save. Nothing was changed.", { cause: error });
   }
   const incoming = parseStoredRecord(bundle.keys[CAREER]);
   if (incoming) {
