@@ -223,6 +223,7 @@
   .user-menu-panel header span, .user-menu-lighting > span, .user-menu-accent > span { color: var(--pf-muted); font-family: var(--pf-mono); font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
   .user-menu-panel header strong { overflow: hidden; color: var(--pf-ink); font-family: var(--pf-display); font-size: 21px; line-height: .9; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
   .user-menu-panel header small { color: var(--pf-action); font-size: 10px; }
+  .user-menu-links { display: grid; gap: 6px; }
   .user-menu-settings { display: flex; justify-content: space-between; align-items: center; min-height: 44px; border: 1px solid var(--pf-action); padding: 0 12px; color: var(--pf-ink); background: var(--pf-surface); font-weight: 850; text-align: left; cursor: pointer; }
   .user-menu-settings:hover { color: #fffaf0; background: var(--pf-action); }
   .user-menu-settings span { font-size: 18px; }
