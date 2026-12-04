@@ -2,163 +2,67 @@
   "pass": true,
   "rendered": [
     {
-      "id": "DDB-DEF-CORE-005",
-      "category": "Defense",
+      "id": "DDB-KAT-CORE-021",
+      "category": "Kata",
       "front": {
-        "file": "output/rebuilt/DDB-DEF-CORE-005__carbon-wing-bong-sao__new.png",
+        "file": "output/rebuilt/DDB-KAT-CORE-021__fast-lane-slow-paperwork__new.png",
         "width": 1146,
         "height": 1572,
-        "artHeight": 224.015625
+        "artHeight": 211.875
       },
       "comparison": {
-        "file": "output/comparisons/DDB-DEF-CORE-005__comparison.png",
+        "file": "output/comparisons/DDB-KAT-CORE-021__comparison.png",
         "width": 1668,
         "height": 1288,
-        "artHeight": 224.015625
+        "artHeight": 211.875
       }
     },
     {
-      "id": "DDB-DEF-CORE-007",
-      "category": "Defense",
+      "id": "DDB-KAT-CORE-022",
+      "category": "Kata",
       "front": {
-        "file": "output/rebuilt/DDB-DEF-CORE-007__calculated-flinch__new.png",
+        "file": "output/rebuilt/DDB-KAT-CORE-022__form-27b-replace-the-problem__new.png",
         "width": 1146,
         "height": 1572,
-        "artHeight": 240.75
+        "artHeight": 190.96875
       },
       "comparison": {
-        "file": "output/comparisons/DDB-DEF-CORE-007__comparison.png",
+        "file": "output/comparisons/DDB-KAT-CORE-022__comparison.png",
         "width": 1668,
         "height": 1288,
-        "artHeight": 240.75
+        "artHeight": 190.96875
       }
     },
     {
-      "id": "DDB-DEF-CORE-013",
-      "category": "Defense",
+      "id": "DDB-KAT-CORE-023",
+      "category": "Kata",
       "front": {
-        "file": "output/rebuilt/DDB-DEF-CORE-013__desk-sweep-down-block__new.png",
+        "file": "output/rebuilt/DDB-KAT-CORE-023__form-82-c-scheduled-escalation__new.png",
         "width": 1146,
         "height": 1572,
-        "artHeight": 245.34375
+        "artHeight": 180.953125
       },
       "comparison": {
-        "file": "output/comparisons/DDB-DEF-CORE-013__comparison.png",
+        "file": "output/comparisons/DDB-KAT-CORE-023__comparison.png",
         "width": 1668,
         "height": 1288,
-        "artHeight": 245.34375
+        "artHeight": 180.953125
       }
     },
     {
-      "id": "DDB-DEF-CORE-015",
-      "category": "Defense",
+      "id": "DDB-KAT-CORE-024",
+      "category": "Kata",
       "front": {
-        "file": "output/rebuilt/DDB-DEF-CORE-015__pivot-table-evade__new.png",
+        "file": "output/rebuilt/DDB-KAT-CORE-024__apology-with-attachments__new.png",
         "width": 1146,
         "height": 1572,
-        "artHeight": 224.015625
+        "artHeight": 211.875
       },
       "comparison": {
-        "file": "output/comparisons/DDB-DEF-CORE-015__comparison.png",
+        "file": "output/comparisons/DDB-KAT-CORE-024__comparison.png",
         "width": 1668,
         "height": 1288,
-        "artHeight": 224.015625
-      }
-    },
-    {
-      "id": "DDB-DEF-CORE-017",
-      "category": "Defense",
-      "front": {
-        "file": "output/rebuilt/DDB-DEF-CORE-017__folding-screen-guard__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 240.75
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-DEF-CORE-017__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 240.75
-      }
-    },
-    {
-      "id": "DDB-DEF-CORE-019",
-      "category": "Defense",
-      "front": {
-        "file": "output/rebuilt/DDB-DEF-CORE-019__duplicate-receipt-parry__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 228.609375
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-DEF-CORE-019__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 228.609375
-      }
-    },
-    {
-      "id": "DDB-DEF-CORE-025",
-      "category": "Defense",
-      "front": {
-        "file": "output/rebuilt/DDB-DEF-CORE-025__letter-opener-block__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 224.015625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-DEF-CORE-025__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 224.015625
-      }
-    },
-    {
-      "id": "DDB-DEF-CORE-034",
-      "category": "Defense",
-      "front": {
-        "file": "output/rebuilt/DDB-DEF-CORE-034__receipt-check-guard__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 207.28125
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-DEF-CORE-034__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 207.28125
-      }
-    },
-    {
-      "id": "DDB-DEF-CORE-039",
-      "category": "Defense",
-      "front": {
-        "file": "output/rebuilt/DDB-DEF-CORE-039__in-tray-shell-guard__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 224.015625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-DEF-CORE-039__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 224.015625
-      }
-    },
-    {
-      "id": "DDB-DEF-CORE-043",
-      "category": "Defense",
-      "front": {
-        "file": "output/rebuilt/DDB-DEF-CORE-043__sprawl-on-the-backlog__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 228.609375
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-DEF-CORE-043__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 228.609375
+        "artHeight": 211.875
       }
     }
   ],

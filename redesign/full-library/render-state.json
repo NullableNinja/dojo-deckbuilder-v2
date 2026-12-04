@@ -1758,7 +1758,7 @@
     }
   },
   "DDB-KAT-CORE-002": {
-    "fingerprint": "d66f13d75edbfa6b32ec0bcdbc19321c498344593cb8c5b9b31e3eaaaffc10c9",
+    "fingerprint": "d7d736b3c849f325b00be902776750b78a5c4066bee839add07cd3f945df39f0",
     "front": {
       "file": "output/rebuilt/DDB-KAT-CORE-002__exit-interview__new.png",
       "width": 1146,
@@ -2493,7 +2493,7 @@
     }
   },
   "DDB-KAT-CORE-005": {
-    "fingerprint": "690f86f4b324e458b8d5116d7a5e46a9f2dd759c2ea02dcc708721e595201f92",
+    "fingerprint": "31d603b212c09ad494a8a4be01d5ecd178206a7f6fd7bdd0ee18d38bb5d40c24",
     "front": {
       "file": "output/rebuilt/DDB-KAT-CORE-005__lunchbox-breathing__new.png",
       "width": 1146,
@@ -2505,6 +2505,321 @@
       "width": 1668,
       "height": 1288,
       "artHeight": 224.015625
+    }
+  },
+  "DDB-KAT-CORE-003": {
+    "fingerprint": "a83e66f6cf21f4b62f18729d628cabf7e33886697b4b1258de970d8fe034a624",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-003__fortress-evacuation-drill__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 201.859375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-003__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 201.859375
+    }
+  },
+  "DDB-KAT-CORE-004": {
+    "fingerprint": "fa62a969b0bef1ba3924e53092653db75ff1183c55fc3aa3ceb844d4a4a53355",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-004__capital-expenditure-hearing__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 211.875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-004__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 211.875
+    }
+  },
+  "DDB-KAT-CORE-006": {
+    "fingerprint": "ad14e727a3b4c81a2359a9a5b6fc3cf66749dfc6fb86c1b6d618f4c7eb253737",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-006__water-cooler-sidestep__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-006__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
+  },
+  "DDB-KAT-CORE-007": {
+    "fingerprint": "5d18ae70812d03e6a786ce52fac0895adda4930c9aaacecefebd5c0f1b6e7577",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-007__bellows-in-the-breakroom__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-007__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
+  },
+  "DDB-KAT-CORE-008": {
+    "fingerprint": "631cbec93a3d06b760a94ebb0a67cf855873864960ac6bcbb266cfffd4fdda6f",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-008__syncopated-paper-jam__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 207.28125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-008__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 207.28125
+    }
+  },
+  "DDB-KAT-CORE-009": {
+    "fingerprint": "4789b4b646b5c6b77f051c24d2d33abbd5c78d5b089fc6709dc7544c1b5dae72",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-009__night-shift-listening-form__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 201.859375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-009__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 201.859375
+    }
+  },
+  "DDB-KAT-CORE-010": {
+    "fingerprint": "f4fc8ddf9bd898f2f0201e3bf97faf6eea817f25e4a82fca3b21bc86295ebe7a",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-010__desktop-spring-cleaning__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-010__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
+  },
+  "DDB-KAT-CORE-011": {
+    "fingerprint": "d016730600d1313ef67e1ce9f80b78fbcea67675fb8dffc1be8d86d1a72d97c5",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-011__last-customer-meditation__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 211.875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-011__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 211.875
+    }
+  },
+  "DDB-KAT-CORE-012": {
+    "fingerprint": "e022be2b77e8cb85321945018f527b3edde28a6bc5e19ce87ef004326ece8b15",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-012__two-item-shopping-pilgrimage__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 211.875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-012__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 211.875
+    }
+  },
+  "DDB-KAT-CORE-013": {
+    "fingerprint": "084b2122e89df9fa4c9011558d142e4d8743f8d601cb705367511bafdfd4b00b",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-013__industrial-coupon-origami__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-013__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
+  },
+  "DDB-KAT-CORE-014": {
+    "fingerprint": "46d4cbbf02f8e574b04712ea2c562ece964d68253c8e1b2becaae1af068e6e3f",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-014__emergency-oxygen-circular__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-014__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
+  },
+  "DDB-KAT-CORE-015": {
+    "fingerprint": "6d124a57e66ec1fec0c3b175ea296c5358e978ae7ed00ac2b746d6ddcf329dbc",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-015__upwardly-mobile-swallow__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-015__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
+  },
+  "DDB-KAT-CORE-016": {
+    "fingerprint": "e6e15c631bb655c4fb0f0941b5f8b41891989d725b62cc8db9f04de88cc94a4a",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-016__empty-hand-expense-account__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-016__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
+  },
+  "DDB-KAT-CORE-017": {
+    "fingerprint": "fc73ae0b95face9591db3bff5ee8c2446b8459c637b9d9e9b85272b1332a9403",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-017__read-the-exploded-diagram__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 211.875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-017__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 211.875
+    }
+  },
+  "DDB-KAT-CORE-018": {
+    "fingerprint": "3d513d577b53b22954fb0e75ca82e92964c4e5f762fb20c9038ff94c8cbd28d0",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-018__exhibit-a-excellent-posture__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-018__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
+  },
+  "DDB-KAT-CORE-019": {
+    "fingerprint": "9d3c2ac3c5df2c25543732b03e37336e085757dc16a573e78623f6871566c945",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-019__mandatory-training-video__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 245.34375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-019__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 245.34375
+    }
+  },
+  "DDB-KAT-CORE-020": {
+    "fingerprint": "cf6f6f59caa8a1942fd5fe02243d3f1ab552d8db2d27851908940c8baa2756f7",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-020__fold-the-safety-manual__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 190.171875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-020__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 190.171875
+    }
+  },
+  "DDB-KAT-CORE-021": {
+    "fingerprint": "7c05cb1178f03bd646b509c10eff3ac58cd0d9a7bb1b246d953ea585a52e1335",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-021__fast-lane-slow-paperwork__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 211.875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-021__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 211.875
+    }
+  },
+  "DDB-KAT-CORE-022": {
+    "fingerprint": "0324015c256de7953b98cc92dc77751222c439ef36a8f7b291ada77882280e5c",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-022__form-27b-replace-the-problem__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 190.96875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-022__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 190.96875
+    }
+  },
+  "DDB-KAT-CORE-023": {
+    "fingerprint": "ef199111bdc92f798e55fe48c2bee23cd8126811a3c9a2cda259f283eed2e986",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-023__form-82-c-scheduled-escalation__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 180.953125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-023__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 180.953125
+    }
+  },
+  "DDB-KAT-CORE-024": {
+    "fingerprint": "c4db78e23d2c847368bf826018708f4fb75c3d9a237f5b867bed766de84f45ba",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-024__apology-with-attachments__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 211.875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-024__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 211.875
     }
   }
 }

@@ -1,0 +1,11 @@
+{
+  "catalogId": "DDB-KAT-CORE-019",
+  "file": "ddb-kat-core-019__art-v1.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-5ff4d2f5-19e8-4a4e-aef9-3bd6a75a1bb5.png",
+  "prompt": "Use case: identity-preserve. Repose this exact approved Alice into Mandatory Training Video. Keep her angular adult brown face, iris-and-white eyes, curly dark layered hair, ivory/teal gi, rust belt, gray shoes and established adult proportions/materials. Alice sits upright on a small navy folding office chair, watching an ENTIRELY BLANK cream office training screen on a compact teal stand. Her expression is patiently unimpressed, mouth restrained, one hand supports her chin and the other rests in her lap; exactly two arms, two legs, both feet visible. A nearby tan in-tray offers THREE separate fresh blank ivory sheets. Behind a small closed navy paper safety gate with a brass latch wait two unused padded rust practice batons, out of reach while the training runs. No red tape or ribbons, no weapons being used. Keep simple compact complete 4:3 framing, same tactile angular layered paper/felt folds, muted palette and deep localized soft shadows. Genuinely transparent alpha; no room/backdrop, broad stage/mat, glow/haze, written text, play-button triangles, controls, UI, symbols, letters, numerals, card frame, new people, extra limbs, toy/chibi anatomy or solid oval human eyes.",
+  "references": [
+    "redesign/full-library/art/ddb-kat-core-011__art-v3.png"
+  ],
+  "generator": "included image_gen reference edit",
+  "inspection": "Viewed against Alice's approved identity: adult angular face, iris/white eyes, curls and costume retained. Bored seated training pose has two arms/two legs; screen is entirely blank, three fresh sheets are offered, and two unused padded cues wait behind a closed navy gate. Clean alpha, no text, UI, extra figures, stage or anatomy errors."
+}

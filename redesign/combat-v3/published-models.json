@@ -49842,7 +49842,7 @@
       ],
       "triggerLabel": "YELL",
       "limitLabel": "TWO ARMOR SEAMS / PLAY 1 PER TURN",
-      "artFile": "ddb-kat-core-003__art-v1.png",
+      "artFile": "ddb-kat-core-003__art-v2.png",
       "artBrief": "Alice practices a fortress evacuation against the square paper dummy. Two separate narrow armor seams open beside a choice of one or two fresh evacuation sheets. Keep the approved silhouettes, ivory, teal, rust felt and layered paper shadows; no UI or lettering.",
       "artCastIds": [
         "ILL-ALICE",
@@ -49970,12 +49970,17 @@
         "Crumpled"
       ],
       "artMode": "scene",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
       "parentReviewPending": true,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed against original: Alice's adult face, ivory/iris eyes, stance, costumes, hands and palm contact with the accordion dummy preserved. The dummy retains its open folded-armor seams, clips and small structural foot; broad display stage removed. Exactly two separate fresh ivory sheets and the safety cone remain on clean alpha, with no extra limbs or text.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-003__art-v2.png"
     },
     {
       "id": "PF-K004",
@@ -50000,7 +50005,7 @@
       ],
       "triggerLabel": "YELL",
       "limitLabel": "DEFER THE ATTACK BUDGET / PLAY 1 PER TURN",
-      "artFile": "ddb-kat-core-004__art-v1.png",
+      "artFile": "ddb-kat-core-004__art-v2.png",
       "artBrief": "Keep Bob and the budget-hearing props; show a deferred red Attack folder and a single blank rejected permit alongside the purchasing packet.",
       "artCastIds": [
         "ILL-BOB"
@@ -50097,12 +50102,17 @@
         "Unverified schema extensions requiring explicit implementation and tests: choice.restrictActions; restrictActions."
       ],
       "artMode": "scene",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
       "parentReviewPending": true,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed against the original: Bob's face, adult proportions, open hand, padded glove in purchasing envelope, brass stamp and three chairs remain intact. The deferred rust folder and one ivory rejected permit with a red bar are clearly added. Matching layered paper/felt style and clean transparent surround; no extra limbs, words, haze or display stage.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-004__art-v2.png"
     },
     {
       "id": "PF-K005",
@@ -50262,7 +50272,7 @@
       ],
       "triggerLabel": "YELL",
       "limitLabel": "RESERVE TOMORROW'S STEP / PLAY 1 PER TURN",
-      "artFile": "ddb-kat-core-006__art-v1.png",
+      "artFile": "ddb-kat-core-006__art-v2.png",
       "artBrief": "Keep Alice sidestepping the water cooler; show a reserved fresh sheet waiting on a raised next-step tray, with one used sheet filed underneath.",
       "artCastIds": [
         "ILL-ALICE"
@@ -50336,12 +50346,17 @@
         "Any Equipment movement or retrieval preserves hidden condition and readiness. No Scrap retrieval, automatic repair, durability reset or fresh use allowance is granted."
       ],
       "artMode": "scene",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
       "parentReviewPending": true,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed against the original: Alice's angular adult face, eyes, hair, extended sidestep, hand positions, costume and six-cup pyramid remain intact. Broad teal display mat removed with clean alpha. The small two-level tray clearly has one reserved fresh sheet above and one used sheet beneath; no added character, anatomy drift, text or haze.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-006__art-v2.png"
     },
     {
       "id": "PF-K007",
@@ -50366,7 +50381,7 @@
       ],
       "triggerLabel": "YELL",
       "limitLabel": "FEED THE BELLOWS / PLAY 1 PER TURN",
-      "artFile": "ddb-kat-core-007__art-v1.png",
+      "artFile": "ddb-kat-core-007__art-v2.png",
       "artBrief": "Use only the anonymous paper form operating breakroom bellows; feed a red drill sheet into a safe paper furnace and send two warm ember tabs toward an empty target stack.",
       "artCastIds": [
         "ILL-FORM"
@@ -50453,12 +50468,17 @@
         "Needs Flow preparation scoped to the next actual Attack and the shared Flow allowance."
       ],
       "artMode": "instruction",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
       "parentReviewPending": true,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed against the original: anonymous faceless paper form, exact bellows grip, stance and limbs, airflow strips and padded target retained. Two warm orange paper tabs replace the single output sheet. A small ivory/rust paper furnace box receives the folded red drill sheet at the stand foot. Clean alpha, no smoke, injury, new characters, stage or text.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-007__art-v2.png"
     },
     {
       "id": "PF-K008",
@@ -50483,7 +50503,7 @@
       ],
       "triggerLabel": "YELL",
       "limitLabel": "CHANGE THE RHYTHM / PLAY 1 PER TURN",
-      "artFile": "ddb-kat-core-008__art-v1.png",
+      "artFile": "ddb-kat-core-008__art-v2.png",
       "artBrief": "Bob changes from a high to a low practice cue against the same square dummy. Three blank fresh sheets fan out and one falls into an out-tray, showing the change of rhythm. Red, navy, ivory, teal felt and deep soft paper shadows; no text.",
       "artCastIds": [
         "ILL-BOB",
@@ -50569,12 +50589,17 @@
         "Unverified schema extensions requiring explicit implementation and tests: choice.registerFiniteEffect; previousAttackSameFighterDifferentZone; registerFiniteEffect."
       ],
       "artMode": "scene",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
       "parentReviewPending": true,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed against the original: Bob's adult face, eye structure, raised palm, low kick, costumes, exact dummy and its two target zones retained. Printer now emits three separate blank ivory sheets, with one crumpled used sheet in a small out-tray. Paper/felt style and genuine transparency match; no extra limbs, broad stage, haze or text.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-008__art-v2.png"
     },
     {
       "id": "PF-K009",
@@ -50599,7 +50624,7 @@
       ],
       "triggerLabel": "YELL",
       "limitLabel": "LISTEN FOR THE BLOCK / PLAY 1 PER TURN",
-      "artFile": "ddb-kat-core-009__art-v1.png",
+      "artFile": "ddb-kat-core-009__art-v2.png",
       "artBrief": "Alice listens beside a night-shift desk. A shield-shaped folder catches one padded incoming cue; three clean sheets wait beside a small glossy floor spill, with one sheet filed away. Ivory, teal, rust paper and felt; no written notation.",
       "artCastIds": [
         "ILL-ALICE"
@@ -50708,12 +50733,17 @@
         "Wet Floor"
       ],
       "artMode": "scene",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
       "parentReviewPending": true,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed against the original: Alice's listening hand, raised knee, adult face/eyes, curls and costume are preserved with the same cabinet. Small shield folder intercepts a rust padded cue on the drawer, three fresh sheets sit above and one used sheet is filed inside. A compact blue spill marks the conditional Wet Floor. Clean alpha, no extra limbs, text or stage.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-009__art-v2.png"
     },
     {
       "id": "PF-K010",
@@ -50738,7 +50768,7 @@
       ],
       "triggerLabel": "YELL",
       "limitLabel": "CLEAR THE DESK / PLAY 1 PER TURN",
-      "artFile": "ddb-kat-core-010__art-v1.png",
+      "artFile": "ddb-kat-core-010__art-v2.png",
       "artBrief": "Bob clears one crumpled Junk sheet into a shredder and receives two clean sheets; a single dark ink bead is wiped from a paper practice mat. Existing red, navy, ivory palette and layered felt shadows; no text.",
       "artCastIds": [
         "ILL-BOB"
@@ -50827,12 +50857,17 @@
         "Ink Blot"
       ],
       "artMode": "scene",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
       "parentReviewPending": true,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed against original: Bob's crouch, adult face/eyes, costume, brush grip, two fresh sheets and shredder are preserved. The incoming Junk sheet is visibly crumpled, and a small navy ink bead with a wipe trail sits on a separate ivory paper patch. Matching tactile style, clean alpha and no extra limbs, lettering or display stage.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-010__art-v2.png"
     },
     {
       "id": "PF-K011",
@@ -50856,7 +50891,7 @@
       ],
       "triggerLabel": "YELL",
       "limitLabel": "SPEND THE LAST FOCUS / PLAY 1 PER TURN",
-      "artFile": "ddb-kat-core-011__art-v1.png",
+      "artFile": "ddb-kat-core-011__art-v3.png",
       "artBrief": "Alice meditates beside an empty brass payment tray and a closed purchase folder. Two fresh blank sheets wait behind a taller next-hand packet. Ivory and teal paper, rust accents, soft felt shadows; no currency signs or numerals.",
       "artCastIds": [
         "ILL-ALICE"
@@ -50955,12 +50990,17 @@
         "Unverified schema extensions requiring explicit implementation and tests: choice.registerFiniteEffect; currentFocus; paidAcquisitionThisAscend; registerFiniteEffect."
       ],
       "artMode": "scene",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
       "parentReviewPending": true,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed against the clean approved Alice reference: adult angular face, white/iris eyes, curly hair, gi, calm crossed legs and two hands preserved in the new pose. Empty brass payment tray, closed folder, thick ready-hand packet and exactly two separate fresh sheets are distinct. Compact transparent cutout, no haze, stage, text or extra limbs. Selected over the earlier versions for closer reference identity and compact 4:3 framing.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-011__art-v3.png"
     },
     {
       "id": "PF-K012",
@@ -51084,12 +51124,17 @@
         "Unverified schema extensions requiring explicit implementation and tests: allMarkedCardsPurchasedThisAscend; availableFaceUpMarketInstances; choice.markMarketCards; choice.registerFiniteEffect; markMarketCards; registerFiniteEffect."
       ],
       "artMode": "scene",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
       "parentReviewPending": true,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed against Bob's approved identity references: adult angular face, iris/white eyes, red/ivory/navy costume and clear two-arm/two-leg walking pose retained. Exactly two blank display folders, two purchase packets, three stepping slips and two fresh sheets are legible. Clean isolated alpha and localized shadows, no words, stage or anatomy defects.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-012__art-v1.png"
     },
     {
       "id": "PF-K013",
@@ -51200,7 +51245,12 @@
       "parentReviewPending": true,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Approved after browser compositing on light and dark backgrounds: clean alpha, localized natural shadows and no visible haze. Object-only folded coupon crane lifts one navy office chair with a rust sling; one discarded crumpled sheet is the counterweight. Tactile paper/felt, no people, lettering or extraneous stage. Initial RGB-preview haze concern was incorrect.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-013__art-v1.png"
     },
     {
       "id": "PF-K014",
@@ -51337,7 +51387,12 @@
       "parentReviewPending": true,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed against Alice's clean approved reference: angular adult face/eyes, hair, gi and two-arm/two-leg kneeling anatomy preserved. Bellows, detachable singed paper sleeve, two removed ember tabs, breathing cushion and one blank circular communicate the safety choice. Clean isolated alpha, no skin injury, extra limbs, haze, stage or text.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-014__art-v1.png"
     },
     {
       "id": "PF-K015",
@@ -51440,12 +51495,17 @@
         "Unverified schema extensions requiring explicit implementation and tests: choice.restrictActions; restrictActions."
       ],
       "artMode": "scene",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
       "parentReviewPending": true,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed against original Bob/dummy: adult face/eyes, costume, high palm and dummy identity preserved. Both feet now planted; low target removed. Two fresh sheets and a rust-tipped folded-paper swallow wait in the raised next-step tray. Clean alpha, no extra limbs, figures, stage or words.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-015__art-v1.png"
     },
     {
       "id": "PF-K016",
@@ -51563,7 +51623,12 @@
       "parentReviewPending": true,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed against anonymous-form reference: adult faceless paper identity, folds and limbs preserved. Exactly two visibly empty open hands, one empty navy weapons tray and three separate unheld fresh sheets express the free-Hand draw. Clean transparent silhouette, no weapon, text, extra character, limbs or stage.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-016__art-v1.png"
     },
     {
       "id": "PF-K017",
@@ -51672,12 +51737,17 @@
         "Unverified schema extensions requiring explicit implementation and tests: choice.exhaustChosenEquipment; choice.optionalEquipFromHand; exhaustChosenEquipment; optionalEquipFromHand."
       ],
       "artMode": "scene",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
       "parentReviewPending": true,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed against Bob's approved master: adult angular face and eyes, brown hair, red/ivory/navy costume and relaxed full-body two-arm/two-leg anatomy retained. Two unlettered separated-parts diagram sheets, one intact resting work glove on a hook and one ready paper ruler on a tray express equipment rest/draw/equip without damage or repair. Clean cutout, no words, stage or extra limbs.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-017__art-v1.png"
     },
     {
       "id": "PF-K018",
@@ -51789,12 +51859,17 @@
         "Needs numeric printed-Guard candidate filtering before play."
       ],
       "artMode": "instruction",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
       "parentReviewPending": true,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed against the faceless paper-form reference: tall upright posture, exact blank oval identity, folded ivory/teal/rust anatomy retained. Three fresh sheets are clear; a shield exhibit is filed under the clipped navy stack and one curled paper-edge tab reaches the opposing plain paperwork. Clean alpha, no text, human faces, bodily injury or extra limbs.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-018__art-v1.png"
     },
     {
       "id": "PF-K019",
@@ -51885,12 +51960,17 @@
         "Unverified schema extensions requiring explicit implementation and tests: choice.restrictActions; restrictActions."
       ],
       "artMode": "scene",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
       "parentReviewPending": true,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed against Alice's approved identity: adult angular face, iris/white eyes, curls and costume retained. Bored seated training pose has two arms/two legs; screen is entirely blank, three fresh sheets are offered, and two unused padded cues wait behind a closed navy gate. Clean alpha, no text, UI, extra figures, stage or anatomy errors.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-019__art-v1.png"
     },
     {
       "id": "PF-K020",
@@ -52016,12 +52096,17 @@
         "Unverified schema extensions requiring explicit implementation and tests: inspect selection/filter/remainder continuation."
       ],
       "artMode": "object",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
       "parentReviewPending": true,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed: object-only safety manual/paperwork wrapped in a visibly translucent slate-teal curled laminate sleeve. One fresh shield plus three ordinary candidate pages make four inspected cards; one separate crumpled shield is filed away. Matching tactile palette, folds and localized shadows, no people, words or stage.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-020__art-v1.png"
     },
     {
       "id": "PF-K021",
@@ -52157,12 +52242,17 @@
         "Unverified schema extensions requiring explicit implementation and tests: inspect selection/filter/remainder continuation; tempoSpentThisRound."
       ],
       "artMode": "scene",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
       "parentReviewPending": true,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed against Alice reference: adult face/iris eyes, curls, costume and complete two-arm/two-leg running stride retained. Reserved delivery envelope is ahead; two pages split in the forked paper tray and one used page sits beneath. Two physical lane dividers support the office-lane joke without a floor stage or initiative diagram. No words, extra limbs or other figures.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-021__art-v1.png"
     },
     {
       "id": "PF-K022",
@@ -52263,7 +52353,12 @@
       "parentReviewPending": true,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed against Bob's approved references: adult face/eyes, full costume and two-arm/two-leg anatomy retained. One old stapler descends through a physical trapdoor while one fresh teal binder rises on a paper accordion spring; Bob holds the blank approval folder and operates the lever. Compact structural sorting box, no broad display mat, words or extra people.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-022__art-v1.png"
     },
     {
       "id": "PF-K023",
@@ -52387,7 +52482,12 @@
       "parentReviewPending": true,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed against Alice/dummy reference: adult face/eyes, costumes, limbs and same square dummy preserved. Three distinct padded practice mitts form an ordered row on the meeting table, with three blank folders mirroring it. Composed guard and planning hand, clean transparent cutout, no text, injury, stage or extra limbs.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-023__art-v1.png"
     },
     {
       "id": "PF-K024",
@@ -52525,12 +52625,17 @@
         "Crumpled"
       ],
       "artMode": "scene",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
       "parentReviewPending": true,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed against Bob references: adult angular face, white/iris eyes, costume, polite bow and complete two-arm/two-leg anatomy preserved. Packet has two clean attachments; one crumpled attachment is offered to plain opposing paperwork, with a smooth replacement and unused rust folder separate. Matching layered style, clean alpha, no words, stage or extra figures.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-024__art-v1.png"
     },
     {
       "id": "PF-K025",

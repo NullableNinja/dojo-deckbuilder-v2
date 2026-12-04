@@ -30,5 +30,9 @@
   ],
   "holdReasons": {
     "ddb-atk-ppr-007__art-v2.png": "Gray background haze; corrected v3 is accepted."
+  },
+  "alphaInspectionPolicy": "For transparent PNGs, inspect actual browser composites on light and dark backgrounds. Generator previews can expose arbitrary RGB color beneath alpha-zero pixels; that invisible data is not visible haze and is not grounds for regeneration. Preserve original alpha.",
+  "inspectionCorrections": {
+    "2026-12-03-kata-011-013": "Initial preview haze judgment corrected after alpha pixel checks and light/dark browser composites passed."
   }
 }

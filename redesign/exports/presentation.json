@@ -821,10 +821,10 @@
       "retained": false,
       "parentReviewPending": false,
       "cardTypeForPlay": "Kata",
-      "artwork": null,
-      "artworkFile": null,
-      "framePng": null,
-      "comparisonPng": null,
+      "artwork": "/artwork/DDB-KAT-CORE-024.png",
+      "artworkFile": "artwork/DDB-KAT-CORE-024.png",
+      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-024__apology-with-attachments__new.png",
+      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-024__comparison.png",
       "sourceInternalId": "technique-deck-502-formal-apology-form",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -832,21 +832,11 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
           "value": 3,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -966,7 +956,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -2266,16 +2256,6 @@
         {
           "label": "BUY",
           "value": 4,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -3665,16 +3645,6 @@
           "label": "BUY",
           "value": 3,
           "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
-          "role": "buy"
         }
       ],
       "printedPowerLabel": null,
@@ -3797,8 +3767,8 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-007.png",
       "artworkFile": "artwork/DDB-KAT-CORE-007.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-007__bellows-in-the-breakroom__new.png",
+      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-007__comparison.png",
       "sourceInternalId": "techniques-kata-19-breath-control",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -3806,21 +3776,11 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
           "value": 4,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -3918,7 +3878,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -8453,8 +8413,8 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-004.png",
       "artworkFile": "artwork/DDB-KAT-CORE-004.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-004__capital-expenditure-hearing__new.png",
+      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-004__comparison.png",
       "sourceInternalId": "technique-deck-562-black-belt-budget-hearing",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -8462,21 +8422,11 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
           "value": 6,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -8584,7 +8534,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -15778,8 +15728,8 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-010.png",
       "artworkFile": "artwork/DDB-KAT-CORE-010.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-010__desktop-spring-cleaning__new.png",
+      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-010__comparison.png",
       "sourceInternalId": "techniques-kata-33-clean-slate-drill",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -15787,21 +15737,11 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
           "value": 3,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -15898,7 +15838,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -19363,10 +19303,10 @@
       "retained": false,
       "parentReviewPending": false,
       "cardTypeForPlay": "Kata",
-      "artwork": null,
-      "artworkFile": null,
-      "framePng": null,
-      "comparisonPng": null,
+      "artwork": "/artwork/DDB-KAT-CORE-014.png",
+      "artworkFile": "artwork/DDB-KAT-CORE-014.png",
+      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-014__emergency-oxygen-circular__new.png",
+      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-014__comparison.png",
       "sourceInternalId": "technique-deck-500-emergency-breathing-memorandum",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -19374,21 +19314,11 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
           "value": 3,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -20321,10 +20251,10 @@
       "retained": false,
       "parentReviewPending": false,
       "cardTypeForPlay": "Kata",
-      "artwork": null,
-      "artworkFile": null,
-      "framePng": null,
-      "comparisonPng": null,
+      "artwork": "/artwork/DDB-KAT-CORE-016.png",
+      "artworkFile": "artwork/DDB-KAT-CORE-016.png",
+      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-016__empty-hand-expense-account__new.png",
+      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-016__comparison.png",
       "sourceInternalId": "techniques-kata-23-empty-hand-form",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -20332,21 +20262,11 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
           "value": 4,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -21308,10 +21228,10 @@
       "retained": false,
       "parentReviewPending": false,
       "cardTypeForPlay": "Kata",
-      "artwork": null,
-      "artworkFile": null,
-      "framePng": null,
-      "comparisonPng": null,
+      "artwork": "/artwork/DDB-KAT-CORE-018.png",
+      "artworkFile": "artwork/DDB-KAT-CORE-018.png",
+      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-018__exhibit-a-excellent-posture__new.png",
+      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-018__comparison.png",
       "sourceInternalId": "technique-deck-501-exhibit-a-your-own-footwork",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -21319,21 +21239,11 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
           "value": 4,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -21431,7 +21341,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -21459,16 +21369,6 @@
         {
           "label": "BUY",
           "value": 4,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -22217,10 +22117,10 @@
       "retained": false,
       "parentReviewPending": false,
       "cardTypeForPlay": "Kata",
-      "artwork": null,
-      "artworkFile": null,
-      "framePng": null,
-      "comparisonPng": null,
+      "artwork": "/artwork/DDB-KAT-CORE-021.png",
+      "artworkFile": "artwork/DDB-KAT-CORE-021.png",
+      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-021__fast-lane-slow-paperwork__new.png",
+      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-021__comparison.png",
       "sourceInternalId": "techniques-kata-20-footwork-drill",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -22228,21 +22128,11 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
           "value": 3,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -22364,7 +22254,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -23878,16 +23768,6 @@
           "label": "BUY",
           "value": 3,
           "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
-          "role": "buy"
         }
       ],
       "printedPowerLabel": null,
@@ -24619,10 +24499,10 @@
       "retained": false,
       "parentReviewPending": false,
       "cardTypeForPlay": "Kata",
-      "artwork": null,
-      "artworkFile": null,
-      "framePng": null,
-      "comparisonPng": null,
+      "artwork": "/artwork/DDB-KAT-CORE-020.png",
+      "artworkFile": "artwork/DDB-KAT-CORE-020.png",
+      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-020__fold-the-safety-manual__new.png",
+      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-020__comparison.png",
       "sourceInternalId": "technique-deck-503-folding-rulebook-stance",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -24630,21 +24510,11 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
           "value": 4,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -24756,7 +24626,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -26358,10 +26228,10 @@
       "retained": false,
       "parentReviewPending": false,
       "cardTypeForPlay": "Kata",
-      "artwork": null,
-      "artworkFile": null,
-      "framePng": null,
-      "comparisonPng": null,
+      "artwork": "/artwork/DDB-KAT-CORE-022.png",
+      "artworkFile": "artwork/DDB-KAT-CORE-022.png",
+      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-022__form-27b-replace-the-problem__new.png",
+      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-022__comparison.png",
       "sourceInternalId": "techniques-kata-26-form-27b-administrative-fury",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -26369,21 +26239,11 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
           "value": 4,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -26478,10 +26338,10 @@
       "retained": false,
       "parentReviewPending": false,
       "cardTypeForPlay": "Kata",
-      "artwork": null,
-      "artworkFile": null,
-      "framePng": null,
-      "comparisonPng": null,
+      "artwork": "/artwork/DDB-KAT-CORE-023.png",
+      "artworkFile": "artwork/DDB-KAT-CORE-023.png",
+      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-023__form-82-c-scheduled-escalation__new.png",
+      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-023__comparison.png",
       "sourceInternalId": "technique-deck-504-form-82-c-controlled-escalation",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -26489,21 +26349,11 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
           "value": 5,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -26622,8 +26472,8 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-003.png",
       "artworkFile": "artwork/DDB-KAT-CORE-003.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-003__fortress-evacuation-drill__new.png",
+      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-003__comparison.png",
       "sourceInternalId": "techniques-kata-6-bassai-dai",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -26631,21 +26481,11 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
           "value": 5,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -26781,7 +26621,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -30806,10 +30646,10 @@
       "retained": false,
       "parentReviewPending": false,
       "cardTypeForPlay": "Kata",
-      "artwork": null,
-      "artworkFile": null,
-      "framePng": null,
-      "comparisonPng": null,
+      "artwork": "/artwork/DDB-KAT-CORE-013.png",
+      "artworkFile": "artwork/DDB-KAT-CORE-013.png",
+      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-013__industrial-coupon-origami__new.png",
+      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-013__comparison.png",
       "sourceInternalId": "technique-deck-552-coupon-stack-stance",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -30817,21 +30657,11 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
           "value": 3,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -34468,10 +34298,10 @@
       "retained": false,
       "parentReviewPending": false,
       "cardTypeForPlay": "Kata",
-      "artwork": null,
-      "artworkFile": null,
-      "framePng": null,
-      "comparisonPng": null,
+      "artwork": "/artwork/DDB-KAT-CORE-011.png",
+      "artworkFile": "artwork/DDB-KAT-CORE-011.png",
+      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-011__last-customer-meditation__new.png",
+      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-011__comparison.png",
       "sourceInternalId": "technique-deck-563-closing-time-concentration",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -34479,21 +34309,11 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
           "value": 4,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -34603,7 +34423,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -35662,16 +35482,6 @@
         {
           "label": "BUY",
           "value": 3,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -37011,16 +36821,6 @@
           "label": "BUY",
           "value": 4,
           "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
-          "role": "buy"
         }
       ],
       "printedPowerLabel": null,
@@ -37228,16 +37028,6 @@
         {
           "label": "BUY",
           "value": 3,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -37968,16 +37758,6 @@
           "label": "BUY",
           "value": 3,
           "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
-          "role": "buy"
         }
       ],
       "printedPowerLabel": null,
@@ -38439,16 +38219,6 @@
           "label": "BUY",
           "value": 4,
           "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
-          "role": "buy"
         }
       ],
       "printedPowerLabel": null,
@@ -38797,10 +38567,10 @@
       "retained": false,
       "parentReviewPending": false,
       "cardTypeForPlay": "Kata",
-      "artwork": null,
-      "artworkFile": null,
-      "framePng": null,
-      "comparisonPng": null,
+      "artwork": "/artwork/DDB-KAT-CORE-019.png",
+      "artworkFile": "artwork/DDB-KAT-CORE-019.png",
+      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-019__mandatory-training-video__new.png",
+      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-019__comparison.png",
       "sourceInternalId": "technique-deck-560-five-minute-training-montage",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -38808,21 +38578,11 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
           "value": 6,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -38900,7 +38660,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -39126,16 +38886,6 @@
         {
           "label": "BUY",
           "value": 3,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -39999,16 +39749,6 @@
           "label": "BUY",
           "value": 5,
           "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
-          "role": "buy"
         }
       ],
       "printedPowerLabel": null,
@@ -40596,16 +40336,6 @@
         {
           "label": "BUY",
           "value": 2,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -41770,8 +41500,8 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-009.png",
       "artworkFile": "artwork/DDB-KAT-CORE-009.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-009__night-shift-listening-form__new.png",
+      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-009__comparison.png",
       "sourceInternalId": "techniques-kata-14-chinto",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -41779,21 +41509,11 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
           "value": 4,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -41910,7 +41630,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -43137,16 +42857,6 @@
           "label": "BUY",
           "value": 3,
           "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
-          "role": "buy"
         }
       ],
       "printedPowerLabel": null,
@@ -43724,16 +43434,6 @@
         {
           "label": "BUY",
           "value": 3,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -47205,16 +46905,6 @@
           "label": "BUY",
           "value": 3,
           "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
-          "role": "buy"
         }
       ],
       "printedPowerLabel": null,
@@ -47686,16 +47376,6 @@
         {
           "label": "BUY",
           "value": 5,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -48370,16 +48050,6 @@
         {
           "label": "BUY",
           "value": 4,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -49259,16 +48929,6 @@
           "label": "BUY",
           "value": 3,
           "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
-          "role": "buy"
         }
       ],
       "printedPowerLabel": null,
@@ -49760,16 +49420,6 @@
         {
           "label": "BUY",
           "value": 4,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -50774,16 +50424,6 @@
         {
           "label": "BUY",
           "value": 2,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -52553,16 +52193,6 @@
           "label": "BUY",
           "value": 4,
           "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
-          "role": "buy"
         }
       ],
       "printedPowerLabel": null,
@@ -54172,10 +53802,10 @@
       "retained": false,
       "parentReviewPending": false,
       "cardTypeForPlay": "Kata",
-      "artwork": null,
-      "artworkFile": null,
-      "framePng": null,
-      "comparisonPng": null,
+      "artwork": "/artwork/DDB-KAT-CORE-017.png",
+      "artworkFile": "artwork/DDB-KAT-CORE-017.png",
+      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-017__read-the-exploded-diagram__new.png",
+      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-017__comparison.png",
       "sourceInternalId": "technique-deck-559-equipment-manual-mudra",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -54183,21 +53813,11 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
           "value": 4,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -54292,7 +53912,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -54739,16 +54359,6 @@
           "label": "BUY",
           "value": 4,
           "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
-          "role": "buy"
         }
       ],
       "printedPowerLabel": null,
@@ -55144,16 +54754,6 @@
         {
           "label": "BUY",
           "value": 5,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -58796,16 +58396,6 @@
           "label": "BUY",
           "value": 4,
           "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
-          "role": "buy"
         }
       ],
       "printedPowerLabel": null,
@@ -58940,16 +58530,6 @@
         {
           "label": "BUY",
           "value": 4,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -59430,16 +59010,6 @@
           "label": "BUY",
           "value": 4,
           "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
-          "role": "buy"
         }
       ],
       "printedPowerLabel": null,
@@ -59562,16 +59132,6 @@
         {
           "label": "BUY",
           "value": 3,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -62438,16 +61998,6 @@
         {
           "label": "BUY",
           "value": 4,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -66650,8 +66200,8 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-008.png",
       "artworkFile": "artwork/DDB-KAT-CORE-008.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-008__syncopated-paper-jam__new.png",
+      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-008__comparison.png",
       "sourceInternalId": "techniques-kata-24-broken-rhythm-drill",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -66659,21 +66209,11 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
           "value": 5,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -66770,7 +66310,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -68118,16 +67658,6 @@
         {
           "label": "BUY",
           "value": 4,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -72219,10 +71749,10 @@
       "retained": false,
       "parentReviewPending": false,
       "cardTypeForPlay": "Kata",
-      "artwork": null,
-      "artworkFile": null,
-      "framePng": null,
-      "comparisonPng": null,
+      "artwork": "/artwork/DDB-KAT-CORE-012.png",
+      "artworkFile": "artwork/DDB-KAT-CORE-012.png",
+      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-012__two-item-shopping-pilgrimage__new.png",
+      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-012__comparison.png",
       "sourceInternalId": "v20-kata-002-compliance-shopping-list",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -72230,21 +71760,11 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
           "value": 3,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -72355,7 +71875,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -73441,10 +72961,10 @@
       "retained": false,
       "parentReviewPending": false,
       "cardTypeForPlay": "Kata",
-      "artwork": null,
-      "artworkFile": null,
-      "framePng": null,
-      "comparisonPng": null,
+      "artwork": "/artwork/DDB-KAT-CORE-015.png",
+      "artworkFile": "artwork/DDB-KAT-CORE-015.png",
+      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-015__upwardly-mobile-swallow__new.png",
+      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-015__comparison.png",
       "sourceInternalId": "techniques-kata-17-empi",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -73452,21 +72972,11 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
           "value": 4,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -73555,7 +73065,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -74538,8 +74048,8 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-006.png",
       "artworkFile": "artwork/DDB-KAT-CORE-006.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-006__water-cooler-sidestep__new.png",
+      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-006__comparison.png",
       "sourceInternalId": "technique-deck-499-breakroom-mobility-drill",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -74547,21 +74057,11 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
           "value": 2,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],
@@ -74646,7 +74146,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -75657,16 +75157,6 @@
         {
           "label": "BUY",
           "value": 3,
-          "role": "buy"
-        },
-        {
-          "label": "RETIRE",
-          "value": 1,
-          "role": "utility"
-        },
-        {
-          "label": "PAYOUT",
-          "value": "FV + 1",
           "role": "buy"
         }
       ],

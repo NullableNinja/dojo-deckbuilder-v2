@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-KAT-CORE-013",
+  "file": "ddb-kat-core-013__art-v1.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-a03ed3be-6d28-4259-87b0-eb246ee58540.png",
+  "prompt": "Use case: style-transfer. Create an OBJECT-ONLY Paper-Fu illustration for Industrial Coupon Origami, using the supplied artwork ONLY to match its exact dimensional cut-paper/felt office materials, angular folds, muted ivory/slate-teal/rust/navy palette, paper grain and heavy soft contact shadows. Do not include Bob, a person, faces or the shredder from the reference. Main subject: one enormous blank ivory coupon sheet ingeniously folded into a small architectural lifting crane, complete with visibly continuous folded paper base, upright tower and a cantilevered folded-paper boom. A slim rust-paper sling from the boom lifts one comically heavy bulky navy-and-slate OFFICE CHAIR just a little off the ground. The chair has a thick paper/felt seat, back, armrests and caster base. At the opposite short end of the crane ONE discarded lightly crumpled ivory sheet sits in a small folded counterweight pocket. Clearly read as a coupon folded into improbable industrial lifting equipment, no machine or origami bird. Simple wide composition; all objects completely visible and separated. One small blank rust seal tab on the crane, no writing. True transparent alpha, no background, fog, halo, floor mat, broad platform, UI/card frame, lettering, numbers, prices, currency marks, arrows, faces, human hands or new characters. Keep heavy localized shadows directly beneath paper folds and props; no broad ambient glow.",
+  "references": [
+    "redesign/full-library/art/ddb-kat-core-010__art-v2.png"
+  ],
+  "generator": "included image_gen reference edit",
+  "inspection": "Approved after browser compositing on light and dark backgrounds: clean alpha, localized natural shadows and no visible haze. Object-only folded coupon crane lifts one navy office chair with a rust sling; one discarded crumpled sheet is the counterweight. Tactile paper/felt, no people, lettering or extraneous stage. Initial RGB-preview haze concern was incorrect.",
+  "alphaInspection": "redesign/combat-v3/alpha-inspection-2026-12-03-kata-011-013.png"
+}

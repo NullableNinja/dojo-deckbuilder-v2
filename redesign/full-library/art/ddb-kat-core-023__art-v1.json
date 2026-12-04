@@ -1,0 +1,11 @@
+{
+  "catalogId": "DDB-KAT-CORE-023",
+  "file": "ddb-kat-core-023__art-v1.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-22d1bc60-db84-4ec2-9b98-a3dbe5c9f036.png",
+  "prompt": "Use case: identity-preserve. Repose the exact approved Alice and square accordion-paper dummy into an absurd office practice-planning scene. Preserve Alice's adult angular brown face, white/brown-iris eyes, curls, teal/ivory gi, rust belt, shoes and proportions, and the dummy's square paper face, accordion body and brass clips. A narrow tan meeting table runs diagonally from Alice to that SAME dummy. Alice carefully arranges exactly THREE differently shaped padded practice mitts in a neat ordered row on the table: one round rust, one square navy, one narrow ivory. Her other hand stays in a composed open practice guard; exactly two arms and legs. At the far end a small orderly queue of THREE blank ivory folders mirrors the planned row. The joke is a perfectly scheduled office drill, no written agenda or actual injury. Complete compact 4:3 scene with all anatomy visible, same angular tactile cut-paper/felt, muted palette and substantial localized soft contact shadows. Transparent alpha, no broad floor stage/mat, glow, haze, room, numbers, arrows, words, diagrams/labels, UI/card frame, extra characters, limbs, toy/chibi anatomy, solid oval human eyes or glossy plastic.",
+  "references": [
+    "redesign/full-library/art/ddb-kat-core-003__art-v2.png"
+  ],
+  "generator": "included image_gen reference edit",
+  "inspection": "Viewed against Alice/dummy reference: adult face/eyes, costumes, limbs and same square dummy preserved. Three distinct padded practice mitts form an ordered row on the meeting table, with three blank folders mirroring it. Composed guard and planning hand, clean transparent cutout, no text, injury, stage or extra limbs."
+}

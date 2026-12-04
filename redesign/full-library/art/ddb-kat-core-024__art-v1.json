@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-KAT-CORE-024",
+  "file": "ddb-kat-core-024__art-v1.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-448f1794-6b38-47b8-983e-e8d8bbeb67df.png",
+  "prompt": "Use case: identity-preserve. Repose the exact adult Bob from the approved references into Apology With Attachments. Keep angular adult face, ivory/iris eyes, brown layered hair, red/ivory/navy gi, gray shoes, head/body proportions and tactile layered-paper identity. Bob leans forward in a polite small apologetic bow with a restrained sheepish half-smile. One hand holds an open blank ivory apology packet showing TWO clean fresh ivory attachments; his other hand offers ONE visibly crumpled ivory attachment toward a plain opposing tan paperwork stack with no face. Beside Bob one smooth replacement sheet remains ready, and a closed rust-red blank practice folder sits unused in a small out-tray. Exactly two arms and two legs, no other character. Make the smooth versus crumpled paperwork choice visually clear and funny, without writing. Compact complete 4:3 framing, muted palette, angular paper/felt folds, heavy localized soft shadows, genuinely transparent alpha. No broad stage/mat, background, haze/glow, text, numbers, symbols, arrows, UI/card frame, extra figures/limbs, chibi/toy head, solid oval eyes or glossy plastic.",
+  "references": [
+    "redesign/prototype/art/cast/bob-master-v1.png",
+    "redesign/full-library/art/ddb-kat-core-012__art-v1.png"
+  ],
+  "generator": "included image_gen reference edit",
+  "inspection": "Viewed against Bob references: adult angular face, white/iris eyes, costume, polite bow and complete two-arm/two-leg anatomy preserved. Packet has two clean attachments; one crumpled attachment is offered to plain opposing paperwork, with a smooth replacement and unused rust folder separate. Matching layered style, clean alpha, no words, stage or extra figures."
+}

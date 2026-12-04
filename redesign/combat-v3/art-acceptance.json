@@ -505,6 +505,258 @@
       "inspection": "Viewed against original: Bob's exact sprawl, two paper stacks, supporting ground hand, raised block and all adult cast anatomy retained. One small singed paper scrap on Alice's padded wrist marks conditional Scorch. Clean alpha, no injury, extra limbs or stage.",
       "method": "included image_gen reference edit",
       "provenance": "redesign/full-library/art/ddb-def-core-043__art-v2.json"
+    },
+    "DDB-KAT-CORE-004": {
+      "artFile": "ddb-kat-core-004__art-v2.png",
+      "modelArtIdentity": "81dba6ac4f67040eff7056abf67bb005b7c0ef8b6e62ce7094f044a0fb289faf",
+      "rawSha256": "9391dd3197a4c4e987b9d8c6d9487db0481545f0bde80620d1693fe5be23ba1b",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against the original: Bob's face, adult proportions, open hand, padded glove in purchasing envelope, brass stamp and three chairs remain intact. The deferred rust folder and one ivory rejected permit with a red bar are clearly added. Matching layered paper/felt style and clean transparent surround; no extra limbs, words, haze or display stage.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-004__art-v2.json"
+    },
+    "DDB-KAT-CORE-003": {
+      "artFile": "ddb-kat-core-003__art-v2.png",
+      "modelArtIdentity": "8e5af6bf3f98fdf5ccb9c253090ef82b8e6d1d42b6a10f3d4db9895f91733f3e",
+      "rawSha256": "e3923d0b8f9a4bcc92d412799ea295cfd0e7cf51faa0041eca279d8bf733221f",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against original: Alice's adult face, ivory/iris eyes, stance, costumes, hands and palm contact with the accordion dummy preserved. The dummy retains its open folded-armor seams, clips and small structural foot; broad display stage removed. Exactly two separate fresh ivory sheets and the safety cone remain on clean alpha, with no extra limbs or text.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-003__art-v2.json"
+    },
+    "DDB-KAT-CORE-006": {
+      "artFile": "ddb-kat-core-006__art-v2.png",
+      "modelArtIdentity": "630f7171d58d90608ca51fabc3da2f6c0bd4b2f03ff7f8fc5515c5b150394768",
+      "rawSha256": "cac21e248744f286b558553f2ff3ab27ca60237bd966a7e677af5ae49885c2f0",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against the original: Alice's angular adult face, eyes, hair, extended sidestep, hand positions, costume and six-cup pyramid remain intact. Broad teal display mat removed with clean alpha. The small two-level tray clearly has one reserved fresh sheet above and one used sheet beneath; no added character, anatomy drift, text or haze.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-006__art-v2.json"
+    },
+    "DDB-KAT-CORE-007": {
+      "artFile": "ddb-kat-core-007__art-v2.png",
+      "modelArtIdentity": "f258424251249c3956b45f8dac753f8848ff7a0d693a027f34c139b85914ec74",
+      "rawSha256": "f80ec7f566032ca0bda8bcd33af6401eef8b3f9f6deaac758845dda75347786b",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against the original: anonymous faceless paper form, exact bellows grip, stance and limbs, airflow strips and padded target retained. Two warm orange paper tabs replace the single output sheet. A small ivory/rust paper furnace box receives the folded red drill sheet at the stand foot. Clean alpha, no smoke, injury, new characters, stage or text.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-007__art-v2.json"
+    },
+    "DDB-KAT-CORE-008": {
+      "artFile": "ddb-kat-core-008__art-v2.png",
+      "modelArtIdentity": "2c6c45ea6b46cf45696e6d32732ff9aae74c3997ab3da4cf6ea1b32cfb1a7ca5",
+      "rawSha256": "dd814fb20a91d775249c08b30a0613aa7bdabd39604645a9b6d83458a88dde39",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against the original: Bob's adult face, eye structure, raised palm, low kick, costumes, exact dummy and its two target zones retained. Printer now emits three separate blank ivory sheets, with one crumpled used sheet in a small out-tray. Paper/felt style and genuine transparency match; no extra limbs, broad stage, haze or text.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-008__art-v2.json"
+    },
+    "DDB-KAT-CORE-009": {
+      "artFile": "ddb-kat-core-009__art-v2.png",
+      "modelArtIdentity": "9aff1acd2104554b2a09d0a29f6e3310ae2ecf3e55f774a08170c4b0bd2fcf26",
+      "rawSha256": "4ad06acf9553d2150b3047e63293106e9ed247d6f46ab66053384d447549e64f",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against the original: Alice's listening hand, raised knee, adult face/eyes, curls and costume are preserved with the same cabinet. Small shield folder intercepts a rust padded cue on the drawer, three fresh sheets sit above and one used sheet is filed inside. A compact blue spill marks the conditional Wet Floor. Clean alpha, no extra limbs, text or stage.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-009__art-v2.json"
+    },
+    "DDB-KAT-CORE-010": {
+      "artFile": "ddb-kat-core-010__art-v2.png",
+      "modelArtIdentity": "f7468e13fe7d102be52c2fa4e913619cb5aa97b691cbf6fe37e337c04928189a",
+      "rawSha256": "22ddb4d8d9f23a8ee9f0dd2948bbdaf5c5f3438496a2236aaec6094f696a3d27",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against original: Bob's crouch, adult face/eyes, costume, brush grip, two fresh sheets and shredder are preserved. The incoming Junk sheet is visibly crumpled, and a small navy ink bead with a wipe trail sits on a separate ivory paper patch. Matching tactile style, clean alpha and no extra limbs, lettering or display stage.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-010__art-v2.json"
+    },
+    "DDB-KAT-CORE-012": {
+      "artFile": "ddb-kat-core-012__art-v1.png",
+      "modelArtIdentity": "9234e15b06a4e35d28c6e0c2df556c95f848e2f57733f3b82bc7b707c89b7b7d",
+      "rawSha256": "88876974ccc0d70f194cd8362bd508c90511bf1737dda09fb20a49d47e1a32fb",
+      "nativeCanvas": {
+        "width": 1774,
+        "height": 887
+      },
+      "inspection": "Viewed against Bob's approved identity references: adult angular face, iris/white eyes, red/ivory/navy costume and clear two-arm/two-leg walking pose retained. Exactly two blank display folders, two purchase packets, three stepping slips and two fresh sheets are legible. Clean isolated alpha and localized shadows, no words, stage or anatomy defects.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-012__art-v1.json"
+    },
+    "DDB-KAT-CORE-014": {
+      "artFile": "ddb-kat-core-014__art-v1.png",
+      "modelArtIdentity": "fad03bd90cdfda766efb5e66fb47ae0580366b93dcd2c6b22687c2944c99a788",
+      "rawSha256": "3ba6837b2d76221ab79053e3811b827ea46da48ea95c51303ce07edf5cca2156",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against Alice's clean approved reference: angular adult face/eyes, hair, gi and two-arm/two-leg kneeling anatomy preserved. Bellows, detachable singed paper sleeve, two removed ember tabs, breathing cushion and one blank circular communicate the safety choice. Clean isolated alpha, no skin injury, extra limbs, haze, stage or text.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-014__art-v1.json"
+    },
+    "DDB-KAT-CORE-011": {
+      "artFile": "ddb-kat-core-011__art-v3.png",
+      "modelArtIdentity": "864b5a9a83e11e651f6aaa0a85dae91d7c716742b726d3fd348930fccf31e59a",
+      "rawSha256": "023c96352ea562c2bc3842ac6b9d5af63c6b1f21c5f460c7cfc0c035d3e6b02b",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against the clean approved Alice reference: adult angular face, white/iris eyes, curly hair, gi, calm crossed legs and two hands preserved in the new pose. Empty brass payment tray, closed folder, thick ready-hand packet and exactly two separate fresh sheets are distinct. Compact transparent cutout, no haze, stage, text or extra limbs. Selected over the earlier versions for closer reference identity and compact 4:3 framing.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-011__art-v3.json"
+    },
+    "DDB-KAT-CORE-013": {
+      "artFile": "ddb-kat-core-013__art-v1.png",
+      "modelArtIdentity": "53a1bdfe4928433d83eb132750e9dac9b168b713d06b076cfaf80d8785b4c068",
+      "rawSha256": "adb2f2ce8ae101de904def4e2f2ce0d823bf3a3d9da910630b91872ff35c2a09",
+      "nativeCanvas": {
+        "width": 1536,
+        "height": 1024
+      },
+      "inspection": "Approved after browser compositing on light and dark backgrounds: clean alpha, localized natural shadows and no visible haze. Object-only folded coupon crane lifts one navy office chair with a rust sling; one discarded crumpled sheet is the counterweight. Tactile paper/felt, no people, lettering or extraneous stage. Initial RGB-preview haze concern was incorrect.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-013__art-v1.json"
+    },
+    "DDB-KAT-CORE-015": {
+      "artFile": "ddb-kat-core-015__art-v1.png",
+      "modelArtIdentity": "cc5fa16a030a382c8c0e55181ddf05a1059a58e081d667b6b2708f95ee214510",
+      "rawSha256": "818139552175c86b4a6eb75b309baef57d44368cdd4941474ccd168360173145",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against original Bob/dummy: adult face/eyes, costume, high palm and dummy identity preserved. Both feet now planted; low target removed. Two fresh sheets and a rust-tipped folded-paper swallow wait in the raised next-step tray. Clean alpha, no extra limbs, figures, stage or words.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-015__art-v1.json"
+    },
+    "DDB-KAT-CORE-016": {
+      "artFile": "ddb-kat-core-016__art-v1.png",
+      "modelArtIdentity": "c01605a7d3a5132db4852e495b6b2c58c6ba2af4cb46cdc32a47ca2a60394313",
+      "rawSha256": "beef84ec7b47e6949c73bc2341cf2f290107fb6c3c1f4dbfdff186cf264aa8d6",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against anonymous-form reference: adult faceless paper identity, folds and limbs preserved. Exactly two visibly empty open hands, one empty navy weapons tray and three separate unheld fresh sheets express the free-Hand draw. Clean transparent silhouette, no weapon, text, extra character, limbs or stage.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-016__art-v1.json"
+    },
+    "DDB-KAT-CORE-017": {
+      "artFile": "ddb-kat-core-017__art-v1.png",
+      "modelArtIdentity": "b18e8b93e399123ff3d04b7b1c2f73699ac243c83cb3f24fda56ab8b3af11b2e",
+      "rawSha256": "37d2d3245d7fc9489f57a7f922f8e5742badf2f2711c2197d217edb2a0abc4e9",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against Bob's approved master: adult angular face and eyes, brown hair, red/ivory/navy costume and relaxed full-body two-arm/two-leg anatomy retained. Two unlettered separated-parts diagram sheets, one intact resting work glove on a hook and one ready paper ruler on a tray express equipment rest/draw/equip without damage or repair. Clean cutout, no words, stage or extra limbs.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-017__art-v1.json"
+    },
+    "DDB-KAT-CORE-018": {
+      "artFile": "ddb-kat-core-018__art-v1.png",
+      "modelArtIdentity": "59b222908bda6043c10c505e6c87d9be5a997b8a11a56bfcc7adc2ddc9f6269d",
+      "rawSha256": "a8987be6f92a756364646c375fcbacf280f383f3b6a57ae546b7511c3c5860c2",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against the faceless paper-form reference: tall upright posture, exact blank oval identity, folded ivory/teal/rust anatomy retained. Three fresh sheets are clear; a shield exhibit is filed under the clipped navy stack and one curled paper-edge tab reaches the opposing plain paperwork. Clean alpha, no text, human faces, bodily injury or extra limbs.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-018__art-v1.json"
+    },
+    "DDB-KAT-CORE-019": {
+      "artFile": "ddb-kat-core-019__art-v1.png",
+      "modelArtIdentity": "d8bfc745bba29d4f2559d30aa300279a20df50969c04be1d21645a5f5a701190",
+      "rawSha256": "79806fb69fc68f8ae5ed28ac204bc3cadab61269d954cfb4b960a3ab5bad61c2",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against Alice's approved identity: adult angular face, iris/white eyes, curls and costume retained. Bored seated training pose has two arms/two legs; screen is entirely blank, three fresh sheets are offered, and two unused padded cues wait behind a closed navy gate. Clean alpha, no text, UI, extra figures, stage or anatomy errors.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-019__art-v1.json"
+    },
+    "DDB-KAT-CORE-020": {
+      "artFile": "ddb-kat-core-020__art-v1.png",
+      "modelArtIdentity": "3886997f3bb2675ead2b3688b58cc3145af52060ba6633e5d438d7be6f1590ac",
+      "rawSha256": "00ae975f347abedef5ebac6c9fc0cc7917684d3d692c0bbea5135f2fd2bd6324",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed: object-only safety manual/paperwork wrapped in a visibly translucent slate-teal curled laminate sleeve. One fresh shield plus three ordinary candidate pages make four inspected cards; one separate crumpled shield is filed away. Matching tactile palette, folds and localized shadows, no people, words or stage.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-020__art-v1.json"
+    },
+    "DDB-KAT-CORE-021": {
+      "artFile": "ddb-kat-core-021__art-v1.png",
+      "modelArtIdentity": "8513e3012f432f2c27c7a35451735514896e16ce0f8bc985826289fc6eadec7c",
+      "rawSha256": "50599b4a3b9a8773444c29965be84e3e9d95b916ef203e6dd9a45b4cb9c2f1ae",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against Alice reference: adult face/iris eyes, curls, costume and complete two-arm/two-leg running stride retained. Reserved delivery envelope is ahead; two pages split in the forked paper tray and one used page sits beneath. Two physical lane dividers support the office-lane joke without a floor stage or initiative diagram. No words, extra limbs or other figures.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-021__art-v1.json"
+    },
+    "DDB-KAT-CORE-022": {
+      "artFile": "ddb-kat-core-022__art-v1.png",
+      "modelArtIdentity": "290eff8afa17f9842df9d80a13e374c85e7ee5f297951b6ff43054178b0176e5",
+      "rawSha256": "79cda17b24de94045275d3b577babec88a329b4b04862680e5391a67ea43306a",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against Bob's approved references: adult face/eyes, full costume and two-arm/two-leg anatomy retained. One old stapler descends through a physical trapdoor while one fresh teal binder rises on a paper accordion spring; Bob holds the blank approval folder and operates the lever. Compact structural sorting box, no broad display mat, words or extra people.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-022__art-v1.json"
+    },
+    "DDB-KAT-CORE-023": {
+      "artFile": "ddb-kat-core-023__art-v1.png",
+      "modelArtIdentity": "079ac4b22e055a2da14935ecb5df5ff1b97680241a9b8519ccc0135874a09575",
+      "rawSha256": "cbfb6990bc11d8e93cd432c96a37ccfc7382f6780e90baa1195ec7dc5adec8b8",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against Alice/dummy reference: adult face/eyes, costumes, limbs and same square dummy preserved. Three distinct padded practice mitts form an ordered row on the meeting table, with three blank folders mirroring it. Composed guard and planning hand, clean transparent cutout, no text, injury, stage or extra limbs.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-023__art-v1.json"
+    },
+    "DDB-KAT-CORE-024": {
+      "artFile": "ddb-kat-core-024__art-v1.png",
+      "modelArtIdentity": "f3aad4842a7254d7f1d90e9c6296da38815f718122a6635149e37b8516f0cad4",
+      "rawSha256": "2e1fee002601ae318d2cba93d6bc1deb9c67db221f487f6668dda2733ed626e2",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against Bob references: adult angular face, white/iris eyes, costume, polite bow and complete two-arm/two-leg anatomy preserved. Packet has two clean attachments; one crumpled attachment is offered to plain opposing paperwork, with a smooth replacement and unused rust folder separate. Matching layered style, clean alpha, no words, stage or extra figures.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-024__art-v1.json"
     }
   },
   "rejectedStyleExamples": {

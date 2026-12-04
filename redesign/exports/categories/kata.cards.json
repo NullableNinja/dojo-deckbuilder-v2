@@ -3,7 +3,7 @@
   "cards": [
     {
       "id": "technique-deck-502-formal-apology-form",
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-024.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -535,7 +535,7 @@
     },
     {
       "id": "technique-deck-500-emergency-breathing-memorandum",
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-014.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -619,7 +619,7 @@
       "stats": {
         "Value": "—"
       },
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-016.png",
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-016",
@@ -652,7 +652,7 @@
     },
     {
       "id": "technique-deck-501-exhibit-a-your-own-footwork",
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-018.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -795,7 +795,7 @@
       "stats": {
         "Value": "—"
       },
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-021.png",
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-021",
@@ -888,7 +888,7 @@
     },
     {
       "id": "technique-deck-503-folding-rulebook-stance",
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-020.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -972,7 +972,7 @@
       "stats": {
         "Value": "—"
       },
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-022.png",
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-022",
@@ -1005,7 +1005,7 @@
     },
     {
       "id": "technique-deck-504-form-82-c-controlled-escalation",
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-023.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -1239,7 +1239,7 @@
     },
     {
       "id": "technique-deck-552-coupon-stack-stance",
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-013.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -1357,7 +1357,7 @@
     },
     {
       "id": "technique-deck-563-closing-time-concentration",
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-011.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -1710,7 +1710,7 @@
     },
     {
       "id": "technique-deck-560-five-minute-training-montage",
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-019.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -2593,7 +2593,7 @@
     },
     {
       "id": "technique-deck-559-equipment-manual-mudra",
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-017.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -3673,7 +3673,7 @@
       "stats": {
         "Value": "—"
       },
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-012.png",
       "sourceSheet": "v2.0 Belt Support",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-012",
@@ -3730,7 +3730,7 @@
       "stats": {
         "Value": "—"
       },
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-015.png",
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-015",

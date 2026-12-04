@@ -1,0 +1,11 @@
+{
+  "catalogId": "DDB-KAT-CORE-016",
+  "file": "ddb-kat-core-016__art-v1.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-eb31bcfe-0fd3-4acd-894f-ac998202000e.png",
+  "prompt": "Use case: identity-preserve. Repose ONLY the same anonymous faceless ivory paper training form from this reference for Empty-Hand Expense Account. Preserve its blank oval head, adult body proportions, angular ivory folded-paper uniform, slate-teal joints and rust underlayers. Remove the bellows, target stand, furnace, airflow and all old props. The form stands with exactly two open empty hands, palms up and clearly holding NOTHING, over one completely empty navy weapons tray. THREE separate fresh blank ivory sheets float above the center of the tray, visibly not held in either hand. No weapons anywhere. Same tactile cut paper/felt, muted materials and deep shadows only BETWEEN paper layers. Full-body complete 4:3 composition, generous but compact framing, truly transparent alpha outside hard object silhouettes. No exterior glow, haze, backdrop, floor mat, broad platform, external cast shadow, text, icons, numbers, UI/card frame, faces, eyes, Bob, Alice, new figures, extra limbs or glossy toy rendering.",
+  "references": [
+    "redesign/full-library/art/ddb-kat-core-007__art-v2.png"
+  ],
+  "generator": "included image_gen reference edit",
+  "inspection": "Viewed against anonymous-form reference: adult faceless paper identity, folds and limbs preserved. Exactly two visibly empty open hands, one empty navy weapons tray and three separate unheld fresh sheets express the free-Hand draw. Clean transparent silhouette, no weapon, text, extra character, limbs or stage."
+}

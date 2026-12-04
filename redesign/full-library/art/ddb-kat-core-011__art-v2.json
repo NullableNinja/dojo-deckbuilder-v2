@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-KAT-CORE-011",
+  "file": "ddb-kat-core-011__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-5f0197c3-7ddd-4ca3-bade-aab1fc1fa4fe.png",
+  "prompt": "Use case: background-extraction. ONLY remove the background from this exact image. Keep the seated Alice, every paper fold, face, hair, expression, eye construction, proportions, two arms/two crossed legs, costume, empty brass tray, closed tan folder, teal paper tray, thick blank packet and exactly two tall blank extra sheets EXACTLY UNCHANGED. The existing image has an unwanted broad gray/brown/teal GLOW or FOG across its background. Erase ALL of that colored haze to true fully transparent alpha, including between Alice and the papers, above and behind her hair, around the tall sheets and all large empty areas. Do not retain the glow as a shadow. Only tiny soft contact shadows immediately beneath solid objects may remain. Clean hard paper silhouettes with natural antialiasing, no halo, no replacement backdrop, no floor surface, no gradients, no white/gray/checkerboard painted into the image. Do not redraw, re-pose, recolor or resize ANY character or prop; this is a strict transparent-cutout correction only. No text, added props or card frame.",
+  "references": [
+    "redesign/full-library/art/ddb-kat-core-011__art-v1.png"
+  ],
+  "generator": "included image_gen reference edit",
+  "inspection": "Approved after browser compositing on light and dark backgrounds: clean alpha without visible haze. Alice's adult angular face, eyes, hair, calm cross-legged pose, empty payment tray, closed folder, thick packet and exactly two extra sheets match the design. No extra limbs, text or stage. Initial preview-only haze concern was incorrect.",
+  "alphaInspection": "redesign/combat-v3/alpha-inspection-2026-12-03-kata-011-013.png"
+}

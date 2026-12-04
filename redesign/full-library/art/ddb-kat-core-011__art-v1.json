@@ -1,0 +1,13 @@
+{
+  "catalogId": "DDB-KAT-CORE-011",
+  "file": "ddb-kat-core-011__art-v1.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-137d415e-dc6b-4a81-8797-6fb9c34b13bb.png",
+  "prompt": "Use case: identity-preserve. Repose the exact card-only performer Alice from reference 1 into a composed cross-legged seated meditation pose for Last Customer Meditation. Reference 1 is the identity/costume/proportion anchor; reference 2 supplies the exact finished card-illustration paper/felt material, muted colors and clean isolated cutout finish. Preserve her adult angular brown face, restrained confident expression, layered dark curly high hair, eye whites with brown irises, established head-to-body ratio, teal trousers/outer sleeves, ivory folded gi and rust belt. She has exactly two arms, hands calmly resting on her knees, exactly two crossed legs with visible gray shoes, eyes gently lowered but not solid black cartoon ovals. Beside her is a visibly EMPTY small brass payment tray and one CLOSED tan purchase folder with a rust corner tab. Behind that folder place a thick upright ready-hand packet of blank ivory sheets, with exactly two additional separate fresh blank sheets leaning behind it. The absurd joke is serene zero-budget meditation after buying the last office item. Use angular layered paper folds, restrained paper grain, dimensional soft contact shadows and the exact established non-chibi adult character style. Wide complete composition on truly transparent alpha. Remove the glow/backdrop from the cast-master reference; no broad felt ground stage, floor disk, haze, text, currency symbols, numerals, letters, icons, card frame, UI, extra characters, extra limbs, baby face or glossy toy rendering.",
+  "references": [
+    "redesign/prototype/art/cast/alice-master-v1.png",
+    "redesign/full-library/art/ddb-kat-core-009__art-v1.png"
+  ],
+  "generator": "included image_gen reference edit",
+  "inspection": "Unselected earlier version. Initial haze concern was incorrect: RGB colors under alpha-zero pixels were exposed by the generator preview. Browser composites of the matching v2 show clean transparency; preserve this source for provenance.",
+  "alphaInspection": "redesign/combat-v3/alpha-inspection-2026-12-03-kata-011-013.png"
+}

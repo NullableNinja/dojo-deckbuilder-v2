@@ -30,7 +30,7 @@ export const cardStats = c => {
   if(c.type==='Consumable')return [{label:'DRAW',value:3,role:'buy'},{label:'CRASH',value:'-1',role:'utility'}];
   if(c.type==='Learned Combo')return [{label:'STEPS',value:3,role:'power'},{label:'LIMIT',value:'1 / turn',role:'combo'}];
   if(c.id==='PF-P06')return [{label:'LOOK',value:4,role:'buy'},{label:'TAKE MAX',value:2,role:'zone'}];
-  return [{label:'RETIRE',value:1,role:'utility'},{label:'PAYOUT',value:'FV + 1',role:'buy'}];
+  return [];
 };
 
 export const cardFront = c => {

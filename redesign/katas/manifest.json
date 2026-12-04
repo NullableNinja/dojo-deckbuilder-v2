@@ -7,8 +7,8 @@
   "existing": 62,
   "candidates": 6,
   "retunesIncluded": 6,
-  "completedArtwork": 3,
-  "pendingFreshIllustrations": 65,
+  "completedArtwork": 24,
+  "pendingFreshIllustrations": 44,
   "artifactStatus": "Work in progress; authored designs shown separately from missing illustrations and unexported PNGs",
   "canonical": {
     "remote": "https://github.com/NullableNinja/dojo-deckbuilder.git",
@@ -321,7 +321,7 @@
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
       "pngReady": true,
-      "renderFingerprint": "d66f13d75edbfa6b32ec0bcdbc19321c498344593cb8c5b9b31e3eaaaffc10c9",
+      "renderFingerprint": "d7d736b3c849f325b00be902776750b78a5c4066bee839add07cd3f945df39f0",
       "baselineReady": true
     },
     {
@@ -367,7 +367,7 @@
         ],
         "triggerLabel": "YELL",
         "limitLabel": "TWO ARMOR SEAMS / PLAY 1 PER TURN",
-        "artFile": "ddb-kat-core-003__art-v1.png",
+        "artFile": "ddb-kat-core-003__art-v2.png",
         "artBrief": "Alice practices a fortress evacuation against the square paper dummy. Two separate narrow armor seams open beside a choice of one or two fresh evacuation sheets. Keep the approved silhouettes, ivory, teal, rust felt and layered paper shadows; no UI or lettering.",
         "artCastIds": [
           "ILL-ALICE",
@@ -495,12 +495,17 @@
           "Crumpled"
         ],
         "artMode": "scene",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
         "parentReviewPending": false,
         "reviewStatus": "Individually authored urgent snapshot; parent review pending",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed against original: Alice's adult face, ivory/iris eyes, stance, costumes, hands and palm contact with the accordion dummy preserved. The dummy retains its open folded-armor seams, clips and small structural foot; broad display stage removed. Exactly two separate fresh ivory sheets and the safety cone remain on clean alpha, with no extra limbs or text.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-kat-core-003__art-v2.png"
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-003_Bassai_Dai.webp",
       "originalImageSha256": "0c9e179851ce02fce362d20c6969d641b7878a9111dd623a118dcbb0372a7248",
@@ -508,11 +513,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-003__fortress-evacuation-drill__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-003__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "a83e66f6cf21f4b62f18729d628cabf7e33886697b4b1258de970d8fe034a624",
       "baselineReady": true
     },
     {
@@ -558,7 +563,7 @@
         ],
         "triggerLabel": "YELL",
         "limitLabel": "DEFER THE ATTACK BUDGET / PLAY 1 PER TURN",
-        "artFile": "ddb-kat-core-004__art-v1.png",
+        "artFile": "ddb-kat-core-004__art-v2.png",
         "artBrief": "Keep Bob and the budget-hearing props; show a deferred red Attack folder and a single blank rejected permit alongside the purchasing packet.",
         "artCastIds": [
           "ILL-BOB"
@@ -655,12 +660,17 @@
           "Unverified schema extensions requiring explicit implementation and tests: choice.restrictActions; restrictActions."
         ],
         "artMode": "scene",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
         "parentReviewPending": false,
         "reviewStatus": "Individually authored urgent snapshot; parent review pending",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed against the original: Bob's face, adult proportions, open hand, padded glove in purchasing envelope, brass stamp and three chairs remain intact. The deferred rust folder and one ivory rejected permit with a red bar are clearly added. Matching layered paper/felt style and clean transparent surround; no extra limbs, words, haze or display stage.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-kat-core-004__art-v2.png"
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-004_Black_Belt_Budget_Hearing.webp",
       "originalImageSha256": "c7f83e745edb7bff4407c55c7455352debd630840d36a8736c0ec9503343b02e",
@@ -668,11 +678,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-004__capital-expenditure-hearing__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-004__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "fa62a969b0bef1ba3924e53092653db75ff1183c55fc3aa3ceb844d4a4a53355",
       "baselineReady": true
     },
     {
@@ -840,7 +850,7 @@
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
       "pngReady": true,
-      "renderFingerprint": "690f86f4b324e458b8d5116d7a5e46a9f2dd759c2ea02dcc708721e595201f92",
+      "renderFingerprint": "31d603b212c09ad494a8a4be01d5ecd178206a7f6fd7bdd0ee18d38bb5d40c24",
       "baselineReady": true
     },
     {
@@ -886,7 +896,7 @@
         ],
         "triggerLabel": "YELL",
         "limitLabel": "RESERVE TOMORROW'S STEP / PLAY 1 PER TURN",
-        "artFile": "ddb-kat-core-006__art-v1.png",
+        "artFile": "ddb-kat-core-006__art-v2.png",
         "artBrief": "Keep Alice sidestepping the water cooler; show a reserved fresh sheet waiting on a raised next-step tray, with one used sheet filed underneath.",
         "artCastIds": [
           "ILL-ALICE"
@@ -960,12 +970,17 @@
           "Any Equipment movement or retrieval preserves hidden condition and readiness. No Scrap retrieval, automatic repair, durability reset or fresh use allowance is granted."
         ],
         "artMode": "scene",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
         "parentReviewPending": false,
         "reviewStatus": "Individually authored urgent snapshot; parent review pending",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed against the original: Alice's angular adult face, eyes, hair, extended sidestep, hand positions, costume and six-cup pyramid remain intact. Broad teal display mat removed with clean alpha. The small two-level tray clearly has one reserved fresh sheet above and one used sheet beneath; no added character, anatomy drift, text or haze.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-kat-core-006__art-v2.png"
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-006_Breakroom_Mobility_Drill.webp",
       "originalImageSha256": "8817fea589350b9df1a7d0e42fce111f623bc281b8a90e8d112a2130539780b0",
@@ -973,11 +988,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-006__water-cooler-sidestep__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-006__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "ad14e727a3b4c81a2359a9a5b6fc3cf66749dfc6fb86c1b6d618f4c7eb253737",
       "baselineReady": true
     },
     {
@@ -1023,7 +1038,7 @@
         ],
         "triggerLabel": "YELL",
         "limitLabel": "FEED THE BELLOWS / PLAY 1 PER TURN",
-        "artFile": "ddb-kat-core-007__art-v1.png",
+        "artFile": "ddb-kat-core-007__art-v2.png",
         "artBrief": "Use only the anonymous paper form operating breakroom bellows; feed a red drill sheet into a safe paper furnace and send two warm ember tabs toward an empty target stack.",
         "artCastIds": [
           "ILL-FORM"
@@ -1110,12 +1125,17 @@
           "Needs Flow preparation scoped to the next actual Attack and the shared Flow allowance."
         ],
         "artMode": "instruction",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
         "parentReviewPending": false,
         "reviewStatus": "Individually authored urgent snapshot; parent review pending",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed against the original: anonymous faceless paper form, exact bellows grip, stance and limbs, airflow strips and padded target retained. Two warm orange paper tabs replace the single output sheet. A small ivory/rust paper furnace box receives the folded red drill sheet at the stand foot. Clean alpha, no smoke, injury, new characters, stage or text.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-kat-core-007__art-v2.png"
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-007_Breath_Control.webp",
       "originalImageSha256": "b22ef91fcd47ecc16da7b2ac18c63fe117370d751c59befe4d7ea9dcaaf6d2c2",
@@ -1123,11 +1143,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-007__bellows-in-the-breakroom__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-007__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "5d18ae70812d03e6a786ce52fac0895adda4930c9aaacecefebd5c0f1b6e7577",
       "baselineReady": true
     },
     {
@@ -1173,7 +1193,7 @@
         ],
         "triggerLabel": "YELL",
         "limitLabel": "CHANGE THE RHYTHM / PLAY 1 PER TURN",
-        "artFile": "ddb-kat-core-008__art-v1.png",
+        "artFile": "ddb-kat-core-008__art-v2.png",
         "artBrief": "Bob changes from a high to a low practice cue against the same square dummy. Three blank fresh sheets fan out and one falls into an out-tray, showing the change of rhythm. Red, navy, ivory, teal felt and deep soft paper shadows; no text.",
         "artCastIds": [
           "ILL-BOB",
@@ -1259,12 +1279,17 @@
           "Unverified schema extensions requiring explicit implementation and tests: choice.registerFiniteEffect; previousAttackSameFighterDifferentZone; registerFiniteEffect."
         ],
         "artMode": "scene",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
         "parentReviewPending": false,
         "reviewStatus": "Individually authored urgent snapshot; parent review pending",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed against the original: Bob's adult face, eye structure, raised palm, low kick, costumes, exact dummy and its two target zones retained. Printer now emits three separate blank ivory sheets, with one crumpled used sheet in a small out-tray. Paper/felt style and genuine transparency match; no extra limbs, broad stage, haze or text.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-kat-core-008__art-v2.png"
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-008_Broken_Rhythm_Drill.webp",
       "originalImageSha256": "8797ab7d2671f97296a8ddf02bb6df16d1a99a8bb7f529990bd80564e72a922a",
@@ -1272,11 +1297,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-008__syncopated-paper-jam__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-008__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "631cbec93a3d06b760a94ebb0a67cf855873864960ac6bcbb266cfffd4fdda6f",
       "baselineReady": true
     },
     {
@@ -1322,7 +1347,7 @@
         ],
         "triggerLabel": "YELL",
         "limitLabel": "LISTEN FOR THE BLOCK / PLAY 1 PER TURN",
-        "artFile": "ddb-kat-core-009__art-v1.png",
+        "artFile": "ddb-kat-core-009__art-v2.png",
         "artBrief": "Alice listens beside a night-shift desk. A shield-shaped folder catches one padded incoming cue; three clean sheets wait beside a small glossy floor spill, with one sheet filed away. Ivory, teal, rust paper and felt; no written notation.",
         "artCastIds": [
           "ILL-ALICE"
@@ -1431,12 +1456,17 @@
           "Wet Floor"
         ],
         "artMode": "scene",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
         "parentReviewPending": false,
         "reviewStatus": "Individually authored urgent snapshot; parent review pending",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed against the original: Alice's listening hand, raised knee, adult face/eyes, curls and costume are preserved with the same cabinet. Small shield folder intercepts a rust padded cue on the drawer, three fresh sheets sit above and one used sheet is filed inside. A compact blue spill marks the conditional Wet Floor. Clean alpha, no extra limbs, text or stage.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-kat-core-009__art-v2.png"
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-009_Chinto.webp",
       "originalImageSha256": "9a9168a395856cfe009fb008d0428825dec19f7420644280cb30ad5922493384",
@@ -1444,11 +1474,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-009__night-shift-listening-form__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-009__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "4789b4b646b5c6b77f051c24d2d33abbd5c78d5b089fc6709dc7544c1b5dae72",
       "baselineReady": true
     },
     {
@@ -1494,7 +1524,7 @@
         ],
         "triggerLabel": "YELL",
         "limitLabel": "CLEAR THE DESK / PLAY 1 PER TURN",
-        "artFile": "ddb-kat-core-010__art-v1.png",
+        "artFile": "ddb-kat-core-010__art-v2.png",
         "artBrief": "Bob clears one crumpled Junk sheet into a shredder and receives two clean sheets; a single dark ink bead is wiped from a paper practice mat. Existing red, navy, ivory palette and layered felt shadows; no text.",
         "artCastIds": [
           "ILL-BOB"
@@ -1583,12 +1613,17 @@
           "Ink Blot"
         ],
         "artMode": "scene",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
         "parentReviewPending": false,
         "reviewStatus": "Individually authored urgent snapshot; parent review pending",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed against original: Bob's crouch, adult face/eyes, costume, brush grip, two fresh sheets and shredder are preserved. The incoming Junk sheet is visibly crumpled, and a small navy ink bead with a wipe trail sits on a separate ivory paper patch. Matching tactile style, clean alpha and no extra limbs, lettering or display stage.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-kat-core-010__art-v2.png"
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-010_Clean_Slate_Drill.webp",
       "originalImageSha256": "c1a090ec718a90315000aa66d165f1574711921c2942abba3ff31f626f59ca9b",
@@ -1619,11 +1654,11 @@
         "proposalStatus": "retune candidate",
         "reviewDisposition": "carry to playtest; not approved"
       },
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "f4fc8ddf9bd898f2f0201e3bf97faf6eea817f25e4a82fca3b21bc86295ebe7a",
       "baselineReady": true
     },
     {
@@ -1668,7 +1703,7 @@
         ],
         "triggerLabel": "YELL",
         "limitLabel": "SPEND THE LAST FOCUS / PLAY 1 PER TURN",
-        "artFile": "ddb-kat-core-011__art-v1.png",
+        "artFile": "ddb-kat-core-011__art-v3.png",
         "artBrief": "Alice meditates beside an empty brass payment tray and a closed purchase folder. Two fresh blank sheets wait behind a taller next-hand packet. Ivory and teal paper, rust accents, soft felt shadows; no currency signs or numerals.",
         "artCastIds": [
           "ILL-ALICE"
@@ -1767,12 +1802,17 @@
           "Unverified schema extensions requiring explicit implementation and tests: choice.registerFiniteEffect; currentFocus; paidAcquisitionThisAscend; registerFiniteEffect."
         ],
         "artMode": "scene",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
         "parentReviewPending": false,
         "reviewStatus": "Individually authored urgent snapshot; parent review pending",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed against the clean approved Alice reference: adult angular face, white/iris eyes, curly hair, gi, calm crossed legs and two hands preserved in the new pose. Empty brass payment tray, closed folder, thick ready-hand packet and exactly two separate fresh sheets are distinct. Compact transparent cutout, no haze, stage, text or extra limbs. Selected over the earlier versions for closer reference identity and compact 4:3 framing.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-kat-core-011__art-v3.png"
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-011_Closing_Time_Concentration.webp",
       "originalImageSha256": "5447bf355cc22d42088dedfbdfda4f31deae16649a1ab01b619de77d2ecbd02c",
@@ -1780,11 +1820,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-011__last-customer-meditation__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-011__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "d016730600d1313ef67e1ce9f80b78fbcea67675fb8dffc1be8d86d1a72d97c5",
       "baselineReady": true
     },
     {
@@ -1929,12 +1969,17 @@
           "Unverified schema extensions requiring explicit implementation and tests: allMarkedCardsPurchasedThisAscend; availableFaceUpMarketInstances; choice.markMarketCards; choice.registerFiniteEffect; markMarketCards; registerFiniteEffect."
         ],
         "artMode": "scene",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
         "parentReviewPending": false,
         "reviewStatus": "Individually authored urgent snapshot; parent review pending",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed against Bob's approved identity references: adult angular face, iris/white eyes, red/ivory/navy costume and clear two-arm/two-leg walking pose retained. Exactly two blank display folders, two purchase packets, three stepping slips and two fresh sheets are legible. Clean isolated alpha and localized shadows, no words, stage or anatomy defects.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-kat-core-012__art-v1.png"
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-012_Compliance_Shopping_List.webp",
       "originalImageSha256": "8277538e6fc8dc21feeff553341912316043b0d7c377cb5ef6ba1788c6fff10f",
@@ -1942,11 +1987,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-012__two-item-shopping-pilgrimage__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-012__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "e022be2b77e8cb85321945018f527b3edde28a6bc5e19ce87ef004326ece8b15",
       "baselineReady": true
     },
     {
@@ -2078,7 +2123,12 @@
         "parentReviewPending": false,
         "reviewStatus": "Individually authored urgent snapshot; parent review pending",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Approved after browser compositing on light and dark backgrounds: clean alpha, localized natural shadows and no visible haze. Object-only folded coupon crane lifts one navy office chair with a rust sling; one discarded crumpled sheet is the counterweight. Tactile paper/felt, no people, lettering or extraneous stage. Initial RGB-preview haze concern was incorrect.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-kat-core-013__art-v1.png"
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-013_Coupon_Stack_Stance.webp",
       "originalImageSha256": "3395048cabba06f46e82569f2041ed12901cf9a8c3022879423ecff0b15bdcdf",
@@ -2086,11 +2136,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-013__industrial-coupon-origami__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-013__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "084b2122e89df9fa4c9011558d142e4d8743f8d601cb705367511bafdfd4b00b",
       "baselineReady": true
     },
     {
@@ -2248,7 +2298,12 @@
         "parentReviewPending": false,
         "reviewStatus": "Individually authored urgent snapshot; parent review pending",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed against Alice's clean approved reference: angular adult face/eyes, hair, gi and two-arm/two-leg kneeling anatomy preserved. Bellows, detachable singed paper sleeve, two removed ember tabs, breathing cushion and one blank circular communicate the safety choice. Clean isolated alpha, no skin injury, extra limbs, haze, stage or text.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-kat-core-014__art-v1.png"
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-014_Emergency_Breathing_Memorandum.webp",
       "originalImageSha256": "fecdaebafb55102157b14f569967e51b99182addc878c8845a773771c0f15e1e",
@@ -2256,11 +2311,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-014__emergency-oxygen-circular__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-014__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "46d4cbbf02f8e574b04712ea2c562ece964d68253c8e1b2becaae1af068e6e3f",
       "baselineReady": true
     },
     {
@@ -2384,12 +2439,17 @@
           "Unverified schema extensions requiring explicit implementation and tests: choice.restrictActions; restrictActions."
         ],
         "artMode": "scene",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
         "parentReviewPending": false,
         "reviewStatus": "Individually authored urgent snapshot; parent review pending",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed against original Bob/dummy: adult face/eyes, costume, high palm and dummy identity preserved. Both feet now planted; low target removed. Two fresh sheets and a rust-tipped folded-paper swallow wait in the raised next-step tray. Clean alpha, no extra limbs, figures, stage or words.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-kat-core-015__art-v1.png"
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-015_Empi.webp",
       "originalImageSha256": "25f2ff8152e9ce295725bacd6d7e1b35d821cf871029258032856222d36d4e25",
@@ -2397,11 +2457,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-015__upwardly-mobile-swallow__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-015__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "6d124a57e66ec1fec0c3b175ea296c5358e978ae7ed00ac2b746d6ddcf329dbc",
       "baselineReady": true
     },
     {
@@ -2540,7 +2600,12 @@
         "parentReviewPending": false,
         "reviewStatus": "Individually authored urgent snapshot; parent review pending",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed against anonymous-form reference: adult faceless paper identity, folds and limbs preserved. Exactly two visibly empty open hands, one empty navy weapons tray and three separate unheld fresh sheets express the free-Hand draw. Clean transparent silhouette, no weapon, text, extra character, limbs or stage.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-kat-core-016__art-v1.png"
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-016_Empty_Hand_Form.webp",
       "originalImageSha256": "4681d1d019b10f4d3554470fdef6a78498697bcf402f5796a420f4cb36573e40",
@@ -2548,11 +2613,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-016__empty-hand-expense-account__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-016__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "e6e15c631bb655c4fb0f0941b5f8b41891989d725b62cc8db9f04de88cc94a4a",
       "baselineReady": true
     },
     {
@@ -2682,12 +2747,17 @@
           "Unverified schema extensions requiring explicit implementation and tests: choice.exhaustChosenEquipment; choice.optionalEquipFromHand; exhaustChosenEquipment; optionalEquipFromHand."
         ],
         "artMode": "scene",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
         "parentReviewPending": false,
         "reviewStatus": "Individually authored urgent snapshot; parent review pending",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed against Bob's approved master: adult angular face and eyes, brown hair, red/ivory/navy costume and relaxed full-body two-arm/two-leg anatomy retained. Two unlettered separated-parts diagram sheets, one intact resting work glove on a hook and one ready paper ruler on a tray express equipment rest/draw/equip without damage or repair. Clean cutout, no words, stage or extra limbs.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-kat-core-017__art-v1.png"
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-017_Equipment_Manual_Mudra.webp",
       "originalImageSha256": "f622979fc884074aa46d6bc45ef1864acfb9cfaba7d375326593a7e8afc83a5f",
@@ -2695,11 +2765,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-017__read-the-exploded-diagram__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-017__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "fc73ae0b95face9591db3bff5ee8c2446b8459c637b9d9e9b85272b1332a9403",
       "baselineReady": true
     },
     {
@@ -2832,12 +2902,17 @@
           "Needs numeric printed-Guard candidate filtering before play."
         ],
         "artMode": "instruction",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
         "parentReviewPending": false,
         "reviewStatus": "Individually authored urgent snapshot; parent review pending",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed against the faceless paper-form reference: tall upright posture, exact blank oval identity, folded ivory/teal/rust anatomy retained. Three fresh sheets are clear; a shield exhibit is filed under the clipped navy stack and one curled paper-edge tab reaches the opposing plain paperwork. Clean alpha, no text, human faces, bodily injury or extra limbs.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-kat-core-018__art-v1.png"
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-018_Exhibit_A_Your_Own_Footwork.webp",
       "originalImageSha256": "273d018ae83babc391d49df57b391225c165bd59d45cac982a041db3287b149d",
@@ -2845,11 +2920,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-018__exhibit-a-excellent-posture__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-018__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "3d513d577b53b22954fb0e75ca82e92964c4e5f762fb20c9038ff94c8cbd28d0",
       "baselineReady": true
     },
     {
@@ -2961,12 +3036,17 @@
           "Unverified schema extensions requiring explicit implementation and tests: choice.restrictActions; restrictActions."
         ],
         "artMode": "scene",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
         "parentReviewPending": false,
         "reviewStatus": "Individually authored urgent snapshot; parent review pending",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed against Alice's approved identity: adult angular face, iris/white eyes, curls and costume retained. Bored seated training pose has two arms/two legs; screen is entirely blank, three fresh sheets are offered, and two unused padded cues wait behind a closed navy gate. Clean alpha, no text, UI, extra figures, stage or anatomy errors.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-kat-core-019__art-v1.png"
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-019_Five_Minute_Training_Montage.webp",
       "originalImageSha256": "7744503b2cee68998241880955e3bace5cae4ab382746776c1b89cabc11fef16",
@@ -2974,11 +3054,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-019__mandatory-training-video__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-019__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "9d3c2ac3c5df2c25543732b03e37336e085757dc16a573e78623f6871566c945",
       "baselineReady": true
     },
     {
@@ -3125,12 +3205,17 @@
           "Unverified schema extensions requiring explicit implementation and tests: inspect selection/filter/remainder continuation."
         ],
         "artMode": "object",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
         "parentReviewPending": false,
         "reviewStatus": "Individually authored urgent snapshot; parent review pending",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed: object-only safety manual/paperwork wrapped in a visibly translucent slate-teal curled laminate sleeve. One fresh shield plus three ordinary candidate pages make four inspected cards; one separate crumpled shield is filed away. Matching tactile palette, folds and localized shadows, no people, words or stage.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-kat-core-020__art-v1.png"
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-020_Folding_Rulebook_Stance.webp",
       "originalImageSha256": "c617ad45e3bed9f5becd705913086dc9e98c2080297f66c3d06b1b0dd34bf48f",
@@ -3138,11 +3223,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-020__fold-the-safety-manual__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-020__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "cf6f6f59caa8a1942fd5fe02243d3f1ab552d8db2d27851908940c8baa2756f7",
       "baselineReady": true
     },
     {
@@ -3299,12 +3384,17 @@
           "Unverified schema extensions requiring explicit implementation and tests: inspect selection/filter/remainder continuation; tempoSpentThisRound."
         ],
         "artMode": "scene",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
         "parentReviewPending": false,
         "reviewStatus": "Individually authored urgent snapshot; parent review pending",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed against Alice reference: adult face/iris eyes, curls, costume and complete two-arm/two-leg running stride retained. Reserved delivery envelope is ahead; two pages split in the forked paper tray and one used page sits beneath. Two physical lane dividers support the office-lane joke without a floor stage or initiative diagram. No words, extra limbs or other figures.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-kat-core-021__art-v1.png"
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-021_Footwork_Drill.webp",
       "originalImageSha256": "2190853503070fdb1f8cba2e3d8dbfa17f45c0ea4dba21a378336247c214a9ac",
@@ -3312,11 +3402,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-021__fast-lane-slow-paperwork__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-021__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "7c05cb1178f03bd646b509c10eff3ac58cd0d9a7bb1b246d953ea585a52e1335",
       "baselineReady": true
     },
     {
@@ -3438,7 +3528,12 @@
         "parentReviewPending": false,
         "reviewStatus": "Individually authored urgent snapshot; parent review pending",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed against Bob's approved references: adult face/eyes, full costume and two-arm/two-leg anatomy retained. One old stapler descends through a physical trapdoor while one fresh teal binder rises on a paper accordion spring; Bob holds the blank approval folder and operates the lever. Compact structural sorting box, no broad display mat, words or extra people.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-kat-core-022__art-v1.png"
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-022_Form_27B_Administrative_Fury.webp",
       "originalImageSha256": "9e580f027210f1d96915648f49283d44dea39a1d61f5fa019b900248510149de",
@@ -3446,11 +3541,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-022__form-27b-replace-the-problem__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-022__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "0324015c256de7953b98cc92dc77751222c439ef36a8f7b291ada77882280e5c",
       "baselineReady": true
     },
     {
@@ -3595,7 +3690,12 @@
         "parentReviewPending": false,
         "reviewStatus": "Individually authored urgent snapshot; parent review pending",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed against Alice/dummy reference: adult face/eyes, costumes, limbs and same square dummy preserved. Three distinct padded practice mitts form an ordered row on the meeting table, with three blank folders mirroring it. Composed guard and planning hand, clean transparent cutout, no text, injury, stage or extra limbs.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-kat-core-023__art-v1.png"
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-023_Form_82_C_Controlled_Escalation.webp",
       "originalImageSha256": "f5cd8d0712dec8ffe3436d8916b53c7dbec7071231f438fb2b40b4fd39511824",
@@ -3603,11 +3703,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-023__form-82-c-scheduled-escalation__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-023__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "ef199111bdc92f798e55fe48c2bee23cd8126811a3c9a2cda259f283eed2e986",
       "baselineReady": true
     },
     {
@@ -3766,12 +3866,17 @@
           "Crumpled"
         ],
         "artMode": "scene",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
         "parentReviewPending": false,
         "reviewStatus": "Individually authored urgent snapshot; parent review pending",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed against Bob references: adult angular face, white/iris eyes, costume, polite bow and complete two-arm/two-leg anatomy preserved. Packet has two clean attachments; one crumpled attachment is offered to plain opposing paperwork, with a smooth replacement and unused rust folder separate. Matching layered style, clean alpha, no words, stage or extra figures.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-kat-core-024__art-v1.png"
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-024_Formal_Apology_Form.webp",
       "originalImageSha256": "51ac75794530df96fd4d1fac682aec46084a5e776bf44be9f38ff67d5e3e31a8",
@@ -3779,11 +3884,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-024__apology-with-attachments__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-024__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "c4db78e23d2c847368bf826018708f4fb75c3d9a237f5b867bed766de84f45ba",
       "baselineReady": true
     },
     {
@@ -10791,5 +10896,5 @@
       "baselineReady": true
     }
   ],
-  "pngReady": 3
+  "pngReady": 24
 }

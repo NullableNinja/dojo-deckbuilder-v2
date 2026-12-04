@@ -1,11 +1,11 @@
 {
   "date": "2026-12-03",
-  "priority": "User explicitly resumed artwork for all finished written card designs. Continue category by category with approved reference edits; preserve honest runtime readiness.",
+  "priority": "Resume approved reference-based card artwork, category by category. The user has Claude implementing the redesigned game runtime; keep artwork work separate from engine implementation.",
   "userApproval": "Assume proposed cards are approved for continued development; provide every card for inspection at least once. Do not stop for per-card approval.",
   "sourceComparison": "Use CURRENT NullableNinja/dojo-deckbuilder main, verified b06fb4f9642b3f551b3084c4b4104911b3d67aed,597v2.3. All597original image Git blobs match local originals. Use direct side-by-side current rules/images, not collapsed historical-only reference. All49new candidates have no original counterpart.",
   "governingCurrentRules": "redesign/comparison/current-main/rules.json",
   "missingTextExample": "DDB-LOC-CORE-004 Accreditation Stamp Room was incorrectly published as a pending placeholder after an obsolete clause was detected in old commentary. It must be replaced with complete individually reviewed rules, not merely relabeled complete.",
-  "artGenerationPaused": true,
+  "artGenerationPaused": false,
   "artResumeGate": [
     "605nonfighters have individually authored/reviewed current effects with no pending placeholders",
     "41retainedfighters preserved",
@@ -28,16 +28,16 @@
     "compiledRedesigns": 5,
     "unsupportedRedesigns": 589,
     "retainedCanonicalRuntimeRecords": 52,
-    "currentIllustrations": 159,
-    "matchingProposedPngs": 159,
+    "currentIllustrations": 205,
+    "matchingProposedPngs": 205,
     "fullDigitalPlaytestReady": false
   },
-  "nextPriority": "Finish exporting already-generated artwork, verify 646-card JSON and push the isolated review branch. Generate no additional images while paused.",
+  "nextPriority": "Finish the remaining Kata illustrations, saving independent 1536x1152 RGBA art, matching fronts/comparisons and compatible JSON asset links. Preserve all existing gameplay fields and locked fighters.",
   "previousMechanicsPriority": "Every card must have complete playable wording and coherent mechanics; finish working-game behavior before any further image generation.",
   "artResumeAuthorization": {
     "date": "2026-12-03",
-    "request": "Are you able to proceed with the artwork for them all now?",
-    "scope": "All outstanding card illustrations and matching fronts/comparisons, all categories; retain canonical fighters unchanged."
+    "request": "That's fine, I have Claude working on the redesigned game runtime engine, we can focus on artwork and soon more cannon",
+    "scope": "Resume remaining card artwork; runtime implementation belongs to Claude. Future canon additions await user direction."
   },
   "continuedApproval": {
     "date": "2026-12-03",
@@ -54,5 +54,6 @@
     "request": "Please merge it to production, production is still already in its own sub-directory, and I need it to be able to get it for another project",
     "repository": "NullableNinja/dojo-deckbuilder-v2",
     "targetBranch": "main"
-  }
+  },
+  "runtimeImplementationOwner": "Claude, as confirmed by the user on 2026-12-03"
 }
