@@ -473,3 +473,31 @@
   .qd-mat-utilities .qd-sound-toggle .qd-sound-icon { margin: 0; font-size: 20px; }
   .qd-mat-utilities .qd-sound-toggle .qd-sound-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
+
+/* What a promotion pays: the next Belt's perk and the fighter's own unlock, a receipt right after promoting, and
+   the road to Black Belt. Tokens only, so both themes follow. */
+.playtest-shell--engine .belt-payout { display: grid; gap: 6px; }
+.playtest-shell--engine .belt-payout p { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 6px; align-items: start; margin: 0; font-size: 14px; line-height: 1.4; color: var(--pf-ink); }
+.playtest-shell--engine .belt-payout-mark { color: var(--pf-brass-text); font-weight: 700; }
+:root[data-theme="dark"] .playtest-shell--engine .belt-payout-mark { color: var(--pf-brass); }
+.playtest-shell--engine .belt-payout p.is-unlock .belt-payout-mark { color: var(--pf-action); }
+.playtest-shell--engine .belt-payout b { margin-right: 4px; }
+.playtest-shell--engine .belt-payout.is-compact p { font-size: 12.5px; }
+.playtest-shell--engine .belt-payout-next { display: grid; gap: 6px; padding: 10px 12px; border-left: 4px solid var(--pf-brass); background: var(--pf-surface); }
+.playtest-shell--engine .belt-receipt { position: relative; display: grid; gap: 6px; margin-bottom: 14px; padding: 14px 16px; border: 2px solid var(--pf-brass); border-radius: 4px; background: var(--pf-surface); box-shadow: 4px 4px 0 var(--pf-brass); }
+.playtest-shell--engine .belt-receipt > b { font: 400 24px/1 var(--pf-display); text-transform: uppercase; color: var(--pf-ink); }
+.playtest-shell--engine .belt-receipt-stamp { position: absolute; top: 10px; right: 12px; padding: 3px 7px; border: 3px solid var(--pf-action); color: var(--pf-action); font: 400 15px/1 var(--pf-display); transform: rotate(8deg); }
+.playtest-shell--engine .belt-road { margin-top: 12px; padding: 6px 16px 14px; border: 1px dashed var(--pf-line-strong); border-radius: 4px; color: var(--pf-ink); background: var(--pf-surface-raised); }
+.playtest-shell--engine .belt-road summary { min-height: 44px; display: flex; align-items: center; gap: 8px; cursor: pointer; font: 700 13px/1.2 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; }
+.playtest-shell--engine .belt-road summary small { color: var(--pf-ink-soft); font: 500 12px/1.2 var(--pf-sans); letter-spacing: 0; text-transform: none; }
+.playtest-shell--engine .belt-road summary:focus-visible { outline: 3px solid var(--pf-brass); outline-offset: 2px; }
+.playtest-shell--engine .belt-road ol { display: grid; gap: 8px; margin: 6px 0 0; padding: 0; list-style: none; }
+.playtest-shell--engine .belt-road li { display: grid; grid-template-columns: 14px 92px minmax(0, 1fr); gap: 10px; align-items: start; padding: 8px 10px; border: 1px solid var(--pf-line); border-radius: 4px; background: var(--pf-surface-raised); }
+.playtest-shell--engine .belt-road li.is-next { border: 2px solid var(--pf-brass); }
+.playtest-shell--engine .belt-road li.is-earned { opacity: .62; }
+.playtest-shell--engine .belt-road-swatch { width: 14px; height: 34px; border: 1px solid var(--pf-line-strong); border-radius: 2px; background: var(--belt-rank, var(--pf-surface)); }
+.playtest-shell--engine .belt-road li > div { display: grid; gap: 2px; }
+.playtest-shell--engine .belt-road li > div b { font: 400 17px/1 var(--pf-display); text-transform: uppercase; }
+.playtest-shell--engine .belt-road li > div small { color: var(--pf-ink-soft); font: 700 10px/1.2 var(--pf-mono); letter-spacing: .06em; text-transform: uppercase; }
+@media (max-width: 560px) { .playtest-shell--engine .belt-road li { grid-template-columns: 14px minmax(0, 1fr); } .playtest-shell--engine .belt-road li > .belt-payout { grid-column: 2; } }
+@media (prefers-reduced-motion: reduce) { .playtest-shell--engine .belt-receipt-stamp { transform: none; } }

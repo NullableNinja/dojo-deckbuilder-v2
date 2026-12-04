@@ -66,3 +66,21 @@ test("training stripes: held count, and why a recovery is blocked", async () => 
   assert.equal(stripeStatus(game, seat, true).blocker, null);
   assert.equal(stripeStatus(game, seat, true).held, 1);
 });
+
+test("the belt road names every Belt's perk and the fighter's own unlocks, and the receipt shows this turn's promotion", async () => {
+  const { beltRoad, promotionThisTurn } = await import("../app/belt-progress.ts");
+  const baron = fighters.find((id) => clashData().cards.find((card) => card.catalogId === id)?.name === "Baron von Backflip");
+  const { game } = new EngineSession({ mode: "quick-duel", seed: 7, fighters: [baron, fighters[0]], humanSeats: [0], rulesVersion: "test" });
+  const seat = game.players[0];
+  const road = beltRoad(game, seat);
+  assert.equal(road.length, 9);
+  assert.equal(road[0].state, "current");
+  assert.equal(road[1].state, "next");
+  assert.match(road[2].perk, /ATK/);
+  assert.equal(road.find((stop) => stop.name === "Green").unlock?.name, "Encore Landing");
+  assert.equal(promotionThisTurn(game, seat), null);
+  seat.promotionHistory.push({ from: 0, to: 1, belt: "Gold", round: game.round, xp: 3 });
+  seat.beltIndex = 1; game.activePlayer = 0; game.phase = "Ascend";
+  assert.equal(promotionThisTurn(game, seat)?.name, "Gold");
+  assert.equal(beltRoad(game, seat)[0].state, "earned");
+});

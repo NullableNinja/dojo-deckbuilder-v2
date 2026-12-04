@@ -18,7 +18,7 @@ import { StampBurst, VictoryTape } from "./victory-tape";
 import { FighterSprite, useFighterPose, type LivePose } from "./fighter-sprite";
 import type { PoseId } from "./fighter-sprites";
 import { comboRequirementText } from "./combo-engine.ts";
-import { beltRequirements, stripeStatus, type BeltRequirements, type StripeStatus } from "./belt-progress.ts";
+import { beltRequirements, beltRoad, promotionThisTurn, stripeStatus, type BeltRequirements, type BeltStop, type StripeStatus } from "./belt-progress.ts";
 import { arenaCardDecor, arenaMomentsFor, type ArenaSeatState } from "./arena-card-fx";
 import { foleyCuesFor } from "./foley-cues";
 import { DailyReceipt } from "./daily-bout-ui";
@@ -203,16 +203,18 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   const afterMove = () => { onSave(session); rerender(); };
   const act = (action: EngineAction) => { if (session.act(action)) { setSelectedId(null); afterMove(); } };
   // A promotion is a moment: the desk steps aside so the mat's promotion (and the fighter's Belt Up pose) is seen,
-  // then the desk returns on the Market so the rest of Ascend (and any Focus the Belt granted) is still spent.
+  // then the desk returns to the step you promoted from, where a receipt shows what the new Belt gave you, so the
+  // rest of Ascend (and any Focus the Belt granted) is still spent without starting the review over.
   const ceremony = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(ceremony.current), []);
   const deskAct = (action: EngineAction) => {
+    const returnTo = deskView ?? "belt";
     act(action);
     if (action.type !== "promote") return;
     setDeskView(null);
     window.clearTimeout(ceremony.current);
     ceremony.current = window.setTimeout(() => {
-      if (game.phase === "Ascend" && game.activePlayer === HUMAN && game.winner === null) setDeskView((current) => current ?? "market");
+      if (session.game.phase === "Ascend" && session.game.activePlayer === HUMAN && session.game.winner === null) setDeskView((current) => current ?? returnTo);
     }, reducedMotion ? 400 : PROMOTION_CEREMONY_MS);
   };
   const choose = (optionId: string) => { if (session.choose(optionId)) { setSelectedId(null); afterMove(); } };
@@ -350,7 +352,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
       {selectedUse && <button type="button" className="qd-pill-primary" onClick={() => commitHandCard(selectedUse)}>{useLabel(selectedUse, handChoice, primaryAction(legal, selectedUse))}</button>}
       {phase === "player-initiate" && pass && <button type="button" className={selectedUse ? "qd-pill-secondary" : "qd-pill-primary"} onClick={() => act(pass)}>Proceed to Yell →</button>}
       {phase === "player-yell" && pass && <button type="button" className={selectedUse ? "qd-pill-secondary" : "qd-pill-primary"} onClick={() => act(pass)}>{selectedUse ? "Skip · Ascend" : "Proceed to Ascend →"}</button>}
-      {phase === "player-ascend" && <>{recoverAction && !promoteAction && <button type="button" className="qd-pill-secondary is-stripe" onClick={() => act(recoverAction)}>Spend Stripe · +{stripeStatus(game, human, true).healHp} HP</button>}{promoteAction && <button type="button" className="qd-pill-primary is-promote" onClick={() => act(promoteAction)}>Promote to {game.definition.progression.belts[human.beltIndex + 1]?.name} Belt →</button>}<button type="button" className="qd-pill-secondary" onClick={() => setDeskView(deskView ?? (promoteAction ? "belt" : "market"))}>Ascend desk</button>{pass && <button type="button" className={selectedUse || promoteAction ? "qd-pill-secondary" : "qd-pill-primary"} onClick={() => act(pass)}>Finish turn → Hide</button>}</>}
+      {phase === "player-ascend" && <>{recoverAction && !promoteAction && <button type="button" className="qd-pill-secondary is-stripe" onClick={() => act(recoverAction)}>Spend Stripe · +{stripeStatus(game, human, true).healHp} HP</button>}{promoteAction && <button type="button" className="qd-pill-primary is-promote" onClick={() => deskAct(promoteAction)}>Promote to {game.definition.progression.belts[human.beltIndex + 1]?.name} Belt →</button>}<button type="button" className="qd-pill-secondary" onClick={() => setDeskView(deskView ?? (promoteAction ? "belt" : "market"))}>Ascend desk</button>{pass && <button type="button" className={selectedUse || promoteAction ? "qd-pill-secondary" : "qd-pill-primary"} onClick={() => act(pass)}>Finish turn → Hide</button>}</>}
       {passLabel && <button type="button" className={`${selectedUse ? "qd-pill-secondary" : "qd-pill-primary"}${previews.takeTheHit ? " has-preview" : ""}`} onClick={() => choose("pass")}>{passLabel}{previews.takeTheHit && <small className={previewClass(previews.takeTheHit)}><i aria-hidden="true">{PREVIEW_ICON[previews.takeTheHit.tone]}</i>{previews.takeTheHit.headline}{previews.takeTheHit.hpAfter !== null ? ` → HP ${previews.takeTheHit.hpAfter}` : ""}</small>}</button>}
       {selected && <button type="button" className="qd-pill-cancel" onClick={() => setSelectedId(null)} aria-label={`Put ${selected.name} back in your hand`} title="Put it back (Esc)">×</button>}
     </div>
@@ -885,11 +887,16 @@ function StripeRack({ stripes, live, recover, onAct }: { stripes: StripeStatus; 
 function BeltCheck({ game, seat, req, live, promote, recover, onAct }: { game: EngineGame; seat: EngineSeat; req: BeltRequirements; live: boolean; promote?: EngineAction; recover?: EngineAction; onAct: (action: EngineAction) => void }) {
   const stripes = stripeStatus(game, seat, Boolean(recover));
   const belts = game.definition.progression.belts;
+  const road = beltRoad(game, seat);
+  const promoted = promotionThisTurn(game, seat);
+  const next = road.find((stop) => stop.state === "next") ?? null;
   return <section className="ascend-belt belt-panel">
+    {promoted && <div className="belt-receipt" role="status"><span className="belt-receipt-stamp" aria-hidden="true">CERTIFIED</span><span className="eyebrow">Promotion filed</span><b>{promoted.name} Belt</b><BeltPayout stop={promoted} fighter={seat.character.name} gained /></div>}
     <span className="eyebrow">Certification ledger</span><h3>{belts[seat.beltIndex].name} Belt · {seat.xp} XP</h3>
     <div className="belt-track">{belts.map((belt, index) => <span className={index <= seat.beltIndex ? "earned" : ""} key={belt.name} style={{ "--belt-rank": belt.color } as CSSProperties} title={`${belt.name} Belt · ${belt.xp} XP · ${belt.exam.title}`}>{belt.name.slice(0, 1)}</span>)}</div>
     {req.next ? <div className={`belt-checklist${req.ready ? " is-ready" : ""}`} role="group" aria-label={`Requirements for ${req.next.name} Belt`}>
-      <header><span>Next: {req.next.name} Belt</span><em>{req.next.rewardSummary}</em></header>
+      <header><span>Next: {req.next.name} Belt</span></header>
+      {next && <div className="belt-payout-next"><span className="eyebrow">What {next.name} Belt pays</span><BeltPayout stop={next} fighter={seat.character.name} /></div>}
       <ul>
         <li className={req.xp.met ? "is-met" : ""}><i aria-hidden="true">{req.xp.met ? "✓" : ""}</i><div><b>{req.xp.have} of {req.xp.need} XP</b><small>{req.xp.met ? "Enough XP." : `${req.xp.need - req.xp.have} more to go. Each Honor, card effects and knockouts pay XP.`}</small><progress max={req.xp.need} value={Math.min(req.xp.have, req.xp.need)} aria-label="XP toward the next Belt" /></div></li>
         {req.exam && <li className={req.exam.done ? "is-met" : ""}><i aria-hidden="true">{req.exam.done ? "✓" : ""}</i><div><b>Exam: {req.exam.title}</b><small>{req.exam.summary}</small>
@@ -901,7 +908,23 @@ function BeltCheck({ game, seat, req, live, promote, recover, onAct }: { game: E
       {promote && <button type="button" className="button primary belt-promote" onClick={() => onAct(promote)}>Promote to {req.next.name} Belt →</button>}
     </div> : <p className="belt-top-rank" role="status">Every available Belt has been certified.</p>}
     {stripes.enabled && <StripeRack stripes={stripes} live={live} recover={recover} onAct={onAct} />}
+    <details className="belt-road">
+      <summary>The road to Black Belt <small>what every promotion pays</small></summary>
+      <ol>{road.map((stop) => <li key={stop.name} className={`is-${stop.state}`} style={{ "--belt-rank": stop.color } as CSSProperties}>
+        <span className="belt-road-swatch" aria-hidden="true" />
+        <div><b>{stop.name}</b><small>{stop.state === "earned" ? "Earned" : stop.state === "current" ? "Current" : `${stop.xp} XP`}</small></div>
+        <BeltPayout stop={stop} fighter={seat.character.name} compact />
+      </li>)}</ol>
+    </details>
   </section>;
+}
+
+/** What one Belt pays: the perk every fighter gets, and the ability this fighter's own card unlocks there. */
+function BeltPayout({ stop, fighter, gained = false, compact = false }: { stop: BeltStop; fighter: string; gained?: boolean; compact?: boolean }) {
+  return <div className={`belt-payout${compact ? " is-compact" : ""}`}>
+    {stop.perk && <p><span className="belt-payout-mark" aria-hidden="true">★</span><span><b>{gained ? "You gained" : "Belt perk"}</b> {stop.perk}</span></p>}
+    {stop.unlock && <p className="is-unlock"><span className="belt-payout-mark" aria-hidden="true">✦</span><span><b>{gained ? `${fighter} unlocked` : `${fighter} unlocks`}{stop.unlock.name ? ` ${stop.unlock.name}` : ""}</b> {stop.unlock.text}</span></p>}
+  </div>;
 }
 
 /** The Combo step: the offered Combo as its printed card, what it needs and what it pays, why you cannot learn it, and the Combos you know. */
@@ -975,7 +998,7 @@ function AscendDesk({ game, view, legal, note, onView, onAct, onInspect, onClose
       <div className="ascend-desk-body">
         {note}
         {live && !req.ready && recover && view !== "belt" && <div className="ascend-promo-banner" role="status"><span><b>Training Stripe ready.</b> Spend it to recover {stripes.healHp} HP ({human.hp}/{human.maxHp}).</span><button type="button" className="button primary" onClick={() => onView("belt")}>Open Belt Check →</button></div>}
-        {live && req.ready && view !== "belt" && <div className="ascend-promo-banner" role="status"><span><b>Promotion ready.</b> You qualify for {req.next?.name} Belt.</span><button type="button" className="button primary" onClick={() => onView("belt")}>Open Belt Check →</button></div>}
+        {live && req.ready && view !== "belt" && <div className="ascend-promo-banner" role="status"><span><b>Promotion ready.</b> You qualify for {req.next?.name} Belt{req.next?.rewardSummary ? `: ${req.next.rewardSummary}` : "."}</span><button type="button" className="button primary" onClick={() => onView("belt")}>Open Belt Check →</button></div>}
         {view === "market" && <section className="ascend-market" aria-label="Shared Market">
           <header><div><span className="eyebrow">{game.market.length} live records · full cards</span><h3>Choose with the text visible</h3></div><p>Each purchase is replaced by the top Market card.</p></header>
           <div className="ascend-market-grid">{game.market.map((card) => { const buy = legal.find((action) => action.type === "purchase" && action.cardId === card.instanceId); return <PlayCard key={card.instanceId} card={card} price={String(game.purchaseCost(human, card))} hint={buy ? "Buy" : undefined} disabled={!buy} onClick={buy ? () => onAct(buy) : undefined} onInspect={() => onInspect(card)} />; })}</div>

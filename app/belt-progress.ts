@@ -1,6 +1,7 @@
 // "What do I still need for my next Belt?" for the Ascend desk, read from the engine's own state.
 // It only reports; the engine alone decides whether a promotion is legal (`game.canPromote`).
 import type { EngineGame, EngineSeat } from "./engine-session.ts";
+import { fighterPowers, type FighterPower } from "./fighter-abilities.ts";
 
 export type BeltStep = { label: string; met: boolean };
 export type BeltRequirements = {
@@ -123,4 +124,32 @@ export function stripeStatus(game: EngineGame, seat: EngineSeat, canRecover: boo
     : checkUsed ? "Belt Check already used this turn."
     : "Not available right now.";
   return { enabled, held, max, healHp, provisional: Boolean(state.provisional), blocker, howEarned: `You earn a Stripe at Belt Check when you have the XP for your next Belt but have not passed its exam (up to ${max} per Belt). They clear when you promote.` };
+}
+
+// ---------- What promotions pay ----------
+
+/** One Belt on the road: its XP, the perk every fighter gets, and what this fighter's own card unlocks there. */
+export type BeltStop = { name: string; xp: number; color?: string; perk: string; unlock: FighterPower | null; state: "earned" | "current" | "next" | "ahead" };
+
+type BeltDef = { name: string; xp: number; color?: string; reward?: { summary?: string } };
+const beltsOf = (game: EngineGame) => (game.definition as unknown as { progression: { belts: BeltDef[] } }).progression.belts;
+const powersOf = (seat: EngineSeat) => fighterPowers((seat.character as { rulesText?: string | null }).rulesText);
+
+/** Every Belt from White to Black for this fighter, with the perk and the fighter's own unlock at each. */
+export function beltRoad(game: EngineGame, seat: EngineSeat): BeltStop[] {
+  const powers = powersOf(seat);
+  const index = (seat as EngineSeat & { beltIndex: number }).beltIndex;
+  return beltsOf(game).map((belt, at) => ({
+    name: belt.name, xp: belt.xp, color: belt.color, perk: belt.reward?.summary ?? "",
+    unlock: powers.find((power) => power.belt === belt.name) ?? null,
+    state: at < index ? "earned" : at === index ? "current" : at === index + 1 ? "next" : "ahead",
+  }));
+}
+
+/** The promotion this fighter made this turn (for the receipt on the Belt step), or null. */
+export function promotionThisTurn(game: EngineGame, seat: EngineSeat): BeltStop | null {
+  const history = (seat as EngineSeat & { promotionHistory?: { to: number; round: number }[] }).promotionHistory ?? [];
+  const last = history[history.length - 1];
+  if (!last || last.round !== game.round || game.activePlayer !== seat.id || game.phase !== "Ascend") return null;
+  return beltRoad(game, seat)[last.to] ?? null;
 }
