@@ -107,3 +107,7 @@
   }
   @media (prefers-reduced-motion: reduce) { .play-format-card { transition: none; } .play-format-card:hover { transform: none; } }
 }
+@layer components {
+  /* Step 3: the printing of the game sits above the rule tabs. */
+  .play-edition { margin: 0 0 16px; }
+}

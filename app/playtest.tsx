@@ -67,7 +67,8 @@ import { useCareer } from "./use-career";
 import { SetupPayroll } from "./career-ui";
 import { VictoryTape } from "./victory-tape";
 import { ChoiceCards, FighterStats, FighterTile, MysteryTile, RandomButton, SavedTeams, Segmented, SettingsTabs, SignatureAbility, Switch, fighterArt } from "./play-setup-parts";
-import { experimentsOnCount, experimentsTableOption, loadExperimentSettings, saveExperimentSettings, visualOn, type ExperimentSettings } from "./experiment-settings";
+import { experimentsOnCount, loadExperimentSettings, saveExperimentSettings, visualOn, type ExperimentSettings } from "./experiment-settings";
+import { EDITIONS, EDITION_IDS, editionExperiments, editionName, saveEdition, useEdition, type Edition } from "./editions";
 
 /**
  * QUICK DUEL REACT SHELL
@@ -2989,6 +2990,7 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
   const selectedMode = CANONICAL_GAME_MODES.find((entry) => entry.id === mode) ?? CANONICAL_GAME_MODES[0];
   const modeMeta = GAME_MODE_META[mode];
   const [step, setStep] = useState<1 | 2 | 3>(1);
+  const edition = useEdition();
   const roll = tagMode ? randomTeam : randomize;
   // "R" rolls the dice, unless you are typing or a dialog is open.
   useEffect(() => {
@@ -3030,9 +3032,10 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
     !settings.tempo && "Tempo off", !settings.locations && "Locations off", !settings.balancedMarket && "Random Market",
     ...houseNames, !settings.guided && "Coach off", settings.motion !== "full" && (settings.motion === "reduced" ? "Reduced motion" : "Motion off"),
   ].filter(Boolean) as string[];
-  const settingsSummary = changed.length ? `Custom: ${changed.join(" · ")}` : "Standard rules · Coach on";
+  const editionLabel = edition === "first-printing" ? "" : `${EDITIONS[edition].name} · `;
+  const settingsSummary = `${editionLabel}${changed.length ? `Custom: ${changed.join(" · ")}` : "Standard rules · Coach on"}`;
   const modeName = plainModeName(mode, selectedMode.title);
-  const readySummary = `${modeName} · ${fighterSummary}`;
+  const readySummary = `${modeName} · ${fighterSummary}${edition === "first-printing" ? "" : ` · ${EDITIONS[edition].name}`}`;
   return <main className="playtest-shell playtest-shell--setup shell play-desk play-desk--steps">
     <header className="play-desk__bar">
       <div className="play-desk__title"><span className="play-label">Play · {characters.length} fighters on file</span><h1>Choose your fight</h1><p className="play-desk__lede">Pick a game, pick a fighter, and go. The rules are already set.</p></div>
@@ -3066,6 +3069,9 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
     </SetupStep>
     <SetupStep id="play-step-settings" number={3} title="Rules & difficulty" optional summary={settingsSummary} open={step === 3} onOpen={() => setStep(3)}>
       <p className="play-step-settings__lede">Optional. Everything is set to the standard rules; change only what you want.</p>
+      <div className="play-edition">
+        <Segmented label="Edition" value={edition} onChange={(value) => saveEdition(value as Edition)} options={EDITION_IDS.map((id) => ({ id, label: editionName(id), hint: EDITIONS[id].blurb }))} />
+      </div>
       <div className="play-step-settings">
         <div className="play-step-settings__tabs">
           <SettingsTabs key={mode} tabs={[
@@ -3170,6 +3176,8 @@ function MobilePlaytestNotice() {
 // -----------------------------------------------------------------------------
 
 export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards" | "quickstart") => void }) {
+  // The printing chosen in Step 3 or Personal settings decides the table's rules modules (app/editions.ts).
+  const edition = useEdition();
   const [selectedId, setSelectedId] = useState(() => characters.find((card) => card.name === "Sensei Ducktape")?.id ?? characters[0].id);
   const [agentName] = useState(() => {
     const name = readUserPreferences().displayName;
@@ -5041,7 +5049,7 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards" 
   useCardMotion(liveShellRef, match && player ? { deck: player.deck, hand: player.hand, discard: player.discard, playArea: player.playArea, market: match.market } : null, settings.motion, duelSerial.current);
   if (engineDuel && engineDuel.start !== "resume" && engineDuel.start.event?.kind === "kata" && engineDuel.start.event.id) return <Suspense fallback={<section className="mat-loading paper-stack" aria-live="polite">Setting up the mat…</section>}><KataMat key={engineDuel.key} problemId={engineDuel.start.event.id} guided={settings.guided} motion={settings.motion} /></Suspense>;
   if (engineDuel && engineDuel.start !== "resume" && engineDuel.start.friends && engineDuel.start.restore) return <Suspense fallback={<section className="mat-loading paper-stack" aria-live="polite">Setting up the mat…</section>}><FriendMat key={engineDuel.key} saved={engineDuel.start.restore} meta={engineDuel.start.friends} viewSeat={engineDuel.start.viewSeat ?? 0} startKey={engineDuel.key} guided={settings.guided} motion={settings.motion} sprites={visualOn(loadExperimentSettings(), "fighter-sprites") ? {} : undefined} /></Suspense>;
-  if (engineDuel) return <Suspense fallback={<section className="mat-loading paper-stack" aria-live="polite">Setting up the mat…</section>}><QuickDuelMat key={engineDuel.key} start={engineDuel.start} startKey={engineDuel.key} rulesVersion={activeRulesRevision} difficulty={settings.difficulty} table={{ tempo: settings.tempo, locations: settings.locations, balancedMarket: settings.balancedMarket, houseRules: settings.houseRuleIds, ...(experimentsTableOption(loadExperimentSettings()) ? { experiments: experimentsTableOption(loadExperimentSettings()) } : {}) }} agentName={agentName} guided={settings.guided} motion={settings.motion} sprites={visualOn(loadExperimentSettings(), "fighter-sprites") ? {} : undefined} onExit={() => setEngineDuel(null)} onRematch={() => engineDuel.start !== "resume" && engineDuel.start.event ? setEngineDuel({ start: engineDuel.start, key: Date.now() }) : begin(engineDuel.start === "resume" ? { fighterId: selectedId } : { mode: engineDuel.start.mode === "dojo-drama" ? "boss-blitz" : engineDuel.start.mode ?? "quick-duel", fighterId: engineDuel.start.fighterId, team: engineDuel.start.team })} /></Suspense>;
+  if (engineDuel) return <Suspense fallback={<section className="mat-loading paper-stack" aria-live="polite">Setting up the mat…</section>}><QuickDuelMat key={engineDuel.key} start={engineDuel.start} startKey={engineDuel.key} rulesVersion={activeRulesRevision} difficulty={settings.difficulty} table={{ tempo: settings.tempo, locations: settings.locations, balancedMarket: settings.balancedMarket, houseRules: settings.houseRuleIds, ...(editionExperiments(edition) ? { experiments: editionExperiments(edition) } : {}) }} agentName={agentName} guided={settings.guided} motion={settings.motion} sprites={visualOn(loadExperimentSettings(), "fighter-sprites") ? {} : undefined} onExit={() => setEngineDuel(null)} onRematch={() => engineDuel.start !== "resume" && engineDuel.start.event ? setEngineDuel({ start: engineDuel.start, key: Date.now() }) : begin(engineDuel.start === "resume" ? { fighterId: selectedId } : { mode: engineDuel.start.mode === "dojo-drama" ? "boss-blitz" : engineDuel.start.mode ?? "quick-duel", fighterId: engineDuel.start.fighterId, team: engineDuel.start.team })} /></Suspense>;
   if (clash) return <Suspense fallback={<section className="mat-loading paper-stack" aria-live="polite">Setting up the Clash table…</section>}><ClashTable key={clash.key} fighterId={clash.fighterId} opponents={clash.opponents} onExit={() => setClash(null)} onRematch={() => setClash({ ...clash, key: clash.key + 1 })} artFor={(card) => artistUrl(card as unknown as CardEntry)} fighterArtFor={(card) => fighterIllustrationUrl(card as unknown as CardEntry)} placeholder={cardPlaceholderUrl} reducedMotion={cardMotionDisabled(settings.motion)} difficulty={settings.difficulty} /></Suspense>;
   if (!match || !player || !ai || !playerFighter || !aiFighter) return <SetupView selectedId={selectedId} setSelectedId={setSelectedId} settings={settings} setSettings={setSettings} begin={begin} mode={mode} setMode={setMode} goTo={goTo} />;
   const pendingAttack = match.selectedAttackId ? cardFor(match.selectedAttackId) : null;

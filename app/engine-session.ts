@@ -7,6 +7,7 @@ import { difficultyPolicy } from "../engine/difficulty.mjs";
 import { applyPosition } from "../engine/positions.mjs";
 import { tableCardPool } from "./career.ts";
 import arenaEffects from "../content/experimental/status-effects.json" with { type: "json" };
+import { editionOf, type Edition } from "./editions.ts";
 
 export type EngineOption = { id: string; label: string };
 export type EnginePending = { kind: string; playerId: number; attackerId?: number; targetPlayerId?: number; cardId?: string; zone?: string; options: EngineOption[]; [key: string]: unknown };
@@ -57,6 +58,8 @@ export type SessionSetup = {
   position?: { round?: number; seats?: { hp?: number; maxHp?: number; focus?: number; xp?: number; hand?: string[]; equipment?: string[]; deckTop?: string[]; discard?: string[]; deck?: string[]; redeal?: boolean }[] };
   /** A special match (the Daily Bout, Orientation Day, a puzzle, a Case File, a Field Test bout). The engine never reads it. */
   event?: { kind: string; id?: string; day?: number };
+  /** The printing of the game (app/editions.ts). Stamped on every session; older saves are inferred from their table. */
+  edition?: Edition;
 };
 /** `cardPool`: the Catalog IDs this table plays with (the seated players' collections); null is the full catalog. */
 /** `experiments`: optional v1.7 test packages (engine/experiments.mjs); left out when none are on. */
@@ -101,7 +104,7 @@ export class EngineSession {
   static cardPoolSource: () => string[] | null = () => tableCardPool();
 
   constructor(setup: SessionSetup, policy?: BotPolicy) {
-    this.setup = withCardPool(setup, EngineSession.cardPoolSource);
+    this.setup = { ...withCardPool(setup, EngineSession.cardPoolSource), edition: editionOf(setup) };
     this.policy = policy ?? (setup.difficulty ? difficultyPolicy(setup.difficulty) as BotPolicy : defaultPolicy);
     const seats = setup.rosters?.length ?? setup.fighters.length;
     this.game = createModeGame(clashData(), {

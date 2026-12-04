@@ -2,11 +2,11 @@
 // everyone. A weekly Incident (a real table variant: a house rule, an experiment, or a stripped-down table),
 // a featured Kata Problem, a fighter of the week and a rivalry on file. Pure: the week decides everything.
 import { DAY_MS, daySeed } from "./daily-bout.ts";
-import { STANDARD_EXPERIMENTS } from "./standard-features.ts";
 
-export type Incident = { id: string; title: string; notice: string; table: { tempo: boolean; locations: boolean; balancedMarket: boolean; houseRules: string[]; cardPool: null; experiments: { modules: string[] } } };
+export type Incident = { id: string; title: string; notice: string; table: { tempo: boolean; locations: boolean; balancedMarket: boolean; houseRules: string[]; cardPool: null; experiments?: { modules: string[] } } };
 
-const BASE = { tempo: true, locations: true, balancedMarket: true, houseRules: [] as string[], cardPool: null, experiments: STANDARD_EXPERIMENTS };
+// The weekly Incident is shared by everyone, so it is pinned to the First Printing table (app/editions.ts).
+const BASE = { tempo: true, locations: true, balancedMarket: true, houseRules: [] as string[], cardPool: null };
 export const INCIDENTS: Incident[] = [
   { id: "market-scramble", title: "Market Scramble Week", notice: "A clerical error has the Market replaced every round. Buy what you see; it will not be there tomorrow.", table: { ...BASE, houseRules: ["market-scramble"] } },
   { id: "fast-belts", title: "Fast Belts Week", notice: "The exam board is short-staffed. Later promotions arrive three XP sooner. Belt up early, belt up often.", table: { ...BASE, houseRules: ["fast-belts"] } },

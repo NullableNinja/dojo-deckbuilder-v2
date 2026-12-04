@@ -1,6 +1,7 @@
 // The Friends desk (#duel, #duel/<code>): pass-and-play on one device, postcard duels by link (create an invite,
 // accept one, open a postcard), and the postcard duels in progress on this device. No server and no accounts:
 // every link carries everything the engine needs. Rules are the engine's; this page only sets matches up.
+import { readEdition } from "./editions";
 import { useEffect, useMemo, useState } from "react";
 import cardsJson from "./data/cards.json";
 import { artistUrl, fighterIllustrationUrl } from "./card-art";
@@ -74,11 +75,11 @@ function Desk() {
   const duels = useDuelEntries();
   const startHotseat = () => {
     const id = newDuelId();
-    const setup = friendSetup({ seed: newSeed(), fighters: [p1, p2], rulesVersion: RULES_VERSION, id, kind: "hotseat" });
+    const setup = friendSetup({ seed: newSeed(), fighters: [p1, p2], rulesVersion: RULES_VERSION, id, kind: "hotseat", edition: readEdition() });
     launchFriends({ format: 1, setup, decisions: [] }, { kind: "hotseat", id, names: [cleanName(names[0], "Player 1"), cleanName(names[1], "Player 2")], orders: ["ask", "ask"] }, 0);
   };
   const createInvite = async () => {
-    const body: Invite = { id: newDuelId(), seed: newSeed(), host: mine, hostName: cleanName(myName, "Field Agent"), hostOrders: orders, rulesVersion: RULES_VERSION };
+    const body: Invite = { id: newDuelId(), seed: newSeed(), host: mine, hostName: cleanName(myName, "Field Agent"), hostOrders: orders, rulesVersion: RULES_VERSION, edition: readEdition() };
     const code = await encodeInvite(body);
     setInvite(code);
     fileDuel({ id: body.id, names: [body.hostName, "?"], fighters: [mine, ""], mySeat: 0, code, status: "invited", winner: null, updatedAt: new Date().toISOString() });
@@ -141,7 +142,7 @@ function Challenge({ invite, code }: { invite: Invite; code: string }) {
   const host = byId.get(invite.host);
   const accept = () => {
     const names: [string, string] = [invite.hostName, cleanName(myName, "Field Agent")];
-    const setup = friendSetup({ seed: invite.seed, fighters: [invite.host, mine], rulesVersion: invite.rulesVersion, id: invite.id, kind: "postcard" });
+    const setup = friendSetup({ seed: invite.seed, fighters: [invite.host, mine], rulesVersion: invite.rulesVersion, id: invite.id, kind: "postcard", edition: invite.edition });
     const meta: FriendMeta = { kind: "postcard", id: invite.id, names, orders: [invite.hostOrders, orders] };
     fileDuel({ id: invite.id, names, fighters: [invite.host, mine], mySeat: 1, code, status: "your-move", winner: null, updatedAt: new Date().toISOString() });
     launchFriends({ format: 1, setup, decisions: [] }, meta, 1);

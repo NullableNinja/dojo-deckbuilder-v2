@@ -1,5 +1,6 @@
 "use client";
 
+import { EDITIONS, EDITION_IDS, editionName, saveEdition, useEdition } from "./editions";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { AVATAR_IMAGES } from "./avatar-catalog";
 import { economy, walletOf } from "./career";
@@ -43,6 +44,7 @@ function SettingChoice({ label, detail, selected, onClick }: { label: string; de
 }
 
 export default function SettingsPage({ theme, accent, displayName, avatar, presentationPreferences, onToggleTheme, onAccentChange, onNameChange, onAvatarChange, onPresentationPreferencesChange, onToast }: SettingsPageProps) {
+  const edition = useEdition();
   const [savedNotice, setSavedNotice] = useState("Profile loaded from this browser.");
   const selectedAccent = useMemo(() => ACCENT_OPTIONS.find((option) => option.id === accent) ?? ACCENT_OPTIONS[0], [accent]);
 
@@ -78,6 +80,11 @@ export default function SettingsPage({ theme, accent, displayName, avatar, prese
       <div className="settings-section-heading"><div><span className="eyebrow">00 / Agent identity</span><h2 id="profile-settings-title">File your field agent</h2><p>Give the dojo a name to use sparingly in welcomes, receipts, and the occasional official side-eye. Pick a face while you are here.</p></div><div className="settings-profile-badge"><img src={AVATAR_IMAGES[avatar]} alt="" /><span><small>Current agent</small><strong>{displayName || "Paper-Fu Agent"}</strong></span></div></div>
       <label className="settings-name-field"><span>Display name</span><input value={displayName} maxLength={36} onChange={(event) => onNameChange(event.target.value)} placeholder="Paper-Fu Agent" /><small>Stored locally. The Department cannot send you a newsletter because it does not know how.</small></label>
       <div className="settings-avatar-grid" role="radiogroup" aria-label="Choose your Paper-Fu avatar">{AVATAR_OPTIONS.map((option) => <button key={option.id} type="button" className={`settings-avatar-choice${avatar === option.id ? " is-selected" : ""}`} role="radio" aria-checked={avatar === option.id} onClick={() => onAvatarChange(option.id)}><img src={AVATAR_IMAGES[option.id]} alt="" /><span><strong>{option.label}</strong><small>{option.quip}</small></span>{avatar === option.id && <b aria-hidden="true">✓</b>}</button>)}</div>
+    </section>
+
+    <section className="settings-section paper-stack" aria-labelledby="edition-title">
+      <div className="settings-section-heading"><div><span className="eyebrow">Game / Edition</span><h2 id="edition-title">Choose your printing</h2><p>Your new matches use this printing. The Daily Bout, the weekly Incident, Kata Problems and Orientation always use the First Printing, so everyone plays the same table.</p></div></div>
+      <div className="settings-choice-grid">{EDITION_IDS.map((id) => <SettingChoice key={id} label={editionName(id)} detail={EDITIONS[id].blurb} selected={edition === id} onClick={() => { if (edition !== id) { saveEdition(id); onToast({ kind: "stamp", eyebrow: "Game edition", title: `${EDITIONS[id].name} filed`, message: "New matches use this printing.", duration: 2800 }); } }} />)}</div>
     </section>
 
     <section className="settings-section paper-stack" aria-labelledby="accent-title">

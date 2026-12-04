@@ -10,7 +10,7 @@ import { resolveSprite, type PoseId } from "./fighter-sprites";
 import { campaignDone, markPostCreditsSeen, nextNode, readLivingSave, recordChapterWin, type Beat, type Campaign, type CampaignNode, type Dossier } from "./living-dojo";
 import { useDossier } from "./living-dojo-load";
 import { queueLaunch } from "./launch-queue";
-import { STANDARD_EXPERIMENTS } from "./standard-features";
+import { readEdition, withEdition } from "./editions";
 import { navigate } from "./routing";
 import "./story-runner.css";
 
@@ -115,7 +115,7 @@ export function campaignOutro(dossier: Dossier): StoryScript[] {
 }
 
 export function launchChapter(fighterId: string, node: CampaignNode) {
-  queueLaunch({ mode: "quick-duel", fighterId, opponentId: node.opponentId, seed: Math.floor(Math.random() * 2 ** 31) || 1, table: { tempo: true, locations: true, balancedMarket: true, houseRules: [], experiments: STANDARD_EXPERIMENTS }, difficulty: "certified", event: { kind: "story", id: `${fighterId}/${node.id}` } });
+  queueLaunch({ mode: "quick-duel", fighterId, opponentId: node.opponentId, seed: Math.floor(Math.random() * 2 ** 31) || 1, table: withEdition({ tempo: true, locations: true, balancedMarket: true, houseRules: [] as string[] }, readEdition()), difficulty: "certified", event: { kind: "story", id: `${fighterId}/${node.id}` } });
   navigate({ page: "playtest" });
 }
 

@@ -2,7 +2,6 @@
 // lesson the Orientation Officer shows, from facts about the table. Lessons appear when they become useful
 // (not on a fixed script) and leave when the player has done the thing they teach. Pure and tested.
 import type { MatPhase } from "./mat-view.ts";
-import { STANDARD_EXPERIMENTS } from "./standard-features.ts";
 
 export const ORIENTATION = {
   fighterId: "DDB-CHR-CORE-030", // Sensei Ducktape: steady stats, and the fighter with a full pose set
@@ -10,7 +9,7 @@ export const ORIENTATION = {
   seed: 5, // the player moves first, with two Attacks and three Defenses in the opening hand
   difficulty: "student",
   // Fewer moving parts for a first match: no Tempo, no scene changes. Everything else is the real game.
-  table: { tempo: false, locations: false, balancedMarket: true, houseRules: [] as string[], cardPool: null, experiments: STANDARD_EXPERIMENTS },
+  table: { tempo: false, locations: false, balancedMarket: true, houseRules: [] as string[], cardPool: null },
 } as const;
 
 export type LessonId =
