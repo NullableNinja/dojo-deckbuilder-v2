@@ -43,7 +43,6 @@ import { OrientationCoach, OrientationDiploma, useOrientation } from "./orientat
 import { playFoleyCues, setFoleySettings, useFoleySettings } from "./paper-foley";
 import "./quick-duel-hand.css";
 import "./hp-bar.css";
-import "./experiment-panel.css";
 import "./ffa-ring.css";
 import "./choice-dialog.css";
 

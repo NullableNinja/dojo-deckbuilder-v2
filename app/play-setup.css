@@ -147,7 +147,7 @@
   .play-settings__close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border: 1px solid var(--pf-line-strong); border-radius: 50%; background: var(--pf-surface); color: var(--pf-ink); font-size: 20px; cursor: pointer; }
   .play-settings__close:focus-visible, .play-settings footer .button:focus-visible { outline: 3px solid var(--pf-blue); outline-offset: 2px; }
   .play-settings__body { display: grid; min-height: 0; overflow: hidden; }
-  .play-settings .playtest-house-rules, .play-settings .experiment-panel { margin: 0; }
+  .play-settings .playtest-house-rules { margin: 0; }
   .play-settings footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding: 12px 18px; border-top: 1px solid var(--pf-line); }
   .play-settings__saved { margin-right: auto; color: var(--pf-muted); font-family: var(--pf-mono); font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
   .play-settings footer .button { min-width: 112px; min-height: 44px; }
@@ -248,10 +248,6 @@
   .play-segmented button:focus-visible { outline: 3px solid var(--pf-blue); outline-offset: 1px; }
   .play-segmented-field .play-field-hint { margin-top: 6px; }
 
-  /* Non-live format briefing and footer */
-  .play-brief { margin-top: 16px; padding: 18px; }
-  .play-brief h2 { margin: 2px 0 6px; font-family: var(--pf-display); text-transform: uppercase; }
-  .play-brief__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .play-desk__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 18px; color: var(--pf-muted); font-size: 11px; }
 
   /* ---- Tablet and phone ----------------------------------------------------------------------------------- */

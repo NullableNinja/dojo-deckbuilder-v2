@@ -23,16 +23,13 @@
   .personnel-seals li.is-gold.is-earned { background: #f0c64a; }
 
   .personnel-file { position: relative; padding: 28px 24px 22px; border: 1.5px solid color-mix(in srgb, var(--pf-manila-ink) 40%, transparent); border-radius: 4px 10px 4px 4px; color: var(--pf-manila-ink); background: var(--pf-manila); box-shadow: 6px 7px 0 var(--pf-manila-deep); }
-  .personnel-tab { position: absolute; top: -16px; left: 18px; padding: 5px 12px; border-radius: 6px 6px 0 0; background: var(--pf-manila); font: 700 11px/1 var(--pf-mono); letter-spacing: .08em; }
   .personnel-file .modal-close { position: absolute; top: 10px; right: 10px; }
-  .personnel-file-head { display: grid; grid-template-columns: minmax(160px, 240px) minmax(0, 1fr); gap: 24px; align-items: end; }
   .personnel-file figure { display: grid; gap: 8px; margin: 0; justify-items: center; }
   .personnel-file figure img { width: 100%; max-height: 340px; object-fit: contain; }
   .personnel-file figcaption { padding: 4px 10px; border: 2px solid currentColor; font: 700 12px/1.2 var(--pf-label); text-align: center; text-transform: uppercase; }
   .personnel-file .eyebrow { color: inherit; opacity: .8; }
   .personnel-file h2 { margin: 2px 0 6px; font: 400 clamp(30px, 4vw, 44px)/1 var(--pf-display); text-transform: uppercase; }
   .personnel-file h3 { margin: 16px 0 6px; font: 700 13px/1.2 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; }
-  .personnel-flavor { margin: 0; font-style: italic; }
   .personnel-stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
   .personnel-stats div { min-width: 92px; padding: 6px 10px; border-left: 4px solid currentColor; background: color-mix(in srgb, var(--pf-surface-raised) 55%, transparent); }
   .personnel-stats dt { font: 700 10px/1.2 var(--pf-mono); text-transform: uppercase; opacity: .8; }
@@ -50,9 +47,7 @@
   .personnel-favourites small { opacity: .8; }
   .personnel-powers { margin: 0; padding-left: 18px; line-height: 1.45; }
   .personnel-quote { margin: 0; padding: 8px 12px; border-left: 4px solid var(--pf-action); background: color-mix(in srgb, var(--pf-surface-raised) 55%, transparent); font-weight: 700; }
-  .personnel-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 18px; }
-  .personnel-actions .button { min-height: 44px; }
-  .personnel-motive { margin: 10px 0 0; line-height: 1.45; }
+
   .personnel-folder-campaign { padding: 2px 8px; border: 1.5px dashed color-mix(in srgb, var(--pf-manila-ink) 45%, transparent); border-radius: 3px; font: 700 10px/1.2 var(--pf-mono); letter-spacing: .06em; text-transform: uppercase; }
   .personnel-folder-campaign.is-done { border-style: solid; color: var(--pf-on-blue); background: var(--pf-action); }
   :root[data-theme="dark"] .personnel-folder-campaign.is-done { color: var(--pf-canvas-deep); }
@@ -165,7 +160,6 @@
   @media (max-width: 860px) { .personnel-panel-grid { grid-template-columns: 1fr; } .personnel-chapters > li { grid-template-columns: 30px 52px minmax(0, 1fr); } .personnel-chapter-actions { grid-column: 1 / -1; justify-content: flex-start; } }
   @media (max-width: 760px) {
     .personnel-file { padding: 26px 14px 16px; }
-    .personnel-file-head { grid-template-columns: 1fr; }
     .personnel-file figure img { max-height: 220px; }
     .personnel-seal-list li { grid-template-columns: 1fr; }
     .personnel-panel { padding: 14px 12px; }

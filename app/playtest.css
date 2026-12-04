@@ -7,7 +7,6 @@
  * add presentation changes to the appropriate section here.
  */
 
-
 /* ==========================================================================
    COMBO RACK
    Consolidated from app/combo-rack.css. Keep future rules in canonical JSON/runtime;
@@ -39,7 +38,6 @@
 :root[data-theme="dark"] .combo-digital-note { color: #d4dfd8; background: rgba(245,179,34,.08); }
 .learned-combos button small.combo-requirement-mini { display: block; margin-top: 3px; white-space: normal; line-height: 1.25; text-align: left; }
 @media (max-width: 900px) { .active-combo-grid { grid-template-columns: 1fr; } }
-
 
 /* ==========================================================================
    PRODUCTION MAT / BASE COMPONENTS
@@ -93,11 +91,7 @@
 .playtest-house-rules { margin: 19px 0 0; border: 1px solid var(--pf-line); padding: 14px; }
 .playtest-house-rules legend { padding-inline: 5px; color: var(--pf-action); font-family: var(--pf-mono); font-size: 8px; font-weight: 900; letter-spacing: .11em; text-transform: uppercase; }
 .playtest-house-rules > p { margin: 0 0 10px; color: var(--pf-muted); font-size: 10px; line-height: 1.45; }
-.playtest-house-rule-option { display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: start; border-top: 1px solid var(--pf-line); padding: 9px 0; }
-.playtest-house-rule-option input { margin: 2px 0 0; accent-color: var(--pf-action); }
-.playtest-house-rule-option span { display: grid; gap: 3px; }
-.playtest-house-rule-option b { color: var(--setup-ink); font-size: 10px; }
-.playtest-house-rule-option small { color: var(--pf-muted); font-size: 9px; line-height: 1.4; }
+
 .field-test-launch { width: 100%; margin-top: 2px; }
 @keyframes pf-dossier-in { from { opacity: .45; transform: translateY(8px) rotate(-1deg); } to { opacity: 1; transform: translateY(0) rotate(0); } }
 
@@ -916,81 +910,6 @@
 .run-opponent-turn,
 .combat-stage-column > .ai-thinking { position: absolute; z-index: 4; right: 18px; bottom: 14px; }
 
-/* Persistent acquisition rail -------------------------------------------- */
-.acquisition-rail {
-  min-height: 122px;
-  display: grid;
-  grid-template-columns: 138px minmax(0, 1fr) 220px;
-  align-items: stretch;
-  gap: 8px;
-  overflow: hidden;
-  border: 1px solid rgba(42, 58, 49, .32);
-  border-left: 7px solid var(--mat-gold);
-  border-radius: 8px 3px 9px 4px;
-  padding: 8px;
-  color: var(--mat-ink);
-  background: linear-gradient(100deg, #e7d4ae, #f5e8cf 58%, #dcc69a);
-  box-shadow: var(--mat-shadow);
-}
-
-.acquisition-rail.is-open { border-color: var(--mat-red); border-left-color: var(--mat-red); box-shadow: 0 0 0 3px rgba(214, 165, 40, .28), var(--mat-shadow); }
-.acquisition-rail > header { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; border-right: 1px dashed #ad9a74; padding: 4px 8px 4px 4px; }
-.acquisition-rail > header div { display: grid; gap: 2px; }
-.acquisition-rail > header span { color: var(--mat-red); font-size: 7px; font-weight: 950; letter-spacing: .11em; text-transform: uppercase; }
-.acquisition-rail > header b { font-family: var(--display); font-size: 16px; line-height: 1; }
-.acquisition-rail > header button { border: 0; border-bottom: 1px solid currentColor; padding: 3px 0; color: var(--mat-green); background: transparent; font-size: 7px; font-weight: 900; text-align: left; cursor: pointer; }
-
-.market-rail-cards { min-width: 0; display: grid; grid-template-columns: repeat(7, minmax(58px, 1fr)); gap: 5px; }
-.market-rail-cards > button {
-  min-width: 0;
-  display: grid;
-  grid-template-rows: 61px auto auto;
-  align-content: start;
-  overflow: hidden;
-  border: 1px solid #a4916b;
-  border-radius: 6px 2px 7px 3px;
-  padding: 4px;
-  color: #34483d;
-  background: #fff5df;
-  box-shadow: 1px 2px 0 rgba(73, 52, 26, .16);
-  text-align: left;
-  cursor: pointer;
-  transition: transform .16s ease, border-color .16s ease;
-}
-.market-rail-cards > button:hover { z-index: 2; border-color: var(--mat-red); transform: translateY(-2px); }
-.market-rail-cards > button.is-affordable { box-shadow: inset 0 -3px 0 rgba(45, 127, 77, .35), 1px 2px 0 rgba(73, 52, 26, .16); }
-.market-rail-cards > button > span { min-height: 0; overflow: hidden; background: #e4cfaa; }
-.market-rail-cards img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.market-rail-cards .native-card-art { width: 100%; height: 100%; min-height: 0; padding: 3px; }
-.market-rail-cards .native-card-art > b { font-size: 18px; }
-.market-rail-cards .native-card-art > strong { font-size: 6px; }
-.market-rail-cards .native-card-art > small,
-.market-rail-cards .native-card-art > em { display: none; }
-.market-rail-cards > button > b { overflow: hidden; margin-top: 3px; font-size: 6px; line-height: 1.15; text-overflow: ellipsis; white-space: nowrap; }
-.market-rail-cards > button > small { color: #677168; font-size: 5px; font-weight: 900; }
-
-.acquisition-dockets { min-width: 0; display: grid; grid-template-rows: 1fr 1fr; gap: 5px; }
-.acquisition-dockets button {
-  min-width: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-rows: auto auto;
-  gap: 1px 7px;
-  overflow: hidden;
-  border: 1px solid #9d8a65;
-  border-radius: 7px 2px 8px 3px;
-  padding: 7px 8px;
-  color: #33473b;
-  background: rgba(255, 248, 230, .72);
-  text-align: left;
-  cursor: pointer;
-}
-.acquisition-dockets button:first-child { border-left: 5px solid #6c477e; }
-.acquisition-dockets button:last-child { border-left: 5px solid var(--mat-green); }
-.acquisition-dockets span { color: #6e6570; font-size: 6px; font-weight: 950; letter-spacing: .08em; text-transform: uppercase; }
-.acquisition-dockets b { overflow: hidden; font-family: var(--display); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
-.acquisition-dockets small { grid-column: 2; grid-row: 1 / 3; align-self: center; color: #6e7168; font-size: 6px; font-weight: 900; text-align: right; }
-
 /* Hand: hybrid digital/physical card objects. */
 .playtest-shell--live .playtest-workspace--hand {
   min-width: 0;
@@ -1364,20 +1283,6 @@
 .effect-choice-options small { opacity: .7; font-size: 8px; }
 .effect-choice-dialog footer { display: flex; justify-content: flex-end; margin-top: 14px; }
 
-.equipment-slot { min-width: 0; min-height: 100px; border: 1px dashed rgba(42, 63, 52, .26); padding: 7px; background: rgba(255, 255, 255, .22); }
-.equipment-slot > span { display: block; margin-bottom: 5px; color: #87631b; font-size: 7px; font-weight: 950; letter-spacing: .1em; text-transform: uppercase; }
-.equipment-slot > em { min-height: 60px; display: grid; place-items: center; opacity: .38; font-size: 9px; }
-.equipment-slot.is-filled { border-style: solid; border-color: rgba(182, 132, 30, .44); }
-.equipment-slot > div,
-.equipment-slot-control { display: grid; gap: 4px; }
-.equipment-slot-control > button:first-child { min-width: 0; display: grid; grid-template-columns: 43px minmax(0, 1fr); gap: 3px 6px; align-items: center; border: 0; padding: 4px; color: #f0f5f1; background: #294538; text-align: left; cursor: pointer; }
-.equipment-slot-art { grid-row: 1 / 3; width: 43px; height: 59px; overflow: hidden; }
-.equipment-slot-art img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.equipment-slot button b { min-width: 0; font-size: 8px; line-height: 1.2; }
-.equipment-slot button small { font-size: 6px; opacity: .7; }
-.equipment-slot-control .equipment-activate { border: 1px solid #9e8754; padding: 5px; color: #fff; background: var(--mat-red); font-size: 6px; font-weight: 950; cursor: pointer; }
-.equipment-slot-control .equipment-activate:disabled { opacity: .38; cursor: not-allowed; }
-
 .fight-log-dialog { overflow: auto; }
 .fight-log-groups { max-height: min(55dvh, 520px); display: grid; gap: 12px; overflow: auto; padding-right: 4px; }
 .fight-log-groups > section { border-left: 5px solid var(--mat-green); padding-left: 9px; }
@@ -1435,8 +1340,7 @@
 :root[data-theme="dark"] .living-fighter-card,
 :root[data-theme="dark"] .living-fighter-card.is-enemy,
 :root[data-theme="dark"] .playtest-shell--live .combat-stage,
-:root[data-theme="dark"] .playtest-shell--live .hand-panel,
-:root[data-theme="dark"] .acquisition-rail {
+:root[data-theme="dark"] .playtest-shell--live .hand-panel {
   color: #ecf2ee;
   border-color: #50665a;
   background-color: #203128;
@@ -1455,8 +1359,6 @@
 :root[data-theme="dark"] .clash-card-empty,
 :root[data-theme="dark"] .playtest-shell--live .impact-readout,
 :root[data-theme="dark"] .contextual-coach-slip,
-:root[data-theme="dark"] .market-rail-cards > button,
-:root[data-theme="dark"] .acquisition-dockets button,
 :root[data-theme="dark"] .equipment-reaction-strip,
 :root[data-theme="dark"] .hand-context-strip {
   color: #e4ede7;
@@ -1471,10 +1373,7 @@
 :root[data-theme="dark"] .fighter-ability,
 :root[data-theme="dark"] .combat-stage-heading > button small,
 :root[data-theme="dark"] .clash-card-copy small,
-:root[data-theme="dark"] .impact-readout > small,
-:root[data-theme="dark"] .market-rail-cards > button > small,
-:root[data-theme="dark"] .acquisition-dockets span,
-:root[data-theme="dark"] .acquisition-dockets small { color: #b9cac0; }
+:root[data-theme="dark"] .impact-readout > small { color: #b9cac0; }
 
 :root[data-theme="dark"] .fighter-ability { background: rgba(255, 255, 255, .035); }
 :root[data-theme="dark"] .fighter-equipment-tab { color: #e5ede8; border-color: #647365; background: #31463a; }
@@ -1531,8 +1430,7 @@
   .fighter-column--enemy { grid-column: 2; grid-row: 2; }
   .living-fighter-card,
   .living-fighter-card.is-enemy { min-height: 490px; }
-  .acquisition-rail { grid-template-columns: 115px minmax(0, 1fr); }
-  .acquisition-dockets { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+
   .playtest-shell--live .hand-counters { display: none; }
   .playtest-utility-dock { align-items: stretch; flex-direction: column; }
   .playtest-utility-group,
@@ -1556,8 +1454,7 @@
 
 /* User-owned motion policy. The runtime also reads the same persisted mode. */
 .playtest-shell.motion-reduced .fighter-card-illustration img,
-.playtest-shell.motion-reduced .play-card,
-.playtest-shell.motion-reduced .market-rail-cards > button { transition-duration: .01ms; }
+.playtest-shell.motion-reduced .play-card { transition-duration: .01ms; }
 
 .playtest-shell.motion-off *,
 .playtest-shell.motion-off *::before,
@@ -1577,7 +1474,6 @@
     transition-duration: .01ms !important;
   }
 }
-
 
 /* ==========================================================================
    PLAYTEST VFX
@@ -1828,7 +1724,6 @@
   20%, 80% { opacity: 1; }
   100% { opacity: 0; }
 }
-
 
 /* ==========================================================================
    HAND CARD SURFACES
@@ -2160,7 +2055,6 @@
   }
 }
 
-
 /* ==========================================================================
    MARKET CARD PRESENTATION
    Consolidated from app/playtest-market-card-polish.css. Keep future rules in canonical JSON/runtime;
@@ -2358,7 +2252,6 @@
     min-height: 26px !important;
   }
 }
-
 
 /* ==========================================================================
    FINAL QUICK DUEL LAYOUT AUTHORITY
@@ -2614,9 +2507,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .match-result { z-index: var(--layer-critical); overflow: auto; overscroll-behavior: contain; }
 
 @media (min-width: 1200px) {
-  .playtest-shell--live .ascend-desk--integrated-acquisition .ascend-market { display: grid; grid-template-columns: minmax(0, 1fr) minmax(290px, 350px); grid-template-areas: "heading combo" "market combo"; gap: 12px 16px; align-items: start; }
-  .playtest-shell--live .ascend-desk--integrated-acquisition .ascend-market > header { grid-area: heading; }
-  .playtest-shell--live .ascend-desk--integrated-acquisition .ascend-market-grid { grid-area: market; }
   .playtest-shell--live .ascend-featured-combo { grid-area: combo; position: sticky; top: 0; min-width: 0; align-self: start; }
 }
 
@@ -2927,7 +2817,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 /* Card taxonomy in dark mode uses the semantic tokens (guard / violet / brass), never ad-hoc greens. */
 :root[data-theme="dark"] .combo-limit,
 :root[data-theme="dark"] .playtest-vfx-banner--combo { background: color-mix(in srgb, var(--pf-violet) 45%, var(--pf-board-charcoal)); }
-:root[data-theme="dark"] .battle-callout.is-paperwork { background: color-mix(in srgb, var(--pf-brass) 45%, var(--pf-board-charcoal)); }
 :root[data-theme="dark"] .ascend-market-grid .play-card--defense { --market-type-accent: var(--pf-guard); }
 :root[data-theme="dark"] .ascend-market-grid .play-card--kata,
 :root[data-theme="dark"] .ascend-market-grid .play-card--combo { --market-type-accent: var(--pf-violet); }
@@ -3047,8 +2936,7 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .fighter-equipment-tab > span { background: var(--mat-green); }
 
 .playtest-shell--live .combat-stage,
-.playtest-shell--live .hand-panel,
-.playtest-shell--live .acquisition-rail {
+.playtest-shell--live .hand-panel {
   border-color: rgba(64,91,176,.34);
   border-top-color: var(--location-line);
   background:
@@ -3112,8 +3000,7 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 :root[data-theme="dark"] .playtest-shell--live .living-fighter-card,
 :root[data-theme="dark"] .playtest-shell--live .living-fighter-card.is-enemy,
 :root[data-theme="dark"] .playtest-shell--live .combat-stage,
-:root[data-theme="dark"] .playtest-shell--live .hand-panel,
-:root[data-theme="dark"] .playtest-shell--live .acquisition-rail {
+:root[data-theme="dark"] .playtest-shell--live .hand-panel {
   color: #f5f1e8;
   border-color: #53627f;
   background-color: #242934;
@@ -3206,7 +3093,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .battle-hud-fighter,
 .playtest-shell--live .combat-stage,
 .playtest-shell--live .hand-panel,
-.playtest-shell--live .acquisition-rail,
 .playtest-shell--live .living-fighter-card,
 .playtest-shell--live .living-fighter-card.is-enemy {
   color: var(--pf-ink);
@@ -3377,8 +3263,7 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 :root[data-theme="dark"] .playtest-shell--live .living-fighter-card,
 :root[data-theme="dark"] .playtest-shell--live .living-fighter-card.is-enemy,
 :root[data-theme="dark"] .playtest-shell--live .combat-stage,
-:root[data-theme="dark"] .playtest-shell--live .hand-panel,
-:root[data-theme="dark"] .playtest-shell--live .acquisition-rail {
+:root[data-theme="dark"] .playtest-shell--live .hand-panel {
   color: var(--pf-ink);
   border-color: var(--pf-line-strong);
   background: var(--pf-surface);
@@ -3423,7 +3308,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
    while the older prototype rules are retired in later consolidation work.
    ======================================================================== */
 
-
 .playtest-shell--live .fighter-focus-seal {
   color: var(--pf-ink) !important;
   border-color: var(--pf-brass) !important;
@@ -3457,8 +3341,7 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .fighter-panel:has(.fighter-equipment-tabs.is-open) { height: 100%; min-height: 0; grid-template-rows: 50px minmax(150px, 1fr) 46px 42px 28px minmax(96px, 110px) 40px; overflow: visible; }
 .playtest-shell--live .fighter-column:has(.fighter-equipment-tabs.is-open) { overflow-y: auto; overflow-x: visible; }
 
-/* Acquisition is a shared filing desk, not a green game panel. */
-.playtest-shell--live .acquisition-rail,
+/* Acquisition is a shared filing desk,
 .playtest-shell--live .ascend-desk,
 .playtest-shell--live .ascend-desk-header,
 .playtest-shell--live .ascend-guide,
@@ -3469,21 +3352,7 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
   background: var(--pf-surface);
   background-image: none;
 }
-.playtest-shell--live .acquisition-rail { border-left-color: var(--pf-brass); box-shadow: var(--pf-shadow-paper); }
-.playtest-shell--live .acquisition-rail.is-open { border-color: var(--pf-action); border-left-color: var(--pf-action); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pf-action) 20%, transparent), var(--pf-shadow-paper); }
-.playtest-shell--live .acquisition-rail > header { border-right-color: var(--pf-line); }
-.playtest-shell--live .acquisition-rail > header span,
-.playtest-shell--live .acquisition-rail > header button { color: var(--pf-action); }
-.playtest-shell--live .market-rail-cards > button,
-.playtest-shell--live .acquisition-dockets button { color: var(--pf-ink); border-color: var(--pf-line); background: var(--pf-surface-raised); box-shadow: var(--pf-shadow-paper); }
-.playtest-shell--live .market-rail-cards > button:hover { border-color: var(--pf-action); }
-.playtest-shell--live .market-rail-cards > button.is-affordable { box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--pf-brass) 64%, transparent), var(--pf-shadow-paper); }
-.playtest-shell--live .market-rail-cards > button > span { background: var(--pf-surface-dim); }
-.playtest-shell--live .market-rail-cards > button > small,
-.playtest-shell--live .acquisition-dockets span,
-.playtest-shell--live .acquisition-dockets small { color: var(--pf-ink-soft); }
-.playtest-shell--live .acquisition-dockets button:first-child { border-left-color: var(--pf-violet); }
-.playtest-shell--live .acquisition-dockets button:last-child { border-left-color: var(--pf-brass); }
+
 .playtest-shell--live .ascend-desk-backdrop { background: var(--pf-scrim); }
 /* "Choose with the text visible": unaffordable Market cards stay legible; the cost chip carries the state. */
 .ascend-market-grid .play-card.is-disabled,
@@ -3569,7 +3438,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 :root[data-theme="dark"] .playtest-shell--live .fighter-equipment-tabs.is-open > div,
 :root[data-theme="dark"] .playtest-shell--live .fighter-equipment-tabs.is-open .fighter-equipment-tab,
 :root[data-theme="dark"] .playtest-shell--live .fighter-equipment-tabs.is-open .fighter-equipment-overflow,
-:root[data-theme="dark"] .playtest-shell--live .acquisition-rail,
 :root[data-theme="dark"] .playtest-shell--live .ascend-desk,
 :root[data-theme="dark"] .playtest-shell--live .ascend-desk-header,
 :root[data-theme="dark"] .playtest-shell--live .ascend-guide,
@@ -3580,12 +3448,9 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
   background: var(--pf-surface);
   background-image: none;
 }
-:root[data-theme="dark"] .playtest-shell--live .acquisition-rail { border-left-color: var(--pf-brass); }
 :root[data-theme="dark"] .playtest-shell--live .ascend-desk-header,
 :root[data-theme="dark"] .playtest-shell--live .ascend-desk-footer { background: var(--pf-surface-dim); }
-:root[data-theme="dark"] .playtest-shell--live .ascend-guide li,
-:root[data-theme="dark"] .playtest-shell--live .acquisition-dockets button,
-:root[data-theme="dark"] .playtest-shell--live .market-rail-cards > button { color: var(--pf-ink); border-color: var(--pf-line); background: var(--pf-surface-raised); }
+:root[data-theme="dark"] .playtest-shell--live .ascend-guide li { color: var(--pf-ink); border-color: var(--pf-line); background: var(--pf-surface-raised); }
 :root[data-theme="dark"] .playtest-shell--live .ascend-belt.belt-panel,
 :root[data-theme="dark"] .playtest-shell--live .ascend-belt.belt-panel > .belt-ledger-list article { color: var(--pf-ink); border-color: var(--pf-line); background: var(--pf-surface-raised); }
 :root[data-theme="dark"] .playtest-shell--live .ascend-belt.belt-panel > .belt-track { background: var(--pf-surface-dim); }
@@ -3774,8 +3639,7 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .combat-stage,
 .playtest-shell--live .hand-panel,
 .playtest-shell--live .living-fighter-card,
-.playtest-shell--live .living-fighter-card.is-enemy,
-.playtest-shell--live .acquisition-rail {
+.playtest-shell--live .living-fighter-card.is-enemy {
   color: var(--mat-ink) !important;
   border-color: var(--mat-line-strong) !important;
   background: var(--mat-surface) !important;
