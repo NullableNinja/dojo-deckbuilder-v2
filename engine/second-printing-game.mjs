@@ -112,7 +112,7 @@ export class SecondPrintingGame extends Game {
 
   /** Second Printing state, created on first use (the base constructor calls overridden methods before ours runs). */
   sp() {
-    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [] };
+    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [] };
   }
 
   get statusRules() { return this.data.secondPrinting.rules; }
@@ -197,6 +197,10 @@ export class SecondPrintingGame extends Game {
     super.hide(player);
     this.spEmit(hideExpiry(this.sp().ledger, this.statusRules, player.id));
     this.liftRestrictions(player.id, (entry) => entry.expires === "thisTurnEnd");
+    // Cards set aside face down this turn join the new hand after the Hide draw.
+    const back = (this.sp().escrow ?? []).filter((entry) => entry.player === player.id);
+    this.sp().escrow = (this.sp().escrow ?? []).filter((entry) => !back.includes(entry));
+    for (const entry of back) player.hand.push(entry.card);
     // Effects registered for "after this Hide's normal draw" fire now, once, then end.
     const due = (this.sp().finite ?? []).filter((entry) => entry.player === player.id && entry.event === "afterNormalHideDraw");
     this.sp().finite = (this.sp().finite ?? []).filter((entry) => !due.includes(entry));
@@ -269,7 +273,11 @@ export class SecondPrintingGame extends Game {
         if (reduction) { attacker.focus = Math.max(0, attacker.focus - reduction); this.telemetry.focusGenerated -= reduction; this.spEmit(denied); }
       }
       return result;
-    } finally { this.sp().attack = previous; }
+    } finally {
+      this.sp().attack = previous;
+      // Cards revealed and reserved for this combat are free again once it is over.
+      if (!previous) this.sp().reserved = [];
+    }
   }
 
   /** The attack event says what statuses did to the strike: Crumpled and Laminate's bonus, Barrier's absorption. */
@@ -588,6 +596,23 @@ export class SecondPrintingGame extends Game {
         player.spLooked = null;
       },
       spendTempo: (id) => { seat(id).tempo = false; },
+      tempoSpent: (id) => Boolean(game.tableOptions.tempo) && !seat(id)?.tempo,
+      statusSnapshot: (id) => Object.fromEntries(statusesOf(game.sp().ledger, id).map((token) => [token.name, token.stacks])),
+      isReserved: (instanceId) => (game.sp().reserved ?? []).includes(instanceId),
+      reserve: (run, ids) => { game.sp().reserved = [...(game.sp().reserved ?? []), ...ids]; game.emit({ type: "cards-revealed", player: run.actorId, cards: ids.map((id) => game.cardByInstance(run.actorId, id)?.catalogId ?? id), source: run.catalogId }); },
+      findCard: (id, instanceId) => game.findInstance(seat(id), instanceId),
+      moveCard: (run, ownerId, instanceId, from, to) => {
+        const owner = seat(ownerId);
+        const zones = from === "source" ? ["played", "discard", "hand"] : [from];
+        for (const zone of zones) {
+          const index = (owner[zone] ?? []).findIndex((card) => card.instanceId === instanceId);
+          if (index < 0) continue;
+          const [card] = owner[zone].splice(index, 1);
+          if (to === "sourceEscrow") game.sp().escrow.push({ player: ownerId, card });
+          else owner.deck.push(card); // the deck draws from its end: that end is the top
+          return;
+        }
+      },
       yellFact: (id, kind) => {
         const stats = seat(id)?.turnStats ?? {};
         if (kind === "completedActualAttackThisYell") return Boolean(stats.attacked);

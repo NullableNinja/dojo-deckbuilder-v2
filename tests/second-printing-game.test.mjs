@@ -291,3 +291,46 @@ test("Phase 4 wave 2: a 'choose one' Kata offers each mode by what it does", () 
   assert.equal(game.pendingChoice?.kind, "sp-program");
   assert.deepEqual(game.pendingChoice.options.map((option) => option.label), ["Draw 2, discard 1", "Gain 2 Barrier, no Attacks for a while"]);
 });
+
+test("Phase 4 wave 3: revealing a Defense from hand is a reservation, not a discard, and it powers the strike", () => {
+  const game = newGame(5);
+  const me = toYell(game);
+  const palm = give(game, me.id, "DDB-ATK-CORE-010");
+  const guard = give(game, me.id, "DDB-STA-CORE-006");
+  assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: palm.instanceId }));
+  assert.equal(game.pendingChoice?.kind, "sp-precommit");
+  assert.ok(game.resolveChoice({ optionId: "0" }), "commit a Defense as the receipt");
+  settle(game);
+  assert.ok(me.hand.includes(guard), "the revealed Defense stays in hand");
+  assert.equal(game.sp().reserved.length, 0, "its reservation ends with the combat");
+  assert.ok(game.events.some((event) => event.type === "cards-revealed" && event.cards.includes("DDB-STA-CORE-006")));
+});
+
+test("Phase 4 wave 3: a card set aside face down joins the new hand after the Hide draw", () => {
+  const game = newGame(5);
+  const me = toYell(game);
+  const kick = give(game, me.id, "DDB-ATK-CORE-005");
+  const saved = give(game, me.id, "DDB-STA-CORE-003");
+  attack(game, kick, { pick: saved.instanceId });
+  assert.ok(!me.hand.includes(saved), "set aside: not playable this turn");
+  assert.equal(game.sp().escrow.length, 1);
+  game.hide(me);
+  assert.ok(me.hand.includes(saved), "back in the new hand after the Hide draw");
+});
+
+test("Phase 4 wave 3: 'if any was removed' reads the stacks the removal took", () => {
+  const game = newGame(5);
+  const me = toYell(game);
+  const tape = give(game, me.id, "DDB-CON-PPR-004");
+  const before = me.hand.length;
+  assert.ok(game.applyAction({ type: "play-card", playerId: me.id, cardId: tape.instanceId }));
+  settle(game, { pick: "option:0" });
+  assert.equal(me.hand.length, before - 1, "no Paper Cut to remove: no draw");
+  const again = give(game, me.id, "DDB-CON-PPR-004");
+  game.giveStatus(me, "Paper Cut", 1);
+  const count = me.hand.length;
+  assert.ok(game.applyAction({ type: "play-card", playerId: me.id, cardId: again.instanceId }));
+  settle(game, { pick: "option:0" });
+  assert.equal(game.statusStacks(me, "Paper Cut"), 0);
+  assert.equal(me.hand.length, count - 1 + 1, "Paper Cut removed: draw 1");
+});

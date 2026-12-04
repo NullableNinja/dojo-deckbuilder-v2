@@ -1,0 +1,44 @@
+# Wiring the Second Printing: how each wave works
+
+Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven in real matches.
+
+## Where things stand
+
+- `content/editions/second-printing/COVERAGE.md`: what runs, what is blocked and by which engine pieces, and the
+  **unlock order** (the pieces to build next, in the order that finishes the most cards soonest).
+- `content/editions/second-printing/TRIALS.md`: every card that runs, tried in seeded full matches.
+- Wave 1 (Phase 4, 2026-12-03): 47 cards. Wave 2 (2026-12-04): 17 Katas, 64 cards. Wave 3 (2026-12-04): reveal and
+  reserve, set aside until after the Hide draw, moves from a discard, "if any was removed", Tempo spent this round,
+  window-based optional uses: 75 cards. Every dealt card passes its trial.
+
+Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock
+order finishes about 1.5 cards per piece. Most of the remaining work is card-specific behaviour the published models
+describe exactly; it lands in waves, each proven by the trials.
+
+## One wave
+
+1. Pick pieces from the unlock order (`COVERAGE.md`), or a family (for example every Kata piece), and read the exact
+   programs that use them (`content/editions/second-printing/effects.json`).
+2. Teach `inspectProgram` (`engine/effect-program.mjs`) to accept **only the exact variants** those cards print. Every
+   other variant keeps blocking under a more specific reason. Nothing is guessed: one unsupported clause blocks the
+   whole card.
+3. Execute it in `step` (interpreter) through a host method on `SecondPrintingGame`
+   (`engine/second-printing-game.mjs`). The interpreter never reads a card's name or ID and never touches state
+   itself; the host owns state; randomness only from the game's seeded RNG.
+4. `node scripts/build-second-printing.mjs` (coverage and the runtime pack the browser plays),
+   `npm run cards:trial` (every wired card in matches), `npm test`, `npm run build`.
+5. Add a focused test for each new piece (`tests/second-printing-game.test.mjs`, "Phase 4 wave N").
+
+## Known simplifications (to revisit)
+
+- "Put the rest back in any order" keeps the order the cards were seen in; the player chooses which cards and where,
+  not their order within a pile.
+- Before damage, a strike cannot wait for an answer: a choice there takes its first legal option and logs
+  `program-auto-choice` (Phase 3 limit).
+
+## Not in the waves yet
+
+- **Locations**: the Second Printing table turns Locations off. Their 56 cards share a scene-event system
+  (`condition locationEvent`, `location.v3.*` resolvers); the first 40 pieces finish 24 of them.
+- **Learned Combos**: waiting on the combo redesign (Tommy and ChatGPT). 16 have no program yet.
+- **Boss cards** and **Fighters** (fighters keep their existing abilities by design).

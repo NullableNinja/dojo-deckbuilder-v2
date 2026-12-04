@@ -11,7 +11,7 @@ function fakeHost({ answers = [], active = 0, hand = [], deck = [], hp = [20, 20
   const host = {
     log, state,
     isActive: (id) => id === active, isBoss: () => false, phase: () => "Yell",
-    hp: (id) => state.hp[id], maxHp: () => 20, hasTempo: () => true, opponentId: (id) => 1 - id,
+    hp: (id) => state.hp[id], maxHp: () => 20, hasTempo: () => true, opponentId: (id) => 1 - id, isReserved: () => false, statusSnapshot: (id) => ({ ...(state.statuses?.[id] ?? {}) }),
     statusStacks: (id, name) => state.stacks[id][name] ?? 0,
     periodKey: (period) => period === "round" ? "r1" : "r1t1",
     limitUses: (key) => state.usage[key] ?? 0, useLimit: (key) => { state.usage[key] = (state.usage[key] ?? 0) + 1; },

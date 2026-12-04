@@ -39,6 +39,8 @@ const CONDITION_FIELDS = {
   defenderPlayedDefense: ["value", "operator"],
   missingHP: ["target", "value", "operator", "amount"],
   hasTempo: ["target", "value", "operator"],
+  previousHadStatus: ["status", "target", "value", "operator", "snapshot"],
+  tempoSpentThisRound: ["target", "value", "operator"],
 };
 const OPERATORS = new Set([undefined, "==", "eq", "!=", "neq", ">=", "<=", ">", "<"]);
 
@@ -82,6 +84,12 @@ export function conditionsPass(run, conditions = []) {
       case "defenderPlayedDefense": return compare(Boolean(ctx.defenseCard), condition);
       case "missingHP": return compare(host.maxHp(subject) - host.hp(subject), { operator: condition.operator ?? ">=", value: condition.value ?? condition.amount ?? 1 });
       case "hasTempo": return compare(host.hasTempo(subject), condition);
+      // "If any was removed" / "if you had none before paying": the stacks recorded at that moment, else the current ones.
+      case "previousHadStatus": {
+        const recorded = condition.snapshot === "beforePayment" ? run.bindings?.beforePayment?.[subject]?.[condition.status] : run.bindings?.removed?.[subject]?.[condition.status];
+        return compare((recorded ?? host.statusStacks(subject, condition.status)) > 0, condition);
+      }
+      case "tempoSpentThisRound": return compare(host.tempoSpent(subject), condition);
       default: throw new Error(`Unsupported condition ${condition.kind}`);
     }
   });
@@ -132,6 +140,8 @@ const WINDOWS = {
   ownYellAfterOwnConsumableUsed: (run) => resolvedOwn(run, (card) => card.subtype === "Consumable"),
   ownYellAfterOwnPunch: (run) => attackResolved(run, (card) => card.tags?.includes("Punch")),
   ownYellAfterOwnAttack: (run) => attackResolved(run, () => true),
+  afterBoundIncomingLowStrike: (run) => defending(run) && run.ctx.damage > 0 && run.ctx.zone === "Low",
+  ownInitiateAfterEquip: (run) => run.host.isActive(run.actorId) && run.host.phase() === "Initiate",
 };
 const zoneHit = (zone) => (run) => hit(run) && run.ctx.zone === zone;
 const ELIGIBILITY = {
@@ -191,6 +201,32 @@ const FINITE_EVENTS = new Set(["afterNormalHideDraw"]);
 /** Things a play may require to have happened earlier this Yell (requiredPlayConditions). */
 const PLAY_CONDITIONS = new Set(["completedActualAttackThisYell", "completedConsumableUseThisYell"]);
 const COST_FAILURES = new Set(["skipBranch", "rejectWithoutMutation"]);
+/** Card-moving resolvers the cards print on an inspect operation, each checked to its exact shape. */
+const CARD_RESOLVERS = {
+  // Move one card: from hand (set aside until after this turn's Hide draw, or onto the deck), from a discard pile,
+  // or the source card itself, onto the top of that pile's owner's deck.
+  selectAndMove: (op, reasons) => {
+    const options = op.options;
+    if (only(options, ["resolver", "from", "to", "filter", "optional"]).length) reasons.push(`selectAndMove option ${only(options, ["resolver", "from", "to", "filter", "optional"]).join(", ")}`);
+    if (!["hand", "discard", "source"].includes(options.from)) reasons.push(`selectAndMove from ${options.from}`);
+    if (!["deckTop", "sourceEscrow"].includes(options.to)) reasons.push(`selectAndMove to ${options.to}`);
+    if (options.to === "sourceEscrow" && options.from !== "hand") reasons.push("selectAndMove escrow from a pile");
+    if (only(options.filter, ["type", "other", "source"]).length) reasons.push(`selectAndMove filter ${only(options.filter, ["type", "other", "source"]).join(", ")}`);
+    if (op.amount !== 1) reasons.push("selectAndMove amount");
+    if (!FIGHTER_TARGETS.has(op.target ?? "self") || (op.target === "opponent" && options.from !== "discard")) reasons.push(`selectAndMove target ${op.target}`);
+  },
+  // Reveal cards from hand and keep them there, reserved (they cannot pay another cost) until this combat ends.
+  revealAndReserveHandCard: (op, reasons) => {
+    const options = op.options;
+    if (only(options, ["resolver", "filter", "exactTypes", "distinctInstances", "exactCount", "release"]).length) reasons.push(`revealAndReserveHandCard option ${only(options, ["resolver", "filter", "exactTypes", "distinctInstances", "exactCount", "release"]).join(", ")}`);
+    if (options.release !== "combatEnd") reasons.push(`revealAndReserveHandCard release ${options.release}`);
+    if (only(options.filter, ["type"]).length) reasons.push("revealAndReserveHandCard filter");
+    if (options.exactTypes && options.exactTypes.length !== op.amount) reasons.push("revealAndReserveHandCard types");
+    if (options.exactCount !== undefined && options.exactCount !== op.amount) reasons.push("revealAndReserveHandCard count");
+    if ((op.target ?? "self") !== "self" || !Number.isInteger(op.amount) || op.amount < 1) reasons.push("revealAndReserveHandCard shape");
+  },
+};
+const isCardResolver = (op) => op.action === "inspect" && Boolean(CARD_RESOLVERS[op.options?.resolver]);
 
 /** Allowed option fields per action; a function returns extra reasons for values it cannot run. */
 const ACTION_RULES = {
@@ -288,6 +324,13 @@ const ACTION_RULES = {
       const extra = only(op.options, ["kind", "event", "window", "optional", "sourceMustBeEquipped", "wearerMustBeActive", "requireReady", "costs", "atomic", "preflightTargetsCostsAndLimit", "consumeLimitOnCommitOnly", "qualifyingNaturalWear", "trigger", "period", "requireOwnYell"]);
       if (extra.length) reasons.push(`optionalGearUse option ${extra.join(", ")}`);
       if (!GEAR_EVENTS[op.options.event]) reasons.push(`gear event ${op.options.event}`);
+      for (const cost of op.options.costs ?? []) inspectOp(cost, reasons, { cost: true });
+      return;
+    }
+    if (op.options?.resolver === "v3.optionalCostedUse") {
+      const extra = only(op.options, ["resolver", "window", "costs", "validateAllCostsAndEligibilityBeforePayment", "atomicPayment", "reserveLimitAtCommit", "qualifyingItemUse", "noExtraReactionWindow"]);
+      if (extra.length) reasons.push(`v3.optionalCostedUse option ${extra.join(", ")}`);
+      if (!WINDOWS[op.options.window]) reasons.push(`window ${op.options.window}`);
       for (const cost of op.options.costs ?? []) inspectOp(cost, reasons, { cost: true });
       return;
     }
@@ -401,11 +444,19 @@ function inspectOp(op, reasons, { cost = false } = {}) {
   if (op.duration === "afterThisStrike" && op.action !== "applyStatus") reasons.push(`duration afterThisStrike on ${op.action}`);
   if (op.nativeEffect !== undefined && !NATIVE.has(op.nativeEffect)) reasons.push(`native effect ${op.nativeEffect}`);
   if (op.options?.nativeEffect !== undefined && typeof op.options.nativeEffect === "string" && !NATIVE.has(op.options.nativeEffect)) reasons.push(`native effect ${op.options.nativeEffect}`);
-  if (op.options && !Array.isArray(op.options) && typeof op.options.resolver === "string" && op.action !== "choice" && op.action !== "conditional") { reasons.push(`resolver ${op.options.resolver}`); return; }
+  if (op.options && !Array.isArray(op.options) && typeof op.options.resolver === "string" && op.action !== "choice" && op.action !== "conditional") {
+    const validate = op.action === "inspect" ? CARD_RESOLVERS[op.options.resolver] : null;
+    if (!validate) { reasons.push(`resolver ${op.options.resolver}`); return; }
+    validate(op, reasons);
+    for (const condition of op.conditions ?? []) inspectCondition(condition, reasons);
+    const limit = normalizeLimit(op.limit);
+    if (typeof limit === "string") reasons.push(limit);
+    return;
+  }
   for (const condition of op.conditions ?? []) inspectCondition(condition, reasons);
   const limit = normalizeLimit(op.limit);
   if (typeof limit === "string") reasons.push(limit);
-  if (cost && !["discard", "exhaustSource", "loseHP", "modifyAttackPower", "destroyJunk", "removeStatus", "bottomDeck"].includes(op.action)) reasons.push(`cost ${op.action}`);
+  if (cost && !["discard", "exhaustSource", "loseHP", "modifyAttackPower", "destroyJunk", "removeStatus", "bottomDeck"].includes(op.action) && !isCardResolver(op)) reasons.push(`cost ${op.action}`);
   const rule = ACTION_RULES[op.action];
   if (!rule) reasons.push(`action ${op.action}`);
   else rule(op, reasons);
@@ -446,7 +497,20 @@ function matchesFilter(card, filter) {
 /** An inspect's remainder: a destination word, or { destination, order, ... }. */
 function remainderOf(value) { return value && typeof value === "object" ? { destination: value.destination, raw: value } : { destination: value ?? "deckTop", raw: {} }; }
 /** Cards in hand a selection may take (never the card being played). */
-const selectable = (run, options) => run.host.cards(run.actorId, "hand").filter((card) => card.instanceId !== run.sourceId && matchesFilter(card, options.filter));
+const selectable = (run, options) => run.host.cards(run.actorId, "hand").filter((card) => card.instanceId !== run.sourceId && !run.host.isReserved(card.instanceId) && matchesFilter(card, options.filter));
+/** The cards a card resolver can take now (never a reserved card, nor the source unless the source is what moves). */
+function resolverCandidates(run, op) {
+  const options = op.options;
+  const owner = op.target === "opponent" ? opponentId(run) : run.actorId;
+  if (options.resolver === "revealAndReserveHandCard") {
+    const pool = run.host.cards(run.actorId, "hand").filter((card) => card.instanceId !== run.sourceId && !run.host.isReserved(card.instanceId));
+    return options.exactTypes ? pool.filter((card) => options.exactTypes.some((type) => isType(card, type))) : pool.filter((card) => matchesFilter(card, options.filter));
+  }
+  if (options.from === "source") { const card = run.host.findCard(run.actorId, run.sourceId); return card ? [card] : []; }
+  const zone = options.from === "hand" ? "hand" : "discard";
+  return run.host.cards(owner, zone).filter((card) => (!options.filter?.other || card.instanceId !== run.sourceId) && !run.host.isReserved(card.instanceId) && matchesFilter(card, options.filter));
+}
+
 /** Short words for what a mode does, for the choice label ("Draw 2, discard 1"). */
 export function describeOps(ops) {
   const words = [].concat(ops ?? []).map((op) => {
@@ -471,7 +535,7 @@ export function describeOps(ops) {
 
 function handCandidates(run, op) {
   const options = op.options ?? {};
-  return run.host.cards(run.actorId, "hand").filter((card) => (!(options.otherThanSource || options.excludeSource) || card.instanceId !== run.sourceId) && matchesFilter(card, options.filter));
+  return run.host.cards(run.actorId, "hand").filter((card) => (!(options.otherThanSource || options.excludeSource) || card.instanceId !== run.sourceId) && !run.host.isReserved(card.instanceId) && matchesFilter(card, options.filter));
 }
 
 /** Can a cost be paid right now? */
@@ -484,6 +548,7 @@ function payable(run, op) {
     case "destroyJunk": return run.host.cards(run.actorId, op.options?.from ?? "hand").some((card) => isType(card, "Junk"));
     case "removeStatus": return run.host.statusStacks(targetId(run, op.target), op.status) >= (op.amount === "all" ? 1 : amount);
     case "modifyAttackPower": return Boolean(run.ctx.attackCard);
+    case "inspect": return isCardResolver(op) ? resolverCandidates(run, op).length >= (op.options.resolver === "revealAndReserveHandCard" ? op.amount : 1) && (!op.options.exactTypes || op.options.exactTypes.every((type, index) => resolverCandidates(run, op).filter((card) => isType(card, type)).length >= op.options.exactTypes.filter((other) => other === type).length)) : false;
     case "choice":
       if (op.options?.kind === "selectCards") return selectable(run, op.options).length >= Math.max(1, op.options.min ?? 1);
       if (op.options?.kind === "atomicCost") return run.host.hasTempo(run.actorId);
@@ -565,6 +630,40 @@ function ask(run, task, request) {
   return answer;
 }
 
+/** selectAndMove / revealAndReserveHandCard. As a chosen option's cost the move is required; on its own it is "you may". */
+function cardResolverStep(run, task, op) {
+  const { host } = run;
+  const options = op.options;
+  const required = Boolean(task.cost);
+  const candidates = resolverCandidates(run, op);
+  if (options.resolver === "revealAndReserveHandCard") {
+    // One pick per printed type (Attack, then Defense), else the printed count from the filtered cards.
+    const slots = options.exactTypes ?? Array.from({ length: op.amount }, () => null);
+    task.revealed ??= [];
+    while (task.revealed.length < slots.length) {
+      const type = slots[task.revealed.length];
+      const pool = candidates.filter((card) => !task.revealed.includes(card.instanceId) && (!type || isType(card, type)));
+      if (!pool.length) return false;
+      const answer = pool.length === 1 && required ? [pool[0].instanceId] : ask(run, task, { kind: "cards", actorId: run.actorId, prompt: type ? `Reveal ${type === "Attack" ? "an" : "a"} ${type}` : "Reveal", min: required ? 1 : 0, max: 1, cards: pool.map((card) => card.instanceId) });
+      if (answer === PENDING) return PENDING;
+      const picked = [].concat(answer).find((id) => pool.some((card) => card.instanceId === id));
+      if (!picked) return false;
+      task.revealed.push(picked);
+    }
+    host.reserve(run, task.revealed);
+    return true;
+  }
+  if (!candidates.length) return false;
+  const owner = op.target === "opponent" ? opponentId(run) : run.actorId;
+  const answer = options.from === "source" ? [candidates[0].instanceId]
+    : ask(run, task, { kind: "cards", actorId: run.actorId, prompt: options.to === "sourceEscrow" ? "Set aside until after this turn's Hide draw" : "Put on top of the deck", min: required ? 1 : 0, max: 1, cards: candidates.map((card) => card.instanceId) });
+  if (answer === PENDING) return PENDING;
+  const picked = [].concat(answer).filter((id) => candidates.some((card) => card.instanceId === id)).slice(0, 1);
+  if (!picked.length) return false;
+  host.moveCard(run, owner, picked[0], options.from, options.to);
+  return true;
+}
+
 function step(run, task, queue) {
   if (task.t === "spend") { spendLimit(run, task.op); return null; }
   const op = task.op;
@@ -586,7 +685,7 @@ function step(run, task, queue) {
     }
     case "choice": {
       if (op.options?.operation === "returnSourceToSupply") { host.returnSourceToSupply(run); break; }
-      if (op.options?.handler === "paperfu.optionalCostedUse" || op.options?.kind === "optionalGearUse") {
+      if (op.options?.handler === "paperfu.optionalCostedUse" || op.options?.resolver === "v3.optionalCostedUse" || op.options?.kind === "optionalGearUse") {
         const costs = op.options.costs ?? [];
         // The window is judged when the use is offered; a resumed answer keeps that judgement (task.opened).
         if (!task.opened && !optionalUseOpen(run, op)) return null;
@@ -598,7 +697,9 @@ function step(run, task, queue) {
           if (picked === PENDING) return PENDING;
           if (picked !== 0) return null;
         }
-        after([...costs.map((cost) => ({ t: "op", op: cost, checked: true })), ...[].concat(op.then ?? []).map((child) => ({ t: "op", op: child })), ...(op.limit ? [{ t: "spend", op }] : [])]);
+        // "If you had none before paying": what the actor held when the use was committed, before any cost.
+        run.bindings.beforePayment = { ...(run.bindings.beforePayment ?? {}), [run.actorId]: host.statusSnapshot(run.actorId) };
+        after([...costs.map((cost) => ({ t: "op", op: cost, checked: true, cost: true })), ...[].concat(op.then ?? []).map((child) => ({ t: "op", op: child })), ...(op.limit ? [{ t: "spend", op }] : [])]);
         return null;
       }
       const kind = op.options?.kind;
@@ -641,8 +742,10 @@ function step(run, task, queue) {
       const picked = available.length === 1 ? 0 : ask(run, task, { kind: "option", actorId: run.actorId, prompt: "Choose one", options: available.map(({ index, option }) => ({ index, label: option.label })) });
       if (picked === PENDING) return PENDING;
       const chosen = available.find(({ index }) => index === picked) ?? available[picked] ?? available[0];
-      const work = [...(chosen.option.costs ?? []), ...(chosen.option.effects ?? [])];
-      after([...work.map((child) => ({ t: "op", op: child, checked: true })), ...(op.limit && work.length ? [{ t: "spend", op }] : [])]);
+      // Costs were judged payable when the option was offered; each effect judges its own conditions (a conditional
+      // among them picks its branch now).
+      const work = [...(chosen.option.costs ?? []).map((child) => ({ t: "op", op: child, checked: true, cost: true })), ...(chosen.option.effects ?? []).map((child) => ({ t: "op", op: child }))];
+      after([...work, ...(op.limit && work.length ? [{ t: "spend", op }] : [])]);
       return null;
     }
     case "applyStatus": {
@@ -651,7 +754,12 @@ function step(run, task, queue) {
       if (op.duration === "afterThisStrike" && run.ctx.attackCard) host.afterStrike(run, apply); else apply();
       break;
     }
-    case "removeStatus": host.removeStatus(run, targetId(run, op.target), op.status, op.amount ?? "all"); break;
+    case "removeStatus": {
+      const subject = targetId(run, op.target);
+      run.bindings.removed = { ...(run.bindings.removed ?? {}), [subject]: { ...(run.bindings.removed?.[subject] ?? {}), [op.status]: host.statusStacks(subject, op.status) } };
+      host.removeStatus(run, subject, op.status, op.amount ?? "all");
+      break;
+    }
     case "draw": host.draw(run.actorId, amount); break;
     case "gainFocus": host.gainFocus(run, amount, { printed: Boolean(op.options?.printed) }); break;
     case "heal": if (host.hp(run.actorId) > 0 || !op.options?.cannotRevive) host.heal(run.actorId, amount); break;
@@ -684,6 +792,12 @@ function step(run, task, queue) {
       break;
     }
     case "inspect": {
+      if (isCardResolver(op)) {
+        const moved = cardResolverStep(run, task, op);
+        if (moved === PENDING) return PENDING;
+        if (!moved) return null; // declined or nothing to take: the allowance is not used
+        break;
+      }
       const options = op.options ?? {};
       if (!task.looked) { task.looked = host.lookAtTop(run.actorId, amount); }
       const seen = task.looked;
