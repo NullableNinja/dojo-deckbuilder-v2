@@ -156,9 +156,10 @@ export function statusLabels(seat: EngineSeat): string[] {
     return duration ? `${label} · ${duration}` : label;
   });
   // Test Arena draft effects (engine/arena-rules.mjs) read as ordinary status chips.
-  for (const entry of (seat as EngineSeat & { arena?: { effects: { id: string; stacks: number; turns: number | null }[] } }).arena?.effects ?? []) {
+  // Second Printing statuses arrive the same way, with their own names (Crumpled, Laminate) and no round counter.
+  for (const entry of (seat as EngineSeat & { arena?: { effects: { id: string; name?: string; stacks: number; turns: number | null }[] } }).arena?.effects ?? []) {
     const rule = ARENA_EFFECTS.find((effect) => effect.id === entry.id);
-    labels.push(`${rule?.name ?? entry.id}${entry.stacks > 1 ? ` ×${entry.stacks}` : ""}${entry.turns !== null ? ` · ${entry.turns} ${rule?.durationUnit === "ownTurns" ? "turn" : "rd"}` : ""}`);
+    labels.push(`${entry.name ?? rule?.name ?? entry.id}${entry.stacks > 1 ? ` ×${entry.stacks}` : ""}${entry.turns !== null ? ` · ${entry.turns} ${rule?.durationUnit === "ownTurns" ? "turn" : "rd"}` : ""}`);
   }
   if (seat.tempo) labels.unshift("Tempo ready");
   return [...new Set(labels)].slice(0, 6);

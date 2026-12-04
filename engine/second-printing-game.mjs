@@ -73,12 +73,24 @@ export function createSecondPrintingData(base, pack) {
 
 const opponentSeat = (game, player) => game.opponentOf(player);
 
+// The mat already shows statuses (app/arena-card-fx.tsx) by the status ids of the v1.7 preview layer. The Second
+// Printing reports its statuses in that shape, so the same visuals serve both until the reworked ones land.
+const MAT_ID = { "Ink Blot": "poison", Scorch: "burn", Laminate: "freeze", Stapled: "stapled", Denied: "denied", "Paper Cut": "papercut", "Wet Floor": "wetfloor", Barrier: "barrier", "Rush Order": "haste", Crumpled: "brittle" };
+
 export class SecondPrintingGame extends Game {
   constructor(data, config = {}) {
     if (!data.secondPrinting) throw new TypeError("Build Second Printing data with createSecondPrintingData first");
     super(data, { ...config, table: { ...(config.table ?? {}), locations: false } });
     this.sp();
+    // What the mat reads to draw a fighter's statuses (never cloned or saved: it is derived from the ledger).
+    for (const player of this.players) Object.defineProperty(player, "arena", { enumerable: false, configurable: true, get: () => ({ effects: statusesOf(this.sp().ledger, player.id).map((token) => ({ id: MAT_ID[token.name], name: token.name, stacks: token.stacks, turns: null })), armed: null, reimburse: false, lastZone: null }) });
   }
+
+  /** The mat draws statuses for games that carry them. */
+  get statusEffectsEnabled() { return true; }
+
+  /** A status moment for the mat's cues ("arena-effect", the vocabulary app/quick-duel-table.tsx reads). */
+  matCue(kind, seat, status, fields = {}) { this.emit({ type: "arena-effect", kind, player: seat, effect: MAT_ID[status], effectName: status, ...fields }); }
 
   /** Second Printing state, created on first use (the base constructor calls overridden methods before ours runs). */
   sp() {
@@ -90,7 +102,15 @@ export class SecondPrintingGame extends Game {
 
   // ---------- Status service ----------
 
-  spEmit(events) { for (const event of events) this.emit({ type: "status", ...event, player: event.seat }); }
+  spEmit(events) {
+    for (const event of events) {
+      this.emit({ type: "status", ...event, player: event.seat });
+      if (event.kind === "applied") this.matCue(event.added < event.stacks ? "stacked" : "applied", event.seat, event.status, { stacks: event.stacks });
+      else if (event.kind === "removed" && event.reason === "torn") this.matCue("tear", event.seat, event.status);
+      else if (event.kind === "removed" && event.reason === "absorbed") this.matCue("absorbed", event.seat, event.status, { amount: event.removed });
+      else if (event.kind === "removed" && event.left === 0) this.matCue("ended", event.seat, event.status, { reason: event.reason });
+    }
+  }
   statusStacks(player, name) { return stacksOf(this.sp().ledger, player.id, statusName(this.statusRules, name)); }
   giveStatus(player, name, amount, options = {}) {
     if (!player || player.hp <= 0) return false;
@@ -133,7 +153,7 @@ export class SecondPrintingGame extends Game {
   startTurn(player) {
     super.startTurn(player);
     const { extraDraws } = beginTurn(this.sp().ledger, player.id);
-    if (extraDraws) this.draw(player, extraDraws);
+    if (extraDraws) { this.draw(player, extraDraws); this.matCue("rush-draw", player.id, "Rush Order"); }
   }
 
   hide(player) {
@@ -144,7 +164,7 @@ export class SecondPrintingGame extends Game {
   advanceAutomaticEvents() {
     if (this.winner !== null || this.pendingChoice || this.phase !== "Honor") return super.advanceAutomaticEvents();
     const { losses, events } = honorTick(this.sp().ledger, this.statusRules);
-    for (const loss of losses) this.loseHp(this.players[loss.seat], loss.amount, loss.status);
+    for (const loss of losses) { const lost = this.loseHp(this.players[loss.seat], loss.amount, loss.status); if (lost) this.matCue("tick", loss.seat, loss.status, { amount: lost }); }
     this.spEmit(events);
     if (this.checkWinner()) return true;
     return super.advanceAutomaticEvents();
@@ -187,7 +207,7 @@ export class SecondPrintingGame extends Game {
     if (!card || !attacker.hand.includes(card)) return super.resolveAttack(attacker, defender, card, options);
     const { powerPenalty, hpLoss, events } = attackPlayed(this.sp().ledger, this.statusRules, attacker.id);
     this.spEmit(events);
-    if (hpLoss) this.loseHp(attacker, hpLoss, "Paper Cut");
+    if (hpLoss) { const lost = this.loseHp(attacker, hpLoss, "Paper Cut"); if (lost) this.matCue("cut", attacker.id, "Paper Cut", { amount: lost }); }
     const previous = this.sp().attack;
     this.sp().attack = { powerPenalty, defenseCard: options.defenseCard ?? null, bonus: 0, absorbed: 0, after: [] };
     const deniedBefore = stacksOf(this.sp().ledger, attacker.id, "Denied");
