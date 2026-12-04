@@ -3271,5 +3271,215 @@
       "height": 1288,
       "artHeight": 228.609375
     }
+  },
+  "DDB-KAT-CORE-055": {
+    "fingerprint": "38d12f3aad618f0944fbe5092c92646c71d7f970fc9c1d906d2925b3087a79e8",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-055__shadowboxing-the-backlog__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 211.875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-055__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 211.875
+    }
+  },
+  "DDB-KAT-CORE-056": {
+    "fingerprint": "7d3d6d9be8fed472098c7df12064c75a92c5b5914747d280c51605fb5539615a",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-056__swan-lake-in-the-supply-closet__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 190.96875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-056__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 190.96875
+    }
+  },
+  "DDB-KAT-CORE-057": {
+    "fingerprint": "71f54b16d2836023f8c45b6684706e188c231b74eb5d8b06890e4ae5ab71868e",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-057__tekki-low-drawer-rhythm__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 211.875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-057__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 211.875
+    }
+  },
+  "DDB-KAT-CORE-058": {
+    "fingerprint": "921ad01c3d3a5b6c178bc93a142254dddd0780a8f9efeeb3467adaef955a6d1a",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-058__tensho-rotate-the-in-trays__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 211.875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-058__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 211.875
+    }
+  },
+  "DDB-KAT-CORE-059": {
+    "fingerprint": "088c9dcf03b1b8329ef31786e5cccdd7ba191ab20894fc9fd51d7f39418d40d4",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-059__three-receipt-rhythm__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-059__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
+  },
+  "DDB-KAT-CORE-060": {
+    "fingerprint": "aa996edc20b024a9a34eaddc84ed1f709b4ef7f892b77c702ddbea0c901dbec0",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-060__three-ring-attendance-form__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-060__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
+  },
+  "DDB-KAT-CORE-061": {
+    "fingerprint": "4acfd02085937fb3713eb80f11243a0934a9dfc0367db5e68d97234fe8556273",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-061__weapon-familiarization-appendix-b__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 190.96875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-061__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 190.96875
+    }
+  },
+  "DDB-KAT-CORE-062": {
+    "fingerprint": "d1ac2f627ee04b9e85008832bdf60f7b393dab42380c9e816f93f641f576d20b",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-062__weapon-form-rest-the-implement__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 190.96875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-062__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 190.96875
+    }
+  },
+  "DDB-KAT-PPR-001": {
+    "fingerprint": "6e6aa2866f25099e415d6ad6bcfb64958df4aab4147ab9de531146bcf2520d4e",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-PPR-001__hot-coffee-spill__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-PPR-001__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
+  },
+  "DDB-KAT-PPR-002": {
+    "fingerprint": "f7f21c13963de17c20790e79a8f86a57d74378d2623e381f58562bb92be48de2",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-PPR-002__laminating-press__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 207.28125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-PPR-002__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 207.28125
+    }
+  },
+  "DDB-KAT-PPR-003": {
+    "fingerprint": "5dec6d1b219364b180861fee43411f38fdccbd11722dd95c7bda00b4c7aa01e1",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-PPR-003__carpet-shuffle__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 207.28125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-PPR-003__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 207.28125
+    }
+  },
+  "DDB-KAT-PPR-004": {
+    "fingerprint": "97ea40c4521d222686b038eea9b0c1a4896d394eea64ff3d556efbbcc943cd23",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-PPR-004__index-finger-feng-shui__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-PPR-004__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
+  },
+  "DDB-KAT-PPR-005": {
+    "fingerprint": "b75400f5f6d230334d431be36054179e9d82504f617b4bfde760524cf6c92319",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-PPR-005__archive-dive__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-PPR-005__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
+  },
+  "DDB-KAT-PPR-006": {
+    "fingerprint": "4a8b28c35203c9130ab1329abe72f68dcaa038bd2ff681fa38bc0062da0d9d41",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-PPR-006__open-hand-ledger__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 207.28125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-PPR-006__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 207.28125
+    }
   }
 }

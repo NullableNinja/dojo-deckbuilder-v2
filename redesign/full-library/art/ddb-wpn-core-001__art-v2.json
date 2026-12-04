@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-CORE-001",
+  "file": "ddb-wpn-core-001__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-8c6da923-b73b-479f-9c66-b2407a166b68.png",
+  "prompt": "Use case: precise-object-edit. Preserve this approved desktop paper cutter illustration: exact composition, colors, paper/felt material, long rust lever, slate base, two folded-paper hands safely outside the blade path, and two equal binder-paper piles. Change ONLY one prop: add ONE loose blank ivory PAYMENT SHEET sliding into a small shallow teal side tray attached to the right side of the cutter base, beneath the right hand and well away from the blade. Both equal cut piles must remain clearly separate. Do not add a person, face, extra hands, text, measurements, arrows or decorative stage. Preserve transparent alpha and heavy localized soft shadows. Entire tool and added tray inside the canvas. Mundane office paper trimming only, no bodily harm.",
+  "references": [
+    "redesign/prototype/art/desktop-guillotine-review-v1.png"
+  ],
+  "generator": "included image_gen reference edit",
+  "inspection": "Pass: approved original paper-cutter composition, two equal binder stacks and two safe connected paper hands preserved; one payment sheet and shallow side tray added.",
+  "publicationGate": "Inspected; register after249all-Kata checkpoint is saved."
+}

@@ -28,11 +28,11 @@
     "compiledRedesigns": 5,
     "unsupportedRedesigns": 589,
     "retainedCanonicalRuntimeRecords": 52,
-    "currentIllustrations": 235,
-    "matchingProposedPngs": 235,
+    "currentIllustrations": 249,
+    "matchingProposedPngs": 249,
     "fullDigitalPlaytestReady": false
   },
-  "nextPriority": "Finish the remaining Kata illustrations, saving independent 1536x1152 RGBA art, matching fronts/comparisons and compatible JSON asset links. Preserve all existing gameplay fields and locked fighters.",
+  "nextPriority": "Kata artwork is complete (68/68). Inspect/register the saved Weapon masters only after the249checkpoint is saved, then normalize/render/refresh all asset links. Preserve every mechanical field and locked fighter.",
   "previousMechanicsPriority": "Every card must have complete playable wording and coherent mechanics; finish working-game behavior before any further image generation.",
   "artResumeAuthorization": {
     "date": "2026-12-03",
@@ -57,8 +57,10 @@
   },
   "runtimeImplementationOwner": "Claude, as confirmed by the user on 2026-12-03",
   "lastPublishedArtwork": {
-    "currentArt": 225,
-    "commit": "96ab7b1cc12116e902c3c404ad1fb349a588261d",
-    "branch": "main"
+    "currentArt": 235,
+    "commit": "f61e742115bba88ec9edcd7f148b16f50c88c6f1",
+    "branch": "main",
+    "ci": "passed",
+    "workflowRun": 47328854080
   }
 }

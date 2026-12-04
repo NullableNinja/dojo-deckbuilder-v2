@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-CORE-023",
+  "file": "ddb-wpn-core-023__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-c73c4634-5216-4159-beb0-7d2d12efe186.png",
+  "prompt": "Use case: stylized-concept. A NAVY FOLDING OFFICE CHAIR snaps shut into a compact two-grip padded practice prop ABOVE one small rust discard tray. Its two distinct grip rails, hinge and closed ivory frame are clearly visible, no floating operator. The detached teal felt SEAT CUSHION tumbles toward a single tiny blank ivory paper penalty chit beside the tray. Whole chair legs/seat/back inside canvas, exaggerated bureaucratic dignity of a chair called destiny, no chairs hitting people, no duplicate loose cushions or broad floor base. Reference ONLY for exact tactile layered cut-paper/felt materials, muted ivory/teal/rust/navy/brass and heavy local soft shadows; do not copy ruler, glove or tray arrangement. New compact office-prop illustration, full objects/margins on4:3 transparent alpha. No broad decorative stage/mat/platform, room, writing, numbers, UI, arrows, people, injury or glossy plastic.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "generator": "included image_gen reference-based illustration",
+  "inspection": "Pass: recognizable closed folding chair with two grip rails, one detached cushion and small penalty chit by discard tray, whole frame and no characters.",
+  "publicationGate": "Inspected; register after249all-Kata checkpoint is saved."
+}

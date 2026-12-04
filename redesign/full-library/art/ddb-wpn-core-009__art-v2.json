@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-CORE-009",
+  "file": "ddb-wpn-core-009__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-6cce7611-83e5-4d90-bb46-b745cda0921b.png",
+  "prompt": "Use case: stylized-concept. A long NAVY queue-control BELT with two visible ivory hand-grip loops and a rounded brass-paper end snakes from a pair of small teal office stanchions. It passes TWO already-dented harmless felt practice pads at different heights, then its rounded brass tip slips through an open gap in the cardboard binder ARMOR around a THIRD upright pad. Three distinct small practice targets, one continuous flexible belt, no sharp edge or person. The office queue belt is the focal point, a physically clear paper-prop path through practice obstacles. No chain of separate floating links or magic. Use reference ONLY for tactile layered paper/felt material, muted ivory/teal/rust/navy and brass paper, crisp angular geometry and heavy local soft shadows. No cutter, arms or blade from reference. New object-focused office still life, no people, faces or limbs. Complete compact 4:3 transparent-alpha cutout with whole props and margins. No broad display base, room, text, numbers, UI, arrows or glossy plastic.",
+  "references": [
+    "redesign/prototype/art/desktop-guillotine-review-v1.png"
+  ],
+  "generator": "included image_gen reference-based illustration",
+  "inspection": "Held: independent visual QA: Upper used-pad belt tip is disconnected from the lower belt route; v3 requested.",
+  "publicationGate": "Inspected; register after249all-Kata checkpoint is saved."
+}

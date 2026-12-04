@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-CORE-011",
+  "file": "ddb-wpn-core-011__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-a3289a09-4116-480d-b8e6-8475514bce34.png",
+  "prompt": "Use case: stylized-concept. A COLLAPSIBLE QUEUE POLE with clearly visible nested telescoping teal/ivory sections and one small brass top cap guides ONE blue folded guard form out of a harmless blocked practice station and onto the TOP/front of an orderly little ivory card-deck queue. Low rust tray at the far end, an empty felt padded cue parked at the original station. The pole is the large central hero prop, compact foot plate only, no sprawling rope barrier. One single blue guard folder, no duplicate return cards, no signage. Reference only supplies tactile cut-paper/felt rendering, muted ivory/teal/rust/navy and brass paper, crisp angular folds and heavy localized soft shadows. No cutter, hands or blade from it. New office-prop still life without people or faces. Compact complete 4:3 transparent-alpha cutout with whole objects and margins. No broad stage/mat, room, text, numbers, UI, arrows or glossy plastic.",
+  "references": [
+    "redesign/prototype/art/desktop-guillotine-review-v1.png"
+  ],
+  "generator": "included image_gen reference-based illustration",
+  "inspection": "Held: unrequested broad navy rectangular display/station platform copied from the material reference; v3 correction requested.",
+  "publicationGate": "Register only after the preceding artwork checkpoint is exported and saved."
+}

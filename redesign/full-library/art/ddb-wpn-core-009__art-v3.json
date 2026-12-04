@@ -1,0 +1,13 @@
+{
+  "catalogId": "DDB-WPN-CORE-009",
+  "file": "ddb-wpn-core-009__art-v3.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-734353d3-3266-4c18-bc8f-efdeb5886182.png",
+  "prompt": "Use case: precise-object-edit. Correct ONLY the belt continuity in this exact queue-belt illustration. The navy belt leaving the UPPER RED used pad currently ends in a disconnected pointed tip. Replace that loose tip with a clearly VISIBLE smooth connected navy belt section that curves down into the LOWER sweeping belt route, which passes the gray used pad and then ends with the brass tip entering the THIRD target's armor gap. There must be ONE continuous queue belt, no disconnected strip or extra loose end. Preserve both used pads, their different heights/dents, third armored pad/gap, little posts, two ivory grip loops, muted palette, tactile paper/felt and exact localized soft shadows. You may reroute just the linking curve for clarity; don't add UI/arrows, hands, text, a stage or new props. Whole scene on transparent alpha.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-009__art-v2.png"
+  ],
+  "generator": "included image_gen precise reference correction",
+  "inspection": "Pass: visible connected curve now links the upper used pad into the lower belt route, ending at the third pad armor gap; approved targets/grips and material preserved.",
+  "supersedes": "ddb-wpn-core-009__art-v2.png; independent visual QA requested clearer effect illustration",
+  "publicationGate": "Inspected; register after249all-Kata checkpoint is saved."
+}

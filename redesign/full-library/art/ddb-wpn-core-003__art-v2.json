@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-CORE-003",
+  "file": "ddb-wpn-core-003__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-bbda2fef-a03d-449f-8d0c-d1270419c86c.png",
+  "prompt": "Use case: stylized-concept. Independent illustration of a small teal desktop THUMBTACK DISPENSER, its lever releasing ONE rounded brass thumbtack that pins ONLY the TOP pad of a compact upright corkboard practice target. Two lower target pads remain plainly free and unpinned. A single loose blank ivory PAYMENT SHEET drops into the dispenser's open rust waste drawer. Safe stationery demonstration, no person or animal. The dispenser and one-top-pin action are the clear focal point; corkboard/felt target is small and subordinate. Do not copy the reference paper cutter, blade or cropped arms. Use the reference ONLY for tactile layered cut-paper/felt material and muted ivory/teal/rust/navy construction, crisp angular folds and heavy localized soft shadows. A new office-prop still life, no human figure, no hands or face. Complete compact 4:3 transparent-alpha cutout, whole props inside with margins. No broad mat/stage, room, text, numbers, UI, arrows, logos or glossy plastic.",
+  "references": [
+    "redesign/prototype/art/desktop-guillotine-review-v1.png"
+  ],
+  "generator": "included image_gen reference-based illustration",
+  "inspection": "Pass: recognizable dispenser, one pin at only the top target pad, two unpinned lower pads, reserve tacks and paid sheet in waste drawer; no characters.",
+  "publicationGate": "Inspected; register after249all-Kata checkpoint is saved."
+}

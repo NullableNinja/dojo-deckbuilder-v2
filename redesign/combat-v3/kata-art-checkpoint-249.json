@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-04",
+  "currentIllustrations": 249,
+  "matchingFronts": 249,
+  "normalizedFiles": 252,
+  "newKataThisBatch": 14,
+  "kataComplete": 68,
+  "kataTotal": 68,
+  "remainingArt": 397,
+  "cardRecords": 646,
+  "mechanicsUnchanged": 646,
+  "fighterLock": {
+    "fighters": 41,
+    "assets": 82
+  },
+  "artOnlyCheck": "pass",
+  "nativeCompatibility": "pass",
+  "browserLayouts": "4 pass",
+  "normalization": "252 pass;251unresized,1downsampled;no crop/upscale",
+  "productionPrevious": {
+    "commit": "f61e742",
+    "ciAndPages": "passed"
+  },
+  "runtimeOwner": "Claude"
+}

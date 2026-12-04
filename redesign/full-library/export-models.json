@@ -62572,7 +62572,7 @@
     },
     {
       "id": "PF-K055",
-      "artFile": "ddb-kat-core-055__art-v1.png",
+      "artFile": "ddb-kat-core-055__art-v2.png",
       "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
       "sourceCatalogId": "DDB-KAT-CORE-055",
       "name": "Shadowboxing the Backlog",
@@ -62718,11 +62718,16 @@
         "Explicit effect programs are implementation specifications, not runtime certification.",
         "atomicCost must bind paidCardCount and paid card types; reserveOneActuallyDrawnCard must bind the draw event and schedule an owner-bound return."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: adult Alice identity, connected boxing-guard arms, a backlog stack with its own distinct shadow, three discarded sheets and a reserved guard folder in a small felt pocket.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-055__art-v2.png"
     },
     {
       "id": "PF-K056",
-      "artFile": "ddb-kat-core-056__art-v1.png",
+      "artFile": "ddb-kat-core-056__art-v2.png",
       "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
       "sourceCatalogId": "DDB-KAT-CORE-056",
       "name": "Swan Lake in the Supply Closet",
@@ -62835,11 +62840,16 @@
         "Explicit effect programs are implementation specifications, not runtime certification.",
         "prepareTwoAttackZoneSequence needs two finite declaration permissions and a second-action resolution callback; cancellation must not refund a permission."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: adult Alice identity and two connected limbs of each kind, swan-like pivot with two wrist-envelope props, same dummy with two different-height targets, functional cupboard doors and fresh sheet.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-056__art-v2.png"
     },
     {
       "id": "PF-K057",
-      "artFile": "ddb-kat-core-057__art-v1.png",
+      "artFile": "ddb-kat-core-057__art-v2.png",
       "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
       "sourceCatalogId": "DDB-KAT-CORE-057",
       "name": "Tekki: Low Drawer Rhythm",
@@ -62967,11 +62977,16 @@
         "Explicit effect programs are implementation specifications, not runtime certification.",
         "Typed discard selection and finite Low-only Flow preparation need continuations; Flow cannot supply another player-wide draw."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: fully faceless folded-paper form, rooted horse stance, connected hands retrieving a single foot-shaped paper cue from the low drawer to the deck top, complete feet and props.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-057__art-v2.png"
     },
     {
       "id": "PF-K058",
-      "artFile": "ddb-kat-core-058__art-v1.png",
+      "artFile": "ddb-kat-core-058__art-v2.png",
       "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
       "sourceCatalogId": "DDB-KAT-CORE-058",
       "name": "Tensho: Rotate the In-Trays",
@@ -63097,11 +63112,16 @@
         "Explicit effect programs are implementation specifications, not runtime certification.",
         "movedCardsContainType must inspect the committed bottom-deck transaction, not cards merely selected or previously in hand."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: fully faceless folded-paper form, two connected rotating hands, three incoming and two bottom-tray sheets, shield folder and single physical buffer fold.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-058__art-v2.png"
     },
     {
       "id": "PF-K059",
-      "artFile": "ddb-kat-core-059__art-v1.png",
+      "artFile": "ddb-kat-core-059__art-v2.png",
       "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
       "sourceCatalogId": "DDB-KAT-CORE-059",
       "name": "Three-Receipt Rhythm",
@@ -63209,11 +63229,16 @@
         "Explicit effect programs are implementation specifications, not runtime certification.",
         "completedActualAttackThisYell and completedConsumableUseThisYell are mandatory pre-play history checks, not optional reward gates."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: established Bob identity and two connected arms, one padded hand and one rolled-sheet drumstick, clipped snack wrapper and three distinct blank receipts.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-059__art-v2.png"
     },
     {
       "id": "PF-K060",
-      "artFile": "ddb-kat-core-060__art-v1.png",
+      "artFile": "ddb-kat-core-060__art-v2.png",
       "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
       "sourceCatalogId": "DDB-KAT-CORE-060",
       "name": "Three-Ring Attendance Form",
@@ -63344,11 +63369,16 @@
         "Explicit effect programs are implementation specifications, not runtime certification.",
         "resolvedThreeZonesSameFighterThisYell needs physical-card/target history, with qualification before cleanup and reward after the normal Hide hand."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: exact Alice/dummy identities and two connected hands, three binder rings at distinct target levels, completed attendance folder and fresh lesson sheets; full bodies and props.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-060__art-v2.png"
     },
     {
       "id": "PF-K061",
-      "artFile": "ddb-kat-core-061__art-v1.png",
+      "artFile": "ddb-kat-core-061__art-v2.png",
       "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
       "sourceCatalogId": "DDB-KAT-CORE-061",
       "name": "Weapon Familiarization: Appendix B",
@@ -63489,11 +63519,16 @@
         "Explicit effect programs are implementation specifications, not runtime certification.",
         "equipFromHand and equipSucceeded must reflect an actual legal identity-preserving Equip, never a readiness reset or an inspection without payment of slot constraints."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: established adult Bob identity, two connected hands holding manual and intact padded office tool, three-pocket cue holder, complete feet and props.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-061__art-v2.png"
     },
     {
       "id": "PF-K062",
-      "artFile": "ddb-kat-core-062__art-v1.png",
+      "artFile": "ddb-kat-core-062__art-v2.png",
       "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
       "sourceCatalogId": "DDB-KAT-CORE-062",
       "name": "Weapon Form: Rest the Implement",
@@ -63619,11 +63654,16 @@
         "Explicit effect programs are implementation specifications, not runtime certification.",
         "exhaustChosenWeapon needs an atomic equipment-cost selection, occupied-Hands snapshot and a post-Kata wear entry for that exact physical Weapon."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: completely faceless folded-paper form, two connected mitten hands, intact two-grip padded staff across crossed legs and exactly two blank sheets, no broad stage.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-062__art-v2.png"
     },
     {
       "id": "PF-KP001",
-      "artFile": "ddb-kat-ppr-001__art-v1.png",
+      "artFile": "ddb-kat-ppr-001__art-v2.png",
       "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
       "sourceCatalogId": "DDB-KAT-PPR-001",
       "name": "Hot Coffee Spill",
@@ -63744,11 +63784,16 @@
       "runtimeNotes": [
         "Explicit effect programs are implementation specifications, not runtime certification."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: exact adult Alice and dummy identities, two connected arms/hands, one overturned cup, sacrificial discarded form, contained coffee spill and fresh sheet; no human injury.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-ppr-001__art-v2.png"
     },
     {
       "id": "PF-KP002",
-      "artFile": "ddb-kat-ppr-002__art-v1.png",
+      "artFile": "ddb-kat-ppr-002__art-v2.png",
       "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
       "sourceCatalogId": "DDB-KAT-PPR-002",
       "name": "Laminating Press",
@@ -63882,11 +63927,16 @@
         "Explicit effect programs are implementation specifications, not runtime certification.",
         "canApplyStatus must enforce Laminate's exact per-fighter lock before the mandatory Equipment discard."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: single blocky dummy with no human limbs, intact stand/base, one transparent sleeve, oversized teal laminator, rejected stapler token and two fresh sheets.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-ppr-002__art-v2.png"
     },
     {
       "id": "PF-KP003",
-      "artFile": "ddb-kat-ppr-003__art-v1.png",
+      "artFile": "ddb-kat-ppr-003__art-v2.png",
       "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
       "sourceCatalogId": "DDB-KAT-PPR-003",
       "name": "Carpet Shuffle",
@@ -64053,11 +64103,16 @@
         "Explicit effect programs are implementation specifications, not runtime certification.",
         "spendUnusedTempo must spend the existing player token without a Speed test. Mode and target preflight must occur before spending it."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: exact adult Bob identity and two balancing hands, two socked feet, parked shoes, narrow functional carpet, dry stepping pad/wet-floor choice, two fresh and one discarded sheet.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-ppr-003__art-v2.png"
     },
     {
       "id": "PF-KP004",
-      "artFile": "ddb-kat-ppr-004__art-v1.png",
+      "artFile": "ddb-kat-ppr-004__art-v2.png",
       "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
       "sourceCatalogId": "DDB-KAT-PPR-004",
       "name": "Index Finger Feng Shui",
@@ -64161,11 +64216,16 @@
       "runtimeNotes": [
         "Explicit effect programs are implementation specifications, not runtime certification."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: fully faceless anonymous form, two connected arms/legs, single selected card and four surrounding cards feeding below a tidy stack.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-ppr-004__art-v2.png"
     },
     {
       "id": "PF-KP005",
-      "artFile": "ddb-kat-ppr-005__art-v1.png",
+      "artFile": "ddb-kat-ppr-005__art-v2.png",
       "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
       "sourceCatalogId": "DDB-KAT-PPR-005",
       "name": "Archive Dive",
@@ -64312,11 +64372,16 @@
         "Explicit effect programs are implementation specifications, not runtime certification.",
         "selectCards must bind the recovered type before later discard replacements; boundCardType remains valid if the card moves again."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: adult Alice identity, connected retrieving and bracing arms, planted boots safely outside low drawer, recovered shield folder with a small physical buffer and discarded page.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-ppr-005__art-v2.png"
     },
     {
       "id": "PF-KP006",
-      "artFile": "ddb-kat-ppr-006__art-v1.png",
+      "artFile": "ddb-kat-ppr-006__art-v2.png",
       "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
       "sourceCatalogId": "DDB-KAT-PPR-006",
       "name": "Open-Hand Ledger",
@@ -64430,7 +64495,12 @@
       "runtimeNotes": [
         "Explicit effect programs are implementation specifications, not runtime certification."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: fully faceless anonymous form, two connected open hands, two brass disks on the envelope, single fresh page, three ledger tabs and complete stand/feet.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-ppr-006__art-v2.png"
     },
     {
       "id": "PF-L001",

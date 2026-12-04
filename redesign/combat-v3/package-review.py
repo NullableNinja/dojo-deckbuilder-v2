@@ -21,6 +21,8 @@ for p in (REDESIGN/'exports').glob('*.json'):
     files[p.relative_to(REDESIGN).as_posix()]=p
 for p in (REDESIGN/'exports/categories').glob('*.json'):
     files[p.relative_to(REDESIGN).as_posix()]=p
+for rel in ['exports/README.md','combat-v3/art-only-checks.json']:
+    files[rel]=REDESIGN/rel
 originals=json.loads((REDESIGN/'comparison/current-main/manifest.json').read_text(encoding='utf-8'))
 assert len(originals['cards'])==597
 for row in originals['cards']:

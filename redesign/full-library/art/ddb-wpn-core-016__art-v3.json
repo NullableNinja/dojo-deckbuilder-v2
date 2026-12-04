@@ -1,0 +1,13 @@
+{
+  "catalogId": "DDB-WPN-CORE-016",
+  "file": "ddb-wpn-core-016__art-v3.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-f20a8db3-61b5-4ce1-950d-62172fb0ebdb.png",
+  "prompt": "Use case: precise-object-edit. Remove ONLY the broad dark NAVY RECTANGULAR PLATFORM beneath these props; replace its entire area with genuine transparent alpha. Preserve the two approved folded-paper hands/sleeves locking the brass collar, exact telescoping desk-leg sections, blue guard-sheet support, one cream tray with fresh ivory sheet and one rust tray with gray discarded sheet. The two small trays now sit separately directly in the transparent composition; the desk leg rests on its own end cap and the folded guard sheet, no under-platform. Exact existing composition, materials, hand construction and local soft shadows. Do not redraw the tool or add a room, decorative base, extra hands, text or arrows. Whole tool and trays within 4:3 canvas. This correction is solely to remove the unrequested large display stage.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-016__art-v2.png"
+  ],
+  "generator": "included image_gen precise reference correction",
+  "inspection": "Pass: broad navy platform removed; two approved connected paper hands, exact telescoping tool/collar, blue guard support and two separate small paper trays preserved.",
+  "supersedes": "ddb-wpn-core-016__art-v2.png; unrequested broad navy display platform",
+  "publicationGate": "Inspected; register after249all-Kata checkpoint is saved."
+}

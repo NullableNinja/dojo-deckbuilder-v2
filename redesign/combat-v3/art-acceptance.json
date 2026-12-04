@@ -1117,6 +1117,174 @@
       "inspection": "Pass: anonymous form is fully faceless again; original desk, rooted stance, three buffer folds, mitt and connected hands/feet preserved. Corrects unwanted eyes in held v2.",
       "method": "included image_gen precise reference correction",
       "provenance": "redesign/full-library/art/ddb-kat-core-050__art-v3.json"
+    },
+    "DDB-KAT-CORE-055": {
+      "artFile": "ddb-kat-core-055__art-v2.png",
+      "modelArtIdentity": "4f39c7977fb1c8c7f3828d130f02141450347c9e9db775efd54a3c8b20335f18",
+      "rawSha256": "c12d08ab39de88fb46bb8e9f177147b47243a817d3041bacbb2bf864e2baa4cd",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: adult Alice identity, connected boxing-guard arms, a backlog stack with its own distinct shadow, three discarded sheets and a reserved guard folder in a small felt pocket.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-055__art-v2.json"
+    },
+    "DDB-KAT-CORE-056": {
+      "artFile": "ddb-kat-core-056__art-v2.png",
+      "modelArtIdentity": "9315908a930db1e023b3d56b04111eacd854be26e85ee73080bd819ebb16bb3c",
+      "rawSha256": "b4d469d5a4b729e7fe3ee1c82ef2b9b9e260ddeaaf57cf41d441d30a0ac39e6a",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: adult Alice identity and two connected limbs of each kind, swan-like pivot with two wrist-envelope props, same dummy with two different-height targets, functional cupboard doors and fresh sheet.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-056__art-v2.json"
+    },
+    "DDB-KAT-CORE-057": {
+      "artFile": "ddb-kat-core-057__art-v2.png",
+      "modelArtIdentity": "197760ca673f082779a059e5610e113a52540f05b5a79646e4e1caffa2023579",
+      "rawSha256": "ffad0dc93e6c18e66c5c363c6424d1e72678aee78590f268a02567423d77c8b9",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: fully faceless folded-paper form, rooted horse stance, connected hands retrieving a single foot-shaped paper cue from the low drawer to the deck top, complete feet and props.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-057__art-v2.json"
+    },
+    "DDB-KAT-CORE-058": {
+      "artFile": "ddb-kat-core-058__art-v2.png",
+      "modelArtIdentity": "88063444ba54842fb5f8fe814e5747617216231699c451f7c142fa0ed4a34277",
+      "rawSha256": "d0c61262aafc8b4a39d207b5bb581ff76a71265cfaeeade77e54d59c25b73825",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: fully faceless folded-paper form, two connected rotating hands, three incoming and two bottom-tray sheets, shield folder and single physical buffer fold.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-058__art-v2.json"
+    },
+    "DDB-KAT-CORE-059": {
+      "artFile": "ddb-kat-core-059__art-v2.png",
+      "modelArtIdentity": "a52aaa7e4c39c5ef7bd6d070f2b195d27a004e6dd018e4e308bbdd0b9c077997",
+      "rawSha256": "a6f0b84f597f8e028590b91bcb7a88a1f8efd6cb4a952512003d11e310db284e",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: established Bob identity and two connected arms, one padded hand and one rolled-sheet drumstick, clipped snack wrapper and three distinct blank receipts.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-059__art-v2.json"
+    },
+    "DDB-KAT-CORE-060": {
+      "artFile": "ddb-kat-core-060__art-v2.png",
+      "modelArtIdentity": "74c68f6ed52d17235cc6476910aaef5f0899f118f5ecc52369d33763fceef4a6",
+      "rawSha256": "081cc6c641922e99386c35dd0105beb2217c08a88f5603b4c019b3151ab48393",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: exact Alice/dummy identities and two connected hands, three binder rings at distinct target levels, completed attendance folder and fresh lesson sheets; full bodies and props.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-060__art-v2.json"
+    },
+    "DDB-KAT-CORE-061": {
+      "artFile": "ddb-kat-core-061__art-v2.png",
+      "modelArtIdentity": "802f6c3d84a138f6f832c5883cca6e1749b6eda4db8a75e420cfe482c97bf116",
+      "rawSha256": "8f8215d480b51d2f338447287d2b7aa1fb584cfaaac0129ca4bae4cbc89d50de",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: established adult Bob identity, two connected hands holding manual and intact padded office tool, three-pocket cue holder, complete feet and props.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-061__art-v2.json"
+    },
+    "DDB-KAT-CORE-062": {
+      "artFile": "ddb-kat-core-062__art-v2.png",
+      "modelArtIdentity": "0e4230cd01faefffc075bce13ae16be46d04eb8865b26b0ea01d0684f7ed0472",
+      "rawSha256": "3f28a537592ea22bddc20547f7940097a77d0d966bdccb7e7ccc28646d944e8f",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: completely faceless folded-paper form, two connected mitten hands, intact two-grip padded staff across crossed legs and exactly two blank sheets, no broad stage.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-062__art-v2.json"
+    },
+    "DDB-KAT-PPR-001": {
+      "artFile": "ddb-kat-ppr-001__art-v2.png",
+      "modelArtIdentity": "5de35e3c7b0ec1aed12ca89a4aa6ee12ed929e056a57851f9c0698b10cb899d3",
+      "rawSha256": "af7e3d05f258ca87963ef6c81668ddc8c3c0d8042785d1b9e7c0e670a74c1db3",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: exact adult Alice and dummy identities, two connected arms/hands, one overturned cup, sacrificial discarded form, contained coffee spill and fresh sheet; no human injury.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-ppr-001__art-v2.json"
+    },
+    "DDB-KAT-PPR-002": {
+      "artFile": "ddb-kat-ppr-002__art-v2.png",
+      "modelArtIdentity": "9b01b08b2a268ebb53899dcdfe95f8152b2e5001a3abd131e7232bc270e0195b",
+      "rawSha256": "70cc879e335d726bb413e27559123340293fdc8e0d7fe69a91a09ff1ba934ad1",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: single blocky dummy with no human limbs, intact stand/base, one transparent sleeve, oversized teal laminator, rejected stapler token and two fresh sheets.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-ppr-002__art-v2.json"
+    },
+    "DDB-KAT-PPR-003": {
+      "artFile": "ddb-kat-ppr-003__art-v2.png",
+      "modelArtIdentity": "990440eebb86b1efdc8cc9be7d37e332c9220ef9a4b820c34a5806d0e4795dcb",
+      "rawSha256": "7eba5e0a4bc068c8cb73f41d1846e0f64f40f87c29750e94b4d45c0defbec6de",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: exact adult Bob identity and two balancing hands, two socked feet, parked shoes, narrow functional carpet, dry stepping pad/wet-floor choice, two fresh and one discarded sheet.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-ppr-003__art-v2.json"
+    },
+    "DDB-KAT-PPR-004": {
+      "artFile": "ddb-kat-ppr-004__art-v2.png",
+      "modelArtIdentity": "f20c13afb655377463f861251f6490e1eb592fe564ecb05fd952120a98618376",
+      "rawSha256": "534dce134fdca30a0d863eb44bebfb3d0dd7441f0749a269b1b2aa21f7e3b78f",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: fully faceless anonymous form, two connected arms/legs, single selected card and four surrounding cards feeding below a tidy stack.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-ppr-004__art-v2.json"
+    },
+    "DDB-KAT-PPR-005": {
+      "artFile": "ddb-kat-ppr-005__art-v2.png",
+      "modelArtIdentity": "93941b7cc0af567672e3acad244f21bdf3a484044e0c6150486450dc20993c51",
+      "rawSha256": "3e8d7a549d51f5811d5854a04ae0a63af466037af6141890ff1a716576b35bbb",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: adult Alice identity, connected retrieving and bracing arms, planted boots safely outside low drawer, recovered shield folder with a small physical buffer and discarded page.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-ppr-005__art-v2.json"
+    },
+    "DDB-KAT-PPR-006": {
+      "artFile": "ddb-kat-ppr-006__art-v2.png",
+      "modelArtIdentity": "816ead4d2d155fe89a18c5fb3aa39fc01a4369fda96f2e1f776a25a74d1f9295",
+      "rawSha256": "b2bef43a43bc92a0630c4aa0e172b8869d5a0512abedcf80263807ab886177aa",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: fully faceless anonymous form, two connected open hands, two brass disks on the envelope, single fresh page, three ledger tabs and complete stand/feet.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-ppr-006__art-v2.json"
     }
   },
   "rejectedStyleExamples": {

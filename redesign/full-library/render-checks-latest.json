@@ -2,163 +2,227 @@
   "pass": true,
   "rendered": [
     {
-      "id": "DDB-KAT-CORE-045",
+      "id": "DDB-KAT-CORE-055",
       "category": "Kata",
       "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-045__pocket-change-breathing__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 201.859375
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-045__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 201.859375
-      }
-    },
-    {
-      "id": "DDB-KAT-CORE-046",
-      "category": "Kata",
-      "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-046__provisional-equipment-seminar__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 190.96875
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-046__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 190.96875
-      }
-    },
-    {
-      "id": "DDB-KAT-CORE-047",
-      "category": "Kata",
-      "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-047__recovery-stance-desk-duty__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 228.609375
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-047__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 228.609375
-      }
-    },
-    {
-      "id": "DDB-KAT-CORE-048",
-      "category": "Kata",
-      "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-048__red-stamp-graduation__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 197.265625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-048__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 197.265625
-      }
-    },
-    {
-      "id": "DDB-KAT-CORE-049",
-      "category": "Kata",
-      "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-049__saifa-unpick-the-binder__new.png",
+        "file": "output/rebuilt/DDB-KAT-CORE-055__shadowboxing-the-backlog__new.png",
         "width": 1146,
         "height": 1572,
         "artHeight": 211.875
       },
       "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-049__comparison.png",
+        "file": "output/comparisons/DDB-KAT-CORE-055__comparison.png",
         "width": 1668,
         "height": 1288,
         "artHeight": 211.875
       }
     },
     {
-      "id": "DDB-KAT-CORE-050",
+      "id": "DDB-KAT-CORE-056",
       "category": "Kata",
       "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-050__sanchin-lock-the-desk__new.png",
+        "file": "output/rebuilt/DDB-KAT-CORE-056__swan-lake-in-the-supply-closet__new.png",
         "width": 1146,
         "height": 1572,
-        "artHeight": 228.609375
+        "artHeight": 190.96875
       },
       "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-050__comparison.png",
+        "file": "output/comparisons/DDB-KAT-CORE-056__comparison.png",
         "width": 1668,
         "height": 1288,
-        "artHeight": 228.609375
+        "artHeight": 190.96875
       }
     },
     {
-      "id": "DDB-KAT-CORE-051",
+      "id": "DDB-KAT-CORE-057",
       "category": "Kata",
       "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-051__second-wind-first-form__new.png",
+        "file": "output/rebuilt/DDB-KAT-CORE-057__tekki-low-drawer-rhythm__new.png",
         "width": 1146,
         "height": 1572,
-        "artHeight": 228.609375
+        "artHeight": 211.875
       },
       "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-051__comparison.png",
+        "file": "output/comparisons/DDB-KAT-CORE-057__comparison.png",
         "width": 1668,
         "height": 1288,
-        "artHeight": 228.609375
+        "artHeight": 211.875
       }
     },
     {
-      "id": "DDB-KAT-CORE-052",
+      "id": "DDB-KAT-CORE-058",
       "category": "Kata",
       "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-052__second-cup-centering__new.png",
+        "file": "output/rebuilt/DDB-KAT-CORE-058__tensho-rotate-the-in-trays__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 211.875
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-KAT-CORE-058__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 211.875
+      }
+    },
+    {
+      "id": "DDB-KAT-CORE-059",
+      "category": "Kata",
+      "front": {
+        "file": "output/rebuilt/DDB-KAT-CORE-059__three-receipt-rhythm__new.png",
         "width": 1146,
         "height": 1572,
         "artHeight": 224.015625
       },
       "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-052__comparison.png",
+        "file": "output/comparisons/DDB-KAT-CORE-059__comparison.png",
         "width": 1668,
         "height": 1288,
         "artHeight": 224.015625
       }
     },
     {
-      "id": "DDB-KAT-CORE-053",
+      "id": "DDB-KAT-CORE-060",
       "category": "Kata",
       "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-053__seipai-browse-the-syllabus__new.png",
+        "file": "output/rebuilt/DDB-KAT-CORE-060__three-ring-attendance-form__new.png",
         "width": 1146,
         "height": 1572,
-        "artHeight": 186.46875
+        "artHeight": 228.609375
       },
       "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-053__comparison.png",
+        "file": "output/comparisons/DDB-KAT-CORE-060__comparison.png",
         "width": 1668,
         "height": 1288,
-        "artHeight": 186.46875
+        "artHeight": 228.609375
       }
     },
     {
-      "id": "DDB-KAT-CORE-054",
+      "id": "DDB-KAT-CORE-061",
       "category": "Kata",
       "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-054__seisan-count-the-bruises__new.png",
+        "file": "output/rebuilt/DDB-KAT-CORE-061__weapon-familiarization-appendix-b__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 190.96875
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-KAT-CORE-061__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 190.96875
+      }
+    },
+    {
+      "id": "DDB-KAT-CORE-062",
+      "category": "Kata",
+      "front": {
+        "file": "output/rebuilt/DDB-KAT-CORE-062__weapon-form-rest-the-implement__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 190.96875
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-KAT-CORE-062__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 190.96875
+      }
+    },
+    {
+      "id": "DDB-KAT-PPR-001",
+      "category": "Kata",
+      "front": {
+        "file": "output/rebuilt/DDB-KAT-PPR-001__hot-coffee-spill__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 224.015625
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-KAT-PPR-001__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 224.015625
+      }
+    },
+    {
+      "id": "DDB-KAT-PPR-002",
+      "category": "Kata",
+      "front": {
+        "file": "output/rebuilt/DDB-KAT-PPR-002__laminating-press__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 207.28125
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-KAT-PPR-002__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 207.28125
+      }
+    },
+    {
+      "id": "DDB-KAT-PPR-003",
+      "category": "Kata",
+      "front": {
+        "file": "output/rebuilt/DDB-KAT-PPR-003__carpet-shuffle__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 207.28125
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-KAT-PPR-003__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 207.28125
+      }
+    },
+    {
+      "id": "DDB-KAT-PPR-004",
+      "category": "Kata",
+      "front": {
+        "file": "output/rebuilt/DDB-KAT-PPR-004__index-finger-feng-shui__new.png",
         "width": 1146,
         "height": 1572,
         "artHeight": 228.609375
       },
       "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-054__comparison.png",
+        "file": "output/comparisons/DDB-KAT-PPR-004__comparison.png",
         "width": 1668,
         "height": 1288,
         "artHeight": 228.609375
+      }
+    },
+    {
+      "id": "DDB-KAT-PPR-005",
+      "category": "Kata",
+      "front": {
+        "file": "output/rebuilt/DDB-KAT-PPR-005__archive-dive__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 224.015625
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-KAT-PPR-005__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 224.015625
+      }
+    },
+    {
+      "id": "DDB-KAT-PPR-006",
+      "category": "Kata",
+      "front": {
+        "file": "output/rebuilt/DDB-KAT-PPR-006__open-hand-ledger__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 207.28125
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-KAT-PPR-006__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 207.28125
       }
     }
   ],
