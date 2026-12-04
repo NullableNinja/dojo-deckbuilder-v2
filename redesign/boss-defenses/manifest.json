@@ -16,7 +16,7 @@
     "version": "v2.3 — definitive Core catalog",
     "cardsSha256": "3c1ad654d2c96cc3b4f24d49fb1a7b371a404ee18bf8e3fd390c60aeff327935",
     "rulesVersion": "v2.3 — Official Rules",
-    "rulesSha256": "21d9ac04e026a8877c668a86c4b3978108944b93befe5905179a87991b53ad70"
+    "rulesSha256": "537e3e50c2cd1507ea5b7d40189cec4214b9336f49450ecb1c5a95ccac7aa2b5"
   },
   "workbook": {
     "file": "C:/Users/Thoma/Downloads/v1.7-card-worklist.xlsx",
@@ -50,7 +50,7 @@
       "card": {
         "id": "PF-BD001",
         "artFile": "ddb-bdf-core-001__art-v1.png",
-        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "reviewStatus": "Individually reviewed combat-v3 wording and mechanics specification; engine integration and match balance unverified",
         "sourceCatalogId": "DDB-BDF-CORE-001",
         "sourceCategory": "Boss Defense",
         "name": "Hard-Hat Complaint Box",
@@ -60,12 +60,12 @@
         "timing": "Boss reveal / automatic Boss Guard",
         "guard": 3,
         "zone": "High",
-        "rules": "Replace old Boss Guard. The next High Attack against the Boss adds Guard 3; discard this after it resolves. If Blocked, the Boss's next Attack before Honor gets -1 Attack Power (nonstacking).",
+        "rules": "Replace old Boss Guard. Reduce damage from the next High Attack by up to 3, then discard this. If the Attack is Blocked, the next Boss Attack before Honor gets -1 Power on its first strike (nonstacking).",
         "triggerLabel": "FIRST HIGH ATTACK",
-        "limitLabel": "REPLACE OLD GUARD; CONSUME ON MATCH",
+        "limitLabel": "REPLACE OLD DAMAGE REDUCTION; CONSUME ON MATCH",
         "rail": [
           {
-            "label": "Guard",
+            "label": "Reduce damage",
             "value": 3,
             "role": "power"
           },
@@ -88,13 +88,110 @@
         "flavor": "The complaint is safely inside. So is the next punch.",
         "decision": "Attack another zone to avoid the box, or spend a High Attack into it to soften the Boss's next scheduled swing.",
         "weakness": "It covers only High once. A successful Block jams the Boss's next offense; leaving it unmatched keeps only a narrow shield.",
-        "ruling": "Use core Boss Guard: discard any old Guard before placing this, leave it up against unmatched Attacks, add it automatically to the first matching Attack, then discard it after that Attack resolves. A Block means zero actual HP loss. The one -1 marker affects the next Boss Attack even if Blocked and expires at Honor. No Defense card was played by the Boss.",
-        "example": "Boss DEF 2 plus this Guard 3 Blocks a High Attack totaling 5. Discard the box and mark -1. A later Power-3 Boss Attack with ATK 2 totals 4 at Rival instead of 5.",
+        "ruling": "A completed Block arms one -1 marker, consumed on the next Boss Attack declaration even if it is also Blocked, or expired at Honor. No effect triggers merely from replacement. Under DDB-RUL-117 the printed amount reduces damage after Attack/Defense comparison; it is never added to standing DEF, Armor, or a played Defense's Guard. Apply normal strike modifiers and caps, spend at most the remaining reduction budget before Barrier, and floor damage at 0. Repeated strikes of the same matching Attack share that one budget. Keep the card through that Attack's resolution, then discard it even if no reduction was needed; an unmatched Attack leaves it up. First placement is not replacement; later Boss Defenses discard the old Guard and resolve its replacement riders before the new one enters. This is no Boss Defense-card play or Reversal. Any Block rider checks zero actual HP loss for the whole matching Attack and triggers at most once. The scenario chooses the legal active target under RUL-109 before declaration: solo uses its only eligible active fighter; co-op uses lowest current HP first (ties randomized by the scenario's seeded replay source), then a different eligible player's active fighter when possible. Complete each Attack and all riders before replacement and the next scheduled Attack. Fighter-specific riders stay on their recorded fighter and never jump to a replacement; controller-specific hand/economy riders belong to the recorded player. The Boss has no hand, personal draw deck, Focus, XP, Equipment, player decisions or playable-fighter powers; only Profiles supply its identity rule. Global effects use RUL-110's combat-value, damage and healing scope. A normal player Reversal uses its existing once-round nonchaining allowance; the Boss gains none.",
+        "example": "A High Attack totals 5 against Boss DEF 2: comparison gives 3 damage, then this reduces it to 0. Discard the box and mark -1. A later Power-3 Rival Attack with ATK 2 totals 4 instead of 5.",
         "artMode": "object",
         "artCastIds": [],
         "artBrief": "A blue paper hard hat has been converted into a tiny complaint box: one blank punched form catches in its slit, blocking a padded fist-shaped shadow from above while visibly jamming the lid. High three-quarter object view, tactile slate/manila Material paper and felt, strong soft contact shadows; no text, UI, frame, human fighter, or Boss portrait.",
         "parentReviewPending": false,
-        "mechanicsReviewPending": true
+        "effectProgram": [
+          {
+            "trigger": "onPlay",
+            "action": "conditional",
+            "target": "self",
+            "options": {
+              "procedure": "coreBossGuardDamageReduction",
+              "automatic": true,
+              "descriptiveOnly": true,
+              "nativeEffect": "combat.preventDamage",
+              "reduction": 3,
+              "zone": "High",
+              "budgetScope": "nextMatchingAttackCard",
+              "repeatStrikesShareBudget": true,
+              "afterAttackDefenseComparison": true,
+              "afterStrikeBonusesAndCaps": true,
+              "beforeBarrier": true,
+              "floor": 0,
+              "unmatchedAttack": "leaveInPlace",
+              "firstPlacement": "placeWithoutReplacementEvent",
+              "oldGuard": "discardThenResolveReplacementRidersThenPlaceSource",
+              "consume": "afterWholeMatchingAttackResolves",
+              "grantsDefensePlay": false,
+              "grantsBossReversal": false
+            }
+          },
+          {
+            "trigger": "onBlock",
+            "action": "conditional",
+            "target": "self",
+            "conditions": [
+              {
+                "kind": "eventIsAttackConsumingSourceBossGuard",
+                "operator": "==",
+                "value": true
+              }
+            ],
+            "then": [
+              {
+                "action": "conditional",
+                "target": "self",
+                "options": {
+                  "procedure": "armNextBossAttackPower",
+                  "automatic": true,
+                  "descriptiveOnly": true,
+                  "stacking": "replaceSameCatalogMarker",
+                  "amount": -1,
+                  "strike": "first",
+                  "consume": "nextBossAttackDeclaration",
+                  "expires": "nextHonor"
+                }
+              }
+            ]
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "governingRules": {
+          "snapshot": "redesign/comparison/current-main/rules.json",
+          "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+          "rulings": [
+            "DDB-RUL-003",
+            "DDB-RUL-004",
+            "DDB-RUL-109",
+            "DDB-RUL-110",
+            "DDB-RUL-117",
+            "DDB-RUL-118"
+          ]
+        },
+        "mechanicsReviewPending": false,
+        "detailsPending": false,
+        "runtimeImplemented": false,
+        "runtimeNotes": [
+          "The effectProgram is a complete authored specification, not an engine implementation or a runtime coverage claim. Native effect references identify existing vocabulary; event binding, timing and commands still require integration and tests.",
+          "Host event facts requiring explicit bindings: eventIsAttackConsumingSourceBossGuard.",
+          "Descriptive operations requiring host integration: armNextBossAttackPower, coreBossGuardDamageReduction. These are not registered executable resolvers.",
+          "Shared status applications/removals require the combat-v3 status host and its caps, expiry, KO ordering and consumption rules. No printed text is parsed to execute effects."
+        ],
+        "bossGuard": {
+          "kind": "postComparisonDamageReduction",
+          "amount": 3,
+          "zone": "High",
+          "budgetScope": "nextMatchingAttack",
+          "repeatedStrikesShareBudget": true,
+          "addedToDefense": false,
+          "consumedAfterAttack": true
+        },
+        "fullRail": [
+          {
+            "label": "Reduce damage",
+            "value": 3,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "High",
+            "role": "zone"
+          }
+        ]
       },
       "originalImage": "app/assets/cards/bosses/ddb-bdf-core-001_cranium-fortress.webp",
       "originalImageSha256": "43c6d71e9e838fc0ce94d535c1aa6a6fb95713ff9d3721d412eac1cc0acd356b",
@@ -132,7 +229,7 @@
       "card": {
         "id": "PF-BD002",
         "artFile": "ddb-bdf-core-002__art-v1.png",
-        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "reviewStatus": "Individually reviewed combat-v3 wording and mechanics specification; engine integration and match balance unverified",
         "sourceCatalogId": "DDB-BDF-CORE-002",
         "sourceCategory": "Boss Defense",
         "name": "Ballast-Paper Cocoon",
@@ -142,12 +239,12 @@
         "timing": "Boss reveal / automatic Boss Guard",
         "guard": 4,
         "zone": "Low",
-        "rules": "Replace old Boss Guard. The next Low Attack against the Boss adds Guard 4; discard this after it resolves. While this is face up, Boss Attacks get -1 Attack Power.",
+        "rules": "Replace old Boss Guard. Reduce damage from the next Low Attack by up to 4, then discard this. While this is face up, Boss Attacks get -1 Power.",
         "triggerLabel": "FIRST LOW ATTACK",
-        "limitLabel": "HEAVY GUARD; OFFENSE -1 WHILE UP",
+        "limitLabel": "HEAVY DAMAGE REDUCTION; OFFENSE -1 WHILE UP",
         "rail": [
           {
-            "label": "Guard",
+            "label": "Reduce damage",
             "value": 4,
             "role": "power"
           },
@@ -170,15 +267,108 @@
         "flavor": "A thousand archived invoices make a superb anchor and a terrible stance.",
         "decision": "Leave the Low cocoon in place to slow Boss damage while you attack High or Mid, or break through it when your Low sequence matters more.",
         "weakness": "The heavy protection taxes every Boss Attack while it remains. Other zones and direct HP loss never receive its Guard.",
-        "ruling": "The first placement does not count as replacing an existing Guard. On later replacement discard this before the new Guard enters; its -1 penalty ends immediately. Unmatched player Attacks leave it up. A matching Attack consumes it after resolution whether it Hits or is Blocked. Guard is not Armor and grants no Boss Reversal.",
-        "example": "With this face up, Power 3 + Profile ATK 3 + Mini-Boss bonus 1 - cocoon 1 = 6. A High player Attack gets none of Guard 4 and leaves the cocoon's offensive penalty in effect.",
+        "ruling": "The -1 applies to each Boss strike only while this exact Guard is face up. Replacement, consumption, bottom-deck movement or direct removal ends it immediately; it does not leave a stored penalty. Under DDB-RUL-117 the printed amount reduces damage after Attack/Defense comparison; it is never added to standing DEF, Armor, or a played Defense's Guard. Apply normal strike modifiers and caps, spend at most the remaining reduction budget before Barrier, and floor damage at 0. Repeated strikes of the same matching Attack share that one budget. Keep the card through that Attack's resolution, then discard it even if no reduction was needed; an unmatched Attack leaves it up. First placement is not replacement; later Boss Defenses discard the old Guard and resolve its replacement riders before the new one enters. This is no Boss Defense-card play or Reversal. Any Block rider checks zero actual HP loss for the whole matching Attack and triggers at most once. The scenario chooses the legal active target under RUL-109 before declaration: solo uses its only eligible active fighter; co-op uses lowest current HP first (ties randomized by the scenario's seeded replay source), then a different eligible player's active fighter when possible. Complete each Attack and all riders before replacement and the next scheduled Attack. Fighter-specific riders stay on their recorded fighter and never jump to a replacement; controller-specific hand/economy riders belong to the recorded player. The Boss has no hand, personal draw deck, Focus, XP, Equipment, player decisions or playable-fighter powers; only Profiles supply its identity rule. Global effects use RUL-110's combat-value, damage and healing scope. A normal player Reversal uses its existing once-round nonchaining allowance; the Boss gains none.",
+        "example": "The Boss's Power-3 Attack with ATK 3 and Mini-Boss +1 totals 6 after the cocoon's -1. A player Low Attack totaling 8 against Boss DEF 3 leaves 5 comparison damage, then this reduces it to 1 and is consumed.",
         "artMode": "object",
         "artCastIds": [
           "ILL-FORM"
         ],
         "artBrief": "Anonymous paper-form ankles are wrapped in a squat cocoon of stacked blank invoices, with an enormous little ballast weight made of folded paper hanging between the feet. The form tries to lift one foot and barely succeeds. Object-first Low silhouette, ochre/slate/ivory layers and felt weight, heavy soft shadows; no words, UI, frame, or named character.",
         "parentReviewPending": false,
-        "mechanicsReviewPending": true
+        "effectProgram": [
+          {
+            "trigger": "onPlay",
+            "action": "conditional",
+            "target": "self",
+            "options": {
+              "procedure": "coreBossGuardDamageReduction",
+              "automatic": true,
+              "descriptiveOnly": true,
+              "nativeEffect": "combat.preventDamage",
+              "reduction": 4,
+              "zone": "Low",
+              "budgetScope": "nextMatchingAttackCard",
+              "repeatStrikesShareBudget": true,
+              "afterAttackDefenseComparison": true,
+              "afterStrikeBonusesAndCaps": true,
+              "beforeBarrier": true,
+              "floor": 0,
+              "unmatchedAttack": "leaveInPlace",
+              "firstPlacement": "placeWithoutReplacementEvent",
+              "oldGuard": "discardThenResolveReplacementRidersThenPlaceSource",
+              "consume": "afterWholeMatchingAttackResolves",
+              "grantsDefensePlay": false,
+              "grantsBossReversal": false
+            }
+          },
+          {
+            "trigger": "passive",
+            "action": "conditional",
+            "target": "self",
+            "conditions": [
+              {
+                "kind": "sourceIsFaceUpBossGuard",
+                "operator": "==",
+                "value": true
+              }
+            ],
+            "then": [
+              {
+                "action": "modifyAttackPower",
+                "target": "self",
+                "amount": -1,
+                "options": {
+                  "strike": "each",
+                  "duration": "whileSourceIsFaceUpBossGuard",
+                  "nativeEffect": "combat.modifyAttackPower"
+                }
+              }
+            ]
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "governingRules": {
+          "snapshot": "redesign/comparison/current-main/rules.json",
+          "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+          "rulings": [
+            "DDB-RUL-003",
+            "DDB-RUL-004",
+            "DDB-RUL-109",
+            "DDB-RUL-110",
+            "DDB-RUL-117",
+            "DDB-RUL-118"
+          ]
+        },
+        "mechanicsReviewPending": false,
+        "detailsPending": false,
+        "runtimeImplemented": false,
+        "runtimeNotes": [
+          "The effectProgram is a complete authored specification, not an engine implementation or a runtime coverage claim. Native effect references identify existing vocabulary; event binding, timing and commands still require integration and tests.",
+          "Host event facts requiring explicit bindings: sourceIsFaceUpBossGuard.",
+          "Descriptive operations requiring host integration: coreBossGuardDamageReduction. These are not registered executable resolvers.",
+          "Shared status applications/removals require the combat-v3 status host and its caps, expiry, KO ordering and consumption rules. No printed text is parsed to execute effects."
+        ],
+        "bossGuard": {
+          "kind": "postComparisonDamageReduction",
+          "amount": 4,
+          "zone": "Low",
+          "budgetScope": "nextMatchingAttack",
+          "repeatedStrikesShareBudget": true,
+          "addedToDefense": false,
+          "consumedAfterAttack": true
+        },
+        "fullRail": [
+          {
+            "label": "Reduce damage",
+            "value": 4,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Low",
+            "role": "zone"
+          }
+        ]
       },
       "originalImage": "app/assets/cards/bosses/ddb-bdf-core-002_earth-grip-shell.webp",
       "originalImageSha256": "38aa0bfa9dc054cf6929aa2a1aa31ae15a832bd6e31f76e7f7dfb23a52b7ff18",
@@ -216,7 +406,7 @@
       "card": {
         "id": "PF-BD003",
         "artFile": "ddb-bdf-core-003__art-v1.png",
-        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "reviewStatus": "Individually reviewed combat-v3 wording and mechanics specification; engine integration and match balance unverified",
         "sourceCatalogId": "DDB-BDF-CORE-003",
         "sourceCategory": "Boss Defense",
         "name": "Self-Addressed Torso Envelope",
@@ -226,12 +416,12 @@
         "timing": "Boss reveal / automatic Boss Guard",
         "guard": 2,
         "zone": "Mid",
-        "rules": "Replace old Boss Guard. The next Mid Attack against the Boss adds Guard 2; discard this after it resolves. If Blocked, the attacker loses 1 HP as direct damage.",
+        "rules": "Replace old Boss Guard. Reduce damage from the next Mid Attack by up to 2, then discard this. If the Attack is Blocked, its attacker loses 1 HP directly.",
         "triggerLabel": "FIRST MID ATTACK / IF BLOCKED",
         "limitLabel": "ONE DIRECT RETURN HP",
         "rail": [
           {
-            "label": "Guard",
+            "label": "Reduce damage",
             "value": 2,
             "role": "power"
           },
@@ -254,15 +444,111 @@
         "flavor": "The envelope is addressed to whoever insists on hitting it.",
         "decision": "Raise the Mid strike above the full defensive threshold or take another zone; a small blocked probe now costs a point of HP.",
         "weakness": "The return is only one direct HP and requires a Block. It cannot punish a real Hit or an Attack in an unmatched zone.",
-        "ruling": "Replace the old Guard before placing this. The first matching Attack consumes it; unmatched Attacks leave it waiting. Check actual HP loss after Barrier for Block. The return is printed direct damage, not a Boss Reversal, Attack, or Defense card play; it opens no extra Reaction Window and consumes no player Reversal allowance.",
-        "example": "A Mid player Attack totaling 5 meets Boss DEF 3 and Guard 2: it is Blocked. Discard the envelope and the attacker loses 1 HP directly. A total of 6 would Hit for 1 and cause no return.",
+        "ruling": "After the matching Attack fully resolves with zero actual HP loss, its original attacker loses 1 direct HP before later KO replacement. No new Reaction window or Momentum is created. A Block from combined reduction and Barrier qualifies; a partial Hit does not. Under DDB-RUL-117 the printed amount reduces damage after Attack/Defense comparison; it is never added to standing DEF, Armor, or a played Defense's Guard. Apply normal strike modifiers and caps, spend at most the remaining reduction budget before Barrier, and floor damage at 0. Repeated strikes of the same matching Attack share that one budget. Keep the card through that Attack's resolution, then discard it even if no reduction was needed; an unmatched Attack leaves it up. First placement is not replacement; later Boss Defenses discard the old Guard and resolve its replacement riders before the new one enters. This is no Boss Defense-card play or Reversal. Any Block rider checks zero actual HP loss for the whole matching Attack and triggers at most once. The scenario chooses the legal active target under RUL-109 before declaration: solo uses its only eligible active fighter; co-op uses lowest current HP first (ties randomized by the scenario's seeded replay source), then a different eligible player's active fighter when possible. Complete each Attack and all riders before replacement and the next scheduled Attack. Fighter-specific riders stay on their recorded fighter and never jump to a replacement; controller-specific hand/economy riders belong to the recorded player. The Boss has no hand, personal draw deck, Focus, XP, Equipment, player decisions or playable-fighter powers; only Profiles supply its identity rule. Global effects use RUL-110's combat-value, damage and healing scope. A normal player Reversal uses its existing once-round nonchaining allowance; the Boss gains none.",
+        "example": "A Mid Attack totaling 5 against Boss DEF 3 leaves 2 damage. Reduce it by 2 to Block, discard the envelope, and the original attacker loses 1 HP directly. A total of 6 instead leaves 1 actual damage and no return.",
         "artMode": "object",
         "artCastIds": [
           "ILL-FORM"
         ],
         "artBrief": "A large padded manila envelope is strapped across the anonymous form's torso. A tiny soft practice fist on an accordion paper spring pops back out of its folded flap toward the incoming glove shadow. Mid-only coverage and one spring are clear. Tactile manila/brick-red/slate Material geometry with heavy soft shadows; no addresses, lettering, UI, frame, or Boss identity.",
         "parentReviewPending": false,
-        "mechanicsReviewPending": true
+        "effectProgram": [
+          {
+            "trigger": "onPlay",
+            "action": "conditional",
+            "target": "self",
+            "options": {
+              "procedure": "coreBossGuardDamageReduction",
+              "automatic": true,
+              "descriptiveOnly": true,
+              "nativeEffect": "combat.preventDamage",
+              "reduction": 2,
+              "zone": "Mid",
+              "budgetScope": "nextMatchingAttackCard",
+              "repeatStrikesShareBudget": true,
+              "afterAttackDefenseComparison": true,
+              "afterStrikeBonusesAndCaps": true,
+              "beforeBarrier": true,
+              "floor": 0,
+              "unmatchedAttack": "leaveInPlace",
+              "firstPlacement": "placeWithoutReplacementEvent",
+              "oldGuard": "discardThenResolveReplacementRidersThenPlaceSource",
+              "consume": "afterWholeMatchingAttackResolves",
+              "grantsDefensePlay": false,
+              "grantsBossReversal": false
+            }
+          },
+          {
+            "trigger": "onBlock",
+            "action": "conditional",
+            "target": "self",
+            "conditions": [
+              {
+                "kind": "eventIsAttackConsumingSourceBossGuard",
+                "operator": "==",
+                "value": true
+              }
+            ],
+            "then": [
+              {
+                "action": "loseHP",
+                "target": "opponent",
+                "amount": 1,
+                "options": {
+                  "damageClass": "direct",
+                  "bypassArmorGuardBarrier": true,
+                  "generatesMomentum": false,
+                  "targetFighter": "recordedAttacker",
+                  "oncePerWholeAttack": true,
+                  "nativeEffect": "combat.dealDamage"
+                }
+              }
+            ]
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "governingRules": {
+          "snapshot": "redesign/comparison/current-main/rules.json",
+          "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+          "rulings": [
+            "DDB-RUL-003",
+            "DDB-RUL-004",
+            "DDB-RUL-109",
+            "DDB-RUL-110",
+            "DDB-RUL-117",
+            "DDB-RUL-118"
+          ]
+        },
+        "mechanicsReviewPending": false,
+        "detailsPending": false,
+        "runtimeImplemented": false,
+        "runtimeNotes": [
+          "The effectProgram is a complete authored specification, not an engine implementation or a runtime coverage claim. Native effect references identify existing vocabulary; event binding, timing and commands still require integration and tests.",
+          "Host event facts requiring explicit bindings: eventIsAttackConsumingSourceBossGuard.",
+          "Descriptive operations requiring host integration: coreBossGuardDamageReduction. These are not registered executable resolvers.",
+          "Shared status applications/removals require the combat-v3 status host and its caps, expiry, KO ordering and consumption rules. No printed text is parsed to execute effects."
+        ],
+        "bossGuard": {
+          "kind": "postComparisonDamageReduction",
+          "amount": 2,
+          "zone": "Mid",
+          "budgetScope": "nextMatchingAttack",
+          "repeatedStrikesShareBudget": true,
+          "addedToDefense": false,
+          "consumedAfterAttack": true
+        },
+        "fullRail": [
+          {
+            "label": "Reduce damage",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ]
       },
       "originalImage": "app/assets/cards/bosses/ddb-bdf-core-003_iron-centerline.webp",
       "originalImageSha256": "58257333c03e098d09eab5946f6b48aba0115cf0b36db95fe2f601881962ede0",
@@ -300,7 +586,7 @@
       "card": {
         "id": "PF-BD004",
         "artFile": "ddb-bdf-core-004__art-v1.png",
-        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "reviewStatus": "Individually reviewed combat-v3 wording and mechanics specification; engine integration and match balance unverified",
         "sourceCatalogId": "DDB-BDF-CORE-004",
         "sourceCategory": "Boss Defense",
         "name": "Root-Directory Barricade",
@@ -310,12 +596,12 @@
         "timing": "Boss reveal / automatic Boss Guard",
         "guard": 2,
         "zone": "Low",
-        "rules": "Replace old Boss Guard. The next Low Attack against the Boss adds Guard 2; discard this after it resolves. A Kick against this Guard also gets -1 Attack Power.",
+        "rules": "Replace old Boss Guard. Reduce damage from the next Low Attack by up to 2, then discard this. If that Attack is a Kick, its first strike gets -1 Power.",
         "triggerLabel": "FIRST LOW ATTACK",
         "limitLabel": "EXTRA RESISTANCE TO KICKS ONLY",
         "rail": [
           {
-            "label": "Guard",
+            "label": "Reduce damage",
             "value": 2,
             "role": "power"
           },
@@ -338,15 +624,113 @@
         "flavor": "The directory tree has developed actual roots.",
         "decision": "Use a Low non-Kick or a different height to avoid the cable roots; spend a strong Kick only if consuming this Guard is worth the lost power.",
         "weakness": "The extra resistance applies only to an Attack carrying Kick. It does not weaken later Attacks after this Guard is consumed or replaced.",
-        "ruling": "Discard an old Guard on placement. This waits through unmatched Attacks and adds Guard only against the first Low Attack, then is discarded after resolution. Check that matching Attack's actual tags for Kick; multiple Kick tags do not multiply the -1. The extra reduction is Attack Power, not Armor or additional Guard.",
-        "example": "Boss DEF 3 plus Guard 2 would take 1 HP from a Low total of 6. If that Attack is a Kick, reduce it to 5 and Block it. A Low Punch totaling 6 still Hits for 1.",
+        "ruling": "Check the tags of the actual matching Low Attack. Only a Kick's first strike loses one Power; multiple tags do not multiply it. The extra resistance is an Attack Power modifier, separate from this card's later damage reduction, and ends with that Attack. Under DDB-RUL-117 the printed amount reduces damage after Attack/Defense comparison; it is never added to standing DEF, Armor, or a played Defense's Guard. Apply normal strike modifiers and caps, spend at most the remaining reduction budget before Barrier, and floor damage at 0. Repeated strikes of the same matching Attack share that one budget. Keep the card through that Attack's resolution, then discard it even if no reduction was needed; an unmatched Attack leaves it up. First placement is not replacement; later Boss Defenses discard the old Guard and resolve its replacement riders before the new one enters. This is no Boss Defense-card play or Reversal. Any Block rider checks zero actual HP loss for the whole matching Attack and triggers at most once. The scenario chooses the legal active target under RUL-109 before declaration: solo uses its only eligible active fighter; co-op uses lowest current HP first (ties randomized by the scenario's seeded replay source), then a different eligible player's active fighter when possible. Complete each Attack and all riders before replacement and the next scheduled Attack. Fighter-specific riders stay on their recorded fighter and never jump to a replacement; controller-specific hand/economy riders belong to the recorded player. The Boss has no hand, personal draw deck, Focus, XP, Equipment, player decisions or playable-fighter powers; only Profiles supply its identity rule. Global effects use RUL-110's combat-value, damage and healing scope. A normal player Reversal uses its existing once-round nonchaining allowance; the Boss gains none.",
+        "example": "A Low total of 6 against Boss DEF 3 leaves 3 damage; this reduces it to 1. If the Attack is a Kick, its first strike's total becomes 5, leaving 2 damage that the reduction fully Blocks.",
         "artMode": "object",
         "artCastIds": [
           "ILL-FORM"
         ],
         "artBrief": "An overturned paper in-tray sprouts thick, root-like bundled telephone cables across the anonymous form's ankles. A padded practice foot catches one cable while an empty low gap remains beside it. Clear object-first floor barricade, navy cables and manila tray, tactile Material paper/felt with heavy soft shadows; no lettering, UI, frame, or named fighter.",
         "parentReviewPending": false,
-        "mechanicsReviewPending": true
+        "effectProgram": [
+          {
+            "trigger": "onPlay",
+            "action": "conditional",
+            "target": "self",
+            "options": {
+              "procedure": "coreBossGuardDamageReduction",
+              "automatic": true,
+              "descriptiveOnly": true,
+              "nativeEffect": "combat.preventDamage",
+              "reduction": 2,
+              "zone": "Low",
+              "budgetScope": "nextMatchingAttackCard",
+              "repeatStrikesShareBudget": true,
+              "afterAttackDefenseComparison": true,
+              "afterStrikeBonusesAndCaps": true,
+              "beforeBarrier": true,
+              "floor": 0,
+              "unmatchedAttack": "leaveInPlace",
+              "firstPlacement": "placeWithoutReplacementEvent",
+              "oldGuard": "discardThenResolveReplacementRidersThenPlaceSource",
+              "consume": "afterWholeMatchingAttackResolves",
+              "grantsDefensePlay": false,
+              "grantsBossReversal": false
+            }
+          },
+          {
+            "trigger": "onAttackDeclared",
+            "action": "conditional",
+            "target": "self",
+            "conditions": [
+              {
+                "kind": "sourceIsMatchingBossGuardForEventAttack",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "kind": "attackHasTag",
+                "operator": "==",
+                "value": "Kick"
+              }
+            ],
+            "then": [
+              {
+                "action": "modifyAttackPower",
+                "target": "opponent",
+                "amount": -1,
+                "options": {
+                  "strike": "first",
+                  "eventAttack": true,
+                  "nativeEffect": "combat.modifyAttackPower"
+                }
+              }
+            ]
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "governingRules": {
+          "snapshot": "redesign/comparison/current-main/rules.json",
+          "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+          "rulings": [
+            "DDB-RUL-003",
+            "DDB-RUL-004",
+            "DDB-RUL-109",
+            "DDB-RUL-110",
+            "DDB-RUL-117",
+            "DDB-RUL-118"
+          ]
+        },
+        "mechanicsReviewPending": false,
+        "detailsPending": false,
+        "runtimeImplemented": false,
+        "runtimeNotes": [
+          "The effectProgram is a complete authored specification, not an engine implementation or a runtime coverage claim. Native effect references identify existing vocabulary; event binding, timing and commands still require integration and tests.",
+          "Host event facts requiring explicit bindings: sourceIsMatchingBossGuardForEventAttack.",
+          "Descriptive operations requiring host integration: coreBossGuardDamageReduction. These are not registered executable resolvers.",
+          "Shared status applications/removals require the combat-v3 status host and its caps, expiry, KO ordering and consumption rules. No printed text is parsed to execute effects."
+        ],
+        "bossGuard": {
+          "kind": "postComparisonDamageReduction",
+          "amount": 2,
+          "zone": "Low",
+          "budgetScope": "nextMatchingAttack",
+          "repeatedStrikesShareBudget": true,
+          "addedToDefense": false,
+          "consumedAfterAttack": true
+        },
+        "fullRail": [
+          {
+            "label": "Reduce damage",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Low",
+            "role": "zone"
+          }
+        ]
       },
       "originalImage": "app/assets/cards/bosses/ddb-bdf-core-004_rooted-mountain-stance.webp",
       "originalImageSha256": "271523e5d2fe8b75e1f4f619fd24214a4f1bb9ddaf5b793218a8aa7c356dc08e",
@@ -384,7 +768,7 @@
       "card": {
         "id": "PF-BD005",
         "artFile": "ddb-bdf-core-005__art-v1.png",
-        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "reviewStatus": "Individually reviewed combat-v3 wording and mechanics specification; engine integration and match balance unverified",
         "sourceCatalogId": "DDB-BDF-CORE-005",
         "sourceCategory": "Boss Defense",
         "name": "Ribbed-Inbox Baffle",
@@ -394,12 +778,12 @@
         "timing": "Boss reveal / automatic Boss Guard",
         "guard": 3,
         "zone": "Mid",
-        "rules": "Replace old Boss Guard. The next Mid Attack against the Boss adds Guard 3; discard this after it resolves. If Blocked, remove 1 Barrier from the attacker, if any.",
+        "rules": "Replace old Boss Guard. Reduce damage from the next Mid Attack by up to 3, then discard this. If the Attack is Blocked, remove 1 Barrier from its attacker, if any.",
         "triggerLabel": "FIRST MID ATTACK / IF BLOCKED",
         "limitLabel": "REMOVE AT MOST ONE BARRIER",
         "rail": [
           {
-            "label": "Guard",
+            "label": "Reduce damage",
             "value": 3,
             "role": "power"
           },
@@ -422,15 +806,108 @@
         "flavor": "Its corrugated reply arrives with one protective bubble missing.",
         "decision": "Avoid feeding a weak Mid Attack into the baffle while saving Barrier for the Boss turn; use another zone or enough power to cause a real Hit.",
         "weakness": "Only a Block strips a single existing Barrier. It causes no direct damage and does not remove Armor, Guard or any other status.",
-        "ruling": "On placement replace any old Guard; unmatched Attacks leave this face up. Apply its Guard automatically to the first matching Mid Attack, then discard it. Remove the attacker's Barrier only after the Block is final, never before the attacking strike's damage. Removal is not damage absorption and cannot spill into HP loss.",
-        "example": "A Mid total of 6 meets Boss DEF 3 plus Guard 3 and is Blocked. An attacker with 2 Barrier drops to 1. An attacker with no Barrier loses nothing further.",
+        "ruling": "Remove at most one existing Barrier from the recorded attacker only after the matching Attack has finished as a Block. This is status removal rather than absorption and causes no HP loss, even if there is no token. It removes no Armor, ongoing Guard or other status. Under DDB-RUL-117 the printed amount reduces damage after Attack/Defense comparison; it is never added to standing DEF, Armor, or a played Defense's Guard. Apply normal strike modifiers and caps, spend at most the remaining reduction budget before Barrier, and floor damage at 0. Repeated strikes of the same matching Attack share that one budget. Keep the card through that Attack's resolution, then discard it even if no reduction was needed; an unmatched Attack leaves it up. First placement is not replacement; later Boss Defenses discard the old Guard and resolve its replacement riders before the new one enters. This is no Boss Defense-card play or Reversal. Any Block rider checks zero actual HP loss for the whole matching Attack and triggers at most once. The scenario chooses the legal active target under RUL-109 before declaration: solo uses its only eligible active fighter; co-op uses lowest current HP first (ties randomized by the scenario's seeded replay source), then a different eligible player's active fighter when possible. Complete each Attack and all riders before replacement and the next scheduled Attack. Fighter-specific riders stay on their recorded fighter and never jump to a replacement; controller-specific hand/economy riders belong to the recorded player. The Boss has no hand, personal draw deck, Focus, XP, Equipment, player decisions or playable-fighter powers; only Profiles supply its identity rule. Global effects use RUL-110's combat-value, damage and healing scope. A normal player Reversal uses its existing once-round nonchaining allowance; the Boss gains none.",
+        "example": "A Mid Attack totaling 6 against Boss DEF 3 leaves 3 damage, then this reduces it to 0. Discard the baffle. An attacker with 2 Barrier now has 1; an attacker without Barrier loses nothing further.",
         "artMode": "object",
         "artCastIds": [
           "ILL-FORM"
         ],
         "artBrief": "A ribbed cardboard inbox covers the anonymous form's middle. A single translucent paper bubble sticks to one rib after a padded glove rebounds, while two other bubbles remain around the glove. One visibly stolen bubble makes the effect readable. Slate/manila/soft blue tactile paper/felt, heavy soft contact shadows; no text, UI, frame, playable fighter, or Boss portrait.",
         "parentReviewPending": false,
-        "mechanicsReviewPending": true
+        "effectProgram": [
+          {
+            "trigger": "onPlay",
+            "action": "conditional",
+            "target": "self",
+            "options": {
+              "procedure": "coreBossGuardDamageReduction",
+              "automatic": true,
+              "descriptiveOnly": true,
+              "nativeEffect": "combat.preventDamage",
+              "reduction": 3,
+              "zone": "Mid",
+              "budgetScope": "nextMatchingAttackCard",
+              "repeatStrikesShareBudget": true,
+              "afterAttackDefenseComparison": true,
+              "afterStrikeBonusesAndCaps": true,
+              "beforeBarrier": true,
+              "floor": 0,
+              "unmatchedAttack": "leaveInPlace",
+              "firstPlacement": "placeWithoutReplacementEvent",
+              "oldGuard": "discardThenResolveReplacementRidersThenPlaceSource",
+              "consume": "afterWholeMatchingAttackResolves",
+              "grantsDefensePlay": false,
+              "grantsBossReversal": false
+            }
+          },
+          {
+            "trigger": "onBlock",
+            "action": "conditional",
+            "target": "self",
+            "conditions": [
+              {
+                "kind": "eventIsAttackConsumingSourceBossGuard",
+                "operator": "==",
+                "value": true
+              }
+            ],
+            "then": [
+              {
+                "action": "removeStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Barrier",
+                "options": {
+                  "targetFighter": "recordedAttacker",
+                  "oncePerWholeAttack": true
+                }
+              }
+            ]
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "governingRules": {
+          "snapshot": "redesign/comparison/current-main/rules.json",
+          "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+          "rulings": [
+            "DDB-RUL-003",
+            "DDB-RUL-004",
+            "DDB-RUL-109",
+            "DDB-RUL-110",
+            "DDB-RUL-117",
+            "DDB-RUL-118"
+          ]
+        },
+        "mechanicsReviewPending": false,
+        "detailsPending": false,
+        "runtimeImplemented": false,
+        "runtimeNotes": [
+          "The effectProgram is a complete authored specification, not an engine implementation or a runtime coverage claim. Native effect references identify existing vocabulary; event binding, timing and commands still require integration and tests.",
+          "Host event facts requiring explicit bindings: eventIsAttackConsumingSourceBossGuard.",
+          "Descriptive operations requiring host integration: coreBossGuardDamageReduction. These are not registered executable resolvers.",
+          "Shared status applications/removals require the combat-v3 status host and its caps, expiry, KO ordering and consumption rules. No printed text is parsed to execute effects."
+        ],
+        "bossGuard": {
+          "kind": "postComparisonDamageReduction",
+          "amount": 3,
+          "zone": "Mid",
+          "budgetScope": "nextMatchingAttack",
+          "repeatedStrikesShareBudget": true,
+          "addedToDefense": false,
+          "consumedAfterAttack": true
+        },
+        "fullRail": [
+          {
+            "label": "Reduce damage",
+            "value": 3,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ]
       },
       "originalImage": "app/assets/cards/bosses/ddb-bdf-core-005_stone-rib-bastion.webp",
       "originalImageSha256": "dd3b7f6d185130a5f46d2afddaa2985a65ae9cc8275e2a22394b2c07a0d995ee",
@@ -468,7 +945,7 @@
       "card": {
         "id": "PF-BD006",
         "artFile": "ddb-bdf-core-006__art-v1.png",
-        "reviewStatus": "Individually authored full-library proposal; match balance and runtime unverified",
+        "reviewStatus": "Individually reviewed combat-v3 wording and mechanics specification; engine integration and match balance unverified",
         "sourceCatalogId": "DDB-BDF-CORE-006",
         "sourceCategory": "Boss Defense",
         "name": "Folded-Roof Escape Hatch",
@@ -478,12 +955,12 @@
         "timing": "Boss reveal / automatic Boss Guard",
         "guard": 2,
         "zone": "High",
-        "rules": "Replace old Boss Guard. The next High Attack against the Boss adds Guard 2; discard this after it resolves. If another Boss Defense replaces this, the Boss heals 1 HP, capped at stage Max HP.",
+        "rules": "Replace old Boss Guard. Reduce damage from the next High Attack by up to 2, then discard this. If another Boss Defense replaces this while face up, the Boss heals 1 HP, capped at stage Max HP.",
         "triggerLabel": "FIRST HIGH ATTACK / REPLACEMENT",
         "limitLabel": "HEAL ONLY WHEN REPLACED",
         "rail": [
           {
-            "label": "Guard",
+            "label": "Reduce damage",
             "value": 2,
             "role": "power"
           },
@@ -506,13 +983,106 @@
         "flavor": "Every replacement roof includes one complimentary emergency patch.",
         "decision": "Consume the hatch with a High Attack before the Boss reveals a new Guard, or bypass it and risk one point of recovery on replacement.",
         "weakness": "Only actual replacement by another Boss Defense heals. A matching Attack, direct Guard removal, and stage cleanup give no recovery.",
-        "ruling": "First placement still discards any old Guard. Leave this against unmatched Attacks and consume it after the first High Attack. If a new Boss Defense is revealed while this waits, discard this, resolve its one capped recovery, then place the new Guard. Use solo/co-op stage Max HP, and apply normal recovery-reducing statuses.",
-        "example": "The co-op Rival is at 43 of 45 HP. This High Guard waits while a Low Guard is revealed; the Boss heals to 44, discards the hatch, and puts the Low Guard up. A High Attack consuming the hatch would heal nothing.",
+        "ruling": "Only a new Boss Defense replacing this waiting Guard grants one heal. Matching consumption, direct discard, bottom-deck movement and stage cleanup do not. Discard this, resolve its capped recovery without changing any poison stacks, then place the new Guard. Ink Blot has no healing penalty. Under DDB-RUL-117 the printed amount reduces damage after Attack/Defense comparison; it is never added to standing DEF, Armor, or a played Defense's Guard. Apply normal strike modifiers and caps, spend at most the remaining reduction budget before Barrier, and floor damage at 0. Repeated strikes of the same matching Attack share that one budget. Keep the card through that Attack's resolution, then discard it even if no reduction was needed; an unmatched Attack leaves it up. First placement is not replacement; later Boss Defenses discard the old Guard and resolve its replacement riders before the new one enters. This is no Boss Defense-card play or Reversal. Any Block rider checks zero actual HP loss for the whole matching Attack and triggers at most once. The scenario chooses the legal active target under RUL-109 before declaration: solo uses its only eligible active fighter; co-op uses lowest current HP first (ties randomized by the scenario's seeded replay source), then a different eligible player's active fighter when possible. Complete each Attack and all riders before replacement and the next scheduled Attack. Fighter-specific riders stay on their recorded fighter and never jump to a replacement; controller-specific hand/economy riders belong to the recorded player. The Boss has no hand, personal draw deck, Focus, XP, Equipment, player decisions or playable-fighter powers; only Profiles supply its identity rule. Global effects use RUL-110's combat-value, damage and healing scope. A normal player Reversal uses its existing once-round nonchaining allowance; the Boss gains none.",
+        "example": "The co-op Rival is at 43/45 HP. This waiting High Guard is replaced by a Low Guard: discard it, heal to 44 and place the new Guard. A High Attack consuming it gives no heal; its reduction is applied after comparison.",
         "artMode": "object",
         "artCastIds": [],
         "artBrief": "A tiny folded-paper roof lifts like an escape hatch, revealing exactly one fresh adhesive repair patch underneath. An old roof panel slides into an outgoing tray while a new blue roof waits above it. Isolated overhead object composition, warm ivory/manila/slate Material layers and heavy soft paper shadows; no writing, UI, frame, figures, or Boss likeness.",
         "parentReviewPending": false,
-        "mechanicsReviewPending": true
+        "effectProgram": [
+          {
+            "trigger": "onPlay",
+            "action": "conditional",
+            "target": "self",
+            "options": {
+              "procedure": "coreBossGuardDamageReduction",
+              "automatic": true,
+              "descriptiveOnly": true,
+              "nativeEffect": "combat.preventDamage",
+              "reduction": 2,
+              "zone": "High",
+              "budgetScope": "nextMatchingAttackCard",
+              "repeatStrikesShareBudget": true,
+              "afterAttackDefenseComparison": true,
+              "afterStrikeBonusesAndCaps": true,
+              "beforeBarrier": true,
+              "floor": 0,
+              "unmatchedAttack": "leaveInPlace",
+              "firstPlacement": "placeWithoutReplacementEvent",
+              "oldGuard": "discardThenResolveReplacementRidersThenPlaceSource",
+              "consume": "afterWholeMatchingAttackResolves",
+              "grantsDefensePlay": false,
+              "grantsBossReversal": false
+            }
+          },
+          {
+            "trigger": "afterResolve",
+            "action": "conditional",
+            "target": "self",
+            "conditions": [
+              {
+                "kind": "sourceReplacedAsFaceUpBossGuardByNewBossDefense",
+                "operator": "==",
+                "value": true
+              }
+            ],
+            "then": [
+              {
+                "action": "heal",
+                "target": "self",
+                "amount": 1,
+                "options": {
+                  "cap": "stageMaxHP",
+                  "cannotRevive": true,
+                  "nativeEffect": "core.heal"
+                }
+              }
+            ]
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "governingRules": {
+          "snapshot": "redesign/comparison/current-main/rules.json",
+          "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+          "rulings": [
+            "DDB-RUL-003",
+            "DDB-RUL-004",
+            "DDB-RUL-109",
+            "DDB-RUL-110",
+            "DDB-RUL-117",
+            "DDB-RUL-118"
+          ]
+        },
+        "mechanicsReviewPending": false,
+        "detailsPending": false,
+        "runtimeImplemented": false,
+        "runtimeNotes": [
+          "The effectProgram is a complete authored specification, not an engine implementation or a runtime coverage claim. Native effect references identify existing vocabulary; event binding, timing and commands still require integration and tests.",
+          "Host event facts requiring explicit bindings: sourceReplacedAsFaceUpBossGuardByNewBossDefense.",
+          "Descriptive operations requiring host integration: coreBossGuardDamageReduction. These are not registered executable resolvers.",
+          "Shared status applications/removals require the combat-v3 status host and its caps, expiry, KO ordering and consumption rules. No printed text is parsed to execute effects."
+        ],
+        "bossGuard": {
+          "kind": "postComparisonDamageReduction",
+          "amount": 2,
+          "zone": "High",
+          "budgetScope": "nextMatchingAttack",
+          "repeatedStrikesShareBudget": true,
+          "addedToDefense": false,
+          "consumedAfterAttack": true
+        },
+        "fullRail": [
+          {
+            "label": "Reduce damage",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "High",
+            "role": "zone"
+          }
+        ]
       },
       "originalImage": "app/assets/cards/bosses/ddb-bdf-core-006_temple-roof-guard.webp",
       "originalImageSha256": "d99548559342f1c8f53cd047c63bf4dfb0e643f817eac05203ab67179a621b02",

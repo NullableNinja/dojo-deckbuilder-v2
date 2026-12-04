@@ -546,3 +546,27 @@ gear('PPR-002', {
   effectProgram: [use('afterSingleMultiCardDrawEffectFullyResolves', [exhaust(), bottom(1, { filter: { physicalCardsActuallyDrawnByBoundEffect: true }, stillInHand: true, preselectBeforeActivation: true })], [focus(2)], { trigger: 'afterResolve', requireOwnYell: true, minimumActualCardsDrawnByOneEffect: 2, waitForAllEffectInstructions: true, bindDrawnInstanceSet: 'boundEffectDrawnCards' })],
   notes: ['The trigger requires actual draw provenance for one complete effect, not inspection or two independent one-card effects. The selected physical payment must survive in hand through all earlier instructions.']
 });
+
+export const authoredRows = rows;
+
+// The current proposal uses one personal ultimate and a shared three-offer market.
+Object.assign(rows.find(r=>r.sourceCatalogId==='DDB-KAT-CORE-053'),{
+ rules:'Once per turn across copies. During your one Combo acquisition attempt this Ascend, inspect up to 2 top cards of the separate Combo supply. You may replace 1 public offer with 1 inspected card; bottom the replaced and unchosen cards. You may then acquire 1 public offer at its normal Focus cost. Keep only 1 slotted ultimate.',
+ weakness:'No discount or extra acquisition attempt. Declining still spends this acquisition attempt; the new offer is public.',
+ ruling:'Reserve the normal single Ascend acquisition attempt before inspecting. Do not reshuffle to reach two. If replacing an offer, bottom that physical offer and all unchosen inspected instances; then choose at most one of the three public offers, pay its cost and refill normally. The old personal ultimate is bottomed only after a paid replacement. Nothing enters the ordinary hand/deck.',
+ example:'Inspect two supply cards, replace one public offer with the preferred card, bottom the other inspected card and the replaced offer, then pay four Focus for one cost-four public ultimate. No second attempt is gained.',
+ effectProgram:play([choice('improveSharedComboMarketAttempt',{inspect:2,replacePublicOffers:1,publicOffers:3,acquireAtMost:1,personalSlots:1,consumeNormalAttempt:true,normalFocusPayment:true,unchosenDestination:'comboSupplyBottom',noNormalDeckMovement:true})])
+});
+export const designs=rows.map(r=>{
+ const b=originals.get(r.sourceCatalogId);assert.ok(b,r.sourceCatalogId);
+ const c={...structuredClone(b),...r,triggerLabel:r.label,limitLabel:b.sourceCategory==='Kata'?'ONCE / TURN ACROSS COPIES':'PRINTED EVENT · SHARED LIMIT',
+  artBrief:r.artNote??b.artBrief,mechanicsContract:VERSION,mechanicsReviewPending:false,detailsPending:false,parentReviewPending:false,
+  ruling:r.ruling+' Selection and retrieval are not draw. Shared limits survive movement, readying and tags. Item condition is hidden and persists; no ordinary Scrap recovery. Current shared status caps and expiry apply.',
+  runtimeNotes:['Explicit effect programs are implementation specifications, not runtime certification.',...(r.notes??[])],reviewStatus:'Complete individual card wording and mechanical specification; runtime integration and match balance unverified',artNeedsRevision:true};
+ delete c.maxDurability;delete c.fullRail;
+ c.rail=b.sourceCategory==='Kata'?[{label:'Window',value:'Yell',role:'zone'},{label:'Play limit',value:'1 / turn',role:'utility'}]:[{label:'Slot',value:c.slot,role:'utility'},{label:'Quality',value:c.quality,role:'zone'}];
+ if(b.sourceCategory==='Gear')assert.ok(Object.hasOwn(contract.qualityWear,c.quality),c.sourceCatalogId+' quality');
+ return c;
+});
+assert.equal(designs.length,42);assert.deepEqual(designs.map(c=>c.sourceCatalogId).sort(),assigned.map(c=>c.sourceCatalogId).sort());
+for(const c of designs){for(const k of ['name','rules','decision','weakness','ruling','example','flavor','artBrief'])assert.ok(c[k]?.trim(),c.sourceCatalogId+' '+k);assert.ok(!/static[ -]?shock|red[ -]?tape|dog[ -]?eared/i.test(JSON.stringify(c)),c.sourceCatalogId+' obsolete status');}

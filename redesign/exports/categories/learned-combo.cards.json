@@ -506,114 +506,68 @@
       "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
-      "id": "combo-deck-474-red-tape-and-roundhouse",
-      "image": null,
-      "lineage": null,
-      "chiCost": null,
-      "details": {
-        "Catalog ID": "DDB-CMB-CORE-038",
-        "Catalog Order": 9,
-        "Card Name": "Card revision DDB-CMB-CORE-038",
-        "Card Type": "Combo",
-        "Subtype": "Learned Combo",
-        "Category": "Combo",
-        "Focus Cost": 3,
-        "Focus Value": "—",
-        "Zone": "—",
-        "Timing": "Aftermath · Yell · once per turn",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
-        "Availability": "Proposed",
-        "v2 Status": "Proposed",
-        "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
-      },
-      "buildPaths": [
-        "Revision pending"
-      ],
-      "rulesVersion": "v2.3",
-      "name": "Card revision DDB-CMB-CORE-038",
-      "cardType": "Combo",
-      "subtype": "Learned Combo",
-      "category": "Combo",
-      "fpCost": 3,
-      "focusValue": "—",
-      "zone": "—",
-      "timing": "Aftermath · Yell · once per turn",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
-      "tags": [
-        "Revision pending"
-      ],
-      "stats": {
-        "Value": "—"
-      },
-      "sourceSheet": "Base 500 Growth",
-      "deck": "Combo Deck",
-      "catalogOrder": 9,
-      "catalogId": "DDB-CMB-CORE-038",
-      "availability": "Proposed",
-      "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
-    },
-    {
       "id": "paper-fu-proposal-ddb-cmb-ppr-003",
       "image": null,
       "lineage": null,
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-CMB-PPR-003",
-        "Catalog Order": 10,
-        "Card Name": "Card revision DDB-CMB-PPR-003",
+        "Catalog Order": 9,
+        "Card Name": "Carbon-Copy Bonfire",
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
         "Category": "Combo",
-        "Focus Cost": 4,
+        "Focus Cost": 5,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Aftermath · Yell · once per turn",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Yell · equipped ultimate",
+        "Rules Text": "Choose an opposing active fighter with Crumpled. Remove 1 or 2 of their Crumpled stacks and apply that many Scorch, up to 3. If you removed 2, draw 2 cards, then discard 1 card.",
+        "Flavor Text": "A faster application process, with worse ventilation.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Convert a visible next-hit weakness into a longer burn and a bounded hand payoff.",
+        "Playtest Focus": "Must consume real crease stacks; the burn can be cleansed before Honor and never exceeds its cap.",
+        "Trigger / Requirement": "BURN THE CARBON COPIES",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "buildPaths": [
-        "Revision pending"
+        "Carbon-Copy Bonfire",
+        "Crumpled",
+        "Scorch"
       ],
       "rulesVersion": "v2.3",
-      "name": "Card revision DDB-CMB-PPR-003",
+      "name": "Carbon-Copy Bonfire",
       "cardType": "Combo",
       "subtype": "Learned Combo",
       "category": "Combo",
-      "fpCost": 4,
+      "fpCost": 5,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Aftermath · Yell · once per turn",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Yell · equipped ultimate",
+      "rulesText": "Choose an opposing active fighter with Crumpled. Remove 1 or 2 of their Crumpled stacks and apply that many Scorch, up to 3. If you removed 2, draw 2 cards, then discard 1 card.",
+      "flavorText": "A faster application process, with worse ventilation.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Crumpled",
+        "Scorch",
+        "Cycling"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "deck": "Combo Deck",
-      "catalogOrder": 10,
+      "catalogOrder": 9,
       "catalogId": "DDB-CMB-PPR-003",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combos-24-catch-and-release-program",
@@ -649,7 +603,7 @@
       "sourceSheet": "Combos",
       "details": {
         "Catalog ID": "DDB-CMB-CORE-010",
-        "Catalog Order": 11,
+        "Catalog Order": 10,
         "Card Name": "Catch and Release Program",
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
@@ -672,7 +626,7 @@
         "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
-      "catalogOrder": 11,
+      "catalogOrder": 10,
       "catalogId": "DDB-CMB-CORE-010",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -712,7 +666,7 @@
       "sourceSheet": "Combos",
       "details": {
         "Catalog ID": "DDB-CMB-CORE-011",
-        "Catalog Order": 12,
+        "Catalog Order": 11,
         "Card Name": "Catch These Hands",
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
@@ -735,7 +689,7 @@
         "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
-      "catalogOrder": 12,
+      "catalogOrder": 11,
       "catalogId": "DDB-CMB-CORE-011",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -748,7 +702,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-CMB-CORE-012",
-        "Catalog Order": 13,
+        "Catalog Order": 12,
         "Card Name": "Clock In, Block Out",
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
@@ -798,7 +752,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Combo Deck",
-      "catalogOrder": 13,
+      "catalogOrder": 12,
       "catalogId": "DDB-CMB-CORE-012",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -811,7 +765,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-CMB-CORE-013",
-        "Catalog Order": 14,
+        "Catalog Order": 13,
         "Card Name": "Comment Period Closed",
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
@@ -861,7 +815,7 @@
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Combo Deck",
-      "catalogOrder": 14,
+      "catalogOrder": 13,
       "catalogId": "DDB-CMB-CORE-013",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -903,7 +857,7 @@
       "sourceSheet": "v2.0 Belt Support",
       "details": {
         "Catalog ID": "DDB-CMB-CORE-014",
-        "Catalog Order": 15,
+        "Catalog Order": 14,
         "Card Name": "Curriculum Vitae",
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
@@ -926,7 +880,7 @@
         "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
-      "catalogOrder": 15,
+      "catalogOrder": 14,
       "catalogId": "DDB-CMB-CORE-014",
       "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
@@ -964,7 +918,7 @@
       "sourceSheet": "Combos",
       "details": {
         "Catalog ID": "DDB-CMB-CORE-015",
-        "Catalog Order": 16,
+        "Catalog Order": 15,
         "Card Name": "Empty Hands, Full Problems",
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
@@ -987,7 +941,7 @@
         "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
-      "catalogOrder": 16,
+      "catalogOrder": 15,
       "catalogId": "DDB-CMB-CORE-015",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -1027,7 +981,7 @@
       "sourceSheet": "Combos",
       "details": {
         "Catalog ID": "DDB-CMB-CORE-016",
-        "Catalog Order": 17,
+        "Catalog Order": 16,
         "Card Name": "Flexible Schedule",
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
@@ -1050,7 +1004,7 @@
         "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
-      "catalogOrder": 17,
+      "catalogOrder": 16,
       "catalogId": "DDB-CMB-CORE-016",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -1089,7 +1043,7 @@
       "sourceSheet": "Combos",
       "details": {
         "Catalog ID": "DDB-CMB-CORE-017",
-        "Catalog Order": 18,
+        "Catalog Order": 17,
         "Card Name": "Guarded Optimism",
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
@@ -1112,7 +1066,7 @@
         "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
-      "catalogOrder": 18,
+      "catalogOrder": 17,
       "catalogId": "DDB-CMB-CORE-017",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -1153,7 +1107,7 @@
       "sourceSheet": "Combos",
       "details": {
         "Catalog ID": "DDB-CMB-CORE-018",
-        "Catalog Order": 19,
+        "Catalog Order": 18,
         "Card Name": "Hands, Feet, Repeat",
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
@@ -1176,7 +1130,7 @@
         "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
-      "catalogOrder": 19,
+      "catalogOrder": 18,
       "catalogId": "DDB-CMB-CORE-018",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -1216,7 +1170,7 @@
       "sourceSheet": "Combos",
       "details": {
         "Catalog ID": "DDB-CMB-CORE-019",
-        "Catalog Order": 20,
+        "Catalog Order": 19,
         "Card Name": "Head, Shoulders, Knees & Regret",
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
@@ -1239,7 +1193,7 @@
         "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
-      "catalogOrder": 20,
+      "catalogOrder": 19,
       "catalogId": "DDB-CMB-CORE-019",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -1279,7 +1233,7 @@
       "sourceSheet": "Combos",
       "details": {
         "Catalog ID": "DDB-CMB-CORE-020",
-        "Catalog Order": 21,
+        "Catalog Order": 20,
         "Card Name": "High-Low Budget Cut",
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
@@ -1302,7 +1256,7 @@
         "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
-      "catalogOrder": 21,
+      "catalogOrder": 20,
       "catalogId": "DDB-CMB-CORE-020",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -1316,52 +1270,60 @@
       "category": "Chaos",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 5,
       "chiCost": null,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Modifier · Yell · once per turn",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Yell · equipped ultimate",
+      "rulesText": "Choose an Attack you played earlier this Yell that is still in your play area and whose every strike was Blocked. Replay that same card against the same fighter in a different legal zone with +3 Power on its first strike. You may choose any zone for this replay. It grants no Focus or Momentum.",
+      "flavorText": "The pause was a certified tactical reconsideration.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Blocked Replay",
+        "Zone Change"
       ],
       "buildPaths": [
-        "Revision pending"
+        "I Meant To Do That",
+        "Blocked Replay",
+        "Zone Change"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "image": null,
       "sourceSheet": "Combos",
       "details": {
         "Catalog ID": "DDB-CMB-CORE-021",
-        "Catalog Order": 22,
+        "Catalog Order": 21,
         "Card Name": "I Meant To Do That",
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
         "Category": "Chaos",
-        "Focus Cost": 4,
+        "Focus Cost": 5,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Modifier · Yell · once per turn",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Yell · equipped ultimate",
+        "Rules Text": "Choose an Attack you played earlier this Yell that is still in your play area and whose every strike was Blocked. Replay that same card against the same fighter in a different legal zone with +3 Power on its first strike. You may choose any zone for this replay. It grants no Focus or Momentum.",
+        "Flavor Text": "The pause was a certified tactical reconsideration.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Resubmit one rejected technique in another department instead of pretending its first delivery succeeded.",
+        "Playtest Focus": "The original target and physical page must remain available. Stapled may leave no different legal zone; normal defenses can Block the replay again.",
+        "Trigger / Requirement": "YELL · CERTIFIED RECONSIDERATION",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
-      "catalogOrder": 22,
+      "catalogOrder": 21,
       "catalogId": "DDB-CMB-CORE-021",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combos-39-improvised-curriculum",
@@ -1371,52 +1333,61 @@
       "category": "Weapon",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 5,
       "chiCost": null,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Modifier · Yell · once per turn",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Yell · equipped ultimate",
+      "rulesText": "Discard 1 of your equipped Weapons, then play an Improvised Attack from hand with +3 first-strike Power. After that entire Attack resolves, draw 1 card. This is not the Weapon's printed activation.",
+      "flavorText": "Today's teaching aid is tomorrow's recycling.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Improvised",
+        "Weapon Sacrifice",
+        "Draw"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Improvised Curriculum",
+        "Improvised",
+        "Weapon Sacrifice"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "image": null,
       "sourceSheet": "Combos",
       "details": {
         "Catalog ID": "DDB-CMB-CORE-022",
-        "Catalog Order": 23,
+        "Catalog Order": 22,
         "Card Name": "Improvised Curriculum",
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
         "Category": "Weapon",
-        "Focus Cost": 4,
+        "Focus Cost": 5,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Modifier · Yell · once per turn",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Yell · equipped ultimate",
+        "Rules Text": "Discard 1 of your equipped Weapons, then play an Improvised Attack from hand with +3 first-strike Power. After that entire Attack resolves, draw 1 card. This is not the Weapon's printed activation.",
+        "Flavor Text": "Today's teaching aid is tomorrow's recycling.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Trade a permanent teaching aid for one improvised demonstration and a replacement lesson page.",
+        "Playtest Focus": "The Weapon bonus is gone before combat, and the Attack must actually have Improvised. A Block still wastes the sacrificed equipment advantage.",
+        "Trigger / Requirement": "YELL · RECYCLE THE TEACHING AID",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
-      "catalogOrder": 23,
+      "catalogOrder": 22,
       "catalogId": "DDB-CMB-CORE-022",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "paper-fu-proposal-ddb-cmb-ppr-002",
@@ -1425,7 +1396,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-CMB-PPR-002",
-        "Catalog Order": 24,
+        "Catalog Order": 23,
         "Card Name": "Inkfire",
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
@@ -1433,20 +1404,24 @@
         "Focus Cost": 5,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Aftermath · Yell · once per turn",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Yell · equipped ultimate",
+        "Rules Text": "Choose an opposing active fighter with both Ink Blot and Scorch. Remove 1 of their Scorch, deal 3 direct HP loss to them, then apply 1 Ink Blot, up to 3.",
+        "Flavor Text": "The ink is not burning them. The office is merely impatient.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Cash one burn tick into immediate damage while maintaining the poison clock.",
+        "Playtest Focus": "Both statuses must already exist; cleanse either one before activation to deny the setup.",
+        "Trigger / Requirement": "IGNITE THE FOOTNOTE",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "buildPaths": [
-        "Revision pending"
+        "Inkfire",
+        "Ink Blot",
+        "Scorch"
       ],
       "rulesVersion": "v2.3",
       "name": "Inkfire",
@@ -1456,22 +1431,27 @@
       "fpCost": 5,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Aftermath · Yell · once per turn",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Yell · equipped ultimate",
+      "rulesText": "Choose an opposing active fighter with both Ink Blot and Scorch. Remove 1 of their Scorch, deal 3 direct HP loss to them, then apply 1 Ink Blot, up to 3.",
+      "flavorText": "The ink is not burning them. The office is merely impatient.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Ink Blot",
+        "Scorch",
+        "Direct Damage"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "deck": "Combo Deck",
-      "catalogOrder": 24,
+      "catalogOrder": 23,
       "catalogId": "DDB-CMB-PPR-002",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combos-29-inner-peace-was-a-mistake",
@@ -1485,23 +1465,30 @@
       "chiCost": null,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Aftermath · Yell · once per turn",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Yell · equipped ultimate",
+      "rulesText": "Destroy 1 Kata from your hand or ordinary play area. Recover 4 HP, capped at Max HP, then draw 2 cards. Ongoing Katas are ineligible.",
+      "flavorText": "We shredded the serenity certificate. It felt wonderful.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Kata",
+        "Destroy",
+        "Recovery"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Inner Peace Was a Mistake",
+        "Kata",
+        "Destroy"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "image": null,
       "sourceSheet": "Combos",
       "details": {
         "Catalog ID": "DDB-CMB-CORE-023",
-        "Catalog Order": 25,
+        "Catalog Order": 24,
         "Card Name": "Inner Peace Was a Mistake",
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
@@ -1509,24 +1496,26 @@
         "Focus Cost": 4,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Aftermath · Yell · once per turn",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Yell · equipped ultimate",
+        "Rules Text": "Destroy 1 Kata from your hand or ordinary play area. Recover 4 HP, capped at Max HP, then draw 2 cards. Ongoing Katas are ineligible.",
+        "Flavor Text": "We shredded the serenity certificate. It felt wonderful.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Permanently shred one lesson to buy immediate relief and two fresh ideas.",
+        "Playtest Focus": "A good Kata is permanently lost. At full HP the recovery is wasted, and this action supplies no immediate strike or protection.",
+        "Trigger / Requirement": "YELL · SHRED THE SERENITY CERTIFICATE",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
-      "catalogOrder": 25,
+      "catalogOrder": 24,
       "catalogId": "DDB-CMB-CORE-023",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combos-28-kata-lytic-converter",
@@ -1536,52 +1525,61 @@
       "category": "Kata Chain",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 4,
       "chiCost": null,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Modifier · Yell · once per turn",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Yell · equipped ultimate",
+      "rulesText": "Bottom-deck 1 non-Ongoing Kata from your hand or ordinary play area, then play an Attack from hand. Its first strike gains Piercing 3. After the entire Attack, draw 1 card.",
+      "flavorText": "Converts a completed lesson into a hole in the casing.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Kata",
+        "Bottom Deck",
+        "Piercing"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Kata-lytic Converter",
+        "Kata",
+        "Bottom Deck"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "image": null,
       "sourceSheet": "Combos",
       "details": {
         "Catalog ID": "DDB-CMB-CORE-024",
-        "Catalog Order": 26,
+        "Catalog Order": 25,
         "Card Name": "Kata-lytic Converter",
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
         "Category": "Kata Chain",
-        "Focus Cost": 3,
+        "Focus Cost": 4,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Modifier · Yell · once per turn",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Yell · equipped ultimate",
+        "Rules Text": "Bottom-deck 1 non-Ongoing Kata from your hand or ordinary play area, then play an Attack from hand. Its first strike gains Piercing 3. After the entire Attack, draw 1 card.",
+        "Flavor Text": "Converts a completed lesson into a hole in the casing.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Feed a real lesson into the converter to punch through one armor layer and cycle a page.",
+        "Playtest Focus": "Piercing bypasses at most 3 matching Armor DEF. Character DEF, Guard, damage reduction and Barrier still work.",
+        "Trigger / Requirement": "YELL · CONVERT THE COMPLETED LESSON",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
-      "catalogOrder": 26,
+      "catalogOrder": 25,
       "catalogId": "DDB-CMB-CORE-024",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combos-12-low-hanging-fruit",
@@ -1595,23 +1593,30 @@
       "chiCost": null,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Aftermath · Yell · once per turn",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Yell · equipped ultimate",
+      "rulesText": "Inspect up to 6 cards atop your deck without reshuffling. Reveal and put up to 2 Attacks with a printed Low option into hand; bottom the other inspected cards in any order.",
+      "flavorText": "The next harvest is already below eye level.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Low",
+        "Inspect",
+        "Selection"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Low-Hanging Fruit",
+        "Low",
+        "Inspect"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "image": null,
       "sourceSheet": "Combos",
       "details": {
         "Catalog ID": "DDB-CMB-CORE-025",
-        "Catalog Order": 27,
+        "Catalog Order": 26,
         "Card Name": "Low-Hanging Fruit",
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
@@ -1619,24 +1624,26 @@
         "Focus Cost": 4,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Aftermath · Yell · once per turn",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Yell · equipped ultimate",
+        "Rules Text": "Inspect up to 6 cards atop your deck without reshuffling. Reveal and put up to 2 Attacks with a printed Low option into hand; bottom the other inspected cards in any order.",
+        "Flavor Text": "The next harvest is already below eye level.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Harvest two genuinely low-hanging techniques from a bounded patch of curriculum.",
+        "Playtest Focus": "A short deck or few printed Low options can make the harvest poor. Printed Any alone is ineligible.",
+        "Trigger / Requirement": "YELL · HARVEST THE LOWER BRANCHES",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
-      "catalogOrder": 27,
+      "catalogOrder": 26,
       "catalogId": "DDB-CMB-CORE-025",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combos-3-lowered-expectations",
@@ -1646,52 +1653,61 @@
       "category": "Attack Chain",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 5,
       "chiCost": null,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Modifier · Yell · once per turn",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Yell · equipped ultimate",
+      "rulesText": "Remove up to 2 Barrier from one opponent, then play a High Attack from hand against them. Its first strike gets +2 Power plus +1 for each Barrier actually removed.",
+      "flavorText": "Once the ankles object, the ceiling gets nervous.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "High",
+        "Barrier Removal",
+        "Measured Burst"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Lowered Expectations",
+        "High",
+        "Barrier Removal"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "image": null,
       "sourceSheet": "Combos",
       "details": {
         "Catalog ID": "DDB-CMB-CORE-026",
-        "Catalog Order": 28,
+        "Catalog Order": 27,
         "Card Name": "Lowered Expectations",
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
         "Category": "Attack Chain",
-        "Focus Cost": 3,
+        "Focus Cost": 5,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Modifier · Yell · once per turn",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Yell · equipped ultimate",
+        "Rules Text": "Remove up to 2 Barrier from one opponent, then play a High Attack from hand against them. Its first strike gets +2 Power plus +1 for each Barrier actually removed.",
+        "Flavor Text": "Once the ankles object, the ceiling gets nervous.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Turn removed protective sleeves into a measured overhead escalation.",
+        "Playtest Focus": "Only existing Barrier is removed before Reactions. The defender can add new Barrier or rely on Guard/DEF; the Power bonus caps at +4.",
+        "Trigger / Requirement": "YELL · LOWER THE PROTECTIVE CEILING",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
-      "catalogOrder": 28,
+      "catalogOrder": 27,
       "catalogId": "DDB-CMB-CORE-026",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combos-45-maximum-overdojo",
@@ -1705,23 +1721,29 @@
       "chiCost": null,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Modifier · Yell · once per turn",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Yell · equipped ultimate",
+      "rulesText": "Exhaust 1 to 3 ready permanent Equipment attached to your fighter, then play an Attack from hand in any legal zone. Its first strike gets +1 Power per item exhausted this way, maximum +3. Exhausting keeps passive stats.",
+      "flavorText": "The second waiver covers the extra dojo.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Equipment Commitment",
+        "Any Zone"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Maximum Overdojo",
+        "Equipment Commitment",
+        "Any Zone"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "image": null,
       "sourceSheet": "Combos",
       "details": {
         "Catalog ID": "DDB-CMB-CORE-027",
-        "Catalog Order": 29,
+        "Catalog Order": 28,
         "Card Name": "Maximum Overdojo",
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
@@ -1729,24 +1751,26 @@
         "Focus Cost": 6,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Modifier · Yell · once per turn",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Yell · equipped ultimate",
+        "Rules Text": "Exhaust 1 to 3 ready permanent Equipment attached to your fighter, then play an Attack from hand in any legal zone. Its first strike gets +1 Power per item exhausted this way, maximum +3. Exhausting keeps passive stats.",
+        "Flavor Text": "The second waiver covers the extra dojo.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Commit the installed office infrastructure to one oversized demonstration under the single ultimate slot.",
+        "Playtest Focus": "You lose several exhaust activations for this cycle. The bonus is bounded, only the first strike benefits, and normal Guard/Barrier remains.",
+        "Trigger / Requirement": "YELL · EXPAND THE FACILITIES",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
-      "catalogOrder": 29,
+      "catalogOrder": 28,
       "catalogId": "DDB-CMB-CORE-027",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combos-18-no-you-come-here",
@@ -1760,23 +1784,30 @@
       "chiCost": null,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Modifier · normal Reversal · once per round",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Reversal · equipped ultimate",
+      "rulesText": "Before your legal normal Reversal following a Parry Defense, return 1 of the attacker's equipped Weapons to its owner's hand. Play your Reversal normally, but your Weapons add no ATK bonus to any of its strikes. This grants no Reversal.",
+      "flavorText": "Please bring your implement to the returns counter.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Parry",
+        "Normal Reversal",
+        "Weapon Return"
       ],
       "buildPaths": [
-        "Revision pending"
+        "No, YOU Come Here",
+        "Parry",
+        "Normal Reversal"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "image": null,
       "sourceSheet": "Combos",
       "details": {
         "Catalog ID": "DDB-CMB-CORE-028",
-        "Catalog Order": 30,
+        "Catalog Order": 29,
         "Card Name": "No, YOU Come Here",
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
@@ -1784,24 +1815,26 @@
         "Focus Cost": 5,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Modifier · normal Reversal · once per round",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Reversal · equipped ultimate",
+        "Rules Text": "Before your legal normal Reversal following a Parry Defense, return 1 of the attacker's equipped Weapons to its owner's hand. Play your Reversal normally, but your Weapons add no ATK bonus to any of its strikes. This grants no Reversal.",
+        "Flavor Text": "Please bring your implement to the returns counter.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Make the attacker carry their implement back to the returns counter while you counter without your own weapon bonus.",
+        "Playtest Focus": "Needs a real Parry Block, an unused legal Reversal and a returnable Weapon. Witness Protection can forbid the target; the returned item can later be equipped normally.",
+        "Trigger / Requirement": "NORMAL REVERSAL · RETURNS COUNTER",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
-      "catalogOrder": 30,
+      "catalogOrder": 29,
       "catalogId": "DDB-CMB-CORE-028",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combos-27-not-today-gravity",
@@ -1811,52 +1844,62 @@
       "category": "Counter",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 5,
       "chiCost": null,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Modifier · normal Reversal · once per round",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Reversal · equipped ultimate",
+      "rulesText": "Bottom-deck 1 card from hand, then make your legal normal Kick Reversal following a Dodge Defense. Its first strike gains Piercing 2 and the Attack gains Flow. This grants no Reversal or extra Flow draw allowance.",
+      "flavorText": "The floor can have this page. Not this ankle.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Dodge",
+        "Kick",
+        "Normal Reversal",
+        "Flow"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Not Today, Gravity",
+        "Dodge",
+        "Kick"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "image": null,
       "sourceSheet": "Combos",
       "details": {
         "Catalog ID": "DDB-CMB-CORE-029",
-        "Catalog Order": 31,
+        "Catalog Order": 30,
         "Card Name": "Not Today, Gravity",
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
         "Category": "Counter",
-        "Focus Cost": 4,
+        "Focus Cost": 5,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Modifier · normal Reversal · once per round",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Reversal · equipped ultimate",
+        "Rules Text": "Bottom-deck 1 card from hand, then make your legal normal Kick Reversal following a Dodge Defense. Its first strike gains Piercing 2 and the Attack gains Flow. This grants no Reversal or extra Flow draw allowance.",
+        "Flavor Text": "The floor can have this page. Not this ankle.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Drop a real ballast page to make one airborne return technique pass a narrow armor seam.",
+        "Playtest Focus": "The hand payment and normal Reversal allowance are both spent. Guard/Character DEF still work; a spent first-Flow draw cannot repeat.",
+        "Trigger / Requirement": "NORMAL REVERSAL · FILE THE BALLAST",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
-      "catalogOrder": 31,
+      "catalogOrder": 30,
       "catalogId": "DDB-CMB-CORE-029",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combos-2-one-two-oh-no",
@@ -1866,52 +1909,61 @@
       "category": "Attack Chain",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 5,
+      "fpCost": 6,
       "chiCost": null,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Modifier · Yell · once per turn",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Yell · equipped ultimate",
+      "rulesText": "Play a single-strike Punch from hand. Repeat its strike exactly once against the same fighter in the same zone; only the second strike gets +2 Power. This is one Attack-card play, not two, and cannot copy a repeat or play another Attack.",
+      "flavorText": "The third punch was omitted from the agenda.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Punch",
+        "Bounded Repeat",
+        "Second Strike"
       ],
       "buildPaths": [
-        "Revision pending"
+        "One-Two-Oh-No",
+        "Punch",
+        "Bounded Repeat"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "image": null,
       "sourceSheet": "Combos",
       "details": {
         "Catalog ID": "DDB-CMB-CORE-030",
-        "Catalog Order": 32,
+        "Catalog Order": 31,
         "Card Name": "One-Two-Oh-No",
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
         "Category": "Attack Chain",
-        "Focus Cost": 5,
+        "Focus Cost": 6,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Modifier · Yell · once per turn",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Yell · equipped ultimate",
+        "Rules Text": "Play a single-strike Punch from hand. Repeat its strike exactly once against the same fighter in the same zone; only the second strike gets +2 Power. This is one Attack-card play, not two, and cannot copy a repeat or play another Attack.",
+        "Flavor Text": "The third punch was omitted from the agenda.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Add one conspicuously unlisted follow-up punch to a genuinely single-strike agenda.",
+        "Playtest Focus": "Defend each strike normally. The first gets no bonus, the second never occurs after the target/source is KO'd, and Barrier/strike caps still apply.",
+        "Trigger / Requirement": "YELL · THE UNLISTED SECOND PUNCH",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
-      "catalogOrder": 32,
+      "catalogOrder": 31,
       "catalogId": "DDB-CMB-CORE-030",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combos-43-panic-into-purpose",
@@ -1921,52 +1973,61 @@
       "category": "Chaos",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 4,
       "chiCost": null,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Aftermath · Yell · once per turn",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Yell · equipped ultimate",
+      "rulesText": "Destroy 1 or 2 Junk from hand. Draw one more card than the number destroyed, then gain that many Barrier, maximum 2 from this effect.",
+      "flavorText": "We found a productive use for the second worry.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Junk",
+        "Destroy",
+        "Barrier"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Panic Into Purpose",
+        "Junk",
+        "Destroy"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "image": null,
       "sourceSheet": "Combos",
       "details": {
         "Catalog ID": "DDB-CMB-CORE-031",
-        "Catalog Order": 33,
+        "Catalog Order": 32,
         "Card Name": "Panic Into Purpose",
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
         "Category": "Chaos",
-        "Focus Cost": 3,
+        "Focus Cost": 4,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Aftermath · Yell · once per turn",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Yell · equipped ultimate",
+        "Rules Text": "Destroy 1 or 2 Junk from hand. Draw one more card than the number destroyed, then gain that many Barrier, maximum 2 from this effect.",
+        "Flavor Text": "We found a productive use for the second worry.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Turn a bounded worry backlog into a fresh hand and a small protective filing wall.",
+        "Playtest Focus": "Requires real Junk and permanently removes it. Existing Barrier still caps at 3; direct/status damage bypasses the protection.",
+        "Trigger / Requirement": "YELL · SHRED THE WORRY BACKLOG",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
-      "catalogOrder": 33,
+      "catalogOrder": 32,
       "catalogId": "DDB-CMB-CORE-031",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "paper-fu-proposal-ddb-cmb-ppr-004",
@@ -1975,53 +2036,62 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-CMB-PPR-004",
-        "Catalog Order": 34,
+        "Catalog Order": 33,
         "Card Name": "Paper Trail",
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
         "Category": "Combo",
-        "Focus Cost": 4,
+        "Focus Cost": 5,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Aftermath · Yell · once per turn",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Yell · equipped ultimate",
+        "Rules Text": "Apply 2 Paper Cut to one opposing active fighter, up to 2. You may bottom-deck 1 Attack from your play area to draw 1 card. If that Attack Hit this fighter this Yell, also gain Rush Order.",
+        "Flavor Text": "Every contact leaves a page. File the first one carefully.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Leave a real attack-play tax, then reuse the history of a physical spent Attack for a tempo reward.",
+        "Playtest Focus": "No Attack in play means no cycle; the extra rush requires a recorded Hit on this exact fighter.",
+        "Trigger / Requirement": "FOLLOW THE PAPER TRAIL",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "buildPaths": [
-        "Revision pending"
+        "Paper Trail",
+        "Paper Cut",
+        "Rush Order"
       ],
       "rulesVersion": "v2.3",
       "name": "Paper Trail",
       "cardType": "Combo",
       "subtype": "Learned Combo",
       "category": "Combo",
-      "fpCost": 4,
+      "fpCost": 5,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Aftermath · Yell · once per turn",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Yell · equipped ultimate",
+      "rulesText": "Apply 2 Paper Cut to one opposing active fighter, up to 2. You may bottom-deck 1 Attack from your play area to draw 1 card. If that Attack Hit this fighter this Yell, also gain Rush Order.",
+      "flavorText": "Every contact leaves a page. File the first one carefully.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Paper Cut",
+        "Rush Order",
+        "Recycling"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "deck": "Combo Deck",
-      "catalogOrder": 34,
+      "catalogOrder": 33,
       "catalogId": "DDB-CMB-PPR-004",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combos-31-paperwork-and-pain",
@@ -2031,52 +2101,61 @@
       "category": "Kata Chain",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 4,
       "chiCost": null,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Aftermath · Ascend · once per turn",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Ascend · equipped ultimate",
+      "rulesText": "Choose 1 Kata you bought from the ordinary Market this Ascend that is still in your discard. Put it into hand and gain 2 Barrier. This grants no additional purchase or learning attempt.",
+      "flavorText": "The bruises justify next semester's training request.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Kata",
+        "Procurement",
+        "Barrier"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Paperwork and Pain",
+        "Kata",
+        "Procurement"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "image": null,
       "sourceSheet": "Combos",
       "details": {
         "Catalog ID": "DDB-CMB-CORE-032",
-        "Catalog Order": 35,
+        "Catalog Order": 34,
         "Card Name": "Paperwork and Pain",
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
         "Category": "Kata Chain",
-        "Focus Cost": 3,
+        "Focus Cost": 4,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Aftermath · Ascend · once per turn",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Ascend · equipped ultimate",
+        "Rules Text": "Choose 1 Kata you bought from the ordinary Market this Ascend that is still in your discard. Put it into hand and gain 2 Barrier. This grants no additional purchase or learning attempt.",
+        "Flavor Text": "The bruises justify next semester's training request.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Expedite one paid training request directly to the desk behind a temporary protective folder.",
+        "Playtest Focus": "Pay the real purchase first. A different acquisition effect moving that Kata makes it unavailable; Barrier is capped and cannot stop direct damage.",
+        "Trigger / Requirement": "ASCEND · EXPEDITE THE TRAINING REQUEST",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
-      "catalogOrder": 35,
+      "catalogOrder": 34,
       "catalogId": "DDB-CMB-CORE-032",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combo-deck-471-aisle-three-ambush",
@@ -2085,7 +2164,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-CMB-CORE-001",
-        "Catalog Order": 36,
+        "Catalog Order": 35,
         "Card Name": "Per My Last Elbow",
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
@@ -2135,8 +2214,72 @@
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Combo Deck",
-      "catalogOrder": 36,
+      "catalogOrder": 35,
       "catalogId": "DDB-CMB-CORE-001",
+      "availability": "Proposed",
+      "v2Status": "Proposed",
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
+    },
+    {
+      "id": "combo-deck-474-red-tape-and-roundhouse",
+      "image": null,
+      "lineage": null,
+      "chiCost": null,
+      "details": {
+        "Catalog ID": "DDB-CMB-CORE-038",
+        "Catalog Order": 36,
+        "Card Name": "Permit and Roundhouse",
+        "Card Type": "Combo",
+        "Subtype": "Learned Combo",
+        "Category": "Combo",
+        "Focus Cost": 5,
+        "Focus Value": "—",
+        "Zone": "—",
+        "Timing": "Yell · equipped ultimate",
+        "Rules Text": "Remove your Stapled, if present, then play a Kick from hand with +2 first-strike Power. If its first strike Hits, apply Denied to the target. This changes no Belt Exam or purchase rules.",
+        "Flavor Text": "Certification includes one outgoing administrative burden.",
+        "Availability": "Proposed",
+        "v2 Status": "Proposed",
+        "Rules Version": "v2.3",
+        "Design Purpose": "Clear one filing pin from your own permit and deliver a bounded rejection with a roundhouse.",
+        "Playtest Focus": "Only your Stapled is cleared; other Attack prohibitions still apply. Block strike 1 to avoid Denied, or consume Denied with a small printed Focus payer next turn.",
+        "Trigger / Requirement": "YELL · CLEAR THE ROUNDHOUSE PERMIT",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
+      },
+      "buildPaths": [
+        "Permit and Roundhouse",
+        "Kick",
+        "Stapled Removal"
+      ],
+      "rulesVersion": "v2.3",
+      "name": "Permit and Roundhouse",
+      "cardType": "Combo",
+      "subtype": "Learned Combo",
+      "category": "Combo",
+      "fpCost": 5,
+      "focusValue": "—",
+      "zone": "—",
+      "timing": "Yell · equipped ultimate",
+      "rulesText": "Remove your Stapled, if present, then play a Kick from hand with +2 first-strike Power. If its first strike Hits, apply Denied to the target. This changes no Belt Exam or purchase rules.",
+      "flavorText": "Certification includes one outgoing administrative burden.",
+      "tags": [
+        "Ultimate",
+        "Kick",
+        "Stapled Removal",
+        "Denied"
+      ],
+      "stats": {
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
+      },
+      "sourceSheet": "Base 500 Growth",
+      "deck": "Combo Deck",
+      "catalogOrder": 36,
+      "catalogId": "DDB-CMB-CORE-038",
       "availability": "Proposed",
       "v2Status": "Proposed",
       "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
@@ -2149,21 +2292,28 @@
       "category": "Attack Chain",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 5,
       "chiCost": null,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Aftermath · Yell · once per turn",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Yell · equipped ultimate",
+      "rulesText": "Play a Knee or Elbow Attack from hand with +2 first-strike Power. If its first strike Hits, recover 3 HP, capped at Max HP. After the whole Attack resolves, you cannot play more Attacks this Yell.",
+      "flavorText": "Please step back while we assess our own discomfort.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Knee",
+        "Elbow",
+        "End Offense"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Personal Space Violation",
+        "Knee",
+        "Elbow"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "image": null,
       "sourceSheet": "Combos",
@@ -2174,27 +2324,29 @@
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
         "Category": "Attack Chain",
-        "Focus Cost": 3,
+        "Focus Cost": 5,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Aftermath · Yell · once per turn",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Yell · equipped ultimate",
+        "Rules Text": "Play a Knee or Elbow Attack from hand with +2 first-strike Power. If its first strike Hits, recover 3 HP, capped at Max HP. After the whole Attack resolves, you cannot play more Attacks this Yell.",
+        "Flavor Text": "Please step back while we assess our own discomfort.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Make one close-range boundary statement and commit the rest of the Yell to stepping back.",
+        "Playtest Focus": "Block strike 1 to prevent recovery. The attack prohibition applies even on a Block or zero healing, so overcommitting can leave unused offense.",
+        "Trigger / Requirement": "YELL · ESTABLISH THE BOUNDARY",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
       "catalogOrder": 37,
       "catalogId": "DDB-CMB-CORE-033",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combos-44-pocket-snack-tactics",
@@ -2204,21 +2356,28 @@
       "category": "Chaos",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 4,
       "chiCost": null,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Aftermath · Yell · once per turn",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Yell · equipped ultimate",
+      "rulesText": "Bottom-deck 1 Consumable from hand. Remove all stacks of 1 chosen negative v3 status from your fighter, then recover 4 HP, capped at Max HP. The Consumable is saved, not played.",
+      "flavorText": "The napkin is doing most of the tactical work.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Consumable",
+        "Cleanse",
+        "Recovery"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Pocket Snack Tactics",
+        "Consumable",
+        "Cleanse"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "image": null,
       "sourceSheet": "Combos",
@@ -2229,27 +2388,29 @@
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
         "Category": "Chaos",
-        "Focus Cost": 3,
+        "Focus Cost": 4,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Aftermath · Yell · once per turn",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Yell · equipped ultimate",
+        "Rules Text": "Bottom-deck 1 Consumable from hand. Remove all stacks of 1 chosen negative v3 status from your fighter, then recover 4 HP, capped at Max HP. The Consumable is saved, not played.",
+        "Flavor Text": "The napkin is doing most of the tactical work.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Save tomorrow's snack while spending its clean napkin on one current office ailment.",
+        "Playtest Focus": "Only one chosen status is cleared. You postpone the actual Consumable, and no positive status or bench fighter can be selected.",
+        "Trigger / Requirement": "YELL · PRESCRIBE A TACTICAL SNACK",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
       "catalogOrder": 38,
       "catalogId": "DDB-CMB-CORE-034",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combos-38-pointy-end-forward",
@@ -2263,17 +2424,24 @@
       "chiCost": null,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Modifier · Yell · once per turn",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Yell · equipped ultimate",
+      "rulesText": "Exhaust 1 ready equipped Weapon. Choose 1 of the target's Armor protecting Mid, then play a Mid Attack from hand. Strike 1 ignores that Armor's DEF; if that strike Hits, discard that same Armor if still equipped.",
+      "flavorText": "Find the fastening. Demonstrate why it was important.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Weapon",
+        "Armor Fastening",
+        "Mid"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Pointy End Forward",
+        "Weapon",
+        "Armor Fastening"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "image": null,
       "sourceSheet": "Combos",
@@ -2287,24 +2455,26 @@
         "Focus Cost": 6,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Modifier · Yell · once per turn",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Yell · equipped ultimate",
+        "Rules Text": "Exhaust 1 ready equipped Weapon. Choose 1 of the target's Armor protecting Mid, then play a Mid Attack from hand. Strike 1 ignores that Armor's DEF; if that strike Hits, discard that same Armor if still equipped.",
+        "Flavor Text": "Find the fastening. Demonstrate why it was important.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Commit one implement to a precise fastening, then remove only the panel actually pierced.",
+        "Playtest Focus": "Other Armor, Guard and Character DEF remain. Removing or moving the chosen Armor does not let you choose another, and a first-strike Block prevents its discard.",
+        "Trigger / Requirement": "YELL · DEMONSTRATE THE FASTENING",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
       "catalogOrder": 39,
       "catalogId": "DDB-CMB-CORE-035",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combo-deck-602-purchase-order-of-pain",
@@ -2321,20 +2491,24 @@
         "Focus Cost": 5,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Aftermath · Ascend · once per turn",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Ascend · equipped ultimate",
+        "Rules Text": "Choose a Weapon you bought from the ordinary Market this Ascend that is still in your discard. Discard 1 Weapon equipped to your fighter, then Equip the bought Weapon from discard, obeying all costs and slots. It enters ready and grants no printed Equip Focus.",
+        "Flavor Text": "The field test authorizes the replacement order.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Trade the field-tested tool for an actually purchased replacement without waiting for another Initiate.",
+        "Playtest Focus": "You pay the purchase and lose the old equipped tool. Occupied Hands or an Equip prohibition can prevent activation; the discarded item is not repaired.",
+        "Trigger / Requirement": "ASCEND · AUTHORIZE THE REPLACEMENT",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "buildPaths": [
-        "Revision pending"
+        "Purchase Order of Pain",
+        "Weapon",
+        "Procurement"
       ],
       "rulesVersion": "v2.3",
       "name": "Purchase Order of Pain",
@@ -2344,14 +2518,19 @@
       "fpCost": 5,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Aftermath · Ascend · once per turn",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Ascend · equipped ultimate",
+      "rulesText": "Choose a Weapon you bought from the ordinary Market this Ascend that is still in your discard. Discard 1 Weapon equipped to your fighter, then Equip the bought Weapon from discard, obeying all costs and slots. It enters ready and grants no printed Equip Focus.",
+      "flavorText": "The field test authorizes the replacement order.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Weapon",
+        "Procurement",
+        "Equip Permission"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Combo Deck",
@@ -2359,7 +2538,7 @@
       "catalogId": "DDB-CMB-CORE-036",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combos-9-questionable-geometry",
@@ -2369,21 +2548,28 @@
       "category": "Attack Chain",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 5,
       "chiCost": null,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Aftermath · Yell · once per turn",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Yell · equipped ultimate",
+      "rulesText": "Play a Spin Attack from hand in any legal zone. After the entire Attack resolves, inspect up to 3 cards atop your deck without reshuffling; put up to 1 Attack into hand and bottom the rest in any order.",
+      "flavorText": "The missing angle was filed under next punch.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Spin",
+        "Any Zone",
+        "Inspect"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Questionable Geometry",
+        "Spin",
+        "Any Zone"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "image": null,
       "sourceSheet": "Combos",
@@ -2394,27 +2580,29 @@
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
         "Category": "Attack Chain",
-        "Focus Cost": 4,
+        "Focus Cost": 5,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Aftermath · Yell · once per turn",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Yell · equipped ultimate",
+        "Rules Text": "Play a Spin Attack from hand in any legal zone. After the entire Attack resolves, inspect up to 3 cards atop your deck without reshuffling; put up to 1 Attack into hand and bottom the rest in any order.",
+        "Flavor Text": "The missing angle was filed under next punch.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Choose a strange legal angle now, then draft one bounded follow-up from the available pages.",
+        "Playtest Focus": "The initial Attack gets no Power bonus. The inspection may miss, and its selected page is neither a draw nor a free second Attack.",
+        "Trigger / Requirement": "YELL · TAKE THE QUESTIONABLE ANGLE",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
       "catalogOrder": 41,
       "catalogId": "DDB-CMB-CORE-037",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combos-15-return-receipt",
@@ -2424,21 +2612,28 @@
       "category": "Attack Chain",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 4,
       "chiCost": null,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Aftermath · Yell · once per turn",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Yell · equipped ultimate",
+      "rulesText": "Choose one Attack you played earlier this Yell that is still in your play area and whose every strike was Blocked. Put it on top of your deck, draw 2 cards, then gain 2 Barrier.",
+      "flavorText": "Two failed deliveries. One very persistent receipt.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Blocked",
+        "Top Deck",
+        "Barrier"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Return Receipt",
+        "Blocked",
+        "Top Deck"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "image": null,
       "sourceSheet": "Combos",
@@ -2449,27 +2644,29 @@
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
         "Category": "Attack Chain",
-        "Focus Cost": 3,
+        "Focus Cost": 4,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Aftermath · Yell · once per turn",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Yell · equipped ultimate",
+        "Rules Text": "Choose one Attack you played earlier this Yell that is still in your play area and whose every strike was Blocked. Put it on top of your deck, draw 2 cards, then gain 2 Barrier.",
+        "Flavor Text": "Two failed deliveries. One very persistent receipt.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "File one rejected delivery on top where you can find it and rebuild a small protective inbox.",
+        "Playtest Focus": "A card that already returned, moved or Hit cannot pay. This recovers a failed technique rather than dealing more damage, and Barrier cannot absorb status ticks.",
+        "Trigger / Requirement": "YELL · KEEP THE RETURN RECEIPT",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
       "catalogOrder": 42,
       "catalogId": "DDB-CMB-CORE-039",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combos-21-rope-a-dope-a-dojo",
@@ -2483,17 +2680,24 @@
       "chiCost": null,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Modifier · normal Reversal · once per round",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Reversal · equipped ultimate",
+      "rulesText": "Destroy the actual Defense that just enabled your legal normal Punch Reversal, from your discard. That Punch gets +4 Power on its first strike. This grants no Reversal.",
+      "flavorText": "We saved the last reply by sacrificing the original file.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Punch",
+        "Normal Reversal",
+        "Defense Sacrifice"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Rope-a-Dope-a-Dojo",
+        "Punch",
+        "Normal Reversal"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "image": null,
       "sourceSheet": "Combos",
@@ -2507,24 +2711,26 @@
         "Focus Cost": 5,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Modifier · normal Reversal · once per round",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Reversal · equipped ultimate",
+        "Rules Text": "Destroy the actual Defense that just enabled your legal normal Punch Reversal, from your discard. That Punch gets +4 Power on its first strike. This grants no Reversal.",
+        "Flavor Text": "We saved the last reply by sacrificing the original file.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Sacrifice the exact protective original to fund one emphatic reply from the ropes.",
+        "Playtest Focus": "You permanently lose the enabling Defense and still need normal Reversal entitlement. The attacker can defend; only strike 1 is enhanced.",
+        "Trigger / Requirement": "NORMAL REVERSAL · SACRIFICE THE ORIGINAL FILE",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
       "catalogOrder": 43,
       "catalogId": "DDB-CMB-CORE-040",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combos-25-shell-company",
@@ -2534,21 +2740,27 @@
       "category": "Counter",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 5,
       "chiCost": null,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Aftermath · opponent turn · once per round",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Block · equipped ultimate",
+      "rulesText": "After your played Defense Blocks, reserve up to 2 Defense cards from your discard. After your next Hide draw, return 1 to hand and discard the other.",
+      "flavorText": "Two subsidiaries. One useful original.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Defense",
+        "Reserve"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Shell Company",
+        "Defense",
+        "Reserve"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "image": null,
       "sourceSheet": "Combos",
@@ -2559,27 +2771,29 @@
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
         "Category": "Counter",
-        "Focus Cost": 4,
+        "Focus Cost": 5,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Aftermath · opponent turn · once per round",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Block · equipped ultimate",
+        "Rules Text": "After your played Defense Blocks, reserve up to 2 Defense cards from your discard. After your next Hide draw, return 1 to hand and discard the other.",
+        "Flavor Text": "Two subsidiaries. One useful original.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Build the next hand from real defensive assets instead of adding an extra Block now.",
+        "Playtest Focus": "Costs 100 Momentum and gives no immediate Guard; reserved cards are unavailable until Hide.",
+        "Trigger / Requirement": "SHELTER THE GUARD FILES",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
       "catalogOrder": 44,
       "catalogId": "DDB-CMB-CORE-041",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combos-22-shin-happens",
@@ -2589,21 +2803,28 @@
       "category": "Counter",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 5,
       "chiCost": null,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Aftermath · opponent turn · once per round",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Counter · equipped ultimate",
+      "rulesText": "After your Defense Blocks a Low Attack, use your available normal Reversal with a Low Attack from hand. Its first strike gains +2 Power; if it Hits, apply Wet Floor to that attacker.",
+      "flavorText": "The return kick came with complimentary floor maintenance.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Low",
+        "Counter",
+        "Wet Floor"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Shin Happens",
+        "Low",
+        "Counter"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "image": null,
       "sourceSheet": "Combos",
@@ -2614,27 +2835,29 @@
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
         "Category": "Counter",
-        "Focus Cost": 3,
+        "Focus Cost": 5,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Aftermath · opponent turn · once per round",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Counter · equipped ultimate",
+        "Rules Text": "After your Defense Blocks a Low Attack, use your available normal Reversal with a Low Attack from hand. Its first strike gains +2 Power; if it Hits, apply Wet Floor to that attacker.",
+        "Flavor Text": "The return kick came with complimentary floor maintenance.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Commit the actual round-limited counter to a strong Low punish.",
+        "Playtest Focus": "Needs a real Block and a Low hand card; never creates an extra or chaining Reversal.",
+        "Trigger / Requirement": "PUT THE SHIN ON NOTICE",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
       "catalogOrder": 45,
       "catalogId": "DDB-CMB-CORE-042",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "paper-fu-proposal-ddb-cmb-ppr-001",
@@ -2648,40 +2871,49 @@
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
         "Category": "Combo",
-        "Focus Cost": 4,
+        "Focus Cost": 5,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Aftermath · Yell · once per turn",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Yell · equipped ultimate",
+        "Rules Text": "Choose a Wet Floor opposing active fighter eligible for Laminate. Remove their Wet Floor, apply Laminate to them and gain 2 Barrier. Draw 1 card, then discard 1 card.",
+        "Flavor Text": "The spill has entered the preservation department.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Commit a live footing setup to a different debuff while protecting your next exchange.",
+        "Playtest Focus": "The Laminate reapply lock is checked before payment; it never becomes an Attack ban or ignores its normal escape/expiry.",
+        "Trigger / Requirement": "SLIP THE SEAL ON",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "buildPaths": [
-        "Revision pending"
+        "Slip and Seal",
+        "Wet Floor",
+        "Laminate"
       ],
       "rulesVersion": "v2.3",
       "name": "Slip and Seal",
       "cardType": "Combo",
       "subtype": "Learned Combo",
       "category": "Combo",
-      "fpCost": 4,
+      "fpCost": 5,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Aftermath · Yell · once per turn",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Yell · equipped ultimate",
+      "rulesText": "Choose a Wet Floor opposing active fighter eligible for Laminate. Remove their Wet Floor, apply Laminate to them and gain 2 Barrier. Draw 1 card, then discard 1 card.",
+      "flavorText": "The spill has entered the preservation department.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Wet Floor",
+        "Laminate",
+        "Barrier"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "deck": "Combo Deck",
@@ -2689,7 +2921,7 @@
       "catalogId": "DDB-CMB-PPR-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combos-35-stick-around",
@@ -2699,21 +2931,28 @@
       "category": "Weapon",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 5,
       "chiCost": null,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Aftermath · Yell · once per turn",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Yell · equipped ultimate",
+      "rulesText": "Exhaust 1 ready equipped two-Hand Weapon. Gain 3 Barrier. Your next played Defense before your next Hide gains +2 Guard.",
+      "flavorText": "The staff meeting ends in a defensive posture.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Weapon",
+        "Barrier",
+        "Active Defense"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Stick Around",
+        "Weapon",
+        "Barrier"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "image": null,
       "sourceSheet": "Combos",
@@ -2724,27 +2963,29 @@
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
         "Category": "Weapon",
-        "Focus Cost": 4,
+        "Focus Cost": 5,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Aftermath · Yell · once per turn",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Yell · equipped ultimate",
+        "Rules Text": "Exhaust 1 ready equipped two-Hand Weapon. Gain 3 Barrier. Your next played Defense before your next Hide gains +2 Guard.",
+        "Flavor Text": "The staff meeting ends in a defensive posture.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Use a long office tool as a temporary defensive brace without giving up its passive identity.",
+        "Playtest Focus": "Requires two occupied Hands and a qualifying worn use; Barrier caps at three and Guard needs a real Defense.",
+        "Trigger / Requirement": "LEAN ON THE LONG STICK",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
       "catalogOrder": 47,
       "catalogId": "DDB-CMB-CORE-043",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combos-4-swan-song",
@@ -2754,21 +2995,28 @@
       "category": "Attack Chain",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 6,
       "chiCost": null,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Modifier · Yell · once per turn",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Yell · equipped ultimate",
+      "rulesText": "Play 1 High Kick from hand. Its first strike gains +4 Power and Piercing 2. After it resolves, you cannot play more Attacks this Yell.",
+      "flavorText": "One last graceful mistake. Then we bow.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Kick",
+        "Finisher",
+        "Anti-Armor"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Swan Song",
+        "Kick",
+        "Finisher"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "image": null,
       "sourceSheet": "Combos",
@@ -2779,27 +3027,29 @@
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
         "Category": "Attack Chain",
-        "Focus Cost": 4,
+        "Focus Cost": 6,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Modifier · Yell · once per turn",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Yell · equipped ultimate",
+        "Rules Text": "Play 1 High Kick from hand. Its first strike gains +4 Power and Piercing 2. After it resolves, you cannot play more Attacks this Yell.",
+        "Flavor Text": "One last graceful mistake. Then we bow.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Make one committed finishing attempt through Armor and close your own attack sequence.",
+        "Playtest Focus": "Must use a real High Kick, still faces Character DEF and Guard, and ends later Attacks even on a Block.",
+        "Trigger / Requirement": "THE LAST HIGH NOTE",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
       "catalogOrder": 48,
       "catalogId": "DDB-CMB-CORE-044",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combos-8-sweep-dreams",
@@ -2809,21 +3059,28 @@
       "category": "Attack Chain",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 5,
       "chiCost": null,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Aftermath · Yell · once per turn",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Yell · equipped ultimate",
+      "rulesText": "Play 1 Low Sweep or Low Kick from hand with +2 first-strike Power. On its first Hit, apply Stapled recording High and 1 Crumpled to that fighter.",
+      "flavorText": "We tucked the ankles in and pinned the reply upstairs.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Low",
+        "Stapled",
+        "Crumpled"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Sweep Dreams",
+        "Low",
+        "Stapled"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "image": null,
       "sourceSheet": "Combos",
@@ -2834,27 +3091,29 @@
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
         "Category": "Attack Chain",
-        "Focus Cost": 3,
+        "Focus Cost": 5,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Aftermath · Yell · once per turn",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Yell · equipped ultimate",
+        "Rules Text": "Play 1 Low Sweep or Low Kick from hand with +2 first-strike Power. On its first Hit, apply Stapled recording High and 1 Crumpled to that fighter.",
+        "Flavor Text": "We tucked the ankles in and pinned the reply upstairs.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Convert a grounded strike into a constrained reply and a visible next-hit weakness.",
+        "Playtest Focus": "No Hit means no status payoff; the normal Stapled discard escape and legal-zone requirements remain.",
+        "Trigger / Requirement": "FILE THE SWEEP HIGH",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
       "catalogOrder": 49,
       "catalogId": "DDB-CMB-CORE-045",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combos-14-the-full-tax-audit",
@@ -2868,17 +3127,23 @@
       "chiCost": null,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Aftermath · Yell into Ascend · once per turn",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Ascend · equipped ultimate",
+      "rulesText": "Your next Market purchase this Ascend costs 3 less Focus, minimum 1. You may put that bought physical card on top of your deck instead of in discard.",
+      "flavorText": "Every altitude must submit a receipt.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Economy",
+        "Top-Deck"
       ],
       "buildPaths": [
-        "Revision pending"
+        "The Full Tax Audit",
+        "Economy",
+        "Top-Deck"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "image": null,
       "sourceSheet": "Combos",
@@ -2892,24 +3157,26 @@
         "Focus Cost": 5,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Aftermath · Yell into Ascend · once per turn",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Ascend · equipped ultimate",
+        "Rules Text": "Your next Market purchase this Ascend costs 3 less Focus, minimum 1. You may put that bought physical card on top of your deck instead of in discard.",
+        "Flavor Text": "Every altitude must submit a receipt.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Spend your ultimate on purchasing and draw order rather than immediate combat.",
+        "Playtest Focus": "No free purchase, Combo-market discount or immediate card draw; an unused discount expires at this Hide.",
+        "Trigger / Requirement": "AUDIT THE ACQUISITION",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
       "catalogOrder": 50,
       "catalogId": "DDB-CMB-CORE-046",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combos-34-three-breaths-one-regret",
@@ -2919,21 +3186,28 @@
       "category": "Kata Chain",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 5,
       "chiCost": null,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Modifier · next Yell · once per round",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Yell · equipped ultimate",
+      "rulesText": "Draw 2 cards, then bottom-deck 1 hand card. Your next Attack this Yell gains +2 first-strike Power and Flow. Lose 1 HP directly after preparing it.",
+      "flavorText": "Inhale the lesson. Hold the objection. Exhale tomorrow.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Draw",
+        "Flow",
+        "Risk"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Three Breaths, One Regret",
+        "Draw",
+        "Flow"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "image": null,
       "sourceSheet": "Combos",
@@ -2944,27 +3218,29 @@
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
         "Category": "Kata Chain",
-        "Focus Cost": 4,
+        "Focus Cost": 5,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Modifier · next Yell · once per round",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Yell · equipped ultimate",
+        "Rules Text": "Draw 2 cards, then bottom-deck 1 hand card. Your next Attack this Yell gains +2 first-strike Power and Flow. Lose 1 HP directly after preparing it.",
+        "Flavor Text": "Inhale the lesson. Hold the objection. Exhale tomorrow.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Trade a little safety for a larger, better-planned offensive hand.",
+        "Playtest Focus": "The next Attack consumes the preparation even if Blocked; shared Flow limits and the self-loss still apply.",
+        "Trigger / Requirement": "BREATHE, FILE, REGRET",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
       "catalogOrder": 51,
       "catalogId": "DDB-CMB-CORE-047",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combo-deck-603-three-forms-no-refunds",
@@ -2981,20 +3257,24 @@
         "Focus Cost": 5,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Aftermath · Yell · once per turn",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Yell · equipped ultimate",
+        "Rules Text": "Choose up to 3 Attacks from your discard. Reserve 1 to add after this Hide draw; bottom the others in any order. Then draw 1 card.",
+        "Flavor Text": "One copy for tomorrow. Two for the bottom drawer.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Sort spent attacks into one scheduled hand card and a known later deck segment.",
+        "Playtest Focus": "Selection is not draw, cannot reach Scrap/Destroyed and grants no immediate Attack play.",
+        "Trigger / Requirement": "ROUTE THREE REAL FORMS",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "buildPaths": [
-        "Revision pending"
+        "Three Forms, No Refunds",
+        "Recursion",
+        "Reserve"
       ],
       "rulesVersion": "v2.3",
       "name": "Three Forms, No Refunds",
@@ -3004,14 +3284,19 @@
       "fpCost": 5,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Aftermath · Yell · once per turn",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Yell · equipped ultimate",
+      "rulesText": "Choose up to 3 Attacks from your discard. Reserve 1 to add after this Hide draw; bottom the others in any order. Then draw 1 card.",
+      "flavorText": "One copy for tomorrow. Two for the bottom drawer.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Recursion",
+        "Reserve",
+        "Deck Order"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Combo Deck",
@@ -3019,7 +3304,7 @@
       "catalogId": "DDB-CMB-CORE-048",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combos-41-three-piece-hydration",
@@ -3029,21 +3314,28 @@
       "category": "Chaos",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 5,
       "chiCost": null,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Aftermath · Yell · once per turn",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Yell · equipped ultimate",
+      "rulesText": "Discard 1 Attack and 1 Consumable from hand. Recover 4 HP, up to Max HP, then draw 3 cards.",
+      "flavorText": "The third piece is tomorrow's punch, traded for water.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Recovery",
+        "Draw",
+        "Consumable"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Three-Piece & Hydration",
+        "Recovery",
+        "Draw"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "image": null,
       "sourceSheet": "Combos",
@@ -3054,27 +3346,29 @@
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
         "Category": "Chaos",
-        "Focus Cost": 4,
+        "Focus Cost": 5,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Aftermath · Yell · once per turn",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Yell · equipped ultimate",
+        "Rules Text": "Discard 1 Attack and 1 Consumable from hand. Recover 4 HP, up to Max HP, then draw 3 cards.",
+        "Flavor Text": "The third piece is tomorrow's punch, traded for water.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Turn combat supplies into real recovery and replacement cards.",
+        "Playtest Focus": "Both costs are mandatory; the Consumable is discarded unused and its own text never resolves.",
+        "Trigger / Requirement": "HYDRATE THE COMBINATION",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
       "catalogOrder": 53,
       "catalogId": "DDB-CMB-CORE-049",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combos-5-three-piece-no-biscuit",
@@ -3088,17 +3382,24 @@
       "chiCost": null,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Modifier · Yell · once per turn",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Yell · equipped ultimate",
+      "rulesText": "Reveal and reserve 2 other Hand Attacks in hand. Play 1 Kick from hand; its first strike may use their summed numeric printed Power, capped at 6, instead of its own. Release the revealed cards after the Attack.",
+      "flavorText": "The main course is made from the first two courses.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Hand",
+        "Kick",
+        "Power Replacement"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Three-Piece, No Biscuit",
+        "Hand",
+        "Kick"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "image": null,
       "sourceSheet": "Combos",
@@ -3112,24 +3413,26 @@
         "Focus Cost": 6,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Modifier · Yell · once per turn",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Yell · equipped ultimate",
+        "Rules Text": "Reveal and reserve 2 other Hand Attacks in hand. Play 1 Kick from hand; its first strike may use their summed numeric printed Power, capped at 6, instead of its own. Release the revealed cards after the Attack.",
+        "Flavor Text": "The main course is made from the first two courses.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Commit a three-card hand to one carefully priced printed-Power replacement.",
+        "Playtest Focus": "The two Hand cards cannot pay other combat costs while reserved. No extra strikes or benefits from their rules are copied.",
+        "Trigger / Requirement": "TWO HANDS WRITE THE KICK",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
       "catalogOrder": 54,
       "catalogId": "DDB-CMB-CORE-050",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combos-36-two-sticks-no-plan",
@@ -3139,21 +3442,28 @@
       "category": "Weapon",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 5,
       "chiCost": null,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Aftermath · Yell · once per turn",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Yell · equipped ultimate",
+      "rulesText": "Exhaust 2 ready equipped one-Hand Weapons. Return up to 2 Defenses from your discard to hand. Your next played Defense before your next Hide gains +1 Guard.",
+      "flavorText": "No plan until the sticks cross into a guard.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Dual Weapon",
+        "Recursion",
+        "Defense"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Two Sticks, No Plan",
+        "Dual Weapon",
+        "Recursion"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "image": null,
       "sourceSheet": "Combos",
@@ -3164,27 +3474,29 @@
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
         "Category": "Weapon",
-        "Focus Cost": 4,
+        "Focus Cost": 5,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Aftermath · Yell · once per turn",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Yell · equipped ultimate",
+        "Rules Text": "Exhaust 2 ready equipped one-Hand Weapons. Return up to 2 Defenses from your discard to hand. Your next played Defense before your next Hide gains +1 Guard.",
+        "Flavor Text": "No plan until the sticks cross into a guard.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Commit dual tools to rebuilding an actual defensive hand.",
+        "Playtest Focus": "Both items must pay and take their normal use wear; retrieval is not draw and no free Defense is played.",
+        "Trigger / Requirement": "HANG THE STICKS UP",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
       "catalogOrder": 55,
       "catalogId": "DDB-CMB-CORE-051",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combos-33-weaponized-serenity",
@@ -3194,21 +3506,28 @@
       "category": "Kata Chain",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 5,
       "chiCost": null,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Aftermath · Yell · once per turn",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Yell · equipped ultimate",
+      "rulesText": "Exhaust 1 ready equipped Weapon. Recover 3 HP and gain 2 Barrier. You cannot play more Attacks this Yell.",
+      "flavorText": "Be still. Put the office furniture down gently.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Recovery",
+        "Barrier",
+        "Weapon"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Weaponized Serenity",
+        "Recovery",
+        "Barrier"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "image": null,
       "sourceSheet": "Combos",
@@ -3219,27 +3538,29 @@
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
         "Category": "Kata Chain",
-        "Focus Cost": 3,
+        "Focus Cost": 5,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Aftermath · Yell · once per turn",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Yell · equipped ultimate",
+        "Rules Text": "Exhaust 1 ready equipped Weapon. Recover 3 HP and gain 2 Barrier. You cannot play more Attacks this Yell.",
+        "Flavor Text": "Be still. Put the office furniture down gently.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Put a real tool down to buy a quiet recovery interval.",
+        "Playtest Focus": "Ends your attacks even at full HP; status damage bypasses Barrier, and the committed use still wears the Weapon.",
+        "Trigger / Requirement": "MAKE PEACE WITH THE TOOL",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
       "catalogOrder": 56,
       "catalogId": "DDB-CMB-CORE-052",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combos-26-wing-it",
@@ -3249,21 +3570,28 @@
       "category": "Counter",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 5,
       "chiCost": null,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Aftermath · opponent turn · once per round",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Block · equipped ultimate",
+      "rulesText": "After your played Defense Blocks, inspect up to 5 top deck cards without reshuffling. Put up to 2 Hand Attacks into hand; bottom the rest in any order.",
+      "flavorText": "A plan assembled from two deflections and a lucky page.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Hand",
+        "Selection",
+        "Counter"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Wing It",
+        "Hand",
+        "Selection"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "image": null,
       "sourceSheet": "Combos",
@@ -3274,27 +3602,29 @@
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
         "Category": "Counter",
-        "Focus Cost": 3,
+        "Focus Cost": 5,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Aftermath · opponent turn · once per round",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Block · equipped ultimate",
+        "Rules Text": "After your played Defense Blocks, inspect up to 5 top deck cards without reshuffling. Put up to 2 Hand Attacks into hand; bottom the rest in any order.",
+        "Flavor Text": "A plan assembled from two deflections and a lucky page.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Read the next hand after earning a real defensive stop.",
+        "Playtest Focus": "The inspection can miss. It gives no extra Reversal, free Attack, printed Focus or draw-event reward.",
+        "Trigger / Requirement": "FIND A HAND TO WING IT",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
       "catalogOrder": 57,
       "catalogId": "DDB-CMB-CORE-053",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combo-deck-475-wrong-door-right-elbow",
@@ -3308,40 +3638,49 @@
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
         "Category": "Combo",
-        "Focus Cost": 4,
+        "Focus Cost": 5,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Aftermath · next Yell · once per round",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Yell · equipped ultimate",
+        "Rules Text": "Play 1 Mid Attack from hand with +2 first-strike Power. If it Hits, return 1 different Attack with numeric printed Power at most 2 from your discard to hand.",
+        "Flavor Text": "The counter was delivered next door. The follow-up found it.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Use a precise elbow-height opening to recover a small follow-up.",
+        "Playtest Focus": "A Block gives no retrieval, and the played Attack can never retrieve itself.",
+        "Trigger / Requirement": "TAKE THE RIGHT ELBOW HOME",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "buildPaths": [
-        "Revision pending"
+        "Wrong Door, Right Elbow",
+        "Mid",
+        "Recursion"
       ],
       "rulesVersion": "v2.3",
       "name": "Wrong Door, Right Elbow",
       "cardType": "Combo",
       "subtype": "Learned Combo",
       "category": "Combo",
-      "fpCost": 4,
+      "fpCost": 5,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Aftermath · next Yell · once per round",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Yell · equipped ultimate",
+      "rulesText": "Play 1 Mid Attack from hand with +2 first-strike Power. If it Hits, return 1 different Attack with numeric printed Power at most 2 from your discard to hand.",
+      "flavorText": "The counter was delivered next door. The follow-up found it.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Mid",
+        "Recursion",
+        "Tempo"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Combo Deck",
@@ -3349,7 +3688,7 @@
       "catalogId": "DDB-CMB-CORE-054",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "combos-20-you-missed-congratulations",
@@ -3359,21 +3698,28 @@
       "category": "Counter",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 4,
       "chiCost": null,
       "focusValue": "—",
       "zone": "—",
-      "timing": "Aftermath · opponent turn · once per round",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Dodge · equipped ultimate",
+      "rulesText": "After your played Dodge Defense Blocks, draw 2 cards, then bottom-deck 1 card. Return that exact Dodge from your discard to hand if it is still there.",
+      "flavorText": "First prize is a very precisely sized return coupon.",
       "tags": [
-        "Revision pending"
+        "Ultimate",
+        "Dodge",
+        "Cycling",
+        "Recursion"
       ],
       "buildPaths": [
-        "Revision pending"
+        "You Missed, Congratulations",
+        "Dodge",
+        "Cycling"
       ],
       "stats": {
-        "Value": "—"
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "image": null,
       "sourceSheet": "Combos",
@@ -3384,27 +3730,29 @@
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
         "Category": "Counter",
-        "Focus Cost": 3,
+        "Focus Cost": 4,
         "Focus Value": "—",
         "Zone": "—",
-        "Timing": "Aftermath · opponent turn · once per round",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Dodge · equipped ultimate",
+        "Rules Text": "After your played Dodge Defense Blocks, draw 2 cards, then bottom-deck 1 card. Return that exact Dodge from your discard to hand if it is still there.",
+        "Flavor Text": "First prize is a very precisely sized return coupon.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
-        "Value": "—"
+        "Design Purpose": "Convert an earned dodge into a cleaner hand and the same physical defensive option.",
+        "Playtest Focus": "No extra Defense or normal Reversal is granted; if the Dodge moved elsewhere it is not replaced with another copy.",
+        "Trigger / Requirement": "CONGRATULATE THE MISS",
+        "Limit": "ONE SHARED MOMENTUM ACTION / CYCLE",
+        "Activation Momentum": 100,
+        "Combo Slots": 1,
+        "Activation Window": "Yell"
       },
       "deck": "Combo Deck",
       "catalogOrder": 59,
       "catalogId": "DDB-CMB-CORE-055",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     }
   ],
   "counts": {

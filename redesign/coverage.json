@@ -3,7 +3,13 @@
   "retainedFighters": 41,
   "individuallyDesigned": 605,
   "remaining": 0,
-  "pendingFreshIllustrationIds": [],
+  "pendingFreshIllustrationIds": [
+    "DDB-ATK-CORE-027",
+    "DDB-ATK-CORE-052",
+    "DDB-ATK-CORE-061",
+    "DDB-ATK-PPR-004",
+    "DDB-ATK-PPR-009"
+  ],
   "implementedInRuntime": 0,
   "userAuthorizedAllRemaining": true,
   "userReviewedCategories": [
@@ -3898,7 +3904,7 @@
       "origin": "canonical",
       "designStatus": "individually authored proposal",
       "prototypeId": "PF-M038",
-      "redesignedName": "Card revision DDB-CMB-CORE-038"
+      "redesignedName": "Permit and Roundhouse"
     },
     {
       "id": "DDB-KAT-CORE-048",
@@ -5680,7 +5686,7 @@
       "origin": "worklist candidate",
       "designStatus": "individually authored proposal",
       "prototypeId": "PF-MP003",
-      "redesignedName": "Card revision DDB-CMB-PPR-003"
+      "redesignedName": "Carbon-Copy Bonfire"
     },
     {
       "id": "DDB-CMB-PPR-004",

@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import assert from 'node:assert/strict';
 import { comboPolicy, designs as completedCombos } from './combo-overrides.mjs';
 
 // Authoring sidecar only: no writes, runtime registration, artwork or catalog edits.
@@ -372,7 +373,7 @@ author('CORE-038', {
   counterplay: 'Only your Stapled is cleared; other Attack prohibitions still apply. Block strike 1 to avoid Denied, or consume Denied with a small printed Focus payer next turn.',
   example: 'Your Stapled records High. Remove it, then legally play a printed Low Kick with +2 on strike 1. A first-strike Hit applies one Denied, not a Market surcharge.',
   program: [remove('Stapled', 1, 'self', { upTo: true }), target(), attack({ actualTag: 'Kick' }, [power(2), hit(status('Denied', 1, 'opponent'))])],
-  rulings: ['The unchanged catalog name describes an office prop only; no retired status is created or aliased. Denied affects the next positive own-turn printed Focus gain by exactly 1 and cannot cancel a purchase or play.'],
+  rulings: ['The office permit is a prop; no retired status is created or aliased. Denied affects the next positive own-turn printed Focus gain by exactly 1 and cannot cancel a purchase or play.'],
   tags: ['Kick', 'Stapled Removal', 'Denied'], brief: 'Alice unpins one filing staple from her own blank permit and delivers a roundhouse carrying a single rejected-stamp silhouette toward the dummy. No tax ribbon or exam reward; ivory/slate-teal/rust, no text.',
 });
 
@@ -399,3 +400,111 @@ author('CORE-040', {
   rulings: ['No two-Block chain or second Defense is required. Validate the actual used enabling instance and complete legal Punch before destroying anything; normal Reversals never chain.'],
   tags: ['Punch', 'Normal Reversal', 'Defense Sacrifice'], brief: 'Bob leans against soft paper ring ropes, feeds his single used guard folder into a tiny corner shredder and launches one padded Punch. Brick-red/navy/ivory, no extra opening attacks or writing.',
 });
+
+export const authoredRows = entries;
+
+const U=(resolver,options={},then=[])=>E('choice','self',undefined,{options:{resolver:'ultimate.v3.'+resolver,...options},...(then.length?{then}:{})});
+const finish=(code,cost,title,rules,requirements,decision,counterplay,example,program,tags,extra={})=>author(code,{cost,title,rules,requirements,decision,counterplay,example,program,tags,brief:originals.get('DDB-CMB-'+code).artBrief,...extra});
+finish('CORE-041',5,'SHELTER THE GUARD FILES','After your played Defense Blocks, reserve up to 2 Defense cards from your discard. After your next Hide draw, return 1 to hand and discard the other.',
+ ['An actual played Defense just Blocked a strike.','At least one Defense is in your personal discard.'],
+ 'Build the next hand from real defensive assets instead of adding an extra Block now.','Costs 100 Momentum and gives no immediate Guard; reserved cards are unavailable until Hide.',
+ 'Reserve two discarded parries after a Block. At next Hide draw normally, add one parry to hand and discard the other.',
+ [U('reserveDefensesForNextHide',{from:'personalDiscard',min:1,max:2,returnToHand:1,discardRemainder:true,returnEvent:'afterNextHideDraw',notDraw:true})],['Defense','Reserve'],{window:'Reaction immediately after your played Defense Blocks, before its normal Reversal window',windowRail:'Block'});
+finish('CORE-042',5,'PUT THE SHIN ON NOTICE','After your Defense Blocks a Low Attack, use your available normal Reversal with a Low Attack from hand. Its first strike gains +2 Power; if it Hits, apply Wet Floor to that attacker.',
+ ['An actual played Defense just Blocked Low.','Normal Reversal allowance and a legal Low Attack in hand are available.'],
+ 'Commit the actual round-limited counter to a strong Low punish.','Needs a real Block and a Low hand card; never creates an extra or chaining Reversal.',
+ 'After blocking Low, counter with printed Power two at Power four before ordinary fighter bonuses. A Hit applies Wet Floor once.',
+ [U('normalLowReversal',{from:'hand',zone:'Low',powerBonus:2,onHit:[status('Wet Floor',1,'opponent')],spendNormalReversal:true,noExtraAllowance:true})],['Low','Counter','Wet Floor'],{window:'Normal Reversal window after your played Defense Blocks Low',windowRail:'Counter'});
+finish('CORE-043',5,'LEAN ON THE LONG STICK','Exhaust 1 ready equipped two-Hand Weapon. Gain 3 Barrier. Your next played Defense before your next Hide gains +2 Guard.',
+ ['One ready two-Hand Weapon is equipped.'],
+ 'Use a long office tool as a temporary defensive brace without giving up its passive identity.','Requires two occupied Hands and a qualifying worn use; Barrier caps at three and Guard needs a real Defense.',
+ 'Exhaust a two-Hand cutter, gain Barrier three, then add two Guard to the next Defense. The item remains exhausted and takes its one action wear/check.',
+ [U('exhaustTwoHandWeaponAndBrace',{requireReady:true,barrier:3,nextPlayedDefenseGuard:2,expires:'nextHide',wearAfterWholeAction:true})],['Weapon','Barrier','Active Defense']);
+finish('CORE-044',6,'THE LAST HIGH NOTE','Play 1 High Kick from hand. Its first strike gains +4 Power and Piercing 2. After it resolves, you cannot play more Attacks this Yell.',
+ ['A complete legal High Kick play from hand is available.'],
+ 'Make one committed finishing attempt through Armor and close your own attack sequence.','Must use a real High Kick, still faces Character DEF and Guard, and ends later Attacks even on a Block.',
+ 'A printed-Power-two Kick uses Power six and Piercing two on its first strike; afterward your Yell can continue with non-Attack actions.',
+ [U('playHandAttack',{requiredTags:['Kick'],requiredZone:'High',powerBonus:4,piercing:2,firstStrikeOnly:true,endAttacksAfterResolve:true})],['Kick','Finisher','Anti-Armor']);
+finish('CORE-045',5,'FILE THE SWEEP HIGH','Play 1 Low Sweep or Low Kick from hand with +2 first-strike Power. On its first Hit, apply Stapled recording High and 1 Crumpled to that fighter.',
+ ['A complete legal Low Sweep or Kick is available in hand.'],
+ 'Convert a grounded strike into a constrained reply and a visible next-hit weakness.','No Hit means no status payoff; the normal Stapled discard escape and legal-zone requirements remain.',
+ 'A Low sweep Hits. Record High on the target’s Stapled token and apply one Crumpled, each with its normal cap and expiry.',
+ [U('playHandAttack',{requiredZone:'Low',anyTag:['Sweep','Kick'],powerBonus:2,firstStrikeOnly:true,onFirstHit:[U('applyStapledAtZone',{target:'opponent',zone:'High'}),status('Crumpled',1,'opponent')]})],['Low','Stapled','Crumpled']);
+finish('CORE-046',5,'AUDIT THE ACQUISITION','Your next Market purchase this Ascend costs 3 less Focus, minimum 1. You may put that bought physical card on top of your deck instead of in discard.',
+ ['Own Ascend before a paid Market acquisition.'],
+ 'Spend your ultimate on purchasing and draw order rather than immediate combat.','No free purchase, Combo-market discount or immediate card draw; an unused discount expires at this Hide.',
+ 'A cost-six ordinary Market card costs three. Acquire it onto your deck rather than discard; refill the Market normally.',
+ [U('nextMarketDiscountAndTopdeck',{discount:3,floor:1,oneActualPurchase:true,optionalAcquisitionDestination:'deckTop',expires:'thisHide',excludeComboAcquisition:true})],['Economy','Top-Deck'],{window:'Own Ascend before purchase',windowRail:'Ascend'});
+finish('CORE-047',5,'BREATHE, FILE, REGRET','Draw 2 cards, then bottom-deck 1 hand card. Your next Attack this Yell gains +2 first-strike Power and Flow. Lose 1 HP directly after preparing it.',
+ ['Own conscious fighter can finish the activation.'],
+ 'Trade a little safety for a larger, better-planned offensive hand.','The next Attack consumes the preparation even if Blocked; shared Flow limits and the self-loss still apply.',
+ 'From four cards draw two and bottom one to reach five, arm the next Attack, then lose one HP. An unused preparation expires when Yell ends.',
+ [draw(2),E('bottomDeck','self',1,{options:{from:'hand'}}),U('prepareNextAttack',{powerBonus:2,flow:true,firstStrikeOnly:true,expires:'thisYellEnd',comboRoot:true}),E('loseHP','self',1)],['Draw','Flow','Risk']);
+finish('CORE-048',5,'ROUTE THREE REAL FORMS','Choose up to 3 Attacks from your discard. Reserve 1 to add after this Hide draw; bottom the others in any order. Then draw 1 card.',
+ ['At least one Attack is in personal discard.'],
+ 'Sort spent attacks into one scheduled hand card and a known later deck segment.','Selection is not draw, cannot reach Scrap/Destroyed and grants no immediate Attack play.',
+ 'Choose three discarded Attacks, reserve the jab, bottom the two Kicks and draw one now. Add the jab after this Hide’s normal hand.',
+ [U('routeDiscardAttacks',{from:'personalDiscard',min:1,max:3,reserveFor:'afterThisHideDraw',reserve:1,remainder:'deckBottom',notDraw:true}),draw(1)],['Recursion','Reserve','Deck Order']);
+finish('CORE-049',5,'HYDRATE THE COMBINATION','Discard 1 Attack and 1 Consumable from hand. Recover 4 HP, up to Max HP, then draw 3 cards.',
+ ['One other Attack and one Consumable are available as distinct hand costs.'],
+ 'Turn combat supplies into real recovery and replacement cards.','Both costs are mandatory; the Consumable is discarded unused and its own text never resolves.',
+ 'From five cards discard an Attack and snack, heal from twelve to sixteen HP, then draw three to finish with six hand cards.',
+ [U('atomicHandCosts',{cards:[{type:'Attack',count:1},{type:'Consumable',count:1}],destination:'personalDiscard',notPlayOrUse:true},[heal(4),draw(3)])],['Recovery','Draw','Consumable']);
+finish('CORE-050',6,'TWO HANDS WRITE THE KICK','Reveal and reserve 2 other Hand Attacks in hand. Play 1 Kick from hand; its first strike may use their summed numeric printed Power, capped at 6, instead of its own. Release the revealed cards after the Attack.',
+ ['Two other distinct Hand Attack instances and a legal Kick are in hand.'],
+ 'Commit a three-card hand to one carefully priced printed-Power replacement.','The two Hand cards cannot pay other combat costs while reserved. No extra strikes or benefits from their rules are copied.',
+ 'Reveal Hand Attacks with Power two and three, then play a Kick using printed Power five on its first strike. Keep both revealed cards afterward.',
+ [U('revealHandsPowerReplacementKick',{revealCount:2,filter:{tag:'Hand',numericPrintedPower:true},actualHandKick:true,cap:6,reserveThroughAction:true,firstStrikeOnly:true,noRulesCopy:true})],['Hand','Kick','Power Replacement']);
+finish('CORE-051',5,'HANG THE STICKS UP','Exhaust 2 ready equipped one-Hand Weapons. Return up to 2 Defenses from your discard to hand. Your next played Defense before your next Hide gains +1 Guard.',
+ ['Two distinct ready one-Hand Weapon instances are equipped.','At least one Defense is in personal discard.'],
+ 'Commit dual tools to rebuilding an actual defensive hand.','Both items must pay and take their normal use wear; retrieval is not draw and no free Defense is played.',
+ 'Exhaust two one-Hand tools, retrieve two parries and arm one extra Guard for your next Defense. Passive Weapon bonuses remain while exhausted.',
+ [U('dualWeaponDefenseRecovery',{weapons:2,handsEach:1,requireReady:true,discardDefenses:{min:1,max:2},nextPlayedDefenseGuard:1,expires:'nextHide',wearEachBoundItemOnce:true})],['Dual Weapon','Recursion','Defense']);
+finish('CORE-052',5,'MAKE PEACE WITH THE TOOL','Exhaust 1 ready equipped Weapon. Recover 3 HP and gain 2 Barrier. You cannot play more Attacks this Yell.',
+ ['One ready equipped Weapon is available.'],
+ 'Put a real tool down to buy a quiet recovery interval.','Ends your attacks even at full HP; status damage bypasses Barrier, and the committed use still wears the Weapon.',
+ 'Exhaust your pointer, heal three and gain Barrier two. You can still use a Kata or buy later, but play no more Attacks this Yell.',
+ [U('exhaustWeaponForSerenity',{requireReady:true,heal:3,barrier:2,endAttacksThisYell:true,wearAfterWholeAction:true})],['Recovery','Barrier','Weapon']);
+finish('CORE-053',5,'FIND A HAND TO WING IT','After your played Defense Blocks, inspect up to 5 top deck cards without reshuffling. Put up to 2 Hand Attacks into hand; bottom the rest in any order.',
+ ['An actual played Defense just Blocked a strike.'],
+ 'Read the next hand after earning a real defensive stop.','The inspection can miss. It gives no extra Reversal, free Attack, printed Focus or draw-event reward.',
+ 'Inspect five, reveal two Hand Attacks into hand and bottom the other three. Use any still-available normal Reversal under its ordinary rules.',
+ [inspect(5,{min:0,max:2,filter:{actualTag:'Hand',actualType:'Attack'}})],['Hand','Selection','Counter'],{window:'Reaction immediately after your played Defense Blocks',windowRail:'Block'});
+finish('CORE-054',5,'TAKE THE RIGHT ELBOW HOME','Play 1 Mid Attack from hand with +2 first-strike Power. If it Hits, return 1 different Attack with numeric printed Power at most 2 from your discard to hand.',
+ ['A complete legal Mid Attack play is available in hand.'],
+ 'Use a precise elbow-height opening to recover a small follow-up.','A Block gives no retrieval, and the played Attack can never retrieve itself.',
+ 'A Mid Attack Hits with the two-Power bonus. Recover a different Power-one jab from discard; it is a real card, not a cloned strike.',
+ [U('playHandAttack',{requiredZone:'Mid',powerBonus:2,firstStrikeOnly:true,onFirstHit:[U('retrieveOtherSmallAttack',{from:'personalDiscard',numericPrintedPowerAtMost:2,excludeCurrentAttack:true,max:1})]})],['Mid','Recursion','Tempo']);
+finish('CORE-055',4,'CONGRATULATE THE MISS','After your played Dodge Defense Blocks, draw 2 cards, then bottom-deck 1 card. Return that exact Dodge from your discard to hand if it is still there.',
+ ['An actual played Dodge Defense just Blocked a strike.'],
+ 'Convert an earned dodge into a cleaner hand and the same physical defensive option.','No extra Defense or normal Reversal is granted; if the Dodge moved elsewhere it is not replaced with another copy.',
+ 'After a Dodge Blocks, draw two and bottom one, then retrieve that Dodge if still in discard. No Attack is played by this ultimate.',
+ [draw(2),E('bottomDeck','self',1,{options:{from:'hand'}}),U('returnBoundDodge',{from:'personalDiscard',onlyExactEnablingInstance:true,notDraw:true})],['Dodge','Cycling','Recursion'],{window:'Reaction immediately after your played Dodge Defense Blocks',windowRail:'Dodge'});
+finish('PPR-001',5,'SLIP THE SEAL ON','Choose a Wet Floor opposing active fighter eligible for Laminate. Remove their Wet Floor, apply Laminate to them and gain 2 Barrier. Draw 1 card, then discard 1 card.',
+ ['One opposing active fighter has Wet Floor and is eligible for a new Laminate token.'],
+ 'Commit a live footing setup to a different debuff while protecting your next exchange.','The Laminate reapply lock is checked before payment; it never becomes an Attack ban or ignores its normal escape/expiry.',
+ 'Choose a wet opponent, remove the spill, sleeve them in Laminate, gain Barrier two and cycle one card. No HP damage or Hit occurs.',
+ [U('atomicStatusConversion',{target:'opponent',requiredStatus:'Wet Floor',removeAllRequired:true,apply:'Laminate',preflightReapplyLock:true},[status('Barrier',2),draw(1),E('discard','self',1)])],['Wet Floor','Laminate','Barrier']);
+finish('PPR-002',5,'IGNITE THE FOOTNOTE','Choose an opposing active fighter with both Ink Blot and Scorch. Remove 1 of their Scorch, deal 3 direct HP loss to them, then apply 1 Ink Blot, up to 3.',
+ ['One opposing active fighter has both named statuses.'],
+ 'Cash one burn tick into immediate damage while maintaining the poison clock.','Both statuses must already exist; cleanse either one before activation to deny the setup.',
+ 'A target with Ink two and Scorch one loses that Scorch, loses three HP directly, then rises to Ink three. This creates no Attack Hit or Momentum.',
+ [U('inkfireConversion',{target:'opponent',requiredStatuses:['Ink Blot','Scorch'],removeScorchAsCost:1,directHpLoss:3,thenInk:1,stopOnTargetKO:true})],['Ink Blot','Scorch','Direct Damage']);
+finish('PPR-003',5,'BURN THE CARBON COPIES','Choose an opposing active fighter with Crumpled. Remove 1 or 2 of their Crumpled stacks and apply that many Scorch, up to 3. If you removed 2, draw 2 cards, then discard 1 card.',
+ ['One opposing active fighter has at least one Crumpled stack.'],
+ 'Convert a visible next-hit weakness into a longer burn and a bounded hand payoff.','Must consume real crease stacks; the burn can be cleansed before Honor and never exceeds its cap.',
+ 'Remove two Crumpled from a target, apply two Scorch, then draw two and discard one. With no reapplication, Scorch deals two at each of its two future Honors.',
+ [U('creaseToScorch',{target:'opponent',requiredStatus:'Crumpled',removeMin:1,removeMax:2,applyScorchEqualActualRemoved:true,twoRemovedReward:[draw(2),E('discard','self',1)]})],['Crumpled','Scorch','Cycling'],{brief:'Two already-creased blank carbon forms curl into a small contained rust-paper flame beside an ink-free office brazier. The approved generic cast, tactile paper geometry and heavy soft shadows; no words, bands or UI.'});
+{
+ const c=entries.at(-1);for(const k of ['name','styleIdentity','designAssessment'])c[k]=String(c[k]).replaceAll('Red Tape Bonfire','Carbon-Copy Bonfire');c.archetypes=c.archetypes.map(v=>v.replaceAll('Red Tape Bonfire','Carbon-Copy Bonfire'));delete c.previousArtBrief;
+}
+finish('PPR-004',5,'FOLLOW THE PAPER TRAIL','Apply 2 Paper Cut to one opposing active fighter, up to 2. You may bottom-deck 1 Attack from your play area to draw 1 card. If that Attack Hit this fighter this Yell, also gain Rush Order.',
+ ['Own Yell with one legal opposing active fighter.'],
+ 'Leave a real attack-play tax, then reuse the history of a physical spent Attack for a tempo reward.','No Attack in play means no cycle; the extra rush requires a recorded Hit on this exact fighter.',
+ 'Apply two Paper Cut, bottom a jab that Hit the target earlier this Yell, draw one and gain Rush Order. No extra Attack or Momentum is created.',
+ [status('Paper Cut',2,'opponent'),U('optionalTrailAttackBottom',{from:'ownPlayArea',actualType:'Attack',draw:1,ifHitExactTargetThisYell:[status('Rush Order')],samePhysicalInstance:true})],['Paper Cut','Rush Order','Recycling']);
+
+export const designs=entries.map(c=>c.sourceCatalogId==='DDB-CMB-CORE-038'?JSON.parse(JSON.stringify(c).replaceAll('Red Tape and Roundhouse','Permit and Roundhouse')):c);
+const expected=[...originals.values()].filter(c=>!completedCombos.some(p=>p.sourceCatalogId===c.sourceCatalogId));
+assert.equal(designs.length,39);assert.deepEqual(designs.map(c=>c.sourceCatalogId).sort(),expected.map(c=>c.sourceCatalogId).sort());
+for(const c of designs){assert.equal(c.activationMomentum,100);assert.equal(c.comboSlots,1);for(const k of ['rules','decision','weakness','ruling','example','flavor','artBrief'])assert.ok(c[k]?.trim(),c.sourceCatalogId+' '+k);delete c.previousArtBrief;assert.ok(!/static[ -]?shock|red[ -]?tape|dog[ -]?eared/i.test(JSON.stringify(c)),c.sourceCatalogId+' obsolete');}

@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-03",
+  "command": "node --test tests/paper-fu-game.test.mjs",
+  "pass": true,
+  "tests": 18,
+  "failures": 0,
+  "sha256": {
+    "engine/paper-fu-game.mjs": "a2fdb8d04d3bfda6816eec4dd2bad65c8703e36aa979cd428d36f57a5f201737",
+    "engine/paper-fu-durability.mjs": "6a7b94959fbabda83d9d6b49b651219a1aa805d1150d1883c943beebacf58fa9",
+    "tests/paper-fu-game.test.mjs": "9ad2ce94efff99e6dadb5c1e2e9255f81ccb0bb26054118c407d4ea5197d172f"
+  },
+  "scope": "Real shared Game integration; all ten statuses, Reaction/Defense flow, three consumables, both compiled Attack riders, hidden final-use wear, fail-closed unsupported effects, and seeded limited-pool determinism. Fixtures isolate combat and equipment; this is not certification of all proposed equipment or all646cards.",
+  "publishedModelsSha256": "0fe889ba46cdf9b72301529ea38b8123de9188e6ba287b60b549e4842c08a65a"
+}

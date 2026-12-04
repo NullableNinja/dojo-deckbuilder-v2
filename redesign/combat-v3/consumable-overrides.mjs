@@ -31,6 +31,7 @@ const defs={
   artNeedsRevision:true,
  },
  'DDB-CON-PPR-001':{
+  playWindows:['Yell'],
   rules:'Apply 2 Ink Blot to one opposing active fighter, up to the shared cap of 3. Then lose 1 HP.',
   triggerLabel:'BURST THE TONER',limitLabel:'POISON · CAP THREE · SELF HP −1',
   tags:['Consumable','Ink Blot','Self Damage'],archetypes:['Poison','Status Setup','Risk Aggro'],
@@ -41,6 +42,7 @@ const defs={
   artBrief:'An empty charcoal toner cartridge coughs two separate folded-paper black puffs across a square cream training target on a small slate-teal felt mat. One ivory cap lies beside the cartridge. Strong soft shadows, tactile cardstock, no lettering, card frame, UI or people. Transparent 4:3 illustration.',
  },
  'DDB-CON-PPR-002':{
+  playWindows:['Yell','incoming-attack'],
   rules:'Remove all Ink Blot from yourself, then recover 2 HP, up to Max HP.',
   effectProgram:[{trigger:'onPlay',...clear('Ink Blot')},{trigger:'onPlay',...op('heal',2,{options:{capAtMaxHP:true,cannotRevive:true}})}],
   decision:'Spend a finite bottle to erase an established poison clock and repair a small amount of damage.',weakness:'Only Ink Blot is removed; Scorch and attack-play taxes remain.',
@@ -101,7 +103,7 @@ const defs={
 };
 export const designs=prior.map(c=>{
  const f=defs[c.sourceCatalogId];if(!f)throw Error('Missing consumable revision '+c.sourceCatalogId);
- const out={...structuredClone(c),...f,sourceCategory:'Consumable',mechanicsContract:'paper-fu-combat-v3-playtest-01',reviewStatus:'Authored playtest proposal; runtime and match balance pending',parentReviewPending:false,runtimeNotes:['Explicit program is a proposed implementation plan, not verified runtime support.'],approvedPrototype:false};
+ const out={...structuredClone(c),...f,playWindows:f.playWindows??['Yell'],sourceCategory:'Consumable',mechanicsContract:'paper-fu-combat-v3-playtest-01',reviewStatus:'Authored playtest proposal; runtime and match balance pending',parentReviewPending:false,runtimeNotes:['Explicit program is a proposed implementation plan, not verified runtime support.'],approvedPrototype:false};
  // Prior art may remain usable, but obsolete prose must never leak into active metadata.
  if(c.sourceCatalogId==='DDB-CON-PPR-009')out.weakness='Requires real Junk to destroy; supplies neither a free purchase nor a reusable discount.';
  if(c.sourceCatalogId==='DDB-CON-CORE-050')out.weakness='Costs another card and cannot recover a broken or unequipped item.';

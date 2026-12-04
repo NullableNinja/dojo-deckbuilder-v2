@@ -1,5 +1,11 @@
 import {cardFront,escapeHtml as esc} from '../prototype/card-face.mjs';
 const $=id=>document.getElementById(id),pageSize=24;let page=0,rows=[],visible=[];
+const themeKey='paperfu-review-theme',themeButton=document.createElement('button');
+themeButton.className='theme-button';themeButton.type='button';
+function setTheme(theme){document.documentElement.dataset.uiTheme=theme;themeButton.textContent=theme==='dark'?'Light theme':'Dark theme';themeButton.setAttribute('aria-label',`Switch to ${theme==='dark'?'light':'dark'} theme`)}
+setTheme(localStorage.getItem(themeKey)||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+themeButton.addEventListener('click',()=>{const theme=document.documentElement.dataset.uiTheme==='dark'?'light':'dark';setTheme(theme);localStorage.setItem(themeKey,theme)});
+document.querySelector('nav').append(themeButton);
 const request=async url=>{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error(url+' returned '+r.status);return r.json()};
 const notesKey='paperfu-v3-card-review-notes',notes=JSON.parse(localStorage.getItem(notesKey)||'{}');
 const seenKey='paperfu-v3-cards-seen',seen=new Set(JSON.parse(localStorage.getItem(seenKey)||'[]'));
@@ -44,7 +50,8 @@ for(const id of ['search','category','change','art','view'])if($(id))$(id).addEv
 $('previous').onclick=()=>{page--;render();$('library').scrollIntoView()};$('next').onclick=()=>{page++;render();$('library').scrollIntoView()};
 $('export-notes').onclick=()=>saveJSON('paper-fu-review-notes.json',{savedAt:new Date().toISOString(),notes});
 try{
- const [catalog,review,contract,currentSource]=await Promise.all([request('../exports/cards.json'),request('../exports/review-data.json'),request('../combat-v3/authoring-contract.json'),request('../comparison/current-main/manifest.json').catch(()=>null)]);
+ const [catalog,review,contract,currentSource,runtime]=await Promise.all([request('../exports/cards.json'),request('../exports/review-data.json'),request('../combat-v3/authoring-contract.json'),request('../comparison/current-main/manifest.json').catch(()=>null),request('../combat-v3/runtime-support.json').catch(()=>null)]);
+ if(runtime){const p=document.createElement('p');p.textContent=`Game integration: ${runtime.runtime.compiledRedesignCount} redesigned cards currently compile in the experimental adapter. ${runtime.tests.scenarioCount} integration checks passed; full-library digital play and match balance remain incomplete. ${runtime.artwork.generationPaused?'Artwork generation is paused.':'Artwork is being completed category by category from the finished written designs.'}`;document.querySelector('.notice').append(p)}
  const currentOriginals=new Map((currentSource?.cards??[]).map(c=>[c.catalogId,{...c,revision:currentSource.revision}]));
  const byId=new Map(review.cards.map(c=>[c.catalogId,c]));rows=catalog.cards.map(card=>({...byId.get(card.catalogId),card,currentOriginal:currentOriginals.get(card.catalogId)??null}));
  $('summary').innerHTML=[[rows.length,'review slots'],[rows.filter(r=>r.model&&!r.model.retained&&!r.model.detailsPending&&!r.model.mechanicsReviewPending).length,'current mechanics proposals'],[rows.filter(r=>r.change==='pending').length,'replacement details pending'],[rows.filter(r=>r.model?.retained).length,'retained fighters'],[rows.filter(r=>r.artwork?.current).length,'current illustrations'],[rows.filter(r=>r.png).length,'matching card PNGs']].map(([n,l])=>`<div class="metric"><strong>${n}</strong><span>${l}</span></div>`).join('');

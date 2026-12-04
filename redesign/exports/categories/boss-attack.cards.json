@@ -14,7 +14,7 @@
       "focusValue": "—",
       "zone": "Mid",
       "timing": "Boss Turn / scheduled Attack",
-      "rulesText": "On Hit, apply 1 Paper Cut (max 2; until end of the target controller's next turn). On each actual Attack card play, that fighter loses HP equal to its stacks, then removes 1 stack; continue only if conscious.",
+      "rulesText": "On Hit, apply 1 Paper Cut to the target (cap 2), expiring at their controller's next-turn Hide. On each actual Attack-card play, lose HP equal to stacks and remove 1 stack; continue only if conscious.",
       "flavorText": "The accordion folder has remembered that every fold is an edge.",
       "tags": [
         "Boss Arsenal",
@@ -42,7 +42,7 @@
         "Focus Value": "—",
         "Zone": "Mid",
         "Timing": "Boss Turn / scheduled Attack",
-        "Rules Text": "On Hit, apply 1 Paper Cut (max 2; until end of the target controller's next turn). On each actual Attack card play, that fighter loses HP equal to its stacks, then removes 1 stack; continue only if conscious.",
+        "Rules Text": "On Hit, apply 1 Paper Cut to the target (cap 2), expiring at their controller's next-turn Hide. On each actual Attack-card play, lose HP equal to stacks and remove 1 stack; continue only if conscious.",
         "Flavor Text": "The accordion folder has remembered that every fold is an edge.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -58,7 +58,7 @@
       "catalogId": "DDB-BAT-CORE-018",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "boss-arsenal-14-coffin-lid-chop",
@@ -117,7 +117,7 @@
       "catalogId": "DDB-BAT-CORE-005",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "boss-arsenal-16-black-gi-belt-crusher",
@@ -176,7 +176,7 @@
       "catalogId": "DDB-BAT-CORE-003",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "boss-techniques-10-boss-low-strike-1",
@@ -236,7 +236,7 @@
       "catalogId": "DDB-BAT-CORE-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "boss-techniques-4-boss-high-strike-3",
@@ -251,7 +251,7 @@
       "focusValue": "—",
       "zone": "High",
       "timing": "Boss Turn / scheduled Attack",
-      "rulesText": "A Defense card played against this strike gets -1 Guard (minimum 0). If no Defense card is played, this strike gets -1 Attack Power.",
+      "rulesText": "A Defense card played against this strike gets -1 Guard (floor 0). If no Defense card is played, this strike gets -1 Power.",
       "flavorText": "Raising a form into the fan only creates more forms.",
       "tags": [
         "Boss Arsenal",
@@ -279,7 +279,7 @@
         "Focus Value": "—",
         "Zone": "High",
         "Timing": "Boss Turn / scheduled Attack",
-        "Rules Text": "A Defense card played against this strike gets -1 Guard (minimum 0). If no Defense card is played, this strike gets -1 Attack Power.",
+        "Rules Text": "A Defense card played against this strike gets -1 Guard (floor 0). If no Defense card is played, this strike gets -1 Power.",
         "Flavor Text": "Raising a form into the fan only creates more forms.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -295,7 +295,7 @@
       "catalogId": "DDB-BAT-CORE-002",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "boss-techniques-7-boss-mid-strike-2",
@@ -354,7 +354,7 @@
       "catalogId": "DDB-BAT-CORE-013",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "boss-techniques-9-boss-mid-strike-4",
@@ -413,7 +413,7 @@
       "catalogId": "DDB-BAT-CORE-004",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "boss-arsenal-19-eight-count-body-blitz",
@@ -472,7 +472,7 @@
       "catalogId": "DDB-BAT-CORE-010",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "boss-techniques-3-boss-high-strike-2",
@@ -532,7 +532,7 @@
       "catalogId": "DDB-BAT-CORE-019",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "boss-techniques-11-boss-low-strike-2",
@@ -591,7 +591,7 @@
       "catalogId": "DDB-BAT-CORE-015",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "boss-arsenal-20-crater-maker-sweep",
@@ -650,7 +650,7 @@
       "catalogId": "DDB-BAT-CORE-006",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "boss-arsenal-13-thunderclap-shoulder",
@@ -709,7 +709,7 @@
       "catalogId": "DDB-BAT-CORE-020",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "boss-techniques-5-boss-high-strike-4",
@@ -768,7 +768,7 @@
       "catalogId": "DDB-BAT-CORE-016",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "boss-arsenal-15-railroad-roundhouse",
@@ -828,7 +828,7 @@
       "catalogId": "DDB-BAT-CORE-017",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "boss-arsenal-18-dragons-tax-kick",
@@ -843,13 +843,17 @@
       "focusValue": "—",
       "zone": "Low",
       "timing": "Boss Turn / scheduled Attack",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "rulesText": "On Hit, the target's next paid Market purchase this round costs +1 Focus after discounts. Minimum final cost 1. One surcharge per player from this card; paying it or reaching Honor removes it.",
+      "flavorText": "The meter charges for every minute your foot occupies municipal air.",
       "tags": [
-        "Revision pending"
+        "Boss Arsenal",
+        "Low",
+        "Market",
+        "Surcharge"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Economy Pressure",
+        "Purchase Timing"
       ],
       "stats": {
         "Attack Power": "3"
@@ -867,15 +871,15 @@
         "Focus Value": "—",
         "Zone": "Low",
         "Timing": "Boss Turn / scheduled Attack",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Rules Text": "On Hit, the target's next paid Market purchase this round costs +1 Focus after discounts. Minimum final cost 1. One surcharge per player from this card; paying it or reaching Honor removes it.",
+        "Flavor Text": "The meter charges for every minute your foot occupies municipal air.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
+        "Design Purpose": "Block the punt, buy before the Boss acts, pay one extra for the next purchase, or wait until Honor. The charge is visible and cannot multiply across copies.",
+        "Playtest Focus": "Only one additional Focus on one paid Market purchase. Combo learning, free acquisitions and future rounds are unaffected; it cannot stop cards already in hand from being played.",
+        "Trigger / Requirement": "ON HIT: PARKING SURCHARGE",
+        "Limit": "NEXT PAID MARKET PURCHASE / THIS ROUND",
         "Attack Power": "3"
       },
       "deck": "Boss Arsenal Deck",
@@ -883,7 +887,7 @@
       "catalogId": "DDB-BAT-CORE-008",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "boss-arsenal-17-kneequake-stampede",
@@ -942,7 +946,7 @@
       "catalogId": "DDB-BAT-CORE-014",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "boss-techniques-13-boss-low-strike-4",
@@ -1001,7 +1005,7 @@
       "catalogId": "DDB-BAT-CORE-009",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "boss-techniques-2-boss-high-strike-1",
@@ -1016,7 +1020,7 @@
       "focusValue": "—",
       "zone": "High",
       "timing": "Boss Turn / scheduled Attack",
-      "rulesText": "On Hit, apply Denied (max 1): the target controller's next positive printed Focus gain on their turn is reduced by 1, then remove it. Expires at the end of their next turn.",
+      "rulesText": "On Hit, apply Denied (cap 1) to the target. Their next positive own-turn printed Focus gain is reduced by 1, then the token is removed. Bonus Focus is unaffected. Expires at their controller's next-turn Hide.",
       "flavorText": "Approval has been placed just above your reach.",
       "tags": [
         "Boss Arsenal",
@@ -1044,7 +1048,7 @@
         "Focus Value": "—",
         "Zone": "High",
         "Timing": "Boss Turn / scheduled Attack",
-        "Rules Text": "On Hit, apply Denied (max 1): the target controller's next positive printed Focus gain on their turn is reduced by 1, then remove it. Expires at the end of their next turn.",
+        "Rules Text": "On Hit, apply Denied (cap 1) to the target. Their next positive own-turn printed Focus gain is reduced by 1, then the token is removed. Bonus Focus is unaffected. Expires at their controller's next-turn Hide.",
         "Flavor Text": "Approval has been placed just above your reach.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -1060,7 +1064,7 @@
       "catalogId": "DDB-BAT-CORE-007",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "boss-techniques-8-boss-mid-strike-3",
@@ -1119,7 +1123,7 @@
       "catalogId": "DDB-BAT-CORE-012",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "boss-techniques-12-boss-low-strike-3",
@@ -1178,7 +1182,7 @@
       "catalogId": "DDB-BAT-CORE-011",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     }
   ],
   "counts": {

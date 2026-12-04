@@ -16,7 +16,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Boss Setup / after a player plays a Kata",
-      "rulesText": "Stage Fit: Mini-Boss or Final Boss. After each player's first Kata play each round, the Boss gains 1 Barrier (max 3). These Barrier stacks expire at the next Honor.",
+      "rulesText": "Stage Fit: Mini-Boss or Final Boss. After each player's first Kata play each round resolves, this Boss gains 1 Barrier (cap 3). Use normal Barrier expiry at the end of its next Boss Turn.",
       "flavorText": "Every useful lesson becomes another sheet between you and the management.",
       "tags": [
         "Boss Profile",
@@ -47,7 +47,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Boss Setup / after a player plays a Kata",
-        "Rules Text": "Stage Fit: Mini-Boss or Final Boss. After each player's first Kata play each round, the Boss gains 1 Barrier (max 3). These Barrier stacks expire at the next Honor.",
+        "Rules Text": "Stage Fit: Mini-Boss or Final Boss. After each player's first Kata play each round resolves, this Boss gains 1 Barrier (cap 3). Use normal Barrier expiry at the end of its next Boss Turn.",
         "Flavor Text": "Every useful lesson becomes another sheet between you and the management.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -64,7 +64,7 @@
       "deck": "Boss Profile Deck",
       "catalogOrder": 1,
       "catalogId": "DDB-BPR-CORE-001",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "v20-boss-profile-005-captain-cone",
@@ -81,7 +81,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Boss Setup / second player Attack each round",
-      "rulesText": "Stage Fit: Rival. Each player's second Attack against this Boss each round gets -2 Attack Power on its first strike if it uses the same declared zone as their first.",
+      "rulesText": "Stage Fit: Rival. Each player's second Attack card against this Boss each round gets -2 Power on its first strike if its declared zone matches their first Attack's declared zone.",
       "flavorText": "The second vehicle in the same lane is a spiritual violation.",
       "tags": [
         "Boss Profile",
@@ -111,7 +111,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Boss Setup / second player Attack each round",
-        "Rules Text": "Stage Fit: Rival. Each player's second Attack against this Boss each round gets -2 Attack Power on its first strike if it uses the same declared zone as their first.",
+        "Rules Text": "Stage Fit: Rival. Each player's second Attack card against this Boss each round gets -2 Power on its first strike if its declared zone matches their first Attack's declared zone.",
         "Flavor Text": "The second vehicle in the same lane is a spiritual violation.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -128,7 +128,7 @@
       "deck": "Boss Profile Deck",
       "catalogOrder": 2,
       "catalogId": "DDB-BPR-CORE-002",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "v20-boss-profile-008-chairman-foldwell",
@@ -145,7 +145,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Boss Setup / first Boss Guard replacement each round",
-      "rulesText": "Stage Fit: Final Boss. The first time Boss Guard is replaced each round, the Boss's next Attack before the next Honor gets +2 Attack Power. Placing the first Guard is not a replacement.",
+      "rulesText": "Stage Fit: Final Boss. The first time one face-up Boss Defense replaces another each round, the next Boss Attack before Honor gets +2 Power on its first strike. Placing the first Guard does not qualify.",
       "flavorText": "A change in seating arrangements is always followed by an impact assessment.",
       "tags": [
         "Boss Profile",
@@ -175,7 +175,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Boss Setup / first Boss Guard replacement each round",
-        "Rules Text": "Stage Fit: Final Boss. The first time Boss Guard is replaced each round, the Boss's next Attack before the next Honor gets +2 Attack Power. Placing the first Guard is not a replacement.",
+        "Rules Text": "Stage Fit: Final Boss. The first time one face-up Boss Defense replaces another each round, the next Boss Attack before Honor gets +2 Power on its first strike. Placing the first Guard does not qualify.",
         "Flavor Text": "A change in seating arrangements is always followed by an impact assessment.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -192,7 +192,7 @@
       "deck": "Boss Profile Deck",
       "catalogOrder": 3,
       "catalogId": "DDB-BPR-CORE-003",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "boss-profile-deck-469-chief-inspector-buffer-keeper-of-the-wet-floor",
@@ -210,7 +210,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Boss Setup / after a player Flow Hit",
-        "Rules Text": "Stage Fit: Rival or Mini-Boss. Once per player per round, after their Flow Attack Hits this Boss, apply Wet Floor to that attacking fighter until the end of their controller's next turn.",
+        "Rules Text": "Stage Fit: Rival or Mini-Boss. Once per player per round, after their Flow Attack Hits this Boss, apply Wet Floor to the attacking fighter. It expires at their controller's next-turn Hide.",
         "Flavor Text": "Flowing movement has been classified as an unauthorized liquid.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -237,7 +237,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Boss Setup / after a player Flow Hit",
-      "rulesText": "Stage Fit: Rival or Mini-Boss. Once per player per round, after their Flow Attack Hits this Boss, apply Wet Floor to that attacking fighter until the end of their controller's next turn.",
+      "rulesText": "Stage Fit: Rival or Mini-Boss. Once per player per round, after their Flow Attack Hits this Boss, apply Wet Floor to the attacking fighter. It expires at their controller's next-turn Hide.",
       "flavorText": "Flowing movement has been classified as an unauthorized liquid.",
       "tags": [
         "Boss Profile",
@@ -257,7 +257,7 @@
       "catalogId": "DDB-BPR-CORE-004",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "v20-boss-profile-001-director-clipwell",
@@ -274,7 +274,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Boss Setup / after the third player Attack each round",
-      "rulesText": "Stage Fit: Rival or Mini-Boss. After the third Attack card played against this Boss each round resolves, apply Stapled (Mid) to its attacker until the end of their controller's next turn. Once per round.",
+      "rulesText": "Stage Fit: Rival or Mini-Boss. After the third player Attack card against this Boss each round resolves, apply Stapled (Mid) to that attacker. Once per round; expires at their controller's next-turn Hide.",
       "flavorText": "The first two forms are acknowledgments. The third is attached to you.",
       "tags": [
         "Boss Profile",
@@ -305,7 +305,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Boss Setup / after the third player Attack each round",
-        "Rules Text": "Stage Fit: Rival or Mini-Boss. After the third Attack card played against this Boss each round resolves, apply Stapled (Mid) to its attacker until the end of their controller's next turn. Once per round.",
+        "Rules Text": "Stage Fit: Rival or Mini-Boss. After the third player Attack card against this Boss each round resolves, apply Stapled (Mid) to that attacker. Once per round; expires at their controller's next-turn Hide.",
         "Flavor Text": "The first two forms are acknowledgments. The third is attached to you.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -322,7 +322,7 @@
       "deck": "Boss Profile Deck",
       "catalogOrder": 5,
       "catalogId": "DDB-BPR-CORE-005",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "v20-boss-profile-004-lord-leasehold",
@@ -339,7 +339,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Boss Setup / each Boss Attack",
-      "rulesText": "Stage Fit: Mini-Boss. Boss Attacks get +1 Attack Power against a fighter with at least 3 permanent Equipment cards equipped. This bonus is never greater than +1.",
+      "rulesText": "Stage Fit: Mini-Boss. Boss Attacks get +1 Power against a fighter with at least 3 permanent Equipment cards equipped. Maximum +1 from this rule per strike.",
       "flavorText": "Every occupied slot has been rezoned as a premium commercial unit.",
       "tags": [
         "Boss Profile",
@@ -369,7 +369,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Boss Setup / each Boss Attack",
-        "Rules Text": "Stage Fit: Mini-Boss. Boss Attacks get +1 Attack Power against a fighter with at least 3 permanent Equipment cards equipped. This bonus is never greater than +1.",
+        "Rules Text": "Stage Fit: Mini-Boss. Boss Attacks get +1 Power against a fighter with at least 3 permanent Equipment cards equipped. Maximum +1 from this rule per strike.",
         "Flavor Text": "Every occupied slot has been rezoned as a premium commercial unit.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -386,7 +386,7 @@
       "deck": "Boss Profile Deck",
       "catalogOrder": 6,
       "catalogId": "DDB-BPR-CORE-006",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "boss-profile-deck-470-madam-misdemeanor-leaseholder-of-the-unlicensed-trolley",
@@ -404,7 +404,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Boss Setup / each Boss Attack",
-        "Rules Text": "Stage Fit: Final Boss. A Boss Attack gets +1 Attack Power if its target's controller paid at least 5 Focus for a single Market purchase this round. Maximum +1 per strike.",
+        "Rules Text": "Stage Fit: Final Boss. Boss Attacks get +1 Power against a fighter whose controller paid at least 5 Focus for one Market purchase this round. Maximum +1 from this rule per strike.",
         "Flavor Text": "She can hear an expensive trolley wheel from three departments away.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -431,7 +431,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Boss Setup / each Boss Attack",
-      "rulesText": "Stage Fit: Final Boss. A Boss Attack gets +1 Attack Power if its target's controller paid at least 5 Focus for a single Market purchase this round. Maximum +1 per strike.",
+      "rulesText": "Stage Fit: Final Boss. Boss Attacks get +1 Power against a fighter whose controller paid at least 5 Focus for one Market purchase this round. Maximum +1 from this rule per strike.",
       "flavorText": "She can hear an expensive trolley wheel from three departments away.",
       "tags": [
         "Boss Profile",
@@ -450,7 +450,7 @@
       "catalogId": "DDB-BPR-CORE-007",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "v20-boss-profile-007-sister-cinder",
@@ -467,7 +467,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Boss Setup / after a Defense Blocks a Boss Attack",
-      "rulesText": "Stage Fit: Mini-Boss. Once per player per round, after a Defense they played Blocks a Boss Attack, apply 1 Scorch to that defending fighter (max 3 stacks; two future Honor ticks).",
+      "rulesText": "Stage Fit: Mini-Boss. Once per player per round, after a Defense they played Blocks a Boss Attack, apply 1 Scorch to that defending fighter (cap 3; two future Honor ticks).",
       "flavorText": "The injunction is fireproof. Your copy is not.",
       "tags": [
         "Boss Profile",
@@ -497,7 +497,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Boss Setup / after a Defense Blocks a Boss Attack",
-        "Rules Text": "Stage Fit: Mini-Boss. Once per player per round, after a Defense they played Blocks a Boss Attack, apply 1 Scorch to that defending fighter (max 3 stacks; two future Honor ticks).",
+        "Rules Text": "Stage Fit: Mini-Boss. Once per player per round, after a Defense they played Blocks a Boss Attack, apply 1 Scorch to that defending fighter (cap 3; two future Honor ticks).",
         "Flavor Text": "The injunction is fireproof. Your copy is not.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -514,7 +514,7 @@
       "deck": "Boss Profile Deck",
       "catalogOrder": 8,
       "catalogId": "DDB-BPR-CORE-008",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "v20-boss-profile-003-snack-fu-5000",
@@ -531,7 +531,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Boss Setup / after a heavy actual Hit",
-      "rulesText": "Stage Fit: Rival. Once per round, after one strike deals at least 3 actual HP loss to this Boss, it loses 1 more HP as direct damage and discards its face-up Boss Guard, if any.",
+      "rulesText": "Stage Fit: Rival. Once per round, after one player strike deals at least 3 actual HP damage to this Boss, it loses 1 more HP directly and discards its face-up Boss Guard, if any.",
       "flavorText": "Refund denied. Machine rocked. Refund reconsidered.",
       "tags": [
         "Boss Profile",
@@ -561,7 +561,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Boss Setup / after a heavy actual Hit",
-        "Rules Text": "Stage Fit: Rival. Once per round, after one strike deals at least 3 actual HP loss to this Boss, it loses 1 more HP as direct damage and discards its face-up Boss Guard, if any.",
+        "Rules Text": "Stage Fit: Rival. Once per round, after one player strike deals at least 3 actual HP damage to this Boss, it loses 1 more HP directly and discards its face-up Boss Guard, if any.",
         "Flavor Text": "Refund denied. Machine rocked. Refund reconsidered.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -578,7 +578,7 @@
       "deck": "Boss Profile Deck",
       "catalogOrder": 9,
       "catalogId": "DDB-BPR-CORE-009",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "v20-boss-profile-006-warranty-void",
@@ -595,7 +595,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Boss Setup / first Blocked Boss Attack each round",
-      "rulesText": "Stage Fit: Final Boss. The first time a Boss Attack is Blocked each round, its next Boss Attack before the next Honor gains Piercing 2. The Blocked Attack gains nothing.",
+      "rulesText": "Stage Fit: Final Boss. The first time a Boss Attack is Blocked each round, the next Boss Attack before Honor gains Piercing 2 on its first strike. The Blocked Attack gains nothing.",
       "flavorText": "It has learned from its mistake. The replacement part is your problem.",
       "tags": [
         "Boss Profile",
@@ -625,7 +625,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Boss Setup / first Blocked Boss Attack each round",
-        "Rules Text": "Stage Fit: Final Boss. The first time a Boss Attack is Blocked each round, its next Boss Attack before the next Honor gains Piercing 2. The Blocked Attack gains nothing.",
+        "Rules Text": "Stage Fit: Final Boss. The first time a Boss Attack is Blocked each round, the next Boss Attack before Honor gains Piercing 2 on its first strike. The Blocked Attack gains nothing.",
         "Flavor Text": "It has learned from its mistake. The replacement part is your problem.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -642,7 +642,7 @@
       "deck": "Boss Profile Deck",
       "catalogOrder": 10,
       "catalogId": "DDB-BPR-CORE-010",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     }
   ],
   "counts": {

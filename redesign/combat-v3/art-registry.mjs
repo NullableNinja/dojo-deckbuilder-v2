@@ -10,7 +10,7 @@ export function applyAcceptedArt(c){
  if(!entry||entry.modelArtIdentity!==modelArtIdentity(c))return c;
  const raw=path.join(root,'redesign/full-library/art',entry.artFile);
  if(!fs.existsSync(raw)||createHash('sha256').update(fs.readFileSync(raw)).digest('hex')!==entry.rawSha256)throw Error('Accepted art missing or changed: '+c.sourceCatalogId);
- return {...c,artFile:entry.artFile,artNeedsRevision:false,artReused:false,approvedPrototype:false,artAcceptance:entry.inspection,artSource:entry.method??'included image_gen',artVersion:entry.artFile};
+ return {...c,artFile:entry.artFile,artNeedsRevision:false,artReused:/reviewed existing|retained/i.test(entry.method??entry.artFile),approvedPrototype:false,artAcceptance:entry.inspection,artSource:entry.method??'included image_gen',artVersion:entry.artFile};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const value=key=>process.argv.find(x=>x.startsWith('--'+key+'='))?.slice(key.length+3);

@@ -1,0 +1,12 @@
+{
+  "id": "DDB-DEF-CORE-015",
+  "key": "d015",
+  "ref": "015",
+  "source": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-dae0564e-dda1-416c-a9e0-1115068c9f1a.png",
+  "inspection": "Compared to original: faces, adult scale, pivot, Bob and wheeled table retained. Corrected source's stray chest palm, leaving Alice with exactly two arms/hands: outstretched left and right on tabletop. One blank express envelope between existing arrow tabs supports the Rush Order transfer.",
+  "catalogId": "DDB-DEF-CORE-015",
+  "file": "ddb-def-core-015__art-v2.png",
+  "prompt": "Precise-object-edit of the supplied approved Paper-Fu Defense image. Preserve exact adult Alice/Bob identities, white-and-iris eyes, scale, hair, expressions, costumes, all established poses, paper/felt folds, palette, grain and heavy soft shadows. Same genuine alpha-transparent 4:3 canvas. No text, UI, frame, haze or decorative stage. Correct ONE source anatomy error: remove the stray floating hand/palm in front of Alice's chest. Keep her natural outstretched left arm and left hand on the far left, and her natural right arm with right hand on the tabletop: exactly TWO arms and TWO hands total. Preserve her face, torso, pivoting legs, pose and clothing. Also add one small closed blank ivory express envelope resting between the two existing tabletop paper arrow tabs, slightly toward Alice's side, to suggest transferring Rush Order. Keep Bob and the wheeled table unchanged. No extra hands, limbs, writing, or new props beyond that one envelope.",
+  "reference": "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/defenses/art/015-art-v1.png",
+  "generator": "included image_gen reference edit"
+}

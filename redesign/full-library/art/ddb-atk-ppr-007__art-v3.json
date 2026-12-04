@@ -1,0 +1,13 @@
+{
+  "key": "p007v3",
+  "id": "DDB-ATK-PPR-007",
+  "version": 3,
+  "ref": "p007",
+  "source": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-a7885f89-2e79-443d-ba0e-4a064c7a906e.png",
+  "inspection": "Compared with the approved original and held v2: clean empty alpha restored above and around the dummy, with no gray background strip. Alice, pose, folds, dummy and copier preserved. Ivory physical motion ticks replace the bolt; one blank clipped rejection slip is added. Accepted v3; v2 remains held.",
+  "catalogId": "DDB-ATK-PPR-007",
+  "file": "ddb-atk-ppr-007__art-v3.png",
+  "prompt": "Precise-object-edit of this ORIGINAL approved Photocopier Jam art. Preserve every character, adult proportion, face, iris-and-white eyes, pose, Alice costume, paper dummy, copier, jammed blank folded form, lighting, material grain and soft object shadows. Only replace the tiny yellow lightning bolt near the dummy shoulder with three short ivory paper motion ticks, and attach one small blank ivory slip with a tiny brass clip above the copier's top drawer. IMPORTANT: the complete empty area around and above the characters must be genuine zero-alpha transparency. Do not introduce any gray haze, fog, glow, rectangular panel, colored matte or background gradient. Preserve only the existing compact contact shadows under solid props. No writing, UI, card frame, new limbs, extra stage or changed expressions. Same 4:3 transparent PNG, exact approved paper/felt look.",
+  "reference": "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/attacks/art/p007-art-v1.png",
+  "generator": "included image_gen reference edit"
+}

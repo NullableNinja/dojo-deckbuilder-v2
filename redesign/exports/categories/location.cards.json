@@ -14,13 +14,17 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "On Reveal / Ongoing",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "rulesText": "On Reveal: Each player may discard 1 Junk from hand to draw 1 card. Ongoing: Each player's first paid Market purchase here after promoting during their current turn costs 2 less Focus, minimum 1. Scene Change: After the second purchase discounted by this Location here.",
+      "flavorText": "A new belt comes with an aggressively temporary discount.",
       "tags": [
-        "Revision pending"
+        "Location",
+        "Promotion",
+        "Market",
+        "Junk"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Progression",
+        "Economy"
       ],
       "stats": {
         "Intensity": "2"
@@ -38,15 +42,15 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "On Reveal / Ongoing",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Rules Text": "On Reveal: Each player may discard 1 Junk from hand to draw 1 card. Ongoing: Each player's first paid Market purchase here after promoting during their current turn costs 2 less Focus, minimum 1. Scene Change: After the second purchase discounted by this Location here.",
+        "Flavor Text": "A new belt comes with an aggressively temporary discount.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
+        "Design Purpose": "Promote before buying during Ascend to claim the certification discount, retaining enough Focus for the desired card.",
+        "Playtest Focus": "No promotion means no discount. Buying before promotion cannot be refunded afterward.",
+        "Trigger / Requirement": "CERTIFY / BUY",
+        "Limit": "FIRST PURCHASE AFTER PROMOTION / TURN",
         "Intensity": "2"
       },
       "deck": "Location Deck",
@@ -54,7 +58,7 @@
       "catalogId": "DDB-LOC-CORE-004",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-20-underground-fight-club",
@@ -69,7 +73,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing / Scene Change",
-      "rulesText": "Ongoing: After each player's first Attack here each turn, if its first strike was Blocked and its target has 3+ permanent Equipment, that target loses 1 HP directly. Scene Change: After the second HP loss from this effect here.",
+      "rulesText": "Ongoing: After your first Attack here each own turn, if its first strike was Blocked and its surviving target has at least 3 permanent items equipped, that target loses 1 HP directly. Scene Change: After the second HP loss caused by this effect here.",
       "flavorText": "You brought three attachments to a one-form disciplinary hearing.",
       "tags": [
         "Location",
@@ -97,7 +101,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing / Scene Change",
-        "Rules Text": "Ongoing: After each player's first Attack here each turn, if its first strike was Blocked and its target has 3+ permanent Equipment, that target loses 1 HP directly. Scene Change: After the second HP loss from this effect here.",
+        "Rules Text": "Ongoing: After your first Attack here each own turn, if its first strike was Blocked and its surviving target has at least 3 permanent items equipped, that target loses 1 HP directly. Scene Change: After the second HP loss caused by this effect here.",
         "Flavor Text": "You brought three attachments to a one-form disciplinary hearing.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -113,7 +117,7 @@
       "catalogId": "DDB-LOC-CORE-050",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "location-deck-607-after-hours-equipment-cage",
@@ -131,7 +135,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "On Reveal / Ongoing / Scene Change",
-        "Rules Text": "On Reveal: Each player may ready 1 Gear on their active fighter. Ongoing: Each player gains 1 Focus after their first Equipment exhaust cost here on their turn each round. Scene Change: After the third Equipment exhaust cost paid here.",
+        "Rules Text": "On Reveal: Each player may ready 1 exhausted Gear on their active fighter. Ongoing: After each player's first Equipment exhaust cost here on their own turn each round, gain 1 Focus. Scene Change: After the third Equipment exhaust cost paid here; finish its action first.",
         "Flavor Text": "The cage is locked. The checkout clipboard is not.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -155,7 +159,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "On Reveal / Ongoing / Scene Change",
-      "rulesText": "On Reveal: Each player may ready 1 Gear on their active fighter. Ongoing: Each player gains 1 Focus after their first Equipment exhaust cost here on their turn each round. Scene Change: After the third Equipment exhaust cost paid here.",
+      "rulesText": "On Reveal: Each player may ready 1 exhausted Gear on their active fighter. Ongoing: After each player's first Equipment exhaust cost here on their own turn each round, gain 1 Focus. Scene Change: After the third Equipment exhaust cost paid here; finish its action first.",
       "flavorText": "The cage is locked. The checkout clipboard is not.",
       "tags": [
         "Location",
@@ -172,7 +176,7 @@
       "catalogId": "DDB-LOC-CORE-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "paper-fu-proposal-ddb-loc-ppr-003",
@@ -190,19 +194,20 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "On Reveal / Ongoing",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Rules Text": "On Reveal: Each player may inspect up to 2 deck cards, return up to 1 to the top and bottom the rest. Ongoing: After your first actual Junk destruction here each round, you may draw 1 card, then discard 1 card.",
+        "Flavor Text": "The dust is ancient. The retention policy is older.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
+        "Design Purpose": "Sort a small available packet, then turn a real Junk destruction into a one-card filter without changing the meaning of Ink Blot.",
+        "Playtest Focus": "Inspection does not reshuffle or draw, and a Junk discard alone earns no archive reward.",
+        "Trigger / Requirement": "KEEP THE USEFUL RECORD",
+        "Limit": "ONE DESTRUCTION REWARD / ROUND",
         "Intensity": "2"
       },
       "buildPaths": [
-        "Revision pending"
+        "Deck Thinning",
+        "Deck Control"
       ],
       "rulesVersion": "v2.3",
       "name": "Archive Basement",
@@ -213,10 +218,14 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "On Reveal / Ongoing",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "rulesText": "On Reveal: Each player may inspect up to 2 deck cards, return up to 1 to the top and bottom the rest. Ongoing: After your first actual Junk destruction here each round, you may draw 1 card, then discard 1 card.",
+      "flavorText": "The dust is ancient. The retention policy is older.",
       "tags": [
-        "Revision pending"
+        "Location",
+        "Inspect",
+        "Junk",
+        "Destroy",
+        "Cycle"
       ],
       "stats": {
         "Intensity": "2"
@@ -227,7 +236,7 @@
       "catalogId": "DDB-LOC-PPR-003",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-4-tournament-mat",
@@ -242,7 +251,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing / Scene Change",
-      "rulesText": "Ongoing: Each player's first Attack here each turn may take -2 Attack Power on its first strike to ignore all matching Armor DEF for that strike. Scene Change: After a strike that ignored 3+ Armor DEF this way Hits.",
+      "rulesText": "Ongoing: Before Reactions on your first Attack here each own turn, you may take −2 first-strike Power to ignore all matching Armor DEF for that strike. Scene Change: After such a strike ignores at least 3 Armor DEF and Hits.",
       "flavorText": "The inspector needs less force and considerably more access.",
       "tags": [
         "Location",
@@ -270,7 +279,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing / Scene Change",
-        "Rules Text": "Ongoing: Each player's first Attack here each turn may take -2 Attack Power on its first strike to ignore all matching Armor DEF for that strike. Scene Change: After a strike that ignored 3+ Armor DEF this way Hits.",
+        "Rules Text": "Ongoing: Before Reactions on your first Attack here each own turn, you may take −2 first-strike Power to ignore all matching Armor DEF for that strike. Scene Change: After such a strike ignores at least 3 Armor DEF and Hits.",
         "Flavor Text": "The inspector needs less force and considerably more access.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -286,7 +295,7 @@
       "catalogId": "DDB-LOC-CORE-047",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "location-deck-479-unattended-folding-chair-warehouse",
@@ -304,7 +313,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "On Reveal / Ongoing / Scene Change",
-        "Rules Text": "On Reveal: Each player may exhaust 1 ready Armor on their active fighter to draw 1 card. Ongoing: Once during Yell, a player may discard 1 card to ready 1 exhausted Equipment on their active fighter. Scene Change: After the second ready outside Initiate here.",
+        "Rules Text": "On Reveal: Each player may exhaust 1 ready Armor on their active fighter to draw 1 card. Ongoing: Once during your Yell, discard 1 hand card to ready 1 exhausted equipped item. Scene Change: After the second actual ready outside Initiate here.",
         "Flavor Text": "Every chair has two states. Neither is officially a weapon rack.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -328,7 +337,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "On Reveal / Ongoing / Scene Change",
-      "rulesText": "On Reveal: Each player may exhaust 1 ready Armor on their active fighter to draw 1 card. Ongoing: Once during Yell, a player may discard 1 card to ready 1 exhausted Equipment on their active fighter. Scene Change: After the second ready outside Initiate here.",
+      "rulesText": "On Reveal: Each player may exhaust 1 ready Armor on their active fighter to draw 1 card. Ongoing: Once during your Yell, discard 1 hand card to ready 1 exhausted equipped item. Scene Change: After the second actual ready outside Initiate here.",
       "flavorText": "Every chair has two states. Neither is officially a weapon rack.",
       "tags": [
         "Location",
@@ -346,7 +355,7 @@
       "catalogId": "DDB-LOC-CORE-049",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-19-moonlit-bamboo-grove",
@@ -361,7 +370,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing",
-      "rulesText": "Ongoing: Each player's first Attack here against an unarmored zone each Yell gets +1 Attack Power on its first strike if another Attack they played against that opponent was Blocked earlier that Yell.",
+      "rulesText": "Ongoing: Each player's first Attack here against an unarmored zone each Yell gets +1 Attack Power on its first strike if a different Attack card they played against that same fighter was Blocked earlier that Yell. Scene Change: After the second first strike boosted by this effect Hits here.",
       "flavorText": "The partition was load-bearing only for your confidence.",
       "tags": [
         "Location",
@@ -389,7 +398,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing",
-        "Rules Text": "Ongoing: Each player's first Attack here against an unarmored zone each Yell gets +1 Attack Power on its first strike if another Attack they played against that opponent was Blocked earlier that Yell.",
+        "Rules Text": "Ongoing: Each player's first Attack here against an unarmored zone each Yell gets +1 Attack Power on its first strike if a different Attack card they played against that same fighter was Blocked earlier that Yell. Scene Change: After the second first strike boosted by this effect Hits here.",
         "Flavor Text": "The partition was load-bearing only for your confidence.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -405,7 +414,7 @@
       "catalogId": "DDB-LOC-CORE-029",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-31-haunted-dojo",
@@ -420,7 +429,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing / Scene Change",
-      "rulesText": "Ongoing: Once during Yell, a player whose active fighter has 2+ HP may lose 1 HP and destroy 1 Junk from hand: draw 2 cards. Scene Change: After the third Junk is destroyed here.",
+      "rulesText": "Ongoing: Once during their Yell, a player whose active fighter has at least 2 HP may lose 1 HP and destroy 1 Junk from hand to draw 2 cards. Scene Change: After the third Junk is destroyed here.",
       "flavorText": "Your childhood embarrassment has been waiting in cubby seven.",
       "tags": [
         "Location",
@@ -449,7 +458,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing / Scene Change",
-        "Rules Text": "Ongoing: Once during Yell, a player whose active fighter has 2+ HP may lose 1 HP and destroy 1 Junk from hand: draw 2 cards. Scene Change: After the third Junk is destroyed here.",
+        "Rules Text": "Ongoing: Once during their Yell, a player whose active fighter has at least 2 HP may lose 1 HP and destroy 1 Junk from hand to draw 2 cards. Scene Change: After the third Junk is destroyed here.",
         "Flavor Text": "Your childhood embarrassment has been waiting in cubby seven.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -465,7 +474,7 @@
       "catalogId": "DDB-LOC-CORE-022",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "location-deck-476-belt-testing-annex-room-4",
@@ -483,7 +492,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "On Reveal / Ongoing / Scene Change",
-        "Rules Text": "On Reveal: Place High, Mid and Low markers here. Ongoing: At Attack declaration, remove its zone's marker, if present, for +1 Attack Power on its first strike. Scene Change: After the strike that removes the last marker resolves.",
+        "Rules Text": "On Reveal: Place one High, one Mid and one Low marker here. Ongoing: At each legal Attack declaration, remove its zone's marker if present for +1 Attack Power on its first strike. Scene Change: After the Attack that removes the last marker finishes.",
         "Flavor Text": "All three stations must be broken in a professional manner.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -507,7 +516,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "On Reveal / Ongoing / Scene Change",
-      "rulesText": "On Reveal: Place High, Mid and Low markers here. Ongoing: At Attack declaration, remove its zone's marker, if present, for +1 Attack Power on its first strike. Scene Change: After the strike that removes the last marker resolves.",
+      "rulesText": "On Reveal: Place one High, one Mid and one Low marker here. Ongoing: At each legal Attack declaration, remove its zone's marker if present for +1 Attack Power on its first strike. Scene Change: After the Attack that removes the last marker finishes.",
       "flavorText": "All three stations must be broken in a professional manner.",
       "tags": [
         "Location",
@@ -524,7 +533,7 @@
       "catalogId": "DDB-LOC-CORE-006",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "paper-fu-proposal-ddb-loc-ppr-002",
@@ -542,19 +551,20 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "On Reveal / Ongoing",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Rules Text": "On Reveal: Remove 1 Scorch from each active fighter. Ongoing: Once during your Yell, discard 1 card to remove Wet Floor or all Ink Blot from yourself; draw 1 card only if a token was actually removed.",
+        "Flavor Text": "The faucet is running. The incident report is not waterproof.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
+        "Design Purpose": "Spend a hand card to clear one relevant condition and replace the card, choosing mobility or recovery access when both are compromised.",
+        "Playtest Focus": "A rinse cannot remove both named conditions, and discarding without an actual removal produces no draw.",
+        "Trigger / Requirement": "RINSE THE INCIDENT OFF",
+        "Limit": "ONE RINSE / YELL",
         "Intensity": "2"
       },
       "buildPaths": [
-        "Revision pending"
+        "Status Answer",
+        "Cycling"
       ],
       "rulesVersion": "v2.3",
       "name": "Break Room Sink",
@@ -565,10 +575,14 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "On Reveal / Ongoing",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "rulesText": "On Reveal: Remove 1 Scorch from each active fighter. Ongoing: Once during your Yell, discard 1 card to remove Wet Floor or all Ink Blot from yourself; draw 1 card only if a token was actually removed.",
+      "flavorText": "The faucet is running. The incident report is not waterproof.",
       "tags": [
-        "Revision pending"
+        "Location",
+        "Scorch",
+        "Wet Floor",
+        "Ink Blot",
+        "Cycle"
       ],
       "stats": {
         "Intensity": "2"
@@ -579,7 +593,7 @@
       "catalogId": "DDB-LOC-PPR-002",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-35-warehouse-after-hours",
@@ -594,7 +608,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing",
-      "rulesText": "Ongoing: Once during Yell, a player may exhaust a ready two-handed Weapon on their active fighter and set aside 1 Attack from hand: draw 1 card. Add that Attack to their new hand after this turn's Hide draw.",
+      "rulesText": "Ongoing: Once during your Yell, exhaust 1 ready two-Hand Weapon and set aside 1 Attack from hand to draw 1 card. Return that exact Attack after this Hide’s normal hand draw.",
       "flavorText": "Oversize attacks are delivered in the next available hand.",
       "tags": [
         "Location",
@@ -623,7 +637,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing",
-        "Rules Text": "Ongoing: Once during Yell, a player may exhaust a ready two-handed Weapon on their active fighter and set aside 1 Attack from hand: draw 1 card. Add that Attack to their new hand after this turn's Hide draw.",
+        "Rules Text": "Ongoing: Once during your Yell, exhaust 1 ready two-Hand Weapon and set aside 1 Attack from hand to draw 1 card. Return that exact Attack after this Hide’s normal hand draw.",
         "Flavor Text": "Oversize attacks are delivered in the next available hand.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -639,7 +653,7 @@
       "catalogId": "DDB-LOC-CORE-052",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-8-mall-food-court",
@@ -654,7 +668,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing",
-      "rulesText": "Ongoing: Once on their turn, after a Consumable they used returns to supply, a player may put 1 Attack from their discard pile on the bottom of their deck. If they do, draw 1 card.",
+      "rulesText": "Ongoing: Once on their own turn, after a Consumable they used returns to Supply, a player may move 1 Attack from their discard pile to their deck bottom; if they do, draw 1 card. Scene Change: After the second Attack moved this way here.",
       "flavorText": "Return your tray. Retrieve your next questionable decision.",
       "tags": [
         "Location",
@@ -682,7 +696,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing",
-        "Rules Text": "Ongoing: Once on their turn, after a Consumable they used returns to supply, a player may put 1 Attack from their discard pile on the bottom of their deck. If they do, draw 1 card.",
+        "Rules Text": "Ongoing: Once on their own turn, after a Consumable they used returns to Supply, a player may move 1 Attack from their discard pile to their deck bottom; if they do, draw 1 card. Scene Change: After the second Attack moved this way here.",
         "Flavor Text": "Return your tray. Retrieve your next questionable decision.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -698,7 +712,7 @@
       "catalogId": "DDB-LOC-CORE-027",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-32-strip-mall-mcdojo",
@@ -713,7 +727,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing / Scene Change",
-      "rulesText": "Ongoing: Each player's first Kata here during their Yell may gain 1 extra Focus instead of resolving its rules text. Choose when playing it; pay its costs normally. Scene Change: After the third Kata skips its rules this way here.",
+      "rulesText": "Ongoing: When you play your first Kata here during your Yell, you may skip its effect to gain 1 bonus Focus. Pay its mandatory costs and gain its normal printed Focus. Scene Change: After three Katas skip their effects this way.",
       "flavorText": "Same certificate. Dramatically less curriculum.",
       "tags": [
         "Location",
@@ -741,7 +755,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing / Scene Change",
-        "Rules Text": "Ongoing: Each player's first Kata here during their Yell may gain 1 extra Focus instead of resolving its rules text. Choose when playing it; pay its costs normally. Scene Change: After the third Kata skips its rules this way here.",
+        "Rules Text": "Ongoing: When you play your first Kata here during your Yell, you may skip its effect to gain 1 bonus Focus. Pay its mandatory costs and gain its normal printed Focus. Scene Change: After three Katas skip their effects this way.",
         "Flavor Text": "Same certificate. Dramatically less curriculum.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -757,7 +771,7 @@
       "catalogId": "DDB-LOC-CORE-044",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "location-deck-480-local-access-television-studio",
@@ -775,7 +789,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing / Scene Change",
-        "Rules Text": "Ongoing: Once per turn, after a player's Attack announced as a legal learned Combo final step is Blocked here, they may draw 2 cards, then discard 1. Scene Change: After a learned Combo's final strike deals 3+ HP here.",
+        "Rules Text": "Ongoing: Once per turn after a player's legally announced learned Combo finishing Attack resolves here, if its first strike was Blocked, they may draw 2 cards then discard 1 hand card if able. Scene Change: After a legally announced learned Combo finishing Attack's first strike deals at least 3 actual HP loss here.",
         "Flavor Text": "The successful take is evidence. The failed take is training material.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -799,7 +813,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing / Scene Change",
-      "rulesText": "Ongoing: Once per turn, after a player's Attack announced as a legal learned Combo final step is Blocked here, they may draw 2 cards, then discard 1. Scene Change: After a learned Combo's final strike deals 3+ HP here.",
+      "rulesText": "Ongoing: Once per turn after a player's legally announced learned Combo finishing Attack resolves here, if its first strike was Blocked, they may draw 2 cards then discard 1 hand card if able. Scene Change: After a legally announced learned Combo finishing Attack's first strike deals at least 3 actual HP loss here.",
       "flavorText": "The successful take is evidence. The failed take is training material.",
       "tags": [
         "Location",
@@ -816,7 +830,7 @@
       "catalogId": "DDB-LOC-CORE-025",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-25-concrete-stairwell",
@@ -831,7 +845,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing / Scene Change",
-      "rulesText": "Ongoing: A player's third Attack here against one opponent in a Yell gets +2 Attack Power on its first strike if those three Attacks were High, Mid, then Low. Scene Change: After such a Low strike Hits.",
+      "rulesText": "Ongoing: A player's third Attack card here against the same fighter during their Yell gets +2 Attack Power on its first strike if those first three cards used High, Mid, then Low. Scene Change: After that boosted Low first strike Hits.",
       "flavorText": "Management is on the top floor. Resolution is downstairs.",
       "tags": [
         "Location",
@@ -860,7 +874,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing / Scene Change",
-        "Rules Text": "Ongoing: A player's third Attack here against one opponent in a Yell gets +2 Attack Power on its first strike if those three Attacks were High, Mid, then Low. Scene Change: After such a Low strike Hits.",
+        "Rules Text": "Ongoing: A player's third Attack card here against the same fighter during their Yell gets +2 Attack Power on its first strike if those first three cards used High, Mid, then Low. Scene Change: After that boosted Low first strike Hits.",
         "Flavor Text": "Management is on the top floor. Resolution is downstairs.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -876,7 +890,7 @@
       "catalogId": "DDB-LOC-CORE-009",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-15-corporate-conference-room",
@@ -891,7 +905,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "On Reveal / Ongoing / Scene Change",
-      "rulesText": "On Reveal: Each player secretly chooses High, Mid or Low, then all reveal. Ongoing: Their first Attack here in that zone each turn gains Piercing 2 on its first strike. Scene Change: After Attacks have Hit in all three zones here.",
+      "rulesText": "On Reveal: Each player secretly chooses High, Mid or Low; reveal all choices together. Ongoing: Each player's first Attack here in their chosen zone each turn gains Piercing 2 on its first strike. Scene Change: After actual Hits have occurred in all three zones here.",
       "flavorText": "Everyone brought an agenda. Only the ankles were surprised.",
       "tags": [
         "Location",
@@ -919,7 +933,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "On Reveal / Ongoing / Scene Change",
-        "Rules Text": "On Reveal: Each player secretly chooses High, Mid or Low, then all reveal. Ongoing: Their first Attack here in that zone each turn gains Piercing 2 on its first strike. Scene Change: After Attacks have Hit in all three zones here.",
+        "Rules Text": "On Reveal: Each player secretly chooses High, Mid or Low; reveal all choices together. Ongoing: Each player's first Attack here in their chosen zone each turn gains Piercing 2 on its first strike. Scene Change: After actual Hits have occurred in all three zones here.",
         "Flavor Text": "Everyone brought an agenda. Only the ankles were surprised.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -935,7 +949,7 @@
       "catalogId": "DDB-LOC-CORE-011",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "location-deck-477-department-lobby-during-a-fire-drill",
@@ -953,7 +967,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing / Scene Change",
-        "Rules Text": "Ongoing: Each player's first Attack here during their Yell gains Flow if they Equipped Equipment or used a Consumable earlier this turn. Scene Change: After any player resolves their third Attack card here in one Yell.",
+        "Rules Text": "Ongoing: Each player's first Attack here during their Yell gains Flow if they legally Equipped Equipment or used a Consumable earlier this turn. Scene Change: After any player's third Attack card here in one Yell resolves.",
         "Flavor Text": "Take only essentials. The office has defined all staplers as essential.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -977,7 +991,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing / Scene Change",
-      "rulesText": "Ongoing: Each player's first Attack here during their Yell gains Flow if they Equipped Equipment or used a Consumable earlier this turn. Scene Change: After any player resolves their third Attack card here in one Yell.",
+      "rulesText": "Ongoing: Each player's first Attack here during their Yell gains Flow if they legally Equipped Equipment or used a Consumable earlier this turn. Scene Change: After any player's third Attack card here in one Yell resolves.",
       "flavorText": "Take only essentials. The office has defined all staplers as essential.",
       "tags": [
         "Location",
@@ -994,7 +1008,7 @@
       "catalogId": "DDB-LOC-CORE-012",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-7-elevator-of-poor-decisions",
@@ -1009,7 +1023,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "On Reveal / Ongoing / Scene Change",
-      "rulesText": "On Reveal: Mark Mid. Ongoing: Attacks in the marked zone get +1 Attack Power on their first strike. After each Attack card resolves, advance the mark High → Mid → Low → High. Scene Change: After the sixth Attack card resolves here.",
+      "rulesText": "On Reveal: Mark Mid. Ongoing: An Attack declared in the marked zone gets +1 Attack Power on its first strike. After each Attack card resolves here, advance the mark High → Mid → Low → High. Scene Change: After the sixth Attack card resolves here.",
       "flavorText": "Every button was pressed by someone with a plan.",
       "tags": [
         "Location",
@@ -1037,7 +1051,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "On Reveal / Ongoing / Scene Change",
-        "Rules Text": "On Reveal: Mark Mid. Ongoing: Attacks in the marked zone get +1 Attack Power on their first strike. After each Attack card resolves, advance the mark High → Mid → Low → High. Scene Change: After the sixth Attack card resolves here.",
+        "Rules Text": "On Reveal: Mark Mid. Ongoing: An Attack declared in the marked zone gets +1 Attack Power on its first strike. After each Attack card resolves here, advance the mark High → Mid → Low → High. Scene Change: After the sixth Attack card resolves here.",
         "Flavor Text": "Every button was pressed by someone with a plan.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -1053,7 +1067,7 @@
       "catalogId": "DDB-LOC-CORE-015",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-34-family-pizza-arcade",
@@ -1068,7 +1082,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing / Scene Change",
-      "rulesText": "Ongoing: Once per turn after completing a learned Combo here, a player may discard 1 card from hand to draw 2 cards. Scene Change: After the second learned Combo completion here.",
+      "rulesText": "Ongoing: Once per turn after completing a learned Combo here, a player may discard 1 hand card to draw 2 cards. Scene Change: After the second slotted ultimate resolution here.",
       "flavorText": "The prize counter accepts only fully executed techniques.",
       "tags": [
         "Location",
@@ -1096,7 +1110,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing / Scene Change",
-        "Rules Text": "Ongoing: Once per turn after completing a learned Combo here, a player may discard 1 card from hand to draw 2 cards. Scene Change: After the second learned Combo completion here.",
+        "Rules Text": "Ongoing: Once per turn after completing a learned Combo here, a player may discard 1 hand card to draw 2 cards. Scene Change: After the second slotted ultimate resolution here.",
         "Flavor Text": "The prize counter accepts only fully executed techniques.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -1112,7 +1126,7 @@
       "catalogId": "DDB-LOC-CORE-016",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-11-locker-room",
@@ -1127,7 +1141,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "On Reveal / Ongoing",
-      "rulesText": "On Reveal: Each player may return 1 equipped Armor on their active fighter to hand. Ongoing: The first Armor each player Equips here on their turn generates 1 extra Focus.",
+      "rulesText": "On Reveal: Each player may return 1 Armor equipped to their active fighter to hand. Ongoing: The first Armor each player legally Equips here on their own turn generates 1 extra Focus. Scene Change: After the second own-turn Armor Equip here.",
       "flavorText": "Your previous uniform has been returned for reconsideration.",
       "tags": [
         "Location",
@@ -1155,7 +1169,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "On Reveal / Ongoing",
-        "Rules Text": "On Reveal: Each player may return 1 equipped Armor on their active fighter to hand. Ongoing: The first Armor each player Equips here on their turn generates 1 extra Focus.",
+        "Rules Text": "On Reveal: Each player may return 1 Armor equipped to their active fighter to hand. Ongoing: The first Armor each player legally Equips here on their own turn generates 1 extra Focus. Scene Change: After the second own-turn Armor Equip here.",
         "Flavor Text": "Your previous uniform has been returned for reconsideration.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -1171,7 +1185,7 @@
       "catalogId": "DDB-LOC-CORE-026",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-13-furniture-showroom-maze",
@@ -1186,7 +1200,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing / Scene Change",
-      "rulesText": "Ongoing: Each player's first Defense here each round gets +2 Guard if no Armor on their active fighter protects the strike's zone. Scene Change: After the third strike is Blocked here.",
+      "rulesText": "Ongoing: Each player's first Defense here each round gets +2 Guard if no Armor equipped to their active fighter covers the incoming zone. Scene Change: After the third strike is Blocked here.",
       "flavorText": "The chair supports your back. The paperwork supports everything else.",
       "tags": [
         "Location",
@@ -1214,7 +1228,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing / Scene Change",
-        "Rules Text": "Ongoing: Each player's first Defense here each round gets +2 Guard if no Armor on their active fighter protects the strike's zone. Scene Change: After the third strike is Blocked here.",
+        "Rules Text": "Ongoing: Each player's first Defense here each round gets +2 Guard if no Armor equipped to their active fighter covers the incoming zone. Scene Change: After the third strike is Blocked here.",
         "Flavor Text": "The chair supports your back. The paperwork supports everything else.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -1230,7 +1244,7 @@
       "catalogId": "DDB-LOC-CORE-019",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-26-subway-platform",
@@ -1245,7 +1259,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing / Scene Change",
-      "rulesText": "Ongoing: Each player's first Attack here each turn gets +1 Attack Power on its first strike if slower than its target. Their first Defense here each round gets +1 Guard if faster than its attacker. Scene Change: After a combat declared at tied Speed resolves.",
+      "rulesText": "Ongoing: Your first Attack here each own turn gains +1 first-strike Power if you are slower than its target. Your first played Defense here each round gains +1 Guard if you are faster than its attacker. Scene Change: After a combat declared at tied Speed fully resolves.",
       "flavorText": "Priority access is administered in both directions.",
       "tags": [
         "Location",
@@ -1273,7 +1287,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing / Scene Change",
-        "Rules Text": "Ongoing: Each player's first Attack here each turn gets +1 Attack Power on its first strike if slower than its target. Their first Defense here each round gets +1 Guard if faster than its attacker. Scene Change: After a combat declared at tied Speed resolves.",
+        "Rules Text": "Ongoing: Your first Attack here each own turn gains +1 first-strike Power if you are slower than its target. Your first played Defense here each round gains +1 Guard if you are faster than its attacker. Scene Change: After a combat declared at tied Speed fully resolves.",
         "Flavor Text": "Priority access is administered in both directions.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -1289,7 +1303,7 @@
       "catalogId": "DDB-LOC-CORE-045",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-12-hardware-store-aisle-12",
@@ -1304,7 +1318,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing / Scene Change",
-      "rulesText": "Ongoing: Once during Yell, a player may discard 1 other card from hand: Equip 1 Gear from hand, respecting its slot. Scene Change: After the third Gear Equip here.",
+      "rulesText": "Ongoing: Once during their Yell, a player may discard 1 other hand card to legally Equip 1 Gear from hand, respecting all slots and prerequisites. Scene Change: After the third Gear Equip here.",
       "flavorText": "Installation is complimentary. The missing form is not.",
       "tags": [
         "Location",
@@ -1332,7 +1346,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing / Scene Change",
-        "Rules Text": "Ongoing: Once during Yell, a player may discard 1 other card from hand: Equip 1 Gear from hand, respecting its slot. Scene Change: After the third Gear Equip here.",
+        "Rules Text": "Ongoing: Once during their Yell, a player may discard 1 other hand card to legally Equip 1 Gear from hand, respecting all slots and prerequisites. Scene Change: After the third Gear Equip here.",
         "Flavor Text": "Installation is complimentary. The missing form is not.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -1348,7 +1362,7 @@
       "catalogId": "DDB-LOC-CORE-021",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "location-deck-482-fire-exit-between-two-gyms",
@@ -1366,7 +1380,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing / Scene Change",
-        "Rules Text": "Ongoing: Once per round after a Defense they played Blocks here, a player may bottom-deck 1 card from hand to draw 2 cards. Scene Change: After the second normal Reversal resolves here.",
+        "Rules Text": "Ongoing: Once per round after a Defense they played Blocks here, a player may bottom-deck 1 hand card to draw 2 cards, before deciding on their normal Reversal. Scene Change: After the second normal Reversal resolves here.",
         "Flavor Text": "The door opens both ways. Neither room has accepted responsibility.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -1390,7 +1404,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing / Scene Change",
-      "rulesText": "Ongoing: Once per round after a Defense they played Blocks here, a player may bottom-deck 1 card from hand to draw 2 cards. Scene Change: After the second normal Reversal resolves here.",
+      "rulesText": "Ongoing: Once per round after a Defense they played Blocks here, a player may bottom-deck 1 hand card to draw 2 cards, before deciding on their normal Reversal. Scene Change: After the second normal Reversal resolves here.",
       "flavorText": "The door opens both ways. Neither room has accepted responsibility.",
       "tags": [
         "Location",
@@ -1407,7 +1421,7 @@
       "catalogId": "DDB-LOC-CORE-018",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-10-school-gymnasium",
@@ -1422,7 +1436,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing / Scene Change",
-      "rulesText": "Ongoing: Once during Yell, a player may reveal 1 High-only Defense and 1 Low-only Defense from hand to give their active fighter 1 Barrier. Keep both in hand. Scene Change: After the third Defense card Blocks here.",
+      "rulesText": "Ongoing: Once during your Yell, reveal 1 High-only Defense and 1 Low-only Defense from hand to gain 1 Barrier. Keep both in hand. Scene Change: After the third distinct played Defense card Blocks here.",
       "flavorText": "Head and ankle coverage must be demonstrated separately.",
       "tags": [
         "Location",
@@ -1450,7 +1464,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing / Scene Change",
-        "Rules Text": "Ongoing: Once during Yell, a player may reveal 1 High-only Defense and 1 Low-only Defense from hand to give their active fighter 1 Barrier. Keep both in hand. Scene Change: After the third Defense card Blocks here.",
+        "Rules Text": "Ongoing: Once during your Yell, reveal 1 High-only Defense and 1 Low-only Defense from hand to gain 1 Barrier. Keep both in hand. Scene Change: After the third distinct played Defense card Blocks here.",
         "Flavor Text": "Head and ankle coverage must be demonstrated separately.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -1466,7 +1480,7 @@
       "catalogId": "DDB-LOC-CORE-043",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-17-community-ice-rink",
@@ -1481,7 +1495,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing / Scene Change",
-      "rulesText": "Ongoing: Each player's first Defense here each round gets +2 Guard if they have at most 2 cards in hand after playing it. Scene Change: After the second Attack Blocked here without a Defense card.",
+      "rulesText": "Ongoing: Each player's first Defense here each round gets +2 Guard if they have at most 2 hand cards after paying and playing it. Scene Change: After the second strike Blocked here without a Defense card being played for it.",
       "flavorText": "The cold-chain policy includes your remaining options.",
       "tags": [
         "Location",
@@ -1509,7 +1523,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing / Scene Change",
-        "Rules Text": "Ongoing: Each player's first Defense here each round gets +2 Guard if they have at most 2 cards in hand after playing it. Scene Change: After the second Attack Blocked here without a Defense card.",
+        "Rules Text": "Ongoing: Each player's first Defense here each round gets +2 Guard if they have at most 2 hand cards after paying and playing it. Scene Change: After the second strike Blocked here without a Defense card being played for it.",
         "Flavor Text": "The cold-chain policy includes your remaining options.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -1525,7 +1539,7 @@
       "catalogId": "DDB-LOC-CORE-008",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-2-traditional-dojo",
@@ -1540,7 +1554,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing",
-      "rulesText": "Ongoing: After each player's first Kata here each Yell, mark their active fighter. Its next Defense gets +1 Guard, then remove the mark. Remove unused marks at that player's next Initiate or when this scene leaves.",
+      "rulesText": "Ongoing: After your first Kata here each Yell fully resolves, mark your active fighter. Its next played Defense gains +1 Guard, then clears the mark. Unused marks end at your next Initiate or when this scene leaves.",
       "flavorText": "The old masters left a filing system for every stance.",
       "tags": [
         "Location",
@@ -1568,7 +1582,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing",
-        "Rules Text": "Ongoing: After each player's first Kata here each Yell, mark their active fighter. Its next Defense gets +1 Guard, then remove the mark. Remove unused marks at that player's next Initiate or when this scene leaves.",
+        "Rules Text": "Ongoing: After your first Kata here each Yell fully resolves, mark your active fighter. Its next played Defense gains +1 Guard, then clears the mark. Unused marks end at your next Initiate or when this scene leaves.",
         "Flavor Text": "The old masters left a filing system for every stance.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -1584,7 +1598,7 @@
       "catalogId": "DDB-LOC-CORE-048",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-18-beach-training-montage",
@@ -1643,7 +1657,7 @@
       "catalogId": "DDB-LOC-CORE-005",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-9-meditation-garden",
@@ -1658,7 +1672,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing",
-      "rulesText": "Ongoing: Once during Yell, before playing any Attack that turn, a player may bottom-deck 1 Attack from hand: draw 2 cards. If they do, their first Attack this Yell gets -1 Attack Power on its first strike.",
+      "rulesText": "Ongoing: Once during their Yell before they have played any Attack this turn, a player may bottom-deck 1 Attack from hand to draw 2 cards. Their first Attack this Yell then has -1 Attack Power on its first strike, even if this Location leaves. Scene Change: After an Attack using this penalty resolves here.",
       "flavorText": "Find your center. File your opening punch beneath it.",
       "tags": [
         "Location",
@@ -1687,7 +1701,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing",
-        "Rules Text": "Ongoing: Once during Yell, before playing any Attack that turn, a player may bottom-deck 1 Attack from hand: draw 2 cards. If they do, their first Attack this Yell gets -1 Attack Power on its first strike.",
+        "Rules Text": "Ongoing: Once during their Yell before they have played any Attack this turn, a player may bottom-deck 1 Attack from hand to draw 2 cards. Their first Attack this Yell then has -1 Attack Power on its first strike, even if this Location leaves. Scene Change: After an Attack using this penalty resolves here.",
         "Flavor Text": "Find your center. File your opening punch beneath it.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -1703,7 +1717,7 @@
       "catalogId": "DDB-LOC-CORE-028",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "location-deck-478-municipal-pool-after-closing",
@@ -1721,7 +1735,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "On Reveal / Ongoing",
-        "Rules Text": "On Reveal: Each player may give their active fighter Wet Floor to draw 1 card. Ongoing: Each player's first Attack here against a Wet Floor target each turn gains Flow.",
+        "Rules Text": "On Reveal: Each player may apply Wet Floor to their active fighter to draw 1 card. Ongoing: Each player's first Attack here against a Wet Floor target each turn gains Flow. Scene Change: After the second Attack granted Flow by this Location resolves here.",
         "Flavor Text": "The pool was rejected. The mop bucket filed an appeal.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -1745,7 +1759,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "On Reveal / Ongoing",
-      "rulesText": "On Reveal: Each player may give their active fighter Wet Floor to draw 1 card. Ongoing: Each player's first Attack here against a Wet Floor target each turn gains Flow.",
+      "rulesText": "On Reveal: Each player may apply Wet Floor to their active fighter to draw 1 card. Ongoing: Each player's first Attack here against a Wet Floor target each turn gains Flow. Scene Change: After the second Attack granted Flow by this Location resolves here.",
       "flavorText": "The pool was rejected. The mop bucket filed an appeal.",
       "tags": [
         "Location",
@@ -1762,7 +1776,7 @@
       "catalogId": "DDB-LOC-CORE-031",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "v20-location-001-demonstration-of-unnecessary-confidence",
@@ -1779,7 +1793,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "On Reveal / Ongoing / Scene Change",
-      "rulesText": "On Reveal: Each player may reveal 1 Attack in hand as a bet. Ongoing: After a bet is played and resolves, its owner draws 2 if its first strike dealt 3+ HP; otherwise they lose 1 HP. Each bet pays once. Scene Change: After the second bet pays.",
+      "rulesText": "On Reveal: Each player may reveal and mark 1 Attack in hand as a bet. Ongoing: When that exact card is played here, draw 2 after it resolves if its first strike dealt at least 3 HP; otherwise lose 1 HP directly. Each bet pays once. Scene Change: After the second bet pays.",
       "flavorText": "The board would like measurable impact by the end of this sentence.",
       "tags": [
         "Location",
@@ -1808,7 +1822,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "On Reveal / Ongoing / Scene Change",
-        "Rules Text": "On Reveal: Each player may reveal 1 Attack in hand as a bet. Ongoing: After a bet is played and resolves, its owner draws 2 if its first strike dealt 3+ HP; otherwise they lose 1 HP. Each bet pays once. Scene Change: After the second bet pays.",
+        "Rules Text": "On Reveal: Each player may reveal and mark 1 Attack in hand as a bet. Ongoing: When that exact card is played here, draw 2 after it resolves if its first strike dealt at least 3 HP; otherwise lose 1 HP directly. Each bet pays once. Scene Change: After the second bet pays.",
         "Flavor Text": "The board would like measurable impact by the end of this sentence.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -1822,7 +1836,7 @@
       "deck": "Location Deck",
       "catalogOrder": 31,
       "catalogId": "DDB-LOC-CORE-046",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-37-river-dock",
@@ -1837,7 +1851,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing / Scene Change",
-      "rulesText": "Ongoing: After each player's first Push Attack here each Yell Hits, its target's controller may discard 1 hand card; otherwise they return 1 equipped Gear of their choice to hand, if any. Scene Change: After Gear returns this way.",
+      "rulesText": "Ongoing: On the first actual Hit by each player's first Push Attack here each Yell, the struck fighter's controller may discard 1 hand card; otherwise they return 1 Gear equipped to that fighter to hand, if any. Scene Change: After Gear returns this way.",
       "flavorText": "Unclaimed attachments will be floated back to sender.",
       "tags": [
         "Location",
@@ -1865,7 +1879,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing / Scene Change",
-        "Rules Text": "Ongoing: After each player's first Push Attack here each Yell Hits, its target's controller may discard 1 hand card; otherwise they return 1 equipped Gear of their choice to hand, if any. Scene Change: After Gear returns this way.",
+        "Rules Text": "Ongoing: On the first actual Hit by each player's first Push Attack here each Yell, the struck fighter's controller may discard 1 hand card; otherwise they return 1 Gear equipped to that fighter to hand, if any. Scene Change: After Gear returns this way.",
         "Flavor Text": "Unclaimed attachments will be floated back to sender.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -1881,7 +1895,7 @@
       "catalogId": "DDB-LOC-CORE-041",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "location-deck-606-municipal-budget-hearing-mat",
@@ -1899,19 +1913,20 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing / Scene Change",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Rules Text": "Ongoing: Once during their Ascend, a player may discard 1 Attack from hand as part of a Market purchase to reduce that purchase's price by 2 Focus, minimum 1. Scene Change: After the second purchase discounted this way here.",
+        "Flavor Text": "The committee has reclassified your punch as discretionary spending.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
+        "Design Purpose": "Keep an Attack through Yell to fund a larger purchase, trading immediate offense for acquisition power.",
+        "Playtest Focus": "The Attack never generates its printed Focus or XP. Combo learning receives no discount.",
+        "Trigger / Requirement": "CUT THE OFFENSIVE BUDGET",
+        "Limit": "ONE FUNDED PURCHASE / TURN",
         "Intensity": "3"
       },
       "buildPaths": [
-        "Revision pending"
+        "Economy",
+        "Opportunity Cost"
       ],
       "rulesVersion": "v2.3",
       "name": "Municipal Budget Hearing Mat",
@@ -1922,10 +1937,13 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing / Scene Change",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "rulesText": "Ongoing: Once during their Ascend, a player may discard 1 Attack from hand as part of a Market purchase to reduce that purchase's price by 2 Focus, minimum 1. Scene Change: After the second purchase discounted this way here.",
+      "flavorText": "The committee has reclassified your punch as discretionary spending.",
       "tags": [
-        "Revision pending"
+        "Location",
+        "Market",
+        "Discard",
+        "Discount"
       ],
       "stats": {
         "Intensity": "3"
@@ -1936,7 +1954,7 @@
       "catalogId": "DDB-LOC-CORE-030",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-23-gas-station-at-2-a-m",
@@ -1951,7 +1969,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing",
-      "rulesText": "Ongoing: Once during Yell, a player whose active fighter has 2+ HP may lose 1 HP: draw 2 cards, then discard 2 cards.",
+      "rulesText": "Ongoing: Once during their Yell, a player whose active fighter has at least 2 HP may lose 1 HP: draw 2 cards, then discard 2 hand cards, or all remaining hand cards if fewer than 2. Scene Change: After the second use of this action here.",
       "flavorText": "Nobody is here except the deadline.",
       "tags": [
         "Location",
@@ -1979,7 +1997,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing",
-        "Rules Text": "Ongoing: Once during Yell, a player whose active fighter has 2+ HP may lose 1 HP: draw 2 cards, then discard 2 cards.",
+        "Rules Text": "Ongoing: Once during their Yell, a player whose active fighter has at least 2 HP may lose 1 HP: draw 2 cards, then discard 2 hand cards, or all remaining hand cards if fewer than 2. Scene Change: After the second use of this action here.",
         "Flavor Text": "Nobody is here except the deadline.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -1995,7 +2013,7 @@
       "catalogId": "DDB-LOC-CORE-020",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "location-deck-483-no-parking-loading-dock",
@@ -2013,7 +2031,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing / Scene Change",
-        "Rules Text": "Ongoing: Each player's first Attack here each turn gets +2 Attack Power on its first strike if they have exactly 1 equipped Weapon and 1 free Hand. Scene Change: After an Equip here fills a fighter's last free Hand.",
+        "Rules Text": "Ongoing: Each player's first Attack here each turn gets +2 Attack Power on its first strike if their active fighter has exactly 1 equipped Weapon and exactly 1 free Hand. Scene Change: After an Equip here changes a fighter from at least 1 free Hand to none.",
         "Flavor Text": "One loading lane. One unloading lane. Neither is for your shield.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -2037,7 +2055,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing / Scene Change",
-      "rulesText": "Ongoing: Each player's first Attack here each turn gets +2 Attack Power on its first strike if they have exactly 1 equipped Weapon and 1 free Hand. Scene Change: After an Equip here fills a fighter's last free Hand.",
+      "rulesText": "Ongoing: Each player's first Attack here each turn gets +2 Attack Power on its first strike if their active fighter has exactly 1 equipped Weapon and exactly 1 free Hand. Scene Change: After an Equip here changes a fighter from at least 1 free Hand to none.",
       "flavorText": "One loading lane. One unloading lane. Neither is for your shield.",
       "tags": [
         "Location",
@@ -2054,7 +2072,7 @@
       "catalogId": "DDB-LOC-CORE-033",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-36-office-cubicle-maze",
@@ -2069,7 +2087,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing / Scene Change",
-      "rulesText": "Ongoing: For each player's first Attack here each turn, only the highest-DEF matching Armor card contributes Armor DEF to its first strike. Scene Change: After such a strike Hits a target wearing 2+ matching Armor cards.",
+      "rulesText": "Ongoing: For each player's first Attack here each turn, only the highest-DEF matching Armor card contributes Armor DEF to its first strike. Scene Change: After that first strike Hits a fighter wearing at least 2 Armor cards that cover its zone.",
       "flavorText": "The cubicle entrance is narrower than your filing strategy.",
       "tags": [
         "Location",
@@ -2097,7 +2115,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing / Scene Change",
-        "Rules Text": "Ongoing: For each player's first Attack here each turn, only the highest-DEF matching Armor card contributes Armor DEF to its first strike. Scene Change: After such a strike Hits a target wearing 2+ matching Armor cards.",
+        "Rules Text": "Ongoing: For each player's first Attack here each turn, only the highest-DEF matching Armor card contributes Armor DEF to its first strike. Scene Change: After that first strike Hits a fighter wearing at least 2 Armor cards that cover its zone.",
         "Flavor Text": "The cubicle entrance is narrower than your filing strategy.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -2113,7 +2131,7 @@
       "catalogId": "DDB-LOC-CORE-034",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "location-deck-481-permit-office-rooftop-garden",
@@ -2131,7 +2149,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "On Reveal / Ongoing",
-        "Rules Text": "On Reveal: Each player may reveal 1 Kata from hand; their active fighter has +1 Speed here. Ongoing: Each player's first High Attack here each turn gains Flow if their fighter is faster than its target.",
+        "Rules Text": "On Reveal: Each player may reveal 1 Kata from hand; their then-active fighter has +1 Speed while this Location is current. Ongoing: Each player's first High Attack here each turn gains Flow if that fighter is faster than its target. Scene Change: After the second High Attack granted Flow this way resolves here.",
         "Flavor Text": "The herb garden has approved your expedited breathing permit.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -2155,7 +2173,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "On Reveal / Ongoing",
-      "rulesText": "On Reveal: Each player may reveal 1 Kata from hand; their active fighter has +1 Speed here. Ongoing: Each player's first High Attack here each turn gains Flow if their fighter is faster than its target.",
+      "rulesText": "On Reveal: Each player may reveal 1 Kata from hand; their then-active fighter has +1 Speed while this Location is current. Ongoing: Each player's first High Attack here each turn gains Flow if that fighter is faster than its target. Scene Change: After the second High Attack granted Flow this way resolves here.",
       "flavorText": "The herb garden has approved your expedited breathing permit.",
       "tags": [
         "Location",
@@ -2173,7 +2191,7 @@
       "catalogId": "DDB-LOC-CORE-038",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-27-city-bus-in-motion",
@@ -2188,7 +2206,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "On Reveal / Ongoing",
-      "rulesText": "On Reveal: Each player may bottom-deck 1 card from hand to draw 1 card. Ongoing: Each player's first Attack here after actually drawing a card during their Yell gets +1 Attack Power on its first strike.",
+      "rulesText": "On Reveal: Each player may bottom-deck 1 hand card to draw 1 card. Ongoing: Each player's first Attack here after actually drawing a card earlier during their current Yell gets +1 Attack Power on its first strike. Scene Change: After the second Attack receiving this bonus resolves here.",
       "flavorText": "Incoming correspondence has right of way.",
       "tags": [
         "Location",
@@ -2216,7 +2234,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "On Reveal / Ongoing",
-        "Rules Text": "On Reveal: Each player may bottom-deck 1 card from hand to draw 1 card. Ongoing: Each player's first Attack here after actually drawing a card during their Yell gets +1 Attack Power on its first strike.",
+        "Rules Text": "On Reveal: Each player may bottom-deck 1 hand card to draw 1 card. Ongoing: Each player's first Attack here after actually drawing a card earlier during their current Yell gets +1 Attack Power on its first strike. Scene Change: After the second Attack receiving this bonus resolves here.",
         "Flavor Text": "Incoming correspondence has right of way.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -2232,7 +2250,7 @@
       "catalogId": "DDB-LOC-CORE-007",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-14-public-library",
@@ -2247,7 +2265,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "On Reveal / Ongoing",
-      "rulesText": "On Reveal: Each player may inspect their deck's top 3 cards and return them in any order. Ongoing: Once during Ascend before their Combo attempt, a player may pay 1 Focus to inspect the Combo Deck's top 2 cards and return them in any order.",
+      "rulesText": "On Reveal: Each player may inspect their deck's top 3 available cards and return them in any order. Ongoing: Once during their Ascend before their normal Combo attempt, a player may pay 1 Focus to inspect the Combo Deck's top 2 available cards and return them in any order. Scene Change: After the second paid consultation here.",
       "flavorText": "The answer is in the index. The index has a waiting list.",
       "tags": [
         "Location",
@@ -2275,7 +2293,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "On Reveal / Ongoing",
-        "Rules Text": "On Reveal: Each player may inspect their deck's top 3 cards and return them in any order. Ongoing: Once during Ascend before their Combo attempt, a player may pay 1 Focus to inspect the Combo Deck's top 2 cards and return them in any order.",
+        "Rules Text": "On Reveal: Each player may inspect their deck's top 3 available cards and return them in any order. Ongoing: Once during their Ascend before their normal Combo attempt, a player may pay 1 Focus to inspect the Combo Deck's top 2 available cards and return them in any order. Scene Change: After the second paid consultation here.",
         "Flavor Text": "The answer is in the index. The index has a waiting list.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -2291,7 +2309,7 @@
       "catalogId": "DDB-LOC-CORE-039",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-21-astral-training-plane",
@@ -2306,7 +2324,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "On Reveal / Ongoing",
-      "rulesText": "On Reveal: Each player may inspect their deck's top card and leave it or bottom-deck it. Ongoing: After each player's first learned Combo completion here each round, they may return 1 Attack from their discard pile to hand.",
+      "rulesText": "On Reveal: Each player may inspect their deck's top card and leave it or bottom-deck it. Ongoing: After each player's first slotted ultimate resolution here each round, they may return 1 Attack from their discard pile to hand. Scene Change: After the second slotted ultimate resolution here.",
       "flavorText": "The projector remembers a better take.",
       "tags": [
         "Location",
@@ -2334,7 +2352,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "On Reveal / Ongoing",
-        "Rules Text": "On Reveal: Each player may inspect their deck's top card and leave it or bottom-deck it. Ongoing: After each player's first learned Combo completion here each round, they may return 1 Attack from their discard pile to hand.",
+        "Rules Text": "On Reveal: Each player may inspect their deck's top card and leave it or bottom-deck it. Ongoing: After each player's first slotted ultimate resolution here each round, they may return 1 Attack from their discard pile to hand. Scene Change: After the second slotted ultimate resolution here.",
         "Flavor Text": "The projector remembers a better take.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -2350,7 +2368,7 @@
       "catalogId": "DDB-LOC-CORE-002",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-40-old-train-yard",
@@ -2365,7 +2383,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing",
-      "rulesText": "Ongoing: Once during Yell, a player may bottom-deck 1 Defense from hand: return 1 Attack from their discard pile to hand.",
+      "rulesText": "Ongoing: Once during their Yell, a player may bottom-deck 1 Defense from hand to return 1 Attack from their discard pile to hand. Scene Change: After the second Attack returned this way here.",
       "flavorText": "Incoming protection has been diverted to outgoing force.",
       "tags": [
         "Location",
@@ -2394,7 +2412,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing",
-        "Rules Text": "Ongoing: Once during Yell, a player may bottom-deck 1 Defense from hand: return 1 Attack from their discard pile to hand.",
+        "Rules Text": "Ongoing: Once during their Yell, a player may bottom-deck 1 Defense from hand to return 1 Attack from their discard pile to hand. Scene Change: After the second Attack returned this way here.",
         "Flavor Text": "Incoming protection has been diverted to outgoing force.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -2410,7 +2428,7 @@
       "catalogId": "DDB-LOC-CORE-035",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-6-rain-slick-alley",
@@ -2425,7 +2443,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "On Reveal / Ongoing / Scene Change",
-      "rulesText": "On Reveal: Place 1 puddle counter here. Ongoing: After each player's first Low Attack here each Yell Hits, they may spend the puddle to give its target Wet Floor. Scene Change: After a fighter with Wet Floor Blocks a strike here.",
+      "rulesText": "On Reveal: Place 1 shared puddle counter here. Ongoing: On the first actual Hit by each player's first Low Attack here each Yell, they may spend the puddle to apply Wet Floor to that still-conscious target. Scene Change: After a fighter with Wet Floor Blocks a strike here.",
       "flavorText": "The leak belongs to Facilities. The splash is your responsibility.",
       "tags": [
         "Location",
@@ -2453,7 +2471,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "On Reveal / Ongoing / Scene Change",
-        "Rules Text": "On Reveal: Place 1 puddle counter here. Ongoing: After each player's first Low Attack here each Yell Hits, they may spend the puddle to give its target Wet Floor. Scene Change: After a fighter with Wet Floor Blocks a strike here.",
+        "Rules Text": "On Reveal: Place 1 shared puddle counter here. Ongoing: On the first actual Hit by each player's first Low Attack here each Yell, they may spend the puddle to apply Wet Floor to that still-conscious target. Scene Change: After a fighter with Wet Floor Blocks a strike here.",
         "Flavor Text": "The leak belongs to Facilities. The splash is your responsibility.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -2469,7 +2487,7 @@
       "catalogId": "DDB-LOC-CORE-040",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-28-construction-site",
@@ -2484,7 +2502,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing / Scene Change",
-      "rulesText": "Ongoing: Once during Yell, a player may discard 1 ready Weapon equipped to their active fighter: their next Attack this Yell gets +3 Attack Power on its first strike. Scene Change: After a strike using this bonus deals 3+ HP.",
+      "rulesText": "Ongoing: Once during their Yell, a player may discard 1 ready Weapon equipped to their active fighter: their next Attack this Yell gets +3 Attack Power on its first strike. Scene Change: After a strike using this bonus deals at least 3 actual HP loss.",
       "flavorText": "Capital equipment has become operating violence.",
       "tags": [
         "Location",
@@ -2512,7 +2530,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing / Scene Change",
-        "Rules Text": "Ongoing: Once during Yell, a player may discard 1 ready Weapon equipped to their active fighter: their next Attack this Yell gets +3 Attack Power on its first strike. Scene Change: After a strike using this bonus deals 3+ HP.",
+        "Rules Text": "Ongoing: Once during their Yell, a player may discard 1 ready Weapon equipped to their active fighter: their next Attack this Yell gets +3 Attack Power on its first strike. Scene Change: After a strike using this bonus deals at least 3 actual HP loss.",
         "Flavor Text": "Capital equipment has become operating violence.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -2528,7 +2546,7 @@
       "catalogId": "DDB-LOC-CORE-010",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "paper-fu-proposal-ddb-loc-ppr-001",
@@ -2546,19 +2564,20 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "On Reveal / Ongoing",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Rules Text": "On Reveal: Each player may exhaust 1 ready equipped Gear to gain 1 Barrier. Ongoing: Before Reactions, your first Attack here each own turn removes 1 Barrier from its target if present.",
+        "Flavor Text": "Maintenance has found the ground wire. It was filed as an attachment.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
+        "Design Purpose": "Spend one real Gear use on a small Barrier, then open a route through an opposing Barrier with your first Attack.",
+        "Playtest Focus": "Grounding costs readiness, removes no Laminate and changes no status duration. Later Barrier gained by a Reaction can still absorb the strike.",
+        "Trigger / Requirement": "GROUND THE RACK",
+        "Limit": "FIRST BARRIER TARGET / TURN",
         "Intensity": "2"
       },
       "buildPaths": [
-        "Revision pending"
+        "Anti-Fortress",
+        "Status Answer"
       ],
       "rulesVersion": "v2.3",
       "name": "Server Room",
@@ -2569,10 +2588,13 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "On Reveal / Ongoing",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "rulesText": "On Reveal: Each player may exhaust 1 ready equipped Gear to gain 1 Barrier. Ongoing: Before Reactions, your first Attack here each own turn removes 1 Barrier from its target if present.",
+      "flavorText": "Maintenance has found the ground wire. It was filed as an attachment.",
       "tags": [
-        "Revision pending"
+        "Location",
+        "Gear",
+        "Barrier",
+        "Anti-Barrier"
       ],
       "stats": {
         "Intensity": "2"
@@ -2583,7 +2605,7 @@
       "catalogId": "DDB-LOC-PPR-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-16-back-alley",
@@ -2598,7 +2620,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "On Reveal / Ongoing",
-      "rulesText": "On Reveal: Each player may discard 1 Armor from hand to draw 1 card. Ongoing: Each player's first Low Attack here each turn ignores up to 2 matching Armor DEF for its first strike.",
+      "rulesText": "On Reveal: Each player may discard 1 Armor from hand to draw 1 card. Ongoing: Each player's first Low Attack here each turn ignores up to 2 matching Armor DEF for its first strike. Scene Change: After the third Low Attack card resolves here.",
       "flavorText": "Payroll left an opening near the ankles.",
       "tags": [
         "Location",
@@ -2626,7 +2648,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "On Reveal / Ongoing",
-        "Rules Text": "On Reveal: Each player may discard 1 Armor from hand to draw 1 card. Ongoing: Each player's first Low Attack here each turn ignores up to 2 matching Armor DEF for its first strike.",
+        "Rules Text": "On Reveal: Each player may discard 1 Armor from hand to draw 1 card. Ongoing: Each player's first Low Attack here each turn ignores up to 2 matching Armor DEF for its first strike. Scene Change: After the third Low Attack card resolves here.",
         "Flavor Text": "Payroll left an opening near the ankles.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -2642,7 +2664,7 @@
       "catalogId": "DDB-LOC-CORE-003",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-22-dumpster-behind-the-dojo",
@@ -2657,7 +2679,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing",
-      "rulesText": "Ongoing: Once during Yell, a player may destroy 1 Junk from hand: put the top card of their discard pile on top of their deck, if any, then draw 1 card.",
+      "rulesText": "Ongoing: Once during their Yell, a player may destroy 1 Junk from hand: move the top card of their discard pile to their deck top if any, then draw 1 card. Scene Change: After the second use of this action here.",
       "flavorText": "The useful page was underneath the bad habit.",
       "tags": [
         "Location",
@@ -2686,7 +2708,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing",
-        "Rules Text": "Ongoing: Once during Yell, a player may destroy 1 Junk from hand: put the top card of their discard pile on top of their deck, if any, then draw 1 card.",
+        "Rules Text": "Ongoing: Once during their Yell, a player may destroy 1 Junk from hand: move the top card of their discard pile to their deck top if any, then draw 1 card. Scene Change: After the second use of this action here.",
         "Flavor Text": "The useful page was underneath the bad habit.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -2702,7 +2724,7 @@
       "catalogId": "DDB-LOC-CORE-014",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-5-rooftop-at-sunset",
@@ -2717,13 +2739,17 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing / Scene Change",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "rulesText": "Ongoing: When a player legally uses Tempo on their first High Attack here on their own turn, Tempo gives +2 Attack Power instead of +1 to its first strike. If that first strike is Blocked, they lose 1 HP directly. Scene Change: After such a Block.",
+      "flavorText": "Your presentation has reached an unsustainable altitude.",
       "tags": [
-        "Revision pending"
+        "Location",
+        "High",
+        "Tempo",
+        "Risk"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Tempo Aggro",
+        "Burst"
       ],
       "stats": {
         "Intensity": "3"
@@ -2741,15 +2767,15 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing / Scene Change",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Rules Text": "Ongoing: When a player legally uses Tempo on their first High Attack here on their own turn, Tempo gives +2 Attack Power instead of +1 to its first strike. If that first strike is Blocked, they lose 1 HP directly. Scene Change: After such a Block.",
+        "Flavor Text": "Your presentation has reached an unsustainable altitude.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
+        "Design Purpose": "Commit legal unused Tempo to a larger High opening, accepting a small backlash and abrupt exit if the pitch is rejected.",
+        "Playtest Focus": "You must actually be faster and able to spend Tempo. Guard or Barrier can turn the extra power into a punished Block.",
+        "Trigger / Requirement": "MAKE THE BIG PITCH",
+        "Limit": "NORMAL TEMPO LIMIT",
         "Intensity": "3"
       },
       "deck": "Location Deck",
@@ -2757,7 +2783,7 @@
       "catalogId": "DDB-LOC-CORE-042",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-38-parking-garage-spiral",
@@ -2772,7 +2798,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing / Scene Change",
-      "rulesText": "Ongoing: Each player's first Spin Attack here each Yell may use any zone. If it differs from their preceding Attack against that opponent this Yell, its first strike gets +1 Attack Power. Scene Change: After the second Spin strike is Blocked here.",
+      "rulesText": "Ongoing: Each player's first Spin Attack here each Yell may use High, Mid or Low, respecting all restrictions. If its declared zone differs from their preceding Attack against that same fighter this Yell, its first strike gets +1 Attack Power. Scene Change: After the second Spin strike is Blocked here.",
       "flavorText": "The ramp is accessible. Your intentions are less so.",
       "tags": [
         "Location",
@@ -2800,7 +2826,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing / Scene Change",
-        "Rules Text": "Ongoing: Each player's first Spin Attack here each Yell may use any zone. If it differs from their preceding Attack against that opponent this Yell, its first strike gets +1 Attack Power. Scene Change: After the second Spin strike is Blocked here.",
+        "Rules Text": "Ongoing: Each player's first Spin Attack here each Yell may use High, Mid or Low, respecting all restrictions. If its declared zone differs from their preceding Attack against that same fighter this Yell, its first strike gets +1 Attack Power. Scene Change: After the second Spin strike is Blocked here.",
         "Flavor Text": "The ramp is accessible. Your intentions are less so.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -2816,7 +2842,7 @@
       "catalogId": "DDB-LOC-CORE-036",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-41-kids-birthday-party",
@@ -2831,7 +2857,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing / Scene Change",
-      "rulesText": "Ongoing: Each player's first Attack here during their Yell gets +2 Attack Power on its first strike if they already played a Kata and used a Consumable this turn. Scene Change: After the third Consumable use here resolves.",
+      "rulesText": "Ongoing: Each player's first Attack here during their Yell gets +2 Attack Power on its first strike if they already played a Kata and used a Consumable this turn. Scene Change: After the third Consumable use resolves here.",
       "flavorText": "The cake has requested a demonstration of controlled force.",
       "tags": [
         "Location",
@@ -2859,7 +2885,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing / Scene Change",
-        "Rules Text": "Ongoing: Each player's first Attack here during their Yell gets +2 Attack Power on its first strike if they already played a Kata and used a Consumable this turn. Scene Change: After the third Consumable use here resolves.",
+        "Rules Text": "Ongoing: Each player's first Attack here during their Yell gets +2 Attack Power on its first strike if they already played a Kata and used a Consumable this turn. Scene Change: After the third Consumable use resolves here.",
         "Flavor Text": "The cake has requested a demonstration of controlled force.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -2875,7 +2901,7 @@
       "catalogId": "DDB-LOC-CORE-023",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "location-deck-604-discount-dojo-grand-reopening",
@@ -2893,7 +2919,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing / Scene Change",
-        "Rules Text": "Ongoing: After each player's first Market purchase here each turn, they may pay 1 Focus to move that card from their discard pile to the top of their deck. Scene Change: After the second Market purchase here.",
+        "Rules Text": "Ongoing: After each player's first Market purchase here each turn, they may pay 1 Focus to move that exact card from their discard pile to their deck top. Scene Change: After the second Market purchase here.",
         "Flavor Text": "Grand reopening. Modest shipping surcharge.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -2917,7 +2943,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing / Scene Change",
-      "rulesText": "Ongoing: After each player's first Market purchase here each turn, they may pay 1 Focus to move that card from their discard pile to the top of their deck. Scene Change: After the second Market purchase here.",
+      "rulesText": "Ongoing: After each player's first Market purchase here each turn, they may pay 1 Focus to move that exact card from their discard pile to their deck top. Scene Change: After the second Market purchase here.",
       "flavorText": "Grand reopening. Modest shipping surcharge.",
       "tags": [
         "Location",
@@ -2934,7 +2960,7 @@
       "catalogId": "DDB-LOC-CORE-013",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-39-night-market",
@@ -2949,13 +2975,17 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "On Reveal / Ongoing",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "rulesText": "On Reveal: In referee-marker order, each player may discard 1 face-up Market card and immediately refill its slot. Ongoing: Each player's first Consumable Market purchase here each turn costs 1 less Focus, minimum 1. Scene Change: After the third Consumable Market purchase here.",
+      "flavorText": "Procurement is closed. Under procurement is open.",
       "tags": [
-        "Revision pending"
+        "Location",
+        "Market",
+        "Consumable",
+        "Refresh"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Market Control",
+        "Consumable Economy"
       ],
       "stats": {
         "Intensity": "2"
@@ -2973,15 +3003,15 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "On Reveal / Ongoing",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Rules Text": "On Reveal: In referee-marker order, each player may discard 1 face-up Market card and immediately refill its slot. Ongoing: Each player's first Consumable Market purchase here each turn costs 1 less Focus, minimum 1. Scene Change: After the third Consumable Market purchase here.",
+        "Flavor Text": "Procurement is closed. Under procurement is open.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
+        "Design Purpose": "Refresh an unwanted Market slot in a public sequence, then decide whether a discounted Consumable beats the card revealed for the next player.",
+        "Playtest Focus": "Everyone sees and may later buy the replacements. This does not discount all Items or learning.",
+        "Trigger / Requirement": "CHECK THE LOWER SHELF",
+        "Limit": "ONE CONSUMABLE DISCOUNT / TURN",
         "Intensity": "2"
       },
       "deck": "Location Deck",
@@ -2989,7 +3019,7 @@
       "catalogId": "DDB-LOC-CORE-032",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-24-laundromat-of-pain",
@@ -3004,7 +3034,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "On Reveal / Ongoing",
-      "rulesText": "On Reveal: Each player may bottom-deck 1 Defense from hand to draw 1 card. Ongoing: Each player's first Defense here each round may go on top of their deck instead of being discarded after combat.",
+      "rulesText": "On Reveal: Each player may bottom-deck 1 Defense from hand to draw 1 card. Ongoing: Each player's first Defense played here each round may go to their deck top instead of its normal post-combat discard. Scene Change: After the second Defense is top-decked by this effect here.",
       "flavorText": "Wash cold. Dry flat. Block again tomorrow.",
       "tags": [
         "Location",
@@ -3032,7 +3062,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "On Reveal / Ongoing",
-        "Rules Text": "On Reveal: Each player may bottom-deck 1 Defense from hand to draw 1 card. Ongoing: Each player's first Defense here each round may go on top of their deck instead of being discarded after combat.",
+        "Rules Text": "On Reveal: Each player may bottom-deck 1 Defense from hand to draw 1 card. Ongoing: Each player's first Defense played here each round may go to their deck top instead of its normal post-combat discard. Scene Change: After the second Defense is top-decked by this effect here.",
         "Flavor Text": "Wash cold. Dry flat. Block again tomorrow.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -3048,7 +3078,7 @@
       "catalogId": "DDB-LOC-CORE-024",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "location-deck-605-vending-machine-meditation-nook",
@@ -3066,7 +3096,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing / Scene Change",
-        "Rules Text": "Ongoing: Once during Yell, a player may bottom-deck 1 Consumable from hand to gain 2 Focus. It is not used. Scene Change: After the third Consumable use here resolves.",
+        "Rules Text": "Ongoing: Once during your Yell, bottom-deck 1 Consumable from hand to gain 2 bonus Focus. It is not used. Scene Change: After the third actual Consumable use here fully resolves.",
         "Flavor Text": "Enlightenment is located behind the refund flap.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -3090,7 +3120,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing / Scene Change",
-      "rulesText": "Ongoing: Once during Yell, a player may bottom-deck 1 Consumable from hand to gain 2 Focus. It is not used. Scene Change: After the third Consumable use here resolves.",
+      "rulesText": "Ongoing: Once during your Yell, bottom-deck 1 Consumable from hand to gain 2 bonus Focus. It is not used. Scene Change: After the third actual Consumable use here fully resolves.",
       "flavorText": "Enlightenment is located behind the refund flap.",
       "tags": [
         "Location",
@@ -3107,7 +3137,7 @@
       "catalogId": "DDB-LOC-CORE-051",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-3-parking-lot-behind-the-dojo",
@@ -3122,7 +3152,7 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing / Scene Change",
-      "rulesText": "Ongoing: Each player's first Attack here during their Yell may generate 0 printed Focus to gain Flow. Choose before Focus is gained. Scene Change: After the third core Flow draw here.",
+      "rulesText": "Ongoing: Each player's first Attack here during their Yell may generate 0 printed Focus to gain Flow. Choose before its printed Focus gain. Scene Change: After the third core Flow draw actually occurs here.",
       "flavorText": "Complimentary parking requires proof of one abandoned purchase.",
       "tags": [
         "Location",
@@ -3150,7 +3180,7 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing / Scene Change",
-        "Rules Text": "Ongoing: Each player's first Attack here during their Yell may generate 0 printed Focus to gain Flow. Choose before Focus is gained. Scene Change: After the third core Flow draw here.",
+        "Rules Text": "Ongoing: Each player's first Attack here during their Yell may generate 0 printed Focus to gain Flow. Choose before its printed Focus gain. Scene Change: After the third core Flow draw actually occurs here.",
         "Flavor Text": "Complimentary parking requires proof of one abandoned purchase.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -3166,7 +3196,7 @@
       "catalogId": "DDB-LOC-CORE-037",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-29-farmers-market",
@@ -3181,13 +3211,17 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "Ongoing",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "rulesText": "Ongoing: Once during their Yell, immediately before committing a legal Consumable use, a player may discard 1 Attack from hand: after that Consumable resolves, recover 2 HP on one conscious active or benched fighter they control. Scene Change: After the second recovery granted by this action here.",
+      "flavorText": "Please surrender your aggression before approaching the fruit bowl.",
       "tags": [
-        "Revision pending"
+        "Location",
+        "Consumable",
+        "Healing",
+        "Discard"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Sustain",
+        "Consumable Support"
       ],
       "stats": {
         "Intensity": "1"
@@ -3205,15 +3239,15 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "Ongoing",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Rules Text": "Ongoing: Once during their Yell, immediately before committing a legal Consumable use, a player may discard 1 Attack from hand: after that Consumable resolves, recover 2 HP on one conscious active or benched fighter they control. Scene Change: After the second recovery granted by this action here.",
+        "Flavor Text": "Please surrender your aggression before approaching the fruit bowl.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
+        "Design Purpose": "Sacrifice an offensive hand card to turn any legal Consumable use into a small recovery for your active or benched fighter.",
+        "Playtest Focus": "It costs a real Attack and a Consumable use; overhealing is wasted and no KO can be revived.",
+        "Trigger / Requirement": "TRADE THE FIGHT FOR FRUIT",
+        "Limit": "ONE SNACK / YELL",
         "Intensity": "1"
       },
       "deck": "Location Deck",
@@ -3221,7 +3255,7 @@
       "catalogId": "DDB-LOC-CORE-017",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "locations-30-yoga-studio",
@@ -3236,13 +3270,18 @@
       "focusValue": "—",
       "zone": "—",
       "timing": "On Reveal / Ongoing",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "rulesText": "On Reveal: Remove Stapled from each active fighter. Ongoing: Once during your Yell, discard 1 Kata from hand to remove all Paper Cut from your active fighter and recover 1 HP, up to Max HP.",
+      "flavorText": "The stretch instructor has removed the office staples from the syllabus.",
       "tags": [
-        "Revision pending"
+        "Location",
+        "Kata",
+        "Stapled",
+        "Paper Cut",
+        "Healing"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Status Answer",
+        "Sustain"
       ],
       "stats": {
         "Intensity": "1"
@@ -3260,15 +3299,15 @@
         "Focus Value": "—",
         "Zone": "—",
         "Timing": "On Reveal / Ongoing",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Rules Text": "On Reveal: Remove Stapled from each active fighter. Ongoing: Once during your Yell, discard 1 Kata from hand to remove all Paper Cut from your active fighter and recover 1 HP, up to Max HP.",
+        "Flavor Text": "The stretch instructor has removed the office staples from the syllabus.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
+        "Design Purpose": "Give up a drill's play and Focus to remove attack-taxing cuts before attacking, or retain the drill for a stronger line.",
+        "Playtest Focus": "Recovery is only one HP, is capped by Max HP and can be reduced by Ink Blot. Other harmful statuses remain.",
+        "Trigger / Requirement": "UNFASTEN AND UNWIND",
+        "Limit": "ONE STRETCH / YELL",
         "Intensity": "1"
       },
       "deck": "Location Deck",
@@ -3276,7 +3315,7 @@
       "catalogId": "DDB-LOC-CORE-053",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     }
   ],
   "counts": {

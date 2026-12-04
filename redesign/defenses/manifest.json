@@ -2,7 +2,7 @@
   "version": "Paper-Fu full-library review 03",
   "category": "Defense",
   "artifactStatus": "All category designs and illustration files present; render/QA evidence governs readiness",
-  "completedArtwork": 43,
+  "completedArtwork": 53,
   "total": 53,
   "existing": 50,
   "candidates": 3,
@@ -11,7 +11,7 @@
   "newIllustrationsGenerated": 49,
   "reusedPrototypeIllustrations": 2,
   "provisionalReusedIllustrations": 2,
-  "pendingFreshIllustrations": 10,
+  "pendingFreshIllustrations": 0,
   "presentation": "User approved tinted hybrid frame and card-only cast; individual category review pending",
   "canonical": {
     "remote": "https://github.com/NullableNinja/dojo-deckbuilder.git",
@@ -19,7 +19,7 @@
     "version": "v2.3 — definitive Core catalog",
     "cardsSha256": "3c1ad654d2c96cc3b4f24d49fb1a7b371a404ee18bf8e3fd390c60aeff327935",
     "rulesVersion": "v2.3 — Official Rules",
-    "rulesSha256": "21d9ac04e026a8877c668a86c4b3978108944b93befe5905179a87991b53ad70"
+    "rulesSha256": "537e3e50c2cd1507ea5b7d40189cec4214b9336f49450ecb1c5a95ccac7aa2b5"
   },
   "workbook": {
     "file": "C:/Users/Thoma/Downloads/v1.7-card-worklist.xlsx",
@@ -476,10 +476,10 @@
         "ruling": "The Defense paid must be another actual card in hand. Returning this is retrieval, not draw. Keep the player+catalog return allowance even if this changes zones. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
         "example": "Block, clear one of your two Ink stacks, then bottom a spare Defense and return this. A second Block can cleanse again but cannot return this again that turn.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-        "artFile": "005-art-v1.png",
+        "artFile": "ddb-def-core-005__art-v2.png",
         "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
         "sourceCategory": "Defense",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "mechanicsReviewPending": false,
         "effectProgram": [
@@ -513,7 +513,12 @@
         "parentReviewPending": false,
         "runtimeNotes": [
           "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-        ]
+        ],
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed against original: Alice's wing-arm block, Bob's glove, adult faces, two-hand anatomy and filing-tray action preserved. One tiny peel-back patch at the carbon-paper wing carries ink away from her sleeve, supporting self cleanse. Style and transparent surroundings retained.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-def-core-005__art-v2.png"
       },
       "originalImage": "app/assets/cards/defenses/ddb-def-core-005_bong-sao.webp",
       "originalImageSha256": "460a011432fa63d56d3231d3c60895031f7057ffc8259a497fb3ff24f1c1bfde",
@@ -521,11 +526,11 @@
       "newPng": "output/rebuilt/DDB-DEF-CORE-005__carbon-wing-bong-sao__new.png",
       "comparisonPng": "output/comparisons/DDB-DEF-CORE-005__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Defenses",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "dccee033343d8cc72ac595218e54c8095b70209fb68bf40646b98a2a71b48b72",
       "baselineReady": true
     },
     {
@@ -670,10 +675,10 @@
         "ruling": "Use actual HP loss from this defended strike, not unprevented Power or later direct damage. Resolve once even if the Attack has repeated strikes. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
         "example": "Take exactly one HP after Barrier, draw two and discard one, then ink the attacker once. A Block or two-damage Hit triggers nothing.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-        "artFile": "007-art-v1.png",
+        "artFile": "ddb-def-core-007__art-v2.png",
         "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
         "sourceCategory": "Defense",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "mechanicsReviewPending": false,
         "effectProgram": [
@@ -712,7 +717,12 @@
         "parentReviewPending": false,
         "runtimeNotes": [
           "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-        ]
+        ],
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed against original: measured flinch, shoulder star, compass, calculation sheet and exact adult cast retained. One ink blot on the attacker's glove band communicates retaliation after the small hit. No new pose, limb or background.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-def-core-007__art-v2.png"
       },
       "originalImage": "app/assets/cards/defenses/ddb-def-core-007_calculated-flinch.webp",
       "originalImageSha256": "4b09584b29e71247762286f419d23bc848065951cbebec0a589a6215f206da76",
@@ -720,11 +730,11 @@
       "newPng": "output/rebuilt/DDB-DEF-CORE-007__calculated-flinch__new.png",
       "comparisonPng": "output/comparisons/DDB-DEF-CORE-007__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Defenses",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "81839dfc274a962766e3a75326a5d3a3e552686563be3eab7236f2be18b4b6b8",
       "baselineReady": true
     },
     {
@@ -1239,10 +1249,10 @@
         "ruling": "The spill does not depend on paying the optional Junk cost. Wet Floor changes Speed and Character DEF only; it does not affect this already-resolved strike, Armor or Guard. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
         "example": "Block a Low strike, spill the attacker into Wet Floor, then discard one Bad Habit to draw one replacement.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-        "artFile": "013-art-v1.png",
+        "artFile": "ddb-def-core-013__art-v2.png",
         "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
         "sourceCategory": "Defense",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "mechanicsReviewPending": false,
         "effectProgram": [
@@ -1268,7 +1278,12 @@
         "parentReviewPending": false,
         "runtimeNotes": [
           "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-        ]
+        ],
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Compared to original: exact adult cast, downward block, low kick and desk paper exchange preserved. One small tipped cup and blue spill added under the attacker's planted foot for Wet Floor. Two hands per performer, no broad new scene or background.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-def-core-013__art-v2.png"
       },
       "originalImage": "app/assets/cards/defenses/ddb-def-core-013_downward-block-gedan-barai.webp",
       "originalImageSha256": "4e6b0eb6223c86ebbd071ae1de7529830453fb5bef5371e476d9382949c2c4b6",
@@ -1276,11 +1291,11 @@
       "newPng": "output/rebuilt/DDB-DEF-CORE-013__desk-sweep-down-block__new.png",
       "comparisonPng": "output/comparisons/DDB-DEF-CORE-013__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Defenses",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "0a3101e4f30cc73c8a04f3ca75de0fa2b68f1cd1b81a6c46226b2265ddb1e07b",
       "baselineReady": true
     },
     {
@@ -1429,10 +1444,10 @@
         "ruling": "Require the opponent’s real token before paying. Removing it cannot undo an already-taken draw or spent Tempo. Do not reorder initiative. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
         "example": "Block a rushed attacker and discard a card. Their unused extra draw is cancelled; you gain your own Rush Order token. If you already had one, it merely refreshes.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-        "artFile": "015-art-v1.png",
+        "artFile": "ddb-def-core-015__art-v2.png",
         "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
         "sourceCategory": "Defense",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "mechanicsReviewPending": false,
         "effectProgram": [
@@ -1452,7 +1467,12 @@
         "parentReviewPending": false,
         "runtimeNotes": [
           "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-        ]
+        ],
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Compared to original: faces, adult scale, pivot, Bob and wheeled table retained. Corrected source's stray chest palm, leaving Alice with exactly two arms/hands: outstretched left and right on tabletop. One blank express envelope between existing arrow tabs supports the Rush Order transfer.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-def-core-015__art-v2.png"
       },
       "originalImage": "app/assets/cards/defenses/ddb-def-core-015_evade-and-pivot.webp",
       "originalImageSha256": "63bd9968f1e0e54353264951674c975b788707aaa1f6e3ec2461162d7a42efef",
@@ -1460,11 +1480,11 @@
       "newPng": "output/rebuilt/DDB-DEF-CORE-015__pivot-table-evade__new.png",
       "comparisonPng": "output/comparisons/DDB-DEF-CORE-015__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Defenses",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "052dd599e84eacbfeeb1ee59cb43b84dab62f6531d806d23ae45b4705293a5fc",
       "baselineReady": true
     },
     {
@@ -1609,10 +1629,10 @@
         "ruling": "The item use qualifies for hidden quality wear once this Attack action finishes. Check Laminate’s reapplication lock; a failed application never refunds the paid use. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
         "example": "Exhaust a ready shield for Guard four. On a Block, sleeve the attacker in Laminate; their next Attack has the normal first-strike penalty.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-        "artFile": "017-art-v1.png",
+        "artFile": "ddb-def-core-017__art-v2.png",
         "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
         "sourceCategory": "Defense",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "mechanicsReviewPending": false,
         "effectProgram": [
@@ -1650,7 +1670,12 @@
         "parentReviewPending": false,
         "runtimeNotes": [
           "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-        ]
+        ],
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Compared with original: two-panel screen, loose folder, exact adult cast and blocking pose unchanged. One clear curled laminate sleeve wraps the attacker's padded glove. Transparent, no added hand or scenery.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-def-core-017__art-v2.png"
       },
       "originalImage": "app/assets/cards/defenses/ddb-def-core-017_folding-screen.webp",
       "originalImageSha256": "f7aa45ff54d8e3c5f6b56ba2db08a8797928de0b2848c5fc08ac8b160c26b555",
@@ -1658,11 +1683,11 @@
       "newPng": "output/rebuilt/DDB-DEF-CORE-017__folding-screen-guard__new.png",
       "comparisonPng": "output/comparisons/DDB-DEF-CORE-017__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Defenses",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "ad0299e3f26ae9ffc40ede204b175d0bf460e6215270b4b7bdedcb5eaa559950",
       "baselineReady": true
     },
     {
@@ -1807,10 +1832,10 @@
         "ruling": "Do not reshuffle to reach three cards. Selection may take zero. The poison is applied even if no Defense is found. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
         "example": "Block, ink the attacker, then reveal Defense, Attack and Junk. Take the Defense and bottom the other two. This retrieval triggers no draw ability.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-        "artFile": "019-art-v1.png",
+        "artFile": "ddb-def-core-019__art-v2.png",
         "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
         "sourceCategory": "Defense",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "mechanicsReviewPending": false,
         "effectProgram": [
@@ -1843,7 +1868,12 @@
         "parentReviewPending": false,
         "runtimeNotes": [
           "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-        ]
+        ],
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Compared with original: exact receipt parry, three fanned receipts, blue paper plane and adult cast retained. One charcoal ink blot on the attacker's red cuff supplies the new poison application cue; no change to hands, pose or background.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-def-core-019__art-v2.png"
       },
       "originalImage": "app/assets/cards/defenses/ddb-def-core-019_form-triplicate-parry.webp",
       "originalImageSha256": "78e7e0d3e6074c9e7a869e7f76ea707284cd40548e8dfaed25363a455773a81e",
@@ -1851,11 +1881,11 @@
       "newPng": "output/rebuilt/DDB-DEF-CORE-019__duplicate-receipt-parry__new.png",
       "comparisonPng": "output/comparisons/DDB-DEF-CORE-019__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Defenses",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "56ad06f5af901e2e099ee8aa4023cb7eee897664c5f5a0dcf08b9e277a03070e",
       "baselineReady": true
     },
     {
@@ -2370,10 +2400,10 @@
         "ruling": "Only an actual destruction earns the cut. This inspection neither draws nor reshuffles and cannot reach Scrap. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
         "example": "Block and inspect a Bad Habit above two Attacks. Destroy the Junk, apply one Paper Cut, and preserve the Attacks’ relative order.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-        "artFile": "025-art-v1.png",
+        "artFile": "ddb-def-core-025__art-v2.png",
         "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
         "sourceCategory": "Defense",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "mechanicsReviewPending": false,
         "effectProgram": [
@@ -2400,7 +2430,12 @@
         "parentReviewPending": false,
         "runtimeNotes": [
           "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-        ]
+        ],
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed against original: Bob's safe flat letter opener, crumpled Junk, three desk sheets, exact adult cast and hands retained. A tiny nicked ivory tag on Alice's raised sleeve adds the Paper Cut cue without skin injury or a changed pose.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-def-core-025__art-v2.png"
       },
       "originalImage": "app/assets/cards/defenses/ddb-def-core-025_knife-hand-block-shuto-uke.webp",
       "originalImageSha256": "fcd511ce3df568de891be19876e4bbda69fc7aa5b921aa247daec7ee0a83add9",
@@ -2408,11 +2443,11 @@
       "newPng": "output/rebuilt/DDB-DEF-CORE-025__letter-opener-block__new.png",
       "comparisonPng": "output/comparisons/DDB-DEF-CORE-025__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Defenses",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "e685ab5a6480961ac01f98893f66a616b2a251e8e027751569020ff9f5b08b4a",
       "baselineReady": true
     },
     {
@@ -3207,10 +3242,10 @@
         "ruling": "A dash or missing cost never matches another dash. Lock the revealed card against other costs during combat; bottom the bound instance, not a substitute. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
         "example": "Reveal a cost-four Kata against a cost-four Attack. Gain two Guard; if you Block, apply ink once. Bottom the revealed Kata after combat.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-        "artFile": "034-art-v1.png",
+        "artFile": "ddb-def-core-034__art-v2.png",
         "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
         "sourceCategory": "Defense",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "mechanicsReviewPending": false,
         "effectProgram": [
@@ -3249,7 +3284,12 @@
         "parentReviewPending": false,
         "runtimeNotes": [
           "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-        ]
+        ],
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed against original: Alice's two matching sealed receipts, filing tray and exact receipt-check action preserved. One physical ink blot on Bob's incoming glove band adds the conditional poison retaliation. Adult proportions, paper layers and clean alpha retained.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-def-core-034__art-v2.png"
       },
       "originalImage": "app/assets/cards/defenses/ddb-def-core-034_receipt-check-guard.webp",
       "originalImageSha256": "fc80d5e5850c8b990081ff701f64f5cc03d435e0c6588e711805389c0ba38cdd",
@@ -3257,11 +3297,11 @@
       "newPng": "output/rebuilt/DDB-DEF-CORE-034__receipt-check-guard__new.png",
       "comparisonPng": "output/comparisons/DDB-DEF-CORE-034__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Defenses",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "47246cc5f5039d1a2eb1960d39465466b5b1254f1e12ff17e7bcafda9b8ebfa8",
       "baselineReady": true
     },
     {
@@ -3677,10 +3717,10 @@
         "ruling": "Deliberate destruction is a paid permanent sacrifice, not ordinary repairable wear. The destroyed item contributes no Armor and is unavailable to ordinary discard retrieval. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
         "example": "Sacrifice a Mid-protecting body Armor to raise this Guard from two to six. Omit that Armor’s DEF. A Block scorches the attacker once.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-        "artFile": "039-art-v1.png",
+        "artFile": "ddb-def-core-039__art-v2.png",
         "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
         "sourceCategory": "Defense",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "mechanicsReviewPending": false,
         "effectProgram": [
@@ -3719,7 +3759,12 @@
         "parentReviewPending": false,
         "runtimeNotes": [
           "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-        ]
+        ],
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed against original: exact kick, adult cast, Bob's solemn closed eyes, two gripping hands and sacrificial torn binder preserved. One tiny paper label with singed corner on Alice's kicking shoe supplies the Scorch cue on the attacker. No bodily injury or pose change.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-def-core-039__art-v2.png"
       },
       "originalImage": "app/assets/cards/defenses/ddb-def-core-039_shell-guard.webp",
       "originalImageSha256": "3379c1cf7f3b4f3b425133e0ae7de445780e1cffdc6f583330666b24726394bd",
@@ -3727,11 +3772,11 @@
       "newPng": "output/rebuilt/DDB-DEF-CORE-039__in-tray-shell-guard__new.png",
       "comparisonPng": "output/comparisons/DDB-DEF-CORE-039__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Defenses",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "8aae8149604baaaac8e3c90e1923cf8074e1534d97c6b7dc03ba9b41693f75f5",
       "baselineReady": true
     },
     {
@@ -4066,10 +4111,10 @@
         "ruling": "Only actual Junk paid from hand counts. Bottoming does not destroy it or award discard benefits. At most one Scorch is applied by this Defense. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
         "example": "Bottom one Bad Habit for Guard three. A Block applies one Scorch, which has the normal two-Honor duration.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-        "artFile": "043-art-v1.png",
+        "artFile": "ddb-def-core-043__art-v2.png",
         "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
         "sourceCategory": "Defense",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "mechanicsReviewPending": false,
         "effectProgram": [
@@ -4109,7 +4154,12 @@
         "parentReviewPending": false,
         "runtimeNotes": [
           "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-        ]
+        ],
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed against original: Bob's exact sprawl, two paper stacks, supporting ground hand, raised block and all adult cast anatomy retained. One small singed paper scrap on Alice's padded wrist marks conditional Scorch. Clean alpha, no injury, extra limbs or stage.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-def-core-043__art-v2.png"
       },
       "originalImage": "app/assets/cards/defenses/ddb-def-core-043_sprawl.webp",
       "originalImageSha256": "639ddace855faa5ff2071a1d4ba2acf990a8c2b2c07707218ee4b3619ecdf7f3",
@@ -4117,11 +4167,11 @@
       "newPng": "output/rebuilt/DDB-DEF-CORE-043__sprawl-on-the-backlog__new.png",
       "comparisonPng": "output/comparisons/DDB-DEF-CORE-043__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Defenses",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "a1e41707f8cd69b09b318731e303293f7122dabb4c774c00099afde42c226ba4",
       "baselineReady": true
     },
     {
@@ -5084,5 +5134,5 @@
   ],
   "label": "Defenses",
   "expected": 53,
-  "pngReady": 43
+  "pngReady": 53
 }

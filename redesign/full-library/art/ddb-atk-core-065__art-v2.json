@@ -1,0 +1,9 @@
+{
+  "catalogId": "DDB-ATK-CORE-065",
+  "file": "ddb-atk-core-065__art-v2.png",
+  "prompt": "Use case: precise-object-edit. Asset: Paper-Fu card illustration, transparent 4:3 PNG. Edit the supplied approved Paper-Storm Round Kick illustration rather than redesigning it. Preserve Alice's exact adult body/head proportions, face with white-and-iris eyes, curly puff, expression, teal-and-ivory angular folded gi and rust sash. Preserve her kick pose, paper dummy, three flying blank sheets, inbox tray, composition, muted palette, paper/felt grain, shadows and transparent empty background. Make ONLY this localized change: on the lowest of the THREE large flying sheets next to her kicking foot, add one small visibly browned/charred corner with a thin rust-orange singed edge to suggest one Scorch from discarded Junk. Keep the other two large flying sheets clean and blank. Keep the existing small paper speed marks. No extra sheets, flames, smoke clouds, text, symbols, UI, frame, display mat, scenery, rounded toy shapes or new characters. Leave all other content as close to the approved source as possible. Output genuine alpha transparency with clean edges.",
+  "source": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-93ef9db2-85e3-4857-a66a-8971e1eef68a.png",
+  "reference": "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/attacks/art/065-art-v1.png",
+  "generator": "included image_gen reference edit",
+  "inspection": "Compared directly with approved original: Alice's face, adult proportions, round-kick pose, angular teal/ivory gi, three flying sheets, dummy and tray retained. Only the lowest airborne sheet has a small singed corner for the conditional Scorch. Transparent background, no extra figures, frame or toy proportions."
+}

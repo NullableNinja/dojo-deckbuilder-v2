@@ -14,7 +14,8 @@ if(fighters.length!==41)throw new Error('Expected the verified 41-fighter roster
 const hash=value=>createHash('sha256').update(value).digest('hex');
 const assets=c=>{
   const file=path.basename(c.image);
-  return [`app/assets/cards/characters/${file}`,`app/assets/fighters/${file}`].map(p=>({path:p,sha256:hash(fs.readFileSync(path.join(root,p)))}));
+  const portrait=path.basename(file,path.extname(file));
+  return [`app/assets/cards/characters/${file}`,`app/assets/fighters/${portrait}/portrait.webp`].map(p=>({path:p,sha256:hash(fs.readFileSync(path.join(root,p)))}));
 };
 const lock={status:'Retain existing fighters per user instruction, 2026-11-28',count:41,scope:'Names, identities, existing artwork, stats and abilities remain canonical. Other card illustrations use a separate generic cast rather than the playable fighters.',fighters:fighters.map(c=>({catalogId:c.catalogId,name:c.name,canonicalRecordSha256:hash(JSON.stringify(c)),stats:c.stats,rulesText:c.rulesText,assets:assets(c)}))};
 const lockFile=path.join(root,'redesign/fighter-lock.json');

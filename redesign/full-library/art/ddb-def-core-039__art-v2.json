@@ -1,0 +1,12 @@
+{
+  "id": "DDB-DEF-CORE-039",
+  "key": "d039",
+  "ref": "039",
+  "source": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-f8bc0151-768d-4657-9b54-6efd0da0cc22.png",
+  "inspection": "Viewed against original: exact kick, adult cast, Bob's solemn closed eyes, two gripping hands and sacrificial torn binder preserved. One tiny paper label with singed corner on Alice's kicking shoe supplies the Scorch cue on the attacker. No bodily injury or pose change.",
+  "catalogId": "DDB-DEF-CORE-039",
+  "file": "ddb-def-core-039__art-v2.png",
+  "prompt": "Precise-object-edit of the approved Paper-Fu Defense reference. Preserve exact adult Alice/Bob faces, eye construction, hair, proportions, expressions, costumes, every pose and limb, existing props, angular paper/felt folds, muted palette, grain and heavy soft shadows. Same 4:3 genuine alpha-transparent canvas. No words, icons, flames, smoke, wounds, extra figures, UI, card frame, haze or new ground mat. Add ONLY one tiny blank ivory paper label to the outside ankle cuff of ALICE'S extended kicking shoe, with one visibly browned/charred corner and thin rust-orange singed edge. This is a small paper Scorch cue on the attacker, never a burn on skin. Keep the sacrificial torn binder cover, Bob's solemn closed-eye expression, his two gripping hands and Alice's exact kick unchanged.",
+  "reference": "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/defenses/art/039-art-v1.png",
+  "generator": "included image_gen reference edit"
+}

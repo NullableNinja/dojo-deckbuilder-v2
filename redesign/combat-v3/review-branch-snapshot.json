@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-03",
+  "reviewRef": "refs/heads/paper-fu-card-rebuild-v1.7",
+  "worktree": ".claude/worktrees/paper-fu-card-rebuild-v1.7",
+  "baseCommit": "f3a53aadcfbf4a3a99849718a7545171c311cda5",
+  "activeDevelopmentBranch": "dojo-deckbuilder-v2",
+  "method": "Standard isolated Git worktree; fast-forwarded review foundation, then copied owned review changes",
+  "includedPaths": [
+    "redesign/ except redesign/fighters/output/reviews/",
+    "engine/paper-fu-game.mjs",
+    "tests/paper-fu-game.test.mjs"
+  ],
+  "excludedUserChanges": "Custodian Kwon sprites and fighter pose-review output; every path outside the card review scope",
+  "productionChanged": false
+}

@@ -1,0 +1,10 @@
+{
+  "id": "069",
+  "catalogId": "DDB-ATK-CORE-069",
+  "source": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-0129265d-2094-46f2-ae0e-a685941435aa.png",
+  "inspection": "Compared to the approved source: Bob's adult face, uppercut, staple remover, own cuff staple, released staple and dummy retained. Replaced only the electrical-looking bolt with three ivory paper motion ticks. The self-cleanse technique no longer suggests a removed electrical status.",
+  "file": "ddb-atk-core-069__art-v2.png",
+  "prompt": "Use case: precise-object-edit. Edit the supplied approved Staple-Lifter Uppercut illustration. Preserve Bob's exact adult face, white-and-iris eyes, proportions, red angular paper gi, navy trousers, cream sash, raised uppercut with staple remover, the staple at his own cuff, flying released staple, paper dummy, palette, shadows and empty transparent background. Make ONLY this change: replace the small brass lightning-bolt shape above the staple remover with three short angular IVORY paper motion ticks arranged as a fan in that same small area. This is a physical staple-removal technique, no electrical effect. Do not add laminate, new objects, symbols, text, frame, scenery, extra limbs, new poses or decorative stages. Keep every other object and the material rendering as close to the approved source as possible. Transparent 4:3 PNG.",
+  "reference": "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/attacks/art/069-art-v1.png",
+  "generator": "included image_gen reference edit"
+}

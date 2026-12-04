@@ -21,13 +21,20 @@ for p in (REDESIGN/'exports').glob('*.json'):
     files[p.relative_to(REDESIGN).as_posix()]=p
 for p in (REDESIGN/'exports/categories').glob('*.json'):
     files[p.relative_to(REDESIGN).as_posix()]=p
-for rel in ['combat-v3/authoring-contract.json','combat-v3/review-checks.json','combat-v3/status-coverage.json','combat-v3/publish-state.json','handoff/CONTINUE-PAPER-FU-V3-2026-12-03.md']:
+originals=json.loads((REDESIGN/'comparison/current-main/manifest.json').read_text(encoding='utf-8'))
+assert len(originals['cards'])==597
+for row in originals['cards']:
+    p=ROOT/row['imageUrl'].lstrip('/')
+    if not p.is_file():
+        raise ValueError(f'Missing current original {p}')
+    files[p.relative_to(REDESIGN).as_posix()]=p
+for rel in ['combat-v3/authoring-contract.json','combat-v3/review-checks.json','combat-v3/status-coverage.json','combat-v3/publish-state.json','combat-v3/published-models.json','combat-v3/runtime-support.json','combat-v3/runtime-tests.json','combat-v3/repository-verification.json','combat-v3/art-style-lock.json','combat-v3/latest-priority.json','review-v3/browser-checks.json','artwork/manifest.json','comparison/current-main/manifest.json','comparison/current-main/cards.json','comparison/current-main/rules.json','handoff/CONTINUE-PAPER-FU-V3-2026-12-03.md']:
     files[rel]=REDESIGN/rel
 out=REDESIGN/'downloads/paper-fu-v3-current-review-2026-12-03.zip'
 with ZipFile(out,'w',compression=ZIP_STORED,allowZip64=True) as z:
     for name,p in sorted(files.items()):
         z.write(p,name)
-    z.writestr('READ-ME.txt','Current Paper-Fu review snapshot. Native JSON includes 646 slots, including explicitly pending replacements and earlier drafts. Only matching current card/comparison PNGs are included. All separate normalized illustrations are preserved; consult review-data.json art revision flags before using an illustration. Rules and programs are proposals, not verified game implementation or match balance. Common card-back artwork remains pending; no type-revealing back is assigned.\n')
+    z.writestr('READ-ME.txt','Current Paper-Fu review snapshot, 2026-12-03. All 646 cards have complete written designs: 605 redesigned nonfighters and 41 retained fighters, with no pending wording. Includes all 597 verified current original PNGs and the currently matching proposed card/comparison PNGs. All separate normalized illustrations are preserved; consult review-data.json art revision flags before reusing them. The experimental game adapter currently compiles only five redesigned cards, plus retained canonical starters/fighters; consult combat-v3/runtime-support.json. Full-library implementation and match balance remain incomplete. Common card-back artwork remains pending.\n')
     z.writestr('card-back-data.json',json.dumps({'commonBack':None,'status':'pending artwork','policy':'Shared hidden draw piles must use the same back regardless of card type, cost, quality or identity.'},indent=2)+'\n')
 with ZipFile(out) as z:
     bad=z.testzip()

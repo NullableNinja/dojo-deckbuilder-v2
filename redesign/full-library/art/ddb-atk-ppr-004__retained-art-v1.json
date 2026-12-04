@@ -1,0 +1,9 @@
+{
+  "catalogId": "DDB-ATK-PPR-004",
+  "file": "ddb-atk-ppr-004__retained-art-v1.png",
+  "prompt": "Retain approved Appeal Rejected art after checking the completed effect: one palm submits a blank envelope against an opponent-held folder; a physical rejection stamp and already-rejected crumpled paper sit in the tray.",
+  "source": "redesign/attacks/art/p004-art-v1.png",
+  "reference": "redesign/attacks/art/p004-art-v1.png",
+  "generator": "reviewed existing illustration retained; no generation",
+  "inspection": "Viewed against completed rules and approved cast: Bob submits one blank envelope while Alice holds the defensive folder; stamp and prior rejected paper communicate Denied and the previous-Block condition. Faces, adult proportions, folds, strong soft shadows and clean alpha preserved. No extra play or obsolete status is depicted."
+}

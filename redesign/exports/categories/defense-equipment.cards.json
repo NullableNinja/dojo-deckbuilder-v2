@@ -13,14 +13,13 @@
       "chiCost": null,
       "focusValue": 1,
       "zone": "Mid",
-      "timing": "Initiate · Equip and refill",
-      "rulesText": "1 Hand. Mid Armor DEF 1. Once during your Initiate, discard 1 card from hand: gain 1 Barrier, to the status maximum of 3. If you had no Barrier before this activation, draw 1 card.",
+      "timing": "Initiate · Equip; activation at your Initiate",
+      "rulesText": "Once at your Initiate, discard 1 card: gain 1 Barrier. If you had no Barrier before paying, draw 1 card.",
       "flavorText": "The empty compartment expands most convincingly.",
       "tags": [
-        "Armor",
-        "Shield",
         "Barrier",
-        "Cycle"
+        "Cycle",
+        "Shield"
       ],
       "buildPaths": [
         "Barrier Refill",
@@ -29,7 +28,8 @@
       "stats": {
         "Guard": "1",
         "Slot": "1 Hand",
-        "Hands": "1"
+        "Hands": "1",
+        "Quality": "Flimsy"
       },
       "image": null,
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
@@ -43,26 +43,27 @@
         "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "Mid",
-        "Timing": "Initiate · Equip and refill",
-        "Rules Text": "1 Hand. Mid Armor DEF 1. Once during your Initiate, discard 1 card from hand: gain 1 Barrier, to the status maximum of 3. If you had no Barrier before this activation, draw 1 card.",
+        "Timing": "Initiate · Equip; activation at your Initiate",
+        "Rules Text": "Once at your Initiate, discard 1 card: gain 1 Barrier. If you had no Barrier before paying, draw 1 card.",
         "Flavor Text": "The empty compartment expands most convincingly.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Refill an empty folder for Barrier plus a replacement draw, or spend a whole card to thicken an existing Barrier reserve.",
-        "Playtest Focus": "Occupies a Hand, needs a real hand card and cannot exceed the shared Barrier cap. The draw disappears when any Barrier was already present.",
+        "Design Purpose": "Refill an empty folder for a replacement card, or pay a full card to thicken an existing reserve.",
+        "Playtest Focus": "It occupies a Hand and cannot exceed Barrier 3. An existing token removes the draw reward.",
         "Trigger / Requirement": "REFILL AN EMPTY POCKET",
         "Limit": "ONCE/TURN",
         "Guard": "1",
         "Slot": "1 Hand",
-        "Hands": "1"
+        "Hands": "1",
+        "Quality": "Flimsy"
       },
       "deck": "Item Deck",
       "catalogOrder": 1,
       "catalogId": "DDB-DEQ-PPR-002",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-583-breakroom-apron-plating",
@@ -335,19 +336,23 @@
       "chiCost": null,
       "focusValue": 1,
       "zone": "Any",
-      "timing": "Initiate · Equip; after an opponent buys",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Initiate · Equip; after an opponent completes a paid Market purchase",
+      "rulesText": "Once/round after an opponent pays for a Market card, exhaust this and discard 1 card: apply Denied to that buyer's active fighter.",
+      "flavorText": "The receipt requires a receipt.",
       "tags": [
-        "Revision pending"
+        "Denied",
+        "Market Trigger",
+        "Shield"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Economy Pressure",
+        "Fortress"
       ],
       "stats": {
         "Guard": "1",
         "Slot": "1 Hand",
-        "Hands": "1"
+        "Hands": "1",
+        "Quality": "Office Grade"
       },
       "image": null,
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
@@ -361,26 +366,27 @@
         "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "Any",
-        "Timing": "Initiate · Equip; after an opponent buys",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Initiate · Equip; after an opponent completes a paid Market purchase",
+        "Rules Text": "Once/round after an opponent pays for a Market card, exhaust this and discard 1 card: apply Denied to that buyer's active fighter.",
+        "Flavor Text": "The receipt requires a receipt.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
+        "Design Purpose": "Pay your own paperwork to constrain the buyer's next printed Focus gain.",
+        "Playtest Focus": "It cannot undo the purchase or reclaim Focus already generated. A buyer can wait out Denied.",
+        "Trigger / Requirement": "REQUIRE ONE MORE SIGNATURE",
+        "Limit": "ONCE/ROUND",
         "Guard": "1",
         "Slot": "1 Hand",
-        "Hands": "1"
+        "Hands": "1",
+        "Quality": "Office Grade"
       },
       "deck": "Item Deck",
       "catalogOrder": 6,
       "catalogId": "DDB-DEQ-PPR-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-19-cardboard-chestplate",
@@ -915,18 +921,22 @@
       "focusValue": 1,
       "zone": "Any",
       "timing": "Initiate · Equip; after your Defense Blocks",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "rulesText": "Once/round after a Defense you played Blocks, exhaust this and bottom 1 hand card: heal your conscious fighter 2 HP, capped at Max HP.",
+      "flavorText": "Your bruises are reimbursable with supporting documents.",
       "tags": [
-        "Revision pending"
+        "Healing",
+        "Bottom Deck",
+        "Shield"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Paid Sustain",
+        "Counter"
       ],
       "stats": {
         "Guard": "1",
         "Slot": "1 Hand",
-        "Hands": "1"
+        "Hands": "1",
+        "Quality": "Reinforced"
       },
       "image": null,
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
@@ -941,25 +951,26 @@
         "Focus Value": 1,
         "Zone": "Any",
         "Timing": "Initiate · Equip; after your Defense Blocks",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Rules Text": "Once/round after a Defense you played Blocks, exhaust this and bottom 1 hand card: heal your conscious fighter 2 HP, capped at Max HP.",
+        "Flavor Text": "Your bruises are reimbursable with supporting documents.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
+        "Design Purpose": "Spend a genuine receipt and a guarded Block to claim bounded recovery.",
+        "Playtest Focus": "It needs a real Defense Block, costs a current hand option and competes for a Weapon Hand.",
+        "Trigger / Requirement": "SUBMIT THE RECEIPT",
+        "Limit": "ONCE/ROUND",
         "Guard": "1",
         "Slot": "1 Hand",
-        "Hands": "1"
+        "Hands": "1",
+        "Quality": "Reinforced"
       },
       "deck": "Item Deck",
       "catalogOrder": 15,
       "catalogId": "DDB-DEQ-PPR-003",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-514-fire-code-padded-vest",
@@ -1168,13 +1179,13 @@
       "chiCost": null,
       "focusValue": 1,
       "zone": "Low",
-      "timing": "Initiate · Equip; after a Low Hit against you",
-      "rulesText": "Accessory. Low Armor DEF 1. Once/round after a Low strike Hits your conscious fighter, you may exhaust this: apply 1 Crumpled to the attacker, to the status maximum of 2.",
+      "timing": "Initiate · Equip; after an incoming Low Hit",
+      "rulesText": "Once/round after a Low strike Hits your conscious fighter, exhaust this: apply 1 Crumpled to its attacker.",
       "flavorText": "The complaint will be pursued with extraordinary focus.",
       "tags": [
-        "Armor",
+        "Low",
         "Crumpled",
-        "Counter"
+        "Retaliation"
       ],
       "buildPaths": [
         "Retaliation",
@@ -1183,7 +1194,8 @@
       "stats": {
         "Guard": "1",
         "Slot": "Accessory",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Reinforced"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -1197,26 +1209,27 @@
         "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "Low",
-        "Timing": "Initiate · Equip; after a Low Hit against you",
-        "Rules Text": "Accessory. Low Armor DEF 1. Once/round after a Low strike Hits your conscious fighter, you may exhaust this: apply 1 Crumpled to the attacker, to the status maximum of 2.",
+        "Timing": "Initiate · Equip; after an incoming Low Hit",
+        "Rules Text": "Once/round after a Low strike Hits your conscious fighter, exhaust this: apply 1 Crumpled to its attacker.",
         "Flavor Text": "The complaint will be pursued with extraordinary focus.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Convert a real Low bruise into a marked opening for your next successful attack, instead of gaining a counter for free.",
-        "Playtest Focus": "Requires actual HP loss and survival. A Block gives no mark, and sufficient protection can delay Crumpled until it expires.",
+        "Design Purpose": "Accept a small Low Hit to mark a weakness for your later offense.",
+        "Playtest Focus": "A Block gives no mark, a KO cannot activate it, and no immediate Reversal is granted.",
         "Trigger / Requirement": "FILE A PERSONAL GRIEVANCE",
         "Limit": "ONCE/ROUND",
         "Guard": "1",
         "Slot": "Accessory",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Reinforced"
       },
       "deck": "Item Deck",
       "catalogOrder": 19,
       "catalogId": "DDB-DEQ-CORE-017",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-42-helmet-made-of-smaller-helmets",
@@ -1226,16 +1239,16 @@
       "category": "Armor",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 5,
       "chiCost": null,
       "focusValue": 1,
       "zone": "High",
-      "timing": "Initiate · Equip and nesting",
-      "rulesText": "Head. High Armor DEF 2. At your Initiate, return the stored card, then you may store 1 Head Armor from hand beneath this. While stored, gain +1 High Armor DEF. Discard the stored card if this leaves play.",
+      "timing": "Initiate · Equip; once at your Initiate after equipping",
+      "rulesText": "At your Initiate, first return the Head Armor stored here to hand. Once/turn, you may then store 1 Head Armor from hand beneath this for +1 High Armor DEF while stored. If this leaves play, discard its stored card.",
       "flavorText": "Safety is helmets all the way down.",
       "tags": [
-        "Armor",
-        "Store",
+        "High",
+        "Storage",
         "Head"
       ],
       "buildPaths": [
@@ -1245,7 +1258,8 @@
       "stats": {
         "Guard": "2",
         "Slot": "Head",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -1256,29 +1270,30 @@
         "Card Type": "Item",
         "Subtype": "Defense Equipment",
         "Category": "Armor",
-        "Focus Cost": 4,
+        "Focus Cost": 5,
         "Focus Value": 1,
         "Zone": "High",
-        "Timing": "Initiate · Equip and nesting",
-        "Rules Text": "Head. High Armor DEF 2. At your Initiate, return the stored card, then you may store 1 Head Armor from hand beneath this. While stored, gain +1 High Armor DEF. Discard the stored card if this leaves play.",
+        "Timing": "Initiate · Equip; once at your Initiate after equipping",
+        "Rules Text": "At your Initiate, first return the Head Armor stored here to hand. Once/turn, you may then store 1 Head Armor from hand beneath this for +1 High Armor DEF while stored. If this leaves play, discard its stored card.",
         "Flavor Text": "Safety is helmets all the way down.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Use a spare Head piece as one nested reinforcement rather than leaving redundant equipment stranded in your hand.",
-        "Playtest Focus": "Only a real Head Armor fits. Storage prevents its Equip or other use, protects only High, and risks losing both pieces together.",
+        "Design Purpose": "Nest redundant Head Armor for a third High protection point.",
+        "Playtest Focus": "The nested card supplies none of its own text or Focus and can be lost with the outer helmet.",
         "Trigger / Requirement": "NEST ONE MORE",
         "Limit": "ONE HEAD ARMOR STORED",
         "Guard": "2",
         "Slot": "Head",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "deck": "Item Deck",
       "catalogOrder": 20,
       "catalogId": "DDB-DEQ-CORE-018",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-35-inflatable-sumo-suit",
@@ -1292,13 +1307,13 @@
       "chiCost": null,
       "focusValue": 1,
       "zone": "Any",
-      "timing": "Initiate · Equip and choose inflation",
-      "rulesText": "Chest. When equipped and at your Initiate, choose a mode until your next Initiate while equipped: inflated gives Any Armor DEF 2 and Speed -2; deflated gives no Armor DEF and Speed +1. Speed cannot fall below 0.",
+      "timing": "Initiate · Equip and your Initiate mode choice",
+      "rulesText": "On Equip choose inflated or deflated. You may change mode once at your Initiate. Inflated: Any Armor DEF 2 and Speed -2. Deflated: no Armor DEF and Speed +1. Speed has a minimum of 0.",
       "flavorText": "Please choose between mobility and being a sofa.",
       "tags": [
-        "Armor",
         "Mode",
-        "Speed"
+        "Speed",
+        "Universal Armor"
       ],
       "buildPaths": [
         "Tempo Choice",
@@ -1307,7 +1322,8 @@
       "stats": {
         "Guard": "0",
         "Slot": "Chest",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Flimsy"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -1321,26 +1337,27 @@
         "Focus Cost": 5,
         "Focus Value": 1,
         "Zone": "Any",
-        "Timing": "Initiate · Equip and choose inflation",
-        "Rules Text": "Chest. When equipped and at your Initiate, choose a mode until your next Initiate while equipped: inflated gives Any Armor DEF 2 and Speed -2; deflated gives no Armor DEF and Speed +1. Speed cannot fall below 0.",
+        "Timing": "Initiate · Equip and your Initiate mode choice",
+        "Rules Text": "On Equip choose inflated or deflated. You may change mode once at your Initiate. Inflated: Any Armor DEF 2 and Speed -2. Deflated: no Armor DEF and Speed +1. Speed has a minimum of 0.",
         "Flavor Text": "Please choose between mobility and being a sofa.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Choose broad padding or enough mobility to threaten current-Speed Tempo for a whole turn cycle.",
-        "Playtest Focus": "The defensive mode slows you, the fast mode protects nothing, and changing your mind must wait for Initiate.",
+        "Design Purpose": "Commit to broad padding or current-Speed mobility for the coming turn cycle.",
+        "Playtest Focus": "The fast mode provides no Armor; the padded mode can surrender Tempo eligibility.",
         "Trigger / Requirement": "PUMP OR VENT",
         "Limit": "ONE MODE UNTIL INITIATE",
         "Guard": "0",
         "Slot": "Chest",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Flimsy"
       },
       "deck": "Item Deck",
       "catalogOrder": 21,
       "catalogId": "DDB-DEQ-CORE-019",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-513-inspection-grade-headgear",
@@ -1357,19 +1374,20 @@
         "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "High",
-        "Timing": "Initiate · Equip and inspection",
-        "Rules Text": "Head. High Armor DEF 1. Once at your Initiate, look at up to 2 cards on top of your deck. You may reveal 1 Defense among them and put it in hand. Return the rest to the top in any order.",
+        "Timing": "Initiate · Equip; inspection at your Initiate",
+        "Rules Text": "Once at your Initiate, exhaust this: inspect your top 2 deck cards. You may reveal 1 Defense among them and put it in hand. Return the rest to the top in either order.",
         "Flavor Text": "The inspector can see a guard coming. Sometimes.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Build a dense guard packet so the visor can select a genuine Defense rather than merely rearranging two misses.",
-        "Playtest Focus": "Misses in Attack-heavy decks and cannot reshuffle to find more cards. The body remains exposed.",
+        "Design Purpose": "Use Defense density to select a genuine guard before your next exchange.",
+        "Playtest Focus": "An Attack-heavy deck can miss; inspection never reshuffles for more cards.",
         "Trigger / Requirement": "FIND A CERTIFIED GUARD",
         "Limit": "ONCE/TURN",
         "Guard": "1",
         "Slot": "Head",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "buildPaths": [
         "Defense Density",
@@ -1383,18 +1401,19 @@
       "fpCost": 4,
       "focusValue": 1,
       "zone": "High",
-      "timing": "Initiate · Equip and inspection",
-      "rulesText": "Head. High Armor DEF 1. Once at your Initiate, look at up to 2 cards on top of your deck. You may reveal 1 Defense among them and put it in hand. Return the rest to the top in any order.",
+      "timing": "Initiate · Equip; inspection at your Initiate",
+      "rulesText": "Once at your Initiate, exhaust this: inspect your top 2 deck cards. You may reveal 1 Defense among them and put it in hand. Return the rest to the top in either order.",
       "flavorText": "The inspector can see a guard coming. Sometimes.",
       "tags": [
-        "Armor",
         "Inspect",
-        "Defense Selection"
+        "Defense Selection",
+        "High"
       ],
       "stats": {
         "Guard": "1",
         "Slot": "Head",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Item Deck",
@@ -1402,7 +1421,7 @@
       "catalogId": "DDB-DEQ-CORE-020",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-10-kendo-do",
@@ -1416,11 +1435,11 @@
       "chiCost": null,
       "focusValue": 1,
       "zone": "Mid",
-      "timing": "Initiate · Equip; round-long stance",
-      "rulesText": "Chest. This gives Mid Armor DEF 3 while you have played no Attack this round; otherwise it gives Mid Armor DEF 1. Count normal Reversals as Attacks.",
+      "timing": "Initiate · Equip; passive round history",
+      "rulesText": "While you have played no Attack card this round, this gives +2 additional Mid Armor DEF. Your first Attack play, including a normal Reversal, ends that bonus for the round.",
       "flavorText": "A perfect centerline is easier without the lunging.",
       "tags": [
-        "Armor",
+        "Mid",
         "Stance",
         "Attack Tradeoff"
       ],
@@ -1429,9 +1448,10 @@
         "Counter Timing"
       ],
       "stats": {
-        "Guard": "3",
+        "Guard": "1",
         "Slot": "Chest",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Reinforced"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -1445,26 +1465,27 @@
         "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "Mid",
-        "Timing": "Initiate · Equip; round-long stance",
-        "Rules Text": "Chest. This gives Mid Armor DEF 3 while you have played no Attack this round; otherwise it gives Mid Armor DEF 1. Count normal Reversals as Attacks.",
+        "Timing": "Initiate · Equip; passive round history",
+        "Rules Text": "While you have played no Attack card this round, this gives +2 additional Mid Armor DEF. Your first Attack play, including a normal Reversal, ends that bonus for the round.",
         "Flavor Text": "A perfect centerline is easier without the lunging.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Delay offense to hold a thick centerline, or give up two Armor for every later Mid strike this round by making your first Attack.",
-        "Playtest Focus": "A normal Reversal also opens the stance. Opponents can use other zones, Armor bypass, or simply pressure you to attack for XP.",
+        "Design Purpose": "Hold Armor 3 until offense is worth opening your centerline.",
+        "Playtest Focus": "Attacking on any tagged fighter lowers the protection, and High or Low attacks avoid it.",
         "Trigger / Requirement": "HOLD THE CENTER",
         "Limit": "ATTACKING LOWERS THE LINE",
-        "Guard": "3",
+        "Guard": "1",
         "Slot": "Chest",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Reinforced"
       },
       "deck": "Item Deck",
       "catalogOrder": 23,
       "catalogId": "DDB-DEQ-CORE-021",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-9-kendo-men",
@@ -1478,11 +1499,10 @@
       "chiCost": null,
       "focusValue": 1,
       "zone": "High",
-      "timing": "Initiate · Equip; Yell after defending",
-      "rulesText": "Head. High Armor DEF 2. Once during your Yell, if you played a Defense since your last Hide, exhaust this: your next Attack this Yell gains Flow if declared High. Any next Attack consumes this permission.",
+      "timing": "Initiate · Equip; activation during your Yell",
+      "rulesText": "Once during your Yell, if you played a Defense since your last Hide, exhaust this: your next Attack this Yell gains Flow if declared High. Any next Attack consumes this permission.",
       "flavorText": "The grille filters out everything except follow-through.",
       "tags": [
-        "Armor",
         "High",
         "Flow",
         "Defense History"
@@ -1494,7 +1514,8 @@
       "stats": {
         "Guard": "2",
         "Slot": "Head",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Reinforced"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -1508,26 +1529,27 @@
         "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "High",
-        "Timing": "Initiate · Equip; Yell after defending",
-        "Rules Text": "Head. High Armor DEF 2. Once during your Yell, if you played a Defense since your last Hide, exhaust this: your next Attack this Yell gains Flow if declared High. Any next Attack consumes this permission.",
+        "Timing": "Initiate · Equip; activation during your Yell",
+        "Rules Text": "Once during your Yell, if you played a Defense since your last Hide, exhaust this: your next Attack this Yell gains Flow if declared High. Any next Attack consumes this permission.",
         "Flavor Text": "The grille filters out everything except follow-through.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Turn a real defensive exchange into a focused High Flow opener on your next Yell.",
-        "Playtest Focus": "Defense Practice cannot prime it, and another-zone opener wastes the setup. All ordinary Flow limits still apply.",
+        "Design Purpose": "Convert a real defensive exchange into a High Flow opener.",
+        "Playtest Focus": "Practice does not prime the grille. A different-zone opener spends the setup without Flow.",
         "Trigger / Requirement": "BREATHE THROUGH THE GRILLE",
         "Limit": "ONCE/TURN",
         "Guard": "2",
         "Slot": "Head",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Reinforced"
       },
       "deck": "Item Deck",
       "catalogOrder": 24,
       "catalogId": "DDB-DEQ-CORE-022",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-17-knee-pads",
@@ -1541,11 +1563,10 @@
       "chiCost": null,
       "focusValue": 1,
       "zone": "Low",
-      "timing": "Initiate · Equip; after your Low Kick is Blocked",
-      "rulesText": "Legs. Low Armor DEF 1. Once/turn after your Low Kick is Blocked, you may exhaust this: put that Attack on the bottom of your deck instead of discarding it, then draw 1 card.",
+      "timing": "Initiate · Equip; after your Low Kick finishes Blocked",
+      "rulesText": "Once/turn after your Low Kick finishes with every strike Blocked, exhaust this and put that Attack on the bottom of your deck instead of discarding it: draw 1 card.",
       "flavorText": "Failure hurts less with a professional landing.",
       "tags": [
-        "Armor",
         "Kick",
         "Bottom Deck",
         "Draw"
@@ -1557,7 +1578,8 @@
       "stats": {
         "Guard": "1",
         "Slot": "Legs",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -1571,26 +1593,27 @@
         "Focus Cost": 2,
         "Focus Value": 1,
         "Zone": "Low",
-        "Timing": "Initiate · Equip; after your Low Kick is Blocked",
-        "Rules Text": "Legs. Low Armor DEF 1. Once/turn after your Low Kick is Blocked, you may exhaust this: put that Attack on the bottom of your deck instead of discarding it, then draw 1 card.",
+        "Timing": "Initiate · Equip; after your Low Kick finishes Blocked",
+        "Rules Text": "Once/turn after your Low Kick finishes with every strike Blocked, exhaust this and put that Attack on the bottom of your deck instead of discarding it: draw 1 card.",
         "Flavor Text": "Failure hurts less with a professional landing.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Turn a failed low kick into one replacement option by rolling the exact spent technique to the back of the deck.",
-        "Playtest Focus": "Needs a real Block and a ready pad. Successful Kicks do not trigger it, and the missed Attack will not sit in discard for retrieval.",
+        "Design Purpose": "Roll a wholly unsuccessful Low Kick into a replacement card.",
+        "Playtest Focus": "Any Hit from a repeated strike disqualifies the Attack. A moved or destroyed Attack cannot pay the cost.",
         "Trigger / Requirement": "LAND AND ROLL",
         "Limit": "ONCE/TURN",
         "Guard": "1",
         "Slot": "Legs",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "deck": "Item Deck",
       "catalogOrder": 25,
       "catalogId": "DDB-DEQ-CORE-023",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-11-kote",
@@ -1604,22 +1627,23 @@
       "chiCost": null,
       "focusValue": 1,
       "zone": "High, Mid",
-      "timing": "Initiate · Equip; Reaction to a Weapon-assisted strike",
-      "rulesText": "Arms. High/Mid Armor DEF 2 only against strikes with Weapon ATK. Once/round in such a strike's Reaction Window, exhaust this and discard 1 card: after the strike, its attacker discards 1 equipped Weapon or 1 hand card.",
+      "timing": "Initiate · Equip; incoming Weapon strike Reaction Window",
+      "rulesText": "High/Mid Armor DEF 2 only against strikes receiving a positive Weapon ATK contribution. Once/round in such a High or Mid strike's Reaction Window, exhaust this and discard 1 card: after the full Attack, its attacker discards 1 equipped Weapon or 1 hand card, their choice.",
       "flavorText": "The gloves are padded. The paperwork is binding.",
       "tags": [
-        "Armor",
         "Anti-Weapon",
-        "Discard"
+        "Discard",
+        "Conditional Armor"
       ],
       "buildPaths": [
         "Equipment Control",
         "Hand Pressure"
       ],
       "stats": {
-        "Guard": "2",
+        "Guard": "0",
         "Slot": "Arms",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Reinforced"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -1633,26 +1657,27 @@
         "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "High, Mid",
-        "Timing": "Initiate · Equip; Reaction to a Weapon-assisted strike",
-        "Rules Text": "Arms. High/Mid Armor DEF 2 only against strikes with Weapon ATK. Once/round in such a strike's Reaction Window, exhaust this and discard 1 card: after the strike, its attacker discards 1 equipped Weapon or 1 hand card.",
+        "Timing": "Initiate · Equip; incoming Weapon strike Reaction Window",
+        "Rules Text": "High/Mid Armor DEF 2 only against strikes receiving a positive Weapon ATK contribution. Once/round in such a High or Mid strike's Reaction Window, exhaust this and discard 1 card: after the full Attack, its attacker discards 1 equipped Weapon or 1 hand card, their choice.",
         "Flavor Text": "The gloves are padded. The paperwork is binding.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Pay a card for a wrist lock that forces the opponent to release either equipment or a hand option after their blow finishes.",
-        "Playtest Focus": "The attacker chooses the loss. A weaponless strike bypasses both the conditional Armor and the activation.",
+        "Design Purpose": "Pay for a delayed wrist lock while the conditional plating protects you.",
+        "Playtest Focus": "Unarmed attacks bypass both benefits. The attacker may sacrifice a hand card to preserve a Weapon.",
         "Trigger / Requirement": "LOCK THE WRIST",
         "Limit": "ONCE/ROUND",
-        "Guard": "2",
+        "Guard": "0",
         "Slot": "Arms",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Reinforced"
       },
       "deck": "Item Deck",
       "catalogOrder": 26,
       "catalogId": "DDB-DEQ-CORE-024",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-31-layers-of-hoodies",
@@ -1666,22 +1691,23 @@
       "chiCost": null,
       "focusValue": 1,
       "zone": "Mid",
-      "timing": "Initiate · Equip; Reaction to a Mid strike",
-      "rulesText": "Chest. Mid Armor DEF 1. Enters with 2 cuffs. Once per Mid strike's Reaction Window, remove 1 cuff: gain +1 Mid Armor DEF for that strike. If the last cuff was removed, return this to hand after the strike.",
+      "timing": "Initiate · Equip; incoming Mid strike Reaction Window",
+      "rulesText": "Each physical item begins with 2 cuffs. Once/round in an incoming Mid strike's Reaction Window, remove 1 cuff: this gives +1 Mid Armor DEF for that strike. After the Attack using the last cuff, return this to hand if it survived wear.",
       "flavorText": "There is always another sleeve until there very much is not.",
       "tags": [
-        "Armor",
-        "Tokens",
+        "Finite Cuffs",
+        "Temporary Armor",
         "Return"
       ],
       "buildPaths": [
         "Temporary Fortress",
-        "Re-equip"
+        "Equipment Planning"
       ],
       "stats": {
         "Guard": "1",
         "Slot": "Chest",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Flimsy"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -1695,26 +1721,27 @@
         "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "Mid",
-        "Timing": "Initiate · Equip; Reaction to a Mid strike",
-        "Rules Text": "Chest. Mid Armor DEF 1. Enters with 2 cuffs. Once per Mid strike's Reaction Window, remove 1 cuff: gain +1 Mid Armor DEF for that strike. If the last cuff was removed, return this to hand after the strike.",
+        "Timing": "Initiate · Equip; incoming Mid strike Reaction Window",
+        "Rules Text": "Each physical item begins with 2 cuffs. Once/round in an incoming Mid strike's Reaction Window, remove 1 cuff: this gives +1 Mid Armor DEF for that strike. After the Attack using the last cuff, return this to hand if it survived wear.",
         "Flavor Text": "There is always another sleeve until there very much is not.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Peel a sleeve only when one extra matching Armor matters; the second peel packs the whole outfit back into your hand.",
-        "Playtest Focus": "Piercing ignores both layers. After the second peel there is no Chest Armor until a legal Equip, and the returned card can be discarded at Hide.",
+        "Design Purpose": "Spend a finite sleeve when one more point of Mid Armor matters.",
+        "Playtest Focus": "Piercing bypasses the extra sleeve. Both cuffs stay spent through moves and later Equips.",
         "Trigger / Requirement": "PEEL OFF A SLEEVE",
         "Limit": "TWO CUFFS · ONCE/STRIKE",
         "Guard": "1",
         "Slot": "Chest",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Flimsy"
       },
       "deck": "Item Deck",
       "catalogOrder": 27,
       "catalogId": "DDB-DEQ-CORE-025",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-16-leather-bracers",
@@ -1728,22 +1755,23 @@
       "chiCost": null,
       "focusValue": 1,
       "zone": "Mid, Low",
-      "timing": "Initiate · Equip; Reaction to a strike targeting you",
-      "rulesText": "Arms. Mid/Low Armor DEF 1. Once/round in a strike's Reaction Window, exhaust this: ignore negative Guard modifiers to your Defense card for that strike. Positive modifiers still apply.",
+      "timing": "Initiate · Equip; incoming strike Reaction Window",
+      "rulesText": "Once/round in an incoming strike's Reaction Window, exhaust this: ignore negative numerical Guard modifiers to your one Defense card for that strike. Positive modifiers still apply.",
       "flavorText": "A well-adjusted strap is a surprisingly firm argument.",
       "tags": [
-        "Armor",
         "Guard Protection",
-        "Exhaust"
+        "Anti-Penalty",
+        "Arms"
       ],
       "buildPaths": [
-        "Counter",
+        "Guard Support",
         "Anti-Control"
       ],
       "stats": {
         "Guard": "1",
         "Slot": "Arms",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Reinforced"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -1757,26 +1785,27 @@
         "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "Mid, Low",
-        "Timing": "Initiate · Equip; Reaction to a strike targeting you",
-        "Rules Text": "Arms. Mid/Low Armor DEF 1. Once/round in a strike's Reaction Window, exhaust this: ignore negative Guard modifiers to your Defense card for that strike. Positive modifiers still apply.",
+        "Timing": "Initiate · Equip; incoming strike Reaction Window",
+        "Rules Text": "Once/round in an incoming strike's Reaction Window, exhaust this: ignore negative numerical Guard modifiers to your one Defense card for that strike. Positive modifiers still apply.",
         "Flavor Text": "A well-adjusted strap is a surprisingly firm argument.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Keep a known guard at its promised strength when an opponent tries to pull its numbers apart.",
-        "Playtest Focus": "Adds no Guard by itself, cannot supply a Defense against Unblockable, and does nothing to Character DEF or Armor reductions.",
-        "Trigger / Requirement": "TIGHTEN THE STRAPS",
+        "Design Purpose": "Keep a real guard intact against a penalty deck.",
+        "Playtest Focus": "This cannot legalize a Defense, stop cancellation or restore Guard explicitly ignored by an effect.",
+        "Trigger / Requirement": "TIGHTEN THE ARGUMENT",
         "Limit": "ONCE/ROUND",
         "Guard": "1",
         "Slot": "Arms",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Reinforced"
       },
       "deck": "Item Deck",
       "catalogOrder": 28,
       "catalogId": "DDB-DEQ-CORE-026",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-28-moms-tupperware-lid",
@@ -1790,23 +1819,23 @@
       "chiCost": null,
       "focusValue": 1,
       "zone": "High, Mid",
-      "timing": "Initiate · Equip; Hide packing",
-      "rulesText": "1 Hand. High/Mid Armor DEF 1. At your Hide, you may set this equipped Armor aside. Add it to your hand after your new-hand draw. It provides no Armor while set aside or in hand.",
+      "timing": "Initiate · Equip; your Hide before hand cleanup",
+      "rulesText": "Once at your Hide before hand cleanup, you may set this equipped Armor aside. Add it to hand after your new-hand draw. It provides no Armor while aside or in hand.",
       "flavorText": "You can lose the match. You cannot lose the lid.",
       "tags": [
-        "Armor",
+        "Reserve",
         "Shield",
-        "Set Aside",
-        "Re-equip"
+        "Return"
       ],
       "buildPaths": [
-        "Equipment Economy",
-        "Hand Planning"
+        "Equipment Planning",
+        "Hand Reserve"
       ],
       "stats": {
         "Guard": "1",
         "Slot": "1 Hand",
-        "Hands": "1"
+        "Hands": "1",
+        "Quality": "Office Grade"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -1820,26 +1849,27 @@
         "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "High, Mid",
-        "Timing": "Initiate · Equip; Hide packing",
-        "Rules Text": "1 Hand. High/Mid Armor DEF 1. At your Hide, you may set this equipped Armor aside. Add it to your hand after your new-hand draw. It provides no Armor while set aside or in hand.",
+        "Timing": "Initiate · Equip; your Hide before hand cleanup",
+        "Rules Text": "Once at your Hide before hand cleanup, you may set this equipped Armor aside. Add it to hand after your new-hand draw. It provides no Armor while aside or in hand.",
         "Flavor Text": "You can lose the match. You cannot lose the lid.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Pack the lid to guarantee its next Equip and Focus contribution, or leave it up to protect the incoming hand.",
-        "Playtest Focus": "Packing it removes protection for opponents' later turns and uses a card in the next hand until a legal Equip.",
-        "Trigger / Requirement": "BRING IT HOME",
+        "Design Purpose": "Reserve the lid for a later Equip instead of leaving its Hand occupied.",
+        "Playtest Focus": "You give up its protection immediately and cannot Equip it during Hide.",
+        "Trigger / Requirement": "BRING THE LID HOME",
         "Limit": "PACK AT HIDE",
         "Guard": "1",
         "Slot": "1 Hand",
-        "Hands": "1"
+        "Hands": "1",
+        "Quality": "Office Grade"
       },
       "deck": "Item Deck",
       "catalogOrder": 29,
       "catalogId": "DDB-DEQ-CORE-027",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-7-mouthguard",
@@ -1853,22 +1883,23 @@
       "chiCost": null,
       "focusValue": 1,
       "zone": "High",
-      "timing": "Initiate · Equip; discard replacement",
-      "rulesText": "Accessory. High Armor DEF 1. If an opponent's effect would discard your last hand card, you may put this equipped Armor on top of your deck instead of that one discard.",
+      "timing": "Initiate · Equip; replacement before your last forced hand discard",
+      "rulesText": "Once/round, if an opponent's effect would discard your last hand card, you may put this equipped Armor on top of your deck instead of that one discard.",
       "flavorText": "You may take my dignity. The final form stays.",
       "tags": [
-        "Armor",
         "Anti-Discard",
+        "Replacement",
         "Top Deck"
       ],
       "buildPaths": [
-        "Anti-Control",
-        "Low-Hand Defense"
+        "Hand Protection",
+        "Anti-Control"
       ],
       "stats": {
         "Guard": "1",
         "Slot": "Accessory",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -1882,26 +1913,27 @@
         "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "High",
-        "Timing": "Initiate · Equip; discard replacement",
-        "Rules Text": "Accessory. High Armor DEF 1. If an opponent's effect would discard your last hand card, you may put this equipped Armor on top of your deck instead of that one discard.",
+        "Timing": "Initiate · Equip; replacement before your last forced hand discard",
+        "Rules Text": "Once/round, if an opponent's effect would discard your last hand card, you may put this equipped Armor on top of your deck instead of that one discard.",
         "Flavor Text": "You may take my dignity. The final form stays.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Spit out the protection to preserve the last useful card, accepting that the mouthguard becomes your next draw.",
-        "Playtest Focus": "Only replaces the final requested hand discard. You lose High protection immediately and cannot use it against your own costs.",
-        "Trigger / Requirement": "KEEP ONE LAST WORD",
+        "Design Purpose": "Sacrifice current High protection to preserve your last hand option.",
+        "Playtest Focus": "Earlier cards in a multi-discard still leave; your next draw is now the mouthguard.",
+        "Trigger / Requirement": "KEEP THE FINAL FORM",
         "Limit": "RETURN TO DECK INSTEAD",
         "Guard": "1",
         "Slot": "Accessory",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "deck": "Item Deck",
       "catalogOrder": 30,
       "catalogId": "DDB-DEQ-CORE-028",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-33-museum-rope-barrier",
@@ -1915,13 +1947,13 @@
       "chiCost": null,
       "focusValue": 1,
       "zone": "Chosen zone",
-      "timing": "Initiate · Equip and zone choice; Reaction in marked zone",
-      "rulesText": "Accessory. No passive Armor DEF. When equipped and at Initiate, choose a zone. Once/round in a strike's Reaction Window in that zone, exhaust this: its attacker may discard 1 hand card; otherwise that strike gets -2 Attack Power.",
+      "timing": "Initiate · Equip and zone choice; chosen-zone Reaction Window",
+      "rulesText": "On Equip and at your Initiate choose High, Mid or Low. Once/round in an incoming strike's Reaction Window in that zone, exhaust this: its attacker may discard 1 hand card; otherwise that strike gets -2 Attack Power.",
       "flavorText": "Admission includes a complimentary objection.",
       "tags": [
-        "Armor",
-        "Zone Choice",
-        "Discard Tax"
+        "Chosen Zone",
+        "Hand Toll",
+        "Power Reduction"
       ],
       "buildPaths": [
         "Zone Control",
@@ -1930,7 +1962,8 @@
       "stats": {
         "Guard": "0",
         "Slot": "Accessory",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -1944,26 +1977,27 @@
         "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "Chosen zone",
-        "Timing": "Initiate · Equip and zone choice; Reaction in marked zone",
-        "Rules Text": "Accessory. No passive Armor DEF. When equipped and at Initiate, choose a zone. Once/round in a strike's Reaction Window in that zone, exhaust this: its attacker may discard 1 hand card; otherwise that strike gets -2 Attack Power.",
+        "Timing": "Initiate · Equip and zone choice; chosen-zone Reaction Window",
+        "Rules Text": "On Equip and at your Initiate choose High, Mid or Low. Once/round in an incoming strike's Reaction Window in that zone, exhaust this: its attacker may discard 1 hand card; otherwise that strike gets -2 Attack Power.",
         "Flavor Text": "Admission includes a complimentary objection.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Rope off one public approach and make the attacker choose between a weaker strike and paying a real admission card.",
-        "Playtest Focus": "Other zones walk around the rope. The attacker can pay the discard, and the protection is exhausted after one use.",
-        "Trigger / Requirement": "REQUEST A TICKET",
+        "Design Purpose": "Announce a lane toll that trades enemy cards for damage reduction.",
+        "Playtest Focus": "The attacker chooses the cheaper loss and can use another zone.",
+        "Trigger / Requirement": "CHECK ADMISSION",
         "Limit": "ONCE/ROUND",
         "Guard": "0",
         "Slot": "Accessory",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "deck": "Item Deck",
       "catalogOrder": 31,
       "catalogId": "DDB-DEQ-CORE-029",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-24-no-soliciting-sign",
@@ -1977,19 +2011,23 @@
       "chiCost": null,
       "focusValue": 1,
       "zone": "Any",
-      "timing": "Initiate · Equip; Reaction to a strike targeting you",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Initiate · Equip; incoming strike Reaction Window",
+      "rulesText": "Once/round in an incoming strike's Reaction Window, exhaust this: that strike gets +1 Attack Power, but ignore its first negative-status application to your fighter through the end of that Attack.",
+      "flavorText": "The punch may enter. The subscription may not.",
       "tags": [
-        "Revision pending"
+        "Status Prevention",
+        "Risk",
+        "Shield"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Anti-Status",
+        "Risk Defense"
       ],
       "stats": {
         "Guard": "1",
         "Slot": "1 Hand",
-        "Hands": "1"
+        "Hands": "1",
+        "Quality": "Office Grade"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -2003,26 +2041,27 @@
         "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "Any",
-        "Timing": "Initiate · Equip; Reaction to a strike targeting you",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Initiate · Equip; incoming strike Reaction Window",
+        "Rules Text": "Once/round in an incoming strike's Reaction Window, exhaust this: that strike gets +1 Attack Power, but ignore its first negative-status application to your fighter through the end of that Attack.",
+        "Flavor Text": "The punch may enter. The subscription may not.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
+        "Design Purpose": "Accept one extra Power to stop the first hostile status instruction.",
+        "Playtest Focus": "A second application still resolves. Direct damage and other riders are untouched.",
+        "Trigger / Requirement": "REFUSE THE SUBSCRIPTION",
+        "Limit": "ONCE/ROUND",
         "Guard": "1",
         "Slot": "1 Hand",
-        "Hands": "1"
+        "Hands": "1",
+        "Quality": "Office Grade"
       },
       "deck": "Item Deck",
       "catalogOrder": 32,
       "catalogId": "DDB-DEQ-CORE-030",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-15-padded-gi",
@@ -2036,22 +2075,23 @@
       "chiCost": null,
       "focusValue": 1,
       "zone": "Any",
-      "timing": "Initiate · Equip and preparation",
-      "rulesText": "Chest. Any Armor DEF 1. Once during your Initiate, if both Hands are empty, you may discard 1 card from hand to draw 1 card.",
+      "timing": "Initiate · Equip; activation at your Initiate",
+      "rulesText": "Once at your Initiate, if both Hands are empty, discard 1 card: draw 1 card, then remove 1 Ink Blot from your fighter.",
       "flavorText": "The uniform is padded. The curriculum is hands-on.",
       "tags": [
-        "Armor",
-        "Empty Hands",
-        "Cycle"
+        "Free Hands",
+        "Cycle",
+        "Ink Blot Answer"
       ],
       "buildPaths": [
-        "Unarmed Equipment",
-        "Cycling"
+        "Unarmed",
+        "Poison Answer"
       ],
       "stats": {
         "Guard": "1",
         "Slot": "Chest",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -2065,26 +2105,27 @@
         "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "Any",
-        "Timing": "Initiate · Equip and preparation",
-        "Rules Text": "Chest. Any Armor DEF 1. Once during your Initiate, if both Hands are empty, you may discard 1 card from hand to draw 1 card.",
+        "Timing": "Initiate · Equip; activation at your Initiate",
+        "Rules Text": "Once at your Initiate, if both Hands are empty, discard 1 card: draw 1 card, then remove 1 Ink Blot from your fighter.",
         "Flavor Text": "The uniform is padded. The curriculum is hands-on.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Keep both Hands free to loosen the uniform and replace one awkward hand card before Yell.",
-        "Playtest Focus": "A Weapon or a one-Hand shield closes the cycling option. This is replacement, not extra hand size, and costs a card before the draw.",
-        "Trigger / Requirement": "EMPTY-HAND PREPARATION",
+        "Design Purpose": "Leave the Weapon and shield Hands open to cycle and wash away one poison stack.",
+        "Playtest Focus": "Any Hand-occupying item prevents activation. It removes only one Ink Blot and supplies no burst Guard.",
+        "Trigger / Requirement": "KEEP BOTH HANDS OPEN",
         "Limit": "ONCE/TURN",
         "Guard": "1",
         "Slot": "Chest",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "deck": "Item Deck",
       "catalogOrder": 33,
       "catalogId": "DDB-DEQ-CORE-031",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-37-participation-trophy-shield",
@@ -2098,22 +2139,23 @@
       "chiCost": null,
       "focusValue": 1,
       "zone": "Any",
-      "timing": "Initiate · Equip; after Defense XP",
-      "rulesText": "1 Hand. Any Armor DEF 1. Once/round after gaining normal Defense XP from a strike that Hit you, if you are at least 3 XP behind the leading player, you may exhaust this to gain 1 XP.",
+      "timing": "Initiate · Equip; after normal Defense XP on a Hit",
+      "rulesText": "Once/round after you gain normal Defense XP from a strike that Hit your conscious fighter, if you are at least 3 XP behind the leading player, exhaust this: gain 1 XP.",
       "flavorText": "The committee recognizes your continued attendance.",
       "tags": [
-        "Armor",
-        "Catch-Up",
-        "XP"
+        "Catch Up",
+        "Defense XP",
+        "Shield"
       ],
       "buildPaths": [
-        "Catch-Up",
-        "Risk Defense"
+        "Catch Up",
+        "Persistent Defense"
       ],
       "stats": {
         "Guard": "1",
         "Slot": "1 Hand",
-        "Hands": "1"
+        "Hands": "1",
+        "Quality": "Office Grade"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -2127,26 +2169,27 @@
         "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "Any",
-        "Timing": "Initiate · Equip; after Defense XP",
-        "Rules Text": "1 Hand. Any Armor DEF 1. Once/round after gaining normal Defense XP from a strike that Hit you, if you are at least 3 XP behind the leading player, you may exhaust this to gain 1 XP.",
+        "Timing": "Initiate · Equip; after normal Defense XP on a Hit",
+        "Rules Text": "Once/round after you gain normal Defense XP from a strike that Hit your conscious fighter, if you are at least 3 XP behind the leading player, exhaust this: gain 1 XP.",
         "Flavor Text": "The committee recognizes your continued attendance.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Acknowledge an unsuccessful but real Defense for one consolation XP while you remain clearly behind the player leader.",
-        "Playtest Focus": "No bonus for passive damage, Practice or successful Blocks. The threshold is checked after normal Defense XP and the Hand stays occupied.",
-        "Trigger / Requirement": "RECOGNIZE THE ATTEMPT",
+        "Design Purpose": "Use a real failed Defense to make a bounded catch-up claim.",
+        "Playtest Focus": "Passive Armor earns no Defense XP. The bonus stops when you are close to the leader and supplies no healing.",
+        "Trigger / Requirement": "RECOGNIZE ATTENDANCE",
         "Limit": "ONCE/ROUND · BEHIND BY 3+",
         "Guard": "1",
         "Slot": "1 Hand",
-        "Hands": "1"
+        "Hands": "1",
+        "Quality": "Office Grade"
       },
       "deck": "Item Deck",
       "catalogOrder": 34,
       "catalogId": "DDB-DEQ-CORE-032",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-13-body-shield",
@@ -2225,22 +2268,23 @@
       "chiCost": null,
       "focusValue": 1,
       "zone": "Mid",
-      "timing": "Initiate · Equip; Yell directory search",
-      "rulesText": "Chest. Mid Armor DEF 2. Once during your Yell, exhaust this and discard 1 card: search your discard pile for 1 Attack, reveal it, and put it on top of your deck.",
+      "timing": "Initiate · Equip; activation during your Yell",
+      "rulesText": "Once during your Yell, exhaust this and discard 1 card: reveal 1 Attack in your discard pile and put it on top of your deck.",
       "flavorText": "Every number in this book ends in an elbow.",
       "tags": [
-        "Armor",
-        "Discard Search",
+        "Attack Setup",
+        "Discard",
         "Top Deck"
       ],
       "buildPaths": [
-        "Combo Setup",
-        "Recursion"
+        "Attack Selection",
+        "Heavy Armor"
       ],
       "stats": {
         "Guard": "2",
         "Slot": "Chest",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Flimsy"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -2254,26 +2298,27 @@
         "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "Mid",
-        "Timing": "Initiate · Equip; Yell directory search",
-        "Rules Text": "Chest. Mid Armor DEF 2. Once during your Yell, exhaust this and discard 1 card: search your discard pile for 1 Attack, reveal it, and put it on top of your deck.",
+        "Timing": "Initiate · Equip; activation during your Yell",
+        "Rules Text": "Once during your Yell, exhaust this and discard 1 card: reveal 1 Attack in your discard pile and put it on top of your deck.",
         "Flavor Text": "Every number in this book ends in an elbow.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Spend a hand card to look up one specific old Attack and guarantee a later real draw can reach it.",
-        "Playtest Focus": "No immediate draw; you need a subsequent draw effect to use the located technique this Yell. High and Low bypass the book.",
-        "Trigger / Requirement": "LOOK UP AN OLD TECHNIQUE",
+        "Design Purpose": "Trade a hand option and a future draw for a chosen Attack.",
+        "Playtest Focus": "The Attack goes to the deck, not hand, and the torso book protects only Mid.",
+        "Trigger / Requirement": "LOOK UP THE NEXT ELBOW",
         "Limit": "ONCE/TURN",
         "Guard": "2",
         "Slot": "Chest",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Flimsy"
       },
       "deck": "Item Deck",
       "catalogOrder": 36,
       "catalogId": "DDB-DEQ-CORE-033",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-27-pool-noodle-shield",
@@ -2287,22 +2332,23 @@
       "chiCost": null,
       "focusValue": 1,
       "zone": "Any",
-      "timing": "Initiate · Equip; Yell bending",
-      "rulesText": "1 Hand. Any Armor DEF 1. Once during your Yell, exhaust this: your next Attack this Yell may be declared Low instead of its printed zone. If changed this way, its first strike gets -1 Attack Power.",
+      "timing": "Initiate · Equip; activation during your Yell",
+      "rulesText": "Once during your Yell, exhaust this: your next Attack this Yell may be declared Low instead of its printed zone. If changed this way, its first strike gets -1 Attack Power. Any next Attack consumes the permission.",
       "flavorText": "A straight answer is outside the product specifications.",
       "tags": [
-        "Armor",
-        "Shield",
-        "Zone Change"
+        "Low",
+        "Zone Choice",
+        "Shield"
       ],
       "buildPaths": [
-        "Zone Combo",
+        "Zone Flexibility",
         "Low Pressure"
       ],
       "stats": {
         "Guard": "1",
         "Slot": "1 Hand",
-        "Hands": "1"
+        "Hands": "1",
+        "Quality": "Flimsy"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -2316,26 +2362,27 @@
         "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "Any",
-        "Timing": "Initiate · Equip; Yell bending",
-        "Rules Text": "1 Hand. Any Armor DEF 1. Once during your Yell, exhaust this: your next Attack this Yell may be declared Low instead of its printed zone. If changed this way, its first strike gets -1 Attack Power.",
+        "Timing": "Initiate · Equip; activation during your Yell",
+        "Rules Text": "Once during your Yell, exhaust this: your next Attack this Yell may be declared Low instead of its printed zone. If changed this way, its first strike gets -1 Attack Power. Any next Attack consumes the permission.",
         "Flavor Text": "A straight answer is outside the product specifications.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Bend a rigid High or Mid technique into a Low finisher while paying for the flexibility in first-strike power.",
-        "Playtest Focus": "Uses a Weapon Hand, costs power on a changed strike, and cannot bypass a prohibition on that declaration.",
-        "Trigger / Requirement": "BEND THE APPROACH",
+        "Design Purpose": "Bend a High or Mid technique around an opponent's coverage at a small Power cost.",
+        "Playtest Focus": "It grants no Kick tag and cannot override an explicit zone prohibition.",
+        "Trigger / Requirement": "BEND THE LOW ROUTE",
         "Limit": "ONCE/TURN",
         "Guard": "1",
         "Slot": "1 Hand",
-        "Hands": "1"
+        "Hands": "1",
+        "Quality": "Flimsy"
       },
       "deck": "Item Deck",
       "catalogOrder": 37,
       "catalogId": "DDB-DEQ-CORE-034",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-32-reflective-safety-vest",
@@ -2349,22 +2396,23 @@
       "chiCost": null,
       "focusValue": 1,
       "zone": "Any",
-      "timing": "Initiate · Equip; Reaction to an Attack using Tempo",
-      "rulesText": "Chest. Any Armor DEF 1. Once/round in a strike's Reaction Window, if the attacker spent Tempo on it, exhaust this: that strike gets -1 Attack Power; your next Attack before your next Hide gets +1 Attack Power.",
+      "timing": "Initiate · Equip; incoming strike using Tempo Reaction Window",
+      "rulesText": "Once/round in an incoming strike's Reaction Window, if the attacker spent Tempo on it, exhaust this: that strike gets -1 Attack Power; your next Attack before the end of your next turn gets +1 Power on its first strike.",
       "flavorText": "Your initiative is very visible from here.",
       "tags": [
-        "Armor",
-        "Tempo",
-        "Power Transfer"
+        "Anti-Tempo",
+        "Stored Power",
+        "Universal Armor"
       ],
       "buildPaths": [
-        "Anti-Tempo",
-        "Counter Pressure"
+        "Counter Pressure",
+        "Tempo Answer"
       ],
       "stats": {
         "Guard": "1",
         "Slot": "Chest",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -2378,26 +2426,27 @@
         "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "Any",
-        "Timing": "Initiate · Equip; Reaction to an Attack using Tempo",
-        "Rules Text": "Chest. Any Armor DEF 1. Once/round in a strike's Reaction Window, if the attacker spent Tempo on it, exhaust this: that strike gets -1 Attack Power; your next Attack before your next Hide gets +1 Attack Power.",
+        "Timing": "Initiate · Equip; incoming strike using Tempo Reaction Window",
+        "Rules Text": "Once/round in an incoming strike's Reaction Window, if the attacker spent Tempo on it, exhaust this: that strike gets -1 Attack Power; your next Attack before the end of your next turn gets +1 Power on its first strike.",
         "Flavor Text": "Your initiative is very visible from here.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Reflect one point of a faster attacker's committed Tempo into your own next attack without stealing or refreshing a Tempo use.",
-        "Playtest Focus": "Needs an attacker who actually spent Tempo. A normal unboosted strike does not trigger it, and the return bonus expires at your next Hide.",
-        "Trigger / Requirement": "REFLECT THE ADVANTAGE",
+        "Design Purpose": "Reflect one point of a committed Tempo burst into your later offense.",
+        "Playtest Focus": "It cannot trigger before an actual Tempo spend, and the stored point can expire or be Blocked.",
+        "Trigger / Requirement": "REFLECT THE COMMUTE",
         "Limit": "ONCE/ROUND",
         "Guard": "1",
         "Slot": "Chest",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "deck": "Item Deck",
       "catalogOrder": 38,
       "catalogId": "DDB-DEQ-CORE-035",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-584-rush-hour-shin-guards",
@@ -2414,22 +2463,24 @@
         "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "Low",
-        "Timing": "Initiate · Equip; after offensive Tempo",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Initiate · Equip; after your legal Attack Tempo spend",
+        "Rules Text": "Once/round after you legally spend Tempo on an Attack, exhaust this: gain 1 Barrier.",
+        "Flavor Text": "Accelerate first. Deploy the bumper immediately after.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
+        "Design Purpose": "Turn a real Speed advantage into a small reserve against a counterattack.",
+        "Playtest Focus": "A Defense Tempo spend does not qualify, and Barrier cannot stop status or direct HP loss.",
+        "Trigger / Requirement": "DEPLOY THE BUMPER",
+        "Limit": "ONCE/ROUND",
         "Guard": "1",
         "Slot": "Legs",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Reinforced"
       },
       "buildPaths": [
-        "Revision pending"
+        "Speed Offense",
+        "Counter Insurance"
       ],
       "rulesVersion": "v2.3",
       "name": "Rush-Hour Shin Guards",
@@ -2439,16 +2490,19 @@
       "fpCost": 3,
       "focusValue": 1,
       "zone": "Low",
-      "timing": "Initiate · Equip; after offensive Tempo",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Initiate · Equip; after your legal Attack Tempo spend",
+      "rulesText": "Once/round after you legally spend Tempo on an Attack, exhaust this: gain 1 Barrier.",
+      "flavorText": "Accelerate first. Deploy the bumper immediately after.",
       "tags": [
-        "Revision pending"
+        "Tempo",
+        "Barrier",
+        "Low"
       ],
       "stats": {
         "Guard": "1",
         "Slot": "Legs",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Reinforced"
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Item Deck",
@@ -2456,7 +2510,7 @@
       "catalogId": "DDB-DEQ-CORE-036",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-36-senseis-disapproving-stare",
@@ -2470,19 +2524,23 @@
       "chiCost": null,
       "focusValue": 1,
       "zone": "Any",
-      "timing": "Initiate · Equip; after your first strike is Blocked",
-      "rulesText": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-      "flavorText": "",
+      "timing": "Initiate · Equip; after your Attack's first strike is Blocked",
+      "rulesText": "Once/round after your Attack's first strike is Blocked, exhaust this and discard 1 card: remove all stacks of 1 negative status from your fighter, then draw 1 card.",
+      "flavorText": "Disappointment has excellent posture.",
       "tags": [
-        "Revision pending"
+        "Cleanse",
+        "Cycle",
+        "Blocked Opener"
       ],
       "buildPaths": [
-        "Revision pending"
+        "Status Answer",
+        "Resilient Offense"
       ],
       "stats": {
         "Guard": "0",
         "Slot": "Accessory",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -2496,26 +2554,27 @@
         "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "Any",
-        "Timing": "Initiate · Equip; after your first strike is Blocked",
-        "Rules Text": "Replacement effect pending design review. Read the historical comparison for the original wording; do not use that wording as the current effect.",
-        "Flavor Text": "",
+        "Timing": "Initiate · Equip; after your Attack's first strike is Blocked",
+        "Rules Text": "Once/round after your Attack's first strike is Blocked, exhaust this and discard 1 card: remove all stacks of 1 negative status from your fighter, then draw 1 card.",
+        "Flavor Text": "Disappointment has excellent posture.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "This slot is reserved while its replacement is finished.",
-        "Playtest Focus": "Not ready for playtesting.",
-        "Trigger / Requirement": "DESIGN REVISION PENDING",
-        "Limit": "NOT PLAYABLE YET",
+        "Design Purpose": "Turn a failed opener and a spare card into a complete cleanse of one condition.",
+        "Playtest Focus": "It supplies no Armor, needs a present negative status and cannot erase several different conditions at once.",
+        "Trigger / Requirement": "STAND UP STRAIGHT",
+        "Limit": "ONCE/ROUND",
         "Guard": "0",
         "Slot": "Accessory",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "deck": "Item Deck",
       "catalogOrder": 40,
       "catalogId": "DDB-DEQ-CORE-037",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-5-shin-guards",
@@ -2529,22 +2588,23 @@
       "chiCost": null,
       "focusValue": 1,
       "zone": "Low",
-      "timing": "Initiate · Equip; after your Low Defense Blocks",
-      "rulesText": "Legs. Low Armor DEF 2. Once/round after a Defense you played Blocks a Low strike, you may exhaust this: return 1 Kick from your discard pile to your hand.",
+      "timing": "Initiate · Equip; after your Defense Blocks Low",
+      "rulesText": "Once/round after a Defense you played Blocks a Low strike, exhaust this: return 1 Kick Attack from your discard pile to hand.",
       "flavorText": "The shin remembers which foot to send back.",
       "tags": [
-        "Armor",
-        "Kick",
-        "Discard Retrieval"
+        "Kick Retrieval",
+        "Low",
+        "Counter"
       ],
       "buildPaths": [
-        "Counter",
-        "Kick Recursion"
+        "Kick Counter",
+        "Defense Density"
       ],
       "stats": {
         "Guard": "2",
         "Slot": "Legs",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Reinforced"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -2558,26 +2618,27 @@
         "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "Low",
-        "Timing": "Initiate · Equip; after your Low Defense Blocks",
-        "Rules Text": "Legs. Low Armor DEF 2. Once/round after a Defense you played Blocks a Low strike, you may exhaust this: return 1 Kick from your discard pile to your hand.",
+        "Timing": "Initiate · Equip; after your Defense Blocks Low",
+        "Rules Text": "Once/round after a Defense you played Blocks a Low strike, exhaust this: return 1 Kick Attack from your discard pile to hand.",
         "Flavor Text": "The shin remembers which foot to send back.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Earn a stored kick back through a genuine guarded Low Block, then choose whether to counter now or keep it for your own turn.",
-        "Playtest Focus": "Requires both a legal Defense and a final Low Block. Passive Armor-only Blocks do not retrieve anything, and High/Mid remain uncovered.",
-        "Trigger / Requirement": "RECOVER YOUR FOOTWORK",
+        "Design Purpose": "Keep a Low guard ready to retrieve a genuine Kick for a later play or your available normal Reversal.",
+        "Playtest Focus": "Armor alone cannot trigger retrieval. No Kick in discard means no activation.",
+        "Trigger / Requirement": "REMEMBER THE RETURN FOOT",
         "Limit": "ONCE/ROUND",
         "Guard": "2",
         "Slot": "Legs",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Reinforced"
       },
       "deck": "Item Deck",
       "catalogOrder": 41,
       "catalogId": "DDB-DEQ-CORE-038",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-2-sparring-headgear",
@@ -2591,22 +2652,23 @@
       "chiCost": null,
       "focusValue": 1,
       "zone": "High",
-      "timing": "Initiate · Equip and partner choice",
-      "rulesText": "Head. High Armor DEF 1. When equipped and at your Initiate, choose 1 opposing active fighter. While this stays equipped, High strikes between your fighter and that fighter get -1 Attack Power until your next Initiate.",
+      "timing": "Initiate · Equip and your Initiate partner choice",
+      "rulesText": "On Equip and at your Initiate, choose 1 opposing active fighter. While this stays equipped, High strikes between its wearer and that chosen fighter get -1 Attack Power until your next Initiate.",
       "flavorText": "A friendly agreement enforced by excessive padding.",
       "tags": [
-        "Armor",
-        "Partner",
-        "Symmetric Power"
+        "Chosen Opponent",
+        "High",
+        "Mutual Power Reduction"
       ],
       "buildPaths": [
-        "Duel Control",
-        "Patient Fortress"
+        "Sparring Control",
+        "Patient Defense"
       ],
       "stats": {
         "Guard": "1",
         "Slot": "Head",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -2620,26 +2682,27 @@
         "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "High",
-        "Timing": "Initiate · Equip and partner choice",
-        "Rules Text": "Head. High Armor DEF 1. When equipped and at your Initiate, choose 1 opposing active fighter. While this stays equipped, High strikes between your fighter and that fighter get -1 Attack Power until your next Initiate.",
+        "Timing": "Initiate · Equip and your Initiate partner choice",
+        "Rules Text": "On Equip and at your Initiate, choose 1 opposing active fighter. While this stays equipped, High strikes between its wearer and that chosen fighter get -1 Attack Power until your next Initiate.",
         "Flavor Text": "A friendly agreement enforced by excessive padding.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Name the threatening opponent and accept weaker High offense against that same fighter in return for gentler incoming High strikes.",
-        "Playtest Focus": "Other opponents and other zones ignore the agreement. Your High attacks also lose power, and a tagged replacement is a different fighter.",
-        "Trigger / Requirement": "AGREE ON LIGHT CONTACT",
+        "Design Purpose": "Make High exchanges safer in both directions against one particular partner.",
+        "Playtest Focus": "Your own High offense is reduced too, and a different enemy fighter is outside the agreement.",
+        "Trigger / Requirement": "NAME A SPARRING PARTNER",
         "Limit": "ONE NAMED FIGHTER",
         "Guard": "1",
         "Slot": "Head",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "deck": "Item Deck",
       "catalogOrder": 42,
       "catalogId": "DDB-DEQ-CORE-039",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-25-stunt-double",
@@ -2653,23 +2716,23 @@
       "chiCost": null,
       "focusValue": 1,
       "zone": "Any",
-      "timing": "Initiate · Equip; Reaction to a strike targeting you",
-      "rulesText": "Accessory. No passive Armor DEF. In a strike's Reaction Window, destroy this and discard 1 Attack from hand: cap that strike's damage at 2 before Barrier.",
+      "timing": "Initiate · Equip; incoming strike Reaction Window",
+      "rulesText": "In an incoming strike's Reaction Window, destroy this and discard 1 Attack from hand: cap that strike's damage at 2 before Barrier.",
       "flavorText": "Your big scene has been reassigned.",
       "tags": [
-        "Armor",
         "Damage Cap",
-        "Attack Cost",
-        "Destroy"
+        "Destroy",
+        "Attack Cost"
       ],
       "buildPaths": [
-        "Anti-Heavy Strike",
-        "Offense Sacrifice"
+        "Burst Answer",
+        "Survival"
       ],
       "stats": {
         "Guard": "0",
         "Slot": "Accessory",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Flimsy"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -2683,26 +2746,27 @@
         "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "Any",
-        "Timing": "Initiate · Equip; Reaction to a strike targeting you",
-        "Rules Text": "Accessory. No passive Armor DEF. In a strike's Reaction Window, destroy this and discard 1 Attack from hand: cap that strike's damage at 2 before Barrier.",
+        "Timing": "Initiate · Equip; incoming strike Reaction Window",
+        "Rules Text": "In an incoming strike's Reaction Window, destroy this and discard 1 Attack from hand: cap that strike's damage at 2 before Barrier.",
         "Flavor Text": "Your big scene has been reassigned.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Give up both the double and a real offensive technique to keep one huge strike within a two-damage stunt budget.",
-        "Playtest Focus": "Offers no reduction when damage was already 2 or less. Repeated strikes and direct HP loss bypass the single-strike budget.",
-        "Trigger / Requirement": "SPEND THE ACTION SCENE",
+        "Design Purpose": "Spend the double and a real Attack to survive a single large strike.",
+        "Playtest Focus": "It protects only the bound strike. Other repeated strikes and direct damage remain dangerous.",
+        "Trigger / Requirement": "REASSIGN THE BIG SCENE",
         "Limit": "DESTROY + DISCARD ATTACK",
         "Guard": "0",
         "Slot": "Accessory",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Flimsy"
       },
       "deck": "Item Deck",
       "catalogOrder": 43,
       "catalogId": "DDB-DEQ-CORE-040",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-12-taekwondo-hogu",
@@ -2716,22 +2780,23 @@
       "chiCost": null,
       "focusValue": 1,
       "zone": "Mid",
-      "timing": "Initiate · Equip; Yell after a Mid Kick Hits",
-      "rulesText": "Chest. Mid Armor DEF 2. Once during your Yell after your Mid Kick Hits, you may exhaust this: your next Attack this Yell gains Piercing 2 if it is a Mid Kick. Any next Attack consumes this permission.",
+      "timing": "Initiate · Equip; after your Mid Kick Hits during Yell",
+      "rulesText": "Once during your Yell after your Mid Kick Hits, exhaust this: your next Attack this Yell gains Piercing 2 on its first strike if it is a Mid Kick. Any next Attack consumes the permission.",
       "flavorText": "One clean point identifies where to put the next foot.",
       "tags": [
-        "Armor",
-        "Mid Kick",
+        "Mid",
+        "Kick",
         "Piercing"
       ],
       "buildPaths": [
-        "Kick Combo",
-        "Anti-Armor"
+        "Mid Kicks",
+        "Armor Pressure"
       ],
       "stats": {
         "Guard": "2",
         "Slot": "Chest",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Reinforced"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -2745,26 +2810,27 @@
         "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "Mid",
-        "Timing": "Initiate · Equip; Yell after a Mid Kick Hits",
-        "Rules Text": "Chest. Mid Armor DEF 2. Once during your Yell after your Mid Kick Hits, you may exhaust this: your next Attack this Yell gains Piercing 2 if it is a Mid Kick. Any next Attack consumes this permission.",
+        "Timing": "Initiate · Equip; after your Mid Kick Hits during Yell",
+        "Rules Text": "Once during your Yell after your Mid Kick Hits, exhaust this: your next Attack this Yell gains Piercing 2 on its first strike if it is a Mid Kick. Any next Attack consumes the permission.",
         "Flavor Text": "One clean point identifies where to put the next foot.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Earn a clean torso point first, then commit a second Mid Kick to exploit the measured opening.",
-        "Playtest Focus": "Requires two appropriate Kicks and an actual opening Hit. An intervening Attack wastes the setup, and Character DEF and Guard remain.",
-        "Trigger / Requirement": "SCORE THE NEXT EXCHANGE",
+        "Design Purpose": "Convert a clean Mid Kick into a second Armor-threatening Kick.",
+        "Playtest Focus": "Barrier can deny the Hit trigger. A different next Attack wastes the setup.",
+        "Trigger / Requirement": "FOLLOW THE CLEAN POINT",
         "Limit": "ONCE/TURN",
         "Guard": "2",
         "Slot": "Chest",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Reinforced"
       },
       "deck": "Item Deck",
       "catalogOrder": 44,
       "catalogId": "DDB-DEQ-CORE-041",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-585-three-ring-binder-cuirass",
@@ -2781,23 +2847,24 @@
         "Focus Cost": 5,
         "Focus Value": 1,
         "Zone": "Mid",
-        "Timing": "Initiate · Equip and ring choice; Yell cycling",
-        "Rules Text": "Chest. Mid Armor DEF 1. At Initiate choose Attack, Defense or Kata. Once/turn during Yell, after you play that kind from hand, exhaust this and put 1 hand card on the bottom of your deck: draw 2 cards.",
+        "Timing": "Initiate · Equip and type choice; after a matching Yell play",
+        "Rules Text": "On Equip and at your Initiate choose Attack, Defense or Kata. Once during your Yell after you finish playing that kind from hand, exhaust this and bottom 1 hand card: draw 2 cards.",
         "Flavor Text": "Three rings. One actual filing preference.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Declare the packet you plan to play and turn a spare hand card into two actual draws when the chosen kind is legally played.",
-        "Playtest Focus": "Weak passive Armor for the price, a telegraphed kind choice, and a card required before drawing. Choosing Defense cannot be satisfied by Practice.",
-        "Trigger / Requirement": "OPEN THE MATCHING RING",
+        "Design Purpose": "Declare a filing plan and exchange one remaining hand card for two draws.",
+        "Playtest Focus": "The resolved card cannot itself pay the hand cost. A Defense needs a separate legal Yell window to count.",
+        "Trigger / Requirement": "FILE UNDER ONE HEADING",
         "Limit": "ONCE/TURN",
         "Guard": "1",
         "Slot": "Chest",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "buildPaths": [
-        "Specialization",
-        "Draw Engine"
+        "Hand Engine",
+        "Planned Sequence"
       ],
       "rulesVersion": "v2.3",
       "name": "Three-Ring Binder Cuirass",
@@ -2807,19 +2874,19 @@
       "fpCost": 5,
       "focusValue": 1,
       "zone": "Mid",
-      "timing": "Initiate · Equip and ring choice; Yell cycling",
-      "rulesText": "Chest. Mid Armor DEF 1. At Initiate choose Attack, Defense or Kata. Once/turn during Yell, after you play that kind from hand, exhaust this and put 1 hand card on the bottom of your deck: draw 2 cards.",
+      "timing": "Initiate · Equip and type choice; after a matching Yell play",
+      "rulesText": "On Equip and at your Initiate choose Attack, Defense or Kata. Once during your Yell after you finish playing that kind from hand, exhaust this and bottom 1 hand card: draw 2 cards.",
       "flavorText": "Three rings. One actual filing preference.",
       "tags": [
-        "Armor",
-        "Kind Choice",
+        "Type Choice",
         "Bottom Deck",
         "Draw"
       ],
       "stats": {
         "Guard": "1",
         "Slot": "Chest",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Item Deck",
@@ -2827,7 +2894,7 @@
       "catalogId": "DDB-DEQ-CORE-042",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-20-traffic-cone-helmet",
@@ -2841,22 +2908,23 @@
       "chiCost": null,
       "focusValue": 1,
       "zone": "High",
-      "timing": "Initiate · Equip; Reaction to a High strike",
-      "rulesText": "Head. High Armor DEF 1. Once/round in a High strike's Reaction Window, exhaust this: change that strike's zone to Mid. A Defense already played against it keeps its Guard.",
+      "timing": "Initiate · Equip; incoming High strike Reaction Window",
+      "rulesText": "Once/round in an incoming High strike's Reaction Window, exhaust this: change that strike's zone to Mid. A Defense already legally committed keeps its Guard for this strike.",
       "flavorText": "Please merge into the torso in an orderly fashion.",
       "tags": [
-        "Armor",
-        "Zone Redirection",
-        "Exhaust"
+        "Zone Redirect",
+        "High Answer",
+        "Guard Preservation"
       ],
       "buildPaths": [
-        "Zone Control",
-        "Chest Synergy"
+        "Armor Routing",
+        "Zone Control"
       ],
       "stats": {
         "Guard": "1",
         "Slot": "Head",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Flimsy"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -2870,26 +2938,27 @@
         "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "High",
-        "Timing": "Initiate · Equip; Reaction to a High strike",
-        "Rules Text": "Head. High Armor DEF 1. Once/round in a High strike's Reaction Window, exhaust this: change that strike's zone to Mid. A Defense already played against it keeps its Guard.",
+        "Timing": "Initiate · Equip; incoming High strike Reaction Window",
+        "Rules Text": "Once/round in an incoming High strike's Reaction Window, exhaust this: change that strike's zone to Mid. A Defense already legally committed keeps its Guard for this strike.",
         "Flavor Text": "Please merge into the torso in an orderly fashion.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Divert one overhead blow into your prepared torso line, sacrificing the cone's own High matching Armor on that strike.",
-        "Playtest Focus": "Needs useful Mid protection to improve the result. Does nothing against an already-Mid or Low strike and cannot stop direct HP loss.",
-        "Trigger / Requirement": "DIVERT THE HIGH LANE",
+        "Design Purpose": "Route a High threat into your Mid Armor without losing an already-paid guard.",
+        "Playtest Focus": "The cone normally stops matching after the change. Mid can be the attacker's better route.",
+        "Trigger / Requirement": "MERGE INTO THE TORSO",
         "Limit": "ONCE/ROUND",
         "Guard": "1",
         "Slot": "Head",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Flimsy"
       },
       "deck": "Item Deck",
       "catalogOrder": 46,
       "catalogId": "DDB-DEQ-CORE-043",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-22-trash-can-lid",
@@ -2903,22 +2972,23 @@
       "chiCost": null,
       "focusValue": 1,
       "zone": "Any",
-      "timing": "Initiate · Equip; Yell reinforcement",
-      "rulesText": "1 Hand. Any Armor DEF 1. Once during your Yell each round, exhaust this and destroy 1 Junk from hand: this gives +1 additional Any Armor DEF while equipped until your next Initiate.",
+      "timing": "Initiate · Equip; activation during your Yell",
+      "rulesText": "Once/round during your Yell, exhaust this and destroy 1 Junk from hand: this gives +1 additional Any Armor DEF until your next Initiate while it stays equipped.",
       "flavorText": "One fighter's baggage is the other side of a shield.",
       "tags": [
-        "Armor",
-        "Shield",
-        "Junk Destruction"
+        "Junk Destruction",
+        "Temporary Armor",
+        "Shield"
       ],
       "buildPaths": [
-        "Deck-Thin",
-        "Equipment Fortress"
+        "Deck Thinning",
+        "Fortress"
       ],
       "stats": {
         "Guard": "1",
         "Slot": "1 Hand",
-        "Hands": "1"
+        "Hands": "1",
+        "Quality": "Office Grade"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -2932,26 +3002,27 @@
         "Focus Cost": 5,
         "Focus Value": 1,
         "Zone": "Any",
-        "Timing": "Initiate · Equip; Yell reinforcement",
-        "Rules Text": "1 Hand. Any Armor DEF 1. Once during your Yell each round, exhaust this and destroy 1 Junk from hand: this gives +1 additional Any Armor DEF while equipped until your next Initiate.",
+        "Timing": "Initiate · Equip; activation during your Yell",
+        "Rules Text": "Once/round during your Yell, exhaust this and destroy 1 Junk from hand: this gives +1 additional Any Armor DEF until your next Initiate while it stays equipped.",
         "Flavor Text": "One fighter's baggage is the other side of a shield.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Compress an actual bad habit into temporary shield backing, permanently thinning the deck while spending your lid activation.",
-        "Playtest Focus": "Requires Junk in hand, occupies a Hand, and loses the extra backing at next Initiate or when the lid leaves play.",
+        "Design Purpose": "Permanently thin a bad habit into temporary shield backing.",
+        "Playtest Focus": "You need actual Junk and one free Hand. Piercing ignores the backing normally.",
         "Trigger / Requirement": "RECYCLE THE BACKING",
         "Limit": "ONCE/ROUND",
         "Guard": "1",
         "Slot": "1 Hand",
-        "Hands": "1"
+        "Hands": "1",
+        "Quality": "Office Grade"
       },
       "deck": "Item Deck",
       "catalogOrder": 47,
       "catalogId": "DDB-DEQ-CORE-044",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "item-deck-515-two-way-mirror-bracer",
@@ -2968,19 +3039,20 @@
         "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "High, Mid",
-        "Timing": "Initiate · Equip; Reaction to a strike targeting you",
-        "Rules Text": "Arms. High/Mid Armor DEF 1. Once/round in a strike's Reaction Window, exhaust this and reveal 1 Attack from hand: if its numeric printed Power equals the incoming Attack's, that strike gets -3 Attack Power.",
+        "Timing": "Initiate · Equip; incoming strike Reaction Window",
+        "Rules Text": "Once/round in an incoming strike's Reaction Window, exhaust this and reveal 1 Attack from hand: if its numeric printed Power equals the incoming Attack's, that strike gets -3 Attack Power.",
         "Flavor Text": "The resemblance is strictly numerical.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Hold an Attack with the right printed number as a reflecting reference instead of spending every technique on offense.",
-        "Playtest Focus": "A mismatch still spends the activation and reveals information. Character ATK and Weapon bonuses cannot help the match.",
+        "Design Purpose": "Keep an Attack with a useful printed number as a reflecting reference.",
+        "Playtest Focus": "A mismatch spends the activation and reveals information without reducing Power.",
         "Trigger / Requirement": "MATCH THE REFLECTION",
         "Limit": "ONCE/ROUND",
         "Guard": "1",
         "Slot": "Arms",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Reinforced"
       },
       "buildPaths": [
         "Hand Reading",
@@ -2994,18 +3066,19 @@
       "fpCost": 4,
       "focusValue": 1,
       "zone": "High, Mid",
-      "timing": "Initiate · Equip; Reaction to a strike targeting you",
-      "rulesText": "Arms. High/Mid Armor DEF 1. Once/round in a strike's Reaction Window, exhaust this and reveal 1 Attack from hand: if its numeric printed Power equals the incoming Attack's, that strike gets -3 Attack Power.",
+      "timing": "Initiate · Equip; incoming strike Reaction Window",
+      "rulesText": "Once/round in an incoming strike's Reaction Window, exhaust this and reveal 1 Attack from hand: if its numeric printed Power equals the incoming Attack's, that strike gets -3 Attack Power.",
       "flavorText": "The resemblance is strictly numerical.",
       "tags": [
-        "Armor",
         "Printed Power",
-        "Reveal"
+        "Reveal",
+        "Power Reduction"
       ],
       "stats": {
         "Guard": "1",
         "Slot": "Arms",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Reinforced"
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Item Deck",
@@ -3013,7 +3086,7 @@
       "catalogId": "DDB-DEQ-CORE-045",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-defense-40-yoga-mat-cape",
@@ -3023,26 +3096,27 @@
       "category": "Armor",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 4,
       "chiCost": null,
       "focusValue": 1,
       "zone": "High, Low",
-      "timing": "Initiate · Equip; after a Block without a Defense",
-      "rulesText": "Accessory. High/Low Armor DEF 1. Once/round after a strike against you is Blocked with no Defense card played against it, you may exhaust this: draw 1 card, then put 1 hand card on the bottom of your deck.",
+      "timing": "Initiate · Equip; after a passive Block",
+      "rulesText": "Accessory. High/Low Armor DEF 1. Once/round after a strike against you is Blocked without a Defense card played against it, exhaust this: draw 1 card, then bottom-deck 1 card from hand.",
       "flavorText": "Effortless defense requires a surprising amount of foam.",
       "tags": [
         "Armor",
         "Passive Block",
-        "Cycle"
+        "Cycling"
       ],
       "buildPaths": [
-        "Passive Fortress",
-        "Hand Filtering"
+        "Fortress",
+        "Hand Quality"
       ],
       "stats": {
         "Guard": "1",
         "Slot": "Accessory",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "image": null,
       "sourceSheet": "Items - Defense",
@@ -3053,29 +3127,30 @@
         "Card Type": "Item",
         "Subtype": "Defense Equipment",
         "Category": "Armor",
-        "Focus Cost": 3,
+        "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "High, Low",
-        "Timing": "Initiate · Equip; after a Block without a Defense",
-        "Rules Text": "Accessory. High/Low Armor DEF 1. Once/round after a strike against you is Blocked with no Defense card played against it, you may exhaust this: draw 1 card, then put 1 hand card on the bottom of your deck.",
+        "Timing": "Initiate · Equip; after a passive Block",
+        "Rules Text": "Accessory. High/Low Armor DEF 1. Once/round after a strike against you is Blocked without a Defense card played against it, exhaust this: draw 1 card, then bottom-deck 1 card from hand.",
         "Flavor Text": "Effortless defense requires a surprising amount of foam.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Trust static protection for a small strike and use the relaxed pause to cycle a hand option, rather than spending a Defense to force the trigger.",
-        "Playtest Focus": "Mid bypasses the cape. Playing any Defense against the strike prevents this reward, and cycling supplies no net extra hand card.",
-        "Trigger / Requirement": "LET THE MAT DO THE WORK",
+        "Design Purpose": "Use a modest passive stop to improve the hand without spending a Defense.",
+        "Playtest Focus": "An actual played Defense disables the filter; using the cape consumes readiness and condition, and creates no Reversal.",
+        "Trigger / Requirement": "STRETCH BETWEEN SWINGS",
         "Limit": "ONCE/ROUND",
         "Guard": "1",
         "Slot": "Accessory",
-        "Hands": "0"
+        "Hands": "0",
+        "Quality": "Office Grade"
       },
       "deck": "Item Deck",
       "catalogOrder": 49,
       "catalogId": "DDB-DEQ-CORE-046",
       "availability": "Proposed",
       "v2Status": "Proposed",
-      "sourceRulesVersion": "Paper-Fu nonproduction review 04"
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     }
   ],
   "counts": {
