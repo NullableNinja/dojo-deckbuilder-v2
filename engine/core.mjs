@@ -1087,10 +1087,13 @@ export class Game {
     const isReversal = Boolean(context.isReversal);
     // While an Attack is being declared it already counts as this turn's next Attack.
     const turnAttackCount = isReversal ? 0 : context.player.attackCount + (context.declaring ? 1 : 0);
+    // A card played outside any Attack (a Kata, a Consumable) that speaks of "your first Attack this turn" means the
+    // Attack still to come: it holds only while no Attack has been made this turn.
+    const firstAttack = context.outsideAttack && !context.attackCard ? !isReversal && context.player.attackCount === 0 : turnAttackCount === 1;
     const values = {
       isFastest: Boolean(context.opponent) && this.currentSpeed(context.player) > this.currentSpeed(context.opponent),
-      firstAttackThisTurn: turnAttackCount === 1,
-      firstNormalAttackThisTurn: turnAttackCount === 1,
+      firstAttackThisTurn: firstAttack,
+      firstNormalAttackThisTurn: firstAttack,
       focusSpentEarlierThisTurn: (context.player.turnStats.focusSpent ?? 0) > 0,
       usedConsumableThisTurn: Boolean(context.player.turnStats.usedConsumableThisTurn),
       firstCardPlayedThisTurn: (context.player.turnStats.playsThisTurn ?? 0) === 1,
@@ -2378,7 +2381,7 @@ export class Game {
     if (equipment) player.equipment.push(card);
     player.turnStats.equippedThisTurn = equipment || player.turnStats.equippedThisTurn;
     this.track(card, "played", player); this.markComboCardPlayed(player, card, "", { outsideTurn: !ownTurn });
-    const effectContext = this.applyCardEffects(player, card, "onPlay", { opponent: this.opponentOf(player), attackCard: null, ...context });
+    const effectContext = this.applyCardEffects(player, card, "onPlay", { opponent: this.opponentOf(player), attackCard: null, outsideAttack: true, ...context });
     if (card.subtype === "Kata") player.turnStats.kataCount = (player.turnStats.kataCount ?? 0) + 1;
     if (equipment) this.applyCardEffects(player, card, "onEquip", { opponent: this.opponentOf(player), sourceCard: card, equippedCard: card });
     // "After you play a Kata …": Equipment that watches a card resolve.
