@@ -12,6 +12,7 @@ import { useDossier } from "./living-dojo-load";
 import { queueLaunch } from "./launch-queue";
 import { readEdition, withEdition } from "./editions";
 import { navigate } from "./routing";
+import { careerStore } from "./career";
 import "./story-runner.css";
 
 type Card = { catalogId: string; name: string; cardType: string };
@@ -132,14 +133,18 @@ export function StoryVerdict({ game, eventId, won }: { game: object; eventId: st
   const dossier = useDossier(fighterId);
   const [scene, setScene] = useState<"result" | "next" | "outro" | null>(null);
   const [save, setSave] = useState(readLivingSave);
+  const [foil, setFoil] = useState(false);
   const node = dossier?.campaign?.nodes.find((entry) => entry.id === nodeId) ?? null;
   useEffect(() => {
     if (!won || !dossier?.campaign || !node || filed.has(game)) return;
     filed.add(game);
     const wasDone = campaignDone(readLivingSave(), fighterId);
-    const next = recordChapterWin(fighterId, node.id, dossier.campaign.nodes.length);
+    const next = recordChapterWin(fighterId, node.id, dossier.campaign.nodes);
     setSave(next);
-    setScene(!wasDone && campaignDone(next, fighterId) ? "outro" : "result");
+    const finished = !wasDone && campaignDone(next, fighterId);
+    // First completion: a foil of this fighter's character card, cosmetic only, granted once (Command Center CHAR-02).
+    if (finished) setFoil(careerStore.awardFoil(fighterId));
+    setScene(finished ? "outro" : "result");
   }, [dossier, node]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!dossier?.campaign || !node) return null;
   const campaign = dossier.campaign;
@@ -151,7 +156,7 @@ export function StoryVerdict({ game, eventId, won }: { game: object; eventId: st
     <div>
       <span className="eyebrow">{dossier.name} · {campaign.title}</span>
       <h3 id="story-verdict-title">{chapterTitle(campaign, node)}</h3>
-      <p>{won ? complete ? "The campaign is filed. Confidential records in the Personnel File are now open." : upcoming ? `Next: ${upcoming.title}, against ${upcoming.opponentName}.` : "Chapter filed." : "Nothing is lost: chapters you have won stay won. Try this one again when you are ready."}</p>
+      <p>{won ? complete ? `The campaign is filed. Confidential records in the Personnel File are now open.${foil ? ` A foil ${dossier.name} card is in your collection.` : ""}` : upcoming ? `Next: ${upcoming.title}, against ${upcoming.opponentName}.` : "Chapter filed." : "Nothing is lost: chapters you have won stay won. Try this one again when you are ready."}</p>
       <div className="story-verdict-actions">
         <button type="button" className="button ghost" onClick={() => setScene("result")}>{won ? "Play the victory scene" : "Play the scene"}</button>
         {!won && <button type="button" className="button primary" onClick={() => setScene("next")}>Retry the chapter</button>}

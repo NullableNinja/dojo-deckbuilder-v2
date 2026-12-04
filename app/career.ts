@@ -351,6 +351,19 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
       });
       return result;
     },
+    /**
+     * A foil earned outside packs (finishing a fighter's campaign: a foil of that fighter's character card). Cosmetic,
+     * granted once: a second award of the same card changes nothing. False when there is no career to hold it.
+     */
+    awardFoil(key: string) {
+      let awarded = false;
+      update((state) => {
+        if ((state.foils ?? []).includes(key)) return state;
+        awarded = true;
+        return { ...state, foils: [...(state.foils ?? []), key] };
+      });
+      return awarded;
+    },
     /** One foil reprint from a completed series. */
     openFoilReprint(seriesId: string) {
       let result: { cards: string[]; foils: string[]; error: string | null } = { cards: [], foils: [], error: get().status === "career" ? null : "no-career" };

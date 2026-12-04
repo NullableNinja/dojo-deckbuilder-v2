@@ -37,15 +37,24 @@ test("chapters are recorded once and the campaign completes on the last one", ()
   const campaign = dossier(index.fighters[0].id).campaign;
   const id = index.fighters[0].id;
   assert.equal(nextNode(campaign, save, id).order, 1);
-  save = completeNode(save, id, campaign.nodes[0].id, 3, "t1");
-  assert.equal(completeNode(save, id, campaign.nodes[0].id, 3, "t2"), save, "winning a chapter twice changes nothing");
+  save = completeNode(save, id, campaign.nodes[0].id, campaign.nodes, "t1");
+  assert.equal(completeNode(save, id, campaign.nodes[0].id, campaign.nodes, "t2"), save, "winning a chapter twice changes nothing");
   assert.equal(nextNode(campaign, save, id).order, 2);
-  save = completeNode(save, id, campaign.nodes[1].id, 3, "t2");
+  save = completeNode(save, id, campaign.nodes[1].id, campaign.nodes, "t2");
   assert.equal(campaignDone(save, id), false);
-  save = completeNode(save, id, campaign.nodes[2].id, 3, "t3");
+  save = completeNode(save, id, campaign.nodes[2].id, campaign.nodes, "t3");
   assert.equal(campaignDone(save, id), true);
   assert.equal(save.campaigns[id].completedAt, "t3");
   assert.equal(nextNode(campaign, save, id), null);
+});
+
+test("a chapter only counts if it belongs to the campaign and its prerequisite is won (ChatGPT audit P07)", () => {
+  const campaign = dossier(index.fighters[0].id).campaign;
+  const id = index.fighters[0].id;
+  const empty = emptyLivingSave();
+  assert.equal(completeNode(empty, id, "not-a-chapter", campaign.nodes, "t1"), empty, "an unknown chapter is refused");
+  const last = [...campaign.nodes].sort((a, b) => b.order - a.order)[0];
+  assert.equal(completeNode(empty, id, last.id, campaign.nodes, "t1"), empty, "the final chapter cannot be filed before its prerequisite");
 });
 
 test("records: confidential after the campaign, highly classified after campaign and Gold Seal; cases tease then open", () => {

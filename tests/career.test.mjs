@@ -441,3 +441,14 @@ test("an auto-battled bout pays half the Merit of the same bout fought yourself,
   assert.equal(auto.tickets, 0);
   assert.equal(auto.stubs, 0);
 });
+
+test("finishing a fighter's campaign awards that fighter's foil once, cosmetic only", () => {
+  const store = storeOn(memoryStorage());
+  store.get();
+  const before = store.get().state;
+  assert.equal(store.awardFoil("DDB-CHR-CORE-001"), true);
+  assert.ok(store.get().state.foils.includes("DDB-CHR-CORE-001"));
+  assert.equal(store.awardFoil("DDB-CHR-CORE-001"), false, "replaying the campaign grants nothing more");
+  assert.equal(store.get().state.foils.filter((key) => key === "DDB-CHR-CORE-001").length, 1);
+  assert.equal(store.get().state.merit, before.merit, "no Merit, tickets or stats come with it");
+});

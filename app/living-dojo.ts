@@ -39,11 +39,18 @@ export type LivingSave = { version: 1; campaigns: Record<string, CampaignProgres
 export const emptyLivingSave = (): LivingSave => ({ version: 1, campaigns: {}, seenPostCredits: [] });
 
 /** Records a won chapter. Idempotent: winning a chapter twice changes nothing; the campaign completes once. */
-export function completeNode(save: LivingSave, fighterId: string, nodeId: string, nodeCount: number, now: string): LivingSave {
+/**
+ * File a won chapter. Only a chapter of this campaign whose prerequisite is already won counts; the campaign is complete
+ * when every one of its chapters is won (not when some number of wins is reached). Winning twice changes nothing.
+ */
+export function completeNode(save: LivingSave, fighterId: string, nodeId: string, chapters: Pick<CampaignNode, "id" | "requiresNode">[], now: string): LivingSave {
   const current = save.campaigns[fighterId] ?? { nodes: [], completedAt: "", startedAt: now };
-  if (current.nodes.includes(nodeId)) return save;
+  const chapter = chapters.find((entry) => entry.id === nodeId);
+  if (!chapter || current.nodes.includes(nodeId)) return save;
+  if (chapter.requiresNode && !current.nodes.includes(chapter.requiresNode)) return save;
   const nodes = [...current.nodes, nodeId];
-  return { ...save, campaigns: { ...save.campaigns, [fighterId]: { ...current, nodes, completedAt: current.completedAt || (nodes.length >= nodeCount ? now : "") } } };
+  const complete = chapters.every((entry) => nodes.includes(entry.id));
+  return { ...save, campaigns: { ...save.campaigns, [fighterId]: { ...current, nodes, completedAt: current.completedAt || (complete ? now : "") } } };
 }
 
 export const campaignDone = (save: LivingSave, fighterId: string) => Boolean(save.campaigns[fighterId]?.completedAt);
@@ -123,7 +130,7 @@ function write(next: LivingSave) {
   return next;
 }
 
-export const recordChapterWin = (fighterId: string, nodeId: string, nodeCount: number) => write(completeNode(readLivingSave(), fighterId, nodeId, nodeCount, new Date().toISOString()));
+export const recordChapterWin = (fighterId: string, nodeId: string, chapters: Pick<CampaignNode, "id" | "requiresNode">[]) => write(completeNode(readLivingSave(), fighterId, nodeId, chapters, new Date().toISOString()));
 export const markPostCreditsSeen = (id: string) => { const save = readLivingSave(); return save.seenPostCredits.includes(id) ? save : write({ ...save, seenPostCredits: [...save.seenPostCredits, id] }); };
 
 export function useLivingSave() {
