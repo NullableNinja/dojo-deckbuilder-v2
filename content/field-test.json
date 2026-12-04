@@ -5,7 +5,7 @@
     {
       "id": "mailroom",
       "name": "The Mailroom",
-      "intro": "Day one. Your badge photo is still printing. Someone in the sorting bay wants to test the new hire.",
+      "intro": "Welcome to orientation. Your badge is temporary, your paperwork is permanent, and the mailroom would like to discuss your right to exist.",
       "stops": [
         "bout",
         "boon",
@@ -20,7 +20,7 @@
     {
       "id": "copy-room",
       "name": "The Copy Room",
-      "intro": "Toner in the air, a jam in tray two, and a line of people who were here first.",
+      "intro": "The copier has jammed at page 47. Nobody remembers who sent the job. Everybody has chosen violence.",
       "stops": [
         "boon",
         "bout",
@@ -35,7 +35,7 @@
     {
       "id": "open-plan",
       "name": "The Open-Plan Office",
-      "intro": "No walls, no doors, no privacy. Every desk can see you coming.",
+      "intro": "Welcome to collaborative working. There are no walls, no secrets, and apparently no rules about uppercuts in a shared workspace.",
       "stops": [
         "bout",
         "boon",
@@ -50,7 +50,7 @@
     {
       "id": "human-resources",
       "name": "Human Resources",
-      "intro": "Please take a number. Your complaint has been filed against you.",
+      "intro": "Human Resources has reviewed your complaint and determined that you are the complaint. Please proceed to the designated resolution area.",
       "stops": [
         "boon",
         "bout",
@@ -66,7 +66,7 @@
     {
       "id": "server-room",
       "name": "The Server Room",
-      "intro": "Cold air, blinking lights, and a sign that says 'Authorized Fighters Only'.",
+      "intro": "The temperature is set to preserve the servers, not the employees. Your access badge has been approved for exactly one terrible decision.",
       "stops": [
         "supply",
         "bout",
@@ -82,7 +82,7 @@
     {
       "id": "executive",
       "name": "The Executive Floor",
-      "intro": "Carpet you can sink into. A corner office at the end of the hall. They have been expecting you.",
+      "intro": "The elevator opens onto carpet, silence and an expense report larger than your annual salary. Your final review is already in progress.",
       "stops": [
         "boon",
         "bout",
@@ -141,27 +141,74 @@
   ],
   "flavor": {
     "bout": [
-      "A fighter blocks the corridor.",
-      "Someone wants your parking spot.",
-      "A rival from Accounts cracks their knuckles."
+      "A colleague has booked this corridor for a one-on-one. They neglected to mention the punches.",
+      "Your next opponent has declined the calendar invite and accepted the physical confrontation.",
+      "Someone has placed a cone in the hallway. You suspect the cone is not the real obstacle.",
+      "The employee handbook recommends de-escalation. Your opponent has skipped that chapter.",
+      "A departmental champion steps forward. Apparently the department has a champion.",
+      "Your badge scanner flashes green. Your opponent flashes considerably less green.",
+      "The complaint was forwarded to you with the subject line: URGENT, FIGHT ME.",
+      "A workstation has been cleared for a performance demonstration. You are the performance.",
+      "Two minutes of silence for the meeting that could have been an email. Now, a fight.",
+      "The person guarding the next door has confused access control with martial arts.",
+      "You have been selected for an unannounced practical assessment.",
+      "An opponent approaches with the confidence of someone who has never read the liability waiver."
     ],
     "boon": [
-      "A vending machine hums. Something is stuck in the coil.",
-      "An unattended desk drawer is slightly open.",
-      "The break room has free donuts and a suspicious memo."
+      "The suggestion box is open. For once, something useful fell out.",
+      "An unattended requisition form has three approved options and no signature line.",
+      "The break room is offering a rare benefit: a choice.",
+      "A vending machine displays three items that definitely were not there yesterday.",
+      "Someone left a training budget unattended. Spend it responsibly. Or interestingly.",
+      "The internal newsletter promises exciting opportunities. These ones might actually help.",
+      "You find three envelopes marked CONFIDENTIAL. The confidentiality appears to be optional.",
+      "A motivational poster has peeled away from the wall, revealing a surprisingly useful stash.",
+      "The committee has narrowed its recommendations to three. A historic achievement.",
+      "A helpful anonymous employee has left provisions. Their expense report is immaculate.",
+      "The lost-and-found has stopped asking questions. So should you.",
+      "Three resources are available. The fourth was denied for budgetary reasons."
     ],
     "supply": [
-      "The Supply Closet door is unlocked.",
-      "Facilities left a cart in the hallway."
+      "Facilities has left its cart unattended. This is what happens when access policies are merely suggestions.",
+      "The supply closet smells of cardboard and opportunity.",
+      "A requisition terminal offers three approved items. The approval chain appears to be unconscious.",
+      "You find a cabinet labeled DO NOT OPEN. There is no policy against reading the label.",
+      "Inventory day has arrived early. Consider this a practical audit.",
+      "The office has a surplus of equipment and a shortage of supervision.",
+      "The stationery budget has been spent in deeply questionable ways. Select something useful.",
+      "The shelf marked EMERGENCY ONLY seems to have a very flexible definition of emergency.",
+      "A trolley blocks the exit. Its contents are more helpful than the trolley.",
+      "The supply manager is at lunch. The supplies are not.",
+      "Three items remain in the returns bin. Each has an alarming amount of potential.",
+      "A drawer opens smoothly for the first time in recorded departmental history."
     ],
     "infirmary": [
-      "The first-aid station has a working kettle.",
-      "A nurse's office, and a couch nobody is using."
+      "The first-aid station has a working kettle and a strict no-fighting policy. Finally, civilization.",
+      "The nurse looks at your paperwork, then at your bruises. The paperwork is apparently worse.",
+      "A cot has been cleared of spare toner cartridges. Rest while it lasts.",
+      "You have been approved for a medically necessary interruption of productivity.",
+      "The ice pack is reusable. Your dignity may take longer.",
+      "The wellness committee has authorized one actual wellness activity.",
+      "A sign says REST IS PRODUCTIVE. Somebody has underlined it three times.",
+      "Your condition has been assessed as too inconvenient for another incident report.",
+      "The infirmary has bandages, tea and absolutely no interest in your quarterly targets.",
+      "An employee assistance brochure provides instructions for sitting down. You follow them.",
+      "The waiting room is empty. The universe briefly acknowledges your good fortune.",
+      "Please remain seated until the room stops performing a performance review of your balance."
     ],
     "boss": [
-      "The floor manager is waiting.",
-      "A corner office. The door says 'Knock, then regret it'.",
-      "The floor supervisor cracks their knuckles. Then their neck. Then a ruler."
+      "The floor supervisor has requested a demonstration of your core competencies. The demonstration is not optional.",
+      "The office door closes behind you. This meeting is about to become a permanent part of your personnel file.",
+      "The department champion has reviewed your progress and decided to conduct a very hands-on audit.",
+      "The supervisor has a final objection to your promotion. It appears to have fists.",
+      "A notice on the door reads FINAL APPROVAL REQUIRED. Someone inside is cracking their knuckles.",
+      "The floor champion has waived the usual interview process in favor of a practical assessment.",
+      "The last obstacle on this floor has authority, confidence and a suspiciously high tolerance for paperwork.",
+      "The meeting room has been booked until somebody wins.",
+      "A departmental representative has escalated your case to physical resolution.",
+      "Your supervisor has prepared feedback. It is not constructive.",
+      "Your clearance request is pending one final demonstration of initiative.",
+      "The next elevator requires a signature. The person holding the pen would like you to earn it."
     ]
   },
   "winHealShareOfLost": 0.5,
