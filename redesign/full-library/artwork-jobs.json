@@ -2384,6 +2384,146 @@
       "retained": false
     },
     {
+      "catalogId": "DDB-KAT-CORE-055",
+      "name": "Shadowboxing the Backlog",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-055__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-055.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-055.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-055__shadowboxing-the-backlog__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-056",
+      "name": "Swan Lake in the Supply Closet",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-056__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-056.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-056.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-056__swan-lake-in-the-supply-closet__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-057",
+      "name": "Tekki: Low Drawer Rhythm",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-057__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-057.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-057.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-057__tekki-low-drawer-rhythm__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-058",
+      "name": "Tensho: Rotate the In-Trays",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-058__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-058.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-058.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-058__tensho-rotate-the-in-trays__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-059",
+      "name": "Three-Receipt Rhythm",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-059__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-059.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-059.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-059__three-receipt-rhythm__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-060",
+      "name": "Three-Ring Attendance Form",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-060__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-060.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-060.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-060__three-ring-attendance-form__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-061",
+      "name": "Weapon Familiarization: Appendix B",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-061__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-061.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-061.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-061__weapon-familiarization-appendix-b__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-062",
+      "name": "Weapon Form: Rest the Implement",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-062__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-062.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-062.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-062__weapon-form-rest-the-implement__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-001",
+      "name": "Hot Coffee Spill",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-ppr-001__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-PPR-001.png",
+      "imageUrl": "/artwork/DDB-KAT-PPR-001.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-PPR-001__hot-coffee-spill__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-002",
+      "name": "Laminating Press",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-ppr-002__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-PPR-002.png",
+      "imageUrl": "/artwork/DDB-KAT-PPR-002.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-PPR-002__laminating-press__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-003",
+      "name": "Carpet Shuffle",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-ppr-003__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-PPR-003.png",
+      "imageUrl": "/artwork/DDB-KAT-PPR-003.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-PPR-003__carpet-shuffle__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-004",
+      "name": "Index Finger Feng Shui",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-ppr-004__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-PPR-004.png",
+      "imageUrl": "/artwork/DDB-KAT-PPR-004.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-PPR-004__index-finger-feng-shui__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-005",
+      "name": "Archive Dive",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-ppr-005__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-PPR-005.png",
+      "imageUrl": "/artwork/DDB-KAT-PPR-005.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-PPR-005__archive-dive__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-006",
+      "name": "Open-Hand Ledger",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-ppr-006__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-PPR-006.png",
+      "imageUrl": "/artwork/DDB-KAT-PPR-006.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-PPR-006__open-hand-ledger__new.png",
+      "retained": false
+    },
+    {
       "catalogId": "DDB-WPN-CORE-001",
       "name": "Desktop Guillotine",
       "category": "Weapon",

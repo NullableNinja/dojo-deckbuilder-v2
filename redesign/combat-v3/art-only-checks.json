@@ -24,8 +24,8 @@
     "fighters": 41,
     "assets": 82
   },
-  "currentIllustrations": 235,
-  "matchingCardPngs": 235,
+  "currentIllustrations": 249,
+  "matchingCardPngs": 249,
   "byCategory": {
     "Attack": {
       "total": 83,
@@ -89,8 +89,8 @@
     },
     "Kata": {
       "total": 68,
-      "currentArt": 54,
-      "currentPngs": 54
+      "currentArt": 68,
+      "currentPngs": 68
     },
     "Location": {
       "total": 56,
@@ -113,6 +113,6 @@
       "currentPngs": 0
     }
   },
-  "modelsSha256": "71332f7ceddf57387390d09575912d833359f560f923b4dd8748e4cb9894c274",
+  "modelsSha256": "2f1b7db36b8ab6c45c81e12d70d509b6dafe7bef6c4690f8d742d235ae4ad38e",
   "productionChanged": false
 }

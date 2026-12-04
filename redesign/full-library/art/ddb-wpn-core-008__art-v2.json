@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-CORE-008",
+  "file": "ddb-wpn-core-008__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-7a3f5290-0387-437f-a59a-bc4a79c4e1a0.png",
+  "prompt": "Use case: stylized-concept. Small FOLDING DESK SAFETY SCISSORS with teal handle loops, brass hinge and rounded ivory blades trim ONE crumpled gray blank habit form into a tiny navy scrap bin. Beside it lie a TINY rust-red practice form and a LARGER intact rust attack sheet that remains unused. The size contrast is clear and absurdly bureaucratic. One pair of scissors, one crumpled Junk form, two contrasting practice papers; no sharp shards, body, hand or injury. Scissors are recognizably desk folding scissors, not a guillotine or weapon construction drawing. Reference is ONLY for tactile folded-paper/felt materials, muted ivory/teal/rust/navy, crisp angular geometry and heavy local soft shadows; no cutter, blade or hands from it. New office-prop still life, no people, faces or limbs. Complete compact 4:3 transparent-alpha cutout with margins. No broad mat/stage, room, text, numbers, UI, arrows or glossy plastic.",
+  "references": [
+    "redesign/prototype/art/desktop-guillotine-review-v1.png"
+  ],
+  "generator": "included image_gen reference-based illustration",
+  "inspection": "Pass: single rounded safety-scissor prop trimming one crumpled gray habit form, tiny and large unused red practice forms, separate scrap bin, no people.",
+  "publicationGate": "Inspected; register after249all-Kata checkpoint is saved."
+}

@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-CORE-018",
+  "file": "ddb-wpn-core-018__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-a5b1e2dd-607d-4f00-8593-86775ff31348.png",
+  "prompt": "Use case: stylized-concept. One EMOTIONAL SUPPORT BRICK, an ordinary small rectangular brick covered in cozy teal FELT with a tiny rust fabric wrap, rests in a snug small ivory DESK CRADLE. Exactly TWO pale translucent protective PADDING TABS unfold from the cradle like reassuring paper wings. ONE sacrificed blank ivory form slips underneath the cradle's small base. This is an inanimate comfort-object gag: no smiling face, eyes, hearts, labels or new character. Brick and cradle are the only central objects, soft tactile fabric and angular paper hardware, no broad stage. Reference ONLY for tactile cut-paper/felt materials, muted ivory/teal/rust/navy, crisp angular folds and heavy localized soft shadows; do not copy cutter, blade, arms or large base. New compact office-prop still life on transparent alpha, whole objects/margins in4:3. No broad display platform, mat, room, text, numbers, UI, arrows, faces, injury or glossy plastic.",
+  "references": [
+    "redesign/prototype/art/desktop-guillotine-review-v1.png"
+  ],
+  "generator": "included image_gen reference-based illustration",
+  "inspection": "Pass: cozy felt-covered support brick/cradle, exactly two pale buffer tabs and single sacrificed page underneath, no face or broad display base.",
+  "publicationGate": "Inspected; register after249all-Kata checkpoint is saved."
+}

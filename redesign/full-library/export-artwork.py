@@ -248,16 +248,21 @@ class Evidence:
         # original basename or a category number. Exact basename or file hash
         # provides evidence; a catalog-ID guess alone never selects provenance.
         for candidate, ids in self.index.items():
-            if candidate == selected or not candidate.is_file():
+            # Only aliases with a matching basename or prototype origin can
+            # contribute provenance; avoid statting unrelated artwork per card.
+            if candidate == selected:
                 continue
             same_basename = candidate.name == selected.name
-            if same_basename or ("prototype" in candidate.parts):
-                digest = self.snapshots.get(candidate.resolve())
-                if digest is None:
-                    digest = sha256(self.read(candidate))
-                if digest == selected_id.removeprefix("sha256:"):
-                    record_ids.update(ids)
-                    self.native(candidate, job["catalogId"], "upstream-native-alias")
+            if not (same_basename or "prototype" in candidate.parts):
+                continue
+            if not candidate.is_file():
+                continue
+            digest = self.snapshots.get(candidate.resolve())
+            if digest is None:
+                digest = sha256(self.read(candidate))
+            if digest == selected_id.removeprefix("sha256:"):
+                record_ids.update(ids)
+                self.native(candidate, job["catalogId"], "upstream-native-alias")
         upstream = []
         for record_id in sorted(record_ids):
             evidence = self.records[record_id]

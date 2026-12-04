@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-CORE-014",
+  "file": "ddb-wpn-core-014__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-91efb9aa-4f72-49be-80bd-d8ab0e686dfc.png",
+  "prompt": "Use case: stylized-concept. A long ivory DOJO MOP with TWO clear rust grip bands and soft folded-ivory strip mop head. One side of that single mop head lays a SMALL teal-clear puddle under a LOW paper practice target; its other side wipes a DRY CRESCENT beside one fresh blank drawn ivory form in a small tray. One mop, two physical wet/dry effects, clear whole shaft and head, tiny floor patch only as an essential cleaned surface. No room, stage or duplicate mops. Absurdly ceremonial office cleaning equipment. Reference ONLY for tactile layered cut-paper/felt, muted ivory/teal/rust/navy/brass paper, crisp geometry and heavy local soft shadows. No cutter, blade or arms from it. New office-prop still life, no human figure, face or injury. Compact complete 4:3 transparent-alpha cutout with all props inside and margins. No broad stage, room, text, numbers, UI, arrows or glossy plastic.",
+  "references": [
+    "redesign/prototype/art/desktop-guillotine-review-v1.png"
+  ],
+  "generator": "included image_gen reference-based illustration",
+  "inspection": "Pass: whole two-grip mop, wet patch beneath low target and dry crescent by one fresh form; no broad decorative base.",
+  "publicationGate": "Inspected; register after249all-Kata checkpoint is saved."
+}
