@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-04",
+  "currentIllustrations": 235,
+  "matchingFronts": 235,
+  "normalizedFiles": 238,
+  "newKataThisBatch": 10,
+  "kataComplete": 54,
+  "kataTotal": 68,
+  "remainingArt": 411,
+  "cardRecords": 646,
+  "mechanicsUnchanged": 646,
+  "fighterLock": {
+    "fighters": 41,
+    "assets": 82
+  },
+  "artOnlyCheck": "pass",
+  "nativeCompatibility": "pass",
+  "browserLayouts": "pass",
+  "secondPrintingRegenerated": "Art references and model fingerprint only; effects/coverage/mechanics unchanged.",
+  "runtimeOwner": "Claude"
+}

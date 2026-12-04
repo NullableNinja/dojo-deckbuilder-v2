@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "priority": "Resume approved reference-based card artwork, category by category. The user has Claude implementing the redesigned game runtime; keep artwork work separate from engine implementation.",
   "userApproval": "Assume proposed cards are approved for continued development; provide every card for inspection at least once. Do not stop for per-card approval.",
   "sourceComparison": "Use CURRENT NullableNinja/dojo-deckbuilder main, verified b06fb4f9642b3f551b3084c4b4104911b3d67aed,597v2.3. All597original image Git blobs match local originals. Use direct side-by-side current rules/images, not collapsed historical-only reference. All49new candidates have no original counterpart.",
@@ -19,7 +19,7 @@
   "style": "User confirmed reference edits of approved originals. Never resume chibi/toy text-only generation; read art-style-lock.json.",
   "production": "User explicitly authorized merging the saved artwork/card/JSON work to production main for use by another project. Preserve the separate original production checkout and unrelated development changes.",
   "checkpoint": {
-    "date": "2026-12-03",
+    "date": "2026-12-04",
     "writtenDesigns": 646,
     "redesignedNonfighters": 605,
     "pendingWording": 0,
@@ -28,8 +28,8 @@
     "compiledRedesigns": 5,
     "unsupportedRedesigns": 589,
     "retainedCanonicalRuntimeRecords": 52,
-    "currentIllustrations": 215,
-    "matchingProposedPngs": 215,
+    "currentIllustrations": 235,
+    "matchingProposedPngs": 235,
     "fullDigitalPlaytestReady": false
   },
   "nextPriority": "Finish the remaining Kata illustrations, saving independent 1536x1152 RGBA art, matching fronts/comparisons and compatible JSON asset links. Preserve all existing gameplay fields and locked fighters.",
@@ -57,8 +57,8 @@
   },
   "runtimeImplementationOwner": "Claude, as confirmed by the user on 2026-12-03",
   "lastPublishedArtwork": {
-    "currentArt": 205,
-    "commit": "b0040f6dc22cd87793bc4d2c407aafd3414f7351",
+    "currentArt": 225,
+    "commit": "96ab7b1cc12116e902c3c404ad1fb349a588261d",
     "branch": "main"
   }
 }

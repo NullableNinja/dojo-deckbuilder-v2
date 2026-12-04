@@ -1,0 +1,11 @@
+{
+  "catalogId": "DDB-KAT-CORE-040",
+  "file": "ddb-kat-core-040__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-81b33d28-f654-4d6f-ad31-1dd18c012980.png",
+  "prompt": "Use case: identity-preserve. Exact adult Alice and square paper dummy from the approved reference, preserving their faces, materials and identities. Replace the dummy's open accordion belly with an absurdly fortified tan filing cabinet with TWO heavy closed folded-paper doors, brass latches and its original square paper face above. Alice patiently knocks with ONE hand's TWO small ivory padded knuckles at the door seam; her other hand stays in a relaxed open guard. Exactly TWO tiny loose ivory paper curls fall from that seam while both heavy doors remain shut. ONE fresh full blank sheet waits in a tiny tan tray beside Alice. Preserve teal/ivory gi, rust belt, gray shoes, adult face/iris eyes and full stance. Two arms/two legs, no other people, damage to bodies or broad felt floor; the dummy keeps only its small structural support foot. Exact approved angular adult proportions/faces, white-and-iris human eyes, paper hair/gi costumes, tactile cut-paper/felt, muted ivory/teal/rust/navy colors, crisp folds and heavy localized soft shadows. Compact complete 4:3 transparent-alpha cutout. No broad mat/stage, room/backdrop, glow, words, numbers, arrows, UI/card frame, extra figures/limbs, chibi/toy anatomy or glossy plastic.",
+  "references": [
+    "redesign/full-library/art/ddb-kat-core-003__art-v2.png"
+  ],
+  "generator": "included image_gen reference edit",
+  "inspection": "Viewed against Alice/dummy reference: exact adult face/eyes, hair, costume, stance and two connected arms preserved. One hand's two padded knuckles tap closed fortress doors; exactly two small paper curls escape the seam and one fresh sheet waits in the tray. Same dummy face/support foot, no body damage, words or broad stage."
+}

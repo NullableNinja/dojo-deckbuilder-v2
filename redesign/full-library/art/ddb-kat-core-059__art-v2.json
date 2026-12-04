@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-KAT-CORE-059",
+  "file": "ddb-kat-core-059__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-091186af-3488-4a64-b763-6f43d54579af.png",
+  "prompt": "Use case: identity-preserve. Exact adult Bob, brown hair, red/ivory gi and navy trousers, performs extremely solemn receipt-printer percussion. His LEFT hand wears one padded red practice mitt tapping the small teal receipt printer; his RIGHT holds a rolled blank ivory drill sheet as a drumstick. A single EMPTY crinkled snack wrapper is clipped to the printer as a third absurd percussion surface. Exactly THREE blank ivory receipts hang from its front at visibly different lengths. Both feet on floor, two clearly connected arms/hands only. Office paperwork becomes a martial-arts rhythm section, no audience or other performers. Exact approved adult angular faces/proportions, visible white/iris eyes, layered paper hair and gi costumes, restrained expressions. Tactile cut-paper/felt with muted ivory/teal/rust/navy, crisp folds and heavy localized soft shadows. Complete compact 4:3 transparent-alpha cutout; whole limbs/props with transparent margins. No broad mat/stage, room, writing, numbers, UI, extra limbs, chibi/toy or plastic.",
+  "references": [
+    "redesign/prototype/art/cast/bob-master-v1.png"
+  ],
+  "generator": "included image_gen reference edit",
+  "inspection": "Pass: established Bob identity and two connected arms, one padded hand and one rolled-sheet drumstick, clipped snack wrapper and three distinct blank receipts.",
+  "publicationGate": "Inspected; do not register until the235checkpoint has finished."
+}

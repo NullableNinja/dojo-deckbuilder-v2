@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-KAT-CORE-049",
+  "file": "ddb-kat-core-049__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-0180a5f5-6225-4869-9bab-64a332d7f223.png",
+  "prompt": "Use case: identity-preserve. Keep exact Bob identity/red-ivory gi/navy trousers and square accordion-paper dummy construction from reference; remove chair, kick and all old props. Bob stands normally, leaning slightly toward the dummy while CAREFULLY opening ONE oversized brass binder ring that fastens the dummy's ivory CHEST folder armor. That single chest panel hangs harmlessly aside on its remaining hinge; all other panels stay closed and fastened. His other hand holds one blank discarded rust sheet above a small out-tray. One clean ivory sheet peeks out. Two clearly connected arms/hands, two legs/feet. A navy tool pouch at his belt. No injury, no destruction, no tools mistaken for body parts. Exact adult angular paper proportions and established identities, white-and-iris human eyes, restrained expressions, tactile layered cut-paper/felt, muted ivory/teal/rust/navy, crisp folds and heavy local soft shadows. Complete compact 4:3 transparent-alpha cutout, all limbs/props visible. No broad stage/mat, room, text, numbers, arrows, UI, extra limbs or toy/chibi/glossy style.",
+  "references": [
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+  ],
+  "generator": "included image_gen reference edit",
+  "inspection": "Pass: exact Bob/dummy identity, one binder ring opens one chest panel, discard sheet/out-tray and fresh sheet are clear, two connected arms/legs and complete framing.",
+  "publicationGate": "Register only after225checkpoint is saved."
+}

@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-KAT-CORE-057",
+  "file": "ddb-kat-core-057__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-fbcc088d-cf36-4967-a84a-f9433fd6eb6d.png",
+  "prompt": "Use case: identity-preserve. Preserve the anonymous featureless folded-paper martial artist. Remove bellows/target. In a deeply rooted horse stance, it pulls ONE small low teal filing drawer toward its hip with one hand. Its other hand takes a single folded ivory paper cue shaped like a simple foot/kick from that drawer and places it on TOP of a neat small deck stack next to the drawer. The joke is low-drawer practice becoming fluent footwork. Exactly two connected arms/hands and two legs/feet, all visible, no extra feet from the paper cue. Small props only. Keep exact reference paper-body geometry and adult proportions: ivory folded gi, rust joints, slate shin plates, mitten-like paper hands. Its oval head MUST remain completely BLANK FACELESS ivory paper: NO eyes, brows, mouth or nose. Tactile layered cut-paper/felt, muted ivory/teal/rust/navy, crisp folds and heavy localized soft shadows. Complete compact 4:3 transparent-alpha cutout. No broad mat/stage, room, glow, text, numbers, UI, extra limbs, chibi/toy/plastic.",
+  "references": [
+    "redesign/full-library/art/ddb-kat-core-007__art-v2.png"
+  ],
+  "generator": "included image_gen reference edit",
+  "inspection": "Pass: fully faceless folded-paper form, rooted horse stance, connected hands retrieving a single foot-shaped paper cue from the low drawer to the deck top, complete feet and props.",
+  "publicationGate": "Inspected; do not register until the235checkpoint has finished."
+}

@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-KAT-PPR-002",
+  "file": "ddb-kat-ppr-002__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-7bbb6df7-880d-45eb-8a78-348c25606986.png",
+  "prompt": "Use case: precise-object-edit. Use ONLY the reference square accordion-paper dummy and its tactile paper construction; REMOVE Alice entirely, no human figures or human limbs. An oversized teal DESKTOP LAMINATOR with a rust lever and ivory rollers gently wraps ONE clear translucent sleeve around the SAME square dummy's blocky chest folder. Dummy head/eyes/rust-paper mouth and entire dark stand/base stay intact and visible; no crushing or distortion. A small bent STAPLER-shaped paper token is rejected into a side tray, separate from the intact dummy. Exactly TWO fresh blank sheets emerge from a second small output slot. A clear absurd office-stationery gag with no letters, labels or extra dummy faces. Exact established paper construction, adult angular human proportions with white/iris eyes, restrained expressions. Tactile layered cut-paper/felt, muted ivory/teal/rust/navy, crisp folds and heavy localized soft shadows. Complete compact 4:3 transparent-alpha cutout with whole bodies/props. No text, numbers, symbols, UI, broad display mat, room, glow, extra limbs, chibi/toy/plastic.",
+  "references": [
+    "redesign/full-library/art/ddb-kat-core-003__art-v2.png"
+  ],
+  "generator": "included image_gen reference edit",
+  "inspection": "Pass: single blocky dummy with no human limbs, intact stand/base, one transparent sleeve, oversized teal laminator, rejected stapler token and two fresh sheets.",
+  "publicationGate": "Inspected; register after235checkpoint is saved."
+}

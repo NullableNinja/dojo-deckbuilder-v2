@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-KAT-CORE-061",
+  "file": "ddb-kat-core-061__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-7ab43f48-5509-468e-a234-6d82d88b762d.png",
+  "prompt": "Use case: identity-preserve. Exact adult Bob identity: same brown layered hair, angular face/white-iris eyes, red/ivory gi, navy trousers, gray shoes. He studies a tiny BLANK foldout appendix held in his left hand while his RIGHT hand cautiously grasps a newly fitted padded navy desk-tool handle with a capped ruler head. The tool is intact, harmless office practice equipment. A small three-pocket ivory manual holder beside him offers three visibly different folded blank cues, one punch-shaped rust cue among two ordinary folders. Exactly two arms/hands, two full legs, mildly puzzled serious face, no writing or blueprints. Tactile layered cut-paper/felt, exact established adult angular proportions and paper construction, muted ivory/teal/rust/navy, crisp folds and heavy localized soft shadows. Complete compact 4:3 transparent-alpha cutout, whole bodies/props with margins. No broad mat/stage, room, glow, text, numbers, UI, extra limbs, chibi/toy/plastic.",
+  "references": [
+    "redesign/prototype/art/cast/bob-master-v1.png"
+  ],
+  "generator": "included image_gen reference edit",
+  "inspection": "Pass: established adult Bob identity, two connected hands holding manual and intact padded office tool, three-pocket cue holder, complete feet and props.",
+  "publicationGate": "Inspected; do not register until the235checkpoint has finished."
+}

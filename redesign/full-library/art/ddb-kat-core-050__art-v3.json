@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-KAT-CORE-050",
+  "file": "ddb-kat-core-050__art-v3.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-a8c6e7cf-f051-4381-92bf-c2efc1b535f6.png",
+  "prompt": "Use case: precise-object-edit. Change ONLY the anonymous form's face in this image: remove BOTH eyes and all facial features, replacing them with uninterrupted blank ivory tactile paper matching the surrounding oval head. Its head must be absolutely FACELESS, with no eyes, mouth, nose, brows or face marks. Preserve every other pixel/composition detail as closely as possible: the two connected arms and hands, exact rooted pose, three buffer folds on the desk, padded red mitt being filed, rust key, desk, whole feet, materials, shadows and transparent alpha. No other changes. This is an anonymous paper training form, not Alice/Bob and not a person with a face.",
+  "references": [
+    "redesign/full-library/art/ddb-kat-core-050__art-v2.png"
+  ],
+  "generator": "included image_gen precise reference correction",
+  "inspection": "Pass: anonymous form is fully faceless again; original desk, rooted stance, three buffer folds, mitt and connected hands/feet preserved. Corrects unwanted eyes in held v2.",
+  "supersedes": "ddb-kat-core-050__art-v2.png; unwanted eyes on anonymous form"
+}

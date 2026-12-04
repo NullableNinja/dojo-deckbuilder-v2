@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-KAT-PPR-003",
+  "file": "ddb-kat-ppr-003__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-04354c1d-5010-4704-80f0-8fc0ca2192b4.png",
+  "prompt": "Use case: identity-preserve. Preserve exact adult Bob face/iris-white eyes, brown hair/red-ivory gi/navy trousers and the square accordion-paper dummy from reference. Remove chair, kick and arrows. Bob now shuffles in simple ivory SOCKS on a narrow functional NAVY FELT CARPET runner, both feet visible; gray shoes parked beside it. Two paths for his next step: one small dry raised teal stepping pad and one tiny glossy clear floor spill beside the SAME dummy. Both arms in controlled balancing pose. Exactly TWO fresh blank ivory sheets emerge from a small tray at the runner's end and ONE other sheet is filed into a separate out-slot. Carpet is essential to this gag, no surrounding decorative base or room. No sparks, static, aura or injury. Tactile layered cut-paper/felt, exact established adult angular proportions, muted ivory/teal/rust/navy, crisp folds and heavy localized soft shadows. Complete compact 4:3 transparent-alpha cutout with whole figures/props inside. No words, numbers, symbols, UI, room, glow, sparks, extra limbs, chibi/toy or glossy plastic.",
+  "references": [
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+  ],
+  "generator": "included image_gen reference edit",
+  "inspection": "Pass: exact adult Bob identity and two balancing hands, two socked feet, parked shoes, narrow functional carpet, dry stepping pad/wet-floor choice, two fresh and one discarded sheet.",
+  "publicationGate": "Inspected; register after235checkpoint is saved."
+}
