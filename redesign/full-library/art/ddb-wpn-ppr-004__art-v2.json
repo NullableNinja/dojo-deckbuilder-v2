@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-PPR-004",
+  "file": "ddb-wpn-ppr-004__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-9a1accf3-bff7-4338-b593-6095d0167379.png",
+  "prompt": "Use case: stylized-concept. New independent Paper-Fu RED PEN artwork. Use reference ONLY for exact matte tactile layered cut-paper/felt materials, muted ivory/teal/rust/navy, crisp angular folds and localized heavy soft shadows; replace all its objects. ONE rust-red office pen with navy grip mechanically tucks ONE neat deep correction CREASE into a corner of an opposing blank ivory draft held upright on a tiny manila support. Exactly ONE teal folded Kata payment page drops into a SMALL rust discard tray. Exactly TWO small future ivory sheets wait just above an ivory deck, offset for inspecting and ordering if the target was already creased. No written red marks, words, digits, coins, arrows, hands, faces, UI, card frame, room or broad stage. Full compact props on landscape4:3 genuine transparent alpha cutout.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+  ],
+  "generator": "included image_gen reference-based illustration",
+  "inspection": "Pass: one red pen tucks one correction crease in draft; one teal Kata payment, two exposed future sheets for conditional inspection.",
+  "publicationGate": "Parent raw and real light/dark composite inspection passed; ready for Weapon export"
+}

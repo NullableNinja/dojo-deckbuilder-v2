@@ -4171,5 +4171,335 @@
       "height": 1288,
       "artHeight": 197.171875
     }
+  },
+  "DDB-WPN-CORE-048": {
+    "fingerprint": "3f89861b827fab6929f62c9fc188ba656e6aec325ac82bfcd372970e9f00add0",
+    "front": {
+      "file": "output/rebuilt/DDB-WPN-CORE-048__pool-noodle-of-shame__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 192.578125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-WPN-CORE-048__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 192.578125
+    }
+  },
+  "DDB-WPN-CORE-049": {
+    "fingerprint": "de8271c30bd8bcf77b3ad2d92ba7bb7b6c5d93823176980409c2c9ca9e0b7630",
+    "front": {
+      "file": "output/rebuilt/DDB-WPN-CORE-049__retractable-laser-pointer__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 197.171875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-WPN-CORE-049__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 197.171875
+    }
+  },
+  "DDB-WPN-CORE-050": {
+    "fingerprint": "9d70d54929fa79c19e537241acf7d4662fe4d3b48b6c738e6e257fc32ebc24c6",
+    "front": {
+      "file": "output/rebuilt/DDB-WPN-CORE-050__receipt-spindle-sai__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 182.5625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-WPN-CORE-050__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 182.5625
+    }
+  },
+  "DDB-WPN-CORE-051": {
+    "fingerprint": "21ba2b3cffb4a6d887015b6a2541508605eae6c6fea47f9ddcf1900a38fccb5c",
+    "front": {
+      "file": "output/rebuilt/DDB-WPN-CORE-051__rolled-up-rulebook__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 192.578125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-WPN-CORE-051__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 192.578125
+    }
+  },
+  "DDB-WPN-CORE-052": {
+    "fingerprint": "099718ba734e317d4f32a705a121beafedba2c9dc896fc3d1d92005057ce3beb",
+    "front": {
+      "file": "output/rebuilt/DDB-WPN-CORE-052__charging-cable-rope-dart__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 197.171875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-WPN-CORE-052__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 197.171875
+    }
+  },
+  "DDB-WPN-CORE-053": {
+    "fingerprint": "4af360aa02827a34c4c8632636c7a86ef054bba8e8c9e63befc99ea56335abf5",
+    "front": {
+      "file": "output/rebuilt/DDB-WPN-CORE-053__binder-clip-trident__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 192.578125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-WPN-CORE-053__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 192.578125
+    }
+  },
+  "DDB-WPN-CORE-054": {
+    "fingerprint": "ddb26bf59f7bad2327cceac602b03524e3aa486a624e1ddbff31a7ecab2a50ed",
+    "front": {
+      "file": "output/rebuilt/DDB-WPN-CORE-054__paper-ream-scythe__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 192.578125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-WPN-CORE-054__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 192.578125
+    }
+  },
+  "DDB-WPN-CORE-055": {
+    "fingerprint": "8fbd871dadc611011ba77b40d2341711e3f379017bb19f2b756afd76ed662ae3",
+    "front": {
+      "file": "output/rebuilt/DDB-WPN-CORE-055__three-section-tripod-staff__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 197.171875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-WPN-CORE-055__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 197.171875
+    }
+  },
+  "DDB-WPN-CORE-056": {
+    "fingerprint": "dd088e2019837e9c2176ecebe802404a5b5711c32d7c19d4e320f566422034b4",
+    "front": {
+      "file": "output/rebuilt/DDB-WPN-CORE-056__utility-knife-shortsword__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 180.4375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-WPN-CORE-056__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 180.4375
+    }
+  },
+  "DDB-WPN-CORE-057": {
+    "fingerprint": "a35c393c6718ca162b8233ee3bed30826da683e5dad2336710fa4fa72d63a6c7",
+    "front": {
+      "file": "output/rebuilt/DDB-WPN-CORE-057__bulldog-clip-throwing-star__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 197.171875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-WPN-CORE-057__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 197.171875
+    }
+  },
+  "DDB-WPN-CORE-058": {
+    "fingerprint": "9c6840b590f6e739dad302a188b0143b57340409b7e7132a8ccc8e1a6c6dc0fc",
+    "front": {
+      "file": "output/rebuilt/DDB-WPN-CORE-058__staff-of-questionable-lineage__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 166.25
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-WPN-CORE-058__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 166.25
+    }
+  },
+  "DDB-WPN-CORE-059": {
+    "fingerprint": "5db6fbb029ce8b69bc76267d1656af92a1664c0e9e088ef52de6130908825cc0",
+    "front": {
+      "file": "output/rebuilt/DDB-WPN-CORE-059__tactical-baguette__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 192.578125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-WPN-CORE-059__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 192.578125
+    }
+  },
+  "DDB-WPN-CORE-060": {
+    "fingerprint": "d88ab328d83db732eee84683151e83781f32128528f628321f1d8da8bae342ba",
+    "front": {
+      "file": "output/rebuilt/DDB-WPN-CORE-060__capped-letter-opener__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 192.578125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-WPN-CORE-060__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 192.578125
+    }
+  },
+  "DDB-WPN-CORE-061": {
+    "fingerprint": "e493c9d71946a55f1fc99a03930e52a42c2dab1dbea1188cea890f8c5483aa32",
+    "front": {
+      "file": "output/rebuilt/DDB-WPN-CORE-061__stapler-grip-tekko__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 192.578125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-WPN-CORE-061__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 192.578125
+    }
+  },
+  "DDB-WPN-CORE-062": {
+    "fingerprint": "b81d2d827a7dd8de0889db0b6b00500c0859fb6032dc863a82c398b681df0e58",
+    "front": {
+      "file": "output/rebuilt/DDB-WPN-CORE-062__stapler-handle-tonfa__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 192.578125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-WPN-CORE-062__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 192.578125
+    }
+  },
+  "DDB-WPN-CORE-063": {
+    "fingerprint": "db6f945926c5421a2682d76c8b69e530b3cef19bc8ba5171eb64156bedb7c8a3",
+    "front": {
+      "file": "output/rebuilt/DDB-WPN-CORE-063__traffic-cone__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 175.84375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-WPN-CORE-063__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 175.84375
+    }
+  },
+  "DDB-WPN-CORE-064": {
+    "fingerprint": "26547c5fc7718aa48f1c95fa9825b904801f67c74a702ffaa39b457b77c3c7a6",
+    "front": {
+      "file": "output/rebuilt/DDB-WPN-CORE-064__retractable-lanyard-whip__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 187.15625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-WPN-CORE-064__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 187.15625
+    }
+  },
+  "DDB-WPN-CORE-065": {
+    "fingerprint": "d3fa788081b48f2b11533a240213a4aa11aa2b8bf18549ba0d4802148c407120",
+    "front": {
+      "file": "output/rebuilt/DDB-WPN-CORE-065__badge-reel-yo-yo__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 192.578125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-WPN-CORE-065__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 192.578125
+    }
+  },
+  "DDB-WPN-PPR-001": {
+    "fingerprint": "24267a89b92db66c66803acb168816b79b06ddf5b0b916ad1b7a8692cf564cee",
+    "front": {
+      "file": "output/rebuilt/DDB-WPN-PPR-001__leaky-fountain-pen__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 192.578125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-WPN-PPR-001__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 192.578125
+    }
+  },
+  "DDB-WPN-PPR-002": {
+    "fingerprint": "846d15c40b33b88ebd6cfade42863e1ef2c696c8d1e6de72595dbd175e7eb40e",
+    "front": {
+      "file": "output/rebuilt/DDB-WPN-PPR-002__envelope-edge__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 192.578125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-WPN-PPR-002__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 192.578125
+    }
+  },
+  "DDB-WPN-PPR-003": {
+    "fingerprint": "fd6faa198e617e88f79b551ae0ecdee2985ebcdf6b2384ecc89e6b866123003e",
+    "front": {
+      "file": "output/rebuilt/DDB-WPN-PPR-003__petty-cash-letter-opener__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 197.171875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-WPN-PPR-003__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 197.171875
+    }
+  },
+  "DDB-WPN-PPR-004": {
+    "fingerprint": "e5f505222ae1ed75200890ff3934f0e7adc1350fced0ac13f0f3ce67f25278a1",
+    "front": {
+      "file": "output/rebuilt/DDB-WPN-PPR-004__red-pen__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 182.5625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-WPN-PPR-004__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 182.5625
+    }
   }
 }

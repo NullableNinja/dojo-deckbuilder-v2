@@ -1,0 +1,150 @@
+{
+  "pass": true,
+  "scope": "Raw PNG alpha data; actual composite inspection separate",
+  "cards": [
+    {
+      "catalogId": "DDB-WPN-CORE-060",
+      "file": "ddb-wpn-core-060__art-v2.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.494,
+      "pass": true
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-061",
+      "file": "ddb-wpn-core-061__art-v2.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.518,
+      "pass": true
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-062",
+      "file": "ddb-wpn-core-062__art-v3.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.594,
+      "pass": true
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-063",
+      "file": "ddb-wpn-core-063__art-v2.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.435,
+      "pass": true
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-064",
+      "file": "ddb-wpn-core-064__art-v2.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.498,
+      "pass": true
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-065",
+      "file": "ddb-wpn-core-065__art-v2.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.549,
+      "pass": true
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-001",
+      "file": "ddb-wpn-ppr-001__art-v3.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.361,
+      "pass": true
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-002",
+      "file": "ddb-wpn-ppr-002__art-v3.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.414,
+      "pass": true
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-003",
+      "file": "ddb-wpn-ppr-003__art-v2.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.369,
+      "pass": true
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-004",
+      "file": "ddb-wpn-ppr-004__art-v2.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.348,
+      "pass": true
+    }
+  ],
+  "visualInspection": {
+    "pass": true,
+    "scope": "Parent inspected all10selected raw images and light/dark contact sheet. Corrected062connection and PPR001literalhand/PPR002inheritedcutter accepted. No independent helper review claimed."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-CORE-049",
+  "file": "ddb-wpn-core-049__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-622e0e37-d153-48b0-9fcf-06fb2926dafe.png",
+  "prompt": "Use case: identity-preserve. New Paper-Fu RETRACTABLE LASER POINTER scene. Retain EXACT anonymous adult ivory folded-paper training form identity from reference: blank faceless oval head, same adult proportions, rust undersleeves, teal shin panels, tactile paper/felt and heavy localized shadows. Remove accordion/box. Form holds TWO distinct grips on one comically oversized navy/brass retractable presentation laser pointer. The laser makes ONE small warm rust-red point on a thin clear ivory-edged LAMINATION SLEEVE around the HIGH top of one padded manila paper practice target; show sleeve's folded reflective edge clearly. Exactly TWO small blank brass Focus disks are set aside by the pointer as paid resources. Very thin restrained beam, no electricity or fiery blast. Full connected arms, hands and silhouette, no eyes or face, extra limbs, text, digits, arrows, UI, frame, room or broad felt stage. Compact landscape4:3 truly transparent alpha cutout, approved muted palette.",
+  "references": [
+    "redesign/full-library/art/ddb-kat-core-007__art-v2.png"
+  ],
+  "generator": "included image_gen reference-based illustration",
+  "inspection": "Pass: exact faceless adult paper form with connected two-hand presentation pointer, small High red point on clear sleeve and exactly two Focus payment disks.",
+  "publicationGate": "Parent raw and light/dark inspection completed; ready for next Weapon export"
+}

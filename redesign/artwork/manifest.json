@@ -26909,7 +26909,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-036__box-cutter-hook__new.png",
         "catalogId": "DDB-WPN-CORE-036",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-CORE-036.png",
@@ -26996,7 +26996,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-037__boardroom-paper-katana__new.png",
         "catalogId": "DDB-WPN-CORE-037",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-CORE-037.png",
@@ -27083,7 +27083,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-038__ribbon-cutting-scissors__new.png",
         "catalogId": "DDB-WPN-CORE-038",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-CORE-038.png",
@@ -27170,7 +27170,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-039__keychain-kubotan__new.png",
         "catalogId": "DDB-WPN-CORE-039",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-CORE-039.png",
@@ -27257,7 +27257,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-040__pushpin-throwing-kit__new.png",
         "catalogId": "DDB-WPN-CORE-040",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-CORE-040.png",
@@ -27344,7 +27344,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-041__suspended-desk-pendulum__new.png",
         "catalogId": "DDB-WPN-CORE-041",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-CORE-041.png",
@@ -27431,7 +27431,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-042__parking-lot-patience-stick__new.png",
         "catalogId": "DDB-WPN-CORE-042",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-CORE-042.png",
@@ -27518,7 +27518,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-043__municipal-training-tonfa__new.png",
         "catalogId": "DDB-WPN-CORE-043",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-CORE-043.png",
@@ -27605,7 +27605,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-044__mop-handle-polearm__new.png",
         "catalogId": "DDB-WPN-CORE-044",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-CORE-044.png",
@@ -27692,7 +27692,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-045__telephone-cord-nunchaku__new.png",
         "catalogId": "DDB-WPN-CORE-045",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-CORE-045.png",
@@ -27779,7 +27779,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-046__orange-permit-puncher__new.png",
         "catalogId": "DDB-WPN-CORE-046",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-CORE-046.png",
@@ -27866,7 +27866,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-047__pocket-mechanical-pencil__new.png",
         "catalogId": "DDB-WPN-CORE-047",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-CORE-047.png",
@@ -27906,9 +27906,1923 @@
       "sourceSha256": "ff6d3f69cf206ab6c9095c57996f56425f75455b6a0e43118880e1bb7171ac6a",
       "sourceUnchanged": true,
       "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-WPN-CORE-048",
+      "category": "Weapon",
+      "contentBounds": [
+        44,
+        33,
+        1466,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-WPN-CORE-048.png",
+      "name": "Pool Noodle of Shame",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-WPN-CORE-048.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "a2751a3d546942edb38692c476be8977951ae770589ef48bbfd73d22fdf3bb80",
+      "outputSha256": "11ce63dd3441904493b12b269cba2f7db8c34dafe1fbf25f4f28e05ce677ed2b",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-WPN-CORE-048",
+        "category": "Weapon",
+        "imageUrl": "/artwork/DDB-WPN-CORE-048.png",
+        "name": "Pool Noodle of Shame",
+        "output": "redesign/artwork/DDB-WPN-CORE-048.png",
+        "retained": false,
+        "source": "redesign/weapons/art/ddb-wpn-core-048__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:15f977177a6698692ec8c347095a7f637aa1155c4aa8ae273fe3f8b9bae2637e",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/weapons/art/ddb-wpn-core-048__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        0,
+        1422,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "d1551678c6f2a08af2b37650f3bcf2ebdc4e89b5ead7734f65749004627e21dc",
+      "sourceSha256": "15f977177a6698692ec8c347095a7f637aa1155c4aa8ae273fe3f8b9bae2637e",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-WPN-CORE-049",
+      "category": "Weapon",
+      "contentBounds": [
+        44,
+        41,
+        1492,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-WPN-CORE-049.png",
+      "name": "Retractable Laser Pointer",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-WPN-CORE-049.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "b80f8f6c714fc7e35f268778bc89097beaef9e94cf4dbfd713977e6982c7117e",
+      "outputSha256": "bd253a6633b63fb9fd284445313c0cc30efb8c84ce28ff36d7c2917da1912dcc",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-WPN-CORE-049",
+        "category": "Weapon",
+        "imageUrl": "/artwork/DDB-WPN-CORE-049.png",
+        "name": "Retractable Laser Pointer",
+        "output": "redesign/artwork/DDB-WPN-CORE-049.png",
+        "retained": false,
+        "source": "redesign/weapons/art/ddb-wpn-core-049__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:cdcfa1ff954586b6e17af9dbff76ef3265d904cb037ce0aaa4c86f515e562ac2",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/weapons/art/ddb-wpn-core-049__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        8,
+        1448,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "8b0b64a9f41c1a3335257fffdbcd16f188b58326f8b314906518b987ef54cc2c",
+      "sourceSha256": "cdcfa1ff954586b6e17af9dbff76ef3265d904cb037ce0aaa4c86f515e562ac2",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-WPN-CORE-050",
+      "category": "Weapon",
+      "contentBounds": [
+        44,
+        33,
+        1434,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-WPN-CORE-050.png",
+      "name": "Receipt-Spindle Sai",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-WPN-CORE-050.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "ee305fbdcc20573363bf8dd42c11c064edece874d8c2bc7f8971d11bbe2114cf",
+      "outputSha256": "cd4e75b1ae43b00b2ac66d22f2d01a9d80c42573aca8769e1f126b6d4a439630",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-WPN-CORE-050",
+        "category": "Weapon",
+        "imageUrl": "/artwork/DDB-WPN-CORE-050.png",
+        "name": "Receipt-Spindle Sai",
+        "output": "redesign/artwork/DDB-WPN-CORE-050.png",
+        "retained": false,
+        "source": "redesign/weapons/art/ddb-wpn-core-050__art-v3.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:3e4c8a29fa131de0e9c71636dc5af4ff197820ef768432f8a4503024092fae5f",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/weapons/art/ddb-wpn-core-050__art-v3.png",
+      "sourceContentBounds": [
+        0,
+        0,
+        1390,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "dcf5da9d103bb87d58babdd20802e52a363cab7a56d0c8198e2a853adcddae30",
+      "sourceSha256": "3e4c8a29fa131de0e9c71636dc5af4ff197820ef768432f8a4503024092fae5f",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-WPN-CORE-051",
+      "category": "Weapon",
+      "contentBounds": [
+        44,
+        33,
+        1472,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-WPN-CORE-051.png",
+      "name": "Rolled-Up Rulebook",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-WPN-CORE-051.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "60d2ec3d0e280780f246dce22fa12d0883d48897e2192d49ac61e664fa0de30c",
+      "outputSha256": "f8414d736827d56a0012816205581f2a69ee48a5d4d65f60073a3107a43c3a78",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-WPN-CORE-051",
+        "category": "Weapon",
+        "imageUrl": "/artwork/DDB-WPN-CORE-051.png",
+        "name": "Rolled-Up Rulebook",
+        "output": "redesign/artwork/DDB-WPN-CORE-051.png",
+        "retained": false,
+        "source": "redesign/weapons/art/ddb-wpn-core-051__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:f54cc76e85319b43c8315fe009e6b7174cf5436ee2c849686081ccf6d55d1118",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/weapons/art/ddb-wpn-core-051__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        0,
+        1428,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "00ad40beeff0bbdd2749b5976d408f70c100c8f760b6caf6cac5e0815b0b0b9a",
+      "sourceSha256": "f54cc76e85319b43c8315fe009e6b7174cf5436ee2c849686081ccf6d55d1118",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-WPN-CORE-052",
+      "category": "Weapon",
+      "contentBounds": [
+        44,
+        34,
+        1492,
+        1111
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-WPN-CORE-052.png",
+      "name": "Charging-Cable Rope Dart",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-WPN-CORE-052.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "efbb25597af7fafa77cc34fad503afb9912a269457c202c5f7de0839edc22ca7",
+      "outputSha256": "ec287d9ed0878a2b5d6b52ef466b819387a0e5c4005cf007dfaa92c19a136de6",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-WPN-CORE-052",
+        "category": "Weapon",
+        "imageUrl": "/artwork/DDB-WPN-CORE-052.png",
+        "name": "Charging-Cable Rope Dart",
+        "output": "redesign/artwork/DDB-WPN-CORE-052.png",
+        "retained": false,
+        "source": "redesign/weapons/art/ddb-wpn-core-052__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:0368dd9c9022e850e0426d4a50a8bd36cfb1743abf7837582b352731eea5a298",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/weapons/art/ddb-wpn-core-052__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        1,
+        1448,
+        1078
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "9f56f64689d26ff893bebd167b5edd5d7d65c0b65c633499974bfa22d4896bfc",
+      "sourceSha256": "0368dd9c9022e850e0426d4a50a8bd36cfb1743abf7837582b352731eea5a298",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-WPN-CORE-053",
+      "category": "Weapon",
+      "contentBounds": [
+        44,
+        57,
+        1430,
+        1105
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-WPN-CORE-053.png",
+      "name": "Binder-Clip Trident",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-WPN-CORE-053.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "fd80a2fa6bc024628bafac45f7fae24c1f4459b2cc8a1843a010a72618462fc2",
+      "outputSha256": "3b9880746c9fae65040f9507f014c78c4f4e8c64998c39d28a74dce20b4ebb81",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-WPN-CORE-053",
+        "category": "Weapon",
+        "imageUrl": "/artwork/DDB-WPN-CORE-053.png",
+        "name": "Binder-Clip Trident",
+        "output": "redesign/artwork/DDB-WPN-CORE-053.png",
+        "retained": false,
+        "source": "redesign/weapons/art/ddb-wpn-core-053__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:f1bcc3cd872692ad19a3da08e6f8b56706b1229a72a5c4296d23d5741d62356c",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/weapons/art/ddb-wpn-core-053__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        24,
+        1386,
+        1072
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "b27939b3562c9a65730e07741320ac784081a667329d446e2bc820a22e59ea51",
+      "sourceSha256": "f1bcc3cd872692ad19a3da08e6f8b56706b1229a72a5c4296d23d5741d62356c",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-WPN-CORE-054",
+      "category": "Weapon",
+      "contentBounds": [
+        44,
+        51,
+        1484,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-WPN-CORE-054.png",
+      "name": "Paper-Ream Scythe",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-WPN-CORE-054.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "04ac7bcf9ee44281d8f40f5c86689bd468630008c319973c0a76754d208503ce",
+      "outputSha256": "b9b075bb2a52b82cf588518d7e9cc02c4f8452db76a4b72d3b61de577dac2e61",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-WPN-CORE-054",
+        "category": "Weapon",
+        "imageUrl": "/artwork/DDB-WPN-CORE-054.png",
+        "name": "Paper-Ream Scythe",
+        "output": "redesign/artwork/DDB-WPN-CORE-054.png",
+        "retained": false,
+        "source": "redesign/weapons/art/ddb-wpn-core-054__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:9b862a575f7854275b107c6cc2e8134543fbc8b5164f3b9f7732dc30c47d3bdc",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/weapons/art/ddb-wpn-core-054__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        18,
+        1440,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "22b1cf9d50297ca078b2382f196886c89f91fcf0a7866ca56ad7aa6c4dde7021",
+      "sourceSha256": "9b862a575f7854275b107c6cc2e8134543fbc8b5164f3b9f7732dc30c47d3bdc",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-WPN-CORE-055",
+      "category": "Weapon",
+      "contentBounds": [
+        44,
+        43,
+        1464,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-WPN-CORE-055.png",
+      "name": "Three-Section Tripod Staff",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-WPN-CORE-055.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "d59ee609af927d6992c25459460d43739008d93d363a4c6bd3eeab76e16bd5f1",
+      "outputSha256": "4ee4c77e552458fadfae011bcc7c95a7c05f2c2228f558e5ce17d599c42a3d40",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-WPN-CORE-055",
+        "category": "Weapon",
+        "imageUrl": "/artwork/DDB-WPN-CORE-055.png",
+        "name": "Three-Section Tripod Staff",
+        "output": "redesign/artwork/DDB-WPN-CORE-055.png",
+        "retained": false,
+        "source": "redesign/weapons/art/ddb-wpn-core-055__art-v3.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:111af27f38d20b132c32ccd67a3544efe237cc7a329efe6ad0530849ff596a1d",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/weapons/art/ddb-wpn-core-055__art-v3.png",
+      "sourceContentBounds": [
+        0,
+        10,
+        1420,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "73e6bda70587cf213062a2030cae06711bc65d7a47809c0c268fd71f8b781b33",
+      "sourceSha256": "111af27f38d20b132c32ccd67a3544efe237cc7a329efe6ad0530849ff596a1d",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-WPN-CORE-056",
+      "category": "Weapon",
+      "contentBounds": [
+        44,
+        54,
+        1489,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-WPN-CORE-056.png",
+      "name": "Utility-Knife Shortsword",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-WPN-CORE-056.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "3212d64940959dec7b7e26efe7ef78d0805cd4b119d640c5c495aa5b582ee2b3",
+      "outputSha256": "87db1c39af5df68f9ff903506ef525a4f7731631df63ae9398233cd66d6c99aa",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-WPN-CORE-056",
+        "category": "Weapon",
+        "imageUrl": "/artwork/DDB-WPN-CORE-056.png",
+        "name": "Utility-Knife Shortsword",
+        "output": "redesign/artwork/DDB-WPN-CORE-056.png",
+        "retained": false,
+        "source": "redesign/weapons/art/ddb-wpn-core-056__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:739f647fdc4cc7c5a4da41ab815ea831351b838c4eb0d0bee1fe963610151bdf",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/weapons/art/ddb-wpn-core-056__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        21,
+        1445,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "7237fad0552857d3857633c758b69129e2c77d0c52d1cb5d8328fdba57dc3818",
+      "sourceSha256": "739f647fdc4cc7c5a4da41ab815ea831351b838c4eb0d0bee1fe963610151bdf",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-WPN-CORE-057",
+      "category": "Weapon",
+      "contentBounds": [
+        44,
+        35,
+        1489,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-WPN-CORE-057.png",
+      "name": "Bulldog-Clip Throwing Star",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-WPN-CORE-057.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "d788a9d6a34ef0840f36665dca186cb1ad2cbfe91039e133bc17adfc311cee44",
+      "outputSha256": "c9ae184d4ef81f45e6e3569a3c62557b022d3e74687a0389d8d4160e0d88e045",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-WPN-CORE-057",
+        "category": "Weapon",
+        "imageUrl": "/artwork/DDB-WPN-CORE-057.png",
+        "name": "Bulldog-Clip Throwing Star",
+        "output": "redesign/artwork/DDB-WPN-CORE-057.png",
+        "retained": false,
+        "source": "redesign/weapons/art/ddb-wpn-core-057__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:68b0b4c87fbe5882c1c0065e6dee8aebfd0efd8896c89f53f332ef175142b985",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/weapons/art/ddb-wpn-core-057__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        2,
+        1445,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "87121792cc9963513ccf95993d3ea2ce7610ee74e763a75f9c25d17a59b697ea",
+      "sourceSha256": "68b0b4c87fbe5882c1c0065e6dee8aebfd0efd8896c89f53f332ef175142b985",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-WPN-CORE-058",
+      "category": "Weapon",
+      "contentBounds": [
+        44,
+        46,
+        1478,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-WPN-CORE-058.png",
+      "name": "Staff of Questionable Lineage",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-WPN-CORE-058.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "e35351d5b362fe6b64d424a834360a496b4215d83910121c11dbf7d7a12c591f",
+      "outputSha256": "75ebc37f43ad973c2c89a3e7c051d07bbffa0afaa4c14141d76154a9604c826c",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-WPN-CORE-058",
+        "category": "Weapon",
+        "imageUrl": "/artwork/DDB-WPN-CORE-058.png",
+        "name": "Staff of Questionable Lineage",
+        "output": "redesign/artwork/DDB-WPN-CORE-058.png",
+        "retained": false,
+        "source": "redesign/weapons/art/ddb-wpn-core-058__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:ce24587d8bdb2604d2d1fe268402eafc3e3d5ec0a2f11300258a4e8ef39f1700",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/weapons/art/ddb-wpn-core-058__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        13,
+        1434,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "6bf0d520690d7813df06249aea0e1957d0c9ea9c6eec2bfcadee496ef62882ab",
+      "sourceSha256": "ce24587d8bdb2604d2d1fe268402eafc3e3d5ec0a2f11300258a4e8ef39f1700",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-WPN-CORE-059",
+      "category": "Weapon",
+      "contentBounds": [
+        44,
+        42,
+        1491,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-WPN-CORE-059.png",
+      "name": "Tactical Baguette",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-WPN-CORE-059.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "a6013b1297b134aed9f823947753cd55ef206c0e6933eb163d249809aa34c9e7",
+      "outputSha256": "6ff2c8cf2397124c9d54c11626d0aeec06c9d82bcb709a55d449fa1d0b3bf814",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-WPN-CORE-059",
+        "category": "Weapon",
+        "imageUrl": "/artwork/DDB-WPN-CORE-059.png",
+        "name": "Tactical Baguette",
+        "output": "redesign/artwork/DDB-WPN-CORE-059.png",
+        "retained": false,
+        "source": "redesign/weapons/art/ddb-wpn-core-059__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:84941890850344b489acfc06da5f3aece324a6c43d5ea4f0fbfbe7d799b1d51f",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/weapons/art/ddb-wpn-core-059__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        9,
+        1447,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "d9b3dbfc091e84695e94b2cfac11f9ceb4a1fbb8186ce5d7dffb698993cd96f8",
+      "sourceSha256": "84941890850344b489acfc06da5f3aece324a6c43d5ea4f0fbfbe7d799b1d51f",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-WPN-CORE-060",
+      "category": "Weapon",
+      "contentBounds": [
+        44,
+        66,
+        1460,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-WPN-CORE-060.png",
+      "name": "Capped Letter Opener",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-WPN-CORE-060.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "986bc9a8084215a7fbb933311f533832e75f1160ec8e65db6f3dda6e701ca1eb",
+      "outputSha256": "07d68025f2cfd4bd19c2d555fc4350c0e8a742076aba75794a58a79b5daeb8a8",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-WPN-CORE-060",
+        "category": "Weapon",
+        "imageUrl": "/artwork/DDB-WPN-CORE-060.png",
+        "name": "Capped Letter Opener",
+        "output": "redesign/artwork/DDB-WPN-CORE-060.png",
+        "retained": false,
+        "source": "redesign/weapons/art/ddb-wpn-core-060__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:15e33452c95c5175f6bdd8095603cbe216d1749a28067e2154a551bb4221950d",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/weapons/art/ddb-wpn-core-060__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        33,
+        1416,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "3f66e6dd86eb5eb87ad81b5d8361e3b18657522753034f79219f46bf9e3bedf1",
+      "sourceSha256": "15e33452c95c5175f6bdd8095603cbe216d1749a28067e2154a551bb4221950d",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-WPN-CORE-061",
+      "category": "Weapon",
+      "contentBounds": [
+        44,
+        34,
+        1483,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-WPN-CORE-061.png",
+      "name": "Stapler-Grip Tekko",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-WPN-CORE-061.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "5ab56757fbe9f1f68863530cee97221307fa7c26d293325d77dfb0ab630bac47",
+      "outputSha256": "6f5417d142d83763c1dfa5e215cfacafc5758c03c287805b9160d7fffd1a770f",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-WPN-CORE-061",
+        "category": "Weapon",
+        "imageUrl": "/artwork/DDB-WPN-CORE-061.png",
+        "name": "Stapler-Grip Tekko",
+        "output": "redesign/artwork/DDB-WPN-CORE-061.png",
+        "retained": false,
+        "source": "redesign/weapons/art/ddb-wpn-core-061__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:a2d9d10332909bc60c49ed126365973f06fd145267714ba45d20b36743c062d5",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/weapons/art/ddb-wpn-core-061__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        1,
+        1439,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "bd9ccb520918fadf3231c8a8d61b1caacdd5963cd93570c0ae6a20fbdd106160",
+      "sourceSha256": "a2d9d10332909bc60c49ed126365973f06fd145267714ba45d20b36743c062d5",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-WPN-CORE-062",
+      "category": "Weapon",
+      "contentBounds": [
+        44,
+        33,
+        1472,
+        1102
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-WPN-CORE-062.png",
+      "name": "Stapler-Handle Tonfa",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-WPN-CORE-062.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "fe0e9c4fb694ef3e05215b579fc4d2724a23216054fd4c1e98e92ce2f6a7fd7f",
+      "outputSha256": "c8c18d5b93fea281906b31c9c3c3dd91782bc33f99e7927a7a0ebab5c4893507",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-WPN-CORE-062",
+        "category": "Weapon",
+        "imageUrl": "/artwork/DDB-WPN-CORE-062.png",
+        "name": "Stapler-Handle Tonfa",
+        "output": "redesign/artwork/DDB-WPN-CORE-062.png",
+        "retained": false,
+        "source": "redesign/weapons/art/ddb-wpn-core-062__art-v3.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:98aca17d2a26a2d6b5a8200c1749cd4494357174f6b0f84eef59a2a19292c4fb",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/weapons/art/ddb-wpn-core-062__art-v3.png",
+      "sourceContentBounds": [
+        0,
+        0,
+        1428,
+        1069
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "5616117464d406149ec8a60af37cc5d0c2bb3238f5c18b19bcc6c1cdf758d60e",
+      "sourceSha256": "98aca17d2a26a2d6b5a8200c1749cd4494357174f6b0f84eef59a2a19292c4fb",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-WPN-CORE-063",
+      "category": "Weapon",
+      "contentBounds": [
+        44,
+        33,
+        1434,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-WPN-CORE-063.png",
+      "name": "Traffic Cone",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-WPN-CORE-063.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "0a1b1cbfc04e08e30fdc5a35240227916e0ab8389810d3aa6f6c2e39d8b5abb1",
+      "outputSha256": "457a5718d30fe47b9eba6c449e505666b20ab4101cf0cc7636deca6baeff071b",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-WPN-CORE-063",
+        "category": "Weapon",
+        "imageUrl": "/artwork/DDB-WPN-CORE-063.png",
+        "name": "Traffic Cone",
+        "output": "redesign/artwork/DDB-WPN-CORE-063.png",
+        "retained": false,
+        "source": "redesign/weapons/art/ddb-wpn-core-063__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:e0709a4ae661e5ec30a462464aed8377d05b658e834839dea12f67c0dbfeb2f5",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/weapons/art/ddb-wpn-core-063__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        0,
+        1390,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "dd34f04a1711e03823d269e946e3b0bdf22b19fd933d639f0b0aa8965e103aaf",
+      "sourceSha256": "e0709a4ae661e5ec30a462464aed8377d05b658e834839dea12f67c0dbfeb2f5",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-WPN-CORE-064",
+      "category": "Weapon",
+      "contentBounds": [
+        44,
+        33,
+        1474,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-WPN-CORE-064.png",
+      "name": "Retractable Lanyard Whip",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-WPN-CORE-064.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "07a9ed0ab10ba0fc822aabce5c388a2e5e19d50c04c2aebbfb90c34dbc968b0d",
+      "outputSha256": "3f9b4d79243bfb574c615b7738b867e90ab56171eb0a5746d2350d70f38428f1",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-WPN-CORE-064",
+        "category": "Weapon",
+        "imageUrl": "/artwork/DDB-WPN-CORE-064.png",
+        "name": "Retractable Lanyard Whip",
+        "output": "redesign/artwork/DDB-WPN-CORE-064.png",
+        "retained": false,
+        "source": "redesign/weapons/art/ddb-wpn-core-064__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:7e8d2f43ed8c5399121252a3296e9f090ccb4074f4ce6051e77f48cd396c5439",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/weapons/art/ddb-wpn-core-064__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        0,
+        1430,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "f331f692cd133281b109c70da5fea48abfee0b32e383b99cb8c045b329dd7698",
+      "sourceSha256": "7e8d2f43ed8c5399121252a3296e9f090ccb4074f4ce6051e77f48cd396c5439",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-WPN-CORE-065",
+      "category": "Weapon",
+      "contentBounds": [
+        44,
+        33,
+        1492,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-WPN-CORE-065.png",
+      "name": "Badge-Reel Yo-Yo",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-WPN-CORE-065.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "4b4e2e5fba6e370787389d17bf179b4a3bc4b3fcd72faa491c6cbf33aa38d67b",
+      "outputSha256": "c20f492cfab3a20b69783f7f29cd5c6dd33693976083e9ebd416ce09c736dfb6",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-WPN-CORE-065",
+        "category": "Weapon",
+        "imageUrl": "/artwork/DDB-WPN-CORE-065.png",
+        "name": "Badge-Reel Yo-Yo",
+        "output": "redesign/artwork/DDB-WPN-CORE-065.png",
+        "retained": false,
+        "source": "redesign/weapons/art/ddb-wpn-core-065__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:3e96a127500fb7252c323ab76ed2d6a159bdd66093317ca275ca78d1d3a4ab9e",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/weapons/art/ddb-wpn-core-065__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        0,
+        1448,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "54dfa5d4db0416e4823074bf497d51df66bfb0bb0ab9d243007e9be2018424da",
+      "sourceSha256": "3e96a127500fb7252c323ab76ed2d6a159bdd66093317ca275ca78d1d3a4ab9e",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-WPN-PPR-001",
+      "category": "Weapon",
+      "contentBounds": [
+        44,
+        42,
+        1476,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-WPN-PPR-001.png",
+      "name": "Leaky Fountain Pen",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-WPN-PPR-001.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "a3cc57334c141e38a01c4e5ee0c1e67cf44bc80fa73b1bb8cfb0258f322a3439",
+      "outputSha256": "4dc901660b2fcd21922b6ef7495df1842db04d5cee87a9c2f765ea5dbd86dee0",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-WPN-PPR-001",
+        "category": "Weapon",
+        "imageUrl": "/artwork/DDB-WPN-PPR-001.png",
+        "name": "Leaky Fountain Pen",
+        "output": "redesign/artwork/DDB-WPN-PPR-001.png",
+        "retained": false,
+        "source": "redesign/weapons/art/ddb-wpn-ppr-001__art-v3.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:c076861db74bbb80ceb50e2763c98927fe2561347a0fdb49bf4c68eeec4f6009",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/weapons/art/ddb-wpn-ppr-001__art-v3.png",
+      "sourceContentBounds": [
+        0,
+        9,
+        1432,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "7386e6b1b9bd5bb63461950a72b0f4daef1e86f026e8b8e31051558185aee308",
+      "sourceSha256": "c076861db74bbb80ceb50e2763c98927fe2561347a0fdb49bf4c68eeec4f6009",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-WPN-PPR-002",
+      "category": "Weapon",
+      "contentBounds": [
+        44,
+        35,
+        1476,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-WPN-PPR-002.png",
+      "name": "Envelope Edge",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-WPN-PPR-002.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "b731b2eb8aeb9bbf49bed2cd630b253009c07127c0ec633bd9e4e4571b7e0c46",
+      "outputSha256": "443496077905c0104f7ec7bdf158471513cb106ead78ba731262d4025d18f2f0",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-WPN-PPR-002",
+        "category": "Weapon",
+        "imageUrl": "/artwork/DDB-WPN-PPR-002.png",
+        "name": "Envelope Edge",
+        "output": "redesign/artwork/DDB-WPN-PPR-002.png",
+        "retained": false,
+        "source": "redesign/weapons/art/ddb-wpn-ppr-002__art-v3.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:05a99474ddbe287cc5deea2313bdd99c47ed2a39740236426858d3121e2bb108",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/weapons/art/ddb-wpn-ppr-002__art-v3.png",
+      "sourceContentBounds": [
+        0,
+        2,
+        1432,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "5ef62ed4fe8840f36bcd9f5bb0d423d00f69af024e7eb99e678a9c5411940c97",
+      "sourceSha256": "05a99474ddbe287cc5deea2313bdd99c47ed2a39740236426858d3121e2bb108",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-WPN-PPR-003",
+      "category": "Weapon",
+      "contentBounds": [
+        44,
+        33,
+        1472,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-WPN-PPR-003.png",
+      "name": "Petty Cash Letter Opener",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-WPN-PPR-003.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "28b2e694ddf1482f377e8219ff80a4602ef701edf281c7d888ca48630c5f7697",
+      "outputSha256": "9c32af3f2837d0402ef1b1ab3dbad3c4ca07323f075d3d3b6a0aad2982fc1d9c",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-WPN-PPR-003",
+        "category": "Weapon",
+        "imageUrl": "/artwork/DDB-WPN-PPR-003.png",
+        "name": "Petty Cash Letter Opener",
+        "output": "redesign/artwork/DDB-WPN-PPR-003.png",
+        "retained": false,
+        "source": "redesign/weapons/art/ddb-wpn-ppr-003__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:20df7d5a90afd55fefd491448879700237e385ecce95823bd3e9329830c277ac",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/weapons/art/ddb-wpn-ppr-003__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        0,
+        1428,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "f4598da3162d85f04ce8299923d2198fd7bba3872e35c0810b902053ff23e6ef",
+      "sourceSha256": "20df7d5a90afd55fefd491448879700237e385ecce95823bd3e9329830c277ac",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-WPN-PPR-004",
+      "category": "Weapon",
+      "contentBounds": [
+        44,
+        48,
+        1478,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-WPN-PPR-004.png",
+      "name": "Red Pen",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-WPN-PPR-004.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "fcddc9712c8ecc013549dbf2c91c617108e915ebc5955a8dd70ea8792d35690e",
+      "outputSha256": "7dd3cfe214f6587f38a2f9a51afede262a47df524997c1f65e1bfa42875d5391",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-WPN-PPR-004",
+        "category": "Weapon",
+        "imageUrl": "/artwork/DDB-WPN-PPR-004.png",
+        "name": "Red Pen",
+        "output": "redesign/artwork/DDB-WPN-PPR-004.png",
+        "retained": false,
+        "source": "redesign/weapons/art/ddb-wpn-ppr-004__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:2c0ef86b7cf89ad48e42517a94f308c66ff5e1387bfe862b9d193c2dc93d81ee",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/weapons/art/ddb-wpn-ppr-004__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        15,
+        1434,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "e790a8a29c515d05bcb66d55e462e557d74721e808ff53f237808ab19501d1c0",
+      "sourceSha256": "2c0ef86b7cf89ad48e42517a94f308c66ff5e1387bfe862b9d193c2dc93d81ee",
+      "sourceUnchanged": true,
+      "upscaled": false
     }
   ],
-  "availableCount": 298,
+  "availableCount": 320,
   "canvas": {
     "background": "transparent",
     "backgroundRgba": [
@@ -27926,9 +29840,9 @@
   "contract": "redesign/full-library/artwork-contract.json",
   "contractSha256": "cfbe7fd60bd622089c76c4b31279c952cfc33a15d153060ac43abd9f3f4a6999",
   "downsampledCount": 1,
-  "exportedCount": 298,
+  "exportedCount": 320,
   "input": "redesign/full-library/artwork-jobs.json",
-  "inputSha256": "cc2bbbc600e393258a6942e95f125817f26bc9ba2f97197941cc44d95409edef",
+  "inputSha256": "75d129702d834bd5adb333a78ded47732eb5de9208a3fa8d70aef338def1a309",
   "kind": "independent-illustration-export",
   "missing": [],
   "missingCount": 0,
@@ -31038,6 +32952,34 @@
       "unchanged": true
     },
     {
+      "bytes": 1748232,
+      "catalogIds": [
+        "DDB-WPN-CORE-052"
+      ],
+      "contentBounds": [
+        0,
+        1,
+        1448,
+        1078
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:0368dd9c9022e850e0426d4a50a8bd36cfb1743abf7837582b352731eea5a298",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/weapons/art/ddb-wpn-core-052__art-v2.png"
+      ],
+      "pixelSha256": "9f56f64689d26ff893bebd167b5edd5d7d65c0b65c633499974bfa22d4896bfc",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "0368dd9c9022e850e0426d4a50a8bd36cfb1743abf7837582b352731eea5a298",
+      "unchanged": true
+    },
+    {
       "bytes": 1984721,
       "catalogIds": [
         "DDB-ATK-CORE-036"
@@ -31123,6 +33065,34 @@
         "upstream-native"
       ],
       "sha256": "04feea86efebc54aba78ad1ded565879da83e298771ef6cf246c80cbe04f4f29",
+      "unchanged": true
+    },
+    {
+      "bytes": 1741870,
+      "catalogIds": [
+        "DDB-WPN-PPR-002"
+      ],
+      "contentBounds": [
+        0,
+        2,
+        1432,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:05a99474ddbe287cc5deea2313bdd99c47ed2a39740236426858d3121e2bb108",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/weapons/art/ddb-wpn-ppr-002__art-v3.png"
+      ],
+      "pixelSha256": "5ef62ed4fe8840f36bcd9f5bb0d423d00f69af024e7eb99e678a9c5411940c97",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "05a99474ddbe287cc5deea2313bdd99c47ed2a39740236426858d3121e2bb108",
       "unchanged": true
     },
     {
@@ -31578,6 +33548,34 @@
       "unchanged": true
     },
     {
+      "bytes": 1311607,
+      "catalogIds": [
+        "DDB-WPN-CORE-055"
+      ],
+      "contentBounds": [
+        0,
+        10,
+        1420,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:111af27f38d20b132c32ccd67a3544efe237cc7a329efe6ad0530849ff596a1d",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/weapons/art/ddb-wpn-core-055__art-v3.png"
+      ],
+      "pixelSha256": "73e6bda70587cf213062a2030cae06711bc65d7a47809c0c268fd71f8b781b33",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "111af27f38d20b132c32ccd67a3544efe237cc7a329efe6ad0530849ff596a1d",
+      "unchanged": true
+    },
+    {
       "bytes": 447236,
       "catalogIds": [
         "DDB-CHR-CORE-019"
@@ -31717,6 +33715,62 @@
         "selected-native"
       ],
       "sha256": "158ff31f87525502cd85f9bf86ef27826f387965da03826f07dde3907cabf1f7",
+      "unchanged": true
+    },
+    {
+      "bytes": 1724904,
+      "catalogIds": [
+        "DDB-WPN-CORE-060"
+      ],
+      "contentBounds": [
+        0,
+        33,
+        1416,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:15e33452c95c5175f6bdd8095603cbe216d1749a28067e2154a551bb4221950d",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/weapons/art/ddb-wpn-core-060__art-v2.png"
+      ],
+      "pixelSha256": "3f66e6dd86eb5eb87ad81b5d8361e3b18657522753034f79219f46bf9e3bedf1",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "15e33452c95c5175f6bdd8095603cbe216d1749a28067e2154a551bb4221950d",
+      "unchanged": true
+    },
+    {
+      "bytes": 1612418,
+      "catalogIds": [
+        "DDB-WPN-CORE-048"
+      ],
+      "contentBounds": [
+        0,
+        0,
+        1422,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:15f977177a6698692ec8c347095a7f637aa1155c4aa8ae273fe3f8b9bae2637e",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/weapons/art/ddb-wpn-core-048__art-v2.png"
+      ],
+      "pixelSha256": "d1551678c6f2a08af2b37650f3bcf2ebdc4e89b5ead7734f65749004627e21dc",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "15f977177a6698692ec8c347095a7f637aa1155c4aa8ae273fe3f8b9bae2637e",
       "unchanged": true
     },
     {
@@ -32150,6 +34204,34 @@
       "unchanged": true
     },
     {
+      "bytes": 2161069,
+      "catalogIds": [
+        "DDB-WPN-PPR-003"
+      ],
+      "contentBounds": [
+        0,
+        0,
+        1428,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:20df7d5a90afd55fefd491448879700237e385ecce95823bd3e9329830c277ac",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/weapons/art/ddb-wpn-ppr-003__art-v2.png"
+      ],
+      "pixelSha256": "f4598da3162d85f04ce8299923d2198fd7bba3872e35c0810b902053ff23e6ef",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "20df7d5a90afd55fefd491448879700237e385ecce95823bd3e9329830c277ac",
+      "unchanged": true
+    },
+    {
       "bytes": 1737647,
       "catalogIds": [
         "DDB-WPN-CORE-036"
@@ -32487,6 +34569,34 @@
         "selected-native"
       ],
       "sha256": "29af3f5fd00961a58f4e2a61776d2caffd9a267b3bdcbbac63afe6ccc6852e89",
+      "unchanged": true
+    },
+    {
+      "bytes": 2102285,
+      "catalogIds": [
+        "DDB-WPN-PPR-004"
+      ],
+      "contentBounds": [
+        0,
+        15,
+        1434,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:2c0ef86b7cf89ad48e42517a94f308c66ff5e1387bfe862b9d193c2dc93d81ee",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/weapons/art/ddb-wpn-ppr-004__art-v2.png"
+      ],
+      "pixelSha256": "e790a8a29c515d05bcb66d55e462e557d74721e808ff53f237808ab19501d1c0",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "2c0ef86b7cf89ad48e42517a94f308c66ff5e1387bfe862b9d193c2dc93d81ee",
       "unchanged": true
     },
     {
@@ -33260,6 +35370,34 @@
       "unchanged": true
     },
     {
+      "bytes": 1937700,
+      "catalogIds": [
+        "DDB-WPN-CORE-050"
+      ],
+      "contentBounds": [
+        0,
+        0,
+        1390,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:3e4c8a29fa131de0e9c71636dc5af4ff197820ef768432f8a4503024092fae5f",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/weapons/art/ddb-wpn-core-050__art-v3.png"
+      ],
+      "pixelSha256": "dcf5da9d103bb87d58babdd20802e52a363cab7a56d0c8198e2a853adcddae30",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "3e4c8a29fa131de0e9c71636dc5af4ff197820ef768432f8a4503024092fae5f",
+      "unchanged": true
+    },
+    {
       "bytes": 292588,
       "catalogIds": [
         "DDB-CHR-CORE-031"
@@ -33313,6 +35451,34 @@
         "selected-native"
       ],
       "sha256": "3e8d7a549d51f5811d5854a04ae0a63af466037af6141890ff1a716576b35bbb",
+      "unchanged": true
+    },
+    {
+      "bytes": 1498247,
+      "catalogIds": [
+        "DDB-WPN-CORE-065"
+      ],
+      "contentBounds": [
+        0,
+        0,
+        1448,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:3e96a127500fb7252c323ab76ed2d6a159bdd66093317ca275ca78d1d3a4ab9e",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/weapons/art/ddb-wpn-core-065__art-v2.png"
+      ],
+      "pixelSha256": "54dfa5d4db0416e4823074bf497d51df66bfb0bb0ab9d243007e9be2018424da",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "3e96a127500fb7252c323ab76ed2d6a159bdd66093317ca275ca78d1d3a4ab9e",
       "unchanged": true
     },
     {
@@ -35052,6 +37218,34 @@
       "unchanged": true
     },
     {
+      "bytes": 1610453,
+      "catalogIds": [
+        "DDB-WPN-CORE-057"
+      ],
+      "contentBounds": [
+        0,
+        2,
+        1445,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:68b0b4c87fbe5882c1c0065e6dee8aebfd0efd8896c89f53f332ef175142b985",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/weapons/art/ddb-wpn-core-057__art-v2.png"
+      ],
+      "pixelSha256": "87121792cc9963513ccf95993d3ea2ce7610ee74e763a75f9c25d17a59b697ea",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "68b0b4c87fbe5882c1c0065e6dee8aebfd0efd8896c89f53f332ef175142b985",
+      "unchanged": true
+    },
+    {
       "bytes": 1712643,
       "catalogIds": [
         "DDB-DEF-CORE-040"
@@ -35417,6 +37611,34 @@
         "upstream-native"
       ],
       "sha256": "739a2c0f1f42bb8d578f3a94109d10801c6d96221ddadcf80c1f9eb4bdfc195d",
+      "unchanged": true
+    },
+    {
+      "bytes": 1844857,
+      "catalogIds": [
+        "DDB-WPN-CORE-056"
+      ],
+      "contentBounds": [
+        0,
+        21,
+        1445,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:739f647fdc4cc7c5a4da41ab815ea831351b838c4eb0d0bee1fe963610151bdf",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/weapons/art/ddb-wpn-core-056__art-v2.png"
+      ],
+      "pixelSha256": "7237fad0552857d3857633c758b69129e2c77d0c52d1cb5d8328fdba57dc3818",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "739f647fdc4cc7c5a4da41ab815ea831351b838c4eb0d0bee1fe963610151bdf",
       "unchanged": true
     },
     {
@@ -35852,6 +38074,34 @@
       "unchanged": true
     },
     {
+      "bytes": 1709635,
+      "catalogIds": [
+        "DDB-WPN-CORE-064"
+      ],
+      "contentBounds": [
+        0,
+        0,
+        1430,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:7e8d2f43ed8c5399121252a3296e9f090ccb4074f4ce6051e77f48cd396c5439",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/weapons/art/ddb-wpn-core-064__art-v2.png"
+      ],
+      "pixelSha256": "f331f692cd133281b109c70da5fea48abfee0b32e383b99cb8c045b329dd7698",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "7e8d2f43ed8c5399121252a3296e9f090ccb4074f4ce6051e77f48cd396c5439",
+      "unchanged": true
+    },
+    {
       "bytes": 1917369,
       "catalogIds": [
         "DDB-KAT-PPR-003"
@@ -36079,6 +38329,34 @@
         "upstream-native"
       ],
       "sha256": "8448bbc055f0bb62df8a1d9ab7c7e90e908221e1fa963b2e4fe45d5e21a64760",
+      "unchanged": true
+    },
+    {
+      "bytes": 1926164,
+      "catalogIds": [
+        "DDB-WPN-CORE-059"
+      ],
+      "contentBounds": [
+        0,
+        9,
+        1447,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:84941890850344b489acfc06da5f3aece324a6c43d5ea4f0fbfbe7d799b1d51f",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/weapons/art/ddb-wpn-core-059__art-v2.png"
+      ],
+      "pixelSha256": "d9b3dbfc091e84695e94b2cfac11f9ceb4a1fbb8186ce5d7dffb698993cd96f8",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "84941890850344b489acfc06da5f3aece324a6c43d5ea4f0fbfbe7d799b1d51f",
       "unchanged": true
     },
     {
@@ -36994,6 +39272,34 @@
       "unchanged": true
     },
     {
+      "bytes": 1302907,
+      "catalogIds": [
+        "DDB-WPN-CORE-062"
+      ],
+      "contentBounds": [
+        0,
+        0,
+        1428,
+        1069
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:98aca17d2a26a2d6b5a8200c1749cd4494357174f6b0f84eef59a2a19292c4fb",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/weapons/art/ddb-wpn-core-062__art-v3.png"
+      ],
+      "pixelSha256": "5616117464d406149ec8a60af37cc5d0c2bb3238f5c18b19bcc6c1cdf758d60e",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "98aca17d2a26a2d6b5a8200c1749cd4494357174f6b0f84eef59a2a19292c4fb",
+      "unchanged": true
+    },
+    {
       "bytes": 1712936,
       "catalogIds": [
         "DDB-ATK-CORE-025"
@@ -37077,6 +39383,34 @@
         "selected-native"
       ],
       "sha256": "99428d54c915b095db6830973a3c0a045deffb05f36264087a88f7d721e4bda5",
+      "unchanged": true
+    },
+    {
+      "bytes": 1808085,
+      "catalogIds": [
+        "DDB-WPN-CORE-054"
+      ],
+      "contentBounds": [
+        0,
+        18,
+        1440,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:9b862a575f7854275b107c6cc2e8134543fbc8b5164f3b9f7732dc30c47d3bdc",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/weapons/art/ddb-wpn-core-054__art-v2.png"
+      ],
+      "pixelSha256": "22b1cf9d50297ca078b2382f196886c89f91fcf0a7866ca56ad7aa6c4dde7021",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "9b862a575f7854275b107c6cc2e8134543fbc8b5164f3b9f7732dc30c47d3bdc",
       "unchanged": true
     },
     {
@@ -37279,6 +39613,34 @@
         "upstream-native"
       ],
       "sha256": "a2a9c0ac7420bd9d0d03e5d8da25e5f510030d814c9c8352e2ef4da8c44832d3",
+      "unchanged": true
+    },
+    {
+      "bytes": 1675697,
+      "catalogIds": [
+        "DDB-WPN-CORE-061"
+      ],
+      "contentBounds": [
+        0,
+        1,
+        1439,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:a2d9d10332909bc60c49ed126365973f06fd145267714ba45d20b36743c062d5",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/weapons/art/ddb-wpn-core-061__art-v2.png"
+      ],
+      "pixelSha256": "bd9ccb520918fadf3231c8a8d61b1caacdd5963cd93570c0ae6a20fbdd106160",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "a2d9d10332909bc60c49ed126365973f06fd145267714ba45d20b36743c062d5",
       "unchanged": true
     },
     {
@@ -38432,6 +40794,34 @@
       "unchanged": true
     },
     {
+      "bytes": 1916074,
+      "catalogIds": [
+        "DDB-WPN-PPR-001"
+      ],
+      "contentBounds": [
+        0,
+        9,
+        1432,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:c076861db74bbb80ceb50e2763c98927fe2561347a0fdb49bf4c68eeec4f6009",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/weapons/art/ddb-wpn-ppr-001__art-v3.png"
+      ],
+      "pixelSha256": "7386e6b1b9bd5bb63461950a72b0f4daef1e86f026e8b8e31051558185aee308",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "c076861db74bbb80ceb50e2763c98927fe2561347a0fdb49bf4c68eeec4f6009",
+      "unchanged": true
+    },
+    {
       "bytes": 1945174,
       "catalogIds": [
         "DDB-KAT-CORE-055"
@@ -38911,6 +41301,62 @@
         "upstream-native"
       ],
       "sha256": "ccdaa4e320475293b4f4dd2b60aedc80ba2a1c44413f4a0e7d45b9f5cce7fbba",
+      "unchanged": true
+    },
+    {
+      "bytes": 1466124,
+      "catalogIds": [
+        "DDB-WPN-CORE-049"
+      ],
+      "contentBounds": [
+        0,
+        8,
+        1448,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:cdcfa1ff954586b6e17af9dbff76ef3265d904cb037ce0aaa4c86f515e562ac2",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/weapons/art/ddb-wpn-core-049__art-v2.png"
+      ],
+      "pixelSha256": "8b0b64a9f41c1a3335257fffdbcd16f188b58326f8b314906518b987ef54cc2c",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "cdcfa1ff954586b6e17af9dbff76ef3265d904cb037ce0aaa4c86f515e562ac2",
+      "unchanged": true
+    },
+    {
+      "bytes": 1451195,
+      "catalogIds": [
+        "DDB-WPN-CORE-058"
+      ],
+      "contentBounds": [
+        0,
+        13,
+        1434,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:ce24587d8bdb2604d2d1fe268402eafc3e3d5ec0a2f11300258a4e8ef39f1700",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/weapons/art/ddb-wpn-core-058__art-v2.png"
+      ],
+      "pixelSha256": "6bf0d520690d7813df06249aea0e1957d0c9ea9c6eec2bfcadee496ef62882ab",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "ce24587d8bdb2604d2d1fe268402eafc3e3d5ec0a2f11300258a4e8ef39f1700",
       "unchanged": true
     },
     {
@@ -39492,6 +41938,34 @@
       "unchanged": true
     },
     {
+      "bytes": 1977438,
+      "catalogIds": [
+        "DDB-WPN-CORE-063"
+      ],
+      "contentBounds": [
+        0,
+        0,
+        1390,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:e0709a4ae661e5ec30a462464aed8377d05b658e834839dea12f67c0dbfeb2f5",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/weapons/art/ddb-wpn-core-063__art-v2.png"
+      ],
+      "pixelSha256": "dd34f04a1711e03823d269e946e3b0bdf22b19fd933d639f0b0aa8965e103aaf",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "e0709a4ae661e5ec30a462464aed8377d05b658e834839dea12f67c0dbfeb2f5",
+      "unchanged": true
+    },
+    {
       "bytes": 1775907,
       "catalogIds": [
         "DDB-WPN-CORE-007"
@@ -40038,6 +42512,34 @@
       "unchanged": true
     },
     {
+      "bytes": 1912155,
+      "catalogIds": [
+        "DDB-WPN-CORE-053"
+      ],
+      "contentBounds": [
+        0,
+        24,
+        1386,
+        1072
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:f1bcc3cd872692ad19a3da08e6f8b56706b1229a72a5c4296d23d5741d62356c",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/weapons/art/ddb-wpn-core-053__art-v2.png"
+      ],
+      "pixelSha256": "b27939b3562c9a65730e07741320ac784081a667329d446e2bc820a22e59ea51",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "f1bcc3cd872692ad19a3da08e6f8b56706b1229a72a5c4296d23d5741d62356c",
+      "unchanged": true
+    },
+    {
       "bytes": 2078735,
       "catalogIds": [
         "DDB-DEF-CORE-021"
@@ -40153,6 +42655,34 @@
         "upstream-native"
       ],
       "sha256": "f34b405c05eaca3e668381c7d4f5d7d07b6a952f537c50630ec448dd6a0cc395",
+      "unchanged": true
+    },
+    {
+      "bytes": 2390765,
+      "catalogIds": [
+        "DDB-WPN-CORE-051"
+      ],
+      "contentBounds": [
+        0,
+        0,
+        1428,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:f54cc76e85319b43c8315fe009e6b7174cf5436ee2c849686081ccf6d55d1118",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/weapons/art/ddb-wpn-core-051__art-v2.png"
+      ],
+      "pixelSha256": "00ad40beeff0bbdd2749b5976d408f70c100c8f760b6caf6cac5e0815b0b0b9a",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "f54cc76e85319b43c8315fe009e6b7174cf5436ee2c849686081ccf6d55d1118",
       "unchanged": true
     },
     {
@@ -40595,6 +43125,6 @@
     "pillow": "13.0.0",
     "zlib": "1.3.2"
   },
-  "totalJobs": 298,
-  "unresizedCount": 297
+  "totalJobs": 320,
+  "unresizedCount": 319
 }

@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-CORE-055",
+  "file": "ddb-wpn-core-055__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-c0a1e906-1e4b-4cc2-a719-2e3958e3114c.png",
+  "prompt": "Use case: stylized-concept. New Paper-Fu THREE-SECTION TRIPOD STAFF. Reference only locks exact matte layered cut-paper/felt materials, muted ivory/navy/teal/rust and localized heavy soft shadows; replace all objects. ONE collapsible office tripod converted to a three-section padded staff, exactly THREE navy-and-manila sections physically linked end to end by short brass hinges. Bent staff spans THREE small rust paper practice markers staggered HIGH, MID and LOW. Beside staff, exactly TWO fresh blank ivory forms lift from an ivory deck while exactly ONE lightly crumpled ivory form slides into a SMALL rust out-tray. One reward for covering all three zones. No extra sections, people, hands, coins, letters, numbers, arrows, UI, border, room, floor or broad stage. Full props, compact landscape4:3 transparent-alpha cutout, crisp angular folds.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+  ],
+  "generator": "included image_gen reference-based illustration",
+  "inspection": "Held: Broad visible gray/white haze in actual alpha composites; corrected v3 preserves props and clears background.",
+  "publicationGate": "Do not select"
+}

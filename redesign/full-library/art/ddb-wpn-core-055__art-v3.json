@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-CORE-055",
+  "file": "ddb-wpn-core-055__art-v3.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-28e03f16-1574-4cfa-9961-0842a946fd82.png",
+  "prompt": "Use case: background-extraction. Correct ONLY the transparency of this EXACT Three-Section Tripod Staff illustration. Preserve every existing staff section, hinge, three rust practice markers, two fresh forms over deck and single crumpled form in discard tray, their positions, colors, proportions and matte cut-paper/felt texture. REMOVE the entire unwanted pale gray/white atmospheric background haze and all broad cloudy background shading. Those empty spaces between and around the objects must become genuinely fully TRANSPARENT alpha0, including the entire top edge and gaps around the deck. Keep only close localized soft contact shadows immediately beneath actual props, no broad surface or gray rectangle. Do not redraw, recompose, add or remove any physical props. Same landscape4:3 canvas. Transparent-background isolated cutout.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-055__art-v2.png"
+  ],
+  "generator": "included image_gen exact reference background correction",
+  "inspection": "Pass: corrected v3 preserves all three hinged staff sections, three zone markers and 2-draw/1-discard cue; real light/dark composites now clear with no broad cloudy background.",
+  "publicationGate": "Parent raw and light/dark inspection completed; ready for next Weapon export"
+}

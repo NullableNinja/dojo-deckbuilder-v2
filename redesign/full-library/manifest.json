@@ -8,30 +8,8 @@
   "designedNonfighters": 605,
   "retainedFighters": 41,
   "remainingDesigns": 0,
-  "readyPngCards": 296,
+  "readyPngCards": 318,
   "pendingIllustrations": [
-    "DDB-WPN-CORE-048",
-    "DDB-WPN-CORE-049",
-    "DDB-WPN-CORE-050",
-    "DDB-WPN-CORE-051",
-    "DDB-WPN-CORE-052",
-    "DDB-WPN-CORE-053",
-    "DDB-WPN-CORE-054",
-    "DDB-WPN-CORE-055",
-    "DDB-WPN-CORE-056",
-    "DDB-WPN-CORE-057",
-    "DDB-WPN-CORE-058",
-    "DDB-WPN-CORE-059",
-    "DDB-WPN-CORE-060",
-    "DDB-WPN-CORE-061",
-    "DDB-WPN-CORE-062",
-    "DDB-WPN-CORE-063",
-    "DDB-WPN-CORE-064",
-    "DDB-WPN-CORE-065",
-    "DDB-WPN-PPR-001",
-    "DDB-WPN-PPR-002",
-    "DDB-WPN-PPR-003",
-    "DDB-WPN-PPR-004",
     "DDB-DEQ-CORE-001",
     "DDB-DEQ-CORE-002",
     "DDB-DEQ-CORE-003",
@@ -399,8 +377,8 @@
       "expected": 69,
       "assetFolder": "weapons",
       "designed": 69,
-      "artReady": 47,
-      "pngReady": 47
+      "artReady": 69,
+      "pngReady": 69
     },
     {
       "sourceCategory": "Defense Equipment",
@@ -40115,12 +40093,12 @@
         ],
         "triggerLabel": "LEAVE A RIDICULOUS DENT",
         "limitLabel": "SHARED ONCE / ROUND",
-        "artFile": "ddb-wpn-core-048__art-v1.png",
+        "artFile": "ddb-wpn-core-048__art-v2.png",
         "artBrief": "A bright pool noodle bends into two silly creases against an upright cardboard target and falls into a discard bin; no impact wound is shown. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
-        "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
         "decision": "Sacrifice a harmless-looking noodle to prepare a future real Hit.",
         "weakness": "No present damage; the victim can defend, clear the folds or wait for expiry.",
         "ruling": "Crumpled does not turn this Block into a Hit. Add at most two stacks, and consume them only when a later strike actually loses HP after Barrier. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Crumpled caps at 2. A strike with positive damage after protection adds +1 per stack before any strike cap and Barrier. Consume all only on an actual Hit, never a fully absorbed strike. It does not reduce Guard. Until the end of the affected controller's next turn whose Initiate begins after application, unless consumed earlier. Barrier caps at 3. Spend only the stacks needed to absorb strike damage after damage bonuses and the strike cap. Full absorption is a Block; direct and status HP loss bypass it. Until the end of the affected controller's next turn whose Initiate begins after application, unless consumed earlier. Quality: Flimsy. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 20, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -40228,7 +40206,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: single bent teal pool noodle meets intact blue Guard and two angular target crumple creases, with same noodle falling into small rust discard tray.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-048__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-048_pool-noodle-of-shame.webp",
       "originalImageSha256": "34415990644562e786808e964248383d2a3d34aec442692ef6efe6cac36eb48b",
@@ -40236,13 +40219,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-048__pool-noodle-of-shame__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-048__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "3f89861b827fab6929f62c9fc188ba656e6aec325ac82bfcd372970e9f00add0",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-048.png"
     },
     {
       "index": 252,
@@ -40288,14 +40271,14 @@
         ],
         "triggerLabel": "SEAL THE PROJECTED LANE",
         "limitLabel": "SHARED ONCE / TURN",
-        "artFile": "ddb-wpn-core-049__art-v1.png",
+        "artFile": "ddb-wpn-core-049__art-v2.png",
         "artBrief": "A large two-grip presentation laser projects a warm red point onto a thin transparent sleeve around the High target, with two Focus tokens paid beside the handle. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [
           "ILL-FORM"
         ],
         "artMode": "object",
-        "artNeedsRevision": true,
-        "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
         "decision": "Pay buying power to slow the target or threaten a tear on the current High strike.",
         "weakness": "Both Hands are occupied and the Laminate reapplication lock can make the option unavailable.",
         "ruling": "Require a legal Laminate application before payment. Resolve its first-strike vulnerability or next-Attack penalty normally; the light itself deals no direct damage. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Laminate caps at 1: Speed -2, minimum 0. Its next declared Attack loses 2 power on the first strike and consumes it; alternatively an actual Hit gains +1 before the strike cap and Barrier and tears it off. It never forbids Attacks. Reapplication is locked until after the next Honor following removal. Until the end of the affected controller's next turn whose Initiate begins after application, unless consumed earlier. Quality: Office Grade. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 10, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -40422,7 +40405,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: exact faceless adult paper form with connected two-hand presentation pointer, small High red point on clear sleeve and exactly two Focus payment disks.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-049__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-049_qiang-spear.webp",
       "originalImageSha256": "1002308727730dfbd83bf7e71e906e7e10c04cda5a521f608fcf908410fa96b6",
@@ -40430,13 +40418,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-049__retractable-laser-pointer__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-049__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "de8271c30bd8bcf77b3ad2d92ba7bb7b6c5d93823176980409c2c9ca9e0b7630",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-049.png"
     },
     {
       "index": 253,
@@ -40482,12 +40470,12 @@
         ],
         "triggerLabel": "SPIKE THE RETURN RECEIPT",
         "limitLabel": "SHARED ONCE / ROUND",
-        "artFile": "ddb-wpn-core-050__art-v1.png",
+        "artFile": "ddb-wpn-core-050__art-v3.png",
         "artBrief": "A receipt spindle pins one rejected form at the center of a target; two small future draw sheets are arranged beside its empty discarded base. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
-        "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
         "decision": "Lose the spindle to constrain a defender and arrange the next draw.",
         "weakness": "A Mid Block is required; inspection adds no cards and the staple has a discard escape.",
         "ruling": "The spindle is an ordinary discarded instance. No Defense play, direct Hit or extra Attack is created by the receipt pin. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Stapled caps at 1 and records the specified zone. Before the next Attack declaration its controller may discard 1 card to remove it; otherwise that Attack must legally use the recorded zone, then consumes it. It grants no new zone legality; declining to Attack is allowed. Until the end of the affected controller's next turn whose Initiate begins after application, unless consumed earlier. Quality: Flimsy. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 20, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -40609,7 +40597,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: corrected v3 keeps single target spindle and removes duplicate from discarded base; empty socket, Mid rejected form and two inspected top cards stay readable.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-050__art-v3.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-050_receipt-spindle-sai.webp",
       "originalImageSha256": "6ff5a181003d1138d1af451b06712817a60c971665d0cd70608227a0972f5691",
@@ -40617,13 +40610,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-050__receipt-spindle-sai__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-050__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "9d70d54929fa79c19e537241acf7d4662fe4d3b48b6c738e6e257fc32ebc24c6",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-050.png"
     },
     {
       "index": 254,
@@ -40669,12 +40662,12 @@
         ],
         "triggerLabel": "CITE THE LOW FOOTNOTE",
         "limitLabel": "SHARED ONCE / ROUND",
-        "artFile": "ddb-wpn-core-051__art-v1.png",
+        "artFile": "ddb-wpn-core-051__art-v2.png",
         "artBrief": "A rolled rulebook rests at the Low paper target with one tiny closed approval flap and a single coin-shaped paper token at its footnote edge. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
-        "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
         "decision": "Start a denial clock or cash out a later Low Hit without stacking a second token.",
         "weakness": "Low Hits are required; the payout is only one effect-granted Focus and never extra draw.",
         "ruling": "Record Denied before payment. The existing-token branch gains Focus instead of reapplying or refreshing Denied. This gain is not printed Focus. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Denied caps at 1. Consume it on the next positive printed Focus gain on its controller's own turn: reduce that gain by 1, minimum 0. It never cancels a play or changes effect-granted Focus. Until the end of the affected controller's next turn whose Initiate begins after application, unless consumed earlier. Quality: Office Grade. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 10, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -40804,7 +40797,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: one rolled ivory rulebook with navy wrap, tiny closed approval flap at Low target edge and one alternate brass Focus disk; no extra bonus pile.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-051__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-051_rolled-up-rulebook.webp",
       "originalImageSha256": "1c92855973ec635cab21a2b28a40052d5b541fdb46b88d554e105938b14a064a",
@@ -40812,13 +40810,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-051__rolled-up-rulebook__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-051__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "21ba2b3cffb4a6d887015b6a2541508605eae6c6fea47f9ddcf1900a38fccb5c",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-051.png"
     },
     {
       "index": 255,
@@ -40864,12 +40862,12 @@
         ],
         "triggerLabel": "DRAG THE MOP CORD",
         "limitLabel": "SHARED ONCE / TURN",
-        "artFile": "ddb-wpn-core-052__art-v1.png",
+        "artFile": "ddb-wpn-core-052__art-v2.png",
         "artBrief": "An unplugged charging cable used as a rope dart drags a damp mop ribbon across the lower practice lane. Show a plainly disconnected plug and a water sheen, with no sparks. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
-        "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
         "decision": "Trade a future Attack for reduced Character DEF on the current Low route.",
         "weakness": "Both Hands, another Attack payment and no benefit against Armor or Guard.",
         "ruling": "Only Character DEF and Speed change. Do not reorder initiative or revisit already committed Tempo. No electrical or extra damage effect exists. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Wet Floor caps at 1: Speed -2 and Character DEF -1, each minimum 0. Armor and Guard are unchanged; initiative is not reordered. Until the end of the affected controller's next turn whose Initiate begins after application, unless consumed earlier. Quality: Office Grade. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 10, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -40995,7 +40993,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: two connected paper hands manage one continuous disconnected USB cable; damp mop ribbon/water restricted to lower practice lane, one rust Attack payment in navy tray, no electricity.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-052__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-052_rope-dart.webp",
       "originalImageSha256": "874c97fa9c24b1f268fa8e699a13f74074b4066b2cc369e91ef47646f21cc00c",
@@ -41003,13 +41006,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-052__charging-cable-rope-dart__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-052__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "099718ba734e317d4f32a705a121beafedba2c9dc896fc3d1d92005057ce3beb",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-052.png"
     },
     {
       "index": 256,
@@ -41055,12 +41058,12 @@
         ],
         "triggerLabel": "CLIP THE COUNTER COVER",
         "limitLabel": "SHARED ONCE / ROUND",
-        "artFile": "ddb-wpn-core-053__art-v1.png",
+        "artFile": "ddb-wpn-core-053__art-v2.png",
         "artBrief": "Three binder clips on a short trident close a clear sleeve around a rebounding attack sheet while a teal drill page falls into a discard tray. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
-        "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
         "decision": "Turn a drilled Block into an awkward next Attack for the opponent.",
         "weakness": "Requires a real Defense Block, a Kata and a legal Laminate application.",
         "ruling": "Apply only after the strike is finalized. The token cannot alter that completed strike; its reapplication lock remains binding. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Laminate caps at 1: Speed -2, minimum 0. Its next declared Attack loses 2 power on the first strike and consumes it; alternatively an actual Hit gains +1 before the strike cap and Barrier and tears it off. It never forbids Attacks. Reapplication is locked until after the next Honor following removal. Until the end of the affected controller's next turn whose Initiate begins after application, unless consumed earlier. Quality: Office Grade. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 10, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -41172,7 +41175,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: three brass binder clips close one transparent sleeve around rust Attack sheet after intact blue Guard; one teal Kata payment in small discard tray.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-053__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-053_sai-trident.webp",
       "originalImageSha256": "81774b8099afe8c6a405a686fad689276896b5297e1fe42d1a6e9acf8cae9c39",
@@ -41180,13 +41188,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-053__binder-clip-trident__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-053__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "4af360aa02827a34c4c8632636c7a86ef054bba8e8c9e63befc99ea56335abf5",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-053.png"
     },
     {
       "index": 257,
@@ -41232,12 +41240,12 @@
         ],
         "triggerLabel": "INK THE RECYCLED EDGE",
         "limitLabel": "SHARED ONCE / TURN",
-        "artFile": "ddb-wpn-core-054__art-v1.png",
+        "artFile": "ddb-wpn-core-054__art-v2.png",
         "artBrief": "A paper-ream scythe scrapes one obsolete blank form into a destruction tray and carries a single navy ink droplet toward a separate practice target. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
-        "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
         "decision": "Combine actual deck thinning with poison, at an additional present-hand cost.",
         "weakness": "Needs a separate Junk-destruction effect; ordinary discard and bottom-deck do not qualify.",
         "ruling": "A completed destruction event is required. Multiple Junk destroyed by the same event offer one use; poison damage waits for Honor. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Ink Blot caps at 3. At each Honor lose HP equal to its stacks, then remove 1 stack. This direct status loss bypasses Armor, Guard and Barrier and charges no Momentum. Healing neither changes Ink Blot nor is reduced by it. Quality: Flimsy. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 20, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -41348,7 +41356,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: ream scythe with two grips shreds one gray obsolete form separately from one ivory discard payment; one navy droplet carried to separate target.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-054__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-054_scythe.webp",
       "originalImageSha256": "9070654770bfbbd811011cb19e479a450b5b61a1461e61d65ba86529437ec827",
@@ -41356,13 +41369,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-054__paper-ream-scythe__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-054__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "ddb26bf59f7bad2327cceac602b03524e3aa486a624e1ddbff31a7ecab2a50ed",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-054.png"
     },
     {
       "index": 258,
@@ -41408,12 +41421,12 @@
         ],
         "triggerLabel": "OPEN THE THIRD SECTION",
         "limitLabel": "SHARED ONCE / TURN",
-        "artFile": "ddb-wpn-core-055__art-v1.png",
+        "artFile": "ddb-wpn-core-055__art-v3.png",
         "artBrief": "A three-section tripod staff opens across High, Mid and Low practice markers; two fresh forms emerge while one old form slides into an out-tray. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
-        "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
         "decision": "Build a three-zone hand to earn one net extra card after completing the route.",
         "weakness": "Both Hands are occupied and the reward comes only after three actual Attack-card plays.",
         "ruling": "A multistrike Attack counts as one card in its final declared zone for this test. Earlier attacks need not Hit. The reward has one shared turn use. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Quality: Office Grade. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 10, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -41537,7 +41550,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: corrected v3 preserves all three hinged staff sections, three zone markers and 2-draw/1-discard cue; real light/dark composites now clear with no broad cloudy background.",
+        "artSource": "included image_gen exact reference background correction",
+        "artVersion": "ddb-wpn-core-055__art-v3.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-055_sectional-staff.webp",
       "originalImageSha256": "4574b1a9cee4b9a0d01923cdc8516afab6f8ebec0d2f131f5ec6b7d943f11789",
@@ -41545,13 +41563,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-055__three-section-tripod-staff__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-055__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "8fbd871dadc611011ba77b40d2341711e3f379017bb19f2b756afd76ed662ae3",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-055.png"
     },
     {
       "index": 259,
@@ -41597,12 +41615,12 @@
         ],
         "triggerLabel": "NICK THE FOLLOW-UP FORM",
         "limitLabel": "SHARED ONCE / TURN",
-        "artFile": "ddb-wpn-core-056__art-v1.png",
+        "artFile": "ddb-wpn-core-056__art-v2.png",
         "artBrief": "A short guarded utility knife trims a tiny paper edge from the second red form in a queue; one harmless nick-shaped tab settles on a cardboard target. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
-        "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
         "decision": "Spend a card to tax an opponent's later Attack plays even if this follow-up is Blocked.",
         "weakness": "Needs a preceding Attack and gives no power to the current strike.",
         "ruling": "Paper Cut taxes actual later Attack-card plays only, once per card before its strikes. It does not tax this defender for receiving your Attack. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Paper Cut caps at 2. Each actual Attack-card play, including a normal Reversal, loses HP equal to its stacks, then removes 1. Resolve ordinary KO handling before continuing the Attack. Repeat strikes do not retax. Until the end of the affected controller's next turn whose Initiate begins after application, unless consumed earlier. Quality: Office Grade. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 10, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -41713,7 +41731,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: guarded compact utility knife trims second of two rust Attack forms; one tiny nick on separate padded target and one ivory payment in discard tray.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-056__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-056_short-sword.webp",
       "originalImageSha256": "4dcb597b480708a2c5ed25cf324c5bcb1e157079c260a69c057c812251080a62",
@@ -41721,13 +41744,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-056__utility-knife-shortsword__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-056__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "dd088e2019837e9c2176ecebe802404a5b5711c32d7c19d4e320f566422034b4",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-056.png"
     },
     {
       "index": 260,
@@ -41773,12 +41796,12 @@
         ],
         "triggerLabel": "CLIP THE LOW EXIT",
         "limitLabel": "SHARED ONCE / TURN",
-        "artFile": "ddb-wpn-core-057__art-v1.png",
+        "artFile": "ddb-wpn-core-057__art-v2.png",
         "artBrief": "A rounded bulldog-clip star fastens a blue route ribbon to the Low target as its empty grip lands in a discard tray. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
-        "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
         "decision": "Throw away the clip star to constrain a route before knowing the strike result.",
         "weakness": "No passive power; the entire tool is spent and the target can pay a card to escape.",
         "ruling": "Apply before Reactions. The current incoming strike is unaffected by a staple placed on its defender. Returning and re-equipping the same instance cannot refresh the shared turn limit. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Stapled caps at 1 and records the specified zone. Before the next Attack declaration its controller may discard 1 card to remove it; otherwise that Attack must legally use the recorded zone, then consumes it. It grants no new zone legality; declining to Attack is allowed. Until the end of the affected controller's next turn whose Initiate begins after application, unless consumed earlier. Quality: Office Grade. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 10, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -41889,7 +41912,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: rounded office clip fastens blue route ribbon at Low target edge; empty navy grip in small rust discard tray.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-057__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-057_shuriken-throwing-stars.webp",
       "originalImageSha256": "fccde5eeeb391f7c4652a68f1cff1a941d095dda3359a347fbb0e22d772d94f7",
@@ -41897,13 +41925,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-057__bulldog-clip-throwing-star__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-057__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "a35c393c6718ca162b8233ee3bed30826da683e5dad2336710fa4fa72d63a6c7",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-057.png"
     },
     {
       "index": 261,
@@ -41949,12 +41977,12 @@
         ],
         "triggerLabel": "CHECK THE FAMILY TREE",
         "limitLabel": "SHARED ONCE / TURN",
-        "artFile": "ddb-wpn-core-058__art-v1.png",
+        "artFile": "ddb-wpn-core-058__art-v2.png",
         "artBrief": "A questionable heirloom staff supports a tiny blank paper family tree; one red sheet slides below a deck while one teal drill is selected from three exposed pages. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
-        "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
         "decision": "Exchange an Attack for a selected drill and remove poor upcoming draws from the top.",
         "weakness": "Both Hands, a genuine Attack payment and a possible three-card miss.",
         "ruling": "Inspect without reshuffling; selecting a Kata is not drawing or playing it. If no Kata is chosen, bottom the entire inspected packet. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Quality: Office Grade. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 10, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -42090,7 +42118,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: whole two-grip crooked heirloom staff with blank family-tree mobile; red payment below ivory deck, one teal Kata selected among three exposed sheets.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-058__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-058_staff-of-questionable-lineage.webp",
       "originalImageSha256": "581e336b2bba0c4ab74f1f1e9927074dbc46ebbce75c567a746ca8dc8a4df95f",
@@ -42098,13 +42131,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-058__staff-of-questionable-lineage__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-058__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "9c6840b590f6e739dad302a188b0143b57340409b7e7132a8ccc8e1a6c6dc0fc",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-058.png"
     },
     {
       "index": 262,
@@ -42150,12 +42183,12 @@
         ],
         "triggerLabel": "BREAK BREAD FOR SPEED",
         "limitLabel": "SHARED ONCE / TURN",
-        "artFile": "ddb-wpn-core-059__art-v1.png",
+        "artFile": "ddb-wpn-core-059__art-v2.png",
         "artBrief": "A tactical baguette breaks into a tiny comfort slice and a sealed express envelope; its wrapper drops into a discard tray while a spare form slides below a deck. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
-        "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
         "decision": "Trade a whole tool and a present card for future delivery and a small recovery.",
         "weakness": "No immediate replacement draw; refreshing an existing Rush Order token can waste the delivery.",
         "ruling": "The baguette is discarded as a Weapon, not used as a Consumable. Heal to Max HP normally; Ink Blot does not reduce healing. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Rush Order (Haste) is one token: Speed +2 and one extra draw at the next Initiate beginning after application. Until the end of the affected controller's next turn whose Initiate begins after application, unless consumed earlier. Refreshing the same token never requeues its consumed draw; removal cancels only an unused draw. Initiative order stays locked. Ink Blot caps at 3. At each Honor lose HP equal to its stacks, then remove 1 stack. This direct status loss bypasses Armor, Guard and Barrier and charges no Momentum. Healing neither changes Ink Blot nor is reduced by it. Quality: Flimsy. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 20, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -42277,7 +42310,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: tactical paper baguette opens comfort slice and sealed express envelope, rust wrapper in discard tray, spare ivory card below deck; no unearned coins.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-059__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-059_tactical-baguette.webp",
       "originalImageSha256": "21a3ad3eba08675067f30306a0851e6cf90c2ffd756c869ad8c212aa3b40ea56",
@@ -42285,13 +42323,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-059__tactical-baguette__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-059__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "5db6fbb029ce8b69bc76267d1656af92a1664c0e9e088ef52de6130908825cc0",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-059.png"
     },
     {
       "index": 263,
@@ -42337,12 +42375,12 @@
         ],
         "triggerLabel": "UNSEAL THE SAFE RETURN",
         "limitLabel": "SHARED ONCE / TURN",
-        "artFile": "ddb-wpn-core-060__art-v1.png",
+        "artFile": "ddb-wpn-core-060__art-v2.png",
         "artBrief": "A capped letter opener lifts a clear sleeve from an unopened attack envelope; a blue Defense form slides below a deck as a fresh blank sheet rises. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
-        "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
         "decision": "Convert a defensive option into a fresh draw while freeing a sealed Attack.",
         "weakness": "Costs the Defense even without Laminate; no net hand gain and no immediate protection.",
         "ruling": "Removal is an effect, so the exchange is legal without Laminate. Its reapplication lock still begins when removed. Do not tear for damage during a cleanse. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Laminate caps at 1: Speed -2, minimum 0. Its next declared Attack loses 2 power on the first strike and consumes it; alternatively an actual Hit gains +1 before the strike cap and Barrier and tears it off. It never forbids Attacks. Reapplication is locked until after the next Honor following removal. Until the end of the affected controller's next turn whose Initiate begins after application, unless consumed earlier. Quality: Office Grade. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 10, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -42459,7 +42497,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: capped letter opener lifts clear sleeve from sealed rust envelope; one blue Defense below ivory deck and one fresh form rising.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-060__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-060_tanto-dagger.webp",
       "originalImageSha256": "085e72d25a4134e9da5f2b8b490cd6b4520f2a2b3d784cfc9ceba5fccded06d5",
@@ -42467,13 +42510,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-060__capped-letter-opener__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-060__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "d88ab328d83db732eee84683151e83781f32128528f628321f1d8da8bae342ba",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-060.png"
     },
     {
       "index": 264,
@@ -42519,14 +42562,14 @@
         ],
         "triggerLabel": "FASTEN THE HOT GRIP",
         "limitLabel": "SHARED ONCE / ROUND",
-        "artFile": "ddb-wpn-core-061__art-v1.png",
+        "artFile": "ddb-wpn-core-061__art-v2.png",
         "artBrief": "A stapler-grip knuckle tool presses one warm rust staple into a padded paper target; one blue guard sheet drops away as the payment. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [
           "ILL-FORM"
         ],
         "artMode": "object",
-        "artNeedsRevision": true,
-        "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
         "decision": "Trade future protection for a heat clock after a connected Punch.",
         "weakness": "Punch and Hit are required; the lost Defense can leave the next counter exposed.",
         "ruling": "Use the Attack card's Punch tag, not the fighter's art. Apply Scorch once per shared round use, even on a repeated-strike Punch. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Scorch caps at 3; each application refreshes its shared counter to two future Honor steps. At each, lose 1 direct HP per stack; after the second remove all. Applying it removes Laminate without a tear bonus. Quality: Office Grade. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 10, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -42652,7 +42695,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: one connected ivory paper fist holds stapler-grip tool, one scorched rust staple in padded target and one blue Defense payment in rust tray.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-061__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-061_tekko-brass-knuckles.webp",
       "originalImageSha256": "0eca0a8884fb7c99a07beec210bc6b4520397304cc0e4e90462658215cd138f7",
@@ -42660,13 +42708,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-061__stapler-grip-tekko__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-061__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "e493c9d71946a55f1fc99a03930e52a42c2dab1dbea1188cea890f8c5483aa32",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-061.png"
     },
     {
       "index": 265,
@@ -42712,14 +42760,14 @@
         ],
         "triggerLabel": "REFOLD THE GUARDED FORM",
         "limitLabel": "SHARED ONCE / ROUND",
-        "artFile": "ddb-wpn-core-062__art-v1.png",
+        "artFile": "ddb-wpn-core-062__art-v3.png",
         "artBrief": "A stapler-handle tonfa folds the corner of a rebounding red form while a small ivory repair patch rests on its own blue guard sheet. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [
           "ILL-FORM"
         ],
         "artMode": "object",
-        "artNeedsRevision": true,
-        "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
         "decision": "Spend an Attack to make a future counter easier and recover a small amount now.",
         "weakness": "The vulnerability arrives after the Block, and a real Defense Block is mandatory.",
         "ruling": "Resolve the fold and recovery before opening the ordinary immediate Reversal choice. Grant no extra Reversal. Crumpled does not lower Guard. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Crumpled caps at 2. A strike with positive damage after protection adds +1 per stack before any strike cap and Barrier. Consume all only on an actual Hit, never a fully absorbed strike. It does not reduce Guard. Until the end of the affected controller's next turn whose Initiate begins after application, unless consumed earlier. Quality: Office Grade. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 10, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -42839,7 +42887,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: corrected continuous L-shaped tonfa now visibly joins held grip to stapler tip in front of separate blue Guard; form identity, repair patch and red bottom-deck payment preserved.",
+        "artSource": "included image_gen exact reference prop-connection correction",
+        "artVersion": "ddb-wpn-core-062__art-v3.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-062_tonfa-police-baton.webp",
       "originalImageSha256": "53251a68ee2a1cf704853b8fdcc75720903cbd0497c9ae93e3e7df708c085881",
@@ -42847,13 +42900,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-062__stapler-handle-tonfa__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-062__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "b81d2d827a7dd8de0889db0b6b00500c0859fb6032dc863a82c398b681df0e58",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-062.png"
     },
     {
       "index": 266,
@@ -42898,12 +42951,12 @@
         ],
         "triggerLabel": "CONE OFF THE SPILL",
         "limitLabel": "SHARED ONCE / TURN",
-        "artFile": "ddb-wpn-core-063__art-v1.png",
+        "artFile": "ddb-wpn-core-063__art-v2.png",
         "artBrief": "A handheld traffic cone encloses a tiny water sheen; beyond it one blue guard sheet is lifted to the top of a small three-sheet inbox. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
-        "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
         "decision": "Save a low-cost Hand for a slip answer that also arranges later protection.",
         "weakness": "No Wet Floor means no inspection; the cone adds no passive power.",
         "ruling": "The inspection is gated on actual removal. No reshuffle, draw or Defense play occurs. Restoring Speed does not reorder initiative. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Wet Floor caps at 1: Speed -2 and Character DEF -1, each minimum 0. Armor and Guard are unchanged; initiative is not reordered. Until the end of the affected controller's next turn whose Initiate begins after application, unless consumed earlier. Quality: Office Grade. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 10, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -43041,7 +43094,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: portable traffic cone encloses tiny water sheen; one blue Defense atop deck and two inspected ivory sheets beneath. No broad floor.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-063__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-063_traffic-cone.webp",
       "originalImageSha256": "a3efcfa65812553ac2d0fd1523841bbc95192f47d334a0b7710694c4d5f1599f",
@@ -43049,13 +43107,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-063__traffic-cone__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-063__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "db6f945926c5421a2682d76c8b69e530b3cef19bc8ba5171eb64156bedb7c8a3",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-063.png"
     },
     {
       "index": 267,
@@ -43101,12 +43159,12 @@
         ],
         "triggerLabel": "REEL THE DECLARATION BACK",
         "limitLabel": "SHARED ONCE / TURN",
-        "artFile": "ddb-wpn-core-064__art-v1.png",
+        "artFile": "ddb-wpn-core-064__art-v2.png",
         "artBrief": "A two-grip retractable lanyard whip reels a blocked red form into a closed waiting envelope while a different red sheet falls into a discard tray. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
-        "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
         "decision": "Save a valuable failed Attack for a later turn rather than convert it into an immediate loop.",
         "weakness": "Both Hands and another Attack are committed; recovery gives no current replay.",
         "ruling": "Validate the exact blocked physical card before paying. A stored play restriction follows that card through hand/discard movement until Yell ends. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Quality: Office Grade. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 10, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -43258,7 +43316,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: two connected paper hands operate two-grip retractable reel; one blocked rust form enters waiting envelope, separate rust Attack pays into discard, intact blue Guard.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-064__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-064_whip.webp",
       "originalImageSha256": "6e0e05804698efa3253f414cef3df2ed198e4d276d6c26675ec4709e34560583",
@@ -43266,13 +43329,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-064__retractable-lanyard-whip__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-064__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "26547c5fc7718aa48f1c95fa9825b904801f67c74a702ffaa39b457b77c3c7a6",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-064.png"
     },
     {
       "index": 268,
@@ -43318,12 +43381,12 @@
         ],
         "triggerLabel": "BADGE THE QUICK RETURN",
         "limitLabel": "SHARED ONCE / TURN",
-        "artFile": "ddb-wpn-core-065__art-v1.png",
+        "artFile": "ddb-wpn-core-065__art-v2.png",
         "artBrief": "A badge-reel yo-yo follows a returned shield into a hand tray and pulls one sealed express envelope toward a future Initiate inbox. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
-        "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
         "decision": "Build an equipment-return sequence to trade current protection and a card for speed and delayed draw.",
         "weakness": "Requires a separate legal Armor-return effect; the reel creates no Equip or return window.",
         "ruling": "Only a completed equipped-to-hand return qualifies, not discard, destruction or Scrap. Returning the Armor preserves its condition and readiness. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Rush Order (Haste) is one token: Speed +2 and one extra draw at the next Initiate beginning after application. Until the end of the affected controller's next turn whose Initiate begins after application, unless consumed earlier. Refreshing the same token never requeues its consumed draw; removal cancels only an unused draw. Initiative order stays locked. Quality: Office Grade. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 10, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -43434,7 +43497,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: whole badge-reel yo-yo follows stored Armor in teal hand tray and pulls one express envelope toward inbox; one separate ivory discard payment.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-065__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-065_yo-yo.webp",
       "originalImageSha256": "5d3a85d3f076258131073758af85b952a108691dfe4430dd7a36f352071fc1f4",
@@ -43442,13 +43510,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-065__badge-reel-yo-yo__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-065__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "d3fa788081b48f2b11533a240213a4aa11aa2b8bf18549ba0d4802148c407120",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-065.png"
     },
     {
       "index": 269,
@@ -43490,12 +43558,12 @@
         ],
         "triggerLabel": "LET THE RESERVOIR LEAK",
         "limitLabel": "SHARED ONCE / TURN",
-        "artFile": "ddb-wpn-ppr-001__art-v1.png",
+        "artFile": "ddb-wpn-ppr-001__art-v3.png",
         "artBrief": "A leaky fountain pen drops one navy blot onto a distant paper target as its own paper grip loses a tiny blank health tab; one spare form rests atop the deck. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
-        "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
         "decision": "Buy guaranteed poison with your own HP and immediate hand tempo.",
         "weakness": "No passive power, no draw and no activation if paying HP would KO your fighter.",
         "ruling": "Require at least 2 HP and a hand card before payment. The top-deck step is mandatory after poison. Direct cost HP bypasses protection and charges no Momentum. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Ink Blot caps at 3. At each Honor lose HP equal to its stacks, then remove 1 stack. This direct status loss bypasses Armor, Guard and Barrier and charges no Momentum. Healing neither changes Ink Blot nor is reduced by it. Quality: Office Grade. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 10, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -43625,7 +43693,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: corrected v3 removes unwanted literal hand/cuff from deck and places exactly one returned ivory card on top. One ink blot and own peeling health tab remain clear.",
+        "artSource": "included image_gen exact reference prop correction",
+        "artVersion": "ddb-wpn-ppr-001__art-v3.png"
       },
       "originalImage": null,
       "originalImageSha256": null,
@@ -43633,13 +43706,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-PPR-001__leaky-fountain-pen__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-PPR-001__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "24267a89b92db66c66803acb168816b79b06ddf5b0b916ad1b7a8692cf564cee",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-PPR-001.png"
     },
     {
       "index": 270,
@@ -43681,12 +43754,12 @@
         ],
         "triggerLabel": "SLICE THE STATIONERY EDGE",
         "limitLabel": "SHARED ONCE / ROUND",
-        "artFile": "ddb-wpn-ppr-002__art-v1.png",
+        "artFile": "ddb-wpn-ppr-002__art-v3.png",
         "artBrief": "A stiff envelope edge leaves one tiny nick-shaped paper tab on a High target before its empty sleeve slides into discard and a fresh form emerges. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
-        "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
         "decision": "Cash in a cheap edge after a High Hit to replace the sacrificed tool and threaten an Attack tax.",
         "weakness": "Needs a High Hit and the Weapon must later be drawn and equipped again.",
         "ruling": "Draw once after the status application. The tax never applies once per strike; it is consumed by actual Attack plays. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Paper Cut caps at 2. Each actual Attack-card play, including a normal Reversal, loses HP equal to its stacks, then removes 1. Resolve ordinary KO handling before continuing the Attack. Repeat strikes do not retax. Until the end of the affected controller's next turn whose Initiate begins after application, unless consumed earlier. Quality: Flimsy. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 20, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -43800,7 +43873,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: corrected v3 shows actual ivory envelope edge at High nick and empty navy envelope sleeve in discard tray; knife/slider removed. One fresh draw preserved.",
+        "artSource": "included image_gen exact reference prop correction",
+        "artVersion": "ddb-wpn-ppr-002__art-v3.png"
       },
       "originalImage": null,
       "originalImageSha256": null,
@@ -43808,13 +43886,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-PPR-002__envelope-edge__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-PPR-002__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "846d15c40b33b88ebd6cfade42863e1ef2c696c8d1e6de72595dbd175e7eb40e",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-PPR-002.png"
     },
     {
       "index": 271,
@@ -43856,12 +43934,12 @@
         ],
         "triggerLabel": "REIMBURSE THE SMALL HIT",
         "limitLabel": "SHARED ONCE / TURN",
-        "artFile": "ddb-wpn-ppr-003__art-v1.png",
+        "artFile": "ddb-wpn-ppr-003__art-v2.png",
         "artBrief": "A petty-cash letter opener sorts one tiny impact receipt into two blank coin-shaped paper tokens while a spare form slides beneath a deck. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
-        "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
         "decision": "Turn a measured small Hit and a present card into buying power.",
         "weakness": "A Block or a larger Hit misses the reimbursement; overkill uses actual HP lost.",
         "ruling": "This is effect-granted Focus, not a positive printed gain. It does not remove or consume Ink Blot and cannot exceed its single shared turn use. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Ink Blot caps at 3. At each Honor lose HP equal to its stacks, then remove 1 stack. This direct status loss bypasses Armor, Guard and Barrier and charges no Momentum. Healing neither changes Ink Blot nor is reduced by it. Quality: Office Grade. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 10, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -43986,7 +44064,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: one petty-cash letter opener, one tiny notched impact receipt and exactly two brass Focus disks; ivory spare form below deck, compact actual envelope prop.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-ppr-003__art-v2.png"
       },
       "originalImage": null,
       "originalImageSha256": null,
@@ -43994,13 +44077,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-PPR-003__petty-cash-letter-opener__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-PPR-003__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "fd6faa198e617e88f79b551ae0ecdee2985ebcdf6b2384ecc89e6b866123003e",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-PPR-003.png"
     },
     {
       "index": 272,
@@ -44042,12 +44125,12 @@
         ],
         "triggerLabel": "MARK UP THE NEXT DRAFT",
         "limitLabel": "SHARED ONCE / TURN",
-        "artFile": "ddb-wpn-ppr-004__art-v1.png",
+        "artFile": "ddb-wpn-ppr-004__art-v2.png",
         "artBrief": "A red pen folds a neat correction corner into an opposing blank draft while a teal drill page goes to discard and two future sheets wait for ordering. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
-        "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
         "decision": "Use a drill as a guaranteed vulnerability source, with planning value for an established fold engine.",
         "weakness": "No present damage or hand replacement; a defensive opponent can preserve the folds until they expire.",
         "ruling": "Record the old stacks before payment. Reaching the two-stack cap still allows the inspection, but creates no extra vulnerability beyond the cap. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Crumpled caps at 2. A strike with positive damage after protection adds +1 per stack before any strike cap and Barrier. Consume all only on an actual Hit, never a fully absorbed strike. It does not reduce Guard. Until the end of the affected controller's next turn whose Initiate begins after application, unless consumed earlier. Quality: Flimsy. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 20, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -44188,7 +44271,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: one red pen tucks one correction crease in draft; one teal Kata payment, two exposed future sheets for conditional inspection.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-ppr-004__art-v2.png"
       },
       "originalImage": null,
       "originalImageSha256": null,
@@ -44196,13 +44284,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-PPR-004__red-pen__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-PPR-004__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "e5f505222ae1ed75200890ff3934f0e7adc1350fced0ac13f0f3ce67f25278a1",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-PPR-004.png"
     },
     {
       "index": 273,

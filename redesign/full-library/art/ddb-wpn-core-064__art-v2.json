@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-CORE-064",
+  "file": "ddb-wpn-core-064__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-6008319b-2cce-4154-9a6f-4ac3d56daf8a.png",
+  "prompt": "Use case: precise-object-edit. New Paper-Fu RETRACTABLE LANYARD WHIP. Use exact TWO connected ivory paper hands/sleeves and matte tactile material from reference; remove pens/ruler/target. Both hands operate TWO navy grips on a comically oversized brass/navy retractable lanyard reel. ONE continuous ivory lanyard pulls ONE rust-red previously blocked Attack form into ONE partly closed ivory waiting envelope, the envelope closing to keep it unavailable for immediate reuse. A separate intact BLUE Guard sheet at the far end shows previous block. Exactly ONE DIFFERENT rust Attack form drops into a SMALL navy discard tray as payment. Clear physical reel/cord connection, whole grips and forms. No extra hands, people, faces, text, coins, digits, arrows, UI, frame, room or broad platform. Exact muted palette, angular layered paper/felt, heavy localized shadows, landscape4:3 genuinely transparent alpha.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-019__art-v2.png"
+  ],
+  "generator": "included image_gen reference-based illustration",
+  "inspection": "Pass: two connected paper hands operate two-grip retractable reel; one blocked rust form enters waiting envelope, separate rust Attack pays into discard, intact blue Guard.",
+  "publicationGate": "Parent raw and real light/dark composite inspection passed; ready for Weapon export"
+}

@@ -2992,6 +2992,226 @@
       "imageUrl": "/artwork/DDB-WPN-CORE-047.png",
       "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-047__pocket-mechanical-pencil__new.png",
       "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-048",
+      "name": "Pool Noodle of Shame",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-048__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-048.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-048.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-048__pool-noodle-of-shame__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-049",
+      "name": "Retractable Laser Pointer",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-049__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-049.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-049.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-049__retractable-laser-pointer__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-050",
+      "name": "Receipt-Spindle Sai",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-050__art-v3.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-050.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-050.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-050__receipt-spindle-sai__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-051",
+      "name": "Rolled-Up Rulebook",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-051__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-051.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-051.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-051__rolled-up-rulebook__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-052",
+      "name": "Charging-Cable Rope Dart",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-052__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-052.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-052.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-052__charging-cable-rope-dart__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-053",
+      "name": "Binder-Clip Trident",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-053__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-053.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-053.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-053__binder-clip-trident__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-054",
+      "name": "Paper-Ream Scythe",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-054__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-054.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-054.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-054__paper-ream-scythe__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-055",
+      "name": "Three-Section Tripod Staff",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-055__art-v3.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-055.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-055.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-055__three-section-tripod-staff__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-056",
+      "name": "Utility-Knife Shortsword",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-056__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-056.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-056.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-056__utility-knife-shortsword__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-057",
+      "name": "Bulldog-Clip Throwing Star",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-057__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-057.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-057.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-057__bulldog-clip-throwing-star__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-058",
+      "name": "Staff of Questionable Lineage",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-058__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-058.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-058.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-058__staff-of-questionable-lineage__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-059",
+      "name": "Tactical Baguette",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-059__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-059.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-059.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-059__tactical-baguette__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-060",
+      "name": "Capped Letter Opener",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-060__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-060.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-060.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-060__capped-letter-opener__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-061",
+      "name": "Stapler-Grip Tekko",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-061__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-061.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-061.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-061__stapler-grip-tekko__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-062",
+      "name": "Stapler-Handle Tonfa",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-062__art-v3.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-062.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-062.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-062__stapler-handle-tonfa__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-063",
+      "name": "Traffic Cone",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-063__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-063.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-063.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-063__traffic-cone__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-064",
+      "name": "Retractable Lanyard Whip",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-064__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-064.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-064.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-064__retractable-lanyard-whip__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-065",
+      "name": "Badge-Reel Yo-Yo",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-core-065__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-CORE-065.png",
+      "imageUrl": "/artwork/DDB-WPN-CORE-065.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-065__badge-reel-yo-yo__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-001",
+      "name": "Leaky Fountain Pen",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-ppr-001__art-v3.png",
+      "output": "redesign/artwork/DDB-WPN-PPR-001.png",
+      "imageUrl": "/artwork/DDB-WPN-PPR-001.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-PPR-001__leaky-fountain-pen__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-002",
+      "name": "Envelope Edge",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-ppr-002__art-v3.png",
+      "output": "redesign/artwork/DDB-WPN-PPR-002.png",
+      "imageUrl": "/artwork/DDB-WPN-PPR-002.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-PPR-002__envelope-edge__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-003",
+      "name": "Petty Cash Letter Opener",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-ppr-003__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-PPR-003.png",
+      "imageUrl": "/artwork/DDB-WPN-PPR-003.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-PPR-003__petty-cash-letter-opener__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-004",
+      "name": "Red Pen",
+      "category": "Weapon",
+      "source": "redesign/weapons/art/ddb-wpn-ppr-004__art-v2.png",
+      "output": "redesign/artwork/DDB-WPN-PPR-004.png",
+      "imageUrl": "/artwork/DDB-WPN-PPR-004.png",
+      "cardPng": "weapons/output/rebuilt/DDB-WPN-PPR-004__red-pen__new.png",
+      "retained": false
     }
   ]
 }

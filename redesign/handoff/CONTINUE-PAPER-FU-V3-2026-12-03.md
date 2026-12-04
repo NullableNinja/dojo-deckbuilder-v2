@@ -1,8 +1,8 @@
-# Continue Paper-Fu artwork from the 296-card checkpoint
+# Continue Paper-Fu artwork from the 318-card checkpoint
 
-Latest update: all646written/native records remain complete.296current illustrations/fronts/comparisons;298normalized PNGs(two historical);350art jobs remain. All83Attacks,53Defenses,68Kata and first47Weapons are illustrated. Next WeaponCORE048;22Weapons remain. Raw048onward may already be generated but unregistered; inspect provenance/actual files before generating.296pipeline passed native compatibility, mechanics preservation and four review layouts. Source mechanics/stat rails remain equal f49bb84.
+Latest verified:646complete written/native records;318matching illustrations/fronts/comparisons;320normalized PNGs(two historical:Gear001andArmor001);328art jobs remain. All83Attacks,53Defenses,68Kata and ALL69Weapons are illustrated. First12Armor raw images are saved/inspected but not registered/exported yet. Next register ArmorCORE001–012 using v3for004/007 and v2forothers, only after confirming318commit/push is saved. Armor001replaces a historical normalized file, so normalized count will not increase for that one. Do not regenerate these inspected raw files.
 
-Last saved production milestone:284,commit6352b550b2d1c5895991f3cc7980ac9b6ddab7b9,CI/Pages success run47390132770.296save is in progress: inspect Git refs/package receipt before reporting completion. The portable100-card milestone prompt remains CONTINUE-PAPER-FU-ARTWORK-284-2026-12-04.md. The detailed reference below describes that prior checkpoint; this latest paragraph supersedes its counts and next-card instructions.
+318pipeline passed mechanics/native compatibility, actual22front exports and four review layouts. Current Second Printing generator supports75Market cards after preserving Claude engine work at9e26e50;36edition/pack tests passed at296integration. Always reread actual coverage. Next100-card prompt is due at384–409matched sets(100–125since284). Last confirmed production296commit69cb51c5df6331f76f09f1a9ba03e93d3a1e328c;CI/Pages success47435732745.318save may still be in progress: inspect Git refs/package receipt before reporting complete. This current paragraph supersedes older counts below; named284prompt remains the portable100-card milestone.
 
 ---
 

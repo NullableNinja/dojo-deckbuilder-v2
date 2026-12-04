@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-PPR-003",
+  "file": "ddb-wpn-ppr-003__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-0745aef0-b0bc-42ca-b1e0-3bf8e7d3acc6.png",
+  "prompt": "Use case: stylized-concept. New independent Paper-Fu PETTY CASH LETTER OPENER artwork, reference only for exact muted tactile layered cut-paper/felt material, ivory/navy/teal/rust, angular folds and heavy localized shadows; remove all its props. ONE short brass letter opener with navy wrapped handle sorts ONE tiny blank rust IMPACT RECEIPT through a small petty-cash slit, where exactly TWO blank brass paper Focus disks emerge. The receipt has ONE tiny bent impact notch, no writing or numbers. Beside opener exactly ONE spare ivory form is visibly tucked UNDER an ivory deck, all remaining ivory sheets above. One tiny actual hit exchanged for two resources, not a treasure shower. No people, hands, coins beyond those two, arrows, lettering, digits, UI, card border, room or broad stage. Entire compact prop silhouette on landscape4:3 genuine transparent-alpha canvas.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+  ],
+  "generator": "included image_gen reference-based illustration",
+  "inspection": "Pass: one petty-cash letter opener, one tiny notched impact receipt and exactly two brass Focus disks; ivory spare form below deck, compact actual envelope prop.",
+  "publicationGate": "Parent raw and real light/dark composite inspection passed; ready for Weapon export"
+}

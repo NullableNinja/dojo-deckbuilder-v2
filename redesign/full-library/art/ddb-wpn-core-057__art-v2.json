@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-CORE-057",
+  "file": "ddb-wpn-core-057__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-62e0114d-7448-4310-a585-3ba31dd77aea.png",
+  "prompt": "Use case: stylized-concept. New Paper-Fu BULLDOG-CLIP THROWING STAR, precise tactile layered cut-paper/felt material, muted ivory/teal/rust/navy, crisp angular folds and heavy localized soft shadows from reference; replace all its props. One rounded brass bulldog-clip throwing star, a compact four-lobed paper office clip with blunt corners, has fastened ONE short blue route ribbon to the LOW lower edge of ONE upright manila practice target. Its small empty navy grip/pouch drops into a SMALL rust discard tray, showing the equipped tool was sacrificed. Clip remains attached low on target, no high mark. No people, hands, wounds, coins, text, digits, arrows, UI, card frame, room or broad platform. Full compact object silhouette on landscape4:3 genuine transparent-alpha canvas.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "generator": "included image_gen reference-based illustration",
+  "inspection": "Pass: rounded office clip fastens blue route ribbon at Low target edge; empty navy grip in small rust discard tray.",
+  "publicationGate": "Parent raw and light/dark inspection completed; ready for next Weapon export"
+}

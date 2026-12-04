@@ -1,0 +1,184 @@
+{
+  "pass": true,
+  "scope": "Raw PNG alpha data; contact sheet visual check separate",
+  "heldVariants": [
+    {
+      "file": "ddb-wpn-core-055__art-v2.png",
+      "reason": "Visible broad cloudy background on real light/dark composites; alpha0 fraction only0.018"
+    }
+  ],
+  "cards": [
+    {
+      "catalogId": "DDB-WPN-CORE-048",
+      "file": "ddb-wpn-core-048__art-v2.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.515,
+      "pass": true
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-049",
+      "file": "ddb-wpn-core-049__art-v2.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.557,
+      "pass": true
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-050",
+      "file": "ddb-wpn-core-050__art-v3.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.354,
+      "pass": true
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-051",
+      "file": "ddb-wpn-core-051__art-v2.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.322,
+      "pass": true
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-052",
+      "file": "ddb-wpn-core-052__art-v2.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.525,
+      "pass": true
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-053",
+      "file": "ddb-wpn-core-053__art-v2.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.458,
+      "pass": true
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-054",
+      "file": "ddb-wpn-core-054__art-v2.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.496,
+      "pass": true
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-055",
+      "file": "ddb-wpn-core-055__art-v3.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.623,
+      "pass": true
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-056",
+      "file": "ddb-wpn-core-056__art-v2.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.447,
+      "pass": true
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-057",
+      "file": "ddb-wpn-core-057__art-v2.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.533,
+      "pass": true
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-058",
+      "file": "ddb-wpn-core-058__art-v2.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.599,
+      "pass": true
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-059",
+      "file": "ddb-wpn-core-059__art-v2.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.43,
+      "pass": true
+    }
+  ],
+  "visualInspection": {
+    "pass": true,
+    "scope": "Parent inspected all12raw illustrations and actual light/dark contact sheet; corrected050duplicate/055haze accepted. No independent helper review claimed."
+  }
+}

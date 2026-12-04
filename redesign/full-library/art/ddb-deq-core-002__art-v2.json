@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-DEQ-CORE-002",
+  "file": "ddb-deq-core-002__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-80a0a07f-9301-44f0-adc5-cd007146b218.png",
+  "prompt": "Use case: identity-preserve. New Paper-Fu BREAKROOM APRON PLATING illustration. Use the EXACT approved Bob from reference: broad adult body, same head/body scale, wavy rust-brown hair, skin tone, white-and-iris eyes, restrained expression, rust gi, ivory belt and navy trousers, layered paper/felt and heavy localized shadows. Keep costume beneath ONE rigid manila breakroom apron chest panel with a deep navy pocket. Bob has just used a single ivory cup of tea, now at his side; he tucks exactly ONE blue Guard form into the rigid apron pocket for safekeeping until after Hide. The pocket's open back points toward ONE small empty ivory future-hand tray. Clear connected arms and hands, adult proportions, no change to face/costume identity. No room/table/stage, chibi proportions, generic huge smile, extra limbs, text, labels, coins, arrows, clock, card frame or UI. Full compact landscape4:3 genuinely transparent-alpha cutout, muted approved palette.",
+  "references": [
+    "redesign/prototype/art/cast/bob-master-v1.png"
+  ],
+  "generator": "included image_gen exact reference cast/prop illustration",
+  "inspection": "Pass: exact adult Bob identity/costume with manila plated apron, one blue guard stored in rigid pocket after tea and empty future-hand tray.",
+  "publicationGate": "Raw inspection passed; alpha/composite check and export gate pending"
+}

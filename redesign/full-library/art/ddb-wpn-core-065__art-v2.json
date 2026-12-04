@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-CORE-065",
+  "file": "ddb-wpn-core-065__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-d0121450-d09a-402c-8cd1-879b2db7da21.png",
+  "prompt": "Use case: stylized-concept. New independent Paper-Fu BADGE-REEL YO-YO artwork. Reference ONLY locks exact tactile layered-paper/felt material, muted ivory/teal/rust/navy, crisp angular folds and localized heavy shadows; replace all props. ONE small navy/brass badge-reel yo-yo with a continuous short ivory cord follows ONE returned folded manila ARMOR/shield panel into a small teal HAND tray. Its cord gently pulls ONE sealed teal EXPRESS envelope with a short ivory courier ribbon toward a separate small ivory future inbox. Exactly ONE plain ivory payment card drops into a SMALL rust DISCARD tray. Shield is stored rather than broken, badge has NO face or printed ID. Full compact props visible, no people/hands, coins, arrows, text, digits, UI, card frame, room or broad stage. Landscape4:3 genuine transparent-alpha cutout, absurd office martial arts.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+  ],
+  "generator": "included image_gen reference-based illustration",
+  "inspection": "Pass: whole badge-reel yo-yo follows stored Armor in teal hand tray and pulls one express envelope toward inbox; one separate ivory discard payment.",
+  "publicationGate": "Parent raw and real light/dark composite inspection passed; ready for Weapon export"
+}

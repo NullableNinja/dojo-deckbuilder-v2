@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-DEQ-CORE-007",
+  "file": "ddb-deq-core-007__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-0171515e-11d2-442f-baca-bcdfd4b73304.png",
+  "prompt": "Use case: identity-preserve. New Paper-Fu CARDBOARD CUTOUT OF YOURSELF illustration. Use EXACT Bob identity from reference, adult broad proportions/head scale, face, skin, rust gi, ivory belt, navy trousers, white-and-iris eyes, restrained expression and tactile layered paper/felt. Bob leans just behind ONE deliberately FLAT manila cardboard silhouette shaped like his own outline. An incoming rust padded practice glove crumples only that thin disposable silhouette, its torn cardboard edge showing destruction. Bob's real connected hand keeps ONE blue Guard form visibly REVEALED beside the cutout, not discarded. Real Bob is unhurt and intact. Cutout blank faceless, obviously thin flat cardboard unlike dimensional Bob. No extra people/arms, coins, writing, numerals, arrows, UI, frame, room or broad stage. Full compact landscape4:3 genuine transparent alpha with approved muted colors and heavy localized shadows.",
+  "references": [
+    "redesign/prototype/art/cast/bob-master-v1.png"
+  ],
+  "generator": "included image_gen reference-based cast illustration",
+  "inspection": "Held: Revealed Defense incorrectly became blue glove; v3 restores real hand holding a rectangular card.",
+  "publicationGate": "Do not select"
+}
