@@ -26,12 +26,12 @@ import type { FriendMeta } from "./friend-duel";
 import { FaceOff } from "./face-off";
 import { KoComic, koStory } from "./ko-comic";
 import { recordPersonnel } from "./personnel";
+import { banterMode, deliveryNote, useMatchCue, usePostMatchBanter } from "./banter-runtime";
 import { StoryVerdict } from "./story-runner";
 import { CaseVerdict } from "./case-verdict";
 import { titleName, useEquipped } from "./cosmetics";
 import { careerStore, economy } from "./career";
 import { matchIdFor } from "./career";
-import { voiceLine } from "./fighter-voices";
 import { orientationFacts } from "./orientation";
 import { commentaryFor, type CommentaryLine } from "./commentary";
 import { CommentaryDesk, CommentaryTranscript } from "./commentary-desk";
@@ -174,7 +174,10 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   const story = useMemo(() => game.winner !== null ? koStory(game) : null, [game.winner !== null]); // eslint-disable-line react-hooks/exhaustive-deps
   const [comicDone, setComicDone] = useState(false);
   const comicOpen = Boolean(story) && !comicDone && !resultless;
-  const [facingOff, setFacingOff] = useState(() => game.players.length === 2 && session.decisions.length === 0 && game.round === 1 && game.winner === null);
+  // Story chapters skip the face-off: their own scenes already introduced the fight (campaign scripts take precedence).
+  const [facingOff, setFacingOff] = useState(() => game.players.length === 2 && session.decisions.length === 0 && game.round === 1 && game.winner === null && session.setup.event?.kind !== "story");
+  // LD-02: at most one line from a fighter during the match; it never pauses play.
+  const cue = useMatchCue({ matchId: matchIdFor(session.setup), mode: banterMode(session.setup.event?.kind), game, paused: facingOff || game.winner !== null || Boolean(session.setup.position) });
   // The finished match as setup + decisions, taken once, for the Incident Report and the replay archive.
   const finished = useMemo(() => game.winner !== null ? session.save() : null, [game.winner !== null]); // eslint-disable-line react-hooks/exhaustive-deps
   // Personnel Files: every finished match against the computer is filed under the fighter you played.
@@ -362,7 +365,8 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   </nav>;
 
   return <SeatContext.Provider value={{ me: HUMAN, them: COMPUTER }}><main ref={shellRef} data-orientation-target={lesson?.target} className={`playtest-shell playtest-shell--live playtest-shell--engine mat-v3 location-${locationTheme(currentLocation)} motion-${motion}${guided ? " playtest-shell--guided" : ""}${over ? " playtest-shell--finished" : ""}${vfx?.screen === "impact" ? ` ddb-vfx-screen-impact ddb-vfx-screen-v${vfx.id % 5}` : ""}${vfx?.screen === "scene" ? " ddb-vfx-scene" : ""} shell`}>
-    {facingOff && <FaceOff left={human} right={computer} seed={session.setup.seed} still={reducedMotion} onDone={() => setFacingOff(false)} />}
+    {cue && !over && <MatchCue key={cue.id} said={cue} name={game.players.find((seat) => seat.character.catalogId === cue.speakerId)?.character.name ?? ""} side={game.players[HUMAN]?.character.catalogId === cue.speakerId ? "player" : "ai"} still={reducedMotion} />}
+    {facingOff && <FaceOff left={human} right={computer} matchId={matchIdFor(session.setup)} mode={banterMode(session.setup.event?.kind)} still={reducedMotion} onDone={() => setFacingOff(false)} />}
     {sceneReveal && !over && !facingOff && <SceneReveal key={sceneReveal.key} card={sceneReveal.card} art={artistUrl(sceneReveal.card)} previousName={sceneReveal.previous} round={game.round} opening={sceneReveal.opening} targetSelector=".playtest-shell--live .combat-stage-heading > button" reducedMotion={reducedMotion} onDone={() => setSceneReveal(null)} />}
     {vfx && <><div className="playtest-vfx-layer" aria-hidden="true"><div className={`playtest-vfx-cue playtest-vfx-cue--combat playtest-vfx-cue--${vfx.tone}${vfx.accent ? ` arena-cue arena-cue--${vfx.accent}` : ""}`} style={{ "--cue-scale": vfx.cueScale ?? 1 } as CSSProperties} key={vfx.id}><strong>{vfx.cue}</strong><small>{vfx.announcement}</small></div>{vfx.promotion && <div className={`playtest-belt-promotion playtest-belt-promotion--${vfx.promotion.side === "human" ? "player" : "ai"}`} key={`promotion-${vfx.id}`}><span>{vfx.promotion.side === "human" ? "CERTIFICATION APPROVED" : "OPPONENT FILING"}</span><strong>{vfx.promotion.belt} BELT</strong><small>{vfx.promotion.previous} → {vfx.promotion.belt}</small></div>}</div><div className="playtest-vfx-announcer" role="status" aria-live="polite">{vfx.announcement}</div></>}
 
@@ -373,7 +377,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     </header>
 
     {comicOpen && story && <KoComic game={game} story={story} still={reducedMotion} onDone={() => setComicDone(true)} />}
-    {over && !resultless && !comicOpen && <ResultCertificate game={game} friendly={friendly} report={finished && game.players.length === 2 && session.setup.mode === "quick-duel" ? <><IncidentReportPanel saved={finished} labels={game.players.map((seat) => seat.character.name)} />{!friendly && !session.setup.position && <SenseiReviewPanel saved={finished} />}</> : null} addendum={session.setup.event?.kind === "daily" ? <DailyReceipt game={game} setup={session.setup} /> : orienting ? <OrientationDiploma won={game.winner === HUMAN} /> : session.setup.event?.kind === "case" && session.setup.event.id ? <CaseVerdict game={game} caseId={session.setup.event.id} won={game.winner === HUMAN} /> : session.setup.event?.kind === "story" && session.setup.event.id ? <StoryVerdict game={game} eventId={session.setup.event.id} won={game.winner === HUMAN} /> : null} payroll={<button type="button" className="button ghost result-payroll-reopen" onClick={() => setPayrollOpen(true)}>View this match's payroll</button>} onRematch={onRematch} onExit={onExit} />}
+    {over && !resultless && !comicOpen && <ResultCertificate game={game} friendly={friendly} matchId={matchIdFor(session.setup)} mode={banterMode(session.setup.event?.kind)} personnelId={finished ? `${matchIdFor(session.setup)}:${finished.decisions.length}` : ""} report={finished && game.players.length === 2 && session.setup.mode === "quick-duel" ? <><IncidentReportPanel saved={finished} labels={game.players.map((seat) => seat.character.name)} />{!friendly && !session.setup.position && <SenseiReviewPanel saved={finished} />}</> : null} addendum={session.setup.event?.kind === "daily" ? <DailyReceipt game={game} setup={session.setup} /> : orienting ? <OrientationDiploma won={game.winner === HUMAN} /> : session.setup.event?.kind === "case" && session.setup.event.id ? <CaseVerdict game={game} caseId={session.setup.event.id} won={game.winner === HUMAN} /> : session.setup.event?.kind === "story" && session.setup.event.id ? <StoryVerdict game={game} eventId={session.setup.event.id} won={game.winner === HUMAN} /> : null} payroll={<button type="button" className="button ghost result-payroll-reopen" onClick={() => setPayrollOpen(true)}>View this match's payroll</button>} onRematch={onRematch} onExit={onExit} />}
     {loadoutSeat !== null && <LoadoutPanel game={game} seat={game.players[loadoutSeat]} title={loadoutSeat === HUMAN ? "You" : "Opponent"} onInspect={(card) => { setLoadoutSeat(null); setInspected(card as MatCard); }} onClose={() => setLoadoutSeat(null)} />}
     {over && !friendly && !resultless && !comicOpen && <PayrollDialog open={payrollOpen} onClose={() => setPayrollOpen(false)} delay={reducedMotion ? 300 : 1900}><PayrollSlip session={session} motion={motion} startDelay={500} /></PayrollDialog>}
 
@@ -1074,15 +1078,27 @@ function ChoiceDialog({ game, pending, zones, onChoose }: { game: EngineGame; pe
   </div>;
 }
 
-function ResultCertificate({ game, payroll, addendum, report, friendly, onRematch, onExit }: { game: EngineGame; payroll: React.ReactNode; addendum?: ReactNode; report?: ReactNode; friendly?: boolean; onRematch: () => void; onExit: () => void }) {
+/** The one in-match line: a speech bubble by the speaker's side for a few seconds. Never blocks input. */
+function MatchCue({ said, name, side, still }: { said: { text: string; delivery: string }; name: string; side: "player" | "ai"; still: boolean }) {
+  const [visible, setVisible] = useState(true);
+  useEffect(() => { const timer = window.setTimeout(() => setVisible(false), still ? 6000 : 4200); return () => window.clearTimeout(timer); }, [still]);
+  if (!visible) return null;
+  const note = deliveryNote(said.delivery);
+  return <div className={`match-cue match-cue--${side}${note ? ` is-${note}` : ""}${still ? " is-still" : ""}`} role="status" aria-live="polite"><b>{name}</b><span>{note === "writes" ? `(writes) ${said.text}` : note === "captioned" ? `[${said.text}]` : `“${said.text}”`}</span></div>;
+}
+
+function ResultCertificate({ game, payroll, addendum, report, friendly, matchId, mode, personnelId, onRematch, onExit }: { game: EngineGame; payroll: React.ReactNode; addendum?: ReactNode; report?: ReactNode; friendly?: boolean; matchId: string; mode: string; personnelId: string; onRematch: () => void; onExit: () => void }) {
   const { me: HUMAN, them: COMPUTER } = useSeats();
   const won = game.winner === HUMAN;
   const winner = game.players[game.winner ?? 0].character as MatCard;
   const art = artistUrl(winner);
   const human = game.players[HUMAN];
   const loser = game.players.find((seat) => seat.id !== game.winner);
-  const winnerLine = voiceLine(winner.catalogId ?? "", "win", game.round + game.seed);
-  const loserLine = loser && !loser.isBoss ? voiceLine(loser.character.catalogId ?? "", "lose", game.seed) : null;
+  // LD-02: the winner's and loser's last words (reactive lines when this device knows enough, else victory/defeat).
+  const banter = usePostMatchBanter({ matchId, mode, game, humanSeat: HUMAN, personnelId });
+  const spoken = (said: { text: string; delivery: string } | null | undefined) => said ? (deliveryNote(said.delivery) === "writes" ? `(writes) ${said.text}` : deliveryNote(said.delivery) === "captioned" ? `[${said.text}]` : said.text) : null;
+  const winnerLine = spoken(banter?.winner);
+  const loserLine = spoken(banter?.loser);
   return <section className={`match-result paper-stack ${won ? "is-victory" : "is-defeat"}`}>
     {won && <VictoryTape />}
     <div className="ko-slam" aria-hidden="true"><b>K.O.!</b><span>{won ? "Opponent filed under defeated" : "You have been filed under defeated"}</span></div>

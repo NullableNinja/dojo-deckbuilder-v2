@@ -59,13 +59,26 @@ function dossier(fighter) {
   };
 }
 
+// LD-02: what a fighter can say outside campaigns. Spoiler and campaign lines are left out before selection.
+const VOICE_CONTEXTS = new Set(["general", "first_meeting", "rematch", "rivalry_intro", "rivalry_exchange", "ally_intro", "tag_team", "boss_intro", "mirror_match", "combat", "taking_damage", "comeback", "victory", "defeat"]);
+function voice(fighter) {
+  return {
+    schemaVersion: 6, id: fighter.id, delivery: delivery[fighter.id] ?? "spoken", junior: junior.has(fighter.id),
+    rivals: (fighter.relationships ?? []).filter((relation) => /rival/i.test(relation.type)).map((relation) => relation.targetId),
+    lines: (fighter.dialogue ?? []).filter((line) => !line.spoiler && VOICE_CONTEXTS.has(line.context)).map(({ id, context, text, targetId, audience, delivery: how, weight }) => ({ id, context, text, ...(targetId ? { targetId } : {}), audience, delivery: how, weight: weight ?? 1 })),
+    reactive: (fighter.reactiveDialogue ?? []).filter((line) => !line.spoiler).map(({ id, triggerId, event, text, audience, delivery: how, weight }) => ({ id, triggerId, event, text, audience, delivery: how, weight: weight ?? 1 })),
+    conversations: (fighter.authoredConversations ?? []).filter((talk) => !talk.spoiler).map(({ id, fighters, context, variant, priority, weight, audience, conditions, turns }) => ({ id, fighters, context, variant, priority, weight: weight ?? 1, audience, conditions: conditions ?? {}, turns: turns.map(({ speakerId, targetId, text, delivery: how }) => ({ speakerId, targetId, text, delivery: how })) })),
+  };
+}
+
 const digest = createHash("sha256").update(rosterText).digest("hex");
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, "fighters"), { recursive: true });
+mkdirSync(join(out, "voices"), { recursive: true });
 const write = (path, value) => writeFileSync(join(out, path), `${JSON.stringify(value)}\n`);
 
 const index = roster.fighters.map((fighter) => ({ id: fighter.id, name: fighter.name, arcTitle: fighter.biography?.arcTitle, motivation: fighter.biography?.motivation, campaignTitle: fighter.campaign?.title ?? null, nodes: fighter.campaign?.nodes.length ?? 0, relationships: fighter.relationships?.length ?? 0, caseFileIds: fighter.caseFileIds ?? [] }));
-for (const fighter of roster.fighters) write(`fighters/${fighter.id}.json`, dossier(fighter));
+for (const fighter of roster.fighters) { write(`fighters/${fighter.id}.json`, dossier(fighter)); write(`voices/${fighter.id}.json`, voice(fighter)); }
 const incidentById = new Map(incidents.map((incident) => [incident.id, incident]));
 const archive = caseFiles.map((file) => {
   const incident = incidentById.get(file.incidentId);
@@ -76,7 +89,8 @@ const archive = caseFiles.map((file) => {
     unresolved: incident?.unresolved ?? [],
     report: { title: file.reward?.documentTitle ?? file.title, body: file.reward?.documentBody ?? [], summary: file.reward?.text ?? "" } };
 });
-write("index.json", { schemaVersion: 6, source: "roster.json", sha256: digest, world: { title: roster.world?.title, premise: roster.world?.premise }, fighters: index });
+const triggers = (contract.triggers ?? []).map(({ id, event, priority, conditions, maxPerMatch, minimumMatchesBetweenSameLine, allowInCampaign }) => ({ id, event, priority, conditions, maxPerMatch, cooldownMatches: minimumMatchesBetweenSameLine, allowInCampaign }));
+write("index.json", { schemaVersion: 6, source: "roster.json", sha256: digest, world: { title: roster.world?.title, premise: roster.world?.premise }, juniorFighterIds: [...junior], triggers, fighters: index });
 write("archive.json", { schemaVersion: 6, sha256: digest, caseFiles: archive, supportingCast: supporting.map(({ id, name, role, personality, sample }) => ({ id, name, role, personality, sample })) });
 const lore = roster.fighters.reduce((sum, fighter) => sum + cardLore(fighter).length, 0);
 const proposed = roster.fighters.reduce((sum, fighter) => sum + (fighter.cardLoreLinks?.length ?? 0), 0);

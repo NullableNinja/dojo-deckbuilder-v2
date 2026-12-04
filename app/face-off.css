@@ -37,3 +37,30 @@
 .victory-quote { margin: 0 0 10px; padding: 8px 12px; border-left: 5px solid var(--pf-action); color: #17263a; background: rgba(255, 250, 240, .7); font: 700 16px/1.35 var(--pf-sans); }
 .victory-quote cite { display: block; margin-top: 2px; color: #526157; font: 700 11px/1.2 var(--pf-mono); font-style: normal; letter-spacing: .06em; text-transform: uppercase; }
 .victory-retort { margin: 0 0 8px !important; color: #3b4a42 !important; font-style: italic; }
+
+/* LD-02: a conversation plays turn by turn; whoever is not speaking steps back a little. Written notes and captioned
+   noises (silent or wordless fighters) are styled as what they are. */
+.face-off-rivalry.is-banter { background: #fffaf0; }
+.face-off.is-conversation .face-off-fighter { transition: opacity .25s ease, transform .25s ease; }
+.face-off.is-conversation .face-off-fighter.is-listening { opacity: .72; transform: scale(.97); }
+.face-off.is-conversation .face-off-bubble { animation: face-off-pop .25s both; }
+.face-off-bubble.is-writes { border-style: dashed; font-family: var(--pf-mono); font-weight: 600; }
+.face-off-bubble.is-writes small { display: block; color: #526157; font: 700 10px/1.2 var(--pf-mono); letter-spacing: .1em; text-transform: uppercase; }
+.face-off-bubble.is-captioned em { font-style: italic; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .face-off.is-conversation .face-off-fighter, .face-off.is-conversation .face-off-bubble { transition: none; animation: none; transform: none; } }
+
+/* LD-02: the one in-match line, a paper speech bubble by the speaker's side. It never takes a click. */
+.match-cue { position: fixed; top: 150px; z-index: 60; display: grid; gap: 3px; max-width: min(340px, calc(100vw - 32px)); padding: 10px 14px; border: 3px solid var(--pf-stage-edge); border-radius: 16px 16px 16px 4px; color: #17263a; background: #fffaf0; box-shadow: 4px 5px 0 var(--pf-stage-edge); pointer-events: none; animation: match-cue-in .3s cubic-bezier(.2, .9, .3, 1.2) both; }
+.match-cue--player { left: max(16px, calc(50vw - 520px)); }
+.match-cue--ai { right: max(16px, calc(50vw - 520px)); border-radius: 16px 16px 4px 16px; }
+.match-cue b { font: 700 11px/1.2 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; color: #a0291f; }
+.match-cue span { font: 700 15px/1.35 var(--pf-sans); }
+.match-cue.is-writes span { font-family: var(--pf-mono); font-weight: 600; }
+.match-cue.is-captioned span { font-style: italic; }
+.match-cue.is-still { animation: none; }
+@keyframes match-cue-in { from { opacity: 0; transform: translateY(-8px) scale(.94); } }
+@media (prefers-reduced-motion: reduce) { .match-cue { animation: none; } }
+@media (max-width: 760px) { .match-cue { top: 120px; } .match-cue span { font-size: 13.5px; } }
+/* The site header and the mat's menu tab sit above the face-off: keep the banner below them. */
+.face-off { padding-top: 128px; }
+@media (max-width: 760px) { .face-off { padding-top: 112px; gap: 8px; } .face-off-rivalry { padding: 6px 12px; } .face-off-rivalry b { font-size: 20px; } }
