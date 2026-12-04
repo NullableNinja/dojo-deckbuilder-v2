@@ -49,3 +49,17 @@
 .wardrobe-item .cosmetic-back b { font-size: 12px; }
 .wardrobe-item .cosmetic-back small { font-size: 6px; letter-spacing: .06em; }
 @media (max-width: 760px) { .diploma-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .diploma-paper b { font-size: 15px; } }
+
+/* Kata ladder rewards. Practice Scroll: rice paper with a brushed circle and ruled margin notes. */
+:root[data-card-back="practice-scroll"] .pack-card-back, .cosmetic-back--practice-scroll { color: #17263a; background: radial-gradient(circle at 50% 44%, transparent 0 27%, #17263a 28% 31%, transparent 32%), repeating-linear-gradient(0deg, transparent 0 13px, rgba(23, 38, 58, .12) 13px 14px), #f3ead4; }
+:root[data-card-back="practice-scroll"] .pack-card-back b, .cosmetic-back--practice-scroll b { padding: 2px 6px; color: #fffaf0; background: #a0291f; }
+/* Ensō: an open brushed ring on black lacquer. */
+:root[data-card-back="enso"] .pack-card-back, .cosmetic-back--enso { color: #f3ead4; background: conic-gradient(from 10deg at 50% 46%, #16181b 0 34deg, transparent 34deg), radial-gradient(circle at 50% 46%, transparent 0 23%, #f3ead4 24% 30%, transparent 31%), #16181b; }
+.cosmetic-back--enso b, :root[data-card-back="enso"] .pack-card-back b { position: relative; padding: 2px 6px; color: #16181b; background: #e3b457; }
+
+/* Tatami Border: woven straw with black cloth edging. Hanko Frame: a red seal in each corner. */
+:root[data-mat-frame="tatami"] .playtest-shell--engine .playtest-arena { outline: 10px solid transparent; outline-offset: 3px; border-radius: 6px; box-shadow: 0 0 0 4px #16181b, 0 0 0 14px #c9b27a, 0 0 0 18px #16181b; }
+:root[data-mat-frame="hanko"] .playtest-shell--engine .playtest-arena { outline: 3px solid #a0291f; outline-offset: 6px; border-radius: 6px; }
+:root[data-mat-frame="hanko"] .playtest-shell--engine .playtest-arena::after { content: ""; position: absolute; inset: -16px; z-index: 0; pointer-events: none; background: radial-gradient(circle, #a0291f 0 9px, transparent 10px) 0 0 / 22px 22px no-repeat, radial-gradient(circle, #a0291f 0 9px, transparent 10px) 100% 0 / 22px 22px no-repeat, radial-gradient(circle, #a0291f 0 9px, transparent 10px) 0 100% / 22px 22px no-repeat, radial-gradient(circle, #a0291f 0 9px, transparent 10px) 100% 100% / 22px 22px no-repeat; }
+.wardrobe-frame--tatami i { box-shadow: 0 0 0 2px #16181b, 0 0 0 8px #c9b27a, 0 0 0 10px #16181b; }
+.wardrobe-frame--hanko i { position: relative; outline: 2px solid #a0291f; outline-offset: 4px; background-image: radial-gradient(circle, #a0291f 0 4px, transparent 5px), radial-gradient(circle, #a0291f 0 4px, transparent 5px); background-position: 0 0, 100% 100%; background-size: 10px 10px; background-repeat: no-repeat; }

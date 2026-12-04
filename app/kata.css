@@ -41,3 +41,60 @@
 .kata-sheet-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .kata-sheet-actions .button { min-height: 44px; }
 @media (prefers-reduced-motion: reduce) { .kata-stamp, .kata-list-stamp { transform: none; } }
+
+/* Forms: chapters of six problems; a locked Form is sealed until enough of the one before is solved. */
+.kata-form { display: grid; gap: 14px; }
+.kata-form > header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; padding-bottom: 10px; border-bottom: 2px solid var(--pf-line-strong); }
+.kata-form-number { padding: 8px 12px; color: var(--pf-on-blue); background: var(--pf-blue); font: 400 20px/1 var(--pf-display); text-transform: uppercase; clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%); }
+.kata-form h2 { margin: 0; font: 400 clamp(24px, 3vw, 32px)/1 var(--pf-display); text-transform: uppercase; }
+.kata-form header p { margin: 4px 0 0; color: var(--pf-ink-soft); line-height: 1.45; }
+.kata-form-count { font: 700 15px/1 var(--pf-mono); color: var(--pf-ink-soft); }
+.kata-form.is-locked .kata-form-number { background: var(--pf-ink-soft); }
+.kata-form.is-locked .kata-list button { cursor: not-allowed; opacity: .55; border-style: dashed; }
+.kata-list button:disabled:hover { border-color: var(--pf-line-strong); }
+.kata-list-stamp.is-clean { border-color: var(--pf-brass-text); color: var(--pf-brass-text); }
+:root[data-theme="dark"] .kata-list-stamp.is-clean { border-color: var(--pf-brass); color: var(--pf-brass); }
+
+/* The reward ladder: each Kata unlockable with its picture, what pays it, and progress toward it. */
+.kata-ladder { display: grid; gap: 14px; padding: 20px; border: 2px solid var(--pf-line-strong); border-left: 8px solid var(--pf-brass); border-radius: 4px; background: var(--pf-surface-raised); box-shadow: var(--pf-shadow-paper); }
+.kata-ladder h2 { margin: 2px 0 0; font: 400 clamp(22px, 2.6vw, 28px)/1 var(--pf-display); text-transform: uppercase; }
+.kata-ladder header p { margin: 6px 0 0; color: var(--pf-ink-soft); line-height: 1.45; }
+.kata-ladder ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.kata-ladder li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; padding: 10px; border: 1.5px dashed var(--pf-line-strong); border-radius: 4px; background: var(--pf-surface); }
+.kata-ladder li.is-earned { border: 2px solid var(--pf-brass); }
+.kata-ladder li:not(.is-earned) > :first-child { filter: grayscale(.85); opacity: .6; }
+.kata-ladder .cosmetic-back { width: 46px; aspect-ratio: 5 / 7; overflow: hidden; }
+.kata-ladder .cosmetic-back b { font-size: 8px; }
+.kata-ladder .cosmetic-back small { display: none; }
+.kata-ladder .wardrobe-frame { width: 64px; height: 44px; }
+.kata-ladder .wardrobe-frame i { width: 40px; height: 22px; }
+.kata-ladder .wardrobe-title { max-width: 80px; font-size: 9px; text-align: center; }
+.kata-ladder-copy { display: grid; gap: 2px; min-width: 0; }
+.kata-ladder-copy small { color: var(--pf-ink-soft); font: 700 10px/1 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; }
+.kata-ladder-copy b { font: 400 18px/1.05 var(--pf-display); text-transform: uppercase; }
+.kata-ladder-copy span { color: var(--pf-ink-soft); font-size: 12px; }
+.kata-ladder li.is-earned .kata-ladder-copy span { color: var(--pf-brass-text); font-weight: 700; }
+:root[data-theme="dark"] .kata-ladder li.is-earned .kata-ladder-copy span { color: var(--pf-brass); }
+.kata-ladder i { grid-column: 1 / -1; display: block; height: 6px; border-radius: 3px; background: var(--pf-line); overflow: hidden; }
+.kata-ladder i em { display: block; height: 100%; background: var(--pf-brass); }
+.kata-ladder-go { justify-self: start; min-height: 44px; }
+
+/* The unlock notice on the solve sheet. */
+.kata-unlocks { display: grid; gap: 8px; margin: 0; padding: 12px; border: 2px solid var(--pf-brass); border-radius: 4px; background: var(--pf-surface); list-style: none; }
+.kata-unlocks li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; }
+.kata-unlocks .cosmetic-back { width: 40px; aspect-ratio: 5 / 7; overflow: hidden; }
+.kata-unlocks .cosmetic-back b { font-size: 7px; }
+.kata-unlocks .cosmetic-back small { display: none; }
+.kata-unlocks .wardrobe-frame { width: 56px; height: 38px; }
+.kata-unlocks .wardrobe-frame i { width: 34px; height: 18px; }
+.kata-unlocks .wardrobe-title { font-size: 9px; }
+.kata-unlocks b { display: block; font: 400 18px/1 var(--pf-display); text-transform: uppercase; }
+.kata-unlocks small { color: var(--pf-brass-text); font: 700 10px/1.2 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; }
+:root[data-theme="dark"] .kata-unlocks small { color: var(--pf-brass); }
+@media (max-width: 640px) {
+  .kata-form > header { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; }
+  .kata-form-number { justify-self: start; }
+  .kata-form > header > div { grid-column: 1 / -1; grid-row: 2; }
+  .kata-form-count { grid-column: 2; grid-row: 1; }
+  .kata-ladder { padding: 14px; }
+}

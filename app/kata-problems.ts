@@ -83,19 +83,17 @@ export function solveProblem(problem: KataProblem, { measure = false, limit = 20
   return result;
 }
 
-// ---------- Progress on this device ----------
+export { readKataProgress, recordAttempt, type KataProgress } from "./kata-progress.ts";
 
-const KEY = "dojo-deckbuilder-v2:paper-fu-kata-v1";
-export type KataProgress = Record<string, { solvedAt: string; attempts: number }>;
+// ---------- Forms: the problems in chapters of six; each opens after enough solves in the one before ----------
 
-export function readKataProgress(): KataProgress {
-  try { const parsed = JSON.parse(window.localStorage.getItem(KEY) ?? "{}"); return parsed && typeof parsed === "object" ? parsed : {}; } catch { return {}; }
-}
+export type KataForm = { number: number; title: string; blurb: string; problems: KataProblem[] };
+const FORM_SIZE: number = problems.formSize ?? 6;
+export const FORM_OPENS_AFTER: number = problems.opensAfter ?? 4;
+export const KATA_FORMS: KataForm[] = (problems.forms ?? []).map((form) => ({ ...form, problems: KATA_PROBLEMS.filter((problem) => Math.ceil(problem.number / FORM_SIZE) === form.number) })).filter((form) => form.problems.length > 0);
 
-export function recordAttempt(id: string, solved: boolean) {
-  const progress = readKataProgress();
-  const entry = progress[id] ?? { solvedAt: "", attempts: 0 };
-  const next = { ...progress, [id]: { attempts: entry.attempts + 1, solvedAt: entry.solvedAt || (solved ? new Date().toISOString() : "") } };
-  try { window.localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* storage blocked */ }
-  return next;
+/** A form is open when it is the first, or when enough problems of the form before it are solved. */
+export function formOpen(form: KataForm, solved: (id: string) => boolean) {
+  const previous = KATA_FORMS.find((entry) => entry.number === form.number - 1);
+  return !previous || previous.problems.filter((problem) => solved(problem.id)).length >= Math.min(FORM_OPENS_AFTER, previous.problems.length);
 }

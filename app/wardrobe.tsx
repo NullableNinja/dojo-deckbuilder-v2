@@ -1,27 +1,34 @@
 // The Wardrobe and the Diploma wall on the Collection page: equip the card backs, mat frames and titles your
 // Clearance Level has paid for, and see the nine Diplomas framed as you reach them.
-import { COSMETICS, DIPLOMAS, equip, useEquipped, worn, type Slot } from "./cosmetics";
+import { COSMETICS, DIPLOMAS, equip, isUnlocked, requirementLabel, useEquipped, worn, type Cosmetic, type Slot } from "./cosmetics";
 import { readUserPreferences } from "./user-preferences";
 import { playFoley } from "./paper-foley";
 
-const SLOT_TITLE: Record<Slot, string> = { cardBack: "Card backs", matFrame: "Mat frames", title: "Titles" };
+export const SLOT_TITLE: Record<Slot, string> = { cardBack: "Card backs", matFrame: "Mat frames", title: "Titles" };
+export const SLOT_NAME: Record<Slot, string> = { cardBack: "Card back", matFrame: "Mat frame", title: "Title" };
+
+/** A small picture of a cosmetic: the card back itself, a mat in its frame, or the title plate. */
+export function CosmeticSwatch({ slot, item }: { slot: Slot; item: Cosmetic }) {
+  const key = item.id.split(":")[1];
+  if (slot === "cardBack") return <span className={`cosmetic-back cosmetic-back--${key}`} aria-hidden="true"><b>Paper-Fu</b><small>Department issue</small></span>;
+  if (slot === "matFrame") return <span className={`wardrobe-frame wardrobe-frame--${key}`} aria-hidden="true"><i /></span>;
+  return <span className="wardrobe-title" aria-hidden="true">{item.name}</span>;
+}
 
 export function Wardrobe({ level }: { level: number }) {
   const choice = useEquipped();
   const now = worn(choice, level);
   return <section className="collection-block wardrobe" aria-labelledby="wardrobe-title">
-    <header><span className="eyebrow">Earned on the level track</span><h2 id="wardrobe-title">The Wardrobe</h2><p>Card backs show when you open packs; frames go around the mat; your title rides on the mat's HUD. Locked items say which level pays them.</p></header>
+    <header><span className="eyebrow">Earned on the level track and the Kata ladder</span><h2 id="wardrobe-title">The Wardrobe</h2><p>Card backs show when you open packs; frames go around the mat; your title rides on the mat's HUD. Locked items say what pays them: a Clearance Level, or Kata Problems solved.</p></header>
     {(Object.keys(COSMETICS) as Slot[]).map((slot) => <div key={slot} className="wardrobe-row">
       <h3>{SLOT_TITLE[slot]}</h3>
       <ul role="radiogroup" aria-label={SLOT_TITLE[slot]}>{COSMETICS[slot].map((item) => {
-        const locked = item.level > level;
+        const locked = !isUnlocked(item, level);
         const on = now[slot] === item.id;
         return <li key={item.id}><button type="button" role="radio" aria-checked={on} disabled={locked} className={`wardrobe-item${on ? " is-on" : ""}${locked ? " is-locked" : ""}`} onClick={() => { if (equip(slot, item.id, level)) playFoley("stamp", 0.7); }}>
-          {slot === "cardBack" && <span className={`cosmetic-back cosmetic-back--${item.id.split(":")[1]}`} aria-hidden="true"><b>Paper-Fu</b><small>Department issue</small></span>}
-          {slot === "matFrame" && <span className={`wardrobe-frame wardrobe-frame--${item.id.split(":")[1]}`} aria-hidden="true"><i /></span>}
-          {slot === "title" && <span className="wardrobe-title" aria-hidden="true">{item.name}</span>}
+          <CosmeticSwatch slot={slot} item={item} />
           <b>{item.name}</b>
-          <small>{locked ? `Level ${item.level}` : on ? "Equipped" : item.blurb ?? "Ready"}</small>
+          <small>{locked ? requirementLabel(item) : on ? "Equipped" : item.blurb ?? "Ready"}</small>
         </button></li>;
       })}</ul>
     </div>)}

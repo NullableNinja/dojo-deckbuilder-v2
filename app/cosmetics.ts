@@ -1,13 +1,36 @@
-// Cosmetics: card backs, mat frames and titles earned on the Clearance Level track (content/cosmetics.json),
-// what is equipped on this device, and the attributes that let CSS dress the site. Presentation only.
+// Cosmetics: card backs, mat frames and titles earned on the Clearance Level track or the Kata Problems ladder
+// (content/cosmetics.json), what is equipped on this device, and the attributes that let CSS dress the site.
+// Presentation only.
 import { useSyncExternalStore } from "react";
 import catalog from "../content/cosmetics.json" with { type: "json" };
+import { kataTally, type KataTally } from "./kata-progress.ts";
 
-export type Cosmetic = { id: string; name: string; level: number; blurb?: string };
+/** An item is paid by one of: a Clearance Level, a number of Kata Problems solved, or a number of clean solves. */
+export type Cosmetic = { id: string; name: string; level?: number; kata?: number; clean?: number; blurb?: string };
 export type Slot = "cardBack" | "matFrame" | "title";
 export type Equipped = Record<Slot, string>;
 export const COSMETICS = { cardBack: catalog.cardBacks as Cosmetic[], matFrame: catalog.matFrames as Cosmetic[], title: catalog.titles as Cosmetic[] };
 export const DIPLOMAS = catalog.diplomas as { belt: string; level: number; color: string }[];
+
+/** Whether the player has earned an item: their level, and the Kata tally on this device. */
+export function isUnlocked(item: Cosmetic, level: number, tally: KataTally = kataTally()) {
+  if (item.kata !== undefined) return tally.solved >= item.kata;
+  if (item.clean !== undefined) return tally.clean >= item.clean;
+  return (item.level ?? Infinity) <= level;
+}
+
+/** What still pays for a locked item, in the words the Wardrobe and the Kata ladder use. */
+export function requirementLabel(item: Cosmetic) {
+  if (item.kata !== undefined) return `Solve ${item.kata} Kata Problems`;
+  if (item.clean !== undefined) return `${item.clean} clean Kata solves`;
+  return `Level ${item.level}`;
+}
+
+/** Every Kata reward in ladder order (solves first, then clean solves), with the slot each one fills. */
+export const KATA_REWARDS = (Object.keys(COSMETICS) as Slot[])
+  .flatMap((slot) => COSMETICS[slot].filter((item) => item.kata !== undefined || item.clean !== undefined).map((item) => ({ slot, item })))
+  .sort((a, b) => (a.item.kata !== undefined ? 0 : 1) - (b.item.kata !== undefined ? 0 : 1) || (a.item.kata ?? a.item.clean ?? 0) - (b.item.kata ?? b.item.clean ?? 0));
+
 const DEFAULTS: Equipped = { cardBack: "card-back:department-issue", matFrame: "mat-frame:none", title: "title:none" };
 
 const KEY = "dojo-deckbuilder-v2:paper-fu-cosmetics-v1";
@@ -23,7 +46,7 @@ export function equipped(): Equipped {
 /** Equip a cosmetic the player has reached the level for. Returns false if it is still locked. */
 export function equip(slot: Slot, id: string, level: number) {
   const item = COSMETICS[slot].find((entry) => entry.id === id);
-  if (!item || item.level > level) return false;
+  if (!item || !isUnlocked(item, level)) return false;
   cached = { ...equipped(), [slot]: id };
   try { window.localStorage.setItem(KEY, JSON.stringify(cached)); } catch { /* storage blocked */ }
   applyCosmetics(cached, level);
@@ -36,8 +59,8 @@ export function useEquipped() {
 }
 
 /** What is actually worn: anything above the player's level (a reset career, another device's save) falls back. */
-export function worn(choice: Equipped, level: number): Equipped {
-  const ok = (slot: Slot) => (COSMETICS[slot].find((entry) => entry.id === choice[slot])?.level ?? Infinity) <= level ? choice[slot] : DEFAULTS[slot];
+export function worn(choice: Equipped, level: number, tally: KataTally = kataTally()): Equipped {
+  const ok = (slot: Slot) => { const item = COSMETICS[slot].find((entry) => entry.id === choice[slot]); return item && isUnlocked(item, level, tally) ? choice[slot] : DEFAULTS[slot]; };
   return { cardBack: ok("cardBack"), matFrame: ok("matFrame"), title: ok("title") };
 }
 
