@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "proposalOnly": true,
+  "baselineCommit": "bf51f3b56ba8b7abd3a5f6fbc40bf82cfbd440c9",
+  "source": "content/field-test.json",
+  "instructions": "Replace only floors[*].intro by matching id, and flavor arrays. Preserve all existing mechanics, weights, stop order, HP, offer count, seed salts and reward configuration. optionalNarrativeHooks require approved integration; placeholders must be escaped/rendered as text and resolved from canonical dossiers. No dialogue claims an undocumented relationship. Use independent deterministic narrative randomness.",
+  "floorIntros": {
+    "mailroom": "Welcome to orientation. Your badge is temporary, your paperwork is permanent, and the mailroom would like to discuss your right to exist.",
+    "copy-room": "The copier has jammed at page 47. Nobody remembers who sent the job. Everybody has chosen violence.",
+    "open-plan": "Welcome to collaborative working. There are no walls, no secrets, and apparently no rules about uppercuts in a shared workspace.",
+    "human-resources": "Human Resources has reviewed your complaint and determined that you are the complaint. Please proceed to the designated resolution area.",
+    "server-room": "The temperature is set to preserve the servers, not the employees. Your access badge has been approved for exactly one terrible decision.",
+    "executive": "The elevator opens onto carpet, silence and an expense report larger than your annual salary. Your final review is already in progress."
+  },
+  "flavor": {
+    "bout": [
+      "A colleague has booked this corridor for a one-on-one. They neglected to mention the punches.",
+      "Your next opponent has declined the calendar invite and accepted the physical confrontation.",
+      "Someone has placed a cone in the hallway. You suspect the cone is not the real obstacle.",
+      "The employee handbook recommends de-escalation. Your opponent has skipped that chapter.",
+      "A departmental champion steps forward. Apparently the department has a champion.",
+      "Your badge scanner flashes green. Your opponent flashes considerably less green.",
+      "The complaint was forwarded to you with the subject line: URGENT, FIGHT ME.",
+      "A workstation has been cleared for a performance demonstration. You are the performance.",
+      "Two minutes of silence for the meeting that could have been an email. Now, a fight.",
+      "The person guarding the next door has confused access control with martial arts.",
+      "You have been selected for an unannounced practical assessment.",
+      "An opponent approaches with the confidence of someone who has never read the liability waiver."
+    ],
+    "boon": [
+      "The suggestion box is open. For once, something useful fell out.",
+      "An unattended requisition form has three approved options and no signature line.",
+      "The break room is offering a rare benefit: a choice.",
+      "A vending machine displays three items that definitely were not there yesterday.",
+      "Someone left a training budget unattended. Spend it responsibly. Or interestingly.",
+      "The internal newsletter promises exciting opportunities. These ones might actually help.",
+      "You find three envelopes marked CONFIDENTIAL. The confidentiality appears to be optional.",
+      "A motivational poster has peeled away from the wall, revealing a surprisingly useful stash.",
+      "The committee has narrowed its recommendations to three. A historic achievement.",
+      "A helpful anonymous employee has left provisions. Their expense report is immaculate.",
+      "The lost-and-found has stopped asking questions. So should you.",
+      "Three resources are available. The fourth was denied for budgetary reasons."
+    ],
+    "supply": [
+      "Facilities has left its cart unattended. This is what happens when access policies are merely suggestions.",
+      "The supply closet smells of cardboard and opportunity.",
+      "A requisition terminal offers three approved items. The approval chain appears to be unconscious.",
+      "You find a cabinet labeled DO NOT OPEN. There is no policy against reading the label.",
+      "Inventory day has arrived early. Consider this a practical audit.",
+      "The office has a surplus of equipment and a shortage of supervision.",
+      "The stationery budget has been spent in deeply questionable ways. Select something useful.",
+      "The shelf marked EMERGENCY ONLY seems to have a very flexible definition of emergency.",
+      "A trolley blocks the exit. Its contents are more helpful than the trolley.",
+      "The supply manager is at lunch. The supplies are not.",
+      "Three items remain in the returns bin. Each has an alarming amount of potential.",
+      "A drawer opens smoothly for the first time in recorded departmental history."
+    ],
+    "infirmary": [
+      "The first-aid station has a working kettle and a strict no-fighting policy. Finally, civilization.",
+      "The nurse looks at your paperwork, then at your bruises. The paperwork is apparently worse.",
+      "A cot has been cleared of spare toner cartridges. Rest while it lasts.",
+      "You have been approved for a medically necessary interruption of productivity.",
+      "The ice pack is reusable. Your dignity may take longer.",
+      "The wellness committee has authorized one actual wellness activity.",
+      "A sign says REST IS PRODUCTIVE. Somebody has underlined it three times.",
+      "Your condition has been assessed as too inconvenient for another incident report.",
+      "The infirmary has bandages, tea and absolutely no interest in your quarterly targets.",
+      "An employee assistance brochure provides instructions for sitting down. You follow them.",
+      "The waiting room is empty. The universe briefly acknowledges your good fortune.",
+      "Please remain seated until the room stops performing a performance review of your balance."
+    ],
+    "boss": [
+      "The floor supervisor has requested a demonstration of your core competencies. The demonstration is not optional.",
+      "The office door closes behind you. This meeting is about to become a permanent part of your personnel file.",
+      "The department champion has reviewed your progress and decided to conduct a very hands-on audit.",
+      "The supervisor has a final objection to your promotion. It appears to have fists.",
+      "A notice on the door reads FINAL APPROVAL REQUIRED. Someone inside is cracking their knuckles.",
+      "The floor champion has waived the usual interview process in favor of a practical assessment.",
+      "The last obstacle on this floor has authority, confidence and a suspiciously high tolerance for paperwork.",
+      "The meeting room has been booked until somebody wins.",
+      "A departmental representative has escalated your case to physical resolution.",
+      "Your supervisor has prepared feedback. It is not constructive.",
+      "Your clearance request is pending one final demonstration of initiative.",
+      "The next elevator requires a signature. The person holding the pen would like you to earn it."
+    ]
+  },
+  "optionalNarrativeHooks": {
+    "floorEnter": {
+      "mailroom": [
+        "Welcome to orientation. Your badge is temporary, your paperwork is permanent, and the mailroom would like to discuss your right to exist."
+      ],
+      "copy-room": [
+        "The copier has jammed at page 47. Nobody remembers who sent the job. Everybody has chosen violence."
+      ],
+      "open-plan": [
+        "Welcome to collaborative working. There are no walls, no secrets, and apparently no rules about uppercuts in a shared workspace."
+      ],
+      "human-resources": [
+        "Human Resources has reviewed your complaint and determined that you are the complaint. Please proceed to the designated resolution area."
+      ],
+      "server-room": [
+        "The temperature is set to preserve the servers, not the employees. Your access badge has been approved for exactly one terrible decision."
+      ],
+      "executive": [
+        "The elevator opens onto carpet, silence and an expense report larger than your annual salary. Your final review is already in progress."
+      ]
+    },
+    "win": [
+      "Assessment passed. Your injuries have been categorized as professional development.",
+      "Your opponent has withdrawn their objection. The department has filed the paperwork.",
+      "The incident report is complete. The victory is yours; the administrative burden is theirs."
+    ],
+    "firstKnockout": [
+      "The Spare Uniform has been approved. Please change clothes and pretend none of this happened.",
+      "You have one authorized reattempt. The new uniform cannot fix your pride, but it can get you back on the mat.",
+      "The incident has been reclassified as a wardrobe malfunction. Return for another assessment."
+    ],
+    "runLost": [
+      "The Field Test has been marked incomplete. Your professional development continues at the ground floor.",
+      "Your badge has been deactivated for this run. The next application is already available.",
+      "The committee thanks you for contributing to its extensive library of cautionary examples."
+    ],
+    "runWon": [
+      "All six floors cleared. Your promotion has been unanimously approved by everyone still conscious enough to vote.",
+      "Congratulations, Field Agent. Your final performance review is stamped PASSED. The building is considering a restraining order.",
+      "Your clearance is complete. The executive team has issued a formal recommendation that you take the stairs on your way out."
+    ],
+    "newFloor": [
+      "Floor cleared. Your HP is restored under the company’s remarkably specific interdepartmental wellness policy.",
+      "The elevator doors open. You have been renewed, refreshed and reassigned to an entirely new problem."
+    ],
+    "rivalHook": [
+      "{opponent} has seen your name on the roster. Apparently your last disagreement is still open.",
+      "The Personnel File lists {opponent} as a documented rival. The department recommends avoiding another incident. The department will be disappointed."
+    ],
+    "allyHook": [
+      "{opponent} is here for a friendly assessment. Try not to make the friendship require a formal mediation session.",
+      "The two of you have worked together before. Today, the assignment is a little less cooperative."
+    ]
+  }
+}

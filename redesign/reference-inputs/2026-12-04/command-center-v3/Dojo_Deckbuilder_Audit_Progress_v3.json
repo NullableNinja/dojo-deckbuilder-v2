@@ -1,0 +1,317 @@
+{
+  "version": 2,
+  "exportedAt": "2026-12-04T16:46:00Z",
+  "steps": {
+    "A01": [
+      false,
+      false,
+      true,
+      true
+    ],
+    "A02": [
+      false,
+      false,
+      false,
+      true
+    ],
+    "A03": [
+      false,
+      true,
+      false,
+      false
+    ],
+    "B01": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "B02": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "B03": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "B04": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "C01": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "C02": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "C03": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "C04": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "C05": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "C06": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "C07": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "C08": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "C09": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "D01": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "D02": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "D03": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "E01": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "E02": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "E03": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "E04": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "E05": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "E06": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "F01": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "F02": [
+      true,
+      false,
+      true,
+      false
+    ],
+    "F03": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "F04": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "G01": [
+      true,
+      false,
+      true,
+      false
+    ],
+    "G02": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "G03": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "G04": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "H01": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "H02": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "H03": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "H04": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "H05": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "I01": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "I02": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "I03": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "I04": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "I05": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "I06": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "notes": {
+    "A01": "Read-only baseline main bf51f3b56ba8b7abd3a5f6fbc40bf82cfbd440c9; source inventory and continuity audit attached. Live Pages could not be opened; canonical inventory not fully card-by-card.",
+    "A02": "README defines npm run verify; latest commit message reports 592 tests, not independently executed. Backup/migration docs exist; browser smoke and exact test evidence still required.",
+    "A03": "Second Printing manifest, interpreter and durability API define reusable contracts. Momentum/Stagger and cross-system timing still unresolved.",
+    "B01": "41 generated dossiers, index lists relationships for every fighter; inspect canonical roster and all lore for creative acceptance.",
+    "B02": "41 voice files. Sample CORE-001 contains 80 lines, 10 reactive entries, 10 conversations; not a verified 100 distinct lines per fighter. Do not regenerate the existing library indiscriminately.",
+    "B03": "Projection script and schema 6 observed; full count/duplicate/relationship validation not run.",
+    "B04": "app/banter-runtime.ts, app/banter.ts: context, rivalry, history, fallback and scripted campaign precedence; mobile/skip/browser acceptance open.",
+    "C01": "59 Second Printing Learned Combos: 3 runs, 40 blocked, 16 unprogrammed per coverage; design source exists. Full Momentum mapping and review still needed.",
+    "C02": "No completed Momentum implementation established. Second Printing plan explicitly lists it as Phase 4 work.",
+    "C03": "Second Printing host explicitly excludes combos/locations pending programs; no complete new market verified.",
+    "C04": "646 redesigned models, 69 Weapon / 49 Armor / 26 Gear. Coverage reports 6 weapons, zero armor or gear programs runnable. Full equipment balance review and card-specific mapping still required.",
+    "C05": "engine/paper-fu-durability.mjs and engine/second-printing-game.mjs implement hidden seeded condition, instance state and post-action settlement. Host Scrap semantics, repair, chained choices, UI, AI and tests need certification. No visible condition meter.",
+    "C06": "Stagger remains proposed; absent from current manifest vocabulary.",
+    "C07": "No integrated Stagger/Guard Break implementation verified.",
+    "C08": "Not verified in this source review; inspect current repository and acceptance evidence before marking complete.",
+    "C09": "Coverage 47/646 full programs; do not run release certification before missing effect support and mode/edition parity.",
+    "D01": "content/rules.json still describes sequence combos; separate First Printing from Second Printing rules.",
+    "D02": "Fix edition-specific rules surfaces and stale Field Test wording, not a blanket rewrite of classic rules.",
+    "D03": "Not verified in this source review; inspect current repository and acceptance evidence before marking complete.",
+    "E01": "Six 32-PNG folders and Custodian Kwon 10 PNGs on main. Legacy 25-pose docs conflict with V2 names. Dimensions, transparency, orientation and anchors not independently measured.",
+    "E02": "192 PNGs across six complete-sized sets + 10 Custodian Kwon PNGs. 41-fighter roster target: 1312 poses; counts alone do not prove usable coverage. Do not replace accepted artwork.",
+    "E03": "Six manifests present; inspect filenames and image bytes for actual quality and coverage.",
+    "E04": "app/fighter-sprites.ts resolves legacy/V2 poses with fallbacks; full event coverage, choreography and reduced-motion runtime testing remain open.",
+    "E05": "Standalone arena retired per README. Vite includes playground/index.html and native-FX bridge; adapt task to existing playground, not new competing arena.",
+    "E06": "Not verified in this source review; inspect current repository and acceptance evidence before marking complete.",
+    "F01": "app/profile-bundle.ts inventories prefixed keys and defines version 1 bundles; app/living-dojo.ts stores campaign progress locally. Threat model and conflicts remain open.",
+    "F02": "Profile save file, QR/transfer code, local automatic IndexedDB backups and tests present. Main data remains localStorage. Per-record validation, transactional rollback, old-origin migration and runtime tests still need verification.",
+    "F03": "No account or server in profile-bundle.ts. Cloud decision remains open.",
+    "F04": "No optional cloud sync verified; manual transfer already supported.",
+    "G01": "41 campaign definitions with 3 encounters each (123 nodes). Six battles was a proposal, not a reason to rewrite working stories. Reward mapping not verified.",
+    "G02": "app/story-runner.tsx reuses Quick Duel with opening, chapter, ending and post-credits; progress functions exist. Verify foil grant and replay/idempotency end to end.",
+    "G03": "Foil infrastructure exists; specific campaign-completion foil mappings/assets not verified.",
+    "G04": "All 41 campaigns projected, 123 nodes. UI/reward/spoiler/replay acceptance and full transition testing remain open.",
+    "H01": "Source continuity pass completed in this package, but live browser access unavailable. Full interactive 20-recommendation audit remains open.",
+    "H02": "Not verified in this source review; inspect current repository and acceptance evidence before marking complete.",
+    "H03": "See continuity audit: route, edition, Field Test and rules text discrepancies.",
+    "H04": "Latest commit message reports 592 tests; no tests or Pages workflow independently executed here.",
+    "H05": "Not verified in this source review; inspect current repository and acceptance evidence before marking complete.",
+    "I01": "New work package derived from the 2026-12-04 audit; not yet completed.",
+    "I02": "New work package derived from the 2026-12-04 audit; not yet completed.",
+    "I03": "New work package derived from the 2026-12-04 audit; not yet completed.",
+    "I04": "New work package derived from the 2026-12-04 audit; not yet completed.",
+    "I05": "New work package derived from the 2026-12-04 audit; not yet completed.",
+    "I06": "New work package derived from the 2026-12-04 audit; not yet completed."
+  },
+  "theme": "light"
+}
