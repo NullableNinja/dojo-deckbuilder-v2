@@ -25925,7 +25925,7 @@
     },
     {
       "id": "technique-deck-550-pocket-change-breathing",
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-045.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -26708,7 +26708,7 @@
     },
     {
       "id": "technique-deck-507-provisional-equipment-seminar",
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-046.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -27819,7 +27819,7 @@
       "stats": {
         "Value": "—"
       },
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-047.png",
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-047",
@@ -28002,7 +28002,7 @@
       "stats": {
         "Value": "—"
       },
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-048.png",
       "sourceSheet": "v2.0 Belt Support",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-048",
@@ -29877,7 +29877,7 @@
       "stats": {
         "Value": "—"
       },
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-049.png",
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-049",
@@ -29936,7 +29936,7 @@
       "stats": {
         "Value": "—"
       },
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-050.png",
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-050",
@@ -30175,7 +30175,7 @@
       "stats": {
         "Value": "—"
       },
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-051.png",
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-051",
@@ -30208,7 +30208,7 @@
     },
     {
       "id": "technique-deck-555-second-cup-centering",
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-052.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -30291,7 +30291,7 @@
       "stats": {
         "Value": "—"
       },
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-053.png",
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-053",
@@ -30349,7 +30349,7 @@
       "stats": {
         "Value": "—"
       },
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-054.png",
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-054",

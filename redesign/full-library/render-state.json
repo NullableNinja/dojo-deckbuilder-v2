@@ -3121,5 +3121,155 @@
       "height": 1288,
       "artHeight": 228.609375
     }
+  },
+  "DDB-KAT-CORE-045": {
+    "fingerprint": "a7beac69fb2c0722176c5ee6b515e4ecad098e53dcb3276fb7b5773126fa8d7a",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-045__pocket-change-breathing__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 201.859375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-045__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 201.859375
+    }
+  },
+  "DDB-KAT-CORE-046": {
+    "fingerprint": "0cf4bb3e0e81ebdaad0b297826cba5786e0d7d0761aa0db3c643cae03e68cd7b",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-046__provisional-equipment-seminar__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 190.96875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-046__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 190.96875
+    }
+  },
+  "DDB-KAT-CORE-047": {
+    "fingerprint": "29943b9b47988ecdbd3b4d7a2fc8f35108a001bb82a6dbaf4c244d124d0368a7",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-047__recovery-stance-desk-duty__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-047__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
+  },
+  "DDB-KAT-CORE-048": {
+    "fingerprint": "68f49c1bc05304fc1fe0d8e35a3e8b2571e0d86da50b418909d8f952bf235eba",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-048__red-stamp-graduation__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 197.265625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-048__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 197.265625
+    }
+  },
+  "DDB-KAT-CORE-049": {
+    "fingerprint": "846cae470c65277262b391a490c91ee9cd23f1294f9c497b16679257d227d1ce",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-049__saifa-unpick-the-binder__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 211.875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-049__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 211.875
+    }
+  },
+  "DDB-KAT-CORE-050": {
+    "fingerprint": "57d5a8e7ea8fac8963ee17fb00e1cd1373e3c90ef1aa3bea036ebf3081b875c1",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-050__sanchin-lock-the-desk__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-050__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
+  },
+  "DDB-KAT-CORE-051": {
+    "fingerprint": "67fe85886c11b084739becb5a40563f9d314f1c3592210b369a266509bb53a44",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-051__second-wind-first-form__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-051__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
+  },
+  "DDB-KAT-CORE-052": {
+    "fingerprint": "a66675846e75f62023f48ae17398489a0808a089f2dbdf8263181aa59712149e",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-052__second-cup-centering__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-052__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
+  },
+  "DDB-KAT-CORE-053": {
+    "fingerprint": "85f8f7ad0a8e577693df79c5bcc103db904c9132f8b942cf9f1b2794bc96d771",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-053__seipai-browse-the-syllabus__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 186.46875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-053__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 186.46875
+    }
+  },
+  "DDB-KAT-CORE-054": {
+    "fingerprint": "d55df68cb6f74ae570be4d85d3131a22b6e4ff6167803a1b98cec1de4ce2df5e",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-054__seisan-count-the-bruises__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-054__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
   }
 }

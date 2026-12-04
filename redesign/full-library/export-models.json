@@ -61396,7 +61396,7 @@
       ],
       "triggerLabel": "YELL",
       "limitLabel": "TURN OVER THE POCKET CHANGE / PLAY 1 PER TURN",
-      "artFile": "ddb-kat-core-045__art-v1.png",
+      "artFile": "ddb-kat-core-045__art-v2.png",
       "artBrief": "Alice holds a deep breathing pose while turning an absurdly long gi pocket inside out. One crumpled blank form and two small brass coins rest on a felt mat; a folded card peeks from the pocket bottom. Ivory, teal, rust paper, soft shadows, no numerals.",
       "artCastIds": [
         "ILL-ALICE"
@@ -61473,7 +61473,12 @@
       "parentReviewPending": false,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: approved adult Alice identity and costume, two connected arms/legs, long inverted accordion pocket, single folded page and exactly two brass coins.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-045__art-v2.png"
     },
     {
       "id": "PF-K046",
@@ -61498,7 +61503,7 @@
       ],
       "triggerLabel": "YELL",
       "limitLabel": "INSTALL WITH OPEN PALMS / PLAY 1 PER TURN",
-      "artFile": "ddb-kat-core-046__art-v1.png",
+      "artFile": "ddb-kat-core-046__art-v2.png",
       "artBrief": "Bob solemnly wears a newly assembled tiny desk gadget as a Head attachment while presenting both empty palms to an empty seminar room. Two clean sheets descend onto the palms. Brick red, navy, ivory paper and teal felt, broad soft shadows, no text.",
       "artCastIds": [
         "ILL-BOB"
@@ -61588,7 +61593,12 @@
       "parentReviewPending": false,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: approved adult Bob identity and scale, two empty palms, two descending sheets and intact head-slot paper gadget.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-046__art-v2.png"
     },
     {
       "id": "PF-K047",
@@ -61613,7 +61623,7 @@
       ],
       "triggerLabel": "YELL",
       "limitLabel": "RECOVER ON DESK DUTY / PLAY 1 PER TURN",
-      "artFile": "ddb-kat-core-047__art-v1.png",
+      "artFile": "ddb-kat-core-047__art-v2.png",
       "artBrief": "Bob sits in a rolling office chair in a dignified recovery stance. One clean sheet waits on a desk-duty cushion and a padded Weapon hangs out of reach. Existing red, navy, ivory paper and felt; no injury or text.",
       "artCastIds": [
         "ILL-BOB"
@@ -61690,12 +61700,17 @@
         "Unverified schema extensions requiring explicit implementation and tests: choice.restrictActions; restrictActions."
       ],
       "artMode": "scene",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
       "parentReviewPending": false,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: approved Bob identity, two connected hands resting on knees and both feet visible, complete rolling chair, one clean lesson sheet and inaccessible padded mitt.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-047__art-v2.png"
     },
     {
       "id": "PF-K048",
@@ -61721,7 +61736,7 @@
       ],
       "triggerLabel": "YELL",
       "limitLabel": "GRADUATE A COMPLETE SEQUENCE / PLAY 1 PER TURN",
-      "artFile": "ddb-kat-core-048__art-v1.png",
+      "artFile": "ddb-kat-core-048__art-v2.png",
       "artBrief": "Alice stamps a blank graduation folder after three practice props have fallen beside the square dummy. Two clean sheets and one brass disk emerge; one creased attachment waits at the dummy for the next lesson. Teal, ivory, rust and felt, no letters.",
       "artCastIds": [
         "ILL-ALICE",
@@ -61815,12 +61830,17 @@
         "Unverified schema extensions requiring explicit implementation and tests: choice.registerFiniteEffect; registerFiniteEffect."
       ],
       "artMode": "scene",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
       "parentReviewPending": false,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: approved Alice and dummy identities, two connected hands performing the stamp action, two lesson sheets, single brass disk and visibly creased dummy attachment; complete props and framing.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-048__art-v2.png"
     },
     {
       "id": "PF-K049",
@@ -61845,7 +61865,7 @@
       ],
       "triggerLabel": "YELL",
       "limitLabel": "UNPICK ONE ARMOR PANEL / PLAY 1 PER TURN",
-      "artFile": "ddb-kat-core-049__art-v1.png",
+      "artFile": "ddb-kat-core-049__art-v2.png",
       "artBrief": "Bob carefully opens one oversized binder ring on the square dummy's Chest folder armor, letting that single panel hang harmlessly aside while all other panels remain fastened. Red gi, navy tool pouch, ivory layered paper and strong soft shadows; no text.",
       "artCastIds": [
         "ILL-BOB",
@@ -61947,7 +61967,12 @@
       "parentReviewPending": false,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: exact Bob/dummy identity, one binder ring opens one chest panel, discard sheet/out-tray and fresh sheet are clear, two connected arms/legs and complete framing.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-049__art-v2.png"
     },
     {
       "id": "PF-K050",
@@ -61972,7 +61997,7 @@
       ],
       "triggerLabel": "YELL",
       "limitLabel": "FILE THE FIST; LOCK THE DESK / PLAY 1 PER TURN",
-      "artFile": "ddb-kat-core-050__art-v1.png",
+      "artFile": "ddb-kat-core-050__art-v3.png",
       "artBrief": "The anonymous form roots behind a paper desk and files one padded attack mitt in a locked drawer. Three separate translucent buffer folds line the desk edge. Ivory body, slate joints, teal felt and a rust lock; no meter or writing.",
       "artCastIds": [
         "ILL-FORM"
@@ -62062,12 +62087,17 @@
         "Unverified schema extensions requiring explicit implementation and tests: choice.restrictActions; restrictActions."
       ],
       "artMode": "instruction",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
       "parentReviewPending": false,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: anonymous form is fully faceless again; original desk, rooted stance, three buffer folds, mitt and connected hands/feet preserved. Corrects unwanted eyes in held v2.",
+      "artSource": "included image_gen precise reference correction",
+      "artVersion": "ddb-kat-core-050__art-v3.png"
     },
     {
       "id": "PF-K051",
@@ -62092,7 +62122,7 @@
       ],
       "triggerLabel": "YELL",
       "limitLabel": "REFILL AT HALF STRENGTH / PLAY 1 PER TURN",
-      "artFile": "ddb-kat-core-051__art-v1.png",
+      "artFile": "ddb-kat-core-051__art-v2.png",
       "artBrief": "Alice catches her breath with a plain paper fan that lifts two clean drill sheets from a floor-level in-tray. A sagging cushion springs halfway upright beneath her heel. Ivory and teal paper, rust sash, tactile felt, heavy soft shadows, no gauges or text.",
       "artCastIds": [
         "ILL-ALICE"
@@ -62182,7 +62212,12 @@
       "parentReviewPending": false,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: exact adult Alice identity and costume, controlled breathing pose, two connected hands, two fresh drill sheets, paper fan and locally compressed cushion, complete feet/props.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-051__art-v2.png"
     },
     {
       "id": "PF-K052",
@@ -62207,7 +62242,7 @@
       ],
       "triggerLabel": "YELL",
       "limitLabel": "POUR THE SECOND CUP / PLAY 1 PER TURN",
-      "artFile": "ddb-kat-core-052__art-v1.png",
+      "artFile": "ddb-kat-core-052__art-v2.png",
       "artBrief": "Bob balances two plain mugs in a centered stance. Two clean sheets steam from one mug while an optional discarded sheet catches one warm spill headed toward an empty paper target. Red, navy, ivory and felt; no injury or lettering.",
       "artCastIds": [
         "ILL-BOB"
@@ -62286,16 +62321,21 @@
         "Optional payment is chosen only after the two real draws resolve."
       ],
       "artMode": "scene",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
       "parentReviewPending": false,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: exact adult Bob identity and two complete connected hands holding two mugs, two paper-steam sheets and an optional warm spill onto a separate discarded sheet by an empty target; alpha edges are clear.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-052__art-v2.png"
     },
     {
       "id": "PF-K053",
-      "artFile": "ddb-kat-core-053__art-v1.png",
+      "artFile": "ddb-kat-core-053__art-v2.png",
       "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
       "sourceCatalogId": "DDB-KAT-CORE-053",
       "name": "Seipai: Browse the Syllabus",
@@ -62394,11 +62434,16 @@
         "Explicit effect programs are implementation specifications, not runtime certification.",
         "replaceComboAttemptReveal needs the real Ascend learning transaction and the normal known-Combo replacement rule. It is neither draw nor a Market acquisition."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: fully faceless anonymous form, two connected arms and feet, three separate rolled syllabi and two empty holders, one selected roll and complete enrollment desk.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-053__art-v2.png"
     },
     {
       "id": "PF-K054",
-      "artFile": "ddb-kat-core-054__art-v1.png",
+      "artFile": "ddb-kat-core-054__art-v2.png",
       "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
       "sourceCatalogId": "DDB-KAT-CORE-054",
       "name": "Seisan: Count the Bruises",
@@ -62518,7 +62563,12 @@
         "Explicit effect programs are implementation specifications, not runtime certification.",
         "activeFighterHitSinceLastOwnHide needs physical-fighter damage history; status HP loss cannot set it."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: exact adult Bob identity, tiny abacus, two connected hands, harmless dented training pads and two lesson sheets; all alpha edges are clear.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-054__art-v2.png"
     },
     {
       "id": "PF-K055",

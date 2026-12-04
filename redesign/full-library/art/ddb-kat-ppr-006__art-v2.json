@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-KAT-PPR-006",
+  "file": "ddb-kat-ppr-006__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-7e3b32fc-b553-439f-bceb-c32dc44f3d31.png",
+  "prompt": "Use case: identity-preserve. Keep exact anonymous ivory folded-paper martial artist, rust joints and slate shin plates. The head is entirely BLANK FACELESS paper: no eyes, nose, mouth, marks or expression. Remove bellows/target. An open broad BLANK ivory ledger rests on a tiny low teal reading stand in front of the form. THREE actual blank paper tabs fan out from its pages. The form holds BOTH open palms below the ledger: a heavy ivory envelope with exactly TWO visible blank brass disks settles in ONE hand; ONE fresh loose blank sheet settles in the OTHER. Exactly two connected arms/hands and two legs/feet, full body and ledger. Focus-value joke through physical weight, no currency symbols or numbers. Tactile layered cut-paper/felt, exact established adult angular proportions and identities, muted ivory/teal/rust/navy, crisp folds and heavy localized soft shadows. Complete compact 4:3 transparent-alpha cutout, full props/figures with margins. No room, decorative broad mat/stage, glow, writing, numbers, UI, extra limbs, chibi/toy or plastic.",
+  "references": [
+    "redesign/full-library/art/ddb-kat-core-007__art-v2.png"
+  ],
+  "generator": "included image_gen reference edit",
+  "inspection": "Pass: fully faceless anonymous form, two connected open hands, two brass disks on the envelope, single fresh page, three ledger tabs and complete stand/feet.",
+  "publicationGate": "Inspected; register after235checkpoint is saved."
+}

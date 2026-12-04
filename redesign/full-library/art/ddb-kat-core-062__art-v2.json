@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-KAT-CORE-062",
+  "file": "ddb-kat-core-062__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-7e420029-6a1b-4529-a18c-091536b58c69.png",
+  "prompt": "Use case: identity-preserve. Preserve exact anonymous ivory folded-paper form, rust joints and slate shin plates. Its oval head is completely BLANK FACELESS ivory: absolutely no eyes, nose, mouth or facial marks. Remove bellows/target and repose it seated cross-legged in calm dignified rest. A long intact padded office-tool STAFF with TWO separate rust-bound hand grips rests across its knees, both connected mitten-like hands lightly resting at the grips. Exactly ONE clean blank ivory sheet balances above EACH grip, two sheets total. Staff remains whole and physically supported. Complete form, folded legs and staff, no broad cushion or base. Tactile layered cut-paper/felt, exact established adult angular proportions and paper construction, muted ivory/teal/rust/navy, crisp folds and heavy localized soft shadows. Complete compact 4:3 transparent-alpha cutout, whole bodies/props with margins. No broad mat/stage, room, glow, text, numbers, UI, extra limbs, chibi/toy/plastic.",
+  "references": [
+    "redesign/full-library/art/ddb-kat-core-007__art-v2.png"
+  ],
+  "generator": "included image_gen reference edit",
+  "inspection": "Pass: completely faceless folded-paper form, two connected mitten hands, intact two-grip padded staff across crossed legs and exactly two blank sheets, no broad stage.",
+  "publicationGate": "Inspected; do not register until the235checkpoint has finished."
+}

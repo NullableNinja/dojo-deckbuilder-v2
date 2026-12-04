@@ -1,0 +1,11 @@
+{
+  "catalogId": "DDB-KAT-CORE-053",
+  "file": "ddb-kat-core-053__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-1ef4e180-e441-4af0-b320-e9337f3dcbea.png",
+  "prompt": "Use case: identity-preserve. Keep exact faceless ivory folded-paper martial-artist form with slate shin plates and rust joints. Remove old bellows and target. At a low teal enrollment desk, the form's left hand presents THREE separate blank rolled ivory syllabi in a fan, its right hand SELECTS just one roll with a precise two-finger gesture. Two EMPTY upright syllabus holders stand beside the desk, visibly separate from the three rolls. Selection-through-office-enrollment gag. Exactly two connected arms/hands and two legs/feet, full figure. No additional floating rolls or face. Preserve adult angular body proportions and established identity/material construction; tactile layered cut-paper/felt, muted ivory/teal/rust/navy, crisp folds and heavy localized soft shadows. Complete compact 4:3 transparent-alpha cutout with whole figures/props. No broad base/stage, room, text, numbers, UI, extra limbs, chibi/toy or glossy plastic.",
+  "references": [
+    "redesign/full-library/art/ddb-kat-core-007__art-v2.png"
+  ],
+  "generator": "included image_gen reference edit",
+  "inspection": "Pass: fully faceless anonymous form, two connected arms and feet, three separate rolled syllabi and two empty holders, one selected roll and complete enrollment desk."
+}

@@ -2284,6 +2284,106 @@
       "retained": false
     },
     {
+      "catalogId": "DDB-KAT-CORE-045",
+      "name": "Pocket-Change Breathing",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-045__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-045.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-045.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-045__pocket-change-breathing__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-046",
+      "name": "Provisional Equipment Seminar",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-046__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-046.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-046.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-046__provisional-equipment-seminar__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-047",
+      "name": "Recovery Stance: Desk Duty",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-047__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-047.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-047.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-047__recovery-stance-desk-duty__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-048",
+      "name": "Red-Stamp Graduation",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-048__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-048.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-048.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-048__red-stamp-graduation__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-049",
+      "name": "Saifa: Unpick the Binder",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-049__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-049.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-049.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-049__saifa-unpick-the-binder__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-050",
+      "name": "Sanchin: Lock the Desk",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-050__art-v3.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-050.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-050.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-050__sanchin-lock-the-desk__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-051",
+      "name": "Second Wind, First Form",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-051__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-051.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-051.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-051__second-wind-first-form__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-052",
+      "name": "Second-Cup Centering",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-052__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-052.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-052.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-052__second-cup-centering__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-053",
+      "name": "Seipai: Browse the Syllabus",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-053__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-053.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-053.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-053__seipai-browse-the-syllabus__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-054",
+      "name": "Seisan: Count the Bruises",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-054__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-054.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-054.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-054__seisan-count-the-bruises__new.png",
+      "retained": false
+    },
+    {
       "catalogId": "DDB-WPN-CORE-001",
       "name": "Desktop Guillotine",
       "category": "Weapon",

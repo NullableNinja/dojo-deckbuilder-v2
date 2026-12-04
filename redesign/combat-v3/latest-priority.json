@@ -28,8 +28,8 @@
     "compiledRedesigns": 5,
     "unsupportedRedesigns": 589,
     "retainedCanonicalRuntimeRecords": 52,
-    "currentIllustrations": 225,
-    "matchingProposedPngs": 225,
+    "currentIllustrations": 235,
+    "matchingProposedPngs": 235,
     "fullDigitalPlaytestReady": false
   },
   "nextPriority": "Finish the remaining Kata illustrations, saving independent 1536x1152 RGBA art, matching fronts/comparisons and compatible JSON asset links. Preserve all existing gameplay fields and locked fighters.",
@@ -57,8 +57,8 @@
   },
   "runtimeImplementationOwner": "Claude, as confirmed by the user on 2026-12-03",
   "lastPublishedArtwork": {
-    "currentArt": 215,
-    "commit": "cfec4ecd033972714ceb99e173380dc6f49039d5",
+    "currentArt": 225,
+    "commit": "96ab7b1cc12116e902c3c404ad1fb349a588261d",
     "branch": "main"
   }
 }
