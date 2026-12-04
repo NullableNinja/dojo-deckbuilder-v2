@@ -1,0 +1,83 @@
+// LD-01: projects the Living Dojo narrative package (redesign/reference-inputs/.../personnel-v6/roster.json, the
+// single narrative source) into the small files the site loads: an index for the Personnel cabinet, one dossier
+// per fighter (loaded only when its file is opened), and the investigation archive. It keeps IDs stable, drops
+// production-only fields (art prompts, coverage, evidence paths), filters junior pair material to junior-safe
+// records, and only links cards that exist in the canonical catalog under the hinted name. Re-run after the
+// roster changes:  node scripts/project-living-dojo.mjs [path/to/personnel-v6]
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const source = process.argv[2] ?? "redesign/reference-inputs/2026-12-02/personnel-v6";
+const out = "app/data/living-dojo";
+const rosterText = readFileSync(join(source, "roster.json"), "utf8");
+const roster = JSON.parse(rosterText);
+if (roster.schemaVersion !== 6) throw new Error(`Living Dojo projection expects roster schemaVersion 6, found ${roster.schemaVersion}`);
+const read = (name) => JSON.parse(readFileSync(join(source, name), "utf8"));
+const caseFiles = read("case-files.json").caseFiles;
+const incidents = read("incidents.json").incidents;
+const supporting = read("supporting-cast.json").supportingCast;
+const contract = roster.runtimeContract ?? read("runtime-contract.json");
+const cards = JSON.parse(readFileSync("app/data/cards.json", "utf8")).cards;
+const cardById = new Map(cards.map((card) => [card.catalogId, card]));
+const names = new Map(roster.fighters.map((fighter) => [fighter.id, fighter.name]));
+const junior = new Set(contract.audiencePolicy?.juniorFighterIds ?? []);
+const delivery = contract.audiencePolicy?.delivery ?? {};
+
+const beat = ({ id, kind, text, speakerId, delivery: how }) => ({ id, kind, text, speakerId: speakerId ?? null, delivery: how ?? (speakerId ? delivery[speakerId] ?? "spoken" : "narrator_caption") });
+const scene = (value) => value ? { id: value.id, beats: (value.beats ?? []).map(beat) } : null;
+const pairSafe = (fighters, audience) => !fighters.some((id) => junior.has(id)) || audience === "junior_safe";
+
+function cardLore(fighter) {
+  return (fighter.cardLoreLinks ?? []).flatMap((link) => {
+    const card = cardById.get(link.cardCatalogId);
+    if (!card) return [];
+    if (link.cardNameHint && !card.name.toLowerCase().includes(String(link.cardNameHint).toLowerCase())) return [];
+    return [{ id: link.id, cardCatalogId: link.cardCatalogId, cardName: card.name, relationship: link.relationship, lore: link.lore }];
+  });
+}
+
+function dossier(fighter) {
+  const bio = fighter.biography ?? {};
+  const campaign = fighter.campaign;
+  return {
+    schemaVersion: 6, id: fighter.id, name: fighter.name, delivery: delivery[fighter.id] ?? "spoken", junior: junior.has(fighter.id),
+    biography: { origin: bio.origin, innerLife: bio.innerLife, offMat: bio.offMat, motivation: bio.motivation, flaw: bio.flaw, speechPattern: bio.speechPattern, signatureConcept: bio.signatureConcept, arcTitle: bio.arcTitle, campaignArc: bio.campaignArc },
+    profile: { public: fighter.personalProfile?.public ?? {}, classified: (fighter.personalProfile?.classified ?? []).map(({ id, classification, unlock, text }) => ({ id, classification, unlock, text })), voiceGuide: fighter.personalProfile?.voiceGuide },
+    relationships: (fighter.relationships ?? []).map(({ id, type, title, sharedHistory, intensity, targetId, conversationIds }) => ({ id, type, title, sharedHistory, intensity, targetId, targetName: names.get(targetId) ?? targetId, conversationIds: conversationIds ?? [] })),
+    conversations: (fighter.authoredConversations ?? []).filter((talk) => !talk.spoiler && pairSafe(talk.fighters, talk.audience)).map(({ id, relationshipId, fighters, context, variant, turns }) => ({ id, relationshipId, fighters, context, variant, turns: turns.map(({ speakerId, text, delivery: how }) => ({ speakerId, text, delivery: how })) })),
+    sayings: (fighter.dialogue ?? []).filter((line) => !line.spoiler && ["philosophy", "lore", "rare"].includes(line.context)).map(({ id, context, text }) => ({ id, context, text })),
+    campaign: campaign ? {
+      id: campaign.id, title: campaign.title, format: campaign.format,
+      template: campaign.presentation?.templateId ?? "standard", style: campaign.presentation?.style, intertitles: campaign.presentation?.intertitles ?? {},
+      opening: scene(campaign.openingScene), ending: scene(campaign.endingScene),
+      nodes: campaign.nodes.map((node) => ({ id: node.id, order: node.order, title: node.title, opponentId: node.opponentId, opponentName: names.get(node.opponentId) ?? node.opponentId, requiresNode: node.requiresNode, scene: node.scene,
+        preMatch: (node.script?.preMatch ?? []).map(beat), victory: (node.script?.victory ?? []).map(beat), defeat: (node.script?.defeat ?? []).map(beat) })),
+      postCredits: campaign.postCredits ? { id: campaign.postCredits.id, beats: campaign.postCredits.beats.map(beat), relatedCaseFileIds: campaign.postCredits.relatedCaseFileIds ?? [] } : null,
+    } : null,
+    caseFileIds: fighter.caseFileIds ?? [], incidentIds: fighter.incidentIds ?? [], cardLore: cardLore(fighter),
+  };
+}
+
+const digest = createHash("sha256").update(rosterText).digest("hex");
+rmSync(out, { recursive: true, force: true });
+mkdirSync(join(out, "fighters"), { recursive: true });
+const write = (path, value) => writeFileSync(join(out, path), `${JSON.stringify(value)}\n`);
+
+const index = roster.fighters.map((fighter) => ({ id: fighter.id, name: fighter.name, arcTitle: fighter.biography?.arcTitle, motivation: fighter.biography?.motivation, campaignTitle: fighter.campaign?.title ?? null, nodes: fighter.campaign?.nodes.length ?? 0, relationships: fighter.relationships?.length ?? 0, caseFileIds: fighter.caseFileIds ?? [] }));
+for (const fighter of roster.fighters) write(`fighters/${fighter.id}.json`, dossier(fighter));
+const incidentById = new Map(incidents.map((incident) => [incident.id, incident]));
+const archive = caseFiles.map((file) => {
+  const incident = incidentById.get(file.incidentId);
+  return { id: file.id, title: file.title, fighters: file.fighters, unlock: file.unlock, partialReveal: file.partialReveal,
+    teaser: incident?.establishedCore ?? "", evidence: incident?.proposedEvidence ?? file.reward?.artifactDescription ?? "",
+    evidenceNodes: file.evidenceNodes.map(({ fighterId, nodeId, title, evidence }) => ({ fighterId, nodeId, title, evidence })),
+    witnessAccounts: (incident?.witnessAccounts ?? []).map(({ id, fighterId, text }) => ({ id, fighterId, text })),
+    unresolved: incident?.unresolved ?? [],
+    report: { title: file.reward?.documentTitle ?? file.title, body: file.reward?.documentBody ?? [], summary: file.reward?.text ?? "" } };
+});
+write("index.json", { schemaVersion: 6, source: "roster.json", sha256: digest, world: { title: roster.world?.title, premise: roster.world?.premise }, fighters: index });
+write("archive.json", { schemaVersion: 6, sha256: digest, caseFiles: archive, supportingCast: supporting.map(({ id, name, role, personality, sample }) => ({ id, name, role, personality, sample })) });
+const lore = roster.fighters.reduce((sum, fighter) => sum + cardLore(fighter).length, 0);
+const proposed = roster.fighters.reduce((sum, fighter) => sum + (fighter.cardLoreLinks?.length ?? 0), 0);
+console.log(`Living Dojo: ${roster.fighters.length} dossiers, ${archive.length} case files, ${lore}/${proposed} card lore links verified against the catalog. roster sha256 ${digest.slice(0, 12)}`);
