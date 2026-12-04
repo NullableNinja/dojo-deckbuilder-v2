@@ -1,10 +1,11 @@
 {
   "schemaVersion": 1,
-  "description": "The Field Test: a roguelite run on the real engine. Three floors of stops, one bout or choice at a time; your deck, HP and perks carry between bouts. Lose a bout and the run ends. Early floors field weaker opponents; a win patches up half the HP you lost, and each new floor starts at full HP. Presentation and run bookkeeping only: every bout is a normal Quick Duel set up with an engine position.",
+  "description": "The Field Test: a roguelite run on the real engine. Six floors of stops, one bout or choice at a time; your deck, HP and perks carry between bouts. One Spare Uniform per run: the first knockout sends you back into that bout at half HP; the next one ends the run. Early floors field weaker opponents; a win patches up half the HP you lost, and each new floor starts at full HP. Presentation and run bookkeeping only: every bout is a normal Quick Duel set up with an engine position.",
   "floors": [
     {
       "id": "mailroom",
       "name": "The Mailroom",
+      "intro": "Day one. Your badge photo is still printing. Someone in the sorting bay wants to test the new hire.",
       "stops": [
         "bout",
         "boon",
@@ -13,12 +14,43 @@
         "boss"
       ],
       "difficulty": "student",
-      "bossHpBonus": 4,
-      "opponentHp": 15
+      "opponentHp": 14,
+      "bossHpBonus": 4
+    },
+    {
+      "id": "copy-room",
+      "name": "The Copy Room",
+      "intro": "Toner in the air, a jam in tray two, and a line of people who were here first.",
+      "stops": [
+        "boon",
+        "bout",
+        "bout",
+        "infirmary",
+        "boss"
+      ],
+      "difficulty": "student",
+      "opponentHp": 16,
+      "bossHpBonus": 4
     },
     {
       "id": "open-plan",
       "name": "The Open-Plan Office",
+      "intro": "No walls, no doors, no privacy. Every desk can see you coming.",
+      "stops": [
+        "bout",
+        "boon",
+        "bout",
+        "supply",
+        "boss"
+      ],
+      "difficulty": "certified",
+      "opponentHp": 18,
+      "bossHpBonus": 6
+    },
+    {
+      "id": "human-resources",
+      "name": "Human Resources",
+      "intro": "Please take a number. Your complaint has been filed against you.",
       "stops": [
         "boon",
         "bout",
@@ -28,12 +60,13 @@
         "boss"
       ],
       "difficulty": "certified",
-      "bossHpBonus": 6,
-      "opponentHp": 20
+      "opponentHp": 20,
+      "bossHpBonus": 6
     },
     {
-      "id": "executive",
-      "name": "The Executive Floor",
+      "id": "server-room",
+      "name": "The Server Room",
+      "intro": "Cold air, blinking lights, and a sign that says 'Authorized Fighters Only'.",
       "stops": [
         "supply",
         "bout",
@@ -43,8 +76,24 @@
         "boss"
       ],
       "difficulty": "master",
-      "bossHpBonus": 8,
-      "opponentHp": 24
+      "opponentHp": 22,
+      "bossHpBonus": 8
+    },
+    {
+      "id": "executive",
+      "name": "The Executive Floor",
+      "intro": "Carpet you can sink into. A corner office at the end of the hall. They have been expecting you.",
+      "stops": [
+        "boon",
+        "bout",
+        "supply",
+        "bout",
+        "infirmary",
+        "boss"
+      ],
+      "difficulty": "master",
+      "opponentHp": 24,
+      "bossHpBonus": 10
     }
   ],
   "startingHp": 25,
@@ -80,14 +129,14 @@
       "name": "Pep Talk",
       "text": "Start every bout with +1 Focus.",
       "weight": 1,
-      "max": 3
+      "max": 4
     },
     {
       "id": "gear-up",
       "name": "Locker Key",
       "text": "Start every bout with this Equipment already equipped.",
       "weight": 1,
-      "max": 2
+      "max": 3
     }
   ],
   "flavor": {
@@ -111,9 +160,11 @@
     ],
     "boss": [
       "The floor manager is waiting.",
-      "A corner office. The door says 'Knock, then regret it'."
+      "A corner office. The door says 'Knock, then regret it'.",
+      "The floor supervisor cracks their knuckles. Then their neck. Then a ruler."
     ]
   },
   "winHealShareOfLost": 0.5,
-  "newFloorFullHeal": true
+  "newFloorFullHeal": true,
+  "spareUniforms": 1
 }

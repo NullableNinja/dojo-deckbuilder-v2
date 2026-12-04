@@ -70,6 +70,7 @@ function Kit({ run }: { run: FieldRun }) {
     </div>
     <div className="field-hp" aria-label={`${run.hp} of ${run.maxHp} HP`}><span>HP</span><b>{run.hp}</b><small>/ {run.maxHp}</small><i style={{ width: `${(run.hp / run.maxHp) * 100}%` }} aria-hidden="true" /></div>
     <dl className="field-perks">
+      <div><dt>Spare Uniform</dt><dd>{run.spares ? `${run.spares} packed: your next knockout sends you back in at half HP` : "None left: the next knockout ends the run"}</dd></div>
       {run.focus > 0 && <div><dt>Pep Talk</dt><dd>+{run.focus} Focus at the start of each bout</dd></div>}
       {run.equipment.length > 0 && <div><dt>Locker</dt><dd>{run.equipment.map(cardName).join(", ")}</dd></div>}
       {run.added.length > 0 && <div><dt>Added to deck</dt><dd>{run.added.map(cardName).join(", ")}</dd></div>}
@@ -129,6 +130,7 @@ export function FieldTestPage() {
   const fileReport = () => {
     if (!run || !report) return;
     save(recordBout(run, { stop: run.stop, won: report.won, hpAfter: report.hpAfter, opponentId: boutSetup(run).opponentId, auto: true }));
+    setReport(null);
   };
 
   return <main className="page-shell shell field-page" aria-labelledby="field-title">
@@ -136,7 +138,7 @@ export function FieldTestPage() {
       <div>
         <span className="eyebrow">Department of Competitive Safety · probation exercise</span>
         <h1 id="field-title">The Field Test</h1>
-        <p>A run through three floors, one stop at a time. Bouts play in a blink on auto, or you can fight them yourself. Pick one of three finds between bouts. Your HP and your deck carry: a win patches up half of what you lost, and each new floor starts fresh. Lose once and the test is over.</p>
+        <p>A run through six floors, one stop at a time. Bouts play in a blink on auto, or you can fight them yourself. Pick one of three finds between bouts. Your HP and your deck carry: a win patches up half of what you lost, and each new floor starts fresh. You pack one Spare Uniform: the first knockout sends you back in at half HP, the second ends the test.</p>
       </div>
       <dl className="field-best"><div><dt>Furthest floor reached</dt><dd>{saved.best.floors}/{FLOORS.length}</dd></div><div><dt>Most bouts won</dt><dd>{saved.best.wins}</dd></div><div><dt>Runs passed</dt><dd>{saved.best.runsWon}</dd></div></dl>
     </header>
@@ -151,6 +153,7 @@ export function FieldTestPage() {
         {run.status === "lost" && <div className="field-end is-lost"><span className="field-stamp">Failed</span><h2>The run ends on {FLOORS[STOPS[run.stop]?.floor ?? 0].name}.</h2><p>{run.bouts.filter((bout) => bout.won).length} bouts won. Every run starts fresh with a new floor plan.</p><button type="button" className="button primary" onClick={() => save(null)}>Try again</button></div>}
         {run.status === "active" && stop && <>
           <span className="eyebrow">{FLOORS[stop.floor].name} · stop {run.stop + 1} of {STOPS.length} · {STOP_LABEL[stop.kind]}</span>
+          {stop.index === 0 && FLOORS[stop.floor].intro && <p className="field-floor-intro"><b>{FLOORS[stop.floor].name}.</b> {FLOORS[stop.floor].intro}</p>}
           <p className="field-flavor">{flavorFor(run)}</p>
           {(stop.kind === "bout" || stop.kind === "boss") && (() => {
             const setup = boutSetup(run);
@@ -168,7 +171,7 @@ export function FieldTestPage() {
                 <span className="field-stamp">{report.won ? "Won" : "Lost"}</span>
                 <p>{report.won ? `Won in ${report.rounds} rounds with ${report.hpAfter} HP left.` : `Knocked out in round ${report.rounds}.`}</p>
                 {report.lines.length > 0 && <ul>{report.lines.map((line) => <li key={line}>{line}</li>)}</ul>}
-                <button type="button" className="button primary" onClick={fileReport}>{report.won ? "Continue" : "See the result"}</button>
+                <button type="button" className="button primary" onClick={fileReport}>{report.won ? "Continue" : run.spares ? "Change into the Spare Uniform" : "See the result"}</button>
               </div>}
             </div>;
           })()}

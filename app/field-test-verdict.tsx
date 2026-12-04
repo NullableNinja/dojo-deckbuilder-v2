@@ -5,18 +5,18 @@ import { readFieldTest, recordBout, writeFieldTest } from "./field-test";
 import { navigate } from "./routing";
 
 export function FieldTestVerdict({ eventId, opponentId, won, hpAfter }: { eventId: string; opponentId: string; won: boolean; hpAfter: number }) {
-  const [runId, stopText] = eventId.split(":");
+  const [runId, stopText, attemptText] = eventId.split(":");
   const stop = Number(stopText);
-  const [filed, setFiled] = useState<"won" | "lost" | "over" | "stale" | null>(null);
+  const [filed, setFiled] = useState<"won" | "lost" | "over" | "spare" | "stale" | null>(null);
   useEffect(() => {
     const { run } = readFieldTest();
     if (!run || run.id !== runId) { setFiled("stale"); return; }
-    const next = recordBout(run, { stop, won, hpAfter, opponentId, auto: false });
+    const next = recordBout(run, { stop, won, hpAfter, opponentId, auto: false, attempt: Number(attemptText ?? 0) });
     if (next !== run) writeFieldTest(next);
-    setFiled(next.status === "won" ? "over" : next.status === "lost" ? "lost" : won ? "won" : "lost");
+    setFiled(next.status === "won" ? "over" : next.status === "lost" ? "lost" : won ? "won" : "spare");
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   if (!filed || filed === "stale") return null;
-  const copy = filed === "over" ? "The Executive Floor is cleared. The run is won." : filed === "won" ? "Bout won. Your HP carries to the next stop, with a little patching up." : "The run ends here. Every run starts fresh, with a new floor plan.";
+  const copy = filed === "spare" ? "Knocked out, but you packed a Spare Uniform. You are back on your feet at half HP for another go at this bout." : filed === "over" ? "The Executive Floor is cleared. The run is won." : filed === "won" ? "Bout won. Your HP carries to the next stop, with a little patching up." : "The run ends here. Every run starts fresh, with a new floor plan.";
   return <section className="field-verdict" aria-label="Field Test">
     <span className="eyebrow">Field Test</span>
     <p>{copy}</p>

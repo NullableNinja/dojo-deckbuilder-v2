@@ -1,5 +1,5 @@
 // The Field Test (content/field-test.json): a roguelite run in the spirit of a quick, one-stop-at-a-time adventure.
-// Three floors of stops. A bout is a normal Quick Duel started from an engine position (engine/positions.mjs) that
+// Six floors of stops. A bout is a normal Quick Duel started from an engine position (engine/positions.mjs) that
 // carries the run: HP, Max HP, cards added and shredded, start-of-bout Focus and Equipment. Between bouts you pick
 // one of three boons. Lose a bout and the run is over; clear the third floor's boss and the run is won.
 // Pure bookkeeping, seeded from the run's own seed (engine/rng.mjs), so a run replays the same offers. No new rules.
@@ -13,12 +13,14 @@ type SeededRng = { next(): number; pick<T>(array: T[]): T | undefined };
 export type StopKind = "bout" | "boon" | "supply" | "infirmary" | "boss";
 export type Boon = { id: string; name: string; text: string; weight: number; max?: number };
 export type Offer = { boon: string; catalogId?: string; label: string; text: string };
-export type BoutRecord = { stop: number; opponentId: string; won: boolean; hpAfter: number; auto: boolean };
+export type BoutRecord = { stop: number; opponentId: string; won: boolean; hpAfter: number; auto: boolean; attempt?: number };
 export type FieldRun = {
   version: 1; id: string; seed: number; fighterId: string; startedAt: string;
   stop: number; hp: number; maxHp: number;
   added: string[]; removed: string[]; focus: number; equipment: string[];
   bouts: BoutRecord[]; picks: string[]; status: "active" | "won" | "lost";
+  /** Spare Uniforms left: a knockout spends one and retries the bout at half HP (content/field-test.json). */
+  spares?: number;
 };
 
 type Card = { catalogId: string; name: string; cardType: string; subtype: string; deck: string; fpCost?: number | string | null; rulesText?: string };
@@ -28,7 +30,7 @@ const MARKET = CARDS.filter((card) => card.deck === "Technique Deck" || card.dec
 const EQUIPMENT = MARKET.filter((card) => ["Weapon", "Gear", "Defense Equipment"].includes(card.subtype));
 const FIGHTERS = CARDS.filter((card) => card.cardType === "Character").map((card) => card.catalogId);
 export const BOONS = config.boons as Boon[];
-export const FLOORS = config.floors as { id: string; name: string; stops: StopKind[]; difficulty: string; opponentHp: number; bossHpBonus: number }[];
+export const FLOORS = config.floors as { id: string; name: string; intro?: string; stops: StopKind[]; difficulty: string; opponentHp: number; bossHpBonus: number }[];
 export const STOPS = FLOORS.flatMap((floor, floorIndex) => floor.stops.map((kind, index) => ({ kind, floor: floorIndex, index })));
 export const INFIRMARY_HEAL = config.infirmaryHeal;
 export const cardName = (catalogId: string) => BY_ID.get(catalogId)?.name ?? catalogId;
@@ -41,7 +43,7 @@ const rngFor = (run: Pick<FieldRun, "seed">, stop: number, salt = 0) => {
 };
 
 export function newRun(fighterId: string, seed: number, now = new Date().toISOString()): FieldRun {
-  return { version: 1, id: `field-${seed}`, seed, fighterId, startedAt: now, stop: 0, hp: config.startingHp, maxHp: config.startingHp, added: [], removed: [], focus: 0, equipment: [], bouts: [], picks: [], status: "active" };
+  return { version: 1, id: `field-${seed}`, seed, fighterId, startedAt: now, stop: 0, hp: config.startingHp, maxHp: config.startingHp, added: [], removed: [], focus: 0, equipment: [], bouts: [], picks: [], status: "active", spares: config.spareUniforms ?? 0 };
 }
 
 export const currentStop = (run: FieldRun) => STOPS[run.stop] ?? null;
@@ -135,7 +137,7 @@ export function boutSetup(run: FieldRun) {
   return {
     fighterId: run.fighterId,
     opponentId: opponentFor(run),
-    seed: (rngFor(run, run.stop, 3).next() * 2 ** 31) >>> 0 || 1,
+    seed: (rngFor(run, run.stop, 3 + run.bouts.filter((bout) => bout.stop === run.stop).length).next() * 2 ** 31) >>> 0 || 1,
     difficulty: floor.difficulty,
     position: {
       seats: [
@@ -143,14 +145,19 @@ export function boutSetup(run: FieldRun) {
         { maxHp: opponentHp, hp: opponentHp },
       ],
     },
-    event: { kind: "field-test", id: `${run.id}:${run.stop}` },
+    event: { kind: "field-test", id: `${run.id}:${run.stop}:${run.bouts.filter((bout) => bout.stop === run.stop).length}` },
   };
 }
 
 /** File a bout's result once. A win heals a little and moves on; a loss ends the run. */
-export function recordBout(run: FieldRun, { stop, won, hpAfter, opponentId, auto }: { stop: number; won: boolean; hpAfter: number; opponentId: string; auto: boolean }): FieldRun {
-  if (run.status !== "active" || stop !== run.stop || run.bouts.some((bout) => bout.stop === stop)) return run;
-  const bouts = [...run.bouts, { stop, opponentId, won, hpAfter, auto }];
+export function recordBout(run: FieldRun, { stop, won, hpAfter, opponentId, auto, attempt: filedAttempt }: { stop: number; won: boolean; hpAfter: number; opponentId: string; auto: boolean; attempt?: number }): FieldRun {
+  // A stop is filed once won; a lost attempt can be retried with a Spare Uniform.
+  if (run.status !== "active" || stop !== run.stop || run.bouts.some((bout) => bout.stop === stop && bout.won)) return run;
+  const attempt = run.bouts.filter((bout) => bout.stop === stop).length;
+  // A result screen that renders twice must not file the same attempt twice.
+  if (filedAttempt !== undefined && filedAttempt !== attempt) return run;
+  const bouts = [...run.bouts, { stop, opponentId, won, hpAfter, auto, attempt }];
+  if (!won && (run.spares ?? 0) > 0) return { ...run, bouts, spares: (run.spares ?? 0) - 1, hp: Math.ceil(run.maxHp / 2) };
   if (!won) return { ...run, bouts, hp: 0, status: "lost" };
   const left = Math.max(1, hpAfter);
   return advance({ ...run, bouts, hp: Math.min(run.maxHp, left + Math.ceil((run.hp - left) * config.winHealShareOfLost)) });

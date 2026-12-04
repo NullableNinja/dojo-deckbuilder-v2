@@ -7,9 +7,10 @@ import { EngineSession } from "../app/engine-session.ts";
 
 const FIGHTER = "DDB-CHR-CORE-001";
 
-test("a run is three floors of stops, ending in bosses, and replays the same offers from its seed", () => {
-  assert.equal(FLOORS.length, 3);
-  assert.deepEqual(FLOORS.map((floor) => floor.stops.at(-1)), ["boss", "boss", "boss"]);
+test("a run is six floors of stops, each ending in a boss, and replays the same offers from its seed", () => {
+  assert.equal(FLOORS.length, 6);
+  assert.ok(FLOORS.every((floor) => floor.stops.at(-1) === "boss"));
+  assert.equal(STOPS.filter((stop) => stop.kind === "bout" || stop.kind === "boss").length, 18);
   const run = { ...newRun(FIGHTER, 42), stop: STOPS.findIndex((stop) => stop.kind === "boon") };
   assert.deepEqual(offersFor(run), offersFor({ ...run }));
   assert.equal(offersFor(run).length, 3);
@@ -48,7 +49,12 @@ test("a bout is filed once: a win heals a little and moves on, a loss ends the r
   assert.equal(won.stop, 1);
   assert.equal(won.hp, 18, "half of the 14 HP lost comes back");
   assert.equal(recordBout(won, { stop: 0, won: false, hpAfter: 0, opponentId: "x", auto: true }), won, "the same bout is never filed twice");
-  const lost = recordBout(run, { stop: 0, won: false, hpAfter: 0, opponentId: "x", auto: false });
+  const spared = recordBout(run, { stop: 0, won: false, hpAfter: 0, opponentId: "x", auto: false, attempt: 0 });
+  assert.equal(spared.status, "active", "the Spare Uniform: the first knockout is not the end");
+  assert.deepEqual([spared.stop, spared.spares, spared.hp], [0, 0, 13], "same bout again, at half HP");
+  assert.equal(recordBout(spared, { stop: 0, won: false, hpAfter: 0, opponentId: "x", auto: false, attempt: 0 }), spared, "the same attempt is never filed twice");
+  assert.notEqual(boutSetup(spared).seed, boutSetup(run).seed, "a retry is a fresh shuffle");
+  const lost = recordBout(spared, { stop: 0, won: false, hpAfter: 0, opponentId: "x", auto: false, attempt: 1 });
   assert.equal(lost.status, "lost");
 });
 

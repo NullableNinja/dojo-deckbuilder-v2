@@ -81,3 +81,4 @@
 }
 @media (prefers-reduced-motion: reduce) { .field-stamp { animation: none; } .field-pick button, .field-offer { transition: none; } .field-pick button:hover, .field-offer:hover { transform: none; } }
 :root[data-motion="reduced"] .field-stamp { animation: none; }
+.field-floor-intro { margin: 8px 0 0; padding: 10px 12px; background: var(--pf-surface); border-left: 4px solid var(--pf-brass); border-radius: 0 var(--pf-radius-small) var(--pf-radius-small) 0; line-height: 1.5; }
