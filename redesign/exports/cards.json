@@ -3210,7 +3210,7 @@
     },
     {
       "id": "item-deck-583-breakroom-apron-plating",
-      "image": null,
+      "image": "/artwork/DDB-DEQ-CORE-002.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -3548,7 +3548,7 @@
         "Hands": "0",
         "Quality": "Flimsy"
       },
-      "image": null,
+      "image": "/artwork/DDB-DEQ-CORE-003.png",
       "sourceSheet": "Items - Defense",
       "details": {
         "Catalog ID": "DDB-DEQ-CORE-003",
@@ -3613,7 +3613,7 @@
         "Hands": "1",
         "Quality": "Reinforced"
       },
-      "image": null,
+      "image": "/artwork/DDB-DEQ-CORE-004.png",
       "sourceSheet": "Items - Defense",
       "details": {
         "Catalog ID": "DDB-DEQ-CORE-004",
@@ -3649,7 +3649,7 @@
     },
     {
       "id": "item-deck-582-budget-bike-helmet",
-      "image": null,
+      "image": "/artwork/DDB-DEQ-CORE-005.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -5007,7 +5007,7 @@
         "Hands": "0",
         "Quality": "Flimsy"
       },
-      "image": null,
+      "image": "/artwork/DDB-DEQ-CORE-006.png",
       "sourceSheet": "Items - Defense",
       "details": {
         "Catalog ID": "DDB-DEQ-CORE-006",
@@ -5072,7 +5072,7 @@
         "Hands": "0",
         "Quality": "Flimsy"
       },
-      "image": null,
+      "image": "/artwork/DDB-DEQ-CORE-007.png",
       "sourceSheet": "Items - Defense",
       "details": {
         "Catalog ID": "DDB-DEQ-CORE-007",
@@ -6039,7 +6039,7 @@
         "Hands": "0",
         "Quality": "Reinforced"
       },
-      "image": null,
+      "image": "/artwork/DDB-DEQ-CORE-008.png",
       "sourceSheet": "Items - Defense",
       "details": {
         "Catalog ID": "DDB-DEQ-CORE-008",
@@ -7197,7 +7197,7 @@
         "Hands": "0",
         "Quality": "Reinforced"
       },
-      "image": null,
+      "image": "/artwork/DDB-DEQ-CORE-009.png",
       "sourceSheet": "Items - Defense",
       "details": {
         "Catalog ID": "DDB-DEQ-CORE-009",
@@ -8875,7 +8875,7 @@
         "Hands": "2",
         "Quality": "Industrial"
       },
-      "image": null,
+      "image": "/artwork/DDB-DEQ-CORE-010.png",
       "sourceSheet": "Items - Defense",
       "details": {
         "Catalog ID": "DDB-DEQ-CORE-010",
@@ -9896,7 +9896,7 @@
         "Hands": "1",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-DEQ-CORE-011.png",
       "sourceSheet": "Items - Defense",
       "details": {
         "Catalog ID": "DDB-DEQ-CORE-011",
@@ -10192,7 +10192,7 @@
         "Hands": "0",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-DEQ-CORE-012.png",
       "sourceSheet": "Items - Defense",
       "details": {
         "Catalog ID": "DDB-DEQ-CORE-012",

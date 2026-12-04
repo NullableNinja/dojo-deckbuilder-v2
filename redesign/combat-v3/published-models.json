@@ -36919,15 +36919,15 @@
       ],
       "triggerLabel": "FILE TWO DEFENSIVE COPIES",
       "limitLabel": "SHARED ONCE / TURN",
-      "artFile": "personnel-file-fortress-review-v1.png",
+      "artFile": "ddb-deq-core-001__art-v2.png",
       "artBrief": "Bob braces a manila file-cabinet chest panel while Alice points at two clearly empty filing slots; two blank forms can be tucked behind the front, with deep soft paper shadows. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [
         "ILL-BOB",
         "ILL-ALICE"
       ],
       "artMode": "scene",
-      "artNeedsRevision": true,
-      "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
       "decision": "Give up current hand options to strengthen a single lane until your next Initiate.",
       "weakness": "High and Low are open, files are unavailable for costs, and removal loses the entire investment.",
       "ruling": "Resolve old-file cleanup before new selection. Capacity two is per physical fortress, but filing can occur only once per turn across copies. Files are not drawn, played or equipped. Bonus Armor is attributed to this item for wear. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Quality: Office Grade. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 10, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -37071,7 +37071,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: exact existing Personnel File Fortress composition/cast retained; two forms held above two empty filing slots and Alice points at them.",
+      "artSource": "included image_gen exact reference cast/prop illustration",
+      "artVersion": "ddb-deq-core-001__art-v2.png"
     },
     {
       "id": "PF-E002",
@@ -37095,14 +37100,14 @@
       ],
       "triggerLabel": "SAVE THE LEFTOVER OPTION",
       "limitLabel": "SHARED ONCE / TURN",
-      "artFile": "ddb-deq-core-002__art-v1.png",
+      "artFile": "ddb-deq-core-002__art-v2.png",
       "artBrief": "Bob tucks one blue guard form into the rigid pocket of a breakroom apron after a cup of tea; the pocket opens toward a future hand tray. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [
         "ILL-BOB"
       ],
       "artMode": "scene",
-      "artNeedsRevision": true,
-      "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
       "decision": "Use a lunch item to protect one chosen card through the hand reset.",
       "weakness": "Requires an actual Consumable use and leaves the saved card unavailable for the rest of this Yell.",
       "ruling": "The reserve belongs to the player after creation and returns even if the apron leaves play. Merely returning an unused Consumable to supply is not use. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Quality: Office Grade. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 10, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -37230,7 +37235,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: exact adult Bob identity/costume with manila plated apron, one blue guard stored in rigid pocket after tea and empty future-hand tray.",
+      "artSource": "included image_gen exact reference cast/prop illustration",
+      "artVersion": "ddb-deq-core-002__art-v2.png"
     },
     {
       "id": "PF-E003",
@@ -37255,14 +37265,14 @@
       ],
       "triggerLabel": "POP A PAID CUSHION",
       "limitLabel": "SHARED ONCE / ROUND",
-      "artFile": "ddb-deq-core-003__art-v1.png",
+      "artFile": "ddb-deq-core-003__art-v2.png",
       "artBrief": "Alice wears a bubble-wrap gi as two pale protective bubbles unfold from one popped pocket while a spare form drops into discard. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [
         "ILL-ALICE"
       ],
       "artMode": "scene",
-      "artNeedsRevision": true,
-      "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
       "decision": "Spend a hand card to stop a dangerous strike or preserve the Barrier for later pressure.",
       "weakness": "Barrier caps at 3 and cannot absorb poison, burns or other direct HP loss.",
       "ruling": "Gain before strike damage. The Gi remains separate Any Armor; its positive Armor contribution and activation in this same action produce one natural wear settlement. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Barrier caps at 3. Spend only the stacks needed to absorb strike damage after damage bonuses and the strike cap. Full absorption is a Block; direct and status HP loss bypass it. Until the end of the affected controller's next turn whose Initiate begins after application, unless consumed earlier. Quality: Flimsy. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 20, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -37390,7 +37400,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: exact adult Alice identity/stance; tactile bubble-wrap overshirt unfolds two protective tabs from one popped pocket and one form pays to discard.",
+      "artSource": "included image_gen exact reference cast/prop illustration",
+      "artVersion": "ddb-deq-core-003__art-v2.png"
     },
     {
       "id": "PF-E004",
@@ -37415,14 +37430,14 @@
       ],
       "triggerLabel": "TURN THE RIM INTO A POINT",
       "limitLabel": "SHARED ONCE / ROUND",
-      "artFile": "ddb-deq-core-004__art-v1.png",
+      "artFile": "ddb-deq-core-004__art-v3.png",
       "artBrief": "Anonymous paper hands hold a small round buckler whose rim opens a narrow line through two cardboard armor layers toward a waiting red reply form. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [
         "ILL-FORM"
       ],
       "artMode": "instruction",
-      "artNeedsRevision": true,
-      "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
       "decision": "Keep one Hand on defense while preparing an armor-piercing normal counter.",
       "weakness": "The shield adds no counter allowance; no legal immediate Reversal means the permission is wasted.",
       "ruling": "Only matching Armor is bypassed. Activate before choosing the immediate normal Reversal, never after defending another Reversal. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Quality: Reinforced. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 5, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -37546,7 +37561,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: v3 gives all props transparent breathing room and replaces cropped red arrow with folded rust reply form through two armor layers; exact buckler/paper hand retained.",
+      "artSource": "included image_gen reference-based framing correction",
+      "artVersion": "ddb-deq-core-004__art-v3.png"
     },
     {
       "id": "PF-E005",
@@ -37571,12 +37591,12 @@
       ],
       "triggerLabel": "VENT THE NEXT BAD DRAW",
       "limitLabel": "SHARED ONCE / TURN",
-      "artFile": "ddb-deq-core-005__art-v1.png",
+      "artFile": "ddb-deq-core-005__art-v2.png",
       "artBrief": "A cheap paper bicycle helmet vents one crumpled blank form into a lower tray while a crisp red sheet remains above it. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [],
       "artMode": "object",
-      "artNeedsRevision": true,
-      "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
       "decision": "Trade one ready helmet use for a cleaner next draw while retaining High coverage.",
       "weakness": "No immediate card gain; with only one deck card the helmet must bottom that same card.",
       "ruling": "Inspect without reshuffling and do not count the movement as a draw, discard or Junk destruction. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Quality: Office Grade. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 10, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -37705,7 +37725,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: folded budget bike helmet and one crumpled gray inspected form below ivory deck, one crisp rust sheet above; complete tactile-paper props.",
+      "artSource": "included image_gen reference-based prop illustration",
+      "artVersion": "ddb-deq-core-005__art-v2.png"
     },
     {
       "id": "PF-E006",
@@ -37730,12 +37755,12 @@
       ],
       "triggerLabel": "PULL OFF THE SHIPPING PATCH",
       "limitLabel": "SHARED ONCE / ROUND",
-      "artFile": "ddb-deq-core-006__art-v1.png",
+      "artFile": "ddb-deq-core-006__art-v2.png",
       "artBrief": "A cardboard chestplate peels away as one complete shipping patch and folds into two pale protective tabs; its empty chest straps are plainly visible. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [],
       "artMode": "object",
-      "artNeedsRevision": true,
-      "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
       "decision": "Trade fragile Mid-only coverage for protection that also remains useful against other lanes.",
       "weakness": "You forfeit the full Armor 2 before damage and must legally re-equip it to regain protection.",
       "ruling": "There are no removable layer counters. The same hidden-condition instance goes to discard. The paid conversion resolves fully before any natural wear break settlement. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Barrier caps at 3. Spend only the stacks needed to absorb strike damage after damage bonuses and the strike cap. Full absorption is a Block; direct and status HP loss bypass it. Until the end of the affected controller's next turn whose Initiate begins after application, unless consumed earlier. Quality: Flimsy. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 20, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -37860,7 +37885,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: one removed cardboard front panel with two pale protective folds, separate empty navy straps and incoming practice glove; no wearer or extra armor.",
+      "artSource": "included image_gen reference-based prop illustration",
+      "artVersion": "ddb-deq-core-006__art-v2.png"
     },
     {
       "id": "PF-E007",
@@ -37885,14 +37915,14 @@
       ],
       "triggerLabel": "PRESENT THE FLAT WITNESS",
       "limitLabel": "SHARED ONCE / ROUND",
-      "artFile": "ddb-deq-core-007__art-v1.png",
+      "artFile": "ddb-deq-core-007__art-v3.png",
       "artBrief": "Bob leans behind a deliberately flat cardboard silhouette while one blue guard sheet remains visible in his real paper hand; the silhouette takes the practice impact. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [
         "ILL-BOB"
       ],
       "artMode": "scene",
-      "artNeedsRevision": true,
-      "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
       "decision": "Use an entire decoy and reveal future protection to stop one large strike.",
       "weakness": "No passive Armor; the accessory is destroyed and cannot serve again through normal cycling.",
       "ruling": "The Defense is revealed rather than played and grants no Guard, XP or normal Reversal by itself. Reduce incoming power to a minimum of zero. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Quality: Flimsy. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 20, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -38013,7 +38043,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: v3 restores normal skin-colored hand holding one rectangular blue Defense card; same Bob/cutout/glove preserved.",
+      "artSource": "included image_gen exact reference prop correction",
+      "artVersion": "ddb-deq-core-007__art-v3.png"
     },
     {
       "id": "PF-E008",
@@ -38038,14 +38073,14 @@
       ],
       "triggerLabel": "REVIEW THE CENTERLINE BLOCK",
       "limitLabel": "SHARED ONCE / TURN",
-      "artFile": "ddb-deq-core-008__art-v1.png",
+      "artFile": "ddb-deq-core-008__art-v2.png",
       "artBrief": "Alice checks one centerline target circle on a padded chest protector as one red attack sheet goes out and two fresh forms enter an inbox. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [
         "ILL-ALICE"
       ],
       "artMode": "scene",
-      "artNeedsRevision": true,
-      "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
       "decision": "Turn a successful centerline defense and an unwanted Attack into one net additional hand card.",
       "weakness": "Needs a recorded Mid Block and another Attack in hand; the draw cannot be repeated by readying.",
       "ruling": "Check the current fighter's round history, including a Block by Barrier. The Armor need not have been worn at that Block. A replacement fighter has separate history. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Barrier caps at 3. Spend only the stacks needed to absorb strike damage after damage bonuses and the strike cap. Full absorption is a Block; direct and status HP loss bypass it. Until the end of the affected controller's next turn whose Initiate begins after application, unless consumed earlier. Quality: Reinforced. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 5, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -38175,7 +38210,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: exact adult Alice checks padded Mid center circle; one rust Attack payment and two fresh ivory forms at inbox.",
+      "artSource": "included image_gen reference-based cast illustration",
+      "artVersion": "ddb-deq-core-008__art-v2.png"
     },
     {
       "id": "PF-E009",
@@ -38200,15 +38240,15 @@
       ],
       "triggerLabel": "CATCH THE TOOL ON THE TRAY",
       "limitLabel": "SHARED ONCE / ROUND",
-      "artFile": "ddb-deq-core-009__art-v1.png",
+      "artFile": "ddb-deq-core-009__art-v2.png",
       "artBrief": "Bob catches Alice's oversized practice tool on a cookie-sheet forearm bracer; a second small tool remains clearly outside the tray's reach. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [
         "ILL-BOB",
         "ILL-ALICE"
       ],
       "artMode": "scene",
-      "artNeedsRevision": true,
-      "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
       "decision": "Answer one heavy tool while keeping your own Hands free.",
       "weakness": "No reduction to Character ATK, printed Power, Tempo or non-Weapon boosts.",
       "ruling": "Choose an equipped attacking Weapon instance. Ignore at most its positive contribution and at most two points; other Weapons remain intact. An item with no remaining positive contribution gains no natural stat-use wear from it. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Quality: Reinforced. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 5, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -38336,7 +38376,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: existing cast identities, one cookie-sheet forearm bracer stops one oversized tool; second small tool remains clearly outside reach.",
+      "artSource": "included image_gen reference-based cast illustration",
+      "artVersion": "ddb-deq-core-009__art-v2.png"
     },
     {
       "id": "PF-E010",
@@ -38361,14 +38406,14 @@
       ],
       "triggerLabel": "DECLARE THE DOORWAY",
       "limitLabel": "PRINTED EVENT ONLY",
-      "artFile": "ddb-deq-core-010__art-v1.png",
+      "artFile": "ddb-deq-core-010__art-v2.png",
       "artBrief": "Bob carries an unmistakable full dojo door using both paper hands, with one open Low letterbox and solid High and Mid panels. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [
         "ILL-BOB"
       ],
       "artMode": "scene",
-      "artNeedsRevision": true,
-      "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
       "decision": "Occupy both Hands and invite one lane in exchange for strong coverage elsewhere.",
       "weakness": "The announced opening remains exposed until your next Initiate; two-Hand Weapons cannot coexist.",
       "ruling": "Choose once per Equip event or own Initiate, with no midstrike change. Exhaustion does not remove Armor. The door is one Armor item, not a source of Guard. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Quality: Industrial. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 2, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -38492,7 +38537,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: adult Bob carries full padded dojo door with two connected hands and solid High/Mid panels; one open Low letterbox visibly remains.",
+      "artSource": "included image_gen reference-based cast/prop illustration",
+      "artVersion": "ddb-deq-core-010__art-v2.png"
     },
     {
       "id": "PF-E011",
@@ -38517,14 +38567,14 @@
       ],
       "triggerLabel": "RELEASE THE EMERGENCY FORMS",
       "limitLabel": "SHARED ONCE / ROUND",
-      "artFile": "ddb-deq-core-011__art-v1.png",
+      "artFile": "ddb-deq-core-011__art-v2.png",
       "artBrief": "Two loose blank forms spring from an emergency clipboard's opened clip as the board drops from an anonymous paper hand and one unwanted sheet falls away. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [
         "ILL-FORM"
       ],
       "artMode": "object",
-      "artNeedsRevision": true,
-      "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
       "decision": "Give up the shield now to look for an answer before priority closes.",
       "weakness": "No extra Defense window is created; if your legal response is already spent the new cards may be too late.",
       "ruling": "The discarded clipboard can be among the cards reshuffled by these draws if the ordinary deck rules allow. No instance condition or shared use limit resets. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Quality: Office Grade. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 10, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -38658,7 +38708,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: single connected paper hand releases clipboard into discard; exactly two freed forms, one rises toward hand and the other crumples into tray.",
+      "artSource": "included image_gen reference-based cast/prop illustration",
+      "artVersion": "ddb-deq-core-011__art-v2.png"
     },
     {
       "id": "PF-E012",
@@ -38683,14 +38738,14 @@
       ],
       "triggerLabel": "TAKE THE SIGNED EXIT",
       "limitLabel": "SHARED ONCE / ROUND",
-      "artFile": "ddb-deq-core-012__art-v1.png",
+      "artFile": "ddb-deq-core-012__art-v2.png",
       "artBrief": "Alice holds a blank green exit-shaped sign in front of an incoming practice glove while her intact chest panel points toward a waiting return tray. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [
         "ILL-ALICE"
       ],
       "artMode": "scene",
-      "artNeedsRevision": true,
-      "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
       "decision": "Use a one-shot reduction and later save a vulnerable Armor instance.",
       "weakness": "No passive Armor and the returned piece stops protecting after the strike.",
       "ruling": "The other Armor remains equipped through this strike and any positive contribution qualifies for wear. Settle its final-use break before the optional return; a Scrapped instance cannot be rescued. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Quality: Office Grade. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 10, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -38825,7 +38880,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: adult Alice sacrifices blank muted-green sign against glove while intact manila chestplate returns to separate navy tray; both arms connected.",
+      "artSource": "included image_gen reference-based cast/prop illustration",
+      "artVersion": "ddb-deq-core-012__art-v2.png"
     },
     {
       "id": "PF-E013",

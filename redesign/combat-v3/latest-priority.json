@@ -28,13 +28,13 @@
     "compiledRedesigns": 5,
     "unsupportedRedesigns": 589,
     "retainedCanonicalRuntimeRecords": 52,
-    "currentIllustrations": 318,
-    "matchingProposedPngs": 318,
+    "currentIllustrations": 330,
+    "matchingProposedPngs": 330,
     "fullDigitalPlaytestReady": false,
     "legacyAdapterMetricsOnly": true,
     "currentRuntimeCoverage": "content/editions/second-printing/coverage.json"
   },
-  "nextPriority": "All69Weapons complete. Next register/export inspected ArmorCORE001–012(v3for004/007,otherwisev2);49Armor/328total art jobs remain. Preserve cast, mechanics and Claude runtime.",
+  "nextPriority": "All69Weapons and first12Armor complete. Continue ArmorCORE013 onward; raw013–030 may already exist, inspect exact provenance before generating.37Armor/316total art jobs remain. Next100-card prompt due384–409.",
   "previousMechanicsPriority": "Every card must have complete playable wording and coherent mechanics; finish working-game behavior before any further image generation.",
   "artResumeAuthorization": {
     "date": "2026-12-03",
@@ -59,10 +59,10 @@
   },
   "runtimeImplementationOwner": "Claude, as confirmed by the user on 2026-12-03",
   "lastPublishedArtwork": {
-    "currentArt": 296,
-    "commit": "69cb51c5df6331f76f09f1a9ba03e93d3a1e328c",
+    "currentArt": 318,
+    "commit": "6fa8ae271e11c9ddeaf3a69122dc2e01341cebe4",
     "branch": "main",
     "ci": "passed",
-    "workflowRun": 47435732745
+    "workflowRun": 47439563294
   }
 }

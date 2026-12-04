@@ -17759,8 +17759,8 @@
         "width": 1536
       },
       "outputMode": "RGBA",
-      "outputPixelSha256": "7438db2ce635ca6cd40e0783a68433c02b3a2bc0400950688c5b328ed2dc52bb",
-      "outputSha256": "9da14bf6a74f01a44dedf6714d2319d105b634591e483e6387a3e76ae210b526",
+      "outputPixelSha256": "dba2f295b8e633204377985c034304a15b957e76cf237ecc5140f1cf3ff67b4c",
+      "outputSha256": "8af5f4593dcf50a1cee568e0f3dd46efe56c93158dd928206478cf86767886b1",
       "placedDimensions": {
         "height": 1086,
         "width": 1448
@@ -17773,14 +17773,12 @@
         "name": "Personnel File Fortress",
         "output": "redesign/artwork/DDB-DEQ-CORE-001.png",
         "retained": false,
-        "source": "redesign/armor/art/personnel-file-fortress-review-v1.png"
+        "source": "redesign/armor/art/ddb-deq-core-001__art-v2.png"
       },
       "rawProvenance": {
         "rawFilesCopied": false,
-        "recordIds": [
-          "redesign/prototype/art/review-set-generation-manifest.json#/images/7"
-        ],
-        "selectedSourceAssetId": "sha256:9f8394649d5509a125dcb8ef4b6d86b6e9f24b9fb3ac5dcc5201ec06050457dd",
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:672494d4d6985efbfc737b0b1cb48e3cd70a3073205f596079848a35415b636e",
         "sourceClass": "selected-independent-illustration",
         "upstream": []
       },
@@ -17791,7 +17789,7 @@
         "denominator": 1,
         "numerator": 1
       },
-      "source": "redesign/armor/art/personnel-file-fortress-review-v1.png",
+      "source": "redesign/armor/art/ddb-deq-core-001__art-v2.png",
       "sourceContentBounds": [
         0,
         0,
@@ -17804,8 +17802,965 @@
       },
       "sourceFormat": "PNG",
       "sourceMode": "RGBA",
-      "sourcePixelSha256": "4e88c3945c8e9ff1b740f27d071a0089300398e1ea16fced997f878d85a3dafe",
-      "sourceSha256": "9f8394649d5509a125dcb8ef4b6d86b6e9f24b9fb3ac5dcc5201ec06050457dd",
+      "sourcePixelSha256": "f6bff9bec7edfe3fa1a277b5138eedf7955b68cc9e31b5bb5fa1244514dab69c",
+      "sourceSha256": "672494d4d6985efbfc737b0b1cb48e3cd70a3073205f596079848a35415b636e",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-DEQ-CORE-002",
+      "category": "Defense Equipment",
+      "contentBounds": [
+        44,
+        33,
+        1430,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-DEQ-CORE-002.png",
+      "name": "Breakroom Apron Plating",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-DEQ-CORE-002.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "6cec78d6439232fcadf3f9aeca52e7d92b911f05acf0bbb64e6478955e6a0d0e",
+      "outputSha256": "8248208162426ce99b731268f70ab9909d159457b48b63a259b8feb8477d2761",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-DEQ-CORE-002",
+        "category": "Defense Equipment",
+        "imageUrl": "/artwork/DDB-DEQ-CORE-002.png",
+        "name": "Breakroom Apron Plating",
+        "output": "redesign/artwork/DDB-DEQ-CORE-002.png",
+        "retained": false,
+        "source": "redesign/armor/art/ddb-deq-core-002__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:0f80573eea366aee566271f1924f17c55432987ddc7c1677e99cba623ae552f0",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/armor/art/ddb-deq-core-002__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        0,
+        1386,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "16850e26d88378764fafddf37a45596672b1ceaa2a0df8390d5d66f055b1cdac",
+      "sourceSha256": "0f80573eea366aee566271f1924f17c55432987ddc7c1677e99cba623ae552f0",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-DEQ-CORE-003",
+      "category": "Defense Equipment",
+      "contentBounds": [
+        44,
+        33,
+        1472,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-DEQ-CORE-003.png",
+      "name": "Bubble Wrap Gi",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-DEQ-CORE-003.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "42e58166b893cad7d0bfe34036ac67f28a5b6cdba1cc76263a387e2e383ac44c",
+      "outputSha256": "b5ab4e42aafd6aa24add60dbd71664709418c5b41ded20136871834342ab87a7",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-DEQ-CORE-003",
+        "category": "Defense Equipment",
+        "imageUrl": "/artwork/DDB-DEQ-CORE-003.png",
+        "name": "Bubble Wrap Gi",
+        "output": "redesign/artwork/DDB-DEQ-CORE-003.png",
+        "retained": false,
+        "source": "redesign/armor/art/ddb-deq-core-003__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:0ee70f155832d25890e8f627896affe79900ad68f5fbef03103749a5b2cdd0f2",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/armor/art/ddb-deq-core-003__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        0,
+        1428,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "3ee50b6c04072d9e02218cc76d1e5ac74745ca7a81461f09dfcde473d6488a84",
+      "sourceSha256": "0ee70f155832d25890e8f627896affe79900ad68f5fbef03103749a5b2cdd0f2",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-DEQ-CORE-004",
+      "category": "Defense Equipment",
+      "contentBounds": [
+        44,
+        52,
+        1472,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-DEQ-CORE-004.png",
+      "name": "Buckler",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-DEQ-CORE-004.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "23f15f9dc510c33d3459d0c8dd55b643e9a63b787b93140c68b9effe39b2f7ee",
+      "outputSha256": "5ffe5174fee4642f9617f21e23c48c5cc50ee8aa80ff92f2b7955918ef63a61f",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-DEQ-CORE-004",
+        "category": "Defense Equipment",
+        "imageUrl": "/artwork/DDB-DEQ-CORE-004.png",
+        "name": "Buckler",
+        "output": "redesign/artwork/DDB-DEQ-CORE-004.png",
+        "retained": false,
+        "source": "redesign/armor/art/ddb-deq-core-004__art-v3.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:b850799ba0d1247d82303bae57fbfd53823803d9087bca5794bc2bb56085398d",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/armor/art/ddb-deq-core-004__art-v3.png",
+      "sourceContentBounds": [
+        0,
+        19,
+        1428,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "0c0efe26d83f1939ac9cbaaa2f8fdc9df0779a173502ed1ee2cc34e512a6dff0",
+      "sourceSha256": "b850799ba0d1247d82303bae57fbfd53823803d9087bca5794bc2bb56085398d",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-DEQ-CORE-005",
+      "category": "Defense Equipment",
+      "contentBounds": [
+        44,
+        33,
+        1478,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-DEQ-CORE-005.png",
+      "name": "Budget Bike Helmet",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-DEQ-CORE-005.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "2170f875acafac1259caccd977b40f8891196e5502da0f0f92766bb9fca06859",
+      "outputSha256": "c01664cd5d7731f01de330101cfbf3124e398609ed47b5fddca9cd164e3dc37d",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-DEQ-CORE-005",
+        "category": "Defense Equipment",
+        "imageUrl": "/artwork/DDB-DEQ-CORE-005.png",
+        "name": "Budget Bike Helmet",
+        "output": "redesign/artwork/DDB-DEQ-CORE-005.png",
+        "retained": false,
+        "source": "redesign/armor/art/ddb-deq-core-005__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:aab1992aca22a5f80b69df8acdd3c5a4ee77e6967e0132ac4167bc208187f25a",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/armor/art/ddb-deq-core-005__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        0,
+        1434,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "f9cfaa70b251a961e7c36ea058b3e5ce91fa209ecfa8966a26206a6abb1411d1",
+      "sourceSha256": "aab1992aca22a5f80b69df8acdd3c5a4ee77e6967e0132ac4167bc208187f25a",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-DEQ-CORE-006",
+      "category": "Defense Equipment",
+      "contentBounds": [
+        44,
+        42,
+        1462,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-DEQ-CORE-006.png",
+      "name": "Cardboard Chestplate",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-DEQ-CORE-006.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "c8ea56f39da3ae101bb5e14b4c3ddf1f579f46554d62ac3e3753c582bb7af0c2",
+      "outputSha256": "16c9c174f069152d755d1d1d88e859bb8427ab294651dd2b956918c307a8dfe6",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-DEQ-CORE-006",
+        "category": "Defense Equipment",
+        "imageUrl": "/artwork/DDB-DEQ-CORE-006.png",
+        "name": "Cardboard Chestplate",
+        "output": "redesign/artwork/DDB-DEQ-CORE-006.png",
+        "retained": false,
+        "source": "redesign/armor/art/ddb-deq-core-006__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:608b6bc5d6edad60cfe4db794ba34bac75f4314f24f86a4193a1f0773219aa2b",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/armor/art/ddb-deq-core-006__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        9,
+        1418,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "bc4fefaf02a68bfb837f5f98e36af9209770f69af3c3e257ad81d1fc5a78c738",
+      "sourceSha256": "608b6bc5d6edad60cfe4db794ba34bac75f4314f24f86a4193a1f0773219aa2b",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-DEQ-CORE-007",
+      "category": "Defense Equipment",
+      "contentBounds": [
+        85,
+        33,
+        1475,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-DEQ-CORE-007.png",
+      "name": "Cardboard Cutout of Yourself",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-DEQ-CORE-007.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "af5fb0b418fa8886dcafc0211f9ff5490caad98a613e4b8f76eefae85b779774",
+      "outputSha256": "17c9f6333e2b4cfa0f51395c6567d35ec67cffdc1d7af98bf6c0ee24836bf0a3",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-DEQ-CORE-007",
+        "category": "Defense Equipment",
+        "imageUrl": "/artwork/DDB-DEQ-CORE-007.png",
+        "name": "Cardboard Cutout of Yourself",
+        "output": "redesign/artwork/DDB-DEQ-CORE-007.png",
+        "retained": false,
+        "source": "redesign/armor/art/ddb-deq-core-007__art-v3.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:26879edc0063e444874e317668c185e6543e8aa639563117bf45fa968db31593",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/armor/art/ddb-deq-core-007__art-v3.png",
+      "sourceContentBounds": [
+        41,
+        0,
+        1431,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "2764e3fcccae5c10198f4af5359d1d46320347294073b1e6d9372bb49ab1ae96",
+      "sourceSha256": "26879edc0063e444874e317668c185e6543e8aa639563117bf45fa968db31593",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-DEQ-CORE-008",
+      "category": "Defense Equipment",
+      "contentBounds": [
+        44,
+        33,
+        1478,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-DEQ-CORE-008.png",
+      "name": "Chest Protector",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-DEQ-CORE-008.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "da63368eb1ed44ec1bc2b18ac399f798140baac4bb9c6a1d11635d3d94e22d1f",
+      "outputSha256": "2c8703c29b66ce350e0e416bb2506e4ac21ed94869c23ee6e33ed0e2cd1ec4e7",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-DEQ-CORE-008",
+        "category": "Defense Equipment",
+        "imageUrl": "/artwork/DDB-DEQ-CORE-008.png",
+        "name": "Chest Protector",
+        "output": "redesign/artwork/DDB-DEQ-CORE-008.png",
+        "retained": false,
+        "source": "redesign/armor/art/ddb-deq-core-008__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:8829b8daa79e77dbb494c831b4935e189dc93b1a01291a2b1bf6a09858e27590",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/armor/art/ddb-deq-core-008__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        0,
+        1434,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "049ae7b12b9d6b982d3d6b17b0d3b9d413e1099ad76444645b698506dd0f6f00",
+      "sourceSha256": "8829b8daa79e77dbb494c831b4935e189dc93b1a01291a2b1bf6a09858e27590",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-DEQ-CORE-009",
+      "category": "Defense Equipment",
+      "contentBounds": [
+        44,
+        33,
+        1492,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-DEQ-CORE-009.png",
+      "name": "Cookie Sheet Bracer",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-DEQ-CORE-009.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "86a74913d449d7ffa97ea85ef47bd48a9df843c889c8a9f766bd7c812c31a4f3",
+      "outputSha256": "b3ab366489c1df64a996ec2534a760854164418ebdaa6bf616ca99b5167461b0",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-DEQ-CORE-009",
+        "category": "Defense Equipment",
+        "imageUrl": "/artwork/DDB-DEQ-CORE-009.png",
+        "name": "Cookie Sheet Bracer",
+        "output": "redesign/artwork/DDB-DEQ-CORE-009.png",
+        "retained": false,
+        "source": "redesign/armor/art/ddb-deq-core-009__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:7e7fd0142b4c0613b96c922ac59138f6b18f0ff3b1ec7245f935f27a9ad2e1d1",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/armor/art/ddb-deq-core-009__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        0,
+        1448,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "5aafdc3cacdf1dfb5b327a6fb21d82f39814481f384332ac51757274abcebec3",
+      "sourceSha256": "7e7fd0142b4c0613b96c922ac59138f6b18f0ff3b1ec7245f935f27a9ad2e1d1",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-DEQ-CORE-010",
+      "category": "Defense Equipment",
+      "contentBounds": [
+        44,
+        33,
+        1491,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-DEQ-CORE-010.png",
+      "name": "Dojo Door",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-DEQ-CORE-010.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "a78fcbf63632c9c68db975c5c3e3a541754f4c89d3c7de429e7279cfd14387f2",
+      "outputSha256": "0ef6c7514f12dd599422ef0da651cb95a1c64ba55b3dd3d19971018207af4ad7",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-DEQ-CORE-010",
+        "category": "Defense Equipment",
+        "imageUrl": "/artwork/DDB-DEQ-CORE-010.png",
+        "name": "Dojo Door",
+        "output": "redesign/artwork/DDB-DEQ-CORE-010.png",
+        "retained": false,
+        "source": "redesign/armor/art/ddb-deq-core-010__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:de80feae93dbd067a10b5b924fb59191ed644849cf1aa7804af5bcdc2fc17086",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/armor/art/ddb-deq-core-010__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        0,
+        1447,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "32f81fb896ed44c23a5987983b831b106303b111132f7585ef04c9a9f4cd6c7d",
+      "sourceSha256": "de80feae93dbd067a10b5b924fb59191ed644849cf1aa7804af5bcdc2fc17086",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-DEQ-CORE-011",
+      "category": "Defense Equipment",
+      "contentBounds": [
+        67,
+        33,
+        1450,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-DEQ-CORE-011.png",
+      "name": "Emergency Clipboard",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-DEQ-CORE-011.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "544e9a21f1c60806e8fc5ede23bc18a2342b3f9f7633c2d92792bbdebf43fa36",
+      "outputSha256": "eb185a34250f36e866fa2e9994a0e4f2676f23c7339dfd1005f83d6425b17e80",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-DEQ-CORE-011",
+        "category": "Defense Equipment",
+        "imageUrl": "/artwork/DDB-DEQ-CORE-011.png",
+        "name": "Emergency Clipboard",
+        "output": "redesign/artwork/DDB-DEQ-CORE-011.png",
+        "retained": false,
+        "source": "redesign/armor/art/ddb-deq-core-011__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:902dcf7f17c6837f43784546fc27d35ada95c2db34cd1cdbf11165217d72013f",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/armor/art/ddb-deq-core-011__art-v2.png",
+      "sourceContentBounds": [
+        23,
+        0,
+        1406,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "3b281e37a65034b42ae3a15e25a82c9966d947d8fbe2d04e9ec8c615b543b6a8",
+      "sourceSha256": "902dcf7f17c6837f43784546fc27d35ada95c2db34cd1cdbf11165217d72013f",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-DEQ-CORE-012",
+      "category": "Defense Equipment",
+      "contentBounds": [
+        44,
+        33,
+        1492,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-DEQ-CORE-012.png",
+      "name": "Emergency Exit Sign",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-DEQ-CORE-012.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "6670191874e95aee3d7c1e2831d701a6cb0b0938c903318269987498dc4d35c3",
+      "outputSha256": "3cc05bae92e1f66cf37ed6397910c3d61862c40cac9277412c8deef68a8c1302",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-DEQ-CORE-012",
+        "category": "Defense Equipment",
+        "imageUrl": "/artwork/DDB-DEQ-CORE-012.png",
+        "name": "Emergency Exit Sign",
+        "output": "redesign/artwork/DDB-DEQ-CORE-012.png",
+        "retained": false,
+        "source": "redesign/armor/art/ddb-deq-core-012__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:b52148e39524be87c5ba443ddf46936ea7835447353951c93a5c171d1ca3f346",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/armor/art/ddb-deq-core-012__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        0,
+        1448,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "348312ceb0b43ab7281b8b38a144c66a1b2e06b879b4c07b0bb6ce4ca999a5ad",
+      "sourceSha256": "b52148e39524be87c5ba443ddf46936ea7835447353951c93a5c171d1ca3f346",
       "sourceUnchanged": true,
       "upscaled": false
     },
@@ -27953,7 +28908,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-048__pool-noodle-of-shame__new.png",
         "catalogId": "DDB-WPN-CORE-048",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-CORE-048.png",
@@ -28040,7 +28995,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-049__retractable-laser-pointer__new.png",
         "catalogId": "DDB-WPN-CORE-049",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-CORE-049.png",
@@ -28127,7 +29082,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-050__receipt-spindle-sai__new.png",
         "catalogId": "DDB-WPN-CORE-050",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-CORE-050.png",
@@ -28214,7 +29169,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-051__rolled-up-rulebook__new.png",
         "catalogId": "DDB-WPN-CORE-051",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-CORE-051.png",
@@ -28301,7 +29256,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-052__charging-cable-rope-dart__new.png",
         "catalogId": "DDB-WPN-CORE-052",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-CORE-052.png",
@@ -28388,7 +29343,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-053__binder-clip-trident__new.png",
         "catalogId": "DDB-WPN-CORE-053",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-CORE-053.png",
@@ -28475,7 +29430,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-054__paper-ream-scythe__new.png",
         "catalogId": "DDB-WPN-CORE-054",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-CORE-054.png",
@@ -28562,7 +29517,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-055__three-section-tripod-staff__new.png",
         "catalogId": "DDB-WPN-CORE-055",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-CORE-055.png",
@@ -28649,7 +29604,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-056__utility-knife-shortsword__new.png",
         "catalogId": "DDB-WPN-CORE-056",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-CORE-056.png",
@@ -28736,7 +29691,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-057__bulldog-clip-throwing-star__new.png",
         "catalogId": "DDB-WPN-CORE-057",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-CORE-057.png",
@@ -28823,7 +29778,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-058__staff-of-questionable-lineage__new.png",
         "catalogId": "DDB-WPN-CORE-058",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-CORE-058.png",
@@ -28910,7 +29865,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-059__tactical-baguette__new.png",
         "catalogId": "DDB-WPN-CORE-059",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-CORE-059.png",
@@ -28997,7 +29952,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-060__capped-letter-opener__new.png",
         "catalogId": "DDB-WPN-CORE-060",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-CORE-060.png",
@@ -29084,7 +30039,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-061__stapler-grip-tekko__new.png",
         "catalogId": "DDB-WPN-CORE-061",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-CORE-061.png",
@@ -29171,7 +30126,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-062__stapler-handle-tonfa__new.png",
         "catalogId": "DDB-WPN-CORE-062",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-CORE-062.png",
@@ -29258,7 +30213,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-063__traffic-cone__new.png",
         "catalogId": "DDB-WPN-CORE-063",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-CORE-063.png",
@@ -29345,7 +30300,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-064__retractable-lanyard-whip__new.png",
         "catalogId": "DDB-WPN-CORE-064",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-CORE-064.png",
@@ -29432,7 +30387,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-065__badge-reel-yo-yo__new.png",
         "catalogId": "DDB-WPN-CORE-065",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-CORE-065.png",
@@ -29519,7 +30474,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-PPR-001__leaky-fountain-pen__new.png",
         "catalogId": "DDB-WPN-PPR-001",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-PPR-001.png",
@@ -29606,7 +30561,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-PPR-002__envelope-edge__new.png",
         "catalogId": "DDB-WPN-PPR-002",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-PPR-002.png",
@@ -29693,7 +30648,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-PPR-003__petty-cash-letter-opener__new.png",
         "catalogId": "DDB-WPN-PPR-003",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-PPR-003.png",
@@ -29780,7 +30735,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "weapons/output/rebuilt/DDB-WPN-PPR-004__red-pen__new.png",
         "catalogId": "DDB-WPN-PPR-004",
         "category": "Weapon",
         "imageUrl": "/artwork/DDB-WPN-PPR-004.png",
@@ -29822,7 +30777,7 @@
       "upscaled": false
     }
   ],
-  "availableCount": 320,
+  "availableCount": 331,
   "canvas": {
     "background": "transparent",
     "backgroundRgba": [
@@ -29840,9 +30795,9 @@
   "contract": "redesign/full-library/artwork-contract.json",
   "contractSha256": "cfbe7fd60bd622089c76c4b31279c952cfc33a15d153060ac43abd9f3f4a6999",
   "downsampledCount": 1,
-  "exportedCount": 320,
+  "exportedCount": 331,
   "input": "redesign/full-library/artwork-jobs.json",
-  "inputSha256": "75d129702d834bd5adb333a78ded47732eb5de9208a3fa8d70aef338def1a309",
+  "inputSha256": "b3011417d705407ee627d50cd843584b6e665e75ba52341aefafb5f1aab3fc0f",
   "kind": "independent-illustration-export",
   "missing": [],
   "missingCount": 0,
@@ -32759,21 +33714,6 @@
       }
     },
     {
-      "id": "redesign/prototype/art/review-set-generation-manifest.json#/images/7",
-      "path": "redesign/prototype/art/review-set-generation-manifest.json",
-      "pointer": "/images/7",
-      "record": {
-        "file": "personnel-file-fortress-review-v1.png",
-        "id": "PF-P09",
-        "prompt": "Use case: identity-preserve / compositing. Image 1 is Bob, Image 2 is Alice; preserve both exact identities and outfits. Show PERSONNEL FILE FORTRESS: Bob wears a ludicrously bulky accordion personnel folder as chest armor. He smugly stuffs exactly two blank cream forms into its open pockets, increasing the file's visible thickness, while Alice's padded practice fist harmlessly compresses its middle section. Broad blue bindings hold the manila file mass against Bob's brick-red gi; his head and legs remain visibly unprotected. Bob is absurdly confident, Alice is annoyed by the paperwork's effectiveness. Chest armor and the two forms dominate; show both heads and all meaningful hands, compact waist-up 3/4 composition, not a crowded office. Keep the recurring cast identities and outfits from the input masters exactly. Render as tactile layered cut-card/felt paper with fine matte texture, softly beveled cut edges, shallow relief, strong soft cast shadows and contact shadows; clear Material-style shapes and a playful paper-RPG silhouette. Warm ivory, muted brick red, slate teal, navy, charcoal and manila. Isolated action with a genuinely transparent background, no room or scenery. Landscape 4:3, dominant readable silhouettes, composition clear at small card-art size, comfortable crop margins. No card frame, words, letters, numbers, logos, watermark, face-changing, playable fighter, ink aura, thick black outline, bright white sticker rim, glossy plastic, photorealism, or extra limbs. The joke and physical action must be clear without text.",
-        "referenceImages": [
-          "cast/bob-master-v1.png",
-          "cast/alice-master-v1.png"
-        ],
-        "transparentBackground": true
-      }
-    },
-    {
       "id": "redesign/prototype/art/review-set-generation-manifest.json#/images/8",
       "path": "redesign/prototype/art/review-set-generation-manifest.json",
       "pointer": "/images/8",
@@ -33489,6 +34429,62 @@
         "selected-native"
       ],
       "sha256": "0df0e6742c7e01841dc309b121260ef99013ef2427e3727e791e571c639f705a",
+      "unchanged": true
+    },
+    {
+      "bytes": 1218707,
+      "catalogIds": [
+        "DDB-DEQ-CORE-003"
+      ],
+      "contentBounds": [
+        0,
+        0,
+        1428,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:0ee70f155832d25890e8f627896affe79900ad68f5fbef03103749a5b2cdd0f2",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/armor/art/ddb-deq-core-003__art-v2.png"
+      ],
+      "pixelSha256": "3ee50b6c04072d9e02218cc76d1e5ac74745ca7a81461f09dfcde473d6488a84",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "0ee70f155832d25890e8f627896affe79900ad68f5fbef03103749a5b2cdd0f2",
+      "unchanged": true
+    },
+    {
+      "bytes": 1159534,
+      "catalogIds": [
+        "DDB-DEQ-CORE-002"
+      ],
+      "contentBounds": [
+        0,
+        0,
+        1386,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:0f80573eea366aee566271f1924f17c55432987ddc7c1677e99cba623ae552f0",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/armor/art/ddb-deq-core-002__art-v2.png"
+      ],
+      "pixelSha256": "16850e26d88378764fafddf37a45596672b1ceaa2a0df8390d5d66f055b1cdac",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "0f80573eea366aee566271f1924f17c55432987ddc7c1677e99cba623ae552f0",
       "unchanged": true
     },
     {
@@ -34457,6 +35453,34 @@
         "selected-native"
       ],
       "sha256": "2657478f866d7d9f78e12fbc856517dc232dacff51ed49bfdc13d8b90de252b2",
+      "unchanged": true
+    },
+    {
+      "bytes": 1916370,
+      "catalogIds": [
+        "DDB-DEQ-CORE-007"
+      ],
+      "contentBounds": [
+        41,
+        0,
+        1431,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:26879edc0063e444874e317668c185e6543e8aa639563117bf45fa968db31593",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/armor/art/ddb-deq-core-007__art-v3.png"
+      ],
+      "pixelSha256": "2764e3fcccae5c10198f4af5359d1d46320347294073b1e6d9372bb49ab1ae96",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "26879edc0063e444874e317668c185e6543e8aa639563117bf45fa968db31593",
       "unchanged": true
     },
     {
@@ -36936,6 +37960,34 @@
       "unchanged": true
     },
     {
+      "bytes": 1539734,
+      "catalogIds": [
+        "DDB-DEQ-CORE-006"
+      ],
+      "contentBounds": [
+        0,
+        9,
+        1418,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:608b6bc5d6edad60cfe4db794ba34bac75f4314f24f86a4193a1f0773219aa2b",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/armor/art/ddb-deq-core-006__art-v2.png"
+      ],
+      "pixelSha256": "bc4fefaf02a68bfb837f5f98e36af9209770f69af3c3e257ad81d1fc5a78c738",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "608b6bc5d6edad60cfe4db794ba34bac75f4314f24f86a4193a1f0773219aa2b",
+      "unchanged": true
+    },
+    {
       "bytes": 1863089,
       "catalogIds": [
         "DDB-ATK-CORE-009"
@@ -37159,6 +38211,34 @@
         "upstream-native"
       ],
       "sha256": "65415adc4591efcc1a8ccf19739d98addbb103f964a5294578e9daa37879c2b0",
+      "unchanged": true
+    },
+    {
+      "bytes": 2434304,
+      "catalogIds": [
+        "DDB-DEQ-CORE-001"
+      ],
+      "contentBounds": [
+        0,
+        0,
+        1448,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:672494d4d6985efbfc737b0b1cb48e3cd70a3073205f596079848a35415b636e",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/armor/art/ddb-deq-core-001__art-v2.png"
+      ],
+      "pixelSha256": "f6bff9bec7edfe3fa1a277b5138eedf7955b68cc9e31b5bb5fa1244514dab69c",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "672494d4d6985efbfc737b0b1cb48e3cd70a3073205f596079848a35415b636e",
       "unchanged": true
     },
     {
@@ -38074,6 +39154,34 @@
       "unchanged": true
     },
     {
+      "bytes": 2341330,
+      "catalogIds": [
+        "DDB-DEQ-CORE-009"
+      ],
+      "contentBounds": [
+        0,
+        0,
+        1448,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:7e7fd0142b4c0613b96c922ac59138f6b18f0ff3b1ec7245f935f27a9ad2e1d1",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/armor/art/ddb-deq-core-009__art-v2.png"
+      ],
+      "pixelSha256": "5aafdc3cacdf1dfb5b327a6fb21d82f39814481f384332ac51757274abcebec3",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "7e7fd0142b4c0613b96c922ac59138f6b18f0ff3b1ec7245f935f27a9ad2e1d1",
+      "unchanged": true
+    },
+    {
       "bytes": 1709635,
       "catalogIds": [
         "DDB-WPN-CORE-064"
@@ -38474,6 +39582,34 @@
       "unchanged": true
     },
     {
+      "bytes": 1292290,
+      "catalogIds": [
+        "DDB-DEQ-CORE-008"
+      ],
+      "contentBounds": [
+        0,
+        0,
+        1434,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:8829b8daa79e77dbb494c831b4935e189dc93b1a01291a2b1bf6a09858e27590",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/armor/art/ddb-deq-core-008__art-v2.png"
+      ],
+      "pixelSha256": "049ae7b12b9d6b982d3d6b17b0d3b9d413e1099ad76444645b698506dd0f6f00",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "8829b8daa79e77dbb494c831b4935e189dc93b1a01291a2b1bf6a09858e27590",
+      "unchanged": true
+    },
+    {
       "bytes": 1773071,
       "catalogIds": [
         "DDB-ATK-CORE-024"
@@ -38841,6 +39977,34 @@
         "selected-native"
       ],
       "sha256": "8fe350f923bfc45fe6279fe4aa1918dba8ff3f00ec18f1ce309dc1e49cc7259b",
+      "unchanged": true
+    },
+    {
+      "bytes": 1082848,
+      "catalogIds": [
+        "DDB-DEQ-CORE-011"
+      ],
+      "contentBounds": [
+        23,
+        0,
+        1406,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:902dcf7f17c6837f43784546fc27d35ada95c2db34cd1cdbf11165217d72013f",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/armor/art/ddb-deq-core-011__art-v2.png"
+      ],
+      "pixelSha256": "3b281e37a65034b42ae3a15e25a82c9966d947d8fbe2d04e9ec8c615b543b6a8",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "902dcf7f17c6837f43784546fc27d35ada95c2db34cd1cdbf11165217d72013f",
       "unchanged": true
     },
     {
@@ -39472,36 +40636,6 @@
       "unchanged": true
     },
     {
-      "bytes": 2551800,
-      "catalogIds": [
-        "DDB-DEQ-CORE-001"
-      ],
-      "contentBounds": [
-        0,
-        0,
-        1448,
-        1086
-      ],
-      "dimensions": {
-        "height": 1086,
-        "width": 1448
-      },
-      "format": "PNG",
-      "id": "sha256:9f8394649d5509a125dcb8ef4b6d86b6e9f24b9fb3ac5dcc5201ec06050457dd",
-      "mode": "RGBA",
-      "paths": [
-        "redesign/armor/art/personnel-file-fortress-review-v1.png",
-        "redesign/prototype/art/personnel-file-fortress-review-v1.png"
-      ],
-      "pixelSha256": "4e88c3945c8e9ff1b740f27d071a0089300398e1ea16fced997f878d85a3dafe",
-      "roles": [
-        "selected-native",
-        "upstream-native-alias"
-      ],
-      "sha256": "9f8394649d5509a125dcb8ef4b6d86b6e9f24b9fb3ac5dcc5201ec06050457dd",
-      "unchanged": true
-    },
-    {
       "bytes": 1819351,
       "catalogIds": [
         "DDB-DEF-CORE-019"
@@ -39869,6 +41003,34 @@
         "selected-native"
       ],
       "sha256": "a8987be6f92a756364646c375fcbacf280f383f3b6a57ae546b7511c3c5860c2",
+      "unchanged": true
+    },
+    {
+      "bytes": 2058960,
+      "catalogIds": [
+        "DDB-DEQ-CORE-005"
+      ],
+      "contentBounds": [
+        0,
+        0,
+        1434,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:aab1992aca22a5f80b69df8acdd3c5a4ee77e6967e0132ac4167bc208187f25a",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/armor/art/ddb-deq-core-005__art-v2.png"
+      ],
+      "pixelSha256": "f9cfaa70b251a961e7c36ea058b3e5ce91fa209ecfa8966a26206a6abb1411d1",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "aab1992aca22a5f80b69df8acdd3c5a4ee77e6967e0132ac4167bc208187f25a",
       "unchanged": true
     },
     {
@@ -40330,6 +41492,34 @@
       "unchanged": true
     },
     {
+      "bytes": 1528838,
+      "catalogIds": [
+        "DDB-DEQ-CORE-012"
+      ],
+      "contentBounds": [
+        0,
+        0,
+        1448,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:b52148e39524be87c5ba443ddf46936ea7835447353951c93a5c171d1ca3f346",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/armor/art/ddb-deq-core-012__art-v2.png"
+      ],
+      "pixelSha256": "348312ceb0b43ab7281b8b38a144c66a1b2e06b879b4c07b0bb6ce4ca999a5ad",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "b52148e39524be87c5ba443ddf46936ea7835447353951c93a5c171d1ca3f346",
+      "unchanged": true
+    },
+    {
       "bytes": 56244,
       "catalogIds": [
         "DDB-CHR-CORE-011"
@@ -40471,6 +41661,34 @@
         "upstream-native"
       ],
       "sha256": "b7b19675fc5082946572bf52b91c13618af4045d13f172f09a48c6f4eb69e9fa",
+      "unchanged": true
+    },
+    {
+      "bytes": 1013553,
+      "catalogIds": [
+        "DDB-DEQ-CORE-004"
+      ],
+      "contentBounds": [
+        0,
+        19,
+        1428,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:b850799ba0d1247d82303bae57fbfd53823803d9087bca5794bc2bb56085398d",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/armor/art/ddb-deq-core-004__art-v3.png"
+      ],
+      "pixelSha256": "0c0efe26d83f1939ac9cbaaa2f8fdc9df0779a173502ed1ee2cc34e512a6dff0",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "b850799ba0d1247d82303bae57fbfd53823803d9087bca5794bc2bb56085398d",
       "unchanged": true
     },
     {
@@ -41820,6 +43038,34 @@
       "unchanged": true
     },
     {
+      "bytes": 1818397,
+      "catalogIds": [
+        "DDB-DEQ-CORE-010"
+      ],
+      "contentBounds": [
+        0,
+        0,
+        1447,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:de80feae93dbd067a10b5b924fb59191ed644849cf1aa7804af5bcdc2fc17086",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/armor/art/ddb-deq-core-010__art-v2.png"
+      ],
+      "pixelSha256": "32f81fb896ed44c23a5987983b831b106303b111132f7585ef04c9a9f4cd6c7d",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "de80feae93dbd067a10b5b924fb59191ed644849cf1aa7804af5bcdc2fc17086",
+      "unchanged": true
+    },
+    {
       "bytes": 1803306,
       "catalogIds": [
         "DDB-DEF-CORE-031"
@@ -43125,6 +44371,6 @@
     "pillow": "13.0.0",
     "zlib": "1.3.2"
   },
-  "totalJobs": 320,
-  "unresizedCount": 319
+  "totalJobs": 331,
+  "unresizedCount": 330
 }

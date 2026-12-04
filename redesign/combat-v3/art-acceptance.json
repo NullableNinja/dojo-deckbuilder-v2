@@ -2113,6 +2113,150 @@
       "inspection": "Pass: one red pen tucks one correction crease in draft; one teal Kata payment, two exposed future sheets for conditional inspection.",
       "method": "included image_gen reference-based illustration",
       "provenance": "redesign/full-library/art/ddb-wpn-ppr-004__art-v2.json"
+    },
+    "DDB-DEQ-CORE-001": {
+      "artFile": "ddb-deq-core-001__art-v2.png",
+      "modelArtIdentity": "4657feeb8dcde7cb347a278f175260e3174063a52596b8591635199acd84f8ae",
+      "rawSha256": "672494d4d6985efbfc737b0b1cb48e3cd70a3073205f596079848a35415b636e",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: exact existing Personnel File Fortress composition/cast retained; two forms held above two empty filing slots and Alice points at them.",
+      "method": "included image_gen exact reference cast/prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-001__art-v2.json"
+    },
+    "DDB-DEQ-CORE-002": {
+      "artFile": "ddb-deq-core-002__art-v2.png",
+      "modelArtIdentity": "3f07e1376074d53840634069d394ade93da6066c2f9ef23ec6a385d61b212828",
+      "rawSha256": "0f80573eea366aee566271f1924f17c55432987ddc7c1677e99cba623ae552f0",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: exact adult Bob identity/costume with manila plated apron, one blue guard stored in rigid pocket after tea and empty future-hand tray.",
+      "method": "included image_gen exact reference cast/prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-002__art-v2.json"
+    },
+    "DDB-DEQ-CORE-003": {
+      "artFile": "ddb-deq-core-003__art-v2.png",
+      "modelArtIdentity": "6a037fc5f53b5fd30afcb68e7368fe24e09c4fd1f9e3d0762ba0d6fd4bec890a",
+      "rawSha256": "0ee70f155832d25890e8f627896affe79900ad68f5fbef03103749a5b2cdd0f2",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: exact adult Alice identity/stance; tactile bubble-wrap overshirt unfolds two protective tabs from one popped pocket and one form pays to discard.",
+      "method": "included image_gen exact reference cast/prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-003__art-v2.json"
+    },
+    "DDB-DEQ-CORE-004": {
+      "artFile": "ddb-deq-core-004__art-v3.png",
+      "modelArtIdentity": "9f8f2208333181c83dd0e327c9bc952a878fc6f45d73dfe9bff2f49acdca8b37",
+      "rawSha256": "b850799ba0d1247d82303bae57fbfd53823803d9087bca5794bc2bb56085398d",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: v3 gives all props transparent breathing room and replaces cropped red arrow with folded rust reply form through two armor layers; exact buckler/paper hand retained.",
+      "method": "included image_gen reference-based framing correction",
+      "provenance": "redesign/full-library/art/ddb-deq-core-004__art-v3.json"
+    },
+    "DDB-DEQ-CORE-005": {
+      "artFile": "ddb-deq-core-005__art-v2.png",
+      "modelArtIdentity": "6309c7c0201b15a17017b6fa230d8439c36598ea0e70a8fc701550bc1a4c9c32",
+      "rawSha256": "aab1992aca22a5f80b69df8acdd3c5a4ee77e6967e0132ac4167bc208187f25a",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: folded budget bike helmet and one crumpled gray inspected form below ivory deck, one crisp rust sheet above; complete tactile-paper props.",
+      "method": "included image_gen reference-based prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-005__art-v2.json"
+    },
+    "DDB-DEQ-CORE-006": {
+      "artFile": "ddb-deq-core-006__art-v2.png",
+      "modelArtIdentity": "d70a2ec0595ed5cb5aff0f6be586421d9bf2f198e6051a34c4fdc4deffe64269",
+      "rawSha256": "608b6bc5d6edad60cfe4db794ba34bac75f4314f24f86a4193a1f0773219aa2b",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: one removed cardboard front panel with two pale protective folds, separate empty navy straps and incoming practice glove; no wearer or extra armor.",
+      "method": "included image_gen reference-based prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-006__art-v2.json"
+    },
+    "DDB-DEQ-CORE-007": {
+      "artFile": "ddb-deq-core-007__art-v3.png",
+      "modelArtIdentity": "e834d28b0ed276e4a90e067a1d0f140a0c610493d9a1ea1f41782f92fedbc350",
+      "rawSha256": "26879edc0063e444874e317668c185e6543e8aa639563117bf45fa968db31593",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: v3 restores normal skin-colored hand holding one rectangular blue Defense card; same Bob/cutout/glove preserved.",
+      "method": "included image_gen exact reference prop correction",
+      "provenance": "redesign/full-library/art/ddb-deq-core-007__art-v3.json"
+    },
+    "DDB-DEQ-CORE-008": {
+      "artFile": "ddb-deq-core-008__art-v2.png",
+      "modelArtIdentity": "d05e31bddab38c976520e55908d67d791ebd2672a647371d87602b70f0640de8",
+      "rawSha256": "8829b8daa79e77dbb494c831b4935e189dc93b1a01291a2b1bf6a09858e27590",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: exact adult Alice checks padded Mid center circle; one rust Attack payment and two fresh ivory forms at inbox.",
+      "method": "included image_gen reference-based cast illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-008__art-v2.json"
+    },
+    "DDB-DEQ-CORE-009": {
+      "artFile": "ddb-deq-core-009__art-v2.png",
+      "modelArtIdentity": "a51469332c05d797aa4226f05943ce22575a321c7c4b4e318a18bd6138b8c398",
+      "rawSha256": "7e7fd0142b4c0613b96c922ac59138f6b18f0ff3b1ec7245f935f27a9ad2e1d1",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: existing cast identities, one cookie-sheet forearm bracer stops one oversized tool; second small tool remains clearly outside reach.",
+      "method": "included image_gen reference-based cast illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-009__art-v2.json"
+    },
+    "DDB-DEQ-CORE-010": {
+      "artFile": "ddb-deq-core-010__art-v2.png",
+      "modelArtIdentity": "c1ed6467f0518a992f5e0f20699ee94269219cd71d0647480b4e63a46c52b961",
+      "rawSha256": "de80feae93dbd067a10b5b924fb59191ed644849cf1aa7804af5bcdc2fc17086",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: adult Bob carries full padded dojo door with two connected hands and solid High/Mid panels; one open Low letterbox visibly remains.",
+      "method": "included image_gen reference-based cast/prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-010__art-v2.json"
+    },
+    "DDB-DEQ-CORE-011": {
+      "artFile": "ddb-deq-core-011__art-v2.png",
+      "modelArtIdentity": "77db44f6463caf97e80ec15bff7a6f50dc5c9e86692e4a106d6efb7a91d977a9",
+      "rawSha256": "902dcf7f17c6837f43784546fc27d35ada95c2db34cd1cdbf11165217d72013f",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: single connected paper hand releases clipboard into discard; exactly two freed forms, one rises toward hand and the other crumples into tray.",
+      "method": "included image_gen reference-based cast/prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-011__art-v2.json"
+    },
+    "DDB-DEQ-CORE-012": {
+      "artFile": "ddb-deq-core-012__art-v2.png",
+      "modelArtIdentity": "5bbd67c7b2d90d552cae3ef97e5edfd264202ac1f80d2cfbac74bc447d6fb9cf",
+      "rawSha256": "b52148e39524be87c5ba443ddf46936ea7835447353951c93a5c171d1ca3f346",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: adult Alice sacrifices blank muted-green sign against glove while intact manila chestplate returns to separate navy tray; both arms connected.",
+      "method": "included image_gen reference-based cast/prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-012__art-v2.json"
     }
   },
   "rejectedStyleExamples": {

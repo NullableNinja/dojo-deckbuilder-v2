@@ -1788,18 +1788,18 @@
     }
   },
   "DDB-DEQ-CORE-001": {
-    "fingerprint": "d2d43a8bfeecfad5b9ec1e284a03902481200fc7f87476360648b6f56a748e64",
+    "fingerprint": "913aa32a438583142bb60d259e076bd78e8e1ab1a91a3107337a44933951fb51",
     "front": {
       "file": "output/rebuilt/DDB-DEQ-CORE-001__personnel-file-fortress__new.png",
       "width": 1146,
       "height": 1572,
-      "artHeight": 228.609375
+      "artHeight": 187.15625
     },
     "comparison": {
       "file": "output/comparisons/DDB-DEQ-CORE-001__comparison.png",
       "width": 1668,
       "height": 1288,
-      "artHeight": 228.609375
+      "artHeight": 187.15625
     }
   },
   "DDB-GEA-CORE-001": {
@@ -4497,6 +4497,171 @@
     },
     "comparison": {
       "file": "output/comparisons/DDB-WPN-PPR-004__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 182.5625
+    }
+  },
+  "DDB-DEQ-CORE-002": {
+    "fingerprint": "bf285e32cb8ec935b198a52d43d4af3e62f0a4ad489e4adacd4ce270aa681ed1",
+    "front": {
+      "file": "output/rebuilt/DDB-DEQ-CORE-002__breakroom-apron-plating__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 197.171875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEQ-CORE-002__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 197.171875
+    }
+  },
+  "DDB-DEQ-CORE-003": {
+    "fingerprint": "03c941a6f03a047ae6ee6c5ee34d52b2e26c51572c8a1183634ea4b49aa57d1a",
+    "front": {
+      "file": "output/rebuilt/DDB-DEQ-CORE-003__bubble-wrap-gi__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 192.578125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEQ-CORE-003__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 192.578125
+    }
+  },
+  "DDB-DEQ-CORE-004": {
+    "fingerprint": "d39dc9c14d7266ab43277e8e321a172690fb1812482420ec5cd028fecc5e6b67",
+    "front": {
+      "file": "output/rebuilt/DDB-DEQ-CORE-004__buckler__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 175.84375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEQ-CORE-004__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 175.84375
+    }
+  },
+  "DDB-DEQ-CORE-005": {
+    "fingerprint": "8cdfb93ef1f49ce9d58063cd58e93c9ce754aa28956caead4344f08f2736cb4d",
+    "front": {
+      "file": "output/rebuilt/DDB-DEQ-CORE-005__budget-bike-helmet__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 175.84375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEQ-CORE-005__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 175.84375
+    }
+  },
+  "DDB-DEQ-CORE-006": {
+    "fingerprint": "a2bc1a0c6035527beabcf30be97edc1776806ac799f6cf747b65c56c7c098719",
+    "front": {
+      "file": "output/rebuilt/DDB-DEQ-CORE-006__cardboard-chestplate__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 175.84375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEQ-CORE-006__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 175.84375
+    }
+  },
+  "DDB-DEQ-CORE-007": {
+    "fingerprint": "30d9735b29f1fc80613373843ef52e72193515b6598e5f6b47ccd3d0b6a4a9eb",
+    "front": {
+      "file": "output/rebuilt/DDB-DEQ-CORE-007__cardboard-cutout-of-yourself__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 166.25
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEQ-CORE-007__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 166.25
+    }
+  },
+  "DDB-DEQ-CORE-008": {
+    "fingerprint": "33085b15337f33885abfb9c97b4a2a4f75349559138b6d7b902235a8d987abf2",
+    "front": {
+      "file": "output/rebuilt/DDB-DEQ-CORE-008__chest-protector__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 192.578125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEQ-CORE-008__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 192.578125
+    }
+  },
+  "DDB-DEQ-CORE-009": {
+    "fingerprint": "23ef078c9b013b2c46bd6f739292f9a86aec32f29096844c302733a8f5dd020b",
+    "front": {
+      "file": "output/rebuilt/DDB-DEQ-CORE-009__cookie-sheet-bracer__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 182.5625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEQ-CORE-009__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 182.5625
+    }
+  },
+  "DDB-DEQ-CORE-010": {
+    "fingerprint": "6aca6997a57efb2e1359c692849f4eda52b4c0d0a0c51ec0fb6aa101e01b5e8e",
+    "front": {
+      "file": "output/rebuilt/DDB-DEQ-CORE-010__dojo-door__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 167.171875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEQ-CORE-010__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 167.171875
+    }
+  },
+  "DDB-DEQ-CORE-011": {
+    "fingerprint": "9f5c5eef2b81f7050a25adf207526a2afb91618481ca7b4f34c01225d7ab95c8",
+    "front": {
+      "file": "output/rebuilt/DDB-DEQ-CORE-011__emergency-clipboard__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 182.5625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEQ-CORE-011__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 182.5625
+    }
+  },
+  "DDB-DEQ-CORE-012": {
+    "fingerprint": "e242a42a38eb3e9f23c29d906e23293e09e511ba39f276b2e7c3fd5c340dff3f",
+    "front": {
+      "file": "output/rebuilt/DDB-DEQ-CORE-012__emergency-exit-sign__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 182.5625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEQ-CORE-012__comparison.png",
       "width": 1668,
       "height": 1288,
       "artHeight": 182.5625

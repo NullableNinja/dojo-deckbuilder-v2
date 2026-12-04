@@ -1827,10 +1827,120 @@
       "catalogId": "DDB-DEQ-CORE-001",
       "name": "Personnel File Fortress",
       "category": "Defense Equipment",
-      "source": "redesign/armor/art/personnel-file-fortress-review-v1.png",
+      "source": "redesign/armor/art/ddb-deq-core-001__art-v2.png",
       "output": "redesign/artwork/DDB-DEQ-CORE-001.png",
       "imageUrl": "/artwork/DDB-DEQ-CORE-001.png",
-      "cardPng": null,
+      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-001__personnel-file-fortress__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-002",
+      "name": "Breakroom Apron Plating",
+      "category": "Defense Equipment",
+      "source": "redesign/armor/art/ddb-deq-core-002__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-002.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-002.png",
+      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-002__breakroom-apron-plating__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-003",
+      "name": "Bubble Wrap Gi",
+      "category": "Defense Equipment",
+      "source": "redesign/armor/art/ddb-deq-core-003__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-003.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-003.png",
+      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-003__bubble-wrap-gi__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-004",
+      "name": "Buckler",
+      "category": "Defense Equipment",
+      "source": "redesign/armor/art/ddb-deq-core-004__art-v3.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-004.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-004.png",
+      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-004__buckler__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-005",
+      "name": "Budget Bike Helmet",
+      "category": "Defense Equipment",
+      "source": "redesign/armor/art/ddb-deq-core-005__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-005.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-005.png",
+      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-005__budget-bike-helmet__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-006",
+      "name": "Cardboard Chestplate",
+      "category": "Defense Equipment",
+      "source": "redesign/armor/art/ddb-deq-core-006__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-006.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-006.png",
+      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-006__cardboard-chestplate__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-007",
+      "name": "Cardboard Cutout of Yourself",
+      "category": "Defense Equipment",
+      "source": "redesign/armor/art/ddb-deq-core-007__art-v3.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-007.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-007.png",
+      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-007__cardboard-cutout-of-yourself__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-008",
+      "name": "Chest Protector",
+      "category": "Defense Equipment",
+      "source": "redesign/armor/art/ddb-deq-core-008__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-008.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-008.png",
+      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-008__chest-protector__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-009",
+      "name": "Cookie Sheet Bracer",
+      "category": "Defense Equipment",
+      "source": "redesign/armor/art/ddb-deq-core-009__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-009.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-009.png",
+      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-009__cookie-sheet-bracer__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-010",
+      "name": "Dojo Door",
+      "category": "Defense Equipment",
+      "source": "redesign/armor/art/ddb-deq-core-010__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-010.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-010.png",
+      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-010__dojo-door__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-011",
+      "name": "Emergency Clipboard",
+      "category": "Defense Equipment",
+      "source": "redesign/armor/art/ddb-deq-core-011__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-011.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-011.png",
+      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-011__emergency-clipboard__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-012",
+      "name": "Emergency Exit Sign",
+      "category": "Defense Equipment",
+      "source": "redesign/armor/art/ddb-deq-core-012__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-012.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-012.png",
+      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-012__emergency-exit-sign__new.png",
       "retained": false
     },
     {

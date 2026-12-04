@@ -1335,6 +1335,70 @@
       "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
+      "id": "item-deck-583-breakroom-apron-plating",
+      "image": "/artwork/DDB-DEQ-CORE-002.png",
+      "lineage": null,
+      "chiCost": null,
+      "details": {
+        "Catalog ID": "DDB-DEQ-CORE-002",
+        "Catalog Order": 23,
+        "Card Name": "Breakroom Apron Plating",
+        "Card Type": "Item",
+        "Subtype": "Defense Equipment",
+        "Category": "Armor",
+        "Focus Cost": 3,
+        "Focus Value": 1,
+        "Zone": "Mid",
+        "Timing": "Initiate · Equip; printed triggers",
+        "Rules Text": "Chest. Mid Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. Once during your Yell, after you use a Consumable, exhaust this: set aside 1 card from hand and return it after this turn's normal Hide draw.",
+        "Flavor Text": "The pocket is for leftovers, including tomorrow's defense.",
+        "Availability": "Proposed",
+        "v2 Status": "Proposed",
+        "Rules Version": "v2.3",
+        "Design Purpose": "Use a lunch item to protect one chosen card through the hand reset.",
+        "Playtest Focus": "Requires an actual Consumable use and leaves the saved card unavailable for the rest of this Yell.",
+        "Trigger / Requirement": "SAVE THE LEFTOVER OPTION",
+        "Limit": "SHARED ONCE / TURN",
+        "Guard": "1",
+        "Slot": "Chest",
+        "Hands": "0",
+        "Quality": "Office Grade"
+      },
+      "buildPaths": [
+        "Lunch Engine",
+        "Hand Planning"
+      ],
+      "rulesVersion": "v2.3",
+      "name": "Breakroom Apron Plating",
+      "cardType": "Item",
+      "subtype": "Defense Equipment",
+      "category": "Armor",
+      "fpCost": 3,
+      "focusValue": 1,
+      "zone": "Mid",
+      "timing": "Initiate · Equip; printed triggers",
+      "rulesText": "Chest. Mid Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. Once during your Yell, after you use a Consumable, exhaust this: set aside 1 card from hand and return it after this turn's normal Hide draw.",
+      "flavorText": "The pocket is for leftovers, including tomorrow's defense.",
+      "tags": [
+        "Armor",
+        "Consumable",
+        "Reserve"
+      ],
+      "stats": {
+        "Guard": "1",
+        "Slot": "Chest",
+        "Hands": "0",
+        "Quality": "Office Grade"
+      },
+      "sourceSheet": "500 Main Pool Completion",
+      "deck": "Item Deck",
+      "catalogOrder": 23,
+      "catalogId": "DDB-DEQ-CORE-002",
+      "availability": "Proposed",
+      "v2Status": "Proposed",
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
+    },
+    {
       "id": "items-weapons-26-kampalan-southeast-asian-weapon",
       "name": "Breakroom Bench Plank",
       "cardType": "Item",
@@ -1368,7 +1432,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-035",
-        "Catalog Order": 23,
+        "Catalog Order": 24,
         "Card Name": "Breakroom Bench Plank",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -1391,8 +1455,203 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 23,
+      "catalogOrder": 24,
       "catalogId": "DDB-WPN-CORE-035",
+      "availability": "Proposed",
+      "v2Status": "Proposed",
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
+    },
+    {
+      "id": "items-defense-23-bubble-wrap-gi",
+      "name": "Bubble Wrap Gi",
+      "cardType": "Item",
+      "subtype": "Defense Equipment",
+      "category": "Armor",
+      "rulesVersion": "v2.3",
+      "lineage": null,
+      "fpCost": 4,
+      "chiCost": null,
+      "focusValue": 0,
+      "zone": "Any",
+      "timing": "Initiate · Equip; printed triggers",
+      "rulesText": "Chest. Any Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. Once/round in an incoming strike's Reaction Window, exhaust this and discard 1 card: gain 2 Barrier.",
+      "flavorText": "Every pop is a tiny resignation letter.",
+      "tags": [
+        "Armor",
+        "Barrier",
+        "Discard",
+        "Any Armor"
+      ],
+      "buildPaths": [
+        "Paid Protection",
+        "Hand Defense"
+      ],
+      "stats": {
+        "Guard": "1",
+        "Slot": "Chest",
+        "Hands": "0",
+        "Quality": "Flimsy"
+      },
+      "image": "/artwork/DDB-DEQ-CORE-003.png",
+      "sourceSheet": "Items - Defense",
+      "details": {
+        "Catalog ID": "DDB-DEQ-CORE-003",
+        "Catalog Order": 25,
+        "Card Name": "Bubble Wrap Gi",
+        "Card Type": "Item",
+        "Subtype": "Defense Equipment",
+        "Category": "Armor",
+        "Focus Cost": 4,
+        "Focus Value": 0,
+        "Zone": "Any",
+        "Timing": "Initiate · Equip; printed triggers",
+        "Rules Text": "Chest. Any Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. Once/round in an incoming strike's Reaction Window, exhaust this and discard 1 card: gain 2 Barrier.",
+        "Flavor Text": "Every pop is a tiny resignation letter.",
+        "Availability": "Proposed",
+        "v2 Status": "Proposed",
+        "Rules Version": "v2.3",
+        "Design Purpose": "Spend a hand card to stop a dangerous strike or preserve the Barrier for later pressure.",
+        "Playtest Focus": "Barrier caps at 3 and cannot absorb poison, burns or other direct HP loss.",
+        "Trigger / Requirement": "POP A PAID CUSHION",
+        "Limit": "SHARED ONCE / ROUND",
+        "Guard": "1",
+        "Slot": "Chest",
+        "Hands": "0",
+        "Quality": "Flimsy"
+      },
+      "deck": "Item Deck",
+      "catalogOrder": 25,
+      "catalogId": "DDB-DEQ-CORE-003",
+      "availability": "Proposed",
+      "v2Status": "Proposed",
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
+    },
+    {
+      "id": "items-defense-14-buckler",
+      "name": "Buckler",
+      "cardType": "Item",
+      "subtype": "Defense Equipment",
+      "category": "Armor",
+      "rulesVersion": "v2.3",
+      "lineage": null,
+      "fpCost": 3,
+      "chiCost": null,
+      "focusValue": 1,
+      "zone": "Any",
+      "timing": "Initiate · Equip; printed triggers",
+      "rulesText": "1 Hand. Any Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. Once/round after your Defense card Blocks, exhaust this: your immediate normal Reversal gains Piercing 2 on its first strike.",
+      "flavorText": "Small enough to leave room for a pointed reply.",
+      "tags": [
+        "Armor",
+        "Shield",
+        "Counter",
+        "Piercing"
+      ],
+      "buildPaths": [
+        "Counter",
+        "Anti-Armor"
+      ],
+      "stats": {
+        "Guard": "1",
+        "Slot": "1 Hand",
+        "Hands": "1",
+        "Quality": "Reinforced"
+      },
+      "image": "/artwork/DDB-DEQ-CORE-004.png",
+      "sourceSheet": "Items - Defense",
+      "details": {
+        "Catalog ID": "DDB-DEQ-CORE-004",
+        "Catalog Order": 26,
+        "Card Name": "Buckler",
+        "Card Type": "Item",
+        "Subtype": "Defense Equipment",
+        "Category": "Armor",
+        "Focus Cost": 3,
+        "Focus Value": 1,
+        "Zone": "Any",
+        "Timing": "Initiate · Equip; printed triggers",
+        "Rules Text": "1 Hand. Any Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. Once/round after your Defense card Blocks, exhaust this: your immediate normal Reversal gains Piercing 2 on its first strike.",
+        "Flavor Text": "Small enough to leave room for a pointed reply.",
+        "Availability": "Proposed",
+        "v2 Status": "Proposed",
+        "Rules Version": "v2.3",
+        "Design Purpose": "Keep one Hand on defense while preparing an armor-piercing normal counter.",
+        "Playtest Focus": "The shield adds no counter allowance; no legal immediate Reversal means the permission is wasted.",
+        "Trigger / Requirement": "TURN THE RIM INTO A POINT",
+        "Limit": "SHARED ONCE / ROUND",
+        "Guard": "1",
+        "Slot": "1 Hand",
+        "Hands": "1",
+        "Quality": "Reinforced"
+      },
+      "deck": "Item Deck",
+      "catalogOrder": 26,
+      "catalogId": "DDB-DEQ-CORE-004",
+      "availability": "Proposed",
+      "v2Status": "Proposed",
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
+    },
+    {
+      "id": "item-deck-582-budget-bike-helmet",
+      "image": "/artwork/DDB-DEQ-CORE-005.png",
+      "lineage": null,
+      "chiCost": null,
+      "details": {
+        "Catalog ID": "DDB-DEQ-CORE-005",
+        "Catalog Order": 27,
+        "Card Name": "Budget Bike Helmet",
+        "Card Type": "Item",
+        "Subtype": "Defense Equipment",
+        "Category": "Armor",
+        "Focus Cost": 2,
+        "Focus Value": 1,
+        "Zone": "High",
+        "Timing": "Initiate · Equip; printed triggers",
+        "Rules Text": "Head. High Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. Once during your Yell, exhaust this: inspect up to 2 top deck cards. Bottom-deck 1 of them if any exist; return the rest to the top.",
+        "Flavor Text": "The ventilation holes also admit a second opinion.",
+        "Availability": "Proposed",
+        "v2 Status": "Proposed",
+        "Rules Version": "v2.3",
+        "Design Purpose": "Trade one ready helmet use for a cleaner next draw while retaining High coverage.",
+        "Playtest Focus": "No immediate card gain; with only one deck card the helmet must bottom that same card.",
+        "Trigger / Requirement": "VENT THE NEXT BAD DRAW",
+        "Limit": "SHARED ONCE / TURN",
+        "Guard": "1",
+        "Slot": "Head",
+        "Hands": "0",
+        "Quality": "Office Grade"
+      },
+      "buildPaths": [
+        "Topdeck Planning",
+        "Budget Defense"
+      ],
+      "rulesVersion": "v2.3",
+      "name": "Budget Bike Helmet",
+      "cardType": "Item",
+      "subtype": "Defense Equipment",
+      "category": "Armor",
+      "fpCost": 2,
+      "focusValue": 1,
+      "zone": "High",
+      "timing": "Initiate · Equip; printed triggers",
+      "rulesText": "Head. High Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. Once during your Yell, exhaust this: inspect up to 2 top deck cards. Bottom-deck 1 of them if any exist; return the rest to the top.",
+      "flavorText": "The ventilation holes also admit a second opinion.",
+      "tags": [
+        "Armor",
+        "Inspect",
+        "Bottom Deck",
+        "Budget"
+      ],
+      "stats": {
+        "Guard": "1",
+        "Slot": "Head",
+        "Hands": "0",
+        "Quality": "Office Grade"
+      },
+      "sourceSheet": "500 Main Pool Completion",
+      "deck": "Item Deck",
+      "catalogOrder": 27,
+      "catalogId": "DDB-DEQ-CORE-005",
       "availability": "Proposed",
       "v2Status": "Proposed",
       "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
@@ -1404,7 +1663,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-ATK-CORE-008",
-        "Catalog Order": 24,
+        "Catalog Order": 28,
         "Card Name": "Budget-Cut Backfist",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -1449,7 +1708,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 24,
+      "catalogOrder": 28,
       "catalogId": "DDB-ATK-CORE-008",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -1489,7 +1748,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-057",
-        "Catalog Order": 25,
+        "Catalog Order": 29,
         "Card Name": "Bulldog-Clip Throwing Star",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -1512,7 +1771,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 25,
+      "catalogOrder": 29,
       "catalogId": "DDB-WPN-CORE-057",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -1550,7 +1809,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-017",
-        "Catalog Order": 26,
+        "Catalog Order": 30,
         "Card Name": "Cable-Management Sweep",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -1571,7 +1830,7 @@
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 26,
+      "catalogOrder": 30,
       "catalogId": "DDB-ATK-CORE-017",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -1584,7 +1843,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-DEF-CORE-007",
-        "Catalog Order": 27,
+        "Catalog Order": 31,
         "Card Name": "Calculated Flinch",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -1628,7 +1887,7 @@
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Technique Deck",
-      "catalogOrder": 27,
+      "catalogOrder": 31,
       "catalogId": "DDB-DEF-CORE-007",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -1666,7 +1925,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-030",
-        "Catalog Order": 28,
+        "Catalog Order": 32,
         "Card Name": "Callback Hook",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -1687,7 +1946,7 @@
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 28,
+      "catalogOrder": 32,
       "catalogId": "DDB-ATK-CORE-030",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -1700,7 +1959,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-KAT-CORE-004",
-        "Catalog Order": 29,
+        "Catalog Order": 33,
         "Card Name": "Capital Expenditure Hearing",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -1746,7 +2005,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 29,
+      "catalogOrder": 33,
       "catalogId": "DDB-KAT-CORE-004",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -1786,7 +2045,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-060",
-        "Catalog Order": 30,
+        "Catalog Order": 34,
         "Card Name": "Capped Letter Opener",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -1809,7 +2068,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 30,
+      "catalogOrder": 34,
       "catalogId": "DDB-WPN-CORE-060",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -1822,7 +2081,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-DEF-PPR-003",
-        "Catalog Order": 31,
+        "Catalog Order": 35,
         "Card Name": "Carbon Copy",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -1866,7 +2125,7 @@
       },
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "deck": "Technique Deck",
-      "catalogOrder": 31,
+      "catalogOrder": 35,
       "catalogId": "DDB-DEF-PPR-003",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -1904,7 +2163,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-045",
-        "Catalog Order": 32,
+        "Catalog Order": 36,
         "Card Name": "Carbon-Back Straight",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -1925,7 +2184,7 @@
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 32,
+      "catalogOrder": 36,
       "catalogId": "DDB-ATK-CORE-045",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -1961,7 +2220,7 @@
       "sourceSheet": "Techniques - Defense",
       "details": {
         "Catalog ID": "DDB-DEF-CORE-005",
-        "Catalog Order": 33,
+        "Catalog Order": 37,
         "Card Name": "Carbon-Wing Bong Sao",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -1982,8 +2241,138 @@
         "Guard": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 33,
+      "catalogOrder": 37,
       "catalogId": "DDB-DEF-CORE-005",
+      "availability": "Proposed",
+      "v2Status": "Proposed",
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
+    },
+    {
+      "id": "items-defense-19-cardboard-chestplate",
+      "name": "Cardboard Chestplate",
+      "cardType": "Item",
+      "subtype": "Defense Equipment",
+      "category": "Armor",
+      "rulesVersion": "v2.3",
+      "lineage": null,
+      "fpCost": 2,
+      "chiCost": null,
+      "focusValue": 0,
+      "zone": "Mid",
+      "timing": "Initiate · Equip; printed triggers",
+      "rulesText": "Chest. Mid Armor DEF 2. Armor is separate from Character DEF and played Defense Guard. Once/round in a Mid strike's Reaction Window, discard this equipped Armor: gain 2 Barrier. Its Armor is absent from that strike after payment.",
+      "flavorText": "Two-ply confidence. One-ply future.",
+      "tags": [
+        "Armor",
+        "Barrier",
+        "Sacrifice",
+        "Mid Armor"
+      ],
+      "buildPaths": [
+        "Temporary Protection",
+        "Equipment Cycling"
+      ],
+      "stats": {
+        "Guard": "2",
+        "Slot": "Chest",
+        "Hands": "0",
+        "Quality": "Flimsy"
+      },
+      "image": "/artwork/DDB-DEQ-CORE-006.png",
+      "sourceSheet": "Items - Defense",
+      "details": {
+        "Catalog ID": "DDB-DEQ-CORE-006",
+        "Catalog Order": 38,
+        "Card Name": "Cardboard Chestplate",
+        "Card Type": "Item",
+        "Subtype": "Defense Equipment",
+        "Category": "Armor",
+        "Focus Cost": 2,
+        "Focus Value": 0,
+        "Zone": "Mid",
+        "Timing": "Initiate · Equip; printed triggers",
+        "Rules Text": "Chest. Mid Armor DEF 2. Armor is separate from Character DEF and played Defense Guard. Once/round in a Mid strike's Reaction Window, discard this equipped Armor: gain 2 Barrier. Its Armor is absent from that strike after payment.",
+        "Flavor Text": "Two-ply confidence. One-ply future.",
+        "Availability": "Proposed",
+        "v2 Status": "Proposed",
+        "Rules Version": "v2.3",
+        "Design Purpose": "Trade fragile Mid-only coverage for protection that also remains useful against other lanes.",
+        "Playtest Focus": "You forfeit the full Armor 2 before damage and must legally re-equip it to regain protection.",
+        "Trigger / Requirement": "PULL OFF THE SHIPPING PATCH",
+        "Limit": "SHARED ONCE / ROUND",
+        "Guard": "2",
+        "Slot": "Chest",
+        "Hands": "0",
+        "Quality": "Flimsy"
+      },
+      "deck": "Item Deck",
+      "catalogOrder": 38,
+      "catalogId": "DDB-DEQ-CORE-006",
+      "availability": "Proposed",
+      "v2Status": "Proposed",
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
+    },
+    {
+      "id": "items-defense-34-cardboard-cutout-of-yourself",
+      "name": "Cardboard Cutout of Yourself",
+      "cardType": "Item",
+      "subtype": "Defense Equipment",
+      "category": "Armor",
+      "rulesVersion": "v2.3",
+      "lineage": null,
+      "fpCost": 4,
+      "chiCost": null,
+      "focusValue": 0,
+      "zone": "Any",
+      "timing": "Initiate · Equip; printed triggers",
+      "rulesText": "Accessory. Any Armor DEF 0 before conditional bonuses. Armor is separate from Character DEF and played Defense Guard. In an incoming strike's Reaction Window, destroy this and reveal 1 Defense from hand: that strike gets -4 Attack Power. Keep the revealed Defense in hand.",
+      "flavorText": "The defense is supported by a very flat witness.",
+      "tags": [
+        "Armor",
+        "Decoy",
+        "Power Reduction",
+        "Destroy"
+      ],
+      "buildPaths": [
+        "Emergency Defense",
+        "Mixed Hand"
+      ],
+      "stats": {
+        "Guard": "0",
+        "Slot": "Accessory",
+        "Hands": "0",
+        "Quality": "Flimsy"
+      },
+      "image": "/artwork/DDB-DEQ-CORE-007.png",
+      "sourceSheet": "Items - Defense",
+      "details": {
+        "Catalog ID": "DDB-DEQ-CORE-007",
+        "Catalog Order": 39,
+        "Card Name": "Cardboard Cutout of Yourself",
+        "Card Type": "Item",
+        "Subtype": "Defense Equipment",
+        "Category": "Armor",
+        "Focus Cost": 4,
+        "Focus Value": 0,
+        "Zone": "Any",
+        "Timing": "Initiate · Equip; printed triggers",
+        "Rules Text": "Accessory. Any Armor DEF 0 before conditional bonuses. Armor is separate from Character DEF and played Defense Guard. In an incoming strike's Reaction Window, destroy this and reveal 1 Defense from hand: that strike gets -4 Attack Power. Keep the revealed Defense in hand.",
+        "Flavor Text": "The defense is supported by a very flat witness.",
+        "Availability": "Proposed",
+        "v2 Status": "Proposed",
+        "Rules Version": "v2.3",
+        "Design Purpose": "Use an entire decoy and reveal future protection to stop one large strike.",
+        "Playtest Focus": "No passive Armor; the accessory is destroyed and cannot serve again through normal cycling.",
+        "Trigger / Requirement": "PRESENT THE FLAT WITNESS",
+        "Limit": "SHARED ONCE / ROUND",
+        "Guard": "0",
+        "Slot": "Accessory",
+        "Hands": "0",
+        "Quality": "Flimsy"
+      },
+      "deck": "Item Deck",
+      "catalogOrder": 39,
+      "catalogId": "DDB-DEQ-CORE-007",
       "availability": "Proposed",
       "v2Status": "Proposed",
       "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
@@ -1995,7 +2384,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-KAT-PPR-003",
-        "Catalog Order": 34,
+        "Catalog Order": 40,
         "Card Name": "Carpet Shuffle",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -2042,7 +2431,7 @@
       },
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "deck": "Technique Deck",
-      "catalogOrder": 34,
+      "catalogOrder": 40,
       "catalogId": "DDB-KAT-PPR-003",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -2080,7 +2469,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-071",
-        "Catalog Order": 35,
+        "Catalog Order": 41,
         "Card Name": "Caster-Wheel Kick",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -2101,7 +2490,7 @@
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 35,
+      "catalogOrder": 41,
       "catalogId": "DDB-ATK-CORE-071",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -2137,7 +2526,7 @@
       "sourceSheet": "Techniques - Defense",
       "details": {
         "Catalog ID": "DDB-DEF-CORE-008",
-        "Catalog Order": 36,
+        "Catalog Order": 42,
         "Card Name": "Catch-and-File Sweep",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -2158,7 +2547,7 @@
         "Guard": "3"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 36,
+      "catalogOrder": 42,
       "catalogId": "DDB-DEF-CORE-008",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -2196,7 +2585,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-023",
-        "Catalog Order": 37,
+        "Catalog Order": 43,
         "Card Name": "Ceiling-Tile Knee",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -2217,7 +2606,7 @@
         "Attack Power": "5"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 37,
+      "catalogOrder": 43,
       "catalogId": "DDB-ATK-CORE-023",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -2254,7 +2643,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-059",
-        "Catalog Order": 38,
+        "Catalog Order": 44,
         "Card Name": "Change-Order Axe Kick",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -2275,7 +2664,7 @@
         "Attack Power": "4"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 38,
+      "catalogOrder": 44,
       "catalogId": "DDB-ATK-CORE-059",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -2315,7 +2704,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-052",
-        "Catalog Order": 39,
+        "Catalog Order": 45,
         "Card Name": "Charging-Cable Rope Dart",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -2338,8 +2727,73 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 39,
+      "catalogOrder": 45,
       "catalogId": "DDB-WPN-CORE-052",
+      "availability": "Proposed",
+      "v2Status": "Proposed",
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
+    },
+    {
+      "id": "items-defense-3-chest-protector",
+      "name": "Chest Protector",
+      "cardType": "Item",
+      "subtype": "Defense Equipment",
+      "category": "Armor",
+      "rulesVersion": "v2.3",
+      "lineage": null,
+      "fpCost": 4,
+      "chiCost": null,
+      "focusValue": 0,
+      "zone": "Mid",
+      "timing": "Initiate · Equip; printed triggers",
+      "rulesText": "Chest. Mid Armor DEF 2. Armor is separate from Character DEF and played Defense Guard. Once during your Yell, if an incoming Mid strike against your fighter was Blocked this round, exhaust this and discard 1 Attack: draw 2 cards.",
+      "flavorText": "The target circles are also revision circles.",
+      "tags": [
+        "Armor",
+        "Draw",
+        "Block History",
+        "Mid Armor"
+      ],
+      "buildPaths": [
+        "Defense Into Draw",
+        "Mixed Hand"
+      ],
+      "stats": {
+        "Guard": "2",
+        "Slot": "Chest",
+        "Hands": "0",
+        "Quality": "Reinforced"
+      },
+      "image": "/artwork/DDB-DEQ-CORE-008.png",
+      "sourceSheet": "Items - Defense",
+      "details": {
+        "Catalog ID": "DDB-DEQ-CORE-008",
+        "Catalog Order": 46,
+        "Card Name": "Chest Protector",
+        "Card Type": "Item",
+        "Subtype": "Defense Equipment",
+        "Category": "Armor",
+        "Focus Cost": 4,
+        "Focus Value": 0,
+        "Zone": "Mid",
+        "Timing": "Initiate · Equip; printed triggers",
+        "Rules Text": "Chest. Mid Armor DEF 2. Armor is separate from Character DEF and played Defense Guard. Once during your Yell, if an incoming Mid strike against your fighter was Blocked this round, exhaust this and discard 1 Attack: draw 2 cards.",
+        "Flavor Text": "The target circles are also revision circles.",
+        "Availability": "Proposed",
+        "v2 Status": "Proposed",
+        "Rules Version": "v2.3",
+        "Design Purpose": "Turn a successful centerline defense and an unwanted Attack into one net additional hand card.",
+        "Playtest Focus": "Needs a recorded Mid Block and another Attack in hand; the draw cannot be repeated by readying.",
+        "Trigger / Requirement": "REVIEW THE CENTERLINE BLOCK",
+        "Limit": "SHARED ONCE / TURN",
+        "Guard": "2",
+        "Slot": "Chest",
+        "Hands": "0",
+        "Quality": "Reinforced"
+      },
+      "deck": "Item Deck",
+      "catalogOrder": 46,
+      "catalogId": "DDB-DEQ-CORE-008",
       "availability": "Proposed",
       "v2Status": "Proposed",
       "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
@@ -2377,7 +2831,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-006",
-        "Catalog Order": 40,
+        "Catalog Order": 47,
         "Card Name": "Chipped Coffee Mug",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -2400,7 +2854,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 40,
+      "catalogOrder": 47,
       "catalogId": "DDB-WPN-CORE-006",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -2438,7 +2892,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-050",
-        "Catalog Order": 41,
+        "Catalog Order": 48,
         "Card Name": "Circular Memo Kick",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -2459,7 +2913,7 @@
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 41,
+      "catalogOrder": 48,
       "catalogId": "DDB-ATK-CORE-050",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -2497,7 +2951,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-044",
-        "Catalog Order": 42,
+        "Catalog Order": 49,
         "Card Name": "Clarification Kick",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -2518,7 +2972,7 @@
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 42,
+      "catalogOrder": 49,
       "catalogId": "DDB-ATK-CORE-044",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -2531,7 +2985,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-DEF-CORE-009",
-        "Catalog Order": 43,
+        "Catalog Order": 50,
         "Card Name": "Clipboard Cover",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -2575,7 +3029,7 @@
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Technique Deck",
-      "catalogOrder": 43,
+      "catalogOrder": 50,
       "catalogId": "DDB-DEF-CORE-009",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -2614,7 +3068,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-005",
-        "Catalog Order": 44,
+        "Catalog Order": 51,
         "Card Name": "Coach Karen",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -2638,7 +3092,7 @@
         "Speed": 3
       },
       "deck": "Character Deck",
-      "catalogOrder": 44,
+      "catalogOrder": 51,
       "catalogId": "DDB-CHR-CORE-005",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -2678,7 +3132,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-030",
-        "Catalog Order": 45,
+        "Catalog Order": 52,
         "Card Name": "Coat-Hook Swords",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -2701,7 +3155,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 45,
+      "catalogOrder": 52,
       "catalogId": "DDB-WPN-CORE-030",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -2714,7 +3168,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-ATK-PPR-002",
-        "Catalog Order": 46,
+        "Catalog Order": 53,
         "Card Name": "Cold Storage Kick",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -2760,7 +3214,7 @@
       },
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "deck": "Technique Deck",
-      "catalogOrder": 46,
+      "catalogOrder": 53,
       "catalogId": "DDB-ATK-PPR-002",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -2773,7 +3227,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-WPN-CORE-011",
-        "Catalog Order": 47,
+        "Catalog Order": 54,
         "Card Name": "Collapsible Queue Pole",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -2822,7 +3276,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Item Deck",
-      "catalogOrder": 47,
+      "catalogOrder": 54,
       "catalogId": "DDB-WPN-CORE-011",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -2835,7 +3289,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-KAT-CORE-001",
-        "Catalog Order": 48,
+        "Catalog Order": 55,
         "Card Name": "Collate and Conquer",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -2881,8 +3335,73 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 48,
+      "catalogOrder": 55,
       "catalogId": "DDB-KAT-CORE-001",
+      "availability": "Proposed",
+      "v2Status": "Proposed",
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
+    },
+    {
+      "id": "items-defense-38-cookie-sheet-bracer",
+      "name": "Cookie Sheet Bracer",
+      "cardType": "Item",
+      "subtype": "Defense Equipment",
+      "category": "Armor",
+      "rulesVersion": "v2.3",
+      "lineage": null,
+      "fpCost": 4,
+      "chiCost": null,
+      "focusValue": 1,
+      "zone": "High, Mid",
+      "timing": "Initiate · Equip; printed triggers",
+      "rulesText": "Arms. High / Mid Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. Once/round in an incoming High or Mid strike's Reaction Window, exhaust this: ignore up to 2 positive Weapon ATK from one attacking Weapon for that strike.",
+      "flavorText": "Please allow the weapon to cool before removing.",
+      "tags": [
+        "Armor",
+        "Weapon Answer",
+        "Arms",
+        "Power Control"
+      ],
+      "buildPaths": [
+        "Anti-Weapon",
+        "Free Hands"
+      ],
+      "stats": {
+        "Guard": "1",
+        "Slot": "Arms",
+        "Hands": "0",
+        "Quality": "Reinforced"
+      },
+      "image": "/artwork/DDB-DEQ-CORE-009.png",
+      "sourceSheet": "Items - Defense",
+      "details": {
+        "Catalog ID": "DDB-DEQ-CORE-009",
+        "Catalog Order": 56,
+        "Card Name": "Cookie Sheet Bracer",
+        "Card Type": "Item",
+        "Subtype": "Defense Equipment",
+        "Category": "Armor",
+        "Focus Cost": 4,
+        "Focus Value": 1,
+        "Zone": "High, Mid",
+        "Timing": "Initiate · Equip; printed triggers",
+        "Rules Text": "Arms. High / Mid Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. Once/round in an incoming High or Mid strike's Reaction Window, exhaust this: ignore up to 2 positive Weapon ATK from one attacking Weapon for that strike.",
+        "Flavor Text": "Please allow the weapon to cool before removing.",
+        "Availability": "Proposed",
+        "v2 Status": "Proposed",
+        "Rules Version": "v2.3",
+        "Design Purpose": "Answer one heavy tool while keeping your own Hands free.",
+        "Playtest Focus": "No reduction to Character ATK, printed Power, Tempo or non-Weapon boosts.",
+        "Trigger / Requirement": "CATCH THE TOOL ON THE TRAY",
+        "Limit": "SHARED ONCE / ROUND",
+        "Guard": "1",
+        "Slot": "Arms",
+        "Hands": "0",
+        "Quality": "Reinforced"
+      },
+      "deck": "Item Deck",
+      "catalogOrder": 56,
+      "catalogId": "DDB-DEQ-CORE-009",
       "availability": "Proposed",
       "v2Status": "Proposed",
       "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
@@ -2921,7 +3440,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-033",
-        "Catalog Order": 49,
+        "Catalog Order": 57,
         "Card Name": "Correction-Tape Batons",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -2944,7 +3463,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 49,
+      "catalogOrder": 57,
       "catalogId": "DDB-WPN-CORE-033",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -2957,7 +3476,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-CHR-CORE-006",
-        "Catalog Order": 50,
+        "Catalog Order": 58,
         "Card Name": "Coupon Carl, Black Belt in Fine Print",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -3006,7 +3525,7 @@
       },
       "sourceSheet": "Characters",
       "deck": "Character Deck",
-      "catalogOrder": 50,
+      "catalogOrder": 58,
       "catalogId": "DDB-CHR-CORE-006",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -3044,7 +3563,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-007",
-        "Catalog Order": 51,
+        "Catalog Order": 59,
         "Card Name": "Crash Test Dummy",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -3068,7 +3587,7 @@
         "Speed": 3
       },
       "deck": "Character Deck",
-      "catalogOrder": 51,
+      "catalogOrder": 59,
       "catalogId": "DDB-CHR-CORE-007",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -3104,7 +3623,7 @@
       "sourceSheet": "Techniques - Defense",
       "details": {
         "Catalog ID": "DDB-DEF-CORE-010",
-        "Catalog Order": 52,
+        "Catalog Order": 60,
         "Card Name": "Crossed-Out X-Block",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -3125,7 +3644,7 @@
         "Guard": "3"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 52,
+      "catalogOrder": 60,
       "catalogId": "DDB-DEF-CORE-010",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -3138,7 +3657,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-ATK-PPR-009",
-        "Catalog Order": 53,
+        "Catalog Order": 61,
         "Card Name": "Crumple Zone",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -3183,7 +3702,7 @@
       },
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "deck": "Technique Deck",
-      "catalogOrder": 53,
+      "catalogOrder": 61,
       "catalogId": "DDB-ATK-PPR-009",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -3196,7 +3715,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-CHR-CORE-008",
-        "Catalog Order": 54,
+        "Catalog Order": 62,
         "Card Name": "Custodian Kwon",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -3246,7 +3765,7 @@
       },
       "sourceSheet": "Characters",
       "deck": "Character Deck",
-      "catalogOrder": 54,
+      "catalogOrder": 62,
       "catalogId": "DDB-CHR-CORE-008",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -3284,7 +3803,7 @@
       "sourceSheet": "v2.0 Reversal Package",
       "details": {
         "Catalog ID": "DDB-DEF-CORE-048",
-        "Catalog Order": 55,
+        "Catalog Order": 63,
         "Card Name": "Department of No, You",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -3305,7 +3824,7 @@
         "Guard": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 55,
+      "catalogOrder": 63,
       "catalogId": "DDB-DEF-CORE-048",
       "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
@@ -3341,7 +3860,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-031",
-        "Catalog Order": 56,
+        "Catalog Order": 64,
         "Card Name": "Desk-Clearing Elbow",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -3362,7 +3881,7 @@
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 56,
+      "catalogOrder": 64,
       "catalogId": "DDB-ATK-CORE-031",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -3398,7 +3917,7 @@
       "sourceSheet": "Techniques - Defense",
       "details": {
         "Catalog ID": "DDB-DEF-CORE-013",
-        "Catalog Order": 57,
+        "Catalog Order": 65,
         "Card Name": "Desk-Sweep Down Block",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -3419,7 +3938,7 @@
         "Guard": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 57,
+      "catalogOrder": 65,
       "catalogId": "DDB-DEF-CORE-013",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -3455,7 +3974,7 @@
       "sourceSheet": "Techniques - Defense",
       "details": {
         "Catalog ID": "DDB-DEF-CORE-018",
-        "Catalog Order": 58,
+        "Catalog Order": 66,
         "Card Name": "Desktop Forearm Frame",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -3476,7 +3995,7 @@
         "Guard": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 58,
+      "catalogOrder": 66,
       "catalogId": "DDB-DEF-CORE-018",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -3516,7 +4035,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-001",
-        "Catalog Order": 59,
+        "Catalog Order": 67,
         "Card Name": "Desktop Guillotine",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -3539,7 +4058,7 @@
         "Quality": "Industrial"
       },
       "deck": "Item Deck",
-      "catalogOrder": 59,
+      "catalogOrder": 67,
       "catalogId": "DDB-WPN-CORE-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -3577,7 +4096,7 @@
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-010",
-        "Catalog Order": 60,
+        "Catalog Order": 68,
         "Card Name": "Desktop Spring Cleaning",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -3598,7 +4117,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 60,
+      "catalogOrder": 68,
       "catalogId": "DDB-KAT-CORE-010",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -3636,7 +4155,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-009",
-        "Catalog Order": 61,
+        "Catalog Order": 69,
         "Card Name": "Disco Dojo Dan",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -3660,7 +4179,7 @@
         "Speed": 4
       },
       "deck": "Character Deck",
-      "catalogOrder": 61,
+      "catalogOrder": 69,
       "catalogId": "DDB-CHR-CORE-009",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -3698,7 +4217,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-015",
-        "Catalog Order": 62,
+        "Catalog Order": 70,
         "Card Name": "Discount Dim Mak",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -3719,7 +4238,7 @@
         "Attack Power": "1"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 62,
+      "catalogOrder": 70,
       "catalogId": "DDB-ATK-CORE-015",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -3756,7 +4275,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-060",
-        "Catalog Order": 63,
+        "Catalog Order": 71,
         "Card Name": "Do-Not-Disturb Teep",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -3777,7 +4296,7 @@
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 63,
+      "catalogOrder": 71,
       "catalogId": "DDB-ATK-CORE-060",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -3790,7 +4309,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-DEF-CORE-011",
-        "Catalog Order": 64,
+        "Catalog Order": 72,
         "Card Name": "Do-Not-Enter Stance",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -3834,8 +4353,73 @@
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Technique Deck",
-      "catalogOrder": 64,
+      "catalogOrder": 72,
       "catalogId": "DDB-DEF-CORE-011",
+      "availability": "Proposed",
+      "v2Status": "Proposed",
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
+    },
+    {
+      "id": "items-defense-39-dojo-door",
+      "name": "Dojo Door",
+      "cardType": "Item",
+      "subtype": "Defense Equipment",
+      "category": "Armor",
+      "rulesVersion": "v2.3",
+      "lineage": null,
+      "fpCost": 6,
+      "chiCost": null,
+      "focusValue": 0,
+      "zone": "Two chosen zones",
+      "timing": "Initiate · Equip; printed triggers",
+      "rulesText": "2 Hands. Two chosen zones Armor DEF 0 before conditional bonuses. Armor is separate from Character DEF and played Defense Guard. While equipped, Speed -2, minimum 0. On Equip and at your Initiate choose High, Mid or Low as the opening. This gives Armor DEF 3 in the other two zones and none in the opening.",
+      "flavorText": "The door is very secure except for the doorway.",
+      "tags": [
+        "Armor",
+        "Two Hands",
+        "Chosen Opening",
+        "Heavy Armor"
+      ],
+      "buildPaths": [
+        "Fortress",
+        "Zone Mindgame"
+      ],
+      "stats": {
+        "Guard": "0",
+        "Slot": "2 Hands",
+        "Hands": "2",
+        "Quality": "Industrial"
+      },
+      "image": "/artwork/DDB-DEQ-CORE-010.png",
+      "sourceSheet": "Items - Defense",
+      "details": {
+        "Catalog ID": "DDB-DEQ-CORE-010",
+        "Catalog Order": 73,
+        "Card Name": "Dojo Door",
+        "Card Type": "Item",
+        "Subtype": "Defense Equipment",
+        "Category": "Armor",
+        "Focus Cost": 6,
+        "Focus Value": 0,
+        "Zone": "Two chosen zones",
+        "Timing": "Initiate · Equip; printed triggers",
+        "Rules Text": "2 Hands. Two chosen zones Armor DEF 0 before conditional bonuses. Armor is separate from Character DEF and played Defense Guard. While equipped, Speed -2, minimum 0. On Equip and at your Initiate choose High, Mid or Low as the opening. This gives Armor DEF 3 in the other two zones and none in the opening.",
+        "Flavor Text": "The door is very secure except for the doorway.",
+        "Availability": "Proposed",
+        "v2 Status": "Proposed",
+        "Rules Version": "v2.3",
+        "Design Purpose": "Occupy both Hands and invite one lane in exchange for strong coverage elsewhere.",
+        "Playtest Focus": "The announced opening remains exposed until your next Initiate; two-Hand Weapons cannot coexist.",
+        "Trigger / Requirement": "DECLARE THE DOORWAY",
+        "Limit": "PRINTED EVENT ONLY",
+        "Guard": "0",
+        "Slot": "2 Hands",
+        "Hands": "2",
+        "Quality": "Industrial"
+      },
+      "deck": "Item Deck",
+      "catalogOrder": 73,
+      "catalogId": "DDB-DEQ-CORE-010",
       "availability": "Proposed",
       "v2Status": "Proposed",
       "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
@@ -3873,7 +4457,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-014",
-        "Catalog Order": 65,
+        "Catalog Order": 74,
         "Card Name": "Dojo Mop",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -3896,7 +4480,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 65,
+      "catalogOrder": 74,
       "catalogId": "DDB-WPN-CORE-014",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -3935,7 +4519,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-010",
-        "Catalog Order": 66,
+        "Catalog Order": 75,
         "Card Name": "Doodle Bopper",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -3959,7 +4543,7 @@
         "Speed": 3
       },
       "deck": "Character Deck",
-      "catalogOrder": 66,
+      "catalogOrder": 75,
       "catalogId": "DDB-CHR-CORE-010",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -3997,7 +4581,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-013",
-        "Catalog Order": 67,
+        "Catalog Order": 76,
         "Card Name": "Doorstop Front Kick",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -4018,7 +4602,7 @@
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 67,
+      "catalogOrder": 76,
       "catalogId": "DDB-ATK-CORE-013",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -4031,7 +4615,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-DEF-CORE-019",
-        "Catalog Order": 68,
+        "Catalog Order": 77,
         "Card Name": "Duplicate-Receipt Parry",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -4075,7 +4659,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 68,
+      "catalogOrder": 77,
       "catalogId": "DDB-DEF-CORE-019",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -4111,7 +4695,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-011",
-        "Catalog Order": 69,
+        "Catalog Order": 78,
         "Card Name": "El Pollo Rojo",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -4135,11 +4719,76 @@
         "Speed": "4"
       },
       "deck": "Character Deck",
-      "catalogOrder": 69,
+      "catalogOrder": 78,
       "catalogId": "DDB-CHR-CORE-011",
       "availability": "Approved",
       "v2Status": "Approved",
       "sourceRulesVersion": "v2.2"
+    },
+    {
+      "id": "items-defense-29-emergency-clipboard",
+      "name": "Emergency Clipboard",
+      "cardType": "Item",
+      "subtype": "Defense Equipment",
+      "category": "Armor",
+      "rulesVersion": "v2.3",
+      "lineage": null,
+      "fpCost": 3,
+      "chiCost": null,
+      "focusValue": 0,
+      "zone": "High",
+      "timing": "Initiate · Equip; printed triggers",
+      "rulesText": "1 Hand. High Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. Once/round in a High strike's Reaction Window, discard this equipped Armor: draw 2 cards, then discard 1 card. Its High Armor no longer protects this strike.",
+      "flavorText": "In an emergency, release the entire paperwork.",
+      "tags": [
+        "Armor",
+        "Draw",
+        "Shield",
+        "Sacrifice"
+      ],
+      "buildPaths": [
+        "Emergency Cycling",
+        "Flexible Defense"
+      ],
+      "stats": {
+        "Guard": "1",
+        "Slot": "1 Hand",
+        "Hands": "1",
+        "Quality": "Office Grade"
+      },
+      "image": "/artwork/DDB-DEQ-CORE-011.png",
+      "sourceSheet": "Items - Defense",
+      "details": {
+        "Catalog ID": "DDB-DEQ-CORE-011",
+        "Catalog Order": 79,
+        "Card Name": "Emergency Clipboard",
+        "Card Type": "Item",
+        "Subtype": "Defense Equipment",
+        "Category": "Armor",
+        "Focus Cost": 3,
+        "Focus Value": 0,
+        "Zone": "High",
+        "Timing": "Initiate · Equip; printed triggers",
+        "Rules Text": "1 Hand. High Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. Once/round in a High strike's Reaction Window, discard this equipped Armor: draw 2 cards, then discard 1 card. Its High Armor no longer protects this strike.",
+        "Flavor Text": "In an emergency, release the entire paperwork.",
+        "Availability": "Proposed",
+        "v2 Status": "Proposed",
+        "Rules Version": "v2.3",
+        "Design Purpose": "Give up the shield now to look for an answer before priority closes.",
+        "Playtest Focus": "No extra Defense window is created; if your legal response is already spent the new cards may be too late.",
+        "Trigger / Requirement": "RELEASE THE EMERGENCY FORMS",
+        "Limit": "SHARED ONCE / ROUND",
+        "Guard": "1",
+        "Slot": "1 Hand",
+        "Hands": "1",
+        "Quality": "Office Grade"
+      },
+      "deck": "Item Deck",
+      "catalogOrder": 79,
+      "catalogId": "DDB-DEQ-CORE-011",
+      "availability": "Proposed",
+      "v2Status": "Proposed",
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
       "id": "items-consumable-28-air-horn",
@@ -4172,7 +4821,7 @@
       "sourceSheet": "Items - Consumable",
       "details": {
         "Catalog ID": "DDB-CON-CORE-001",
-        "Catalog Order": 70,
+        "Catalog Order": 80,
         "Card Name": "Emergency Coffee",
         "Card Type": "Item",
         "Subtype": "Consumable",
@@ -4193,7 +4842,7 @@
         "Value": "—"
       },
       "deck": "Item Deck",
-      "catalogOrder": 70,
+      "catalogOrder": 80,
       "catalogId": "DDB-CON-CORE-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -4229,7 +4878,7 @@
       "sourceSheet": "Techniques - Defense",
       "details": {
         "Catalog ID": "DDB-DEF-CORE-014",
-        "Catalog Order": 71,
+        "Catalog Order": 81,
         "Card Name": "Emergency Cubicle",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -4250,7 +4899,7 @@
         "Guard": "3"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 71,
+      "catalogOrder": 81,
       "catalogId": "DDB-DEF-CORE-014",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -4263,7 +4912,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-ATK-CORE-021",
-        "Catalog Order": 72,
+        "Catalog Order": 82,
         "Card Name": "Emergency Exit Elbow",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -4308,8 +4957,73 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 72,
+      "catalogOrder": 82,
       "catalogId": "DDB-ATK-CORE-021",
+      "availability": "Proposed",
+      "v2Status": "Proposed",
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
+    },
+    {
+      "id": "items-defense-41-emergency-exit-sign",
+      "name": "Emergency Exit Sign",
+      "cardType": "Item",
+      "subtype": "Defense Equipment",
+      "category": "Armor",
+      "rulesVersion": "v2.3",
+      "lineage": null,
+      "fpCost": 3,
+      "chiCost": null,
+      "focusValue": 0,
+      "zone": "Any",
+      "timing": "Initiate · Equip; printed triggers",
+      "rulesText": "Accessory. Any Armor DEF 0 before conditional bonuses. Armor is separate from Character DEF and played Defense Guard. In an incoming strike's Reaction Window, destroy this: that strike gets -2 Attack Power. After it resolves, you may return 1 other Armor equipped to your fighter to hand.",
+      "flavorText": "Leave calmly. Bring the furniture you were wearing.",
+      "tags": [
+        "Armor",
+        "Armor Return",
+        "Destroy",
+        "Power Reduction"
+      ],
+      "buildPaths": [
+        "Equipment Rescue",
+        "Emergency Defense"
+      ],
+      "stats": {
+        "Guard": "0",
+        "Slot": "Accessory",
+        "Hands": "0",
+        "Quality": "Office Grade"
+      },
+      "image": "/artwork/DDB-DEQ-CORE-012.png",
+      "sourceSheet": "Items - Defense",
+      "details": {
+        "Catalog ID": "DDB-DEQ-CORE-012",
+        "Catalog Order": 83,
+        "Card Name": "Emergency Exit Sign",
+        "Card Type": "Item",
+        "Subtype": "Defense Equipment",
+        "Category": "Armor",
+        "Focus Cost": 3,
+        "Focus Value": 0,
+        "Zone": "Any",
+        "Timing": "Initiate · Equip; printed triggers",
+        "Rules Text": "Accessory. Any Armor DEF 0 before conditional bonuses. Armor is separate from Character DEF and played Defense Guard. In an incoming strike's Reaction Window, destroy this: that strike gets -2 Attack Power. After it resolves, you may return 1 other Armor equipped to your fighter to hand.",
+        "Flavor Text": "Leave calmly. Bring the furniture you were wearing.",
+        "Availability": "Proposed",
+        "v2 Status": "Proposed",
+        "Rules Version": "v2.3",
+        "Design Purpose": "Use a one-shot reduction and later save a vulnerable Armor instance.",
+        "Playtest Focus": "No passive Armor and the returned piece stops protecting after the strike.",
+        "Trigger / Requirement": "TAKE THE SIGNED EXIT",
+        "Limit": "SHARED ONCE / ROUND",
+        "Guard": "0",
+        "Slot": "Accessory",
+        "Hands": "0",
+        "Quality": "Office Grade"
+      },
+      "deck": "Item Deck",
+      "catalogOrder": 83,
+      "catalogId": "DDB-DEQ-CORE-012",
       "availability": "Proposed",
       "v2Status": "Proposed",
       "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
@@ -4321,7 +5035,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-KAT-CORE-014",
-        "Catalog Order": 73,
+        "Catalog Order": 84,
         "Card Name": "Emergency Oxygen Circular",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -4367,7 +5081,7 @@
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Technique Deck",
-      "catalogOrder": 73,
+      "catalogOrder": 84,
       "catalogId": "DDB-KAT-CORE-014",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -4406,7 +5120,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-018",
-        "Catalog Order": 74,
+        "Catalog Order": 85,
         "Card Name": "Emotional Support Brick",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -4429,7 +5143,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 74,
+      "catalogOrder": 85,
       "catalogId": "DDB-WPN-CORE-018",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -4467,7 +5181,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-018",
-        "Catalog Order": 75,
+        "Catalog Order": 86,
         "Card Name": "Emotional Support Headbutt",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -4488,7 +5202,7 @@
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 75,
+      "catalogOrder": 86,
       "catalogId": "DDB-ATK-CORE-018",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -4525,7 +5239,7 @@
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-016",
-        "Catalog Order": 76,
+        "Catalog Order": 87,
         "Card Name": "Empty-Hand Expense Account",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -4546,7 +5260,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 76,
+      "catalogOrder": 87,
       "catalogId": "DDB-KAT-CORE-016",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -4586,7 +5300,7 @@
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "details": {
         "Catalog ID": "DDB-WPN-PPR-002",
-        "Catalog Order": 77,
+        "Catalog Order": 88,
         "Card Name": "Envelope Edge",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -4609,7 +5323,7 @@
         "Quality": "Flimsy"
       },
       "deck": "Item Deck",
-      "catalogOrder": 77,
+      "catalogOrder": 88,
       "catalogId": "DDB-WPN-PPR-002",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -4647,7 +5361,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-057",
-        "Catalog Order": 78,
+        "Catalog Order": 89,
         "Card Name": "Executive Fly-In",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -4668,7 +5382,7 @@
         "Attack Power": "5"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 78,
+      "catalogOrder": 89,
       "catalogId": "DDB-ATK-CORE-057",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -4681,7 +5395,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-WPN-CORE-020",
-        "Catalog Order": 79,
+        "Catalog Order": 90,
         "Card Name": "Executive Foam Sword",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -4730,7 +5444,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Item Deck",
-      "catalogOrder": 79,
+      "catalogOrder": 90,
       "catalogId": "DDB-WPN-CORE-020",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -4743,7 +5457,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-KAT-CORE-018",
-        "Catalog Order": 80,
+        "Catalog Order": 91,
         "Card Name": "Exhibit A: Excellent Posture",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -4789,7 +5503,7 @@
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Technique Deck",
-      "catalogOrder": 80,
+      "catalogOrder": 91,
       "catalogId": "DDB-KAT-CORE-018",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -4802,7 +5516,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-KAT-CORE-002",
-        "Catalog Order": 81,
+        "Catalog Order": 92,
         "Card Name": "Exit Interview",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -4847,7 +5561,7 @@
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Technique Deck",
-      "catalogOrder": 81,
+      "catalogOrder": 92,
       "catalogId": "DDB-KAT-CORE-002",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -4883,7 +5597,7 @@
       "sourceSheet": "Techniques - Defense",
       "details": {
         "Catalog ID": "DDB-DEF-CORE-045",
-        "Catalog Order": 82,
+        "Catalog Order": 93,
         "Card Name": "Expense-Account Wing",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -4904,7 +5618,7 @@
         "Guard": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 82,
+      "catalogOrder": 93,
       "catalogId": "DDB-DEF-CORE-045",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -4941,7 +5655,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-035",
-        "Catalog Order": 83,
+        "Catalog Order": 94,
         "Card Name": "Expense-Report Body Shot",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -4962,7 +5676,7 @@
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 83,
+      "catalogOrder": 94,
       "catalogId": "DDB-ATK-CORE-035",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -4975,7 +5689,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-WPN-CORE-021",
-        "Catalog Order": 84,
+        "Catalog Order": 95,
         "Card Name": "Extension-Cord Nunchaku",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -5025,7 +5739,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Item Deck",
-      "catalogOrder": 84,
+      "catalogOrder": 95,
       "catalogId": "DDB-WPN-CORE-021",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -5063,7 +5777,7 @@
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-021",
-        "Catalog Order": 85,
+        "Catalog Order": 96,
         "Card Name": "Fast Lane, Slow Paperwork",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -5084,7 +5798,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 85,
+      "catalogOrder": 96,
       "catalogId": "DDB-KAT-CORE-021",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -5097,7 +5811,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-DEF-PPR-002",
-        "Catalog Order": 86,
+        "Catalog Order": 97,
         "Card Name": "File in Triplicate",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -5141,7 +5855,7 @@
       },
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "deck": "Technique Deck",
-      "catalogOrder": 86,
+      "catalogOrder": 97,
       "catalogId": "DDB-DEF-PPR-002",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -5154,7 +5868,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-ATK-CORE-012",
-        "Catalog Order": 87,
+        "Catalog Order": 98,
         "Card Name": "Final Notice Knee",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -5200,7 +5914,7 @@
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Technique Deck",
-      "catalogOrder": 87,
+      "catalogOrder": 98,
       "catalogId": "DDB-ATK-CORE-012",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -5213,7 +5927,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-DEF-CORE-016",
-        "Catalog Order": 88,
+        "Catalog Order": 99,
         "Card Name": "Final-Notice Shell",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -5257,7 +5971,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 88,
+      "catalogOrder": 99,
       "catalogId": "DDB-DEF-CORE-016",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -5297,7 +6011,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-029",
-        "Catalog Order": 89,
+        "Catalog Order": 100,
         "Card Name": "Fire-Door Hatchet",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -5320,7 +6034,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 89,
+      "catalogOrder": 100,
       "catalogId": "DDB-WPN-CORE-029",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -5333,7 +6047,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-ATK-CORE-020",
-        "Catalog Order": 90,
+        "Catalog Order": 101,
         "Card Name": "Fire-Drill Feint",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -5379,7 +6093,7 @@
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Technique Deck",
-      "catalogOrder": 90,
+      "catalogOrder": 101,
       "catalogId": "DDB-ATK-CORE-020",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -5417,7 +6131,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-025",
-        "Catalog Order": 91,
+        "Catalog Order": 102,
         "Card Name": "First Draft Jab",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -5438,7 +6152,7 @@
         "Attack Power": "1"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 91,
+      "catalogOrder": 102,
       "catalogId": "DDB-ATK-CORE-025",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -5477,7 +6191,7 @@
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-025",
-        "Catalog Order": 92,
+        "Catalog Order": 103,
         "Card Name": "First Drawer, Best Drawer",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -5498,7 +6212,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 92,
+      "catalogOrder": 103,
       "catalogId": "DDB-KAT-CORE-025",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -5536,7 +6250,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-012",
-        "Catalog Order": 93,
+        "Catalog Order": 104,
         "Card Name": "Flaming Monk Dude Broski",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -5560,7 +6274,7 @@
         "Speed": 3
       },
       "deck": "Character Deck",
-      "catalogOrder": 93,
+      "catalogOrder": 104,
       "catalogId": "DDB-CHR-CORE-012",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -5573,7 +6287,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-KAT-CORE-020",
-        "Catalog Order": 94,
+        "Catalog Order": 105,
         "Card Name": "Fold the Safety Manual",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -5619,7 +6333,7 @@
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Technique Deck",
-      "catalogOrder": 94,
+      "catalogOrder": 105,
       "catalogId": "DDB-KAT-CORE-020",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -5657,7 +6371,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-026",
-        "Catalog Order": 95,
+        "Catalog Order": 106,
         "Card Name": "Folder-Tab Ridgehand",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -5678,7 +6392,7 @@
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 95,
+      "catalogOrder": 106,
       "catalogId": "DDB-ATK-CORE-026",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -5718,7 +6432,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-023",
-        "Catalog Order": 96,
+        "Catalog Order": 107,
         "Card Name": "Folding Chair of Destiny",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -5741,7 +6455,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 96,
+      "catalogOrder": 107,
       "catalogId": "DDB-WPN-CORE-023",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -5780,7 +6494,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-008",
-        "Catalog Order": 97,
+        "Catalog Order": 108,
         "Card Name": "Folding Desk Scissors",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -5803,7 +6517,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 97,
+      "catalogOrder": 108,
       "catalogId": "DDB-WPN-CORE-008",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -5842,7 +6556,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-022",
-        "Catalog Order": 98,
+        "Catalog Order": 109,
         "Card Name": "Folding Payroll Fan",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -5865,7 +6579,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 98,
+      "catalogOrder": 109,
       "catalogId": "DDB-WPN-CORE-022",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -5878,7 +6592,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-DEF-CORE-017",
-        "Catalog Order": 99,
+        "Catalog Order": 110,
         "Card Name": "Folding-Screen Guard",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -5922,7 +6636,7 @@
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Technique Deck",
-      "catalogOrder": 99,
+      "catalogOrder": 110,
       "catalogId": "DDB-DEF-CORE-017",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -5935,7 +6649,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-WPN-CORE-024",
-        "Catalog Order": 100,
+        "Catalog Order": 111,
         "Card Name": "Folding-Sign Staff",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -5985,7 +6699,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Item Deck",
-      "catalogOrder": 100,
+      "catalogOrder": 111,
       "catalogId": "DDB-WPN-CORE-024",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -6022,7 +6736,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-003",
-        "Catalog Order": 101,
+        "Catalog Order": 112,
         "Card Name": "Follow-up Memo",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -6043,7 +6757,7 @@
         "Attack Power": "0"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 101,
+      "catalogOrder": 112,
       "catalogId": "DDB-ATK-CORE-003",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -6056,7 +6770,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-ATK-PPR-011",
-        "Catalog Order": 102,
+        "Catalog Order": 113,
         "Card Name": "Footnote Feint",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -6102,7 +6816,7 @@
       },
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "deck": "Technique Deck",
-      "catalogOrder": 102,
+      "catalogOrder": 113,
       "catalogId": "DDB-ATK-PPR-011",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -6141,7 +6855,7 @@
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "details": {
         "Catalog ID": "DDB-CON-PPR-003",
-        "Catalog Order": 103,
+        "Catalog Order": 114,
         "Card Name": "Form 27-B",
         "Card Type": "Item",
         "Subtype": "Consumable",
@@ -6162,7 +6876,7 @@
         "Value": "—"
       },
       "deck": "Item Deck",
-      "catalogOrder": 103,
+      "catalogOrder": 114,
       "catalogId": "DDB-CON-PPR-003",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -6199,7 +6913,7 @@
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-022",
-        "Catalog Order": 104,
+        "Catalog Order": 115,
         "Card Name": "Form 27B: Replace the Problem",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -6220,7 +6934,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 104,
+      "catalogOrder": 115,
       "catalogId": "DDB-KAT-CORE-022",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -6233,7 +6947,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-KAT-CORE-023",
-        "Catalog Order": 105,
+        "Catalog Order": 116,
         "Card Name": "Form 82-C: Scheduled Escalation",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -6279,7 +6993,7 @@
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Technique Deck",
-      "catalogOrder": 105,
+      "catalogOrder": 116,
       "catalogId": "DDB-KAT-CORE-023",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -6317,7 +7031,7 @@
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-003",
-        "Catalog Order": 106,
+        "Catalog Order": 117,
         "Card Name": "Fortress Evacuation Drill",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -6338,7 +7052,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 106,
+      "catalogOrder": 117,
       "catalogId": "DDB-KAT-CORE-003",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -6377,7 +7091,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-025",
-        "Catalog Order": 107,
+        "Catalog Order": 118,
         "Card Name": "Frozen Burrito",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -6400,7 +7114,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 107,
+      "catalogOrder": 118,
       "catalogId": "DDB-WPN-CORE-025",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -6439,7 +7153,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-026",
-        "Catalog Order": 108,
+        "Catalog Order": 119,
         "Card Name": "Giant Foam Finger",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -6462,7 +7176,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 108,
+      "catalogOrder": 119,
       "catalogId": "DDB-WPN-CORE-026",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -6501,7 +7215,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-013",
-        "Catalog Order": 109,
+        "Catalog Order": 120,
         "Card Name": "Glitterpunch",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -6525,7 +7239,7 @@
         "Speed": 4
       },
       "deck": "Character Deck",
-      "catalogOrder": 109,
+      "catalogOrder": 120,
       "catalogId": "DDB-CHR-CORE-013",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -6560,7 +7274,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-014",
-        "Catalog Order": 110,
+        "Catalog Order": 121,
         "Card Name": "Gramma Uppercut",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -6584,7 +7298,7 @@
         "Speed": "2"
       },
       "deck": "Character Deck",
-      "catalogOrder": 110,
+      "catalogOrder": 121,
       "catalogId": "DDB-CHR-CORE-014",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -6624,7 +7338,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-028",
-        "Catalog Order": 111,
+        "Catalog Order": 122,
         "Card Name": "Grandma's Wooden Spoon",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -6647,7 +7361,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 111,
+      "catalogOrder": 122,
       "catalogId": "DDB-WPN-CORE-028",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -6683,7 +7397,7 @@
       "sourceSheet": "Techniques - Defense",
       "details": {
         "Catalog ID": "DDB-DEF-CORE-038",
-        "Catalog Order": 112,
+        "Catalog Order": 123,
         "Card Name": "Hands-Up Roll Call",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -6704,7 +7418,7 @@
         "Guard": "1"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 112,
+      "catalogOrder": 123,
       "catalogId": "DDB-DEF-CORE-038",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -6742,7 +7456,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-028",
-        "Catalog Order": 113,
+        "Catalog Order": 124,
         "Card Name": "Helmet Check",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -6763,7 +7477,7 @@
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 113,
+      "catalogOrder": 124,
       "catalogId": "DDB-ATK-CORE-028",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -6802,7 +7516,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-015",
-        "Catalog Order": 114,
+        "Catalog Order": 125,
         "Card Name": "Honorable Trash Panda",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -6826,7 +7540,7 @@
         "Speed": 3
       },
       "deck": "Character Deck",
-      "catalogOrder": 114,
+      "catalogOrder": 125,
       "catalogId": "DDB-CHR-CORE-015",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -6839,7 +7553,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-KAT-PPR-001",
-        "Catalog Order": 115,
+        "Catalog Order": 126,
         "Card Name": "Hot Coffee Spill",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -6884,7 +7598,7 @@
       },
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "deck": "Technique Deck",
-      "catalogOrder": 115,
+      "catalogOrder": 126,
       "catalogId": "DDB-KAT-PPR-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -6921,7 +7635,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-032",
-        "Catalog Order": 116,
+        "Catalog Order": 127,
         "Card Name": "In-Tray Crescent",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -6942,7 +7656,7 @@
         "Attack Power": "1"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 116,
+      "catalogOrder": 127,
       "catalogId": "DDB-ATK-CORE-032",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -6978,7 +7692,7 @@
       "sourceSheet": "Techniques - Defense",
       "details": {
         "Catalog ID": "DDB-DEF-CORE-039",
-        "Catalog Order": 117,
+        "Catalog Order": 128,
         "Card Name": "In-Tray Shell Guard",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -6999,7 +7713,7 @@
         "Guard": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 117,
+      "catalogOrder": 128,
       "catalogId": "DDB-DEF-CORE-039",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -7037,7 +7751,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-061",
-        "Catalog Order": 118,
+        "Catalog Order": 129,
         "Card Name": "Inbox Blitz",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -7058,7 +7772,7 @@
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 118,
+      "catalogOrder": 129,
       "catalogId": "DDB-ATK-CORE-061",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -7097,7 +7811,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-017",
-        "Catalog Order": 119,
+        "Catalog Order": 130,
         "Card Name": "Inbox Snow-Shovel Paddle",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -7120,7 +7834,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 119,
+      "catalogOrder": 130,
       "catalogId": "DDB-WPN-CORE-017",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -7160,7 +7874,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-027",
-        "Catalog Order": 120,
+        "Catalog Order": 131,
         "Card Name": "Inbox-Divider Gladius",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -7183,7 +7897,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 120,
+      "catalogOrder": 131,
       "catalogId": "DDB-WPN-CORE-027",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -7196,7 +7910,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-KAT-PPR-004",
-        "Catalog Order": 121,
+        "Catalog Order": 132,
         "Card Name": "Index Finger Feng Shui",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -7241,7 +7955,7 @@
       },
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "deck": "Technique Deck",
-      "catalogOrder": 121,
+      "catalogOrder": 132,
       "catalogId": "DDB-KAT-PPR-004",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -7254,7 +7968,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-KAT-CORE-013",
-        "Catalog Order": 122,
+        "Catalog Order": 133,
         "Card Name": "Industrial Coupon Origami",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -7300,7 +8014,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 122,
+      "catalogOrder": 133,
       "catalogId": "DDB-KAT-CORE-013",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -7338,7 +8052,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-016",
-        "Catalog Order": 123,
+        "Catalog Order": 134,
         "Card Name": "Ink Fist",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -7362,7 +8076,7 @@
         "Speed": 3
       },
       "deck": "Character Deck",
-      "catalogOrder": 123,
+      "catalogOrder": 134,
       "catalogId": "DDB-CHR-CORE-016",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -7375,7 +8089,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-DEF-CORE-022",
-        "Catalog Order": 124,
+        "Catalog Order": 135,
         "Card Name": "Inspection-Grade Tilt",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -7419,7 +8133,7 @@
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Technique Deck",
-      "catalogOrder": 124,
+      "catalogOrder": 135,
       "catalogId": "DDB-DEF-CORE-022",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -7455,7 +8169,7 @@
       "sourceSheet": "Techniques - Defense",
       "details": {
         "Catalog ID": "DDB-DEF-CORE-021",
-        "Catalog Order": 125,
+        "Catalog Order": 136,
         "Card Name": "Internal-Mail Block",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -7476,7 +8190,7 @@
         "Guard": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 125,
+      "catalogOrder": 136,
       "catalogId": "DDB-DEF-CORE-021",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -7516,7 +8230,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-017",
-        "Catalog Order": 126,
+        "Catalog Order": 137,
         "Card Name": "Janitor Joe",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -7540,7 +8254,7 @@
         "Speed": 3
       },
       "deck": "Character Deck",
-      "catalogOrder": 126,
+      "catalogOrder": 137,
       "catalogId": "DDB-CHR-CORE-017",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -7579,7 +8293,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-018",
-        "Catalog Order": 127,
+        "Catalog Order": 138,
         "Card Name": "Karatesaurus",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -7603,7 +8317,7 @@
         "Speed": 3
       },
       "deck": "Character Deck",
-      "catalogOrder": 127,
+      "catalogOrder": 138,
       "catalogId": "DDB-CHR-CORE-018",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -7642,7 +8356,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-039",
-        "Catalog Order": 128,
+        "Catalog Order": 139,
         "Card Name": "Keychain Kubotan",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -7665,7 +8379,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 128,
+      "catalogOrder": 139,
       "catalogId": "DDB-WPN-CORE-039",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -7701,7 +8415,7 @@
       "sourceSheet": "Techniques - Defense",
       "details": {
         "Catalog ID": "DDB-DEF-CORE-023",
-        "Catalog Order": 129,
+        "Catalog Order": 140,
         "Card Name": "Kick-Jam Doorstop",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -7722,7 +8436,7 @@
         "Guard": "3"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 129,
+      "catalogOrder": 140,
       "catalogId": "DDB-DEF-CORE-023",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -7758,7 +8472,7 @@
       "sourceSheet": "Techniques - Defense",
       "details": {
         "Catalog ID": "DDB-DEF-CORE-024",
-        "Catalog Order": 130,
+        "Catalog Order": 141,
         "Card Name": "Knee-High Privacy Screen",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -7779,7 +8493,7 @@
         "Guard": "3"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 130,
+      "catalogOrder": 141,
       "catalogId": "DDB-DEF-CORE-024",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -7815,7 +8529,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-019",
-        "Catalog Order": 131,
+        "Catalog Order": 142,
         "Card Name": "Knuckleton the Brawler",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -7839,7 +8553,7 @@
         "Speed": "3"
       },
       "deck": "Character Deck",
-      "catalogOrder": 131,
+      "catalogOrder": 142,
       "catalogId": "DDB-CHR-CORE-019",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -7852,7 +8566,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-ATK-PPR-003",
-        "Catalog Order": 132,
+        "Catalog Order": 143,
         "Card Name": "Laminate Ripper",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -7898,7 +8612,7 @@
       },
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "deck": "Technique Deck",
-      "catalogOrder": 132,
+      "catalogOrder": 143,
       "catalogId": "DDB-ATK-PPR-003",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -7911,7 +8625,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-KAT-PPR-002",
-        "Catalog Order": 133,
+        "Catalog Order": 144,
         "Card Name": "Laminating Press",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -7957,7 +8671,7 @@
       },
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "deck": "Technique Deck",
-      "catalogOrder": 133,
+      "catalogOrder": 144,
       "catalogId": "DDB-KAT-PPR-002",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -7995,7 +8709,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-056",
-        "Catalog Order": 134,
+        "Catalog Order": 145,
         "Card Name": "Lanyard Hook Kick",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -8016,7 +8730,7 @@
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 134,
+      "catalogOrder": 145,
       "catalogId": "DDB-ATK-CORE-056",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -8029,7 +8743,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-KAT-CORE-011",
-        "Catalog Order": 135,
+        "Catalog Order": 146,
         "Card Name": "Last Customer Meditation",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -8074,7 +8788,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 135,
+      "catalogOrder": 146,
       "catalogId": "DDB-KAT-CORE-011",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -8087,7 +8801,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-DEF-CORE-006",
-        "Catalog Order": 136,
+        "Catalog Order": 147,
         "Card Name": "Last-Bus Sidestep",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -8131,7 +8845,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 136,
+      "catalogOrder": 147,
       "catalogId": "DDB-DEF-CORE-006",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -8144,7 +8858,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-CHR-CORE-020",
-        "Catalog Order": 137,
+        "Catalog Order": 148,
         "Card Name": "Late Bell Lee",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -8195,7 +8909,7 @@
       },
       "sourceSheet": "Characters",
       "deck": "Character Deck",
-      "catalogOrder": 137,
+      "catalogOrder": 148,
       "catalogId": "DDB-CHR-CORE-020",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -8235,7 +8949,7 @@
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "details": {
         "Catalog ID": "DDB-WPN-PPR-001",
-        "Catalog Order": 138,
+        "Catalog Order": 149,
         "Card Name": "Leaky Fountain Pen",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -8258,7 +8972,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 138,
+      "catalogOrder": 149,
       "catalogId": "DDB-WPN-PPR-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -8271,7 +8985,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-KAT-CORE-033",
-        "Catalog Order": 139,
+        "Catalog Order": 150,
         "Card Name": "Ledger-Line Footwork",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -8317,7 +9031,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 139,
+      "catalogOrder": 150,
       "catalogId": "DDB-KAT-CORE-033",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -8353,7 +9067,7 @@
       "sourceSheet": "Techniques - Defense",
       "details": {
         "Catalog ID": "DDB-DEF-CORE-025",
-        "Catalog Order": 140,
+        "Catalog Order": 151,
         "Card Name": "Letter-Opener Block",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -8374,7 +9088,7 @@
         "Guard": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 140,
+      "catalogOrder": 151,
       "catalogId": "DDB-DEF-CORE-025",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -8412,7 +9126,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-034",
-        "Catalog Order": 141,
+        "Catalog Order": 152,
         "Card Name": "Letter-Opener Chop",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -8433,7 +9147,7 @@
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 141,
+      "catalogOrder": 152,
       "catalogId": "DDB-ATK-CORE-034",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -8473,7 +9187,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-031",
-        "Catalog Order": 142,
+        "Catalog Order": 153,
         "Card Name": "Letter-Opening Foil",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -8496,7 +9210,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 142,
+      "catalogOrder": 153,
       "catalogId": "DDB-WPN-CORE-031",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -8536,7 +9250,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-012",
-        "Catalog Order": 143,
+        "Catalog Order": 154,
         "Card Name": "Letter-Sorter Saber",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -8559,7 +9273,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 143,
+      "catalogOrder": 154,
       "catalogId": "DDB-WPN-CORE-012",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -8596,7 +9310,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-058",
-        "Catalog Order": 144,
+        "Catalog Order": 155,
         "Card Name": "Letterhead Swan Kick",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -8617,7 +9331,7 @@
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 144,
+      "catalogOrder": 155,
       "catalogId": "DDB-ATK-CORE-058",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -8653,7 +9367,7 @@
       "sourceSheet": "Techniques - Defense",
       "details": {
         "Catalog ID": "DDB-DEF-CORE-041",
-        "Catalog Order": 145,
+        "Catalog Order": 156,
         "Card Name": "Liability Shoulder Roll",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -8674,7 +9388,7 @@
         "Guard": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 145,
+      "catalogOrder": 156,
       "catalogId": "DDB-DEF-CORE-041",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -8687,7 +9401,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-CHR-CORE-021",
-        "Catalog Order": 146,
+        "Catalog Order": 157,
         "Card Name": "Librarian Lin",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -8736,7 +9450,7 @@
       },
       "sourceSheet": "Characters",
       "deck": "Character Deck",
-      "catalogOrder": 146,
+      "catalogOrder": 157,
       "catalogId": "DDB-CHR-CORE-021",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -8749,7 +9463,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-ATK-CORE-036",
-        "Catalog Order": 147,
+        "Catalog Order": 158,
         "Card Name": "Loading-Dock Lunge",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -8795,7 +9509,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 147,
+      "catalogOrder": 158,
       "catalogId": "DDB-ATK-CORE-036",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -8831,7 +9545,7 @@
       "sourceSheet": "Techniques - Defense",
       "details": {
         "Catalog ID": "DDB-DEF-CORE-026",
-        "Catalog Order": 148,
+        "Catalog Order": 159,
         "Card Name": "Long-Reach Desk Guard",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -8852,7 +9566,7 @@
         "Guard": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 148,
+      "catalogOrder": 159,
       "catalogId": "DDB-DEF-CORE-026",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -8890,7 +9604,7 @@
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-032",
-        "Catalog Order": 149,
+        "Catalog Order": 160,
         "Card Name": "Look Up, File Down",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -8911,7 +9625,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 149,
+      "catalogOrder": 160,
       "catalogId": "DDB-KAT-CORE-032",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -8924,7 +9638,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-KAT-CORE-035",
-        "Catalog Order": 150,
+        "Catalog Order": 161,
         "Card Name": "Lost-Property Exchange Stance",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -8970,7 +9684,7 @@
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Technique Deck",
-      "catalogOrder": 150,
+      "catalogOrder": 161,
       "catalogId": "DDB-KAT-CORE-035",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -8983,7 +9697,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-DEF-CORE-027",
-        "Catalog Order": 151,
+        "Catalog Order": 162,
         "Card Name": "Lunch-Tray Lid",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -9027,7 +9741,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 151,
+      "catalogOrder": 162,
       "catalogId": "DDB-DEF-CORE-027",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -9040,7 +9754,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-KAT-CORE-005",
-        "Catalog Order": 152,
+        "Catalog Order": 163,
         "Card Name": "Lunchbox Breathing",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -9086,7 +9800,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 152,
+      "catalogOrder": 163,
       "catalogId": "DDB-KAT-CORE-005",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -9124,7 +9838,7 @@
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-036",
-        "Catalog Order": 153,
+        "Catalog Order": 164,
         "Card Name": "Mall Demonstration Waiver",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -9145,7 +9859,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 153,
+      "catalogOrder": 164,
       "catalogId": "DDB-KAT-CORE-036",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -9184,7 +9898,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-037",
-        "Catalog Order": 154,
+        "Catalog Order": 165,
         "Card Name": "Mall Ninja Flying Side Kick",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -9205,7 +9919,7 @@
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 154,
+      "catalogOrder": 165,
       "catalogId": "DDB-ATK-CORE-037",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -9218,7 +9932,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-KAT-CORE-019",
-        "Catalog Order": 155,
+        "Catalog Order": 166,
         "Card Name": "Mandatory Training Video",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -9263,7 +9977,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 155,
+      "catalogOrder": 166,
       "catalogId": "DDB-KAT-CORE-019",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -9276,7 +9990,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-ATK-CORE-002",
-        "Catalog Order": 156,
+        "Catalog Order": 167,
         "Card Name": "Margin Cutter",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -9322,7 +10036,7 @@
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Technique Deck",
-      "catalogOrder": 156,
+      "catalogOrder": 167,
       "catalogId": "DDB-ATK-CORE-002",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -9335,7 +10049,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-KAT-CORE-037",
-        "Catalog Order": 157,
+        "Catalog Order": 168,
         "Card Name": "Margin-of-Error Insurance",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -9381,7 +10095,7 @@
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Technique Deck",
-      "catalogOrder": 157,
+      "catalogOrder": 168,
       "catalogId": "DDB-KAT-CORE-037",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -9394,7 +10108,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-CHR-CORE-022",
-        "Catalog Order": 158,
+        "Catalog Order": 169,
         "Card Name": "Margo Two-Forms",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -9444,7 +10158,7 @@
       },
       "sourceSheet": "Characters",
       "deck": "Character Deck",
-      "catalogOrder": 158,
+      "catalogOrder": 169,
       "catalogId": "DDB-CHR-CORE-022",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -9480,7 +10194,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-023",
-        "Catalog Order": 159,
+        "Catalog Order": 170,
         "Card Name": "Master Bento Blitz",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -9504,7 +10218,7 @@
         "Speed": "4"
       },
       "deck": "Character Deck",
-      "catalogOrder": 159,
+      "catalogOrder": 170,
       "catalogId": "DDB-CHR-CORE-023",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -9544,7 +10258,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-024",
-        "Catalog Order": 160,
+        "Catalog Order": 171,
         "Card Name": "Master Mimen",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -9568,7 +10282,7 @@
         "Speed": 3
       },
       "deck": "Character Deck",
-      "catalogOrder": 160,
+      "catalogOrder": 171,
       "catalogId": "DDB-CHR-CORE-024",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -9605,7 +10319,7 @@
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-038",
-        "Catalog Order": 161,
+        "Catalog Order": 172,
         "Card Name": "Mirror the Overflowing Inbox",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -9626,7 +10340,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 161,
+      "catalogOrder": 172,
       "catalogId": "DDB-KAT-CORE-038",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -9665,7 +10379,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-025",
-        "Catalog Order": 162,
+        "Catalog Order": 173,
         "Card Name": "Miss Direction",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -9689,7 +10403,7 @@
         "Speed": 3
       },
       "deck": "Character Deck",
-      "catalogOrder": 162,
+      "catalogOrder": 173,
       "catalogId": "DDB-CHR-CORE-025",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -9729,7 +10443,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-044",
-        "Catalog Order": 163,
+        "Catalog Order": 174,
         "Card Name": "Mop-Handle Polearm",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -9752,7 +10466,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 163,
+      "catalogOrder": 174,
       "catalogId": "DDB-WPN-CORE-044",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -9765,7 +10479,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-KAT-CORE-039",
-        "Catalog Order": 164,
+        "Catalog Order": 175,
         "Card Name": "Morning-Shift Waste Sorting",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -9812,7 +10526,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 164,
+      "catalogOrder": 175,
       "catalogId": "DDB-KAT-CORE-039",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -9825,7 +10539,7 @@
       "subtype": "Fighter",
       "category": "Fighter",
       "catalogId": "DDB-CHR-CORE-026",
-      "catalogOrder": 165,
+      "catalogOrder": 176,
       "deck": "Character Deck",
       "rulesVersion": "v2.3",
       "lineage": "Dojo Original",
@@ -9860,7 +10574,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-026",
-        "Catalog Order": 165,
+        "Catalog Order": 176,
         "Card Name": "Mr. Clip",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -9892,7 +10606,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-WPN-CORE-043",
-        "Catalog Order": 166,
+        "Catalog Order": 177,
         "Card Name": "Municipal Training Tonfa",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -9942,7 +10656,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Item Deck",
-      "catalogOrder": 166,
+      "catalogOrder": 177,
       "catalogId": "DDB-WPN-CORE-043",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -9980,7 +10694,7 @@
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-009",
-        "Catalog Order": 167,
+        "Catalog Order": 178,
         "Card Name": "Night-Shift Listening Form",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -10001,7 +10715,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 167,
+      "catalogOrder": 178,
       "catalogId": "DDB-KAT-CORE-009",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -10037,7 +10751,7 @@
       "sourceSheet": "Techniques - Defense",
       "details": {
         "Catalog ID": "DDB-DEF-CORE-028",
-        "Catalog Order": 168,
+        "Catalog Order": 179,
         "Card Name": "Not the Face!",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -10058,7 +10772,7 @@
         "Guard": "1"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 168,
+      "catalogOrder": 179,
       "catalogId": "DDB-DEF-CORE-028",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -10071,7 +10785,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-ATK-CORE-010",
-        "Catalog Order": 169,
+        "Catalog Order": 180,
         "Card Name": "Notarized Palm",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -10117,7 +10831,7 @@
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Technique Deck",
-      "catalogOrder": 169,
+      "catalogOrder": 180,
       "catalogId": "DDB-ATK-CORE-010",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -10130,7 +10844,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-KAT-CORE-041",
-        "Catalog Order": 170,
+        "Catalog Order": 181,
         "Card Name": "Off-Peak Enlightenment",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -10176,7 +10890,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 170,
+      "catalogOrder": 181,
       "catalogId": "DDB-KAT-CORE-041",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -10214,7 +10928,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-055",
-        "Catalog Order": 171,
+        "Catalog Order": 182,
         "Card Name": "Office-Chair Elbow",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -10235,7 +10949,7 @@
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 171,
+      "catalogOrder": 182,
       "catalogId": "DDB-ATK-CORE-055",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -10248,7 +10962,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-DEF-CORE-029",
-        "Catalog Order": 172,
+        "Catalog Order": 183,
         "Card Name": "Office-Chair Rollaway",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -10292,7 +11006,7 @@
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Technique Deck",
-      "catalogOrder": 172,
+      "catalogOrder": 183,
       "catalogId": "DDB-DEF-CORE-029",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -10330,7 +11044,7 @@
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-042",
-        "Catalog Order": 173,
+        "Catalog Order": 184,
         "Card Name": "One More Time From the Top",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -10351,7 +11065,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 173,
+      "catalogOrder": 184,
       "catalogId": "DDB-KAT-CORE-042",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -10364,7 +11078,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-KAT-PPR-006",
-        "Catalog Order": 174,
+        "Catalog Order": 185,
         "Card Name": "Open-Hand Ledger",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -10409,7 +11123,7 @@
       },
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "deck": "Technique Deck",
-      "catalogOrder": 174,
+      "catalogOrder": 185,
       "catalogId": "DDB-KAT-PPR-006",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -10451,7 +11165,7 @@
       "sourceSheet": "v2.0 Belt Support",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-046",
-        "Catalog Order": 175,
+        "Catalog Order": 186,
         "Card Name": "Orange Permit Puncher",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -10474,7 +11188,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 175,
+      "catalogOrder": 186,
       "catalogId": "DDB-WPN-CORE-046",
       "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
@@ -10509,7 +11223,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-005",
-        "Catalog Order": 176,
+        "Catalog Order": 187,
         "Card Name": "Out-of-Office Back Kick",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -10530,7 +11244,7 @@
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 176,
+      "catalogOrder": 187,
       "catalogId": "DDB-ATK-CORE-005",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -10566,7 +11280,7 @@
       "sourceSheet": "Techniques - Defense",
       "details": {
         "Catalog ID": "DDB-DEF-CORE-042",
-        "Catalog Order": 177,
+        "Catalog Order": 188,
         "Card Name": "Out-of-Office Slip",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -10587,7 +11301,7 @@
         "Guard": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 177,
+      "catalogOrder": 188,
       "catalogId": "DDB-DEF-CORE-042",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -10625,7 +11339,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-038",
-        "Catalog Order": 178,
+        "Catalog Order": 189,
         "Card Name": "Out-Tray Crescent",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -10646,7 +11360,7 @@
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 178,
+      "catalogOrder": 189,
       "catalogId": "DDB-ATK-CORE-038",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -10682,7 +11396,7 @@
       "sourceSheet": "Techniques - Defense",
       "details": {
         "Catalog ID": "DDB-DEF-CORE-030",
-        "Catalog Order": 179,
+        "Catalog Order": 190,
         "Card Name": "Outgoing-Mail Block",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -10703,7 +11417,7 @@
         "Guard": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 179,
+      "catalogOrder": 190,
       "catalogId": "DDB-DEF-CORE-030",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -10741,7 +11455,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-039",
-        "Catalog Order": 180,
+        "Catalog Order": 191,
         "Card Name": "Overhead Allocation",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -10762,7 +11476,7 @@
         "Attack Power": "4"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 180,
+      "catalogOrder": 191,
       "catalogId": "DDB-ATK-CORE-039",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -10775,7 +11489,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-ATK-PPR-008",
-        "Catalog Order": 181,
+        "Catalog Order": 192,
         "Card Name": "Overnight Delivery Kick",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -10820,7 +11534,7 @@
       },
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "deck": "Technique Deck",
-      "catalogOrder": 181,
+      "catalogOrder": 192,
       "catalogId": "DDB-ATK-PPR-008",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -10833,7 +11547,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-ATK-CORE-040",
-        "Catalog Order": 182,
+        "Catalog Order": 193,
         "Card Name": "Overtime Open-Palm",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -10879,7 +11593,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 182,
+      "catalogOrder": 193,
       "catalogId": "DDB-ATK-CORE-040",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -10918,7 +11632,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-019",
-        "Catalog Order": 183,
+        "Catalog Order": 194,
         "Card Name": "Paired Highlighters",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -10941,7 +11655,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 183,
+      "catalogOrder": 194,
       "catalogId": "DDB-WPN-CORE-019",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -10977,7 +11691,7 @@
       "sourceSheet": "Techniques - Defense",
       "details": {
         "Catalog ID": "DDB-DEF-CORE-031",
-        "Catalog Order": 184,
+        "Catalog Order": 195,
         "Card Name": "Palm-Receipt Parry",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -10998,7 +11712,7 @@
         "Guard": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 184,
+      "catalogOrder": 195,
       "catalogId": "DDB-DEF-CORE-031",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -11034,7 +11748,7 @@
       "sourceSheet": "Techniques - Defense",
       "details": {
         "Catalog ID": "DDB-DEF-CORE-046",
-        "Catalog Order": 185,
+        "Catalog Order": 196,
         "Card Name": "Palm-Up Paperwork",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -11055,7 +11769,7 @@
         "Guard": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 185,
+      "catalogOrder": 196,
       "catalogId": "DDB-DEF-CORE-046",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -11095,7 +11809,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-027",
-        "Catalog Order": 186,
+        "Catalog Order": 197,
         "Card Name": "Paper Crane",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -11119,7 +11833,7 @@
         "Speed": 4
       },
       "deck": "Character Deck",
-      "catalogOrder": 186,
+      "catalogOrder": 197,
       "catalogId": "DDB-CHR-CORE-027",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -11132,7 +11846,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-ATK-PPR-010",
-        "Catalog Order": 187,
+        "Catalog Order": 198,
         "Card Name": "Paper Shredder",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -11178,7 +11892,7 @@
       },
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "deck": "Technique Deck",
-      "catalogOrder": 187,
+      "catalogOrder": 198,
       "catalogId": "DDB-ATK-PPR-010",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -11218,7 +11932,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-054",
-        "Catalog Order": 188,
+        "Catalog Order": 199,
         "Card Name": "Paper-Ream Scythe",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -11241,7 +11955,7 @@
         "Quality": "Flimsy"
       },
       "deck": "Item Deck",
-      "catalogOrder": 188,
+      "catalogOrder": 199,
       "catalogId": "DDB-WPN-CORE-054",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -11279,7 +11993,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-065",
-        "Catalog Order": 189,
+        "Catalog Order": 200,
         "Card Name": "Paper-Storm Round Kick",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -11300,7 +12014,7 @@
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 189,
+      "catalogOrder": 200,
       "catalogId": "DDB-ATK-CORE-065",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -11340,7 +12054,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-042",
-        "Catalog Order": 190,
+        "Catalog Order": 201,
         "Card Name": "Parking-Lot Patience Stick",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -11363,7 +12077,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 190,
+      "catalogOrder": 201,
       "catalogId": "DDB-WPN-CORE-042",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -11404,7 +12118,7 @@
       "sourceSheet": "v2.0 Reversal Package",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-043",
-        "Catalog Order": 191,
+        "Catalog Order": 202,
         "Card Name": "Parking-Lot Physics Seminar",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -11425,7 +12139,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 191,
+      "catalogOrder": 202,
       "catalogId": "DDB-KAT-CORE-043",
       "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
@@ -11460,7 +12174,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-052",
-        "Catalog Order": 192,
+        "Catalog Order": 203,
         "Card Name": "Partition Side Kick",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -11481,7 +12195,7 @@
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 192,
+      "catalogOrder": 203,
       "catalogId": "DDB-ATK-CORE-052",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -11519,7 +12233,7 @@
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-027",
-        "Catalog Order": 193,
+        "Catalog Order": 204,
         "Card Name": "Peaceful Retirement of the Fist",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -11540,7 +12254,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 193,
+      "catalogOrder": 204,
       "catalogId": "DDB-KAT-CORE-027",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -11553,7 +12267,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-CMB-CORE-001",
-        "Catalog Order": 194,
+        "Catalog Order": 205,
         "Card Name": "Per My Last Elbow",
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
@@ -11603,7 +12317,7 @@
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Combo Deck",
-      "catalogOrder": 194,
+      "catalogOrder": 205,
       "catalogId": "DDB-CMB-CORE-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -11616,7 +12330,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-DEF-CORE-033",
-        "Catalog Order": 195,
+        "Catalog Order": 206,
         "Card Name": "Permit-Pending Posture",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -11660,7 +12374,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 195,
+      "catalogOrder": 206,
       "catalogId": "DDB-DEF-CORE-033",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -11698,7 +12412,7 @@
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-040",
-        "Catalog Order": 196,
+        "Catalog Order": 207,
         "Card Name": "Persistent Knocking Stance",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -11719,8 +12433,73 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 196,
+      "catalogOrder": 207,
       "catalogId": "DDB-KAT-CORE-040",
+      "availability": "Proposed",
+      "v2Status": "Proposed",
+      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
+    },
+    {
+      "id": "items-defense-13-body-shield",
+      "name": "Personnel File Fortress",
+      "cardType": "Item",
+      "subtype": "Defense Equipment",
+      "category": "Armor",
+      "rulesVersion": "v2.3",
+      "lineage": null,
+      "fpCost": 5,
+      "chiCost": null,
+      "focusValue": 0,
+      "zone": "Mid",
+      "timing": "Initiate · Equip; printed triggers",
+      "rulesText": "Chest. Mid Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. At your Initiate, discard any cards filed here, then you may file up to 2 hand cards face down under this. Each filed card adds +1 Mid Armor DEF while here. Discard the files if this leaves play.",
+      "flavorText": "The files are confidential. The bruises are public record.",
+      "tags": [
+        "Armor",
+        "File",
+        "Armor Investment",
+        "Hand Cost"
+      ],
+      "buildPaths": [
+        "Fortress",
+        "Hand Planning"
+      ],
+      "stats": {
+        "Guard": "1",
+        "Slot": "Chest",
+        "Hands": "0",
+        "Quality": "Office Grade"
+      },
+      "image": "/artwork/DDB-DEQ-CORE-001.png",
+      "sourceSheet": "Items - Defense",
+      "details": {
+        "Catalog ID": "DDB-DEQ-CORE-001",
+        "Catalog Order": 208,
+        "Card Name": "Personnel File Fortress",
+        "Card Type": "Item",
+        "Subtype": "Defense Equipment",
+        "Category": "Armor",
+        "Focus Cost": 5,
+        "Focus Value": 0,
+        "Zone": "Mid",
+        "Timing": "Initiate · Equip; printed triggers",
+        "Rules Text": "Chest. Mid Armor DEF 1. Armor is separate from Character DEF and played Defense Guard. At your Initiate, discard any cards filed here, then you may file up to 2 hand cards face down under this. Each filed card adds +1 Mid Armor DEF while here. Discard the files if this leaves play.",
+        "Flavor Text": "The files are confidential. The bruises are public record.",
+        "Availability": "Proposed",
+        "v2 Status": "Proposed",
+        "Rules Version": "v2.3",
+        "Design Purpose": "Give up current hand options to strengthen a single lane until your next Initiate.",
+        "Playtest Focus": "High and Low are open, files are unavailable for costs, and removal loses the entire investment.",
+        "Trigger / Requirement": "FILE TWO DEFENSIVE COPIES",
+        "Limit": "SHARED ONCE / TURN",
+        "Guard": "1",
+        "Slot": "Chest",
+        "Hands": "0",
+        "Quality": "Office Grade"
+      },
+      "deck": "Item Deck",
+      "catalogOrder": 208,
+      "catalogId": "DDB-DEQ-CORE-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
       "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
@@ -11759,7 +12538,7 @@
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "details": {
         "Catalog ID": "DDB-WPN-PPR-003",
-        "Catalog Order": 197,
+        "Catalog Order": 209,
         "Card Name": "Petty Cash Letter Opener",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -11782,7 +12561,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 197,
+      "catalogOrder": 209,
       "catalogId": "DDB-WPN-PPR-003",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -11795,7 +12574,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-ATK-PPR-007",
-        "Catalog Order": 198,
+        "Catalog Order": 210,
         "Card Name": "Photocopier Jam",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -11841,7 +12620,7 @@
       },
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "deck": "Technique Deck",
-      "catalogOrder": 198,
+      "catalogOrder": 210,
       "catalogId": "DDB-ATK-PPR-007",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -11879,7 +12658,7 @@
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-044",
-        "Catalog Order": 199,
+        "Catalog Order": 211,
         "Card Name": "Pinan: Advance Deposit",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -11900,7 +12679,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 199,
+      "catalogOrder": 211,
       "catalogId": "DDB-KAT-CORE-044",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -11913,7 +12692,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-DEF-PPR-001",
-        "Catalog Order": 200,
+        "Catalog Order": 212,
         "Card Name": "Pinning Stance",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -11957,7 +12736,7 @@
       },
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "deck": "Technique Deck",
-      "catalogOrder": 200,
+      "catalogOrder": 212,
       "catalogId": "DDB-DEF-PPR-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -11995,7 +12774,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-054",
-        "Catalog Order": 201,
+        "Catalog Order": 213,
         "Card Name": "Pivot-Table Backfist",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -12016,7 +12795,7 @@
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 201,
+      "catalogOrder": 213,
       "catalogId": "DDB-ATK-CORE-054",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -12052,7 +12831,7 @@
       "sourceSheet": "Techniques - Defense",
       "details": {
         "Catalog ID": "DDB-DEF-CORE-015",
-        "Catalog Order": 202,
+        "Catalog Order": 214,
         "Card Name": "Pivot-Table Evade",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -12073,7 +12852,7 @@
         "Guard": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 202,
+      "catalogOrder": 214,
       "catalogId": "DDB-DEF-CORE-015",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -12086,7 +12865,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-KAT-CORE-034",
-        "Catalog Order": 203,
+        "Catalog Order": 215,
         "Card Name": "Please Remain on This Screen",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -12131,7 +12910,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 203,
+      "catalogOrder": 215,
       "catalogId": "DDB-KAT-CORE-034",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -12171,7 +12950,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-047",
-        "Catalog Order": 204,
+        "Catalog Order": 216,
         "Card Name": "Pocket Mechanical Pencil",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -12194,7 +12973,7 @@
         "Quality": "Flimsy"
       },
       "deck": "Item Deck",
-      "catalogOrder": 204,
+      "catalogOrder": 216,
       "catalogId": "DDB-WPN-CORE-047",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -12207,7 +12986,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-KAT-CORE-045",
-        "Catalog Order": 205,
+        "Catalog Order": 217,
         "Card Name": "Pocket-Change Breathing",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -12253,7 +13032,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 205,
+      "catalogOrder": 217,
       "catalogId": "DDB-KAT-CORE-045",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -12292,7 +13071,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-048",
-        "Catalog Order": 206,
+        "Catalog Order": 218,
         "Card Name": "Pool Noodle of Shame",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -12315,7 +13094,7 @@
         "Quality": "Flimsy"
       },
       "deck": "Item Deck",
-      "catalogOrder": 206,
+      "catalogOrder": 218,
       "catalogId": "DDB-WPN-CORE-048",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -12353,7 +13132,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-042",
-        "Catalog Order": 207,
+        "Catalog Order": 219,
         "Card Name": "Pop-Up Roundhouse",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -12374,7 +13153,7 @@
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 207,
+      "catalogOrder": 219,
       "catalogId": "DDB-ATK-CORE-042",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -12387,7 +13166,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-ATK-CORE-001",
-        "Catalog Order": 208,
+        "Catalog Order": 220,
         "Card Name": "Priority Stamp",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -12433,7 +13212,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 208,
+      "catalogOrder": 220,
       "catalogId": "DDB-ATK-CORE-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -12472,7 +13251,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-004",
-        "Catalog Order": 209,
+        "Catalog Order": 221,
         "Card Name": "Proofreader's Ruler",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -12495,7 +13274,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 209,
+      "catalogOrder": 221,
       "catalogId": "DDB-WPN-CORE-004",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -12508,7 +13287,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-KAT-CORE-046",
-        "Catalog Order": 210,
+        "Catalog Order": 222,
         "Card Name": "Provisional Equipment Seminar",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -12554,7 +13333,7 @@
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Technique Deck",
-      "catalogOrder": 210,
+      "catalogOrder": 222,
       "catalogId": "DDB-KAT-CORE-046",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -12567,7 +13346,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-ATK-CORE-043",
-        "Catalog Order": 211,
+        "Catalog Order": 223,
         "Card Name": "Punch-Clock Uppercut",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -12613,7 +13392,7 @@
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Technique Deck",
-      "catalogOrder": 211,
+      "catalogOrder": 223,
       "catalogId": "DDB-ATK-CORE-043",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -12653,7 +13432,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-028",
-        "Catalog Order": 212,
+        "Catalog Order": 224,
         "Card Name": "Punchline Pete",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -12677,7 +13456,7 @@
         "Speed": 3
       },
       "deck": "Character Deck",
-      "catalogOrder": 212,
+      "catalogOrder": 224,
       "catalogId": "DDB-CHR-CORE-028",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -12717,7 +13496,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-040",
-        "Catalog Order": 213,
+        "Catalog Order": 225,
         "Card Name": "Pushpin Throwing Kit",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -12740,7 +13519,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 213,
+      "catalogOrder": 225,
       "catalogId": "DDB-WPN-CORE-040",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -12780,7 +13559,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-009",
-        "Catalog Order": 214,
+        "Catalog Order": 226,
         "Card Name": "Queue-Belt Chain",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -12803,7 +13582,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 214,
+      "catalogOrder": 226,
       "catalogId": "DDB-WPN-CORE-009",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -12816,7 +13595,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-DEF-CORE-037",
-        "Catalog Order": 215,
+        "Catalog Order": 227,
         "Card Name": "Quick-Release Guard",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -12860,7 +13639,7 @@
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Technique Deck",
-      "catalogOrder": 215,
+      "catalogOrder": 227,
       "catalogId": "DDB-DEF-CORE-037",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -12897,7 +13676,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-070",
-        "Catalog Order": 216,
+        "Catalog Order": 228,
         "Card Name": "Raised-Exception Elbow",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -12918,7 +13697,7 @@
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 216,
+      "catalogOrder": 228,
       "catalogId": "DDB-ATK-CORE-070",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -12931,7 +13710,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-KAT-CORE-017",
-        "Catalog Order": 217,
+        "Catalog Order": 229,
         "Card Name": "Read the Exploded Diagram",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -12977,7 +13756,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 217,
+      "catalogOrder": 229,
       "catalogId": "DDB-KAT-CORE-017",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -12990,7 +13769,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-DEF-CORE-034",
-        "Catalog Order": 218,
+        "Catalog Order": 230,
         "Card Name": "Receipt-Check Guard",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -13034,7 +13813,7 @@
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Technique Deck",
-      "catalogOrder": 218,
+      "catalogOrder": 230,
       "catalogId": "DDB-DEF-CORE-034",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -13047,7 +13826,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-ATK-CORE-047",
-        "Catalog Order": 219,
+        "Catalog Order": 231,
         "Card Name": "Receipt-Roll Jab",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -13092,7 +13871,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 219,
+      "catalogOrder": 231,
       "catalogId": "DDB-ATK-CORE-047",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -13105,7 +13884,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-WPN-CORE-050",
-        "Catalog Order": 220,
+        "Catalog Order": 232,
         "Card Name": "Receipt-Spindle Sai",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -13155,7 +13934,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Item Deck",
-      "catalogOrder": 220,
+      "catalogOrder": 232,
       "catalogId": "DDB-WPN-CORE-050",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -13193,7 +13972,7 @@
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-047",
-        "Catalog Order": 221,
+        "Catalog Order": 233,
         "Card Name": "Recovery Stance: Desk Duty",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -13214,7 +13993,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 221,
+      "catalogOrder": 233,
       "catalogId": "DDB-KAT-CORE-047",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -13227,7 +14006,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-ATK-PPR-012",
-        "Catalog Order": 222,
+        "Catalog Order": 234,
         "Card Name": "Recycling Kick",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -13272,7 +14051,7 @@
       },
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "deck": "Technique Deck",
-      "catalogOrder": 222,
+      "catalogOrder": 234,
       "catalogId": "DDB-ATK-PPR-012",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -13312,7 +14091,7 @@
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "details": {
         "Catalog ID": "DDB-WPN-PPR-004",
-        "Catalog Order": 223,
+        "Catalog Order": 235,
         "Card Name": "Red Pen",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -13335,7 +14114,7 @@
         "Quality": "Flimsy"
       },
       "deck": "Item Deck",
-      "catalogOrder": 223,
+      "catalogOrder": 235,
       "catalogId": "DDB-WPN-PPR-004",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -13376,7 +14155,7 @@
       "sourceSheet": "v2.0 Belt Support",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-048",
-        "Catalog Order": 224,
+        "Catalog Order": 236,
         "Card Name": "Red-Stamp Graduation",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -13397,7 +14176,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 224,
+      "catalogOrder": 236,
       "catalogId": "DDB-KAT-CORE-048",
       "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
@@ -13433,7 +14212,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-004",
-        "Catalog Order": 225,
+        "Catalog Order": 237,
         "Card Name": "Redundancy Axe Kick",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -13454,7 +14233,7 @@
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 225,
+      "catalogOrder": 237,
       "catalogId": "DDB-ATK-CORE-004",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -13494,7 +14273,7 @@
       "sourceSheet": "v2.0 Reversal Package",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-048",
-        "Catalog Order": 226,
+        "Catalog Order": 238,
         "Card Name": "Refundable Elbow",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -13515,7 +14294,7 @@
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 226,
+      "catalogOrder": 238,
       "catalogId": "DDB-ATK-CORE-048",
       "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
@@ -13550,7 +14329,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-014",
-        "Catalog Order": 227,
+        "Catalog Order": 239,
         "Card Name": "Reply-All Side Kick",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -13571,7 +14350,7 @@
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 227,
+      "catalogOrder": 239,
       "catalogId": "DDB-ATK-CORE-014",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -13611,7 +14390,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-064",
-        "Catalog Order": 228,
+        "Catalog Order": 240,
         "Card Name": "Retractable Lanyard Whip",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -13634,7 +14413,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 228,
+      "catalogOrder": 240,
       "catalogId": "DDB-WPN-CORE-064",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -13674,7 +14453,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-049",
-        "Catalog Order": 229,
+        "Catalog Order": 241,
         "Card Name": "Retractable Laser Pointer",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -13697,7 +14476,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 229,
+      "catalogOrder": 241,
       "catalogId": "DDB-WPN-CORE-049",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -13736,7 +14515,7 @@
       "sourceSheet": "v2.0 Belt Support",
       "details": {
         "Catalog ID": "DDB-DEF-CORE-002",
-        "Catalog Order": 230,
+        "Catalog Order": 242,
         "Card Name": "Return to Sender",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -13757,7 +14536,7 @@
         "Guard": "1"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 230,
+      "catalogOrder": 242,
       "catalogId": "DDB-DEF-CORE-002",
       "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
@@ -13793,7 +14572,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-046",
-        "Catalog Order": 231,
+        "Catalog Order": 243,
         "Card Name": "Return-Address Thrust",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -13814,7 +14593,7 @@
         "Attack Power": "1"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 231,
+      "catalogOrder": 243,
       "catalogId": "DDB-ATK-CORE-046",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -13852,7 +14631,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-049",
-        "Catalog Order": 232,
+        "Catalog Order": 244,
         "Card Name": "Reverse-Charge Punch",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -13873,7 +14652,7 @@
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 232,
+      "catalogOrder": 244,
       "catalogId": "DDB-ATK-CORE-049",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -13911,7 +14690,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-024",
-        "Catalog Order": 233,
+        "Catalog Order": 245,
         "Card Name": "Revolving-Door Crescent",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -13932,7 +14711,7 @@
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 233,
+      "catalogOrder": 245,
       "catalogId": "DDB-ATK-CORE-024",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -13972,7 +14751,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-038",
-        "Catalog Order": 234,
+        "Catalog Order": 246,
         "Card Name": "Ribbon-Cutting Scissors",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -13995,7 +14774,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 234,
+      "catalogOrder": 246,
       "catalogId": "DDB-WPN-CORE-038",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -14035,7 +14814,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-051",
-        "Catalog Order": 235,
+        "Catalog Order": 247,
         "Card Name": "Rolled-Up Rulebook",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -14058,7 +14837,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 235,
+      "catalogOrder": 247,
       "catalogId": "DDB-WPN-CORE-051",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -14071,7 +14850,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-DEF-CORE-036",
-        "Catalog Order": 236,
+        "Catalog Order": 248,
         "Card Name": "Rolling-Chair Retreat",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -14115,7 +14894,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 236,
+      "catalogOrder": 248,
       "catalogId": "DDB-DEF-CORE-036",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -14151,7 +14930,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-029",
-        "Catalog Order": 237,
+        "Catalog Order": 249,
         "Card Name": "Ronin Reroll",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -14175,7 +14954,7 @@
         "Speed": "3"
       },
       "deck": "Character Deck",
-      "catalogOrder": 237,
+      "catalogOrder": 249,
       "catalogId": "DDB-CHR-CORE-029",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -14215,7 +14994,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-010",
-        "Catalog Order": 238,
+        "Catalog Order": 250,
         "Card Name": "Rubber Mallet of Calibration",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -14238,7 +15017,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 238,
+      "catalogOrder": 250,
       "catalogId": "DDB-WPN-CORE-010",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -14275,7 +15054,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-053",
-        "Catalog Order": 239,
+        "Catalog Order": 251,
         "Card Name": "Rubber-Band Snap Kick",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -14296,7 +15075,7 @@
         "Attack Power": "1"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 239,
+      "catalogOrder": 251,
       "catalogId": "DDB-ATK-CORE-053",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -14332,7 +15111,7 @@
       "sourceSheet": "Techniques - Defense",
       "details": {
         "Catalog ID": "DDB-DEF-CORE-032",
-        "Catalog Order": 240,
+        "Catalog Order": 252,
         "Card Name": "Rubber-Stamp Parry",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -14353,7 +15132,7 @@
         "Guard": "1"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 240,
+      "catalogOrder": 252,
       "catalogId": "DDB-DEF-CORE-032",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -14391,7 +15170,7 @@
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-049",
-        "Catalog Order": 241,
+        "Catalog Order": 253,
         "Card Name": "Saifa: Unpick the Binder",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -14412,7 +15191,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 241,
+      "catalogOrder": 253,
       "catalogId": "DDB-KAT-CORE-049",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -14450,7 +15229,7 @@
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-050",
-        "Catalog Order": 242,
+        "Catalog Order": 254,
         "Card Name": "Sanchin: Lock the Desk",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -14471,7 +15250,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 242,
+      "catalogOrder": 254,
       "catalogId": "DDB-KAT-CORE-050",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -14511,7 +15290,7 @@
       "sourceSheet": "v2.0 Belt Support",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-051",
-        "Catalog Order": 243,
+        "Catalog Order": 255,
         "Card Name": "Second Opinion Straight",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -14532,7 +15311,7 @@
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 243,
+      "catalogOrder": 255,
       "catalogId": "DDB-ATK-CORE-051",
       "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
@@ -14568,7 +15347,7 @@
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-051",
-        "Catalog Order": 244,
+        "Catalog Order": 256,
         "Card Name": "Second Wind, First Form",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -14589,7 +15368,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 244,
+      "catalogOrder": 256,
       "catalogId": "DDB-KAT-CORE-051",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -14602,7 +15381,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-KAT-CORE-052",
-        "Catalog Order": 245,
+        "Catalog Order": 257,
         "Card Name": "Second-Cup Centering",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -14648,7 +15427,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 245,
+      "catalogOrder": 257,
       "catalogId": "DDB-KAT-CORE-052",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -14684,7 +15463,7 @@
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-053",
-        "Catalog Order": 246,
+        "Catalog Order": 258,
         "Card Name": "Seipai: Browse the Syllabus",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -14705,7 +15484,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 246,
+      "catalogOrder": 258,
       "catalogId": "DDB-KAT-CORE-053",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -14742,7 +15521,7 @@
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-054",
-        "Catalog Order": 247,
+        "Catalog Order": 259,
         "Card Name": "Seisan: Count the Bruises",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -14763,7 +15542,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 247,
+      "catalogOrder": 259,
       "catalogId": "DDB-KAT-CORE-054",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -14798,7 +15577,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-030",
-        "Catalog Order": 248,
+        "Catalog Order": 260,
         "Card Name": "Sensei Ducktape",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -14822,7 +15601,7 @@
         "Speed": "3"
       },
       "deck": "Character Deck",
-      "catalogOrder": 248,
+      "catalogOrder": 260,
       "catalogId": "DDB-CHR-CORE-030",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -14860,7 +15639,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-031",
-        "Catalog Order": 249,
+        "Catalog Order": 261,
         "Card Name": "Sentry Bobby",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -14884,7 +15663,7 @@
         "Speed": 3
       },
       "deck": "Character Deck",
-      "catalogOrder": 249,
+      "catalogOrder": 261,
       "catalogId": "DDB-CHR-CORE-031",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -14897,7 +15676,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-ATK-CORE-011",
-        "Catalog Order": 250,
+        "Catalog Order": 262,
         "Card Name": "Service-Desk Knee",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -14943,7 +15722,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 250,
+      "catalogOrder": 262,
       "catalogId": "DDB-ATK-CORE-011",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -14981,7 +15760,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-041",
-        "Catalog Order": 251,
+        "Catalog Order": 263,
         "Card Name": "Severance Palm",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -15002,7 +15781,7 @@
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 251,
+      "catalogOrder": 263,
       "catalogId": "DDB-ATK-CORE-041",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -15039,7 +15818,7 @@
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-055",
-        "Catalog Order": 252,
+        "Catalog Order": 264,
         "Card Name": "Shadowboxing the Backlog",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -15060,7 +15839,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 252,
+      "catalogOrder": 264,
       "catalogId": "DDB-KAT-CORE-055",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -15073,7 +15852,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-ATK-PPR-005",
-        "Catalog Order": 253,
+        "Catalog Order": 265,
         "Card Name": "Sharp Memo",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -15118,7 +15897,7 @@
       },
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "deck": "Technique Deck",
-      "catalogOrder": 253,
+      "catalogOrder": 265,
       "catalogId": "DDB-ATK-PPR-005",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -15154,7 +15933,7 @@
       "sourceSheet": "Techniques - Defense",
       "details": {
         "Catalog ID": "DDB-DEF-CORE-040",
-        "Catalog Order": 254,
+        "Catalog Order": 266,
         "Card Name": "Shin-Splint Check",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -15175,7 +15954,7 @@
         "Guard": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 254,
+      "catalogOrder": 266,
       "catalogId": "DDB-DEF-CORE-040",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -15213,7 +15992,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-064",
-        "Catalog Order": 255,
+        "Catalog Order": 267,
         "Card Name": "Shredder-Vortex Crescent",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -15234,7 +16013,7 @@
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 255,
+      "catalogOrder": 267,
       "catalogId": "DDB-ATK-CORE-064",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -15270,7 +16049,7 @@
       "sourceSheet": "Techniques - Defense",
       "details": {
         "Catalog ID": "DDB-DEF-CORE-020",
-        "Catalog Order": 256,
+        "Catalog Order": 268,
         "Card Name": "Shrimp Under the Desk",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -15291,7 +16070,7 @@
         "Guard": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 256,
+      "catalogOrder": 268,
       "catalogId": "DDB-DEF-CORE-020",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -15327,7 +16106,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-032",
-        "Catalog Order": 257,
+        "Catalog Order": 269,
         "Card Name": "Sir Kixalot",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -15351,7 +16130,7 @@
         "Speed": "4"
       },
       "deck": "Character Deck",
-      "catalogOrder": 257,
+      "catalogOrder": 269,
       "catalogId": "DDB-CHR-CORE-032",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -15388,7 +16167,7 @@
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-029",
-        "Catalog Order": 258,
+        "Catalog Order": 270,
         "Card Name": "Skylight Filing Method",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -15409,7 +16188,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 258,
+      "catalogOrder": 270,
       "catalogId": "DDB-KAT-CORE-029",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -15422,7 +16201,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-ATK-PPR-006",
-        "Catalog Order": 259,
+        "Catalog Order": 271,
         "Card Name": "Slip Sweep",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -15467,7 +16246,7 @@
       },
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "deck": "Technique Deck",
-      "catalogOrder": 259,
+      "catalogOrder": 271,
       "catalogId": "DDB-ATK-PPR-006",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -15503,7 +16282,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-033",
-        "Catalog Order": 260,
+        "Catalog Order": 272,
         "Card Name": "Some guy named Steve",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -15527,7 +16306,7 @@
         "Speed": "3"
       },
       "deck": "Character Deck",
-      "catalogOrder": 260,
+      "catalogOrder": 272,
       "catalogId": "DDB-CHR-CORE-033",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -15563,7 +16342,7 @@
       "sourceSheet": "Techniques - Defense",
       "details": {
         "Catalog ID": "DDB-DEF-CORE-043",
-        "Catalog Order": 261,
+        "Catalog Order": 273,
         "Card Name": "Sprawl on the Backlog",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -15584,7 +16363,7 @@
         "Guard": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 261,
+      "catalogOrder": 273,
       "catalogId": "DDB-DEF-CORE-043",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -15624,7 +16403,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-058",
-        "Catalog Order": 262,
+        "Catalog Order": 274,
         "Card Name": "Staff of Questionable Lineage",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -15647,7 +16426,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 262,
+      "catalogOrder": 274,
       "catalogId": "DDB-WPN-CORE-058",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -15683,7 +16462,7 @@
       "sourceSheet": "Techniques - Defense",
       "details": {
         "Catalog ID": "DDB-DEF-CORE-047",
-        "Catalog Order": 263,
+        "Catalog Order": 275,
         "Card Name": "Stand-Up Reassessment",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -15704,7 +16483,7 @@
         "Guard": "3"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 263,
+      "catalogOrder": 275,
       "catalogId": "DDB-DEF-CORE-047",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -15744,7 +16523,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-034",
-        "Catalog Order": 264,
+        "Catalog Order": 276,
         "Card Name": "Staple-Lifter Sickle",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -15767,7 +16546,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 264,
+      "catalogOrder": 276,
       "catalogId": "DDB-WPN-CORE-034",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -15804,7 +16583,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-069",
-        "Catalog Order": 265,
+        "Catalog Order": 277,
         "Card Name": "Staple-Lifter Uppercut",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -15825,7 +16604,7 @@
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 265,
+      "catalogOrder": 277,
       "catalogId": "DDB-ATK-CORE-069",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -15865,7 +16644,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-013",
-        "Catalog Order": 266,
+        "Catalog Order": 278,
         "Card Name": "Staple-Remover Antlers",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -15888,7 +16667,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 266,
+      "catalogOrder": 278,
       "catalogId": "DDB-WPN-CORE-013",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -15925,7 +16704,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-027",
-        "Catalog Order": 267,
+        "Catalog Order": 279,
         "Card Name": "Stapler Hammerfist",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -15946,7 +16725,7 @@
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 267,
+      "catalogOrder": 279,
       "catalogId": "DDB-ATK-CORE-027",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -15986,7 +16765,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-061",
-        "Catalog Order": 268,
+        "Catalog Order": 280,
         "Card Name": "Stapler-Grip Tekko",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -16009,7 +16788,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 268,
+      "catalogOrder": 280,
       "catalogId": "DDB-WPN-CORE-061",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -16049,7 +16828,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-062",
-        "Catalog Order": 269,
+        "Catalog Order": 281,
         "Card Name": "Stapler-Handle Tonfa",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -16072,7 +16851,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 269,
+      "catalogOrder": 281,
       "catalogId": "DDB-WPN-CORE-062",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -16108,7 +16887,7 @@
       "sourceSheet": "Techniques - Defense",
       "details": {
         "Catalog ID": "DDB-DEF-CORE-044",
-        "Catalog Order": 270,
+        "Catalog Order": 282,
         "Card Name": "Step-Back Revision",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -16129,7 +16908,7 @@
         "Guard": "1"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 270,
+      "catalogOrder": 282,
       "catalogId": "DDB-DEF-CORE-044",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -16168,7 +16947,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-041",
-        "Catalog Order": 271,
+        "Catalog Order": 283,
         "Card Name": "Suspended Desk Pendulum",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -16191,7 +16970,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 271,
+      "catalogOrder": 283,
       "catalogId": "DDB-WPN-CORE-041",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -16228,7 +17007,7 @@
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-056",
-        "Catalog Order": 272,
+        "Catalog Order": 284,
         "Card Name": "Swan Lake in the Supply Closet",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -16249,7 +17028,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 272,
+      "catalogOrder": 284,
       "catalogId": "DDB-KAT-CORE-056",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -16288,7 +17067,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-007",
-        "Catalog Order": 273,
+        "Catalog Order": 285,
         "Card Name": "Swivel-Chair Side Kick",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -16309,7 +17088,7 @@
         "Attack Power": "1"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 273,
+      "catalogOrder": 285,
       "catalogId": "DDB-ATK-CORE-007",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -16347,7 +17126,7 @@
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-008",
-        "Catalog Order": 274,
+        "Catalog Order": 286,
         "Card Name": "Syncopated Paper Jam",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -16368,7 +17147,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 274,
+      "catalogOrder": 286,
       "catalogId": "DDB-KAT-CORE-008",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -16408,7 +17187,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-059",
-        "Catalog Order": 275,
+        "Catalog Order": 287,
         "Card Name": "Tactical Baguette",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -16431,7 +17210,7 @@
         "Quality": "Flimsy"
       },
       "deck": "Item Deck",
-      "catalogOrder": 275,
+      "catalogOrder": 287,
       "catalogId": "DDB-WPN-CORE-059",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -16469,7 +17248,7 @@
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-057",
-        "Catalog Order": 276,
+        "Catalog Order": 288,
         "Card Name": "Tekki: Low Drawer Rhythm",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -16490,7 +17269,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 276,
+      "catalogOrder": 288,
       "catalogId": "DDB-KAT-CORE-057",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -16530,7 +17309,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-045",
-        "Catalog Order": 277,
+        "Catalog Order": 289,
         "Card Name": "Telephone-Cord Nunchaku",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -16553,7 +17332,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 277,
+      "catalogOrder": 289,
       "catalogId": "DDB-WPN-CORE-045",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -16593,7 +17372,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-016",
-        "Catalog Order": 278,
+        "Catalog Order": 290,
         "Card Name": "Telescoping Desk Leg",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -16616,7 +17395,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 278,
+      "catalogOrder": 290,
       "catalogId": "DDB-WPN-CORE-016",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -16655,7 +17434,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-002",
-        "Catalog Order": 279,
+        "Catalog Order": 291,
         "Card Name": "Telescoping Presentation Pointer",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -16678,7 +17457,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 279,
+      "catalogOrder": 291,
       "catalogId": "DDB-WPN-CORE-002",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -16715,7 +17494,7 @@
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-058",
-        "Catalog Order": 280,
+        "Catalog Order": 292,
         "Card Name": "Tensho: Rotate the In-Trays",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -16736,7 +17515,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 280,
+      "catalogOrder": 292,
       "catalogId": "DDB-KAT-CORE-058",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -16776,7 +17555,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-034",
-        "Catalog Order": 281,
+        "Catalog Order": 293,
         "Card Name": "The Belt Collector",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -16800,7 +17579,7 @@
         "Speed": 3
       },
       "deck": "Character Deck",
-      "catalogOrder": 281,
+      "catalogOrder": 293,
       "catalogId": "DDB-CHR-CORE-034",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -16838,7 +17617,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-035",
-        "Catalog Order": 282,
+        "Catalog Order": 294,
         "Card Name": "The Nerfhammer",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -16862,7 +17641,7 @@
         "Speed": 2
       },
       "deck": "Character Deck",
-      "catalogOrder": 282,
+      "catalogOrder": 294,
       "catalogId": "DDB-CHR-CORE-035",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -16899,7 +17678,7 @@
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-028",
-        "Catalog Order": 283,
+        "Catalog Order": 295,
         "Card Name": "The Patient In-Tray",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -16920,7 +17699,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 283,
+      "catalogOrder": 295,
       "catalogId": "DDB-KAT-CORE-028",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -16960,7 +17739,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-036",
-        "Catalog Order": 284,
+        "Catalog Order": 296,
         "Card Name": "The Rebooter",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -16984,7 +17763,7 @@
         "Speed": 3
       },
       "deck": "Character Deck",
-      "catalogOrder": 284,
+      "catalogOrder": 296,
       "catalogId": "DDB-CHR-CORE-036",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -16997,7 +17776,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-CHR-CORE-037",
-        "Catalog Order": 285,
+        "Catalog Order": 297,
         "Card Name": "Three Squirrels in One Gi",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -17047,7 +17826,7 @@
       },
       "sourceSheet": "Characters",
       "deck": "Character Deck",
-      "catalogOrder": 285,
+      "catalogOrder": 297,
       "catalogId": "DDB-CHR-CORE-037",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -17084,7 +17863,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-066",
-        "Catalog Order": 286,
+        "Catalog Order": 298,
         "Card Name": "Three-Copy Round Kick",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -17105,7 +17884,7 @@
         "Attack Power": "1"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 286,
+      "catalogOrder": 298,
       "catalogId": "DDB-ATK-CORE-066",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -17145,7 +17924,7 @@
       "sourceSheet": "v2.0 Belt Support",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-062",
-        "Catalog Order": 287,
+        "Catalog Order": 299,
         "Card Name": "Three-Gate Tour",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -17166,7 +17945,7 @@
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 287,
+      "catalogOrder": 299,
       "catalogId": "DDB-ATK-CORE-062",
       "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
@@ -17202,7 +17981,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-009",
-        "Catalog Order": 288,
+        "Catalog Order": 300,
         "Card Name": "Three-Hole Breach",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -17223,7 +18002,7 @@
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 288,
+      "catalogOrder": 300,
       "catalogId": "DDB-ATK-CORE-009",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -17236,7 +18015,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-KAT-CORE-059",
-        "Catalog Order": 289,
+        "Catalog Order": 301,
         "Card Name": "Three-Receipt Rhythm",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -17282,7 +18061,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 289,
+      "catalogOrder": 301,
       "catalogId": "DDB-KAT-CORE-059",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -17295,7 +18074,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-KAT-CORE-060",
-        "Catalog Order": 290,
+        "Catalog Order": 302,
         "Card Name": "Three-Ring Attendance Form",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -17339,7 +18118,7 @@
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Technique Deck",
-      "catalogOrder": 290,
+      "catalogOrder": 302,
       "catalogId": "DDB-KAT-CORE-060",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -17379,7 +18158,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-055",
-        "Catalog Order": 291,
+        "Catalog Order": 303,
         "Card Name": "Three-Section Tripod Staff",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -17402,7 +18181,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 291,
+      "catalogOrder": 303,
       "catalogId": "DDB-WPN-CORE-055",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -17415,7 +18194,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-ATK-CORE-063",
-        "Catalog Order": 292,
+        "Catalog Order": 304,
         "Card Name": "Three-Stamp Roundhouse",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -17461,7 +18240,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 292,
+      "catalogOrder": 304,
       "catalogId": "DDB-ATK-CORE-063",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -17501,7 +18280,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-003",
-        "Catalog Order": 293,
+        "Catalog Order": 305,
         "Card Name": "Thumbtack Dispenser",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -17524,7 +18303,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 293,
+      "catalogOrder": 305,
       "catalogId": "DDB-WPN-CORE-003",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -17537,7 +18316,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-CHR-CORE-038",
-        "Catalog Order": 294,
+        "Catalog Order": 306,
         "Card Name": "Tia Three Gates",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -17586,7 +18365,7 @@
       },
       "sourceSheet": "Characters",
       "deck": "Character Deck",
-      "catalogOrder": 294,
+      "catalogOrder": 306,
       "catalogId": "DDB-CHR-CORE-038",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -17599,7 +18378,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-ATK-PPR-001",
-        "Catalog Order": 295,
+        "Catalog Order": 307,
         "Card Name": "Toaster Uppercut",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -17644,7 +18423,7 @@
       },
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "deck": "Technique Deck",
-      "catalogOrder": 295,
+      "catalogOrder": 307,
       "catalogId": "DDB-ATK-PPR-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -17682,7 +18461,7 @@
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "details": {
         "Catalog ID": "DDB-CON-PPR-001",
-        "Catalog Order": 296,
+        "Catalog Order": 308,
         "Card Name": "Toner Cloud",
         "Card Type": "Item",
         "Subtype": "Consumable",
@@ -17703,7 +18482,7 @@
         "Value": "—"
       },
       "deck": "Item Deck",
-      "catalogOrder": 296,
+      "catalogOrder": 308,
       "catalogId": "DDB-CON-PPR-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -17739,7 +18518,7 @@
       "sourceSheet": "Techniques - Defense",
       "details": {
         "Catalog ID": "DDB-DEF-CORE-035",
-        "Catalog Order": 297,
+        "Catalog Order": 309,
         "Card Name": "Top-Shelf Rising Block",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -17760,7 +18539,7 @@
         "Guard": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 297,
+      "catalogOrder": 309,
       "catalogId": "DDB-DEF-CORE-035",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -17799,7 +18578,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-063",
-        "Catalog Order": 298,
+        "Catalog Order": 310,
         "Card Name": "Traffic Cone",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -17822,7 +18601,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 298,
+      "catalogOrder": 310,
       "catalogId": "DDB-WPN-CORE-063",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -17835,7 +18614,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-DEF-CORE-001",
-        "Catalog Order": 299,
+        "Catalog Order": 311,
         "Card Name": "Triplicate Parry",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -17880,7 +18659,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 299,
+      "catalogOrder": 311,
       "catalogId": "DDB-DEF-CORE-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -17918,7 +18697,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-067",
-        "Catalog Order": 300,
+        "Catalog Order": 312,
         "Card Name": "Turn-the-Page Side Kick",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -17939,7 +18718,7 @@
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 300,
+      "catalogOrder": 312,
       "catalogId": "DDB-ATK-CORE-067",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -17952,7 +18731,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-ATK-CORE-068",
-        "Catalog Order": 301,
+        "Catalog Order": 313,
         "Card Name": "Turnstile Side Kick",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -17998,7 +18777,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 301,
+      "catalogOrder": 313,
       "catalogId": "DDB-ATK-CORE-068",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -18036,7 +18815,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-016",
-        "Catalog Order": 302,
+        "Catalog Order": 314,
         "Card Name": "Two-Factor Punch",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -18057,7 +18836,7 @@
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 302,
+      "catalogOrder": 314,
       "catalogId": "DDB-ATK-CORE-016",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -18093,7 +18872,7 @@
       "sourceSheet": "Techniques - Defense",
       "details": {
         "Catalog ID": "DDB-DEF-CORE-012",
-        "Catalog Order": 303,
+        "Catalog Order": 315,
         "Card Name": "Two-Forearm Filing",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -18114,7 +18893,7 @@
         "Guard": "2"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 303,
+      "catalogOrder": 315,
       "catalogId": "DDB-DEF-CORE-012",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -18127,7 +18906,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-DEF-CORE-049",
-        "Catalog Order": 304,
+        "Catalog Order": 316,
         "Card Name": "Two-Handrail Tuck",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -18171,7 +18950,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 304,
+      "catalogOrder": 316,
       "catalogId": "DDB-DEF-CORE-049",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -18210,7 +18989,7 @@
       "sourceSheet": "v2.0 Belt Support",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-012",
-        "Catalog Order": 305,
+        "Catalog Order": 317,
         "Card Name": "Two-Item Shopping Pilgrimage",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -18231,7 +19010,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 305,
+      "catalogOrder": 317,
       "catalogId": "DDB-KAT-CORE-012",
       "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
@@ -18267,7 +19046,7 @@
       "sourceSheet": "Techniques - Attack",
       "details": {
         "Catalog ID": "DDB-ATK-CORE-033",
-        "Catalog Order": 306,
+        "Catalog Order": 318,
         "Card Name": "Under-Desk Knee",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -18288,7 +19067,7 @@
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 306,
+      "catalogOrder": 318,
       "catalogId": "DDB-ATK-CORE-033",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -18301,7 +19080,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-ATK-CORE-019",
-        "Catalog Order": 307,
+        "Catalog Order": 319,
         "Card Name": "Upward Mobility Dropkick",
         "Card Type": "Technique",
         "Subtype": "Attack",
@@ -18348,7 +19127,7 @@
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
-      "catalogOrder": 307,
+      "catalogOrder": 319,
       "catalogId": "DDB-ATK-CORE-019",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -18386,7 +19165,7 @@
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-015",
-        "Catalog Order": 308,
+        "Catalog Order": 320,
         "Card Name": "Upwardly Mobile Swallow",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -18407,7 +19186,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 308,
+      "catalogOrder": 320,
       "catalogId": "DDB-KAT-CORE-015",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -18447,7 +19226,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-056",
-        "Catalog Order": 309,
+        "Catalog Order": 321,
         "Card Name": "Utility-Knife Shortsword",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -18470,7 +19249,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 309,
+      "catalogOrder": 321,
       "catalogId": "DDB-WPN-CORE-056",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -18483,7 +19262,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-CHR-CORE-039",
-        "Catalog Order": 310,
+        "Catalog Order": 322,
         "Card Name": "Venue Val",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -18534,7 +19313,7 @@
       },
       "sourceSheet": "Characters",
       "deck": "Character Deck",
-      "catalogOrder": 310,
+      "catalogOrder": 322,
       "catalogId": "DDB-CHR-CORE-039",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -18547,7 +19326,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-KAT-CORE-006",
-        "Catalog Order": 311,
+        "Catalog Order": 323,
         "Card Name": "Water-Cooler Sidestep",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -18593,7 +19372,7 @@
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Technique Deck",
-      "catalogOrder": 311,
+      "catalogOrder": 323,
       "catalogId": "DDB-KAT-CORE-006",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -18606,7 +19385,7 @@
       "subtype": "Fighter",
       "category": "Fighter",
       "catalogId": "DDB-CHR-CORE-040",
-      "catalogOrder": 312,
+      "catalogOrder": 324,
       "deck": "Character Deck",
       "rulesVersion": "v2.3",
       "lineage": "Dojo Original",
@@ -18639,7 +19418,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-040",
-        "Catalog Order": 312,
+        "Catalog Order": 324,
         "Card Name": "Wavey Davey",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -18695,7 +19474,7 @@
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-061",
-        "Catalog Order": 313,
+        "Catalog Order": 325,
         "Card Name": "Weapon Familiarization: Appendix B",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -18716,7 +19495,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 313,
+      "catalogOrder": 325,
       "catalogId": "DDB-KAT-CORE-061",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -18753,7 +19532,7 @@
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-062",
-        "Catalog Order": 314,
+        "Catalog Order": 326,
         "Card Name": "Weapon Form: Rest the Implement",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -18774,7 +19553,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 314,
+      "catalogOrder": 326,
       "catalogId": "DDB-KAT-CORE-062",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -18812,7 +19591,7 @@
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-030",
-        "Catalog Order": 315,
+        "Catalog Order": 327,
         "Card Name": "Where Did I Park My Gear?",
         "Card Type": "Technique",
         "Subtype": "Kata",
@@ -18833,7 +19612,7 @@
         "Value": "—"
       },
       "deck": "Technique Deck",
-      "catalogOrder": 315,
+      "catalogOrder": 327,
       "catalogId": "DDB-KAT-CORE-030",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -18869,7 +19648,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-041",
-        "Catalog Order": 316,
+        "Catalog Order": 328,
         "Card Name": "Whirlwind Wynn",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -18893,7 +19672,7 @@
         "Speed": "4"
       },
       "deck": "Character Deck",
-      "catalogOrder": 316,
+      "catalogOrder": 328,
       "catalogId": "DDB-CHR-CORE-041",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -18933,7 +19712,7 @@
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-032",
-        "Catalog Order": 317,
+        "Catalog Order": 329,
         "Card Name": "Whiteboard Marker Staff",
         "Card Type": "Item",
         "Subtype": "Weapon",
@@ -18956,7 +19735,7 @@
         "Quality": "Office Grade"
       },
       "deck": "Item Deck",
-      "catalogOrder": 317,
+      "catalogOrder": 329,
       "catalogId": "DDB-WPN-CORE-032",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -18969,7 +19748,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-DEF-CORE-050",
-        "Catalog Order": 318,
+        "Catalog Order": 330,
         "Card Name": "Witness-Protection Posture",
         "Card Type": "Technique",
         "Subtype": "Defense",
@@ -19013,7 +19792,7 @@
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Technique Deck",
-      "catalogOrder": 318,
+      "catalogOrder": 330,
       "catalogId": "DDB-DEF-CORE-050",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -19023,10 +19802,10 @@
   "counts": {
     "Technique": 204,
     "Character": 41,
-    "Item": 72,
+    "Item": 84,
     "Combo": 1
   },
-  "total": 318,
+  "total": 330,
   "decks": [
     "Character Deck",
     "Combo Deck",
@@ -19035,13 +19814,13 @@
   ],
   "catalogSystem": {
     "description": "Version-independent type-specific Core IDs with a global alphabetical catalog order.",
-    "countedMainPool": 277,
+    "countedMainPool": 289,
     "excludedFromMainPool": {
       "Starter": 0,
       "Character": 41,
       "Boss": 0
     },
-    "fullCatalog": 318,
+    "fullCatalog": 330,
     "note": "Nonproduction proposal view. Canonical IDs are retained; PPR IDs are worklist candidates. See compatibility and completion sidecars. This is not the production catalog."
   },
   "economy": {

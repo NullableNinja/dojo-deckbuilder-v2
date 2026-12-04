@@ -8,20 +8,8 @@
   "designedNonfighters": 605,
   "retainedFighters": 41,
   "remainingDesigns": 0,
-  "readyPngCards": 318,
+  "readyPngCards": 330,
   "pendingIllustrations": [
-    "DDB-DEQ-CORE-001",
-    "DDB-DEQ-CORE-002",
-    "DDB-DEQ-CORE-003",
-    "DDB-DEQ-CORE-004",
-    "DDB-DEQ-CORE-005",
-    "DDB-DEQ-CORE-006",
-    "DDB-DEQ-CORE-007",
-    "DDB-DEQ-CORE-008",
-    "DDB-DEQ-CORE-009",
-    "DDB-DEQ-CORE-010",
-    "DDB-DEQ-CORE-011",
-    "DDB-DEQ-CORE-012",
     "DDB-DEQ-CORE-013",
     "DDB-DEQ-CORE-014",
     "DDB-DEQ-CORE-015",
@@ -387,8 +375,8 @@
       "expected": 49,
       "assetFolder": "defense-equipment",
       "designed": 49,
-      "artReady": 0,
-      "pngReady": 0
+      "artReady": 12,
+      "pngReady": 12
     },
     {
       "sourceCategory": "Gear",
