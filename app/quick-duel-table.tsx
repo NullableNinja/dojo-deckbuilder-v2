@@ -44,6 +44,7 @@ import { playFoleyCues, setFoleySettings, useFoleySettings } from "./paper-foley
 import "./quick-duel-hand.css";
 import "./hp-bar.css";
 import "./experiment-panel.css";
+import "./ffa-ring.css";
 import "./choice-dialog.css";
 
 const CardInspector = lazyWithRetry(() => import("./card-inspector").then((module) => ({ default: module.CardInspector })));
@@ -84,7 +85,7 @@ type TableProps = {
 
 export const ENGINE_DUEL_STORAGE_KEY = "dojo-deckbuilder-v2:ddb-engine-duel";
 /** A launch can fix the seed, table and difficulty (the Daily Bout, puzzles, Case Files); otherwise the player's settings apply. */
-export type QuickDuelStart = { mode?: SessionMode; fighterId: string; opponentId: string; team?: string[]; opponentTeam?: string[]; seed?: number; table?: TableOptions; difficulty?: string; event?: SessionSetup["event"]; restore?: SavedSession; viewSeat?: number; friends?: FriendMeta; bossProfiles?: string[]; position?: SessionSetup["position"] } | "resume";
+export type QuickDuelStart = { mode?: SessionMode; fighterId: string; opponentId: string; team?: string[]; opponentTeam?: string[]; seed?: number; table?: TableOptions; difficulty?: string; event?: SessionSetup["event"]; restore?: SavedSession; viewSeat?: number; friends?: FriendMeta; bossProfiles?: string[]; position?: SessionSetup["position"]; opponents?: string[] } | "resume";
 export type QuickDuelMatProps = Omit<TableProps, "session" | "sessionKey" | "onSave"> & { start: QuickDuelStart; startKey: number; rulesVersion: string; table: TableOptions; difficulty: string };
 
 function readSaved(): SavedSession | null {
@@ -104,7 +105,7 @@ export default function QuickDuelMat({ start, startKey, rulesVersion, table, dif
     }
     const mode = start.mode ?? "quick-duel";
     const rosters = mode === "tag-team" ? [start.team!, start.opponentTeam!] : mode === "dojo-drama" ? [start.team!] : undefined;
-    return new EngineSession({ mode, seed: start.seed ?? newSeed(), fighters: rosters ? rosters.map((roster) => roster[0]) : [start.fighterId, start.opponentId], ...(rosters ? { rosters } : {}), humanSeats: [0], rulesVersion, table: start.table ?? table, difficulty: start.difficulty ?? difficulty, ...(start.event ? { event: start.event } : {}), ...(start.bossProfiles ? { bossProfiles: start.bossProfiles } : {}), ...(start.position ? { position: start.position } : {}) });
+    return new EngineSession({ mode, seed: start.seed ?? newSeed(), fighters: rosters ? rosters.map((roster) => roster[0]) : mode === "standard-clash" && start.opponents?.length ? [start.fighterId, ...start.opponents] : [start.fighterId, start.opponentId], ...(rosters ? { rosters } : {}), humanSeats: [0], rulesVersion, table: start.table ?? table, difficulty: start.difficulty ?? difficulty, ...(start.event ? { event: start.event } : {}), ...(start.bossProfiles ? { bossProfiles: start.bossProfiles } : {}), ...(start.position ? { position: start.position } : {}) });
   });
   useEffect(() => {
     if (!session) { clearSaved(); onExit(); }
@@ -143,7 +144,13 @@ const isDefenseCard = (card: EngineCard) => num(card.stats?.Guard) > 0 && (card.
 export function QuickDuelTable({ session, sessionKey, agentName, guided, motion, onSave, onExit, onRematch, seatOverlay, seatDecor: hostDecor, nudge, sprites, viewSeat = 0, opponentTitle, friendly, autoChoice, resultless }: TableProps) {
   const game = session.game;
   const HUMAN = viewSeat;
-  const COMPUTER = game.players.length === 2 ? 1 - viewSeat : (viewSeat === 0 ? 1 : 0);
+  // A Free-for-All has several opponents: the big panel shows whoever is attacking you, else the fighter you target.
+  const crowd = game.players.length > 2;
+  const [targetPick, setTargetPick] = useState<number | null>(null);
+  const living = (seat: number) => seat !== viewSeat && !game.players[seat].eliminated && game.players[seat].hp > 0;
+  const declared = (game as EngineGame & { declaredAttack?: { playerId: number } | null }).declaredAttack;
+  const targetSeat = targetPick !== null && living(targetPick) ? targetPick : game.players.findIndex((_, seat) => living(seat));
+  const COMPUTER = !crowd ? 1 - viewSeat : declared && declared.playerId !== viewSeat && game.pendingChoice?.playerId === viewSeat ? declared.playerId : Math.max(0, targetSeat === -1 ? (viewSeat === 0 ? 1 : 0) : targetSeat);
   // With the Status effects experiment on, fighters wear their statuses the way the experimental status-effects feature shows them.
   const statusDecor = (game as EngineGame & { statusEffectsEnabled?: boolean }).statusEffectsEnabled
     ? (seat: EngineSeat) => arenaCardDecor((seat as EngineSeat & { arena?: ArenaSeatState }).arena, arenaMomentsFor(game, seat.id), seat.id === HUMAN ? "right" : "left")
@@ -206,7 +213,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   const incoming = incomingAttack(game, HUMAN);
 
   const afterMove = () => { onSave(session); rerender(); };
-  const act = (action: EngineAction) => { if (session.act(action)) { setSelectedId(null); afterMove(); } };
+  const act = (action: EngineAction) => { if (session.act(crowd && action.type === "play-attack" ? { ...action, targetId: COMPUTER } : action)) { setSelectedId(null); afterMove(); } };
   // A promotion is a moment: the desk steps aside so the mat's promotion (and the fighter's Belt Up pose) is seen,
   // then the desk returns to the step you promoted from, where a receipt shows what the new Belt gave you, so the
   // rest of Ascend (and any Focus the Belt granted) is still spent without starting the review over.
@@ -374,7 +381,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     <header className="playtest-topbar battle-versus-hud">
       <HudFighter seat={human} side="player" title={agentName} kicker={friendly ? undefined : wornTitle} />
       <div className="versus-center" aria-label={`Round ${game.round}`}><span>ROUND</span><b>{game.round}</b></div>
-      <HudFighter seat={computer} side="ai" title={computer.isBoss ? bossTitle(game) : opponentTitle ?? "COMPUTER"} kicker={opponentTitle ? "OPPONENT" : undefined} />
+      <HudFighter seat={computer} side="ai" title={computer.isBoss ? bossTitle(game) : opponentTitle ?? (crowd ? "TARGET" : "COMPUTER")} kicker={opponentTitle ? "OPPONENT" : undefined} />
     </header>
 
     {comicOpen && story && <KoComic game={game} story={story} still={reducedMotion} onDone={() => setComicDone(true)} />}
@@ -386,9 +393,10 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
       <div className="mat-stage" aria-hidden="true">{currentLocation && artistUrl(currentLocation) && <img src={artistUrl(currentLocation)} alt="" decoding="async" />}<span className="mat-stage-burst" /><span className="mat-stage-curtain mat-stage-curtain--left" /><span className="mat-stage-curtain mat-stage-curtain--right" /><span className="mat-stage-floor" /></div>
       <section className="playtest-table">
         <div className="fighter-column fighter-column--player">{human.roster && <EngineRosterRail seat={human} tags={legal.filter((action) => action.type === "tag")} onTag={act} />}<SeatPanel game={game} seat={human} sprites={sprites} moment={vfx ? { id: vfx.id, zone: vfx.impact?.zone ?? null, damage: vfx.impact?.damage ?? 0, reversal: vfx.impact?.reversal ?? false } : null} impact={vfx?.impact?.side === "human" ? vfx.impact : null} impactKey={vfx?.id} still={reducedMotion} onLoadout={() => setLoadoutSeat(human.id)} overlay={seatOverlay?.(human)} decor={seatDecor?.(human)} label="You" vfx={vfx?.human} vfxVariant={vfx ? vfx.id % 5 : undefined} onInspect={setInspected} onOpenCombo={() => setDeskView("combo")} /></div>
-        <div className="combat-stage-column">
+        <div className={`combat-stage-column${crowd ? " has-ffa-ring" : ""}`}>
           <CombatStage game={game} phase={phase} location={currentLocation} selected={selected} incoming={incoming} exchange={exchange} log={log} coach={guided ? coach : null} preview={selectedPreview} takeTheHit={previews.takeTheHit} onInspect={setInspected} onDropCard={(instanceId) => { const card = human.hand.find((entry) => entry.instanceId === instanceId); if (card) commitHandCard(card); }} />
           {commentaryOn && <CommentaryDesk lines={lesson ? [] : commentary} still={reducedMotion} />}
+          {crowd && <OpponentRing game={game} me={HUMAN} target={COMPUTER} attacker={declared && declared.playerId !== HUMAN ? declared.playerId : null} onTarget={(seat) => setTargetPick(seat)} />}
           {phase === "ai-ready" && !over && <span className="ai-thinking"><i /><i /><i /> {game.pendingChoice ? "Computer is deciding" : "Clipboard thinking"}</span>}
         </div>
         <div className={`fighter-column fighter-column--enemy${computer.isBoss ? " fighter-column--boss" : ""}`}>{computer.roster && <EngineRosterRail seat={computer} tags={[]} />}<SeatPanel game={game} seat={computer} sprites={sprites} moment={vfx ? { id: vfx.id, zone: vfx.impact?.zone ?? null, damage: vfx.impact?.damage ?? 0, reversal: vfx.impact?.reversal ?? false } : null} impact={vfx?.impact?.side === "computer" ? vfx.impact : null} impactKey={vfx?.id} still={reducedMotion} onLoadout={() => setLoadoutSeat(computer.id)} overlay={seatOverlay?.(computer)} decor={seatDecor?.(computer)} label={computer.isBoss ? `Boss · ${bossTitle(game)}` : "Computer"} enemy vfx={vfx?.computer} vfxVariant={vfx ? vfx.id % 5 : undefined} onInspect={setInspected} /></div>
@@ -565,6 +573,31 @@ function coachLine(game: EngineGame, phase: MatPhase, legal: EngineAction[], sel
   if (phase === "player-yell") return selected ? `Declare ${selected.name}, or pick another card.` : legal.some((action) => action.type === "play-attack") ? "Pick an Attack, practice a Defense for Focus, or play a Kata or Consumable." : "No legal Attacks. Play support cards or proceed to Ascend.";
   if (phase === "player-ascend") return "Buy from the Market, decide the Combo offer, and promote if your Belt is ready. Then finish the turn.";
   return "The computer is taking its turn.";
+}
+
+/**
+ * The Free-for-All ring: every opponent at a glance (portrait, HP, statuses), the one your Attacks target, who is
+ * attacking now, and a K.O. stamp on everyone already out. Choosing a fighter makes them your target.
+ */
+function OpponentRing({ game, me, target, attacker, onTarget }: { game: EngineGame; me: number; target: number; attacker: number | null; onTarget: (seat: number) => void }) {
+  const seats = game.players.map((seat, index) => ({ seat, index })).filter(({ index }) => index !== me);
+  return <section className="ffa-ring" aria-label="Opponents">
+    <span className="ffa-ring-title">Free-for-All · {seats.filter(({ seat }) => !seat.eliminated && seat.hp > 0).length} still standing · choose your target</span>
+    <ul>{seats.map(({ seat, index }) => {
+      const out = seat.eliminated || seat.hp <= 0;
+      const portrait = fighterIllustrationUrl(seat.character) ?? artistUrl(seat.character);
+      const labels = statusLabels(seat).filter((label) => label !== "Tempo ready").slice(0, 2);
+      return <li key={index}><button type="button" className={`ffa-seat${index === target ? " is-target" : ""}${out ? " is-out" : ""}${index === attacker ? " is-attacking" : ""}`} aria-pressed={index === target} disabled={out} onClick={() => onTarget(index)}
+        aria-label={`${seat.character.name}, ${out ? "knocked out" : `${seat.hp} of ${seat.maxHp} HP`}${index === target ? ", your target" : ""}${index === attacker ? ", attacking you" : ""}`}>
+        {portrait && <img src={portrait} alt="" />}
+        <span className="ffa-seat-copy"><b>{seat.character.name.split(",")[0]}</b><small>{out ? "Out" : `${seat.hp} / ${seat.maxHp} HP`}</small>{labels.length > 0 && <small className="ffa-seat-status">{labels.join(" · ")}</small>}</span>
+        <i className="ffa-seat-hp" style={{ width: `${Math.max(0, seat.hp) / Math.max(1, seat.maxHp) * 100}%` }} aria-hidden="true" />
+        {index === target && !out && <span className="ffa-seat-tag" aria-hidden="true">Target</span>}
+        {index === attacker && <span className="ffa-seat-tag is-attacking" aria-hidden="true">Attacking you</span>}
+        {out && <span className="ffa-seat-stamp" aria-hidden="true">K.O.</span>}
+      </button></li>;
+    })}</ul>
+  </section>;
 }
 
 /** Experimental status effects (engine/arena-rules.mjs `arena-effect` events) as mat cues: each effect has its own word and
