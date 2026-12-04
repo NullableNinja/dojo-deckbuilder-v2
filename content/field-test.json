@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "description": "The Field Test: a roguelite run on the real engine. Three floors of stops, one bout or choice at a time; your deck, HP and perks carry between bouts. Lose a bout and the run ends. Early floors field weaker opponents; a win patches up half the HP you lost, and each new floor starts at full HP. Presentation and run bookkeeping only: every bout is a normal Quick Duel set up with an engine position.",
+  "floors": [
+    {
+      "id": "mailroom",
+      "name": "The Mailroom",
+      "stops": [
+        "bout",
+        "boon",
+        "bout",
+        "supply",
+        "boss"
+      ],
+      "difficulty": "student",
+      "bossHpBonus": 4,
+      "opponentHp": 15
+    },
+    {
+      "id": "open-plan",
+      "name": "The Open-Plan Office",
+      "stops": [
+        "boon",
+        "bout",
+        "infirmary",
+        "bout",
+        "supply",
+        "boss"
+      ],
+      "difficulty": "certified",
+      "bossHpBonus": 6,
+      "opponentHp": 20
+    },
+    {
+      "id": "executive",
+      "name": "The Executive Floor",
+      "stops": [
+        "supply",
+        "bout",
+        "boon",
+        "bout",
+        "infirmary",
+        "boss"
+      ],
+      "difficulty": "master",
+      "bossHpBonus": 8,
+      "opponentHp": 24
+    }
+  ],
+  "startingHp": 25,
+  "infirmaryHeal": 12,
+  "offers": 3,
+  "boons": [
+    {
+      "id": "requisition",
+      "name": "Requisition",
+      "text": "Add a card to your deck.",
+      "weight": 4
+    },
+    {
+      "id": "shred",
+      "name": "Shredder",
+      "text": "Remove a starter card from your deck for good.",
+      "weight": 2
+    },
+    {
+      "id": "vitamins",
+      "name": "Vitamins",
+      "text": "+3 Max HP, and heal 3.",
+      "weight": 2
+    },
+    {
+      "id": "nap",
+      "name": "Power Nap",
+      "text": "Heal 8 HP.",
+      "weight": 2
+    },
+    {
+      "id": "pep-talk",
+      "name": "Pep Talk",
+      "text": "Start every bout with +1 Focus.",
+      "weight": 1,
+      "max": 3
+    },
+    {
+      "id": "gear-up",
+      "name": "Locker Key",
+      "text": "Start every bout with this Equipment already equipped.",
+      "weight": 1,
+      "max": 2
+    }
+  ],
+  "flavor": {
+    "bout": [
+      "A fighter blocks the corridor.",
+      "Someone wants your parking spot.",
+      "A rival from Accounts cracks their knuckles."
+    ],
+    "boon": [
+      "A vending machine hums. Something is stuck in the coil.",
+      "An unattended desk drawer is slightly open.",
+      "The break room has free donuts and a suspicious memo."
+    ],
+    "supply": [
+      "The Supply Closet door is unlocked.",
+      "Facilities left a cart in the hallway."
+    ],
+    "infirmary": [
+      "The first-aid station has a working kettle.",
+      "A nurse's office, and a couch nobody is using."
+    ],
+    "boss": [
+      "The floor manager is waiting.",
+      "A corner office. The door says 'Knock, then regret it'."
+    ]
+  },
+  "winHealShareOfLost": 0.5,
+  "newFloorFullHeal": true
+}

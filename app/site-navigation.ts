@@ -118,6 +118,16 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     order: 55.5,
   },
   {
+    page: "fieldtest",
+    label: "The Field Test",
+    shortLabel: "Run",
+    description: "A roguelite run: three floors, carried deck, pick one of three.",
+    desktop: false,
+    mobileMenu: true,
+    mobileBottom: false,
+    order: 55.8,
+  },
+  {
     page: "printing",
     label: "Second Printing proofs",
     shortLabel: "Proofs",

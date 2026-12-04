@@ -28,6 +28,7 @@ import { KoComic, koStory } from "./ko-comic";
 import { recordPersonnel } from "./personnel";
 import { banterMode, deliveryNote, useMatchCue, usePostMatchBanter } from "./banter-runtime";
 import { StoryVerdict } from "./story-runner";
+import { FieldTestVerdict } from "./field-test-verdict";
 import { CaseVerdict } from "./case-verdict";
 import { titleName, useEquipped } from "./cosmetics";
 import { careerStore, economy } from "./career";
@@ -83,7 +84,7 @@ type TableProps = {
 
 export const ENGINE_DUEL_STORAGE_KEY = "dojo-deckbuilder-v2:ddb-engine-duel";
 /** A launch can fix the seed, table and difficulty (the Daily Bout, puzzles, Case Files); otherwise the player's settings apply. */
-export type QuickDuelStart = { mode?: SessionMode; fighterId: string; opponentId: string; team?: string[]; opponentTeam?: string[]; seed?: number; table?: TableOptions; difficulty?: string; event?: SessionSetup["event"]; restore?: SavedSession; viewSeat?: number; friends?: FriendMeta; bossProfiles?: string[] } | "resume";
+export type QuickDuelStart = { mode?: SessionMode; fighterId: string; opponentId: string; team?: string[]; opponentTeam?: string[]; seed?: number; table?: TableOptions; difficulty?: string; event?: SessionSetup["event"]; restore?: SavedSession; viewSeat?: number; friends?: FriendMeta; bossProfiles?: string[]; position?: SessionSetup["position"] } | "resume";
 export type QuickDuelMatProps = Omit<TableProps, "session" | "sessionKey" | "onSave"> & { start: QuickDuelStart; startKey: number; rulesVersion: string; table: TableOptions; difficulty: string };
 
 function readSaved(): SavedSession | null {
@@ -103,7 +104,7 @@ export default function QuickDuelMat({ start, startKey, rulesVersion, table, dif
     }
     const mode = start.mode ?? "quick-duel";
     const rosters = mode === "tag-team" ? [start.team!, start.opponentTeam!] : mode === "dojo-drama" ? [start.team!] : undefined;
-    return new EngineSession({ mode, seed: start.seed ?? newSeed(), fighters: rosters ? rosters.map((roster) => roster[0]) : [start.fighterId, start.opponentId], ...(rosters ? { rosters } : {}), humanSeats: [0], rulesVersion, table: start.table ?? table, difficulty: start.difficulty ?? difficulty, ...(start.event ? { event: start.event } : {}), ...(start.bossProfiles ? { bossProfiles: start.bossProfiles } : {}) });
+    return new EngineSession({ mode, seed: start.seed ?? newSeed(), fighters: rosters ? rosters.map((roster) => roster[0]) : [start.fighterId, start.opponentId], ...(rosters ? { rosters } : {}), humanSeats: [0], rulesVersion, table: start.table ?? table, difficulty: start.difficulty ?? difficulty, ...(start.event ? { event: start.event } : {}), ...(start.bossProfiles ? { bossProfiles: start.bossProfiles } : {}), ...(start.position ? { position: start.position } : {}) });
   });
   useEffect(() => {
     if (!session) { clearSaved(); onExit(); }
@@ -377,7 +378,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     </header>
 
     {comicOpen && story && <KoComic game={game} story={story} still={reducedMotion} onDone={() => setComicDone(true)} />}
-    {over && !resultless && !comicOpen && <ResultCertificate game={game} friendly={friendly} matchId={matchIdFor(session.setup)} mode={banterMode(session.setup.event?.kind)} personnelId={finished ? `${matchIdFor(session.setup)}:${finished.decisions.length}` : ""} report={finished && game.players.length === 2 && session.setup.mode === "quick-duel" ? <><IncidentReportPanel saved={finished} labels={game.players.map((seat) => seat.character.name)} />{!friendly && !session.setup.position && <SenseiReviewPanel saved={finished} />}</> : null} addendum={session.setup.event?.kind === "daily" ? <DailyReceipt game={game} setup={session.setup} /> : orienting ? <OrientationDiploma won={game.winner === HUMAN} /> : session.setup.event?.kind === "case" && session.setup.event.id ? <CaseVerdict game={game} caseId={session.setup.event.id} won={game.winner === HUMAN} /> : session.setup.event?.kind === "story" && session.setup.event.id ? <StoryVerdict game={game} eventId={session.setup.event.id} won={game.winner === HUMAN} /> : null} payroll={<button type="button" className="button ghost result-payroll-reopen" onClick={() => setPayrollOpen(true)}>View this match's payroll</button>} onRematch={onRematch} onExit={onExit} />}
+    {over && !resultless && !comicOpen && <ResultCertificate game={game} friendly={friendly} matchId={matchIdFor(session.setup)} mode={banterMode(session.setup.event?.kind)} personnelId={finished ? `${matchIdFor(session.setup)}:${finished.decisions.length}` : ""} report={finished && game.players.length === 2 && session.setup.mode === "quick-duel" ? <><IncidentReportPanel saved={finished} labels={game.players.map((seat) => seat.character.name)} />{!friendly && !session.setup.position && <SenseiReviewPanel saved={finished} />}</> : null} addendum={session.setup.event?.kind === "daily" ? <DailyReceipt game={game} setup={session.setup} /> : orienting ? <OrientationDiploma won={game.winner === HUMAN} /> : session.setup.event?.kind === "case" && session.setup.event.id ? <CaseVerdict game={game} caseId={session.setup.event.id} won={game.winner === HUMAN} /> : session.setup.event?.kind === "story" && session.setup.event.id ? <StoryVerdict game={game} eventId={session.setup.event.id} won={game.winner === HUMAN} /> : session.setup.event?.kind === "field-test" && session.setup.event.id ? <FieldTestVerdict eventId={session.setup.event.id} opponentId={session.setup.fighters[1]} won={game.winner === HUMAN} hpAfter={game.players[HUMAN].hp} /> : null} payroll={<button type="button" className="button ghost result-payroll-reopen" onClick={() => setPayrollOpen(true)}>View this match's payroll</button>} onRematch={onRematch} onExit={onExit} />}
     {loadoutSeat !== null && <LoadoutPanel game={game} seat={game.players[loadoutSeat]} title={loadoutSeat === HUMAN ? "You" : "Opponent"} onInspect={(card) => { setLoadoutSeat(null); setInspected(card as MatCard); }} onClose={() => setLoadoutSeat(null)} />}
     {over && !friendly && !resultless && !comicOpen && <PayrollDialog open={payrollOpen} onClose={() => setPayrollOpen(false)} delay={reducedMotion ? 300 : 1900}><PayrollSlip session={session} motion={motion} startDelay={500} /></PayrollDialog>}
 

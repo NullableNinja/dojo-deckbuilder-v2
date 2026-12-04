@@ -1,7 +1,7 @@
 // A one-shot hand-off from any page to the #play mat: "start this exact match". Pages that launch a special
 // match (the Daily Bout, Orientation Day, puzzles, Case Files, the Field Test) queue a request, then navigate
 // to #play; the play page takes it once on arrival. Kept in sessionStorage so a refresh does not relaunch it.
-import type { SavedSession, SessionMode, TableOptions } from "./engine-session.ts";
+import type { SavedSession, SessionMode, SessionSetup, TableOptions } from "./engine-session.ts";
 import type { FriendMeta } from "./friend-duel.ts";
 
 /** What kind of special match this is. The mat and the payroll read it; the engine never does. */
@@ -25,6 +25,8 @@ export type LaunchRequest = {
   bossProfiles?: string[];
   /** A match between friends: pass-and-play or a postcard duel. */
   friends?: FriendMeta;
+  /** Start mid-run (a Field Test bout): the run's HP, deck changes, Focus and Equipment (engine/positions.mjs). */
+  position?: SessionSetup["position"];
 };
 
 const KEY = "dojo-deckbuilder-v2:paper-fu-launch-v1";

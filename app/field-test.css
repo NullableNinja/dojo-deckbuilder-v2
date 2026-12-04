@@ -1,0 +1,83 @@
+/* The Field Test (#fieldtest). Paper-Fu tokens only, so light and dark are both covered. */
+.field-page { padding-bottom: 88px; }
+.field-hero { display: flex; flex-wrap: wrap; gap: 18px 32px; align-items: end; justify-content: space-between; margin-bottom: 22px; }
+.field-hero > div { max-width: 680px; }
+.field-hero h1 { margin: 6px 0 10px; font-family: var(--pf-display); font-size: clamp(30px, 4vw, 44px); line-height: 1.02; }
+.field-hero p { margin: 0; color: var(--pf-muted); line-height: 1.55; }
+.field-best { display: flex; gap: 10px; margin: 0; }
+.field-best > div { min-width: 92px; padding: 10px 12px; background: var(--pf-surface-raised); border: 1px solid var(--pf-line); border-radius: var(--pf-radius-small); box-shadow: var(--pf-shadow-paper); }
+.field-best dt { color: var(--pf-muted); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.field-best dd { margin: 4px 0 0; font-family: var(--pf-display); font-size: 24px; }
+
+.field-pick h2 { font-family: var(--pf-display); }
+.field-pick ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.field-pick button { display: grid; gap: 4px; justify-items: center; width: 100%; min-height: 44px; padding: 10px 8px 12px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1px solid var(--pf-line); border-radius: var(--pf-radius); box-shadow: var(--pf-shadow-paper); cursor: pointer; font: inherit; text-align: center; transition: transform .15s ease; }
+.field-pick button:hover { transform: translateY(-3px); }
+.field-pick img { width: 100%; height: 120px; object-fit: contain; }
+.field-pick b { font-size: 13px; line-height: 1.2; }
+.field-pick small { color: var(--pf-muted); font-size: 11px; }
+
+.field-board { display: grid; grid-template-columns: 280px minmax(0, 1fr); grid-template-areas: "track track" "kit stage" "kit abandon"; gap: 18px 24px; }
+.field-track { grid-area: track; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.field-floor { padding: 10px 12px; background: var(--pf-surface-raised); border: 1px solid var(--pf-line); border-radius: var(--pf-radius-small); }
+.field-floor-name { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--pf-muted); }
+.field-floor ol { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.field-stop { display: grid; place-items: center; width: 30px; height: 30px; color: var(--pf-muted); border: 2px dashed var(--pf-line-strong); border-radius: 50%; font-size: 14px; }
+.field-stop.is-done { color: var(--pf-on-blue); background: var(--pf-blue); border: 2px solid var(--pf-blue); }
+.field-stop.is-here { color: var(--pf-on-blue); background: var(--pf-action); border: 2px solid var(--pf-action); box-shadow: 0 0 0 4px color-mix(in srgb, var(--pf-action) 28%, transparent); }
+.field-stop.is-boss { border-radius: 6px; }
+
+.field-kit { grid-area: kit; align-self: start; padding: 16px; background: var(--pf-surface-raised); border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius); }
+.field-kit-head { display: flex; gap: 12px; align-items: center; }
+.field-kit-head img { width: 72px; height: 72px; object-fit: contain; background: var(--pf-surface-dim); border-radius: 50%; }
+.field-kit-head b { display: block; font-family: var(--pf-display); font-size: 17px; line-height: 1.15; }
+.field-hp { position: relative; display: flex; align-items: baseline; gap: 6px; margin: 16px 0 12px; padding: 10px 12px 14px; background: var(--pf-surface); border: 1px solid var(--pf-line); border-radius: var(--pf-radius-small); overflow: hidden; }
+.field-hp span { font-size: 12px; font-weight: 800; letter-spacing: .1em; color: var(--pf-muted); }
+.field-hp b { font-family: var(--pf-display); font-size: 28px; }
+.field-hp small { color: var(--pf-muted); }
+.field-hp i { position: absolute; left: 0; bottom: 0; height: 5px; background: var(--pf-health-high); transition: width .4s ease; }
+.field-perks { display: grid; gap: 10px; margin: 0; font-size: 13px; }
+.field-perks dt { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--pf-muted); }
+.field-perks dd { margin: 2px 0 0; line-height: 1.4; }
+
+.field-stage { grid-area: stage; min-height: 360px; padding: 22px 24px; background: var(--pf-surface-raised); border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius); }
+.field-stage h2 { margin: 6px 0 8px; font-family: var(--pf-display); font-size: 26px; line-height: 1.1; }
+.field-flavor { margin: 6px 0 14px; font: italic 16px/1.5 Georgia, serif; color: var(--pf-ink-soft); }
+.field-versus { display: flex; align-items: center; gap: 14px; }
+.field-versus img { width: 120px; height: 120px; object-fit: contain; background: var(--pf-surface-dim); border-radius: 50%; }
+.field-versus span { font-family: var(--pf-display); font-size: 28px; color: var(--pf-action); }
+.field-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.field-actions .button, .field-report .button, .field-rest .button, .field-end .button, .field-skip, .field-abandon { min-height: 44px; }
+.field-report, .field-end { position: relative; margin-top: 14px; padding: 16px 18px; background: var(--pf-surface); border: 1px solid var(--pf-line); border-radius: var(--pf-radius-small); }
+.field-report ul { margin: 8px 0 14px; padding-left: 18px; line-height: 1.5; }
+.field-stamp { display: inline-block; padding: 4px 12px; border: 3px solid currentColor; border-radius: 4px; font-family: var(--pf-display); font-size: 22px; letter-spacing: .08em; text-transform: uppercase; transform: rotate(-4deg); animation: field-stamp .35s cubic-bezier(.2, 1.6, .4, 1) both; }
+.is-won .field-stamp { color: var(--pf-brass-text); }
+.is-lost .field-stamp { color: var(--pf-danger); }
+@keyframes field-stamp { from { transform: scale(1.8) rotate(-12deg); opacity: 0; } to { transform: rotate(-4deg); opacity: 1; } }
+
+.field-offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 14px 0; padding: 0; list-style: none; }
+.field-offer { display: grid; gap: 6px; align-content: start; width: 100%; height: 100%; min-height: 44px; padding: 12px; color: var(--pf-ink); background: var(--pf-surface); border: 1px solid var(--pf-line-strong); border-top: 4px solid var(--pf-action); border-radius: var(--pf-radius-small); box-shadow: var(--pf-shadow-paper); cursor: pointer; font: inherit; text-align: left; transition: transform .15s ease; }
+.field-offer:hover { transform: translateY(-3px) rotate(-.5deg); }
+.field-offer img { width: 100%; height: 120px; object-fit: contain; }
+.field-offer-mark { display: grid; place-items: center; height: 120px; color: var(--pf-brass-text); font-size: 48px; }
+.field-offer b { font-family: var(--pf-display); font-size: 15px; line-height: 1.2; }
+.field-offer span { color: var(--pf-ink-soft); font-size: 13px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.field-abandon { grid-area: abandon; justify-self: start; }
+.field-page :is(button, .button):focus-visible { outline: 3px solid var(--pf-action); outline-offset: 3px; }
+
+.field-verdict { margin-top: 12px; padding: 12px 14px; border-left: 4px solid var(--pf-action); background: var(--pf-surface); }
+.field-verdict p { margin: 4px 0 10px; }
+
+@media (max-width: 860px) {
+  .field-board { grid-template-columns: 1fr; grid-template-areas: "track" "stage" "kit" "abandon"; }
+  .field-track { grid-template-columns: repeat(3, max-content); overflow-x: auto; padding-bottom: 4px; }
+  .field-floor { padding: 8px 10px; }
+  .field-stop { width: 28px; height: 28px; }
+  .field-offers { grid-template-columns: 1fr; }
+  .field-offer { grid-template-columns: 84px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 12px; }
+  .field-offer img, .field-offer-mark { grid-row: span 2; height: 84px; }
+  .field-versus img { width: 92px; height: 92px; }
+  .field-stage { padding: 18px 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .field-stamp { animation: none; } .field-pick button, .field-offer { transition: none; } .field-pick button:hover, .field-offer:hover { transform: none; } }
+:root[data-motion="reduced"] .field-stamp { animation: none; }

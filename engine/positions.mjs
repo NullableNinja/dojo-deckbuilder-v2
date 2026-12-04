@@ -4,7 +4,7 @@
 // It never changes a rule and never names a card in code: cards come from the position's own Catalog IDs.
 
 /**
- * @typedef {{ hp?: number, maxHp?: number, focus?: number, xp?: number, hand?: string[], equipment?: string[], deckTop?: string[], discard?: string[], deck?: string[], redeal?: boolean }} SeatPosition
+ * @typedef {{ hp?: number, maxHp?: number, focus?: number, xp?: number, hand?: string[], equipment?: string[], deckTop?: string[], discard?: string[], deck?: string[], remove?: string[], redeal?: boolean }} SeatPosition
  * @typedef {{ round?: number, seats?: SeatPosition[] }} Position
  */
 
@@ -30,6 +30,10 @@ export function applyPosition(game, position = {}) {
       // The dealt hand goes under the deck (the deck draws from its end); the described hand replaces it.
       player.deck.unshift(...player.hand.splice(0));
       player.hand.push(...instances(game, seat.hand, `seat ${index} hand`));
+    }
+    // remove: one copy of each listed card leaves the dealt deck and hand for good (a Field Test run's shredded cards).
+    for (const catalogId of seat.remove ?? []) {
+      for (const zone of [player.deck, player.hand]) { const at = zone.findIndex((card) => card.catalogId === catalogId); if (at >= 0) { zone.splice(at, 1); break; } }
     }
     // deck: extra cards shuffled into the deck with the game's own seeded RNG (a Field Test run's purchases).
     if (seat.deck?.length) { player.deck.push(...instances(game, seat.deck, `seat ${index} deck`)); game.rng.shuffle(player.deck); }
