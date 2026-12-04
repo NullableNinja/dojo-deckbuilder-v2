@@ -217,4 +217,58 @@
     .file-modal, .file-modal-dialog, .file-modal-sheet, .file-modal-sheet > .personnel-file, .file-modal-cover, .file-modal-cover-stamp { animation: none !important; }
   }
   :root[data-motion="reduced"] .file-modal-sheet > .personnel-file, :root[data-motion="off"] .file-modal-sheet > .personnel-file { animation: none; }
+
+  /* ---------- The file as a reader (the card inspector's layout): a bar with previous/next, the photo and actions
+     fixed on the left, the file reading on the right. Paper surfaces, so both themes follow the tokens. ---------- */
+  .personnel-file.pf-reader { display: grid; grid-template-rows: auto minmax(0, 1fr); max-height: calc(100dvh - 66px); padding: 0; overflow: hidden; color: var(--pf-ink); background: var(--pf-surface); border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius); box-shadow: var(--pf-shadow-lifted); }
+  .file-modal-sheet:has(.pf-reader) { overflow: hidden; padding-top: 0; }
+  .pf-reader-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) 48px; align-items: center; gap: 12px; padding: 10px 14px; background: var(--pf-surface-raised); border-bottom: 1px solid var(--pf-line); }
+  .pf-reader-step { display: inline-flex; align-items: center; gap: 10px; min-width: 0; min-height: 44px; padding: 4px 8px; color: var(--pf-ink); background: none; border: 0; border-radius: var(--pf-radius-small); font: inherit; text-align: left; cursor: pointer; }
+  .pf-reader-step.is-next { justify-self: end; text-align: right; }
+  .pf-reader-step > span:not([aria-hidden]) { display: grid; min-width: 0; }
+  .pf-reader-step small { color: var(--pf-action); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  .pf-reader-step b { overflow: hidden; font-family: var(--pf-display); font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
+  .pf-reader-step:disabled { cursor: default; opacity: .45; }
+  .pf-reader-step:not(:disabled):hover b { text-decoration: underline; }
+  .pf-reader-count { padding: 4px 12px; border: 1px solid var(--pf-line-strong); border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+  .pf-reader-close { width: 44px; height: 44px; color: var(--pf-ink); background: var(--pf-surface); border: 1px solid var(--pf-line-strong); border-radius: 50%; font-size: 24px; line-height: 1; cursor: pointer; }
+  .pf-reader :is(.pf-reader-step, .pf-reader-close):focus-visible { outline: 3px solid var(--pf-action); outline-offset: 2px; }
+
+  .pf-reader-body { display: grid; grid-template-columns: minmax(240px, 34%) minmax(0, 1fr); min-height: 0; }
+  .pf-reader-art { display: grid; align-content: start; gap: 14px; padding: 26px 22px; overflow-y: auto; background: var(--pf-surface-dim); border-right: 1px solid var(--pf-line); }
+  .pf-reader-art figure { position: relative; margin: 0; padding: 14px 14px 10px; background: var(--pf-surface-raised); border: 1px solid var(--pf-line); box-shadow: var(--pf-shadow-paper); transform: rotate(-1.2deg); }
+  .pf-reader-art img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
+  .pf-reader-art figcaption { margin-top: 8px; color: var(--pf-muted); font: 700 11px/1.3 var(--pf-mono); letter-spacing: .08em; text-align: center; text-transform: uppercase; }
+  .pf-reader-tape { position: absolute; top: -10px; left: 50%; width: 92px; height: 22px; background: color-mix(in srgb, var(--pf-brass) 45%, transparent); transform: translateX(-50%) rotate(-3deg); }
+  .pf-reader-actions { display: grid; gap: 8px; }
+  .pf-reader-actions > * { width: 100%; min-height: 44px; justify-content: center; }
+
+  .pf-reader-copy { min-width: 0; padding: 26px 30px 34px; overflow-y: auto; overscroll-behavior: contain; }
+  .pf-reader-copy > .eyebrow { color: var(--pf-action); }
+  .pf-reader-copy h2 { margin: 8px 0 6px; font-family: var(--pf-display); font-size: clamp(30px, 4vw, 46px); line-height: 1; letter-spacing: -.01em; }
+  .pf-reader-flavor { margin: 0 0 16px; color: var(--pf-ink-soft); font-style: italic; line-height: 1.5; }
+  .pf-reader-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin: 0 0 16px; }
+  .pf-reader-stats > div { display: flex; flex-direction: column-reverse; gap: 4px; padding: 12px 14px; background: var(--pf-surface-raised); border: 1px solid var(--pf-line); border-radius: var(--pf-radius-small); }
+  .pf-reader-stats dd { margin: 0; font-family: var(--pf-display); font-size: 20px; }
+  .pf-reader-stats dt { color: var(--pf-muted); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  .pf-reader-callout { margin: 0 0 20px; padding: 16px 20px; background: color-mix(in srgb, var(--pf-brass) 14%, var(--pf-surface)); border-left: 5px solid var(--pf-action); border-radius: 0 var(--pf-radius-small) var(--pf-radius-small) 0; }
+  .pf-reader-callout > span { display: block; margin-bottom: 6px; color: var(--pf-action); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  .pf-reader-callout p { margin: 0; font-size: 17px; line-height: 1.5; }
+  .pf-reader .personnel-tabs { margin: 0; padding: 0; gap: 6px; border-bottom: 1px solid var(--pf-line); }
+  .pf-reader .personnel-tabs button { border: 0; border-bottom: 3px solid transparent; border-radius: 0; color: var(--pf-muted); background: none; }
+  .pf-reader .personnel-tabs button.is-on { top: 0; color: var(--pf-ink); border-bottom-color: var(--pf-action); background: none; }
+  .pf-reader-panel { padding: 18px 0 0; color: var(--pf-ink); background: none; border: 0; }
+  .pf-reader-panel :is(h3) { color: var(--pf-action); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  .pf-reader-panel p { line-height: 1.6; }
+
+  @media (max-width: 820px) {
+    .personnel-file.pf-reader { display: block; max-height: none; overflow: visible; }
+    .file-modal-sheet:has(.pf-reader) { overflow-y: auto; }
+    .pf-reader-bar { position: sticky; top: 0; z-index: 3; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 48px; }
+    .pf-reader-count { display: none; }
+    .pf-reader-body { display: block; }
+    .pf-reader-art { grid-template-columns: 120px minmax(0, 1fr); align-items: start; padding: 16px; overflow: visible; border-right: 0; border-bottom: 1px solid var(--pf-line); }
+    .pf-reader-art figure { grid-row: span 2; padding: 8px; }
+    .pf-reader-copy { padding: 18px 16px 28px; overflow: visible; }
+  }
 }

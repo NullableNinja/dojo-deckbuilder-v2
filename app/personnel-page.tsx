@@ -83,7 +83,6 @@ function ProfilePanel({ fighter, dossier, onOpen }: { fighter: Fighter; dossier:
     <aside className="personnel-sheet" aria-label={`${fighter.name} at a glance`}>
       <h3>At a glance</h3>
       <dl>
-        {bio.motivation && <div><dt>Wants</dt><dd>{bio.motivation}</dd></div>}
         {bio.flaw && <div><dt>Flaw</dt><dd>{bio.flaw}</dd></div>}
         {bio.signatureConcept && <div><dt>Signature</dt><dd>{bio.signatureConcept}</dd></div>}
         {PUBLIC_LABELS.map(([key, label]) => typeof profile[key] === "string" ? <div key={key}><dt>{label}</dt><dd>{profile[key] as string}</dd></div> : null)}
@@ -200,7 +199,7 @@ function CasesPanel({ dossier, facts, onOpenCase }: { dossier: Dossier; facts: F
   </div>;
 }
 
-function FileDetail({ fighter, record, save, facts, onClose, onOpen, onOpenCase }: { fighter: Fighter; record: FighterRecord | undefined; save: LivingSave; facts: Facts; onClose: () => void; onOpen: (id: string) => void; onOpenCase: (id: string) => void }) {
+function FileDetail({ fighter, record, save, facts, onClose, onOpen, onOpenCase, prev, next, position, total }: { fighter: Fighter; record: FighterRecord | undefined; save: LivingSave; facts: Facts; onClose: () => void; onOpen: (id: string) => void; onOpenCase: (id: string) => void; prev: Fighter | null; next: Fighter | null; position: number; total: number }) {
   const dossier = useDossier(fighter.catalogId);
   const [tab, setTab] = useState<TabId>("profile");
   const [playing, setPlaying] = useState<{ node: CampaignNode; withOpening: boolean } | null>(null);
@@ -220,25 +219,41 @@ function FileDetail({ fighter, record, save, facts, onClose, onOpen, onOpenCase 
     : tab === "campaign" ? <CampaignPanel dossier={dossier} save={save} onPlay={(node, withOpening) => setPlaying({ node, withOpening })} onReplay={(label, scripts) => setReplay({ label, scripts })} />
     : tab === "classified" ? <ClassifiedPanel dossier={dossier} facts={facts} />
     : <CasesPanel dossier={dossier} facts={facts} onOpenCase={onOpenCase} />;
-  return <section className="personnel-file" aria-labelledby="personnel-file-title">
-    <span className="personnel-tab">FILE · {fighter.catalogId}</span>
-    <button type="button" className="modal-close" onClick={onClose} aria-label="Close the file">×</button>
-    <div className="personnel-file-head">
-      <figure><img src={fighterIllustrationUrl(fighter)} alt="" /><figcaption>{title ?? "No seal yet"}</figcaption></figure>
-      <div className="personnel-file-copy">
-        <span className="eyebrow">Personnel file{dossier?.biography.arcTitle ? ` · ${dossier.biography.arcTitle}` : ""}</span>
-        <h2 id="personnel-file-title">{fighter.name}</h2>
-        {fighter.flavorText && <p className="personnel-flavor">“{fighter.flavorText}”</p>}
-        {dossier?.biography.motivation ? <p className="personnel-motive"><b>Wants:</b> {dossier.biography.motivation}</p> : <blockquote className="personnel-quote">“{voiceLine(fighter.catalogId, "taunt", 0)}”</blockquote>}
-        <div className="personnel-actions">
-          <button type="button" className="bout-fight" onClick={() => fightAs(fighter)}>Fight as {fighter.name} <span aria-hidden="true">→</span></button>
+  const stats: [string, string][] = [
+    ["Matches", String(record?.matches ?? 0)],
+    ["Wins", record?.matches ? `${record.wins} · ${Math.round((record.wins / record.matches) * 100)}%` : "0"],
+    ["Biggest hit", record?.biggest ? String(record.biggest) : "—"],
+    ["Seals", `${seals.filter((seal) => seal.earned).length}/${seals.length}`],
+    ...(dossier?.campaign ? [["Campaign", campaignDone(save, fighter.catalogId) ? "Complete" : `${won}/${entry?.nodes ?? 3}`] as [string, string]] : []),
+  ];
+  // A reader in the card inspector's style: the portrait and actions stay put on the left, the file reads on the right.
+  return <section className="personnel-file pf-reader" aria-labelledby="personnel-file-title">
+    <header className="pf-reader-bar">
+      <button type="button" className="pf-reader-step" disabled={!prev} onClick={() => prev && onOpen(prev.catalogId)} aria-label={prev ? `Previous file: ${prev.name}` : "No previous file"}><span aria-hidden="true">←</span><span><small>Previous</small><b>{prev?.name ?? "First file"}</b></span></button>
+      <span className="pf-reader-count">File {position} of {total}</span>
+      <button type="button" className="pf-reader-step is-next" disabled={!next} onClick={() => next && onOpen(next.catalogId)} aria-label={next ? `Next file: ${next.name}` : "No next file"}><span><small>Next</small><b>{next?.name ?? "Last file"}</b></span><span aria-hidden="true">→</span></button>
+      <button type="button" className="pf-reader-close" onClick={onClose} aria-label="Close the file">×</button>
+    </header>
+    <div className="pf-reader-body">
+      <aside className="pf-reader-art" aria-label={`${fighter.name}'s photo and actions`}>
+        <figure><span className="pf-reader-tape" aria-hidden="true" /><img src={fighterIllustrationUrl(fighter)} alt="" /><figcaption>{title ?? "No seal yet"}</figcaption></figure>
+        <SealRow record={record} />
+        <div className="pf-reader-actions">
+          <button type="button" className="bout-fight" onClick={() => fightAs(fighter)}>Fight as {fighter.name.split(",")[0]} <span aria-hidden="true">→</span></button>
           {dossier?.campaign && <button type="button" className="button ghost" onClick={() => setTab("campaign")}>{campaignDone(save, fighter.catalogId) ? "Campaign complete ✓" : won ? `Continue the campaign (${won}/3)` : "Start the campaign"}</button>}
           <button type="button" className="button ghost" onClick={() => navigate({ page: "cards", cardId: fighter.catalogId })}>See the card</button>
         </div>
+      </aside>
+      <div className="pf-reader-copy">
+        <span className="eyebrow">{fighter.catalogId} · Personnel file{dossier?.biography.arcTitle ? ` · ${dossier.biography.arcTitle}` : ""}</span>
+        <h2 id="personnel-file-title">{fighter.name}</h2>
+        {fighter.flavorText && <p className="pf-reader-flavor">{fighter.flavorText}</p>}
+        <dl className="pf-reader-stats">{stats.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+        {dossier?.biography.motivation ? <div className="pf-reader-callout"><span>Wants</span><p>{dossier.biography.motivation}</p></div> : <blockquote className="pf-reader-callout"><span>On the record</span><p>“{voiceLine(fighter.catalogId, "taunt", 0)}”</p></blockquote>}
+        <FileTabs value={tab} onChange={setTab} badges={badges} />
+        <div className="personnel-panel pf-reader-panel" role="tabpanel" id={`personnel-panel-${tab}`} aria-labelledby={`personnel-tab-${tab}`} tabIndex={0}>{panel}</div>
       </div>
     </div>
-    <FileTabs value={tab} onChange={setTab} badges={badges} />
-    <div className="personnel-panel" role="tabpanel" id={`personnel-panel-${tab}`} aria-labelledby={`personnel-tab-${tab}`} tabIndex={0}>{panel}</div>
     {playing && dossier && <ChapterLauncher dossier={dossier} node={playing.node} withOpening={playing.withOpening} onClose={() => setPlaying(null)} />}
     {replay && dossier?.campaign && <StoryScene label={replay.label} template={dossier.campaign.template} scripts={replay.scripts} onDone={() => setReplay(null)} />}
   </section>;
@@ -373,6 +388,7 @@ export default function PersonnelPage() {
   const sealsEarned = FIGHTERS.reduce((sum, fighter) => sum + sealsFor(personnel.fighters[fighter.catalogId]).filter((seal) => seal.earned).length, 0);
   const campaigns = FIGHTERS.filter((fighter) => campaignDone(save, fighter.catalogId)).length;
   const chosen = open ? byId.get(open) : null;
+  const neighbours = (id: string) => { const at = FIGHTERS.findIndex((fighter) => fighter.catalogId === id); return { prev: FIGHTERS[at - 1] ?? null, next: FIGHTERS[at + 1] ?? null, position: at + 1, total: FIGHTERS.length }; };
   const openFile = (id: string, from?: HTMLElement) => {
     if (from) { const rect = from.getBoundingClientRect(); setOrigin({ left: rect.left, top: rect.top, width: rect.width, height: rect.height }); returnTo.current = from; }
     setOpen(id);
@@ -380,7 +396,7 @@ export default function PersonnelPage() {
   return <main className="page-shell shell personnel-page" aria-labelledby="personnel-title">
     <header className="replay-hero"><div><span className="eyebrow">Human resources · strictly confidential</span><h1 id="personnel-title">Personnel Files</h1><p>Every fighter has a file: who they are, who they argue with, and a three-fight campaign of their own. Play them to build their record and earn Bronze, Silver and Gold seals; finish their campaign to open the classified pages.</p></div><div className="kata-tally"><b>{campaigns}</b><span>of {FIGHTERS.length} campaigns · {played.length} on file · {sealsEarned} seals</span></div></header>
     {chosen && <FileModal key={origin ? `${origin.left}:${origin.top}` : "file"} fighter={chosen} origin={origin} onClose={() => { setOpen(null); setOrigin(null); window.requestAnimationFrame(() => returnTo.current?.focus({ preventScroll: true })); }}>{(close) =>
-      <FileDetail key={chosen.catalogId} fighter={chosen} record={personnel.fighters[chosen.catalogId]} save={save} facts={facts} onClose={close} onOpen={(id) => openFile(id)} onOpenCase={(id) => { close(); setCaseFocus(null); window.setTimeout(() => setCaseFocus(id), CLOSE_MS + 40); }} />}
+      <FileDetail key={chosen.catalogId} {...neighbours(chosen.catalogId)} fighter={chosen} record={personnel.fighters[chosen.catalogId]} save={save} facts={facts} onClose={close} onOpen={(id) => openFile(id)} onOpenCase={(id) => { close(); setCaseFocus(null); window.setTimeout(() => setCaseFocus(id), CLOSE_MS + 40); }} />}
     </FileModal>}
     <ol className="personnel-cabinet">{FIGHTERS.map((fighter) => {
       const record = personnel.fighters[fighter.catalogId];
