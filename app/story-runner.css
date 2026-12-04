@@ -1,0 +1,57 @@
+/* The character campaign story runner (app/story-runner.tsx) and the chapter verdict under a result certificate.
+   One runner, a few looks keyed by the campaign's presentation template (data-template); any other template uses
+   the standard look. Tokens only, so light and dark both follow. Text and portraits first: no scene art needed. */
+@layer components {
+  .story-scene { position: fixed; inset: 0; z-index: 220; display: grid; grid-template-rows: minmax(0, 1fr) auto; place-items: center; gap: 14px; padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--pf-stage-deep) 86%, transparent); backdrop-filter: blur(6px); outline: none; cursor: pointer;
+    --story-paper: var(--pf-surface-raised); --story-ink: var(--pf-ink); --story-soft: var(--pf-ink-soft); --story-accent: var(--pf-action); --story-edge: var(--pf-stage-edge); }
+  .story-card { width: min(760px, 100%); max-height: 100%; overflow: auto; padding: clamp(20px, 4vw, 36px); border: 3px solid var(--story-edge); border-radius: 6px; color: var(--story-ink); background: var(--story-paper); box-shadow: 8px 9px 0 var(--story-accent); animation: story-in .22s ease-out; }
+  .story-intertitle { display: grid; gap: 10px; justify-items: center; padding: clamp(16px, 5vw, 40px) 0; text-align: center; }
+  .story-intertitle .eyebrow { color: var(--story-accent); }
+  .story-intertitle h2 { margin: 0; font: 400 clamp(28px, 5vw, 46px)/1.05 var(--pf-display); text-transform: uppercase; }
+  .story-beat { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 18px; }
+  .story-beat.is-narration { grid-template-columns: minmax(0, 1fr); }
+  .story-speaker-art { width: clamp(96px, 22vw, 170px); aspect-ratio: 4 / 5; object-fit: contain; object-position: bottom; filter: drop-shadow(4px 5px 0 color-mix(in srgb, var(--story-ink) 22%, transparent)); }
+  .story-speaker-art.is-portrait { object-fit: cover; border: 2px solid var(--story-edge); border-radius: 4px; }
+  .story-beat-copy { display: grid; gap: 8px; }
+  .story-speaker { color: var(--story-accent); font: 700 13px/1.2 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; }
+  .story-speaker small { color: var(--story-soft); font-weight: 600; letter-spacing: .02em; text-transform: none; }
+  .story-speaker.is-narrator { color: var(--story-soft); }
+  .story-beat p { margin: 0; font: 500 clamp(17px, 2.4vw, 21px)/1.5 var(--pf-sans); }
+  .story-beat.is-narration p { font-style: italic; color: var(--story-soft); }
+  .story-controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; cursor: default; }
+  .story-controls .button { min-height: 44px; }
+  .story-progress { min-width: 56px; color: var(--pf-on-blue); font: 700 12px/1 var(--pf-mono); text-align: center; }
+  :root[data-theme="dark"] .story-progress { color: var(--pf-ink-soft); }
+
+  /* Paperwork campaigns: ruled paper and typed captions. */
+  .story-scene:is([data-template="receipt"], [data-template="complaint"], [data-template="minutes"], [data-template="inspection"], [data-template="casefile"], [data-template="archive"], [data-template="record"]) .story-card { background: repeating-linear-gradient(0deg, transparent 0 27px, color-mix(in srgb, var(--story-ink) 9%, transparent) 27px 28px), var(--story-paper); border-style: dashed; }
+  .story-scene:is([data-template="receipt"], [data-template="complaint"], [data-template="minutes"], [data-template="inspection"], [data-template="casefile"], [data-template="archive"], [data-template="record"]) .story-intertitle h2 { font-family: var(--pf-mono); font-weight: 700; letter-spacing: .04em; }
+  /* Terminal and lab campaigns: a screen. The same in both themes, like a printed object. */
+  .story-scene:is([data-template="terminal"], [data-template="lab"]) { --story-paper: #101a2b; --story-ink: #e6ecf5; --story-soft: #a9b6c9; --story-accent: #e3b457; --story-edge: #2d4466; }
+  .story-scene:is([data-template="terminal"], [data-template="lab"]) .story-beat p { font-family: var(--pf-mono); font-size: clamp(15px, 2.1vw, 18px); }
+  /* Comic, playbill and quest campaigns: loud headers and a halftone edge. */
+  .story-scene:is([data-template="comic"], [data-template="playbill"], [data-template="quest"]) .story-card { background: radial-gradient(circle, color-mix(in srgb, var(--story-accent) 16%, transparent) 1.2px, transparent 1.6px) 0 0 / 9px 9px, var(--story-paper); border-width: 4px; }
+  .story-scene:is([data-template="comic"], [data-template="playbill"], [data-template="quest"]) .story-intertitle h2 { font-size: clamp(32px, 6vw, 56px); transform: rotate(-1.5deg); }
+  /* Silent and sparse campaigns: quieter. */
+  .story-scene:is([data-template="silent"], [data-template="sparse"]) .story-card { box-shadow: 6px 7px 0 var(--pf-ink-soft); }
+
+  @keyframes story-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .story-card { animation: none; } .story-scene .story-intertitle h2 { transform: none !important; } }
+  :root[data-motion="reduced"] .story-card, :root[data-motion="off"] .story-card { animation: none; }
+  @media (max-width: 560px) {
+    .story-beat { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+    .story-speaker-art { width: 110px; }
+  }
+
+  /* The chapter verdict under the result certificate. */
+  .story-verdict { position: relative; display: grid; gap: 8px; margin-top: 14px; padding: 18px; border: 2px solid var(--story-accent); border-radius: 4px; color: var(--pf-ink); background: var(--pf-surface); }
+  .story-verdict h3 { margin: 2px 0 0; padding-right: 140px; font: 400 24px/1.05 var(--pf-display); text-transform: uppercase; }
+  .story-verdict p { margin: 6px 0 0; color: var(--pf-ink-soft); line-height: 1.5; }
+  .story-verdict-stamp { position: absolute; top: 14px; right: 14px; padding: 4px 8px; border: 3px solid var(--story-accent); color: var(--story-accent); font: 400 15px/1 var(--pf-display); transform: rotate(6deg); }
+  .story-verdict.is-won .story-verdict-stamp { border-color: var(--pf-brass-text); color: var(--pf-brass-text); }
+  :root[data-theme="dark"] .story-verdict.is-won .story-verdict-stamp { border-color: var(--pf-brass); color: var(--pf-brass); }
+  .story-verdict-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .story-verdict-actions .button { min-height: 44px; }
+  @media (max-width: 560px) { .story-verdict h3 { padding-right: 0; padding-top: 30px; } }
+  @media (prefers-reduced-motion: reduce) { .story-verdict-stamp { transform: none; } }
+}

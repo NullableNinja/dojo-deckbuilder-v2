@@ -1,20 +1,28 @@
-// Personnel Files (#personnel): a manila folder for every fighter. Played fighters show their record, seals,
-// favourite cards and voice; unplayed ones wait with "no record on file". "Fight as" starts a Quick Duel.
-import { useMemo, useState } from "react";
+// Personnel Files (#personnel): a manila folder for every fighter, now with the Living Dojo behind it (LD-05).
+// Each file has tabs: the public profile and biography, the match record and seals, relationships with overheard
+// exchanges, the fighter's three-chapter campaign, classified records (sealed until the campaign, then the Gold
+// Seal), and the cases and cards that mention them. Under the cabinet sits the Investigation Archive. Dossiers load
+// when a file is opened; locked text is never put on the page, so it cannot be found by search or hover.
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import cardsJson from "./data/cards.json";
 import { artistUrl, fighterIllustrationUrl } from "./card-art";
-import { favouriteCards, sealsFor, sealTitle, usePersonnel, type FighterRecord } from "./personnel.ts";
-import { allRivalries, voiceLine } from "./fighter-voices.ts";
+import { favouriteCards, sealsFor, sealTitle, usePersonnel, type FighterRecord, type Personnel } from "./personnel.ts";
+import { voiceLine } from "./fighter-voices.ts";
 import { fighterPowers } from "./fighter-abilities";
 import { clashCardByCatalogId } from "./clash-engine.ts";
 import { queueLaunch } from "./launch-queue.ts";
 import { STANDARD_EXPERIMENTS } from "./standard-features.ts";
 import { navigate } from "./routing";
+import { campaignDone, caseAccess, nextNode, unlocked, unlockHint, useLivingSave, type CampaignNode, type CaseFile, type Dossier, type Facts, type LivingSave } from "./living-dojo";
+import { livingEntry, useArchive, useDossier } from "./living-dojo-load";
+import { ChapterLauncher, StoryScene, campaignOutro, chapterIntro, type StoryScript } from "./story-runner";
 import "./personnel.css";
 
 type Fighter = { catalogId: string; name: string; cardType: string; flavorText?: string | null; stats?: Record<string, string | number> };
 const FIGHTERS = (cardsJson as unknown as { cards: Fighter[] }).cards.filter((card) => card.cardType === "Character").sort((a, b) => a.name.localeCompare(b.name));
 const byId = new Map(FIGHTERS.map((card) => [card.catalogId, card]));
+const nameOf = (id: string) => byId.get(id)?.name ?? id;
+const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "reduced";
 
 function fightAs(fighter: Fighter) {
   const others = FIGHTERS.filter((card) => card.catalogId !== fighter.catalogId);
@@ -24,62 +32,278 @@ function fightAs(fighter: Fighter) {
   navigate({ page: "playtest" });
 }
 
+const factsFor = (save: LivingSave, personnel: Personnel): Facts => ({
+  completed: (id) => campaignDone(save, id),
+  mastered: (id) => Boolean(sealsFor(personnel.fighters[id]).find((seal) => seal.id === "gold")?.earned),
+});
+
 function SealRow({ record }: { record: FighterRecord | undefined }) {
   return <ul className="personnel-seals" aria-label="Mastery seals">{sealsFor(record).map((seal) => <li key={seal.id} className={`is-${seal.id}${seal.earned ? " is-earned" : ""}`} title={`${seal.name}: ${seal.need}`}><span aria-hidden="true">{seal.earned ? "★" : ""}</span><span className="sr-only">{seal.name} {seal.earned ? "earned" : `${Math.round(seal.progress * 100)}%`}</span></li>)}</ul>;
 }
 
-function FileDetail({ fighter, record, onClose }: { fighter: Fighter; record: FighterRecord | undefined; onClose: () => void }) {
+// ---------- Tabs ----------
+
+type TabId = "profile" | "record" | "relationships" | "campaign" | "classified" | "cases";
+const TABS: { id: TabId; label: string }[] = [
+  { id: "profile", label: "Profile" }, { id: "record", label: "Record" }, { id: "relationships", label: "Relationships" },
+  { id: "campaign", label: "Campaign" }, { id: "classified", label: "Classified" }, { id: "cases", label: "Cases & lore" },
+];
+
+function FileTabs({ value, onChange, badges }: { value: TabId; onChange: (tab: TabId) => void; badges: Partial<Record<TabId, string>> }) {
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const onKey = (event: KeyboardEvent, index: number) => {
+    const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+    const jump = event.key === "Home" ? 0 : event.key === "End" ? TABS.length - 1 : null;
+    if (!step && jump === null) return;
+    event.preventDefault();
+    const next = jump ?? (index + step + TABS.length) % TABS.length;
+    onChange(TABS[next].id);
+    refs.current[next]?.focus();
+  };
+  return <div className="personnel-tabs" role="tablist" aria-label="File sections">{TABS.map((tab, index) => <button key={tab.id} ref={(node) => { refs.current[index] = node; }} type="button" role="tab" id={`personnel-tab-${tab.id}`} aria-selected={value === tab.id} aria-controls={`personnel-panel-${tab.id}`} tabIndex={value === tab.id ? 0 : -1} className={value === tab.id ? "is-on" : ""} onClick={() => onChange(tab.id)} onKeyDown={(event) => onKey(event, index)}>{tab.label}{badges[tab.id] && <small>{badges[tab.id]}</small>}</button>)}</div>;
+}
+
+const PUBLIC_LABELS: [string, string][] = [
+  ["routine", "Daily routine"], ["greatestFear", "Greatest fear"], ["favoritePossession", "Favourite possession"], ["guiltyPleasure", "Guilty pleasure"],
+  ["favoriteSnackOrRitual", "Snack or ritual"], ["worstHabit", "Worst habit"], ["embarrassingMemory", "Most embarrassing memory"],
+];
+
+function ProfilePanel({ fighter, dossier, onOpen }: { fighter: Fighter; dossier: Dossier; onOpen: (id: string) => void }) {
+  const bio = dossier.biography;
+  const profile = dossier.profile.public as Record<string, unknown> & { emergencyContact?: { fighterId: string; reason: string } };
+  const contact = profile.emergencyContact;
+  return <div className="personnel-panel-grid">
+    <div className="personnel-bio">
+      {bio.origin && <><h3>Origin</h3><p>{bio.origin}</p></>}
+      {bio.innerLife && <><h3>Inner life</h3><p>{bio.innerLife}</p></>}
+      {bio.offMat && <><h3>Off the mat</h3><p>{bio.offMat}</p></>}
+    </div>
+    <aside className="personnel-sheet" aria-label={`${fighter.name} at a glance`}>
+      <h3>At a glance</h3>
+      <dl>
+        {bio.motivation && <div><dt>Wants</dt><dd>{bio.motivation}</dd></div>}
+        {bio.flaw && <div><dt>Flaw</dt><dd>{bio.flaw}</dd></div>}
+        {bio.signatureConcept && <div><dt>Signature</dt><dd>{bio.signatureConcept}</dd></div>}
+        {PUBLIC_LABELS.map(([key, label]) => typeof profile[key] === "string" ? <div key={key}><dt>{label}</dt><dd>{profile[key] as string}</dd></div> : null)}
+        {contact && <div><dt>Emergency contact</dt><dd><button type="button" className="text-link" onClick={() => onOpen(contact.fighterId)}>{nameOf(contact.fighterId)}</button>. {contact.reason}</dd></div>}
+      </dl>
+      {dossier.sayings.length > 0 && <><h3>On the record</h3>{dossier.sayings.slice(0, 3).map((line) => <blockquote key={line.id} className="personnel-quote">“{line.text}”</blockquote>)}</>}
+    </aside>
+  </div>;
+}
+
+function RecordPanel({ fighter, record }: { fighter: Fighter; record: FighterRecord | undefined }) {
+  const seals = sealsFor(record);
+  const powers = fighterPowers((clashCardByCatalogId(fighter.catalogId) as { rulesText?: string } | undefined)?.rulesText);
+  const favourites = favouriteCards(record);
+  return <div className="personnel-record">
+    <dl className="personnel-stats">
+      <div><dt>Matches</dt><dd>{record?.matches ?? 0}</dd></div>
+      <div><dt>Wins</dt><dd>{record?.wins ?? 0}</dd></div>
+      <div><dt>Damage dealt</dt><dd>{record?.damage ?? 0}</dd></div>
+      <div><dt>Biggest hit</dt><dd>{record?.biggest ?? 0}</dd></div>
+      <div><dt>Fastest win</dt><dd>{record?.fastestWin ? `R${record.fastestWin}` : "—"}</dd></div>
+    </dl>
+    <h3>Mastery seals</h3>
+    <ol className="personnel-seal-list">{seals.map((seal) => <li key={seal.id} className={`is-${seal.id}${seal.earned ? " is-earned" : ""}`}><b>{seal.name}</b><span>{seal.need}</span><i role="meter" aria-label={`${seal.name} progress`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(seal.progress * 100)}><em style={{ width: `${seal.progress * 100}%` }} /></i></li>)}</ol>
+    {favourites.length > 0 && <><h3>Favourite filings</h3><ul className="personnel-favourites">{favourites.map(([catalogId, count]) => { const card = clashCardByCatalogId(catalogId); return card ? <li key={catalogId}><button type="button" onClick={() => navigate({ page: "cards", cardId: catalogId })}><img src={artistUrl(card)} alt="" /><span>{card.name}</span><small>played {count}×</small></button></li> : null; })}</ul></>}
+    {powers.length > 0 && <><h3>Registered abilities</h3><ul className="personnel-powers">{powers.map((power, index) => <li key={index}><b>{power.belt ? `${power.belt} Belt${power.name ? ` · ${power.name}` : ""}` : "Always on"}</b> {power.text}</li>)}</ul></>}
+  </div>;
+}
+
+const RELATION_WORD: Record<string, string> = { ally: "Ally", rival: "Rival", mentor: "Mentor", student: "Student", family: "Family", friend: "Friend", nemesis: "Nemesis", foil: "Foil" };
+
+function RelationshipsPanel({ dossier, onOpen }: { dossier: Dossier; onOpen: (id: string) => void }) {
+  const [heard, setHeard] = useState<string | null>(null);
+  if (!dossier.relationships.length) return <p className="personnel-empty">No relationships on file.</p>;
+  return <ul className="personnel-relations">{dossier.relationships.map((relation) => {
+    const talk = dossier.conversations.find((entry) => entry.relationshipId === relation.id || relation.conversationIds.includes(entry.id));
+    const other = byId.get(relation.targetId);
+    return <li key={relation.id} className={`is-${relation.type}`}>
+      {other && <img src={fighterIllustrationUrl(other)} alt="" loading="lazy" decoding="async" />}
+      <div>
+        <span className="personnel-relation-type">{RELATION_WORD[relation.type] ?? relation.type}<i aria-label={`Intensity ${relation.intensity} of 3`}>{"●".repeat(Math.max(1, Math.min(3, relation.intensity)))}</i></span>
+        <h4><button type="button" className="text-link" onClick={() => onOpen(relation.targetId)}>{relation.targetName}</button> · {relation.title}</h4>
+        <p>{relation.sharedHistory}</p>
+        {talk && <button type="button" className="personnel-overheard-toggle" aria-expanded={heard === relation.id} onClick={() => setHeard(heard === relation.id ? null : relation.id)}>{heard === relation.id ? "Hide the exchange" : "Overheard in the hallway"}</button>}
+        {talk && heard === relation.id && <ol className="personnel-overheard">{talk.turns.map((turn, index) => <li key={index}><b>{nameOf(turn.speakerId)}</b> {turn.delivery === "silent_gesture_or_written_note" ? <em>(writes) {turn.text}</em> : `“${turn.text}”`}</li>)}</ol>}
+      </div>
+    </li>;
+  })}</ul>;
+}
+
+function CampaignPanel({ dossier, save, onPlay, onReplay }: { dossier: Dossier; save: LivingSave; onPlay: (node: CampaignNode, withOpening: boolean) => void; onReplay: (label: string, scripts: StoryScript[]) => void }) {
+  const campaign = dossier.campaign;
+  if (!campaign) return <p className="personnel-empty">No campaign on file.</p>;
+  const won = new Set(save.campaigns[dossier.id]?.nodes ?? []);
+  const upcoming = nextNode(campaign, save, dossier.id);
+  const done = campaignDone(save, dossier.id);
+  const nodes = [...campaign.nodes].sort((a, b) => a.order - b.order);
+  return <div className="personnel-campaign">
+    <header>
+      <span className="eyebrow">Character campaign · three fights</span>
+      <h3>{campaign.title}</h3>
+      {dossier.biography.campaignArc && <p>{dossier.biography.campaignArc}</p>}
+      <p className="personnel-campaign-progress">{done ? "Campaign complete. Confidential records are open." : `${won.size} of ${nodes.length} chapters won.`} Story scenes can be skipped, and a lost chapter can always be retried.</p>
+    </header>
+    <ol className="personnel-chapters">{nodes.map((node) => {
+      const state = won.has(node.id) ? "won" : node.id === upcoming?.id ? "next" : "locked";
+      const opponent = byId.get(node.opponentId);
+      return <li key={node.id} className={`is-${state}`}>
+        <span className="personnel-chapter-number" aria-hidden="true">{node.order}</span>
+        {opponent && <img src={fighterIllustrationUrl(opponent)} alt="" loading="lazy" decoding="async" />}
+        <div className="personnel-chapter-copy">
+          <small>{state === "won" ? "Won" : state === "next" ? "Up next" : "Locked"} · vs. {node.opponentName}</small>
+          <b>{campaign.intertitles.nodes?.[node.id] ?? node.title}</b>
+          {state !== "locked" ? <p>{node.scene}</p> : <p>Win the chapter before it to open this one.</p>}
+        </div>
+        <div className="personnel-chapter-actions">
+          {state === "next" && <button type="button" className="button primary" onClick={() => onPlay(node, won.size === 0)}>{won.size === 0 ? "Begin the campaign" : "Play this chapter"} <span aria-hidden="true">→</span></button>}
+          {state === "won" && <button type="button" className="button ghost" onClick={() => onPlay(node, false)}>Replay</button>}
+          {state === "won" && <button type="button" className="button ghost" onClick={() => onReplay(`${campaign.title}: ${node.title}`, [...chapterIntro(dossier, node, false), { beats: node.victory, pose: "victory" }])}>Watch the scenes</button>}
+        </div>
+      </li>;
+    })}</ol>
+    {done && <div className="personnel-campaign-outro">{campaign.opening && <button type="button" className="button ghost" onClick={() => onReplay(`${campaign.title}: opening`, [{ intertitle: campaign.intertitles.opening ?? campaign.title, beats: campaign.opening!.beats }])}>Replay the opening</button>}<button type="button" className="button primary" onClick={() => onReplay(`${campaign.title}: ending`, campaignOutro(dossier))}>Ending & post-credits</button></div>}
+  </div>;
+}
+
+const CLASS_LABEL: Record<string, string> = { confidential: "Confidential", highly_classified: "Highly classified" };
+
+function ClassifiedPanel({ dossier, facts }: { dossier: Dossier; facts: Facts }) {
+  const records = dossier.profile.classified;
+  if (!records.length) return <p className="personnel-empty">Nothing classified. Suspicious in itself.</p>;
+  return <ul className="personnel-classified">{records.map((record) => {
+    const open = unlocked(record.unlock, facts);
+    return <li key={record.id} className={`is-${record.classification}${open ? " is-open" : " is-sealed"}`}>
+      <span className="personnel-classified-stamp">{CLASS_LABEL[record.classification] ?? record.classification}</span>
+      {/* A sealed record keeps its text off the page entirely. */}
+      {open ? <p>{record.text}</p> : <p className="personnel-redacted"><span aria-hidden="true">████████ ██████ ███ ██████████ ████</span><span className="sr-only">Sealed.</span> <b>{unlockHint(record.unlock, nameOf)}.</b></p>}
+    </li>;
+  })}</ul>;
+}
+
+function CasesPanel({ dossier, facts, onOpenCase }: { dossier: Dossier; facts: Facts; onOpenCase: (id: string) => void }) {
+  const archive = useArchive();
+  const files = (archive?.caseFiles ?? []).filter((file) => dossier.caseFileIds.includes(file.id));
+  return <div className="personnel-panel-grid">
+    <div>
+      <h3>Case files</h3>
+      {archive === undefined ? <p className="personnel-empty">Pulling the files…</p> : files.length ? <ul className="personnel-case-links">{files.map((file) => { const access = caseAccess(file, facts); return <li key={file.id}><button type="button" onClick={() => onOpenCase(file.id)}><b>{file.title}</b><small>{access === "open" ? "Report open" : access === "teaser" ? "Partly declassified" : `Sealed · ${file.fighters.length} campaigns`}</small></button></li>; })}</ul> : <p className="personnel-empty">No case mentions this fighter.</p>}
+    </div>
+    <div>
+      <h3>In the Card Library</h3>
+      {dossier.cardLore.length ? <ul className="personnel-lore">{dossier.cardLore.map((lore) => <li key={lore.id}><button type="button" className="text-link" onClick={() => navigate({ page: "cards", cardId: lore.cardCatalogId })}>{lore.cardName}</button><p>{lore.lore}</p></li>)}</ul> : <p className="personnel-empty">No cards on file yet.</p>}
+    </div>
+  </div>;
+}
+
+function FileDetail({ fighter, record, save, facts, onClose, onOpen, onOpenCase }: { fighter: Fighter; record: FighterRecord | undefined; save: LivingSave; facts: Facts; onClose: () => void; onOpen: (id: string) => void; onOpenCase: (id: string) => void }) {
+  const dossier = useDossier(fighter.catalogId);
+  const [tab, setTab] = useState<TabId>("profile");
+  const [playing, setPlaying] = useState<{ node: CampaignNode; withOpening: boolean } | null>(null);
+  const [replay, setReplay] = useState<{ label: string; scripts: StoryScript[] } | null>(null);
   const seals = sealsFor(record);
   const title = sealTitle(fighter.name, seals);
-  const powers = fighterPowers((clashCardByCatalogId(fighter.catalogId) as { rulesText?: string } | undefined)?.rulesText);
-  const rivals = allRivalries().filter((rivalry) => rivalry.fighters.includes(fighter.catalogId));
-  const favourites = favouriteCards(record);
+  const entry = livingEntry(fighter.catalogId);
+  const won = save.campaigns[fighter.catalogId]?.nodes.length ?? 0;
+  const openRecords = dossier ? dossier.profile.classified.filter((item) => unlocked(item.unlock, facts)).length : 0;
+  const badges: Partial<Record<TabId, string>> = { campaign: campaignDone(save, fighter.catalogId) ? "✓" : `${won}/${entry?.nodes ?? 3}`, classified: dossier ? `${openRecords}/${dossier.profile.classified.length}` : undefined, relationships: entry ? String(entry.relationships) : undefined };
+  let panel: ReactNode = null;
+  if (dossier === undefined) panel = <p className="personnel-empty" role="status">Pulling the file from the cabinet…</p>;
+  else if (dossier === null) panel = tab === "record" ? <RecordPanel fighter={fighter} record={record} /> : <p className="personnel-empty">This part of the file has not been filed yet.</p>;
+  else panel = tab === "profile" ? <ProfilePanel fighter={fighter} dossier={dossier} onOpen={onOpen} />
+    : tab === "record" ? <RecordPanel fighter={fighter} record={record} />
+    : tab === "relationships" ? <RelationshipsPanel dossier={dossier} onOpen={onOpen} />
+    : tab === "campaign" ? <CampaignPanel dossier={dossier} save={save} onPlay={(node, withOpening) => setPlaying({ node, withOpening })} onReplay={(label, scripts) => setReplay({ label, scripts })} />
+    : tab === "classified" ? <ClassifiedPanel dossier={dossier} facts={facts} />
+    : <CasesPanel dossier={dossier} facts={facts} onOpenCase={onOpenCase} />;
   return <section className="personnel-file" aria-labelledby="personnel-file-title">
     <span className="personnel-tab">FILE · {fighter.catalogId}</span>
     <button type="button" className="modal-close" onClick={onClose} aria-label="Close the file">×</button>
-    <div className="personnel-file-grid">
+    <div className="personnel-file-head">
       <figure><img src={fighterIllustrationUrl(fighter)} alt="" /><figcaption>{title ?? "No seal yet"}</figcaption></figure>
       <div className="personnel-file-copy">
-        <span className="eyebrow">Personnel file</span>
+        <span className="eyebrow">Personnel file{dossier?.biography.arcTitle ? ` · ${dossier.biography.arcTitle}` : ""}</span>
         <h2 id="personnel-file-title">{fighter.name}</h2>
         {fighter.flavorText && <p className="personnel-flavor">“{fighter.flavorText}”</p>}
-        <dl className="personnel-stats">
-          <div><dt>Matches</dt><dd>{record?.matches ?? 0}</dd></div>
-          <div><dt>Wins</dt><dd>{record?.wins ?? 0}</dd></div>
-          <div><dt>Damage dealt</dt><dd>{record?.damage ?? 0}</dd></div>
-          <div><dt>Biggest hit</dt><dd>{record?.biggest ?? 0}</dd></div>
-          <div><dt>Fastest win</dt><dd>{record?.fastestWin ? `R${record.fastestWin}` : "—"}</dd></div>
-        </dl>
-        <h3>Mastery seals</h3>
-        <ol className="personnel-seal-list">{seals.map((seal) => <li key={seal.id} className={`is-${seal.id}${seal.earned ? " is-earned" : ""}`}><b>{seal.name}</b><span>{seal.need}</span><i role="meter" aria-label={`${seal.name} progress`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(seal.progress * 100)}><em style={{ width: `${seal.progress * 100}%` }} /></i></li>)}</ol>
-        {favourites.length > 0 && <><h3>Favourite filings</h3><ul className="personnel-favourites">{favourites.map(([catalogId, count]) => { const card = clashCardByCatalogId(catalogId); return card ? <li key={catalogId}><button type="button" onClick={() => navigate({ page: "cards", cardId: catalogId })}><img src={artistUrl(card)} alt="" /><span>{card.name}</span><small>played {count}×</small></button></li> : null; })}</ul></>}
-        {powers.length > 0 && <><h3>Registered abilities</h3><ul className="personnel-powers">{powers.map((power, index) => <li key={index}><b>{power.belt ? `${power.belt} Belt${power.name ? ` · ${power.name}` : ""}` : "Always on"}</b> {power.text}</li>)}</ul></>}
-        <h3>On the record</h3>
-        <blockquote className="personnel-quote">“{voiceLine(fighter.catalogId, "taunt", 0)}”</blockquote>
-        {rivals.map((rivalry) => { const other = byId.get(rivalry.fighters.find((id) => id !== fighter.catalogId) ?? ""); return <p key={rivalry.id} className="personnel-rival">Rivalry on file: <b>{rivalry.name}</b> with {other?.name}</p>; })}
-        <div className="personnel-actions"><button type="button" className="bout-fight" onClick={() => fightAs(fighter)}>Fight as {fighter.name} <span aria-hidden="true">→</span></button><button type="button" className="button ghost" onClick={() => navigate({ page: "cards", cardId: fighter.catalogId })}>See the card</button></div>
+        {dossier?.biography.motivation ? <p className="personnel-motive"><b>Wants:</b> {dossier.biography.motivation}</p> : <blockquote className="personnel-quote">“{voiceLine(fighter.catalogId, "taunt", 0)}”</blockquote>}
+        <div className="personnel-actions">
+          <button type="button" className="bout-fight" onClick={() => fightAs(fighter)}>Fight as {fighter.name} <span aria-hidden="true">→</span></button>
+          {dossier?.campaign && <button type="button" className="button ghost" onClick={() => setTab("campaign")}>{campaignDone(save, fighter.catalogId) ? "Campaign complete ✓" : won ? `Continue the campaign (${won}/3)` : "Start the campaign"}</button>}
+          <button type="button" className="button ghost" onClick={() => navigate({ page: "cards", cardId: fighter.catalogId })}>See the card</button>
+        </div>
       </div>
     </div>
+    <FileTabs value={tab} onChange={setTab} badges={badges} />
+    <div className="personnel-panel" role="tabpanel" id={`personnel-panel-${tab}`} aria-labelledby={`personnel-tab-${tab}`} tabIndex={0}>{panel}</div>
+    {playing && dossier && <ChapterLauncher dossier={dossier} node={playing.node} withOpening={playing.withOpening} onClose={() => setPlaying(null)} />}
+    {replay && dossier?.campaign && <StoryScene label={replay.label} template={dossier.campaign.template} scripts={replay.scripts} onDone={() => setReplay(null)} />}
   </section>;
 }
 
+// ---------- The Investigation Archive ----------
+
+function CaseRecord({ file, access, focused }: { file: CaseFile; access: "sealed" | "teaser" | "open"; focused: boolean }) {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => { if (focused) { ref.current?.scrollIntoView({ block: "start", behavior: reduceMotion() ? "auto" : "smooth" }); ref.current?.focus({ preventScroll: true }); } }, [focused]);
+  return <article ref={ref} id={`case-${file.id}`} className={`archive-case is-${access}${focused ? " is-focused" : ""}`} tabIndex={-1} aria-labelledby={`case-${file.id}-title`}>
+    <header><span className="archive-case-stamp">{access === "open" ? "Declassified" : access === "teaser" ? "Partial" : "Sealed"}</span><h3 id={`case-${file.id}-title`}>{file.title}</h3><small>{file.fighters.map(nameOf).join(" · ")}</small></header>
+    {access === "sealed" && <p className="personnel-redacted"><b>Complete any of these fighters' campaigns to see what this case is about.</b></p>}
+    {access !== "sealed" && <>
+      <p>{file.teaser}</p>
+      {file.evidence && <p className="archive-evidence"><b>Evidence on file:</b> {file.evidence}</p>}
+    </>}
+    {access === "teaser" && <p className="personnel-redacted"><b>{unlockHint(file.unlock, nameOf)} to read the full report.</b></p>}
+    {access === "open" && <>
+      <div className="archive-report"><span className="eyebrow">{file.report.title}</span>{file.report.body.map((line, index) => <p key={index}>{line}</p>)}</div>
+      {file.evidenceNodes.length > 0 && <><h4>Where the evidence surfaced</h4><ul className="archive-nodes">{file.evidenceNodes.map((node) => <li key={node.nodeId}><b>{nameOf(node.fighterId)} · {node.title}</b> {node.evidence}</li>)}</ul></>}
+      {file.witnessAccounts.length > 0 && <><h4>Witness accounts <small>subjective, not verified</small></h4><ul className="archive-witnesses">{file.witnessAccounts.map((account) => <li key={account.id}><b>{nameOf(account.fighterId)}</b> “{account.text}”</li>)}</ul></>}
+      {file.unresolved.length > 0 && <><h4>Unresolved</h4><ul className="archive-unresolved">{file.unresolved.map((question, index) => <li key={index}>{question}</li>)}</ul></>}
+    </>}
+  </article>;
+}
+
+function InvestigationArchive({ facts, focus }: { facts: Facts; focus: string | null }) {
+  const archive = useArchive();
+  if (archive === undefined) return <section className="archive" aria-labelledby="archive-title"><h2 id="archive-title">Investigation Archive</h2><p className="personnel-empty" role="status">Pulling the archive…</p></section>;
+  if (!archive) return null;
+  const counts = archive.caseFiles.reduce((sum, file) => { sum[caseAccess(file, facts)] += 1; return sum; }, { sealed: 0, teaser: 0, open: 0 });
+  return <section className="archive" aria-labelledby="archive-title">
+    <header><span className="eyebrow">Incidents the Department would rather not discuss</span><h2 id="archive-title">Investigation Archive</h2><p>Each case touches several fighters. Finishing one of their campaigns declassifies part of the file; finishing all of them opens the report. {counts.open} open · {counts.teaser} partial · {counts.sealed} sealed.</p></header>
+    <div className="archive-cases">{archive.caseFiles.map((file) => <CaseRecord key={file.id} file={file} access={caseAccess(file, facts)} focused={focus === file.id} />)}</div>
+    {archive.supportingCast.length > 0 && <details className="archive-cast"><summary>Off-screen personnel <small>never on the mat</small></summary><ul>{archive.supportingCast.map((person) => <li key={person.id}><b>{person.name}</b> <span>{person.role}</span> <em>“{person.sample}”</em></li>)}</ul></details>}
+  </section>;
+}
+
+// ---------- Page ----------
+
 export default function PersonnelPage() {
   const personnel = usePersonnel();
+  const save = useLivingSave();
+  const facts = useMemo(() => factsFor(save, personnel), [save, personnel]);
   const [open, setOpen] = useState<string | null>(null);
+  const [caseFocus, setCaseFocus] = useState<string | null>(null);
   const played = useMemo(() => FIGHTERS.filter((fighter) => personnel.fighters[fighter.catalogId]?.matches), [personnel]);
   const sealsEarned = FIGHTERS.reduce((sum, fighter) => sum + sealsFor(personnel.fighters[fighter.catalogId]).filter((seal) => seal.earned).length, 0);
+  const campaigns = FIGHTERS.filter((fighter) => campaignDone(save, fighter.catalogId)).length;
   const chosen = open ? byId.get(open) : null;
+  const openFile = (id: string) => { setOpen(id); window.scrollTo({ top: 0, behavior: reduceMotion() ? "auto" : "smooth" }); };
   return <main className="page-shell shell personnel-page" aria-labelledby="personnel-title">
-    <header className="replay-hero"><div><span className="eyebrow">Human resources · strictly confidential</span><h1 id="personnel-title">Personnel Files</h1><p>Every fighter you play builds a file: matches, wins, damage, their biggest hit and the cards they reach for. Bronze, Silver and Gold seals mark your mastery, and each seal grants a title.</p></div><div className="kata-tally"><b>{played.length}</b><span>of {FIGHTERS.length} on file · {sealsEarned} seals</span></div></header>
-    {chosen && <FileDetail fighter={chosen} record={personnel.fighters[chosen.catalogId]} onClose={() => setOpen(null)} />}
+    <header className="replay-hero"><div><span className="eyebrow">Human resources · strictly confidential</span><h1 id="personnel-title">Personnel Files</h1><p>Every fighter has a file: who they are, who they argue with, and a three-fight campaign of their own. Play them to build their record and earn Bronze, Silver and Gold seals; finish their campaign to open the classified pages.</p></div><div className="kata-tally"><b>{campaigns}</b><span>of {FIGHTERS.length} campaigns · {played.length} on file · {sealsEarned} seals</span></div></header>
+    {chosen && <FileDetail key={chosen.catalogId} fighter={chosen} record={personnel.fighters[chosen.catalogId]} save={save} facts={facts} onClose={() => setOpen(null)} onOpen={openFile} onOpenCase={(id) => { setCaseFocus(null); window.setTimeout(() => setCaseFocus(id), 0); }} />}
     <ol className="personnel-cabinet">{FIGHTERS.map((fighter) => {
       const record = personnel.fighters[fighter.catalogId];
-      return <li key={fighter.catalogId}><button type="button" className={`personnel-folder${record?.matches ? "" : " is-empty"}${open === fighter.catalogId ? " is-open" : ""}`} onClick={() => { setOpen(fighter.catalogId); window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }} aria-label={`${fighter.name}: ${record?.matches ? `${record.wins} wins in ${record.matches} matches` : "no record on file"}`}>
+      const won = save.campaigns[fighter.catalogId]?.nodes.length ?? 0;
+      const done = campaignDone(save, fighter.catalogId);
+      return <li key={fighter.catalogId}><button type="button" className={`personnel-folder${record?.matches ? "" : " is-empty"}${open === fighter.catalogId ? " is-open" : ""}`} onClick={() => openFile(fighter.catalogId)} aria-label={`${fighter.name}: ${record?.matches ? `${record.wins} wins in ${record.matches} matches` : "no record on file"}. Campaign ${done ? "complete" : `${won} of 3`}.`}>
         <span className="personnel-folder-tab">{fighter.name}</span>
         <img src={fighterIllustrationUrl(fighter)} alt="" loading="lazy" decoding="async" />
         <span className="personnel-folder-line">{record?.matches ? `${record.wins}–${record.matches - record.wins}` : "No record on file"}</span>
+        <span className={`personnel-folder-campaign${done ? " is-done" : ""}`} aria-hidden="true">{done ? "Campaign ✓" : won ? `Campaign ${won}/3` : "Campaign"}</span>
         <SealRow record={record} />
       </button></li>;
     })}</ol>
+    <InvestigationArchive facts={facts} focus={caseFocus} />
   </main>;
 }

@@ -1,0 +1,131 @@
+// The Living Dojo on this device (LD-04): which character campaign chapters you have won, and what that opens in
+// the Personnel Files. Records are public, confidential after the fighter's campaign, highly classified after the
+// campaign plus the fighter's Gold Seal (the existing mastery), and a case file shows a teaser once any of its
+// fighters' campaigns is complete and the full report once all are. These gates are progression, not security.
+// The reducer is pure; the store is localStorage. No cloud, no other players' progress.
+import { useSyncExternalStore } from "react";
+
+// ---------- Content shapes (scripts/project-living-dojo.mjs writes them from roster.json) ----------
+
+export type Beat = { id: string; kind: string; text: string; speakerId: string | null; delivery: string };
+export type Scene = { id: string; beats: Beat[] };
+export type CampaignNode = { id: string; order: number; title: string; opponentId: string; opponentName: string; requiresNode: string | null; scene: string; preMatch: Beat[]; victory: Beat[]; defeat: Beat[] };
+export type Campaign = { id: string; title: string; format: string; template: string; style?: string; intertitles: { opening?: string; nodes?: Record<string, string>; ending?: string; postCredits?: string }; opening: Scene | null; ending: Scene | null; nodes: CampaignNode[]; postCredits: { id: string; beats: Beat[]; relatedCaseFileIds: string[] } | null };
+export type Unlock = { kind: string; fighterId?: string; fighterIds?: string[]; requiresCampaignCompleted?: boolean };
+export type ClassifiedRecord = { id: string; classification: "confidential" | "highly_classified" | string; unlock: Unlock; text: string };
+export type Dossier = {
+  schemaVersion: number; id: string; name: string; delivery: string; junior: boolean;
+  biography: { origin?: string; innerLife?: string; offMat?: string; motivation?: string; flaw?: string; speechPattern?: string; signatureConcept?: string; arcTitle?: string; campaignArc?: string };
+  profile: { public: Record<string, unknown>; classified: ClassifiedRecord[]; voiceGuide?: string };
+  relationships: { id: string; type: string; title: string; sharedHistory: string; intensity: number; targetId: string; targetName: string; conversationIds: string[] }[];
+  conversations: { id: string; relationshipId: string; fighters: string[]; context: string; variant: string; turns: { speakerId: string; text: string; delivery: string }[] }[];
+  sayings: { id: string; context: string; text: string }[];
+  campaign: Campaign | null;
+  caseFileIds: string[]; incidentIds: string[];
+  cardLore: { id: string; cardCatalogId: string; cardName: string; relationship: string; lore: string }[];
+};
+export type CaseFile = {
+  id: string; title: string; fighters: string[]; unlock: Unlock; partialReveal: Unlock; teaser: string; evidence: string;
+  evidenceNodes: { fighterId: string; nodeId: string; title: string; evidence: string }[];
+  witnessAccounts: { id: string; fighterId: string; text: string }[]; unresolved: string[];
+  report: { title: string; body: string[]; summary: string };
+};
+export type IndexEntry = { id: string; name: string; arcTitle?: string; motivation?: string; campaignTitle: string | null; nodes: number; relationships: number; caseFileIds: string[] };
+
+// ---------- Progress ----------
+
+export type CampaignProgress = { nodes: string[]; completedAt: string; startedAt: string };
+export type LivingSave = { version: 1; campaigns: Record<string, CampaignProgress>; seenPostCredits: string[] };
+export const emptyLivingSave = (): LivingSave => ({ version: 1, campaigns: {}, seenPostCredits: [] });
+
+/** Records a won chapter. Idempotent: winning a chapter twice changes nothing; the campaign completes once. */
+export function completeNode(save: LivingSave, fighterId: string, nodeId: string, nodeCount: number, now: string): LivingSave {
+  const current = save.campaigns[fighterId] ?? { nodes: [], completedAt: "", startedAt: now };
+  if (current.nodes.includes(nodeId)) return save;
+  const nodes = [...current.nodes, nodeId];
+  return { ...save, campaigns: { ...save.campaigns, [fighterId]: { ...current, nodes, completedAt: current.completedAt || (nodes.length >= nodeCount ? now : "") } } };
+}
+
+export const campaignDone = (save: LivingSave, fighterId: string) => Boolean(save.campaigns[fighterId]?.completedAt);
+
+/** The next chapter to play (the first whose prerequisite is won and which is not won itself), or null when done. */
+export function nextNode(campaign: Campaign, save: LivingSave, fighterId: string): CampaignNode | null {
+  const won = new Set(save.campaigns[fighterId]?.nodes ?? []);
+  return [...campaign.nodes].sort((a, b) => a.order - b.order).find((node) => !won.has(node.id) && (!node.requiresNode || won.has(node.requiresNode))) ?? null;
+}
+
+// ---------- Gates ----------
+
+export type Facts = { completed: (fighterId: string) => boolean; mastered: (fighterId: string) => boolean };
+
+/** Whether an unlock condition is met. Unknown kinds stay locked rather than guessing. */
+export function unlocked(unlock: Unlock | undefined, facts: Facts): boolean {
+  if (!unlock) return true;
+  const ids = unlock.fighterIds ?? (unlock.fighterId ? [unlock.fighterId] : []);
+  switch (unlock.kind) {
+    case "public": return true;
+    case "campaign_completed": return ids.length > 0 && ids.every(facts.completed);
+    case "fighter_mastered": return ids.length > 0 && ids.every((id) => facts.mastered(id) && (!unlock.requiresCampaignCompleted || facts.completed(id)));
+    case "all_campaigns_completed": return ids.length > 0 && ids.every(facts.completed);
+    case "any_campaign_completed": return ids.some(facts.completed);
+    default: return false;
+  }
+}
+
+/** What a locked record needs, in words for the sealed folder. */
+export function unlockHint(unlock: Unlock, names: (id: string) => string): string {
+  const who = (unlock.fighterIds ?? (unlock.fighterId ? [unlock.fighterId] : [])).map(names);
+  switch (unlock.kind) {
+    case "campaign_completed": return `Complete ${who.join(" and ")}'s campaign`;
+    case "fighter_mastered": return `Complete ${who.join(" and ")}'s campaign and earn the Gold Seal`;
+    case "all_campaigns_completed": return `Complete every campaign on this case: ${who.join(", ")}`;
+    case "any_campaign_completed": return `Complete any of these campaigns: ${who.join(", ")}`;
+    default: return "Sealed";
+  }
+}
+
+/** A case file is sealed, shows its teaser (any participant's campaign done) or opens in full (all done). */
+export function caseAccess(file: Pick<CaseFile, "unlock" | "partialReveal">, facts: Facts): "sealed" | "teaser" | "open" {
+  if (unlocked(file.unlock, facts)) return "open";
+  return unlocked(file.partialReveal, facts) ? "teaser" : "sealed";
+}
+
+// ---------- Store ----------
+
+const KEY = "dojo-deckbuilder-v2:paper-fu-living-dojo-v1";
+const listeners = new Set<() => void>();
+let cached: LivingSave | null = null;
+
+/** Reads the save, tolerating old, partial or corrupted data (it falls back field by field). */
+export function parseLivingSave(raw: string | null): LivingSave {
+  try {
+    const parsed = JSON.parse(raw ?? "null");
+    if (!parsed || parsed.version !== 1 || typeof parsed.campaigns !== "object") return emptyLivingSave();
+    const campaigns: Record<string, CampaignProgress> = {};
+    for (const [id, entry] of Object.entries(parsed.campaigns as Record<string, Partial<CampaignProgress>>)) {
+      if (!entry || !Array.isArray(entry.nodes)) continue;
+      campaigns[id] = { nodes: entry.nodes.filter((node): node is string => typeof node === "string"), completedAt: typeof entry.completedAt === "string" ? entry.completedAt : "", startedAt: typeof entry.startedAt === "string" ? entry.startedAt : "" };
+    }
+    return { version: 1, campaigns, seenPostCredits: Array.isArray(parsed.seenPostCredits) ? parsed.seenPostCredits.filter((id: unknown) => typeof id === "string") : [] };
+  } catch { return emptyLivingSave(); }
+}
+
+export function readLivingSave(): LivingSave {
+  if (cached) return cached;
+  try { cached = parseLivingSave(window.localStorage.getItem(KEY)); } catch { cached = emptyLivingSave(); }
+  return cached;
+}
+
+function write(next: LivingSave) {
+  cached = next;
+  try { window.localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* storage blocked */ }
+  for (const listener of listeners) listener();
+  return next;
+}
+
+export const recordChapterWin = (fighterId: string, nodeId: string, nodeCount: number) => write(completeNode(readLivingSave(), fighterId, nodeId, nodeCount, new Date().toISOString()));
+export const markPostCreditsSeen = (id: string) => { const save = readLivingSave(); return save.seenPostCredits.includes(id) ? save : write({ ...save, seenPostCredits: [...save.seenPostCredits, id] }); };
+
+export function useLivingSave() {
+  return useSyncExternalStore((listener) => { listeners.add(listener); return () => { listeners.delete(listener); }; }, readLivingSave, emptyLivingSave);
+}
