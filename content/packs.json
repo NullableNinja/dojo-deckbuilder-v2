@@ -71,7 +71,8 @@
     "lastPack": "remaining-cards",
     "completedBooster": "cannot-be-chosen",
     "completedCollection": {"ticketConvertsToMerit": 50},
-    "randomness": "seeded-per-profile"
+    "randomness": "seeded-per-profile",
+    "foil": { "chance": 0.08, "reprintCost": 1 }
   },
   "earnRules": {
     "currencies": [

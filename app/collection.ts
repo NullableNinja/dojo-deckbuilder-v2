@@ -35,6 +35,8 @@ export type CollectionSnapshot = {
   label: string;
   summary: string;
   owns: (catalogId: string) => boolean;
+  /** Held in foil (career collections only). */
+  foil: (catalogId: string) => boolean;
   /** The career behind the view (a throwaway recruit in preview, null in Open Dojo). */
   career: CareerState | null;
   /** Per-series state for the career or preview profile. */
@@ -100,6 +102,7 @@ function ownership(state: CareerState) {
   return (catalogId: string) => !SOURCE_BY_CARD.has(catalogId) || owned.has(catalogId) || roster.characters.has(catalogId) || roster.bosses.has(catalogId);
 }
 
+const foilsOf = (state: CareerState) => { const foils = economy.ownedFoils(state); return (catalogId: string) => foils.has(catalogId); };
 const seriesMap = (state: CareerState) => new Map(economy.seriesStatus(state).map((series) => [series.id, series]));
 
 const OPEN_DOJO: CollectionSnapshot = {
@@ -108,6 +111,7 @@ const OPEN_DOJO: CollectionSnapshot = {
   label: "Open Dojo",
   summary: "The full catalog is on loan: every card, fighter and Boss. Matches played in Open Dojo use everything and earn nothing.",
   owns: () => true,
+  foil: () => false,
   career: null,
   series: new Map(),
 };
@@ -126,6 +130,7 @@ export function readCollection(view: CollectionView, career: CareerSnapshot): Co
       label: "My Collection",
       summary: "Your own cards, kept in this browser. Matches deal the Market, Combos and Locations from these cards and pay Merit and Booster Tickets. Rip packs to add cards you do not own yet.",
       owns: ownership(career.state),
+      foil: foilsOf(career.state),
       career: career.state,
       series: seriesMap(career.state),
     };
@@ -141,6 +146,7 @@ export function readCollection(view: CollectionView, career: CareerSnapshot): Co
       ? "This record was saved by a newer version of Paper-Fu, so it is shown read-only and never overwritten. Export it from Settings. Packs opened here are a free preview."
       : `This browser is not keeping records, so this is a preview of a brand-new profile: the Starter Deck, the Orientation Kit, ${characters.starting.length} fighters and ${bosses.starting.length} Bosses. Packs opened here are free and nothing is saved.`,
     owns: ownership(state),
+    foil: foilsOf(state),
     career: state,
     series: seriesMap(state),
   };

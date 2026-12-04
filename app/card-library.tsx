@@ -15,6 +15,7 @@ import { navigate, replaceRoute } from "./routing";
 import { cardSearchText, type CardEntry } from "./search";
 import { SectionHeader } from "./section-header";
 import { useCareer } from "./use-career";
+import "./foil.css";
 import "./card-library.css";
 
 const CardInspector = lazyWithRetry(() => import("./card-inspector").then((module) => ({ default: module.CardInspector })));
@@ -89,19 +90,20 @@ function SealedFlap({ source, hint }: { source?: UnlockSource; hint: string }) {
   return <span className={`library-envelope library-envelope--${source?.kind ?? "booster"}`} aria-hidden="true"><span className="library-envelope-flap" /><b>{sealWord(source)}</b><small>{hint}</small></span>;
 }
 
-function CardTile({ card, art, saved, sealed, hint, unsealing, index, onOpen }: { card: CardEntry; art: CardArt; saved: boolean; sealed: boolean; hint: string; unsealing: boolean; index: number; onOpen: () => void }) {
+function CardTile({ card, art, saved, sealed, hint, unsealing, index, onOpen, foil = false }: { card: CardEntry; art: CardArt; saved: boolean; sealed: boolean; hint: string; unsealing: boolean; index: number; onOpen: () => void; foil?: boolean }) {
   const source = sourceFor(card.catalogId);
   const status = sealed ? `${sealWord(source)}. ${hint}.` : "";
   const style = { "--deal": index % PAGE_SIZE } as CSSProperties;
-  const classes = `library-card paper-stack interactive-paper ${typeClassFor(card)}${sealed ? " is-sealed" : ""}${sealed && unsealing ? " is-unsealing" : ""}`;
-  const savedStar = saved && <span className="binder-star" aria-hidden="true" title="Saved in Dojo Binder">★</span>;
-  const label = `${card.name}, ${card.cardType}, ${source?.name ?? "Standard issue"}.${saved ? " Saved in Dojo Binder." : ""} ${status} Open card details.`;
+  const classes = `library-card paper-stack interactive-paper ${typeClassFor(card)}${sealed ? " is-sealed" : ""}${sealed && unsealing ? " is-unsealing" : ""}${foil && !sealed ? " is-foil" : ""}`;
+  const savedStar = <>{saved && <span className="binder-star" aria-hidden="true" title="Saved in Dojo Binder">★</span>}{foil && !sealed && <span className="foil-badge library-foil-badge" aria-hidden="true">Foil</span>}</>;
+  const label = `${card.name}, ${card.cardType}, ${source?.name ?? "Standard issue"}.${saved ? " Saved in Dojo Binder." : ""}${foil && !sealed ? " Foil." : ""} ${status} Open card details.`;
   const foot = <span className="library-card-foot"><OriginTag card={card} compact /><span className="open-card" aria-hidden="true">View →</span></span>;
   if (art.hasArt(card)) {
     return <button type="button" className={`${classes} library-card--printed`} style={style} onClick={onOpen} aria-label={label}>
       {savedStar}
       <span className="library-card-print">
         <img src={art.imageUrlFor(card)} alt="" loading="lazy" decoding="async" />
+        {foil && !sealed && <span className="foil-sheen" aria-hidden="true" />}
         {sealed && <SealedFlap source={source} hint={hint} />}
       </span>
       <span className="library-card-caption"><small>{card.catalogId} · {card.deck}</small><b>{card.name}</b></span>
@@ -167,6 +169,12 @@ function CareerWallet({ career }: { career: NonNullable<CollectionSnapshot["care
 
 function ripLabel(snapshot: CollectionSnapshot, source: UnlockSource, sealed: number, locked: boolean) {
   if (locked) return { text: `CL ${source.unlockLevel}`, label: `${source.name} opens at Clearance Level ${source.unlockLevel}`, enabled: false };
+  if (!sealed && snapshot.mode === "career" && snapshot.career && economy.foilRules) {
+    const blocker = economy.foilReprintBlocker(snapshot.career, source.id);
+    if (blocker === "all-foil") return { text: "All foil", label: `${source.name} is complete in foil`, enabled: false };
+    if (blocker === "no-ticket") return { text: "Foil · no ticket", label: `Reprint a ${source.name} card in foil: you need a Booster Ticket`, enabled: false };
+    if (!blocker) return { text: "Foil reprint", label: `Spend a Booster Ticket on a foil reprint from ${source.name}`, enabled: true };
+  }
   if (!sealed) return { text: "Done", label: `${source.name} is complete`, enabled: false };
   if (snapshot.mode === "career" && !walletOf(snapshot.career).tickets) return { text: "No ticket", label: `Rip a ${source.name} pack: you need a Booster Ticket`, enabled: false };
   return { text: "Rip a pack", label: snapshot.mode === "career" ? `Spend a Booster Ticket on a ${source.name} pack` : `Rip open a free preview ${source.name} pack`, enabled: true };
@@ -298,7 +306,7 @@ export function CardLibrary({ cardId = "", headerArt, imageUrlFor, hasArt }: { c
   const [unsealed, setUnsealed] = useState<Set<string>>(() => new Set());
   const [unsealing, setUnsealing] = useState(false);
   const [kitDeferred, setKitDeferred] = useState(false);
-  const [ceremony, setCeremony] = useState<{ source: UnlockSource; catalogIds: string[]; number: number; mode: "career" | "preview" } | null>(null);
+  const [ceremony, setCeremony] = useState<{ source: UnlockSource; catalogIds: string[]; foils?: string[]; reprint?: boolean; number: number; mode: "career" | "preview" } | null>(null);
   const { savedIds, toggle } = useBinder();
   const pushToast = usePaperToast();
   const gridRef = useRef<HTMLElement>(null);
@@ -396,10 +404,12 @@ export function CardLibrary({ cardId = "", headerArt, imageUrlFor, hasArt }: { c
     const nextNumber = (current: typeof ceremony) => current?.source.id === source.id ? current.number + 1 : 1;
     if (realPacks) {
       const firstPack = (snapshot.career?.packSerial ?? 0) === 0;
-      const opened = careerStore.openBooster(source.id);
+      // A completed series reprints in foil instead: one card per ticket.
+      const reprint = Boolean(snapshot.career && snapshot.series.get(source.id)?.complete && economy.foilRules);
+      const opened = reprint ? careerStore.openFoilReprint(source.id) : careerStore.openBooster(source.id);
       if (opened.error) { pushToast(PACK_REFUSALS[opened.error] ?? PACK_REFUSALS.locked); return; }
       if (firstPack) requestPersistentStorage();
-      setCeremony((current) => ({ source, catalogIds: opened.cards, number: nextNumber(current), mode: "career" }));
+      setCeremony((current) => ({ source, catalogIds: opened.cards, foils: opened.foils, reprint, number: nextNumber(current), mode: "career" }));
       return;
     }
     const catalogIds = drawPreviewPack(source, isSealedId, mustInclude);
@@ -440,9 +450,10 @@ export function CardLibrary({ cardId = "", headerArt, imageUrlFor, hasArt }: { c
   };
   // The preview ledger counts cards unsealed this visit as held, so the meters fill as packs are opened.
   const ledgerSnapshot: CollectionSnapshot = snapshot.mode === "preview" ? { ...snapshot, owns: (catalogId) => snapshot.owns(catalogId) || unsealed.has(catalogId) } : snapshot;
-  const ceremonyRemaining = ceremony ? ceremony.source.catalogIds.filter(isSealedId).length : 0;
+  const ceremonyRemaining = !ceremony ? 0 : ceremony.reprint ? ceremony.source.catalogIds.filter((catalogId) => !snapshot.foil(catalogId)).length : ceremony.source.catalogIds.filter(isSealedId).length;
 
   return <main className="page-shell shell card-library-page"><SectionHeader eyebrow="Card Library" title={`${cardData.total} cards. One awkward curriculum.`} intro="Search the complete Core catalog by ID, deck, type, rules text, or Focus Cost. The 500-card main pool excludes Starter, Character, and Boss-module cards." art={headerArt} />
+    <a className="library-proofs-link" href="#printing"><span className="eyebrow">Second Printing · preview</span><strong>See the redesigned cards as digital cards</strong><span aria-hidden="true">→</span></a>
     <div className="library-desk">
       <DailyFiling card={featured} art={art} onOpen={() => openCard(featured)} onRandom={openRandom} />
       <CollectionLedger snapshot={ledgerSnapshot} viewLocked={career.status === "everything"} sourceFilter={sourceFilter} onView={changeView} onSource={chooseSource} actions={ledgerActions} />
@@ -462,7 +473,7 @@ export function CardLibrary({ cardId = "", headerArt, imageUrlFor, hasArt }: { c
     <div className="binder-strip"><button type="button" className={`binder-toggle${binderOnly ? " is-saved" : ""}`} aria-pressed={binderOnly} onClick={() => { setBinderOnly((current) => !current); restartPaging(); }}><span aria-hidden="true">{binderOnly ? "★" : "☆"}</span> Dojo Binder <b>{savedIds.size}</b></button><p>Saved on this device only. Open a card to add or remove it.</p></div>
     <div className="type-filters" role="group" aria-label="Filter by card type">{[ALL, ...Object.keys(cardData.counts)].map((entry) => <button type="button" aria-pressed={type === entry} className={type === entry ? "active" : ""} onClick={() => { setType(entry); resetSecondaryFilters(); restartPaging(); }} key={entry}>{entry}<span>{entry === ALL ? cardsInScope.length : typeCounts[entry] ?? 0}</span></button>)}</div>
     <div className="result-line" aria-live="polite"><p><strong>{filtered.length}</strong> results{activeSource && <span className="result-pack-chip">in {activeSource.name} <button type="button" onClick={() => setSourceFilter("")} aria-label={`Clear ${activeSource.name} filter`}>×</button></span>}</p>{filtersActive && <button type="button" onClick={resetFilters}>Reset filters</button>}</div>
-    {filtered.length ? <><section ref={gridRef} className="card-grid" aria-label="Cards">{filtered.slice(0, visible).map((card, index) => <CardTile key={card.id} card={card} art={art} index={index} saved={savedIds.has(card.catalogId)} sealed={isSealed(card)} hint={hintFor(card)} unsealing={unsealing} onOpen={() => openCard(card)} />)}</section>{visible < filtered.length && <button type="button" className="button load-more" onClick={() => setVisible((count) => count + PAGE_SIZE)}>Load {PAGE_SIZE} more <span>{filtered.length - visible} remaining</span></button>}</> : <div className="empty-state"><strong>No cards match that search.</strong><p>Clear a filter or try a broader rules term.</p><button type="button" className="button ghost" onClick={resetFilters}>Reset filters</button></div>}
+    {filtered.length ? <><section ref={gridRef} className="card-grid" aria-label="Cards">{filtered.slice(0, visible).map((card, index) => <CardTile key={card.id} card={card} art={art} index={index} saved={savedIds.has(card.catalogId)} sealed={isSealed(card)} hint={hintFor(card)} unsealing={unsealing} foil={snapshot.foil(card.catalogId)} onOpen={() => openCard(card)} />)}</section>{visible < filtered.length && <button type="button" className="button load-more" onClick={() => setVisible((count) => count + PAGE_SIZE)}>Load {PAGE_SIZE} more <span>{filtered.length - visible} remaining</span></button>}</> : <div className="empty-state"><strong>No cards match that search.</strong><p>Clear a filter or try a broader rules term.</p><button type="button" className="button ghost" onClick={resetFilters}>Reset filters</button></div>}
     {activeCard && <Suspense fallback={null}><CardInspector
       card={activeCard}
       imageUrl={imageUrlFor(activeCard)}
@@ -489,6 +500,8 @@ export function CardLibrary({ cardId = "", headerArt, imageUrlFor, hasArt }: { c
       mode={ceremony.mode}
       tickets={tickets}
       imageUrlFor={imageUrlFor}
+      foils={ceremony.foils}
+      reprint={ceremony.reprint}
       onKeepGoing={() => ripPack(ceremony.source)}
       onDone={() => setCeremony(null)}
     />}
@@ -502,6 +515,8 @@ const PACK_REFUSALS: Record<string, ToastInput> = {
   locked: { kind: "warning", eyebrow: "Booster series", title: "Series not open yet", message: "This series opens at a higher Clearance Level.", duration: 3600 },
   complete: { kind: "note", eyebrow: "Booster series", title: "Series complete", message: "You own every card in this series.", duration: 3200 },
   "no-career": { kind: "warning", eyebrow: "Records office", title: "Nothing was saved", message: "This browser is not keeping records right now.", duration: 3600 },
+  "all-foil": { kind: "note", eyebrow: "Foil reprints", title: "Every card is foil", message: "You hold this whole series in foil.", duration: 3200 },
+  incomplete: { kind: "note", eyebrow: "Foil reprints", title: "Finish the series first", message: "Foil reprints open once you own every card in the series.", duration: 3600 },
 };
 
 /** Ask the browser to keep the career (Safari otherwise clears script storage after a week away). */

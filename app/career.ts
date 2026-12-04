@@ -19,7 +19,7 @@ export const CAREER_BACKUP_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1-backup"
 const CODE_PREFIX = "PFC1";
 
 export type Wallet = Record<string, number>;
-export type PackRecord = { serial: number; series: string; cards: string[]; at: string | null };
+export type PackRecord = { serial: number; series: string; cards: string[]; foils?: string[]; kind?: "foil-reprint"; at: string | null };
 export type CareerState = {
   schema: number;
   profileId: string;
@@ -29,6 +29,8 @@ export type CareerState = {
   packSerial: number;
   starterKits: string[];
   opened: string[];
+  /** Cards also held in foil (packs.json boosterRules.foil). */
+  foils?: string[];
   packHistory: PackRecord[];
   wallet: Wallet;
   merit: number;
@@ -87,7 +89,12 @@ export type Economy = {
   newCareer(seed: { profileId: string; createdAt: string; rngSeed: number }): CareerState;
   chooseStarterKit(state: CareerState, kitId: string): CareerState;
   boosterBlocker(state: CareerState, seriesId: string): "unknown-series" | "locked" | "complete" | "no-ticket" | null;
-  openBooster(state: CareerState, seriesId: string, at?: string | null): { state: CareerState; cards: string[]; error: string | null };
+  openBooster(state: CareerState, seriesId: string, at?: string | null): { state: CareerState; cards: string[]; foils: string[]; error: string | null };
+  foilRules: { chance: number; reprintCost: number } | null;
+  ownedFoils(state: CareerState): Set<string>;
+  foilsComplete(state: CareerState): boolean;
+  foilReprintBlocker(state: CareerState, seriesId: string): "no-foils" | "unknown-series" | "incomplete" | "all-foil" | "no-ticket" | null;
+  openFoilReprint(state: CareerState, seriesId: string, at?: string | null): { state: CareerState; cards: string[]; foils: string[]; error: string | null };
   isCollectible(catalogId: string): boolean;
   claimCard(state: CareerState, catalogId: string): { state: CareerState; cards: string[]; error: "not-collectible" | "owned" | null };
   applyMatchResult(state: CareerState, receipt: MatchReceipt): { state: CareerState; payroll: Payroll };
@@ -315,10 +322,20 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
     setOpenDojo(on: boolean) { return update((state) => (state.openDojo === on ? state : { ...state, openDojo: on })); },
     chooseStarterKit(kitId: string) { return update((state) => economy.chooseStarterKit(state, kitId)); },
     openBooster(seriesId: string) {
-      let result: { cards: string[]; error: string | null } = { cards: [], error: get().status === "career" ? null : "no-career" };
+      let result: { cards: string[]; foils: string[]; error: string | null } = { cards: [], foils: [], error: get().status === "career" ? null : "no-career" };
       update((state) => {
         const opened = economy.openBooster(state, seriesId, now().toISOString());
-        result = { cards: opened.cards, error: opened.error };
+        result = { cards: opened.cards, foils: opened.foils ?? [], error: opened.error };
+        return opened.error ? state : opened.state;
+      });
+      return result;
+    },
+    /** One foil reprint from a completed series. */
+    openFoilReprint(seriesId: string) {
+      let result: { cards: string[]; foils: string[]; error: string | null } = { cards: [], foils: [], error: get().status === "career" ? null : "no-career" };
+      update((state) => {
+        const opened = economy.openFoilReprint(state, seriesId, now().toISOString());
+        result = { cards: opened.cards, foils: opened.foils, error: opened.error };
         return opened.error ? state : opened.state;
       });
       return result;

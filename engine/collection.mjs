@@ -40,6 +40,7 @@ export function createEconomy(packs, cards) {
   const cardsPerPack = packs.boosterRules.cardsPerPack;
   const earn = packs.earnRules;
   const stubRate = earn.currencies.find((currency) => currency.id === STUB)?.exchangeRate ?? 3;
+  const foilRules = packs.boosterRules.foil ?? null;
 
   // Where each Character or Boss Profile comes from: starting, a Clearance Level, or a series.
   const rosterSource = new Map();
@@ -125,6 +126,14 @@ export function createEconomy(packs, cards) {
     return boosterIds.every((id) => owned.has(id));
   };
 
+  // ---- Foils ----------------------------------------------------------------------------------
+  /** Cards this profile holds in foil (a foil copy is owned on top of the plain one). */
+  const ownedFoils = (state) => new Set(state.foils ?? []);
+  /** Every booster card is held in foil (always true when the packs have no foil rules). */
+  const foilsComplete = (state) => { if (!foilRules) return true; const foils = ownedFoils(state); return boosterIds.every((id) => foils.has(id)); };
+  /** Done collecting: every booster card owned, and in foil too when foils exist. Tickets then turn into Merit. */
+  const nothingLeftToCollect = (state) => collectionComplete(state) && foilsComplete(state);
+
   // ---- Rewards ------------------------------------------------------------------------------
   const addWallet = (wallet, currency, amount) => ({ ...wallet, [currency]: Math.max(0, (wallet[currency] ?? 0) + amount) });
 
@@ -165,7 +174,7 @@ export function createEconomy(packs, cards) {
       const claimed = claimLevels(next);
       next = claimed.state; report.levels.push(...claimed.claimed);
       const tickets = next.wallet[TICKET] ?? 0;
-      if (unlockEverything || !tickets || !collectionComplete(next)) break;
+      if (unlockEverything || !tickets || !nothingLeftToCollect(next)) break;
       const merit = tickets * packs.boosterRules.completedCollection.ticketConvertsToMerit;
       next = { ...next, merit: next.merit + merit, wallet: addWallet(next.wallet, TICKET, -tickets) };
       report.ticketsConverted += tickets; report.meritFromTickets += merit;
@@ -220,12 +229,40 @@ export function createEconomy(packs, cards) {
     const owned = ownedCards(state);
     const series = packIds(packById.get(seriesId));
     const sealed = series.filter((id) => !owned.has(id));
-    const drawn = new Set(packRng(state.rngSeed, state.packSerial).shuffle([...sealed]).slice(0, cardsPerPack));
+    const rng = packRng(state.rngSeed, state.packSerial);
+    const drawn = new Set(rng.shuffle([...sealed]).slice(0, cardsPerPack));
     const pack = series.filter((id) => drawn.has(id));
+    // Foil rolls come after the shuffle from the same pack seed, so a pack's cards never depend on foils.
+    const foils = foilRules ? pack.filter(() => rng.next() < foilRules.chance) : [];
     const serial = state.packSerial + 1;
-    const opened = { ...state, packSerial: serial, opened: [...state.opened, ...pack], wallet: addWallet(state.wallet, TICKET, -1), packHistory: [...state.packHistory, { serial, series: seriesId, cards: pack, at }] };
+    const opened = { ...state, packSerial: serial, opened: [...state.opened, ...pack], ...(foils.length ? { foils: [...(state.foils ?? []), ...foils] } : {}), wallet: addWallet(state.wallet, TICKET, -1), packHistory: [...state.packHistory, { serial, series: seriesId, cards: pack, ...(foils.length ? { foils } : {}), at }] };
     const settled = settle(opened);
-    return { state: settled.state, cards: pack, error: null, report: settled.report };
+    return { state: settled.state, cards: pack, foils, error: null, report: settled.report };
+  }
+
+  /** Why a completed series cannot be reprinted in foil right now, or null when it can. */
+  function foilReprintBlocker(state, seriesId) {
+    if (!foilRules) return "no-foils";
+    const series = seriesStatus(state).find((entry) => entry.id === seriesId);
+    if (!series) return "unknown-series";
+    if (!series.complete) return "incomplete";
+    const foils = ownedFoils(state);
+    if (packIds(packById.get(seriesId)).every((id) => foils.has(id))) return "all-foil";
+    if ((state.wallet[TICKET] ?? 0) < foilRules.reprintCost) return "no-ticket";
+    return null;
+  }
+
+  /** Spend tickets on one foil reprint from a completed series: one card not yet held in foil, seeded like a pack. */
+  function openFoilReprint(state, seriesId, at = null) {
+    const blocker = foilReprintBlocker(state, seriesId);
+    if (blocker) return { state, cards: [], foils: [], error: blocker };
+    const foils = ownedFoils(state);
+    const candidates = packIds(packById.get(seriesId)).filter((id) => !foils.has(id));
+    const card = packRng(state.rngSeed, state.packSerial).pick(candidates);
+    const serial = state.packSerial + 1;
+    const next = { ...state, packSerial: serial, foils: [...(state.foils ?? []), card], wallet: addWallet(state.wallet, TICKET, -foilRules.reprintCost), packHistory: [...state.packHistory, { serial, series: seriesId, cards: [card], foils: [card], kind: "foil-reprint", at }] };
+    const settled = settle(next);
+    return { state: settled.state, cards: [card], foils: [card], error: null, report: settled.report };
   }
 
   /**
@@ -366,6 +403,7 @@ export function createEconomy(packs, cards) {
       packSerial: Math.max(local.packSerial, imported.packSerial),
       starterKits: [...new Set([...local.starterKits, ...imported.starterKits])],
       opened: [...new Set([...local.opened, ...imported.opened])],
+      foils: [...new Set([...(local.foils ?? []), ...(imported.foils ?? [])])],
       packHistory: histories,
       wallet,
       merit: Math.max(local.merit, imported.merit),
@@ -381,7 +419,7 @@ export function createEconomy(packs, cards) {
   return {
     packs, unlockEverything, cardsPerPack, boosters, kits, everyProfile, levels,
     levelFor, levelProgress, diplomaFor, pendingKitChoices, ownedCards, seriesStatus, unlockedRoster, unlockSource,
-    collectionComplete, settle, newCareer, chooseStarterKit, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult,
+    collectionComplete, foilRules, ownedFoils, foilsComplete, foilReprintBlocker, openFoilReprint, settle, newCareer, chooseStarterKit, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult,
     manifest, poolIsPlayable, resolveMatchPool, mergeCareers,
   };
 }

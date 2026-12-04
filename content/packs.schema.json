@@ -128,7 +128,17 @@
           "additionalProperties": false,
           "properties": { "ticketConvertsToMerit": { "$ref": "#/$defs/nonNegativeInteger" } }
         },
-        "randomness": { "enum": ["seeded-per-profile"] }
+        "randomness": { "enum": ["seeded-per-profile"] },
+        "foil": {
+          "type": "object",
+          "description": "Foil printings: a booster card may arrive foil, and a completed series can be reprinted in foil, one card per ticket. Tickets turn into Merit only once every booster card is also owned in foil.",
+          "required": ["chance", "reprintCost"],
+          "additionalProperties": false,
+          "properties": {
+            "chance": { "type": "number", "minimum": 0, "maximum": 1, "description": "Chance that each card in a booster arrives foil, rolled from the pack's own seed." },
+            "reprintCost": { "$ref": "#/$defs/positiveInteger", "description": "Booster Tickets for one foil reprint from a completed series." }
+          }
+        }
       }
     },
     "earnRules": {

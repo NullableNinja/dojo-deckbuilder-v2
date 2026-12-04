@@ -118,6 +118,16 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     order: 55.5,
   },
   {
+    page: "printing",
+    label: "Second Printing proofs",
+    shortLabel: "Proofs",
+    description: "Preview every redesigned card as a digital card.",
+    desktop: false,
+    mobileMenu: true,
+    mobileBottom: false,
+    order: 56.5,
+  },
+  {
     page: "kata",
     label: "Kata Problems",
     shortLabel: "Puzzles",
