@@ -1,0 +1,42 @@
+/* The Card Forge (#forge). Paper-Fu tokens only, so light and dark are both covered. */
+.forge-page { padding-bottom: 88px; }
+.forge-hero { max-width: 720px; margin-bottom: 22px; }
+.forge-hero h1 { margin: 6px 0 10px; font-family: var(--pf-display); font-size: clamp(30px, 4vw, 44px); line-height: 1.02; }
+.forge-hero p { margin: 0; color: var(--pf-muted); line-height: 1.55; }
+.forge-desk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 380px); gap: 28px; align-items: start; }
+.forge-form { display: grid; gap: 16px; padding: 20px; background: var(--pf-surface-raised); border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius); }
+.forge-form fieldset { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; margin: 0; padding: 14px; border: 1px solid var(--pf-line); border-radius: var(--pf-radius-small); }
+.forge-form legend { padding: 0 6px; font-family: var(--pf-display); font-size: 15px; }
+.forge-form label { display: grid; gap: 5px; min-width: 0; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: var(--pf-ink-soft); }
+.forge-form label small { float: right; font-weight: 600; color: var(--pf-muted); }
+.forge-wide { grid-column: 1 / -1; }
+.forge-form :is(input:not([type="checkbox"]), select, textarea) { min-height: 44px; padding: 8px 10px; color: var(--pf-ink); background: var(--pf-surface); border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); font: inherit; font-size: 15px; font-weight: 400; letter-spacing: 0; }
+.forge-form textarea { resize: vertical; line-height: 1.45; }
+.forge-rail-row { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.forge-hint { grid-column: 1 / -1; margin: 0; color: var(--pf-muted); font-size: 13px; }
+.forge-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.forge-chips button { min-height: 44px; padding: 0 12px; color: var(--pf-ink); background: var(--pf-surface); border: 1px solid var(--pf-line-strong); border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.forge-chips button[aria-pressed="true"] { color: var(--pf-on-blue); background: var(--pf-blue); border-color: var(--pf-blue); }
+.forge-form .forge-check { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.forge-check input { width: 22px; height: 22px; accent-color: var(--pf-action); }
+.forge-upload input { padding: 8px; }
+.forge-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.forge-actions .button, .forge-form .button { min-height: 44px; }
+.forge-preview { position: sticky; top: 96px; }
+.forge-page :is(button, input, select, textarea):focus-visible { outline: 3px solid var(--pf-action); outline-offset: 2px; }
+
+.forge-binder { margin-top: 36px; }
+.forge-binder h2 { font-family: var(--pf-display); }
+.forge-binder h2 small { color: var(--pf-muted); font-family: var(--pf-sans); font-size: 14px; }
+.forge-binder ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+.forge-binder li { display: grid; gap: 8px; }
+.forge-binder-card { padding: 0; background: none; border: 0; cursor: pointer; border-radius: 10px; }
+.forge-binder-remove { min-height: 44px; justify-self: center; }
+
+@media (max-width: 860px) {
+  .forge-desk { grid-template-columns: 1fr; }
+  .forge-preview { position: static; order: -1; max-width: 340px; width: 100%; margin: 0 auto; }
+  .forge-form { padding: 14px; }
+  .forge-form fieldset { grid-template-columns: 1fr 1fr; }
+  .forge-binder ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

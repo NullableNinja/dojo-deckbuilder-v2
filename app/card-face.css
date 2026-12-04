@@ -147,6 +147,7 @@
 .pf-face-cast[data-count="2"] > img:first-child { inset: 4% 38% 0 0; width: 62%; }
 .pf-face-cast[data-count="2"] > img:nth-child(2) { inset: 4% 0 0 38%; width: 62%; }
 .pf-face-cast > img { opacity: .58; filter: grayscale(.4) drop-shadow(.8cqw 1.4cqw .6cqw var(--pf-shadow-ink)); }
+.pf-face-cast[data-chosen] > img { opacity: 1; filter: drop-shadow(.8cqw 1.4cqw .6cqw var(--pf-shadow-ink)); }
 .pf-face-wip {
   position: absolute;
   right: 3cqw;

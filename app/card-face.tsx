@@ -12,6 +12,10 @@ export type FaceCard = {
   zone?: string | null; rail?: { label: string; value: string | number; role?: string }[]; tags?: string[];
   triggerLabel?: string | null; limitLabel?: string | null; rulesText?: string; flavorText?: string | null;
   art?: { file?: string | null; castIds?: string[]; needsRevision?: boolean };
+  /** An image to use instead of the catalog art (the Card Forge). */
+  artUrl?: string | null;
+  /** Overrides the "Second Printing" series line (the Card Forge). */
+  series?: string;
 };
 
 const artModules = import.meta.glob<string>("./assets/editions/second-printing/*.webp", { eager: true, query: "?url", import: "default" });
@@ -50,12 +54,12 @@ const RAIL_SKIP = new Set(["BUY"]);
 const railValue = (value: string | number) => String(value).replace(/^\+?(\d)/, (all) => all);
 
 function Art({ card }: { card: FaceCard }) {
-  const url = ART.get(card.catalogId);
+  const url = card.artUrl ?? ART.get(card.catalogId);
   if (url) return <img src={url} alt="" loading="lazy" decoding="async" />;
   const cast = (card.art?.castIds ?? []).map((id) => CAST.get(CAST_FILE[id])).filter(Boolean).slice(0, 2) as string[];
-  return <div className="pf-face-cast" data-count={cast.length}>
+  return <div className="pf-face-cast" data-count={cast.length} data-chosen={card.series ? "" : undefined}>
     {cast.map((src, index) => <img key={index} src={src} alt="" loading="lazy" decoding="async" />)}
-    <span className="pf-face-wip">Art in progress</span>
+    {!card.series && <span className="pf-face-wip">Art in progress</span>}
   </div>;
 }
 
@@ -66,7 +70,7 @@ export function CardFace({ card, finish = "plain", size = "md", className = "", 
   return <article className={`pf-face ${className}`} data-family={family} data-finish={finish} data-size={size} style={style} aria-label={label}>
     <div className="pf-face-sheet">
       <header className="pf-face-head">
-        <span className="pf-face-series">Second Printing · {card.designType}</span>
+        <span className="pf-face-series">{card.series ?? "Second Printing"} · {card.designType}</span>
         <h3 className="pf-face-name">{card.name}</h3>
         {card.fpCost !== null && card.fpCost !== undefined && <span className="pf-face-coin" title="Cost"><small>Cost</small>{card.fpCost}</span>}
       </header>

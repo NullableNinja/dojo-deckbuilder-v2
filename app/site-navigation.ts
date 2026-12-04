@@ -128,6 +128,16 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     order: 55.8,
   },
   {
+    page: "forge",
+    label: "Card Forge",
+    shortLabel: "Forge",
+    description: "Design your own card in the Paper-Fu frame and share it.",
+    desktop: false,
+    mobileMenu: true,
+    mobileBottom: false,
+    order: 56.7,
+  },
+  {
     page: "printing",
     label: "Second Printing proofs",
     shortLabel: "Proofs",
