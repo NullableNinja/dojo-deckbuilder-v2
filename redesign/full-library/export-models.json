@@ -3352,7 +3352,7 @@
         "limitLabel": "PER ACTUAL CARD PLAY"
       },
       "mechanicsReviewPending": false,
-      "artReused": false,
+      "artReused": true,
       "artAcceptance": "Compared directly with current Stapler Hammerfist rules: the already-approved original clearly depicts the Mid-zone staple application and unchanged Alice/dummy identity. No redraw required; retain original pixels. This is retained artwork, not newly generated art.",
       "artSource": "Existing approved illustration retained after current-effect inspection; no new generation",
       "artVersion": "ddb-atk-core-027__retained-art-v1.png"
@@ -6652,7 +6652,7 @@
         "limitLabel": "PER ACTUAL CARD PLAY"
       },
       "mechanicsReviewPending": false,
-      "artReused": false,
+      "artReused": true,
       "artAcceptance": "The approved original already depicts Bob creating a physical cubicle partition between himself and the target. That directly fits gaining Barrier and ending further Attacks this Yell. Preserve exact original pixels, cast, materials and composition; no new generation needed.",
       "artSource": "Existing approved illustration retained after current-effect inspection; no new generation",
       "artVersion": "ddb-atk-core-052__retained-art-v1.png"
@@ -7071,7 +7071,7 @@
       "ruling": "Apply before the Reaction Window; initiative never changes. Check Tempo legality using the current-Speed rules, then add the single bonus if actually spent. Wet Floor has one token: Speed -2 and Character DEF -1 (each floor 0), never Armor/Guard reduction or initiative reordering. It expires at the affected controller's next-turn Hide. Use actual post-Barrier HP loss for Hit/Block. Defense Practice resolves no program. Normal Reversals retain the existing once/round, nonchaining allowance; this card never creates another. Direct/status HP loss bypasses Guard, Armor and Barrier and grants no Momentum. Repeated strikes are not new Attack plays. Costs are paid atomically before benefits; failed or declined costs grant nothing. Printed Focus is handled once by the host, only in a legal own-turn play/Practice window. Effects stay with the affected fighter through tags; finish source riders before KO replacement.",
       "example": "Target spends legal defensive Tempo: your Power becomes 3, while its normal Guard bonus remains.",
       "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
-      "artFile": "056-art-v1.png",
+      "artFile": "ddb-atk-core-056__art-v2.png",
       "reviewStatus": "Individually assessed v3 proposal; runtime adapter and match balance unverified",
       "sourceCategory": "Attack",
       "effectProgram": [
@@ -7106,7 +7106,7 @@
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "identityFooter": "COMBAT V3 PLAYTEST",
       "parentReviewPending": false,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "runtimeNotes": [
         "PROPOSED DATA ONLY: no Game integration is proved by importing this module. Replace the old effect registry entry, do not append to it. Normalize legal zones; separate Attack-card plays, action IDs and strike IDs; preserve fighter hooks and one normal Reversal.",
         "The adapter must serialize choices and continuations. Option costs are atomic; optional means a genuine choice. Children inherit the parent event and run in sequence, never register duplicate listeners. onPlay is after declaration costs and before Reactions; afterResolve on a Defense means its defended strike. Positive Focus here is bonus Focus, not printed Focus.",
@@ -7156,7 +7156,11 @@
         "triggerLabel": "ON PLAY / onDefenseDeclared",
         "limitLabel": "PER ACTUAL CARD PLAY"
       },
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "artAcceptance": "Compared directly with approved original: Bob's adult proportions, face/eyes, low hook-kick, lanyard, badge and dummy unchanged. One small tipped cup and pale-blue spill added at the dummy base; no new limbs or display stage.",
+      "artSource": "included image_gen edit",
+      "artVersion": "ddb-atk-core-056__art-v2.png"
     },
     {
       "id": "PF-A057",
@@ -7553,7 +7557,7 @@
       "ruling": "Check equipped Weapons after the Hit. Two applications still cap at 2 and never charge the current already-declared Attack. Paper Cut caps at 2. Each actual Attack-card play, including a normal Reversal, loses HP equal to current stacks and removes 1; continue only if conscious. Repeats do not retax. It expires at the affected controller's next-turn Hide. Use actual post-Barrier HP loss for Hit/Block. Defense Practice resolves no program. Normal Reversals retain the existing once/round, nonchaining allowance; this card never creates another. Direct/status HP loss bypasses Guard, Armor and Barrier and grants no Momentum. Repeated strikes are not new Attack plays. Costs are paid atomically before benefits; failed or declined costs grant nothing. Printed Focus is handled once by the host, only in a legal own-turn play/Practice window. Effects stay with the affected fighter through tags; finish source riders before KO replacement.",
       "example": "Hit a Weapon user: apply Paper Cut 2; its next Attack play loses 2 HP then consumes one stack.",
       "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
-      "artFile": "060-art-v1.png",
+      "artFile": "ddb-atk-core-060__art-v2.png",
       "reviewStatus": "Individually assessed v3 proposal; runtime adapter and match balance unverified",
       "sourceCategory": "Attack",
       "effectProgram": [
@@ -7590,7 +7594,7 @@
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "identityFooter": "COMBAT V3 PLAYTEST",
       "parentReviewPending": false,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "runtimeNotes": [
         "PROPOSED DATA ONLY: no Game integration is proved by importing this module. Replace the old effect registry entry, do not append to it. Normalize legal zones; separate Attack-card plays, action IDs and strike IDs; preserve fighter hooks and one normal Reversal.",
         "The adapter must serialize choices and continuations. Option costs are atomic; optional means a genuine choice. Children inherit the parent event and run in sequence, never register duplicate listeners. onPlay is after declaration costs and before Reactions; afterResolve on a Defense means its defended strike. Positive Focus here is bonus Focus, not printed Focus."
@@ -7638,7 +7642,11 @@
         "triggerLabel": "ON HIT",
         "limitLabel": "PER ACTUAL CARD PLAY"
       },
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "artAcceptance": "Compared directly with approved original: Bob's face, adult proportions, push-kick, doorway and paper dummy retained. A blank sharp door hanger with a small edge nick and a slim ruler sheath support Paper Cut and the equipped-Weapon condition. No blood, new characters or decorative stage.",
+      "artSource": "included image_gen edit",
+      "artVersion": "ddb-atk-core-060__art-v2.png"
     },
     {
       "id": "PF-A061",
@@ -7675,7 +7683,7 @@
       "ruling": "Only own Yell offers the choice. Cards stay in hand but cannot pay other costs during combat. Each later play is a separate legal Attack. Use actual post-Barrier HP loss for Hit/Block. Defense Practice resolves no program. Normal Reversals retain the existing once/round, nonchaining allowance; this card never creates another. Direct/status HP loss bypasses Guard, Armor and Barrier and grants no Momentum. Repeated strikes are not new Attack plays. Costs are paid atomically before benefits; failed or declined costs grant nothing. Printed Focus is handled once by the host, only in a legal own-turn play/Practice window. Effects stay with the affected fighter through tags; finish source riders before KO replacement.",
       "example": "Reveal two kicks, use Power 4, then release them after combat; playing either later follows normal rules.",
       "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
-      "artFile": "061-art-v1.png",
+      "artFile": "ddb-atk-core-061__retained-art-v1.png",
       "reviewStatus": "Individually assessed v3 proposal; runtime adapter and match balance unverified",
       "sourceCategory": "Attack",
       "effectProgram": [
@@ -7733,7 +7741,7 @@
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "identityFooter": "COMBAT V3 PLAYTEST",
       "parentReviewPending": false,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "runtimeNotes": [
         "PROPOSED DATA ONLY: no Game integration is proved by importing this module. Replace the old effect registry entry, do not append to it. Normalize legal zones; separate Attack-card plays, action IDs and strike IDs; preserve fighter hooks and one normal Reversal.",
         "The adapter must serialize choices and continuations. Option costs are atomic; optional means a genuine choice. Children inherit the parent event and run in sequence, never register duplicate listeners. onPlay is after declaration costs and before Reactions; afterResolve on a Defense means its defended strike. Positive Focus here is bonus Focus, not printed Focus.",
@@ -7783,7 +7791,11 @@
         "triggerLabel": "ON PLAY",
         "limitLabel": "PER ACTUAL CARD PLAY"
       },
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": true,
+      "artAcceptance": "Viewed against the current rules: Alice makes one Mid punch, two separate blank envelopes are reserved above the route, and the inbox/dummy remain. The illustration already expresses the reserved-Attack condition without free plays. Approved established proportions, eyes, palette, folds and alpha retained.",
+      "artSource": "reviewed existing illustration retained; no generation",
+      "artVersion": "ddb-atk-core-061__retained-art-v1.png"
     },
     {
       "id": "PF-A062",
@@ -8270,7 +8282,7 @@
       "ruling": "Reveal all cards actually milled. No reshuffle extends the mill; bonuses use their types, not tags on this source. Use actual post-Barrier HP loss for Hit/Block. Defense Practice resolves no program. Normal Reversals retain the existing once/round, nonchaining allowance; this card never creates another. Direct/status HP loss bypasses Guard, Armor and Barrier and grants no Momentum. Repeated strikes are not new Attack plays. Costs are paid atomically before benefits; failed or declined costs grant nothing. Printed Focus is handled once by the host, only in a legal own-turn play/Practice window. Effects stay with the affected fighter through tags; finish source riders before KO replacement.",
       "example": "Mill two Attacks and Junk: gain +2 Power and apply Scorch 1.",
       "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
-      "artFile": "065-art-v1.png",
+      "artFile": "ddb-atk-core-065__art-v2.png",
       "reviewStatus": "Individually assessed v3 proposal; runtime adapter and match balance unverified",
       "sourceCategory": "Attack",
       "effectProgram": [
@@ -8307,7 +8319,7 @@
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "identityFooter": "COMBAT V3 PLAYTEST",
       "parentReviewPending": false,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "runtimeNotes": [
         "PROPOSED DATA ONLY: no Game integration is proved by importing this module. Replace the old effect registry entry, do not append to it. Normalize legal zones; separate Attack-card plays, action IDs and strike IDs; preserve fighter hooks and one normal Reversal.",
         "The adapter must serialize choices and continuations. Option costs are atomic; optional means a genuine choice. Children inherit the parent event and run in sequence, never register duplicate listeners. onPlay is after declaration costs and before Reactions; afterResolve on a Defense means its defended strike. Positive Focus here is bonus Focus, not printed Focus.",
@@ -8357,7 +8369,11 @@
         "triggerLabel": "ON PLAY",
         "limitLabel": "PER ACTUAL CARD PLAY"
       },
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "artAcceptance": "Compared directly with approved original: Alice's face, adult proportions, round-kick pose, angular teal/ivory gi, three flying sheets, dummy and tray retained. Only the lowest airborne sheet has a small singed corner for the conditional Scorch. Transparent background, no extra figures, frame or toy proportions.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-atk-core-065__art-v2.png"
     },
     {
       "id": "PF-A066",
@@ -8507,7 +8523,7 @@
       "ruling": "Neither branch changes damage already resolved. Only the selected Armor instance changes zones, not its stats or other text. Laminate has one token: Speed -2 (floor 0); the next legal Attack declaration suffers -2 first-strike Power and consumes it. Alternatively an actual Hit tears it for +1 pre-cap damage. Explicit removal gives no tear. Reapply only after the next Honor following removal; expiry is the affected controller's next-turn Hide. Use actual post-Barrier HP loss for Hit/Block. Defense Practice resolves no program. Normal Reversals retain the existing once/round, nonchaining allowance; this card never creates another. Direct/status HP loss bypasses Guard, Armor and Barrier and grants no Momentum. Repeated strikes are not new Attack plays. Costs are paid atomically before benefits; failed or declined costs grant nothing. Printed Focus is handled once by the host, only in a legal own-turn play/Practice window. Effects stay with the affected fighter through tags; finish source riders before KO replacement.",
       "example": "After a Block, seal with Laminate if eligible; after a Hit, move a High panel to Mid to open High for later.",
       "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
-      "artFile": "067-art-v1.png",
+      "artFile": "ddb-atk-core-067__art-v2.png",
       "reviewStatus": "Individually assessed v3 proposal; runtime adapter and match balance unverified",
       "sourceCategory": "Attack",
       "effectProgram": [
@@ -8566,7 +8582,7 @@
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "identityFooter": "COMBAT V3 PLAYTEST",
       "parentReviewPending": false,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "runtimeNotes": [
         "PROPOSED DATA ONLY: no Game integration is proved by importing this module. Replace the old effect registry entry, do not append to it. Normalize legal zones; separate Attack-card plays, action IDs and strike IDs; preserve fighter hooks and one normal Reversal.",
         "The adapter must serialize choices and continuations. Option costs are atomic; optional means a genuine choice. Children inherit the parent event and run in sequence, never register duplicate listeners. onPlay is after declaration costs and before Reactions; afterResolve on a Defense means its defended strike. Positive Focus here is bonus Focus, not printed Focus.",
@@ -8616,7 +8632,11 @@
         "triggerLabel": "AFTER RESOLUTION",
         "limitLabel": "PER ACTUAL CARD PLAY"
       },
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "artAcceptance": "Compared with approved source: exact Bob face, adult scale, outfit, side-kick and dummy composition retained. One small clear curled laminate corner added to the single rotated torso page; no second armor panel or decorative backdrop. Matches the current Laminate/armor-page choice.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-atk-core-067__art-v2.png"
     },
     {
       "id": "PF-A068",
@@ -8653,7 +8673,7 @@
       "ruling": "The draw is bonus card value from a real legal spend. Rush refresh preserves its pending/consumed draw state and cannot reorder initiative. Rush Order has one token: Speed +2 and one draw at the next Initiate beginning after application. Same-token refresh never requeues a consumed draw. Removing it loses its Speed and any pending draw. Expiry is the controller's next-turn Hide; initiative and spent Tempo never reset. Use actual post-Barrier HP loss for Hit/Block. Defense Practice resolves no program. Normal Reversals retain the existing once/round, nonchaining allowance; this card never creates another. Direct/status HP loss bypasses Guard, Armor and Barrier and grants no Momentum. Repeated strikes are not new Attack plays. Costs are paid atomically before benefits; failed or declined costs grant nothing. Printed Focus is handled once by the host, only in a legal own-turn play/Practice window. Effects stay with the affected fighter through tags; finish source riders before KO replacement.",
       "example": "Spend legal Tempo, resolve the kick, gain Rush and draw one; its next-Initiate draw remains a separate single pending delivery.",
       "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
-      "artFile": "068-art-v1.png",
+      "artFile": "ddb-atk-core-068__art-v2.png",
       "reviewStatus": "Individually assessed v3 proposal; runtime adapter and match balance unverified",
       "sourceCategory": "Attack",
       "effectProgram": [
@@ -8688,7 +8708,7 @@
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "identityFooter": "COMBAT V3 PLAYTEST",
       "parentReviewPending": false,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "runtimeNotes": [
         "PROPOSED DATA ONLY: no Game integration is proved by importing this module. Replace the old effect registry entry, do not append to it. Normalize legal zones; separate Attack-card plays, action IDs and strike IDs; preserve fighter hooks and one normal Reversal.",
         "The adapter must serialize choices and continuations. Option costs are atomic; optional means a genuine choice. Children inherit the parent event and run in sequence, never register duplicate listeners. onPlay is after declaration costs and before Reactions; afterResolve on a Defense means its defended strike. Positive Focus here is bonus Focus, not printed Focus.",
@@ -8738,7 +8758,11 @@
         "triggerLabel": "AFTER RESOLUTION",
         "limitLabel": "ONE TEMPO DRAW / TURN"
       },
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "artAcceptance": "Compared with approved original: Alice's adult face, eyes, curl silhouette, stance, kick, outfit, turnstile and dummy retained. Added only a small clipped blank envelope and spent brass-colored wooden bead. Strong folded-paper geometry and transparent surroundings match the style lock.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-atk-core-068__art-v2.png"
     },
     {
       "id": "PF-A069",
@@ -8774,7 +8798,7 @@
       "ruling": "Offer before zone validation so removing Stapled can enable High. Removing Laminate still starts its reapply lock. No generic free cleanse. Use actual post-Barrier HP loss for Hit/Block. Defense Practice resolves no program. Normal Reversals retain the existing once/round, nonchaining allowance; this card never creates another. Direct/status HP loss bypasses Guard, Armor and Barrier and grants no Momentum. Repeated strikes are not new Attack plays. Costs are paid atomically before benefits; failed or declined costs grant nothing. Printed Focus is handled once by the host, only in a legal own-turn play/Practice window. Effects stay with the affected fighter through tags; finish source riders before KO replacement.",
       "example": "Remove a Low-recorded Stapled token before declaration, then legally declare this High at Power 4.",
       "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
-      "artFile": "069-art-v1.png",
+      "artFile": "ddb-atk-core-069__art-v2.png",
       "reviewStatus": "Individually assessed v3 proposal; runtime adapter and match balance unverified",
       "sourceCategory": "Attack",
       "effectProgram": [
@@ -8828,7 +8852,7 @@
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "identityFooter": "COMBAT V3 PLAYTEST",
       "parentReviewPending": false,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "runtimeNotes": [
         "PROPOSED DATA ONLY: no Game integration is proved by importing this module. Replace the old effect registry entry, do not append to it. Normalize legal zones; separate Attack-card plays, action IDs and strike IDs; preserve fighter hooks and one normal Reversal.",
         "The adapter must serialize choices and continuations. Option costs are atomic; optional means a genuine choice. Children inherit the parent event and run in sequence, never register duplicate listeners. onPlay is after declaration costs and before Reactions; afterResolve on a Defense means its defended strike. Positive Focus here is bonus Focus, not printed Focus.",
@@ -8878,7 +8902,11 @@
         "triggerLabel": "ON PLAY",
         "limitLabel": "PER ACTUAL CARD PLAY"
       },
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "artAcceptance": "Compared to the approved source: Bob's adult face, uppercut, staple remover, own cuff staple, released staple and dummy retained. Replaced only the electrical-looking bolt with three ivory paper motion ticks. The self-cleanse technique no longer suggests a removed electrical status.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-atk-core-069__art-v2.png"
     },
     {
       "id": "PF-A070",
@@ -9321,7 +9349,7 @@
       "ruling": "Offer the draw choice only on actual Hit. Paying does not bypass Laminate eligibility, and failure to apply Laminate never refunds the removed spill. Wet Floor has one token: Speed -2 and Character DEF -1 (each floor 0), never Armor/Guard reduction or initiative reordering. It expires at the affected controller's next-turn Hide. Laminate has one token: Speed -2 (floor 0); the next legal Attack declaration suffers -2 first-strike Power and consumes it. Alternatively an actual Hit tears it for +1 pre-cap damage. Explicit removal gives no tear. Reapply only after the next Honor following removal; expiry is the affected controller's next-turn Hide. Use actual post-Barrier HP loss for Hit/Block. Defense Practice resolves no program. Normal Reversals retain the existing once/round, nonchaining allowance; this card never creates another. Direct/status HP loss bypasses Guard, Armor and Barrier and grants no Momentum. Repeated strikes are not new Attack plays. Costs are paid atomically before benefits; failed or declined costs grant nothing. Printed Focus is handled once by the host, only in a legal own-turn play/Practice window. Effects stay with the affected fighter through tags; finish source riders before KO replacement.",
       "example": "Hit a wet target, remove Wet Floor and draw one, then apply Laminate if unlocked.",
       "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
-      "artFile": "p002-art-v1.png",
+      "artFile": "ddb-atk-ppr-002__art-v2.png",
       "reviewStatus": "Individually assessed v3 proposal; runtime adapter and match balance unverified",
       "sourceCategory": "Attack",
       "effectProgram": [
@@ -9387,7 +9415,7 @@
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "identityFooter": "COMBAT V3 PLAYTEST",
       "parentReviewPending": false,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "runtimeNotes": [
         "PROPOSED DATA ONLY: no Game integration is proved by importing this module. Replace the old effect registry entry, do not append to it. Normalize legal zones; separate Attack-card plays, action IDs and strike IDs; preserve fighter hooks and one normal Reversal.",
         "The adapter must serialize choices and continuations. Option costs are atomic; optional means a genuine choice. Children inherit the parent event and run in sequence, never register duplicate listeners. onPlay is after declaration costs and before Reactions; afterResolve on a Defense means its defended strike. Positive Focus here is bonus Focus, not printed Focus."
@@ -9436,7 +9464,11 @@
         "triggerLabel": "AFTER RESOLUTION",
         "limitLabel": "ONE SPILL DRAW / TURN"
       },
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "artAcceptance": "Compared to the approved source: Bob's adult face, kick, transparent wrapping, cabinet and dummy unchanged. A single blank folded receipt touches the existing small blue spill, communicating the optional Wet Floor cleanup. No extra character, stage or limb; source paper/felt style retained.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-atk-ppr-002__art-v2.png"
     },
     {
       "id": "PF-AP003",
@@ -9606,7 +9638,7 @@
       "ruling": "Snapshot the prior Block before the present strike; this Attack cannot qualify itself. Never cancel a card or alter bonus Focus. Denied has one token. The next positive printed Focus gain on the affected player's own turn is reduced by 1 (floor 0), then consumed; bonus Focus is unaffected. It expires at that controller's next-turn Hide and never cancels a play. Use actual post-Barrier HP loss for Hit/Block. Defense Practice resolves no program. Normal Reversals retain the existing once/round, nonchaining allowance; this card never creates another. Direct/status HP loss bypasses Guard, Armor and Barrier and grants no Momentum. Repeated strikes are not new Attack plays. Costs are paid atomically before benefits; failed or declined costs grant nothing. Printed Focus is handled once by the host, only in a legal own-turn play/Practice window. Effects stay with the affected fighter through tags; finish source riders before KO replacement.",
       "example": "A prior Block makes this Power 3. After combat apply Denied, whose next qualifying printed gain of 2 becomes 1.",
       "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
-      "artFile": "p004-art-v1.png",
+      "artFile": "ddb-atk-ppr-004__retained-art-v1.png",
       "reviewStatus": "Individually assessed v3 proposal; runtime adapter and match balance unverified",
       "sourceCategory": "Attack",
       "effectProgram": [
@@ -9641,7 +9673,7 @@
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "identityFooter": "COMBAT V3 PLAYTEST",
       "parentReviewPending": false,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "runtimeNotes": [
         "PROPOSED DATA ONLY: no Game integration is proved by importing this module. Replace the old effect registry entry, do not append to it. Normalize legal zones; separate Attack-card plays, action IDs and strike IDs; preserve fighter hooks and one normal Reversal.",
         "The adapter must serialize choices and continuations. Option costs are atomic; optional means a genuine choice. Children inherit the parent event and run in sequence, never register duplicate listeners. onPlay is after declaration costs and before Reactions; afterResolve on a Defense means its defended strike. Positive Focus here is bonus Focus, not printed Focus.",
@@ -9690,7 +9722,11 @@
         "triggerLabel": "ON PLAY / AFTER RESOLUTION",
         "limitLabel": "PER ACTUAL CARD PLAY"
       },
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": true,
+      "artAcceptance": "Viewed against completed rules and approved cast: Bob submits one blank envelope while Alice holds the defensive folder; stamp and prior rejected paper communicate Denied and the previous-Block condition. Faces, adult proportions, folds, strong soft shadows and clean alpha preserved. No extra play or obsolete status is depicted.",
+      "artSource": "reviewed existing illustration retained; no generation",
+      "artVersion": "ddb-atk-ppr-004__retained-art-v1.png"
     },
     {
       "id": "PF-AP005",
@@ -9726,7 +9762,7 @@
       "ruling": "Paper Cut arrives after current resolution. Bottoming before drawing is an atomic cost and gives no net card gain. Paper Cut caps at 2. Each actual Attack-card play, including a normal Reversal, loses HP equal to current stacks and removes 1; continue only if conscious. Repeats do not retax. It expires at the affected controller's next-turn Hide. Use actual post-Barrier HP loss for Hit/Block. Defense Practice resolves no program. Normal Reversals retain the existing once/round, nonchaining allowance; this card never creates another. Direct/status HP loss bypasses Guard, Armor and Barrier and grants no Momentum. Repeated strikes are not new Attack plays. Costs are paid atomically before benefits; failed or declined costs grant nothing. Printed Focus is handled once by the host, only in a legal own-turn play/Practice window. Effects stay with the affected fighter through tags; finish source riders before KO replacement.",
       "example": "First-play Hit: apply Paper Cut 1, bottom a spare card and draw one.",
       "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
-      "artFile": "p005-art-v1.png",
+      "artFile": "ddb-atk-ppr-005__art-v2.png",
       "reviewStatus": "Individually assessed v3 proposal; runtime adapter and match balance unverified",
       "sourceCategory": "Attack",
       "effectProgram": [
@@ -9794,7 +9830,7 @@
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "identityFooter": "COMBAT V3 PLAYTEST",
       "parentReviewPending": false,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "runtimeNotes": [
         "PROPOSED DATA ONLY: no Game integration is proved by importing this module. Replace the old effect registry entry, do not append to it. Normalize legal zones; separate Attack-card plays, action IDs and strike IDs; preserve fighter hooks and one normal Reversal.",
         "The adapter must serialize choices and continuations. Option costs are atomic; optional means a genuine choice. Children inherit the parent event and run in sequence, never register duplicate listeners. onPlay is after declaration costs and before Reactions; afterResolve on a Defense means its defended strike. Positive Focus here is bonus Focus, not printed Focus."
@@ -9842,7 +9878,11 @@
         "triggerLabel": "AFTER RESOLUTION",
         "limitLabel": "PER ACTUAL CARD PLAY"
       },
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "artAcceptance": "Compared with the approved source: Alice's adult face, paper folds, memo-edge strike and dummy preserved. Two small trays and a spare blank note add the conditional hand exchange, without new limbs or a different pose.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-atk-ppr-005__art-v2.png"
     },
     {
       "id": "PF-AP006",
@@ -10029,7 +10069,7 @@
       "ruling": "External exhaustion creates no natural item-use wear. Existing Gear passives, legal plays and unused Tempo remain intact. Denied has one token. The next positive printed Focus gain on the affected player's own turn is reduced by 1 (floor 0), then consumed; bonus Focus is unaffected. It expires at that controller's next-turn Hide and never cancels a play. Use actual post-Barrier HP loss for Hit/Block. Defense Practice resolves no program. Normal Reversals retain the existing once/round, nonchaining allowance; this card never creates another. Direct/status HP loss bypasses Guard, Armor and Barrier and grants no Momentum. Repeated strikes are not new Attack plays. Costs are paid atomically before benefits; failed or declined costs grant nothing. Printed Focus is handled once by the host, only in a legal own-turn play/Practice window. Effects stay with the affected fighter through tags; finish source riders before KO replacement.",
       "example": "Exhaust the target's ready holster. If the Mid strike Hits, give Denied; otherwise only the exhaustion remains.",
       "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
-      "artFile": "p007-art-v1.png",
+      "artFile": "ddb-atk-ppr-007__art-v3.png",
       "reviewStatus": "Individually assessed v3 proposal; runtime adapter and match balance unverified",
       "sourceCategory": "Attack",
       "effectProgram": [
@@ -10067,7 +10107,7 @@
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "identityFooter": "COMBAT V3 PLAYTEST",
       "parentReviewPending": false,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "runtimeNotes": [
         "PROPOSED DATA ONLY: no Game integration is proved by importing this module. Replace the old effect registry entry, do not append to it. Normalize legal zones; separate Attack-card plays, action IDs and strike IDs; preserve fighter hooks and one normal Reversal.",
         "The adapter must serialize choices and continuations. Option costs are atomic; optional means a genuine choice. Children inherit the parent event and run in sequence, never register duplicate listeners. onPlay is after declaration costs and before Reactions; afterResolve on a Defense means its defended strike. Positive Focus here is bonus Focus, not printed Focus.",
@@ -10117,7 +10157,11 @@
         "triggerLabel": "ON PLAY / ON HIT",
         "limitLabel": "PER ACTUAL CARD PLAY"
       },
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "artAcceptance": "Compared with the approved original and held v2: clean empty alpha restored above and around the dummy, with no gray background strip. Alice, pose, folds, dummy and copier preserved. Ivory physical motion ticks replace the bolt; one blank clipped rejection slip is added. Accepted v3; v2 remains held.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-atk-ppr-007__art-v3.png"
     },
     {
       "id": "PF-AP008",
@@ -10279,7 +10323,7 @@
       "ruling": "Do not offer the paid option when already at cap. Vulnerability only adds damage to a later positive pre-Barrier strike and consumes on actual Hit. Crumpled caps at 2. A strike with positive pre-Barrier damage gains +1 per stack before the strike cap and Barrier; consume all only on an actual Hit. It never reduces Guard. Expiry is the affected controller's next-turn Hide. Use actual post-Barrier HP loss for Hit/Block. Defense Practice resolves no program. Normal Reversals retain the existing once/round, nonchaining allowance; this card never creates another. Direct/status HP loss bypasses Guard, Armor and Barrier and grants no Momentum. Repeated strikes are not new Attack plays. Costs are paid atomically before benefits; failed or declined costs grant nothing. Printed Focus is handled once by the host, only in a legal own-turn play/Practice window. Effects stay with the affected fighter through tags; finish source riders before KO replacement.",
       "example": "After a Block, apply Crumpled 1; discard one spare card to reach Crumpled 2.",
       "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
-      "artFile": "p009-art-v1.png",
+      "artFile": "ddb-atk-ppr-009__retained-art-v1.png",
       "reviewStatus": "Individually assessed v3 proposal; runtime adapter and match balance unverified",
       "sourceCategory": "Attack",
       "effectProgram": [
@@ -10344,7 +10388,7 @@
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "identityFooter": "COMBAT V3 PLAYTEST",
       "parentReviewPending": false,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "runtimeNotes": [
         "PROPOSED DATA ONLY: no Game integration is proved by importing this module. Replace the old effect registry entry, do not append to it. Normalize legal zones; separate Attack-card plays, action IDs and strike IDs; preserve fighter hooks and one normal Reversal.",
         "The adapter must serialize choices and continuations. Option costs are atomic; optional means a genuine choice. Children inherit the parent event and run in sequence, never register duplicate listeners. onPlay is after declaration costs and before Reactions; afterResolve on a Defense means its defended strike. Positive Focus here is bonus Focus, not printed Focus."
@@ -10392,7 +10436,11 @@
         "triggerLabel": "AFTER RESOLUTION",
         "limitLabel": "PER ACTUAL CARD PLAY"
       },
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": true,
+      "artAcceptance": "Viewed against complete current mechanics: one low-kick impact and broad dummy crease, with one clearly separate spare sheet in hand. Correct Alice identity, adult proportions, iris eyes, angular gi, dummy and transparent background. No obsolete term or extra attack is pictured.",
+      "artSource": "reviewed existing illustration retained; no generation",
+      "artVersion": "ddb-atk-ppr-009__retained-art-v1.png"
     },
     {
       "id": "PF-AP010",
@@ -10429,7 +10477,7 @@
       "ruling": "Check Hit after current damage; the deferred cut is conditional on this paid strike. Never retain removed vulnerability in the damage formula. Crumpled caps at 2. A strike with positive pre-Barrier damage gains +1 per stack before the strike cap and Barrier; consume all only on an actual Hit. It never reduces Guard. Expiry is the affected controller's next-turn Hide. Paper Cut caps at 2. Each actual Attack-card play, including a normal Reversal, loses HP equal to current stacks and removes 1; continue only if conscious. Repeats do not retax. It expires at the affected controller's next-turn Hide. Use actual post-Barrier HP loss for Hit/Block. Defense Practice resolves no program. Normal Reversals retain the existing once/round, nonchaining allowance; this card never creates another. Direct/status HP loss bypasses Guard, Armor and Barrier and grants no Momentum. Repeated strikes are not new Attack plays. Costs are paid atomically before benefits; failed or declined costs grant nothing. Printed Focus is handled once by the host, only in a legal own-turn play/Practice window. Effects stay with the affected fighter through tags; finish source riders before KO replacement.",
       "example": "Remove Crumpled 2: Power becomes 6; if it Hits apply Paper Cut 1, with no extra +2 vulnerability.",
       "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
-      "artFile": "p010-art-v1.png",
+      "artFile": "ddb-atk-ppr-010__art-v2.png",
       "reviewStatus": "Individually assessed v3 proposal; runtime adapter and match balance unverified",
       "sourceCategory": "Attack",
       "effectProgram": [
@@ -10527,7 +10575,7 @@
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "identityFooter": "COMBAT V3 PLAYTEST",
       "parentReviewPending": false,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "runtimeNotes": [
         "PROPOSED DATA ONLY: no Game integration is proved by importing this module. Replace the old effect registry entry, do not append to it. Normalize legal zones; separate Attack-card plays, action IDs and strike IDs; preserve fighter hooks and one normal Reversal.",
         "The adapter must serialize choices and continuations. Option costs are atomic; optional means a genuine choice. Children inherit the parent event and run in sequence, never register duplicate listeners. onPlay is after declaration costs and before Reactions; afterResolve on a Defense means its defended strike. Positive Focus here is bonus Focus, not printed Focus."
@@ -10576,7 +10624,11 @@
         "triggerLabel": "ON PLAY",
         "limitLabel": "PER ACTUAL CARD PLAY"
       },
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "artAcceptance": "Compared with approved original: Bob's adult face, exact punch pose, absurd glove, costume and shredded dummy preserved. Only the wastebasket becomes a compact office shredder with two creased sheets and paper offcuts. Tactile folded geometry, heavy contact shadows and alpha retained.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-atk-ppr-010__art-v2.png"
     },
     {
       "id": "PF-AP011",
@@ -10613,7 +10665,7 @@
       "ruling": "The reveal reserves but does not play or discard the card. Use printed Focus Value, not purchase cost, and apply ink even if Blocked. Ink Blot caps at 3. At each Honor lose HP equal to current stacks, then remove 1 stack. It has no healing penalty and no next-turn expiry; only consumption/explicit removal clears it. Use actual post-Barrier HP loss for Hit/Block. Defense Practice resolves no program. Normal Reversals retain the existing once/round, nonchaining allowance; this card never creates another. Direct/status HP loss bypasses Guard, Armor and Barrier and grants no Momentum. Repeated strikes are not new Attack plays. Costs are paid atomically before benefits; failed or declined costs grant nothing. Printed Focus is handled once by the host, only in a legal own-turn play/Practice window. Effects stay with the affected fighter through tags; finish source riders before KO replacement.",
       "example": "Reveal a card actually drawn this Yell with Focus 1: Power becomes 2 and ink arrives after combat.",
       "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
-      "artFile": "p011-art-v1.png",
+      "artFile": "ddb-atk-ppr-011__art-v2.png",
       "reviewStatus": "Individually assessed v3 proposal; runtime adapter and match balance unverified",
       "sourceCategory": "Attack",
       "effectProgram": [
@@ -10676,7 +10728,7 @@
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "identityFooter": "COMBAT V3 PLAYTEST",
       "parentReviewPending": false,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "runtimeNotes": [
         "PROPOSED DATA ONLY: no Game integration is proved by importing this module. Replace the old effect registry entry, do not append to it. Normalize legal zones; separate Attack-card plays, action IDs and strike IDs; preserve fighter hooks and one normal Reversal.",
         "The adapter must serialize choices and continuations. Option costs are atomic; optional means a genuine choice. Children inherit the parent event and run in sequence, never register duplicate listeners. onPlay is after declaration costs and before Reactions; afterResolve on a Defense means its defended strike. Positive Focus here is bonus Focus, not printed Focus.",
@@ -10727,7 +10779,11 @@
         "triggerLabel": "ON PLAY",
         "limitLabel": "PER ACTUAL CARD PLAY"
       },
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "artAcceptance": "Compared with approved original: Alice/Bob adult identities, original note reveal, poses and clothing preserved. One visible charcoal ink spot added to Bob's raised red cuff; the cited card remains in Alice's hand. Clean transparent background and paper/felt material rendering.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-atk-ppr-011__art-v2.png"
     },
     {
       "id": "PF-AP012",
@@ -10762,7 +10818,7 @@
       "ruling": "Move only ordinary discard cards, never destroyed cards or Scrap. Branches use that exact instance; no condition reset applies to equipment. Use actual post-Barrier HP loss for Hit/Block. Defense Practice resolves no program. Normal Reversals retain the existing once/round, nonchaining allowance; this card never creates another. Direct/status HP loss bypasses Guard, Armor and Barrier and grants no Momentum. Repeated strikes are not new Attack plays. Costs are paid atomically before benefits; failed or declined costs grant nothing. Printed Focus is handled once by the host, only in a legal own-turn play/Practice window. Effects stay with the affected fighter through tags; finish source riders before KO replacement.",
       "example": "Bottom a Defense: gain +1 Power and optionally remove one Ink stack; bottom Junk instead for normal Flow.",
       "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
-      "artFile": "p012-art-v1.png",
+      "artFile": "ddb-atk-ppr-012__art-v2.png",
       "reviewStatus": "Individually assessed v3 proposal; runtime adapter and match balance unverified",
       "sourceCategory": "Attack",
       "effectProgram": [
@@ -10830,7 +10886,7 @@
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "identityFooter": "COMBAT V3 PLAYTEST",
       "parentReviewPending": false,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "runtimeNotes": [
         "PROPOSED DATA ONLY: no Game integration is proved by importing this module. Replace the old effect registry entry, do not append to it. Normalize legal zones; separate Attack-card plays, action IDs and strike IDs; preserve fighter hooks and one normal Reversal.",
         "The adapter must serialize choices and continuations. Option costs are atomic; optional means a genuine choice. Children inherit the parent event and run in sequence, never register duplicate listeners. onPlay is after declaration costs and before Reactions; afterResolve on a Defense means its defended strike. Positive Focus here is bonus Focus, not printed Focus.",
@@ -10879,7 +10935,11 @@
         "triggerLabel": "ON PLAY",
         "limitLabel": "SHARED ONCE / TURN"
       },
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "artAcceptance": "Compared with approved original: Bob's adult face, body, exact recycle-kick pose, existing bin, paper stacks and crumpled paper retained. A small blue guard sheet at his forward sleeve supplies the Defense/cleanse cue; no extra hand or figure. Main discard-recycling action and clean alpha remain.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-atk-ppr-012__art-v2.png"
     },
     {
       "id": "PF-BA001",
@@ -39969,10 +40029,10 @@
       "ruling": "The Defense paid must be another actual card in hand. Returning this is retrieval, not draw. Keep the player+catalog return allowance even if this changes zones. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
       "example": "Block, clear one of your two Ink stacks, then bottom a spare Defense and return this. A second Block can cleanse again but cannot return this again that turn.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "005-art-v1.png",
+      "artFile": "ddb-def-core-005__art-v2.png",
       "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
       "sourceCategory": "Defense",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "mechanicsReviewPending": false,
       "effectProgram": [
@@ -40006,7 +40066,12 @@
       "parentReviewPending": false,
       "runtimeNotes": [
         "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-      ]
+      ],
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed against original: Alice's wing-arm block, Bob's glove, adult faces, two-hand anatomy and filing-tray action preserved. One tiny peel-back patch at the carbon-paper wing carries ink away from her sleeve, supporting self cleanse. Style and transparent surroundings retained.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-def-core-005__art-v2.png"
     },
     {
       "id": "PF-D006",
@@ -40097,10 +40162,10 @@
       "ruling": "Use actual HP loss from this defended strike, not unprevented Power or later direct damage. Resolve once even if the Attack has repeated strikes. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
       "example": "Take exactly one HP after Barrier, draw two and discard one, then ink the attacker once. A Block or two-damage Hit triggers nothing.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "007-art-v1.png",
+      "artFile": "ddb-def-core-007__art-v2.png",
       "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
       "sourceCategory": "Defense",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "mechanicsReviewPending": false,
       "effectProgram": [
@@ -40139,7 +40204,12 @@
       "parentReviewPending": false,
       "runtimeNotes": [
         "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-      ]
+      ],
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed against original: measured flinch, shoulder star, compass, calculation sheet and exact adult cast retained. One ink blot on the attacker's glove band communicates retaliation after the small hit. No new pose, limb or background.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-def-core-007__art-v2.png"
     },
     {
       "id": "PF-D008",
@@ -40468,10 +40538,10 @@
       "ruling": "The spill does not depend on paying the optional Junk cost. Wet Floor changes Speed and Character DEF only; it does not affect this already-resolved strike, Armor or Guard. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
       "example": "Block a Low strike, spill the attacker into Wet Floor, then discard one Bad Habit to draw one replacement.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "013-art-v1.png",
+      "artFile": "ddb-def-core-013__art-v2.png",
       "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
       "sourceCategory": "Defense",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "mechanicsReviewPending": false,
       "effectProgram": [
@@ -40497,7 +40567,12 @@
       "parentReviewPending": false,
       "runtimeNotes": [
         "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-      ]
+      ],
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Compared to original: exact adult cast, downward block, low kick and desk paper exchange preserved. One small tipped cup and blue spill added under the attacker's planted foot for Wet Floor. Two hands per performer, no broad new scene or background.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-def-core-013__art-v2.png"
     },
     {
       "id": "PF-D014",
@@ -40592,10 +40667,10 @@
       "ruling": "Require the opponent’s real token before paying. Removing it cannot undo an already-taken draw or spent Tempo. Do not reorder initiative. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
       "example": "Block a rushed attacker and discard a card. Their unused extra draw is cancelled; you gain your own Rush Order token. If you already had one, it merely refreshes.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "015-art-v1.png",
+      "artFile": "ddb-def-core-015__art-v2.png",
       "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
       "sourceCategory": "Defense",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "mechanicsReviewPending": false,
       "effectProgram": [
@@ -40615,7 +40690,12 @@
       "parentReviewPending": false,
       "runtimeNotes": [
         "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-      ]
+      ],
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Compared to original: faces, adult scale, pivot, Bob and wheeled table retained. Corrected source's stray chest palm, leaving Alice with exactly two arms/hands: outstretched left and right on tabletop. One blank express envelope between existing arrow tabs supports the Rush Order transfer.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-def-core-015__art-v2.png"
     },
     {
       "id": "PF-D016",
@@ -40706,10 +40786,10 @@
       "ruling": "The item use qualifies for hidden quality wear once this Attack action finishes. Check Laminate’s reapplication lock; a failed application never refunds the paid use. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
       "example": "Exhaust a ready shield for Guard four. On a Block, sleeve the attacker in Laminate; their next Attack has the normal first-strike penalty.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "017-art-v1.png",
+      "artFile": "ddb-def-core-017__art-v2.png",
       "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
       "sourceCategory": "Defense",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "mechanicsReviewPending": false,
       "effectProgram": [
@@ -40747,7 +40827,12 @@
       "parentReviewPending": false,
       "runtimeNotes": [
         "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-      ]
+      ],
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Compared with original: two-panel screen, loose folder, exact adult cast and blocking pose unchanged. One clear curled laminate sleeve wraps the attacker's padded glove. Transparent, no added hand or scenery.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-def-core-017__art-v2.png"
     },
     {
       "id": "PF-D018",
@@ -40838,10 +40923,10 @@
       "ruling": "Do not reshuffle to reach three cards. Selection may take zero. The poison is applied even if no Defense is found. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
       "example": "Block, ink the attacker, then reveal Defense, Attack and Junk. Take the Defense and bottom the other two. This retrieval triggers no draw ability.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "019-art-v1.png",
+      "artFile": "ddb-def-core-019__art-v2.png",
       "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
       "sourceCategory": "Defense",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "mechanicsReviewPending": false,
       "effectProgram": [
@@ -40874,7 +40959,12 @@
       "parentReviewPending": false,
       "runtimeNotes": [
         "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-      ]
+      ],
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Compared with original: exact receipt parry, three fanned receipts, blue paper plane and adult cast retained. One charcoal ink blot on the attacker's red cuff supplies the new poison application cue; no change to hands, pose or background.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-def-core-019__art-v2.png"
     },
     {
       "id": "PF-D020",
@@ -41203,10 +41293,10 @@
       "ruling": "Only an actual destruction earns the cut. This inspection neither draws nor reshuffles and cannot reach Scrap. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
       "example": "Block and inspect a Bad Habit above two Attacks. Destroy the Junk, apply one Paper Cut, and preserve the Attacks’ relative order.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "025-art-v1.png",
+      "artFile": "ddb-def-core-025__art-v2.png",
       "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
       "sourceCategory": "Defense",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "mechanicsReviewPending": false,
       "effectProgram": [
@@ -41233,7 +41323,12 @@
       "parentReviewPending": false,
       "runtimeNotes": [
         "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-      ]
+      ],
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed against original: Bob's safe flat letter opener, crumpled Junk, three desk sheets, exact adult cast and hands retained. A tiny nicked ivory tag on Alice's raised sleeve adds the Paper Cut cue without skin injury or a changed pose.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-def-core-025__art-v2.png"
     },
     {
       "id": "PF-D026",
@@ -41743,10 +41838,10 @@
       "ruling": "A dash or missing cost never matches another dash. Lock the revealed card against other costs during combat; bottom the bound instance, not a substitute. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
       "example": "Reveal a cost-four Kata against a cost-four Attack. Gain two Guard; if you Block, apply ink once. Bottom the revealed Kata after combat.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "034-art-v1.png",
+      "artFile": "ddb-def-core-034__art-v2.png",
       "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
       "sourceCategory": "Defense",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "mechanicsReviewPending": false,
       "effectProgram": [
@@ -41785,7 +41880,12 @@
       "parentReviewPending": false,
       "runtimeNotes": [
         "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-      ]
+      ],
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed against original: Alice's two matching sealed receipts, filing tray and exact receipt-check action preserved. One physical ink blot on Bob's incoming glove band adds the conditional poison retaliation. Adult proportions, paper layers and clean alpha retained.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-def-core-034__art-v2.png"
     },
     {
       "id": "PF-D035",
@@ -42048,10 +42148,10 @@
       "ruling": "Deliberate destruction is a paid permanent sacrifice, not ordinary repairable wear. The destroyed item contributes no Armor and is unavailable to ordinary discard retrieval. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
       "example": "Sacrifice a Mid-protecting body Armor to raise this Guard from two to six. Omit that Armor’s DEF. A Block scorches the attacker once.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "039-art-v1.png",
+      "artFile": "ddb-def-core-039__art-v2.png",
       "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
       "sourceCategory": "Defense",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "mechanicsReviewPending": false,
       "effectProgram": [
@@ -42090,7 +42190,12 @@
       "parentReviewPending": false,
       "runtimeNotes": [
         "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-      ]
+      ],
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed against original: exact kick, adult cast, Bob's solemn closed eyes, two gripping hands and sacrificial torn binder preserved. One tiny paper label with singed corner on Alice's kicking shoe supplies the Scorch cue on the attacker. No bodily injury or pose change.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-def-core-039__art-v2.png"
     },
     {
       "id": "PF-D040",
@@ -42305,10 +42410,10 @@
       "ruling": "Only actual Junk paid from hand counts. Bottoming does not destroy it or award discard benefits. At most one Scorch is applied by this Defense. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
       "example": "Bottom one Bad Habit for Guard three. A Block applies one Scorch, which has the normal two-Honor duration.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "043-art-v1.png",
+      "artFile": "ddb-def-core-043__art-v2.png",
       "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
       "sourceCategory": "Defense",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "mechanicsReviewPending": false,
       "effectProgram": [
@@ -42348,7 +42453,12 @@
       "parentReviewPending": false,
       "runtimeNotes": [
         "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-      ]
+      ],
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed against original: Bob's exact sprawl, two paper stacks, supporting ground hand, raised block and all adult cast anatomy retained. One small singed paper scrap on Alice's padded wrist marks conditional Scorch. Clean alpha, no injury, extra limbs or stage.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-def-core-043__art-v2.png"
     },
     {
       "id": "PF-D044",

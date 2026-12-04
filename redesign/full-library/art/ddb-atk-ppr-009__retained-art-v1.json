@@ -1,0 +1,10 @@
+{
+  "catalogId": "DDB-ATK-PPR-009",
+  "file": "ddb-atk-ppr-009__retained-art-v1.png",
+  "source": "redesign/attacks/art/p009-art-v1.png",
+  "reference": "redesign/attacks/art/p009-art-v1.png",
+  "prompt": "Retain the approved Crumple Zone artwork: one low kick creases the paper dummy and Alice holds a spare blank folded sheet, matching the optional paid second Crumpled application.",
+  "generator": "reviewed existing illustration retained; no generation",
+  "inspection": "Viewed against complete current mechanics: one low-kick impact and broad dummy crease, with one clearly separate spare sheet in hand. Correct Alice identity, adult proportions, iris eyes, angular gi, dummy and transparent background. No obsolete term or extra attack is pictured.",
+  "approve": true
+}

@@ -567,10 +567,10 @@
       "catalogId": "DDB-ATK-CORE-056",
       "name": "Lanyard Hook Kick",
       "category": "Attack",
-      "source": "redesign/attacks/art/056-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-056__art-v2.png",
       "output": "redesign/artwork/DDB-ATK-CORE-056.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-056.png",
-      "cardPng": null,
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-056__lanyard-hook-kick__new.png",
       "retained": false
     },
     {
@@ -607,20 +607,20 @@
       "catalogId": "DDB-ATK-CORE-060",
       "name": "Do-Not-Disturb Teep",
       "category": "Attack",
-      "source": "redesign/attacks/art/060-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-060__art-v2.png",
       "output": "redesign/artwork/DDB-ATK-CORE-060.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-060.png",
-      "cardPng": null,
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-060__do-not-disturb-teep__new.png",
       "retained": false
     },
     {
       "catalogId": "DDB-ATK-CORE-061",
       "name": "Inbox Blitz",
       "category": "Attack",
-      "source": "redesign/attacks/art/061-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-061__retained-art-v1.png",
       "output": "redesign/artwork/DDB-ATK-CORE-061.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-061.png",
-      "cardPng": null,
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-061__inbox-blitz__new.png",
       "retained": false
     },
     {
@@ -657,10 +657,10 @@
       "catalogId": "DDB-ATK-CORE-065",
       "name": "Paper-Storm Round Kick",
       "category": "Attack",
-      "source": "redesign/attacks/art/065-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-065__art-v2.png",
       "output": "redesign/artwork/DDB-ATK-CORE-065.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-065.png",
-      "cardPng": null,
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-065__paper-storm-round-kick__new.png",
       "retained": false
     },
     {
@@ -677,30 +677,30 @@
       "catalogId": "DDB-ATK-CORE-067",
       "name": "Turn-the-Page Side Kick",
       "category": "Attack",
-      "source": "redesign/attacks/art/067-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-067__art-v2.png",
       "output": "redesign/artwork/DDB-ATK-CORE-067.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-067.png",
-      "cardPng": null,
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-067__turn-the-page-side-kick__new.png",
       "retained": false
     },
     {
       "catalogId": "DDB-ATK-CORE-068",
       "name": "Turnstile Side Kick",
       "category": "Attack",
-      "source": "redesign/attacks/art/068-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-068__art-v2.png",
       "output": "redesign/artwork/DDB-ATK-CORE-068.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-068.png",
-      "cardPng": null,
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-068__turnstile-side-kick__new.png",
       "retained": false
     },
     {
       "catalogId": "DDB-ATK-CORE-069",
       "name": "Staple-Lifter Uppercut",
       "category": "Attack",
-      "source": "redesign/attacks/art/069-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-core-069__art-v2.png",
       "output": "redesign/artwork/DDB-ATK-CORE-069.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-069.png",
-      "cardPng": null,
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-069__staple-lifter-uppercut__new.png",
       "retained": false
     },
     {
@@ -737,10 +737,10 @@
       "catalogId": "DDB-ATK-PPR-002",
       "name": "Cold Storage Kick",
       "category": "Attack",
-      "source": "redesign/attacks/art/p002-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-ppr-002__art-v2.png",
       "output": "redesign/artwork/DDB-ATK-PPR-002.png",
       "imageUrl": "/artwork/DDB-ATK-PPR-002.png",
-      "cardPng": null,
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-002__cold-storage-kick__new.png",
       "retained": false
     },
     {
@@ -757,20 +757,20 @@
       "catalogId": "DDB-ATK-PPR-004",
       "name": "Appeal Rejected",
       "category": "Attack",
-      "source": "redesign/attacks/art/p004-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-ppr-004__retained-art-v1.png",
       "output": "redesign/artwork/DDB-ATK-PPR-004.png",
       "imageUrl": "/artwork/DDB-ATK-PPR-004.png",
-      "cardPng": null,
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-004__appeal-rejected__new.png",
       "retained": false
     },
     {
       "catalogId": "DDB-ATK-PPR-005",
       "name": "Sharp Memo",
       "category": "Attack",
-      "source": "redesign/attacks/art/p005-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-ppr-005__art-v2.png",
       "output": "redesign/artwork/DDB-ATK-PPR-005.png",
       "imageUrl": "/artwork/DDB-ATK-PPR-005.png",
-      "cardPng": null,
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-005__sharp-memo__new.png",
       "retained": false
     },
     {
@@ -787,10 +787,10 @@
       "catalogId": "DDB-ATK-PPR-007",
       "name": "Photocopier Jam",
       "category": "Attack",
-      "source": "redesign/attacks/art/p007-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-ppr-007__art-v3.png",
       "output": "redesign/artwork/DDB-ATK-PPR-007.png",
       "imageUrl": "/artwork/DDB-ATK-PPR-007.png",
-      "cardPng": null,
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-007__photocopier-jam__new.png",
       "retained": false
     },
     {
@@ -807,40 +807,40 @@
       "catalogId": "DDB-ATK-PPR-009",
       "name": "Crumple Zone",
       "category": "Attack",
-      "source": "redesign/attacks/art/p009-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-ppr-009__retained-art-v1.png",
       "output": "redesign/artwork/DDB-ATK-PPR-009.png",
       "imageUrl": "/artwork/DDB-ATK-PPR-009.png",
-      "cardPng": null,
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-009__crumple-zone__new.png",
       "retained": false
     },
     {
       "catalogId": "DDB-ATK-PPR-010",
       "name": "Paper Shredder",
       "category": "Attack",
-      "source": "redesign/attacks/art/p010-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-ppr-010__art-v2.png",
       "output": "redesign/artwork/DDB-ATK-PPR-010.png",
       "imageUrl": "/artwork/DDB-ATK-PPR-010.png",
-      "cardPng": null,
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-010__paper-shredder__new.png",
       "retained": false
     },
     {
       "catalogId": "DDB-ATK-PPR-011",
       "name": "Footnote Feint",
       "category": "Attack",
-      "source": "redesign/attacks/art/p011-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-ppr-011__art-v2.png",
       "output": "redesign/artwork/DDB-ATK-PPR-011.png",
       "imageUrl": "/artwork/DDB-ATK-PPR-011.png",
-      "cardPng": null,
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-011__footnote-feint__new.png",
       "retained": false
     },
     {
       "catalogId": "DDB-ATK-PPR-012",
       "name": "Recycling Kick",
       "category": "Attack",
-      "source": "redesign/attacks/art/p012-art-v1.png",
+      "source": "redesign/attacks/art/ddb-atk-ppr-012__art-v2.png",
       "output": "redesign/artwork/DDB-ATK-PPR-012.png",
       "imageUrl": "/artwork/DDB-ATK-PPR-012.png",
-      "cardPng": null,
+      "cardPng": "attacks/output/rebuilt/DDB-ATK-PPR-012__recycling-kick__new.png",
       "retained": false
     },
     {
@@ -1337,10 +1337,10 @@
       "catalogId": "DDB-DEF-CORE-005",
       "name": "Carbon-Wing Bong Sao",
       "category": "Defense",
-      "source": "redesign/defenses/art/005-art-v1.png",
+      "source": "redesign/defenses/art/ddb-def-core-005__art-v2.png",
       "output": "redesign/artwork/DDB-DEF-CORE-005.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-005.png",
-      "cardPng": null,
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-005__carbon-wing-bong-sao__new.png",
       "retained": false
     },
     {
@@ -1357,10 +1357,10 @@
       "catalogId": "DDB-DEF-CORE-007",
       "name": "Calculated Flinch",
       "category": "Defense",
-      "source": "redesign/defenses/art/007-art-v1.png",
+      "source": "redesign/defenses/art/ddb-def-core-007__art-v2.png",
       "output": "redesign/artwork/DDB-DEF-CORE-007.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-007.png",
-      "cardPng": null,
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-007__calculated-flinch__new.png",
       "retained": false
     },
     {
@@ -1417,10 +1417,10 @@
       "catalogId": "DDB-DEF-CORE-013",
       "name": "Desk-Sweep Down Block",
       "category": "Defense",
-      "source": "redesign/defenses/art/013-art-v1.png",
+      "source": "redesign/defenses/art/ddb-def-core-013__art-v2.png",
       "output": "redesign/artwork/DDB-DEF-CORE-013.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-013.png",
-      "cardPng": null,
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-013__desk-sweep-down-block__new.png",
       "retained": false
     },
     {
@@ -1437,10 +1437,10 @@
       "catalogId": "DDB-DEF-CORE-015",
       "name": "Pivot-Table Evade",
       "category": "Defense",
-      "source": "redesign/defenses/art/015-art-v1.png",
+      "source": "redesign/defenses/art/ddb-def-core-015__art-v2.png",
       "output": "redesign/artwork/DDB-DEF-CORE-015.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-015.png",
-      "cardPng": null,
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-015__pivot-table-evade__new.png",
       "retained": false
     },
     {
@@ -1457,10 +1457,10 @@
       "catalogId": "DDB-DEF-CORE-017",
       "name": "Folding-Screen Guard",
       "category": "Defense",
-      "source": "redesign/defenses/art/017-art-v1.png",
+      "source": "redesign/defenses/art/ddb-def-core-017__art-v2.png",
       "output": "redesign/artwork/DDB-DEF-CORE-017.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-017.png",
-      "cardPng": null,
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-017__folding-screen-guard__new.png",
       "retained": false
     },
     {
@@ -1477,10 +1477,10 @@
       "catalogId": "DDB-DEF-CORE-019",
       "name": "Duplicate-Receipt Parry",
       "category": "Defense",
-      "source": "redesign/defenses/art/019-art-v1.png",
+      "source": "redesign/defenses/art/ddb-def-core-019__art-v2.png",
       "output": "redesign/artwork/DDB-DEF-CORE-019.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-019.png",
-      "cardPng": null,
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-019__duplicate-receipt-parry__new.png",
       "retained": false
     },
     {
@@ -1537,10 +1537,10 @@
       "catalogId": "DDB-DEF-CORE-025",
       "name": "Letter-Opener Block",
       "category": "Defense",
-      "source": "redesign/defenses/art/025-art-v1.png",
+      "source": "redesign/defenses/art/ddb-def-core-025__art-v2.png",
       "output": "redesign/artwork/DDB-DEF-CORE-025.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-025.png",
-      "cardPng": null,
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-025__letter-opener-block__new.png",
       "retained": false
     },
     {
@@ -1627,10 +1627,10 @@
       "catalogId": "DDB-DEF-CORE-034",
       "name": "Receipt-Check Guard",
       "category": "Defense",
-      "source": "redesign/defenses/art/034-art-v1.png",
+      "source": "redesign/defenses/art/ddb-def-core-034__art-v2.png",
       "output": "redesign/artwork/DDB-DEF-CORE-034.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-034.png",
-      "cardPng": null,
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-034__receipt-check-guard__new.png",
       "retained": false
     },
     {
@@ -1677,10 +1677,10 @@
       "catalogId": "DDB-DEF-CORE-039",
       "name": "In-Tray Shell Guard",
       "category": "Defense",
-      "source": "redesign/defenses/art/039-art-v1.png",
+      "source": "redesign/defenses/art/ddb-def-core-039__art-v2.png",
       "output": "redesign/artwork/DDB-DEF-CORE-039.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-039.png",
-      "cardPng": null,
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-039__in-tray-shell-guard__new.png",
       "retained": false
     },
     {
@@ -1717,10 +1717,10 @@
       "catalogId": "DDB-DEF-CORE-043",
       "name": "Sprawl on the Backlog",
       "category": "Defense",
-      "source": "redesign/defenses/art/043-art-v1.png",
+      "source": "redesign/defenses/art/ddb-def-core-043__art-v2.png",
       "output": "redesign/artwork/DDB-DEF-CORE-043.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-043.png",
-      "cardPng": null,
+      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-043__sprawl-on-the-backlog__new.png",
       "retained": false
     },
     {

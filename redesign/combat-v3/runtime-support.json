@@ -8843,7 +8843,7 @@
   },
   "artwork": {
     "generationPaused": true,
-    "resumePolicy": "Finish and validate the proposed game mechanics before generating more artwork."
+    "resumePolicy": "Paused at explicit user request to commit and preserve the completed artwork and card data."
   },
   "canonicalCardsSha256": "02560a69d96c05eb09c303380b4c62fd0969c69b9e30a9bc0e0cd605caed6e9c",
   "engineSha256": "a2fdb8d04d3bfda6816eec4dd2bad65c8703e36aa979cd428d36f57a5f201737",

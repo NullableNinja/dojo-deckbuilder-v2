@@ -3,7 +3,13 @@
   "retainedFighters": 41,
   "individuallyDesigned": 605,
   "remaining": 0,
-  "pendingFreshIllustrationIds": [],
+  "pendingFreshIllustrationIds": [
+    "DDB-ATK-CORE-027",
+    "DDB-ATK-CORE-052",
+    "DDB-ATK-CORE-061",
+    "DDB-ATK-PPR-004",
+    "DDB-ATK-PPR-009"
+  ],
   "implementedInRuntime": 0,
   "userAuthorizedAllRemaining": true,
   "userReviewedCategories": [

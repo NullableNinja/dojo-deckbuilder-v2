@@ -1052,8 +1052,8 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-PPR-004.png",
       "artworkFile": "artwork/DDB-ATK-PPR-004.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "attacks/output/rebuilt/DDB-ATK-PPR-004__appeal-rejected__new.png",
+      "comparisonPng": "attacks/output/comparisons/DDB-ATK-PPR-004__comparison.png",
       "sourceInternalId": null,
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -1061,7 +1061,7 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
@@ -1133,7 +1133,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -8112,8 +8112,8 @@
       "cardTypeForPlay": "Defense",
       "artwork": "/artwork/DDB-DEF-CORE-007.png",
       "artworkFile": "artwork/DDB-DEF-CORE-007.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "defenses/output/rebuilt/DDB-DEF-CORE-007__calculated-flinch__new.png",
+      "comparisonPng": "defenses/output/comparisons/DDB-DEF-CORE-007__comparison.png",
       "sourceInternalId": "technique-deck-490-calculated-flinch",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -8121,7 +8121,7 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
@@ -8195,7 +8195,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -9392,8 +9392,8 @@
       "cardTypeForPlay": "Defense",
       "artwork": "/artwork/DDB-DEF-CORE-005.png",
       "artworkFile": "artwork/DDB-DEF-CORE-005.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "defenses/output/rebuilt/DDB-DEF-CORE-005__carbon-wing-bong-sao__new.png",
+      "comparisonPng": "defenses/output/comparisons/DDB-DEF-CORE-005__comparison.png",
       "sourceInternalId": "techniques-defense-23-bong-sao",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -9401,7 +9401,7 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
@@ -9470,7 +9470,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -12664,8 +12664,8 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-PPR-002.png",
       "artworkFile": "artwork/DDB-ATK-PPR-002.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "attacks/output/rebuilt/DDB-ATK-PPR-002__cold-storage-kick__new.png",
+      "comparisonPng": "attacks/output/comparisons/DDB-ATK-PPR-002__comparison.png",
       "sourceInternalId": null,
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -12673,7 +12673,7 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
@@ -12775,7 +12775,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -14515,8 +14515,8 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-PPR-009.png",
       "artworkFile": "artwork/DDB-ATK-PPR-009.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "attacks/output/rebuilt/DDB-ATK-PPR-009__crumple-zone__new.png",
+      "comparisonPng": "attacks/output/comparisons/DDB-ATK-PPR-009__comparison.png",
       "sourceInternalId": null,
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -14524,7 +14524,7 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
@@ -14625,7 +14625,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -15473,8 +15473,8 @@
       "cardTypeForPlay": "Defense",
       "artwork": "/artwork/DDB-DEF-CORE-013.png",
       "artworkFile": "artwork/DDB-DEF-CORE-013.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "defenses/output/rebuilt/DDB-DEF-CORE-013__desk-sweep-down-block__new.png",
+      "comparisonPng": "defenses/output/comparisons/DDB-DEF-CORE-013__comparison.png",
       "sourceInternalId": "techniques-defense-3-downward-block-gedan-barai",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -15482,7 +15482,7 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
@@ -15543,7 +15543,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -16333,8 +16333,8 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-CORE-060.png",
       "artworkFile": "artwork/DDB-ATK-CORE-060.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "attacks/output/rebuilt/DDB-ATK-CORE-060__do-not-disturb-teep__new.png",
+      "comparisonPng": "attacks/output/comparisons/DDB-ATK-CORE-060__comparison.png",
       "sourceInternalId": "techniques-attack-41-teep-push-kick",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -16342,7 +16342,7 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
@@ -16415,7 +16415,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -17624,8 +17624,8 @@
       "cardTypeForPlay": "Defense",
       "artwork": "/artwork/DDB-DEF-CORE-019.png",
       "artworkFile": "artwork/DDB-DEF-CORE-019.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "defenses/output/rebuilt/DDB-DEF-CORE-019__duplicate-receipt-parry__new.png",
+      "comparisonPng": "defenses/output/comparisons/DDB-DEF-CORE-019__comparison.png",
       "sourceInternalId": "technique-deck-544-form-triplicate-parry",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -17633,7 +17633,7 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
@@ -17701,7 +17701,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -25407,8 +25407,8 @@
       "cardTypeForPlay": "Defense",
       "artwork": "/artwork/DDB-DEF-CORE-017.png",
       "artworkFile": "artwork/DDB-DEF-CORE-017.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "defenses/output/rebuilt/DDB-DEF-CORE-017__folding-screen-guard__new.png",
+      "comparisonPng": "defenses/output/comparisons/DDB-DEF-CORE-017__comparison.png",
       "sourceInternalId": "technique-deck-492-folding-screen",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -25416,7 +25416,7 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
@@ -25489,7 +25489,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -25863,8 +25863,8 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-PPR-011.png",
       "artworkFile": "artwork/DDB-ATK-PPR-011.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "attacks/output/rebuilt/DDB-ATK-PPR-011__footnote-feint__new.png",
+      "comparisonPng": "attacks/output/comparisons/DDB-ATK-PPR-011__comparison.png",
       "sourceInternalId": null,
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -25872,7 +25872,7 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
@@ -25973,7 +25973,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -30062,8 +30062,8 @@
       "cardTypeForPlay": "Defense",
       "artwork": "/artwork/DDB-DEF-CORE-039.png",
       "artworkFile": "artwork/DDB-DEF-CORE-039.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "defenses/output/rebuilt/DDB-DEF-CORE-039__in-tray-shell-guard__new.png",
+      "comparisonPng": "defenses/output/comparisons/DDB-DEF-CORE-039__comparison.png",
       "sourceInternalId": "techniques-defense-13-shell-guard",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -30071,7 +30071,7 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
@@ -30145,7 +30145,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -30159,8 +30159,8 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-CORE-061.png",
       "artworkFile": "artwork/DDB-ATK-CORE-061.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "attacks/output/rebuilt/DDB-ATK-CORE-061__inbox-blitz__new.png",
+      "comparisonPng": "attacks/output/comparisons/DDB-ATK-CORE-061__comparison.png",
       "sourceInternalId": "techniques-attack-25-the-blitz",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -30168,7 +30168,7 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
@@ -30263,7 +30263,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -34375,8 +34375,8 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-CORE-056.png",
       "artworkFile": "artwork/DDB-ATK-CORE-056.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "attacks/output/rebuilt/DDB-ATK-CORE-056__lanyard-hook-kick__new.png",
+      "comparisonPng": "attacks/output/comparisons/DDB-ATK-CORE-056__comparison.png",
       "sourceInternalId": "techniques-attack-19-spinning-hook-kick",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -34384,7 +34384,7 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
@@ -34456,7 +34456,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -35790,8 +35790,8 @@
       "cardTypeForPlay": "Defense",
       "artwork": "/artwork/DDB-DEF-CORE-025.png",
       "artworkFile": "artwork/DDB-DEF-CORE-025.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "defenses/output/rebuilt/DDB-DEF-CORE-025__letter-opener-block__new.png",
+      "comparisonPng": "defenses/output/comparisons/DDB-DEF-CORE-025__comparison.png",
       "sourceInternalId": "techniques-defense-6-knife-hand-block-shuto-uke",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -35799,7 +35799,7 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
@@ -35861,7 +35861,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -45952,8 +45952,8 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-PPR-010.png",
       "artworkFile": "artwork/DDB-ATK-PPR-010.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "attacks/output/rebuilt/DDB-ATK-PPR-010__paper-shredder__new.png",
+      "comparisonPng": "attacks/output/comparisons/DDB-ATK-PPR-010__comparison.png",
       "sourceInternalId": null,
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -45961,7 +45961,7 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
@@ -46095,7 +46095,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -46603,8 +46603,8 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-CORE-065.png",
       "artworkFile": "artwork/DDB-ATK-CORE-065.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "attacks/output/rebuilt/DDB-ATK-CORE-065__paper-storm-round-kick__new.png",
+      "comparisonPng": "attacks/output/comparisons/DDB-ATK-CORE-065__comparison.png",
       "sourceInternalId": "techniques-attack-20-tornado-round-kick",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -46612,7 +46612,7 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
@@ -46686,7 +46686,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -49146,8 +49146,8 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-PPR-007.png",
       "artworkFile": "artwork/DDB-ATK-PPR-007.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "attacks/output/rebuilt/DDB-ATK-PPR-007__photocopier-jam__new.png",
+      "comparisonPng": "attacks/output/comparisons/DDB-ATK-PPR-007__comparison.png",
       "sourceInternalId": null,
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -49155,7 +49155,7 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
@@ -49230,7 +49230,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -49540,8 +49540,8 @@
       "cardTypeForPlay": "Defense",
       "artwork": "/artwork/DDB-DEF-CORE-015.png",
       "artworkFile": "artwork/DDB-DEF-CORE-015.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "defenses/output/rebuilt/DDB-DEF-CORE-015__pivot-table-evade__new.png",
+      "comparisonPng": "defenses/output/comparisons/DDB-DEF-CORE-015__comparison.png",
       "sourceInternalId": "techniques-defense-26-evade-and-pivot",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -49549,7 +49549,7 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
@@ -49604,7 +49604,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -54306,8 +54306,8 @@
       "cardTypeForPlay": "Defense",
       "artwork": "/artwork/DDB-DEF-CORE-034.png",
       "artworkFile": "artwork/DDB-DEF-CORE-034.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "defenses/output/rebuilt/DDB-DEF-CORE-034__receipt-check-guard__new.png",
+      "comparisonPng": "defenses/output/comparisons/DDB-DEF-CORE-034__comparison.png",
       "sourceInternalId": "technique-deck-495-receipt-check-guard",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -54315,7 +54315,7 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
@@ -54389,7 +54389,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -54849,8 +54849,8 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-PPR-012.png",
       "artworkFile": "artwork/DDB-ATK-PPR-012.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "attacks/output/rebuilt/DDB-ATK-PPR-012__recycling-kick__new.png",
+      "comparisonPng": "attacks/output/comparisons/DDB-ATK-PPR-012__comparison.png",
       "sourceInternalId": null,
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -54858,7 +54858,7 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
@@ -54963,7 +54963,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -61176,8 +61176,8 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-PPR-005.png",
       "artworkFile": "artwork/DDB-ATK-PPR-005.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "attacks/output/rebuilt/DDB-ATK-PPR-005__sharp-memo__new.png",
+      "comparisonPng": "attacks/output/comparisons/DDB-ATK-PPR-005__comparison.png",
       "sourceInternalId": null,
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -61185,7 +61185,7 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
@@ -61289,7 +61289,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -64015,8 +64015,8 @@
       "cardTypeForPlay": "Defense",
       "artwork": "/artwork/DDB-DEF-CORE-043.png",
       "artworkFile": "artwork/DDB-DEF-CORE-043.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "defenses/output/rebuilt/DDB-DEF-CORE-043__sprawl-on-the-backlog__new.png",
+      "comparisonPng": "defenses/output/comparisons/DDB-DEF-CORE-043__comparison.png",
       "sourceInternalId": "techniques-defense-18-sprawl",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -64024,7 +64024,7 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
@@ -64099,7 +64099,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -64756,8 +64756,8 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-CORE-069.png",
       "artworkFile": "artwork/DDB-ATK-CORE-069.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "attacks/output/rebuilt/DDB-ATK-CORE-069__staple-lifter-uppercut__new.png",
+      "comparisonPng": "attacks/output/comparisons/DDB-ATK-CORE-069__comparison.png",
       "sourceInternalId": "techniques-attack-8-uppercut",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -64765,7 +64765,7 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
@@ -64857,7 +64857,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -71635,8 +71635,8 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-CORE-067.png",
       "artworkFile": "artwork/DDB-ATK-CORE-067.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "attacks/output/rebuilt/DDB-ATK-CORE-067__turn-the-page-side-kick__new.png",
+      "comparisonPng": "attacks/output/comparisons/DDB-ATK-CORE-067__comparison.png",
       "sourceInternalId": "techniques-attack-27-turning-side-kick",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -71644,7 +71644,7 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
@@ -71740,7 +71740,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },
@@ -71754,8 +71754,8 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-CORE-068.png",
       "artworkFile": "artwork/DDB-ATK-CORE-068.png",
-      "framePng": null,
-      "comparisonPng": null,
+      "framePng": "attacks/output/rebuilt/DDB-ATK-CORE-068__turnstile-side-kick__new.png",
+      "comparisonPng": "attacks/output/comparisons/DDB-ATK-CORE-068__comparison.png",
       "sourceInternalId": "technique-deck-533-turnstile-side-kick",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -71763,7 +71763,7 @@
       "hiddenDurability": null,
       "statColumns": null,
       "renderedModelMatches": true,
-      "catchupDeliverablesReady": false,
+      "catchupDeliverablesReady": true,
       "statRail": [
         {
           "label": "BUY",
@@ -71835,7 +71835,7 @@
       "stageStats": null,
       "activationMomentum": null,
       "comboSlots": null,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "back": null,
       "runtimeImplemented": false
     },

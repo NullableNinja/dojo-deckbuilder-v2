@@ -1,0 +1,12 @@
+{
+  "id": "DDB-DEF-CORE-005",
+  "key": "d005",
+  "ref": "005",
+  "source": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-ac99b1b0-cdd9-4487-85f9-c5336d72705b.png",
+  "inspection": "Viewed against original: Alice's wing-arm block, Bob's glove, adult faces, two-hand anatomy and filing-tray action preserved. One tiny peel-back patch at the carbon-paper wing carries ink away from her sleeve, supporting self cleanse. Style and transparent surroundings retained.",
+  "catalogId": "DDB-DEF-CORE-005",
+  "file": "ddb-def-core-005__art-v2.png",
+  "prompt": "Use case: precise-object-edit. Edit the supplied approved Paper-Fu Defense illustration. Preserve the exact adult Alice/Bob faces, white-and-iris eyes, head/body scale, hair, expressions, costumes, poses, hand/finger positions and all existing props. Preserve angular paper folds, muted palette, fine paper/felt grain, lighting, heavy soft contact shadows, composition and genuinely transparent background. Do not redesign anything, add limbs, words, icons, UI, frame, haze or a new ground stage. Make ONLY this small localized addition: at the outer edge of Alice's blue folded carbon-paper wing on her raised blocking forearm, show a tiny ivory peel-back paper patch lifting one small charcoal ink smudge OFF her sleeve onto the outermost blue fold. Her sleeve under the lifted patch is clean. Keep Bob's padded glove and her other hand filing a form unchanged. This is a subtle Ink Blot cleanse cue, no ink clouds or injury. Same transparent 4:3 canvas.",
+  "reference": "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/defenses/art/005-art-v1.png",
+  "generator": "included image_gen reference edit"
+}

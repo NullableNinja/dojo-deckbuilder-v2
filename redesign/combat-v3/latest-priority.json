@@ -1,6 +1,6 @@
 {
   "date": "2026-12-03",
-  "priority": "Every card must have complete playable wording and coherent mechanics; finish working-game behavior before any further image generation.",
+  "priority": "User explicitly resumed artwork for all finished written card designs. Continue category by category with approved reference edits; preserve honest runtime readiness.",
   "userApproval": "Assume proposed cards are approved for continued development; provide every card for inspection at least once. Do not stop for per-card approval.",
   "sourceComparison": "Use CURRENT NullableNinja/dojo-deckbuilder main, verified b06fb4f9642b3f551b3084c4b4104911b3d67aed,597v2.3. All597original image Git blobs match local originals. Use direct side-by-side current rules/images, not collapsed historical-only reference. All49new candidates have no original counterpart.",
   "governingCurrentRules": "redesign/comparison/current-main/rules.json",
@@ -17,7 +17,7 @@
     "redesign/full-library/art/ddb-atk-core-060__art-v2.png"
   ],
   "style": "User confirmed reference edits of approved originals. Never resume chibi/toy text-only generation; read art-style-lock.json.",
-  "production": "No merge/deployment; work only in Dojo Deckbuilder v2 review branch. Preserve canonical content and unrelated user changes.",
+  "production": "User explicitly authorized merging the saved artwork/card/JSON work to production main for use by another project. Preserve the separate original production checkout and unrelated development changes.",
   "checkpoint": {
     "date": "2026-12-03",
     "writtenDesigns": 646,
@@ -32,5 +32,27 @@
     "matchingProposedPngs": 159,
     "fullDigitalPlaytestReady": false
   },
-  "nextPriority": "Implement and test the redesigned starter deck and shared generic effect/choice continuations. Keep every proposed card visible for review. No further artwork until working mechanics are validated."
+  "nextPriority": "Finish exporting already-generated artwork, verify 646-card JSON and push the isolated review branch. Generate no additional images while paused.",
+  "previousMechanicsPriority": "Every card must have complete playable wording and coherent mechanics; finish working-game behavior before any further image generation.",
+  "artResumeAuthorization": {
+    "date": "2026-12-03",
+    "request": "Are you able to proceed with the artwork for them all now?",
+    "scope": "All outstanding card illustrations and matching fronts/comparisons, all categories; retain canonical fighters unchanged."
+  },
+  "continuedApproval": {
+    "date": "2026-12-03",
+    "instruction": "Please keep it up until we are blocked or our usage credits have run out.",
+    "style": "User confirms continued approval of current reference-edited artwork."
+  },
+  "pauseAuthorization": {
+    "date": "2026-12-03",
+    "request": "Pause and commit artwork, JSON and card data to the repo.",
+    "resumePolicy": "Wait for the user to resume image generation."
+  },
+  "mergeAuthorization": {
+    "date": "2026-12-03",
+    "request": "Please merge it to production, production is still already in its own sub-directory, and I need it to be able to get it for another project",
+    "repository": "NullableNinja/dojo-deckbuilder-v2",
+    "targetBranch": "main"
+  }
 }

@@ -1,0 +1,12 @@
+{
+  "id": "DDB-DEF-CORE-017",
+  "key": "d017",
+  "ref": "017",
+  "source": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-361d4286-b152-45c8-b8e6-1847d5de7470.png",
+  "inspection": "Compared with original: two-panel screen, loose folder, exact adult cast and blocking pose unchanged. One clear curled laminate sleeve wraps the attacker's padded glove. Transparent, no added hand or scenery.",
+  "catalogId": "DDB-DEF-CORE-017",
+  "file": "ddb-def-core-017__art-v2.png",
+  "prompt": "Precise-object-edit of this approved Paper-Fu Defense reference. Preserve exact adult faces/white-and-iris eyes, proportions, hair, clothing, every limb and pose, angular paper/felt geometry, fine source grain, palette and heavy soft shadows. Same 4:3 transparent canvas, no haze, new characters, background, lettering, UI or frame. Add ONLY a thin transparent acetate-like laminate sleeve wrapping around BOB'S incoming navy padded glove, with one small curled clear flap at the glove's upper rim. Make the interior transparent and the narrow edge a very subtle pale blue. Keep his hand/fist silhouette intact. Leave Alice's two hands, two-panel folding screen, loose folder and Bob's pose unchanged. No second shield, new hand or extra object.",
+  "reference": "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/defenses/art/017-art-v1.png",
+  "generator": "included image_gen reference edit"
+}

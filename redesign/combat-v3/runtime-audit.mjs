@@ -38,7 +38,7 @@ const report={
  simulations:{matches:simulations.length,pool:'Only the compiled redesigns plus retained canonical starters/fighters; no unsupported redesign enters the Market.',results:simulations,
   purpose:'Termination and invariants only. No full-library balance or archetype viability claim.',balanceCertified:false},
  statusDensity:read('redesign/combat-v3/status-coverage.json'),
- artwork:{generationPaused:true,resumePolicy:'Finish and validate the proposed game mechanics before generating more artwork.'},
+ artwork:{generationPaused:read('redesign/combat-v3/latest-priority.json').artGenerationPaused,resumePolicy:read('redesign/combat-v3/latest-priority.json').priority},
  canonicalCardsSha256:digest('content/cards.json'),engineSha256:digest('engine/paper-fu-game.mjs'),modelsSha256:digest('redesign/combat-v3/published-models.json'),
  productionChanged:false,readyForWrittenReview:true,readyForFullLibraryDigitalPlaytest:false,
 };

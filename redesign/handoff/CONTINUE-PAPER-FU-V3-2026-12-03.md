@@ -1,3 +1,25 @@
+# PAUSED TO SAVE AND MERGE — LATEST USER REQUEST
+
+Image generation is paused at the user’s explicit request. All646native card JSON records and full design/art sidecars are complete; full digital-runtime support remains unfinished. All83Attack and53Defense current illustrations/fronts/comparisons are complete, giving184current illustrated cards overall. The next art category is Kata (65remaining). All just-generated artwork is saved with prompts, original references and visual inspection; rejected/hazy versions stay unselected.
+
+The user explicitly authorized committing, pushing and merging this saved work to main for access by another project. This supersedes earlier no-production-merge instructions. Target the current repository NullableNinja/dojo-deckbuilder-v2 main; the separate Dojo Deckbuilder production checkout is outside this worktree. Integrate latest origin/main in an isolated merge worktree; preserve concurrent Living Dojo/Second Printing work and canonical597content. Do not resume image generation until the user asks. Read latest-priority.json and the actual Git remote/branch state.
+
+---
+
+# LATEST USER STEERING — ARTWORK RESUMED
+
+The user explicitly authorized artwork for ALL completed card designs and then confirmed continued approval: keep going until blocked or usage credits run out. This supersedes every older artwork-pause sentence below. Do not ask for per-card approval. Keep the reference-based style lock and complete images category by category, saving separate art, card PNGs, current-original comparisons and JSON. All646written designs remain complete; full digital-runtime implementation is still separate and unfinished.
+
+Work in the isolated `.claude/worktrees/paper-fu-card-rebuild-v1.7` under Dojo Deckbuilder v2, on the paper-fu-card-rebuild-v1.7 branch. The parent V2 development branch stays untouched except for mirroring owned review files into its local preview. Use combat-v3/sync-review-preview.mjs with the explicit parent --target; it excludes app/content/engine/Git and unrelated fighter-pose work. Protected canonical hashes may differ by foundation formatting: the review worktree keeps the locked3c1ad654 catalog while the parent live V2 has02560a69; both are597v2.3. Never overwrite either canonical file; current-main comparisons/schema remain verified against b06fb4f.
+
+Current artwork evidence is in review-checks.json, art-only-checks.json, art-queue.json, and artwork/manifest.json. Attack category: ALL83current illustrations and matching fronts/comparisons are complete and live. Defense updates are in progress. Recent saved image edits preserve exact source poses and adult faces; p007v2 was held for haze, corrected p007v3 is accepted. Def015v2 fixes a stray source third hand while preserving the original pivot. Keep this anatomical correction. Never count retained art as newly generated; artSource and provenance distinguish it.
+
+Full refresh sequence after a batch: publish-snapshot.mjs --require-complete; full-library/export-artwork.py; full-library/render.mjs (all or affected categories); full-library/build.mjs; prepare-deliverables.mjs; export-compatible.mjs; combat-v3/build-review.mjs; art-queue.mjs; check-art-only.mjs --require-matching; review-v3/verify-page.mjs --require-complete; sync-review-preview.mjs --target=parentV2. Do not mutate selected sources or artwork-jobs.json while normalization/rendering runs. Save the exact included-tool prompt/source/reference/inspection beside every raw versioned PNG and register only after visual inspection.
+
+451repository tests and the application build passed during this artwork round. Runtime and gameplay fields must stay unchanged from f49bb84; check-art-only.mjs enforces646records and the41fighters/82locked images. The live URL remains http://127.0.0.1:50679/redesign/index.html. Repackage the current ZIP after a complete category/checkpoint, CRC-check it and mirror the ignored ZIP to the parent downloads folder. Keep common-back data honestly pending until its art exists.
+
+---
+
 # Continue the Paper-Fu rebuild — mechanics first
 
 Continue in `C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2`. Read `redesign/combat-v3/latest-priority.json` first. The latest explicit user instruction is: **ALL CARDS MUST BE COMPLETE, working mechanics first, THEN images.** Artwork generation is paused. The user assumes cards approved for continued development but wants to inspect every card at least once. Do not request individual approvals or reopen the approved style.

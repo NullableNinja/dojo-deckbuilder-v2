@@ -2,99 +2,163 @@
   "pass": true,
   "rendered": [
     {
-      "id": "DDB-ATK-CORE-042",
-      "category": "Attack",
+      "id": "DDB-DEF-CORE-005",
+      "category": "Defense",
       "front": {
-        "file": "output/rebuilt/DDB-ATK-CORE-042__pop-up-roundhouse__new.png",
+        "file": "output/rebuilt/DDB-DEF-CORE-005__carbon-wing-bong-sao__new.png",
         "width": 1146,
         "height": 1572,
         "artHeight": 224.015625
       },
       "comparison": {
-        "file": "output/comparisons/DDB-ATK-CORE-042__comparison.png",
+        "file": "output/comparisons/DDB-DEF-CORE-005__comparison.png",
         "width": 1668,
         "height": 1288,
         "artHeight": 224.015625
       }
     },
     {
-      "id": "DDB-ATK-CORE-043",
-      "category": "Attack",
+      "id": "DDB-DEF-CORE-007",
+      "category": "Defense",
       "front": {
-        "file": "output/rebuilt/DDB-ATK-CORE-043__punch-clock-uppercut__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 224.015625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-ATK-CORE-043__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 224.015625
-      }
-    },
-    {
-      "id": "DDB-ATK-CORE-046",
-      "category": "Attack",
-      "front": {
-        "file": "output/rebuilt/DDB-ATK-CORE-046__return-address-thrust__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 228.609375
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-ATK-CORE-046__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 228.609375
-      }
-    },
-    {
-      "id": "DDB-ATK-CORE-051",
-      "category": "Attack",
-      "front": {
-        "file": "output/rebuilt/DDB-ATK-CORE-051__second-opinion-straight__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 228.609375
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-ATK-CORE-051__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 228.609375
-      }
-    },
-    {
-      "id": "DDB-ATK-CORE-052",
-      "category": "Attack",
-      "front": {
-        "file": "output/rebuilt/DDB-ATK-CORE-052__partition-side-kick__new.png",
+        "file": "output/rebuilt/DDB-DEF-CORE-007__calculated-flinch__new.png",
         "width": 1146,
         "height": 1572,
         "artHeight": 240.75
       },
       "comparison": {
-        "file": "output/comparisons/DDB-ATK-CORE-052__comparison.png",
+        "file": "output/comparisons/DDB-DEF-CORE-007__comparison.png",
         "width": 1668,
         "height": 1288,
         "artHeight": 240.75
       }
     },
     {
-      "id": "DDB-ATK-CORE-055",
-      "category": "Attack",
+      "id": "DDB-DEF-CORE-013",
+      "category": "Defense",
       "front": {
-        "file": "output/rebuilt/DDB-ATK-CORE-055__office-chair-elbow__new.png",
+        "file": "output/rebuilt/DDB-DEF-CORE-013__desk-sweep-down-block__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 245.34375
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-DEF-CORE-013__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 245.34375
+      }
+    },
+    {
+      "id": "DDB-DEF-CORE-015",
+      "category": "Defense",
+      "front": {
+        "file": "output/rebuilt/DDB-DEF-CORE-015__pivot-table-evade__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 224.015625
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-DEF-CORE-015__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 224.015625
+      }
+    },
+    {
+      "id": "DDB-DEF-CORE-017",
+      "category": "Defense",
+      "front": {
+        "file": "output/rebuilt/DDB-DEF-CORE-017__folding-screen-guard__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 240.75
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-DEF-CORE-017__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 240.75
+      }
+    },
+    {
+      "id": "DDB-DEF-CORE-019",
+      "category": "Defense",
+      "front": {
+        "file": "output/rebuilt/DDB-DEF-CORE-019__duplicate-receipt-parry__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 228.609375
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-DEF-CORE-019__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 228.609375
+      }
+    },
+    {
+      "id": "DDB-DEF-CORE-025",
+      "category": "Defense",
+      "front": {
+        "file": "output/rebuilt/DDB-DEF-CORE-025__letter-opener-block__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 224.015625
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-DEF-CORE-025__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 224.015625
+      }
+    },
+    {
+      "id": "DDB-DEF-CORE-034",
+      "category": "Defense",
+      "front": {
+        "file": "output/rebuilt/DDB-DEF-CORE-034__receipt-check-guard__new.png",
         "width": 1146,
         "height": 1572,
         "artHeight": 207.28125
       },
       "comparison": {
-        "file": "output/comparisons/DDB-ATK-CORE-055__comparison.png",
+        "file": "output/comparisons/DDB-DEF-CORE-034__comparison.png",
         "width": 1668,
         "height": 1288,
         "artHeight": 207.28125
+      }
+    },
+    {
+      "id": "DDB-DEF-CORE-039",
+      "category": "Defense",
+      "front": {
+        "file": "output/rebuilt/DDB-DEF-CORE-039__in-tray-shell-guard__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 224.015625
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-DEF-CORE-039__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 224.015625
+      }
+    },
+    {
+      "id": "DDB-DEF-CORE-043",
+      "category": "Defense",
+      "front": {
+        "file": "output/rebuilt/DDB-DEF-CORE-043__sprawl-on-the-backlog__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 228.609375
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-DEF-CORE-043__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 228.609375
       }
     }
   ],

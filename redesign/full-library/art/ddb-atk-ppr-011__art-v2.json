@@ -1,0 +1,11 @@
+{
+  "id": "DDB-ATK-PPR-011",
+  "key": "p011",
+  "source": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-9671cb35-699f-4c3f-9105-c42768487f92.png",
+  "inspection": "Compared with approved original: Alice/Bob adult identities, original note reveal, poses and clothing preserved. One visible charcoal ink spot added to Bob's raised red cuff; the cited card remains in Alice's hand. Clean transparent background and paper/felt material rendering.",
+  "catalogId": "DDB-ATK-PPR-011",
+  "file": "ddb-atk-ppr-011__art-v2.png",
+  "prompt": "Precise-object-edit of the supplied approved Footnote Feint illustration. Preserve the exact Alice/Bob adult faces, white-and-iris eyes, head/body proportions, expressions, all limbs and poses, Alice's note held up in her hand and the tray of blank cards, Bob's raised defense, clothing, folded-paper geometry, colors, texture, soft heavy shadows and transparent background. Add ONLY one small charcoal ink blot on the outside of Bob's raised red sleeve cuff, just below his raised palm facing Alice. Keep it a clean flat dark ink spot, not a wound or shadow; no other ink clouds. The shown note must remain held in Alice's hand. No new sheets, objects, characters, symbols, writing, UI, frame, haze, ground mat or changed pose. Preserve the approved source faithfully, genuine alpha-transparent 4:3 PNG.",
+  "reference": "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/attacks/art/p011-art-v1.png",
+  "generator": "included image_gen reference edit"
+}

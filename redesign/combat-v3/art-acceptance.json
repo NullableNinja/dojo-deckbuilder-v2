@@ -205,6 +205,306 @@
       "inspection": "Compared with approved original: Alice face, adult scale, chair/elbow pose and physical hanging gear retained. Added a folded torso corner for Crumpled and slight gear tilt; same paper/felt rendering and clear alpha.",
       "method": "included image_gen edit",
       "provenance": "redesign/full-library/art/ddb-atk-core-055__art-v2.json"
+    },
+    "DDB-ATK-CORE-056": {
+      "artFile": "ddb-atk-core-056__art-v2.png",
+      "modelArtIdentity": "d4a039b46518496dd2dcbd7909aac25670be56379e24f25326ca56251845d6b4",
+      "rawSha256": "3ea7753c1ceb71b258536989bd173f9efe0ee5e31fdf9cb4c22dd12d2591ee23",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared directly with approved original: Bob's adult proportions, face/eyes, low hook-kick, lanyard, badge and dummy unchanged. One small tipped cup and pale-blue spill added at the dummy base; no new limbs or display stage.",
+      "method": "included image_gen edit",
+      "provenance": "redesign/full-library/art/ddb-atk-core-056__art-v2.json"
+    },
+    "DDB-ATK-CORE-060": {
+      "artFile": "ddb-atk-core-060__art-v2.png",
+      "modelArtIdentity": "05cbca61332a669bb57ebe30288424a5a430061bbe6af49b3974a875c0a7c5f4",
+      "rawSha256": "f30e7fd1522013b3d8dbd2a9ffb6836766a94808549f95c0291455c87b264ae9",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared directly with approved original: Bob's face, adult proportions, push-kick, doorway and paper dummy retained. A blank sharp door hanger with a small edge nick and a slim ruler sheath support Paper Cut and the equipped-Weapon condition. No blood, new characters or decorative stage.",
+      "method": "included image_gen edit",
+      "provenance": "redesign/full-library/art/ddb-atk-core-060__art-v2.json"
+    },
+    "DDB-ATK-CORE-065": {
+      "artFile": "ddb-atk-core-065__art-v2.png",
+      "modelArtIdentity": "0e015587896bbf5783f1dcdf0dbb28e7e23ca70e53bffabc9f5ddd7e2882b896",
+      "rawSha256": "078d5a91699a7014b80e53d327343fc47c5221323106ad4de647928f2147ec5e",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared directly with approved original: Alice's face, adult proportions, round-kick pose, angular teal/ivory gi, three flying sheets, dummy and tray retained. Only the lowest airborne sheet has a small singed corner for the conditional Scorch. Transparent background, no extra figures, frame or toy proportions.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-atk-core-065__art-v2.json"
+    },
+    "DDB-ATK-CORE-061": {
+      "artFile": "ddb-atk-core-061__retained-art-v1.png",
+      "modelArtIdentity": "16bc6eedfd7fb9c37abbfee53a0f6622f7a11358984290d6cda3ca6ce0a0e0e8",
+      "rawSha256": "4f5f3bd237ca78738eac5c8d83505949272de56e171c366a846670cd77ce1d1c",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against the current rules: Alice makes one Mid punch, two separate blank envelopes are reserved above the route, and the inbox/dummy remain. The illustration already expresses the reserved-Attack condition without free plays. Approved established proportions, eyes, palette, folds and alpha retained.",
+      "method": "reviewed existing illustration retained; no generation",
+      "provenance": "redesign/full-library/art/ddb-atk-core-061__retained-art-v1.json"
+    },
+    "DDB-ATK-CORE-067": {
+      "artFile": "ddb-atk-core-067__art-v2.png",
+      "modelArtIdentity": "f4a80a2452aefa638249fb4d1ac69684c3e22bf50e1075880da8b7879ee7cf61",
+      "rawSha256": "9fdb0b18e067e92f64be4a45a554163148da5ad0a0e4214faf9e82eae1051757",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared with approved source: exact Bob face, adult scale, outfit, side-kick and dummy composition retained. One small clear curled laminate corner added to the single rotated torso page; no second armor panel or decorative backdrop. Matches the current Laminate/armor-page choice.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-atk-core-067__art-v2.json"
+    },
+    "DDB-ATK-CORE-068": {
+      "artFile": "ddb-atk-core-068__art-v2.png",
+      "modelArtIdentity": "bb4ca1eb885cd77c27c956eeb755fa2da3282352247fe9f668e705d6d7761e4b",
+      "rawSha256": "26aae19c3c671f2409ff48a2fde23a23bc647421d90e0915498a8ca72fea01d0",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared with approved original: Alice's adult face, eyes, curl silhouette, stance, kick, outfit, turnstile and dummy retained. Added only a small clipped blank envelope and spent brass-colored wooden bead. Strong folded-paper geometry and transparent surroundings match the style lock.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-atk-core-068__art-v2.json"
+    },
+    "DDB-ATK-CORE-069": {
+      "artFile": "ddb-atk-core-069__art-v2.png",
+      "modelArtIdentity": "4947327cb720dff9fb452bf104c2b2538c06ac980dc62190c8a3bf3802e0afb6",
+      "rawSha256": "c5ce0c2ca05ba9e4936565115ec4c3735ee837e1bda3705d31b176c2552df025",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared to the approved source: Bob's adult face, uppercut, staple remover, own cuff staple, released staple and dummy retained. Replaced only the electrical-looking bolt with three ivory paper motion ticks. The self-cleanse technique no longer suggests a removed electrical status.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-atk-core-069__art-v2.json"
+    },
+    "DDB-ATK-PPR-002": {
+      "artFile": "ddb-atk-ppr-002__art-v2.png",
+      "modelArtIdentity": "033641e5c6d40e0a374b167ea9dedc239a46d30c0f6665580aee5f920451415a",
+      "rawSha256": "63b439e139de73a27318f1fe6c50b2611808b3439d0533be3a8b00c24dba2a04",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared to the approved source: Bob's adult face, kick, transparent wrapping, cabinet and dummy unchanged. A single blank folded receipt touches the existing small blue spill, communicating the optional Wet Floor cleanup. No extra character, stage or limb; source paper/felt style retained.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-atk-ppr-002__art-v2.json"
+    },
+    "DDB-ATK-PPR-004": {
+      "artFile": "ddb-atk-ppr-004__retained-art-v1.png",
+      "modelArtIdentity": "cf738bc82c14ca87a874abff0fae2d7384543314c2f82e639803eb4a9ef887b0",
+      "rawSha256": "0df0e6742c7e01841dc309b121260ef99013ef2427e3727e791e571c639f705a",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against completed rules and approved cast: Bob submits one blank envelope while Alice holds the defensive folder; stamp and prior rejected paper communicate Denied and the previous-Block condition. Faces, adult proportions, folds, strong soft shadows and clean alpha preserved. No extra play or obsolete status is depicted.",
+      "method": "reviewed existing illustration retained; no generation",
+      "provenance": "redesign/full-library/art/ddb-atk-ppr-004__retained-art-v1.json"
+    },
+    "DDB-ATK-PPR-005": {
+      "artFile": "ddb-atk-ppr-005__art-v2.png",
+      "modelArtIdentity": "ddab86a3af5d7391b87ab923b821f26f29cd3230ab64e591d8849088faebb8c0",
+      "rawSha256": "f0fac30c6e31d36b919c57201ad19f368ae21ab24b7c60c9ff172badd83792c0",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared with the approved source: Alice's adult face, paper folds, memo-edge strike and dummy preserved. Two small trays and a spare blank note add the conditional hand exchange, without new limbs or a different pose.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-atk-ppr-005__art-v2.json"
+    },
+    "DDB-ATK-PPR-009": {
+      "artFile": "ddb-atk-ppr-009__retained-art-v1.png",
+      "modelArtIdentity": "5626a8006b910cf2741d0b6e7511fd1db27286a572fe63c304e464effd8da741",
+      "rawSha256": "67c3530b5362206a81e772ca2b0f7c7cc5ee18bd73d516a177fc1ca61596dd9d",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against complete current mechanics: one low-kick impact and broad dummy crease, with one clearly separate spare sheet in hand. Correct Alice identity, adult proportions, iris eyes, angular gi, dummy and transparent background. No obsolete term or extra attack is pictured.",
+      "method": "reviewed existing illustration retained; no generation",
+      "provenance": "redesign/full-library/art/ddb-atk-ppr-009__retained-art-v1.json"
+    },
+    "DDB-ATK-PPR-007": {
+      "artFile": "ddb-atk-ppr-007__art-v3.png",
+      "modelArtIdentity": "9c9e9c55f71f61eee4db58ff33a3391d60c41fe4783891d7a0b9e83c04c9d77c",
+      "rawSha256": "6b7dc07f7db64037a5ab5c3fe51aad8777e2f8f8825f16b4806b72650fc3a466",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared with the approved original and held v2: clean empty alpha restored above and around the dummy, with no gray background strip. Alice, pose, folds, dummy and copier preserved. Ivory physical motion ticks replace the bolt; one blank clipped rejection slip is added. Accepted v3; v2 remains held.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-atk-ppr-007__art-v3.json"
+    },
+    "DDB-ATK-PPR-010": {
+      "artFile": "ddb-atk-ppr-010__art-v2.png",
+      "modelArtIdentity": "fc24adb2c84922f11781af1f9a10d89530e0d26dc8bbf295d0648007194fee9f",
+      "rawSha256": "24f74802648a58ee8fe71eb7f36bc0b8caa6bc16de956781b354bf84a9036029",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared with approved original: Bob's adult face, exact punch pose, absurd glove, costume and shredded dummy preserved. Only the wastebasket becomes a compact office shredder with two creased sheets and paper offcuts. Tactile folded geometry, heavy contact shadows and alpha retained.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-atk-ppr-010__art-v2.json"
+    },
+    "DDB-ATK-PPR-011": {
+      "artFile": "ddb-atk-ppr-011__art-v2.png",
+      "modelArtIdentity": "49f467645c42662c8a15441e981eb92603e7774bf7349871397975159de2125d",
+      "rawSha256": "7ab9cb48e34f56693c682846a7b629161a9a91db837782961319267f434757db",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared with approved original: Alice/Bob adult identities, original note reveal, poses and clothing preserved. One visible charcoal ink spot added to Bob's raised red cuff; the cited card remains in Alice's hand. Clean transparent background and paper/felt material rendering.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-atk-ppr-011__art-v2.json"
+    },
+    "DDB-ATK-PPR-012": {
+      "artFile": "ddb-atk-ppr-012__art-v2.png",
+      "modelArtIdentity": "a96e920792d324f07b2279fa55ded36368383e53f09425889561a26ccc689854",
+      "rawSha256": "ac9153733141480f81ba2456d1b9d604f44a1799f8e549a950dd7b8ab93891b3",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared with approved original: Bob's adult face, body, exact recycle-kick pose, existing bin, paper stacks and crumpled paper retained. A small blue guard sheet at his forward sleeve supplies the Defense/cleanse cue; no extra hand or figure. Main discard-recycling action and clean alpha remain.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-atk-ppr-012__art-v2.json"
+    },
+    "DDB-DEF-CORE-005": {
+      "artFile": "ddb-def-core-005__art-v2.png",
+      "modelArtIdentity": "ef4cc1792d809f9828d04d2cf200774b0788fabc7f6c32f5454f086210e01859",
+      "rawSha256": "940649ef89d57e1a2f76d3c48a837722e38de74b95b0b356227fa45566aa3176",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against original: Alice's wing-arm block, Bob's glove, adult faces, two-hand anatomy and filing-tray action preserved. One tiny peel-back patch at the carbon-paper wing carries ink away from her sleeve, supporting self cleanse. Style and transparent surroundings retained.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-def-core-005__art-v2.json"
+    },
+    "DDB-DEF-CORE-007": {
+      "artFile": "ddb-def-core-007__art-v2.png",
+      "modelArtIdentity": "8b3bdfc09166f82a01f2005c945604903d17168691c43dd0ae767d09378e8a4a",
+      "rawSha256": "27c6372c917dce0a399e84edfb57d2291590000ae51e74dff629d121326355de",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against original: measured flinch, shoulder star, compass, calculation sheet and exact adult cast retained. One ink blot on the attacker's glove band communicates retaliation after the small hit. No new pose, limb or background.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-def-core-007__art-v2.json"
+    },
+    "DDB-DEF-CORE-013": {
+      "artFile": "ddb-def-core-013__art-v2.png",
+      "modelArtIdentity": "adb1868cf29e09addecab7021414033acc3800d7fbc607205dfa391b2f901a59",
+      "rawSha256": "307fac4a986a93981419a3a0d08c3a29b5157de367ecb088aff3dd615a9c72dd",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared to original: exact adult cast, downward block, low kick and desk paper exchange preserved. One small tipped cup and blue spill added under the attacker's planted foot for Wet Floor. Two hands per performer, no broad new scene or background.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-def-core-013__art-v2.json"
+    },
+    "DDB-DEF-CORE-015": {
+      "artFile": "ddb-def-core-015__art-v2.png",
+      "modelArtIdentity": "8e63d9346fef21b2ce1f904b62f306f07ebe9a2860cf768df0f805da54def375",
+      "rawSha256": "4e27832d90887a819fb4256e7744830724bc74eea5995ca3c6de2d91be0a6793",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared to original: faces, adult scale, pivot, Bob and wheeled table retained. Corrected source's stray chest palm, leaving Alice with exactly two arms/hands: outstretched left and right on tabletop. One blank express envelope between existing arrow tabs supports the Rush Order transfer.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-def-core-015__art-v2.json"
+    },
+    "DDB-DEF-CORE-017": {
+      "artFile": "ddb-def-core-017__art-v2.png",
+      "modelArtIdentity": "c031f0ad5c53c3edd3a0d432fcc2d4047a9522317c3fde94d71a81f862146d78",
+      "rawSha256": "91ed8fa7f857344a9185cedd251b86f77ffb190b66667067df18692f03cb5ff1",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared with original: two-panel screen, loose folder, exact adult cast and blocking pose unchanged. One clear curled laminate sleeve wraps the attacker's padded glove. Transparent, no added hand or scenery.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-def-core-017__art-v2.json"
+    },
+    "DDB-DEF-CORE-019": {
+      "artFile": "ddb-def-core-019__art-v2.png",
+      "modelArtIdentity": "167dc9322a3dfe57382d2cdeee1703f2bde200ef5cb6a13045ed95521824b125",
+      "rawSha256": "9f938a9b1a8a48ea8900988647a655c258abdc2c35de6816d7687856ba8f6142",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Compared with original: exact receipt parry, three fanned receipts, blue paper plane and adult cast retained. One charcoal ink blot on the attacker's red cuff supplies the new poison application cue; no change to hands, pose or background.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-def-core-019__art-v2.json"
+    },
+    "DDB-DEF-CORE-025": {
+      "artFile": "ddb-def-core-025__art-v2.png",
+      "modelArtIdentity": "dcdc1bec2451604c407874288f29723a75d19fdd9442bc419557e5bbe2a6f86f",
+      "rawSha256": "54e8704c139294d4818ff9144f6d33b7d8bd09993050e85bb4e411586c8da9a5",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against original: Bob's safe flat letter opener, crumpled Junk, three desk sheets, exact adult cast and hands retained. A tiny nicked ivory tag on Alice's raised sleeve adds the Paper Cut cue without skin injury or a changed pose.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-def-core-025__art-v2.json"
+    },
+    "DDB-DEF-CORE-034": {
+      "artFile": "ddb-def-core-034__art-v2.png",
+      "modelArtIdentity": "90f832c01055d6be13f4ba5a1146876892e04923e9db976945858d6556c80b13",
+      "rawSha256": "0b6c6e7a5d083609456468986a544b668c60a22138c2e214f13f9d51ecf0f154",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against original: Alice's two matching sealed receipts, filing tray and exact receipt-check action preserved. One physical ink blot on Bob's incoming glove band adds the conditional poison retaliation. Adult proportions, paper layers and clean alpha retained.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-def-core-034__art-v2.json"
+    },
+    "DDB-DEF-CORE-039": {
+      "artFile": "ddb-def-core-039__art-v2.png",
+      "modelArtIdentity": "8e3474ba2c4f4ba604d01e8fbcfa2076c19c554772fbcadbcba7a61f547439dd",
+      "rawSha256": "97aac8ff7bf8c40db04b02ae315ddc6e2812a4cd1e372f14f29cb2908d4244f3",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against original: exact kick, adult cast, Bob's solemn closed eyes, two gripping hands and sacrificial torn binder preserved. One tiny paper label with singed corner on Alice's kicking shoe supplies the Scorch cue on the attacker. No bodily injury or pose change.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-def-core-039__art-v2.json"
+    },
+    "DDB-DEF-CORE-043": {
+      "artFile": "ddb-def-core-043__art-v2.png",
+      "modelArtIdentity": "1d55f509aae52a03c85947f9dbead8677e2e84efb55e58ce2ecf8383f89360f8",
+      "rawSha256": "f76eea33032ba66a208fa07d45cd8a0dd3cbdd2c4764630627ad4f4b35d1218b",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against original: Bob's exact sprawl, two paper stacks, supporting ground hand, raised block and all adult cast anatomy retained. One small singed paper scrap on Alice's padded wrist marks conditional Scorch. Clean alpha, no injury, extra limbs or stage.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-def-core-043__art-v2.json"
     }
   },
   "rejectedStyleExamples": {
