@@ -1,7 +1,7 @@
 import { Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type DragEvent, type KeyboardEvent as ReactKeyboardEvent, type SetStateAction } from "react";
 import { lazyWithRetry } from "./lazy-with-retry";
 import { MODE_META, type ModeMeta } from "./mode-card";
-import { ModeBoard, ReadyBar, SetupStep, type FormatCard, type SpecialCard } from "./play-stepper";
+import { ModeBoard, ReadyBar, SetupStep, plainModeName, type FormatCard, type SpecialCard } from "./play-stepper";
 import { launchDailyBout } from "./daily-launch";
 import { navigate } from "./routing";
 import { useCardMotion } from "./use-card-motion";
@@ -3018,22 +3018,29 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
   const launch = () => clashMode ? begin({ mode: "standard-clash", fighterId: selectedId, opponents }) : tagMode ? begin({ mode: bossMode ? "boss-blitz" : "tag-team", team }) : begin();
   const formats: FormatCard[] = CANONICAL_GAME_MODES.map((entry) => ({ id: entry.id, number: GAME_MODE_META[entry.id as GameModeId]?.number ?? "", title: entry.title, players: entry.players, fighters: entry.fighters, hook: GAME_MODE_META[entry.id as GameModeId]?.hook ?? "", tone: GAME_MODE_META[entry.id as GameModeId]?.tone }));
   const specials: SpecialCard[] = [
-    { id: "daily", kicker: "Same fight for everyone", title: "Daily Bout", hook: "Today's seeded matchup. The first finish is your official result; streaks and a shareable receipt.", action: "Fight today's bout", onSelect: () => launchDailyBout() },
-    { id: "friends", kicker: "One device or by link", title: "Fight a Friend", hook: "Pass and play on this screen, or send a postcard duel that travels by link, over minutes or days.", action: "Find an opponent", onSelect: () => navigate({ page: "duel" }) },
-    { id: "cases", kicker: "Boss Blitz campaign", title: "Case Files", hook: "Four cases, every Boss on file. Pick a task force and close each ladder from Rival to Final Boss.", action: "Open the Case Files", onSelect: () => navigate({ page: "cases" }) },
-    { id: "kata", kicker: "Puzzles on the real engine", title: "Kata Problems", hook: "Drop into the middle of a fight and find the knockout. Solve them to earn rewards.", action: "Solve a puzzle", onSelect: () => navigate({ page: "kata" }) },
+    { id: "daily", group: "today", kicker: "Same matchup for everyone today", title: "Daily Bout", hook: "One fight a day. Your first finish is your score; keep a streak going.", action: "Fight today's bout", onSelect: () => launchDailyBout() },
+    { id: "friends", group: "today", kicker: "Same device or by link", title: "Fight a Friend", hook: "Pass one phone back and forth, or send a duel by link and take turns over days.", action: "Find an opponent", onSelect: () => navigate({ page: "duel" }) },
+    { id: "kata", group: "practice", kicker: "Earn card backs and titles", title: "Kata Problems", hook: "Short puzzles: find the knockout in one turn.", action: "Solve a puzzle", onSelect: () => navigate({ page: "kata" }) },
+    { id: "cases", group: "practice", kicker: "Boss Fight campaign", title: "Case Files", hook: "Four cases to close, from Rival to Final Boss, with a team you pick.", action: "Open the Case Files", onSelect: () => navigate({ page: "cases" }) },
   ];
   const fighterSummary = tagMode ? (team.length ? `${team.map((id) => cardFor(id)?.name ?? "").join(", ")}${team.length < 3 ? ` (${team.length} of 3)` : ""}` : "Pick three") : selected.name;
-  const settingsSummary = summaryRows.map((row) => row.value).join(" · ");
-  const readySummary = `${selectedMode.title} · ${fighterSummary}${bossMode ? "" : ` · ${DIFFICULTIES[settings.difficulty].label}`}`;
+  // Newcomers never need Step 3: until something changes it reads "Standard rules", and then names only what changed.
+  const changed = [
+    !bossMode && settings.difficulty !== "certified" && `${DIFFICULTIES[settings.difficulty].label} opponent`,
+    !settings.tempo && "Tempo off", !settings.locations && "Locations off", !settings.balancedMarket && "Random Market",
+    ...houseNames, !settings.guided && "Coach off", settings.motion !== "full" && (settings.motion === "reduced" ? "Reduced motion" : "Motion off"),
+  ].filter(Boolean) as string[];
+  const settingsSummary = changed.length ? `Custom: ${changed.join(" · ")}` : "Standard rules · Coach on";
+  const modeName = plainModeName(mode, selectedMode.title);
+  const readySummary = `${modeName} · ${fighterSummary}`;
   return <main className="playtest-shell playtest-shell--setup shell play-desk play-desk--steps">
     <header className="play-desk__bar">
-      <div className="play-desk__title"><span className="play-label">Play · {characters.length} fighters on file</span><h1>Choose your mat</h1></div>
+      <div className="play-desk__title"><span className="play-label">Play · {characters.length} fighters on file</span><h1>Choose your fight</h1><p className="play-desk__lede">Pick a game, pick a fighter, and go. The rules are already set.</p></div>
     </header>
-    <SetupStep id="play-step-mode" number={1} title="How do you want to fight?" summary={`${selectedMode.title} · ${selectedMode.players}`} open={step === 1} onOpen={() => setStep(1)}>
+    <SetupStep id="play-step-mode" number={1} title="Pick a game" summary={modeName} open={step === 1} onOpen={() => setStep(1)}>
       <ModeBoard formats={formats} value={mode} onChoose={(id) => { setMode(id as GameModeId); setStep(2); }} specials={specials} />
     </SetupStep>
-    <SetupStep id="play-step-fighter" number={2} title={tagMode ? "Who is on your team?" : "Who is fighting?"} summary={fighterSummary} open={step === 2} onOpen={() => setStep(2)}>
+    <SetupStep id="play-step-fighter" number={2} title={tagMode ? "Pick your team" : "Pick your fighter"} summary={fighterSummary} open={step === 2} onOpen={() => setStep(2)}>
       <section className={`play-desk__grid${tagMode ? " is-team" : ""}`} aria-label={`${selectedMode.title} fighters`}>
       <div className="play-roster">
         <div className="play-roster__tools">
@@ -3053,11 +3060,12 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
         </article>
         <SignatureAbility key={`sig-${selected.id}`} fighter={selected as never} />
         {tagMode && <div className="play-slots" aria-label="Your team"><span className="play-label">Your team · {team.length} / 3</span><ol>{[0, 1, 2].map((slot) => { const id = team[slot]; const card = id ? cardFor(id) : null; return <li key={slot} className={`play-slot${card ? " is-filled" : ""}${slot === 0 && card ? " is-starter" : ""}`}>{card ? <><button type="button" className="play-slot__face" onClick={() => { makeStarter(card.id); setSelectedId(card.id); }} aria-label={slot === 0 ? `${card.name} starts on the mat` : `Make ${card.name} the starter`}><img src={fighterArt(card as never)} alt="" /><span><b>{card.name}</b><small>{slot === 0 ? "Starts" : "Bench · tap to start"}</small></span></button><button type="button" className="play-slot__remove" onClick={() => chooseCharacter(card.id)} aria-label={`Remove ${card.name} from the team`}>×</button></> : <span className="play-slot__empty">{slot === 0 ? "Starter" : `Bench ${slot}`}</span>}</li>; })}</ol></div>}
-        <button type="button" className="button primary play-step-next" disabled={tagMode && team.length !== 3} onClick={() => setStep(3)}>{tagMode && team.length !== 3 ? `Pick ${3 - team.length} more fighter${3 - team.length === 1 ? "" : "s"}` : "Next: match settings"} <span aria-hidden="true">→</span></button>
+        <button type="button" className="button primary play-step-next" disabled={tagMode && team.length !== 3} onClick={() => setStep(3)}>{tagMode && team.length !== 3 ? `Pick ${3 - team.length} more fighter${3 - team.length === 1 ? "" : "s"}` : "Next: rules & difficulty"} <span aria-hidden="true">→</span></button>
       </aside>
       </section>
     </SetupStep>
-    <SetupStep id="play-step-settings" number={3} title="Match settings" summary={settingsSummary} open={step === 3} onOpen={() => setStep(3)}>
+    <SetupStep id="play-step-settings" number={3} title="Rules & difficulty" optional summary={settingsSummary} open={step === 3} onOpen={() => setStep(3)}>
+      <p className="play-step-settings__lede">Optional. Everything is set to the standard rules; change only what you want.</p>
       <div className="play-step-settings">
         <div className="play-step-settings__tabs">
           <SettingsTabs key={mode} tabs={[
@@ -3102,7 +3110,7 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
         </aside>
       </div>
     </SetupStep>
-    <ReadyBar summary={readySummary} label={launchLabel} disabled={tagMode && team.length !== 3} onLaunch={launch} onReplays={() => navigate({ page: "replay" })} />
+    <ReadyBar summary={readySummary} label={launchLabel} short="Fight" disabled={tagMode && team.length !== 3} onLaunch={launch} onReplays={() => navigate({ page: "replay" })} />
     <footer className="play-desk__foot"><span>Progress saves on this device.</span><button type="button" className="text-link" onClick={() => goTo("rules")}>Check the rules →</button></footer>
   </main>;
 }
