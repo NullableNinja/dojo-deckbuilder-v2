@@ -8,7 +8,7 @@ import { createSecondPrintingData, SecondPrintingGame } from "../engine/second-p
 import secondPrintingPack from "../content/editions/second-printing/runtime.json" with { type: "json" };
 import secondPrintingStatuses from "../content/editions/second-printing/statuses.json" with { type: "json" };
 import { applyPosition } from "../engine/positions.mjs";
-import { tableCardPool } from "./career.ts";
+import { collectionActive, tableCardPool } from "./career.ts";
 import arenaEffects from "../content/experimental/status-effects.json" with { type: "json" };
 import { editionOf, type Edition } from "./editions.ts";
 
@@ -61,6 +61,8 @@ export type SessionSetup = {
   position?: { round?: number; seats?: { hp?: number; maxHp?: number; focus?: number; xp?: number; hand?: string[]; equipment?: string[]; deckTop?: string[]; discard?: string[]; deck?: string[]; remove?: string[]; redeal?: boolean }[] };
   /** A special match (the Daily Bout, Orientation Day, a puzzle, a Case File, a Field Test bout). The engine never reads it. */
   event?: { kind: string; id?: string; day?: number };
+  /** A career table (it pays and records card stamps), decided when the table is set up. Older saves: a table with a card pool. */
+  career?: boolean;
   /** The printing of the game (app/editions.ts). Stamped on every session; older saves are inferred from their table. */
   edition?: Edition;
 };
@@ -85,7 +87,7 @@ function characterFor(catalogId: string, extra: EngineCard[] = []) {
 }
 
 /** Quick Duel at a Second Printing table: the redesigned cards that run, on their own engine. */
-const playsSecondPrinting = (setup: SessionSetup) => setup.table?.printing === "combat-v3" && (setup.mode ?? "quick-duel") === "quick-duel" && !setup.variant;
+export const playsSecondPrinting = (setup: SessionSetup) => setup.table?.printing === "combat-v3" && (setup.mode ?? "quick-duel") === "quick-duel" && !setup.variant;
 
 /** The setup with its card pool decided once, so saves and replays reproduce the same table. */
 function withCardPool(setup: SessionSetup, source: () => string[] | null): SessionSetup {
@@ -117,9 +119,11 @@ export class EngineSession {
    * collection (app/career.ts), or null for the full catalog (Open Dojo, or no career).
    */
   static cardPoolSource: () => string[] | null = () => tableCardPool();
+  /** Whether a new table is a career table (the player keeps records and is not in Open Dojo). */
+  static careerSource: () => boolean = () => collectionActive();
 
   constructor(setup: SessionSetup, policy?: BotPolicy) {
-    this.setup = { ...withCardPool(setup, EngineSession.cardPoolSource), edition: editionOf(setup) };
+    this.setup = { ...withCardPool(setup, EngineSession.cardPoolSource), edition: editionOf(setup), career: setup.career ?? (setup.table && "cardPool" in setup.table ? Boolean(setup.table.cardPool) : EngineSession.careerSource()) };
     this.policy = policy ?? (setup.difficulty ? difficultyPolicy(setup.difficulty) as BotPolicy : defaultPolicy);
     const seats = setup.rosters?.length ?? setup.fighters.length;
     if (playsSecondPrinting(this.setup)) {

@@ -128,7 +128,7 @@ export function readCollection(view: CollectionView, career: CareerSnapshot): Co
       view: "career",
       mode: "career",
       label: "My Collection",
-      summary: "Your own cards, kept in this browser. Matches deal the Market, Combos and Locations from these cards and pay Merit and Booster Tickets. Rip packs to add cards you do not own yet.",
+      summary: "Every card is playable in every match. Your collection, kept in this browser, is the record of the cards you have filed from packs, the stamps each card earns as you play it, and your foils. Matches pay Merit and Booster Tickets; rip packs to file cards you have not collected yet.",
       owns: ownership(career.state),
       foil: foilsOf(career.state),
       career: career.state,

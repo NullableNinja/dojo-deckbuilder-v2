@@ -38,3 +38,12 @@
 @media (prefers-reduced-motion: reduce) { .sp-tile { transition: none; } .sp-tile:hover { transform: none; } }
 .sp-detail-face-wrap { display: grid; gap: 14px; align-content: start; }
 .sp-foil-toggle { min-height: 44px; justify-self: center; }
+.sp-style-pick { margin: 0 0 18px; padding: 12px 14px; background: var(--pf-surface-raised); border: 1px solid var(--pf-line); border-radius: var(--pf-radius-small); }
+.sp-style-pick-title { display: block; margin-bottom: 8px; color: var(--pf-muted); font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.sp-style-pick [role="radiogroup"] { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 6px; }
+.sp-style-pick button { display: grid; gap: 2px; min-height: 44px; padding: 6px 10px; color: var(--pf-ink); background: var(--pf-surface); border: 2px solid var(--pf-line); border-radius: var(--pf-radius-small); font: inherit; text-align: left; cursor: pointer; }
+.sp-style-pick button[aria-checked="true"] { border-color: var(--pf-action); }
+.sp-style-pick button:disabled { cursor: not-allowed; opacity: .62; }
+.sp-style-pick button small { color: var(--pf-muted); font-size: 11px; }
+.sp-style-pick button:focus-visible { outline: 3px solid var(--pf-action); outline-offset: 2px; }
+.sp-style-progress { margin: 10px 0 0; font-size: 13px; line-height: 1.45; color: var(--pf-ink-soft); }

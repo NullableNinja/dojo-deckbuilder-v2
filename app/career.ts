@@ -12,6 +12,7 @@
 //     the career opens read-only so it can still be exported.
 import packsJson from "../content/packs.json" with { type: "json" };
 import cardsJson from "./data/cards.json" with { type: "json" };
+import cardStamps from "../content/card-stamps.json" with { type: "json" };
 import { CAREER_SCHEMA, createEconomy } from "../engine/collection.mjs";
 
 export const CAREER_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1";
@@ -29,8 +30,10 @@ export type CareerState = {
   packSerial: number;
   starterKits: string[];
   opened: string[];
-  /** Cards also held in foil (packs.json boosterRules.foil). */
+  /** Cards also held in foil (packs.json boosterRules.foil, and a card's Gold Seal). Gold Seal foils of Second Printing cards are "SP:" keys. */
   foils?: string[];
+  /** Card stamps (content/card-stamps.json): plays and wins per card, by usage key. */
+  usage?: Record<string, { plays: number; wins: number }>;
   packHistory: PackRecord[];
   wallet: Wallet;
   merit: number;
@@ -44,7 +47,11 @@ export type CareerState = {
 };
 export type Reward = { kind: string; count?: number; pack?: string; catalogId?: string; name?: string; id?: string; choiceGroup?: string };
 export type PayrollLine = { id: string; merit: number; tickets: number; stubs: number; times?: number; multiplier?: { kind: "difficulty" | "stage"; key: string; value: number } | null };
+export type StampEarned = { key: string; stamp: string; unlocks: string };
+export type StampRung = { id: string; name: string; plays: number; wins: number; unlocks: string };
 export type Payroll = {
+  /** Card stamps reached in this match (content/card-stamps.json). */
+  stamps?: StampEarned[];
   eligible: boolean;
   reason: "unlock-everything" | "open-dojo" | "too-short" | "already-paid" | "no-career" | null;
   lines: PayrollLine[];
@@ -54,7 +61,7 @@ export type Payroll = {
   stubsExchanged: number; ticketsConverted: number; meritFromTickets: number;
   unlocked: { characters: string[]; bosses: string[] };
 };
-export type MatchReceipt = { matchId: string; mode: string; table: string; result: "win" | "loss"; rounds: number; difficulty?: string; promotions: number; opponents: number; bossStage?: string; day: string; at: string };
+export type MatchReceipt = { matchId: string; mode: string; table: string; result: "win" | "loss"; rounds: number; difficulty?: string; promotions: number; opponents: number; bossStage?: string; day: string; at: string; played?: Record<string, number> };
 export type SeriesStatus = { id: string; name: string; unlockLevel: number | null; unlocked: boolean; owned: number; total: number; complete: boolean; completionReward: Reward | null };
 export type UnlockSourceInfo =
   | { kind: "starting" } | { kind: "standard" }
@@ -70,6 +77,7 @@ type PackDefinition = { id: string; kind: string; name: string; tagline: string;
 /** The economy bound to content/packs.json and the card catalog (engine/collection.mjs). */
 export type Economy = {
   packs: typeof packsJson;
+  stampLadder: StampRung[];
   unlockEverything: boolean;
   cardsPerPack: number;
   boosters: PackDefinition[];
@@ -105,7 +113,7 @@ export type Economy = {
 };
 
 type CatalogCard = { catalogId: string; deck: string; subtype?: string; zone?: string; name: string };
-export const economy = createEconomy(packsJson, (cardsJson as unknown as { cards: CatalogCard[] }).cards) as Economy;
+export const economy = createEconomy(packsJson, (cardsJson as unknown as { cards: CatalogCard[] }).cards, cardStamps) as Economy;
 export const TICKET = "booster-ticket";
 export const STUB = "ticket-stub";
 
@@ -219,6 +227,8 @@ export function normalizeState(raw: Record<string, unknown>): CareerState {
     streak: { current: Math.max(0, asNumber(streak.current)), best: Math.max(0, asNumber(streak.best)), lastWinDay: typeof streak.lastWinDay === "string" ? streak.lastWinDay : null },
     stats: { wins: Math.max(0, asNumber(stats.wins)), losses: Math.max(0, asNumber(stats.losses)), byMode: Object.fromEntries(Object.entries(byMode).map(([mode, entry]) => [mode, { wins: asNumber(entry?.wins), losses: asNumber(entry?.losses) }])) },
     receipts: Array.isArray(raw.receipts) ? (raw.receipts as CareerState["receipts"]) : [],
+    foils: [...new Set(asStrings(raw.foils))],
+    usage: Object.fromEntries(Object.entries((raw.usage && typeof raw.usage === "object" ? raw.usage : {}) as Record<string, { plays?: unknown; wins?: unknown }>).map(([key, entry]) => [key, { plays: Math.max(0, Math.floor(asNumber(entry?.plays))), wins: Math.max(0, Math.floor(asNumber(entry?.wins))) }])),
     openDojo: raw.openDojo === true,
   };
 }
@@ -400,9 +410,10 @@ export function collectionActive(snapshot: CareerSnapshot = careerStore.get()) {
  * The card pool a new table plays with: the player's manifest (the shared-pool model, with one
  * human at the table), or null for the full catalog when Open Dojo is on or there is no career.
  */
-export function tableCardPool(snapshot: CareerSnapshot = careerStore.get()): string[] | null {
-  if (!collectionActive(snapshot)) return null;
-  return economy.resolveMatchPool([economy.manifest(snapshot.state!)]);
+export function tableCardPool(_snapshot: CareerSnapshot = careerStore.get()): string[] | null {
+  // Every card is playable (owner decision 140): the collection records cards, stamps and foils, never what a table
+  // may deal. Fighters and Bosses stay unlockable (playableCharacters, playableBosses).
+  return null;
 }
 
 /** Characters the player may choose, or null when every Character is available. */

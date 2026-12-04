@@ -111,3 +111,12 @@
   @keyframes payroll-dialog-in { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
   @media (max-width: 560px) { .payroll-dialog { place-items: end stretch; padding: 0; } .payroll-dialog__sheet { width: 100%; border-radius: var(--pf-radius) var(--pf-radius) 0 0; max-height: 92dvh; } }
 }
+
+/* Card stamps earned in this match (content/card-stamps.json). */
+.payroll-stamps { margin: 10px 0; padding: 10px 12px; border: 2px dashed var(--pf-line-strong); border-radius: var(--pf-radius-small); }
+.payroll-stamps > b { display: block; margin-bottom: 6px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--pf-muted); }
+.payroll-stamps ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.payroll-stamps li { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
+.payroll-stamps em { font-family: var(--pf-mono); font-size: 12px; font-style: normal; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: var(--pf-blue); }
+.payroll-stamps li.is-gold em { color: var(--pf-brass-text); }
+.payroll-stamps small { display: block; margin-top: 6px; color: var(--pf-muted); }

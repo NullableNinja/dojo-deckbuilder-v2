@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CardFace, familyOf, hasFinishedArt, RulesText, type FaceCard } from "./card-face";
 import { navigate } from "./routing";
+import { economy } from "./career";
+import { CARD_LAYOUTS, pickCardLayout, useCardLook, type CardLayout } from "./card-style";
 import "./second-printing-page.css";
 
 type ProofCard = FaceCard & { decision?: string | null; weakness?: string | null; ruling?: string | null; example?: string | null };
@@ -20,6 +22,34 @@ function useProofs() {
     return () => { live = false; };
   }, []);
   return cards;
+}
+
+const stampKeyOf = (card: ProofCard) => `SP:${card.catalogId}`;
+
+/** Which styles this card has unlocked, and what earns the rest (card stamps). */
+function CardStylePicker({ stampKey }: { stampKey: string }) {
+  const look = useCardLook(stampKey)!;
+  const ladder = economy.stampLadder;
+  const rungFor = (layout: CardLayout) => ladder.find((rung) => rung.unlocks === layout);
+  const terms = (rung: { plays: number; wins: number }) => `${rung.plays} ${rung.plays === 1 ? "play" : "plays"}${rung.wins ? `, ${rung.wins} in wins` : ""}`;
+  return <div className="sp-style-pick">
+    <span className="sp-style-pick-title">Print this card as</span>
+    <div role="radiogroup" aria-label="Print this card as">
+      {CARD_LAYOUTS.map((layout) => {
+        const open = look.unlocked.includes(layout.id);
+        const rung = rungFor(layout.id);
+        return <button type="button" role="radio" key={layout.id} aria-checked={look.layout === layout.id} disabled={!open} onClick={() => pickCardLayout(stampKey, layout.id)}>
+          <b>{layout.name}</b>{!open && rung && <small>{rung.name}: {terms(rung)}</small>}
+        </button>;
+      })}
+    </div>
+    {!look.everything && <p className="sp-style-progress">
+      {look.stamp ? <>Stamped <b>{look.stamp.name}</b>.</> : "Not played in a career match yet."}
+      {look.next ? <> Next: {look.next.rung.name} at {look.next.plays}/{look.next.rung.plays} plays{look.next.rung.wins ? `, ${look.next.wins}/${look.next.rung.wins} in wins` : ""}{look.next.rung.unlocks === "foil" ? " (the foil printing)" : ""}.</> : " Every stamp earned."}
+      {look.foil && " Foil printing on file."}
+    </p>}
+    {look.everything && <p className="sp-style-progress">Open Dojo: every style is on loan. Stamps are earned in career matches.</p>}
+  </div>;
 }
 
 function ProofDetail({ card, onClose }: { card: ProofCard; onClose: () => void }) {
@@ -43,13 +73,14 @@ function ProofDetail({ card, onClose }: { card: ProofCard; onClose: () => void }
   return <div className="sp-detail-scrim" onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
     <div className="sp-detail" role="dialog" aria-modal="true" aria-labelledby="sp-detail-title" tabIndex={-1} ref={dialog} onKeyDown={trap}>
       <div className="sp-detail-face-wrap">
-        <CardFace card={card} size="lg" finish={foil ? "foil" : "plain"} className="sp-detail-face" />
+        <CardFace card={card} size="lg" finish={foil ? "foil" : undefined} stampKey={stampKeyOf(card)} className="sp-detail-face" />
         <button type="button" className="button ghost sp-foil-toggle" aria-pressed={foil} onClick={() => setFoil(!foil)}>{foil ? "Show the plain printing" : "Preview the foil printing"}</button>
       </div>
       <div className="sp-detail-copy">
         <span className="eyebrow">{card.designType} · {card.catalogId}</span>
         <h2 id="sp-detail-title">{card.name}</h2>
         <p className="sp-detail-rules"><RulesText text={card.rulesText ?? ""} /></p>
+        <CardStylePicker stampKey={stampKeyOf(card)} />
         <dl>{notes.filter(([, text]) => text).map(([label, text]) => <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}</dl>
         {!hasFinishedArt(card) && <p className="sp-detail-note">The illustration for this card is still being drawn. The cast sketch stands in until it is filed.</p>}
         <button type="button" className="button primary" onClick={onClose}>Close</button>
@@ -87,7 +118,7 @@ export function SecondPrintingPage() {
     <ul className="sp-grid">
       {filtered.slice(0, shown).map((card) => <li key={card.catalogId}>
         <button type="button" className="sp-tile" onClick={() => setOpen(card)} aria-label={`Open ${card.name}`}>
-          <CardFace card={card} />
+          <CardFace card={card} stampKey={stampKeyOf(card)} />
         </button>
       </li>)}
     </ul>

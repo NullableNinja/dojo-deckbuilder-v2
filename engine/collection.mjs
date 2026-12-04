@@ -10,6 +10,7 @@
 import { Rng } from "./rng.mjs";
 
 export const CAREER_SCHEMA = 1;
+import { mergeUsage, recordPlays, stampLadder } from "./card-stamps.mjs";
 const TICKET = "booster-ticket";
 const STUB = "ticket-stub";
 const ZONES = ["High", "Mid", "Low"];
@@ -22,7 +23,8 @@ const wholeMerit = (value) => Math.round(value);
  * Bind the economy to one packs.json and one card catalog. Everything is precomputed once, so the
  * returned functions are cheap enough to call on every render.
  */
-export function createEconomy(packs, cards) {
+export function createEconomy(packs, cards, stamps = null) {
+  const ladder = stamps ? stampLadder(stamps) : null;
   const cardsById = new Map(cards.map((card) => [card.catalogId, card]));
   const packById = new Map(packs.packs.map((pack) => [pack.id, pack]));
   const packIds = (pack) => pack.cards.map((entry) => entry.catalogId);
@@ -341,12 +343,18 @@ export function createEconomy(packs, cards) {
       stats: { wins: state.stats.wins + (won ? 1 : 0), losses: state.stats.losses + (won ? 0 : 1), byMode: { ...state.stats.byMode, [receipt.mode]: { wins: byMode.wins + (won ? 1 : 0), losses: byMode.losses + (won ? 0 : 1) } } },
       receipts: [...state.receipts, { matchId: receipt.matchId, mode: receipt.mode, result: receipt.result, merit, tickets, stubs, at: receipt.at ?? null }].slice(-100),
     };
+    // Card stamps (content/card-stamps.json): the cards played in a match that pays climb their ladders; a Gold
+    // Seal files that card's foil printing.
+    const stamped = ladder && receipt.played ? recordPlays(state.usage ?? {}, receipt.played, won, ladder) : { usage: state.usage, earned: [] };
+    if (stamped.usage) paid.usage = stamped.usage;
+    const goldFoils = stamped.earned.filter((entry) => entry.unlocks === "foil").map((entry) => entry.key).filter((key) => !(state.foils ?? []).includes(key));
+    if (goldFoils.length) paid.foils = [...(state.foils ?? []), ...goldFoils];
     const settled = settle(paid);
     const after = unlockedRoster(settled.state);
     const fresh = (key) => [...after[key]].filter((id) => !before[key].has(id));
     return {
       state: settled.state,
-      payroll: { eligible: true, reason: null, lines, merit, tickets, stubs, levelBefore: levelFor(state.merit), levelAfter: levelFor(settled.state.merit), levels: settled.report.levels, stubsExchanged: settled.report.stubsExchanged, ticketsConverted: settled.report.ticketsConverted, meritFromTickets: settled.report.meritFromTickets, unlocked: { characters: fresh("characters"), bosses: fresh("bosses") } },
+      payroll: { eligible: true, reason: null, stamps: stamped.earned, lines, merit, tickets, stubs, levelBefore: levelFor(state.merit), levelAfter: levelFor(settled.state.merit), levels: settled.report.levels, stubsExchanged: settled.report.stubsExchanged, ticketsConverted: settled.report.ticketsConverted, meritFromTickets: settled.report.meritFromTickets, unlocked: { characters: fresh("characters"), bosses: fresh("bosses") } },
     };
   }
 
@@ -404,6 +412,7 @@ export function createEconomy(packs, cards) {
       starterKits: [...new Set([...local.starterKits, ...imported.starterKits])],
       opened: [...new Set([...local.opened, ...imported.opened])],
       foils: [...new Set([...(local.foils ?? []), ...(imported.foils ?? [])])],
+      usage: mergeUsage(local.usage, imported.usage),
       packHistory: histories,
       wallet,
       merit: Math.max(local.merit, imported.merit),
@@ -418,7 +427,7 @@ export function createEconomy(packs, cards) {
 
   return {
     packs, unlockEverything, cardsPerPack, boosters, kits, everyProfile, levels,
-    levelFor, levelProgress, diplomaFor, pendingKitChoices, ownedCards, seriesStatus, unlockedRoster, unlockSource,
+    stampLadder: ladder, levelFor, levelProgress, diplomaFor, pendingKitChoices, ownedCards, seriesStatus, unlockedRoster, unlockSource,
     collectionComplete, foilRules, ownedFoils, foilsComplete, foilReprintBlocker, openFoilReprint, settle, newCareer, chooseStarterKit, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult,
     manifest, poolIsPlayable, resolveMatchPool, mergeCareers,
   };

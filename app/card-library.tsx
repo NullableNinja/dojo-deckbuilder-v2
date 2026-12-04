@@ -5,6 +5,7 @@ import { Suspense, useEffect, useMemo, useRef, useState, type CSSProperties } fr
 import { lazyWithRetry } from "./lazy-with-retry";
 import cardsJson from "./data/cards.json";
 import { careerStore, economy, walletOf, type CareerSnapshot } from "./career";
+import { stampOf } from "../engine/card-stamps.mjs";
 import { COLLECTION_STATUS, drawPreviewPack, isUnlockable, readCollection, sourceFor, sourceProgress, unlockHint, UNLOCK_SOURCES, type CollectionSnapshot, type CollectionView, type UnlockSource } from "./collection";
 import { PackCeremony } from "./pack-ceremony";
 import { DailyClaim } from "./daily-claim";
@@ -90,13 +91,13 @@ function SealedFlap({ source, hint }: { source?: UnlockSource; hint: string }) {
   return <span className={`library-envelope library-envelope--${source?.kind ?? "booster"}`} aria-hidden="true"><span className="library-envelope-flap" /><b>{sealWord(source)}</b><small>{hint}</small></span>;
 }
 
-function CardTile({ card, art, saved, sealed, hint, unsealing, index, onOpen, foil = false }: { card: CardEntry; art: CardArt; saved: boolean; sealed: boolean; hint: string; unsealing: boolean; index: number; onOpen: () => void; foil?: boolean }) {
+function CardTile({ card, art, saved, sealed, hint, unsealing, index, onOpen, foil = false, stamp = null }: { card: CardEntry; art: CardArt; saved: boolean; sealed: boolean; hint: string; unsealing: boolean; index: number; onOpen: () => void; foil?: boolean; stamp?: { id: string; name: string } | null }) {
   const source = sourceFor(card.catalogId);
   const status = sealed ? `${sealWord(source)}. ${hint}.` : "";
   const style = { "--deal": index % PAGE_SIZE } as CSSProperties;
   const classes = `library-card paper-stack interactive-paper ${typeClassFor(card)}${sealed ? " is-sealed" : ""}${sealed && unsealing ? " is-unsealing" : ""}${foil && !sealed ? " is-foil" : ""}`;
   const savedStar = <>{saved && <span className="binder-star" aria-hidden="true" title="Saved in Dojo Binder">★</span>}{foil && !sealed && <span className="foil-badge library-foil-badge" aria-hidden="true">Foil</span>}</>;
-  const label = `${card.name}, ${card.cardType}, ${source?.name ?? "Standard issue"}.${saved ? " Saved in Dojo Binder." : ""}${foil && !sealed ? " Foil." : ""} ${status} Open card details.`;
+  const label = `${card.name}, ${card.cardType}, ${source?.name ?? "Standard issue"}.${saved ? " Saved in Dojo Binder." : ""}${foil && !sealed ? " Foil." : ""}${stamp ? ` ${stamp.name} stamp.` : ""} ${status} Open card details.`;
   const foot = <span className="library-card-foot"><OriginTag card={card} compact /><span className="open-card" aria-hidden="true">View →</span></span>;
   if (art.hasArt(card)) {
     return <button type="button" className={`${classes} library-card--printed`} style={style} onClick={onOpen} aria-label={label}>
@@ -104,6 +105,7 @@ function CardTile({ card, art, saved, sealed, hint, unsealing, index, onOpen, fo
       <span className="library-card-print">
         <img src={art.imageUrlFor(card)} alt="" loading="lazy" decoding="async" />
         {foil && !sealed && <span className="foil-sheen" aria-hidden="true" />}
+        {stamp && <span className={`library-stamp is-${stamp.id}`} aria-hidden="true">{stamp.name}</span>}
         {sealed && <SealedFlap source={source} hint={hint} />}
       </span>
       <span className="library-card-caption"><small>{card.catalogId} · {card.deck}</small><b>{card.name}</b></span>
@@ -473,7 +475,7 @@ export function CardLibrary({ cardId = "", headerArt, imageUrlFor, hasArt }: { c
     <div className="binder-strip"><button type="button" className={`binder-toggle${binderOnly ? " is-saved" : ""}`} aria-pressed={binderOnly} onClick={() => { setBinderOnly((current) => !current); restartPaging(); }}><span aria-hidden="true">{binderOnly ? "★" : "☆"}</span> Dojo Binder <b>{savedIds.size}</b></button><p>Saved on this device only. Open a card to add or remove it.</p></div>
     <div className="type-filters" role="group" aria-label="Filter by card type">{[ALL, ...Object.keys(cardData.counts)].map((entry) => <button type="button" aria-pressed={type === entry} className={type === entry ? "active" : ""} onClick={() => { setType(entry); resetSecondaryFilters(); restartPaging(); }} key={entry}>{entry}<span>{entry === ALL ? cardsInScope.length : typeCounts[entry] ?? 0}</span></button>)}</div>
     <div className="result-line" aria-live="polite"><p><strong>{filtered.length}</strong> results{activeSource && <span className="result-pack-chip">in {activeSource.name} <button type="button" onClick={() => setSourceFilter("")} aria-label={`Clear ${activeSource.name} filter`}>×</button></span>}</p>{filtersActive && <button type="button" onClick={resetFilters}>Reset filters</button>}</div>
-    {filtered.length ? <><section ref={gridRef} className="card-grid" aria-label="Cards">{filtered.slice(0, visible).map((card, index) => <CardTile key={card.id} card={card} art={art} index={index} saved={savedIds.has(card.catalogId)} sealed={isSealed(card)} hint={hintFor(card)} unsealing={unsealing} foil={snapshot.foil(card.catalogId)} onOpen={() => openCard(card)} />)}</section>{visible < filtered.length && <button type="button" className="button load-more" onClick={() => setVisible((count) => count + PAGE_SIZE)}>Load {PAGE_SIZE} more <span>{filtered.length - visible} remaining</span></button>}</> : <div className="empty-state"><strong>No cards match that search.</strong><p>Clear a filter or try a broader rules term.</p><button type="button" className="button ghost" onClick={resetFilters}>Reset filters</button></div>}
+    {filtered.length ? <><section ref={gridRef} className="card-grid" aria-label="Cards">{filtered.slice(0, visible).map((card, index) => <CardTile key={card.id} card={card} art={art} index={index} saved={savedIds.has(card.catalogId)} sealed={isSealed(card)} hint={hintFor(card)} unsealing={unsealing} foil={snapshot.foil(card.catalogId)} stamp={snapshot.career ? stampOf(snapshot.career.usage?.[card.catalogId], economy.stampLadder) : null} onOpen={() => openCard(card)} />)}</section>{visible < filtered.length && <button type="button" className="button load-more" onClick={() => setVisible((count) => count + PAGE_SIZE)}>Load {PAGE_SIZE} more <span>{filtered.length - visible} remaining</span></button>}</> : <div className="empty-state"><strong>No cards match that search.</strong><p>Clear a filter or try a broader rules term.</p><button type="button" className="button ghost" onClick={resetFilters}>Reset filters</button></div>}
     {activeCard && <Suspense fallback={null}><CardInspector
       card={activeCard}
       imageUrl={imageUrlFor(activeCard)}

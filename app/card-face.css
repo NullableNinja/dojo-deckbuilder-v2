@@ -344,3 +344,15 @@
 .pf-face[data-layout="comic"] .pf-face-foot { color: var(--pf-on-blue); }
 .pf-face[data-layout="comic"] .pf-face-focus, .pf-face[data-layout="comic"] .pf-face-focus small { color: var(--pf-on-blue); }
 .pf-face[data-layout="comic"][data-finish="foil"] .pf-face-series::after { color: var(--pf-stage-edge); text-decoration: underline .4cqw var(--pf-violet); }
+
+/* ---------- Card stamps (content/card-stamps.json): a rubber stamp on the art, one ink per rung ---------- */
+.pf-face-stamp {
+  position: absolute; left: 3cqw; bottom: 3cqw; z-index: 3; padding: .8cqw 2.2cqw; color: var(--stamp-ink, var(--pf-blue));
+  border: .7cqw double currentColor; border-radius: 1.2cqw; font-family: var(--pf-mono); font-size: 2.8cqw; font-weight: 900; letter-spacing: .12em;
+  text-transform: uppercase; transform: rotate(-8deg); background: color-mix(in srgb, var(--pf-surface) 72%, transparent); mix-blend-mode: normal; pointer-events: none;
+}
+.pf-face-stamp.is-filed { --stamp-ink: var(--pf-muted); }
+.pf-face-stamp.is-approved { --stamp-ink: var(--pf-blue); }
+.pf-face-stamp.is-certified { --stamp-ink: var(--pf-action-deep); }
+.pf-face-stamp.is-distinguished { --stamp-ink: var(--pf-violet); }
+.pf-face-stamp.is-gold { --stamp-ink: var(--pf-brass-text); border-style: solid; box-shadow: 0 0 0 .4cqw color-mix(in srgb, var(--pf-brass) 50%, transparent); }

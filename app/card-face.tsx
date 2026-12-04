@@ -4,7 +4,7 @@
 // identity footer. HTML and CSS only, so it is crisp at any size, translatable and readable by screen readers.
 // `finish="foil"` adds the collectible foil sheen. Presentation only.
 import type { CSSProperties, ReactNode } from "react";
-import { useCardLayout, type CardLayout } from "./card-style";
+import { useCardLayout, useCardLook, type CardLayout } from "./card-style";
 import "./foil.css";
 import "./card-face.css";
 
@@ -64,12 +64,18 @@ function Art({ card }: { card: FaceCard }) {
   </div>;
 }
 
-export function CardFace({ card, finish = "plain", size = "md", className = "", style, layout }: { card: FaceCard; finish?: "plain" | "foil"; size?: "sm" | "md" | "lg"; className?: string; style?: CSSProperties; layout?: CardLayout }) {
+/**
+ * `stampKey` (a card-stamp key, engine/card-stamps.mjs) prints the card the way this player has earned it: its stamp
+ * mark, the style picked for it (if unlocked) and its foil once held. An explicit `layout` or `finish` wins.
+ */
+export function CardFace({ card, finish: finishProp, size = "md", className = "", style, layout, stampKey }: { card: FaceCard; finish?: "plain" | "foil"; size?: "sm" | "md" | "lg"; className?: string; style?: CSSProperties; layout?: CardLayout; stampKey?: string }) {
   const chosen = useCardLayout();
+  const look = useCardLook(stampKey);
+  const finish = finishProp ?? (look?.foil ? "foil" : "plain");
   const family = familyOf(card.designType);
   const rail = (card.rail ?? []).filter((entry) => !RAIL_SKIP.has(entry.label)).slice(0, 3);
-  const label = `${card.name}, ${card.designType}${card.fpCost !== null && card.fpCost !== undefined ? `, costs ${card.fpCost}` : ""}${finish === "foil" ? ", foil" : ""}`;
-  return <article className={`pf-face ${className}`} data-family={family} data-finish={finish} data-size={size} data-layout={layout ?? chosen} style={style} aria-label={label}>
+  const label = `${card.name}, ${card.designType}${card.fpCost !== null && card.fpCost !== undefined ? `, costs ${card.fpCost}` : ""}${finish === "foil" ? ", foil" : ""}${look?.stamp ? `, ${look.stamp.name} stamp` : ""}`;
+  return <article className={`pf-face ${className}`} data-family={family} data-finish={finish} data-size={size} data-layout={layout ?? look?.layout ?? chosen} style={style} aria-label={label}>
     <div className="pf-face-sheet">
       <header className="pf-face-head">
         <span className="pf-face-series">{card.series ?? "Second Printing"} · {card.designType}</span>
@@ -77,7 +83,7 @@ export function CardFace({ card, finish = "plain", size = "md", className = "", 
         {card.fpCost !== null && card.fpCost !== undefined && <span className="pf-face-coin" title="Cost"><small>Cost</small>{card.fpCost}</span>}
       </header>
       <span className="pf-face-tab" aria-hidden="true">{card.designType}</span>
-      <div className="pf-face-art"><Art card={card} />{finish === "foil" && <span className="foil-sheen pf-face-art-sheen" aria-hidden="true" />}</div>
+      <div className="pf-face-art"><Art card={card} />{look?.stamp && <span className={`pf-face-stamp is-${look.stamp.id}`} title={`${look.stamp.name} stamp`}>{look.stamp.name}</span>}{finish === "foil" && <span className="foil-sheen pf-face-art-sheen" aria-hidden="true" />}</div>
       {rail.length > 0 && <dl className="pf-face-rail" data-count={rail.length}>
         {rail.map((entry) => <div key={entry.label} data-role={entry.role ?? ""}><dt>{entry.label}</dt><dd data-long={String(entry.value).length > 4 || undefined}>{railValue(entry.value)}</dd></div>)}
       </dl>}

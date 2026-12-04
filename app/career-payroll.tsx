@@ -13,6 +13,8 @@ import { cardMotionDisabled } from "./card-motion";
 import { revealBeats, revealState, type RevealInput } from "./payroll-reveal";
 import { playFoley } from "./paper-foley";
 import "./career-payroll.css";
+import cardsJson from "./data/cards.json";
+import secondPrintingPack from "../content/editions/second-printing/runtime.json";
 
 // Labels for the earn rules' `when` vocabulary (content/packs.json earnRules.bonuses).
 const BONUS_LABELS: Record<string, (times: number) => string> = {
@@ -75,6 +77,13 @@ function useReveal(beatMs: number[], still: boolean, startDelay: number) {
 }
 
 /** `startDelay`: milliseconds to wait before the slip starts filing, e.g. for a K.O. slam to finish first. */
+/** A card's name for a stamp key ("SP:" keys are Second Printing cards, named by the edition's runtime pack). */
+function stampCardName(key: string) {
+  const id = key.replace(/^SP:/, "");
+  const card = key.startsWith("SP:") ? (secondPrintingPack as unknown as { cards: { catalogId: string; name: string }[] }).cards.find((entry) => entry.catalogId === id) : (cardsJson as unknown as { cards: { catalogId: string; name: string }[] }).cards.find((entry) => entry.catalogId === id);
+  return card?.name ?? id;
+}
+
 export function PayrollSlip({ session, motion, startDelay = 450 }: { session: EngineSession; motion?: string; startDelay?: number }) {
   const [payroll] = useState<Payroll | null>(() => recordSessionResult(session));
   if (!payroll || payroll.reason === "unlock-everything") return null;
@@ -147,6 +156,11 @@ function FiledSlip({ payroll, motion, startDelay }: { payroll: Payroll; motion?:
     {levelled && <div className={`payroll-level-up${shown.levelUpShown ? (finished ? " is-filed" : " is-burst") : " is-pending"}`} role="status">
       <b>Clearance Level {payroll.levelAfter}</b>
       <ul>{payroll.levels.flatMap((entry) => entry.rewards.map((reward, index) => <li key={`${entry.level}-${entry.bonus ?? 0}-${index}`} style={{ "--reward-index": index } as React.CSSProperties}>{rewardLabel(reward)}</li>))}</ul>
+    </div>}
+    {(payroll.stamps?.length ?? 0) > 0 && <div className="payroll-stamps" role="status">
+      <b>Card stamps</b>
+      <ul>{payroll.stamps!.filter((entry) => entry.stamp !== "filed").slice(0, 6).map((entry) => <li key={`${entry.key}-${entry.stamp}`} className={`is-${entry.stamp}`}><span>{stampCardName(entry.key)}</span><em>{economy.stampLadder.find((rung) => rung.id === entry.stamp)?.name}{entry.unlocks === "foil" ? " · foil filed" : ""}</em></li>)}</ul>
+      {payroll.stamps!.some((entry) => entry.stamp === "filed") && <small>{payroll.stamps!.filter((entry) => entry.stamp === "filed").length} new {payroll.stamps!.filter((entry) => entry.stamp === "filed").length === 1 ? "card" : "cards"} filed by playing them.</small>}
     </div>}
     <div className="payroll-wallet">
       <span className="payroll-holdings">
