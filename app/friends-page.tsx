@@ -13,6 +13,7 @@ import { navigate, serializeRoute } from "./routing";
 import { readUserPreferences } from "./user-preferences";
 import rulesData from "./data/rules.json";
 import "./friends.css";
+import "./paste-field.css";
 
 type Fighter = { catalogId: string; name: string; cardType: string; stats?: Record<string, string | number>; image?: string | null };
 const FIGHTERS = (cardsJson as unknown as { cards: Fighter[] }).cards.filter((card) => card.cardType === "Character").sort((a, b) => a.name.localeCompare(b.name));

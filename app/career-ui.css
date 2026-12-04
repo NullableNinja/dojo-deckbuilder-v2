@@ -68,5 +68,8 @@
   .cotd-claim-button { justify-self: start; min-height: 48px; }
   .cotd-claim-status { margin: 0; padding: 8px 12px; border-left: 4px solid var(--pf-brass); color: var(--pf-ink-soft); background: color-mix(in srgb, var(--pf-brass) 10%, transparent); font-size: 14px; line-height: 1.4; }
   .cotd-claim-status b { color: var(--pf-ink); }
+  /* Inside the ink "Today's filing" panel the claim note takes on-ink colours, in both themes. */
+  .daily-filing .cotd-claim-status { color: #d7e0e7; }
+  .daily-filing .cotd-claim-status b { color: var(--pf-brass-on-ink); }
   .cotd-claim-link { padding: 0; border: 0; color: var(--pf-action); background: none; font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; min-height: 44px; }
 }

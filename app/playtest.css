@@ -4149,7 +4149,7 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
   place-items: center;
   border: 1px solid var(--pf-brass) !important;
   border-radius: 3px 9px 3px 6px !important;
-  color: #fffaf0 !important;
+  color: var(--pf-on-action) !important;
   background: var(--pf-action) !important;
   box-shadow: 3px 3px 0 color-mix(in srgb, var(--pf-brass) 76%, transparent) !important;
   font: 900 21px/.8 var(--pf-display);
@@ -4193,7 +4193,7 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .playtest-action-dock > div:first-child > span { color: var(--pf-brass) !important; }
 .playtest-shell--live .playtest-action-dock > div:first-child > b { color: var(--mat-ink) !important; }
 .playtest-shell--live .playtest-action-dock > button,
-.playtest-shell--live .playtest-action-dock .dock-action-group > button { border: 1px solid var(--pf-action) !important; color: #fffaf0 !important; background: var(--pf-action) !important; }
+.playtest-shell--live .playtest-action-dock .dock-action-group > button { border: 1px solid var(--pf-action) !important; color: var(--pf-on-action) !important; background: var(--pf-action) !important; }
 .playtest-shell--live .playtest-action-dock .dock-action-group { gap: 9px !important; }
 .playtest-shell--live .playtest-action-dock .dock-action-group > .dock-secondary { border-color: var(--mat-line-strong) !important; color: var(--mat-ink) !important; background: var(--mat-surface) !important; }
 
@@ -4250,7 +4250,7 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .victory-signature small { color: var(--mat-ink-soft) !important; }
 .playtest-shell--live .victory-signature b { color: var(--mat-ink) !important; }
 .playtest-shell--live .victory-art-frame { border-color: var(--mat-line-strong) !important; background: radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--mat-raised) 90%, transparent) 0 35%, transparent 36%), var(--mat-dim) !important; }
-.playtest-shell--live .victory-art-frame > span:last-child { color: #fffaf0 !important; background: var(--pf-action) !important; }
+.playtest-shell--live .victory-art-frame > span:last-child { color: var(--pf-on-action) !important; background: var(--pf-action) !important; }
 
 .playtest-shell--live .playtest-vfx-cue--promotion { --vfx-ink: var(--pf-brass); }
 .playtest-shell--live .playtest-belt-promotion {
@@ -4977,7 +4977,7 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .belt-requirements li { display: flex; align-items: center; gap: 8px; color: var(--mat-ink, var(--pf-ink)); font-size: 12px; font-weight: 700; }
 .belt-requirements li small { color: var(--mat-ink-soft, var(--pf-ink-soft)); font-family: var(--pf-mono); font-size: 9px; font-weight: 400; }
 .belt-requirements li i { display: grid; flex: 0 0 auto; width: 20px; height: 20px; place-items: center; border: 2px solid var(--mat-line-strong, var(--pf-line-strong)); border-radius: 3px; color: transparent; font-style: normal; font-weight: 900; }
-.belt-requirements li.is-met i { border-color: var(--pf-action); color: #fffaf0; background: var(--pf-action); transform: rotate(-4deg); }
+.belt-requirements li.is-met i { border-color: var(--pf-action); color: var(--pf-on-action); background: var(--pf-action); transform: rotate(-4deg); }
 .belt-requirements li.is-met { color: var(--mat-ink-soft, var(--pf-ink-soft)); text-decoration: line-through; text-decoration-color: var(--pf-action); }
 .belt-requirements li.is-note { color: var(--mat-ink-soft, var(--pf-ink-soft)); font-weight: 500; }
 .belt-requirements li.is-note i { border-color: var(--pf-brass); color: var(--pf-brass-text); }
@@ -5023,7 +5023,7 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
   gap: 3px;
   margin-left: -14px;
   padding: 5px 10px 4px 17px;
-  color: #fffaf0 !important;
+  color: var(--pf-on-action) !important;
   background: var(--pf-action) !important;
   font-family: var(--pf-impact);
   font-size: 19px !important;
@@ -5110,7 +5110,7 @@ body:has(.playtest-shell--live .match-result) > .playtest-vfx-layer--runtime { d
 .scene-reveal-card-fallback { display: grid; place-content: center; gap: 10px; height: 100%; padding: 20px; text-align: center; }
 .scene-reveal-card-fallback b { font-family: var(--pf-display); font-size: 28px; font-weight: 400; text-transform: uppercase; }
 .scene-reveal-copy { display: grid; gap: 14px; justify-items: start; color: #fffaf0; animation: pf-scene-copy-in .45s cubic-bezier(.2, .9, .3, 1) .35s both; }
-.scene-reveal-stamp { border: 3px solid var(--pf-action); border-radius: 4px; padding: 5px 12px 4px; color: #fffaf0; background: var(--pf-action); font-family: var(--pf-impact); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; transform: rotate(-3deg); box-shadow: 4px 5px 0 rgba(5, 13, 23, .6); animation: pf-scene-stamp .4s cubic-bezier(.2, 1.6, .4, 1) .55s both; }
+.scene-reveal-stamp { border: 3px solid var(--pf-action); border-radius: 4px; padding: 5px 12px 4px; color: var(--pf-on-action); background: var(--pf-action); font-family: var(--pf-impact); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; transform: rotate(-3deg); box-shadow: 4px 5px 0 rgba(5, 13, 23, .6); animation: pf-scene-stamp .4s cubic-bezier(.2, 1.6, .4, 1) .55s both; }
 .scene-reveal-copy h2 { display: grid; gap: 4px; margin: 0; font-family: var(--pf-display); font-size: clamp(36px, 5vw, 60px); font-weight: 400; line-height: .92; text-transform: uppercase; text-shadow: 4px 5px 0 var(--pf-stage-edge); }
 .scene-reveal-copy h2 small { color: #f0dca9; font-family: var(--pf-label); font-size: 15px; font-weight: 700; letter-spacing: .16em; text-shadow: none; }
 .scene-reveal-previous { margin: -4px 0 0; color: rgba(255, 250, 240, .75); font-family: var(--pf-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
@@ -5119,7 +5119,7 @@ body:has(.playtest-shell--live .match-result) > .playtest-vfx-layer--runtime { d
 .scene-reveal-rule span { display: block; margin-bottom: 6px; color: #8e2f24; font-family: var(--pf-mono); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .scene-reveal-rule p { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.45; }
 .scene-reveal-flavor { margin: 0; color: rgba(255, 250, 240, .82); font-size: 14px; font-style: italic; }
-.scene-reveal-dismiss { min-height: 52px; display: inline-flex; align-items: center; gap: 10px; border: 3px solid var(--pf-stage-edge); border-radius: 8px 4px 8px 5px; padding: 0 22px; color: #fffaf0; background: var(--pf-action); box-shadow: 5px 6px 0 var(--pf-stage-edge); font-family: var(--pf-display); font-size: 20px; text-transform: uppercase; cursor: pointer; transform: rotate(-1deg); }
+.scene-reveal-dismiss { min-height: 52px; display: inline-flex; align-items: center; gap: 10px; border: 3px solid var(--pf-stage-edge); border-radius: 8px 4px 8px 5px; padding: 0 22px; color: var(--pf-on-action); background: var(--pf-action); box-shadow: 5px 6px 0 var(--pf-stage-edge); font-family: var(--pf-display); font-size: 20px; text-transform: uppercase; cursor: pointer; transform: rotate(-1deg); }
 .scene-reveal-dismiss:hover { transform: translate(-1px, -2px) rotate(-2deg); box-shadow: 7px 8px 0 var(--pf-stage-edge); }
 .scene-reveal-dismiss:focus-visible { outline: 3px solid #f0dca9; outline-offset: 4px; }
 .scene-reveal-hint { color: rgba(255, 250, 240, .65); font-size: 12px; }
@@ -5217,7 +5217,7 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
 .phase-ribbon-letters { display: flex; gap: 3px; }
 .phase-ribbon-letters i { display: grid; place-items: center; width: 22px; height: 22px; border: 2px solid rgba(240, 220, 169, .45); border-radius: 4px; color: rgba(240, 220, 169, .6); font-family: var(--pf-impact); font-size: 11px; font-style: normal; }
 .phase-ribbon-letters i.is-done { border-color: rgba(240, 220, 169, .7); color: var(--stage-gold, #f0dca9); background: rgba(240, 220, 169, .12); }
-.phase-ribbon-letters i.is-active { border-color: var(--pf-stage-edge); color: #fffaf0; background: var(--pf-action); transform: translateY(-2px) scale(1.18) rotate(-4deg); box-shadow: 2px 3px 0 var(--pf-stage-edge); }
+.phase-ribbon-letters i.is-active { border-color: var(--pf-stage-edge); color: var(--pf-on-action); background: var(--pf-action); transform: translateY(-2px) scale(1.18) rotate(-4deg); box-shadow: 2px 3px 0 var(--pf-stage-edge); }
 .phase-ribbon small { color: var(--stage-gold, #f0dca9); font-family: var(--pf-label); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .phase-ribbon.is-opponent .phase-ribbon-letters i { opacity: .45; }
 .phase-ribbon.is-opponent small { color: #ffb4a6; }
@@ -5396,7 +5396,7 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
   }
   .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card.is-selected::after {
     content: "SELECTED"; position: absolute; top: -12px; left: 50%; z-index: 5; translate: -50% 0; border: 2px solid var(--stage-ink-deep); border-radius: 4px; padding: 1px 7px;
-    color: #fffaf0; background: var(--pf-action); font-family: var(--pf-impact); font-size: 9px; letter-spacing: .06em; transform: rotate(-4deg);
+    color: var(--pf-on-action); background: var(--pf-action); font-family: var(--pf-impact); font-size: 9px; letter-spacing: .06em; transform: rotate(-4deg);
   }
   .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card.is-disabled { filter: saturate(.3) brightness(.82) !important; }
   :root[data-theme="dark"] .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card.is-disabled { filter: saturate(.3) brightness(.6) !important; }
@@ -5407,7 +5407,7 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
   }
   .playtest-shell.mat-v3 .playtest-action-dock button:not(.dock-secondary) {
     min-height: 52px !important; border: 3px solid var(--stage-ink-deep) !important; border-radius: 8px 4px 8px 5px !important; padding: 0 22px !important;
-    color: #fffaf0 !important; background: var(--pf-action) !important; box-shadow: 4px 5px 0 var(--stage-ink-deep) !important;
+    color: var(--pf-on-action) !important; background: var(--pf-action) !important; box-shadow: 4px 5px 0 var(--stage-ink-deep) !important;
     font-family: var(--pf-display) !important; font-size: 20px !important; text-transform: uppercase !important; transform: rotate(-1.5deg); transition: transform .15s ease;
   }
   .playtest-shell.mat-v3 .playtest-action-dock button:not(.dock-secondary):hover { transform: translate(-1px, -2px) rotate(-2.5deg); }
@@ -5605,7 +5605,7 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
 /* Zone seal between them */
 .playtest-shell.mat-v3 .clash-seal {
   display: grid !important; place-items: center !important; width: 74px !important; height: 74px !important; border: 3px solid var(--stage-ink-deep) !important; border-radius: 50% !important;
-  color: #fffaf0 !important; background: var(--pf-action) !important; box-shadow: 4px 5px 0 var(--stage-ink-deep) !important; transform: rotate(-6deg);
+  color: var(--pf-on-action) !important; background: var(--pf-action) !important; box-shadow: 4px 5px 0 var(--stage-ink-deep) !important; transform: rotate(-6deg);
 }
 .playtest-shell.mat-v3 .clash-seal * { color: #fffaf0 !important; }
 .playtest-shell.mat-v3 .clash-seal b { font-family: var(--pf-impact) !important; font-size: 30px !important; line-height: .9 !important; }
@@ -5619,7 +5619,7 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
 .playtest-shell.mat-v3 .combat-zone-board > span:nth-child(1)::after { content: "· head"; }
 .playtest-shell.mat-v3 .combat-zone-board > span:nth-child(2)::after { content: "· body"; }
 .playtest-shell.mat-v3 .combat-zone-board > span:nth-child(3)::after { content: "· legs"; }
-.playtest-shell.mat-v3 .combat-zone-board > span.is-hot { border-color: var(--stage-ink-deep) !important; color: #fffaf0 !important; background: var(--pf-action) !important; box-shadow: 3px 3px 0 var(--stage-ink-deep) !important; transform: translateY(-2px) rotate(-1deg); }
+.playtest-shell.mat-v3 .combat-zone-board > span.is-hot { border-color: var(--stage-ink-deep) !important; color: var(--pf-on-action) !important; background: var(--pf-action) !important; box-shadow: 3px 3px 0 var(--stage-ink-deep) !important; transform: translateY(-2px) rotate(-1deg); }
 .playtest-shell.mat-v3 .combat-zone-board > span.is-hot b { color: var(--pf-action) !important; background: #fffaf0 !important; }
 .playtest-shell.mat-v3 .combat-zone-board > span.is-hot::after { color: rgba(255, 250, 240, .85); }
 
@@ -5881,7 +5881,7 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
   box-shadow: 4px 4px 0 var(--pf-action) !important;
   transform: rotate(-.6deg) translateY(-1px);
 }
-.playtest-shell.mat-v3 .ascend-guide li.is-current > b { border-color: var(--pf-action) !important; color: #fff !important; background: var(--pf-action) !important; }
+.playtest-shell.mat-v3 .ascend-guide li.is-current > b { border-color: var(--pf-action) !important; color: var(--pf-on-action) !important; background: var(--pf-action) !important; }
 .playtest-shell.mat-v3 .ascend-guide li.is-complete { border-style: solid !important; border-color: color-mix(in srgb, #f0dca9 45%, transparent) !important; color: #f0dca9 !important; }
 .playtest-shell.mat-v3 .ascend-guide li.is-complete > b { font-size: 0 !important; }
 .playtest-shell.mat-v3 .ascend-guide li.is-complete > b::before { content: "✓"; font-size: 14px; }
@@ -6190,7 +6190,7 @@ button.clash-seat:hover { transform: translateY(-2px); }
 .clash-seat-facts em { font-style: normal; }
 .clash-belt { padding-left: 10px; background: linear-gradient(90deg, var(--belt, var(--pf-brass)) 0 6px, transparent 6px); }
 .clash-gear { overflow: hidden; color: var(--pf-ink-soft); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
-.clash-target-stamp { position: absolute; top: -10px; right: 10px; border: 2px solid var(--pf-stage-edge); border-radius: 4px; padding: 2px 8px; color: #fff; background: var(--pf-action); font: 400 11px/1.2 var(--pf-impact); letter-spacing: .04em; rotate: 4deg; }
+.clash-target-stamp { position: absolute; top: -10px; right: 10px; border: 2px solid var(--pf-stage-edge); border-radius: 4px; padding: 2px 8px; color: var(--pf-on-action); background: var(--pf-action); font: 400 11px/1.2 var(--pf-impact); letter-spacing: .04em; rotate: 4deg; }
 
 .clash-desk { grid-area: desk; display: grid; gap: 14px; }
 .clash-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; border: 2px solid var(--pf-line-strong); border-radius: 12px 4px 12px 4px; padding: 10px 14px; color: var(--pf-ink-soft); background: var(--pf-surface); box-shadow: 4px 5px 0 var(--pf-line-strong); font-size: 13px; }

@@ -376,7 +376,8 @@ export function RulesReader({ initialChapterId = "", initialSectionId = "", head
         <article className="rule-article paper-stack">
           <header>
             <span>Chapter {chapterNumber(selected)} · about {readingMinutes(selected)} min read</span>
-            <h1>{selected.title}</h1>
+            {/* The page heading is "Full rules." above; a chapter is the next level down. */}
+            <h2 className="rule-article-title">{selected.title}</h2>
             {isCertified && <span className="chapter-certified-tab">Certified reader</span>}
           </header>
           {selected.sections.length > 0 && <details className="rule-section-picker"><summary>Sections in this chapter</summary><nav className="rule-section-nav" aria-label={`${selected.title} sections`}>{selected.sections.map((section) => <button type="button" aria-current={activeSectionId === section.id ? "location" : undefined} className={activeSectionId === section.id ? "active" : ""} onClick={() => chooseSection(section.id)} key={section.id}>{section.title}</button>)}</nav></details>}

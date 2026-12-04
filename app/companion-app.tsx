@@ -676,6 +676,15 @@ export default function CompanionApp() {
     setRoute(readRoute());
     return subscribeToRoute(setRoute);
   }, []);
+  // A new page starts at its top, whichever way it was reached (menu, a button on another page, a link, Back).
+  // Changes within a page (a card, a rules section, a search term) keep their place; those pages scroll themselves.
+  const shownPage = useRef(route.page);
+  useEffect(() => {
+    if (shownPage.current === route.page) return;
+    shownPage.current = route.page;
+    if (route.page === "rules" && route.sectionId) return;
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }, [route]);
 
   useEffect(() => {
     if (!menuOpen && !menuClosing) return;

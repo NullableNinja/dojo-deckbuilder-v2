@@ -16,7 +16,7 @@
 .orientation-copy h2 { margin: 0; font: 400 22px/1.05 var(--pf-display); text-transform: uppercase; }
 .orientation-copy p { margin: 0; font-size: 15px; line-height: 1.45; }
 .orientation-actions { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 4px; }
-.orientation-ok { min-height: 44px; border: 2px solid var(--pf-stage-edge); border-radius: 8px 4px 8px 5px; padding: 0 16px; color: #fffaf0; background: var(--pf-action); box-shadow: 2px 3px 0 var(--pf-stage-edge); font: 400 16px/1 var(--pf-display); text-transform: uppercase; cursor: pointer; }
+.orientation-ok { min-height: 44px; border: 2px solid var(--pf-stage-edge); border-radius: 8px 4px 8px 5px; padding: 0 16px; color: var(--pf-on-action); background: var(--pf-action); box-shadow: 2px 3px 0 var(--pf-stage-edge); font: 400 16px/1 var(--pf-display); text-transform: uppercase; cursor: pointer; }
 .orientation-ok:hover { background: var(--pf-action-deep); }
 .orientation-quiet { min-height: 44px; border: 0; padding: 0 6px; color: var(--mat-ink-soft, var(--pf-ink-soft)); background: none; font: 700 12px/1 var(--pf-label); letter-spacing: .06em; text-decoration: underline; text-underline-offset: 3px; text-transform: uppercase; cursor: pointer; }
 .orientation-ok:focus-visible, .orientation-quiet:focus-visible, .orientation-chip:focus-visible { outline: 3px solid var(--pf-brass); outline-offset: 2px; }

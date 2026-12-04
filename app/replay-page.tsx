@@ -17,6 +17,7 @@ import { SenseiReviewPanel } from "./sensei-review-ui";
 import { navigate } from "./routing";
 import cardPlaceholderUrl from "./assets/art/card-placeholder-v2.webp";
 import "./incident-report.css";
+import "./paste-field.css";
 
 type Seat = { name: string; catalogId: string; hp: number; maxHp: number; belt: string; xp: number; focus: number; boss: boolean };
 type Frame = { round: number; phase: string; active: number; seats: Seat[]; events: EngineEvent[]; calls: CommentaryLine[]; attack: EngineEvent | null; winner: number | null };

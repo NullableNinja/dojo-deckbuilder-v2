@@ -94,3 +94,14 @@ test("a run with finds plays on the First Printing table the Field Test uses, an
   assert.deepEqual(receipt.played, {}, "the computer's plays stamp no cards");
   assert.equal(receipt.result, session.game.winner === 0 ? "win" : "loss");
 });
+
+test("a bout won above its starting HP heals nothing extra, and a bout cannot be passed", () => {
+  let run = newRun(FIGHTER, 31);
+  while (!["bout", "boss"].includes(currentStop(run).kind)) { const offers = offersFor(run); run = offers.length ? takeOffer(run, offers[0]) : passStop(run); }
+  assert.equal(passStop(run), run, "passing a bout is refused");
+  const hurt = { ...run, hp: 10 };
+  const won = recordBout(hurt, { stop: hurt.stop, won: true, hpAfter: 14, opponentId: opponentFor(hurt), auto: true });
+  assert.equal(won.hp, 14, "ended above where it started: keeps what it has, no negative patch-up");
+  const lost = recordBout(hurt, { stop: hurt.stop, won: true, hpAfter: 4, opponentId: opponentFor(hurt), auto: true });
+  assert.ok(lost.hp > 4 && lost.hp <= 10, "a win still patches up part of what was lost");
+});

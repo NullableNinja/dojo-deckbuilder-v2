@@ -11,7 +11,7 @@
   .daily-filing:hover .daily-filing-print, .daily-filing:focus-within .daily-filing-print { transform: rotate(-1deg) translateY(-4px); }
   .daily-filing-print img { width: 100%; aspect-ratio: 11 / 15; object-fit: contain; border-radius: 7px; filter: drop-shadow(6px 9px 0 rgba(0, 0, 0, .35)); }
   .daily-filing-tape { top: -9px; left: 50%; width: 82px; transform: translateX(-50%) rotate(-4deg); }
-  .daily-filing-stamp { position: absolute; right: -14px; bottom: 14px; z-index: 3; display: grid; place-items: center; width: 74px; height: 74px; border: 3px double var(--pf-action); border-radius: 50%; color: var(--pf-action); background: color-mix(in srgb, var(--pf-surface-raised) 88%, transparent); font: 400 10px/1.05 var(--pf-impact); letter-spacing: .02em; text-align: center; text-transform: uppercase; transform: rotate(14deg); box-shadow: 2px 3px 0 rgba(0, 0, 0, .25); }
+  .daily-filing-stamp { position: absolute; right: -14px; bottom: 14px; z-index: 3; display: grid; place-items: center; width: 74px; height: 74px; border: 3px double var(--pf-action); border-radius: 50%; color: var(--pf-action-text); background: color-mix(in srgb, var(--pf-surface-raised) 88%, transparent); font: 400 10px/1.05 var(--pf-impact); letter-spacing: .02em; text-align: center; text-transform: uppercase; transform: rotate(14deg); box-shadow: 2px 3px 0 rgba(0, 0, 0, .25); }
   .daily-filing-copy { min-width: 0; display: grid; justify-items: start; gap: 10px; }
   .daily-filing-copy .eyebrow { margin: 0; color: var(--pf-brass-on-ink); }
   .daily-filing-copy .eyebrow::before { color: var(--pf-action); }

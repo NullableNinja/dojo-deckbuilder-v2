@@ -136,7 +136,7 @@
   :root[data-theme="dark"] .replay-desk b { color: var(--pf-brass); }
   .replay-transport { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .replay-transport button { min-width: 44px; min-height: 44px; padding: 0 12px; border: 2px solid var(--pf-line-strong); border-radius: 6px; color: var(--pf-ink); background: var(--pf-surface-raised); font: 700 14px/1 var(--pf-label); cursor: pointer; }
-  .replay-transport button.is-play { color: #fffaf0; border-color: var(--pf-stage-edge); background: var(--pf-action); }
+  .replay-transport button.is-play { color: var(--pf-on-action); border-color: var(--pf-stage-edge); background: var(--pf-action); }
   .replay-transport button:focus-visible, .replay-archive button:focus-visible { outline: 3px solid var(--pf-brass); outline-offset: 2px; }
   .replay-scrub { flex: 1 1 200px; display: flex; }
   .replay-scrub input { width: 100%; min-height: 44px; accent-color: var(--pf-action); }
@@ -154,11 +154,6 @@
   .replay-result.is-won { color: var(--pf-action); }
   .replay-result.is-lost { color: var(--pf-ink-soft); }
   .replay-archive small { color: var(--pf-ink-soft); text-transform: capitalize; }
-  .replay-paste { display: grid; gap: 6px; max-width: 720px; }
-  .replay-paste label { font: 700 12px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; }
-  .replay-paste > div { display: flex; gap: 8px; }
-  .replay-paste input { flex: 1; min-height: 44px; padding: 0 12px; border: 1.5px solid var(--pf-line-strong); border-radius: 2px; color: var(--pf-ink); background: var(--pf-surface); }
-  .replay-paste .button { min-height: 44px; }
 
   @media (max-width: 760px) {
     .incident-facts { grid-template-columns: 1fr; }

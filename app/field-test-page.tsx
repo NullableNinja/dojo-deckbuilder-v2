@@ -1,6 +1,6 @@
-// The Field Test (#fieldtest): a roguelite run, one stop at a time. Pick a fighter, then walk three floors: bouts
+// The Field Test (#fieldtest): a roguelite run, one stop at a time. Pick a fighter, then walk six floors: bouts
 // (auto-battle in a blink, or fight it yourself on the mat), boons (pick one of three), the Supply Closet, the
-// Infirmary and a boss at the end of each floor. Your HP, deck changes and perks carry; lose once and the run ends.
+// Infirmary and a boss at the end of each floor. Your HP, deck changes and perks carry; one Spare Uniform buys a retry.
 import { useEffect, useMemo, useState } from "react";
 import cardsJson from "./data/cards.json";
 import { artistUrl, fighterIllustrationUrl } from "./card-art";

@@ -10,7 +10,7 @@
   .term-of-day-stamp { position: absolute; top: 22px; right: 26px; width: 96px; height: 96px; display: grid; place-items: center; border: 3px double var(--pf-brass); border-radius: 50%; color: var(--pf-brass-text); font: 400 13px/1.05 var(--pf-impact); letter-spacing: .03em; text-align: center; text-transform: uppercase; transform: rotate(12deg); }
 
   .glossary-rail { position: sticky; top: 86px; z-index: 8; display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 22px; border: 1px solid var(--pf-line); padding: 6px; background: color-mix(in srgb, var(--pf-surface-raised) 94%, transparent); backdrop-filter: blur(6px); box-shadow: 3px 4px 0 var(--pf-line); }
-  .glossary-rail button { min-width: 36px; min-height: 40px; flex: 1 0 auto; border: 1px solid transparent; border-radius: 2px; color: var(--pf-ink); background: transparent; font: 400 17px/1 var(--pf-display); cursor: pointer; }
+  .glossary-rail button { min-width: 36px; min-height: 44px; flex: 1 0 auto; border: 1px solid transparent; border-radius: 2px; color: var(--pf-ink); background: transparent; font: 400 17px/1 var(--pf-display); cursor: pointer; }
   .glossary-rail button:hover:not(:disabled) { border-color: var(--pf-line-strong); color: var(--pf-on-blue); background: var(--pf-blue); }
   .glossary-rail button:disabled { color: var(--pf-faint); opacity: .45; cursor: default; }
 
@@ -27,7 +27,7 @@
   .term-related, .term-passages { margin-top: 15px; }
   .term-related > span, .term-passages > span { display: block; margin-bottom: 8px; color: var(--pf-brass-text); font-family: var(--pf-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
   .term-related > div { display: flex; flex-wrap: wrap; gap: 6px; }
-  .term-related button { min-height: 40px; border: 1px solid var(--pf-line-strong); border-radius: 999px; padding: 0 14px; color: var(--pf-ink); background: var(--pf-surface); font: 700 14px/1 var(--pf-label); letter-spacing: .05em; text-transform: uppercase; cursor: pointer; }
+  .term-related button { min-height: 44px; border: 1px solid var(--pf-line-strong); border-radius: 999px; padding: 0 14px; color: var(--pf-ink); background: var(--pf-surface); font: 700 14px/1 var(--pf-label); letter-spacing: .05em; text-transform: uppercase; cursor: pointer; }
   .term-related button:hover { border-color: var(--pf-action); color: var(--pf-action); }
   .term-passages ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .term-passages li button { width: 100%; min-height: 48px; display: grid; grid-template-columns: 92px 1fr auto; gap: 10px; align-items: center; border: 1px solid var(--pf-line); padding: 8px 12px; color: var(--pf-ink); background: var(--pf-surface-raised); text-align: left; cursor: pointer; }
@@ -39,12 +39,14 @@
 }
 
 @layer responsive {
+  /* Touch-sized screens: the A–Z rail becomes one scrolling row of 44px keys. */
   @media (max-width: 1080px) {
     .glossary-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .glossary-rail { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .glossary-rail button { min-width: 44px; flex: 0 0 auto; }
   }
   @media (max-width: 760px) {
-    .glossary-rail { top: 68px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-    .glossary-rail button { min-width: 40px; min-height: 44px; flex: 0 0 auto; }
+    .glossary-rail { top: 68px; }
   }
   @media (max-width: 600px) {
     .term-of-day { padding: 74px 18px 18px 20px; }

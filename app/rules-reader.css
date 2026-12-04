@@ -36,7 +36,7 @@
   /* ---- Index: reading record and certified seals ---- */
   .chapter-nav { scrollbar-width: thin; }
   .reader-progress { display: grid; gap: 6px; border-bottom: 1px solid var(--pf-line); padding: 14px; background: var(--pf-surface); }
-  .reader-progress > span:first-child { color: var(--pf-action); font-family: var(--pf-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+  .reader-progress > span:first-child { color: var(--pf-action-text); font-family: var(--pf-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
   .reader-progress b { color: var(--pf-ink); font: 400 28px/1 var(--pf-display); }
   .reader-progress b small { color: var(--pf-muted); font: 600 12px/1 var(--pf-sans); }
   .reader-progress-meter { position: relative; height: 8px; overflow: hidden; border: 1px solid var(--pf-line-strong); border-radius: 2px; background: var(--pf-surface-dim); }

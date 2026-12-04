@@ -1,7 +1,8 @@
 // The Field Test (content/field-test.json): a roguelite run in the spirit of a quick, one-stop-at-a-time adventure.
 // Six floors of stops. A bout is a normal Quick Duel started from an engine position (engine/positions.mjs) that
 // carries the run: HP, Max HP, cards added and shredded, start-of-bout Focus and Equipment. Between bouts you pick
-// one of three boons. Lose a bout and the run is over; clear the third floor's boss and the run is won.
+// one of three boons. A Spare Uniform sends you back in once at half HP; a second knockout ends the run, and clearing
+// the last floor's boss wins it.
 // Pure bookkeeping, seeded from the run's own seed (engine/rng.mjs), so a run replays the same offers. No new rules.
 import config from "../content/field-test.json" with { type: "json" };
 import cardsJson from "./data/cards.json" with { type: "json" };
@@ -124,6 +125,8 @@ export function takeOffer(run: FieldRun, offer: Offer): FieldRun {
 /** Skip a stop's offers (or rest at an Infirmary). */
 export function passStop(run: FieldRun): FieldRun {
   const stop = currentStop(run);
+  // A bout is cleared by recordBout, never passed.
+  if (run.status !== "active" || !stop || stop.kind === "bout" || stop.kind === "boss") return run;
   const healed = stop?.kind === "infirmary" ? Math.min(run.maxHp, run.hp + config.infirmaryHeal) : run.hp;
   return advance({ ...run, hp: healed });
 }
@@ -149,7 +152,7 @@ export function boutSetup(run: FieldRun) {
   };
 }
 
-/** File a bout's result once. A win heals a little and moves on; a loss ends the run. */
+/** File a bout's result once. A win heals a little and moves on; a loss spends a Spare Uniform, or ends the run. */
 export function recordBout(run: FieldRun, { stop, won, hpAfter, opponentId, auto, attempt: filedAttempt }: { stop: number; won: boolean; hpAfter: number; opponentId: string; auto: boolean; attempt?: number }): FieldRun {
   // A stop is filed once won; a lost attempt can be retried with a Spare Uniform.
   if (run.status !== "active" || stop !== run.stop || run.bouts.some((bout) => bout.stop === stop && bout.won)) return run;
@@ -160,7 +163,9 @@ export function recordBout(run: FieldRun, { stop, won, hpAfter, opponentId, auto
   if (!won && (run.spares ?? 0) > 0) return { ...run, bouts, spares: (run.spares ?? 0) - 1, hp: Math.ceil(run.maxHp / 2) };
   if (!won) return { ...run, bouts, hp: 0, status: "lost" };
   const left = Math.max(1, hpAfter);
-  return advance({ ...run, bouts, hp: Math.min(run.maxHp, left + Math.ceil((run.hp - left) * config.winHealShareOfLost)) });
+  // A bout can end above the HP it started with (healing cards): nothing was lost, so nothing is patched up.
+  const lost = Math.max(0, run.hp - left);
+  return advance({ ...run, bouts, hp: Math.min(run.maxHp, left + Math.ceil(lost * config.winHealShareOfLost)) });
 }
 
 // ---------- Storage ----------

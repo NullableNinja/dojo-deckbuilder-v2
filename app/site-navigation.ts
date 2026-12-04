@@ -1,4 +1,5 @@
 import type { SitePage, SiteRoute } from "./routing";
+import { fieldTestSummary } from "./field-test-pitch.ts";
 
 export type SiteNavigationItem = {
   page: Exclude<SitePage, "search">;
@@ -121,7 +122,7 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     page: "fieldtest",
     label: "The Field Test",
     shortLabel: "Run",
-    description: "A roguelite run: three floors, carried deck, pick one of three.",
+    description: fieldTestSummary,
     desktop: false,
     mobileMenu: true,
     mobileBottom: false,
