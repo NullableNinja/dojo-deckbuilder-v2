@@ -67,7 +67,7 @@ import { useCareer } from "./use-career";
 import { SetupPayroll } from "./career-ui";
 import { VictoryTape } from "./victory-tape";
 import { ChoiceCards, FighterStats, FighterTile, MysteryTile, RandomButton, SavedTeams, Segmented, SettingsTabs, SignatureAbility, Switch, fighterArt } from "./play-setup-parts";
-import { experimentsOnCount, loadExperimentSettings, saveExperimentSettings, visualOn, type ExperimentSettings } from "./experiment-settings";
+import { loadExperimentSettings, saveExperimentSettings, visualOn } from "./experiment-settings";
 import { EDITIONS, EDITION_IDS, editionName, saveEdition, useEdition, withEdition, type Edition } from "./editions";
 
 /**
@@ -281,7 +281,6 @@ type PendingChoice =
   | { kind: "character-runtime"; event: CharacterRuntimeEvent; choice: CharacterRuntimeChoice; resume?: "player-attack" | "reversal-attack" };
 
 type CharacterRuntimePendingChoice = Extract<PendingChoice, { kind: "character-runtime" }>;
-type AttackOptionSelection = "courtesy-item" | "courtesy-defense" | "discount-tempo" | "discount-focus" | "tornado-focus" | "tornado-cycle";
 
 function characterRuntimePendingChoice(
   pendingChoice: PendingChoice | null | undefined
@@ -2984,11 +2983,8 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
   }, [career]); // eslint-disable-line react-hooks/exhaustive-deps
   const makeStarter = (id: string) => setTeam((current) => [id, ...current.filter((entry) => entry !== id)]);
   const isPicked = (id: string) => tagMode ? team.includes(id) : selectedId === id;
-  const [experiments, setExperimentsState] = useState<ExperimentSettings>(loadExperimentSettings);
-  const setExperiments = (next: ExperimentSettings) => { setExperimentsState(next); saveExperimentSettings(next); };
   const toggleHouseRule = (id: string) => setSettings({ ...settings, houseRuleIds: settings.houseRuleIds.includes(id) ? settings.houseRuleIds.filter((entry) => entry !== id) : [...settings.houseRuleIds, id] });
   const selectedMode = CANONICAL_GAME_MODES.find((entry) => entry.id === mode) ?? CANONICAL_GAME_MODES[0];
-  const modeMeta = GAME_MODE_META[mode];
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const edition = useEdition();
   const roll = tagMode ? randomTeam : randomize;
@@ -3005,15 +3001,8 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
     return () => window.removeEventListener("keydown", onKey);
   });
   const allowed = new Set(roster.map((character) => character.id));
-  const tableNames = [settings.tempo && "Tempo", settings.locations && "Locations", settings.balancedMarket && "Balanced Market"].filter(Boolean) as string[];
   const houseNames = QUICK_DUEL_HOUSE_RULES.filter((rule) => settings.houseRuleIds.includes(rule.id)).map((rule) => rule.name);
-  const summaryRows = [
-    ...(!bossMode ? [{ label: "Opponent", value: DIFFICULTIES[settings.difficulty].label }] : []),
-    { label: "Table", value: tableNames.length ? tableNames.join(" · ") : "Bare mat" },
-    { label: "House rules", value: houseNames.length ? houseNames.join(" · ") : "None", on: houseNames.length > 0 },
-    { label: "Coach · Motion", value: `${settings.guided ? "Coach on" : "Coach off"} · ${settings.motion === "full" ? "Full impact" : settings.motion === "reduced" ? "Reduced" : "Motion off"}` },
-  ];
-  const resetSettings = () => { setSettings({ ...settings, tempo: true, locations: true, balancedMarket: true, guided: true, difficulty: "certified", motion: "full", houseRuleIds: [], rulesEngine: "shared" }); setExperiments({ modules: [], exclude: [], visuals: [] }); };
+  const resetSettings = () => { setSettings({ ...settings, tempo: true, locations: true, balancedMarket: true, guided: true, difficulty: "certified", motion: "full", houseRuleIds: [], rulesEngine: "shared" }); saveExperimentSettings({ modules: [], exclude: [], visuals: [] }); };
   const tableDescription = (id: string) => ((gameDefinition as unknown as { tableOptions?: { id: string; description: string }[] }).tableOptions ?? []).find((option) => option.id === id)?.description.replace(/ Off:.*$/, "") ?? "";
   const formatBrief = clashMode ? <>A free-for-all for {opponents + 1} fighters: you and {opponents} computer opponents, each with one Character and the same starter deck. Attack anyone; they will attack you and each other. Win by being the last fighter standing or by certifying Black Belt.</> : bossMode ? <>Your three-fighter team climbs a Boss ladder: Rival (30 HP), Mini-Boss (45 HP, +1 Attack) and Final Boss (60 HP, +2 Attack, two Attacks once Enraged at 30 HP). Bosses act from a 32-card Arsenal: Techniques fire, Defenses become Boss Guard, Attacks come at your active fighter. Clear a stage for +5 XP and 8 HP. Lose all three fighters and the file closes.{clearedBosses ? ` Bosses are drawn from the ${clearedBosses.size} Boss Profiles cleared in My Collection.` : ""}</> : tagMode ? <>Three fighters each, one on the mat at a time. Tag once during Initiate before equipping; Equipment and injuries stay with each fighter. A knockout sends in your next fighter; lose all three and the file closes. Reach Black Belt to win outright.</> : <>One fighter. One tactical opponent. A complete {starterIds.length}-card curriculum, persistent Market, Locations, Reversals, Combos, and Belt progression.</>;
   const launchLabel = clashMode ? "Open the Free-for-All mat" : tagMode ? (team.length === 3 ? (bossMode ? "Enter the Boss room" : "Open the Tag Team mat") : `Pick ${3 - team.length} more fighter${3 - team.length === 1 ? "" : "s"}`) : "Open the Quick Duel mat";
@@ -3022,7 +3011,7 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
   const specials: SpecialCard[] = [
     { id: "daily", group: "today", kicker: "Same matchup for everyone today", title: "Daily Bout", hook: "One fight a day. Your first finish is your score; keep a streak going.", action: "Fight today's bout", onSelect: () => launchDailyBout() },
     { id: "friends", group: "today", kicker: "Same device or by link", title: "Fight a Friend", hook: "Pass one phone back and forth, or send a duel by link and take turns over days.", action: "Find an opponent", onSelect: () => navigate({ page: "duel" }) },
-    { id: "fieldtest", group: "practice", kicker: "Roguelite run", title: "The Field Test", hook: "Three floors, one stop at a time: auto-battle or fight, pick one of three finds, beat each floor's boss. Lose once and it's over.", action: "Start a run", onSelect: () => navigate({ page: "fieldtest" }) },
+    { id: "fieldtest", group: "practice", kicker: "Roguelite run", title: "The Field Test", hook: "Six floors, one stop at a time: auto-battle or fight, pick one of three finds, beat each floor's boss. Lose once and it's over.", action: "Start a run", onSelect: () => navigate({ page: "fieldtest" }) },
     { id: "kata", group: "practice", kicker: "Earn card backs and titles", title: "Kata Problems", hook: "Short puzzles: find the knockout in one turn.", action: "Solve a puzzle", onSelect: () => navigate({ page: "kata" }) },
     { id: "cases", group: "practice", kicker: "Boss Fight campaign", title: "Case Files", hook: "Four cases to close, from Rival to Final Boss, with a team you pick.", action: "Open the Case Files", onSelect: () => navigate({ page: "cases" }) },
   ];
@@ -3163,10 +3152,6 @@ function RosterRail({ board, side, canTagNow, onTag, onNextIn }: { board: Board;
       </li>;
     })}</ol>
   </section>;
-}
-
-function MobilePlaytestNotice() {
-  return <section className="playtest-mobile-notice paper-stack"><span className="eyebrow">Desktop field test</span><h1>Quick Duel needs a bigger mat.</h1><p>The playable teaser is intentionally hidden on phones. Open this page on a desktop or laptop to fight; the rules and Card Library remain fully mobile-friendly.</p></section>;
 }
 
 // -----------------------------------------------------------------------------
@@ -4355,42 +4340,6 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards" 
     return current;
   });
 
-  const resolveAttackOption = (selection: AttackOptionSelection) => setMatch((current) => {
-    const choice = current?.pendingChoice;
-    if (!current || !choice || choice.kind !== "attack-option") return current;
-    const sourceCard = cardFor(choice.sourceCardId);
-    const hitChoice = sourceCard ? finalAttackHitChoice(sourceCard) : null;
-    if (!hitChoice) return write(current, "The printed hit choice could not be reconstructed; the exchange continues.", { pendingChoice: null });
-
-    if (hitChoice.kind === "courtesy-notice") {
-      if (selection === "courtesy-item") {
-        const ai = { ...current.ai, nextItemCostPenalty: (current.ai.nextItemCostPenalty ?? 0) + hitChoice.itemCostPenalty };
-        return write(current, `${sourceCard?.name ?? "Courtesy-Notice Knee"}: the target's next Item costs ${hitChoice.itemCostPenalty} more Focus this round.`, { ai, pendingChoice: null });
-      }
-      if (selection === "courtesy-defense") {
-        const ai = { ...current.ai, nextDefenseCardBonus: (current.ai.nextDefenseCardBonus ?? 0) - hitChoice.defenseGuardPenalty };
-        return write(current, `${sourceCard?.name ?? "Courtesy-Notice Knee"}: the target's next Defense gets -${hitChoice.defenseGuardPenalty} Guard this round.`, { ai, pendingChoice: null });
-      }
-      return current;
-    }
-
-    if (hitChoice.kind === "discount-dim-mak") {
-      if (selection === "discount-tempo") return write(current, `${sourceCard?.name ?? "Discount Dim Mak"}: the target loses Tempo for this round.`, { ai: { ...current.ai, tempo: false }, pendingChoice: null });
-      if (selection === "discount-focus") return write(current, `${sourceCard?.name ?? "Discount Dim Mak"}: +${hitChoice.focusGain} Focus.`, { player: gainFocus(current.player, hitChoice.focusGain), pendingChoice: null });
-      return current;
-    }
-
-    if (hitChoice.kind === "tornado-crescent") {
-      if (selection === "tornado-focus") return write(current, `${sourceCard?.name ?? "Tornado Crescent Kick"}: +${hitChoice.focusGain} Focus.`, { player: gainFocus(current.player, hitChoice.focusGain), pendingChoice: null });
-      if (selection === "tornado-cycle") {
-        const pendingChoice: PendingChoice | null = current.player.hand.length && hitChoice.discard
-          ? { kind: "discard-draw", sourceCardId: choice.sourceCardId, remaining: hitChoice.discard, draw: hitChoice.draw }
-          : null;
-        return write(current, `${sourceCard?.name ?? "Tornado Crescent Kick"}: draw ${hitChoice.draw}, then discard ${hitChoice.discard}.${pendingChoice ? " Choose the discard." : " No discard was available."}`, { pendingChoice });
-      }
-    }
-    return current;
-  });
 
 
   const applyCharacterRuntimeChoice = (current: Match, selection: string): Match => {

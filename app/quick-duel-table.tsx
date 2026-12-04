@@ -206,7 +206,6 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   const legal = session.legalFor(HUMAN);
   const pass = legal.find((action) => action.type === "pass");
   const selected = selectedId ? human.hand.find((card) => card.instanceId === selectedId) ?? null : null;
-  const selectedAttack = selected ? legal.find((action) => action.type === "play-attack" && action.cardId === selected.instanceId) ?? null : null;
   const exchange = useMemo(() => latestExchange(game), [tick]); // eslint-disable-line react-hooks/exhaustive-deps
   const log = useMemo(() => fightLog(game, HUMAN), [tick, HUMAN]); // eslint-disable-line react-hooks/exhaustive-deps
   const incoming = incomingAttack(game, HUMAN);
@@ -483,7 +482,7 @@ function bossTitle(game: EngineGame) {
 
 /** Tag Team / Boss Blitz roster: who is active, who is benched, who is down, and the tag buttons. */
 function EngineRosterRail({ seat, tags, onTag }: { seat: EngineSeat; tags: EngineAction[]; onTag?: (action: EngineAction) => void }) {
-  const { me: HUMAN, them: COMPUTER } = useSeats();
+  const { me: HUMAN } = useSeats();
   const roster = seat.roster ?? [];
   const side = seat.id === HUMAN ? "player" : "ai";
   const owner = side === "player" ? "Your team" : "Their team";
@@ -967,7 +966,7 @@ function BeltPayout({ stop, fighter, gained = false, compact = false }: { stop: 
 
 /** The Combo step: the offered Combo as its printed card, what it needs and what it pays, why you cannot learn it, and the Combos you know. */
 function ComboStation({ game, offer, learn, decline, onAct, onInspect }: { game: EngineGame; offer: MatCard | null; learn?: EngineAction; decline?: EngineAction; onAct: (action: EngineAction) => void; onInspect: (card: MatCard) => void }) {
-  const { me: HUMAN, them: COMPUTER } = useSeats();
+  const { me: HUMAN } = useSeats();
   const human = game.players[HUMAN];
   const price = offer ? Number(offer.fpCost ?? 0) : 0;
   const blocker = !offer || learn ? null
@@ -1000,7 +999,7 @@ function ComboStation({ game, offer, learn, decline, onAct, onInspect }: { game:
 }
 
 function AscendDesk({ game, view, legal, note, onView, onAct, onInspect, onClose, onFinish }: { game: EngineGame; view: DeskView; legal: EngineAction[]; note?: ReactNode; onView: (view: DeskView) => void; onAct: (action: EngineAction) => void; onInspect: (card: MatCard) => void; onClose: () => void; onFinish: (() => void) | null }) {
-  const { me: HUMAN, them: COMPUTER } = useSeats();
+  const { me: HUMAN } = useSeats();
   const human = game.players[HUMAN];
   const offer = human.comboOffered as MatCard | null;
   const learn = legal.find((action) => action.type === "learn-combo");
@@ -1121,7 +1120,7 @@ function MatchCue({ said, name, side, still }: { said: { text: string; delivery:
 }
 
 function ResultCertificate({ game, payroll, addendum, report, friendly, matchId, mode, personnelId, onRematch, onExit }: { game: EngineGame; payroll: React.ReactNode; addendum?: ReactNode; report?: ReactNode; friendly?: boolean; matchId: string; mode: string; personnelId: string; onRematch: () => void; onExit: () => void }) {
-  const { me: HUMAN, them: COMPUTER } = useSeats();
+  const { me: HUMAN } = useSeats();
   const won = game.winner === HUMAN;
   const winner = game.players[game.winner ?? 0].character as MatCard;
   const art = artistUrl(winner);

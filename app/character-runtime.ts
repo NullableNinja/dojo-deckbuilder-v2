@@ -4,7 +4,7 @@ import {
   greenCharacterAbilityUnlocked,
   type CharacterStructuredEffect,
 } from "./character-effect-resolvers.ts";
-import { characterSemanticCardType, queueOpponentCardModification, type CharacterModifiedCardType } from "./character-card-modification-facts.ts";
+import { queueOpponentCardModification, type CharacterModifiedCardType } from "./character-card-modification-facts.ts";
 
 export type CharacterRuntimeActor = "player" | "ai";
 export type CharacterRuntimeZone = "High" | "Mid" | "Low";
