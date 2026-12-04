@@ -177,7 +177,20 @@ const DESCRIPTIVE_STATUS_OPTIONS = ["obeyContractLifecycle", "statusDefinition",
   "honor", "damage", "healingPenalty", "futureHonorTicks", "onApply", "refresh", "nextAttack", "respectReapplicationLock", "tear", "consume", "guardPenalty",
   "escape", "affectsBonusFocus", "cancelPlay", "printedOwnTurnGainOnly", "actualAttackCardPlayOnly", "grantsZonePermission", "honorTicks",
   "refreshSharedTickCounter", "removesLaminateWithoutTear", "targetFighter"];
-const CARD_FILTER_FIELDS = ["type"];
+const CARD_FILTER_FIELDS = ["type", "typeIn", "numericPrintedFocus"];
+/** Fighter selectors and the side each one names ("either": the op's own target). */
+const FIGHTER_SELECTORS = { recordedTarget: "opponent", chosenActive: "either", boundWearerOrPlayingFighter: "self", chosenLivingActiveOpponent: "opponent" };
+/** Actions a card can forbid for a while (restrictActions), when they expire and what lifts them early. */
+const RESTRICTABLE = new Set(["playAttack", "playKata", "normalReversal"]);
+const RESTRICTION_EXPIRY = new Set(["thisTurnEnd", "nextOwnInitiate"]);
+const RESTRICTION_RELEASE = new Set(["ownActualHighAttackPlayedAfterRegistration"]);
+/** Where a selection from hand can send cards. */
+const SELECT_DESTINATIONS = new Set(["Destroyed", "deckTop", "deckBottom", "discard"]);
+/** Finite effects a card can register for later (registerFiniteEffect), by the event that fires them. */
+const FINITE_EVENTS = new Set(["afterNormalHideDraw"]);
+/** Things a play may require to have happened earlier this Yell (requiredPlayConditions). */
+const PLAY_CONDITIONS = new Set(["completedActualAttackThisYell", "completedConsumableUseThisYell"]);
+const COST_FAILURES = new Set(["skipBranch", "rejectWithoutMutation"]);
 
 /** Allowed option fields per action; a function returns extra reasons for values it cannot run. */
 const ACTION_RULES = {
@@ -187,7 +200,9 @@ const ACTION_RULES = {
     if (!Number.isInteger(op.amount) || op.amount < 1) reasons.push("applyStatus amount");
     if (!FIGHTER_TARGETS.has(op.target ?? "self")) reasons.push(`applyStatus target ${op.target}`);
     if (op.status === "Stapled" && !ZONES.includes(op.options?.zone ?? op.options?.recordedZone)) reasons.push("applyStatus Stapled without a printed zone");
-    if (op.options?.targetFighter !== undefined && !(op.options.targetFighter === "recordedTarget" && op.target === "opponent")) reasons.push(`applyStatus targetFighter ${op.options.targetFighter}`);
+    // Which fighter of that side: in every mode today one fighter per side is on the mat, so each selector names it.
+    const selector = op.options?.targetFighter;
+    if (selector !== undefined && FIGHTER_SELECTORS[selector] !== (op.target ?? "self") && FIGHTER_SELECTORS[selector] !== "either") reasons.push(`applyStatus targetFighter ${selector}`);
     if (op.options?.cancelPlay === true || op.options?.restoreTempo === true || op.options?.reorderInitiative === true || op.options?.refreshSpentDraw === true) reasons.push("applyStatus rule beyond the contract");
   },
   removeStatus: (op, reasons) => {
@@ -232,11 +247,12 @@ const ACTION_RULES = {
   exhaustSource: (op, reasons) => { if (only(op.options, []).length) reasons.push(`exhaustSource option ${only(op.options, []).join(", ")}`); },
   destroySource: (op, reasons) => { const extra = only(op.options, ["afterSourceCardResolution"]); if (extra.length) reasons.push(`destroySource option ${extra.join(", ")}`); },
   inspect: (op, reasons) => {
-    const extra = only(op.options, ["reshuffle", "choose", "remainder", "countsAsDraw", "from"]);
+    const extra = only(op.options, ["reshuffle", "choose", "remainder", "countsAsDraw", "from", "snapshot"]);
     if (extra.length) reasons.push(`inspect option ${extra.join(", ")}`);
     const choose = op.options?.choose;
-    if (choose && (only(choose, ["max", "min", "filter", "destination"]).length || !["hand", undefined].includes(choose.destination) || only(choose.filter, CARD_FILTER_FIELDS).length)) reasons.push("inspect choose shape");
-    if (!["deckBottom", "deckTop", "discard", undefined].includes(op.options?.remainder)) reasons.push(`inspect remainder ${op.options?.remainder}`);
+    if (choose && (only(choose, ["max", "min", "filter", "destination", "reveal", "countsAsDraw"]).length || !["hand", undefined].includes(choose.destination) || only(choose.filter, CARD_FILTER_FIELDS).length)) reasons.push("inspect choose shape");
+    const remainder = remainderOf(op.options?.remainder);
+    if (!["deckBottom", "deckTop", "discard", "splitTopBottom"].includes(remainder.destination) || only(remainder.raw, ["destination", "order", "anySplit", "orderEach"]).length) reasons.push(`inspect remainder ${JSON.stringify(op.options?.remainder)}`);
     if (op.options?.reshuffle === true) reasons.push("inspect reshuffle");
     if (!["deckTop", "deck", undefined].includes(op.options?.from)) reasons.push(`inspect from ${op.options?.from}`);
     if (!Number.isInteger(op.amount) || op.amount < 1) reasons.push("inspect amount");
@@ -283,6 +299,51 @@ const ACTION_RULES = {
       for (const cost of op.options.costs ?? []) inspectOp(cost, reasons, { cost: true });
       return;
     }
+    if (op.options?.kind === "restrictActions") {
+      const options = op.options;
+      if (only(options, ["kind", "actions", "expires", "releaseEvent"]).length) reasons.push(`restrictActions option ${only(options, ["kind", "actions", "expires", "releaseEvent"]).join(", ")}`);
+      if (!Array.isArray(options.actions) || !options.actions.length || options.actions.some((action) => !RESTRICTABLE.has(action))) reasons.push(`restrictActions actions ${options.actions}`);
+      if (!RESTRICTION_EXPIRY.has(options.expires)) reasons.push(`restrictActions expires ${options.expires}`);
+      if (options.releaseEvent !== undefined && !RESTRICTION_RELEASE.has(options.releaseEvent)) reasons.push(`restrictActions release ${options.releaseEvent}`);
+      return;
+    }
+    if (op.options?.kind === "modes") {
+      const options = op.options;
+      if (only(options, ["kind", "modes", "chooseAndBindTargetBeforeCost"]).length) reasons.push(`modes option ${only(options, ["kind", "modes", "chooseAndBindTargetBeforeCost"]).join(", ")}`);
+      if (!Array.isArray(options.modes) || options.modes.length < 2) reasons.push("modes shape");
+      for (const mode of options.modes ?? []) {
+        if (only(mode, ["id", "then", "requiresLivingOpponent"]).length) reasons.push(`mode field ${only(mode, ["id", "then", "requiresLivingOpponent"]).join(", ")}`);
+        for (const effect of [].concat(mode.then ?? [])) inspectOp(effect, reasons);
+      }
+      return;
+    }
+    if (op.options?.kind === "selectCards") {
+      const options = op.options;
+      const extra = only(options, ["kind", "from", "filter", "min", "max", "destination", "role", "mandatory", "preflightBeforePlayAndPrintedFocus", "failure", "countsAsDraw", "reveal"]);
+      if (extra.length) reasons.push(`selectCards option ${extra.join(", ")}`);
+      if (options.from !== "hand") reasons.push(`selectCards from ${options.from}`);
+      if (!SELECT_DESTINATIONS.has(options.destination)) reasons.push(`selectCards destination ${options.destination}`);
+      if (only(options.filter, CARD_FILTER_FIELDS).length) reasons.push(`selectCards filter ${only(options.filter, CARD_FILTER_FIELDS).join(", ")}`);
+      if (!Number.isInteger(options.max) || options.max < 1 || (options.min ?? 0) > options.max) reasons.push("selectCards count");
+      if (options.failure !== undefined && !COST_FAILURES.has(options.failure)) reasons.push(`selectCards failure ${options.failure}`);
+      return;
+    }
+    if (op.options?.kind === "atomicCost") {
+      const options = op.options;
+      const extra = only(options, ["kind", "costs", "mandatory", "preflightBeforePlayAndPrintedFocus", "rejectWithoutMutation"]);
+      if (extra.length) reasons.push(`atomicCost option ${extra.join(", ")}`);
+      const tempo = (cost) => cost?.action === "choice" && cost.options?.kind === "spendUnusedTempo" && !only(cost.options, ["kind", "normalCombatSpend", "requireHigherSpeed"]).length && cost.options.normalCombatSpend !== true && cost.options.requireHigherSpeed !== true;
+      if (!Array.isArray(options.costs) || !options.costs.length || !options.costs.every(tempo)) reasons.push("atomicCost costs");
+      return;
+    }
+    if (op.options?.kind === "registerFiniteEffect") {
+      const options = op.options;
+      if (!FINITE_EVENTS.has(options.event)) { reasons.push(`registerFiniteEffect event ${options.event}`); return; }
+      const extra = only(options, ["kind", "event", "maxTriggers", "expires"]);
+      if (extra.length) reasons.push(`registerFiniteEffect option ${extra.join(", ")}`);
+      if (options.maxTriggers !== 1 || options.expires !== "thisHideEnd") reasons.push("registerFiniteEffect timing");
+      return;
+    }
     if (op.options?.operation === "returnSourceToSupply") {
       if (only(op.options, ["operation", "afterSourceCardResolution"]).length) reasons.push("returnSourceToSupply shape");
       return;
@@ -293,7 +354,8 @@ const ACTION_RULES = {
     const options = op.options ?? {};
     if (options.procedure) { reasons.push(`procedure ${options.procedure}`); return; }
     if (options.resolver) { reasons.push(`resolver ${options.resolver}`); return; }
-    const extra = only(options, ["phase", "ordered", "preflightMandatoryCosts", "requireAllMandatoryCostsAndTargetsBeforePlay", "printedFocusAfterSuccessfulCostPreflight", "consumeAllowanceOnLegalPlayOnly", "preflightMandatoryCostsAndSelections", "printedFocusAfterCostsBeforeEffects"]);
+    const extra = only(options, ["phase", "ordered", "preflightMandatoryCosts", "requireAllMandatoryCostsAndTargetsBeforePlay", "printedFocusAfterSuccessfulCostPreflight", "consumeAllowanceOnLegalPlayOnly", "preflightMandatoryCostsAndSelections", "printedFocusAfterCostsBeforeEffects", "requiredPlayConditions"]);
+    for (const condition of options.requiredPlayConditions ?? []) if (!PLAY_CONDITIONS.has(condition?.kind) || only(condition, ["kind", "target"]).length || (condition.target ?? "self") !== "self") reasons.push(`play condition ${condition?.kind}`);
     if (extra.length) reasons.push(`conditional option ${extra.join(", ")}`);
     if (options.phase && options.phase !== "Yell") reasons.push(`conditional phase ${options.phase}`);
     if (!op.then && !op.else) reasons.push("conditional without branches");
@@ -307,7 +369,8 @@ function cardMove(op, reasons, action) {
     return;
   }
   if (op.options?.origin !== undefined && op.options.origin !== "hand") reasons.push(`${action} origin ${op.options.origin}`);
-  const extra = only(op.options, ["from", "origin", "controllerChooses", "otherThanSource", "excludeSource", "filter", "mandatory", "ifAble", "upToAvailable", "cost", "role", "preflight", "order"]);
+  const extra = only(op.options, ["from", "origin", "controllerChooses", "otherThanSource", "excludeSource", "filter", "mandatory", "ifAble", "upToAvailable", "cost", "role", "preflight", "order", "optional", "failure", "preflightBeforePlayAndPrintedFocus"]);
+  if (op.options?.failure !== undefined && !COST_FAILURES.has(op.options.failure)) reasons.push(`${action} failure ${op.options.failure}`);
   if (extra.length) reasons.push(`${action} option ${extra.join(", ")}`);
   if (!["hand", undefined].includes(op.options?.from)) reasons.push(`${action} from ${op.options?.from}`);
   if (only(op.options?.filter, CARD_FILTER_FIELDS).length) reasons.push(`${action} filter ${only(op.options.filter, CARD_FILTER_FIELDS).join(", ")}`);
@@ -364,7 +427,47 @@ export function inspectProgram(program) {
 
 const opponentId = (run) => run.host.opponentId(run.actorId);
 const targetId = (run, target) => target === "opponent" ? opponentId(run) : run.actorId;
-const matchesFilter = (card, filter) => !filter?.type || card.designType === filter.type || card.subtype === filter.type || card.cardType === filter.type;
+/** A starter card's kind comes from its stats and tags: Attack Power → Attack, Guard → Defense, the Kata and Junk tags. */
+function starterKind(card) {
+  if (card.subtype !== "Starter") return null;
+  if (Number(card.stats?.["Attack Power"]) > 0) return "Attack";
+  if (Number(card.stats?.Guard) > 0) return "Defense";
+  return (card.tags ?? []).find((tag) => tag === "Kata" || tag === "Junk") ?? null;
+}
+const isType = (card, type) => card.designType === type || card.subtype === type || card.cardType === type || starterKind(card) === type;
+const printedFocus = (card, fallback) => { const value = Number(card.focusValue); return Number.isFinite(value) ? value : fallback; };
+function matchesFilter(card, filter) {
+  if (filter?.type && !isType(card, filter.type)) return false;
+  if (filter?.typeIn && !filter.typeIn.some((type) => isType(card, type))) return false;
+  const focusRule = filter?.numericPrintedFocus;
+  if (focusRule && !compare(printedFocus(card, focusRule.nonnumericFallback ?? 0), { operator: focusRule.operator, value: focusRule.value })) return false;
+  return true;
+}
+/** An inspect's remainder: a destination word, or { destination, order, ... }. */
+function remainderOf(value) { return value && typeof value === "object" ? { destination: value.destination, raw: value } : { destination: value ?? "deckTop", raw: {} }; }
+/** Cards in hand a selection may take (never the card being played). */
+const selectable = (run, options) => run.host.cards(run.actorId, "hand").filter((card) => card.instanceId !== run.sourceId && matchesFilter(card, options.filter));
+/** Short words for what a mode does, for the choice label ("Draw 2, discard 1"). */
+export function describeOps(ops) {
+  const words = [].concat(ops ?? []).map((op) => {
+    const n = op.amount === "all" ? "all" : op.amount ?? 1;
+    const whose = op.target === "opponent" ? " to the opponent" : "";
+    switch (op.action) {
+      case "draw": return `draw ${n}`;
+      case "discard": return `discard ${n}`;
+      case "bottomDeck": return `bottom-deck ${n}`;
+      case "gainFocus": return `gain ${n} Focus`;
+      case "heal": return `recover ${n} HP`;
+      case "loseHP": return `lose ${n} HP`;
+      case "applyStatus": return op.target === "opponent" ? `apply ${n} ${op.status}${whose}` : `gain ${n} ${op.status}`;
+      case "removeStatus": return `remove ${n === "all" ? "all" : n} ${op.status}`;
+      case "choice": return op.options?.kind === "restrictActions" ? `no ${op.options.actions.map((action) => ({ playAttack: "Attacks", playKata: "Katas", normalReversal: "Reversals" })[action]).join(" or ")} for a while` : "choose";
+      default: return op.action;
+    }
+  });
+  const text = words.join(", ");
+  return text ? text[0].toUpperCase() + text.slice(1) : "Do nothing";
+}
 
 function handCandidates(run, op) {
   const options = op.options ?? {};
@@ -378,9 +481,13 @@ function payable(run, op) {
     case "discard": case "bottomDeck": return op.target === "source" ? run.host.sourceReady(run) || run.host.sourceInPlay(run) : handCandidates(run, op).length >= amount;
     case "exhaustSource": return run.host.sourceReady(run);
     case "loseHP": return run.host.hp(targetId(run, op.target)) > amount;
-    case "destroyJunk": return run.host.cards(run.actorId, op.options?.from ?? "hand").some((card) => card.designType === "Junk" || card.subtype === "Junk");
+    case "destroyJunk": return run.host.cards(run.actorId, op.options?.from ?? "hand").some((card) => isType(card, "Junk"));
     case "removeStatus": return run.host.statusStacks(targetId(run, op.target), op.status) >= (op.amount === "all" ? 1 : amount);
     case "modifyAttackPower": return Boolean(run.ctx.attackCard);
+    case "choice":
+      if (op.options?.kind === "selectCards") return selectable(run, op.options).length >= Math.max(1, op.options.min ?? 1);
+      if (op.options?.kind === "atomicCost") return run.host.hasTempo(run.actorId);
+      return false;
     default: return false;
   }
 }
@@ -396,11 +503,18 @@ export function preflightPasses(run, program) {
   const costs = [];
   const collect = (op) => {
     if (op.trigger !== undefined && op.trigger !== run.trigger) return;
-    if (op.action === "conditional" && op.options?.preflightMandatoryCosts && conditionsPass(run, op.conditions)) [].concat(op.then ?? []).forEach((child) => collect({ ...child, trigger: run.trigger }));
-    if (["discard", "destroyJunk", "bottomDeck"].includes(op.action) && ["cost", "mandatoryCost"].includes(op.options?.role)) costs.push(op);
+    if (op.action === "conditional" && (op.options?.preflightMandatoryCosts || op.options?.preflightMandatoryCostsAndSelections) && conditionsPass(run, op.conditions)) {
+      for (const condition of op.options.requiredPlayConditions ?? []) required.push(condition);
+      [].concat(op.then ?? []).forEach((child) => collect({ ...child, trigger: run.trigger }));
+    }
+    const optional = op.options?.optional === true || op.options?.failure === "skipBranch";
+    if (["discard", "destroyJunk", "bottomDeck"].includes(op.action) && ["cost", "mandatoryCost"].includes(op.options?.role) && !optional) costs.push(op);
+    if (op.action === "choice" && op.options?.kind === "selectCards" && op.options.role === "cost" && op.options.mandatory) costs.push(op);
+    if (op.action === "choice" && op.options?.kind === "atomicCost" && op.options.mandatory) costs.push(op);
   };
+  const required = [];
   program.forEach(collect);
-  return costs.every((op) => payable(run, op));
+  return costs.every((op) => payable(run, op)) && required.every((condition) => run.host.yellFact(run.actorId, condition.kind));
 }
 
 function cardRequest(run, op, candidates, count, prompt) {
@@ -424,6 +538,12 @@ export function resume(base, continuation, answer) {
   const queue = continuation.queue.map((task) => ({ ...task }));
   queue[0] = { ...queue[0], answer };
   return drain(run, queue);
+}
+
+/** Run a list of operations as they stand (an effect registered for later fires its stored operations). */
+export function runOps(base, ops) {
+  const run = { bindings: {}, ...base };
+  return drain(run, [].concat(ops ?? []).map((op) => ({ t: "op", op })));
 }
 
 function drain(run, queue) {
@@ -481,6 +601,38 @@ function step(run, task, queue) {
         after([...costs.map((cost) => ({ t: "op", op: cost, checked: true })), ...[].concat(op.then ?? []).map((child) => ({ t: "op", op: child })), ...(op.limit ? [{ t: "spend", op }] : [])]);
         return null;
       }
+      const kind = op.options?.kind;
+      if (kind === "restrictActions") { host.restrictActions(run, op.options); break; }
+      if (kind === "registerFiniteEffect") { host.registerFiniteEffect(run, op.options, [].concat(op.then ?? [])); break; }
+      if (kind === "atomicCost") {
+        if (!host.hasTempo(run.actorId)) return null;
+        host.spendTempo(run.actorId);
+        after([].concat(op.then ?? []).map((child) => ({ t: "op", op: child })));
+        break;
+      }
+      if (kind === "modes") {
+        const modes = op.options.modes.map((mode, index) => ({ index, mode })).filter(({ mode }) => !mode.requiresLivingOpponent || host.hp(opponentId(run)) > 0);
+        if (!modes.length) return null;
+        const picked = modes.length === 1 ? modes[0].index : ask(run, task, { kind: "option", actorId: run.actorId, prompt: "Choose one", options: modes.map(({ index, mode }) => ({ index, label: describeOps(mode.then) })) });
+        if (picked === PENDING) return PENDING;
+        const chosen = modes.find(({ index }) => index === picked) ?? modes[0];
+        after([].concat(chosen.mode.then ?? []).map((child) => ({ t: "op", op: child })));
+        break;
+      }
+      if (kind === "selectCards") {
+        const options = op.options;
+        const candidates = selectable(run, options);
+        const max = Math.min(options.max, candidates.length);
+        const min = Math.min(options.min ?? 0, max);
+        if (!max || candidates.length < (options.min ?? 0)) return null;
+        const answer = ask(run, task, { kind: "cards", actorId: run.actorId, prompt: { Destroyed: "Destroy", deckTop: "Put on top of your deck", deckBottom: "Put on the bottom of your deck", discard: "Discard" }[options.destination], min, max, cards: candidates.map((card) => card.instanceId) });
+        if (answer === PENDING) return PENDING;
+        const picked = [].concat(answer).filter((id) => candidates.some((card) => card.instanceId === id)).slice(0, max);
+        if (picked.length < Math.max(1, min)) return null;
+        host.moveFromHand(run.actorId, picked, options.destination);
+        after([].concat(op.then ?? []).map((child) => ({ t: "op", op: child })));
+        break;
+      }
       if (!Array.isArray(op.options)) { host.contribution(run, op); return null; }
       // The options on offer are fixed when the choice is asked, so a resumed answer means the same option.
       const available = task.offered ? task.offered.map((index) => ({ index, option: op.options[index] })) : choiceOptions(run, op);
@@ -514,15 +666,20 @@ function step(run, task, queue) {
       if (op.action === "discard" && op.target === "source") { host.discardSource(run); break; }
       const candidates = handCandidates(run, op);
       const count = Math.min(amount, candidates.length);
-      if (!count) break;
-      const chosen = count === candidates.length && !op.options?.controllerChooses ? candidates.map((card) => card.instanceId) : ask(run, task, cardRequest(run, op, candidates, count, op.action === "discard" ? `Discard ${count}` : `Put ${count} on the bottom of your deck`));
+      // An optional cost ("you may ... If you do") is asked with "none" allowed; its follow-up waits on it being paid.
+      const optional = op.options?.optional === true || op.options?.failure === "skipBranch";
+      if (!count) return null;
+      const request = { ...cardRequest(run, op, candidates, count, op.action === "discard" ? `Discard ${count}` : `Put ${count} on the bottom of your deck`), ...(optional ? { min: 0 } : {}) };
+      const chosen = count === candidates.length && !op.options?.controllerChooses && !optional ? candidates.map((card) => card.instanceId) : ask(run, task, request);
       if (chosen === PENDING) return PENDING;
       const picked = [].concat(chosen).filter((id) => candidates.some((card) => card.instanceId === id)).slice(0, count);
+      if (!picked.length) return null;
       if (op.action === "discard") host.discard(run.actorId, picked); else host.bottomDeck(run.actorId, picked);
+      after([].concat(op.then ?? []).map((child) => ({ t: "op", op: child })));
       break;
     }
     case "destroyJunk": {
-      const junk = host.cards(run.actorId, op.options?.from ?? "hand").filter((card) => card.designType === "Junk" || card.subtype === "Junk");
+      const junk = host.cards(run.actorId, op.options?.from ?? "hand").filter((card) => isType(card, "Junk"));
       if (junk.length) host.destroyJunk(run.actorId, junk.slice(0, amount).map((card) => card.instanceId));
       break;
     }
@@ -532,13 +689,24 @@ function step(run, task, queue) {
       const seen = task.looked;
       const choose = options.choose;
       const eligible = choose ? seen.filter((card) => matchesFilter(card, choose.filter)) : [];
-      let taken = [];
-      if (eligible.length && choose.max > 0) {
-        const answer = ask(run, task, { kind: "cards", actorId: run.actorId, prompt: `Take up to ${choose.max}`, min: Math.min(choose.min ?? 0, eligible.length), max: Math.min(choose.max, eligible.length), cards: eligible.map((card) => card.instanceId) });
-        if (answer === PENDING) return PENDING;
-        taken = [].concat(answer).filter((id) => eligible.some((card) => card.instanceId === id)).slice(0, choose.max);
+      // The pick is asked once; a resumed run that already made it (a later question is pending) keeps it.
+      if (!task.taken) {
+        let picked = [];
+        if (eligible.length && choose.max > 0) {
+          const answer = ask(run, task, { kind: "cards", actorId: run.actorId, prompt: `Take up to ${choose.max}`, min: Math.min(choose.min ?? 0, eligible.length), max: Math.min(choose.max, eligible.length), cards: eligible.map((card) => card.instanceId) });
+          if (answer === PENDING) return PENDING;
+          picked = [].concat(answer).filter((id) => eligible.some((card) => card.instanceId === id)).slice(0, choose.max);
+        }
+        task.taken = picked;
       }
-      host.settleLook(run.actorId, seen.map((card) => card.instanceId), taken, options.remainder ?? "deckTop");
+      const taken = task.taken;
+      const remainder = remainderOf(options.remainder);
+      if (remainder.destination !== "splitTopBottom") { host.settleLook(run.actorId, seen.map((card) => card.instanceId), taken, remainder.destination); break; }
+      // Split: the controller keeps any of the rest on top; the others go to the bottom (each pile in the order seen).
+      const rest = seen.filter((card) => !taken.includes(card.instanceId));
+      const top = rest.length ? ask(run, task, { kind: "cards", actorId: run.actorId, prompt: "Keep on top of your deck (the rest go to the bottom)", min: 0, max: rest.length, cards: rest.map((card) => card.instanceId) }) : [];
+      if (top === PENDING) return PENDING;
+      host.settleLook(run.actorId, seen.map((card) => card.instanceId), taken, { destination: "splitTopBottom", top: [].concat(top) });
       break;
     }
     case "repair": host.repair(run, amount, op.options ?? {}); break;

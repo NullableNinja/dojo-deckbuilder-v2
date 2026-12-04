@@ -6,8 +6,8 @@
   29
  ],
  "tally": {
-  "not wired": 551,
-  "pass": 43
+  "not wired": 534,
+  "pass": 60
  },
  "cards": [
   {
@@ -43,7 +43,7 @@
    "plays": [
     8,
     8,
-    11
+    14
    ]
   },
   {
@@ -77,9 +77,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    8,
+    10,
     12,
-    13
+    20
    ]
   },
   {
@@ -89,9 +89,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    8,
     9,
-    13
+    10,
+    15
    ]
   },
   {
@@ -119,7 +119,7 @@
    "plays": [
     6,
     6,
-    9
+    10
    ]
   },
   {
@@ -171,7 +171,7 @@
    "plays": [
     10,
     11,
-    13
+    19
    ]
   },
   {
@@ -205,9 +205,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    12,
-    15,
-    17
+    11,
+    13,
+    21
    ]
   },
   {
@@ -233,9 +233,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    11,
     10,
-    9,
-    14
+    20
    ]
   },
   {
@@ -253,9 +253,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    9,
     8,
-    11
+    8,
+    13
    ]
   },
   {
@@ -305,9 +305,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    7,
-    7,
-    12
+    6,
+    6,
+    10
    ]
   },
   {
@@ -317,9 +317,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    11,
     10,
-    9,
-    14
+    17
    ]
   },
   {
@@ -425,9 +425,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    15,
     14,
-    13,
-    20
+    30
    ]
   },
   {
@@ -631,7 +631,7 @@
    "plays": [
     6,
     6,
-    9
+    8
    ]
   },
   {
@@ -649,9 +649,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
     9,
-    14
+    10,
+    17
    ]
   },
   {
@@ -669,9 +669,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    13,
     10,
-    14
+    14,
+    17
    ]
   },
   {
@@ -714,8 +714,8 @@
    "reason": "",
    "plays": [
     10,
-    9,
-    14
+    10,
+    17
    ]
   },
   {
@@ -1203,7 +1203,7 @@
    "name": "Curriculum Vitae",
    "type": "Learned Combo",
    "verdict": "not wired",
-   "reason": "inspect choose shape; inspect option snapshot; inspect remainder [object Object]",
+   "reason": "inspect choose shape",
    "plays": []
   },
   {
@@ -1291,7 +1291,7 @@
    "name": "Low-Hanging Fruit",
    "type": "Learned Combo",
    "verdict": "not wired",
-   "reason": "inspect choose shape; inspect option snapshot; inspect remainder [object Object]",
+   "reason": "inspect choose shape",
    "plays": []
   },
   {
@@ -1515,7 +1515,7 @@
    "name": "Wing It",
    "type": "Learned Combo",
    "verdict": "not wired",
-   "reason": "inspect choose shape; inspect option snapshot; inspect remainder [object Object]",
+   "reason": "inspect choose shape",
    "plays": []
   },
   {
@@ -1605,9 +1605,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    12,
     10,
-    10,
-    16
+    15
    ]
   },
   {
@@ -1627,7 +1627,7 @@
    "plays": [
     8,
     8,
-    9
+    8
    ]
   },
   {
@@ -1639,7 +1639,7 @@
    "plays": [
     8,
     8,
-    9
+    10
    ]
   },
   {
@@ -1685,9 +1685,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    12,
     15,
-    14,
-    16
+    13
    ]
   },
   {
@@ -1857,9 +1857,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    6,
     8,
-    24
+    9,
+    28
    ]
   },
   {
@@ -1893,9 +1893,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    5,
     7,
-    14
+    6,
+    24
    ]
   },
   {
@@ -1961,9 +1961,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    6,
+    7,
     8,
-    14
+    36
    ]
   },
   {
@@ -2037,9 +2037,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    5,
-    6,
-    11
+    7,
+    8,
+    23
    ]
   },
   {
@@ -2255,7 +2255,7 @@
    "name": "Fire-Code Padded Vest",
    "type": "Armor",
    "verdict": "not wired",
-   "reason": "inspect option origin; inspect remainder deckTopControllerOrder; optionalCostedUse option period",
+   "reason": "inspect option origin; inspect remainder \"deckTopControllerOrder\"; optionalCostedUse option period",
    "plays": []
   },
   {
@@ -2303,7 +2303,7 @@
    "name": "Inspection-Grade Headgear",
    "type": "Armor",
    "verdict": "not wired",
-   "reason": "inspect option origin, availableOnly, select; inspect remainder deckTopControllerOrder; resolver v3.optionalCostedUse",
+   "reason": "inspect option origin, availableOnly, select; inspect remainder \"deckTopControllerOrder\"; resolver v3.optionalCostedUse",
    "plays": []
   },
   {
@@ -2559,7 +2559,7 @@
    "name": "Blue Belt Equipment Trolley",
    "type": "Gear",
    "verdict": "not wired",
-   "reason": "choice kind equipFromHand; choice kind selectCards",
+   "reason": "choice kind equipFromHand; selectCards destination hand; selectCards filter permanentEquipment, excludeSource; selectCards from ownActiveFighterEquipped; selectCards option countsAsPlay, preservePhysicalInstance, preserveConditionAndReadiness, excludeZones, bind, preselectBeforeActivation",
    "plays": []
   },
   {
@@ -2567,7 +2567,7 @@
    "name": "Caution-Tape Spool",
    "type": "Gear",
    "verdict": "not wired",
-   "reason": "choice kind chooseRecordedZone; choice kind registerFiniteEffect; duration boundStrike; modifyAttackPower option strikeOnly",
+   "reason": "choice kind chooseRecordedZone; duration boundStrike; modifyAttackPower option strikeOnly; registerFiniteEffect event beforeIncomingMatchingStrikeComparison",
    "plays": []
   },
   {
@@ -2591,7 +2591,7 @@
    "name": "Dojo Suggestion Slot",
    "type": "Gear",
    "verdict": "not wired",
-   "reason": "applyStatus targetFighter chosenLivingActiveOpponent; choice kind optional; condition selectionMovedCardToHand; inspect choose shape; inspect option snapshot, bindTaken; inspect remainder [object Object]",
+   "reason": "choice kind optional; condition selectionMovedCardToHand; inspect option bindTaken",
    "plays": []
   },
   {
@@ -2623,7 +2623,7 @@
    "name": "Late-Fee Wrist Counter",
    "type": "Gear",
    "verdict": "not wired",
-   "reason": "choice kind modes; choice kind removeSourceToken; choice kind storeSourceToken; cost choice; optionalGearUse option ability; optionalGearUse option ability, eligibility, ownerSystemOnly",
+   "reason": "choice kind removeSourceToken; choice kind storeSourceToken; cost choice; optionalGearUse option ability; optionalGearUse option ability, eligibility, ownerSystemOnly",
    "plays": []
   },
   {
@@ -2631,7 +2631,7 @@
    "name": "Market Aisle Map",
    "type": "Gear",
    "verdict": "not wired",
-   "reason": "choice kind selectCards; gear event afterMarketPurchaseAndRefill; optionalGearUse option eligibility, ownerPurchaseOnly",
+   "reason": "gear event afterMarketPurchaseAndRefill; optionalGearUse option eligibility, ownerPurchaseOnly; selectCards filter exactEventPurchasedInstance; selectCards from personalDiscard; selectCards option countsAsPlay, preservePhysicalInstance, preserveConditionAndReadiness, excludeZones, preselectBeforeActivation",
    "plays": []
   },
   {
@@ -2663,7 +2663,7 @@
    "name": "Pocket Abacus of Pain",
    "type": "Gear",
    "verdict": "not wired",
-   "reason": "choice kind modes; optionalGearUse option minimumActualStrikeHPLoss, snapshotActualHPLossBeforeKOReplacement",
+   "reason": "applyStatus amount; applyStatus option targetBinding, noRetarget; gainFocus amount; mode field requiresOriginalStruckFighterStillLiving; modes option amountBinding; optionalGearUse option minimumActualStrikeHPLoss, snapshotActualHPLossBeforeKOReplacement",
    "plays": []
   },
   {
@@ -2671,7 +2671,7 @@
    "name": "Portable Belt-Exam Bell",
    "type": "Gear",
    "verdict": "not wired",
-   "reason": "choice kind registerFiniteEffect; gear event afterOwnPromotion; optionalGearUse option excludeTaskPassWithoutPromotion",
+   "reason": "gear event afterOwnPromotion; optionalGearUse option excludeTaskPassWithoutPromotion; registerFiniteEffect event afterThisHideNormalDraw",
    "plays": []
   },
   {
@@ -2735,7 +2735,7 @@
    "name": "Industrial Stapler",
    "type": "Gear",
    "verdict": "not wired",
-   "reason": "applyStatus Stapled without a printed zone; applyStatus option targetBinding, noRetarget, recordedZoneFrom; applyStatus targetFighter chosenLivingActiveOpponent; optionalGearUse option requireActuallyPlayedDefense, requireOriginalAttackerLiving, snapshotFinalStrikeZone",
+   "reason": "applyStatus Stapled without a printed zone; applyStatus option targetBinding, noRetarget, recordedZoneFrom; optionalGearUse option requireActuallyPlayedDefense, requireOriginalAttackerLiving, snapshotFinalStrikeZone",
    "plays": []
   },
   {
@@ -2751,7 +2751,7 @@
    "name": "Collate and Conquer",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "choice kind chooseCardType; inspect choose shape; inspect option snapshot; inspect remainder [object Object]",
+   "reason": "choice kind chooseCardType; inspect choose shape",
    "plays": []
   },
   {
@@ -2759,7 +2759,7 @@
    "name": "Exit Interview",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "choice kind selectCards; gainFocus amount",
+   "reason": "gainFocus amount; selectCards option excludeSource, bind, snapshotPrintedFocus",
    "plays": []
   },
   {
@@ -2767,39 +2767,51 @@
    "name": "Fortress Evacuation Drill",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "choice kind chooseOpponent; choice kind modes",
+   "reason": "choice kind chooseOpponent; duration thisYell; mode field conditions; modes option default; piercing option targetBinding, qualifyingAttackCards, firstStrikeOnly, consumeOnDeclaration",
    "plays": []
   },
   {
    "catalogId": "DDB-KAT-CORE-004",
    "name": "Capital Expenditure Hearing",
    "type": "Kata",
-   "verdict": "not wired",
-   "reason": "applyStatus targetFighter chosenActive; bottomDeck option optional, failure; choice kind restrictActions",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    14,
+    15,
+    27
+   ]
   },
   {
    "catalogId": "DDB-KAT-CORE-005",
    "name": "Lunchbox Breathing",
    "type": "Kata",
-   "verdict": "not wired",
-   "reason": "choice kind modes",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    16,
+    16,
+    32
+   ]
   },
   {
    "catalogId": "DDB-KAT-CORE-006",
    "name": "Water-Cooler Sidestep",
    "type": "Kata",
-   "verdict": "not wired",
-   "reason": "applyStatus targetFighter chosenActive",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    18,
+    20,
+    36
+   ]
   },
   {
    "catalogId": "DDB-KAT-CORE-007",
    "name": "Bellows in the Breakroom",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "applyStatus targetFighter chosenActive; discard option preflightBeforePlayAndPrintedFocus, failure; duration thisTurn; grantFlow option nextAttackOnly, sharedFlowDrawCap",
+   "reason": "duration thisTurn; grantFlow option nextAttackOnly, sharedFlowDrawCap",
    "plays": []
   },
   {
@@ -2807,7 +2819,7 @@
    "name": "Syncopated Paper Jam",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "choice kind registerFiniteEffect",
+   "reason": "registerFiniteEffect event afterOwnAttackResolves",
    "plays": []
   },
   {
@@ -2815,7 +2827,7 @@
    "name": "Night-Shift Listening Form",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "choice kind registerFiniteEffect; condition hasStatus (amount)",
+   "reason": "condition hasStatus (amount); registerFiniteEffect event afterPlayedDefenseBlocks",
    "plays": []
   },
   {
@@ -2831,7 +2843,7 @@
    "name": "Last Customer Meditation",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "choice kind registerFiniteEffect; condition currentFocus; condition paidAcquisitionThisAscend",
+   "reason": "condition currentFocus; condition paidAcquisitionThisAscend; registerFiniteEffect event hideBeforeFocusClears",
    "plays": []
   },
   {
@@ -2839,7 +2851,7 @@
    "name": "Two-Item Shopping Pilgrimage",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "choice kind markMarketCards; choice kind registerFiniteEffect; condition allMarkedCardsPurchasedThisAscend; conditional option requiredPlayConditions",
+   "reason": "choice kind markMarketCards; condition allMarkedCardsPurchasedThisAscend; play condition availableFaceUpMarketInstances; registerFiniteEffect option clearBindingOnExpiry",
    "plays": []
   },
   {
@@ -2847,7 +2859,7 @@
    "name": "Industrial Coupon Origami",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "choice kind registerPurchaseModifier; discard filter excludeSource; discard option preflightBeforePlayAndPrintedFocus, failure",
+   "reason": "choice kind registerPurchaseModifier; discard filter excludeSource",
    "plays": []
   },
   {
@@ -2855,23 +2867,27 @@
    "name": "Emergency Oxygen Circular",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "choice kind modes; condition fighterHitSinceLastOwnHide",
+   "reason": "condition fighterHitSinceLastOwnHide",
    "plays": []
   },
   {
    "catalogId": "DDB-KAT-CORE-015",
    "name": "Upwardly Mobile Swallow",
    "type": "Kata",
-   "verdict": "not wired",
-   "reason": "applyStatus targetFighter chosenActive; choice kind restrictActions",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    9,
+    10,
+    23
+   ]
   },
   {
    "catalogId": "DDB-KAT-CORE-016",
    "name": "Empty-Hand Expense Account",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "choice kind restrictActions; condition freeHands; conditional option requiredPlayConditions",
+   "reason": "condition freeHands; play condition freeHands; restrictActions actions equipWeapon; restrictActions option allEquipRoutes",
    "plays": []
   },
   {
@@ -2887,23 +2903,27 @@
    "name": "Exhibit A: Excellent Posture",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "applyStatus targetFighter chosenActive; bottomDeck filter printedGuard; bottomDeck option preflightBeforePlayAndPrintedFocus, failure",
+   "reason": "bottomDeck filter printedGuard",
    "plays": []
   },
   {
    "catalogId": "DDB-KAT-CORE-019",
    "name": "Mandatory Training Video",
    "type": "Kata",
-   "verdict": "not wired",
-   "reason": "choice kind restrictActions",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    19,
+    34,
+    48
+   ]
   },
   {
    "catalogId": "DDB-KAT-CORE-020",
    "name": "Fold the Safety Manual",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "applyStatus option requireLegalApplicationAtPreflight; applyStatus targetFighter chosenActive; discard option preflightBeforePlayAndPrintedFocus, failure; inspect choose shape; inspect option snapshot; inspect remainder [object Object]",
+   "reason": "applyStatus option requireLegalApplicationAtPreflight",
    "plays": []
   },
   {
@@ -2911,7 +2931,7 @@
    "name": "Fast Lane, Slow Paperwork",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "applyStatus targetFighter chosenActive; condition tempoSpentThisRound; inspect choose shape; inspect option snapshot; inspect remainder [object Object]",
+   "reason": "condition tempoSpentThisRound",
    "plays": []
   },
   {
@@ -2927,63 +2947,79 @@
    "name": "Form 82-C: Scheduled Escalation",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "choice kind registerFiniteEffect; choice kind revealOrderedHandCards",
+   "reason": "choice kind revealOrderedHandCards; registerFiniteEffect event orderedAttackScheduleCompleted",
    "plays": []
   },
   {
    "catalogId": "DDB-KAT-CORE-024",
    "name": "Apology With Attachments",
    "type": "Kata",
-   "verdict": "not wired",
-   "reason": "choice kind modes; discard option preflightBeforePlayAndPrintedFocus, failure",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    14,
+    14,
+    47
+   ]
   },
   {
    "catalogId": "DDB-KAT-CORE-025",
    "name": "First Drawer, Best Drawer",
    "type": "Kata",
-   "verdict": "not wired",
-   "reason": "bottomDeck option optional, failure; inspect choose shape; inspect option snapshot; inspect remainder [object Object]",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    14,
+    15,
+    48
+   ]
   },
   {
    "catalogId": "DDB-KAT-CORE-026",
    "name": "Beginner's Zoning Permit",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "action chooseZone; applyStatus Stapled without a printed zone; applyStatus option recordedZoneBinding; applyStatus targetFighter chosenActive; inspect choose shape; inspect option snapshot; inspect remainder [object Object]",
+   "reason": "action chooseZone; applyStatus Stapled without a printed zone; applyStatus option recordedZoneBinding; inspect choose shape",
    "plays": []
   },
   {
    "catalogId": "DDB-KAT-CORE-027",
    "name": "Peaceful Retirement of the Fist",
    "type": "Kata",
-   "verdict": "not wired",
-   "reason": "choice kind restrictActions; choice kind selectCards",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    11,
+    10,
+    13
+   ]
   },
   {
    "catalogId": "DDB-KAT-CORE-028",
    "name": "The Patient In-Tray",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "choice kind registerFiniteEffect; choice kind reserveHandCards; choice kind restrictActions; choice kind returnBoundCards",
+   "reason": "choice kind reserveHandCards; choice kind returnBoundCards",
    "plays": []
   },
   {
    "catalogId": "DDB-KAT-CORE-029",
    "name": "Skylight Filing Method",
    "type": "Kata",
-   "verdict": "not wired",
-   "reason": "inspect choose shape; inspect option snapshot; inspect remainder [object Object]",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    26,
+    31,
+    47
+   ]
   },
   {
    "catalogId": "DDB-KAT-CORE-030",
    "name": "Where Did I Park My Gear?",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "choice kind discardBoundCardIfInHand; choice kind registerFiniteEffect; choice kind selectCards",
+   "reason": "choice kind discardBoundCardIfInHand; registerFiniteEffect event thisYellEnd; selectCards destination hand; selectCards from personalDiscard; selectCards option excludeZones, requiredForLegality, bind, preserveConditionAndReadiness",
    "plays": []
   },
   {
@@ -2991,7 +3027,7 @@
    "name": "Bad-Habit Buyback Scheme",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "bottomDeck option optional, failure; destroyJunk option fromIn, excludeZones, failure",
+   "reason": "destroyJunk option fromIn, excludeZones, failure",
    "plays": []
   },
   {
@@ -2999,7 +3035,7 @@
    "name": "Look Up, File Down",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "choice kind registerFiniteEffect; duration thisYell; piercing option nextAttackInZone, target, firstStrikeOnly, consumeOnDeclaration",
+   "reason": "duration thisYell; piercing option nextAttackInZone, target, firstStrikeOnly, consumeOnDeclaration; registerFiniteEffect event afterOwnHighAttackWithPlayedDefenseResolves",
    "plays": []
   },
   {
@@ -3007,23 +3043,27 @@
    "name": "Ledger-Line Footwork",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "action chooseZone; choice kind registerFiniteEffect; gainFocus amount",
+   "reason": "action chooseZone; gainFocus amount; registerFiniteEffect event thisYellEnd",
    "plays": []
   },
   {
    "catalogId": "DDB-KAT-CORE-034",
    "name": "Please Remain on This Screen",
    "type": "Kata",
-   "verdict": "not wired",
-   "reason": "choice kind registerFiniteEffect; choice kind selectCards",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    18,
+    19,
+    56
+   ]
   },
   {
    "catalogId": "DDB-KAT-CORE-035",
    "name": "Lost-Property Exchange Stance",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "choice kind discardChosenEquipment; choice kind equipBoundCard; choice kind selectCards",
+   "reason": "choice kind discardChosenEquipment; choice kind equipBoundCard; selectCards destination hand; selectCards filter permanentEquipment, unbroken; selectCards from personalDiscard; selectCards option excludeZones, requiredForLegality, bind, preserveConditionAndReadiness",
    "plays": []
   },
   {
@@ -3031,7 +3071,7 @@
    "name": "Mall Demonstration Waiver",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "applyStatus targetFighter chosenActive; choice kind revealHand; condition snapshotContainsTypes",
+   "reason": "choice kind revealHand; condition snapshotContainsTypes",
    "plays": []
   },
   {
@@ -3039,7 +3079,7 @@
    "name": "Margin-of-Error Insurance",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "applyStatus targetFighter chosenActive; choice kind registerStrikePrevention; choice kind spendFocus",
+   "reason": "choice kind registerStrikePrevention; choice kind spendFocus",
    "plays": []
   },
   {
@@ -3055,7 +3095,7 @@
    "name": "Morning-Shift Waste Sorting",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "choice kind modes; condition boundCardActuallyDiscarded; discard option bindActuallyDiscarded",
+   "reason": "condition boundCardActuallyDiscarded; discard option bindActuallyDiscarded",
    "plays": []
   },
   {
@@ -3063,7 +3103,7 @@
    "name": "Persistent Knocking Stance",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "choice kind chooseOpponent; choice kind registerFiniteEffect; loseHP option targetBinding",
+   "reason": "choice kind chooseOpponent; loseHP option targetBinding; registerFiniteEffect event afterOwnAttackResolves",
    "plays": []
   },
   {
@@ -3079,7 +3119,7 @@
    "name": "One More Time From the Top",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "bottomDeck option preflightBeforePlayAndPrintedFocus, failure; choice kind selectCards",
+   "reason": "selectCards destination hand; selectCards from personalDiscard; selectCards option excludeZones, requiredForLegality",
    "plays": []
   },
   {
@@ -3087,16 +3127,20 @@
    "name": "Parking-Lot Physics Seminar",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "applyStatus option targetFromEvent, skipIfNoLivingTarget; applyStatus targetFighter chosenActive; choice kind registerFiniteEffect; condition allAttackStrikesBlocked",
+   "reason": "applyStatus option targetFromEvent, skipIfNoLivingTarget; condition allAttackStrikesBlocked; registerFiniteEffect event afterOwnNormalReversalResolves",
    "plays": []
   },
   {
    "catalogId": "DDB-KAT-CORE-044",
    "name": "Pinan: Advance Deposit",
    "type": "Kata",
-   "verdict": "not wired",
-   "reason": "applyStatus targetFighter chosenActive; choice kind selectCards",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    21,
+    17,
+    31
+   ]
   },
   {
    "catalogId": "DDB-KAT-CORE-045",
@@ -3118,16 +3162,20 @@
    "catalogId": "DDB-KAT-CORE-047",
    "name": "Recovery Stance: Desk Duty",
    "type": "Kata",
-   "verdict": "not wired",
-   "reason": "choice kind restrictActions",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    21,
+    19,
+    63
+   ]
   },
   {
    "catalogId": "DDB-KAT-CORE-048",
    "name": "Red-Stamp Graduation",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "applyStatus option targetFromEvent, skipIfNoLivingTarget; applyStatus targetFighter chosenActive; choice kind registerFiniteEffect",
+   "reason": "applyStatus option targetFromEvent, skipIfNoLivingTarget; registerFiniteEffect event afterKnownComboPayoffResolves",
    "plays": []
   },
   {
@@ -3135,16 +3183,20 @@
    "name": "Saifa: Unpick the Binder",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "choice kind chooseEquipment; choice kind ignoreBoundArmorContribution; discard option preflightBeforePlayAndPrintedFocus, failure",
+   "reason": "choice kind chooseEquipment; choice kind ignoreBoundArmorContribution",
    "plays": []
   },
   {
    "catalogId": "DDB-KAT-CORE-050",
    "name": "Sanchin: Lock the Desk",
    "type": "Kata",
-   "verdict": "not wired",
-   "reason": "applyStatus targetFighter chosenActive; choice kind restrictActions; discard option preflightBeforePlayAndPrintedFocus, failure",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    11,
+    8,
+    56
+   ]
   },
   {
    "catalogId": "DDB-KAT-CORE-051",
@@ -3158,9 +3210,13 @@
    "catalogId": "DDB-KAT-CORE-052",
    "name": "Second-Cup Centering",
    "type": "Kata",
-   "verdict": "not wired",
-   "reason": "applyStatus targetFighter chosenActive; discard option optional, failure",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    16,
+    14,
+    31
+   ]
   },
   {
    "catalogId": "DDB-KAT-CORE-053",
@@ -3183,7 +3239,7 @@
    "name": "Shadowboxing the Backlog",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "choice kind atomicCost; choice kind reserveOneActuallyDrawnCard; condition paidCardsContainType; draw amount",
+   "reason": "atomicCost costs; choice kind reserveOneActuallyDrawnCard; condition paidCardsContainType; draw amount",
    "plays": []
   },
   {
@@ -3199,7 +3255,7 @@
    "name": "Tekki: Low Drawer Rhythm",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "choice kind selectCards; duration thisYell; grantFlow option nextQualifyingAttackOnly, finalDeclaredZone, sharedFlowDrawLimit, drawAfterEntireAttack",
+   "reason": "duration thisYell; grantFlow option nextQualifyingAttackOnly, finalDeclaredZone, sharedFlowDrawLimit, drawAfterEntireAttack; selectCards filter printedZone; selectCards from personalDiscard; selectCards option countsAsPlay, preservePhysicalInstance, preserveConditionAndReadiness, excludeZones, optional",
    "plays": []
   },
   {
@@ -3207,23 +3263,27 @@
    "name": "Tensho: Rotate the In-Trays",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "applyStatus targetFighter boundWearerOrPlayingFighter; bottomDeck option bindMoved; condition movedCardsContainType",
+   "reason": "bottomDeck option bindMoved; condition movedCardsContainType",
    "plays": []
   },
   {
    "catalogId": "DDB-KAT-CORE-059",
    "name": "Three-Receipt Rhythm",
    "type": "Kata",
-   "verdict": "not wired",
-   "reason": "conditional option requiredPlayConditions",
-   "plays": []
+   "verdict": "pass",
+   "reason": "its conditions came up in 2 of 3 matches",
+   "plays": [
+    1,
+    0,
+    14
+   ]
   },
   {
    "catalogId": "DDB-KAT-CORE-060",
    "name": "Three-Ring Attendance Form",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "choice kind registerFiniteEffect; condition resolvedThreeZonesSameFighterThisYell",
+   "reason": "condition resolvedThreeZonesSameFighterThisYell; registerFiniteEffect event hideBeforeCleanup; registerFiniteEffect option survivesSourceMovement",
    "plays": []
   },
   {
@@ -3231,7 +3291,7 @@
    "name": "Weapon Familiarization: Appendix B",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "choice kind equipFromHand; condition equipSucceeded; inspect choose shape; inspect option snapshot; inspect remainder [object Object]",
+   "reason": "choice kind equipFromHand; condition equipSucceeded",
    "plays": []
   },
   {
@@ -3239,7 +3299,7 @@
    "name": "Weapon Form: Rest the Implement",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "choice kind atomicCost; draw amount",
+   "reason": "atomicCost costs; draw amount",
    "plays": []
   },
   {
@@ -3247,7 +3307,7 @@
    "name": "Hot Coffee Spill",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "applyStatus targetFighter chosenLivingActiveOpponent; choice kind atomicCost",
+   "reason": "atomicCost costs",
    "plays": []
   },
   {
@@ -3255,23 +3315,27 @@
    "name": "Laminating Press",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "applyStatus targetFighter chosenLivingActiveOpponent; choice kind atomicCost; conditional option requiredPlayConditions",
+   "reason": "atomicCost costs; play condition canApplyStatus",
    "plays": []
   },
   {
    "catalogId": "DDB-KAT-PPR-003",
    "name": "Carpet Shuffle",
    "type": "Kata",
-   "verdict": "not wired",
-   "reason": "choice kind atomicCost; choice kind modes",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    12,
+    10,
+    31
+   ]
   },
   {
    "catalogId": "DDB-KAT-PPR-004",
    "name": "Index Finger Feng Shui",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "inspect choose shape; inspect option snapshot, chooseExactlyOneIfAvailable; inspect remainder [object Object]",
+   "reason": "inspect option chooseExactlyOneIfAvailable",
    "plays": []
   },
   {
@@ -3279,16 +3343,20 @@
    "name": "Archive Dive",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "applyStatus targetFighter boundWearerOrPlayingFighter; choice kind selectCards; condition boundCardType",
+   "reason": "condition boundCardType; selectCards destination hand; selectCards filter notType; selectCards from personalDiscard; selectCards option countsAsPlay, preservePhysicalInstance, preserveConditionAndReadiness, excludeZones, bind, snapshotType, requiredForPlayLegality",
    "plays": []
   },
   {
    "catalogId": "DDB-KAT-PPR-006",
    "name": "Open-Hand Ledger",
    "type": "Kata",
-   "verdict": "not wired",
-   "reason": "inspect choose shape; inspect option snapshot; inspect remainder [object Object]",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    13,
+    12,
+    29
+   ]
   },
   {
    "catalogId": "DDB-LOC-CORE-001",
@@ -3799,7 +3867,7 @@
    "name": "Pocket-Sand Receipt",
    "type": "Reaction Item",
    "verdict": "not wired",
-   "reason": "inspect option origin, availableOnly, choice; inspect remainder deckTopControllerOrder; modifyAttackPower scope boundStrike; resolver v3.reactionTransaction",
+   "reason": "inspect option origin, availableOnly, choice; inspect remainder \"deckTopControllerOrder\"; modifyAttackPower scope boundStrike; resolver v3.reactionTransaction",
    "plays": []
   },
   {
@@ -3881,9 +3949,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    15,
-    11,
-    29
+    13,
+    12,
+    41
    ]
   },
   {
@@ -3909,9 +3977,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    13,
-    9,
-    31
+    14,
+    11,
+    30
    ]
   },
   {
@@ -3945,9 +4013,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    9,
-    8,
-    17
+    13,
+    14,
+    29
    ]
   },
   {
@@ -4189,9 +4257,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
-    11,
-    21
+    14,
+    9,
+    47
    ]
   },
   {
@@ -4257,9 +4325,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
-    10,
-    34
+    14,
+    9,
+    30
    ]
   },
   {
@@ -4275,7 +4343,7 @@
    "name": "Receipt-Spindle Sai",
    "type": "Weapon",
    "verdict": "not wired",
-   "reason": "inspect option origin; inspect remainder deckTopControllerOrder",
+   "reason": "inspect option origin; inspect remainder \"deckTopControllerOrder\"",
    "plays": []
   },
   {
@@ -4413,9 +4481,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    12,
-    12,
-    28
+    14,
+    10,
+    37
    ]
   },
   {
@@ -4431,7 +4499,7 @@
    "name": "Red Pen",
    "type": "Weapon",
    "verdict": "not wired",
-   "reason": "condition previousHadStatus; discard option cardType; inspect option origin; inspect remainder deckTopControllerOrder; optionalCostedUse option snapshotBeforePayment",
+   "reason": "condition previousHadStatus; discard option cardType; inspect option origin; inspect remainder \"deckTopControllerOrder\"; optionalCostedUse option snapshotBeforePayment",
    "plays": []
   },
   {
@@ -4443,7 +4511,7 @@
    "plays": [
     8,
     8,
-    8
+    9
    ]
   },
   {
@@ -4455,7 +4523,7 @@
    "plays": [
     8,
     8,
-    10
+    8
    ]
   },
   {
@@ -4474,8 +4542,8 @@
    "reason": "",
    "plays": [
     12,
-    10,
-    13
+    13,
+    15
    ]
   },
   {
@@ -4485,8 +4553,8 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
-    11,
+    13,
+    12,
     14
    ]
   },
@@ -4515,7 +4583,7 @@
    "plays": [
     8,
     8,
-    9
+    8
    ]
   },
   {
@@ -4565,9 +4633,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    10,
     8,
-    8,
-    8
+    10
    ]
   },
   {
@@ -4585,9 +4653,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
-    9,
-    16
+    14,
+    11,
+    13
    ]
   },
   {
@@ -4629,7 +4697,7 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
+    8,
     10,
     8
    ]
@@ -4658,8 +4726,8 @@
    "reason": "",
    "plays": [
     8,
-    10,
-    8
+    8,
+    10
    ]
   },
   {
@@ -4694,8 +4762,8 @@
    "reason": "",
    "plays": [
     8,
-    8,
-    8
+    9,
+    10
    ]
   },
   {
@@ -4721,7 +4789,7 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    8,
+    9,
     8,
     10
    ]
@@ -4759,7 +4827,7 @@
    "plays": [
     10,
     9,
-    10
+    8
    ]
   },
   {
@@ -4777,9 +4845,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    9,
     8,
-    8,
-    10
+    8
    ]
   },
   {

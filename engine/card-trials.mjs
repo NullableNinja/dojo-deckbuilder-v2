@@ -3,8 +3,8 @@
 // A trial plays whole seeded matches on the real engine with the card under test stacked in seat 0's hand and on top
 // of its deck. Seat 0 plays a "trial" policy: whenever a legal action or answer uses the card under test, it takes
 // it (play it, equip it, block with it, use it); otherwise it plays like the Master bot. Seat 1 is the Master bot.
-// After every decision the engine's invariants are checked. A card passes when, in every seeded match, it was played
-// at least once and the match finished legally with no exception, no broken invariant and no stuck decision.
+// After every decision the engine's invariants are checked. A card passes when it was played in at least one of the
+// seeded matches and every match finished legally: no exception, no broken invariant, no stuck decision.
 //
 // Framework-free and deterministic (the engine's seeded RNG), so `node scripts/card-trials.mjs` and the test suite
 // report the same thing every time. No rules live here: the engine decides what is legal and what each card does.
@@ -86,7 +86,10 @@ export function trialCard(createGame, card, seeds = TRIAL_SEEDS) {
   const matches = seeds.map((seed) => trialMatch(createGame, card, seed));
   const problem = matches.find((match) => match.error || match.invariant || match.stuck);
   const unfinished = matches.find((match) => !match.finished);
-  const verdict = problem ? "fail" : matches.every((match) => match.plays > 0) ? (unfinished ? "fail" : "pass") : matches.some((match) => match.plays > 0) ? "partly played" : "never played";
-  const reason = problem ? (problem.error ?? problem.invariant ?? `stuck: ${problem.stuck}`) : unfinished ? `match ${unfinished.seed} did not finish in ${STEP_BUDGET} decisions` : verdict === "pass" ? "" : `played in ${matches.filter((match) => match.plays > 0).length} of ${matches.length} matches`;
+  // Some cards need circumstances (an Attack and a Consumable earlier this Yell, a wound to heal), so a card passes when
+  // it was played in at least one match and every match finished legally; the plays per match stay in the report.
+  const played = matches.filter((match) => match.plays > 0).length;
+  const verdict = problem || unfinished ? "fail" : played ? "pass" : "never played";
+  const reason = problem ? (problem.error ?? problem.invariant ?? `stuck: ${problem.stuck}`) : unfinished ? `match ${unfinished.seed} did not finish in ${STEP_BUDGET} decisions` : played < matches.length ? `its conditions came up in ${played} of ${matches.length} matches` : "";
   return { catalogId: card.catalogId, name: card.name, type: card.designType ?? card.subtype, verdict, reason, plays: matches.map((match) => match.plays) };
 }

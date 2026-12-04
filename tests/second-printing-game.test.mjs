@@ -253,3 +253,41 @@ test("Phase 4 wave 1: an optional use on a Hit asks first, then pays by discardi
   assert.ok(me.discard.includes(mug) && !me.equipment.includes(mug), "the Mug is discarded as the cost");
   assert.equal(game.statusStacks(them, "Paper Cut"), 2);
 });
+
+test("Phase 4 wave 2: a Kata that forbids Attacks for the turn draws, then no Attack is legal until the next turn", () => {
+  const game = newGame(5);
+  const me = toYell(game);
+  me.hand.push(...[0, 1].map(() => game.cardInstance(base.byId.get("DDB-STA-CORE-003"))));
+  const video = give(game, me.id, "DDB-KAT-CORE-019");
+  const before = me.hand.length;
+  assert.ok(game.getLegalActions(me.id).some((action) => action.type === "play-attack"));
+  assert.ok(game.applyAction({ type: "play-card", playerId: me.id, cardId: video.instanceId }));
+  settle(game);
+  assert.equal(me.hand.length, before - 1 + 3, "Mandatory Training Video draws 3");
+  assert.ok(!game.getLegalActions(me.id).some((action) => action.type === "play-attack"), "no Attacks for the rest of this turn");
+  game.liftRestrictions(me.id, (entry) => entry.expires === "thisTurnEnd");
+  assert.ok(game.getLegalActions(me.id).some((action) => action.type === "play-attack"), "the restriction ends with the turn");
+});
+
+test("Phase 4 wave 2: a mandatory cost from hand must be payable to play the Kata; starter Attacks count as Attacks", () => {
+  const game = newGame(5);
+  const me = toYell(game);
+  me.discard.push(...me.hand.splice(0));
+  const retire = give(game, me.id, "DDB-KAT-CORE-027");
+  assert.ok(!game.getLegalActions(me.id).some((action) => action.cardId === retire.instanceId), "no Attack to destroy: not playable");
+  const jab = give(game, me.id, "DDB-STA-CORE-003");
+  assert.ok(game.getLegalActions(me.id).some((action) => action.cardId === retire.instanceId), "a starter Attack pays it");
+  assert.ok(game.applyAction({ type: "play-card", playerId: me.id, cardId: retire.instanceId }));
+  settle(game);
+  assert.ok(me.destroyed.includes(jab), "the Attack is destroyed");
+  assert.ok(game.restricted(me.id, "normalReversal"), "no Reversal until the next Initiate");
+});
+
+test("Phase 4 wave 2: a 'choose one' Kata offers each mode by what it does", () => {
+  const game = newGame(5);
+  const me = toYell(game);
+  const lunch = give(game, me.id, "DDB-KAT-CORE-005");
+  assert.ok(game.applyAction({ type: "play-card", playerId: me.id, cardId: lunch.instanceId }));
+  assert.equal(game.pendingChoice?.kind, "sp-program");
+  assert.deepEqual(game.pendingChoice.options.map((option) => option.label), ["Draw 2, discard 1", "Gain 2 Barrier, no Attacks for a while"]);
+});

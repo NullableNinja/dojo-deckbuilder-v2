@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 47,
-    "blocked": 542,
+    "runs": 64,
+    "blocked": 525,
     "unprogrammed": 16,
     "locked": 41
   },
@@ -93,8 +93,8 @@
     },
     "Kata": {
       "total": 70,
-      "runs": 0,
-      "blocked": 70,
+      "runs": 17,
+      "blocked": 53,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -165,24 +165,8 @@
       "cardsBlocked": 16
     },
     {
-      "piece": "choice kind registerFiniteEffect",
-      "cardsBlocked": 16
-    },
-    {
-      "piece": "applyStatus targetFighter chosenActive",
-      "cardsBlocked": 15
-    },
-    {
       "piece": "resolver v3.reactionTransaction",
       "cardsBlocked": 15
-    },
-    {
-      "piece": "inspect choose shape",
-      "cardsBlocked": 14
-    },
-    {
-      "piece": "inspect remainder [object Object]",
-      "cardsBlocked": 13
     },
     {
       "piece": "choice operation playPhysicalAttack",
@@ -199,14 +183,6 @@
     {
       "piece": "modifyAttackPower scope eventAttackFirstStrike",
       "cardsBlocked": 12
-    },
-    {
-      "piece": "inspect option snapshot",
-      "cardsBlocked": 11
-    },
-    {
-      "piece": "choice kind selectCards",
-      "cardsBlocked": 11
     },
     {
       "piece": "resolver location.v3.requestSceneChange",
@@ -234,14 +210,6 @@
     },
     {
       "piece": "resolver v3.armorContribution",
-      "cardsBlocked": 8
-    },
-    {
-      "piece": "choice kind modes",
-      "cardsBlocked": 8
-    },
-    {
-      "piece": "choice kind restrictActions",
       "cardsBlocked": 8
     },
     {
@@ -273,6 +241,10 @@
       "cardsBlocked": 6
     },
     {
+      "piece": "inspect choose shape",
+      "cardsBlocked": 6
+    },
+    {
       "piece": "applyStatus Stapled without a printed zone",
       "cardsBlocked": 6
     },
@@ -285,8 +257,36 @@
       "cardsBlocked": 6
     },
     {
-      "piece": "discard option preflightBeforePlayAndPrintedFocus, failure",
+      "piece": "selectCards from personalDiscard",
       "cardsBlocked": 6
+    },
+    {
+      "piece": "duration nextAttackThisYell",
+      "cardsBlocked": 5
+    },
+    {
+      "piece": "choice operation moveCards",
+      "cardsBlocked": 5
+    },
+    {
+      "piece": "draw amount",
+      "cardsBlocked": 5
+    },
+    {
+      "piece": "discard option cardType",
+      "cardsBlocked": 5
+    },
+    {
+      "piece": "handler paperfu.afterCurrentStrike",
+      "cardsBlocked": 5
+    },
+    {
+      "piece": "inspect remainder \"deckTopControllerOrder\"",
+      "cardsBlocked": 5
+    },
+    {
+      "piece": "resolver v3.moveSelectedCard",
+      "cardsBlocked": 5
     }
   ],
   "unlockOrder": [
@@ -301,294 +301,294 @@
       "runnableAfter": 7
     },
     {
-      "piece": "resolver revealAndReserveHandCard",
+      "piece": "inspect choose shape",
       "finishes": 3,
       "runnableAfter": 10
     },
     {
-      "piece": "procedure retainedCoreBossStage",
+      "piece": "resolver revealAndReserveHandCard",
       "finishes": 3,
       "runnableAfter": 13
     },
     {
-      "piece": "choice kind restrictActions",
-      "finishes": 2,
-      "runnableAfter": 15
-    },
-    {
-      "piece": "applyStatus targetFighter chosenActive",
-      "finishes": 2,
-      "runnableAfter": 17
-    },
-    {
-      "piece": "choice kind selectCards",
-      "finishes": 2,
-      "runnableAfter": 19
-    },
-    {
-      "piece": "choice kind registerFiniteEffect",
-      "finishes": 2,
-      "runnableAfter": 21
+      "piece": "procedure retainedCoreBossStage",
+      "finishes": 3,
+      "runnableAfter": 16
     },
     {
       "piece": "condition previousHadStatus",
       "finishes": 2,
-      "runnableAfter": 23
+      "runnableAfter": 18
     },
     {
       "piece": "resolver v3.optionalCostedUse",
       "finishes": 2,
-      "runnableAfter": 25
+      "runnableAfter": 20
     },
     {
       "piece": "inspect option origin, handler, select, rest",
       "finishes": 2,
-      "runnableAfter": 27
+      "runnableAfter": 22
     },
     {
       "piece": "bottomDeck option cardType, choice",
       "finishes": 2,
-      "runnableAfter": 29
+      "runnableAfter": 24
     },
     {
       "piece": "condition recordedTargetConscious",
       "finishes": 2,
-      "runnableAfter": 31
+      "runnableAfter": 26
     },
     {
       "piece": "resolver searchTop",
       "finishes": 2,
-      "runnableAfter": 33
+      "runnableAfter": 28
     },
     {
       "piece": "resolver chooseOwnReadyEquipment",
       "finishes": 2,
-      "runnableAfter": 35
+      "runnableAfter": 30
+    },
+    {
+      "piece": "condition tempoSpentThisRound",
+      "finishes": 2,
+      "runnableAfter": 32
     },
     {
       "piece": "choice operation registerNextAttackPreparation",
       "finishes": 2,
-      "runnableAfter": 37
+      "runnableAfter": 34
     },
     {
       "piece": "action chooseZone",
       "finishes": 1,
-      "runnableAfter": 38
+      "runnableAfter": 35
     },
     {
       "piece": "applyStatus Stapled without a printed zone",
       "finishes": 3,
-      "runnableAfter": 41
-    },
-    {
-      "piece": "gainFocus amount",
-      "finishes": 2,
-      "runnableAfter": 43
+      "runnableAfter": 38
     },
     {
       "piece": "native effect combat.chooseZone",
       "finishes": 2,
-      "runnableAfter": 45
-    },
-    {
-      "piece": "choice kind modes",
-      "finishes": 1,
-      "runnableAfter": 46
-    },
-    {
-      "piece": "discard option preflightBeforePlayAndPrintedFocus, failure",
-      "finishes": 2,
-      "runnableAfter": 48
-    },
-    {
-      "piece": "choice kind atomicCost",
-      "finishes": 1,
-      "runnableAfter": 49
-    },
-    {
-      "piece": "draw amount",
-      "finishes": 1,
-      "runnableAfter": 50
-    },
-    {
-      "piece": "choice kind chooseOpponent",
-      "finishes": 2,
-      "runnableAfter": 52
+      "runnableAfter": 40
     },
     {
       "piece": "bottomDeck option choice",
       "finishes": 1,
-      "runnableAfter": 53
+      "runnableAfter": 41
     },
     {
       "piece": "handler paperfu.moveSelectedCard",
       "finishes": 1,
-      "runnableAfter": 54
+      "runnableAfter": 42
     },
     {
       "piece": "discard option cardType",
       "finishes": 1,
-      "runnableAfter": 55
+      "runnableAfter": 43
     },
     {
       "piece": "duration afterCombat",
       "finishes": 1,
-      "runnableAfter": 56
+      "runnableAfter": 44
     },
     {
-      "piece": "conditional option requiredPlayConditions",
+      "piece": "atomicCost costs",
       "finishes": 1,
-      "runnableAfter": 57
+      "runnableAfter": 45
     },
     {
-      "piece": "applyStatus targetFighter chosenLivingActiveOpponent",
-      "finishes": 2,
-      "runnableAfter": 59
+      "piece": "draw amount",
+      "finishes": 1,
+      "runnableAfter": 46
+    },
+    {
+      "piece": "choice kind chooseOpponent",
+      "finishes": 1,
+      "runnableAfter": 47
     },
     {
       "piece": "condition freeHands",
-      "finishes": 2,
-      "runnableAfter": 61
-    },
-    {
-      "piece": "choice kind equipFromHand",
       "finishes": 1,
-      "runnableAfter": 62
-    },
-    {
-      "piece": "bottomDeck option optional, failure",
-      "finishes": 1,
-      "runnableAfter": 63
+      "runnableAfter": 48
     },
     {
       "piece": "duration nextAttackThisTurnFirstStrike",
       "finishes": 1,
-      "runnableAfter": 64
+      "runnableAfter": 49
     },
     {
       "piece": "condition tempoSpentOnSource",
       "finishes": 1,
-      "runnableAfter": 65
+      "runnableAfter": 50
     },
     {
       "piece": "condition targetControllerHandSizeAtDeclaration",
       "finishes": 1,
-      "runnableAfter": 66
+      "runnableAfter": 51
     },
     {
       "piece": "inspect option chooseTop",
       "finishes": 1,
-      "runnableAfter": 67
+      "runnableAfter": 52
     },
     {
       "piece": "condition actualStrikeHpLoss",
       "finishes": 1,
-      "runnableAfter": 68
+      "runnableAfter": 53
     },
     {
-      "piece": "condition tempoSpentThisRound",
+      "piece": "registerFiniteEffect event afterOwnAttackResolves",
       "finishes": 1,
-      "runnableAfter": 69
-    },
-    {
-      "piece": "bottomDeck option preflightBeforePlayAndPrintedFocus, failure",
-      "finishes": 1,
-      "runnableAfter": 70
-    },
-    {
-      "piece": "applyStatus option targetFromEvent, skipIfNoLivingTarget",
-      "finishes": 1,
-      "runnableAfter": 71
+      "runnableAfter": 54
     },
     {
       "piece": "optionalCostedUse option snapshotBeforePayment",
       "finishes": 1,
-      "runnableAfter": 72
+      "runnableAfter": 55
     },
     {
       "piece": "choice operation returnDiscardToHand",
       "finishes": 1,
-      "runnableAfter": 73
+      "runnableAfter": 56
     },
     {
       "piece": "removeStatus option preserveRemainingCounter",
       "finishes": 1,
-      "runnableAfter": 74
+      "runnableAfter": 57
     },
     {
       "piece": "resolver resubmitStrike",
       "finishes": 1,
-      "runnableAfter": 75
+      "runnableAfter": 58
     },
     {
       "piece": "resolver selectedArmorOnly",
       "finishes": 1,
-      "runnableAfter": 76
+      "runnableAfter": 59
     },
     {
       "piece": "resolver copyEarlierAttackBaseAndZone",
       "finishes": 1,
-      "runnableAfter": 77
+      "runnableAfter": 60
     },
     {
       "piece": "resolver destroyRecordedBlockingDefense",
       "finishes": 1,
-      "runnableAfter": 78
+      "runnableAfter": 61
     },
     {
       "piece": "resolver returnEnablingDefense",
       "finishes": 1,
-      "runnableAfter": 79
+      "runnableAfter": 62
     },
     {
       "piece": "resolver otherOpposingActiveFighters",
       "finishes": 1,
-      "runnableAfter": 80
+      "runnableAfter": 63
     },
     {
       "piece": "resolver characterDefenseOnly",
       "finishes": 1,
-      "runnableAfter": 81
+      "runnableAfter": 64
     },
     {
       "piece": "resolver replaceNormalTempoBonus",
       "finishes": 1,
-      "runnableAfter": 82
+      "runnableAfter": 65
     },
     {
       "piece": "resolver postReactionZoneChange",
       "finishes": 1,
-      "runnableAfter": 83
+      "runnableAfter": 66
     },
     {
       "piece": "resolver sceneChangeAfterCombat",
       "finishes": 1,
-      "runnableAfter": 84
+      "runnableAfter": 67
     },
     {
       "piece": "resolver opponentRevealOrHeadPierce",
       "finishes": 1,
-      "runnableAfter": 85
+      "runnableAfter": 68
     },
     {
       "piece": "resolver bounceEquippedGear",
       "finishes": 1,
-      "runnableAfter": 86
+      "runnableAfter": 69
     },
     {
       "piece": "resolver returnBlockedAttackThisYell",
       "finishes": 1,
-      "runnableAfter": 87
+      "runnableAfter": 70
     },
     {
       "piece": "resolver entireHand",
       "finishes": 1,
-      "runnableAfter": 88
+      "runnableAfter": 71
     },
     {
       "piece": "resolver equipmentCountFocus",
       "finishes": 1,
-      "runnableAfter": 89
+      "runnableAfter": 72
+    },
+    {
+      "piece": "resolver reserveDiscardSelection",
+      "finishes": 1,
+      "runnableAfter": 73
+    },
+    {
+      "piece": "resolver drawThenCloseAttackWindow",
+      "finishes": 1,
+      "runnableAfter": 74
+    },
+    {
+      "piece": "destroyJunk option requireExact, rememberAs",
+      "finishes": 1,
+      "runnableAfter": 75
+    },
+    {
+      "piece": "resolver moveSourceAfterCombat",
+      "finishes": 1,
+      "runnableAfter": 76
+    },
+    {
+      "piece": "resolver clarificationRevealFork",
+      "finishes": 1,
+      "runnableAfter": 77
+    },
+    {
+      "piece": "resolver setPowerFromPaidCard",
+      "finishes": 1,
+      "runnableAfter": 78
+    },
+    {
+      "piece": "resolver reverseCharacterContribution",
+      "finishes": 1,
+      "runnableAfter": 79
+    },
+    {
+      "piece": "resolver closeAttackWindow",
+      "finishes": 1,
+      "runnableAfter": 80
+    },
+    {
+      "piece": "condition handSizeAtDeclaration",
+      "finishes": 1,
+      "runnableAfter": 81
+    },
+    {
+      "piece": "resolver exchangeDeckTopAndHand",
+      "finishes": 1,
+      "runnableAfter": 82
+    },
+    {
+      "piece": "condition defenderSpentTempoOnThisStrike",
+      "finishes": 1,
+      "runnableAfter": 83
     }
   ],
   "contractExtensions": [
@@ -6402,9 +6402,7 @@
       "type": "Learned Combo",
       "status": "blocked",
       "blockers": [
-        "inspect choose shape",
-        "inspect option snapshot",
-        "inspect remainder [object Object]"
+        "inspect choose shape"
       ],
       "needs": {
         "triggers": [
@@ -6657,9 +6655,7 @@
       "type": "Learned Combo",
       "status": "blocked",
       "blockers": [
-        "inspect choose shape",
-        "inspect option snapshot",
-        "inspect remainder [object Object]"
+        "inspect choose shape"
       ],
       "needs": {
         "triggers": [
@@ -7492,9 +7488,7 @@
       "type": "Learned Combo",
       "status": "blocked",
       "blockers": [
-        "inspect choose shape",
-        "inspect option snapshot",
-        "inspect remainder [object Object]"
+        "inspect choose shape"
       ],
       "needs": {
         "triggers": [
@@ -9878,7 +9872,7 @@
       "status": "blocked",
       "blockers": [
         "inspect option origin",
-        "inspect remainder deckTopControllerOrder",
+        "inspect remainder \"deckTopControllerOrder\"",
         "optionalCostedUse option period"
       ],
       "needs": {
@@ -10074,7 +10068,7 @@
       "status": "blocked",
       "blockers": [
         "inspect option origin, availableOnly, select",
-        "inspect remainder deckTopControllerOrder",
+        "inspect remainder \"deckTopControllerOrder\"",
         "resolver v3.optionalCostedUse"
       ],
       "needs": {
@@ -11163,7 +11157,10 @@
       "status": "blocked",
       "blockers": [
         "choice kind equipFromHand",
-        "choice kind selectCards"
+        "selectCards destination hand",
+        "selectCards filter permanentEquipment, excludeSource",
+        "selectCards from ownActiveFighterEquipped",
+        "selectCards option countsAsPlay, preservePhysicalInstance, preserveConditionAndReadiness, excludeZones, bind, preselectBeforeActivation"
       ],
       "needs": {
         "triggers": [
@@ -11189,9 +11186,9 @@
       "status": "blocked",
       "blockers": [
         "choice kind chooseRecordedZone",
-        "choice kind registerFiniteEffect",
         "duration boundStrike",
-        "modifyAttackPower option strikeOnly"
+        "modifyAttackPower option strikeOnly",
+        "registerFiniteEffect event beforeIncomingMatchingStrikeComparison"
       ],
       "needs": {
         "triggers": [
@@ -11279,12 +11276,9 @@
       "type": "Gear",
       "status": "blocked",
       "blockers": [
-        "applyStatus targetFighter chosenLivingActiveOpponent",
         "choice kind optional",
         "condition selectionMovedCardToHand",
-        "inspect choose shape",
-        "inspect option snapshot, bindTaken",
-        "inspect remainder [object Object]"
+        "inspect option bindTaken"
       ],
       "needs": {
         "triggers": [
@@ -11407,7 +11401,6 @@
       "type": "Gear",
       "status": "blocked",
       "blockers": [
-        "choice kind modes",
         "choice kind removeSourceToken",
         "choice kind storeSourceToken",
         "cost choice",
@@ -11443,9 +11436,11 @@
       "type": "Gear",
       "status": "blocked",
       "blockers": [
-        "choice kind selectCards",
         "gear event afterMarketPurchaseAndRefill",
-        "optionalGearUse option eligibility, ownerPurchaseOnly"
+        "optionalGearUse option eligibility, ownerPurchaseOnly",
+        "selectCards filter exactEventPurchasedInstance",
+        "selectCards from personalDiscard",
+        "selectCards option countsAsPlay, preservePhysicalInstance, preserveConditionAndReadiness, excludeZones, preselectBeforeActivation"
       ],
       "needs": {
         "triggers": [
@@ -11565,7 +11560,11 @@
       "type": "Gear",
       "status": "blocked",
       "blockers": [
-        "choice kind modes",
+        "applyStatus amount",
+        "applyStatus option targetBinding, noRetarget",
+        "gainFocus amount",
+        "mode field requiresOriginalStruckFighterStillLiving",
+        "modes option amountBinding",
         "optionalGearUse option minimumActualStrikeHPLoss, snapshotActualHPLossBeforeKOReplacement"
       ],
       "needs": {
@@ -11598,9 +11597,9 @@
       "type": "Gear",
       "status": "blocked",
       "blockers": [
-        "choice kind registerFiniteEffect",
         "gear event afterOwnPromotion",
-        "optionalGearUse option excludeTaskPassWithoutPromotion"
+        "optionalGearUse option excludeTaskPassWithoutPromotion",
+        "registerFiniteEffect event afterThisHideNormalDraw"
       ],
       "needs": {
         "triggers": [
@@ -11829,7 +11828,6 @@
       "blockers": [
         "applyStatus Stapled without a printed zone",
         "applyStatus option targetBinding, noRetarget, recordedZoneFrom",
-        "applyStatus targetFighter chosenLivingActiveOpponent",
         "optionalGearUse option requireActuallyPlayedDefense, requireOriginalAttackerLiving, snapshotFinalStrikeZone"
       ],
       "needs": {
@@ -11890,9 +11888,7 @@
       "status": "blocked",
       "blockers": [
         "choice kind chooseCardType",
-        "inspect choose shape",
-        "inspect option snapshot",
-        "inspect remainder [object Object]"
+        "inspect choose shape"
       ],
       "needs": {
         "triggers": [
@@ -11919,8 +11915,8 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "choice kind selectCards",
-        "gainFocus amount"
+        "gainFocus amount",
+        "selectCards option excludeSource, bind, snapshotPrintedFocus"
       ],
       "needs": {
         "triggers": [
@@ -11948,7 +11944,10 @@
       "status": "blocked",
       "blockers": [
         "choice kind chooseOpponent",
-        "choice kind modes"
+        "duration thisYell",
+        "mode field conditions",
+        "modes option default",
+        "piercing option targetBinding, qualifyingAttackCards, firstStrikeOnly, consumeOnDeclaration"
       ],
       "needs": {
         "triggers": [
@@ -11978,12 +11977,8 @@
       "catalogId": "DDB-KAT-CORE-004",
       "name": "Capital Expenditure Hearing",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "applyStatus targetFighter chosenActive",
-        "bottomDeck option optional, failure",
-        "choice kind restrictActions"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
@@ -12012,10 +12007,8 @@
       "catalogId": "DDB-KAT-CORE-005",
       "name": "Lunchbox Breathing",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "choice kind modes"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
@@ -12043,10 +12036,8 @@
       "catalogId": "DDB-KAT-CORE-006",
       "name": "Water-Cooler Sidestep",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "applyStatus targetFighter chosenActive"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
@@ -12075,8 +12066,6 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "applyStatus targetFighter chosenActive",
-        "discard option preflightBeforePlayAndPrintedFocus, failure",
         "duration thisTurn",
         "grantFlow option nextAttackOnly, sharedFlowDrawCap"
       ],
@@ -12109,7 +12098,7 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "choice kind registerFiniteEffect"
+        "registerFiniteEffect event afterOwnAttackResolves"
       ],
       "needs": {
         "triggers": [
@@ -12137,8 +12126,8 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "choice kind registerFiniteEffect",
-        "condition hasStatus (amount)"
+        "condition hasStatus (amount)",
+        "registerFiniteEffect event afterPlayedDefenseBlocks"
       ],
       "needs": {
         "triggers": [
@@ -12202,9 +12191,9 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "choice kind registerFiniteEffect",
         "condition currentFocus",
-        "condition paidAcquisitionThisAscend"
+        "condition paidAcquisitionThisAscend",
+        "registerFiniteEffect event hideBeforeFocusClears"
       ],
       "needs": {
         "triggers": [
@@ -12234,9 +12223,9 @@
       "status": "blocked",
       "blockers": [
         "choice kind markMarketCards",
-        "choice kind registerFiniteEffect",
         "condition allMarkedCardsPurchasedThisAscend",
-        "conditional option requiredPlayConditions"
+        "play condition availableFaceUpMarketInstances",
+        "registerFiniteEffect option clearBindingOnExpiry"
       ],
       "needs": {
         "triggers": [
@@ -12265,8 +12254,7 @@
       "status": "blocked",
       "blockers": [
         "choice kind registerPurchaseModifier",
-        "discard filter excludeSource",
-        "discard option preflightBeforePlayAndPrintedFocus, failure"
+        "discard filter excludeSource"
       ],
       "needs": {
         "triggers": [
@@ -12293,7 +12281,6 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "choice kind modes",
         "condition fighterHitSinceLastOwnHide"
       ],
       "needs": {
@@ -12324,11 +12311,8 @@
       "catalogId": "DDB-KAT-CORE-015",
       "name": "Upwardly Mobile Swallow",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "applyStatus targetFighter chosenActive",
-        "choice kind restrictActions"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
@@ -12357,9 +12341,10 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "choice kind restrictActions",
         "condition freeHands",
-        "conditional option requiredPlayConditions"
+        "play condition freeHands",
+        "restrictActions actions equipWeapon",
+        "restrictActions option allEquipRoutes"
       ],
       "needs": {
         "triggers": [
@@ -12415,9 +12400,7 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "applyStatus targetFighter chosenActive",
-        "bottomDeck filter printedGuard",
-        "bottomDeck option preflightBeforePlayAndPrintedFocus, failure"
+        "bottomDeck filter printedGuard"
       ],
       "needs": {
         "triggers": [
@@ -12446,10 +12429,8 @@
       "catalogId": "DDB-KAT-CORE-019",
       "name": "Mandatory Training Video",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "choice kind restrictActions"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
@@ -12475,12 +12456,7 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "applyStatus option requireLegalApplicationAtPreflight",
-        "applyStatus targetFighter chosenActive",
-        "discard option preflightBeforePlayAndPrintedFocus, failure",
-        "inspect choose shape",
-        "inspect option snapshot",
-        "inspect remainder [object Object]"
+        "applyStatus option requireLegalApplicationAtPreflight"
       ],
       "needs": {
         "triggers": [
@@ -12511,11 +12487,7 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "applyStatus targetFighter chosenActive",
-        "condition tempoSpentThisRound",
-        "inspect choose shape",
-        "inspect option snapshot",
-        "inspect remainder [object Object]"
+        "condition tempoSpentThisRound"
       ],
       "needs": {
         "triggers": [
@@ -12574,8 +12546,8 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "choice kind registerFiniteEffect",
-        "choice kind revealOrderedHandCards"
+        "choice kind revealOrderedHandCards",
+        "registerFiniteEffect event orderedAttackScheduleCompleted"
       ],
       "needs": {
         "triggers": [
@@ -12601,11 +12573,8 @@
       "catalogId": "DDB-KAT-CORE-024",
       "name": "Apology With Attachments",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "choice kind modes",
-        "discard option preflightBeforePlayAndPrintedFocus, failure"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
@@ -12635,13 +12604,8 @@
       "catalogId": "DDB-KAT-CORE-025",
       "name": "First Drawer, Best Drawer",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "bottomDeck option optional, failure",
-        "inspect choose shape",
-        "inspect option snapshot",
-        "inspect remainder [object Object]"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
@@ -12671,10 +12635,7 @@
         "action chooseZone",
         "applyStatus Stapled without a printed zone",
         "applyStatus option recordedZoneBinding",
-        "applyStatus targetFighter chosenActive",
-        "inspect choose shape",
-        "inspect option snapshot",
-        "inspect remainder [object Object]"
+        "inspect choose shape"
       ],
       "needs": {
         "triggers": [
@@ -12703,11 +12664,8 @@
       "catalogId": "DDB-KAT-CORE-027",
       "name": "Peaceful Retirement of the Fist",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "choice kind restrictActions",
-        "choice kind selectCards"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
@@ -12736,9 +12694,7 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "choice kind registerFiniteEffect",
         "choice kind reserveHandCards",
-        "choice kind restrictActions",
         "choice kind returnBoundCards"
       ],
       "needs": {
@@ -12763,12 +12719,8 @@
       "catalogId": "DDB-KAT-CORE-029",
       "name": "Skylight Filing Method",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "inspect choose shape",
-        "inspect option snapshot",
-        "inspect remainder [object Object]"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
@@ -12794,8 +12746,10 @@
       "status": "blocked",
       "blockers": [
         "choice kind discardBoundCardIfInHand",
-        "choice kind registerFiniteEffect",
-        "choice kind selectCards"
+        "registerFiniteEffect event thisYellEnd",
+        "selectCards destination hand",
+        "selectCards from personalDiscard",
+        "selectCards option excludeZones, requiredForLegality, bind, preserveConditionAndReadiness"
       ],
       "needs": {
         "triggers": [
@@ -12821,7 +12775,6 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "bottomDeck option optional, failure",
         "destroyJunk option fromIn, excludeZones, failure"
       ],
       "needs": {
@@ -12850,9 +12803,9 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "choice kind registerFiniteEffect",
         "duration thisYell",
-        "piercing option nextAttackInZone, target, firstStrikeOnly, consumeOnDeclaration"
+        "piercing option nextAttackInZone, target, firstStrikeOnly, consumeOnDeclaration",
+        "registerFiniteEffect event afterOwnHighAttackWithPlayedDefenseResolves"
       ],
       "needs": {
         "triggers": [
@@ -12883,8 +12836,8 @@
       "status": "blocked",
       "blockers": [
         "action chooseZone",
-        "choice kind registerFiniteEffect",
-        "gainFocus amount"
+        "gainFocus amount",
+        "registerFiniteEffect event thisYellEnd"
       ],
       "needs": {
         "triggers": [
@@ -12910,11 +12863,8 @@
       "catalogId": "DDB-KAT-CORE-034",
       "name": "Please Remain on This Screen",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "choice kind registerFiniteEffect",
-        "choice kind selectCards"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
@@ -12942,7 +12892,10 @@
       "blockers": [
         "choice kind discardChosenEquipment",
         "choice kind equipBoundCard",
-        "choice kind selectCards"
+        "selectCards destination hand",
+        "selectCards filter permanentEquipment, unbroken",
+        "selectCards from personalDiscard",
+        "selectCards option excludeZones, requiredForLegality, bind, preserveConditionAndReadiness"
       ],
       "needs": {
         "triggers": [
@@ -12968,7 +12921,6 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "applyStatus targetFighter chosenActive",
         "choice kind revealHand",
         "condition snapshotContainsTypes"
       ],
@@ -13001,7 +12953,6 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "applyStatus targetFighter chosenActive",
         "choice kind registerStrikePrevention",
         "choice kind spendFocus"
       ],
@@ -13062,7 +13013,6 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "choice kind modes",
         "condition boundCardActuallyDiscarded",
         "discard option bindActuallyDiscarded"
       ],
@@ -13098,8 +13048,8 @@
       "status": "blocked",
       "blockers": [
         "choice kind chooseOpponent",
-        "choice kind registerFiniteEffect",
-        "loseHP option targetBinding"
+        "loseHP option targetBinding",
+        "registerFiniteEffect event afterOwnAttackResolves"
       ],
       "needs": {
         "triggers": [
@@ -13156,8 +13106,9 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "bottomDeck option preflightBeforePlayAndPrintedFocus, failure",
-        "choice kind selectCards"
+        "selectCards destination hand",
+        "selectCards from personalDiscard",
+        "selectCards option excludeZones, requiredForLegality"
       ],
       "needs": {
         "triggers": [
@@ -13185,9 +13136,8 @@
       "status": "blocked",
       "blockers": [
         "applyStatus option targetFromEvent, skipIfNoLivingTarget",
-        "applyStatus targetFighter chosenActive",
-        "choice kind registerFiniteEffect",
-        "condition allAttackStrikesBlocked"
+        "condition allAttackStrikesBlocked",
+        "registerFiniteEffect event afterOwnNormalReversalResolves"
       ],
       "needs": {
         "triggers": [
@@ -13217,11 +13167,8 @@
       "catalogId": "DDB-KAT-CORE-044",
       "name": "Pinan: Advance Deposit",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "applyStatus targetFighter chosenActive",
-        "choice kind selectCards"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
@@ -13303,10 +13250,8 @@
       "catalogId": "DDB-KAT-CORE-047",
       "name": "Recovery Stance: Desk Duty",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "choice kind restrictActions"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
@@ -13334,8 +13279,7 @@
       "status": "blocked",
       "blockers": [
         "applyStatus option targetFromEvent, skipIfNoLivingTarget",
-        "applyStatus targetFighter chosenActive",
-        "choice kind registerFiniteEffect"
+        "registerFiniteEffect event afterKnownComboPayoffResolves"
       ],
       "needs": {
         "triggers": [
@@ -13368,8 +13312,7 @@
       "status": "blocked",
       "blockers": [
         "choice kind chooseEquipment",
-        "choice kind ignoreBoundArmorContribution",
-        "discard option preflightBeforePlayAndPrintedFocus, failure"
+        "choice kind ignoreBoundArmorContribution"
       ],
       "needs": {
         "triggers": [
@@ -13395,12 +13338,8 @@
       "catalogId": "DDB-KAT-CORE-050",
       "name": "Sanchin: Lock the Desk",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "applyStatus targetFighter chosenActive",
-        "choice kind restrictActions",
-        "discard option preflightBeforePlayAndPrintedFocus, failure"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
@@ -13455,11 +13394,8 @@
       "catalogId": "DDB-KAT-CORE-052",
       "name": "Second-Cup Centering",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "applyStatus targetFighter chosenActive",
-        "discard option optional, failure"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
@@ -13543,7 +13479,7 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "choice kind atomicCost",
+        "atomicCost costs",
         "choice kind reserveOneActuallyDrawnCard",
         "condition paidCardsContainType",
         "draw amount"
@@ -13602,9 +13538,11 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "choice kind selectCards",
         "duration thisYell",
-        "grantFlow option nextQualifyingAttackOnly, finalDeclaredZone, sharedFlowDrawLimit, drawAfterEntireAttack"
+        "grantFlow option nextQualifyingAttackOnly, finalDeclaredZone, sharedFlowDrawLimit, drawAfterEntireAttack",
+        "selectCards filter printedZone",
+        "selectCards from personalDiscard",
+        "selectCards option countsAsPlay, preservePhysicalInstance, preserveConditionAndReadiness, excludeZones, optional"
       ],
       "needs": {
         "triggers": [
@@ -13632,7 +13570,6 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "applyStatus targetFighter boundWearerOrPlayingFighter",
         "bottomDeck option bindMoved",
         "condition movedCardsContainType"
       ],
@@ -13663,10 +13600,8 @@
       "catalogId": "DDB-KAT-CORE-059",
       "name": "Three-Receipt Rhythm",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "conditional option requiredPlayConditions"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
@@ -13694,8 +13629,9 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "choice kind registerFiniteEffect",
-        "condition resolvedThreeZonesSameFighterThisYell"
+        "condition resolvedThreeZonesSameFighterThisYell",
+        "registerFiniteEffect event hideBeforeCleanup",
+        "registerFiniteEffect option survivesSourceMovement"
       ],
       "needs": {
         "triggers": [
@@ -13724,10 +13660,7 @@
       "status": "blocked",
       "blockers": [
         "choice kind equipFromHand",
-        "condition equipSucceeded",
-        "inspect choose shape",
-        "inspect option snapshot",
-        "inspect remainder [object Object]"
+        "condition equipSucceeded"
       ],
       "needs": {
         "triggers": [
@@ -13755,7 +13688,7 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "choice kind atomicCost",
+        "atomicCost costs",
         "draw amount"
       ],
       "needs": {
@@ -13783,8 +13716,7 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "applyStatus targetFighter chosenLivingActiveOpponent",
-        "choice kind atomicCost"
+        "atomicCost costs"
       ],
       "needs": {
         "triggers": [
@@ -13816,9 +13748,8 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "applyStatus targetFighter chosenLivingActiveOpponent",
-        "choice kind atomicCost",
-        "conditional option requiredPlayConditions"
+        "atomicCost costs",
+        "play condition canApplyStatus"
       ],
       "needs": {
         "triggers": [
@@ -13849,11 +13780,8 @@
       "catalogId": "DDB-KAT-PPR-003",
       "name": "Carpet Shuffle",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "choice kind atomicCost",
-        "choice kind modes"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
@@ -13885,9 +13813,7 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "inspect choose shape",
-        "inspect option snapshot, chooseExactlyOneIfAvailable",
-        "inspect remainder [object Object]"
+        "inspect option chooseExactlyOneIfAvailable"
       ],
       "needs": {
         "triggers": [
@@ -13913,9 +13839,11 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "applyStatus targetFighter boundWearerOrPlayingFighter",
-        "choice kind selectCards",
-        "condition boundCardType"
+        "condition boundCardType",
+        "selectCards destination hand",
+        "selectCards filter notType",
+        "selectCards from personalDiscard",
+        "selectCards option countsAsPlay, preservePhysicalInstance, preserveConditionAndReadiness, excludeZones, bind, snapshotType, requiredForPlayLegality"
       ],
       "needs": {
         "triggers": [
@@ -13944,12 +13872,8 @@
       "catalogId": "DDB-KAT-PPR-006",
       "name": "Open-Hand Ledger",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "inspect choose shape",
-        "inspect option snapshot",
-        "inspect remainder [object Object]"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
@@ -16480,7 +16404,7 @@
       "status": "blocked",
       "blockers": [
         "inspect option origin, availableOnly, choice",
-        "inspect remainder deckTopControllerOrder",
+        "inspect remainder \"deckTopControllerOrder\"",
         "modifyAttackPower scope boundStrike",
         "resolver v3.reactionTransaction"
       ],
@@ -18520,7 +18444,7 @@
       "status": "blocked",
       "blockers": [
         "inspect option origin",
-        "inspect remainder deckTopControllerOrder"
+        "inspect remainder \"deckTopControllerOrder\""
       ],
       "needs": {
         "triggers": [
@@ -19106,7 +19030,7 @@
         "condition previousHadStatus",
         "discard option cardType",
         "inspect option origin",
-        "inspect remainder deckTopControllerOrder",
+        "inspect remainder \"deckTopControllerOrder\"",
         "optionalCostedUse option snapshotBeforePayment"
       ],
       "needs": {

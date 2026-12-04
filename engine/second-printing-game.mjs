@@ -14,7 +14,7 @@
 import { Game } from "./core.mjs";
 import { attackPower, focus } from "./bots.mjs";
 import { applyStatus, attackPlayed, beginTurn, characterDefenseDelta, createStatusLedger, hideExpiry, honorTick, printedFocusGain, removeStatus, speedDelta, stacksOf, stapledZone, statusName, statusRules, statusesOf, strikeDamage } from "./status-service.mjs";
-import { choiceOptions, conditionsPass, inspectProgram, PENDING, preflightPasses, resume, runTrigger } from "./effect-program.mjs";
+import { choiceOptions, conditionsPass, inspectProgram, PENDING, preflightPasses, resume, runOps, runTrigger } from "./effect-program.mjs";
 import { createDurabilityState, settleDurabilityUse } from "./paper-fu-durability.mjs";
 
 const PERMANENT = new Set(["Weapon", "Gear", "Defense Equipment"]);
@@ -112,7 +112,7 @@ export class SecondPrintingGame extends Game {
 
   /** Second Printing state, created on first use (the base constructor calls overridden methods before ours runs). */
   sp() {
-    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity };
+    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [] };
   }
 
   get statusRules() { return this.data.secondPrinting.rules; }
@@ -168,7 +168,26 @@ export class SecondPrintingGame extends Game {
     return gained - reduction;
   }
 
+  // ---------- Restrictions and registered effects ----------
+
+  /** Is this player forbidden this action right now ("You cannot play Attacks for the rest of this turn")? */
+  restricted(playerId, action) { return (this.sp().restrictions ?? []).some((entry) => entry.player === playerId && entry.actions.includes(action)); }
+  /** Lift restrictions: those that expire at this moment, or those an event releases. */
+  liftRestrictions(playerId, test) { this.sp().restrictions = (this.sp().restrictions ?? []).filter((entry) => !(entry.player === playerId && test(entry))); }
+
+  getLegalActions(playerId = this.activePlayer) {
+    const legal = this.baseLegalActions(playerId);
+    if (!(this.sp().restrictions ?? []).length) return legal;
+    return legal.filter((action) => {
+      if (action.type === "play-attack" && this.restricted(playerId, "playAttack")) return false;
+      if (action.type === "play-card" && this.restricted(playerId, "playKata") && this.findInstance(this.players[playerId], action.cardId)?.subtype === "Kata") return false;
+      return true;
+    });
+  }
+  reversalCandidates(player, target) { return this.restricted(player.id, "normalReversal") ? [] : super.reversalCandidates(player, target); }
+
   startTurn(player) {
+    this.liftRestrictions(player.id, (entry) => entry.expires === "nextOwnInitiate");
     super.startTurn(player);
     const { extraDraws } = beginTurn(this.sp().ledger, player.id);
     if (extraDraws) { this.draw(player, extraDraws); this.matCue("rush-draw", player.id, "Rush Order"); }
@@ -177,6 +196,14 @@ export class SecondPrintingGame extends Game {
   hide(player) {
     super.hide(player);
     this.spEmit(hideExpiry(this.sp().ledger, this.statusRules, player.id));
+    this.liftRestrictions(player.id, (entry) => entry.expires === "thisTurnEnd");
+    // Effects registered for "after this Hide's normal draw" fire now, once, then end.
+    const due = (this.sp().finite ?? []).filter((entry) => entry.player === player.id && entry.event === "afterNormalHideDraw");
+    this.sp().finite = (this.sp().finite ?? []).filter((entry) => !due.includes(entry));
+    for (const entry of due) {
+      const outcome = runOps({ host: this.host(), actorId: player.id, sourceId: entry.sourceId, catalogId: entry.catalogId, ctx: { player, opponent: opponentSeat(this, player), attackCard: null }, actionKey: this.sp().action, trigger: "afterNormalHideDraw" }, entry.ops);
+      if (!outcome.done) this.queueProgramChoice(outcome.continuation);
+    }
   }
 
   advanceAutomaticEvents() {
@@ -232,6 +259,9 @@ export class SecondPrintingGame extends Game {
     try {
       const result = super.resolveAttack(attacker, defender, card, options);
       this.noteStatusDamage(result);
+      // "Until you play a High Attack": an actual High Attack card play by that player lifts it.
+      const zone = [...this.events].reverse().find((entry) => entry.type === "attack")?.zone;
+      if (zone === "High" && !options.reversal) this.liftRestrictions(attacker.id, (entry) => entry.release === "ownActualHighAttackPlayedAfterRegistration");
       // Effects that wait for the strike ("after this strike") land now, in the order they were made.
       for (const effect of this.sp().attack.after.splice(0)) effect();
       if (deniedBefore && !options.reversal && attacker.id === this.activePlayer && focus(card) > 0) {
@@ -329,7 +359,7 @@ export class SecondPrintingGame extends Game {
     return player.equipment.filter((card) => !this.equipmentIsExhausted(player, card) && this.program(card)?.some((op) => op.trigger === "activate" && (op.options?.window === "ownYell" || (op.options?.kind === "optionalGearUse" && op.options.event === "ownYell"))))
       .map((card) => ({ type: "activate-equipment", playerId: player.id, cardId: card.instanceId }));
   }
-  getLegalActions(playerId = this.activePlayer) {
+  baseLegalActions(playerId) {
     const legal = super.getLegalActions(playerId);
     const extra = this.yellActivations(this.players[playerId]);
     return extra.length ? [...legal.filter((action) => action.type !== "pass"), ...extra, ...legal.filter((action) => action.type === "pass")] : legal;
@@ -548,10 +578,35 @@ export class SecondPrintingGame extends Game {
         const taken = seen.filter((card) => takenIds.includes(card.instanceId));
         const rest = seen.filter((card) => !takenIds.includes(card.instanceId));
         player.hand.push(...taken);
-        if (remainder === "deckBottom") player.deck.unshift(...rest);
+        if (remainder?.destination === "splitTopBottom") {
+          const top = rest.filter((card) => remainder.top.includes(card.instanceId));
+          player.deck.unshift(...rest.filter((card) => !top.includes(card)));
+          player.deck.push(...top.reverse());
+        } else if (remainder === "deckBottom") player.deck.unshift(...rest);
         else if (remainder === "discard") player.discard.push(...rest);
         else player.deck.push(...rest.reverse());
         player.spLooked = null;
+      },
+      spendTempo: (id) => { seat(id).tempo = false; },
+      yellFact: (id, kind) => {
+        const stats = seat(id)?.turnStats ?? {};
+        if (kind === "completedActualAttackThisYell") return Boolean(stats.attacked);
+        if (kind === "completedConsumableUseThisYell") return (stats.consumableCount ?? 0) > 0;
+        return false;
+      },
+      restrictActions: (run, options) => { game.sp().restrictions.push({ player: run.actorId, actions: [...options.actions], expires: options.expires, release: options.releaseEvent ?? null, source: run.catalogId }); },
+      registerFiniteEffect: (run, options, ops) => { game.sp().finite.push({ player: run.actorId, event: options.event, ops: structuredClone(ops), sourceId: run.sourceId, catalogId: run.catalogId }); },
+      moveFromHand: (id, ids, destination) => {
+        const player = seat(id);
+        for (const instanceId of ids) {
+          const card = player.hand.find((entry) => entry.instanceId === instanceId);
+          if (!card) continue;
+          if (destination === "discard") { game.discardCard(player, card); continue; }
+          if (destination === "Destroyed") { game.destroyCard(player, card); continue; }
+          player.hand.splice(player.hand.indexOf(card), 1);
+          // The deck draws from its end: the top is the end of the array.
+          if (destination === "deckTop") player.deck.push(card); else player.deck.unshift(card);
+        }
       },
       repair: (run, amount, options) => {
         const player = seat(run.actorId);
