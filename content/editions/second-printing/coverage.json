@@ -289,6 +289,308 @@
       "cardsBlocked": 6
     }
   ],
+  "unlockOrder": [
+    {
+      "piece": "choice shape",
+      "finishes": 4,
+      "runnableAfter": 4
+    },
+    {
+      "piece": "resolver selectAndMove",
+      "finishes": 3,
+      "runnableAfter": 7
+    },
+    {
+      "piece": "resolver revealAndReserveHandCard",
+      "finishes": 3,
+      "runnableAfter": 10
+    },
+    {
+      "piece": "procedure retainedCoreBossStage",
+      "finishes": 3,
+      "runnableAfter": 13
+    },
+    {
+      "piece": "choice kind restrictActions",
+      "finishes": 2,
+      "runnableAfter": 15
+    },
+    {
+      "piece": "applyStatus targetFighter chosenActive",
+      "finishes": 2,
+      "runnableAfter": 17
+    },
+    {
+      "piece": "choice kind selectCards",
+      "finishes": 2,
+      "runnableAfter": 19
+    },
+    {
+      "piece": "choice kind registerFiniteEffect",
+      "finishes": 2,
+      "runnableAfter": 21
+    },
+    {
+      "piece": "condition previousHadStatus",
+      "finishes": 2,
+      "runnableAfter": 23
+    },
+    {
+      "piece": "resolver v3.optionalCostedUse",
+      "finishes": 2,
+      "runnableAfter": 25
+    },
+    {
+      "piece": "inspect option origin, handler, select, rest",
+      "finishes": 2,
+      "runnableAfter": 27
+    },
+    {
+      "piece": "bottomDeck option cardType, choice",
+      "finishes": 2,
+      "runnableAfter": 29
+    },
+    {
+      "piece": "condition recordedTargetConscious",
+      "finishes": 2,
+      "runnableAfter": 31
+    },
+    {
+      "piece": "resolver searchTop",
+      "finishes": 2,
+      "runnableAfter": 33
+    },
+    {
+      "piece": "resolver chooseOwnReadyEquipment",
+      "finishes": 2,
+      "runnableAfter": 35
+    },
+    {
+      "piece": "choice operation registerNextAttackPreparation",
+      "finishes": 2,
+      "runnableAfter": 37
+    },
+    {
+      "piece": "action chooseZone",
+      "finishes": 1,
+      "runnableAfter": 38
+    },
+    {
+      "piece": "applyStatus Stapled without a printed zone",
+      "finishes": 3,
+      "runnableAfter": 41
+    },
+    {
+      "piece": "gainFocus amount",
+      "finishes": 2,
+      "runnableAfter": 43
+    },
+    {
+      "piece": "native effect combat.chooseZone",
+      "finishes": 2,
+      "runnableAfter": 45
+    },
+    {
+      "piece": "choice kind modes",
+      "finishes": 1,
+      "runnableAfter": 46
+    },
+    {
+      "piece": "discard option preflightBeforePlayAndPrintedFocus, failure",
+      "finishes": 2,
+      "runnableAfter": 48
+    },
+    {
+      "piece": "choice kind atomicCost",
+      "finishes": 1,
+      "runnableAfter": 49
+    },
+    {
+      "piece": "draw amount",
+      "finishes": 1,
+      "runnableAfter": 50
+    },
+    {
+      "piece": "choice kind chooseOpponent",
+      "finishes": 2,
+      "runnableAfter": 52
+    },
+    {
+      "piece": "bottomDeck option choice",
+      "finishes": 1,
+      "runnableAfter": 53
+    },
+    {
+      "piece": "handler paperfu.moveSelectedCard",
+      "finishes": 1,
+      "runnableAfter": 54
+    },
+    {
+      "piece": "discard option cardType",
+      "finishes": 1,
+      "runnableAfter": 55
+    },
+    {
+      "piece": "duration afterCombat",
+      "finishes": 1,
+      "runnableAfter": 56
+    },
+    {
+      "piece": "conditional option requiredPlayConditions",
+      "finishes": 1,
+      "runnableAfter": 57
+    },
+    {
+      "piece": "applyStatus targetFighter chosenLivingActiveOpponent",
+      "finishes": 2,
+      "runnableAfter": 59
+    },
+    {
+      "piece": "condition freeHands",
+      "finishes": 2,
+      "runnableAfter": 61
+    },
+    {
+      "piece": "choice kind equipFromHand",
+      "finishes": 1,
+      "runnableAfter": 62
+    },
+    {
+      "piece": "bottomDeck option optional, failure",
+      "finishes": 1,
+      "runnableAfter": 63
+    },
+    {
+      "piece": "duration nextAttackThisTurnFirstStrike",
+      "finishes": 1,
+      "runnableAfter": 64
+    },
+    {
+      "piece": "condition tempoSpentOnSource",
+      "finishes": 1,
+      "runnableAfter": 65
+    },
+    {
+      "piece": "condition targetControllerHandSizeAtDeclaration",
+      "finishes": 1,
+      "runnableAfter": 66
+    },
+    {
+      "piece": "inspect option chooseTop",
+      "finishes": 1,
+      "runnableAfter": 67
+    },
+    {
+      "piece": "condition actualStrikeHpLoss",
+      "finishes": 1,
+      "runnableAfter": 68
+    },
+    {
+      "piece": "condition tempoSpentThisRound",
+      "finishes": 1,
+      "runnableAfter": 69
+    },
+    {
+      "piece": "bottomDeck option preflightBeforePlayAndPrintedFocus, failure",
+      "finishes": 1,
+      "runnableAfter": 70
+    },
+    {
+      "piece": "applyStatus option targetFromEvent, skipIfNoLivingTarget",
+      "finishes": 1,
+      "runnableAfter": 71
+    },
+    {
+      "piece": "optionalCostedUse option snapshotBeforePayment",
+      "finishes": 1,
+      "runnableAfter": 72
+    },
+    {
+      "piece": "choice operation returnDiscardToHand",
+      "finishes": 1,
+      "runnableAfter": 73
+    },
+    {
+      "piece": "removeStatus option preserveRemainingCounter",
+      "finishes": 1,
+      "runnableAfter": 74
+    },
+    {
+      "piece": "resolver resubmitStrike",
+      "finishes": 1,
+      "runnableAfter": 75
+    },
+    {
+      "piece": "resolver selectedArmorOnly",
+      "finishes": 1,
+      "runnableAfter": 76
+    },
+    {
+      "piece": "resolver copyEarlierAttackBaseAndZone",
+      "finishes": 1,
+      "runnableAfter": 77
+    },
+    {
+      "piece": "resolver destroyRecordedBlockingDefense",
+      "finishes": 1,
+      "runnableAfter": 78
+    },
+    {
+      "piece": "resolver returnEnablingDefense",
+      "finishes": 1,
+      "runnableAfter": 79
+    },
+    {
+      "piece": "resolver otherOpposingActiveFighters",
+      "finishes": 1,
+      "runnableAfter": 80
+    },
+    {
+      "piece": "resolver characterDefenseOnly",
+      "finishes": 1,
+      "runnableAfter": 81
+    },
+    {
+      "piece": "resolver replaceNormalTempoBonus",
+      "finishes": 1,
+      "runnableAfter": 82
+    },
+    {
+      "piece": "resolver postReactionZoneChange",
+      "finishes": 1,
+      "runnableAfter": 83
+    },
+    {
+      "piece": "resolver sceneChangeAfterCombat",
+      "finishes": 1,
+      "runnableAfter": 84
+    },
+    {
+      "piece": "resolver opponentRevealOrHeadPierce",
+      "finishes": 1,
+      "runnableAfter": 85
+    },
+    {
+      "piece": "resolver bounceEquippedGear",
+      "finishes": 1,
+      "runnableAfter": 86
+    },
+    {
+      "piece": "resolver returnBlockedAttackThisYell",
+      "finishes": 1,
+      "runnableAfter": 87
+    },
+    {
+      "piece": "resolver entireHand",
+      "finishes": 1,
+      "runnableAfter": 88
+    },
+    {
+      "piece": "resolver equipmentCountFocus",
+      "finishes": 1,
+      "runnableAfter": 89
+    }
+  ],
   "contractExtensions": [
     {
       "kind": "target",

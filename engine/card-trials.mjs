@@ -1,0 +1,92 @@
+// Card trials: proof that one card works in real matches, for every card of an edition.
+//
+// A trial plays whole seeded matches on the real engine with the card under test stacked in seat 0's hand and on top
+// of its deck. Seat 0 plays a "trial" policy: whenever a legal action or answer uses the card under test, it takes
+// it (play it, equip it, block with it, use it); otherwise it plays like the Master bot. Seat 1 is the Master bot.
+// After every decision the engine's invariants are checked. A card passes when, in every seeded match, it was played
+// at least once and the match finished legally with no exception, no broken invariant and no stuck decision.
+//
+// Framework-free and deterministic (the engine's seeded RNG), so `node scripts/card-trials.mjs` and the test suite
+// report the same thing every time. No rules live here: the engine decides what is legal and what each card does.
+import { difficultyPolicy } from "./difficulty.mjs";
+
+const STEP_BUDGET = 4000;
+const COPIES_IN_HAND = 4;
+const COPIES_ON_DECK = 4;
+export const TRIAL_SEEDS = [3, 11, 29];
+
+const usesCard = (catalogId) => (id) => typeof id === "string" && (id === catalogId || id.startsWith(`${catalogId}#`) || id.includes(`${catalogId}#`));
+
+/** A policy for seat 0 that always takes a legal decision involving the card under test. */
+function trialPolicy(catalogId, fallback) {
+  const mine = usesCard(catalogId);
+  return {
+    chooseAction(game, legal) {
+      return legal.find((action) => mine(action.cardId) || mine(action.choice?.optionId)) ?? fallback.chooseAction(game, legal);
+    },
+    chooseChoice(game, pending) {
+      const option = pending.options?.find((entry) => mine(entry.id) || mine(entry.cardId) || mine(String(entry.label ?? "")));
+      return option ? { optionId: option.id } : fallback.chooseChoice(game, pending);
+    },
+  };
+}
+
+/** One decision by `policy` for the seat the game waits on; tries the other options if the engine refuses. */
+function decide(game, policy) {
+  const pending = game.pendingChoice;
+  if (pending) {
+    const preferred = policy.chooseChoice(game, pending)?.optionId;
+    const ordered = [preferred, ...pending.options.map((option) => option.id).filter((id) => id !== preferred)].filter((id) => id !== undefined);
+    for (const optionId of ordered) if (game.resolveChoice({ optionId })) return { kind: "choice", playerId: pending.playerId, optionId };
+    return null;
+  }
+  const seat = game.activePlayer;
+  const legal = game.getLegalActions(seat);
+  if (!legal.length) return null;
+  const preferred = policy.chooseAction(game, legal);
+  for (const action of [preferred, ...legal.filter((entry) => entry !== preferred)]) if (action && game.applyAction(action)) return { kind: "action", action };
+  return null;
+}
+
+/** Stack copies of the card for seat 0: some in hand, some on top of the deck. */
+function stack(game, card) {
+  const player = game.players[0];
+  for (let copy = 0; copy < COPIES_IN_HAND; copy += 1) player.hand.push(game.cardInstance(card));
+  // The engine draws from the end of the deck array: that end is the top.
+  for (let copy = 0; copy < COPIES_ON_DECK; copy += 1) player.deck.push(game.cardInstance(card));
+}
+
+/** One seeded match with the card stacked for seat 0. */
+export function trialMatch(createGame, card, seed) {
+  const game = createGame(seed);
+  stack(game, card);
+  const policies = [trialPolicy(card.catalogId, difficultyPolicy("master")), difficultyPolicy("master")];
+  const mine = usesCard(card.catalogId);
+  const result = { seed, plays: 0, steps: 0, finished: false, error: null, invariant: null, stuck: null };
+  try {
+    for (; result.steps < STEP_BUDGET && game.winner === null; result.steps += 1) {
+      game.advanceAutomaticEvents();
+      if (game.winner !== null) break;
+      const seat = game.pendingChoice ? game.pendingChoice.playerId : game.activePlayer;
+      const decision = decide(game, policies[seat] ?? policies[1]);
+      if (!decision) { result.stuck = game.pendingChoice ? `choice ${game.pendingChoice.kind}` : `no accepted action in ${game.phase}`; break; }
+      if (seat === 0 && (mine(decision.action?.cardId) || mine(decision.optionId))) result.plays += 1;
+      const failures = game.checkInvariants();
+      if (failures.length) { result.invariant = failures[0]; break; }
+    }
+    result.finished = game.winner !== null;
+  } catch (error) {
+    result.error = String(error?.stack ?? error).split("\n").slice(0, 3).join(" | ");
+  }
+  return result;
+}
+
+/** Every seeded match for one card, and its verdict. */
+export function trialCard(createGame, card, seeds = TRIAL_SEEDS) {
+  const matches = seeds.map((seed) => trialMatch(createGame, card, seed));
+  const problem = matches.find((match) => match.error || match.invariant || match.stuck);
+  const unfinished = matches.find((match) => !match.finished);
+  const verdict = problem ? "fail" : matches.every((match) => match.plays > 0) ? (unfinished ? "fail" : "pass") : matches.some((match) => match.plays > 0) ? "partly played" : "never played";
+  const reason = problem ? (problem.error ?? problem.invariant ?? `stuck: ${problem.stuck}`) : unfinished ? `match ${unfinished.seed} did not finish in ${STEP_BUDGET} decisions` : verdict === "pass" ? "" : `played in ${matches.filter((match) => match.plays > 0).length} of ${matches.length} matches`;
+  return { catalogId: card.catalogId, name: card.name, type: card.designType ?? card.subtype, verdict, reason, plays: matches.map((match) => match.plays) };
+}

@@ -60,6 +60,53 @@ Each missing engine piece and how many blocked cards need it.
 | `bottomDeck option cardType, choice` | 9 |
 | `choice shape` | 8 |
 
+## Unlock order
+
+The pieces to build in order so the most blocked cards become fully runnable soonest. Each step finishes the cards whose last missing piece it is; most pieces serve a single card.
+
+| Step | Engine piece | Cards finished | Newly runnable so far |
+|---|---|---|---|
+| 1 | `choice shape` | +4 | 4 |
+| 2 | `resolver selectAndMove` | +3 | 7 |
+| 3 | `resolver revealAndReserveHandCard` | +3 | 10 |
+| 4 | `procedure retainedCoreBossStage` | +3 | 13 |
+| 5 | `choice kind restrictActions` | +2 | 15 |
+| 6 | `applyStatus targetFighter chosenActive` | +2 | 17 |
+| 7 | `choice kind selectCards` | +2 | 19 |
+| 8 | `choice kind registerFiniteEffect` | +2 | 21 |
+| 9 | `condition previousHadStatus` | +2 | 23 |
+| 10 | `resolver v3.optionalCostedUse` | +2 | 25 |
+| 11 | `inspect option origin, handler, select, rest` | +2 | 27 |
+| 12 | `bottomDeck option cardType, choice` | +2 | 29 |
+| 13 | `condition recordedTargetConscious` | +2 | 31 |
+| 14 | `resolver searchTop` | +2 | 33 |
+| 15 | `resolver chooseOwnReadyEquipment` | +2 | 35 |
+| 16 | `choice operation registerNextAttackPreparation` | +2 | 37 |
+| 17 | `action chooseZone` | +1 | 38 |
+| 18 | `applyStatus Stapled without a printed zone` | +3 | 41 |
+| 19 | `gainFocus amount` | +2 | 43 |
+| 20 | `native effect combat.chooseZone` | +2 | 45 |
+| 21 | `choice kind modes` | +1 | 46 |
+| 22 | `discard option preflightBeforePlayAndPrintedFocus, failure` | +2 | 48 |
+| 23 | `choice kind atomicCost` | +1 | 49 |
+| 24 | `draw amount` | +1 | 50 |
+| 25 | `choice kind chooseOpponent` | +2 | 52 |
+| 26 | `bottomDeck option choice` | +1 | 53 |
+| 27 | `handler paperfu.moveSelectedCard` | +1 | 54 |
+| 28 | `discard option cardType` | +1 | 55 |
+| 29 | `duration afterCombat` | +1 | 56 |
+| 30 | `conditional option requiredPlayConditions` | +1 | 57 |
+| 31 | `applyStatus targetFighter chosenLivingActiveOpponent` | +2 | 59 |
+| 32 | `condition freeHands` | +2 | 61 |
+| 33 | `choice kind equipFromHand` | +1 | 62 |
+| 34 | `bottomDeck option optional, failure` | +1 | 63 |
+| 35 | `duration nextAttackThisTurnFirstStrike` | +1 | 64 |
+| 36 | `condition tempoSpentOnSource` | +1 | 65 |
+| 37 | `condition targetControllerHandSizeAtDeclaration` | +1 | 66 |
+| 38 | `inspect option chooseTop` | +1 | 67 |
+| 39 | `condition actualStrikeHpLoss` | +1 | 68 |
+| 40 | `condition tempoSpentThisRound` | +1 | 69 |
+
 ## Custom resolvers by shape (first pass, by name)
 
 | Shape | Resolvers | Card uses |

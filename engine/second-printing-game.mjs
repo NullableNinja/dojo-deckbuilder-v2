@@ -75,6 +75,22 @@ export function createSecondPrintingData(base, pack) {
 
 const opponentSeat = (game, player) => game.opponentOf(player);
 
+/**
+ * The engine windows a Second Printing card's printed timing opens. Its timing is a phrase ("Yell", "Ascend",
+ * "Yell or Reaction to a strike targeting your fighter"), not one of the First Printing timing keys, so each named
+ * window is read from it: Yell, Ascend, a Reaction (the defender's window after a strike targeting them is declared),
+ * or Anytime (all three).
+ */
+export function timingWindows(timing) {
+  const text = String(timing ?? "");
+  if (/\banytime\b/i.test(text)) return ["Yell", "Ascend", "incoming-attack"];
+  const windows = [];
+  if (/\byell\b/i.test(text)) windows.push("Yell");
+  if (/\bascend\b/i.test(text)) windows.push("Ascend");
+  if (/\breaction\b/i.test(text)) windows.push("incoming-attack");
+  return windows.length ? windows : ["Yell"];
+}
+
 // The mat already shows statuses (app/arena-card-fx.tsx) by the status ids of the v1.7 preview layer. The Second
 // Printing reports its statuses in that shape, so the same visuals serve both until the reworked ones land.
 const MAT_ID = { "Ink Blot": "poison", Scorch: "burn", Laminate: "freeze", Stapled: "stapled", Denied: "denied", "Paper Cut": "papercut", "Wet Floor": "wetfloor", Barrier: "barrier", "Rush Order": "haste", Crumpled: "brittle" };
@@ -279,6 +295,17 @@ export class SecondPrintingGame extends Game {
       if (result.flow) totals.flow = true;
     }
     return totals;
+  }
+
+  /** Second Printing Consumables open the windows their printed timing names (timingWindows). */
+  consumablePlayableIn(card, window) {
+    if (card?.edition !== "second-printing" || card.subtype !== "Consumable") return super.consumablePlayableIn(card, window);
+    return timingWindows(card.timing).includes(window);
+  }
+  /** A Second Printing Reaction Consumable answers any strike that targets its holder ("Reaction to a strike targeting you"). */
+  consumableAnswersAttack(card) {
+    if (card?.edition !== "second-printing") return super.consumableAnswersAttack(card);
+    return this.consumablePlayableIn(card, "incoming-attack");
   }
 
   canPlayCard(player, card) {

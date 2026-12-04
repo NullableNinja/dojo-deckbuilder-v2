@@ -121,6 +121,24 @@ const totals = perCard.reduce((sum, card) => { sum[card.status] += 1; return sum
 const demand = {};
 for (const card of perCard.filter((entry) => entry.status === "blocked")) for (const blocker of card.blockers) demand[blocker] = (demand[blocker] ?? 0) + 1;
 const nextMostWanted = Object.entries(demand).sort((a, b) => b[1] - a[1]).slice(0, 40).map(([piece, cardsBlocked]) => ({ piece, cardsBlocked }));
+// The order that makes the most cards fully runnable soonest: repeatedly the piece that is the last thing standing
+// between the most cards and running (ties: the piece more blocked cards need). Most pieces serve one card, so this is
+// the honest work plan: each step names how many cards it finishes.
+function unlockPlan(blocked, steps = 60) {
+  const done = new Set(), plan = [];
+  let unlocked = 0;
+  for (let step = 0; step < steps; step += 1) {
+    const remaining = blocked.map((card) => card.blockers.filter((piece) => !done.has(piece))).filter((left) => left.length);
+    const last = {}, wanted = {};
+    for (const left of remaining) { for (const piece of left) wanted[piece] = (wanted[piece] ?? 0) + 1; if (left.length === 1) last[left[0]] = (last[left[0]] ?? 0) + 1; }
+    const best = Object.keys(last).sort((a, b) => last[b] - last[a] || wanted[b] - wanted[a])[0];
+    if (!best) break;
+    done.add(best); unlocked += last[best];
+    plan.push({ piece: best, finishes: last[best], runnableAfter: unlocked });
+  }
+  return plan;
+}
+const unlockOrder = unlockPlan(perCard.filter((entry) => entry.status === "blocked"));
 
 if (errors.length) { console.error(`Second Printing build failed:\n  ${errors.join("\n  ")}`); process.exit(1); }
 const sha256 = createHash("sha256").update(sourceText).digest("hex");
@@ -130,7 +148,7 @@ mkdirSync(OUT, { recursive: true });
 const write = (name, value) => writeFileSync(`${OUT}/${name}`, `${JSON.stringify(value, null, name === "coverage.json" || name === "manifest.json" ? 2 : 0)}\n`);
 write("cards.json", { schemaVersion: 1, edition: "second-printing", cards });
 write("effects.json", { schemaVersion: 1, edition: "second-printing", programs: effects });
-write("coverage.json", { schemaVersion: 1, totals, byType, nextMostWanted, contractExtensions: Object.entries(extensions).map(([target, ids]) => ({ kind: "target", name: target, cards: [...new Set(ids)] })), resolverShapes: shapes, cards: perCard });
+write("coverage.json", { schemaVersion: 1, totals, byType, nextMostWanted, unlockOrder, contractExtensions: Object.entries(extensions).map(([target, ids]) => ({ kind: "target", name: target, cards: [...new Set(ids)] })), resolverShapes: shapes, cards: perCard });
 // The runtime pack the browser plays with: only Market cards whose whole program runs (small, imported by the mat).
 const MARKET_TYPES = new Set(["Attack", "Defense", "Kata", "Consumable", "Weapon", "Armor", "Gear"]);
 const running = perCard.filter((card) => card.status === "runs" && MARKET_TYPES.has(card.type)).map((card) => card.catalogId);
@@ -157,6 +175,12 @@ writeFileSync(`${OUT}/COVERAGE.md`, [
   "Each missing engine piece and how many blocked cards need it.",
   "",
   table(nextMostWanted.slice(0, 25).map(({ piece, cardsBlocked }) => [`\`${piece}\``, cardsBlocked]), ["Engine piece", "Cards waiting"]),
+  "",
+  "## Unlock order",
+  "",
+  "The pieces to build in order so the most blocked cards become fully runnable soonest. Each step finishes the cards whose last missing piece it is; most pieces serve a single card.",
+  "",
+  table(unlockOrder.slice(0, 40).map(({ piece, finishes, runnableAfter }, index) => [index + 1, `\`${piece}\``, `+${finishes}`, runnableAfter]), ["Step", "Engine piece", "Cards finished", "Newly runnable so far"]),
   "",
   "## Custom resolvers by shape (first pass, by name)",
   "",

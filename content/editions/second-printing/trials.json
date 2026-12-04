@@ -1,0 +1,4938 @@
+{
+ "schemaVersion": 1,
+ "seeds": [
+  3,
+  11,
+  29
+ ],
+ "tally": {
+  "not wired": 551,
+  "pass": 43
+ },
+ "cards": [
+  {
+   "catalogId": "DDB-ATK-CORE-001",
+   "name": "Priority Stamp",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver resubmitStrike",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-002",
+   "name": "Margin Cutter",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver selectedArmorOnly",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-003",
+   "name": "Follow-up Memo",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver copyEarlierAttackBaseAndZone",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-004",
+   "name": "Redundancy Axe Kick",
+   "type": "Attack",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    8,
+    8,
+    11
+   ]
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-005",
+   "name": "Out-of-Office Back Kick",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver selectAndMove",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-006",
+   "name": "Blind-Copy Backfist",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver selectAndMove",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-007",
+   "name": "Swivel-Chair Side Kick",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "duration nextAttackThisYell; resolver nextAttackDifferentZoneSameTarget",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-008",
+   "name": "Budget-Cut Backfist",
+   "type": "Attack",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    8,
+    12,
+    13
+   ]
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-009",
+   "name": "Three-Hole Breach",
+   "type": "Attack",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    8,
+    9,
+    13
+   ]
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-010",
+   "name": "Notarized Palm",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver revealAndReserveHandCard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-011",
+   "name": "Service-Desk Knee",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver destroyRecordedBlockingDefense",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-012",
+   "name": "Final Notice Knee",
+   "type": "Attack",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    6,
+    6,
+    9
+   ]
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-013",
+   "name": "Doorstop Front Kick",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver returnEnablingDefense",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-014",
+   "name": "Reply-All Side Kick",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver otherOpposingActiveFighters",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-015",
+   "name": "Discount Dim Mak",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver characterDefenseOnly",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-016",
+   "name": "Two-Factor Punch",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver revealAndReserveHandCard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-017",
+   "name": "Cable-Management Sweep",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "duration untilNormalReady; resolver chooseOpponentReadyEquipment",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-018",
+   "name": "Emotional Support Headbutt",
+   "type": "Attack",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    10,
+    11,
+    13
+   ]
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-019",
+   "name": "Upward Mobility Dropkick",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "condition tempoSpentOnSource; resolver replaceNormalTempoBonus",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-020",
+   "name": "Fire-Drill Feint",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "action chooseZone; resolver postReactionZoneChange",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-021",
+   "name": "Emergency Exit Elbow",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver sceneChangeAfterCombat",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-022",
+   "name": "Air-Mail Front Kick",
+   "type": "Attack",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    12,
+    15,
+    17
+   ]
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-023",
+   "name": "Ceiling-Tile Knee",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "condition sourceStrikeHPDamage; destroySource option destination",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-024",
+   "name": "Revolving-Door Crescent",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "action chooseZone; duration nextAttackThisYell; resolver nextAttackZonePermission",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-025",
+   "name": "First Draft Jab",
+   "type": "Attack",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    10,
+    9,
+    14
+   ]
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-026",
+   "name": "Folder-Tab Ridgehand",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "duration nextAttackThisYell; resolver markArmorForNextAttack",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-027",
+   "name": "Stapler Hammerfist",
+   "type": "Attack",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    9,
+    8,
+    11
+   ]
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-028",
+   "name": "Helmet Check",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver opponentRevealOrHeadPierce",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-029",
+   "name": "Binder-Ring Hook Kick",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver bounceEquippedGear",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-030",
+   "name": "Callback Hook",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver returnBlockedAttackThisYell",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-031",
+   "name": "Desk-Clearing Elbow",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver entireHand",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-032",
+   "name": "In-Tray Crescent",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver searchTop",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-033",
+   "name": "Under-Desk Knee",
+   "type": "Attack",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    7,
+    7,
+    12
+   ]
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-034",
+   "name": "Letter-Opener Chop",
+   "type": "Attack",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    10,
+    9,
+    14
+   ]
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-035",
+   "name": "Expense-Report Body Shot",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver equipmentCountFocus",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-036",
+   "name": "Loading-Dock Lunge",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "discard option rememberAs; duration afterCombat; resolver paidCardPrintedAttackBonus",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-037",
+   "name": "Mall Ninja Flying Side Kick",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver chooseOwnReadyEquipment",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-038",
+   "name": "Out-Tray Crescent",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver reserveDiscardSelection; resolver selectAndMove",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-039",
+   "name": "Overhead Allocation",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "cost gainFocus; gainFocus option requireAvailable, isPayment",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-040",
+   "name": "Overtime Open-Palm",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver drawThenCloseAttackWindow",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-041",
+   "name": "Severance Palm",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "destroyJunk option requireExact, rememberAs; duration afterCombat",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-042",
+   "name": "Pop-Up Roundhouse",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver moveSourceAfterCombat",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-043",
+   "name": "Punch-Clock Uppercut",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "duration nextAttackThisYell; resolver nextActualAttackBonus",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-044",
+   "name": "Clarification Kick",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "action chooseZone; resolver clarificationRevealFork",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-045",
+   "name": "Carbon-Back Straight",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver selectAndMove; resolver setPowerFromPaidCard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-046",
+   "name": "Return-Address Thrust",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver selectAndMove",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-047",
+   "name": "Receipt-Roll Jab",
+   "type": "Attack",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    14,
+    13,
+    20
+   ]
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-048",
+   "name": "Refundable Elbow",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "cost gainFocus; duration afterCombat; gainFocus option refundOnly; gainFocus option requireAvailable, isPayment",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-049",
+   "name": "Reverse-Charge Punch",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver reverseCharacterContribution",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-050",
+   "name": "Circular Memo Kick",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "action chooseZone; resolver selectAndMove",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-051",
+   "name": "Second Opinion Straight",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver searchTop",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-052",
+   "name": "Partition Side Kick",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver closeAttackWindow",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-053",
+   "name": "Rubber-Band Snap Kick",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "condition handSizeAtDeclaration",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-054",
+   "name": "Pivot-Table Backfist",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver exchangeDeckTopAndHand",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-055",
+   "name": "Office-Chair Elbow",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver chooseOwnReadyEquipment",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-056",
+   "name": "Lanyard Hook Kick",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "condition defenderSpentTempoOnThisStrike",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-057",
+   "name": "Executive Fly-In",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "condition attackPlayOrdinalThisYell",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-058",
+   "name": "Letterhead Swan Kick",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "action chooseZone; condition previousAttackOppositeHighLow",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-059",
+   "name": "Change-Order Axe Kick",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver postReactionChangeOrder",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-060",
+   "name": "Do-Not-Disturb Teep",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "condition hasEquipment",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-061",
+   "name": "Inbox Blitz",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver revealAndReserveHandCard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-062",
+   "name": "Three-Gate Tour",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "action chooseZone; condition lastThreeAttackZonesDistinct",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-063",
+   "name": "Three-Stamp Roundhouse",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "condition playedPunchKickKataThisYell",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-064",
+   "name": "Shredder-Vortex Crescent",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "condition paidCardsIncludeJunk; discard option requireExact, rememberAs",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-065",
+   "name": "Paper-Storm Round Kick",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver millAndCountTypes",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-066",
+   "name": "Three-Copy Round Kick",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver threeZoneStrikeSchedule",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-067",
+   "name": "Turn-the-Page Side Kick",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver replaceArmorZones",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-068",
+   "name": "Turnstile Side Kick",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "condition tempoSpentOnSource",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-069",
+   "name": "Staple-Lifter Uppercut",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver removeOneChosenStatus",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-070",
+   "name": "Raised-Exception Elbow",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "condition opponentFaster; resolver forbidDefensiveTempo",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-CORE-071",
+   "name": "Caster-Wheel Kick",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "condition priorDistinctAttackZoneCount; resolver countPriorDistinctAttackZones",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-PPR-001",
+   "name": "Toaster Uppercut",
+   "type": "Attack",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    6,
+    6,
+    9
+   ]
+  },
+  {
+   "catalogId": "DDB-ATK-PPR-002",
+   "name": "Cold Storage Kick",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "applyStatus option optional",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-PPR-003",
+   "name": "Laminate Ripper",
+   "type": "Attack",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    10,
+    9,
+    14
+   ]
+  },
+  {
+   "catalogId": "DDB-ATK-PPR-004",
+   "name": "Appeal Rejected",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "condition targetBlockedEarlierAttackSinceOwnHide",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-PPR-005",
+   "name": "Sharp Memo",
+   "type": "Attack",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    13,
+    10,
+    14
+   ]
+  },
+  {
+   "catalogId": "DDB-ATK-PPR-006",
+   "name": "Slip Sweep",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "duration nextAttackThisYell; resolver nextActualAttackFlow",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-PPR-007",
+   "name": "Photocopier Jam",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "duration untilNormalReady; resolver chooseOpponentReadyEquipment",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-PPR-008",
+   "name": "Overnight Delivery Kick",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "duration afterCombat",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-PPR-009",
+   "name": "Crumple Zone",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "condition statusStacksBelowCap",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-PPR-010",
+   "name": "Paper Shredder",
+   "type": "Attack",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    10,
+    9,
+    14
+   ]
+  },
+  {
+   "catalogId": "DDB-ATK-PPR-011",
+   "name": "Footnote Feint",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver paidCardPrintedFocus; resolver revealDrawnCardThisYell",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-ATK-PPR-012",
+   "name": "Recycling Kick",
+   "type": "Attack",
+   "verdict": "not wired",
+   "reason": "resolver recycledTypeBenefits; resolver selectAndMove",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BAT-CORE-001",
+   "name": "Caster-Lock Sweep",
+   "type": "Boss Attack",
+   "verdict": "not wired",
+   "reason": "condition targetHasFeetArmor; piercing option check; procedure exhaustRecordedTargetEquipmentSlot",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BAT-CORE-002",
+   "name": "Ceiling-Fan Incident",
+   "type": "Boss Attack",
+   "verdict": "not wired",
+   "reason": "not dealt yet: Boss Attack",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BAT-CORE-003",
+   "name": "Belt-Loop Eviction",
+   "type": "Boss Attack",
+   "verdict": "not wired",
+   "reason": "condition targetOccupiedHands; modifyAttackPower option check; procedure exhaustRecordedTargetEquipmentSlot",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BAT-CORE-004",
+   "name": "Duplicate-Form Press",
+   "type": "Boss Attack",
+   "verdict": "not wired",
+   "reason": "condition targetControllerHandSizeAtDeclaration",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BAT-CORE-005",
+   "name": "Archive-Lid Guillotine",
+   "type": "Boss Attack",
+   "verdict": "not wired",
+   "reason": "condition faceUpBossGuardZone; modifyAttackPower option check; procedure discardFaceUpBossGuard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BAT-CORE-006",
+   "name": "Loading-Dock Landslide",
+   "type": "Boss Attack",
+   "verdict": "not wired",
+   "reason": "discard option owner, nativeEffect; discard target opponent; procedure capCurrentStrikeDamage",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BAT-CORE-007",
+   "name": "Rubber-Stamp Halo",
+   "type": "Boss Attack",
+   "verdict": "not wired",
+   "reason": "condition recordedTargetConscious",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BAT-CORE-008",
+   "name": "Parking-Meter Punt",
+   "type": "Boss Attack",
+   "verdict": "not wired",
+   "reason": "native effect economy.modifyCost; procedure nextPaidMarketPurchaseSurcharge",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BAT-CORE-009",
+   "name": "Raised-Floor Collapse",
+   "type": "Boss Attack",
+   "verdict": "not wired",
+   "reason": "procedure ignoreGuardComponent",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BAT-CORE-010",
+   "name": "Eight-Hour Mandatory Meeting",
+   "type": "Boss Attack",
+   "verdict": "not wired",
+   "reason": "choice shape",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BAT-CORE-011",
+   "name": "Wet-Paint Hopscotch",
+   "type": "Boss Attack",
+   "verdict": "not wired",
+   "reason": "condition targetTempoUsed",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BAT-CORE-012",
+   "name": "Triplicate Impact Notice",
+   "type": "Boss Attack",
+   "verdict": "not wired",
+   "reason": "procedure revealAndDiscardRecordedDefenderHandCard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BAT-CORE-013",
+   "name": "Delivery-Window Body Check",
+   "type": "Boss Attack",
+   "verdict": "not wired",
+   "reason": "condition targetControllerInitiateBegunThisRound",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BAT-CORE-014",
+   "name": "Queue-Rope Sweep",
+   "type": "Boss Attack",
+   "verdict": "not wired",
+   "reason": "condition recordedTargetConscious; procedure preventNextVoluntaryInitiateTagByRecordedFighter",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BAT-CORE-015",
+   "name": "Floor-Plan Guillotine",
+   "type": "Boss Attack",
+   "verdict": "not wired",
+   "reason": "condition previousBossAttackDeclaredZoneThisBossTurn",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BAT-CORE-016",
+   "name": "Meteorology Stapler",
+   "type": "Boss Attack",
+   "verdict": "not wired",
+   "reason": "native effect combat.modifyDefense; procedure modifyBossProfileDEF",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BAT-CORE-017",
+   "name": "Parallel-Track Roundhouse",
+   "type": "Boss Attack",
+   "verdict": "not wired",
+   "reason": "procedure directHPToOtherActivePlayerFighters",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BAT-CORE-018",
+   "name": "Accordion-Rib Compression",
+   "type": "Boss Attack",
+   "verdict": "not wired",
+   "reason": "condition recordedTargetConscious",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BAT-CORE-019",
+   "name": "Elevator-Door Elbow",
+   "type": "Boss Attack",
+   "verdict": "not wired",
+   "reason": "loseHP option beforeNormalReversal; native effect combat.dealDamage",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BAT-CORE-020",
+   "name": "Lunch-Bell Shoulder",
+   "type": "Boss Attack",
+   "verdict": "not wired",
+   "reason": "condition targetControllerHandSizeAtDeclaration; procedure drawForRecordedDefendingController",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BDF-CORE-001",
+   "name": "Hard-Hat Complaint Box",
+   "type": "Boss Defense",
+   "verdict": "not wired",
+   "reason": "condition eventIsAttackConsumingSourceBossGuard; procedure armNextBossAttackPower; procedure coreBossGuardDamageReduction",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BDF-CORE-002",
+   "name": "Ballast-Paper Cocoon",
+   "type": "Boss Defense",
+   "verdict": "not wired",
+   "reason": "condition sourceIsFaceUpBossGuard; modifyAttackPower option duration; modifyAttackPower strike each; procedure coreBossGuardDamageReduction",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BDF-CORE-003",
+   "name": "Self-Addressed Torso Envelope",
+   "type": "Boss Defense",
+   "verdict": "not wired",
+   "reason": "condition eventIsAttackConsumingSourceBossGuard; loseHP option targetFighter, oncePerWholeAttack; native effect combat.dealDamage; procedure coreBossGuardDamageReduction",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BDF-CORE-004",
+   "name": "Root-Directory Barricade",
+   "type": "Boss Defense",
+   "verdict": "not wired",
+   "reason": "condition sourceIsMatchingBossGuardForEventAttack; modifyAttackPower option eventAttack; procedure coreBossGuardDamageReduction",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BDF-CORE-005",
+   "name": "Ribbed-Inbox Baffle",
+   "type": "Boss Defense",
+   "verdict": "not wired",
+   "reason": "condition eventIsAttackConsumingSourceBossGuard; procedure coreBossGuardDamageReduction; removeStatus option targetFighter, oncePerWholeAttack",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BDF-CORE-006",
+   "name": "Folded-Roof Escape Hatch",
+   "type": "Boss Defense",
+   "verdict": "not wired",
+   "reason": "condition sourceReplacedAsFaceUpBossGuardByNewBossDefense; heal option cap; procedure coreBossGuardDamageReduction",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BPR-CORE-001",
+   "name": "Archive of Practical Fighting Wisdom, Now Upright",
+   "type": "Boss Profile",
+   "verdict": "not wired",
+   "reason": "condition eventCardType; condition eventControllerSide; condition firstKataPlayByEventPlayerThisRound; limit shared by eventPlayer+catalogId",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BPR-CORE-002",
+   "name": "Captain Cone, Prophet of the Double-Parked Path",
+   "type": "Boss Profile",
+   "verdict": "not wired",
+   "reason": "condition declaredZoneMatchesEventPlayerFirstAttack; condition eventPlayerAttackOrdinalAgainstBossThisRound; condition eventTargetIsSourceBoss; modifyAttackPower option eventAttack",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BPR-CORE-003",
+   "name": "Chairman Foldwell, Supreme Director of Seating",
+   "type": "Boss Profile",
+   "verdict": "not wired",
+   "reason": "condition eventIsBossGuardReplacement; condition firstBossGuardReplacementThisRound; limit shared by boss+catalogId; procedure armNextBossAttackPower",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BPR-CORE-004",
+   "name": "Chief Inspector Buffer, Keeper of the Wet Floor",
+   "type": "Boss Profile",
+   "verdict": "not wired",
+   "reason": "applyStatus targetFighter recordedAttacker; condition eventAttackHasFlow; condition eventTargetIsSourceBoss; condition recordedAttackerConscious; limit shared by eventPlayer+catalogId",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BPR-CORE-005",
+   "name": "Director Clipwell and the Three Staplers of Doom",
+   "type": "Boss Profile",
+   "verdict": "not wired",
+   "reason": "applyStatus targetFighter recordedAttacker; condition eventIsPlayerAttackAgainstBoss; condition recordedAttackerConscious; condition teamAttackCardOrdinalAgainstBossThisRound; limit shared by boss+catalogId",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BPR-CORE-006",
+   "name": "Lord Leasehold, Parking-Lot Dragon and Commercial Landlord",
+   "type": "Boss Profile",
+   "verdict": "not wired",
+   "reason": "condition targetPermanentEquipmentCount; modifyAttackPower option maximumFromSource, check; modifyAttackPower strike each",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BPR-CORE-007",
+   "name": "Madam Misdemeanor, Leaseholder of the Unlicensed Trolley",
+   "type": "Boss Profile",
+   "verdict": "not wired",
+   "reason": "condition actualFocusPaidForEventPurchase; condition eventIsCompletedPlayerMarketPurchase; condition targetControllerHasLargeMarketPaymentFlag; modifyAttackPower option maximumFromSource; modifyAttackPower strike each; procedure flagEventPlayerUntilHonor",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BPR-CORE-008",
+   "name": "Sister Cinder, Court-Appointed Counsel for the Flaming Monks",
+   "type": "Boss Profile",
+   "verdict": "not wired",
+   "reason": "applyStatus targetFighter recordedDefender; condition eventIsBossAttack; condition recordedDefenderConscious; limit shared by eventDefendingPlayer+catalogId",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BPR-CORE-009",
+   "name": "Snack-Fu 5000: Vending Machine of Refund Denial",
+   "type": "Boss Profile",
+   "verdict": "not wired",
+   "reason": "condition actualStrikeHpLoss; condition eventTargetIsSourceBoss; limit shared by boss+catalogId; native effect combat.dealDamage; procedure discardFaceUpBossGuard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BPR-CORE-010",
+   "name": "The Warranty Void: Combat Robot Sold Some Assembly Required",
+   "type": "Boss Profile",
+   "verdict": "not wired",
+   "reason": "condition eventIsBossAttack; condition firstBossAttackBlockThisRound; limit shared by boss+catalogId; procedure armNextBossAttackPiercing",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BST-CORE-001",
+   "name": "Final Boss",
+   "type": "Boss Stage",
+   "verdict": "not wired",
+   "reason": "procedure retainedCoreBossStage",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BST-CORE-002",
+   "name": "Mini-Boss",
+   "type": "Boss Stage",
+   "verdict": "not wired",
+   "reason": "procedure retainedCoreBossStage",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BST-CORE-003",
+   "name": "Rival",
+   "type": "Boss Stage",
+   "verdict": "not wired",
+   "reason": "procedure retainedCoreBossStage",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BTQ-CORE-001",
+   "name": "Final-Notice Bell",
+   "type": "Boss Technique",
+   "verdict": "not wired",
+   "reason": "condition soloFinalBossEnragedAtReveal; procedure armNextBossAttackPower; procedure resumeScenarioArsenalReveal",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BTQ-CORE-002",
+   "name": "Unscheduled Repair Break",
+   "type": "Boss Technique",
+   "verdict": "not wired",
+   "reason": "condition hasFaceUpBossGuard; heal option cap; procedure discardFaceUpBossGuard; procedure resumeScenarioArsenalReveal",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BTQ-CORE-003",
+   "name": "Compulsory Demonstration",
+   "type": "Boss Technique",
+   "verdict": "not wired",
+   "reason": "procedure markEachPlayerNextAttackAgainstBoss; procedure resumeScenarioArsenalReveal",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BTQ-CORE-004",
+   "name": "Emergency Air-Horn Drill",
+   "type": "Boss Technique",
+   "verdict": "not wired",
+   "reason": "procedure removeBarrierFromEachActivePlayerFighter; procedure resumeScenarioArsenalReveal",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BTQ-CORE-005",
+   "name": "Two-Sided Inspection Screen",
+   "type": "Boss Technique",
+   "verdict": "not wired",
+   "reason": "procedure resumeScenarioArsenalReveal; procedure twoSidedInspectionScreen",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-BTQ-CORE-006",
+   "name": "Return-Route Drill",
+   "type": "Boss Technique",
+   "verdict": "not wired",
+   "reason": "bottomDeck option sourceZone, destination, cardInstance, noShuffle, countsAsReplacement, nativeEffect; condition hasFaceUpBossGuard; native effect core.moveCard; procedure resumeScenarioArsenalReveal; procedure returnRouteBossAttackPower",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-001",
+   "name": "Per My Last Elbow",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "no effect program",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-002",
+   "name": "Appeal Denied",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "no effect program",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-003",
+   "name": "Bird Law",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "no effect program",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-004",
+   "name": "Blitzed Expectations",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "no effect program",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-005",
+   "name": "Block, Stock, and Barrel",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "not dealt yet: Learned Combo",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-006",
+   "name": "Blunt Force Seminar",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "no effect program",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-007",
+   "name": "Body Shop Special",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "no effect program",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-008",
+   "name": "Breathe In, Violence Out",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "no effect program",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-009",
+   "name": "Budget, Breathe, Bonk",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "not dealt yet: Learned Combo",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-010",
+   "name": "Catch and Release Program",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "no effect program",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-011",
+   "name": "Catch These Hands",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "no effect program",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-012",
+   "name": "Clock In, Block Out",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "no effect program",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-013",
+   "name": "Comment Period Closed",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "no effect program",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-014",
+   "name": "Curriculum Vitae",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "inspect choose shape; inspect option snapshot; inspect remainder [object Object]",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-015",
+   "name": "Empty Hands, Full Problems",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "no effect program",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-016",
+   "name": "Flexible Schedule",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "no effect program",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-017",
+   "name": "Guarded Optimism",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "not dealt yet: Learned Combo",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-018",
+   "name": "Hands, Feet, Repeat",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "no effect program",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-019",
+   "name": "Head, Shoulders, Knees & Regret",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "no effect program",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-020",
+   "name": "High-Low Budget Cut",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "no effect program",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-021",
+   "name": "I Meant To Do That",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "choice operation playPhysicalAttack; choice operation select; native effect core.choice",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-022",
+   "name": "Improvised Curriculum",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "choice operation playPhysicalAttack; choice operation select; discard from ownEquipped; discard option bind, to, mandatoryPayment, preserveCondition; native effect core.choice",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-023",
+   "name": "Inner Peace Was a Mistake",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "choice operation moveCards; choice operation select; heal option consciousOriginalSourceOnly; native effect core.choice; native effect core.moveCard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-024",
+   "name": "Kata-lytic Converter",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "bottomDeck from hand,playArea; bottomDeck option bind, to, mandatoryPayment; choice operation playPhysicalAttack; choice operation select; native effect core.choice; native effect core.moveCard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-025",
+   "name": "Low-Hanging Fruit",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "inspect choose shape; inspect option snapshot; inspect remainder [object Object]",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-026",
+   "name": "Lowered Expectations",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "choice operation playPhysicalAttack; choice operation select; native effect core.choice; removeStatus option bindActualRemoved",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-027",
+   "name": "Maximum Overdojo",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "choice operation playPhysicalAttack; choice operation select; choice operation snapshot; exhaustSource option bind, mandatoryPayment, ignorePassiveStats, naturalWear; native effect core.choice; native effect equipment.exhaust",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-028",
+   "name": "No, YOU Come Here",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "choice operation moveCards; choice operation playPhysicalAttack; choice operation select; native effect core.choice; native effect core.moveCard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-029",
+   "name": "Not Today, Gravity",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "bottomDeck option bind, to, mandatoryPayment; choice operation playPhysicalAttack; choice operation select; native effect core.choice; native effect core.moveCard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-030",
+   "name": "One-Two-Oh-No",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "choice operation playPhysicalAttack; choice operation select; native effect core.choice",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-031",
+   "name": "Panic Into Purpose",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "applyStatus option amountFrom, maxApplied; choice operation select; choice operation snapshot; destroyJunk option bind, to, mandatoryPayment; draw amount; draw option amountFormula, min, max; native effect core.choice; native effect core.destroy",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-032",
+   "name": "Paperwork and Pain",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "choice operation moveCards; choice operation select; native effect core.choice; native effect core.moveCard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-033",
+   "name": "Personal Space Violation",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "choice operation playPhysicalAttack; choice operation select; native effect core.choice",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-034",
+   "name": "Pocket Snack Tactics",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "bottomDeck option bind, to, mandatoryPayment; choice operation select; heal option consciousOriginalSourceOnly; native effect core.choice; native effect core.moveCard; removeStatus amount; removeStatus option statusFrom, allStacks, preserveLaminateReapplicationLock",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-035",
+   "name": "Pointy End Forward",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "choice operation playPhysicalAttack; choice operation select; exhaustSource option bind, mandatoryPayment, ignorePassiveStats, naturalWear; native effect core.choice; native effect equipment.exhaust",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-036",
+   "name": "Purchase Order of Pain",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "choice operation procurementSwap; choice operation select; native effect core.choice",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-037",
+   "name": "Questionable Geometry",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "choice operation playPhysicalAttack; choice operation select; native effect core.choice",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-038",
+   "name": "Permit and Roundhouse",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "choice operation playPhysicalAttack; choice operation select; native effect core.choice",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-039",
+   "name": "Return Receipt",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "choice operation moveCards; choice operation select; native effect core.choice; native effect core.moveCard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-040",
+   "name": "Rope-a-Dope-a-Dojo",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "choice operation moveCards; choice operation playPhysicalAttack; choice operation select; native effect core.choice; native effect core.moveCard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-041",
+   "name": "Shell Company",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "native effect core.choice; resolver ultimate.v3.reserveDefensesForNextHide",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-042",
+   "name": "Shin Happens",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "native effect core.choice; resolver ultimate.v3.normalLowReversal",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-043",
+   "name": "Stick Around",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "native effect core.choice; resolver ultimate.v3.exhaustTwoHandWeaponAndBrace",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-044",
+   "name": "Swan Song",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "native effect core.choice; resolver ultimate.v3.playHandAttack",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-045",
+   "name": "Sweep Dreams",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "native effect core.choice; resolver ultimate.v3.playHandAttack",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-046",
+   "name": "The Full Tax Audit",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "native effect core.choice; resolver ultimate.v3.nextMarketDiscountAndTopdeck",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-047",
+   "name": "Three Breaths, One Regret",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "native effect combat.dealDamage; native effect core.choice; native effect core.moveCard; resolver ultimate.v3.prepareNextAttack",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-048",
+   "name": "Three Forms, No Refunds",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "native effect core.choice; resolver ultimate.v3.routeDiscardAttacks",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-049",
+   "name": "Three-Piece & Hydration",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "heal option consciousOriginalSourceOnly; native effect core.choice; resolver ultimate.v3.atomicHandCosts",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-050",
+   "name": "Three-Piece, No Biscuit",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "native effect core.choice; resolver ultimate.v3.revealHandsPowerReplacementKick",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-051",
+   "name": "Two Sticks, No Plan",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "native effect core.choice; resolver ultimate.v3.dualWeaponDefenseRecovery",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-052",
+   "name": "Weaponized Serenity",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "native effect core.choice; resolver ultimate.v3.exhaustWeaponForSerenity",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-053",
+   "name": "Wing It",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "inspect choose shape; inspect option snapshot; inspect remainder [object Object]",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-054",
+   "name": "Wrong Door, Right Elbow",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "native effect core.choice; resolver ultimate.v3.playHandAttack",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-055",
+   "name": "You Missed, Congratulations",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "native effect core.choice; native effect core.moveCard; resolver ultimate.v3.returnBoundDodge",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-PPR-001",
+   "name": "Slip and Seal",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "native effect core.choice; resolver ultimate.v3.atomicStatusConversion",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-PPR-002",
+   "name": "Inkfire",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "native effect core.choice; resolver ultimate.v3.inkfireConversion",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-PPR-003",
+   "name": "Carbon-Copy Bonfire",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "native effect core.choice; resolver ultimate.v3.creaseToScorch",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-PPR-004",
+   "name": "Paper Trail",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "native effect core.choice; resolver ultimate.v3.optionalTrailAttackBottom",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-001",
+   "name": "Emergency Coffee",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "resolver coffeeDebt",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-016",
+   "name": "Emergency Ice Pack",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "resolver reduceStagger; resolver removeGuardBreak",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-020",
+   "name": "Fine-Print Fortune Cookie",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "inspect option chooseTop",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-045",
+   "name": "Receipt-Printer Ribbon",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "resolver markEquipmentForNextHit",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-050",
+   "name": "Spare Wrap",
+   "type": "Consumable",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    10,
+    10,
+    16
+   ]
+  },
+  {
+   "catalogId": "DDB-CON-CORE-058",
+   "name": "Warranty-Approved Ice Pop",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "condition equipmentConditionBeforeRepair",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-PPR-001",
+   "name": "Toner Cloud",
+   "type": "Consumable",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    8,
+    8,
+    9
+   ]
+  },
+  {
+   "catalogId": "DDB-CON-PPR-002",
+   "name": "Correction Fluid",
+   "type": "Consumable",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    8,
+    8,
+    9
+   ]
+  },
+  {
+   "catalogId": "DDB-CON-PPR-003",
+   "name": "Form 27-B",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "action chooseZone; applyStatus Stapled without a printed zone",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-PPR-004",
+   "name": "First-Aid Tape",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "condition previousHadStatus",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-PPR-005",
+   "name": "Mop Bucket",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "condition previousHadStatus",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-PPR-006",
+   "name": "Express Courier",
+   "type": "Consumable",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    8,
+    8,
+    8
+   ]
+  },
+  {
+   "catalogId": "DDB-CON-PPR-007",
+   "name": "Margin Notes",
+   "type": "Consumable",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    15,
+    14,
+    16
+   ]
+  },
+  {
+   "catalogId": "DDB-CON-PPR-008",
+   "name": "Staple Remover",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "condition statusRemovedByThisSource",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-PPR-009",
+   "name": "Clean Counter",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "destroyJunk from hand,personalDiscard; resolver nextMarketPurchaseDiscount",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-001",
+   "name": "Triplicate Parry",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver triplicateCopies",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-002",
+   "name": "Return to Sender",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver returnPrintedPowerAsDirectDamage",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-003",
+   "name": "Asset-Register Brace",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver exhaustItemsForGuard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-004",
+   "name": "Bob and Weave",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver normalReversalAnyZone",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-005",
+   "name": "Carbon-Wing Bong Sao",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver bottomOtherDefenseToReturnSource",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-006",
+   "name": "Last-Bus Sidestep",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver spendUnusedTempoForGuard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-007",
+   "name": "Calculated Flinch",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "condition actualStrikeHpLoss",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-008",
+   "name": "Catch-and-File Sweep",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver normalReversalFromDiscard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-009",
+   "name": "Clipboard Cover",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver guardAgainstContributingWeapon; resolver suppressOneContributingWeaponAgainstSelf",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-010",
+   "name": "Crossed-Out X-Block",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver discardAttackForGuardAndWaiveReversal",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-011",
+   "name": "Do-Not-Enter Stance",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver chooseRecordedZoneAndApplyStatus",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-012",
+   "name": "Two-Forearm Filing",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver revealOtherDefensesForGuard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-013",
+   "name": "Desk-Sweep Down Block",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver optionalDiscardJunkToDraw",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-014",
+   "name": "Emergency Cubicle",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver reserveCardsForGuard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-015",
+   "name": "Pivot-Table Evade",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver transferRushOrderWithDiscard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-016",
+   "name": "Final-Notice Shell",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver lastHandGuardAndBottomSource",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-017",
+   "name": "Folding-Screen Guard",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "condition paidBoundItemUse; resolver exhaustOneItemForGuard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-018",
+   "name": "Desktop Forearm Frame",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver spendNormalReversalForBarrier",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-019",
+   "name": "Duplicate-Receipt Parry",
+   "type": "Defense",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    6,
+    8,
+    24
+   ]
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-020",
+   "name": "Shrimp Under the Desk",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver reserveOneUntilInitiate",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-021",
+   "name": "Internal-Mail Block",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver discardAttackRetrieveOtherDefense",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-022",
+   "name": "Inspection-Grade Tilt",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver revealTopCostAgainstPrintedPower",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-023",
+   "name": "Kick-Jam Doorstop",
+   "type": "Defense",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    5,
+    7,
+    14
+   ]
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-024",
+   "name": "Knee-High Privacy Screen",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver reduceGuardForAfterResolveSelection",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-025",
+   "name": "Letter-Opener Block",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver inspectDestroyJunkAndCut",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-026",
+   "name": "Long-Reach Desk Guard",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver returnEquippedWeaponForGuard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-027",
+   "name": "Lunch-Tray Lid",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver revealConsumableForGuard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-028",
+   "name": "Not the Face!",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver preventExactFinalDamage",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-029",
+   "name": "Office-Chair Rollaway",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver optionalBottomCardForStatus",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-030",
+   "name": "Outgoing-Mail Block",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver retrievePrintedPowerOneAttack",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-031",
+   "name": "Palm-Receipt Parry",
+   "type": "Defense",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    6,
+    8,
+    14
+   ]
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-032",
+   "name": "Rubber-Stamp Parry",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver chooseDeniedOrGuardStamp",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-033",
+   "name": "Permit-Pending Posture",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver holdPermitUntilInitiate",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-034",
+   "name": "Receipt-Check Guard",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "condition paidBoundCard; resolver revealMatchingCostForGuard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-035",
+   "name": "Top-Shelf Rising Block",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver topdeckOtherDiscardThenDrawIfZeroFocus",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-036",
+   "name": "Rolling-Chair Retreat",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver setSourceAsideForBarrierAndDelayedReturn",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-037",
+   "name": "Quick-Release Guard",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver removeStapledOrWetFloorForGuard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-038",
+   "name": "Hands-Up Roll Call",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver revealHandNoOtherDefense",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-039",
+   "name": "In-Tray Shell Guard",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "condition paidBoundItemDestruction; resolver destroyMatchingArmorForGuard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-040",
+   "name": "Shin-Splint Check",
+   "type": "Defense",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    5,
+    6,
+    11
+   ]
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-041",
+   "name": "Liability Shoulder Roll",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver reflectActualSmallHpLoss",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-042",
+   "name": "Out-of-Office Slip",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver bottomTwoDrawTwoClearInk",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-043",
+   "name": "Sprawl on the Backlog",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "condition paidBoundCardCount; resolver bottomJunkForGuard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-044",
+   "name": "Step-Back Revision",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver optionalDiscardDrawAndBottom",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-045",
+   "name": "Expense-Account Wing",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver nextMarketDiscount",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-046",
+   "name": "Palm-Up Paperwork",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver reserveKataForNextOwnTurnFocus",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-047",
+   "name": "Stand-Up Reassessment",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver discardToCleanseOneStatus",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-048",
+   "name": "Department of No, You",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver normalReversalCopyPrintedPower",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-049",
+   "name": "Two-Handrail Tuck",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver guardFromFreeHands",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-CORE-050",
+   "name": "Witness-Protection Posture",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver reserveWitnessAgainstNextAttack",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-PPR-001",
+   "name": "Pinning Stance",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver applyStapledAtResolvedZone",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-PPR-002",
+   "name": "File in Triplicate",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "resolver chooseGuardOrDelayedBarrier",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEF-PPR-003",
+   "name": "Carbon Copy",
+   "type": "Defense",
+   "verdict": "not wired",
+   "reason": "draw option revealDrawn, bind; resolver bottomSameTypeDiscardAsRevealedDraw",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-001",
+   "name": "Personnel File Fortress",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "handler paperfu.replaceFiledCards; optionalCostedUse option period; paperfu.armorContribution shape",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-002",
+   "name": "Breakroom Apron Plating",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "handler paperfu.reserveUntilAfterHideDraw",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-003",
+   "name": "Bubble Wrap Gi",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "armor contribution zones; window incomingStrikeReaction",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-004",
+   "name": "Buckler",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "armor contribution zones; eligibility playedDefenseBlockedAndNormalReversalAvailable; piercing option scope, component",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-005",
+   "name": "Budget Bike Helmet",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "inspect option origin, handler, select, rest",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-006",
+   "name": "Cardboard Chestplate",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "window incomingMidStrikeReaction",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-007",
+   "name": "Cardboard Cutout of Yourself",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "cost choice; cost destroySource; destroySource option destination, reason; handler paperfu.revealHandCards; window incomingStrikeReaction",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-008",
+   "name": "Chest Protector",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "discard option cardType; eligibility currentFighterBlockedIncomingMidStrikeThisRound",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-009",
+   "name": "Cookie Sheet Bracer",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "eligibility attackerHasPositiveWeaponATK; handler paperfu.ignoreWeaponContribution; window incomingHighOrMidStrikeReaction",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-010",
+   "name": "Dojo Door",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "action modifySpeed; armor contribution zones; handler paperfu.chooseArmorOpening",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-011",
+   "name": "Emergency Clipboard",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "optionalCostedUse option noExtraPriority; window incomingHighStrikeReaction",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-012",
+   "name": "Emergency Exit Sign",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "cost destroySource; destroySource option destination, reason; handler paperfu.afterCurrentStrike; handler paperfu.afterWearOptionalArmorReturn; window incomingStrikeReaction",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-013",
+   "name": "Emotional Support Pillow",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "cost choice; eligibility pillowEmptyAndHandHasCard; handler paperfu.returnStoredAtNextInitiate; handler paperfu.storeHandCard; optionalCostedUse option period; paperfu.armorContribution option requiresAttachment; window hideBeforeHandCleanup",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-014",
+   "name": "Fire-Code Padded Vest",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "inspect option origin; inspect remainder deckTopControllerOrder; optionalCostedUse option period",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-015",
+   "name": "Foot Guards",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "handler paperfu.nextAttackConditionalFlow",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-016",
+   "name": "Forearm Guards",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "cost choice; eligibility incomingNormalPiercingPositive; handler paperfu.reduceIncomingPiercing; handler paperfu.revealHandCards; window incomingHighOrMidStrikeReaction",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-017",
+   "name": "Groin Guard",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "resolver v3.optionalCostedUse",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-018",
+   "name": "Helmet Made of Smaller Helmets",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "condition attachmentEmpty; native effect equipment.modifyDefenseContribution; resolver v3.armorContribution; resolver v3.optionalCostedUse; resolver v3.returnStoredCard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-019",
+   "name": "Inflatable Sumo Suit",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "action modifySpeed; condition sourceMode; native effect combat.modifySpeed; native effect equipment.modifyDefenseContribution; resolver v3.armorContribution; resolver v3.choosePersistentMode",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-020",
+   "name": "Inspection-Grade Headgear",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "inspect option origin, availableOnly, select; inspect remainder deckTopControllerOrder; resolver v3.optionalCostedUse",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-021",
+   "name": "Kendo Do",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "condition attackPlaysThisRound; native effect equipment.modifyDefenseContribution; resolver v3.armorContribution",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-022",
+   "name": "Kendo Men",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "condition playedDefenseSinceLastHide; grantFlow option sharedFirstFlowDrawPerTurn, scope, requiredZone, consumeOnAnyNextAttack, expires; native effect combat.grantFlow; resolver v3.optionalCostedUse",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-023",
+   "name": "Knee Pads",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "condition allStrikesBlocked; condition attackTag (target); condition boundAttackMovable; resolver v3.optionalCostedUse",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-024",
+   "name": "Kote",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "condition incomingPositiveWeaponATK; condition operator in; native effect equipment.modifyDefenseContribution; resolver v3.armorContribution; resolver v3.deferBoundEvent; resolver v3.opponentChooseDiscardWeaponOrHand; resolver v3.optionalCostedUse",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-025",
+   "name": "Layers of Hoodies",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "condition instanceResourceAtLeast; condition snapshotEquals; condition sourceStillEquippedAndNotScrapped; native effect core.moveCard; native effect equipment.modifyDefenseContribution; resolver v3.armorContribution; resolver v3.deferBoundEvent; resolver v3.instanceResource; resolver v3.moveSelectedCard; resolver v3.optionalCostedUse",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-026",
+   "name": "Leather Bracers",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "resolver v3.ignoreNegativeDefenseGuardModifiers; resolver v3.optionalCostedUse",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-027",
+   "name": "Mom's Tupperware Lid",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "native effect core.moveCard; resolver v3.deferBoundEvent; resolver v3.moveSelectedCard; resolver v3.optionalCostedUse",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-028",
+   "name": "Mouthguard",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "condition handCount; condition opponentForcedDiscard; resolver v3.optionalCostedUse; resolver v3.replacePendingDiscard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-029",
+   "name": "Museum Rope Barrier",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "condition attackZoneMatchesBinding; resolver v3.chooseRecordedZone; resolver v3.opponentMayPayOrElse; resolver v3.optionalCostedUse",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-030",
+   "name": "No Soliciting Sign",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "resolver v3.optionalCostedUse; resolver v3.preventFirstBoundStatusApplication",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-031",
+   "name": "Padded Gi",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "condition freeHands; resolver v3.optionalCostedUse",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-032",
+   "name": "Participation Trophy Shield",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "choice operation gainEffectXP; condition normalDefenseXpGained; condition xpBehindLeadingPlayer; native effect core.gainXP; resolver v3.optionalCostedUse",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-033",
+   "name": "Phone Book Chest Guard",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "condition attackAvailableInDiscardAfterProposedCost; native effect core.moveCard; resolver v3.moveSelectedCard; resolver v3.optionalCostedUse",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-034",
+   "name": "Pool Noodle Shield",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "action chooseZone; native effect combat.chooseZone; resolver v3.optionalCostedUse",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-035",
+   "name": "Reflective Safety Vest",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "condition attackerSpentTempoOnBoundStrike; modifyAttackPower option consumeOnNextAttackEvenIfBlockedOrCancelled; modifyAttackPower scope wearerNextAttackThroughNextTurnHide; resolver v3.optionalCostedUse",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-036",
+   "name": "Rush-Hour Shin Guards",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "condition ownLegalAttackTempoSpend; resolver v3.optionalCostedUse",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-037",
+   "name": "Sensei's Disapproving Stare",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "condition firstStrikeOfBoundAttack; condition hasAnyNegativeStatus; resolver v3.chooseNegativeStatusToRemove; resolver v3.optionalCostedUse",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-038",
+   "name": "Shin Guards",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "condition kickInOwnDiscard; condition playedDefenseBlocked; native effect core.moveCard; resolver v3.moveSelectedCard; resolver v3.optionalCostedUse",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-039",
+   "name": "Sparring Headgear",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "resolver v3.chooseOpponentIdentity; resolver v3.pairwisePowerModifier",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-040",
+   "name": "Stunt Double",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "resolver v3.capBoundStrikeDamage; resolver v3.optionalCostedUse",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-041",
+   "name": "Taekwondo Hogu",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "condition attackTag (target); piercing option component, scope, requiredZone, requiredTag, consumeOnAnyNextAttack, expires; resolver v3.optionalCostedUse",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-042",
+   "name": "Three-Ring Binder Cuirass",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "condition playedFromHand; condition resolvedFunctionMatchesBinding; resolver v3.chooseCardFunction; resolver v3.optionalCostedUse",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-043",
+   "name": "Traffic Cone Helmet",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "action chooseZone; condition zoneChangePermitted; native effect combat.chooseZone; resolver v3.optionalCostedUse",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-044",
+   "name": "Trash Can Lid",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "native effect equipment.modifyDefenseContribution; resolver v3.armorContribution; resolver v3.optionalCostedUse",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-045",
+   "name": "Two-Way Mirror Bracer",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "condition numericPrintedPowersEqual; resolver v3.optionalCostedUse",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-CORE-046",
+   "name": "Yoga Mat Cape",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "bottomDeck option choice; condition playedDefense; native effect core.moveCard; native effect equipment.modifyDefenseContribution; resolver v3.armorContribution; resolver v3.optionalCostedUse",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-PPR-001",
+   "name": "Bureaucratic Wall",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "applyStatus option bindTarget; condition buyerHasLegalActiveFighter; condition opponentPaidMarketPurchase; resolver v3.optionalCostedUse",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-PPR-002",
+   "name": "Accordion Folder",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "condition previousHadStatus; resolver v3.optionalCostedUse",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-DEQ-PPR-003",
+   "name": "Expense Report Buckler",
+   "type": "Armor",
+   "verdict": "not wired",
+   "reason": "condition playedDefenseBlocked; heal option cap, noInkBlotInteraction; resolver v3.optionalCostedUse",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-GEA-CORE-001",
+   "name": "Carbon Copy Clip",
+   "type": "Gear",
+   "verdict": "not wired",
+   "reason": "gainFocus amount; gear event afterActualHandKataFullyResolves; optionalGearUse option qualifyingCardType, from",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-GEA-CORE-002",
+   "name": "Belt-Exam Punch Card",
+   "type": "Gear",
+   "verdict": "not wired",
+   "reason": "gear event currentPromotionTaskNewlyPassedAfterAction; optionalGearUse option transition, includePartialRequirementEvents",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-GEA-CORE-003",
+   "name": "Blue Belt Equipment Trolley",
+   "type": "Gear",
+   "verdict": "not wired",
+   "reason": "choice kind equipFromHand; choice kind selectCards",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-GEA-CORE-004",
+   "name": "Caution-Tape Spool",
+   "type": "Gear",
+   "verdict": "not wired",
+   "reason": "choice kind chooseRecordedZone; choice kind registerFiniteEffect; duration boundStrike; modifyAttackPower option strikeOnly",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-GEA-CORE-005",
+   "name": "Clip-On Tempo Meter",
+   "type": "Gear",
+   "verdict": "not wired",
+   "reason": "gear event afterNormalCombatTempoSpend; optionalGearUse option eligibility, responseCheckpoint",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-GEA-CORE-006",
+   "name": "Department-Issue Stopwatch",
+   "type": "Gear",
+   "verdict": "not wired",
+   "reason": "action modifySpeed; choice kind chooseOpponent; condition currentSpeedLessThanBoundOpponent; duration thisHide",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-GEA-CORE-007",
+   "name": "Dojo Suggestion Slot",
+   "type": "Gear",
+   "verdict": "not wired",
+   "reason": "applyStatus targetFighter chosenLivingActiveOpponent; choice kind optional; condition selectionMovedCardToHand; inspect choose shape; inspect option snapshot, bindTaken; inspect remainder [object Object]",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-GEA-CORE-008",
+   "name": "Emergency Whistle Lanyard",
+   "type": "Gear",
+   "verdict": "not wired",
+   "reason": "choice kind preventBoundDiscardInstruction; gear event beforeOpponentForcedHandDiscardInstruction; optionalGearUse option bindPendingInstruction, paymentCannotTriggerSelf",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-GEA-CORE-009",
+   "name": "Green Counter-Signature",
+   "type": "Gear",
+   "verdict": "not wired",
+   "reason": "choice kind restrictNextNormalReversalCard; choice kind revealAndBindHandAttack; cost choice; duration currentPlayedDefense; gear event afterActualDefenseCardDeclared; modifyGuard component playedDefenseGuard; modifyGuard option legalProtectedZonesOnly; optionalGearUse option excludePractice",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-GEA-CORE-010",
+   "name": "Laminated Floor Plan",
+   "type": "Gear",
+   "verdict": "not wired",
+   "reason": "choice kind ignoreSpecificArmorContribution",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-GEA-CORE-011",
+   "name": "Late-Fee Wrist Counter",
+   "type": "Gear",
+   "verdict": "not wired",
+   "reason": "choice kind modes; choice kind removeSourceToken; choice kind storeSourceToken; cost choice; optionalGearUse option ability; optionalGearUse option ability, eligibility, ownerSystemOnly",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-GEA-CORE-012",
+   "name": "Market Aisle Map",
+   "type": "Gear",
+   "verdict": "not wired",
+   "reason": "choice kind selectCards; gear event afterMarketPurchaseAndRefill; optionalGearUse option eligibility, ownerPurchaseOnly",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-GEA-CORE-013",
+   "name": "Municipal Lanyard of Authority",
+   "type": "Gear",
+   "verdict": "not wired",
+   "reason": "choice kind equipFromHand; choice kind spendFocus; condition equipSucceeded; cost choice",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-GEA-CORE-014",
+   "name": "Noise-Cancelling Headband",
+   "type": "Gear",
+   "verdict": "not wired",
+   "reason": "gear event afterNegativeStatusApplicationToWearer; optionalGearUse option bindAppliedStatus, allowedStatuses, afterFullApplication; removeStatus option statusFromBinding, useBoundStatusInsteadOfLiteral",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-GEA-CORE-015",
+   "name": "Plastic Medal Rack",
+   "type": "Gear",
+   "verdict": "not wired",
+   "reason": "choice kind gainXP; choice kind spendUnusedTempo; cost choice; gear event afterNormalAttackOrDefenseCardPlayXPGranted; optionalGearUse option eligibility, excludeXPReasons",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-GEA-CORE-016",
+   "name": "Pocket Abacus of Pain",
+   "type": "Gear",
+   "verdict": "not wired",
+   "reason": "choice kind modes; optionalGearUse option minimumActualStrikeHPLoss, snapshotActualHPLossBeforeKOReplacement",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-GEA-CORE-017",
+   "name": "Portable Belt-Exam Bell",
+   "type": "Gear",
+   "verdict": "not wired",
+   "reason": "choice kind registerFiniteEffect; gear event afterOwnPromotion; optionalGearUse option excludeTaskPassWithoutPromotion",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-GEA-CORE-018",
+   "name": "Portable Suggestion Box",
+   "type": "Gear",
+   "verdict": "not wired",
+   "reason": "choice kind storeCardUnderSource",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-GEA-CORE-019",
+   "name": "Refillable Punch Card",
+   "type": "Gear",
+   "verdict": "not wired",
+   "reason": "gear event afterMarketPurchaseAndRefill; optionalGearUse option eligibility, actualPaymentMinimum, ownerPurchaseOnly",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-GEA-CORE-020",
+   "name": "Rental Chair Recoil",
+   "type": "Gear",
+   "verdict": "not wired",
+   "reason": "choice kind normalReversalFromDiscard; gear event normalReversalWindowAfterPlayedDefenseBlock; optionalGearUse option requireActuallyPlayedDefense, preflightNormalReversalAndAttackLegality, wearAfter",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-GEA-CORE-021",
+   "name": "Scene-Change Clapperboard",
+   "type": "Gear",
+   "verdict": "not wired",
+   "reason": "gear event afterNonHonorSceneChangeChainSettled; optionalGearUse option routineHonorRevealExcluded, waitForAllImmediateOnRevealChains, ownerSystemOnly, locationLimitsRemainPlayerWide",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-GEA-CORE-022",
+   "name": "Three-Hole Punch Holster",
+   "type": "Gear",
+   "verdict": "not wired",
+   "reason": "choice kind optional; destroyJunk from hand,personalDiscard; destroyJunk option controllerChooses, neverScrap, countsAsDiscard; gear event afterThirdActualAttackCardThisYellFullyResolves; optionalGearUse option eligibility, includeEarlierDeclarations, cancelledCardsStillOccupyTheirOrdinal",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-GEA-CORE-023",
+   "name": "Tiny Lockbox of Momentum",
+   "type": "Gear",
+   "verdict": "not wired",
+   "reason": "choice kind spendFocus; choice kind storeFocusDeposit; cost choice; optionalGearUse option eligibility",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-GEA-CORE-024",
+   "name": "Yellow Tape Measure",
+   "type": "Gear",
+   "verdict": "not wired",
+   "reason": "choice kind prepareMeasuredMidAttack; gear event ownYellAfterResolvedHighAndLowSameFighter; optionalGearUse option eligibility, preselectMeasuredFighterBeforeActivation",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-GEA-PPR-001",
+   "name": "Industrial Stapler",
+   "type": "Gear",
+   "verdict": "not wired",
+   "reason": "applyStatus Stapled without a printed zone; applyStatus option targetBinding, noRetarget, recordedZoneFrom; applyStatus targetFighter chosenLivingActiveOpponent; optionalGearUse option requireActuallyPlayedDefense, requireOriginalAttackerLiving, snapshotFinalStrikeZone",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-GEA-PPR-002",
+   "name": "Binder Clip",
+   "type": "Gear",
+   "verdict": "not wired",
+   "reason": "bottomDeck filter physicalCardsActuallyDrawnByBoundEffect; bottomDeck option stillInHand, preselectBeforeActivation; gear event afterSingleMultiCardDrawEffectFullyResolves; optionalGearUse option minimumActualCardsDrawnByOneEffect, waitForAllEffectInstructions, bindDrawnInstanceSet",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-001",
+   "name": "Collate and Conquer",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind chooseCardType; inspect choose shape; inspect option snapshot; inspect remainder [object Object]",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-002",
+   "name": "Exit Interview",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind selectCards; gainFocus amount",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-003",
+   "name": "Fortress Evacuation Drill",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind chooseOpponent; choice kind modes",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-004",
+   "name": "Capital Expenditure Hearing",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "applyStatus targetFighter chosenActive; bottomDeck option optional, failure; choice kind restrictActions",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-005",
+   "name": "Lunchbox Breathing",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind modes",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-006",
+   "name": "Water-Cooler Sidestep",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "applyStatus targetFighter chosenActive",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-007",
+   "name": "Bellows in the Breakroom",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "applyStatus targetFighter chosenActive; discard option preflightBeforePlayAndPrintedFocus, failure; duration thisTurn; grantFlow option nextAttackOnly, sharedFlowDrawCap",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-008",
+   "name": "Syncopated Paper Jam",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind registerFiniteEffect",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-009",
+   "name": "Night-Shift Listening Form",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind registerFiniteEffect; condition hasStatus (amount)",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-010",
+   "name": "Desktop Spring Cleaning",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind optional; destroyJunk option required, preflightBeforePlayAndPrintedFocus, failure",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-011",
+   "name": "Last Customer Meditation",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind registerFiniteEffect; condition currentFocus; condition paidAcquisitionThisAscend",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-012",
+   "name": "Two-Item Shopping Pilgrimage",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind markMarketCards; choice kind registerFiniteEffect; condition allMarkedCardsPurchasedThisAscend; conditional option requiredPlayConditions",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-013",
+   "name": "Industrial Coupon Origami",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind registerPurchaseModifier; discard filter excludeSource; discard option preflightBeforePlayAndPrintedFocus, failure",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-014",
+   "name": "Emergency Oxygen Circular",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind modes; condition fighterHitSinceLastOwnHide",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-015",
+   "name": "Upwardly Mobile Swallow",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "applyStatus targetFighter chosenActive; choice kind restrictActions",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-016",
+   "name": "Empty-Hand Expense Account",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind restrictActions; condition freeHands; conditional option requiredPlayConditions",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-017",
+   "name": "Read the Exploded Diagram",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind exhaustChosenEquipment; choice kind optionalEquipFromHand",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-018",
+   "name": "Exhibit A: Excellent Posture",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "applyStatus targetFighter chosenActive; bottomDeck filter printedGuard; bottomDeck option preflightBeforePlayAndPrintedFocus, failure",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-019",
+   "name": "Mandatory Training Video",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind restrictActions",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-020",
+   "name": "Fold the Safety Manual",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "applyStatus option requireLegalApplicationAtPreflight; applyStatus targetFighter chosenActive; discard option preflightBeforePlayAndPrintedFocus, failure; inspect choose shape; inspect option snapshot; inspect remainder [object Object]",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-021",
+   "name": "Fast Lane, Slow Paperwork",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "applyStatus targetFighter chosenActive; condition tempoSpentThisRound; inspect choose shape; inspect option snapshot; inspect remainder [object Object]",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-022",
+   "name": "Form 27B: Replace the Problem",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind optionalReplaceMarketCard; choice kind registerPurchaseDestination",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-023",
+   "name": "Form 82-C: Scheduled Escalation",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind registerFiniteEffect; choice kind revealOrderedHandCards",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-024",
+   "name": "Apology With Attachments",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind modes; discard option preflightBeforePlayAndPrintedFocus, failure",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-025",
+   "name": "First Drawer, Best Drawer",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "bottomDeck option optional, failure; inspect choose shape; inspect option snapshot; inspect remainder [object Object]",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-026",
+   "name": "Beginner's Zoning Permit",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "action chooseZone; applyStatus Stapled without a printed zone; applyStatus option recordedZoneBinding; applyStatus targetFighter chosenActive; inspect choose shape; inspect option snapshot; inspect remainder [object Object]",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-027",
+   "name": "Peaceful Retirement of the Fist",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind restrictActions; choice kind selectCards",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-028",
+   "name": "The Patient In-Tray",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind registerFiniteEffect; choice kind reserveHandCards; choice kind restrictActions; choice kind returnBoundCards",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-029",
+   "name": "Skylight Filing Method",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "inspect choose shape; inspect option snapshot; inspect remainder [object Object]",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-030",
+   "name": "Where Did I Park My Gear?",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind discardBoundCardIfInHand; choice kind registerFiniteEffect; choice kind selectCards",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-031",
+   "name": "Bad-Habit Buyback Scheme",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "bottomDeck option optional, failure; destroyJunk option fromIn, excludeZones, failure",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-032",
+   "name": "Look Up, File Down",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind registerFiniteEffect; duration thisYell; piercing option nextAttackInZone, target, firstStrikeOnly, consumeOnDeclaration",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-033",
+   "name": "Ledger-Line Footwork",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "action chooseZone; choice kind registerFiniteEffect; gainFocus amount",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-034",
+   "name": "Please Remain on This Screen",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind registerFiniteEffect; choice kind selectCards",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-035",
+   "name": "Lost-Property Exchange Stance",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind discardChosenEquipment; choice kind equipBoundCard; choice kind selectCards",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-036",
+   "name": "Mall Demonstration Waiver",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "applyStatus targetFighter chosenActive; choice kind revealHand; condition snapshotContainsTypes",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-037",
+   "name": "Margin-of-Error Insurance",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "applyStatus targetFighter chosenActive; choice kind registerStrikePrevention; choice kind spendFocus",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-038",
+   "name": "Mirror the Overflowing Inbox",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind chooseOpponent; draw amount",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-039",
+   "name": "Morning-Shift Waste Sorting",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind modes; condition boundCardActuallyDiscarded; discard option bindActuallyDiscarded",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-040",
+   "name": "Persistent Knocking Stance",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind chooseOpponent; choice kind registerFiniteEffect; loseHP option targetBinding",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-041",
+   "name": "Off-Peak Enlightenment",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "condition tempoSpentThisRound",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-042",
+   "name": "One More Time From the Top",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "bottomDeck option preflightBeforePlayAndPrintedFocus, failure; choice kind selectCards",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-043",
+   "name": "Parking-Lot Physics Seminar",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "applyStatus option targetFromEvent, skipIfNoLivingTarget; applyStatus targetFighter chosenActive; choice kind registerFiniteEffect; condition allAttackStrikesBlocked",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-044",
+   "name": "Pinan: Advance Deposit",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "applyStatus targetFighter chosenActive; choice kind selectCards",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-045",
+   "name": "Pocket-Change Breathing",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind resolveTopPrintedFocus",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-046",
+   "name": "Provisional Equipment Seminar",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind optionalEquipFromHand; condition bindingSucceeded; draw amount",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-047",
+   "name": "Recovery Stance: Desk Duty",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind restrictActions",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-048",
+   "name": "Red-Stamp Graduation",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "applyStatus option targetFromEvent, skipIfNoLivingTarget; applyStatus targetFighter chosenActive; choice kind registerFiniteEffect",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-049",
+   "name": "Saifa: Unpick the Binder",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind chooseEquipment; choice kind ignoreBoundArmorContribution; discard option preflightBeforePlayAndPrintedFocus, failure",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-050",
+   "name": "Sanchin: Lock the Desk",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "applyStatus targetFighter chosenActive; choice kind restrictActions; discard option preflightBeforePlayAndPrintedFocus, failure",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-051",
+   "name": "Second Wind, First Form",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "condition currentHPAtMostHalfMax",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-052",
+   "name": "Second-Cup Centering",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "applyStatus targetFighter chosenActive; discard option optional, failure",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-053",
+   "name": "Seipai: Browse the Syllabus",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind improveSharedComboMarketAttempt",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-054",
+   "name": "Seisan: Count the Bruises",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "condition activeFighterHitSinceLastOwnHide",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-055",
+   "name": "Shadowboxing the Backlog",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind atomicCost; choice kind reserveOneActuallyDrawnCard; condition paidCardsContainType; draw amount",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-056",
+   "name": "Swan Lake in the Supply Closet",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind prepareTwoAttackZoneSequence",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-057",
+   "name": "Tekki: Low Drawer Rhythm",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind selectCards; duration thisYell; grantFlow option nextQualifyingAttackOnly, finalDeclaredZone, sharedFlowDrawLimit, drawAfterEntireAttack",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-058",
+   "name": "Tensho: Rotate the In-Trays",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "applyStatus targetFighter boundWearerOrPlayingFighter; bottomDeck option bindMoved; condition movedCardsContainType",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-059",
+   "name": "Three-Receipt Rhythm",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "conditional option requiredPlayConditions",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-060",
+   "name": "Three-Ring Attendance Form",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind registerFiniteEffect; condition resolvedThreeZonesSameFighterThisYell",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-061",
+   "name": "Weapon Familiarization: Appendix B",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind equipFromHand; condition equipSucceeded; inspect choose shape; inspect option snapshot; inspect remainder [object Object]",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-CORE-062",
+   "name": "Weapon Form: Rest the Implement",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind atomicCost; draw amount",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-PPR-001",
+   "name": "Hot Coffee Spill",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "applyStatus targetFighter chosenLivingActiveOpponent; choice kind atomicCost",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-PPR-002",
+   "name": "Laminating Press",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "applyStatus targetFighter chosenLivingActiveOpponent; choice kind atomicCost; conditional option requiredPlayConditions",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-PPR-003",
+   "name": "Carpet Shuffle",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "choice kind atomicCost; choice kind modes",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-PPR-004",
+   "name": "Index Finger Feng Shui",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "inspect choose shape; inspect option snapshot, chooseExactlyOneIfAvailable; inspect remainder [object Object]",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-PPR-005",
+   "name": "Archive Dive",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "applyStatus targetFighter boundWearerOrPlayingFighter; choice kind selectCards; condition boundCardType",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-KAT-PPR-006",
+   "name": "Open-Hand Ledger",
+   "type": "Kata",
+   "verdict": "not wired",
+   "reason": "inspect choose shape; inspect option snapshot; inspect remainder [object Object]",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-001",
+   "name": "After-Hours Equipment Cage",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition exhaustWasPaidCost; condition locationEvent; gainFocus option kind, ownTurnOnly, firstOpportunity, window, requireCurrentLocation; resolver location.v3.countSceneEvents; resolver location.v3.forEachPlayer; resolver location.v3.readyEquipment",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-002",
+   "name": "Projection Training Suite",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition locationEvent; inspect choose shape; inspect from ownDeckTop; inspect option optional; resolver location.v3.countSceneEvents; resolver location.v3.forEachPlayer; resolver location.v3.moveCards",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-003",
+   "name": "Service Alley Behind Payroll",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition locationEvent; piercing option component, scope, firstOpportunity, window, requireCurrentLocation; resolver location.v3.countSceneEvents; resolver location.v3.forEachPlayer; resolver location.v3.payCosts",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-004",
+   "name": "Accreditation Stamp Room",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition locationEvent; condition promotedThisTurn; condition purchaseUsedThisLocationDiscount; resolver location.v3.countSceneEvents; resolver location.v3.forEachPlayer; resolver location.v3.modifyPurchaseCost; resolver location.v3.payCosts",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-005",
+   "name": "Indoor Sandbox Wellness Room",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition attackHadFlowAtPlay; condition attackHasFlowAtPlay; condition locationEvent; condition playedKataEarlierThisYell; modifyAttackPower option firstOpportunity, requireCurrentLocation; modifyAttackPower scope eventAttackFirstStrike; resolver location.v3.countSceneEvents",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-006",
+   "name": "Belt Testing Annex, Room 4",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition locationEvent; modifyAttackPower scope eventAttackFirstStrike; resolver location.v3.claimZoneMarker; resolver location.v3.setSceneState",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-007",
+   "name": "Pneumatic Records Transfer Room",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition actualDrawEarlierThisYell; condition eventAttackMarked; condition locationEvent; modifyAttackPower scope eventAttackFirstStrike; resolver location.v3.countSceneEvents; resolver location.v3.forEachPlayer; resolver location.v3.markEventAttack; resolver location.v3.payCosts",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-008",
+   "name": "Freezer-Storage Annex",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition defenseCardPlayedForStrike; condition handSizeAfterDefenseCosts; condition locationEvent; modifyGuard component eventPlayedDefense; modifyGuard option scope, firstOpportunity, window, requireCurrentLocation; resolver location.v3.countSceneEvents",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-009",
+   "name": "Concrete Stairwell Between Departments",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition eventAttackMarked; condition locationEvent; modifyAttackPower scope eventAttackFirstStrike; resolver location.v3.recordAttackSequence; resolver location.v3.requestSceneChange",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-010",
+   "name": "Renovation Procurement Bay",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition actualStrikeHPLoss; condition eventStrikeUsedBinding; condition locationEvent; modifyAttackPower scope eventAttackFirstStrike; resolver location.v3.payCosts; resolver location.v3.registerNextAttack; resolver location.v3.requestSceneChange",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-011",
+   "name": "Corporate Conference Room",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition attackZoneEqualsBinding; condition locationEvent; piercing option component, scope, firstOpportunity, requireCurrentLocation; resolver location.v3.collectSceneValues; resolver location.v3.simultaneousZoneChoices",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-012",
+   "name": "Department Lobby During a Fire Drill",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition equippedOrUsedConsumableEarlierThisTurn; condition locationEvent; grantFlow option scope, obeyExistingFirstFlowDrawPerTurn, firstOpportunity, requireCurrentLocation; resolver location.v3.countSceneEvents",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-013",
+   "name": "Surplus Supply Grand Reopening",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition locationEvent; resolver location.v3.countSceneEvents; resolver location.v3.moveCards; resolver location.v3.payCosts",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-014",
+   "name": "Shredding Bay Behind Records",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition locationEvent; resolver location.v3.countSceneEvents; resolver location.v3.moveCards; resolver location.v3.payCosts",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-015",
+   "name": "Elevator of Poor Decisions",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition attackZoneEqualsSceneState; condition locationEvent; modifyAttackPower option requireCurrentLocation; modifyAttackPower scope eventAttackFirstStrike; resolver location.v3.advanceSceneCycle; resolver location.v3.countSceneEvents; resolver location.v3.setSceneState",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-016",
+   "name": "Employee Recreation Cabinet Room",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition locationEvent; resolver location.v3.countSceneEvents; resolver location.v3.payCosts",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-017",
+   "name": "Wellness Produce Counter",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition consumableLegallyPreflighted; condition locationEvent; heal option chooseFrom; resolver location.v3.afterBoundAction; resolver location.v3.countIfSourceEntryCurrent; resolver location.v3.payCosts",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-018",
+   "name": "Fire Exit Between Two Training Rooms",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition actorIsDefender; condition attackIsNormalReversal; condition defenseCardPlayedForStrike; condition locationEvent; resolver location.v3.countSceneEvents; resolver location.v3.payCosts",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-019",
+   "name": "Ergonomics Test Lab",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition activeHasArmorCoveringIncomingZone; condition locationEvent; modifyGuard component eventPlayedDefense; modifyGuard option scope, firstOpportunity, window, requireCurrentLocation; resolver location.v3.countSceneEvents",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-020",
+   "name": "Night-Shift Reception Kiosk",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition locationEvent; resolver location.v3.countSceneEvents; resolver location.v3.payCosts",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-021",
+   "name": "Fastener Supply Counter",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition equippedType; condition locationEvent; resolver location.v3.countSceneEvents; resolver location.v3.equipFromHand; resolver location.v3.payCosts",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-022",
+   "name": "Basement Lost-Property Office",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition locationEvent; resolver location.v3.countSceneEvents; resolver location.v3.payCosts",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-023",
+   "name": "Staff Birthday Party Room",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition locationEvent; condition playedKataEarlierThisTurn; condition usedConsumableEarlierThisTurn; modifyAttackPower option firstOpportunity, requireCurrentLocation; modifyAttackPower scope eventAttackFirstStrike; resolver location.v3.countSceneEvents",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-024",
+   "name": "Uniform Laundry Room",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition locationEvent; resolver location.v3.forEachPlayer; resolver location.v3.payCosts; resolver location.v3.replaceDefenseDiscard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-025",
+   "name": "Compliance Recording Studio",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition actualStrikeHPLoss; condition firstStrikeBlocked; condition legalLearnedComboFinishingAttackAnnounced; condition locationEvent; resolver location.v3.optionalEffects; resolver location.v3.requestSceneChange",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-026",
+   "name": "Equipment Locker Room",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition equippedType; condition locationEvent; gainFocus option kind, ownTurnOnly, firstOpportunity, requireCurrentLocation; resolver location.v3.countSceneEvents; resolver location.v3.forEachPlayer; resolver location.v3.moveCards",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-027",
+   "name": "Canteen Tray-Return Conveyor",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition locationEvent; condition returnedConsumableUsedByActor; resolver location.v3.countSceneEvents; resolver location.v3.payCosts",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-028",
+   "name": "Interior Zen Atrium",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition eventAttackUsedBinding; condition locationEvent; condition playedAnyAttackThisTurn; modifyAttackPower scope eventAttackFirstStrike; resolver location.v3.payCosts; resolver location.v3.registerNextAttack; resolver location.v3.requestSceneChange",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-029",
+   "name": "Bamboo-Partition Design Studio",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition differentAttackCardBlockedAgainstSameFighterEarlierThisYell; condition eventAttackMarked; condition locationEvent; condition targetZoneHasEquippedArmor; modifyAttackPower scope eventAttackFirstStrike; resolver location.v3.countSceneEvents; resolver location.v3.markEventAttack",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-030",
+   "name": "Municipal Budget Hearing Mat",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition locationEvent; condition purchaseUsedThisLocationDiscount; resolver location.v3.costedPurchaseDiscount; resolver location.v3.countSceneEvents",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-031",
+   "name": "Janitorial Hydrotherapy Room",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition eventAttackMarked; condition locationEvent; condition targetHasStatusAtDeclaration; grantFlow option scope, obeyExistingFirstFlowDrawPerTurn; resolver location.v3.countSceneEvents; resolver location.v3.forEachPlayer; resolver location.v3.markEventAttack; resolver location.v3.payCosts",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-032",
+   "name": "Under-Desk Night Exchange",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition locationEvent; condition purchaseType; resolver location.v3.countSceneEvents; resolver location.v3.forEachPlayer; resolver location.v3.modifyPurchaseCost; resolver location.v3.replaceMarketCard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-033",
+   "name": "No-Parking Loading Dock",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition equippedWeaponCount; condition freeHands; condition freeHandsAfterEquip; condition freeHandsBeforeEquip; condition locationEvent; modifyAttackPower option firstOpportunity, requireCurrentLocation; modifyAttackPower scope eventAttackFirstStrike; resolver location.v3.requestSceneChange",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-034",
+   "name": "Office Cubicle Maze",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition boundCoverageCount; condition eventAttackMarked; condition locationEvent; resolver location.v3.limitMatchingArmorContributors; resolver location.v3.requestSceneChange",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-035",
+   "name": "Rail Archive Mezzanine",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition locationEvent; resolver location.v3.countSceneEvents; resolver location.v3.moveCards; resolver location.v3.payCosts",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-036",
+   "name": "Spiral Records Ramp",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition declaredZoneDiffersFromPreviousAgainstSameFighter; condition locationEvent; condition priorAttackExistsAgainstSameFighterThisYell; modifyAttackPower scope eventAttackFirstStrike; resolver location.v3.chooseAttackZone; resolver location.v3.countSceneEvents",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-037",
+   "name": "Visitor Parking Validation Booth",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition actualCardsDrawn; condition cardType; condition locationEvent; grantFlow option scope, obeyExistingFirstFlowDrawPerTurn; resolver location.v3.countSceneEvents; resolver location.v3.replacePrintedFocusForFlow",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-038",
+   "name": "Permit Office Rooftop Garden",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "action modifySpeed; condition attackerFasterAtDeclaration; condition eventAttackMarked; condition locationEvent; grantFlow option scope, obeyExistingFirstFlowDrawPerTurn; resolver location.v3.countSceneEvents; resolver location.v3.forEachPlayer; resolver location.v3.markEventAttack; resolver location.v3.payCosts",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-039",
+   "name": "Policy Reference Library",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition comboDeckHasAvailableTopCard; condition locationEvent; condition normalComboAttemptUsedThisTurn; inspect from ownDeckTop; inspect from sharedComboDeckTop; inspect option optional, returnAll; inspect option privateToActor, returnAll; resolver location.v3.countSceneEvents; resolver location.v3.forEachPlayer; resolver location.v3.payCosts",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-040",
+   "name": "Rain-Slick Service Corridor",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition defenderHasStatusAtResult; condition eventAttackMarked; condition eventTargetStillConscious; condition firstActualHitOfThisAttack; condition locationEvent; resolver location.v3.markEventAttack; resolver location.v3.payCosts; resolver location.v3.requestSceneChange; resolver location.v3.setSceneState",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-041",
+   "name": "Mail-Canal Sorting Dock",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition eventAttackMarked; condition eventDefenderIsPlayerControlled; condition eventTargetStillConscious; condition firstActualHitOfThisAttack; condition locationEvent; resolver location.v3.markEventAttack; resolver location.v3.offerDefenderPayment",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-042",
+   "name": "Skylight Pitch Terrace",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition eventAttackMarked; condition locationEvent; condition tempoSpendWasLegal; loseHP option koCredit; resolver location.v3.markEventAttack; resolver location.v3.replaceTempoAttackBonus; resolver location.v3.requestSceneChange; resolver location.v3.resolveEffects",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-043",
+   "name": "First-Aid Certification Classroom",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition firstActualBlockByPlayedDefenseCard; condition locationEvent; resolver location.v3.countSceneEvents; resolver location.v3.revealDistinctHighAndLowDefenses",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-044",
+   "name": "Certification Franchise Office",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition locationEvent; resolver location.v3.countSceneEvents; resolver location.v3.offerSkipKataForBonusFocus",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-045",
+   "name": "Executive Skybridge Queue",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition actorSlowerThanTargetAtDeclaration; condition declarationSpeedsTied; condition defenderFasterAtDeclaration; condition locationEvent; modifyAttackPower option firstOpportunity, requireCurrentLocation; modifyAttackPower scope eventAttackFirstStrike; modifyGuard component eventPlayedDefense; modifyGuard option scope, firstOpportunity, requireCurrentLocation; resolver location.v3.requestSceneChange",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-046",
+   "name": "Live-Demo Boardroom",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition eventCardIsOwnMarkedBet; condition locationEvent; resolver location.v3.countSceneEvents; resolver location.v3.forEachPlayer; resolver location.v3.markRevealedHandAttackBet; resolver location.v3.settleExactCardBet",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-047",
+   "name": "Armor Inspection Turntable",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition ignoredArmorAtLeast; condition locationEvent; condition paidArmorInspection; resolver location.v3.ignoreMatchingArmorForStrike; resolver location.v3.payCosts; resolver location.v3.requestSceneChange",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-048",
+   "name": "Heritage Training Office",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition locationEvent; resolver location.v3.prepareNextPlayedDefenseGuard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-049",
+   "name": "Assembly-Chair Storage Room",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition changedExhaustedToReady; condition locationEvent; condition outsideInitiate; resolver location.v3.countSceneEvents; resolver location.v3.forEachPlayer; resolver location.v3.payCosts; resolver location.v3.readyEquipment",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-050",
+   "name": "After-Hours Disciplinary Pit",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition firstStrikeBlocked; condition locationEvent; condition targetIsPlayerControlled; loseHP option koCredit; resolver location.v3.countSceneEvents; resolver location.v3.taxOverequippedBlockedTarget",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-051",
+   "name": "Vending-Machine Meditation Nook",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition consumableActuallyUsed; condition locationEvent; gainFocus option kind, ownTurnOnly; resolver location.v3.countSceneEvents; resolver location.v3.payCosts",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-052",
+   "name": "Bulk Records Pallet Bay",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition locationEvent; resolver location.v3.payCosts; resolver location.v3.returnReservedAfterHide",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-CORE-053",
+   "name": "Wellness Stretch Office",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition locationEvent; removeStatus option recordActualRemoved; resolver location.v3.forEachPlayer; resolver location.v3.payCosts",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-PPR-001",
+   "name": "Server Room",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition locationEvent; condition targetHasStatus; removeStatus option recordActualRemoved, firstOpportunity, requireCurrentLocation; resolver location.v3.forEachPlayer; resolver location.v3.payCosts",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-PPR-002",
+   "name": "Break Room Sink",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition locationEvent; removeStatus option recordActualRemoved; resolver location.v3.chooseSinkCleanse; resolver location.v3.forEachPlayer; resolver location.v3.payCosts",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-LOC-PPR-003",
+   "name": "Archive Basement",
+   "type": "Location",
+   "verdict": "not wired",
+   "reason": "condition actualJunkDestroyed; condition locationEvent; inspect from ownDeckTop; inspect option chooseTop; resolver location.v3.forEachPlayer; resolver location.v3.optionalCycle",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-RIT-CORE-001",
+   "name": "Caution: Wet Floor",
+   "type": "Reaction Item",
+   "verdict": "not wired",
+   "reason": "condition incomingAttackTargetsSelf; resolver v3.reactionTransaction",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-RIT-CORE-002",
+   "name": "Disposable Elbow Pad",
+   "type": "Reaction Item",
+   "verdict": "not wired",
+   "reason": "condition finalPiercing; condition incomingAttackTargetsSelf; condition operator in; native effect equipment.modifyDefenseContribution; resolver v3.armorContribution; resolver v3.deferBoundEvent; resolver v3.reactionTransaction",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-RIT-CORE-003",
+   "name": "Dojo Folding Mat",
+   "type": "Reaction Item",
+   "verdict": "not wired",
+   "reason": "condition incomingAttackTargetsSelf; condition operator in; resolver v3.deferBoundEvent; resolver v3.reactionTransaction; resolver v3.returnStoredCard; resolver v3.storeHandCardsForPowerReduction",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-RIT-CORE-004",
+   "name": "Emergency Coupon Override",
+   "type": "Reaction Item",
+   "verdict": "not wired",
+   "reason": "choice operation modifyBoundPurchaseCost; condition proposedMarketPurchase; native effect core.moveCard; native effect economy.modifyCost; resolver v3.deferBoundEvent; resolver v3.moveSelectedCard; resolver v3.reactionTransaction",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-RIT-CORE-005",
+   "name": "Instant Noodle Smokescreen",
+   "type": "Reaction Item",
+   "verdict": "not wired",
+   "reason": "condition consumableInHand; condition incomingAttackTargetsSelf; resolver v3.deferBoundEvent; resolver v3.reactionTransaction",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-RIT-CORE-006",
+   "name": "Official Time-Out Card",
+   "type": "Reaction Item",
+   "verdict": "not wired",
+   "reason": "condition hasAnnouncedUltimateEnhancement; condition incomingAttackTargetsSelf; resolver v3.reactionTransaction; resolver v3.suppressBoundUltimateNumericEnhancements",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-RIT-CORE-007",
+   "name": "Parking Validation Stub",
+   "type": "Reaction Item",
+   "verdict": "not wired",
+   "reason": "condition opponentForcedDiscard; condition otherHandCardsAtLeast; resolver v3.deferBoundEvent; resolver v3.reactionTransaction; resolver v3.returnStoredCard; resolver v3.storeHandCard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-RIT-CORE-008",
+   "name": "Pocket-Sand Receipt",
+   "type": "Reaction Item",
+   "verdict": "not wired",
+   "reason": "inspect option origin, availableOnly, choice; inspect remainder deckTopControllerOrder; modifyAttackPower scope boundStrike; resolver v3.reactionTransaction",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-RIT-CORE-009",
+   "name": "Pop-Up Safety Seminar",
+   "type": "Reaction Item",
+   "verdict": "not wired",
+   "reason": "condition actualPlayedDefensePresent; modifyGuard option boundPlayedDefense; resolver v3.bottomBoundDefenseIfEligible; resolver v3.deferBoundEvent; resolver v3.drawIfBoundDefenseBlocked; resolver v3.reactionTransaction",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-RIT-CORE-010",
+   "name": "Temporary Tattoo Pass",
+   "type": "Reaction Item",
+   "verdict": "not wired",
+   "reason": "condition incomingAttackTargetsSelf; resolver v3.deferBoundEvent; resolver v3.gainRushAndConditionalSelfCrumpled; resolver v3.reactionTransaction",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-RIT-CORE-011",
+   "name": "Witness Statement in Crayon",
+   "type": "Reaction Item",
+   "verdict": "not wired",
+   "reason": "condition opponentAttackCardOrdinal; resolver v3.commitHitBlockPrediction; resolver v3.reactionTransaction",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-RIT-CORE-012",
+   "name": "X-Ray Paper",
+   "type": "Reaction Item",
+   "verdict": "not wired",
+   "reason": "condition positiveWeaponContribution; resolver v3.ignoreContributingWeaponAttackBonus; resolver v3.reactionTransaction",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-RIT-PPR-001",
+   "name": "Burn After Reading",
+   "type": "Reaction Item",
+   "verdict": "not wired",
+   "reason": "condition incomingAttackTargetsSelf; resolver v3.deferBoundEvent; resolver v3.reactionTransaction",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-RIT-PPR-002",
+   "name": "Rubber Stamp of Refusal",
+   "type": "Reaction Item",
+   "verdict": "not wired",
+   "reason": "condition incomingAttackTargetsSelf; resolver v3.reactionTransaction",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-RIT-PPR-003",
+   "name": "Unfiled Appeal",
+   "type": "Reaction Item",
+   "verdict": "not wired",
+   "reason": "condition opponentForcedDiscardPositive; resolver v3.deferBoundEvent; resolver v3.reactionTransaction; resolver v3.reduceBoundForcedDiscard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-001",
+   "name": "Desktop Guillotine",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "handler paperfu.nextAttackArmorTransform",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-002",
+   "name": "Telescoping Presentation Pointer",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "eligibility playedDefenseBlockedAndNormalReversalAvailable; modifyAttackPower scope immediateNormalReversalFirstStrike",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-003",
+   "name": "Thumbtack Dispenser",
+   "type": "Weapon",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    15,
+    11,
+    29
+   ]
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-004",
+   "name": "Proofreader's Ruler",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "inspect option origin, handler, select, rest",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-005",
+   "name": "Binder-Ring Knuckles",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "bottomDeck option cardType, choice; handler paperfu.moveSelectedCard; optionalCostedUse option paymentExcludesEventCard, validateTargetsBeforePayment",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-006",
+   "name": "Chipped Coffee Mug",
+   "type": "Weapon",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    13,
+    9,
+    31
+   ]
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-007",
+   "name": "Badge-Reel Flail",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "cost choice; handler paperfu.depositStrikeSettlement; handler paperfu.storeHandCard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-008",
+   "name": "Folding Desk Scissors",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "destroyJunk option origin, destination; eligibility ownAttackHitPrintedPowerAtMost2AndJunkInHand",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-009",
+   "name": "Queue-Belt Chain",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "action chooseZone; eligibility twoDistinctOwnAttackZonesThisYell; piercing option scope, component",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-010",
+   "name": "Rubber Mallet of Calibration",
+   "type": "Weapon",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    9,
+    8,
+    17
+   ]
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-011",
+   "name": "Collapsible Queue Pole",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "eligibility playedDefenseBlockedAndEventDefenseMovable; handler paperfu.moveSelectedCard; optionalCostedUse option validateTargetsBeforePayment",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-012",
+   "name": "Letter-Sorter Saber",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "bottomDeck option choice; inspect option origin, handler, select",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-013",
+   "name": "Staple-Remover Antlers",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "handler paperfu.choosePresentStatusRemoval",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-014",
+   "name": "Dojo Mop",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "handler paperfu.chooseLegalBranch",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-015",
+   "name": "Boardroom Dragon Gavel",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "action modifySpeed; cost gainFocus; gainFocus option reason, requireExisting, cannotUseLaterPrintedGain",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-016",
+   "name": "Telescoping Desk Leg",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "eligibility ownLegalDefenseAgainstIncomingStrike; handler paperfu.afterCurrentStrike; modifyGuard component playedDefenseGuard; modifyGuard option scope; window onDefenseDeclared",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-017",
+   "name": "Inbox Snow-Shovel Paddle",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "bottomDeck option choice; handler paperfu.moveSelectedCard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-018",
+   "name": "Emotional Support Brick",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "eligibility sourceFighterIsCurrentTarget; window incomingStrikeReaction",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-019",
+   "name": "Paired Highlighters",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "eligibility ownAttackHitOtherHandDifferentWeaponAndLaminateApplicationLegal",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-020",
+   "name": "Executive Foam Sword",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "handler paperfu.afterCurrentStrike; handler paperfu.strikeDamageCap; window ownYellDeclarationBeforeReactions",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-021",
+   "name": "Extension-Cord Nunchaku",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "loseHP option reason, finishCommittedEffectBeforeKOReplacement",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-022",
+   "name": "Folding Payroll Fan",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "bottomDeck option cardType, choice; eligibility ownLegalDefenseIncomingHighOrMid; handler paperfu.guardFromPaidPrintedFocus; window onDefenseDeclared",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-023",
+   "name": "Folding Chair of Destiny",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "handler paperfu.afterCurrentStrike; window ownYellDeclarationBeforeReactions",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-024",
+   "name": "Folding-Sign Staff",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "eligibility exactlySecondOwnAttackDifferentZoneFromFirst",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-025",
+   "name": "Frozen Burrito",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "heal option cappedAtMaxHP, revive",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-026",
+   "name": "Giant Foam Finger",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "bottomDeck option cardType, choice; eligibility hasSinglePrintedZoneAttackToPay; handler paperfu.zoneFromPaidCard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-027",
+   "name": "Inbox-Divider Gladius",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "handler paperfu.reserveHandCardUntilHideDraw",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-028",
+   "name": "Grandma's Wooden Spoon",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "discard option cardType, rememberAs; handler paperfu.afterNextAttackFirstStrikeThisYell; handler paperfu.moveSelectedCard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-029",
+   "name": "Fire-Door Hatchet",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "cost gainFocus; eligibility ownAttackHitTargetStillHasArmor; gainFocus option reason, requireExisting, cannotUseLaterPrintedGain",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-030",
+   "name": "Coat-Hook Swords",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "applyStatus Stapled without a printed zone; bottomDeck option cardType, choice",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-031",
+   "name": "Letter-Opening Foil",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "cost choice; eligibility playedDefenseBlockedAndNormalReversalAvailable; grantFlow option scope, sharedFirstFlowDrawPerTurn; handler paperfu.moveSelectedCard; modifyAttackPower scope immediateNormalReversalFirstStrike",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-032",
+   "name": "Whiteboard Marker Staff",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "grantFlow option scope, sharedFirstFlowDrawPerTurn; handler paperfu.afterNextAttackFirstStrikeThisYell",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-033",
+   "name": "Correction-Tape Batons",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "eligibility ownLegalDefenseAndOtherHandDifferentWeapon; handler paperfu.afterCurrentStrike; handler paperfu.moveSelectedCard; handler paperfu.optionalRecordedPartnerSacrifice; modifyGuard component playedDefenseGuard; modifyGuard option scope; optionalCostedUse option rememberPartnerInstance; window onDefenseDeclared",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-034",
+   "name": "Staple-Lifter Sickle",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "cost choice; grantFlow option scope, sharedFirstFlowDrawPerTurn; handler paperfu.moveSelectedCard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-035",
+   "name": "Breakroom Bench Plank",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "action modifySpeed; eligibility ownNormalReversalHit",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-036",
+   "name": "Box-Cutter Hook",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "handler paperfu.recordedTargetNextAttack; optionalCostedUse option rememberTargetBeforePayment",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-037",
+   "name": "Boardroom Paper Katana",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "handler paperfu.attackPlayBudget",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-038",
+   "name": "Ribbon-Cutting Scissors",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "eligibility currentTargetHasRushOrder; window ownYellDeclarationBeforeReactions",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-039",
+   "name": "Keychain Kubotan",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "eligibility incomingMidStrikeHitSourceFighterConsciousAndDefenseInDiscard; handler paperfu.moveSelectedCard; optionalCostedUse option validateTargetsBeforePayment",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-040",
+   "name": "Pushpin Throwing Kit",
+   "type": "Weapon",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    11,
+    11,
+    21
+   ]
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-041",
+   "name": "Suspended Desk Pendulum",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "bottomDeck option cardType, choice; handler paperfu.ignoreGuardComponent; window ownYellDeclarationBeforeReactions",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-042",
+   "name": "Parking-Lot Patience Stick",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "cost choice; eligibility noActualAttackCardPlayedCurrentTurn; handler paperfu.returnStoredAtNextInitiate; handler paperfu.storeHandCard; window hideBeforeHandCleanup",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-043",
+   "name": "Municipal Training Tonfa",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "eligibility playedDefenseBlockedNormalReversalAvailableAndLegalAttackInDiscard; handler paperfu.reversalFromDiscard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-044",
+   "name": "Mop-Handle Polearm",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "cost gainFocus; eligibility ownAttackDeclaredLowOrMid; gainFocus option reason, requireExisting, cannotUseLaterPrintedGain; piercing option scope, component; window ownYellDeclarationBeforePrintedFocus",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-045",
+   "name": "Telephone-Cord Nunchaku",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "eligibility ownSecondActualAttackCardThisYellHit",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-046",
+   "name": "Orange Permit Puncher",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "cost gainFocus; gainFocus option reason, requireExisting, cannotUseLaterPrintedGain",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-047",
+   "name": "Pocket Mechanical Pencil",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "bottomDeck option cardType, choice; eligibility firstOwnActualAttackCardThisYell; window ownYellDeclarationBeforeReactions",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-048",
+   "name": "Pool Noodle of Shame",
+   "type": "Weapon",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    11,
+    10,
+    34
+   ]
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-049",
+   "name": "Retractable Laser Pointer",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "cost gainFocus; eligibility ownHighAttackAndLaminateApplicationLegal; gainFocus option reason, requireExisting, cannotUseLaterPrintedGain; window ownYellDeclarationBeforePrintedFocus",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-050",
+   "name": "Receipt-Spindle Sai",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "inspect option origin; inspect remainder deckTopControllerOrder",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-051",
+   "name": "Rolled-Up Rulebook",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "condition previousHadStatus; optionalCostedUse option snapshotBeforePayment",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-052",
+   "name": "Charging-Cable Rope Dart",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "discard option cardType; eligibility ownLowAttackDeclared; window ownYellDeclarationBeforeReactions",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-053",
+   "name": "Binder-Clip Trident",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "discard option cardType; eligibility playedDefenseBlockedAndAttackerLaminateApplicationLegal",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-054",
+   "name": "Paper-Ream Scythe",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "eligibility junkDestroyedFromOwnHandOrDiscardByOwnEffect; window ownYellAfterOwnEffectDestroyedJunk",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-055",
+   "name": "Three-Section Tripod Staff",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "eligibility ownActualAttackPlaysCoverAllThreeZonesThisYell",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-056",
+   "name": "Utility-Knife Shortsword",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "eligibility ownPriorActualAttackCardThisYell; window ownYellDeclarationBeforeReactions",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-057",
+   "name": "Bulldog-Clip Throwing Star",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "eligibility ownLowAttackDeclared; window ownYellDeclarationBeforeReactions",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-058",
+   "name": "Staff of Questionable Lineage",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "bottomDeck option cardType, choice; inspect option origin, handler, select, rest",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-059",
+   "name": "Tactical Baguette",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "bottomDeck option choice",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-060",
+   "name": "Capped Letter Opener",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "bottomDeck option cardType, choice",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-061",
+   "name": "Stapler-Grip Tekko",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "discard option cardType",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-062",
+   "name": "Stapler-Handle Tonfa",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "bottomDeck option cardType, choice; optionalCostedUse option beforeNormalReversalChoice",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-063",
+   "name": "Traffic Cone",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "condition statusActuallyRemoved; handler paperfu.removeStatusAndRemember; inspect option origin, handler, select, rest",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-064",
+   "name": "Retractable Lanyard Whip",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "discard option cardType, excludesEventCard; handler paperfu.moveSelectedCard; handler paperfu.restrictRecordedCardPlay; optionalCostedUse option validateTargetsBeforePayment",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-CORE-065",
+   "name": "Badge-Reel Yo-Yo",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "eligibility ownFighterArmorActuallyReturnedToHand; window ownYellAfterOwnArmorReturnedFromEquippedToHand",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-PPR-001",
+   "name": "Leaky Fountain Pen",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "handler paperfu.moveSelectedCard; loseHP option reason, mustRemainConscious; optionalCostedUse option reserveMandatoryHandCard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-PPR-002",
+   "name": "Envelope Edge",
+   "type": "Weapon",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    12,
+    12,
+    28
+   ]
+  },
+  {
+   "catalogId": "DDB-WPN-PPR-003",
+   "name": "Petty Cash Letter Opener",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "bottomDeck option choice; eligibility ownStrikeActualHPLossEquals1AndSourceFighterConscious; window ownYellAfterOwnHit",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-WPN-PPR-004",
+   "name": "Red Pen",
+   "type": "Weapon",
+   "verdict": "not wired",
+   "reason": "condition previousHadStatus; discard option cardType; inspect option origin; inspect remainder deckTopControllerOrder; optionalCostedUse option snapshotBeforePayment",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-002",
+   "name": "Banana Peel",
+   "type": "Consumable",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    8,
+    8,
+    8
+   ]
+  },
+  {
+   "catalogId": "DDB-CON-CORE-003",
+   "name": "Bandages",
+   "type": "Consumable",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    8,
+    8,
+    10
+   ]
+  },
+  {
+   "catalogId": "DDB-CON-CORE-004",
+   "name": "Carbon-Knuckle Boxing Gloves",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "choice operation registerNextAttackPreparation",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-005",
+   "name": "Bubble Wrap",
+   "type": "Consumable",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    12,
+    10,
+    13
+   ]
+  },
+  {
+   "catalogId": "DDB-CON-CORE-006",
+   "name": "Caffeinated Mochi",
+   "type": "Consumable",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    10,
+    11,
+    14
+   ]
+  },
+  {
+   "catalogId": "DDB-CON-CORE-007",
+   "name": "Carbonated Confidence",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "duration nextUnarmedAttackThisTurnFirstStrike",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-008",
+   "name": "Complimentary Fruit Cup",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "condition earlierOwnEffectRemovedNegativeStatusFromSameFighterThisTurn",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-009",
+   "name": "Toner Confetti Cannon",
+   "type": "Consumable",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    8,
+    8,
+    9
+   ]
+  },
+  {
+   "catalogId": "DDB-CON-CORE-010",
+   "name": "Department-Issue Trail Mix",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "choice operation exhaustChosenEquipmentAsCost",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-011",
+   "name": "Dojo Coupon",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "choice operation registerPurchaseDiscount",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-012",
+   "name": "Dojo Raffle Ticket",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "bottomDeck amount; bottomDeck from raffleCards; choice operation takeRevealedIntoHand; condition revealedCount; condition revealedPrintedTypesDistinct; inspect option reveal, upTo, bind",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-013",
+   "name": "Electrolyte Popsicle",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "duration nextAttackThisTurn; grantFlow option consumeOn, normalFlowLimit, drawAfterAttackResolve; removeStatus option preserveRemainingCounter",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-014",
+   "name": "Emergency Burrito",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "condition canNewlyApplyStatus; conditional option playRequirement",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-015",
+   "name": "Emergency Bus Fare",
+   "type": "Consumable",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    8,
+    8,
+    8
+   ]
+  },
+  {
+   "catalogId": "DDB-CON-CORE-017",
+   "name": "Emergency Shoelace",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "choice operation preventPendingWeaponMovement; condition pendingWeaponMove",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-018",
+   "name": "Leaking Energy Gel",
+   "type": "Consumable",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    10,
+    9,
+    16
+   ]
+  },
+  {
+   "catalogId": "DDB-CON-CORE-019",
+   "name": "Expired Protein Shake",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "condition preparedNextAttackFirstHit; duration nextAttackThisTurnFirstStrike; duration thisTurnOnly; limit period sourcePreparation",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-021",
+   "name": "Paper-Edge Foam Finger",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "action chooseZone; applyStatus option bind; condition nextAttackAgainstBoundFighter; limit period sourcePreparation",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-022",
+   "name": "Fortune Cookie",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "bottomDeck from revealed; choice operation takeRevealedIntoHand; choice shape; condition cardType; inspect option reveal",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-023",
+   "name": "Fresh Fruit",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "choice shape; condition costPaid",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-024",
+   "name": "Fresh Martial Arts Gi",
+   "type": "Consumable",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    10,
+    10,
+    8
+   ]
+  },
+  {
+   "catalogId": "DDB-CON-CORE-025",
+   "name": "Green Tea",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "choice operation moveHandCard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-026",
+   "name": "Herbal Carbon Tea",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "applyStatus option snapshot; choice operation returnDiscardToHand; condition statusCountIncreased",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-027",
+   "name": "Ice Pack",
+   "type": "Consumable",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    8,
+    10,
+    8
+   ]
+  },
+  {
+   "catalogId": "DDB-CON-CORE-028",
+   "name": "Instant Noodles",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "condition handCountExcludingSource",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-029",
+   "name": "Kombucha",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "destroyJunk from hand,discard",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-030",
+   "name": "Laminated Lunch Voucher",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "choice operation bindMarketOfferAndFighter; condition purchasedBoundOfferThisAscend; duration thisAscend",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-031",
+   "name": "Laminated Pep Talk",
+   "type": "Consumable",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    8,
+    8,
+    8
+   ]
+  },
+  {
+   "catalogId": "DDB-CON-CORE-032",
+   "name": "Last-Call Electrolytes",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "condition paidCardCount; condition paidCardTypesDistinct; discard amount; discard option snapshotTypes; gainFocus amount",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-033",
+   "name": "Stapled Fortune Dumpling",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "action chooseZone; applyStatus Stapled without a printed zone; choice operation revealHandDefenseAsCost",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-034",
+   "name": "Manager-Approved Trail Mix",
+   "type": "Consumable",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    8,
+    8,
+    10
+   ]
+  },
+  {
+   "catalogId": "DDB-CON-CORE-035",
+   "name": "Solvent Muscle Ointment",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "removeStatus option cost",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-036",
+   "name": "Muscle Relaxant",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "choice operation topDeckHandAttackAsCost",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-037",
+   "name": "Mystery Dojo Jerky",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "choice operation prepareNextUnarmedAgainstChosenFighter; condition boundPreparedAttackFirstHit; condition boundPreparedAttackHadNoHit; limit period sourcePreparation",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-038",
+   "name": "Night-Shift Noodles",
+   "type": "Consumable",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    10,
+    9,
+    10
+   ]
+  },
+  {
+   "catalogId": "DDB-CON-CORE-039",
+   "name": "Overbooked Protein Shake",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "condition actualAttackCardsPlayedThisTurn",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-040",
+   "name": "Overtime Espresso",
+   "type": "Consumable",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    8,
+    8,
+    10
+   ]
+  },
+  {
+   "catalogId": "DDB-CON-CORE-041",
+   "name": "Painkiller",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "choice operation preventPendingStatusHPLoss",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-042",
+   "name": "Flambé Plum Wine",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "duration nextAttackThisTurnFirstStrike",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-043",
+   "name": "Toner Pocket Sand",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "choice shape; condition chosenMode; condition statusActuallyRemoved",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-044",
+   "name": "Pocket Thermos of Resolve",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "condition nextActualKataPlayedAfterSourceThisTurn; duration thisTurn",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-046",
+   "name": "Rubber Chicken",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "action chooseZone; applyStatus Stapled without a printed zone; condition previousHadStatus",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-047",
+   "name": "Seaweed Wrap",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "condition statusActuallyRemoved; removeStatus option bindRemovedCount",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-048",
+   "name": "Sensei's Advice",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "choice operation returnDiscardToHand",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-049",
+   "name": "Smoke Bomb",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "duration boundPendingAttackFirstStrike",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-051",
+   "name": "Sparring Dummy",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "bottomDeck amount; bottomDeck from dummyCards; choice operation takeRevealedIntoHand; condition selectedCardCount; inspect option reveal, upTo, bind, bindOpponentBeforeReveal",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-052",
+   "name": "Sizzling Spinach",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "duration nextAttackAgainstBoundFighterThisTurnFirstStrike; modifyAttackPower option consumeOn, bindTarget",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-053",
+   "name": "Sports Drink",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "duration boundSportsAttackFirstStrike; duration nextAttackThisTurn; grantFlow option bind, consumeOn, normalFlowLimit, drawAfterAttackResolve",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-054",
+   "name": "Sweat Towel",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "choice operation optionalCost",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-055",
+   "name": "Paper-Seam Sweatband",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "choice operation registerNextAttackPreparation",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-056",
+   "name": "Tiger Balm",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "choice operation chooseMode; condition removedStackCount; duration nextAttackThisTurnFirstStrike",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-057",
+   "name": "Vitamins",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "condition distinctEarlierPlayedPrintedTypesThisTurn; heal amount; heal option excludeSource",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-059",
+   "name": "Water Balloon",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "removeStatus option preserveRemainingCounter",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-060",
+   "name": "Water Bottle",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "choice operation orderInspectedCards; condition statusActuallyRemoved; inspect option upTo, reveal, bind; removeStatus option bindRemovedCount",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-061",
+   "name": "Weighted Vest",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "discard option cardType, prevalidateEquipment; repair option targetBinding, conditionScale, maximum, unbrokenOnly, equippedOnly, type, naturalWear",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CON-CORE-062",
+   "name": "Pocket Yoyo",
+   "type": "Consumable",
+   "verdict": "not wired",
+   "reason": "condition statusActuallyRemoved; removeStatus option bindRemovedCount",
+   "plays": []
+  }
+ ]
+}
