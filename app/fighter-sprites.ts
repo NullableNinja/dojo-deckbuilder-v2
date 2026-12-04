@@ -160,7 +160,7 @@ export type PoseMoment = {
   damage?: number;
   reversal?: boolean;
   events?: { type: string; [key: string]: unknown }[];
-  gained?: { hp: number; focus: number; equipment: number; statuses: number; kata: number };
+  gained?: { hp: number; focus: number; equipment: number; statuses: number; kata: number; items?: number };
 };
 
 /** A short-lived pose for a moment, or null when the moment has no pose of its own. */
@@ -178,16 +178,23 @@ export function poseForMoment(seatId: number, moment: PoseMoment): PoseId | null
   if (gained && gained.hp > 0) return "recovering";
   if (gained && gained.statuses > 0) return "status-afflicted";
   if (gained && gained.equipment > 0) return "gearing-up";
+  if (gained && (gained.items ?? 0) > 0) return "use-item";
   if (mine.some((event) => event.type === "purchase")) return "shopping";
   if ((gained && gained.kata > 0) || mine.some((event) => event.type === "defense-practice")) return "kata-flow";
   if (gained && gained.focus > 0) return "focus-meditate";
   return null;
 }
 
-/** The resting pose between moments. */
-export function restingPose(seat: { hp: number; maxHp: number; id: number }, game: { winner: number | null; activePlayer: number; phase: string }): PoseId {
+/** The resting pose between moments. `drawn` says whether the fighter's sheet has a pose (Thinking is optional). */
+export function restingPose(seat: { hp: number; maxHp: number; id: number }, game: { winner: number | null; activePlayer: number; phase: string }, drawn: (pose: PoseId) => boolean = () => false): PoseId {
   if (game.winner !== null) return game.winner === seat.id ? "victory" : "defeat";
   if (seat.hp <= Math.max(1, Math.floor(seat.maxHp * 0.25))) return "winded";
   if (game.activePlayer === seat.id && game.phase === "Yell") return "yell-kiai";
+  if (game.activePlayer === seat.id && game.phase === "Ascend" && drawn("thinking")) return "thinking";
   return "ready-stance";
 }
+
+export { poseSequence, type PoseFrame } from "./pose-sequence.ts";
+
+/** Whether a fighter's own sheet has this pose drawn (not a stand-in or the portrait). */
+export const hasPoseDrawn = (card: ArtCard | null | undefined, pose: PoseId) => Boolean(card) && resolveSprite(card as ArtCard, pose).source === "sprite";
