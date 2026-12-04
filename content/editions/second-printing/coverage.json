@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 28,
-    "blocked": 561,
+    "runs": 47,
+    "blocked": 542,
     "unprogrammed": 16,
     "locked": 41
   },
   "byType": {
     "Attack": {
       "total": 87,
-      "runs": 11,
-      "blocked": 76,
+      "runs": 15,
+      "blocked": 72,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -65,8 +65,8 @@
     },
     "Consumable": {
       "total": 71,
-      "runs": 9,
-      "blocked": 62,
+      "runs": 18,
+      "blocked": 53,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -121,8 +121,8 @@
     },
     "Weapon": {
       "total": 69,
-      "runs": 0,
-      "blocked": 69,
+      "runs": 6,
+      "blocked": 63,
       "unprogrammed": 0,
       "locked": 0
     }
@@ -149,23 +149,11 @@
       "cardsBlocked": 27
     },
     {
-      "piece": "choice kind optionalGearUse",
-      "cardsBlocked": 26
-    },
-    {
       "piece": "choice operation select",
       "cardsBlocked": 19
     },
     {
-      "piece": "applyStatus option targetFighter",
-      "cardsBlocked": 17
-    },
-    {
       "piece": "native effect core.moveCard",
-      "cardsBlocked": 17
-    },
-    {
-      "piece": "discard option origin",
       "cardsBlocked": 17
     },
     {
@@ -179,6 +167,10 @@
     {
       "piece": "choice kind registerFiniteEffect",
       "cardsBlocked": 16
+    },
+    {
+      "piece": "applyStatus targetFighter chosenActive",
+      "cardsBlocked": 15
     },
     {
       "piece": "resolver v3.reactionTransaction",
@@ -197,11 +189,7 @@
       "cardsBlocked": 13
     },
     {
-      "piece": "discard option origin, destination, reason",
-      "cardsBlocked": 12
-    },
-    {
-      "piece": "discard target source",
+      "piece": "cost choice",
       "cardsBlocked": 12
     },
     {
@@ -233,7 +221,7 @@
       "cardsBlocked": 9
     },
     {
-      "piece": "bottomDeck option origin, cardType, choice",
+      "piece": "bottomDeck option cardType, choice",
       "cardsBlocked": 9
     },
     {
@@ -265,10 +253,6 @@
       "cardsBlocked": 8
     },
     {
-      "piece": "duration afterThisStrike",
-      "cardsBlocked": 7
-    },
-    {
       "piece": "resolver selectAndMove",
       "cardsBlocked": 7
     },
@@ -277,15 +261,31 @@
       "cardsBlocked": 7
     },
     {
-      "piece": "cost choice",
-      "cardsBlocked": 7
-    },
-    {
       "piece": "resolver location.v3.markEventAttack",
       "cardsBlocked": 7
     },
     {
       "piece": "procedure coreBossGuardDamageReduction",
+      "cardsBlocked": 6
+    },
+    {
+      "piece": "procedure resumeScenarioArsenalReveal",
+      "cardsBlocked": 6
+    },
+    {
+      "piece": "applyStatus Stapled without a printed zone",
+      "cardsBlocked": 6
+    },
+    {
+      "piece": "condition previousHadStatus",
+      "cardsBlocked": 6
+    },
+    {
+      "piece": "action modifySpeed",
+      "cardsBlocked": 6
+    },
+    {
+      "piece": "discard option preflightBeforePlayAndPrintedFocus, failure",
       "cardsBlocked": 6
     }
   ],
@@ -1734,10 +1734,8 @@
       "catalogId": "DDB-ATK-CORE-004",
       "name": "Redundancy Axe Kick",
       "type": "Attack",
-      "status": "blocked",
-      "blockers": [
-        "duration afterThisStrike"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
@@ -1954,10 +1952,8 @@
       "catalogId": "DDB-ATK-CORE-012",
       "name": "Final Notice Knee",
       "type": "Attack",
-      "status": "blocked",
-      "blockers": [
-        "duration afterThisStrike"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
@@ -2366,10 +2362,8 @@
       "catalogId": "DDB-ATK-CORE-027",
       "name": "Stapler Hammerfist",
       "type": "Attack",
-      "status": "blocked",
-      "blockers": [
-        "duration afterThisStrike"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
@@ -2475,7 +2469,6 @@
       "type": "Attack",
       "status": "blocked",
       "blockers": [
-        "duration afterThisStrike",
         "resolver entireHand"
       ],
       "needs": {
@@ -3158,7 +3151,6 @@
       "type": "Attack",
       "status": "blocked",
       "blockers": [
-        "duration afterThisStrike",
         "resolver chooseOwnReadyEquipment"
       ],
       "needs": {
@@ -3912,10 +3904,8 @@
       "catalogId": "DDB-ATK-PPR-010",
       "name": "Paper Shredder",
       "type": "Attack",
-      "status": "blocked",
-      "blockers": [
-        "duration afterThisStrike"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
@@ -3945,7 +3935,6 @@
       "type": "Attack",
       "status": "blocked",
       "blockers": [
-        "duration afterThisStrike",
         "resolver paidCardPrintedFocus",
         "resolver revealDrawnCardThisYell"
       ],
@@ -4183,7 +4172,6 @@
       "type": "Boss Attack",
       "status": "blocked",
       "blockers": [
-        "applyStatus option targetFighter, printedOwnTurnGainOnly",
         "condition recordedTargetConscious"
       ],
       "needs": {
@@ -4463,7 +4451,6 @@
       "type": "Boss Attack",
       "status": "blocked",
       "blockers": [
-        "applyStatus option targetFighter, actualAttackCardPlayOnly",
         "condition recordedTargetConscious"
       ],
       "needs": {
@@ -4828,7 +4815,7 @@
       "type": "Boss Profile",
       "status": "blocked",
       "blockers": [
-        "applyStatus option targetFighter",
+        "applyStatus targetFighter recordedAttacker",
         "condition eventAttackHasFlow",
         "condition eventTargetIsSourceBoss",
         "condition recordedAttackerConscious",
@@ -4863,7 +4850,7 @@
       "type": "Boss Profile",
       "status": "blocked",
       "blockers": [
-        "applyStatus option targetFighter, grantsZonePermission",
+        "applyStatus targetFighter recordedAttacker",
         "condition eventIsPlayerAttackAgainstBoss",
         "condition recordedAttackerConscious",
         "condition teamAttackCardOrdinalAgainstBossThisRound",
@@ -4962,7 +4949,7 @@
       "type": "Boss Profile",
       "status": "blocked",
       "blockers": [
-        "applyStatus option targetFighter, honorTicks, refreshSharedTickCounter, removesLaminateWithoutTear",
+        "applyStatus targetFighter recordedDefender",
         "condition eventIsBossAttack",
         "condition recordedDefenderConscious",
         "limit shared by eventDefendingPlayer+catalogId"
@@ -9268,7 +9255,6 @@
       "status": "blocked",
       "blockers": [
         "armor contribution zones",
-        "discard option origin",
         "window incomingStrikeReaction"
       ],
       "needs": {
@@ -9355,8 +9341,6 @@
       "type": "Armor",
       "status": "blocked",
       "blockers": [
-        "discard option origin, destination, reason",
-        "discard target source",
         "window incomingMidStrikeReaction"
       ],
       "needs": {
@@ -9417,7 +9401,7 @@
       "type": "Armor",
       "status": "blocked",
       "blockers": [
-        "discard option origin, cardType",
+        "discard option cardType",
         "eligibility currentFighterBlockedIncomingMidStrikeThisRound"
       ],
       "needs": {
@@ -9502,9 +9486,6 @@
       "type": "Armor",
       "status": "blocked",
       "blockers": [
-        "discard option origin",
-        "discard option origin, destination, reason",
-        "discard target source",
         "optionalCostedUse option noExtraPriority",
         "window incomingHighStrikeReaction"
       ],
@@ -9594,7 +9575,6 @@
       "type": "Armor",
       "status": "blocked",
       "blockers": [
-        "discard option origin",
         "inspect option origin",
         "inspect remainder deckTopControllerOrder",
         "optionalCostedUse option period"
@@ -10679,7 +10659,7 @@
       "type": "Armor",
       "status": "blocked",
       "blockers": [
-        "bottomDeck option origin, choice",
+        "bottomDeck option choice",
         "condition playedDefense",
         "native effect core.moveCard",
         "native effect equipment.modifyDefenseContribution",
@@ -10824,8 +10804,9 @@
       "type": "Gear",
       "status": "blocked",
       "blockers": [
-        "choice kind optionalGearUse",
-        "gainFocus amount"
+        "gainFocus amount",
+        "gear event afterActualHandKataFullyResolves",
+        "optionalGearUse option qualifyingCardType, from"
       ],
       "needs": {
         "triggers": [
@@ -10851,7 +10832,8 @@
       "type": "Gear",
       "status": "blocked",
       "blockers": [
-        "choice kind optionalGearUse"
+        "gear event currentPromotionTaskNewlyPassedAfterAction",
+        "optionalGearUse option transition, includePartialRequirementEvents"
       ],
       "needs": {
         "triggers": [
@@ -10879,7 +10861,6 @@
       "status": "blocked",
       "blockers": [
         "choice kind equipFromHand",
-        "choice kind optionalGearUse",
         "choice kind selectCards"
       ],
       "needs": {
@@ -10906,7 +10887,6 @@
       "status": "blocked",
       "blockers": [
         "choice kind chooseRecordedZone",
-        "choice kind optionalGearUse",
         "choice kind registerFiniteEffect",
         "duration boundStrike",
         "modifyAttackPower option strikeOnly"
@@ -10936,7 +10916,8 @@
       "type": "Gear",
       "status": "blocked",
       "blockers": [
-        "choice kind optionalGearUse"
+        "gear event afterNormalCombatTempoSpend",
+        "optionalGearUse option eligibility, responseCheckpoint"
       ],
       "needs": {
         "triggers": [
@@ -10965,7 +10946,6 @@
       "blockers": [
         "action modifySpeed",
         "choice kind chooseOpponent",
-        "choice kind optionalGearUse",
         "condition currentSpeedLessThanBoundOpponent",
         "duration thisHide"
       ],
@@ -10997,9 +10977,8 @@
       "type": "Gear",
       "status": "blocked",
       "blockers": [
-        "applyStatus option targetFighter",
+        "applyStatus targetFighter chosenLivingActiveOpponent",
         "choice kind optional",
-        "choice kind optionalGearUse",
         "condition selectionMovedCardToHand",
         "inspect choose shape",
         "inspect option snapshot, bindTaken",
@@ -11037,8 +11016,9 @@
       "type": "Gear",
       "status": "blocked",
       "blockers": [
-        "choice kind optionalGearUse",
-        "choice kind preventBoundDiscardInstruction"
+        "choice kind preventBoundDiscardInstruction",
+        "gear event beforeOpponentForcedHandDiscardInstruction",
+        "optionalGearUse option bindPendingInstruction, paymentCannotTriggerSelf"
       ],
       "needs": {
         "triggers": [
@@ -11065,11 +11045,14 @@
       "type": "Gear",
       "status": "blocked",
       "blockers": [
-        "choice kind optionalGearUse",
         "choice kind restrictNextNormalReversalCard",
+        "choice kind revealAndBindHandAttack",
+        "cost choice",
         "duration currentPlayedDefense",
+        "gear event afterActualDefenseCardDeclared",
         "modifyGuard component playedDefenseGuard",
-        "modifyGuard option legalProtectedZonesOnly"
+        "modifyGuard option legalProtectedZonesOnly",
+        "optionalGearUse option excludePractice"
       ],
       "needs": {
         "triggers": [
@@ -11095,8 +11078,7 @@
       "type": "Gear",
       "status": "blocked",
       "blockers": [
-        "choice kind ignoreSpecificArmorContribution",
-        "choice kind optionalGearUse"
+        "choice kind ignoreSpecificArmorContribution"
       ],
       "needs": {
         "triggers": [
@@ -11124,8 +11106,11 @@
       "status": "blocked",
       "blockers": [
         "choice kind modes",
-        "choice kind optionalGearUse",
-        "choice kind storeSourceToken"
+        "choice kind removeSourceToken",
+        "choice kind storeSourceToken",
+        "cost choice",
+        "optionalGearUse option ability",
+        "optionalGearUse option ability, eligibility, ownerSystemOnly"
       ],
       "needs": {
         "triggers": [
@@ -11156,8 +11141,9 @@
       "type": "Gear",
       "status": "blocked",
       "blockers": [
-        "choice kind optionalGearUse",
-        "choice kind selectCards"
+        "choice kind selectCards",
+        "gear event afterMarketPurchaseAndRefill",
+        "optionalGearUse option eligibility, ownerPurchaseOnly"
       ],
       "needs": {
         "triggers": [
@@ -11183,8 +11169,9 @@
       "status": "blocked",
       "blockers": [
         "choice kind equipFromHand",
-        "choice kind optionalGearUse",
-        "condition equipSucceeded"
+        "choice kind spendFocus",
+        "condition equipSucceeded",
+        "cost choice"
       ],
       "needs": {
         "triggers": [
@@ -11214,7 +11201,8 @@
       "type": "Gear",
       "status": "blocked",
       "blockers": [
-        "choice kind optionalGearUse",
+        "gear event afterNegativeStatusApplicationToWearer",
+        "optionalGearUse option bindAppliedStatus, allowedStatuses, afterFullApplication",
         "removeStatus option statusFromBinding, useBoundStatusInsteadOfLiteral"
       ],
       "needs": {
@@ -11245,7 +11233,10 @@
       "status": "blocked",
       "blockers": [
         "choice kind gainXP",
-        "choice kind optionalGearUse"
+        "choice kind spendUnusedTempo",
+        "cost choice",
+        "gear event afterNormalAttackOrDefenseCardPlayXPGranted",
+        "optionalGearUse option eligibility, excludeXPReasons"
       ],
       "needs": {
         "triggers": [
@@ -11273,7 +11264,7 @@
       "status": "blocked",
       "blockers": [
         "choice kind modes",
-        "choice kind optionalGearUse"
+        "optionalGearUse option minimumActualStrikeHPLoss, snapshotActualHPLossBeforeKOReplacement"
       ],
       "needs": {
         "triggers": [
@@ -11305,8 +11296,9 @@
       "type": "Gear",
       "status": "blocked",
       "blockers": [
-        "choice kind optionalGearUse",
-        "choice kind registerFiniteEffect"
+        "choice kind registerFiniteEffect",
+        "gear event afterOwnPromotion",
+        "optionalGearUse option excludeTaskPassWithoutPromotion"
       ],
       "needs": {
         "triggers": [
@@ -11332,7 +11324,6 @@
       "type": "Gear",
       "status": "blocked",
       "blockers": [
-        "choice kind optionalGearUse",
         "choice kind storeCardUnderSource"
       ],
       "needs": {
@@ -11359,7 +11350,8 @@
       "type": "Gear",
       "status": "blocked",
       "blockers": [
-        "choice kind optionalGearUse"
+        "gear event afterMarketPurchaseAndRefill",
+        "optionalGearUse option eligibility, actualPaymentMinimum, ownerPurchaseOnly"
       ],
       "needs": {
         "triggers": [
@@ -11386,7 +11378,8 @@
       "status": "blocked",
       "blockers": [
         "choice kind normalReversalFromDiscard",
-        "choice kind optionalGearUse"
+        "gear event normalReversalWindowAfterPlayedDefenseBlock",
+        "optionalGearUse option requireActuallyPlayedDefense, preflightNormalReversalAndAttackLegality, wearAfter"
       ],
       "needs": {
         "triggers": [
@@ -11414,7 +11407,8 @@
       "type": "Gear",
       "status": "blocked",
       "blockers": [
-        "choice kind optionalGearUse"
+        "gear event afterNonHonorSceneChangeChainSettled",
+        "optionalGearUse option routineHonorRevealExcluded, waitForAllImmediateOnRevealChains, ownerSystemOnly, locationLimitsRemainPlayerWide"
       ],
       "needs": {
         "triggers": [
@@ -11442,9 +11436,10 @@
       "status": "blocked",
       "blockers": [
         "choice kind optional",
-        "choice kind optionalGearUse",
         "destroyJunk from hand,personalDiscard",
-        "destroyJunk option controllerChooses, neverScrap, countsAsDiscard"
+        "destroyJunk option controllerChooses, neverScrap, countsAsDiscard",
+        "gear event afterThirdActualAttackCardThisYellFullyResolves",
+        "optionalGearUse option eligibility, includeEarlierDeclarations, cancelledCardsStillOccupyTheirOrdinal"
       ],
       "needs": {
         "triggers": [
@@ -11471,8 +11466,10 @@
       "type": "Gear",
       "status": "blocked",
       "blockers": [
-        "choice kind optionalGearUse",
-        "choice kind storeFocusDeposit"
+        "choice kind spendFocus",
+        "choice kind storeFocusDeposit",
+        "cost choice",
+        "optionalGearUse option eligibility"
       ],
       "needs": {
         "triggers": [
@@ -11497,8 +11494,9 @@
       "type": "Gear",
       "status": "blocked",
       "blockers": [
-        "choice kind optionalGearUse",
-        "choice kind prepareMeasuredMidAttack"
+        "choice kind prepareMeasuredMidAttack",
+        "gear event ownYellAfterResolvedHighAndLowSameFighter",
+        "optionalGearUse option eligibility, preselectMeasuredFighterBeforeActivation"
       ],
       "needs": {
         "triggers": [
@@ -11528,8 +11526,9 @@
       "status": "blocked",
       "blockers": [
         "applyStatus Stapled without a printed zone",
-        "applyStatus option targetFighter, targetBinding, noRetarget, recordedZoneFrom",
-        "choice kind optionalGearUse"
+        "applyStatus option targetBinding, noRetarget, recordedZoneFrom",
+        "applyStatus targetFighter chosenLivingActiveOpponent",
+        "optionalGearUse option requireActuallyPlayedDefense, requireOriginalAttackerLiving, snapshotFinalStrikeZone"
       ],
       "needs": {
         "triggers": [
@@ -11558,7 +11557,10 @@
       "type": "Gear",
       "status": "blocked",
       "blockers": [
-        "choice kind optionalGearUse"
+        "bottomDeck filter physicalCardsActuallyDrawnByBoundEffect",
+        "bottomDeck option stillInHand, preselectBeforeActivation",
+        "gear event afterSingleMultiCardDrawEffectFullyResolves",
+        "optionalGearUse option minimumActualCardsDrawnByOneEffect, waitForAllEffectInstructions, bindDrawnInstanceSet"
       ],
       "needs": {
         "triggers": [
@@ -11676,7 +11678,7 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "applyStatus option targetFighter",
+        "applyStatus targetFighter chosenActive",
         "bottomDeck option optional, failure",
         "choice kind restrictActions"
       ],
@@ -11741,7 +11743,7 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "applyStatus option targetFighter"
+        "applyStatus targetFighter chosenActive"
       ],
       "needs": {
         "triggers": [
@@ -11771,7 +11773,7 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "applyStatus option targetFighter",
+        "applyStatus targetFighter chosenActive",
         "discard option preflightBeforePlayAndPrintedFocus, failure",
         "duration thisTurn",
         "grantFlow option nextAttackOnly, sharedFlowDrawCap"
@@ -12022,7 +12024,7 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "applyStatus option targetFighter",
+        "applyStatus targetFighter chosenActive",
         "choice kind restrictActions"
       ],
       "needs": {
@@ -12111,7 +12113,7 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "applyStatus option targetFighter",
+        "applyStatus targetFighter chosenActive",
         "bottomDeck filter printedGuard",
         "bottomDeck option preflightBeforePlayAndPrintedFocus, failure"
       ],
@@ -12171,7 +12173,8 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "applyStatus option targetFighter, requireLegalApplicationAtPreflight",
+        "applyStatus option requireLegalApplicationAtPreflight",
+        "applyStatus targetFighter chosenActive",
         "discard option preflightBeforePlayAndPrintedFocus, failure",
         "inspect choose shape",
         "inspect option snapshot",
@@ -12206,7 +12209,7 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "applyStatus option targetFighter",
+        "applyStatus targetFighter chosenActive",
         "condition tempoSpentThisRound",
         "inspect choose shape",
         "inspect option snapshot",
@@ -12365,7 +12368,8 @@
       "blockers": [
         "action chooseZone",
         "applyStatus Stapled without a printed zone",
-        "applyStatus option targetFighter, recordedZoneBinding",
+        "applyStatus option recordedZoneBinding",
+        "applyStatus targetFighter chosenActive",
         "inspect choose shape",
         "inspect option snapshot",
         "inspect remainder [object Object]"
@@ -12662,7 +12666,7 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "applyStatus option targetFighter",
+        "applyStatus targetFighter chosenActive",
         "choice kind revealHand",
         "condition snapshotContainsTypes"
       ],
@@ -12695,7 +12699,7 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "applyStatus option targetFighter",
+        "applyStatus targetFighter chosenActive",
         "choice kind registerStrikePrevention",
         "choice kind spendFocus"
       ],
@@ -12878,7 +12882,8 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "applyStatus option targetFighter, targetFromEvent, skipIfNoLivingTarget",
+        "applyStatus option targetFromEvent, skipIfNoLivingTarget",
+        "applyStatus targetFighter chosenActive",
         "choice kind registerFiniteEffect",
         "condition allAttackStrikesBlocked"
       ],
@@ -12912,7 +12917,7 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "applyStatus option targetFighter",
+        "applyStatus targetFighter chosenActive",
         "choice kind selectCards"
       ],
       "needs": {
@@ -13026,7 +13031,8 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "applyStatus option targetFighter, targetFromEvent, skipIfNoLivingTarget",
+        "applyStatus option targetFromEvent, skipIfNoLivingTarget",
+        "applyStatus targetFighter chosenActive",
         "choice kind registerFiniteEffect"
       ],
       "needs": {
@@ -13089,7 +13095,7 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "applyStatus option targetFighter",
+        "applyStatus targetFighter chosenActive",
         "choice kind restrictActions",
         "discard option preflightBeforePlayAndPrintedFocus, failure"
       ],
@@ -13149,7 +13155,7 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "applyStatus option targetFighter",
+        "applyStatus targetFighter chosenActive",
         "discard option optional, failure"
       ],
       "needs": {
@@ -13324,7 +13330,7 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "applyStatus option targetFighter",
+        "applyStatus targetFighter boundWearerOrPlayingFighter",
         "bottomDeck option bindMoved",
         "condition movedCardsContainType"
       ],
@@ -13475,7 +13481,7 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "applyStatus option targetFighter",
+        "applyStatus targetFighter chosenLivingActiveOpponent",
         "choice kind atomicCost"
       ],
       "needs": {
@@ -13508,7 +13514,7 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "applyStatus option targetFighter",
+        "applyStatus targetFighter chosenLivingActiveOpponent",
         "choice kind atomicCost",
         "conditional option requiredPlayConditions"
       ],
@@ -13605,7 +13611,7 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "applyStatus option targetFighter",
+        "applyStatus targetFighter boundWearerOrPlayingFighter",
         "choice kind selectCards",
         "condition boundCardType"
       ],
@@ -16744,7 +16750,6 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "discard option origin",
         "handler paperfu.nextAttackArmorTransform"
       ],
       "needs": {
@@ -16798,10 +16803,8 @@
       "catalogId": "DDB-WPN-CORE-003",
       "name": "Thumbtack Dispenser",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "discard option origin"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onHit"
@@ -16856,7 +16859,7 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "bottomDeck option origin, cardType, choice",
+        "bottomDeck option cardType, choice",
         "handler paperfu.moveSelectedCard",
         "optionalCostedUse option paymentExcludesEventCard, validateTargetsBeforePayment"
       ],
@@ -16883,11 +16886,8 @@
       "catalogId": "DDB-WPN-CORE-006",
       "name": "Chipped Coffee Mug",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "discard option origin, destination, reason",
-        "discard target source"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onHit"
@@ -16999,10 +16999,8 @@
       "catalogId": "DDB-WPN-CORE-010",
       "name": "Rubber Mallet of Calibration",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "discard option origin"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onHit",
@@ -17059,7 +17057,7 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "bottomDeck option origin, choice",
+        "bottomDeck option choice",
         "inspect option origin, handler, select"
       ],
       "needs": {
@@ -17185,7 +17183,6 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "discard option origin",
         "eligibility ownLegalDefenseAgainstIncomingStrike",
         "handler paperfu.afterCurrentStrike",
         "modifyGuard component playedDefenseGuard",
@@ -17221,7 +17218,7 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "bottomDeck option origin, choice",
+        "bottomDeck option choice",
         "handler paperfu.moveSelectedCard"
       ],
       "needs": {
@@ -17249,7 +17246,6 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "discard option origin",
         "eligibility sourceFighterIsCurrentTarget",
         "window incomingStrikeReaction"
       ],
@@ -17280,7 +17276,6 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "discard option origin",
         "eligibility ownAttackHitOtherHandDifferentWeaponAndLaminateApplicationLegal"
       ],
       "needs": {
@@ -17374,7 +17369,7 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "bottomDeck option origin, cardType, choice",
+        "bottomDeck option cardType, choice",
         "eligibility ownLegalDefenseIncomingHighOrMid",
         "handler paperfu.guardFromPaidPrintedFocus",
         "window onDefenseDeclared"
@@ -17403,8 +17398,6 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "discard option origin, destination, reason",
-        "discard target source",
         "handler paperfu.afterCurrentStrike",
         "window ownYellDeclarationBeforeReactions"
       ],
@@ -17437,7 +17430,6 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "discard option origin",
         "eligibility exactlySecondOwnAttackDifferentZoneFromFirst"
       ],
       "needs": {
@@ -17468,8 +17460,6 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "discard option origin, destination, reason",
-        "discard target source",
         "heal option cappedAtMaxHP, revive"
       ],
       "needs": {
@@ -17497,7 +17487,7 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "bottomDeck option origin, cardType, choice",
+        "bottomDeck option cardType, choice",
         "eligibility hasSinglePrintedZoneAttackToPay",
         "handler paperfu.zoneFromPaidCard"
       ],
@@ -17552,7 +17542,7 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "discard option origin, cardType, rememberAs",
+        "discard option cardType, rememberAs",
         "handler paperfu.afterNextAttackFirstStrikeThisYell",
         "handler paperfu.moveSelectedCard"
       ],
@@ -17618,7 +17608,7 @@
       "status": "blocked",
       "blockers": [
         "applyStatus Stapled without a printed zone",
-        "bottomDeck option origin, cardType, choice"
+        "bottomDeck option cardType, choice"
       ],
       "needs": {
         "triggers": [
@@ -17680,7 +17670,6 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "discard option origin",
         "grantFlow option scope, sharedFirstFlowDrawPerTurn",
         "handler paperfu.afterNextAttackFirstStrikeThisYell"
       ],
@@ -17872,7 +17861,6 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "discard option origin",
         "eligibility currentTargetHasRushOrder",
         "window ownYellDeclarationBeforeReactions"
       ],
@@ -17930,11 +17918,8 @@
       "catalogId": "DDB-WPN-CORE-040",
       "name": "Pushpin Throwing Kit",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "discard option origin, destination, reason",
-        "discard target source"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onHit"
@@ -17962,7 +17947,7 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "bottomDeck option origin, cardType, choice",
+        "bottomDeck option cardType, choice",
         "handler paperfu.ignoreGuardComponent",
         "window ownYellDeclarationBeforeReactions"
       ],
@@ -18076,7 +18061,6 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "discard option origin",
         "eligibility ownSecondActualAttackCardThisYellHit"
       ],
       "needs": {
@@ -18109,8 +18093,6 @@
       "status": "blocked",
       "blockers": [
         "cost gainFocus",
-        "discard option origin, destination, reason",
-        "discard target source",
         "gainFocus option reason, requireExisting, cannotUseLaterPrintedGain"
       ],
       "needs": {
@@ -18142,7 +18124,7 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "bottomDeck option origin, cardType, choice",
+        "bottomDeck option cardType, choice",
         "eligibility firstOwnActualAttackCardThisYell",
         "window ownYellDeclarationBeforeReactions"
       ],
@@ -18172,11 +18154,8 @@
       "catalogId": "DDB-WPN-CORE-048",
       "name": "Pool Noodle of Shame",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "discard option origin, destination, reason",
-        "discard target source"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onBlock"
@@ -18238,8 +18217,6 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "discard option origin, destination, reason",
-        "discard target source",
         "inspect option origin",
         "inspect remainder deckTopControllerOrder"
       ],
@@ -18305,7 +18282,7 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "discard option origin, cardType",
+        "discard option cardType",
         "eligibility ownLowAttackDeclared",
         "window ownYellDeclarationBeforeReactions"
       ],
@@ -18338,7 +18315,7 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "discard option origin, cardType",
+        "discard option cardType",
         "eligibility playedDefenseBlockedAndAttackerLaminateApplicationLegal"
       ],
       "needs": {
@@ -18369,7 +18346,6 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "discard option origin",
         "eligibility junkDestroyedFromOwnHandOrDiscardByOwnEffect",
         "window ownYellAfterOwnEffectDestroyedJunk"
       ],
@@ -18401,7 +18377,6 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "discard option origin",
         "eligibility ownActualAttackPlaysCoverAllThreeZonesThisYell"
       ],
       "needs": {
@@ -18430,7 +18405,6 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "discard option origin",
         "eligibility ownPriorActualAttackCardThisYell",
         "window ownYellDeclarationBeforeReactions"
       ],
@@ -18462,8 +18436,6 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "discard option origin, destination, reason",
-        "discard target source",
         "eligibility ownLowAttackDeclared",
         "window ownYellDeclarationBeforeReactions"
       ],
@@ -18494,7 +18466,7 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "bottomDeck option origin, cardType, choice",
+        "bottomDeck option cardType, choice",
         "inspect option origin, handler, select, rest"
       ],
       "needs": {
@@ -18523,9 +18495,7 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "bottomDeck option origin, choice",
-        "discard option origin, destination, reason",
-        "discard target source"
+        "bottomDeck option choice"
       ],
       "needs": {
         "triggers": [
@@ -18555,7 +18525,7 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "bottomDeck option origin, cardType, choice"
+        "bottomDeck option cardType, choice"
       ],
       "needs": {
         "triggers": [
@@ -18585,7 +18555,7 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "discard option origin, cardType"
+        "discard option cardType"
       ],
       "needs": {
         "triggers": [
@@ -18616,7 +18586,7 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "bottomDeck option origin, cardType, choice",
+        "bottomDeck option cardType, choice",
         "optionalCostedUse option beforeNormalReversalChoice"
       ],
       "needs": {
@@ -18681,7 +18651,7 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "discard option origin, cardType, excludesEventCard",
+        "discard option cardType, excludesEventCard",
         "handler paperfu.moveSelectedCard",
         "handler paperfu.restrictRecordedCardPlay",
         "optionalCostedUse option validateTargetsBeforePayment"
@@ -18711,7 +18681,6 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "discard option origin",
         "eligibility ownFighterArmorActuallyReturnedToHand",
         "window ownYellAfterOwnArmorReturnedFromEquippedToHand"
       ],
@@ -18772,11 +18741,8 @@
       "catalogId": "DDB-WPN-PPR-002",
       "name": "Envelope Edge",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "discard option origin, destination, reason",
-        "discard target source"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onHit"
@@ -18805,7 +18771,7 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "bottomDeck option origin, choice",
+        "bottomDeck option choice",
         "eligibility ownStrikeActualHPLossEquals1AndSourceFighterConscious",
         "window ownYellAfterOwnHit"
       ],
@@ -18836,7 +18802,7 @@
       "status": "blocked",
       "blockers": [
         "condition previousHadStatus",
-        "discard option origin, cardType",
+        "discard option cardType",
         "inspect option origin",
         "inspect remainder deckTopControllerOrder",
         "optionalCostedUse option snapshotBeforePayment"
@@ -18871,10 +18837,8 @@
       "catalogId": "DDB-CON-CORE-002",
       "name": "Banana Peel",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "applyStatus option speed, characterDEF, minimumCharacterDEF, reorderInitiative"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -18985,10 +18949,8 @@
       "catalogId": "DDB-CON-CORE-006",
       "name": "Caffeinated Mochi",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "applyStatus option speed, futureInitiateDraws, refreshSpentDraw, removeCancelsUnusedDraw, restoreTempo, reorderInitiative"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -19070,11 +19032,8 @@
       "catalogId": "DDB-CON-CORE-009",
       "name": "Toner Confetti Cannon",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "applyStatus option cancelPlay, affectsBonusFocus",
-        "applyStatus option honor, damage, healingPenalty"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -19226,7 +19185,6 @@
       "type": "Consumable",
       "status": "blocked",
       "blockers": [
-        "applyStatus option speed, nextAttack, tear, respectReapplicationLock",
         "condition canNewlyApplyStatus",
         "conditional option playRequirement"
       ],
@@ -19258,10 +19216,8 @@
       "catalogId": "DDB-CON-CORE-015",
       "name": "Emergency Bus Fare",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "applyStatus option speed, futureInitiateDraws, refreshSpentDraw, removeCancelsUnusedDraw, restoreTempo, reorderInitiative"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -19318,10 +19274,8 @@
       "catalogId": "DDB-CON-CORE-018",
       "name": "Leaking Energy Gel",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "applyStatus option honor, damage, healingPenalty"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -19351,7 +19305,6 @@
       "type": "Consumable",
       "status": "blocked",
       "blockers": [
-        "applyStatus option futureHonorTicks, refresh, onApply",
         "condition preparedNextAttackFirstHit",
         "duration nextAttackThisTurnFirstStrike",
         "duration thisTurnOnly",
@@ -19460,7 +19413,6 @@
       "type": "Consumable",
       "status": "blocked",
       "blockers": [
-        "applyStatus option speed, characterDEF, minimumCharacterDEF, reorderInitiative",
         "choice shape",
         "condition costPaid"
       ],
@@ -19555,7 +19507,7 @@
       "type": "Consumable",
       "status": "blocked",
       "blockers": [
-        "applyStatus option honor, damage, healingPenalty, snapshot",
+        "applyStatus option snapshot",
         "choice operation returnDiscardToHand",
         "condition statusCountIncreased"
       ],
@@ -19676,7 +19628,6 @@
       "type": "Consumable",
       "status": "blocked",
       "blockers": [
-        "applyStatus option speed, nextAttack, tear, respectReapplicationLock",
         "choice operation bindMarketOfferAndFighter",
         "condition purchasedBoundOfferThisAscend",
         "duration thisAscend"
@@ -19706,10 +19657,8 @@
       "catalogId": "DDB-CON-CORE-031",
       "name": "Laminated Pep Talk",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "applyStatus option speed, nextAttack, tear, respectReapplicationLock"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -19742,7 +19691,6 @@
       "type": "Consumable",
       "status": "blocked",
       "blockers": [
-        "applyStatus option speed, futureInitiateDraws, refreshSpentDraw, removeCancelsUnusedDraw, restoreTempo, reorderInitiative",
         "condition paidCardCount",
         "condition paidCardTypesDistinct",
         "discard amount",
@@ -19783,7 +19731,6 @@
       "blockers": [
         "action chooseZone",
         "applyStatus Stapled without a printed zone",
-        "applyStatus option escape",
         "choice operation revealHandDefenseAsCost"
       ],
       "needs": {
@@ -19812,10 +19759,8 @@
       "catalogId": "DDB-CON-CORE-034",
       "name": "Manager-Approved Trail Mix",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "applyStatus option cancelPlay, affectsBonusFocus"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -19907,7 +19852,6 @@
       "type": "Consumable",
       "status": "blocked",
       "blockers": [
-        "applyStatus option honor, damage, healingPenalty",
         "choice operation prepareNextUnarmedAgainstChosenFighter",
         "condition boundPreparedAttackFirstHit",
         "condition boundPreparedAttackHadNoHit",
@@ -19941,10 +19885,8 @@
       "catalogId": "DDB-CON-CORE-038",
       "name": "Night-Shift Noodles",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "applyStatus option futureHonorTicks, refresh, onApply"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -19976,7 +19918,6 @@
       "type": "Consumable",
       "status": "blocked",
       "blockers": [
-        "applyStatus option cancelPlay, affectsBonusFocus",
         "condition actualAttackCardsPlayedThisTurn"
       ],
       "needs": {
@@ -20007,10 +19948,8 @@
       "catalogId": "DDB-CON-CORE-040",
       "name": "Overtime Espresso",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "applyStatus option speed, futureInitiateDraws, refreshSpentDraw, removeCancelsUnusedDraw, restoreTempo, reorderInitiative"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -20063,8 +20002,6 @@
       "type": "Consumable",
       "status": "blocked",
       "blockers": [
-        "applyStatus option consume, guardPenalty",
-        "applyStatus option futureHonorTicks, refresh, onApply",
         "duration nextAttackThisTurnFirstStrike"
       ],
       "needs": {
@@ -20096,7 +20033,6 @@
       "type": "Consumable",
       "status": "blocked",
       "blockers": [
-        "applyStatus option honor, damage, healingPenalty",
         "choice shape",
         "condition chosenMode",
         "condition statusActuallyRemoved"
@@ -20167,7 +20103,6 @@
       "blockers": [
         "action chooseZone",
         "applyStatus Stapled without a printed zone",
-        "applyStatus option escape",
         "condition previousHadStatus"
       ],
       "needs": {
@@ -20297,7 +20232,6 @@
       "type": "Consumable",
       "status": "blocked",
       "blockers": [
-        "applyStatus option consume, guardPenalty",
         "bottomDeck amount",
         "bottomDeck from dummyCards",
         "choice operation takeRevealedIntoHand",
@@ -20336,7 +20270,6 @@
       "type": "Consumable",
       "status": "blocked",
       "blockers": [
-        "applyStatus option futureHonorTicks, refresh, onApply",
         "duration nextAttackAgainstBoundFighterThisTurnFirstStrike",
         "modifyAttackPower option consumeOn, bindTarget"
       ],
@@ -20535,7 +20468,6 @@
       "type": "Consumable",
       "status": "blocked",
       "blockers": [
-        "applyStatus option speed, characterDEF, minimumCharacterDEF, reorderInitiative",
         "removeStatus option preserveRemainingCounter"
       ],
       "needs": {
@@ -20638,7 +20570,6 @@
       "type": "Consumable",
       "status": "blocked",
       "blockers": [
-        "applyStatus option consume, guardPenalty",
         "condition statusActuallyRemoved",
         "removeStatus option bindRemovedCount"
       ],

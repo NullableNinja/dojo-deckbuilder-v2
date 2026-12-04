@@ -17,7 +17,7 @@ export const PENDING = Object.freeze({ pending: true });
 const ZONES = ["High", "Mid", "Low"];
 const FIGHTER_TARGETS = new Set(["self", "opponent"]);
 const OP_KEYS = new Set(["trigger", "action", "target", "amount", "status", "conditions", "limit", "options", "then", "else", "duration", "id", "nativeEffect"]);
-const OP_DURATIONS = new Set(["thisStrike", "thisAttack", "firstStrike", "currentStrike"]);
+const OP_DURATIONS = new Set(["thisStrike", "thisAttack", "firstStrike", "currentStrike", "afterThisStrike"]);
 const TRIGGERS = new Set(["onPlay", "onHit", "onBlock", "afterResolve", "onEquip", "onInitiate", "onHide", "onAttackDeclared", "onDefenseDeclared", "passive", "activate"]);
 const NATIVE = new Set(["core.draw", "core.heal", "core.gainFocus", "combat.modifyAttackPower", "combat.modifyGuard", "combat.piercing", "combat.preventDamage", "core.discard"]);
 
@@ -151,16 +151,32 @@ const ELIGIBILITY = {
   noOwnAttackCardPlayedThisYell: (run) => !run.host.attackedThisTurn(run.actorId),
 };
 
+/** Gear events (optionalGearUse) as windows. */
+const GEAR_EVENTS = {
+  ownYell: WINDOWS.ownYell,
+  afterPlayedDefenseBlocksStrike: (run) => defending(run) && run.ctx.damage === 0 && Boolean(run.ctx.defenseCard),
+  afterOwnAttackStrikeActualHPLoss: (run) => hit(run),
+  ownHideBeforeCleanup: (run) => run.host.isActive(run.actorId) && run.host.phase() === "Hide",
+};
+
 /** May this optional use be offered now? */
 export function optionalUseOpen(run, op) {
   const options = op.options ?? {};
+  if (options.kind === "optionalGearUse") return Boolean(GEAR_EVENTS[options.event]?.(run));
   return Boolean(WINDOWS[options.window]?.(run)) && (options.eligibility === undefined || Boolean(ELIGIBILITY[options.eligibility]?.(run)));
 }
 
 // ---------- Inspection ----------
 
 const only = (options, allowed) => Object.keys(options ?? {}).filter((field) => !allowed.includes(field));
-const DESCRIPTIVE_STATUS_OPTIONS = ["obeyContractLifecycle", "statusDefinition", "definition", "contract", "cap", "expiry", "expires", "effect"];
+// Options that restate the authoring contract's own status rules (caps, ticks, expiry, what each status does). The
+// status service implements the contract, so a restatement adds nothing to run; a different rule would be a
+// different field and blocks the card.
+const DESCRIPTIVE_STATUS_OPTIONS = ["obeyContractLifecycle", "statusDefinition", "definition", "contract", "cap", "expiry", "expires", "effect",
+  "speed", "futureInitiateDraws", "refreshSpentDraw", "removeCancelsUnusedDraw", "restoreTempo", "reorderInitiative", "characterDEF", "minimumCharacterDEF",
+  "honor", "damage", "healingPenalty", "futureHonorTicks", "onApply", "refresh", "nextAttack", "respectReapplicationLock", "tear", "consume", "guardPenalty",
+  "escape", "affectsBonusFocus", "cancelPlay", "printedOwnTurnGainOnly", "actualAttackCardPlayOnly", "grantsZonePermission", "honorTicks",
+  "refreshSharedTickCounter", "removesLaminateWithoutTear", "targetFighter"];
 const CARD_FILTER_FIELDS = ["type"];
 
 /** Allowed option fields per action; a function returns extra reasons for values it cannot run. */
@@ -171,6 +187,8 @@ const ACTION_RULES = {
     if (!Number.isInteger(op.amount) || op.amount < 1) reasons.push("applyStatus amount");
     if (!FIGHTER_TARGETS.has(op.target ?? "self")) reasons.push(`applyStatus target ${op.target}`);
     if (op.status === "Stapled" && !ZONES.includes(op.options?.zone ?? op.options?.recordedZone)) reasons.push("applyStatus Stapled without a printed zone");
+    if (op.options?.targetFighter !== undefined && !(op.options.targetFighter === "recordedTarget" && op.target === "opponent")) reasons.push(`applyStatus targetFighter ${op.options.targetFighter}`);
+    if (op.options?.cancelPlay === true || op.options?.restoreTempo === true || op.options?.reorderInitiative === true || op.options?.refreshSpentDraw === true) reasons.push("applyStatus rule beyond the contract");
   },
   removeStatus: (op, reasons) => {
     const extra = only(op.options, ["requireExact", "explicitRemovalNoTearBonus", "noTearBonus", "explicitRemoval", "noTearDamage", "upTo", "cancelPendingDraw"]);
@@ -250,6 +268,13 @@ const ACTION_RULES = {
       if (handler === "paperfu.armorContribution" && (!Array.isArray(op.options.zones) || op.options.zones.some((zone) => !ZONES.includes(zone)))) reasons.push("armor contribution zones");
       return;
     }
+    if (op.options?.kind === "optionalGearUse") {
+      const extra = only(op.options, ["kind", "event", "window", "optional", "sourceMustBeEquipped", "wearerMustBeActive", "requireReady", "costs", "atomic", "preflightTargetsCostsAndLimit", "consumeLimitOnCommitOnly", "qualifyingNaturalWear", "trigger", "period", "requireOwnYell"]);
+      if (extra.length) reasons.push(`optionalGearUse option ${extra.join(", ")}`);
+      if (!GEAR_EVENTS[op.options.event]) reasons.push(`gear event ${op.options.event}`);
+      for (const cost of op.options.costs ?? []) inspectOp(cost, reasons, { cost: true });
+      return;
+    }
     if (handler === "paperfu.optionalCostedUse") {
       const extra = only(op.options, ["handler", "optional", "costs", "validateAllCostsBeforePayment", "reserveLimitAtCommit", "window", "eligibility"]);
       if (extra.length) reasons.push(`optionalCostedUse option ${extra.join(", ")}`);
@@ -276,7 +301,13 @@ const ACTION_RULES = {
 };
 
 function cardMove(op, reasons, action) {
-  const extra = only(op.options, ["from", "controllerChooses", "otherThanSource", "excludeSource", "filter", "mandatory", "ifAble", "upToAvailable", "cost", "role", "preflight", "order"]);
+  // Discarding the source item itself (a printed cost): its own shape.
+  if (action === "discard" && op.target === "source") {
+    if (only(op.options, ["origin", "destination", "reason"]).length || (op.options?.destination && op.options.destination !== "ownerDiscard")) reasons.push("discard source shape");
+    return;
+  }
+  if (op.options?.origin !== undefined && op.options.origin !== "hand") reasons.push(`${action} origin ${op.options.origin}`);
+  const extra = only(op.options, ["from", "origin", "controllerChooses", "otherThanSource", "excludeSource", "filter", "mandatory", "ifAble", "upToAvailable", "cost", "role", "preflight", "order"]);
   if (extra.length) reasons.push(`${action} option ${extra.join(", ")}`);
   if (!["hand", undefined].includes(op.options?.from)) reasons.push(`${action} from ${op.options?.from}`);
   if (only(op.options?.filter, CARD_FILTER_FIELDS).length) reasons.push(`${action} filter ${only(op.options.filter, CARD_FILTER_FIELDS).join(", ")}`);
@@ -304,6 +335,7 @@ function inspectOp(op, reasons, { cost = false } = {}) {
   if (extra.length) reasons.push(`operation field ${extra.join(", ")}`);
   if (op.trigger !== undefined && !TRIGGERS.has(op.trigger)) reasons.push(`trigger ${op.trigger}`);
   if (op.duration !== undefined && !OP_DURATIONS.has(op.duration)) reasons.push(`duration ${op.duration}`);
+  if (op.duration === "afterThisStrike" && op.action !== "applyStatus") reasons.push(`duration afterThisStrike on ${op.action}`);
   if (op.nativeEffect !== undefined && !NATIVE.has(op.nativeEffect)) reasons.push(`native effect ${op.nativeEffect}`);
   if (op.options?.nativeEffect !== undefined && typeof op.options.nativeEffect === "string" && !NATIVE.has(op.options.nativeEffect)) reasons.push(`native effect ${op.options.nativeEffect}`);
   if (op.options && !Array.isArray(op.options) && typeof op.options.resolver === "string" && op.action !== "choice" && op.action !== "conditional") { reasons.push(`resolver ${op.options.resolver}`); return; }
@@ -343,7 +375,7 @@ function handCandidates(run, op) {
 function payable(run, op) {
   const amount = op.amount ?? 1;
   switch (op.action) {
-    case "discard": case "bottomDeck": return handCandidates(run, op).length >= amount;
+    case "discard": case "bottomDeck": return op.target === "source" ? run.host.sourceReady(run) || run.host.sourceInPlay(run) : handCandidates(run, op).length >= amount;
     case "exhaustSource": return run.host.sourceReady(run);
     case "loseHP": return run.host.hp(targetId(run, op.target)) > amount;
     case "destroyJunk": return run.host.cards(run.actorId, op.options?.from ?? "hand").some((card) => card.designType === "Junk" || card.subtype === "Junk");
@@ -434,9 +466,12 @@ function step(run, task, queue) {
     }
     case "choice": {
       if (op.options?.operation === "returnSourceToSupply") { host.returnSourceToSupply(run); break; }
-      if (op.options?.handler === "paperfu.optionalCostedUse") {
+      if (op.options?.handler === "paperfu.optionalCostedUse" || op.options?.kind === "optionalGearUse") {
         const costs = op.options.costs ?? [];
-        if (!optionalUseOpen(run, op) || !costs.every((cost) => payable(run, cost))) return null;
+        // The window is judged when the use is offered; a resumed answer keeps that judgement (task.opened).
+        if (!task.opened && !optionalUseOpen(run, op)) return null;
+        task.opened = true;
+        if (!costs.every((cost) => payable(run, cost))) return null;
         // An activation is already the decision; any other window asks first.
         if (run.trigger !== "activate") {
           const picked = ask(run, task, { kind: "option", actorId: run.actorId, prompt: "Use it?", options: [{ index: 0, label: "Use it" }, { index: 1, label: "Not now" }] });
@@ -447,7 +482,9 @@ function step(run, task, queue) {
         return null;
       }
       if (!Array.isArray(op.options)) { host.contribution(run, op); return null; }
-      const available = choiceOptions(run, op);
+      // The options on offer are fixed when the choice is asked, so a resumed answer means the same option.
+      const available = task.offered ? task.offered.map((index) => ({ index, option: op.options[index] })) : choiceOptions(run, op);
+      task.offered = available.map(({ index }) => index);
       if (!available.length) return null;
       const picked = available.length === 1 ? 0 : ask(run, task, { kind: "option", actorId: run.actorId, prompt: "Choose one", options: available.map(({ index, option }) => ({ index, label: option.label })) });
       if (picked === PENDING) return PENDING;
@@ -456,7 +493,12 @@ function step(run, task, queue) {
       after([...work.map((child) => ({ t: "op", op: child, checked: true })), ...(op.limit && work.length ? [{ t: "spend", op }] : [])]);
       return null;
     }
-    case "applyStatus": host.applyStatus(run, targetId(run, op.target), op.status, amount, { zone: op.options?.zone ?? op.options?.recordedZone ?? null }); break;
+    case "applyStatus": {
+      const apply = () => host.applyStatus(run, targetId(run, op.target), op.status, amount, { zone: op.options?.zone ?? op.options?.recordedZone ?? null });
+      // "After this strike": during an Attack the status waits for the strike to resolve.
+      if (op.duration === "afterThisStrike" && run.ctx.attackCard) host.afterStrike(run, apply); else apply();
+      break;
+    }
     case "removeStatus": host.removeStatus(run, targetId(run, op.target), op.status, op.amount ?? "all"); break;
     case "draw": host.draw(run.actorId, amount); break;
     case "gainFocus": host.gainFocus(run, amount, { printed: Boolean(op.options?.printed) }); break;
@@ -469,6 +511,7 @@ function step(run, task, queue) {
     case "exhaustSource": if (!host.exhaustSource(run)) return null; break;
     case "destroySource": host.destroySource(run); break;
     case "discard": case "bottomDeck": {
+      if (op.action === "discard" && op.target === "source") { host.discardSource(run); break; }
       const candidates = handCandidates(run, op);
       const count = Math.min(amount, candidates.length);
       if (!count) break;

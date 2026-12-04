@@ -223,3 +223,33 @@ test("seeded Second Printing matches finish legally and repeat exactly", () => {
     assert.equal(JSON.stringify(first.events), JSON.stringify(second.events), `seed ${seed} repeats`);
   }
 });
+
+test("Phase 4 wave 1: a status applied after this strike waits for the strike to resolve", () => {
+  const game = newGame();
+  const me = toYell(game); const them = game.opponentOf(me);
+  them.def = 0;
+  const knee = give(game, me.id, "DDB-ATK-CORE-012");
+  const before = game.events.length;
+  attack(game, knee);
+  const events = game.events.slice(before);
+  const strike = events.findIndex((event) => event.type === "attack");
+  const staple = events.findIndex((event) => event.type === "status" && event.status === "Stapled" && event.kind === "applied");
+  assert.ok(strike >= 0 && staple > strike, "Stapled lands after the attack resolves");
+  assert.equal(game.statusStacks(them, "Stapled"), 1);
+});
+
+test("Phase 4 wave 1: an optional use on a Hit asks first, then pays by discarding the item itself", () => {
+  const game = newGame();
+  const me = toYell(game); const them = game.opponentOf(me);
+  them.def = 0;
+  const mug = game.cardInstance(data.byId.get("DDB-WPN-CORE-006"));
+  me.equipment.push(mug); me.played.push(mug);
+  const jab = give(game, me.id, "DDB-ATK-CORE-012");
+  assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: jab.instanceId }));
+  for (let guard = 0; game.pendingChoice && game.pendingChoice.kind !== "sp-program" && guard < 10; guard += 1) game.resolveChoice({ optionId: game.pendingChoice.options.some((option) => option.id === "pass") ? "pass" : game.pendingChoice.options[0].id });
+  assert.equal(game.pendingChoice?.kind, "sp-program", "the Mid Hit offers the Mug");
+  assert.deepEqual(game.pendingChoice.options.map((option) => option.label), ["Use it", "Not now"]);
+  assert.ok(game.resolveChoice({ optionId: "option:0" }));
+  assert.ok(me.discard.includes(mug) && !me.equipment.includes(mug), "the Mug is discarded as the cost");
+  assert.equal(game.statusStacks(them, "Paper Cut"), 2);
+});

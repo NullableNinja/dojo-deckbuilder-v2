@@ -189,11 +189,13 @@ export class SecondPrintingGame extends Game {
     this.spEmit(events);
     if (hpLoss) this.loseHp(attacker, hpLoss, "Paper Cut");
     const previous = this.sp().attack;
-    this.sp().attack = { powerPenalty, defenseCard: options.defenseCard ?? null, bonus: 0, absorbed: 0 };
+    this.sp().attack = { powerPenalty, defenseCard: options.defenseCard ?? null, bonus: 0, absorbed: 0, after: [] };
     const deniedBefore = stacksOf(this.sp().ledger, attacker.id, "Denied");
     try {
       const result = super.resolveAttack(attacker, defender, card, options);
       this.noteStatusDamage(result);
+      // Effects that wait for the strike ("after this strike") land now, in the order they were made.
+      for (const effect of this.sp().attack.after.splice(0)) effect();
       if (deniedBefore && !options.reversal && attacker.id === this.activePlayer && focus(card) > 0) {
         const { reduction, events: denied } = printedFocusGain(this.sp().ledger, this.statusRules, attacker.id, focus(card), true);
         if (reduction) { attacker.focus = Math.max(0, attacker.focus - reduction); this.telemetry.focusGenerated -= reduction; this.spEmit(denied); }
@@ -275,7 +277,7 @@ export class SecondPrintingGame extends Game {
   /** Program equipment with an own-Yell activation can be used during Yell, once ready. */
   yellActivations(player) {
     if (this.phase !== "Yell" || player.id !== this.activePlayer || this.pendingChoice) return [];
-    return player.equipment.filter((card) => !this.equipmentIsExhausted(player, card) && this.program(card)?.some((op) => op.trigger === "activate" && op.options?.window === "ownYell"))
+    return player.equipment.filter((card) => !this.equipmentIsExhausted(player, card) && this.program(card)?.some((op) => op.trigger === "activate" && (op.options?.window === "ownYell" || (op.options?.kind === "optionalGearUse" && op.options.event === "ownYell"))))
       .map((card) => ({ type: "activate-equipment", playerId: player.id, cardId: card.instanceId }));
   }
   getLegalActions(playerId = this.activePlayer) {
@@ -419,6 +421,9 @@ export class SecondPrintingGame extends Game {
       useLimit: (key) => { game.sp().usage[key] = (game.sp().usage[key] ?? 0) + 1; },
       cards: (id, zone) => seat(id)?.[zone] ?? [],
       attackedThisTurn: (id) => Boolean(seat(id)?.turnStats?.attacked),
+      afterStrike: (run, effect) => { if (game.sp().attack) game.sp().attack.after.push(effect); else effect(); },
+      sourceInPlay: (run) => { const card = game.findInstance(seat(run.actorId), run.sourceId); return Boolean(card && (seat(run.actorId).equipment.includes(card) || seat(run.actorId).played.includes(card))); },
+      discardSource: (run) => { const player = seat(run.actorId); const card = game.findInstance(player, run.sourceId); if (card) { player.equipment = player.equipment.filter((entry) => entry !== card); game.discardCard(player, card); } },
       returnSourceToSupply: (run) => { const player = seat(run.actorId); const card = game.findInstance(player, run.sourceId); if (card && player.played.includes(card)) game.returnToBox(player, card); },
       sourceReady: (run) => { const card = game.findInstance(seat(run.actorId), run.sourceId); return Boolean(card && seat(run.actorId).equipment.includes(card) && !game.equipmentIsExhausted(seat(run.actorId), card)); },
       choose: (run, request) => {
