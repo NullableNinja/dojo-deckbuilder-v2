@@ -2184,6 +2184,106 @@
       "retained": false
     },
     {
+      "catalogId": "DDB-KAT-CORE-035",
+      "name": "Lost-Property Exchange Stance",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-035__art-v3.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-035.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-035.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-035__lost-property-exchange-stance__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-036",
+      "name": "Mall Demonstration Waiver",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-036__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-036.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-036.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-036__mall-demonstration-waiver__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-037",
+      "name": "Margin-of-Error Insurance",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-037__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-037.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-037.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-037__margin-of-error-insurance__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-038",
+      "name": "Mirror the Overflowing Inbox",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-038__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-038.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-038.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-038__mirror-the-overflowing-inbox__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-039",
+      "name": "Morning-Shift Waste Sorting",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-039__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-039.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-039.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-039__morning-shift-waste-sorting__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-040",
+      "name": "Persistent Knocking Stance",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-040__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-040.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-040.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-040__persistent-knocking-stance__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-041",
+      "name": "Off-Peak Enlightenment",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-041__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-041.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-041.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-041__off-peak-enlightenment__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-042",
+      "name": "One More Time From the Top",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-042__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-042.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-042.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-042__one-more-time-from-the-top__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-043",
+      "name": "Parking-Lot Physics Seminar",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-043__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-043.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-043.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-043__parking-lot-physics-seminar__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-044",
+      "name": "Pinan: Advance Deposit",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-044__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-044.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-044.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-044__pinan-advance-deposit__new.png",
+      "retained": false
+    },
+    {
       "catalogId": "DDB-WPN-CORE-001",
       "name": "Desktop Guillotine",
       "category": "Weapon",

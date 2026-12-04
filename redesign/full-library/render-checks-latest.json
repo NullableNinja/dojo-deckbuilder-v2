@@ -2,160 +2,160 @@
   "pass": true,
   "rendered": [
     {
-      "id": "DDB-KAT-CORE-025",
+      "id": "DDB-KAT-CORE-035",
       "category": "Kata",
       "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-025__first-drawer-best-drawer__new.png",
+        "file": "output/rebuilt/DDB-KAT-CORE-035__lost-property-exchange-stance__new.png",
         "width": 1146,
         "height": 1572,
-        "artHeight": 211.875
+        "artHeight": 180.953125
       },
       "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-025__comparison.png",
+        "file": "output/comparisons/DDB-KAT-CORE-035__comparison.png",
         "width": 1668,
         "height": 1288,
-        "artHeight": 211.875
+        "artHeight": 180.953125
       }
     },
     {
-      "id": "DDB-KAT-CORE-026",
+      "id": "DDB-KAT-CORE-036",
       "category": "Kata",
       "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-026__beginner-s-zoning-permit__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 201.859375
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-026__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 201.859375
-      }
-    },
-    {
-      "id": "DDB-KAT-CORE-027",
-      "category": "Kata",
-      "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-027__peaceful-retirement-of-the-fist__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 190.96875
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-027__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 190.96875
-      }
-    },
-    {
-      "id": "DDB-KAT-CORE-028",
-      "category": "Kata",
-      "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-028__the-patient-in-tray__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 207.28125
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-028__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 207.28125
-      }
-    },
-    {
-      "id": "DDB-KAT-CORE-029",
-      "category": "Kata",
-      "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-029__skylight-filing-method__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 211.875
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-029__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 211.875
-      }
-    },
-    {
-      "id": "DDB-KAT-CORE-030",
-      "category": "Kata",
-      "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-030__where-did-i-park-my-gear__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 211.875
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-030__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 211.875
-      }
-    },
-    {
-      "id": "DDB-KAT-CORE-031",
-      "category": "Kata",
-      "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-031__bad-habit-buyback-scheme__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 211.875
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-031__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 211.875
-      }
-    },
-    {
-      "id": "DDB-KAT-CORE-032",
-      "category": "Kata",
-      "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-032__look-up-file-down__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 197.265625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-032__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 197.265625
-      }
-    },
-    {
-      "id": "DDB-KAT-CORE-033",
-      "category": "Kata",
-      "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-033__ledger-line-footwork__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 207.28125
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-033__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 207.28125
-      }
-    },
-    {
-      "id": "DDB-KAT-CORE-034",
-      "category": "Kata",
-      "front": {
-        "file": "output/rebuilt/DDB-KAT-CORE-034__please-remain-on-this-screen__new.png",
+        "file": "output/rebuilt/DDB-KAT-CORE-036__mall-demonstration-waiver__new.png",
         "width": 1146,
         "height": 1572,
         "artHeight": 228.609375
       },
       "comparison": {
-        "file": "output/comparisons/DDB-KAT-CORE-034__comparison.png",
+        "file": "output/comparisons/DDB-KAT-CORE-036__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 228.609375
+      }
+    },
+    {
+      "id": "DDB-KAT-CORE-037",
+      "category": "Kata",
+      "front": {
+        "file": "output/rebuilt/DDB-KAT-CORE-037__margin-of-error-insurance__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 201.859375
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-KAT-CORE-037__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 201.859375
+      }
+    },
+    {
+      "id": "DDB-KAT-CORE-038",
+      "category": "Kata",
+      "front": {
+        "file": "output/rebuilt/DDB-KAT-CORE-038__mirror-the-overflowing-inbox__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 190.96875
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-KAT-CORE-038__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 190.96875
+      }
+    },
+    {
+      "id": "DDB-KAT-CORE-039",
+      "category": "Kata",
+      "front": {
+        "file": "output/rebuilt/DDB-KAT-CORE-039__morning-shift-waste-sorting__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 211.875
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-KAT-CORE-039__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 211.875
+      }
+    },
+    {
+      "id": "DDB-KAT-CORE-040",
+      "category": "Kata",
+      "front": {
+        "file": "output/rebuilt/DDB-KAT-CORE-040__persistent-knocking-stance__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 201.859375
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-KAT-CORE-040__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 201.859375
+      }
+    },
+    {
+      "id": "DDB-KAT-CORE-041",
+      "category": "Kata",
+      "front": {
+        "file": "output/rebuilt/DDB-KAT-CORE-041__off-peak-enlightenment__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 245.34375
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-KAT-CORE-041__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 245.34375
+      }
+    },
+    {
+      "id": "DDB-KAT-CORE-042",
+      "category": "Kata",
+      "front": {
+        "file": "output/rebuilt/DDB-KAT-CORE-042__one-more-time-from-the-top__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 228.609375
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-KAT-CORE-042__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 228.609375
+      }
+    },
+    {
+      "id": "DDB-KAT-CORE-043",
+      "category": "Kata",
+      "front": {
+        "file": "output/rebuilt/DDB-KAT-CORE-043__parking-lot-physics-seminar__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 201.859375
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-KAT-CORE-043__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 201.859375
+      }
+    },
+    {
+      "id": "DDB-KAT-CORE-044",
+      "category": "Kata",
+      "front": {
+        "file": "output/rebuilt/DDB-KAT-CORE-044__pinan-advance-deposit__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 228.609375
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-KAT-CORE-044__comparison.png",
         "width": 1668,
         "height": 1288,
         "artHeight": 228.609375

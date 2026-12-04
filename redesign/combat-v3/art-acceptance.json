@@ -877,6 +877,126 @@
       "inspection": "Viewed: object-only ivory/slate-teal monitor containing a physical folded-paper carousel, two separate extra output sheets, one sheet returning to the top slot and a separate fresh-hand packet. Rust physical knob, tactile layer shadows and clean alpha; no digital UI, people, text or broad stage.",
       "method": "included image_gen reference edit",
       "provenance": "redesign/full-library/art/ddb-kat-core-034__art-v2.json"
+    },
+    "DDB-KAT-CORE-035": {
+      "artFile": "ddb-kat-core-035__art-v3.png",
+      "modelArtIdentity": "b4cc80e5761482a1433c42eb2d4b483ff9593c93689c4ce94d34895aff6d8c89",
+      "rawSha256": "0bc872e6b7172afb3b9082fa1cb899e64ad68552cd23a041a26fd0b094036f9c",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against v2 and the approved Alice identity: face, iris/white eyes, costume, stance and staff arm preserved. The other arm now has one clearly connected teal sleeve and ivory cuff crossing the waist to the gadget on the front counter lip. Exactly two arms/hands and legs, no ghost hand inside the cubby, clean alpha and matching paper/felt.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-035__art-v3.json"
+    },
+    "DDB-KAT-CORE-036": {
+      "artFile": "ddb-kat-core-036__art-v2.png",
+      "modelArtIdentity": "6d2c9953c08a04b7a1577130678d1da4103368fd43b92eb2954365dd8e88fd85",
+      "rawSha256": "aab7b9ea471c16499b64bd0bca01b206beb20d1b3f1018c5df11eaef1b575eb9",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against Bob's master: adult angular face/eyes, costume and complete bow with two arms/two legs retained. Exactly three distinct demonstration forms, two fresh sheets and one rejected blank permit on a tiny functional cardboard plinth. Matching paper/felt, clean alpha, no words, extra figures or anatomy errors.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-036__art-v2.json"
+    },
+    "DDB-KAT-CORE-037": {
+      "artFile": "ddb-kat-core-037__art-v2.png",
+      "modelArtIdentity": "fd77b6b1cb9578e9ab3692cc353b23dda5118a4bba5276e64fdd1ab68a75d3df",
+      "rawSha256": "194703eebea84eb5b2c4e097a9ba2329614aec136d7ae1dff30a84934bfb79c5",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed: object-only insurance folder unfolds around one complete caster leg, one padded bumper and two separate translucent buffer folds. One brass fee disk is in the clasp. Exact tactile palette and localized shadows; clean alpha, no text, meters, people or cropped furniture.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-037__art-v2.json"
+    },
+    "DDB-KAT-CORE-038": {
+      "artFile": "ddb-kat-core-038__art-v2.png",
+      "modelArtIdentity": "ab334e55ca687af8829b5ac2e4d45e98a3cb4606466f9d876e3a15fda05c51d0",
+      "rawSha256": "fc9bd1f4c6fb66814c0ac70c0062b1378fe68f66b3e50de246fcf05718808ac2",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against both approved identities: adult Alice outside the standing paper mirror with one nearly empty tray; adult Bob appears only inside it with overflowing papers. Exactly three distinct sheets bridge the gap. Human faces/eyes, costumes and visible anatomy match; no duplicate figure, text, broad stage or haze.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-038__art-v2.json"
+    },
+    "DDB-KAT-CORE-039": {
+      "artFile": "ddb-kat-core-039__art-v2.png",
+      "modelArtIdentity": "6a6de93da5cc7a0c3d07afbd0a812b39f66fa0149eee9e9d65d389990158c82a",
+      "rawSha256": "39b772e02bb6aade159338694fbd39efccb0d44d4f881c0aa29a2ea740f14ffd",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed: adult Bob's face/eyes, costume and complete anatomy match the master. Two fresh sheets remain in one hand; one ink-stained Junk form is discarded, one ink bead reaches a plain paper target stack and one brass alternative reward waits. No shredder/destruction, electricity, text, extra figure or limbs.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-039__art-v2.json"
+    },
+    "DDB-KAT-CORE-040": {
+      "artFile": "ddb-kat-core-040__art-v2.png",
+      "modelArtIdentity": "d2057129f24554bac12821f6d9f1672b05820fc21a30dd7264dd417be787bc6e",
+      "rawSha256": "02b9f22bc0f601b8fbfda7201790d280982320e4e0ff72e219d52282d1e34279",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against Alice/dummy reference: exact adult face/eyes, hair, costume, stance and two connected arms preserved. One hand's two padded knuckles tap closed fortress doors; exactly two small paper curls escape the seam and one fresh sheet waits in the tray. Same dummy face/support foot, no body damage, words or broad stage.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-040__art-v2.json"
+    },
+    "DDB-KAT-CORE-041": {
+      "artFile": "ddb-kat-core-041__art-v2.png",
+      "modelArtIdentity": "d82a6879619c6f5f493b54df53edc9441a7be14c206b5bcd5ee364e0e71dcd3b",
+      "rawSha256": "40c0bfbaba14017b2a01b14480e0fed26114ecb308a719eb50cb22fd32dfc9c0",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed: exact adult faceless paper form in a complete two-arm/two-crossed-leg meditation pose on a narrow functional ruler platform. Two blank tickets, two brass disks and an unnumbered stopped paper clock express the alternative reward. Matching material, clean alpha, no human face, text or broad display mat.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-041__art-v2.json"
+    },
+    "DDB-KAT-CORE-042": {
+      "artFile": "ddb-kat-core-042__art-v2.png",
+      "modelArtIdentity": "7efa328c6f3730ecc336de764b730e8e15c58d0aa0d6154613e312b828e42d4b",
+      "rawSha256": "97004ccb2fb0088333d291daa96889948f9cd6badd0f52258cbc1310375dc5a0",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against Bob's master: adult angular face/iris eyes, serious expression, gi and complete two-arm/two-leg stance match. One padded rehearsal cue is lifted from the out-tray while one heavy folder is pushed beneath the tall stack; blank music stand gives the conductor joke. Alpha inspection found zero opaque pixels on the top edge, so the cue is not solidly clipped. No text, extra limb, people or stage.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-042__art-v2.json"
+    },
+    "DDB-KAT-CORE-043": {
+      "artFile": "ddb-kat-core-043__art-v2.png",
+      "modelArtIdentity": "4363586c473bcd536c0c0f5b74a94e77dfed87899626a93cdf60961e56642c3c",
+      "rawSha256": "c059ef0b20d42ebd63225f243c76488832bdda9c245075f9c912665223b0221a",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against Alice/dummy references: one adult Alice with two arms and two legs in a cautious padded counter-kick, correct face/iris eyes/costume. Same square dummy on caster base crosses one small spill between two cones. Two claim sheets and one cushion show the alternatives. Clean alpha, no injuries, extra figures/limbs or broad stage.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-043__art-v2.json"
+    },
+    "DDB-KAT-CORE-044": {
+      "artFile": "ddb-kat-core-044__art-v2.png",
+      "modelArtIdentity": "332f2e311880b3d9232629842098948566d07c5c601457ba2be715e58260d52b",
+      "rawSha256": "5ec8ac99f4f27de6aaf7aff521cdfb8b4dfe3218d61c3af3da36f9314754b2f8",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed: exact adult faceless paper form advancing with two connected arms/hands and two legs. One envelope goes onto the top of the stack, two brass disks enter the low tray and one future sheet waits in a distinct raised delivery tray. Folded materials and colors match; no face, text, extra papers or stage.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-044__art-v2.json"
     }
   },
   "rejectedStyleExamples": {
