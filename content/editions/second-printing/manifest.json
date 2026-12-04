@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "edition": "second-printing",
+  "source": "redesign/combat-v3/published-models.json",
+  "sha256": "84a30bee77b52092e4eeecbcb5e2e397d66f3aa35f7fc111ecaa96f345cdaa91",
+  "counts": {
+    "cards": 646,
+    "programs": 589,
+    "customResolvers": 188
+  },
+  "vocabulary": {
+    "triggers": [
+      "onPlay",
+      "onHit",
+      "onBlock",
+      "afterResolve",
+      "onEquip",
+      "onInitiate",
+      "onHide",
+      "onAttackDeclared",
+      "onDefenseDeclared",
+      "passive",
+      "activate"
+    ],
+    "actions": [
+      "applyStatus",
+      "removeStatus",
+      "draw",
+      "discard",
+      "gainFocus",
+      "heal",
+      "loseHP",
+      "modifyAttackPower",
+      "modifyGuard",
+      "modifySpeed",
+      "piercing",
+      "grantFlow",
+      "chooseZone",
+      "repeatStrike",
+      "repair",
+      "damageDurability",
+      "exhaustSource",
+      "destroySource",
+      "bottomDeck",
+      "destroyJunk",
+      "inspect",
+      "choice",
+      "conditional"
+    ],
+    "targets": [
+      "self",
+      "opponent",
+      "source",
+      "chosenEquipment"
+    ],
+    "statuses": [
+      "Ink Blot",
+      "Scorch",
+      "Laminate",
+      "Stapled",
+      "Denied",
+      "Paper Cut",
+      "Wet Floor",
+      "Barrier",
+      "Rush Order",
+      "Crumpled"
+    ]
+  }
+}

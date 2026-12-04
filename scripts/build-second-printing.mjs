@@ -1,0 +1,165 @@
+// Second Printing, Phase 2: builds the edition pack from the combat-v3 card models and reports what the engine can
+// run. Reads redesign/combat-v3/published-models.json (all 646 redesigned cards) and writes
+// content/editions/second-printing/:
+//   cards.json     the cards in the engine's catalog shape (types, costs, stats, rules, art references)
+//   effects.json   each card's effect program by catalog ID, exactly as authored
+//   coverage.json  per card: runs, or what blocks it; per type totals; the custom resolvers grouped by shape
+//   manifest.json  source hash, counts, vocabulary
+// It fails on anything the authoring contract does not allow (unknown trigger, action, target or status) and on
+// duplicate IDs, so a bad batch never reaches the game.  Run: node scripts/build-second-printing.mjs [--check]
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { EFFECT_CAPABILITIES } from "../engine/effect-capabilities.mjs";
+
+const SOURCE = "redesign/combat-v3/published-models.json";
+const CONTRACT = "redesign/combat-v3/authoring-contract.json";
+const OUT = "content/editions/second-printing";
+const checkOnly = process.argv.includes("--check");
+
+const sourceText = readFileSync(SOURCE, "utf8");
+const models = JSON.parse(sourceText).models;
+const contract = JSON.parse(readFileSync(CONTRACT, "utf8"));
+const vocabulary = { triggers: new Set(contract.effectProgram.triggers), actions: new Set(contract.effectProgram.actions), targets: new Set(contract.effectProgram.targets), statuses: new Set(Object.keys(contract.statuses)) };
+
+// Redesigned types onto the engine's cardType / subtype pairs (app/data/cards.json).
+const TYPES = {
+  Attack: ["Technique", "Attack"], Defense: ["Technique", "Defense"], Kata: ["Technique", "Kata"],
+  Consumable: ["Item", "Consumable"], Weapon: ["Item", "Weapon"], Armor: ["Item", "Defense Equipment"], Gear: ["Item", "Gear"], "Reaction Item": ["Item", "Reaction Item"],
+  "Learned Combo": ["Combo", "Learned Combo"], Location: ["Location", "Location"], Fighter: ["Character", "Fighter"],
+  "Boss Attack": ["Boss", "Boss Attack"], "Boss Defense": ["Boss", "Boss Defense"], "Boss Profile": ["Boss", "Boss Profile"], "Boss Stage": ["Boss", "Boss Stage"], "Boss Technique": ["Boss", "Boss Technique"],
+  Junk: ["Starter", "Junk"],
+};
+// Rail labels onto the engine's stat names.
+const STAT = { "ATK BONUS": "Attack Bonus", "ARMOR DEF": "Guard", "Armor DEF": "Guard", HANDS: "Hands", SLOT: "Slot", Slot: "Slot", QUALITY: "Quality", Quality: "Quality", Intensity: "Intensity", Exit: "Exit", MOMENTUM: "Momentum", WINDOW: "Window", Window: "Window", "Play limit": "Play limit", Disposal: "Disposal", HP: "HP", ATK: "ATK", DEF: "DEF", SPEED: "Speed", Speed: "Speed", "ATK / DEF": "ATK / DEF", "Reduce damage": "Reduce damage", Guard: "Guard", "HP Solo / Co-op": "HP Solo / Co-op", "Boss ATK+": "Boss ATK+" };
+const SKIP_RAIL = new Set(["BUY", "Power", "Zone"]);
+
+const errors = [];
+const extensions = {};
+const fail = (id, message) => errors.push(`${id}: ${message}`);
+
+/** Everything a program asks of the engine, and anything outside the contract. */
+function requirements(model) {
+  const need = { triggers: new Set(), actions: new Set(), targets: new Set(), statuses: new Set(), conditions: new Set(), resolvers: new Set() };
+  const walk = (node) => {
+    if (Array.isArray(node)) { node.forEach(walk); return; }
+    if (!node || typeof node !== "object") return;
+    if (typeof node.trigger === "string") { need.triggers.add(node.trigger); if (!vocabulary.triggers.has(node.trigger)) fail(model.sourceCatalogId, `unknown trigger ${node.trigger}`); }
+    if (typeof node.action === "string") { need.actions.add(node.action); if (!vocabulary.actions.has(node.action)) fail(model.sourceCatalogId, `unknown action ${node.action}`); }
+    // Targets outside the contract are not build errors: they block the card and are listed for the authors to ratify.
+    if (typeof node.target === "string") { need.targets.add(node.target); if (!vocabulary.targets.has(node.target)) (extensions[node.target] ??= []).push(model.sourceCatalogId); }
+    if (typeof node.status === "string") { need.statuses.add(node.status); if (!vocabulary.statuses.has(node.status)) fail(model.sourceCatalogId, `unknown status ${node.status}`); }
+    if (typeof node.kind === "string" && (node.operator !== undefined || node.value !== undefined || node.status !== undefined || node.amount !== undefined || node.target !== undefined)) need.conditions.add(node.kind);
+    if (node.options && typeof node.options === "object" && typeof node.options.resolver === "string") need.resolvers.add(node.options.resolver);
+    for (const value of Object.values(node)) walk(value);
+  };
+  walk(model.effectProgram);
+  return need;
+}
+
+function stats(model) {
+  const out = {};
+  if (model.power !== undefined && model.power !== null) out["Attack Power"] = String(model.power);
+  if (model.guard !== undefined && model.guard !== null) out.Guard = String(model.guard);
+  for (const entry of [...(model.rail ?? []), ...(model.fullRail ?? [])]) {
+    if (SKIP_RAIL.has(entry.label)) continue;
+    // Only labels the engine knows become stats; card-face summaries ("Apply", "Clear"...) stay in the rail for display.
+    const name = STAT[entry.label];
+    if (name && out[name] === undefined) out[name] = String(entry.value);
+  }
+  return out;
+}
+
+const seenIds = new Set(), seenCatalog = new Set();
+const cards = [], effects = {}, perCard = [];
+const caps = Object.fromEntries(Object.entries(EFFECT_CAPABILITIES).map(([key, list]) => [key, new Set(list)]));
+for (const model of models) {
+  const catalogId = model.sourceCatalogId;
+  if (seenIds.has(model.id)) fail(model.id, "duplicate model id"); seenIds.add(model.id);
+  if (seenCatalog.has(catalogId)) fail(catalogId, "duplicate catalog id"); seenCatalog.add(catalogId);
+  const type = TYPES[model.type];
+  if (!type) { fail(catalogId, `unmapped type ${model.type}`); continue; }
+  cards.push({
+    catalogId, id: model.id, name: model.name, cardType: type[0], subtype: type[1], designType: model.type,
+    fpCost: model.cost ?? null, focusValue: model.focus ?? null, zone: model.zone ?? null, timing: model.timing ?? null,
+    stats: stats(model), rail: [...(model.rail ?? model.fullRail ?? [])].map(({ label, value, role }) => ({ label, value, role })), tags: model.tags ?? [], archetypes: model.archetypes ?? [],
+    triggerLabel: model.triggerLabel ?? null, limitLabel: model.limitLabel ?? null,
+    rulesText: model.rules ?? "", reminder: model.reminder ?? null, flavorText: model.flavor ?? null,
+    decision: model.decision ?? null, weakness: model.weakness ?? null, ruling: model.ruling ?? null, example: model.example ?? null,
+    art: { file: model.artFile ?? null, castIds: model.artCastIds ?? [], mode: model.artMode ?? null, needsRevision: Boolean(model.artNeedsRevision) },
+    ...(model.type === "Learned Combo" ? { combo: { requirements: model.requirements ?? null, sequenceRequired: model.sequenceRequired ?? null, activationWindow: model.activationWindow ?? null, activationMomentum: model.activationMomentum ?? null, activationFocus: model.activationFocus ?? null, comboMode: model.comboMode ?? null } } : {}),
+    edition: "second-printing",
+  });
+  const program = Array.isArray(model.effectProgram) && model.effectProgram.length ? model.effectProgram : null;
+  if (program) effects[catalogId] = program;
+  const need = requirements(model);
+  const blockers = Object.entries(need).flatMap(([kind, set]) => [...set].filter((item) => !caps[kind].has(item)).map((item) => `${kind.slice(0, -1)} ${item}`));
+  const status = model.type === "Fighter" ? "locked" : !program ? "unprogrammed" : blockers.length ? "blocked" : "runs";
+  perCard.push({ catalogId, name: model.name, type: model.type, status, blockers, needs: Object.fromEntries(Object.entries(need).map(([kind, set]) => [kind, [...set].sort()])) });
+}
+
+// The custom resolvers grouped by shape (a first pass by name, to plan Phase 4; each group is reviewed before coding).
+const SHAPES = [
+  ["zone and target permissions", /zone|Zone|target|Target|Fighters?\b|opposing/],
+  ["equipment choices", /Equipment|Armor|Gear|Weapon|equip|Equip/],
+  ["deck, hand and selection", /select|Select|reveal|Reveal|search|Search|Top|top|Hand|hand|deck|Deck|discard|Discard|reserve|Reserve|bottom|Bottom/],
+  ["strikes and attacks", /Strike|strike|Attack|attack|repeat|Repeat|copy|Copy|Reversal|reversal/],
+  ["damage and protection", /Damage|damage|HP|Block|block|Defense|defense|Guard|guard|Barrier/],
+  ["counters, records and economy", /count|Count|record|Record|Focus|focus|Momentum|momentum|Tempo|tempo|cost|Cost/],
+];
+const resolverCards = new Map();
+for (const card of perCard) for (const resolver of card.needs.resolvers) resolverCards.set(resolver, [...(resolverCards.get(resolver) ?? []), card.catalogId]);
+const shapes = {};
+for (const [resolver, ids] of [...resolverCards].sort((a, b) => a[0].localeCompare(b[0]))) {
+  const shape = SHAPES.find(([, pattern]) => pattern.test(resolver))?.[0] ?? "other";
+  (shapes[shape] ??= []).push({ resolver, cards: ids });
+}
+
+const byType = {};
+for (const card of perCard) { const entry = byType[card.type] ??= { total: 0, runs: 0, blocked: 0, unprogrammed: 0, locked: 0 }; entry.total += 1; entry[card.status] += 1; }
+const totals = perCard.reduce((sum, card) => { sum[card.status] += 1; return sum; }, { runs: 0, blocked: 0, unprogrammed: 0, locked: 0 });
+// What would unblock the most cards next: each missing piece and how many blocked cards need it.
+const demand = {};
+for (const card of perCard.filter((entry) => entry.status === "blocked")) for (const blocker of card.blockers) demand[blocker] = (demand[blocker] ?? 0) + 1;
+const nextMostWanted = Object.entries(demand).sort((a, b) => b[1] - a[1]).slice(0, 40).map(([piece, cardsBlocked]) => ({ piece, cardsBlocked }));
+
+if (errors.length) { console.error(`Second Printing build failed:\n  ${errors.join("\n  ")}`); process.exit(1); }
+const sha256 = createHash("sha256").update(sourceText).digest("hex");
+const summary = `Second Printing: ${cards.length} cards, ${Object.keys(effects).length} programs. Runs ${totals.runs}, blocked ${totals.blocked}, unprogrammed ${totals.unprogrammed}, fighters locked ${totals.locked}. ${resolverCards.size} custom resolvers in ${Object.keys(shapes).length} shapes. Source ${sha256.slice(0, 12)}.`;
+if (checkOnly) { console.log(summary); process.exit(0); }
+mkdirSync(OUT, { recursive: true });
+const write = (name, value) => writeFileSync(`${OUT}/${name}`, `${JSON.stringify(value, null, name === "coverage.json" || name === "manifest.json" ? 2 : 0)}\n`);
+write("cards.json", { schemaVersion: 1, edition: "second-printing", cards });
+write("effects.json", { schemaVersion: 1, edition: "second-printing", programs: effects });
+write("coverage.json", { schemaVersion: 1, totals, byType, nextMostWanted, contractExtensions: Object.entries(extensions).map(([target, ids]) => ({ kind: "target", name: target, cards: [...new Set(ids)] })), resolverShapes: shapes, cards: perCard });
+write("manifest.json", { schemaVersion: 1, edition: "second-printing", source: SOURCE, sha256, counts: { cards: cards.length, programs: Object.keys(effects).length, customResolvers: resolverCards.size }, vocabulary: { triggers: [...vocabulary.triggers], actions: [...vocabulary.actions], targets: [...vocabulary.targets], statuses: [...vocabulary.statuses] } });
+// A readable summary next to the JSON, for people following along.
+const table = (rows, head) => [`| ${head.join(" | ")} |`, `|${head.map(() => "---").join("|")}|`, ...rows.map((row) => `| ${row.join(" | ")} |`)].join("\n");
+writeFileSync(`${OUT}/COVERAGE.md`, [
+  "# Second Printing coverage",
+  "",
+  "Generated by `node scripts/build-second-printing.mjs` from `redesign/combat-v3/published-models.json`. Do not edit by hand.",
+  "",
+  "A card **runs** when the engine can execute every piece of its effect program (`engine/effect-capabilities.mjs`). Only cards that run can enter the Second Printing Market (docs/second-printing-plan.md).",
+  "",
+  `**${totals.runs} run · ${totals.blocked} blocked · ${totals.unprogrammed} not yet programmed · ${totals.locked} fighters locked to their existing abilities** (of ${cards.length}).`,
+  "",
+  "## By card type",
+  "",
+  table(Object.entries(byType).sort((a, b) => b[1].total - a[1].total).map(([type, entry]) => [type, entry.total, entry.runs, entry.blocked, entry.unprogrammed, entry.locked]), ["Type", "Cards", "Runs", "Blocked", "Unprogrammed", "Locked"]),
+  "",
+  "## What to build next",
+  "",
+  "Each missing engine piece and how many blocked cards need it.",
+  "",
+  table(nextMostWanted.slice(0, 25).map(({ piece, cardsBlocked }) => [`\`${piece}\``, cardsBlocked]), ["Engine piece", "Cards waiting"]),
+  "",
+  "## Custom resolvers by shape (first pass, by name)",
+  "",
+  table(Object.entries(shapes).sort((a, b) => b[1].length - a[1].length).map(([shape, list]) => [shape, list.length, list.reduce((sum, entry) => sum + entry.cards.length, 0)]), ["Shape", "Resolvers", "Card uses"]),
+  "",
+  "## Outside the authoring contract",
+  "",
+  Object.keys(extensions).length ? table(Object.entries(extensions).map(([name, ids]) => [`target \`${name}\``, [...new Set(ids)].join(", ")]), ["Item", "Cards"]) + "\n\nThese need the authors to ratify them (add them to the contract) or rewrite the cards." : "Nothing.",
+  "",
+].join("\n"));
+console.log(summary);
