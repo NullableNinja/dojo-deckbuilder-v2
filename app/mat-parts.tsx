@@ -5,6 +5,7 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import type { Impact } from "./hit-feedback";
 import { artistUrl, fighterIllustrationUrl } from "./card-art";
+import { CardFace, type FaceCard } from "./card-face";
 import type { EngineCard } from "./clash-engine.ts";
 import type { EngineAction, EngineGame, EnginePending, EngineSeat } from "./engine-session.ts";
 import { statusLabels, type MatPhase, type PreviewLine, type PreviewTone } from "./mat-view.ts";
@@ -218,4 +219,14 @@ export function useHpTrail(percent: number) {
     if (percent < before) { setHurt((value) => value + 1); const timer = window.setTimeout(() => setTrail(percent), 520); return () => window.clearTimeout(timer); }
   }, [percent]);
   return { trail: Math.max(trail, percent), healed, hurt };
+}
+
+/** A Second Printing card: drawn as its digital face (its art file is the illustration alone, not a printed card). */
+export const isDigitalCard = (card: EngineCard) => (card as { edition?: string }).edition === "second-printing" && Boolean((card as { designType?: string }).designType);
+
+/** A card as the mat shows it: the digital face for Second Printing, the printed card image for the First Printing. */
+export function CardPicture({ card, lazy = true }: { card: EngineCard; lazy?: boolean }) {
+  if (isDigitalCard(card)) return <CardFace card={card as unknown as FaceCard} size="sm" stampKey={`SP:${card.catalogId}`} />;
+  const art = artistUrl(card as MatCard);
+  return art ? <img src={art} alt="" loading={lazy ? "lazy" : undefined} decoding="async" draggable={false} /> : <NativeCardArt card={card as MatCard} />;
 }

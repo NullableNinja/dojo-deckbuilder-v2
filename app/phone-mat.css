@@ -61,19 +61,19 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .phone-mat .pm-ring .ffa-ring-title { margin-bottom: 4px; overflow: hidden; font-size: 10px; white-space: nowrap; text-overflow: ellipsis; }
 
 /* ---------- Fighter strips ---------- */
-.phone-mat .pm-hud { position: relative; z-index: 4; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 6px var(--pm-gutter); background: var(--pf-surface-raised); border-block: 1px solid var(--pf-line-strong); }
+.phone-mat .pm-hud { position: relative; z-index: 4; display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 4px var(--pm-gutter); background: var(--pf-surface-raised); border-block: 1px solid var(--pf-line-strong); }
 .phone-mat .pm-hud--ai { box-shadow: 0 3px 0 var(--pf-line); }
 .phone-mat .pm-hud--player { box-shadow: 0 -3px 0 var(--pf-line); }
-.phone-mat .pm-hud-portrait { position: relative; width: 52px; height: 52px; padding: 0; overflow: hidden; background: var(--pf-stage); border: 2px solid var(--pf-ink); border-radius: 4px 14px 4px 4px; cursor: pointer; }
+.phone-mat .pm-hud-portrait { position: relative; width: 46px; height: 46px; padding: 0; overflow: hidden; background: var(--pf-stage); border: 2px solid var(--pf-ink); border-radius: 4px 14px 4px 4px; cursor: pointer; }
 .phone-mat .pm-hud--ai .pm-hud-portrait { border-radius: 14px 4px 4px 4px; }
 .phone-mat .pm-hud-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
 .phone-mat .pm-hud--ai .pm-hud-portrait img { transform: scaleX(-1); }
 .phone-mat .pm-belt { position: absolute; inset: auto 0 0; padding: 1px 0; color: var(--pm-dock-ink); background: color-mix(in srgb, var(--pf-ink-panel) 88%, transparent); font: 800 8px/1.1 var(--pf-mono); letter-spacing: .06em; text-align: center; text-transform: uppercase; }
-.phone-mat .pm-hud-main { display: grid; gap: 3px; min-width: 0; }
+.phone-mat .pm-hud-main { display: grid; gap: 2px; min-width: 0; }
 .phone-mat .pm-hud-name { display: flex; align-items: baseline; gap: 6px; min-width: 0; margin: 0; white-space: nowrap; }
 .phone-mat .pm-hud-name b { overflow: hidden; font: 400 16px/1.1 var(--pf-display); text-overflow: ellipsis; }
 .phone-mat .pm-hud-name small { overflow: hidden; color: var(--pf-muted); font-size: 11px; font-weight: 700; text-overflow: ellipsis; }
-.phone-mat .pm-hp { position: relative; height: 16px; overflow: hidden; background: var(--pf-surface-dim); border: 1.5px solid var(--pf-ink); border-radius: 2px; }
+.phone-mat .pm-hp { position: relative; height: 14px; overflow: hidden; background: var(--pf-surface-dim); border: 1.5px solid var(--pf-ink); border-radius: 2px; }
 .phone-mat .pm-hp i { position: absolute; inset: 0 auto 0 0; }
 .phone-mat .pm-hp-trail { background: var(--pf-floor-top); transition: width .6s ease-out; }
 .phone-mat .pm-hp-fill { background: var(--pf-health-high); transition: width .25s ease-out; }
@@ -128,6 +128,15 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .phone-mat .pm-fighter > button { width: 100%; height: 100%; padding: 0; background: none; border: 0; cursor: pointer; }
 .phone-mat .pm-fighter img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 6px 0 rgba(0, 0, 0, .28)); }
 .phone-mat .pm-fighter--ai img { transform: scaleX(-1); }
+/* Framed by the fighter's measured Ready Stance (app/sprite-frame.ts): same standing height and baseline for both. */
+.phone-mat .pm-fighter[data-framed] { container-type: size; }
+.phone-mat .pm-fighter[data-framed] > button { position: relative; overflow: visible; }
+.phone-mat .pm-fighter[data-framed] img:not([data-sprite="portrait"]) {
+  position: absolute; width: auto; max-width: none; object-fit: fill;
+  height: calc(var(--fx-h) * 100cqh);
+  top: calc(100cqh - var(--fx-bottom) * var(--fx-h) * 100cqh);
+  left: calc(50cqw - var(--fx-cx) * var(--fx-h) * var(--fx-aspect) * 100cqh);
+}
 .phone-mat .pm-fighter .hit-fx__number { font-size: 26px; }
 .phone-mat .pm-clash { position: absolute; z-index: 3; top: 18%; left: 50%; display: grid; justify-items: center; width: min(46%, 190px); translate: -50% 0; transition: translate .25s ease; }
 .phone-mat.has-stand .pm-clash { translate: -50% -14%; }
@@ -148,13 +157,6 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .phone-mat .pm-result small { color: var(--pf-ink-soft); font: 800 10px/1.2 var(--pf-mono); }
 .phone-mat .pm-clash.is-quiet { top: 30%; width: min(62%, 240px); }
 .phone-mat .pm-latest { margin: 0; padding: 7px 10px; color: var(--pf-ink); background: var(--pf-surface-raised); border-left: 4px solid var(--pf-brass); box-shadow: 2px 3px 0 var(--pf-stage-edge); font-size: 12px; font-weight: 600; line-height: 1.35; text-align: left; }
-.phone-mat .pm-preview { position: absolute; z-index: 5; bottom: 8px; left: 50%; display: grid; justify-items: center; max-width: calc(100% - 24px); margin: 0; padding: 5px 12px; translate: -50% 0; color: var(--pf-ink); background: var(--pf-surface-raised); border: 2px solid var(--pf-ink); border-radius: var(--pf-radius-small); box-shadow: 2px 3px 0 var(--pf-stage-edge); text-align: center; }
-.phone-mat .pm-preview i { position: absolute; top: 6px; left: 8px; font-style: normal; }
-.phone-mat .pm-preview b { padding-inline: 14px; font: 900 14px/1.2 var(--pf-mono); }
-.phone-mat .pm-preview small { color: var(--pf-ink-soft); font-size: 11px; font-weight: 700; }
-.phone-mat .pm-preview.qd-preview--hit, .phone-mat .pm-preview.qd-preview--lethal { border-color: var(--pf-action); }
-.phone-mat .pm-preview.qd-preview--lethal b, .phone-mat .pm-preview.qd-preview--lethal i { color: var(--pf-danger); }
-.phone-mat .pm-preview.qd-preview--stopped, .phone-mat .pm-preview.qd-preview--avoided { border-color: var(--pf-brass); }
 .phone-mat .pm-thinking { position: absolute; z-index: 6; top: 10px; right: 10px; display: inline-flex; align-items: center; gap: 3px; padding: 5px 9px; color: var(--pm-dock-ink); background: color-mix(in srgb, var(--pf-ink-panel) 86%, transparent); border-radius: 999px; font: 800 10px/1 var(--pf-mono); letter-spacing: .05em; }
 .phone-mat .pm-thinking i { width: 5px; height: 5px; background: currentColor; border-radius: 50%; animation: pm-dot 1s ease-in-out infinite; }
 .phone-mat .pm-thinking i:nth-child(2) { animation-delay: .15s; }
@@ -166,11 +168,10 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 
 /* ---------- Hand ---------- */
 .phone-mat .pm-hand { position: relative; z-index: 8; padding: 0 var(--pm-gutter); background: linear-gradient(var(--pf-canvas), var(--pf-canvas-deep)); }
-.phone-mat .pm-hand-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0; padding: 5px 2px 0; }
-.phone-mat .pm-hand-head b { overflow: hidden; font-size: 12px; font-weight: 800; white-space: nowrap; text-overflow: ellipsis; }
-.phone-mat .pm-hand-head span { display: inline-flex; align-items: center; gap: 4px; color: var(--pf-muted); font: 800 11px/1 var(--pf-mono); white-space: nowrap; }
-.phone-mat .pm-hand-head span i { margin-left: 4px; font-style: normal; }
-.phone-mat .pm-fan { position: relative; height: calc(var(--pm-card-w) * 1.4 + 22px); margin: 0; padding: 0; list-style: none; touch-action: pan-y; }
+.phone-mat .pm-piles { position: absolute; z-index: 2; top: 6px; right: var(--pm-gutter); display: flex; gap: 6px; margin: 0; }
+.phone-mat .pm-piles span { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; color: var(--pf-muted); background: var(--pf-surface-raised); border: 1px solid var(--pf-line); border-radius: 999px; font: 800 11px/1.3 var(--pf-mono); }
+.phone-mat .pm-piles i { font-style: normal; }
+.phone-mat .pm-fan { position: relative; height: calc(var(--pm-card-w) * 1.4 + 26px); margin: 0; padding: 0; list-style: none; touch-action: pan-y; }
 .phone-mat .pm-slot { position: absolute; bottom: 0; left: 50%; width: var(--pm-card-w); transform: translateX(calc(-50% + var(--x))) translateY(calc(var(--drop) + 6px)) rotate(var(--r)); transform-origin: 50% 100%; transition: transform .22s cubic-bezier(.2, .9, .3, 1.1), opacity .2s ease, filter .2s ease; }
 .phone-mat .pm-slot.is-playable { transform: translateX(calc(-50% + var(--x))) translateY(calc(var(--drop) - 6px)) rotate(var(--r)); }
 .phone-mat .pm-slot.is-unplayable { filter: saturate(.35) brightness(.84); }
@@ -200,6 +201,7 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .phone-mat .pm-stand-preview.qd-preview--lethal { border-color: var(--pf-danger); }
 .phone-mat .pm-stand-hint { margin: 0; padding: 4px 10px; color: var(--pm-dock-ink); background: var(--pf-ink-panel); border-radius: 999px; font: 800 11px/1.2 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
 .phone-mat .pm-swipe-arrow { display: inline-block; animation: pm-nudge 1.1s ease-in-out infinite; }
+.phone-mat .pm-stand-read { position: absolute; top: 34px; left: -16px; display: grid; place-items: center; min-width: 52px; height: 44px; padding: 0 10px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 2px solid var(--pf-ink); border-radius: 999px; font: 800 12px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
 .phone-mat .pm-stand-close { position: absolute; top: 34px; right: -16px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; color: var(--pm-dock-ink); background: var(--pf-ink-panel); border: 2px solid var(--pf-surface-raised); border-radius: 50%; font-size: 22px; line-height: 1; cursor: pointer; }
 .phone-mat .pm-stand.is-leaving { opacity: 0; transform: translate(-50%, -140%) rotate(-4deg) scale(.86); transition: transform .16s ease-in, opacity .16s ease-in; }
 

@@ -399,7 +399,8 @@
 .playtest-shell--engine .ascend-desk-footer .ascend-finish-confirm p b { color: #f2c65d; }
 
 /* The desk's rows size to their content so the step bar and the finish confirmation never overlap the body. */
-.playtest-shell--engine .ascend-desk-backdrop > .ascend-desk.ascend-desk--functional { grid-template-rows: auto auto minmax(0, 1fr) auto !important; }
+/* Header, station tabs, body, footer: the same four rows whether the desk is live or opened to look (inspection). */
+.playtest-shell--engine .ascend-desk-backdrop > .ascend-desk { grid-template-rows: auto auto minmax(0, 1fr) auto !important; }
 .playtest-shell--engine .ascend-desk-backdrop > .ascend-desk.ascend-desk--functional > .ascend-desk-header { min-height: 0; }
 .playtest-shell--engine .ascend-desk-backdrop > .ascend-desk.ascend-desk--functional > .ascend-desk-stations { grid-row: 2; }
 .playtest-shell--engine .ascend-desk-backdrop > .ascend-desk.ascend-desk--functional > .ascend-desk-footer { height: auto !important; min-height: 62px; max-height: none !important; }

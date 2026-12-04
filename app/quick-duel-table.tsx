@@ -41,7 +41,7 @@ import { SenseiReviewPanel } from "./sensei-review-ui";
 import { commentaryEnabled } from "./local-toggle";
 import { OrientationCoach, OrientationDiploma, useOrientation } from "./orientation-coach";
 import { playFoleyCues, setFoleySettings, useFoleySettings } from "./paper-foley";
-import { DockButton, useHpTrail, type DeskView, type Vfx, type VfxKind, NativeCardArt, OpponentRing, dockButtons, dockExtras, PHASE_WORD, PREVIEW_ICON, SeatContext, StatGlyph, actionHint, answerHint, bossTitle, cardKind, coachLine, dockLabel, handHeading, healthTier, hpBand, hpMood, hpText, previewClass, previewSentence, primaryAction, useSeats, zoneText, type MatCard } from "./mat-parts";
+import { CardPicture, isDigitalCard, DockButton, useHpTrail, type DeskView, type Vfx, type VfxKind, NativeCardArt, OpponentRing, dockButtons, dockExtras, PHASE_WORD, PREVIEW_ICON, SeatContext, StatGlyph, actionHint, answerHint, bossTitle, cardKind, coachLine, dockLabel, handHeading, healthTier, hpBand, hpMood, hpText, previewClass, previewSentence, primaryAction, useSeats, zoneText, type MatCard } from "./mat-parts";
 import { PhoneMat, usePhoneMat, type PhoneMatProps } from "./phone-mat";
 import "./quick-duel-hand.css";
 import "./hp-bar.css";
@@ -413,7 +413,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     {equipChoices && <div className="qd-choice" role="presentation"><section className="qd-choice__sheet tone-action" role="dialog" aria-modal="true" aria-labelledby="equip-choice-title" aria-describedby="equip-choice-prompt">
       <header className="qd-choice__head"><div><span className="qd-choice__eyebrow">Two Hands, no more</span><h2 id="equip-choice-title">Make room for {findInstance(game, equipChoices[0].cardId!)?.name}</h2><p id="equip-choice-prompt">Your Hands are full. Equipping this Weapon discards {equipChoices.length > 1 ? "the Weapon you choose" : "the Weapon below"} first.</p></div></header>
       <div className="qd-choice__options has-cards">{equipChoices.map((action, index) => { const replaced = (action.replaceCardIds ?? []).map((id) => findInstance(game, id)).filter(Boolean) as MatCard[]; return <button type="button" className="is-card" autoFocus={index === 0} key={(action.replaceCardIds ?? []).join("+") || index} onClick={() => { setEquipChoices(null); act(action); }}>
-        {replaced[0] && <span className="qd-choice__art"><img src={artistUrl(replaced[0]) ?? cardPlaceholderUrl} alt="" /></span>}
+        {replaced[0] && <span className="qd-choice__art"><CardPicture card={replaced[0]} lazy={false} /></span>}
         <span className="qd-choice__text"><span className="qd-choice__kind">Discard and equip</span><b>{replaced.map((card) => card.name).join(" + ") || "Weapon"}</b><small>Discarded to free its Hands</small></span>
       </button>; })}</div>
       <footer className="qd-choice__secondary"><button type="button" onClick={() => setEquipChoices(null)}>Keep my Weapons</button></footer>
@@ -421,7 +421,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     {lesson && !modalOpen && <OrientationCoach key={lesson.id} lesson={lesson} progress={orientation.progress} onDismiss={() => orientation.dismiss(lesson.id)} onSkip={orientation.skip} />}
     {dialogChoice && <ChoiceDialog game={game} pending={dialogChoice} zones={zonePreview.current} onChoose={choose} />}
     {logOpen && <div className="playtest-inspector-backdrop" onMouseDown={(event) => event.target === event.currentTarget && setLogOpen(false)}><section className="fight-log-dialog paper-stack" role="dialog" aria-modal="true" aria-labelledby="fight-log-title"><button className="modal-close" onClick={() => setLogOpen(false)} aria-label="Close fight log">×</button><span className="eyebrow">Department receipt</span><h2 id="fight-log-title">Fight log</h2><ol>{log.map((line, index) => <li key={`${index}-${line}`}>{line}</li>)}</ol><CommentaryTranscript lines={commentary} /></section></div>}
-    {inspected && <Suspense fallback={null}><CardInspector card={inspected as never} imageUrl={artistUrl(inspected) ?? cardPlaceholderUrl} saved={false} positionLabel="Quick Duel card" onToggleSaved={() => undefined} onClose={() => setInspected(null)} /></Suspense>}
+    {inspected && <Suspense fallback={null}><CardInspector card={inspected as never} imageUrl={artistUrl(inspected) ?? cardPlaceholderUrl} face={isDigitalCard(inspected) ? <CardPicture card={inspected} lazy={false} /> : undefined} saved={false} positionLabel="Quick Duel card" onToggleSaved={() => undefined} onClose={() => setInspected(null)} /></Suspense>}
   </main></SeatContext.Provider>;
 }
 
@@ -623,7 +623,6 @@ function HandFan({ cards, raised, idle, answering, heading, selectedId, enabled,
 }
 
 function HandCard({ card, offset, total, selected, playable, answer, hint, preview, onPress, onInspect }: { card: MatCard; offset: number; total: number; selected: boolean; playable: boolean; answer: boolean; hint?: string; preview: PreviewLine | null; onPress: () => void; onInspect: () => void }) {
-  const art = artistUrl(card);
   const kindLabel = String(card.details?.Type ?? card.subtype ?? card.cardType);
   const zone = card.zone && card.zone !== "—" ? card.zone : null;
   const focus = card.focusValue ?? card.details?.["Focus Value"];
@@ -634,7 +633,7 @@ function HandCard({ card, offset, total, selected, playable, answer, hint, previ
     <article className={`qd-hand-card qd-hand-card--${cardKind(card)}`} draggable={playable} onDragStart={(event) => beginCardDrag(event, card, playable)} data-card-id={card.id}>
       <button type="button" className="qd-hand-card-face" aria-disabled={!playable || undefined} aria-label={label} onClick={onPress}>
         <span className="qd-hand-card-tab" aria-hidden="true"><b>{action ?? kindLabel}</b>{zone && <i>{zone}</i>}{focus !== undefined && focus !== null && focus !== "—" && <em title="Focus value">{focus}</em>}</span>
-        <span className="qd-hand-card-art">{art ? <img src={art} alt="" loading="lazy" decoding="async" draggable={false} /> : <NativeCardArt card={card} />}</span>
+        <span className="qd-hand-card-art"><CardPicture card={card} /></span>
         {preview && <span className={`qd-hand-card-preview ${previewClass(preview)}`} aria-hidden="true">
           <b><i>{PREVIEW_ICON[preview.tone]}</i>{preview.whose === "opponent" ? "→ " : ""}{preview.headline}</b>
           {/* The numbers behind it read once the card stands up and zooms. */}
@@ -647,12 +646,11 @@ function HandCard({ card, offset, total, selected, playable, answer, hint, previ
 }
 
 function PlayCard({ card, selected, disabled, hint, onClick, onInspect, price }: { card: MatCard; selected?: boolean; disabled?: boolean; hint?: string; onClick?: () => void; onInspect: () => void; price?: string }) {
-  const art = artistUrl(card);
   const kind = cardKind(card);
   const canDrag = !disabled && Boolean(onClick);
   return <article className={`play-card play-card--${kind} ${selected ? "is-selected" : ""} ${disabled ? "is-disabled" : ""}`} draggable={canDrag} onDragStart={(event) => beginCardDrag(event, card, canDrag)} data-card-id={card.id}>
     <button className="play-card-main" disabled={disabled || !onClick} onClick={onClick} aria-label={`${hint ?? "Use"} ${card.name}`}>
-      <span className="play-card-art-window">{art ? <img src={art} alt="" loading="lazy" decoding="async" /> : <NativeCardArt card={card} />}</span>
+      <span className="play-card-art-window"><CardPicture card={card} /></span>
       <span className="play-card-kind">{hint && !disabled ? hint : card.subtype || card.cardType}</span>
       <span className="play-card-fallback"><b>{card.name}</b><small>{(card.rulesText ?? "No additional effect.").slice(0, 88)}</small><em>{card.catalogId}</em></span>
       <span className="play-card-meta"><b>{price ?? card.fpCost ?? "—"}<small> COST</small></b><strong>{card.focusValue ?? "—"}<small> FOCUS</small></strong><em>{card.zone ?? "—"} · {card.timing ?? "—"}</em></span>
@@ -703,7 +701,7 @@ function StageSlot({ card, side, label, onInspect }: { card: MatCard | null; sid
   return <div className={`clash-card-slot clash-card-slot--${side} ${card ? "is-occupied" : ""}`}>
     <span>{label}</span>
     {card ? <button type="button" onClick={() => onInspect(card)} aria-label={`Inspect ${card.name}`} key={card.instanceId ?? card.id}>
-      <span className="clash-card-art">{artistUrl(card) ? <img src={artistUrl(card)} alt="" /> : <NativeCardArt card={card} />}</span>
+      <span className="clash-card-art"><CardPicture card={card} lazy={false} /></span>
       <span className="clash-card-copy"><b>{card.name}</b><small>{card.subtype || card.cardType}{card.zone ? ` · ${card.zone}` : ""}</small></span>
     </button> : <div className="clash-card-empty"><i aria-hidden="true" /><small>Waiting</small></div>}
   </div>;
@@ -753,7 +751,7 @@ function Lane({ label, cards, onInspect }: { label: string; cards: EngineCard[];
   return <section className="mat-lane is-expanded" aria-label={`${label} cards currently on the Live Mat`}>
     <span className="mat-lane-toggle"><span>{label}</span><b>{cards.length ? `${cards.length} CARD${cards.length === 1 ? "" : "S"}` : "CLEAR"}</b></span>
     <div className="mat-lane-cards">{cards.length ? cards.map((card) => <button type="button" onClick={() => onInspect(card)} aria-label={`Inspect ${card.name} filing`} key={card.instanceId}>
-      <span className="mat-card-visual">{artistUrl(card) ? <img src={artistUrl(card)} alt="" /> : <NativeCardArt card={card} />}</span>
+      <span className="mat-card-visual"><CardPicture card={card} /></span>
       <span className="mat-card-copy"><b>{card.name}</b><small>{card.subtype || card.cardType}{card.zone ? ` · ${card.zone}` : ""}</small></span>
     </button>) : <p>No cards committed this turn.</p>}</div>
   </section>;
@@ -841,7 +839,7 @@ function ComboStation({ game, offer, learn, decline, onAct, onInspect }: { game:
   return <section className="ascend-combo combo-station" aria-label="Combo offer">
     <header><div><span className="eyebrow">One face-up offer · one attempt per turn</span><h3>{human.learnedCombos.length} of 2 Combos learned</h3></div><span className="combo-limit">{human.comboAttemptedThisTurn ? "Attempt filed" : "Ready"}</span></header>
     {offer ? <div className="combo-station-offer">
-      <button type="button" className="combo-station-card" onClick={() => onInspect(offer)} aria-label={`Inspect ${offer.name}`}><img src={art(offer)} alt={`${offer.name}, printed Combo card`} decoding="async" /><span>Inspect</span></button>
+      <button type="button" className="combo-station-card" onClick={() => onInspect(offer)} aria-label={`Inspect ${offer.name}`}>{isDigitalCard(offer) ? <CardPicture card={offer} /> : <img src={art(offer)} alt={`${offer.name}, printed Combo card`} decoding="async" />}<span>Inspect</span></button>
       <div className="combo-station-info">
         <span className="eyebrow">{offer.catalogId} · Combo</span>
         <h3>{offer.name}</h3>
@@ -964,7 +962,7 @@ function ChoiceDialog({ game, pending, zones, onChoose }: { game: EngineGame; pe
         <b aria-hidden="true">{ZONE_LETTER[option.id] ?? option.label[0]}</b><span>{option.label}</span>{damage && <small>{damage.amount} damage if unblocked</small>}{option.id === best && <em>Best zone</em>}<kbd aria-hidden="true">{key(option)}</kbd>
       </button>; })}</div>
         : <div className={`qd-choice__options${primary.some((option) => cardFor(option)) ? " has-cards" : ""}`}>{primary.map((option) => { const card = cardFor(option); return <button type="button" key={option.id} className={card ? "is-card" : "is-text"} onClick={() => onChoose(option.id)} aria-keyshortcuts={String(key(option))}>
-          {card && <span className="qd-choice__art"><img src={artistUrl(card as MatCard) ?? cardPlaceholderUrl} alt="" loading="lazy" /></span>}
+          {card && <span className="qd-choice__art"><CardPicture card={card} /></span>}
           <span className="qd-choice__text">{card && <span className="qd-choice__kind">{card.subtype || card.cardType}</span>}<b>{option.label}</b>{card?.rulesText && <small>{card.rulesText}</small>}</span>
           <kbd aria-hidden="true">{key(option)}</kbd>
         </button>; })}</div>}

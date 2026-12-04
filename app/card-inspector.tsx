@@ -82,6 +82,8 @@ export type CardInspectorProps = {
   provenance?: ReactNode;
   related?: ReactNode;
   stageOverlay?: ReactNode;
+  /** Drawn instead of the card image: a Second Printing card's digital face. */
+  face?: ReactNode;
 };
 
 const effectRegistry = cardEffectsJson as unknown as CardEffectRegistry;
@@ -380,6 +382,7 @@ function CardInspectorContent({
   provenance,
   related,
   stageOverlay,
+  face,
 }: CardInspectorProps) {
   const dialogRef = useInspectorDialog(onClose, { onPrevious, onNext, previousDisabled, nextDisabled });
   const freshlyFiled = useFiledStamp(card.catalogId, saved);
@@ -409,7 +412,7 @@ function CardInspectorContent({
         <section className="card-inspector-card-stage" aria-label={`${card.name} card image`}>
           <div className="card-inspector-card-wrap">
             <span className={`card-inspector-print${reveal ? " is-revealing" : ""}`} key={reveal ? card.catalogId : undefined}>
-              <img src={imageUrl} alt={card.name} decoding="async" />
+              {face ?? <img src={imageUrl} alt={card.name} decoding="async" />}
               {saved && <span className={`card-inspector-filed${freshlyFiled ? " is-fresh" : ""}`} aria-hidden="true">Filed<small>Dojo Binder</small></span>}
             </span>
             {stageOverlay}

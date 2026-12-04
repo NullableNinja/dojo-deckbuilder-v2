@@ -36,6 +36,8 @@ function engineCard(card) {
     deck: TECHNIQUES.has(card.subtype) ? "Technique Deck" : "Item Deck", fpCost: card.fpCost ?? 0, focusValue: card.focusValue ?? 0,
     zone: zone || "Any", timing: card.timing, tags: [...(card.tags ?? [])], stats, rulesText: card.rulesText, flavorText: card.flavorText,
     quality: card.stats?.Quality ?? null, edition: "second-printing",
+    // Presentation only (the digital card face): no rule reads these.
+    rail: card.rail ?? [], triggerLabel: card.triggerLabel ?? null, limitLabel: card.limitLabel ?? null, art: card.art ?? null,
   };
 }
 
