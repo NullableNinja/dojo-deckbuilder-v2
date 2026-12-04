@@ -1716,6 +1716,8 @@
   .playtest-vfx-cue,
   .playtest-vfx-banner {
     animation-name: ddb-vfx-reduced-fade !important;
+    /* Still: no pop or tilt, but keep the centring translate the positioning relies on. */
+    transform: translate(-50%, -50%) !important;
   }
 }
 

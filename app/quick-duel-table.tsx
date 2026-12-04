@@ -1,7 +1,7 @@
 // Quick Duel on the canonical engine. The engine owns every rule; this component renders its
 // state with the Paper-Fu mat, offers the human seat its legal actions and choices, and lets the
 // computer seat play through EngineSession. No rules live here.
-import { createContext, Suspense, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type DragEvent, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type DragEvent, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { lazyWithRetry } from "./lazy-with-retry";
 import { artistUrl, fighterIllustrationUrl, locationTheme, presentationSlug } from "./card-art";
 import { cardMotionDisabled } from "./card-motion";
@@ -9,7 +9,7 @@ import { SceneReveal } from "./scene-reveal";
 import { useCardMotion } from "./use-card-motion";
 import { clashCardByCatalogId, type EngineCard } from "./clash-engine.ts";
 import { EngineSession, newSeed, type SessionMode, type SessionSetup, type TableOptions, type EngineAction, type EngineGame, type EnginePending, type EngineSeat, type SavedSession } from "./engine-session.ts";
-import { choicePrompt, choiceTitle, fightLog, findInstance, incomingAttack, latestExchange, livePreviews, matPhase, reasonLabel, seatStats, statusLabels, type Exchange, type MatPhase, type PreviewLine, type PreviewTone } from "./mat-view.ts";
+import { choicePrompt, choiceTitle, fightLog, findInstance, incomingAttack, latestExchange, livePreviews, matPhase, reasonLabel, seatStats, statusLabels, type Exchange, type MatPhase, type PreviewLine } from "./mat-view.ts";
 import cardPlaceholderUrl from "./assets/art/card-placeholder-v2.webp";
 import { PayrollDialog, PayrollSlip } from "./career-payroll";
 import { LoadoutPanel } from "./loadout-panel";
@@ -41,6 +41,8 @@ import { SenseiReviewPanel } from "./sensei-review-ui";
 import { commentaryEnabled } from "./local-toggle";
 import { OrientationCoach, OrientationDiploma, useOrientation } from "./orientation-coach";
 import { playFoleyCues, setFoleySettings, useFoleySettings } from "./paper-foley";
+import { DockButton, useHpTrail, type DeskView, type Vfx, type VfxKind, NativeCardArt, OpponentRing, dockButtons, dockExtras, PHASE_WORD, PREVIEW_ICON, SeatContext, StatGlyph, actionHint, answerHint, bossTitle, cardKind, coachLine, dockLabel, handHeading, healthTier, hpBand, hpMood, hpText, previewClass, previewSentence, primaryAction, useSeats, zoneText, type MatCard } from "./mat-parts";
+import { PhoneMat, usePhoneMat, type PhoneMatProps } from "./phone-mat";
 import "./quick-duel-hand.css";
 import "./hp-bar.css";
 import "./ffa-ring.css";
@@ -48,10 +50,6 @@ import "./choice-dialog.css";
 
 const CardInspector = lazyWithRetry(() => import("./card-inspector").then((module) => ({ default: module.CardInspector })));
 
-type MatCard = EngineCard & { timing?: string | null; flavorText?: string | null; details?: Record<string, string | number> };
-type VfxKind = "attack" | "hit" | "block" | "ko" | "certified" | "promotion";
-type Vfx = { id: number; accent?: string; human?: VfxKind; computer?: VfxKind; screen?: "impact" | "scene"; cue: string; cueScale?: number; tone: "attack" | "damage" | "block" | "certified" | "promotion" | "summary"; announcement: string; promotion?: { side: "human" | "computer"; belt: string; previous: string }; impact?: Impact };
-type DeskView = "market" | "combo" | "belt";
 
 type TableProps = {
   session: EngineSession;
@@ -119,12 +117,6 @@ export default function QuickDuelMat({ start, startKey, rulesVersion, table, dif
   return <QuickDuelTable {...props} session={session} sessionKey={startKey} onSave={save} onExit={() => { clearSaved(); onExit(); }} />;
 }
 
-/**
- * Whose eyes the mat sees through. Seat 0 against the computer; in pass-and-play and postcard duels the seat
- * changes, so sub-components read it from context instead of assuming seat 0.
- */
-const SeatContext = createContext({ me: 0, them: 1 });
-const useSeats = () => useContext(SeatContext);
 /** How long the mat holds a promotion (the BELT UP! moment) before the Ascend desk returns. */
 const PROMOTION_CEREMONY_MS = 1900;
 const IMPACT_WORDS = [
@@ -133,11 +125,6 @@ const IMPACT_WORDS = [
   { min: 3, scale: 1.14, words: ["POW!", "THWAP!", "FILED!"] },
   { min: 1, scale: 1, words: ["BONK!", "BOP!", "TAP!"] },
 ];
-const PHASE_WORD: Record<MatPhase, string> = { "player-initiate": "INITIATE", "player-yell": "YELL", "player-ascend": "ASCEND", "defense-window": "REACTION", "reversal-window": "REVERSAL", "ai-ready": "OPPONENT" };
-const HAND_PRIORITY = ["play-attack", "play-card", "practice", "bad-habit-focus"];
-const num = (value: unknown) => Number.parseInt(String(value ?? 0), 10) || 0;
-const isAttackCard = (card: EngineCard) => num(card.stats?.["Attack Power"]) > 0;
-const isDefenseCard = (card: EngineCard) => num(card.stats?.Guard) > 0 && (card.subtype === "Defense" || (card as MatCard).details?.Type === "Defense");
 
 /** The engine-driven game mat. Exported for the experimental status-effects feature, which hosts it with the arena rule variant. */
 export function QuickDuelTable({ session, sessionKey, agentName, guided, motion, onSave, onExit, onRematch, seatOverlay, seatDecor: hostDecor, nudge, sprites, viewSeat = 0, opponentTitle, friendly, autoChoice, resultless }: TableProps) {
@@ -170,9 +157,12 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   const [sceneReveal, setSceneReveal] = useState<{ key: number; card: MatCard; previous: string | null; opening: boolean } | null>(null);
   const shellRef = useRef<HTMLElement>(null);
   const vfxSerial = useRef(0);
+  const vfxTimer = useRef<number | undefined>(undefined);
   const seenEvents = useRef(game.events.length);
   const seenLocation = useRef<string | null>(null);
   const reducedMotion = cardMotionDisabled(motion);
+  const layout = usePhoneMat();
+  const phone = layout.phone;
   const sound = useFoleySettings();
   const cosmetics = useEquipped();
   const wornTitle = titleName(cosmetics, economy.levelFor(careerStore.get().state?.merit ?? 0));
@@ -270,9 +260,11 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     if (!next) return;
     const id = ++vfxSerial.current;
     setVfx({ id, ...next });
-    const timer = window.setTimeout(() => setVfx((current) => current?.id === id ? null : current), next.promotion ? PROMOTION_CEREMONY_MS : 1100);
-    return () => window.clearTimeout(timer);
+    // The clear-up timer outlives later ticks: a move that brings no new effect must not leave this one up for good.
+    window.clearTimeout(vfxTimer.current);
+    vfxTimer.current = window.setTimeout(() => setVfx((current) => current?.id === id ? null : current), next.promotion ? PROMOTION_CEREMONY_MS : 1100);
   }, [tick]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => window.clearTimeout(vfxTimer.current), []);
 
   // The opening Location and every scene change take the stage once.
   useEffect(() => {
@@ -306,7 +298,6 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     if (handCardEnabled(card)) commitHandCard(card);
     else setSelectedId(null);
   };
-  const equipmentActions = legal.filter((action) => action.type === "activate-equipment");
   const currentLocation = game.currentLocation as MatCard | null;
   const coach = coachLine(game, phase, legal, selected, handChoice);
   // Live damage previews: what each playable Attack would do to the opponent, or each answer to you.
@@ -352,41 +343,47 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   const lesson = orientation.lesson;
 
   const selectedUse = selected && handCardEnabled(selected) ? selected : null;
-  const promoteAction = phase === "player-ascend" ? legal.find((action) => action.type === "promote") : undefined;
-  const recoverAction = phase === "player-ascend" ? legal.find((action) => action.type === "recover-training-stripe") : undefined;
-  const passLabel = handChoice ? (handChoice.kind === "defense" ? "Take the hit" : handChoice.kind === "reversal" ? "Decline Reversal" : "No Reaction") : null;
+  const dockState = { game, phase, human, legal, selected, selectedUse, handChoice, takeTheHit: previews.takeTheHit, act, choose, deskAct, commit: commitHandCard, deselect: () => setSelectedId(null), openDesk: (view: "market" | "belt") => setDeskView((current) => current ?? view), stripeHeal: () => stripeStatus(game, human, true).healHp, findCard: (id: string) => findInstance(game, id) };
+  const buttons = dockButtons(dockState);
+  const extras = dockExtras(dockState);
+  const phoneProps: PhoneMatProps = {
+    game, me: human, them: computer, phase, over, still: reducedMotion,
+    names: { me: agentName, meKicker: friendly ? undefined : wornTitle !== "Field Agent" ? wornTitle : undefined, them: computer.isBoss ? "Boss" : opponentTitle ?? (crowd ? "Target" : "Computer"), themKicker: opponentTitle ? "Opponent" : undefined },
+    crowd: { on: crowd, attacker: declared && declared.playerId !== HUMAN ? declared.playerId : null, target: setTargetPick },
+    hand: { cards: human.hand, selectedId, select: setSelectedId, enabled: handCardEnabled, hint: (card) => handChoice ? answerHint(handChoice) : actionHint(primaryAction(legal, card)), preview: (card) => card.instanceId && handCardEnabled(card) ? previews.byCard[card.instanceId] ?? null : null, play: commitHandCard, answering: handChoice?.kind ?? null, heading: handHeading(game, phase, handChoice, human) },
+    dock: { status: dockLabel(game, phase, selected, handChoice, HUMAN), buttons, extras, tags: legal.filter((action) => action.type === "tag").map((action) => ({ action, name: (human.roster?.[action.fighterIndex ?? 0]?.character as MatCard | undefined)?.name ?? "Teammate" })), tag: act },
+    arena: { incoming, exchange, latest: log[0] ?? null, coach: guided ? coach : null, takeTheHit: previews.takeTheHit, thinking: phase === "ai-ready" && !over ? (game.pendingChoice ? "Computer is deciding" : "Clipboard thinking") : null, vfx, location: currentLocation },
+    open: { inspect: setInspected, loadout: setLoadoutSeat, desk: setDeskView, log: () => setLogOpen(true), exit: onExit, tableLayout: () => layout.setLayout("table") },
+    sound: { on: sound.enabled, toggle: () => setFoleySettings({ enabled: !sound.enabled }) },
+  };
   const pill = !over && <nav className={`qd-action-pill pill-${phase}`} aria-label="Next legal action">
     <dl className="qd-hand-counters" aria-label="Hand counters"><div><dt>Deck</dt><dd>{human.deck.length}</dd></div><div><dt>Discard</dt><dd>{human.discard.length}</dd></div><div><dt>Attacks</dt><dd>{human.attackCount ?? 0}</dd></div><div><dt>Practice</dt><dd>{human.practiceUsed ? "Used" : "Ready"}</dd></div><div className="is-focus"><dt>Focus</dt><dd>{human.focus}</dd></div></dl>
     <p className="qd-action-pill-status"><span>{PHASE_WORD[phase]}</span><b>{dockLabel(game, phase, selected, handChoice, HUMAN)}</b></p>
-    <div className="qd-action-pill-buttons">
-      {selectedUse && <button type="button" className="qd-pill-primary" onClick={() => commitHandCard(selectedUse)}>{useLabel(selectedUse, handChoice, primaryAction(legal, selectedUse))}</button>}
-      {phase === "player-initiate" && pass && <button type="button" className={selectedUse ? "qd-pill-secondary" : "qd-pill-primary"} onClick={() => act(pass)}>Proceed to Yell →</button>}
-      {phase === "player-yell" && pass && <button type="button" className={selectedUse ? "qd-pill-secondary" : "qd-pill-primary"} onClick={() => act(pass)}>{selectedUse ? "Skip · Ascend" : "Proceed to Ascend →"}</button>}
-      {phase === "player-ascend" && <>{recoverAction && !promoteAction && <button type="button" className="qd-pill-secondary is-stripe" onClick={() => act(recoverAction)}>Spend Stripe · +{stripeStatus(game, human, true).healHp} HP</button>}{promoteAction && <button type="button" className="qd-pill-primary is-promote" onClick={() => deskAct(promoteAction)}>Promote to {game.definition.progression.belts[human.beltIndex + 1]?.name} Belt →</button>}<button type="button" className="qd-pill-secondary" onClick={() => setDeskView(deskView ?? (promoteAction ? "belt" : "market"))}>Ascend desk</button>{pass && <button type="button" className={selectedUse || promoteAction ? "qd-pill-secondary" : "qd-pill-primary"} onClick={() => act(pass)}>Finish turn → Hide</button>}</>}
-      {passLabel && <button type="button" className={`${selectedUse ? "qd-pill-secondary" : "qd-pill-primary"}${previews.takeTheHit ? " has-preview" : ""}`} onClick={() => choose("pass")}>{passLabel}{previews.takeTheHit && <small className={previewClass(previews.takeTheHit)}><i aria-hidden="true">{PREVIEW_ICON[previews.takeTheHit.tone]}</i>{previews.takeTheHit.headline}{previews.takeTheHit.hpAfter !== null ? ` → HP ${previews.takeTheHit.hpAfter}` : ""}</small>}</button>}
-      {selected && <button type="button" className="qd-pill-cancel" onClick={() => setSelectedId(null)} aria-label={`Put ${selected.name} back in your hand`} title="Put it back (Esc)">×</button>}
-    </div>
-    {handChoice && handChoice.options.some((option) => option.id.startsWith("activate:")) && <div className="qd-action-pill-extras" aria-label="Equipment you can use now">{handChoice.options.filter((option) => option.id.startsWith("activate:")).map((option) => { const item = findInstance(game, option.id.slice("activate:".length)); return <button type="button" onClick={() => choose(option.id)} key={option.id} title={item?.rulesText ?? undefined}><span>Equipment</span><b>{option.label}</b></button>; })}</div>}
-    {equipmentActions.length > 0 && <div className="qd-action-pill-extras" aria-label="Available Equipment actions">{equipmentActions.map((action) => { const item = findInstance(game, action.cardId!); return <button type="button" onClick={() => act(action)} key={action.cardId} title={item?.rulesText ?? undefined}><span>Exhaust</span><b>{item?.name ?? "Equipment"}</b></button>; })}</div>}
+    <div className="qd-action-pill-buttons">{buttons.map((button) => <DockButton key={button.id} button={button} prefix="qd-pill" />)}</div>
+    {extras.answers.length > 0 && <div className="qd-action-pill-extras" aria-label="Equipment you can use now">{extras.answers.map((extra) => <button type="button" onClick={extra.run} key={extra.id} title={extra.title}><span>{extra.kicker}</span><b>{extra.label}</b></button>)}</div>}
+    {extras.exhausts.length > 0 && <div className="qd-action-pill-extras" aria-label="Available Equipment actions">{extras.exhausts.map((extra) => <button type="button" onClick={extra.run} key={extra.id} title={extra.title}><span>{extra.kicker}</span><b>{extra.label}</b></button>)}</div>}
   </nav>;
 
-  return <SeatContext.Provider value={{ me: HUMAN, them: COMPUTER }}><main ref={shellRef} data-orientation-target={lesson?.target} className={`playtest-shell playtest-shell--live playtest-shell--engine mat-v3 location-${locationTheme(currentLocation)} motion-${motion}${guided ? " playtest-shell--guided" : ""}${over ? " playtest-shell--finished" : ""}${vfx?.screen === "impact" ? ` ddb-vfx-screen-impact ddb-vfx-screen-v${vfx.id % 5}` : ""}${vfx?.screen === "scene" ? " ddb-vfx-scene" : ""} shell`}>
+  return <SeatContext.Provider value={{ me: HUMAN, them: COMPUTER }}><main ref={shellRef} data-orientation-target={lesson?.target} className={`playtest-shell playtest-shell--live playtest-shell--engine mat-v3 location-${locationTheme(currentLocation)} motion-${motion}${guided ? " playtest-shell--guided" : ""}${over ? " playtest-shell--finished" : ""}${vfx?.screen === "impact" ? ` ddb-vfx-screen-impact ddb-vfx-screen-v${vfx.id % 5}` : ""}${vfx?.screen === "scene" ? " ddb-vfx-scene" : ""}${phone ? " phone-shell" : " shell"}`}>
     {cue && !over && <MatchCue key={cue.id} said={cue} name={game.players.find((seat) => seat.character.catalogId === cue.speakerId)?.character.name ?? ""} side={game.players[HUMAN]?.character.catalogId === cue.speakerId ? "player" : "ai"} still={reducedMotion} />}
     {facingOff && <FaceOff left={human} right={computer} matchId={matchIdFor(session.setup)} mode={banterMode(session.setup.event?.kind)} still={reducedMotion} onDone={() => setFacingOff(false)} />}
     {sceneReveal && !over && !facingOff && <SceneReveal key={sceneReveal.key} card={sceneReveal.card} art={artistUrl(sceneReveal.card)} previousName={sceneReveal.previous} round={game.round} opening={sceneReveal.opening} targetSelector=".playtest-shell--live .combat-stage-heading > button" reducedMotion={reducedMotion} onDone={() => setSceneReveal(null)} />}
     {vfx && <><div className="playtest-vfx-layer" aria-hidden="true"><div className={`playtest-vfx-cue playtest-vfx-cue--combat playtest-vfx-cue--${vfx.tone}${vfx.accent ? ` arena-cue arena-cue--${vfx.accent}` : ""}`} style={{ "--cue-scale": vfx.cueScale ?? 1 } as CSSProperties} key={vfx.id}><strong>{vfx.cue}</strong><small>{vfx.announcement}</small></div>{vfx.promotion && <div className={`playtest-belt-promotion playtest-belt-promotion--${vfx.promotion.side === "human" ? "player" : "ai"}`} key={`promotion-${vfx.id}`}><span>{vfx.promotion.side === "human" ? "CERTIFICATION APPROVED" : "OPPONENT FILING"}</span><strong>{vfx.promotion.belt} BELT</strong><small>{vfx.promotion.previous} → {vfx.promotion.belt}</small></div>}</div><div className="playtest-vfx-announcer" role="status" aria-live="polite">{vfx.announcement}</div></>}
 
-    <header className="playtest-topbar battle-versus-hud">
-      <HudFighter seat={human} side="player" title={agentName} kicker={friendly ? undefined : wornTitle} />
-      <div className="versus-center" aria-label={`Round ${game.round}`}><span>ROUND</span><b>{game.round}</b></div>
-      <HudFighter seat={computer} side="ai" title={computer.isBoss ? bossTitle(game) : opponentTitle ?? (crowd ? "TARGET" : "COMPUTER")} kicker={opponentTitle ? "OPPONENT" : undefined} />
-    </header>
+    {phone ? <PhoneMat {...phoneProps} /> : <>
+      <header className="playtest-topbar battle-versus-hud">
+        <HudFighter seat={human} side="player" title={agentName} kicker={friendly ? undefined : wornTitle} />
+        <div className="versus-center" aria-label={`Round ${game.round}`}><span>ROUND</span><b>{game.round}</b></div>
+        <HudFighter seat={computer} side="ai" title={computer.isBoss ? bossTitle(game) : opponentTitle ?? (crowd ? "TARGET" : "COMPUTER")} kicker={opponentTitle ? "OPPONENT" : undefined} />
+      </header>
+    </>}
 
     {comicOpen && story && <KoComic game={game} story={story} still={reducedMotion} onDone={() => setComicDone(true)} />}
     {over && !resultless && !comicOpen && <ResultCertificate game={game} friendly={friendly} matchId={matchIdFor(session.setup)} mode={banterMode(session.setup.event?.kind)} personnelId={finished ? `${matchIdFor(session.setup)}:${finished.decisions.length}` : ""} report={finished && game.players.length === 2 && session.setup.mode === "quick-duel" ? <><IncidentReportPanel saved={finished} labels={game.players.map((seat) => seat.character.name)} />{!friendly && !session.setup.position && <SenseiReviewPanel saved={finished} />}</> : null} addendum={session.setup.event?.kind === "daily" ? <DailyReceipt game={game} setup={session.setup} /> : orienting ? <OrientationDiploma won={game.winner === HUMAN} /> : session.setup.event?.kind === "case" && session.setup.event.id ? <CaseVerdict game={game} caseId={session.setup.event.id} won={game.winner === HUMAN} /> : session.setup.event?.kind === "story" && session.setup.event.id ? <StoryVerdict game={game} eventId={session.setup.event.id} won={game.winner === HUMAN} /> : session.setup.event?.kind === "field-test" && session.setup.event.id ? <FieldTestVerdict eventId={session.setup.event.id} opponentId={session.setup.fighters[1]} won={game.winner === HUMAN} hpAfter={game.players[HUMAN].hp} /> : null} payroll={<button type="button" className="button ghost result-payroll-reopen" onClick={() => setPayrollOpen(true)}>View this match's payroll</button>} onRematch={onRematch} onExit={onExit} />}
     {loadoutSeat !== null && <LoadoutPanel game={game} seat={game.players[loadoutSeat]} title={loadoutSeat === HUMAN ? "You" : "Opponent"} onInspect={(card) => { setLoadoutSeat(null); setInspected(card as MatCard); }} onClose={() => setLoadoutSeat(null)} />}
     {over && !friendly && !resultless && !comicOpen && <PayrollDialog open={payrollOpen} onClose={() => setPayrollOpen(false)} delay={reducedMotion ? 300 : 1900}><PayrollSlip session={session} motion={motion} startDelay={500} /></PayrollDialog>}
 
+    {!phone && <>
     <section className="playtest-arena">
       <div className="mat-stage" aria-hidden="true">{currentLocation && artistUrl(currentLocation) && <img src={artistUrl(currentLocation)} alt="" decoding="async" />}<span className="mat-stage-burst" /><span className="mat-stage-curtain mat-stage-curtain--left" /><span className="mat-stage-curtain mat-stage-curtain--right" /><span className="mat-stage-floor" /></div>
       <section className="playtest-table">
@@ -407,8 +404,10 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     {/* Mat utilities float as small chips beside the hand toggle (wide screens) or after the mat (phones). */}
     <footer className="qd-mat-utilities" aria-label="Quick Duel utilities">
       <button type="button" onClick={() => setLogOpen(true)}>Fight log</button><button type="button" onClick={() => setDeskView("market")}>Market</button><button type="button" onClick={() => setDeskView("belt")}>Belt ledger</button><button type="button" onClick={onExit}>Leave the mat</button><button type="button" className="qd-sound-toggle" aria-pressed={sound.enabled} title={sound.enabled ? "Sound on (Paper Foley)" : "Sound off"} onClick={() => setFoleySettings({ enabled: !sound.enabled })}><span className="qd-sound-icon" aria-hidden="true">{sound.enabled ? "♪" : "×"}</span><span className="qd-sound-label">{sound.enabled ? "Sound on" : "Sound off"}</span></button>
+      {layout.fits && <button type="button" onClick={() => layout.setLayout("auto")}>Phone layout</button>}
       <span className="qd-mat-rules">Rules {game.definition.rulesVersion} · engine</span>
     </footer>
+    </>}
 
     {deskView && <AscendDesk game={game} view={deskView} legal={legal} note={lesson ? <OrientationCoach key={lesson.id} inline lesson={lesson} progress={orientation.progress} onDismiss={() => orientation.dismiss(lesson.id)} onSkip={orientation.skip} /> : null} onView={setDeskView} onAct={deskAct} onInspect={setInspected} onClose={() => setDeskView(null)} onFinish={pass && phase === "player-ascend" ? () => act(pass) : null} />}
     {equipChoices && <div className="qd-choice" role="presentation"><section className="qd-choice__sheet tone-action" role="dialog" aria-modal="true" aria-labelledby="equip-choice-title" aria-describedby="equip-choice-prompt">
@@ -426,28 +425,9 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   </main></SeatContext.Provider>;
 }
 
-const HP_BANDS = [80, 60, 40, 20]; // above 80% band 5 … below 20% band 1
-const hpBand = (percent: number) => 5 - HP_BANDS.filter((edge) => percent <= edge).length;
-/** Which status look the life bar takes (strongest first): an arena draft effect, or a real damage-prevention status. */
-function hpMood(seat: EngineSeat) {
-  const arena = (seat as EngineSeat & { arena?: { effects: { id: string; stacks: number }[] } }).arena?.effects ?? [];
-  const has = (id: string) => arena.some((entry) => entry.id === id);
-  const guarded = has("barrier") || seat.statuses.some((status) => status.action === "preventDamage" && Number(status.amount) > 0);
-  return [has("freeze") && "frozen", has("shock") && "shocked", has("poison") && "poisoned", has("burn") && "burning", guarded && "guarded", has("papercut") && "bleeding", has("wetfloor") && "soaked", has("brittle") && "creased", has("haste") && "rushed"].filter(Boolean) as string[];
-}
-
 function HudFighter({ seat, side, title, kicker }: { seat: EngineSeat; side: "player" | "ai"; title: string; kicker?: string }) {
   const percent = Math.max(0, Math.min(100, seat.hp / Math.max(1, seat.maxHp) * 100));
-  // The chip trail: after a Hit the lost chunk shows in cream, then drains away; a heal flashes the bar.
-  const [trail, setTrail] = useState(percent);
-  const [healed, setHealed] = useState(0);
-  const [hurt, setHurt] = useState(0);
-  const previous = useRef(percent);
-  useEffect(() => {
-    const before = previous.current; previous.current = percent;
-    if (percent > before) { setTrail(percent); setHealed((value) => value + 1); return; }
-    if (percent < before) { setHurt((value) => value + 1); const timer = window.setTimeout(() => setTrail(percent), 520); return () => window.clearTimeout(timer); }
-  }, [percent]);
+  const { trail, healed, hurt } = useHpTrail(percent);
   const portrait = fighterIllustrationUrl(seat.character as MatCard) ?? artistUrl(seat.character as MatCard);
   const moods = hpMood(seat);
   const notches = Math.max(1, Math.floor(seat.maxHp / 5));
@@ -472,12 +452,6 @@ function HudFighter({ seat, side, title, kicker }: { seat: EngineSeat; side: "pl
     {moods.includes("burning") && <span className="hp-sparks"><i /><i /><i /><i /></span>}
     </div>
   </div>;
-}
-
-function bossTitle(game: EngineGame) {
-  const boss = game as unknown as { stageIndex?: number; stage?: () => { title: string } | undefined };
-  const stage = typeof boss.stage === "function" ? boss.stage() : undefined;
-  return stage ? `${stage.title} · stage ${(boss.stageIndex ?? 0) + 1} of 3` : "Boss";
 }
 
 /** Tag Team / Boss Blitz roster: who is active, who is benched, who is down, and the tag buttons. */
@@ -514,88 +488,6 @@ function findCardName(game: EngineGame, catalogId: string) {
 
 function findName(game: EngineGame, catalogId: string) {
   return [game.currentLocation, ...game.market].find((card) => card?.catalogId === catalogId)?.name ?? null;
-}
-
-function primaryAction(legal: EngineAction[], card: EngineCard) {
-  const actions = legal.filter((action) => action.cardId === card.instanceId);
-  return HAND_PRIORITY.map((type) => actions.find((action) => action.type === type)).find(Boolean) ?? actions[0] ?? null;
-}
-
-function actionHint(action: EngineAction | null) {
-  if (!action) return undefined;
-  if (action.replaceCardIds?.length) return "Swap Weapon";
-  return ({ "play-attack": "Attack", "play-card": "Play", practice: "Practice", "bad-habit-focus": "+1 Focus" } as Record<string, string>)[action.type];
-}
-
-function answerHint(choice: EnginePending) {
-  return choice.kind === "defense" ? "Block" : choice.kind === "reversal" ? "Counter" : "React";
-}
-
-/** The action pill's label for using the selected card. */
-function useLabel(card: EngineCard, handChoice: EnginePending | null, action: EngineAction | null) {
-  if (handChoice) return `${answerHint(handChoice)} · ${card.name}`;
-  if (action?.type === "play-attack") return "Declare Attack →";
-  return `${actionHint(action) ?? "Play"} · ${card.name}`;
-}
-
-function healthTier(hp: number, maxHp: number) {
-  const ratio = maxHp > 0 ? hp / maxHp : 0;
-  return ratio <= .34 ? "critical" : ratio <= .66 ? "warning" : "healthy";
-}
-
-function dockLabel(game: EngineGame, phase: MatPhase, selected: EngineCard | null, handChoice: EnginePending | null, HUMAN: number) {
-  if (handChoice) return handChoice.kind === "defense" ? `Defend ${handChoice.zone ?? ""} or take it` : handChoice.kind === "reversal" ? "Counter or decline" : "React or pass";
-  if (game.pendingChoice?.playerId === HUMAN) return "Make your decision";
-  if (phase === "player-initiate") return "Equipment first";
-  if (phase === "player-yell") return selected ? `${selected.name} selected` : `${game.players[HUMAN].attackCount ?? 0} attack${game.players[HUMAN].attackCount === 1 ? "" : "s"} played`;
-  if (phase === "player-ascend") return `${game.players[HUMAN].focus} Focus to spend`;
-  return "Opponent's turn";
-}
-
-function handHeading(game: EngineGame, phase: MatPhase, handChoice: EnginePending | null, human: EngineSeat) {
-  if (handChoice?.kind === "defense") return `Defend ${handChoice.zone ?? "the strike"} or let it land`;
-  if (handChoice?.kind === "reaction") return handChoice.window === "after-block" ? "Blocked! Play an after-Block Reaction or pass" : "Play a Reaction or pass";
-  if (handChoice?.kind === "reversal") return "Return the favor immediately";
-  if (game.pendingChoice) return "Waiting on a decision";
-  if (phase === "player-initiate") return human.hand.some((card) => ["Weapon", "Gear", "Defense Equipment"].includes(card.subtype ?? "")) ? "Equip before the yelling starts" : "No Equipment in hand. Proceed to Yell.";
-  if (phase === "player-yell") return "Choose your next card";
-  if (phase === "player-ascend") return "Spend Focus at the Ascend desk";
-  return "The opponent has initiative";
-}
-
-function coachLine(game: EngineGame, phase: MatPhase, legal: EngineAction[], selected: EngineCard | null, handChoice: EnginePending | null) {
-  if (game.winner !== null) return "The field test is over. A rematch is one click away.";
-  if (handChoice?.kind === "defense") return handChoice.options.length > 1 ? `A ${handChoice.zone} Attack is incoming. Glowing cards cover that zone; play one or take the hit.` : "No Defense in hand covers that zone. Base DEF still applies.";
-  if (handChoice?.kind === "reversal") return "You blocked with a Defense. Choose an Attack for a counter, or decline.";
-  if (phase === "player-initiate") return legal.some((action) => action.type === "play-card") ? "Equip any Equipment you want before Yell. Each Equip generates its printed Focus." : "Nothing to equip. Proceed to Yell.";
-  if (phase === "player-yell") return selected ? `Declare ${selected.name}, or pick another card.` : legal.some((action) => action.type === "play-attack") ? "Pick an Attack, practice a Defense for Focus, or play a Kata or Consumable." : "No legal Attacks. Play support cards or proceed to Ascend.";
-  if (phase === "player-ascend") return "Buy from the Market, decide the Combo offer, and promote if your Belt is ready. Then finish the turn.";
-  return "The computer is taking its turn.";
-}
-
-/**
- * The Free-for-All ring: every opponent at a glance (portrait, HP, statuses), the one your Attacks target, who is
- * attacking now, and a K.O. stamp on everyone already out. Choosing a fighter makes them your target.
- */
-function OpponentRing({ game, me, target, attacker, onTarget }: { game: EngineGame; me: number; target: number; attacker: number | null; onTarget: (seat: number) => void }) {
-  const seats = game.players.map((seat, index) => ({ seat, index })).filter(({ index }) => index !== me);
-  return <section className="ffa-ring" aria-label="Opponents">
-    <span className="ffa-ring-title">Free-for-All · {seats.filter(({ seat }) => !seat.eliminated && seat.hp > 0).length} still standing · choose your target</span>
-    <ul>{seats.map(({ seat, index }) => {
-      const out = seat.eliminated || seat.hp <= 0;
-      const portrait = fighterIllustrationUrl(seat.character) ?? artistUrl(seat.character);
-      const labels = statusLabels(seat).filter((label) => label !== "Tempo ready").slice(0, 2);
-      return <li key={index}><button type="button" className={`ffa-seat${index === target ? " is-target" : ""}${out ? " is-out" : ""}${index === attacker ? " is-attacking" : ""}`} aria-pressed={index === target} disabled={out} onClick={() => onTarget(index)}
-        aria-label={`${seat.character.name}, ${out ? "knocked out" : `${seat.hp} of ${seat.maxHp} HP`}${index === target ? ", your target" : ""}${index === attacker ? ", attacking you" : ""}`}>
-        {portrait && <img src={portrait} alt="" />}
-        <span className="ffa-seat-copy"><b>{seat.character.name.split(",")[0]}</b><small>{out ? "Out" : `${seat.hp} / ${seat.maxHp} HP`}</small>{labels.length > 0 && <small className="ffa-seat-status">{labels.join(" · ")}</small>}</span>
-        <i className="ffa-seat-hp" style={{ width: `${Math.max(0, seat.hp) / Math.max(1, seat.maxHp) * 100}%` }} aria-hidden="true" />
-        {index === target && !out && <span className="ffa-seat-tag" aria-hidden="true">Target</span>}
-        {index === attacker && <span className="ffa-seat-tag is-attacking" aria-hidden="true">Attacking you</span>}
-        {out && <span className="ffa-seat-stamp" aria-hidden="true">K.O.</span>}
-      </button></li>;
-    })}</ul>
-  </section>;
 }
 
 /** Experimental status effects (engine/arena-rules.mjs `arena-effect` events) as mat cues: each effect has its own word and
@@ -672,12 +564,6 @@ function vfxFor(events: { type: string; [key: string]: unknown }[], game: Engine
   return null;
 }
 
-function NativeCardArt({ card }: { card: MatCard }) {
-  const glyph = isAttackCard(card) ? "✦" : isDefenseCard(card) ? "◆" : card.subtype === "Kata" ? "◎" : card.cardType === "Combo" ? "∞" : "✺";
-  return <span className="native-card-art" aria-hidden="true"><span className="native-card-ribbon">{card.subtype || card.cardType}</span><b>{glyph}</b><strong>{card.name}</strong><small>{(card.rulesText ?? "No additional effect.").slice(0, 112)}</small><em>DDB · CERTIFIED COPY</em></span>;
-}
-
-const cardKind = (card: EngineCard) => isAttackCard(card) ? "attack" : isDefenseCard(card) ? "defense" : card.subtype === "Kata" ? "kata" : card.cardType.toLocaleLowerCase();
 
 /** Starts a card drag the combat stage accepts as "use this card". */
 function beginCardDrag(event: DragEvent<HTMLElement>, card: EngineCard, allowed: boolean) {
@@ -736,18 +622,6 @@ function HandFan({ cards, raised, idle, answering, heading, selectedId, enabled,
   </section>;
 }
 
-/** Tone shapes, so a preview never relies on colour alone. */
-const PREVIEW_ICON: Record<PreviewTone, string> = { hit: "▲", lethal: "✖", stopped: "■", avoided: "↷" };
-const previewClass = (line: PreviewLine) => `qd-preview qd-preview--${line.whose} qd-preview--${line.tone}`;
-const zoneText = (line: PreviewLine) => `Best ${line.zones![0].zone} · ${line.zones!.map((entry) => `${entry.zone} ${entry.amount}`).join(" · ")}`;
-const hpText = (line: PreviewLine) => line.hpBefore !== null && line.hpAfter !== null ? `${line.whose === "opponent" ? "Opponent" : "You"} ${line.hpBefore} → ${line.hpAfter} HP` : null;
-/** The preview as one sentence for accessible names and the stage readout. */
-function previewSentence(line: PreviewLine) {
-  const zones = line.zones && line.zones.length > 1 ? ` ${zoneText(line)}.` : "";
-  const hp = hpText(line);
-  return `Preview for ${line.whose === "opponent" ? "the opponent" : "you"}: ${line.headline}. ${line.detail}.${hp ? ` ${hp}.` : ""}${zones}`;
-}
-
 function HandCard({ card, offset, total, selected, playable, answer, hint, preview, onPress, onInspect }: { card: MatCard; offset: number; total: number; selected: boolean; playable: boolean; answer: boolean; hint?: string; preview: PreviewLine | null; onPress: () => void; onInspect: () => void }) {
   const art = artistUrl(card);
   const kindLabel = String(card.details?.Type ?? card.subtype ?? card.cardType);
@@ -785,17 +659,6 @@ function PlayCard({ card, selected, disabled, hint, onClick, onInspect, price }:
     </button>
     <button className="play-card-inspect" onClick={onInspect} aria-label={`Inspect ${card.name}`}>Inspect</button>
   </article>;
-}
-
-function StatGlyph({ stat }: { stat: "HP" | "FP" | "ATK" | "DEF" | "SPD" }) {
-  const paths = {
-    HP: <path d="M12 20s-7-4.4-9.2-8.3C.8 8.2 2.6 4.5 6.4 4.5c2.1 0 3.4 1.2 4.1 2.4.7-1.2 2-2.4 4.1-2.4 3.8 0 5.6 3.7 3.6 7.2C16 15.6 12 20 12 20Z" />,
-    FP: <path d="M18.5 12a6.5 6.5 0 1 1-6.5-6.5c3 0 5 1.8 5 4.1 0 2-1.7 3.5-3.8 3.5-1.7 0-2.9-1-2.9-2.3 0-1.1.9-1.9 2.1-1.9" />,
-    ATK: <path d="M6.3 11.2V7.1c0-1.6 2.2-1.7 2.2-.1V5.8c0-1.6 2.2-1.7 2.2-.1V5c0-1.6 2.2-1.6 2.2 0v.8c0-1.5 2.2-1.5 2.2.1v5l1-1.1c1.1-1.2 3 .2 2 1.6l-3.7 5.2V20H8.2v-3.2l-3-3.7c-1-1.3.2-3 1.1-1.9Z" />,
-    DEF: <path d="M12 2.7 19 5v5.5c0 4.4-2.7 7.7-7 10.8-4.3-3.1-7-6.4-7-10.8V5l7-2.3Z" />,
-    SPD: <path d="M13.5 2.5 5.8 13h5l-1 8.5L18.2 10h-5.1l.4-7.5Z" />,
-  };
-  return <svg className={`fighter-stat-glyph stat-${stat.toLocaleLowerCase()}`} viewBox="0 0 24 24" aria-hidden="true">{paths[stat]}</svg>;
 }
 
 function SeatPanel({ game, seat, label, enemy, vfx, vfxVariant, onInspect, onOpenCombo, onLoadout, overlay, decor, impact, impactKey, still = false, sprites, moment }: { sprites?: TableProps["sprites"]; moment?: { id: number; zone: string | null; damage: number; reversal: boolean } | null; impact?: Impact | null; impactKey?: number; still?: boolean; game: EngineGame; seat: EngineSeat; label: string; enemy?: boolean; vfx?: VfxKind; vfxVariant?: number; onInspect: (card: MatCard) => void; onOpenCombo?: () => void; onLoadout: () => void; overlay?: ReactNode; decor?: { className?: string; panel?: ReactNode } | null }) {
