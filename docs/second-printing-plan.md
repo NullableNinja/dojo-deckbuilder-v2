@@ -1,0 +1,162 @@
+# Second Printing: wiring the v2 cards into the game
+
+Status: **plan, awaiting owner decisions (section 2)**. Owner: Claude (Lead Software Engineer). Requested by Tommy, Dec 4, 2026.
+
+## 1. The idea in one paragraph
+
+The game gets two **editions**, chosen in Personal settings and on the Play screen's "Rules & difficulty" step:
+
+- **First Printing** (v1): the original 597 canonical cards and rules, *without* the newer status layer (Ink Blot, Laminate, Scorch and the rest of the v1.7 experiment modules), which Tommy is pulling back out of v1.
+- **Second Printing** (v2): the 646 redesigned cards from `redesign/combat-v3/published-models.json`, with the full combat-v3 rules: ten statuses, durability, the new triggers. It's also the home for the reworked status-effect visuals ChatGPT and Tommy are building.
+
+"Printing" fits the paper theme, reads naturally to players ("this match uses the Second Printing"), and doesn't clash with the repo's own "v2" name. Code uses `edition: "first-printing" | "second-printing"`.
+
+**There is no second mat and no second engine.** `AGENTS.md` says `engine/` is the single rules runtime, and the combat-v3 integration audit (`redesign/combat-v3/engine-integration-audit.json`) recommends exactly this: a data factory plus opt-in engine boundaries, driven by the existing mat. An edition is a **data pack plus a resolver set** that the one engine loads per match, recorded in the session setup so saves, replays, postcards, Daily Bouts and Kata Problems always rebuild the right game.
+
+## 2. Decisions needed from Tommy before building
+
+| # | Question | My recommendation |
+|---|---|---|
+| D1 | Names: "First Printing" / "Second Printing"? | Yes. Code IDs `first-printing` / `second-printing`. |
+| D2 | Default edition for new players | First Printing until Second Printing passes the certification gate (section 8), then flip. |
+| D3 | Does v1 drop **all five** v1.7 modules (status effects, durability, new cards, retunes, arena dummy) or only the status/visual layer? | Drop status effects and durability from v1 and keep the v1.7 *card* additions only if you want them; otherwise v1 is exactly the canonical 597. This partly reverses owner decision 120 for v1. |
+| D4 | Ship Second Printing with only the cards whose effects run, or wait for all 646? | Ship in waves: a card enters the v2 Market only once its program runs and has a scenario test. Rules-text-only cards are shown in the Library as "Not yet in play". |
+| D5 | Durability as specced (hidden d100 wear roll, no visible meter) | Implement with the seeded game RNG so replays stay exact, but ask ChatGPT to confirm the "hidden" part; players may want the visible meter. |
+| D6 | Fighters and Bosses | Fighters are locked to source (`fighter-lock.json`), so reuse their existing abilities in both editions. Bosses: reuse the current Boss Blitz data in v2 until the 45 boss models get programs. |
+| D7 | Who authors the 298 missing effect programs? | ChatGPT (Systems Architect) authors the JSON programs in batches; Claude implements the interpreter, validates every batch and writes scenario tests (section 5). |
+| D8 | Art for cards without finished illustrations | Render a complete digital card anyway (section 6) with the illustration-cast placeholder, and swap art in as it lands. |
+
+## 3. What exists today (measured Dec 4)
+
+- **Rules data, complete:** `redesign/combat-v3/published-models.json` holds 646 models: 87 Attack, 57 Defense, 70 Kata, 71 Consumable, 69 Weapon, 49 Armor, 26 Gear, 15 Reaction Item, 59 Learned Combo, 56 Location, 41 Fighter, 45 Boss pieces, 1 Junk. Each has cost, Focus, timing, zone, power, tags, rules, flavor, decision/weakness notes, rulings and examples.
+- **Executable effects, partial:** 348 models carry an `effectProgram`; 298 do not.
+
+  | Type | With program | Missing |
+  |---|---|---|
+  | Attack | 83 | 4 |
+  | Defense | 53 | 4 |
+  | Kata | 52 | 18 |
+  | Consumable | 71 | 0 |
+  | Weapon | 69 | 0 |
+  | Armor | 16 | 33 |
+  | Gear | 0 | 26 |
+  | Learned Combo | 4 | 55 |
+  | Location | 0 | 56 |
+  | Reaction Item | 0 | 15 |
+  | Fighter | 0 | 41 (locked, reuse) |
+  | Boss pieces | 0 | 45 (reuse Boss Blitz) |
+  | Junk | 0 | 1 |
+
+  Weapons and Consumables are fully programmed. The gaps are Locations, Combos, Armor, Gear and Reaction Items (plus fighters and bosses, which reuse existing data).
+
+- **Program vocabulary:** 22 actions (`choice` 413, `applyStatus` 142, `conditional` 119, `draw` 86, `discard` 76, `exhaustSource` 71, `modifyAttackPower` 61, `inspect` 54, `removeStatus` 49, `gainFocus` 30, `bottomDeck` 27, `heal`, `piercing`, `chooseZone`, `grantFlow`, `loseHP`, `destroyJunk`, `destroySource`, `repair`, `modifySpeed`, `modifyGuard`, `repeatStrike`); 11 triggers (`onPlay`, `afterResolve`, `activate`, `onHit`, `onBlock`, `onAttackDeclared`, `passive`, `onDefenseDeclared`, `onHide`, `onInitiate`, `onEquip`); 10 statuses (Ink Blot, Scorch, Crumpled, Wet Floor, Barrier, Paper Cut, Rush Order, Stapled, Laminate, Denied); 98 named custom resolvers, almost all used by a single card.
+- **Art:** every model names an art file. About 192 finished independent illustrations exist (`redesign/artwork/`), and 278 models are flagged `artNeedsRevision`.
+- **Engine:** `engine/core.mjs` already resolves structured effects by trigger and resolver, and has a status layer (`engine/arena-rules.mjs`) and durability (`engine/paper-fu-durability.mjs`) from the v1.7 modules. These become the starting point for the v2 services, re-parameterized from combat-v3's `authoring-contract.json` (caps, ticks, expiry).
+
+## 4. Architecture
+
+```
+content/editions/first-printing/   -> today's canonical data (unchanged), experiments off
+content/editions/second-printing/  -> generated from redesign/combat-v3 (cards, effect programs, statuses, manifest + hashes)
+engine/editions.mjs                -> loads an edition: data, rules switches, resolver set
+engine/effect-program.mjs          -> generic interpreter for combat-v3 effectProgram (choice, conditional, limits, 22 actions)
+engine/status-service.mjs          -> the ten statuses from authoring-contract.json (data-driven caps/ticks/expiry)
+engine/core.mjs                    -> small opt-in hooks only where the audit says a wrapper is unsafe (damage classification, final-use settlement)
+app/card-face/                     -> one digital card renderer for both editions (section 6)
+```
+
+- `SessionSetup.edition` is required on new saves; old saves default to `first-printing`. The replay format version bumps once.
+- Edition data is lazy-loaded per match, so neither edition's card set weighs on the other's first load.
+- Bots: `choice` and `conditional` need bot answers. Extend `engine/policies.mjs` with a generic chooser (score each option by the preview engine), never a card-specific branch.
+- **No branching on card IDs or names, ever.** The 98 custom resolvers become generic resolvers where two or more cards share a shape. True one-offs get a named generic resolver with a data parameter, plus a test.
+
+## 5. Phases
+
+Each phase ends with `npm run build`, `npm test`, both themes on desktop and phone, and a commit to `main`.
+
+**Phase 1: Edition switch (no new cards yet).**
+- Add `edition` to the setup, settings and the Play screen's Step 3, and to replay codes, postcards, the Daily Bout, Kata and Orientation.
+- First Printing turns the v1.7 modules off (per D3). Second Printing temporarily runs today's game with every module on, which keeps it playable while the real data lands.
+- Pin the Daily Bout, Kata Problems and Orientation to First Printing until Second Printing is certified.
+- Tests: the First Printing fingerprint matches a recorded pre-1.7 baseline, and old saves load as First Printing.
+
+**Phase 2: The data pipeline.**
+- `scripts/build-second-printing.mjs` reads `published-models.json` and writes the edition pack:
+  - map types to engine subtypes (Learned Combo to Combo, Armor to Defense Equipment and so on);
+  - keep catalog IDs, carry `effectProgram`, rails, rulings and art references;
+  - record source hashes.
+- A validator rejects unknown actions, triggers, statuses or resolvers, and duplicate IDs (including the known WPN-020/024 shared-id case).
+- A coverage report lists every card as **runs**, **rules text only** or **blocked (needs resolver X)**.
+
+**Phase 3: The interpreter.**
+- `engine/effect-program.mjs` handles all 11 triggers and 22 actions, `choice`, `conditional`, `then`/`else`, `limit` scopes and durations.
+- The status service handles the ten statuses.
+- Durability is seeded through `game.rng` (per D5).
+- One scenario test per action and per status (positions from `engine/positions.mjs` make these cheap), plus the 15 scenarios in `redesign/combat-v2/PLAYTEST-SCENARIOS.md`.
+
+**Phase 4: Resolvers and the playable pool.**
+- Implement the 98 custom resolvers, generic first.
+- A card joins the Second Printing Market only when its program runs and its scenario test passes.
+- Target for a first playable Second Printing: Attacks, Defenses, Katas, Consumables and Weapons (about 330 cards), plus the programmed Armor. That's enough for full matches.
+
+**Phase 5: The remaining programs.**
+- Batch handoffs to ChatGPT, 25 to 40 cards per batch: Gear 26, Locations 56, Combos 55, Armor 33, Reaction Items 15, Katas 18, and 8 Attacks/Defenses.
+- Each batch is validated, tested and merged.
+- Fighters and Bosses reuse their existing data (D6).
+
+**Phase 6: Digital cards (section 6).** This can run in parallel from Phase 2 onward.
+
+**Phase 7: Bots, balance and certification.**
+- Simulator runs per edition: win rates by fighter, first-player advantage, average match length, status uptime, and a dead-card report.
+- Tune numbers with ChatGPT, then certify (section 8).
+
+**Phase 8: Release.**
+- Second Printing is selectable as "Second Printing (preview)" from Phase 4 onward.
+- After certification it becomes the default if Tommy agrees (D2).
+- Kata Problems get a Second Printing set, and the Daily Bout alternates editions or offers both.
+
+## 6. Digital cards
+
+One `CardFace` component renders every card from JSON, in both editions and both themes, in hand, Market, inspector, Library and pack openings. Layout follows the approved hybrid frame (`redesign/prototype/hybrid-frame.css`, `VISUAL-DIRECTION.md`):
+
+- **Frame:** a category-tinted paper frame with a tab and type name, and a cost coin. On Second Printing cards, a Focus pip.
+- **Header:** title, zone badge, and the stat rail (Power, Guard or Attack Bonus, from `rail`).
+- **Labels:** the trigger and limit labels (`triggerLabel`, `limitLabel`).
+- **Text:** rules text with keyword chips for statuses and keywords, then flavor.
+- **Footer:** the identity footer and catalog ID.
+- **Art:**
+  - a finished illustration when one exists;
+  - otherwise a placeholder built from the illustration cast (Alice, Bob, the paper dummy, the instructional form) chosen by `artCastIds`, with a subtle "Art in progress" stamp;
+  - no generated art is required to play.
+- **Detail views:** the inspector shows rulings, the worked example, "decision" and "weakness". A status keyword opens its rules card.
+- **Performance:** cards render as HTML/CSS (crisp at any size, translatable, accessible) and are cached as images only for pack animations if needed.
+- **Collectors' angle:** as final illustrations arrive, the plain digital card and the illustrated "print" can both exist in the Collection, so finished art becomes a collectible variant without blocking play.
+
+## 7. What stays the same
+
+- The 597 canonical cards, their IDs and the `content/` canonical JSON are untouched.
+- The engine contract stays deterministic and seeded, with no card-ID branches.
+- Career, Merit, packs and cosmetics keep working. Packs gain an edition: First Printing boosters and Second Printing boosters, owned separately.
+- Personnel Files, the Living Dojo and banter are edition-agnostic.
+
+## 8. Certification gate for Second Printing
+
+Second Printing stops being a preview only when all of these hold:
+
+1. Every card in its Market pool runs, with a scenario test.
+2. 10,000 simulated matches per mode show no crash or soft-lock, and no fighter outside a 42 to 58% win band against the field.
+3. The status effects pass a uptime/lethality review with ChatGPT.
+4. Owner playtests sign off on desktop and phone in both themes.
+
+## 9. Risks
+
+- **Scale:** 98 custom resolvers and 298 missing programs. Mitigation: waves and the coverage gate.
+- **Hidden durability may frustrate players.** Mitigation: D5.
+- **Two card sets double the balance surface.** Mitigation: First Printing is frozen; balance work happens only in Second Printing.
+- **Old saves and replays.** Mitigation: the edition defaults to First Printing, and a format bump with migration tests.
+
+## 10. Order of work when the next session starts
+
+1. Phase 1, the edition switch, gated on decisions D1 to D3. If they aren't answered, proceed with the recommendations and mark them provisional in `docs/owner-decisions.md`.
+2. Phase 2, the pipeline and coverage report: produces the exact runnable and blocked list.
+3. Phase 6 card faces, rendering the whole 646 from JSON in the Library behind an edition filter, then Phase 3.
