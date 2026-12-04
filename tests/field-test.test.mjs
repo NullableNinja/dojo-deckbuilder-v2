@@ -2,8 +2,9 @@
 // through positions (engine/positions.mjs), and a run that ends on a loss or after the last boss.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { boutSetup, currentStop, endingFor, floorsCleared, FLOORS, newRun, nextBest, offersFor, opponentFor, passStop, recordBout, references, shreddable, STOPS, takeOffer } from "../app/field-test.ts";
+import { boutSetup, currentStop, endingFor, floorsCleared, FLOORS, newRun, nextBest, offersFor, rerollOffers, rerollsLeft, grantReroll, opponentFor, passStop, recordBout, references, shreddable, STOPS, takeOffer } from "../app/field-test.ts";
 import { boutStory } from "../app/field-test-story.ts";
+import { reelBeats } from "../app/bout-reel.ts";
 import { EngineSession } from "../app/engine-session.ts";
 import { matchReceipt } from "../app/career-match.ts";
 import { withEdition } from "../app/editions.ts";
@@ -152,4 +153,49 @@ test("an auto-battled bout reads as a story: the bell, its biggest hits in order
   assert.ok(story.quotes.every((quote) => quote.text.length > 0));
   const onPaper = boutStory({ events: events.slice(0, 4), ids: [FIGHTER, "DDB-CHR-CORE-002"], names: ["Ana", "Bo"], cardName: String, place: "The Mailroom", winner: 0, reason: "black-belt", seed: 1 });
   assert.match(onPaper.beats.at(-1).text, /Ana certifies Black Belt/, "a bout without a knockout event still gets its finish");
+});
+
+test("one free reroll per run swaps a stop's three offers for new ones, the same way every time, and never more", () => {
+  const run = { ...newRun(FIGHTER, 77), stop: STOPS.findIndex((stop) => stop.kind === "boon") };
+  assert.equal(rerollsLeft(run), 1);
+  const rerolled = rerollOffers(run);
+  assert.equal(rerollsLeft(rerolled), 0);
+  assert.notDeepEqual(offersFor(rerolled), offersFor(run), "new offers");
+  assert.deepEqual(offersFor(rerolled), offersFor(rerollOffers({ ...run })), "seeded: a reload cannot reroll the reroll");
+  assert.equal(rerollOffers(rerolled), rerolled, "no second reroll");
+  assert.equal(grantReroll(rerolled), rerolled, "and no way past the one-per-run limit");
+  const atBout = { ...run, stop: STOPS.findIndex((stop) => stop.kind === "bout") };
+  assert.equal(rerollOffers(atBout), atBout, "only finds can be rerolled");
+  assert.equal(rerollsLeft({ ...run, rerolls: undefined }), 1, "a run saved before rerolls gets its free one");
+});
+
+test("the bout reel replays an auto-battled bout beat by beat, with HP after each beat and a finish", () => {
+  const events = [
+    { type: "attack", round: 1, attacker: 0, defender: 1, card: "X", damage: 4, zone: "High", defense: null },
+    { type: "attack", round: 1, attacker: 1, defender: 0, card: "Y", damage: 0, zone: "Low", defense: "Z" },
+    { type: "promotion", round: 2, player: 0, belt: "Gold" },
+    { type: "attack", round: 3, attacker: 0, defender: 1, card: "X", damage: 9, zone: "Mid", defense: null },
+  ];
+  const snapshots = [{ events: 1, hp: [20, 10] }, { events: 3, hp: [20, 10] }, { events: 4, hp: [20, 1] }];
+  const beats = reelBeats({ events, snapshots, start: [20, 14], winner: 0, reason: "round-limit" });
+  assert.deepEqual(beats.map((beat) => beat.kind), ["attack", "attack", "promotion", "attack", "finish"]);
+  assert.deepEqual(beats[0].hp, [20, 10]);
+  assert.equal(beats[1].blocked, true);
+  assert.deepEqual(beats[3].hp, [20, 1]);
+  assert.deepEqual(beats.at(-1), { kind: "finish", round: 3, winner: 0, reason: "round-limit", hp: [20, 1] });
+});
+
+test("the bout reel of a real auto-battle ends at the bout's real final HP", () => {
+  const run = newRun(FIGHTER, 31);
+  const setup = boutSetup(run);
+  const session = new EngineSession({ mode: "quick-duel", seed: setup.seed, fighters: [setup.fighterId, setup.opponentId], humanSeats: [], rulesVersion: "test", difficulty: setup.difficulty, position: setup.position, table: withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] }, "first-printing") });
+  const game = session.game;
+  const start = [game.players[0].hp, game.players[1].hp];
+  const snapshots = [];
+  for (let guard = 0; guard < 3000 && game.winner === null; guard += 1) { session.stepBots(200); snapshots.push({ events: game.events.length, hp: [game.players[0].hp, game.players[1].hp] }); }
+  assert.notEqual(game.winner, null);
+  const beats = reelBeats({ events: game.events, snapshots, start, winner: game.winner, reason: game.reason });
+  assert.deepEqual(beats.at(-1).hp, [game.players[0].hp, game.players[1].hp]);
+  assert.ok(beats.filter((beat) => beat.kind === "attack").length > 0);
+  assert.ok(beats.every((beat) => beat.hp.every((value) => Number.isFinite(value))));
 });

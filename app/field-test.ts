@@ -27,6 +27,10 @@ export type FieldRun = {
   references?: number;
   /** Set once the finished run's commendation has been filed in the career. */
   commended?: boolean;
+  /** Rerolls left this run (content/field-test.json rerollsPerRun); runs saved before rerolls get the free one. */
+  rerolls?: number;
+  /** Rerolls spent, by stop: each one deals that stop's offers again from a new seed. */
+  rerolled?: Record<string, number>;
 };
 
 type Card = { catalogId: string; name: string; cardType: string; subtype: string; deck: string; fpCost?: number | string | null; rulesText?: string };
@@ -51,7 +55,7 @@ const rngFor = (run: Pick<FieldRun, "seed">, stop: number, salt = 0) => {
 /** `bonusHp`: Max HP from Department references (referenceHp), granted at the start of the run. */
 export function newRun(fighterId: string, seed: number, now = new Date().toISOString(), bonusHp = 0): FieldRun {
   const hp = config.startingHp + Math.max(0, bonusHp);
-  return { version: 1, id: `field-${seed}`, seed, fighterId, startedAt: now, stop: 0, hp, maxHp: hp, references: Math.max(0, bonusHp), added: [], removed: [], focus: 0, equipment: [], bouts: [], picks: [], status: "active", spares: config.spareUniforms ?? 0 };
+  return { version: 1, id: `field-${seed}`, seed, fighterId, startedAt: now, stop: 0, hp, maxHp: hp, references: Math.max(0, bonusHp), rerolls: config.rerollsPerRun, rerolled: {}, added: [], removed: [], focus: 0, equipment: [], bouts: [], picks: [], status: "active", spares: config.spareUniforms ?? 0 };
 }
 
 export const currentStop = (run: FieldRun) => STOPS[run.stop] ?? null;
@@ -69,9 +73,12 @@ export function opponentFor(run: FieldRun) {
   return rngFor(run, run.stop, 1).pick(choices)!;
 }
 
-const pickBoons = (run: FieldRun, rng: SeededRng, count: number) => {
+/** `avoid`: boons to leave out when enough others are left (a reroll should not deal the same fixed find again). */
+const pickBoons = (run: FieldRun, rng: SeededRng, count: number, avoid: Set<string> = new Set()) => {
   const taken = (id: string) => run.picks.filter((pick) => pick === id).length;
-  const pool = BOONS.filter((boon) => (boon.max === undefined || taken(boon.id) < boon.max) && (boon.id !== "shred" || shreddable(run).length > 0) && (boon.id !== "nap" || run.hp < run.maxHp));
+  const allowed = BOONS.filter((boon) => (boon.max === undefined || taken(boon.id) < boon.max) && (boon.id !== "shred" || shreddable(run).length > 0) && (boon.id !== "nap" || run.hp < run.maxHp));
+  const fresh = allowed.filter((boon) => !avoid.has(boon.id));
+  const pool = fresh.length >= count ? fresh : allowed;
   const chosen: Boon[] = [];
   while (chosen.length < count && chosen.length < pool.length) {
     const left = pool.filter((boon) => !chosen.includes(boon));
@@ -102,7 +109,7 @@ const offerFor = (run: FieldRun, boon: Boon, rng: SeededRng): Offer => {
 export function offersFor(run: FieldRun): Offer[] {
   const stop = currentStop(run);
   if (!stop || !["boon", "supply"].includes(stop.kind)) return [];
-  const rng = rngFor(run, run.stop, 2);
+  const rng = rngFor(run, run.stop, 2 + 1000 * (run.rerolled?.[run.stop] ?? 0));
   if (stop.kind === "supply") {
     const requisition = BOONS.find((boon) => boon.id === "requisition")!;
     const seen = new Set<string>();
@@ -110,7 +117,30 @@ export function offersFor(run: FieldRun): Offer[] {
     for (let guard = 0; offers.length < config.offers && guard < 40; guard += 1) { const offer = offerFor(run, requisition, rng); if (!seen.has(offer.catalogId!)) { seen.add(offer.catalogId!); offers.push(offer); } }
     return offers;
   }
-  return pickBoons(run, rng, config.offers).map((boon) => offerFor(run, boon, rng));
+  // After a reroll, the finds with fixed text that were just shown stay out; finds that deal a card deal a new one.
+  const times = run.rerolled?.[run.stop] ?? 0;
+  const shown = times ? offersFor({ ...run, rerolled: { ...run.rerolled, [run.stop]: times - 1 } }).filter((offer) => !offer.catalogId).map((offer) => offer.boon) : [];
+  return pickBoons(run, rng, config.offers, new Set(shown)).map((boon) => offerFor(run, boon, rng));
+}
+
+/** Rerolls this run can still spend. */
+export const rerollsLeft = (run: FieldRun) => Math.max(0, run.rerolls ?? config.rerollsPerRun);
+
+/** Spend a reroll: this stop deals three new offers. Unchanged when there is none left or nothing to reroll. */
+export function rerollOffers(run: FieldRun): FieldRun {
+  const stop = currentStop(run);
+  if (run.status !== "active" || !stop || !["boon", "supply"].includes(stop.kind) || rerollsLeft(run) < 1) return run;
+  return { ...run, rerolls: rerollsLeft(run) - 1, rerolled: { ...run.rerolled, [run.stop]: (run.rerolled?.[run.stop] ?? 0) + 1 } };
+}
+
+/**
+ * Give the run one more reroll from somewhere other than the free one (a rewarded ad, later). Never past
+ * maxRerollsPerRun, counting the ones already spent.
+ */
+export function grantReroll(run: FieldRun): FieldRun {
+  const spent = Object.values(run.rerolled ?? {}).reduce((sum, count) => sum + count, 0);
+  if (run.status !== "active" || spent + rerollsLeft(run) >= config.maxRerollsPerRun) return run;
+  return { ...run, rerolls: rerollsLeft(run) + 1 };
 }
 
 /** Move to the next stop; entering a new floor restores full HP (content/field-test.json newFloorFullHeal). */

@@ -15,8 +15,11 @@ import { readCollection } from "./collection";
 import { withEdition } from "./editions";
 import { EngineSession, type BotPolicy } from "./engine-session";
 import { difficultyPolicy } from "../engine/difficulty.mjs";
-import { boutSetup, cardName, currentStop, endingFor, flavorFor, floorsCleared, FLOORS, INFIRMARY_HEAL, newRun, offersFor, passStop, readFieldTest, recordBout, references, STOPS, takeOffer, writeFieldTest, type FieldBest, type FieldRun, type Offer, type StopKind } from "./field-test";
+import { boutSetup, cardName, currentStop, endingFor, rerollOffers, rerollsLeft, flavorFor, floorsCleared, FLOORS, INFIRMARY_HEAL, newRun, offersFor, passStop, readFieldTest, recordBout, references, STOPS, takeOffer, writeFieldTest, type FieldBest, type FieldRun, type Offer, type StopKind } from "./field-test";
 import { boutStory, type BoutStory, type StoryEvent } from "./field-test-story";
+import { reelBeats, type HpSnapshot, type ReelBeat, type ReelEvent } from "./bout-reel";
+import { BoutReelDialog } from "./bout-reel-dialog";
+import type { ArtCard } from "./card-art";
 import { queueLaunch } from "./launch-queue";
 import { recordPersonnel } from "./personnel";
 import { navigate } from "./routing";
@@ -35,6 +38,13 @@ const portrait = (id: string) => { const card = BY_ID.get(id); return card ? fig
 const AUTO_CAP = economy.packs.earnRules.tables.find((table) => table.id === "auto-battle")?.dailyMeritCap ?? 0;
 const shortName = (id: string) => (BY_ID.get(id)?.name ?? id).split(",")[0];
 
+/** What the bout reel plays back. */
+type Reel = { beats: ReelBeat[]; start: [number, number]; maxHp: [number, number]; ids: [string, string]; place: string };
+const reelFighter = (reel: Reel, side: 0 | 1) => ({ card: BY_ID.get(reel.ids[side]) as unknown as ArtCard, name: shortName(reel.ids[side]), maxHp: reel.maxHp[side] });
+const WATCH_KEY = "dojo-deckbuilder-v2:paper-fu-field-test-watch";
+const readWatch = () => { try { return window.localStorage.getItem(WATCH_KEY) !== "off"; } catch { return true; } };
+const writeWatch = (on: boolean) => { try { window.localStorage.setItem(WATCH_KEY, on ? "on" : "off"); } catch { /* a per-browser convenience only */ } };
+
 /** An auto-battled bout, already filed: what happened, the story, and what it paid. */
 type Report = { won: boolean; hpAfter: number; rounds: number; boss: boolean; opponentId: string; story: BoutStory; payroll: Payroll | null; outcome: "advanced" | "spare" | "over" | "lost" };
 
@@ -52,11 +62,16 @@ function autoBattle(run: FieldRun) {
   const setup = boutSetup(run);
   const policy = seatPolicy(difficultyPolicy("master") as BotPolicy, difficultyPolicy(setup.difficulty) as BotPolicy);
   const session = new EngineSession({ mode: "quick-duel", seed: setup.seed, fighters: [setup.fighterId, setup.opponentId], humanSeats: [], rulesVersion: "field-test", table: TABLE(), difficulty: setup.difficulty, position: setup.position, event: setup.event }, policy);
-  for (let guard = 0; guard < 500 && session.game.winner === null; guard += 1) session.stepBots(200);
-  const game = session.game as unknown as { winner: number | null; reason: string; round: number; players: { hp: number }[]; events: StoryEvent[] };
+  const game = session.game as unknown as { winner: number | null; reason: string; round: number; players: { hp: number; maxHp: number }[]; events: StoryEvent[] & ReelEvent[] };
+  // HP after every step (a step stops at each visible beat), so the reel can show HP as the bout unfolds.
+  const hpNow = (): [number, number] => [game.players[0].hp, game.players[1].hp];
+  const start = hpNow();
+  const snapshots: HpSnapshot[] = [];
+  for (let guard = 0; guard < 3000 && session.game.winner === null; guard += 1) { session.stepBots(200); snapshots.push({ events: game.events.length, hp: hpNow() }); }
   const ids: [string, string] = [setup.fighterId, setup.opponentId];
   const story = boutStory({ events: game.events, ids, names: [shortName(ids[0]), shortName(ids[1])], cardName, place: FLOORS[currentStop(run)!.floor].name, winner: game.winner, reason: game.reason, seed: setup.seed });
-  return { session, setup, won: game.winner === 0, hpAfter: game.players[0].hp, rounds: game.round, story, receipt: matchReceipt(session, { auto: true }) as Omit<MatchReceipt, "day" | "at"> | null };
+  const reel: Reel = { beats: reelBeats({ events: game.events, snapshots, start, winner: game.winner, reason: game.reason }), start, maxHp: [game.players[0].maxHp, game.players[1].maxHp], ids, place: FLOORS[currentStop(run)!.floor].name };
+  return { session, setup, won: game.winner === 0, hpAfter: game.players[0].hp, rounds: game.round, story, reel, receipt: matchReceipt(session, { auto: true }) as Omit<MatchReceipt, "day" | "at"> | null };
 }
 
 function RunTrack({ run }: { run: FieldRun }) {
@@ -82,6 +97,7 @@ function Kit({ run }: { run: FieldRun }) {
     </div>
     <div className="field-hp" aria-label={`${run.hp} of ${run.maxHp} HP`}><span>HP</span><b>{run.hp}</b><small>/ {run.maxHp}</small><i style={{ width: `${(run.hp / run.maxHp) * 100}%` }} aria-hidden="true" /></div>
     <dl className="field-perks">
+      <div><dt>Reroll</dt><dd>{rerollsLeft(run) ? `${rerollsLeft(run)} left: swap all three finds at a stop for new ones` : "Used this run"}</dd></div>
       <div><dt>Spare Uniform</dt><dd>{run.spares ? `${run.spares} packed: your next knockout sends you back in at half HP` : "None left: the next knockout ends the run"}</dd></div>
       {(run.references ?? 0) > 0 && <div><dt>References</dt><dd>+{run.references} Max HP from fighters who vouched for you</dd></div>}
       {run.focus > 0 && <div><dt>Pep Talk</dt><dd>+{run.focus} Focus at the start of each bout</dd></div>}
@@ -199,6 +215,8 @@ function RunReport({ run, best, commendation, onNew }: { run: FieldRun; best: Fi
 export function FieldTestPage() {
   const [saved, setSaved] = useState(readFieldTest);
   const [report, setReport] = useState<Report | null>(null);
+  const [reel, setReel] = useState<Reel | null>(null);
+  const [watch, setWatch] = useState(readWatch);
   const [commendation, setCommendation] = useState<Payroll | null>(null);
   const [battling, setBattling] = useState(false);
   const [abandoning, setAbandoning] = useState(false);
@@ -241,6 +259,7 @@ export function FieldTestPage() {
         recordPersonnel({ id: `${matchIdFor(bout.session.setup)}:${finished.decisions.length}`, saved: finished, events: game.events, winner: game.winner, rounds: game.round, seat: 0, at: new Date().toISOString() });
         const payroll = bout.receipt && careerStore.get().status === "career" ? careerStore.recordMatch(bout.receipt) : null;
         save(next);
+        setReel(watch ? bout.reel : null);
         setReport({ won: bout.won, hpAfter: bout.hpAfter, rounds: bout.rounds, boss: stop.kind === "boss", opponentId: bout.setup.opponentId, story: bout.story, payroll, outcome: next.status === "won" ? "over" : next.status === "lost" ? "lost" : bout.won ? "advanced" : "spare" });
         setAutoError(false);
       } catch (error) { console.error("Field Test auto-battle", error); setAutoError(true); }
@@ -264,7 +283,8 @@ export function FieldTestPage() {
       <RunTrack run={run} />
       <Kit run={run} />
       <section className="field-stage paper-stack" aria-live="polite">
-        {report && <BoutReport report={report} onContinue={() => setReport(null)} />}
+        {reel && <><p className="field-flavor">The bout is under way…</p><BoutReelDialog beats={reel.beats} start={reel.start} place={reel.place} cardName={cardName} fighters={[reelFighter(reel, 0), reelFighter(reel, 1)]} onClose={() => setReel(null)} /></>}
+        {report && !reel && <BoutReport report={report} onContinue={() => setReport(null)} />}
         {!report && run.status !== "active" && <RunReport run={run} best={saved.best} commendation={commendation} onNew={() => { setCommendation(null); save(null); }} />}
         {!report && run.status === "active" && stop && <>
           {stop.index === 0 ? <FloorBriefing floorIndex={stop.floor} /> : <span className="eyebrow">{FLOORS[stop.floor].name} · Floor {stop.floor + 1} of {FLOORS.length}</span>}
@@ -282,6 +302,7 @@ export function FieldTestPage() {
               <div className="field-actions">
                 <button type="button" className="button primary" onClick={auto} disabled={battling}>{battling ? "Battling…" : "Auto-battle"}</button>
                 <button type="button" className="button ghost" onClick={fightYourself} disabled={battling}>Fight it yourself</button>
+                <label className="field-watch"><input type="checkbox" checked={watch} onChange={(event) => { setWatch(event.target.checked); writeWatch(event.target.checked); }} /> Watch auto-battles play out</label>
                 <small className="field-pay-note">Fighting it yourself pays full Merit and stamps the cards you play. An auto-battle pays a fifth, with no bonuses, up to {AUTO_CAP} Merit a day. Both count as a match for {shortName(run.fighterId)}.</small>
                 {autoError && <p className="field-auto-error" role="alert">That auto-battle could not finish. Nothing was filed: try again, or fight it yourself.</p>}
               </div>
@@ -290,7 +311,10 @@ export function FieldTestPage() {
           {(stop.kind === "boon" || stop.kind === "supply") && <>
             <h2>{stop.kind === "supply" ? "Take one card for your deck" : "Pick one"}</h2>
             <ul className="field-offers">{offersFor(run).map((offer, index) => <OfferCard key={`${offer.boon}-${index}`} offer={offer} onTake={() => save(takeOffer(run, offer))} />)}</ul>
-            <button type="button" className="button ghost field-skip" onClick={() => save(passStop(run))}>Leave it</button>
+            <div className="field-actions">
+              <button type="button" className="button ghost field-reroll" onClick={() => save(rerollOffers(run))} disabled={rerollsLeft(run) < 1}><span aria-hidden="true">↻</span> {rerollsLeft(run) ? `Reroll all three (${rerollsLeft(run)} left this run)` : "Reroll used this run"}</button>
+              <button type="button" className="button ghost field-skip" onClick={() => save(passStop(run))}>Leave it</button>
+            </div>
           </>}
           {stop.kind === "infirmary" && <div className="field-rest">
             <h2>Rest for a moment</h2>

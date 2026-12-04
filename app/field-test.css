@@ -135,3 +135,6 @@
 .field-report-title { scroll-margin-top: 110px; }
 .field-report-title:focus { outline: none; }
 .field-report-title:focus-visible { outline: 3px solid var(--pf-action); outline-offset: 3px; }
+.field-watch { display: inline-flex; flex-basis: 100%; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.field-watch input { width: 20px; height: 20px; accent-color: var(--pf-action); }
+.field-reroll[disabled] { opacity: .55; cursor: not-allowed; }
