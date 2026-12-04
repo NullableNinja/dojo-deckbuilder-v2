@@ -32,7 +32,9 @@
     "ddb-wpn-core-011__art-v2.png",
     "ddb-wpn-core-016__art-v2.png",
     "ddb-wpn-core-009__art-v2.png",
-    "ddb-wpn-core-017__art-v2.png"
+    "ddb-wpn-core-017__art-v2.png",
+    "ddb-wpn-core-025__art-v2.png",
+    "ddb-wpn-core-026__art-v2.png"
   ],
   "holdReasons": {
     "ddb-atk-ppr-007__art-v2.png": "Gray background haze; corrected v3 is accepted.",
@@ -41,7 +43,9 @@
     "ddb-wpn-core-011__art-v2.png": "Unrequested broad navy back platform; use inspected v3 correction.",
     "ddb-wpn-core-016__art-v2.png": "Unrequested broad navy display base; use inspected v3 correction.",
     "ddb-wpn-core-009__art-v2.png": "Independent visual QA requested a clearer physical effect; use inspected v3.",
-    "ddb-wpn-core-017__art-v2.png": "Independent visual QA requested a clearer physical effect; use inspected v3."
+    "ddb-wpn-core-017__art-v2.png": "Independent visual QA requested a clearer physical effect; use inspected v3.",
+    "ddb-wpn-core-025__art-v2.png": "Unrequested loose Focus disks on a card that grants only recovery; v3 removes them.",
+    "ddb-wpn-core-026__art-v2.png": "Paid Attack folder shown above the deck instead of below it; v3 corrects the zone-copy payment cue."
   },
   "alphaInspectionPolicy": "For transparent PNGs, inspect actual browser composites on light and dark backgrounds. Generator previews can expose arbitrary RGB color beneath alpha-zero pixels; that invisible data is not visible haze and is not grounds for regeneration. Preserve original alpha.",
   "inspectionCorrections": {

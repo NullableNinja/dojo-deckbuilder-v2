@@ -1285,6 +1285,294 @@
       "inspection": "Pass: fully faceless anonymous form, two connected open hands, two brass disks on the envelope, single fresh page, three ledger tabs and complete stand/feet.",
       "method": "included image_gen reference edit",
       "provenance": "redesign/full-library/art/ddb-kat-ppr-006__art-v2.json"
+    },
+    "DDB-WPN-CORE-001": {
+      "artFile": "ddb-wpn-core-001__art-v2.png",
+      "modelArtIdentity": "c3dd381ea51e0608be92bad395a827c7c25113f2c9b7f59b7e4c8996f76af342",
+      "rawSha256": "29af3f5fd00961a58f4e2a61776d2caffd9a267b3bdcbbac63afe6ccc6852e89",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: approved original paper-cutter composition, two equal binder stacks and two safe connected paper hands preserved; one payment sheet and shallow side tray added.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-001__art-v2.json"
+    },
+    "DDB-WPN-CORE-002": {
+      "artFile": "ddb-wpn-core-002__art-v2.png",
+      "modelArtIdentity": "a640ebbd2c27a5f501978b07defbda0bc00a8efb387ea41a5c4b08f336a7f2ae",
+      "rawSha256": "f0741080c8a208fbf14df7a30eb634d9a11fd7d043ac16d9c80e8cf58a296b61",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: completely faceless anonymous form, two connected hands on distinct pointer grips, blocked guard sheet and waiting counterattack folder. Single layered paper cue arrow is a physical illustration prop, no UI.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-002__art-v2.json"
+    },
+    "DDB-WPN-CORE-003": {
+      "artFile": "ddb-wpn-core-003__art-v2.png",
+      "modelArtIdentity": "a75b5d6aee5f1da648bbd8bc411e21ef01431df66922d106b6ef23760491f259",
+      "rawSha256": "155671fc74b469290a3fa187cce7bfcfbdb61c36a4e79a42eb051f61b3dd294e",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: recognizable dispenser, one pin at only the top target pad, two unpinned lower pads, reserve tacks and paid sheet in waste drawer; no characters.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-003__art-v2.json"
+    },
+    "DDB-WPN-CORE-004": {
+      "artFile": "ddb-wpn-core-004__art-v2.png",
+      "modelArtIdentity": "3f889980eeb9a5a1b3ef4bbe8405dee9fa18fadd42c5107d2dda9e13d5e7e9b4",
+      "rawSha256": "7d113298bf9e771bad8c0cfd93e76fdaf728256de3d340c1cf5f8edc24e62a49",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: transparent unnumbered ruler over selected red folder, two bottom-tray sheets and set-aside padded glove, tactile paper/felt style.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-004__art-v2.json"
+    },
+    "DDB-WPN-CORE-005": {
+      "artFile": "ddb-wpn-core-005__art-v2.png",
+      "modelArtIdentity": "9e1c49e6ed445061bad3a3aff201a75e46135f1d39ff5329f5261bbf9446efae",
+      "rawSha256": "2f1fa6e4e21e7621250d6b2c510bc6bfd3679ca3046e9ea634809b461d03932b",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: three binder rings around one folded-paper fist, one hooked spent Punch folder and different Attack sheet beneath deck; deliberate office-prop close-up.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-005__art-v2.json"
+    },
+    "DDB-WPN-CORE-006": {
+      "artFile": "ddb-wpn-core-006__art-v2.png",
+      "modelArtIdentity": "862acaf412af36bfe8b40068b13993e55b022f053f990bc3e46dcf76318a81aa",
+      "rawSha256": "f14d5edced4f3ef0802a40c9d1a09951ef2782174e8d8e6a854c93533664ec3f",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: clear chipped ivory mug in discard tray, intact handle and exactly two curled paper-nick tabs on the middle practice cushion; no skin or injury.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-006__art-v2.json"
+    },
+    "DDB-WPN-CORE-007": {
+      "artFile": "ddb-wpn-core-007__art-v2.png",
+      "modelArtIdentity": "b1885051bf322502d7be55fec2ec34bdc423c4edd27904c2150ac80a3ace3a2a",
+      "rawSha256": "e2e6ff02acc576d2fcaed7f668cc8a98b0c0907ebe975a6d5a3b8d5f9474765a",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: single red reel/curved cord, blank padded badge with blue collateral layer in a clear sleeve, small target and separate empty return/discard trays.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-007__art-v2.json"
+    },
+    "DDB-WPN-CORE-008": {
+      "artFile": "ddb-wpn-core-008__art-v2.png",
+      "modelArtIdentity": "3b6d6c3663694880d7182e0ae23822f6eac5faa97c2783089e26450416fbc0e6",
+      "rawSha256": "52454dba632af8b1e3c4d1eed868bacb0a37bd9ffc372da71f42532ae4843678",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: single rounded safety-scissor prop trimming one crumpled gray habit form, tiny and large unused red practice forms, separate scrap bin, no people.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-008__art-v2.json"
+    },
+    "DDB-WPN-CORE-009": {
+      "artFile": "ddb-wpn-core-009__art-v3.png",
+      "modelArtIdentity": "4ecd78438c927d08eff1f5a27c11c9a74301b300cb4897ded5759ff011b7f038",
+      "rawSha256": "650c13302b9979f87b2a90a5c5e8788ac59df2e12ec4d159272d2f6d01931ee7",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: visible connected curve now links the upper used pad into the lower belt route, ending at the third pad armor gap; approved targets/grips and material preserved.",
+      "method": "included image_gen precise reference correction",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-009__art-v3.json"
+    },
+    "DDB-WPN-CORE-010": {
+      "artFile": "ddb-wpn-core-010__art-v2.png",
+      "modelArtIdentity": "9a2738865611629d920a7d63152df04ff0aebb7aea6a635d55648616831f5bd6",
+      "rawSha256": "cc940c5ff461d61571fa6da8c7914ded392c79be1131a88e7f37ebf38bb8e87d",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: single soft mallet, broad crumpled crease at middle of paper test cushion, one paid sheet/out-tray and no human injury.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-010__art-v2.json"
+    },
+    "DDB-WPN-CORE-011": {
+      "artFile": "ddb-wpn-core-011__art-v3.png",
+      "modelArtIdentity": "5f53dc47090edd95dd1dff9c82adef8657c4824682adc9a53777ae66876bafa2",
+      "rawSha256": "5dcae11ec26c787d176673fa8f149d50c68463c73a6afaf127a6884cb35d2344",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: broad navy display platform removed; collapsible pole identity/joints, single blue guard form, deck stack, small empty tray and padded cue retained.",
+      "method": "included image_gen precise reference correction",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-011__art-v3.json"
+    },
+    "DDB-WPN-CORE-012": {
+      "artFile": "ddb-wpn-core-012__art-v2.png",
+      "modelArtIdentity": "a6d077843b4faca36bf1f0086829150400dc309cc3180eca9832595d412b8eee",
+      "rawSha256": "4e78325f099e35c63d0a52448827a0a47307ceb42d7384f8240dcbe29d97c346",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: whole rounded letter-sorter tool, single navy ink drop on paper target, two top envelopes and separate bottomed payment envelope; no characters.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-012__art-v2.json"
+    },
+    "DDB-WPN-CORE-013": {
+      "artFile": "ddb-wpn-core-013__art-v2.png",
+      "modelArtIdentity": "b872ce8d5284d574f796a178508c6f7c213fe05c586af481424e9a4372343277",
+      "rawSha256": "c2e730a64148d5ef8b2309ce5698cd1b12ca703075dea17860c101dce0321a53",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: recognizable spring staple-remover with antler-like jaws lifting one staple from an empty paper cuff, alternative nick tab and freed forward fold.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-013__art-v2.json"
+    },
+    "DDB-WPN-CORE-014": {
+      "artFile": "ddb-wpn-core-014__art-v2.png",
+      "modelArtIdentity": "1c4c6d3e8fbe53d2e211e538e1d7f30ecd1a9ae67fe56b4c462d302876e73953",
+      "rawSha256": "3ca75acc0d6508657f18299cf5d684b446e51199ae5d3d14e7c9a30028697784",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: whole two-grip mop, wet patch beneath low target and dry crescent by one fresh form; no broad decorative base.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-014__art-v2.json"
+    },
+    "DDB-WPN-CORE-015": {
+      "artFile": "ddb-wpn-core-015__art-v2.png",
+      "modelArtIdentity": "44630cea1c829dbd8fde3413ec2b363e6ae28422a17610a9c9d5396cddb47505",
+      "rawSha256": "7b827e201d1d32cea5c8b6e366ced50fb26881615e682c322735cb22fe65763d",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: whole inanimate dragon-headed gavel, two connected paper hands on separate grips, exactly two blank Focus disks, tilted unnumbered clock and meeting-paper stack.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-015__art-v2.json"
+    },
+    "DDB-WPN-CORE-016": {
+      "artFile": "ddb-wpn-core-016__art-v3.png",
+      "modelArtIdentity": "2e18453fb47811f94d1e34917fa5df79f73435338a09c1ae331bf62f4482f8ae",
+      "rawSha256": "887abd26d2e4967ad77cbe1816b31ce7feabe6a07b8f77c1d1cdc74aae3c1545",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: broad navy platform removed; two approved connected paper hands, exact telescoping tool/collar, blue guard support and two separate small paper trays preserved.",
+      "method": "included image_gen precise reference correction",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-016__art-v3.json"
+    },
+    "DDB-WPN-CORE-017": {
+      "artFile": "ddb-wpn-core-017__art-v3.png",
+      "modelArtIdentity": "d26325b5ded6d48096a8bcc98c8932b9612850b1c66c7b42dc831f1dd2c75899",
+      "rawSha256": "7a99eebb76989e4172063781abe3dc579d2aec65d37b66553a7d6054a1d3038d",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: one clearly outlined blue bottom card is lifted alone in the shovel; remaining ivory stack rests on its own small tray, with one gray replacement feeding its bottom gap.",
+      "method": "included image_gen precise reference correction",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-017__art-v3.json"
+    },
+    "DDB-WPN-CORE-018": {
+      "artFile": "ddb-wpn-core-018__art-v2.png",
+      "modelArtIdentity": "fdf22a314d21ef80841ec3218eca228b3f95b9dde85b0b708da54f1eae015e67",
+      "rawSha256": "584096bf8d28300a69f0c40ba70bc933c4b905119b0ad0c0896a9cc850b30d72",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: cozy felt-covered support brick/cradle, exactly two pale buffer tabs and single sacrificed page underneath, no face or broad display base.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-018__art-v2.json"
+    },
+    "DDB-WPN-CORE-019": {
+      "artFile": "ddb-wpn-core-019__art-v2.png",
+      "modelArtIdentity": "e0be5993f3ba2cf75a50f44aff77f1209830d002814eac6d84e984efe2cdef77",
+      "rawSha256": "4aeb66301d422da4e8558c821d9d115a6f280420570c3e636861a21b0998bdc6",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: two connected approved paper hands, taped marker pair in one grip and different capped ruler in the other, single transparent sleeve on test target and paid form/out-tray.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-019__art-v2.json"
+    },
+    "DDB-WPN-CORE-020": {
+      "artFile": "ddb-wpn-core-020__art-v2.png",
+      "modelArtIdentity": "7d47a8df087ef078ff27276dfba234828a0d5ea00476acc93321e1db770e21a3",
+      "rawSha256": "225542c18062161498ddbd54a81aefe2114b83e673746dab81aebf33c400e67c",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: whole soft foam sword makes a shallow practice-pad dent, exactly two blank brass disks, separate unused translucent buffer and no human injury.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-020__art-v2.json"
+    },
+    "DDB-WPN-CORE-021": {
+      "artFile": "ddb-wpn-core-021__art-v2.png",
+      "modelArtIdentity": "9660822d72edcc352ab8a03f5f9f81739940da0525744e21c46a42a17f907b81",
+      "rawSha256": "825208f87dd76e3b813e8a28e9e2ec6e90bc212b4a6fb2836a3f9ff2333d6b74",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: two disconnected-from-power socket blocks and one red cord, two grips, single theatrical friction ember on paper target; no electrical sparks. Background samples confirm true low/zero alpha outside localized shadows.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-021__art-v2.json"
+    },
+    "DDB-WPN-CORE-022": {
+      "artFile": "ddb-wpn-core-022__art-v2.png",
+      "modelArtIdentity": "65ac878dc98a06868f4f4293b15806cbaa7f4d19014c81f304fd3a3a531337f6",
+      "rawSha256": "849a0cfb79bcaafaa1dce555b3e78753597d99471369c954aeb7e765a9c3ad40",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: blank payroll-slip fan, blue guard form and teal Kata sheet tucked into ribs, clearly uncovered low paper pad, small supports and no broad base.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-022__art-v2.json"
+    },
+    "DDB-WPN-CORE-023": {
+      "artFile": "ddb-wpn-core-023__art-v2.png",
+      "modelArtIdentity": "b062dde46eb3c819a18364d4c18bf5d7baccc4512cd5828d606f6368714bb455",
+      "rawSha256": "3d9dcac173c499ce0fdd81b866079b588e287dfa4d6e0295c926d9e066109039",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: recognizable closed folding chair with two grip rails, one detached cushion and small penalty chit by discard tray, whole frame and no characters.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-023__art-v2.json"
+    },
+    "DDB-WPN-CORE-024": {
+      "artFile": "ddb-wpn-core-024__art-v2.png",
+      "modelArtIdentity": "2772f4ca8f2892a790f92ff532e3011d9b04823ce05a04b371b6165fd4eb27eb",
+      "rawSha256": "4de52d4fea5fbad9995c69741a1bb34f5029888cac33cf2420de027a2f9cb043",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: blank folding-sign staff with two grips, two short differently surfaced lanes, two different-height spent forms and physical courier ribbon, no printed signage.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-024__art-v2.json"
     }
   },
   "rejectedStyleExamples": {

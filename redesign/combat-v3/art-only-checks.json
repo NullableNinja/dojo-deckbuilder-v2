@@ -24,8 +24,8 @@
     "fighters": 41,
     "assets": 82
   },
-  "currentIllustrations": 249,
-  "matchingCardPngs": 249,
+  "currentIllustrations": 273,
+  "matchingCardPngs": 273,
   "byCategory": {
     "Attack": {
       "total": 83,
@@ -109,10 +109,10 @@
     },
     "Weapon": {
       "total": 69,
-      "currentArt": 0,
-      "currentPngs": 0
+      "currentArt": 24,
+      "currentPngs": 24
     }
   },
-  "modelsSha256": "2f1b7db36b8ab6c45c81e12d70d509b6dafe7bef6c4690f8d742d235ae4ad38e",
+  "modelsSha256": "c09ef7b96a0fdd72c9f405b54104241e9721d53ad05642e67af6dfcef9b53a52",
   "productionChanged": false
 }

@@ -28,11 +28,11 @@
     "compiledRedesigns": 5,
     "unsupportedRedesigns": 589,
     "retainedCanonicalRuntimeRecords": 52,
-    "currentIllustrations": 249,
-    "matchingProposedPngs": 249,
+    "currentIllustrations": 273,
+    "matchingProposedPngs": 273,
     "fullDigitalPlaytestReady": false
   },
-  "nextPriority": "Kata artwork is complete (68/68). Inspect/register the saved Weapon masters only after the249checkpoint is saved, then normalize/render/refresh all asset links. Preserve every mechanical field and locked fighter.",
+  "nextPriority": "First24Weapons and all68Kata are exported. Finish inspected Weapon025–035 masters/corrections and export them after this273checkpoint is saved; keep all646mechanics and41fighters locked.",
   "previousMechanicsPriority": "Every card must have complete playable wording and coherent mechanics; finish working-game behavior before any further image generation.",
   "artResumeAuthorization": {
     "date": "2026-12-03",
@@ -57,10 +57,10 @@
   },
   "runtimeImplementationOwner": "Claude, as confirmed by the user on 2026-12-03",
   "lastPublishedArtwork": {
-    "currentArt": 235,
-    "commit": "f61e742115bba88ec9edcd7f148b16f50c88c6f1",
+    "currentArt": 249,
+    "commit": "2ab2a61458c8ed1a322b375768683f8fcdd8e0b9",
     "branch": "main",
     "ci": "passed",
-    "workflowRun": 47328854080
+    "workflowRun": 47384787868
   }
 }

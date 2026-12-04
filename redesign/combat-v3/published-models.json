@@ -71284,13 +71284,13 @@
       ],
       "triggerLabel": "FEED THE CUTTER",
       "limitLabel": "SHARED ONCE / TURN",
-      "artFile": "desktop-guillotine-review-v1.png",
+      "artFile": "ddb-wpn-core-001__art-v2.png",
       "artBrief": "A two-grip desktop guillotine splits a thick binder armor stack into two visibly equal piles while one loose payment sheet enters the tray; hands remain safely outside the blade path. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [
         "ILL-FORM"
       ],
       "artMode": "object",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
       "decision": "Spend a card against layered Armor or save the hand and use the steady two-Hand power.",
       "weakness": "Halving small Armor is modest; Character DEF and Guard remain whole, and the preparation can be wasted on a Block.",
@@ -71421,7 +71421,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: approved original paper-cutter composition, two equal binder stacks and two safe connected paper hands preserved; one payment sheet and shallow side tray added.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-wpn-core-001__art-v2.png"
     },
     {
       "id": "PF-W002",
@@ -71445,13 +71450,13 @@
       ],
       "triggerLabel": "POINT OUT THE OPENING",
       "limitLabel": "SHARED ONCE / ROUND",
-      "artFile": "ddb-wpn-core-002__art-v1.png",
+      "artFile": "ddb-wpn-core-002__art-v2.png",
       "artBrief": "A telescoping brass presentation pointer extends from a blocked blue practice sheet toward a waiting red counterattack form; its long two-handed grip remains unmistakable. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [
         "ILL-FORM"
       ],
       "artMode": "object",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
       "decision": "Hold an Attack for a pointed counter instead of emptying your hand on your own turn.",
       "weakness": "Two Hands and a real Defense-card Block are required; the pointer creates no counter allowance.",
@@ -71571,7 +71576,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: completely faceless anonymous form, two connected hands on distinct pointer grips, blocked guard sheet and waiting counterattack folder. Single layered paper cue arrow is a physical illustration prop, no UI.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-wpn-core-002__art-v2.png"
     },
     {
       "id": "PF-W003",
@@ -71596,11 +71606,11 @@
       ],
       "triggerLabel": "PIN THE HIGH ROUTE",
       "limitLabel": "SHARED ONCE / ROUND",
-      "artFile": "ddb-wpn-core-003__art-v1.png",
+      "artFile": "ddb-wpn-core-003__art-v2.png",
       "artBrief": "One rounded brass thumbtack pins the top of a corkboard target while a payment sheet drops into the dispenser's open waste drawer; lower target pads remain free. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [],
       "artMode": "object",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
       "decision": "Pay for a High route constraint when your next hand can defend that route, or preserve the extra card.",
       "weakness": "No passive power; the opponent can discard to escape or wait out the staple.",
@@ -71715,7 +71725,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: recognizable dispenser, one pin at only the top target pad, two unpinned lower pads, reserve tacks and paid sheet in waste drawer; no characters.",
+      "artSource": "included image_gen reference-based illustration",
+      "artVersion": "ddb-wpn-core-003__art-v2.png"
     },
     {
       "id": "PF-W004",
@@ -71739,11 +71754,11 @@
       ],
       "triggerLabel": "UNDERLINE THE MISS",
       "limitLabel": "SHARED ONCE / TURN",
-      "artFile": "ddb-wpn-core-004__art-v1.png",
+      "artFile": "ddb-wpn-core-004__art-v2.png",
       "artBrief": "A transparent proofreader's ruler aligns one crisp red attack form above two sheets routed beneath an inbox; a rebounded practice glove rests beside the editing tray. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [],
       "artMode": "object",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
       "decision": "Use a blocked probe to arrange a useful later draw rather than pay for immediate damage.",
       "weakness": "The ruler adds no power and inspection can find no Attack; it supplies no card now.",
@@ -71855,7 +71870,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: transparent unnumbered ruler over selected red folder, two bottom-tray sheets and set-aside padded glove, tactile paper/felt style.",
+      "artSource": "included image_gen reference-based illustration",
+      "artVersion": "ddb-wpn-core-004__art-v2.png"
     },
     {
       "id": "PF-W005",
@@ -71880,13 +71900,13 @@
       ],
       "triggerLabel": "REOPEN THE PUNCH FILE",
       "limitLabel": "SHARED ONCE / TURN",
-      "artFile": "ddb-wpn-core-005__art-v1.png",
+      "artFile": "ddb-wpn-core-005__art-v2.png",
       "artBrief": "Three binder rings around one folded-paper fist hook a spent red Punch form back from an out-tray as a different attack sheet slides beneath the deck. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [
         "ILL-FORM"
       ],
       "artMode": "object",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
       "decision": "Trade a different Attack for a Punch whose zone and text are valuable enough to replay.",
       "weakness": "The exchange does not increase hand size and cannot rescue a destroyed or already moved Punch.",
@@ -72030,7 +72050,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: three binder rings around one folded-paper fist, one hooked spent Punch folder and different Attack sheet beneath deck; deliberate office-prop close-up.",
+      "artSource": "included image_gen reference-based illustration",
+      "artVersion": "ddb-wpn-core-005__art-v2.png"
     },
     {
       "id": "PF-W006",
@@ -72054,11 +72079,11 @@
       ],
       "triggerLabel": "SPEND THE CHIPPED RIM",
       "limitLabel": "SHARED ONCE / ROUND",
-      "artFile": "ddb-wpn-core-006__art-v1.png",
+      "artFile": "ddb-wpn-core-006__art-v2.png",
       "artBrief": "A chipped ivory mug is tipped into a discard tray after a Mid practice impact; exactly two curled paper nick tabs cling to the target cushion, with no bodily injury. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [],
       "artMode": "object",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
       "decision": "Cash in a whole reusable tool for the full two-play Attack tax after landing Mid.",
       "weakness": "No passive power, no application on a Block, and an opponent can delay Attacks until expiry.",
@@ -72167,7 +72192,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: clear chipped ivory mug in discard tray, intact handle and exactly two curled paper-nick tabs on the middle practice cushion; no skin or injury.",
+      "artSource": "included image_gen reference-based illustration",
+      "artVersion": "ddb-wpn-core-006__art-v2.png"
     },
     {
       "id": "PF-W007",
@@ -72192,11 +72222,11 @@
       ],
       "triggerLabel": "POST THE SECURITY DEPOSIT",
       "limitLabel": "SHARED ONCE / TURN",
-      "artFile": "ddb-wpn-core-007__art-v1.png",
+      "artFile": "ddb-wpn-core-007__art-v2.png",
       "artBrief": "A red badge reel swings a padded blank badge toward a target; its transparent sleeve holds one blue guard sheet as collateral above separate return and discard trays. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [],
       "artMode": "object",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
       "decision": "Stake an important option on a Hit or risk a less useful card to secure the burst.",
       "weakness": "The deposit is unavailable during combat and a Block loses it; removal before return also forfeits it.",
@@ -72327,7 +72357,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: single red reel/curved cord, blank padded badge with blue collateral layer in a clear sleeve, small target and separate empty return/discard trays.",
+      "artSource": "included image_gen reference-based illustration",
+      "artVersion": "ddb-wpn-core-007__art-v2.png"
     },
     {
       "id": "PF-W008",
@@ -72351,11 +72386,11 @@
       ],
       "triggerLabel": "TRIM THE SMALL HABIT",
       "limitLabel": "SHARED ONCE / TURN",
-      "artFile": "ddb-wpn-core-008__art-v1.png",
+      "artFile": "ddb-wpn-core-008__art-v2.png",
       "artBrief": "Small folding safety scissors trim one crumpled gray habit form into a scrap bin beside a tiny red practice form and an intact larger unused attack sheet. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [],
       "artMode": "object",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
       "decision": "Build around accurate small Attacks that clean a deck without paying another useful card.",
       "weakness": "High printed Power cannot trim; a clean hand offers nothing to destroy.",
@@ -72475,7 +72510,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: single rounded safety-scissor prop trimming one crumpled gray habit form, tiny and large unused red practice forms, separate scrap bin, no people.",
+      "artSource": "included image_gen reference-based illustration",
+      "artVersion": "ddb-wpn-core-008__art-v2.png"
     },
     {
       "id": "PF-W009",
@@ -72500,11 +72540,11 @@
       ],
       "triggerLabel": "OPEN THE THIRD LANE",
       "limitLabel": "SHARED ONCE / TURN",
-      "artFile": "ddb-wpn-core-009__art-v1.png",
+      "artFile": "ddb-wpn-core-009__art-v3.png",
       "artBrief": "A long queue belt passes two already-struck target pads at different heights before its brass tip slips through a gap in the third pad's cardboard armor. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [],
       "artMode": "object",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
       "decision": "Sequence varied opening zones to prepare an armor-bypassing finisher in the lane you need.",
       "weakness": "Needs two earlier Attack-card plays and both Hands; a short hand may never reach the payoff.",
@@ -72638,7 +72678,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: visible connected curve now links the upper used pad into the lower belt route, ending at the third pad armor gap; approved targets/grips and material preserved.",
+      "artSource": "included image_gen precise reference correction",
+      "artVersion": "ddb-wpn-core-009__art-v3.png"
     },
     {
       "id": "PF-W010",
@@ -72663,11 +72708,11 @@
       ],
       "triggerLabel": "DENT THE NEXT IMPACT",
       "limitLabel": "SHARED ONCE / ROUND",
-      "artFile": "ddb-wpn-core-010__art-v1.png",
+      "artFile": "ddb-wpn-core-010__art-v2.png",
       "artBrief": "A rubber calibration mallet leaves one broad crumpled crease in a torso-shaped paper test cushion while a payment sheet falls away; no floating damage numbers. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [],
       "artMode": "object",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
       "decision": "Turn a connected Mid calibration tap into a vulnerability for a later real Hit.",
       "weakness": "The current Hit gains no retroactive damage; a later Block or expiry can waste the discarded card.",
@@ -72793,7 +72838,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: single soft mallet, broad crumpled crease at middle of paper test cushion, one paid sheet/out-tray and no human injury.",
+      "artSource": "included image_gen reference-based illustration",
+      "artVersion": "ddb-wpn-core-010__art-v2.png"
     },
     {
       "id": "PF-W011",
@@ -72817,11 +72867,11 @@
       ],
       "triggerLabel": "REJOIN THE GUARD QUEUE",
       "limitLabel": "SHARED ONCE / ROUND",
-      "artFile": "ddb-wpn-core-011__art-v1.png",
+      "artFile": "ddb-wpn-core-011__art-v3.png",
       "artBrief": "A collapsible queue pole guides a single blue guard form from a blocked practice station to the front of an orderly deck queue, with nested pole joints clearly visible. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [],
       "artMode": "object",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
       "decision": "Plan the next draw around a proven Defense instead of demanding an immediate hand refund.",
       "weakness": "No power and no card now; an unavailable or destroyed Defense cannot be queued.",
@@ -72940,7 +72990,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: broad navy display platform removed; collapsible pole identity/joints, single blue guard form, deck stack, small empty tray and padded cue retained.",
+      "artSource": "included image_gen precise reference correction",
+      "artVersion": "ddb-wpn-core-011__art-v3.png"
     },
     {
       "id": "PF-W012",
@@ -72965,11 +73020,11 @@
       ],
       "triggerLabel": "SORT INTO THE INK TRAY",
       "limitLabel": "SHARED ONCE / ROUND",
-      "artFile": "ddb-wpn-core-012__art-v1.png",
+      "artFile": "ddb-wpn-core-012__art-v2.png",
       "artBrief": "A brass letter-sorter saber drags one navy ink droplet across a Mid paper target while a blank payment envelope slides below an inbox and two top envelopes are neatly reordered. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [],
       "artMode": "object",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
       "decision": "Invest a card beneath the deck for poison pressure while arranging a later draw.",
       "weakness": "No passive power and no immediate card gain; the poison can be cleansed before Honor.",
@@ -73098,7 +73153,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: whole rounded letter-sorter tool, single navy ink drop on paper target, two top envelopes and separate bottomed payment envelope; no characters.",
+      "artSource": "included image_gen reference-based illustration",
+      "artVersion": "ddb-wpn-core-012__art-v2.png"
     },
     {
       "id": "PF-W013",
@@ -73123,11 +73183,11 @@
       ],
       "triggerLabel": "UNFASTEN THE NEXT MOVE",
       "limitLabel": "SHARED ONCE / TURN",
-      "artFile": "ddb-wpn-core-013__art-v1.png",
+      "artFile": "ddb-wpn-core-013__art-v2.png",
       "artBrief": "A staple remover with antler-like jaws lifts one brass staple from a paper cuff beside a single removable nick tab; the freed paper folds into a small forward wedge. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [],
       "artMode": "object",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
       "decision": "Clean the specific restraint before attacking and convert that real removal into a small burst.",
       "weakness": "An unmarked fighter receives no burst; it removes only one of the two named conditions.",
@@ -73255,7 +73315,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: recognizable spring staple-remover with antler-like jaws lifting one staple from an empty paper cuff, alternative nick tab and freed forward fold.",
+      "artSource": "included image_gen reference-based illustration",
+      "artVersion": "ddb-wpn-core-013__art-v2.png"
     },
     {
       "id": "PF-W014",
@@ -73279,11 +73344,11 @@
       ],
       "triggerLabel": "SPILL OR MOP UP",
       "limitLabel": "SHARED ONCE / ROUND",
-      "artFile": "ddb-wpn-core-014__art-v1.png",
+      "artFile": "ddb-wpn-core-014__art-v2.png",
       "artBrief": "One half of an ivory mop lays a small teal puddle under a low paper target while the other half wipes a dry crescent beside a fresh drawn form. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [],
       "artMode": "object",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
       "decision": "Create a short movement and DEF opening, or deliberately give it up for a useful card now.",
       "weakness": "Requires a Low Hit and both Hands; the draw mode improves the target's defensive footing.",
@@ -73443,7 +73508,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: whole two-grip mop, wet patch beneath low target and dry crescent by one fresh form; no broad decorative base.",
+      "artSource": "included image_gen reference-based illustration",
+      "artVersion": "ddb-wpn-core-014__art-v2.png"
     },
     {
       "id": "PF-W015",
@@ -73468,11 +73538,11 @@
       ],
       "triggerLabel": "FUND THE HEAVY MOTION",
       "limitLabel": "SHARED ONCE / TURN",
-      "artFile": "ddb-wpn-core-015__art-v1.png",
+      "artFile": "ddb-wpn-core-015__art-v2.png",
       "artBrief": "A huge dragon-headed gavel is held at two grip points above a meeting-paper stack while two plain brass Focus tokens sit in its payment saucer; a tiny clock leans under the weight. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [],
       "artMode": "object",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
       "decision": "Save Focus for one big swing or retain spending power and accept the slow steady bonus.",
       "weakness": "Both Hands, a Speed penalty and a two-Focus payment make a blocked swing expensive.",
@@ -73612,7 +73682,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: whole inanimate dragon-headed gavel, two connected paper hands on separate grips, exactly two blank Focus disks, tilted unnumbered clock and meeting-paper stack.",
+      "artSource": "included image_gen reference-based illustration",
+      "artVersion": "ddb-wpn-core-015__art-v2.png"
     },
     {
       "id": "PF-W016",
@@ -73637,13 +73712,13 @@
       ],
       "triggerLabel": "BRACE THE LEG",
       "limitLabel": "SHARED ONCE / ROUND",
-      "artFile": "ddb-wpn-core-016__art-v1.png",
+      "artFile": "ddb-wpn-core-016__art-v3.png",
       "artBrief": "Two approved paper hands lock the collar of a telescoping desk leg behind one blue guard sheet; a clean sheet and a discarded sheet wait in separate shallow trays. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [
         "ILL-FORM"
       ],
       "artMode": "object",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
       "decision": "Commit both Hands to turn an otherwise short Defense into a Block and a filtered hand.",
       "weakness": "Practice cannot trigger it, and no filter is earned if the strike still Hits.",
@@ -73790,7 +73865,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: broad navy platform removed; two approved connected paper hands, exact telescoping tool/collar, blue guard support and two separate small paper trays preserved.",
+      "artSource": "included image_gen precise reference correction",
+      "artVersion": "ddb-wpn-core-016__art-v3.png"
     },
     {
       "id": "PF-W017",
@@ -73814,11 +73894,11 @@
       ],
       "triggerLabel": "SCOOP FROM THE BOTTOM",
       "limitLabel": "SHARED ONCE / TURN",
-      "artFile": "ddb-wpn-core-017__art-v1.png",
+      "artFile": "ddb-wpn-core-017__art-v3.png",
       "artBrief": "A broad inbox shovel scoops exactly the lowest blue form from a stacked tray while a gray replacement slides underneath the pile; the two-hand handle dominates the composition. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [],
       "artMode": "object",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
       "decision": "Reach a deliberately bottom-decked option and replace it with something less useful.",
       "weakness": "This is an exchange, not a draw; an empty deck can make it a pure hand cost.",
@@ -73955,7 +74035,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: one clearly outlined blue bottom card is lifted alone in the shovel; remaining ivory stack rests on its own small tray, with one gray replacement feeding its bottom gap.",
+      "artSource": "included image_gen precise reference correction",
+      "artVersion": "ddb-wpn-core-017__art-v3.png"
     },
     {
       "id": "PF-W018",
@@ -73979,11 +74064,11 @@
       ],
       "triggerLabel": "HUG THE BRICK",
       "limitLabel": "SHARED ONCE / ROUND",
-      "artFile": "ddb-wpn-core-018__art-v1.png",
+      "artFile": "ddb-wpn-core-018__art-v2.png",
       "artBrief": "A felt-covered brick in a cozy desk cradle unfolds two pale protective padding tabs as a single sacrificed form slips beneath the cradle. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [],
       "artMode": "object",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
       "decision": "Spend a real hand option on temporary padding while leaving a legal Defense available.",
       "weakness": "Repeated Attacks deplete the Barrier, direct loss bypasses it, and the brick adds no power.",
@@ -74095,7 +74180,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: cozy felt-covered support brick/cradle, exactly two pale buffer tabs and single sacrificed page underneath, no face or broad display base.",
+      "artSource": "included image_gen reference-based illustration",
+      "artVersion": "ddb-wpn-core-018__art-v2.png"
     },
     {
       "id": "PF-W019",
@@ -74119,11 +74209,11 @@
       ],
       "triggerLabel": "SEAL THE HIGHLIGHT",
       "limitLabel": "SHARED ONCE / ROUND",
-      "artFile": "ddb-wpn-core-019__art-v1.png",
+      "artFile": "ddb-wpn-core-019__art-v2.png",
       "artBrief": "Two taped-together highlighters seal one thin translucent sleeve around a paper target while a separate partner Weapon lies in the other approved hand and one form is discarded. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [],
       "artMode": "object",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
       "decision": "Pair a power tool with the markers, then spend a card to slow a target's next Attack.",
       "weakness": "No passive power, a second Weapon is required, and Laminate's reapply lock can make the option unavailable.",
@@ -74235,7 +74325,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: two connected approved paper hands, taped marker pair in one grip and different capped ruler in the other, single transparent sleeve on test target and paid form/out-tray.",
+      "artSource": "included image_gen reference-based illustration",
+      "artVersion": "ddb-wpn-core-019__art-v2.png"
     },
     {
       "id": "PF-W020",
@@ -74259,11 +74354,11 @@
       ],
       "triggerLabel": "ACCEPT THE SYMBOLIC HIT",
       "limitLabel": "SHARED ONCE / TURN",
-      "artFile": "ddb-wpn-core-020__art-v1.png",
+      "artFile": "ddb-wpn-core-020__art-v2.png",
       "artBrief": "An executive foam sword barely dents a practice pad while two unmarked brass budget tokens tumble toward a desk tray; a single intact protective bubble waits nearby. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [],
       "artMode": "object",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
       "decision": "Trade possible damage for a funded purchase, while risking that one Barrier erases the payout.",
       "weakness": "The damage cap is committed before the Defense and the Focus needs actual HP loss.",
@@ -74415,7 +74510,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: whole soft foam sword makes a shallow practice-pad dent, exactly two blank brass disks, separate unused translucent buffer and no human injury.",
+      "artSource": "included image_gen reference-based illustration",
+      "artVersion": "ddb-wpn-core-020__art-v2.png"
     },
     {
       "id": "PF-W021",
@@ -74440,11 +74540,11 @@
       ],
       "triggerLabel": "FRICTION BURNS THE CORD",
       "limitLabel": "SHARED ONCE / ROUND",
-      "artFile": "ddb-wpn-core-021__art-v1.png",
+      "artFile": "ddb-wpn-core-021__art-v2.png",
       "artBrief": "Two unplugged extension sockets swing on a red cord whose felt sheath rubs against a paper target, making one tiny theatrical friction ember; no electrical spark, wall outlet or real flame. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [],
       "artMode": "object",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
       "decision": "Spend your own HP for a two-Honor burn when the expected pressure outweighs the immediate wound.",
       "weakness": "Both Hands and an actual Hit are needed; paying at 1 HP KOs the wielder after the committed effect.",
@@ -74572,7 +74672,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: two disconnected-from-power socket blocks and one red cord, two grips, single theatrical friction ember on paper target; no electrical sparks. Background samples confirm true low/zero alpha outside localized shadows.",
+      "artSource": "included image_gen reference-based illustration",
+      "artVersion": "ddb-wpn-core-021__art-v2.png"
     },
     {
       "id": "PF-W022",
@@ -74596,11 +74701,11 @@
       ],
       "triggerLabel": "FOLD PAYROLL INTO GUARD",
       "limitLabel": "SHARED ONCE / ROUND",
-      "artFile": "ddb-wpn-core-022__art-v1.png",
+      "artFile": "ddb-wpn-core-022__art-v2.png",
       "artBrief": "A folded payroll-slip fan braces one blue guard form; a teal Kata sheet is tucked into its ribs as payment while a low target remains conspicuously outside its coverage. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [],
       "artMode": "object",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
       "decision": "Turn a drill you cannot use off turn into enough Guard to protect the hand and unlock a normal counter.",
       "weakness": "Low cannot trigger it; a zero-Focus Kata buys no extra Guard and is still paid.",
@@ -74721,7 +74826,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: blank payroll-slip fan, blue guard form and teal Kata sheet tucked into ribs, clearly uncovered low paper pad, small supports and no broad base.",
+      "artSource": "included image_gen reference-based illustration",
+      "artVersion": "ddb-wpn-core-022__art-v2.png"
     },
     {
       "id": "PF-W023",
@@ -74746,11 +74856,11 @@
       ],
       "triggerLabel": "FOLD THE WHOLE CHAIR",
       "limitLabel": "SHARED ONCE / TURN",
-      "artFile": "ddb-wpn-core-023__art-v1.png",
+      "artFile": "ddb-wpn-core-023__art-v2.png",
       "artBrief": "A navy folding chair snaps shut into a compact two-grip impact prop above a discard tray; its detached seat cushion tumbles toward a tiny paper penalty marker. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [],
       "artMode": "object",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
       "decision": "Sacrifice the chair's future two-Hand power for a net extra point on a decisive swing.",
       "weakness": "Discarding removes its passive +2 before calculation, and a Block adds an HP penalty.",
@@ -74909,7 +75019,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: recognizable closed folding chair with two grip rails, one detached cushion and small penalty chit by discard tray, whole frame and no characters.",
+      "artSource": "included image_gen reference-based illustration",
+      "artVersion": "ddb-wpn-core-023__art-v2.png"
     },
     {
       "id": "PF-W024",
@@ -74934,11 +75049,11 @@
       ],
       "triggerLabel": "TAKE THE NEXT ROUTE",
       "limitLabel": "SHARED ONCE / TURN",
-      "artFile": "ddb-wpn-core-024__art-v1.png",
+      "artFile": "ddb-wpn-core-024__art-v2.png",
       "artBrief": "A blank folding sign opens into a staff bridging two differently surfaced floor lanes; two spent red forms sit at different target heights and a clean courier ribbon points ahead. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [],
       "artMode": "object",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
       "decision": "Take two different routes before paying for current Speed and a future Initiate draw.",
       "weakness": "Both Hands and two actual Attack plays are needed; the status does not reorder this round.",
@@ -75064,7 +75179,12 @@
           "role": "utility"
         }
       ],
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Pass: blank folding-sign staff with two grips, two short differently surfaced lanes, two different-height spent forms and physical courier ribbon, no printed signage.",
+      "artSource": "included image_gen reference-based illustration",
+      "artVersion": "ddb-wpn-core-024__art-v2.png"
     },
     {
       "id": "PF-W025",

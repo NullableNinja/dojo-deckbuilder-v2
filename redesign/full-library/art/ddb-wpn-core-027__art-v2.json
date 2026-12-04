@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-CORE-027",
+  "file": "ddb-wpn-core-027__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-bc382dee-104e-4d4d-bc38-feb86226b426.png",
+  "prompt": "Use case: stylized-concept. An INBOX-DIVIDER GLADIUS: a short broad ivory office divider made into an absurd rounded practice sword, teal divider tab/hilt, single navy one-hand grip. Its flat divider tip slides exactly ONE BLUE GUARD sheet into a small independent SEALED FUTURE-DELIVERY tray, with the lid partly closing above that reserved blue sheet, separate from the normal ivory deck. One completed folded TEAL DRILL form lies beside the grip. Tool is the hero, whole hilt and rounded tip visible, paperwork reservation joke, no violence, blades cutting people or printed labels. Reference ONLY supplies exact tactile cut-paper/felt rendering, muted ivory/teal/rust/navy/brass and warm manila, crisp angular folds and heavy local soft shadows. Do not copy ruler/glove/tray layout. Complete compact4:3transparent-alpha prop still life with margins. No broad decorative stage/platform, room, text, numbers, UI, arrows, human faces/injury or glossy plastic.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "generator": "included image_gen reference-based illustration",
+  "inspection": "Pass: whole rounded inbox-divider tool with single grip, reserved blue guard in an independent closing tray, completed teal drill form and separate ordinary deck.",
+  "publicationGate": "Inspected; register after273checkpoint is saved."
+}

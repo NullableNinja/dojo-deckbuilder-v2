@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-CORE-030",
+  "file": "ddb-wpn-core-030__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-eb145bdc-f0f1-4a07-95e6-f365e09687e7.png",
+  "prompt": "Use case: stylized-concept. A matched PAIR of COAT-HOOK SWORDS, each an ivory/brass curved office coat hook extended into a short rounded paper practice blade with its own navy hand grip. The two hooks pin ONE blank ivory routing strip at the MIDDLE height of a small struck red paper target pad. One BLUE payment/guard sheet slides clearly beneath a separate small ivory card deck, not into a trash tray. Both whole hook-tools visible, no third hook or floating hands; exact-height pinning gag through ordinary coat hardware. No writing or warning symbols. Reference ONLY for exact tactile cut-paper/felt materials, muted ivory/teal/rust/navy/brass, crisp angular folds and heavy local soft shadows; no ruler/glove/base layout copied. Complete compact4:3transparent-alpha object illustration, whole props/margins. No broad stage/platform, room, text, numbers, UI, arrows, faces or bodily injury.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "generator": "included image_gen reference-based illustration",
+  "inspection": "Pass: matched pair of coat-hook tools pins one routing strip at target middle, with a separate blue sheet below an ivory deck.",
+  "publicationGate": "Inspected; register after273checkpoint is saved."
+}

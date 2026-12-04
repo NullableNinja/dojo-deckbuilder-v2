@@ -8,32 +8,8 @@
   "designedNonfighters": 605,
   "retainedFighters": 41,
   "remainingDesigns": 0,
-  "readyPngCards": 249,
+  "readyPngCards": 273,
   "pendingIllustrations": [
-    "DDB-WPN-CORE-001",
-    "DDB-WPN-CORE-002",
-    "DDB-WPN-CORE-003",
-    "DDB-WPN-CORE-004",
-    "DDB-WPN-CORE-005",
-    "DDB-WPN-CORE-006",
-    "DDB-WPN-CORE-007",
-    "DDB-WPN-CORE-008",
-    "DDB-WPN-CORE-009",
-    "DDB-WPN-CORE-010",
-    "DDB-WPN-CORE-011",
-    "DDB-WPN-CORE-012",
-    "DDB-WPN-CORE-013",
-    "DDB-WPN-CORE-014",
-    "DDB-WPN-CORE-015",
-    "DDB-WPN-CORE-016",
-    "DDB-WPN-CORE-017",
-    "DDB-WPN-CORE-018",
-    "DDB-WPN-CORE-019",
-    "DDB-WPN-CORE-020",
-    "DDB-WPN-CORE-021",
-    "DDB-WPN-CORE-022",
-    "DDB-WPN-CORE-023",
-    "DDB-WPN-CORE-024",
     "DDB-WPN-CORE-025",
     "DDB-WPN-CORE-026",
     "DDB-WPN-CORE-027",
@@ -446,8 +422,8 @@
       "expected": 69,
       "assetFolder": "weapons",
       "designed": 69,
-      "artReady": 0,
-      "pngReady": 0
+      "artReady": 24,
+      "pngReady": 24
     },
     {
       "sourceCategory": "Defense Equipment",
@@ -30748,13 +30724,13 @@
         ],
         "triggerLabel": "FEED THE CUTTER",
         "limitLabel": "SHARED ONCE / TURN",
-        "artFile": "desktop-guillotine-review-v1.png",
+        "artFile": "ddb-wpn-core-001__art-v2.png",
         "artBrief": "A two-grip desktop guillotine splits a thick binder armor stack into two visibly equal piles while one loose payment sheet enters the tray; hands remain safely outside the blade path. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [
           "ILL-FORM"
         ],
         "artMode": "object",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
         "decision": "Spend a card against layered Armor or save the hand and use the steady two-Hand power.",
         "weakness": "Halving small Armor is modest; Character DEF and Guard remain whole, and the preparation can be wasted on a Block.",
@@ -30885,7 +30861,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: approved original paper-cutter composition, two equal binder stacks and two safe connected paper hands preserved; one payment sheet and shallow side tray added.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-wpn-core-001__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-001_baseball-bat.webp",
       "originalImageSha256": "fa93103d3604d95c40b9ce8141c7629d71843af95cffa8389c01acfdd0e78cfe",
@@ -30893,11 +30874,11 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-001__desktop-guillotine__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-001__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "04b05356dfc5bf92a99830c5ad3b6416091a3a0e81609142c6ecaff02a2cf0cf",
       "baselineReady": true,
       "independentArtwork": "artwork/DDB-WPN-CORE-001.png"
     },
@@ -30944,13 +30925,13 @@
         ],
         "triggerLabel": "POINT OUT THE OPENING",
         "limitLabel": "SHARED ONCE / ROUND",
-        "artFile": "ddb-wpn-core-002__art-v1.png",
+        "artFile": "ddb-wpn-core-002__art-v2.png",
         "artBrief": "A telescoping brass presentation pointer extends from a blocked blue practice sheet toward a waiting red counterattack form; its long two-handed grip remains unmistakable. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [
           "ILL-FORM"
         ],
         "artMode": "object",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
         "decision": "Hold an Attack for a pointed counter instead of emptying your hand on your own turn.",
         "weakness": "Two Hands and a real Defense-card Block are required; the pointer creates no counter allowance.",
@@ -31070,7 +31051,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: completely faceless anonymous form, two connected hands on distinct pointer grips, blocked guard sheet and waiting counterattack folder. Single layered paper cue arrow is a physical illustration prop, no UI.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-wpn-core-002__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-002_bo-staff-long-staff.webp",
       "originalImageSha256": "b8b15aafdc5e29ed83e5535e2e1472639befcfac7a0fa46eca00c0ad25cb5b33",
@@ -31078,13 +31064,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-002__telescoping-presentation-pointer__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-002__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "62dd33d4d2dc254ab4f9726eebb77cd5538e6e47e75f065beb2de2a855934ab6",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-002.png"
     },
     {
       "index": 206,
@@ -31130,11 +31116,11 @@
         ],
         "triggerLabel": "PIN THE HIGH ROUTE",
         "limitLabel": "SHARED ONCE / ROUND",
-        "artFile": "ddb-wpn-core-003__art-v1.png",
+        "artFile": "ddb-wpn-core-003__art-v2.png",
         "artBrief": "One rounded brass thumbtack pins the top of a corkboard target while a payment sheet drops into the dispenser's open waste drawer; lower target pads remain free. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
         "decision": "Pay for a High route constraint when your next hand can defend that route, or preserve the extra card.",
         "weakness": "No passive power; the opponent can discard to escape or wait out the staple.",
@@ -31249,7 +31235,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: recognizable dispenser, one pin at only the top target pad, two unpinned lower pads, reserve tacks and paid sheet in waste drawer; no characters.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-003__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-003_bo-shuriken-throwing-spikes.webp",
       "originalImageSha256": "75f7507d3475092176357042458389d0624b8b0a42b34c6b041f9bd99c29a4e2",
@@ -31257,13 +31248,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-003__thumbtack-dispenser__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-003__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "87e87e1eb5f86e3444687fe3ee872395672ff75021ea0bebd45250906443501c",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-003.png"
     },
     {
       "index": 207,
@@ -31308,11 +31299,11 @@
         ],
         "triggerLabel": "UNDERLINE THE MISS",
         "limitLabel": "SHARED ONCE / TURN",
-        "artFile": "ddb-wpn-core-004__art-v1.png",
+        "artFile": "ddb-wpn-core-004__art-v2.png",
         "artBrief": "A transparent proofreader's ruler aligns one crisp red attack form above two sheets routed beneath an inbox; a rebounded practice glove rests beside the editing tray. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
         "decision": "Use a blocked probe to arrange a useful later draw rather than pay for immediate damage.",
         "weakness": "The ruler adds no power and inspection can find no Attack; it supplies no card now.",
@@ -31424,7 +31415,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: transparent unnumbered ruler over selected red folder, two bottom-tray sheets and set-aside padded glove, tactile paper/felt style.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-004__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-004_bokken-wooden-sword.webp",
       "originalImageSha256": "28aef0a156f4610f2e52d46ac606f43bf9d9e1bcb818b9ed48e812270703a5cd",
@@ -31432,13 +31428,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-004__proofreader-s-ruler__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-004__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "52b94d62861cae886d184c2132c9bf2a13b955d8306e636edecf3c8abfc7eb6b",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-004.png"
     },
     {
       "index": 208,
@@ -31484,13 +31480,13 @@
         ],
         "triggerLabel": "REOPEN THE PUNCH FILE",
         "limitLabel": "SHARED ONCE / TURN",
-        "artFile": "ddb-wpn-core-005__art-v1.png",
+        "artFile": "ddb-wpn-core-005__art-v2.png",
         "artBrief": "Three binder rings around one folded-paper fist hook a spent red Punch form back from an out-tray as a different attack sheet slides beneath the deck. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [
           "ILL-FORM"
         ],
         "artMode": "object",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
         "decision": "Trade a different Attack for a Punch whose zone and text are valuable enough to replay.",
         "weakness": "The exchange does not increase hand size and cannot rescue a destroyed or already moved Punch.",
@@ -31634,7 +31630,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: three binder rings around one folded-paper fist, one hooked spent Punch folder and different Attack sheet beneath deck; deliberate office-prop close-up.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-005__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-005_brass-knuckles.webp",
       "originalImageSha256": "45244325550537a182ddde44316a9e01eb31af19b458be4963aab5028a294f71",
@@ -31642,13 +31643,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-005__binder-ring-knuckles__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-005__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "aaf946e2fe62465d27944ed0a6c4bafd86fd0b643bd896a8f6c6b9bf8fd5a52a",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-005.png"
     },
     {
       "index": 209,
@@ -31693,11 +31694,11 @@
         ],
         "triggerLabel": "SPEND THE CHIPPED RIM",
         "limitLabel": "SHARED ONCE / ROUND",
-        "artFile": "ddb-wpn-core-006__art-v1.png",
+        "artFile": "ddb-wpn-core-006__art-v2.png",
         "artBrief": "A chipped ivory mug is tipped into a discard tray after a Mid practice impact; exactly two curled paper nick tabs cling to the target cushion, with no bodily injury. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
         "decision": "Cash in a whole reusable tool for the full two-play Attack tax after landing Mid.",
         "weakness": "No passive power, no application on a Block, and an opponent can delay Attacks until expiry.",
@@ -31806,7 +31807,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: clear chipped ivory mug in discard tray, intact handle and exactly two curled paper-nick tabs on the middle practice cushion; no skin or injury.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-006__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-006_broken-bottle.webp",
       "originalImageSha256": "3587c6ef28ccc9452ad8d71057a349cc743507b9011440cae1d7532fd09c3b77",
@@ -31814,13 +31820,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-006__chipped-coffee-mug__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-006__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "5e566477801cee961ee0a121cf722d7a9e15197bd37d1cfed6db4775d2b8006f",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-006.png"
     },
     {
       "index": 210,
@@ -31866,11 +31872,11 @@
         ],
         "triggerLabel": "POST THE SECURITY DEPOSIT",
         "limitLabel": "SHARED ONCE / TURN",
-        "artFile": "ddb-wpn-core-007__art-v1.png",
+        "artFile": "ddb-wpn-core-007__art-v2.png",
         "artBrief": "A red badge reel swings a padded blank badge toward a target; its transparent sleeve holds one blue guard sheet as collateral above separate return and discard trays. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
         "decision": "Stake an important option on a Hit or risk a less useful card to secure the burst.",
         "weakness": "The deposit is unavailable during combat and a Block loses it; removal before return also forfeits it.",
@@ -32001,7 +32007,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: single red reel/curved cord, blank padded badge with blue collateral layer in a clear sleeve, small target and separate empty return/discard trays.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-007__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-007_museum-gift-nunchaku.webp",
       "originalImageSha256": "afd1fe10a56bcee6552b4e9078acbbd02b0ddbe73b0046d508b9ca1aef9a5cda",
@@ -32009,13 +32020,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-007__badge-reel-flail__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-007__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "59a60f7100d1bb33504532c0451fc347922d82cfb9744d9dbc3e2be22e315bc7",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-007.png"
     },
     {
       "index": 211,
@@ -32060,11 +32071,11 @@
         ],
         "triggerLabel": "TRIM THE SMALL HABIT",
         "limitLabel": "SHARED ONCE / TURN",
-        "artFile": "ddb-wpn-core-008__art-v1.png",
+        "artFile": "ddb-wpn-core-008__art-v2.png",
         "artBrief": "Small folding safety scissors trim one crumpled gray habit form into a scrap bin beside a tiny red practice form and an intact larger unused attack sheet. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
         "decision": "Build around accurate small Attacks that clean a deck without paying another useful card.",
         "weakness": "High printed Power cannot trim; a clean hand offers nothing to destroy.",
@@ -32184,7 +32195,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: single rounded safety-scissor prop trimming one crumpled gray habit form, tiny and large unused red practice forms, separate scrap bin, no people.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-008__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-008_butterfly-knife-balisong.webp",
       "originalImageSha256": "a286a13a050803eb98273e3024e8a4775b07dd8a22e90d5098a1db04ea862043",
@@ -32192,13 +32208,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-008__folding-desk-scissors__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-008__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "ce7b71db68ea5e9040bc75cb3f0eb44a9fe1e094d3d0e0be2f7d74685f882b78",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-008.png"
     },
     {
       "index": 212,
@@ -32244,11 +32260,11 @@
         ],
         "triggerLabel": "OPEN THE THIRD LANE",
         "limitLabel": "SHARED ONCE / TURN",
-        "artFile": "ddb-wpn-core-009__art-v1.png",
+        "artFile": "ddb-wpn-core-009__art-v3.png",
         "artBrief": "A long queue belt passes two already-struck target pads at different heights before its brass tip slips through a gap in the third pad's cardboard armor. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
         "decision": "Sequence varied opening zones to prepare an armor-bypassing finisher in the lane you need.",
         "weakness": "Needs two earlier Attack-card plays and both Hands; a short hand may never reach the payoff.",
@@ -32382,7 +32398,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: visible connected curve now links the upper used pad into the lower belt route, ending at the third pad armor gap; approved targets/grips and material preserved.",
+        "artSource": "included image_gen precise reference correction",
+        "artVersion": "ddb-wpn-core-009__art-v3.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-009_chain-whip.webp",
       "originalImageSha256": "ae26fd2364f894375824d0995debc87855d528b6fc78bc07d7107e1d2340833d",
@@ -32390,13 +32411,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-009__queue-belt-chain__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-009__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "9c2e141934419361638480548dba304bc6a51eaea2ed0f6f169b902f1b575d86",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-009.png"
     },
     {
       "index": 213,
@@ -32442,11 +32463,11 @@
         ],
         "triggerLabel": "DENT THE NEXT IMPACT",
         "limitLabel": "SHARED ONCE / ROUND",
-        "artFile": "ddb-wpn-core-010__art-v1.png",
+        "artFile": "ddb-wpn-core-010__art-v2.png",
         "artBrief": "A rubber calibration mallet leaves one broad crumpled crease in a torso-shaped paper test cushion while a payment sheet falls away; no floating damage numbers. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
         "decision": "Turn a connected Mid calibration tap into a vulnerability for a later real Hit.",
         "weakness": "The current Hit gains no retroactive damage; a later Block or expiry can waste the discarded card.",
@@ -32572,7 +32593,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: single soft mallet, broad crumpled crease at middle of paper test cushion, one paid sheet/out-tray and no human injury.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-010__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-010_club.webp",
       "originalImageSha256": "b9adc54877005e6f1d2cc7b519d2109a6b4d147cfcdb69f7c5d8c0f384918ca3",
@@ -32580,13 +32606,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-010__rubber-mallet-of-calibration__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-010__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "9e48417fb94a529c891b7adf5da080a9c2431fdb2f2eb6653470971210c4fcef",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-010.png"
     },
     {
       "index": 214,
@@ -32631,11 +32657,11 @@
         ],
         "triggerLabel": "REJOIN THE GUARD QUEUE",
         "limitLabel": "SHARED ONCE / ROUND",
-        "artFile": "ddb-wpn-core-011__art-v1.png",
+        "artFile": "ddb-wpn-core-011__art-v3.png",
         "artBrief": "A collapsible queue pole guides a single blue guard form from a blocked practice station to the front of an orderly deck queue, with nested pole joints clearly visible. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
         "decision": "Plan the next draw around a proven Defense instead of demanding an immediate hand refund.",
         "weakness": "No power and no card now; an unavailable or destroyed Defense cannot be queued.",
@@ -32754,7 +32780,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: broad navy display platform removed; collapsible pole identity/joints, single blue guard form, deck stack, small empty tray and padded cue retained.",
+        "artSource": "included image_gen precise reference correction",
+        "artVersion": "ddb-wpn-core-011__art-v3.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-011_collapsible-queue-pole.webp",
       "originalImageSha256": "f5e43dbaf1bed9bf1575f431c2a486f73d002cc602685f150f9e9528ffbd085c",
@@ -32762,13 +32793,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-011__collapsible-queue-pole__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-011__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "9bad304b3f6c352d53e51d67ab1575eafc95b759205ce09ce7f8586734c6467b",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-011.png"
     },
     {
       "index": 215,
@@ -32814,11 +32845,11 @@
         ],
         "triggerLabel": "SORT INTO THE INK TRAY",
         "limitLabel": "SHARED ONCE / ROUND",
-        "artFile": "ddb-wpn-core-012__art-v1.png",
+        "artFile": "ddb-wpn-core-012__art-v2.png",
         "artBrief": "A brass letter-sorter saber drags one navy ink droplet across a Mid paper target while a blank payment envelope slides below an inbox and two top envelopes are neatly reordered. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
         "decision": "Invest a card beneath the deck for poison pressure while arranging a later draw.",
         "weakness": "No passive power and no immediate card gain; the poison can be cleansed before Honor.",
@@ -32947,7 +32978,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: whole rounded letter-sorter tool, single navy ink drop on paper target, two top envelopes and separate bottomed payment envelope; no characters.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-012__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-012_dao-chinese-saber.webp",
       "originalImageSha256": "eb3c6431cae625765516f748ab0a132c3a235cfa342439f529f60df503c7f212",
@@ -32955,13 +32991,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-012__letter-sorter-saber__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-012__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "d81ed7156c71d97b8fc0ac319e470b3d0dab5956aba122ce0ee92b9f88fab426",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-012.png"
     },
     {
       "index": 216,
@@ -33007,11 +33043,11 @@
         ],
         "triggerLabel": "UNFASTEN THE NEXT MOVE",
         "limitLabel": "SHARED ONCE / TURN",
-        "artFile": "ddb-wpn-core-013__art-v1.png",
+        "artFile": "ddb-wpn-core-013__art-v2.png",
         "artBrief": "A staple remover with antler-like jaws lifts one brass staple from a paper cuff beside a single removable nick tab; the freed paper folds into a small forward wedge. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
         "decision": "Clean the specific restraint before attacking and convert that real removal into a small burst.",
         "weakness": "An unmarked fighter receives no burst; it removes only one of the two named conditions.",
@@ -33139,7 +33175,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: recognizable spring staple-remover with antler-like jaws lifting one staple from an empty paper cuff, alternative nick tab and freed forward fold.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-013__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-013_deer-horn-knives.webp",
       "originalImageSha256": "9a4e4f2c340f41f772bbd1c56b591ae86afdb0d9772dd2822193ce912488042d",
@@ -33147,13 +33188,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-013__staple-remover-antlers__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-013__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "d528c7e06d9c9313aaa77c976ed66361e54d60364523eb6ccbd1237627090f6c",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-013.png"
     },
     {
       "index": 217,
@@ -33198,11 +33239,11 @@
         ],
         "triggerLabel": "SPILL OR MOP UP",
         "limitLabel": "SHARED ONCE / ROUND",
-        "artFile": "ddb-wpn-core-014__art-v1.png",
+        "artFile": "ddb-wpn-core-014__art-v2.png",
         "artBrief": "One half of an ivory mop lays a small teal puddle under a low paper target while the other half wipes a dry crescent beside a fresh drawn form. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
         "decision": "Create a short movement and DEF opening, or deliberately give it up for a useful card now.",
         "weakness": "Requires a Low Hit and both Hands; the draw mode improves the target's defensive footing.",
@@ -33362,7 +33403,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: whole two-grip mop, wet patch beneath low target and dry crescent by one fresh form; no broad decorative base.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-014__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-014_dojo-mop.webp",
       "originalImageSha256": "f7dc80db99f90c2982fde774d962b1bbfb85cc5dd8869dd4150e8da3c47ba566",
@@ -33370,13 +33416,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-014__dojo-mop__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-014__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "01c5edec9bdb4d69ef7490c6082cb703c781f9aa408c5b53052d99191b51c1e2",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-014.png"
     },
     {
       "index": 218,
@@ -33422,11 +33468,11 @@
         ],
         "triggerLabel": "FUND THE HEAVY MOTION",
         "limitLabel": "SHARED ONCE / TURN",
-        "artFile": "ddb-wpn-core-015__art-v1.png",
+        "artFile": "ddb-wpn-core-015__art-v2.png",
         "artBrief": "A huge dragon-headed gavel is held at two grip points above a meeting-paper stack while two plain brass Focus tokens sit in its payment saucer; a tiny clock leans under the weight. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
         "decision": "Save Focus for one big swing or retain spending power and accept the slow steady bonus.",
         "weakness": "Both Hands, a Speed penalty and a two-Focus payment make a blocked swing expensive.",
@@ -33566,7 +33612,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: whole inanimate dragon-headed gavel, two connected paper hands on separate grips, exactly two blank Focus disks, tilted unnumbered clock and meeting-paper stack.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-015__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-015_dragon-sword.webp",
       "originalImageSha256": "f1ecb3cbcd819e7a51f551b9a46fe09a2d6906a2dd7823318e4ae4dcb2a7662d",
@@ -33574,13 +33625,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-015__boardroom-dragon-gavel__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-015__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "926c7460ff0905981a0e507a6b26252c833c02c8344f19120ad42863c3b95a5d",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-015.png"
     },
     {
       "index": 219,
@@ -33626,13 +33677,13 @@
         ],
         "triggerLabel": "BRACE THE LEG",
         "limitLabel": "SHARED ONCE / ROUND",
-        "artFile": "ddb-wpn-core-016__art-v1.png",
+        "artFile": "ddb-wpn-core-016__art-v3.png",
         "artBrief": "Two approved paper hands lock the collar of a telescoping desk leg behind one blue guard sheet; a clean sheet and a discarded sheet wait in separate shallow trays. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [
           "ILL-FORM"
         ],
         "artMode": "object",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
         "decision": "Commit both Hands to turn an otherwise short Defense into a Block and a filtered hand.",
         "weakness": "Practice cannot trigger it, and no filter is earned if the strike still Hits.",
@@ -33779,7 +33830,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: broad navy platform removed; two approved connected paper hands, exact telescoping tool/collar, blue guard support and two separate small paper trays preserved.",
+        "artSource": "included image_gen precise reference correction",
+        "artVersion": "ddb-wpn-core-016__art-v3.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-016_eko-bo-short-staff.webp",
       "originalImageSha256": "25956628691c81a9754f610f631afb3c52f6ac2b47f35271d4f50457b92fe69f",
@@ -33787,13 +33843,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-016__telescoping-desk-leg__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-016__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "86527c747b20dffb0b6ee21bacf096c653209842e58a885465f54d8a133dc263",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-016.png"
     },
     {
       "index": 220,
@@ -33838,11 +33894,11 @@
         ],
         "triggerLabel": "SCOOP FROM THE BOTTOM",
         "limitLabel": "SHARED ONCE / TURN",
-        "artFile": "ddb-wpn-core-017__art-v1.png",
+        "artFile": "ddb-wpn-core-017__art-v3.png",
         "artBrief": "A broad inbox shovel scoops exactly the lowest blue form from a stacked tray while a gray replacement slides underneath the pile; the two-hand handle dominates the composition. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
         "decision": "Reach a deliberately bottom-decked option and replace it with something less useful.",
         "weakness": "This is an exchange, not a draw; an empty deck can make it a pure hand cost.",
@@ -33979,7 +34035,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: one clearly outlined blue bottom card is lifted alone in the shovel; remaining ivory stack rests on its own small tray, with one gray replacement feeding its bottom gap.",
+        "artSource": "included image_gen precise reference correction",
+        "artVersion": "ddb-wpn-core-017__art-v3.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-017_eku-okinawan-oar.webp",
       "originalImageSha256": "783d2c543776134149257ddd2aa6249d1b06e3f92061fe7dfbcfe8e6436f94d5",
@@ -33987,13 +34048,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-017__inbox-snow-shovel-paddle__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-017__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "5c7755272e89867bdd244b97b6d6c38603dcde20b1f8eaa8250fe0c16f0ecc94",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-017.png"
     },
     {
       "index": 221,
@@ -34038,11 +34099,11 @@
         ],
         "triggerLabel": "HUG THE BRICK",
         "limitLabel": "SHARED ONCE / ROUND",
-        "artFile": "ddb-wpn-core-018__art-v1.png",
+        "artFile": "ddb-wpn-core-018__art-v2.png",
         "artBrief": "A felt-covered brick in a cozy desk cradle unfolds two pale protective padding tabs as a single sacrificed form slips beneath the cradle. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
         "decision": "Spend a real hand option on temporary padding while leaving a legal Defense available.",
         "weakness": "Repeated Attacks deplete the Barrier, direct loss bypasses it, and the brick adds no power.",
@@ -34154,7 +34215,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: cozy felt-covered support brick/cradle, exactly two pale buffer tabs and single sacrificed page underneath, no face or broad display base.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-018__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-018_emotional-support-brick.webp",
       "originalImageSha256": "77b10454ee1b4aa4d82848626bd793a2b50ce70619bb624a3bf96d7c25709ae8",
@@ -34162,13 +34228,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-018__emotional-support-brick__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-018__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "8cb090d2085a0a2ba7aed5a7abc4d54b8f89a504d3ad36a0049cf32b7d9034df",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-018.png"
     },
     {
       "index": 222,
@@ -34213,11 +34279,11 @@
         ],
         "triggerLabel": "SEAL THE HIGHLIGHT",
         "limitLabel": "SHARED ONCE / ROUND",
-        "artFile": "ddb-wpn-core-019__art-v1.png",
+        "artFile": "ddb-wpn-core-019__art-v2.png",
         "artBrief": "Two taped-together highlighters seal one thin translucent sleeve around a paper target while a separate partner Weapon lies in the other approved hand and one form is discarded. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
         "decision": "Pair a power tool with the markers, then spend a card to slow a target's next Attack.",
         "weakness": "No passive power, a second Weapon is required, and Laminate's reapply lock can make the option unavailable.",
@@ -34329,7 +34395,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: two connected approved paper hands, taped marker pair in one grip and different capped ruler in the other, single transparent sleeve on test target and paid form/out-tray.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-019__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-019_escrima-sticks.webp",
       "originalImageSha256": "323eb085a2d7b3f29ec9eaccc06294aebad6ac10057e38de456944fdc3fca78a",
@@ -34337,13 +34408,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-019__paired-highlighters__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-019__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "6d52aa137b4fe8844afee3d636a32aa2a896ea870d5c62a9bbe757666e545cdd",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-019.png"
     },
     {
       "index": 223,
@@ -34388,11 +34459,11 @@
         ],
         "triggerLabel": "ACCEPT THE SYMBOLIC HIT",
         "limitLabel": "SHARED ONCE / TURN",
-        "artFile": "ddb-wpn-core-020__art-v1.png",
+        "artFile": "ddb-wpn-core-020__art-v2.png",
         "artBrief": "An executive foam sword barely dents a practice pad while two unmarked brass budget tokens tumble toward a desk tray; a single intact protective bubble waits nearby. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
         "decision": "Trade possible damage for a funded purchase, while risking that one Barrier erases the payout.",
         "weakness": "The damage cap is committed before the Defense and the Focus needs actual HP loss.",
@@ -34544,7 +34615,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: whole soft foam sword makes a shallow practice-pad dent, exactly two blank brass disks, separate unused translucent buffer and no human injury.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-020__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-020_executive-foam-sword.webp",
       "originalImageSha256": "a21a1c758148356ca78bf8696256338d6f164968b15f29590e76ec09b004b1dc",
@@ -34552,13 +34628,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-020__executive-foam-sword__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-020__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "719d08931d1e5eabd4a344221bfb24e2ee149fe1846d3bc84c14af7ef3da29a9",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-020.png"
     },
     {
       "index": 224,
@@ -34604,11 +34680,11 @@
         ],
         "triggerLabel": "FRICTION BURNS THE CORD",
         "limitLabel": "SHARED ONCE / ROUND",
-        "artFile": "ddb-wpn-core-021__art-v1.png",
+        "artFile": "ddb-wpn-core-021__art-v2.png",
         "artBrief": "Two unplugged extension sockets swing on a red cord whose felt sheath rubs against a paper target, making one tiny theatrical friction ember; no electrical spark, wall outlet or real flame. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
         "decision": "Spend your own HP for a two-Honor burn when the expected pressure outweighs the immediate wound.",
         "weakness": "Both Hands and an actual Hit are needed; paying at 1 HP KOs the wielder after the committed effect.",
@@ -34736,7 +34812,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: two disconnected-from-power socket blocks and one red cord, two grips, single theatrical friction ember on paper target; no electrical sparks. Background samples confirm true low/zero alpha outside localized shadows.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-021__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-021_extension-cord-nunchaku.webp",
       "originalImageSha256": "660c0a149bd2fa93996df41376901c51edafdc3f65c70a5d636c41b04eec935f",
@@ -34744,13 +34825,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-021__extension-cord-nunchaku__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-021__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "73ecd85ea4814fa43245a7f3d79d184a44d5b3661b3621d1637181ca166f5bf4",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-021.png"
     },
     {
       "index": 225,
@@ -34795,11 +34876,11 @@
         ],
         "triggerLabel": "FOLD PAYROLL INTO GUARD",
         "limitLabel": "SHARED ONCE / ROUND",
-        "artFile": "ddb-wpn-core-022__art-v1.png",
+        "artFile": "ddb-wpn-core-022__art-v2.png",
         "artBrief": "A folded payroll-slip fan braces one blue guard form; a teal Kata sheet is tucked into its ribs as payment while a low target remains conspicuously outside its coverage. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
         "decision": "Turn a drill you cannot use off turn into enough Guard to protect the hand and unlock a normal counter.",
         "weakness": "Low cannot trigger it; a zero-Focus Kata buys no extra Guard and is still paid.",
@@ -34920,7 +35001,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: blank payroll-slip fan, blue guard form and teal Kata sheet tucked into ribs, clearly uncovered low paper pad, small supports and no broad base.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-022__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-022_fan-tessen.webp",
       "originalImageSha256": "a9c49c3ba727fb3fb9d09d725bcec36d89524d218629c1eece569e8af3cf36c0",
@@ -34928,13 +35014,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-022__folding-payroll-fan__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-022__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "165cb36ad94b0fd8d4879a68e94ac43789c9293e7b71c4e3ba32b25f16d7751c",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-022.png"
     },
     {
       "index": 226,
@@ -34980,11 +35066,11 @@
         ],
         "triggerLabel": "FOLD THE WHOLE CHAIR",
         "limitLabel": "SHARED ONCE / TURN",
-        "artFile": "ddb-wpn-core-023__art-v1.png",
+        "artFile": "ddb-wpn-core-023__art-v2.png",
         "artBrief": "A navy folding chair snaps shut into a compact two-grip impact prop above a discard tray; its detached seat cushion tumbles toward a tiny paper penalty marker. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
         "decision": "Sacrifice the chair's future two-Hand power for a net extra point on a decisive swing.",
         "weakness": "Discarding removes its passive +2 before calculation, and a Block adds an HP penalty.",
@@ -35143,7 +35229,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: recognizable closed folding chair with two grip rails, one detached cushion and small penalty chit by discard tray, whole frame and no characters.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-023__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-023_folding-chair-of-destiny.webp",
       "originalImageSha256": "5cf0c1b4c0320dbf2f185c50a9e14fdcb13cb6a9289f3bca8a1ccbc3fe9537a6",
@@ -35151,13 +35242,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-023__folding-chair-of-destiny__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-023__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "6571e5e055f2213c48ceb9aace41d8d03a33151d59ef437d10c1a46cbfdc99ae",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-023.png"
     },
     {
       "index": 227,
@@ -35203,11 +35294,11 @@
         ],
         "triggerLabel": "TAKE THE NEXT ROUTE",
         "limitLabel": "SHARED ONCE / TURN",
-        "artFile": "ddb-wpn-core-024__art-v1.png",
+        "artFile": "ddb-wpn-core-024__art-v2.png",
         "artBrief": "A blank folding sign opens into a staff bridging two differently surfaced floor lanes; two spent red forms sit at different target heights and a clean courier ribbon points ahead. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
         "decision": "Take two different routes before paying for current Speed and a future Initiate draw.",
         "weakness": "Both Hands and two actual Attack plays are needed; the status does not reorder this round.",
@@ -35333,7 +35424,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: blank folding-sign staff with two grips, two short differently surfaced lanes, two different-height spent forms and physical courier ribbon, no printed signage.",
+        "artSource": "included image_gen reference-based illustration",
+        "artVersion": "ddb-wpn-core-024__art-v2.png"
       },
       "originalImage": "app/assets/cards/weapons/ddb-wpn-core-024_folding-sign-staff.webp",
       "originalImageSha256": "7be51cc24917b03699c57d5a99827eff069f9cc4182a4b4e662f7670ecefe16e",
@@ -35341,13 +35437,13 @@
       "newPng": "weapons/output/rebuilt/DDB-WPN-CORE-024__folding-sign-staff__new.png",
       "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-024__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Weapons",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "ca962d0432962702b469aa0fc567d9e87dfa385f1dad497a93fc68cb4a0fac3a",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-WPN-CORE-024.png"
     },
     {
       "index": 228,

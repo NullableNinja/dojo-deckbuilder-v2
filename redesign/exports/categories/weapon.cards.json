@@ -31,7 +31,7 @@
         "Hands": "1",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-007.png",
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-007",
@@ -220,7 +220,7 @@
         "Hands": "1",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-005.png",
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-005",
@@ -283,7 +283,7 @@
         "Hands": "2",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-015.png",
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-015",
@@ -722,7 +722,7 @@
         "Hands": "1",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-006.png",
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-006",
@@ -820,7 +820,7 @@
     },
     {
       "id": "item-deck-577-receipt-spindle-sai",
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-011.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -1035,7 +1035,7 @@
         "Hands": "2",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-014.png",
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-014",
@@ -1097,7 +1097,7 @@
         "Hands": "1",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-018.png",
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-018",
@@ -1195,7 +1195,7 @@
     },
     {
       "id": "item-deck-581-executive-foam-sword",
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-020.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -1257,7 +1257,7 @@
     },
     {
       "id": "item-deck-580-folding-sign-staff",
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-021.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -1411,7 +1411,7 @@
         "Hands": "2",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-023.png",
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-023",
@@ -1473,7 +1473,7 @@
         "Hands": "1",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-008.png",
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-008",
@@ -1535,7 +1535,7 @@
         "Hands": "1",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-022.png",
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-022",
@@ -1570,7 +1570,7 @@
     },
     {
       "id": "item-deck-581-executive-foam-sword",
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-024.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -1847,7 +1847,7 @@
         "Hands": "2",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-017.png",
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-017",
@@ -2161,7 +2161,7 @@
         "Hands": "1",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-012.png",
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-012",
@@ -2412,7 +2412,7 @@
         "Hands": "1",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-019.png",
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-019",
@@ -2788,7 +2788,7 @@
         "Hands": "1",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-004.png",
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-004",
@@ -2914,7 +2914,7 @@
         "Hands": "2",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-009.png",
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-009",
@@ -3355,7 +3355,7 @@
         "Hands": "1",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-010.png",
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-010",
@@ -3544,7 +3544,7 @@
         "Hands": "1",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-013.png",
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-013",
@@ -3921,7 +3921,7 @@
         "Hands": "2",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-016.png",
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-016",
@@ -3983,7 +3983,7 @@
         "Hands": "2",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-002.png",
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-002",
@@ -4109,7 +4109,7 @@
         "Hands": "1",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-003.png",
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-003",

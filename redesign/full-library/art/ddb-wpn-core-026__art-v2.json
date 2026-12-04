@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-CORE-026",
+  "file": "ddb-wpn-core-026__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-284e81d9-1fed-4ddc-92ee-7d6f7b2b2d69.png",
+  "prompt": "Use case: stylized-concept. ONE ENORMOUS teal FOAM FINGER, empty inanimate padded glove with one raised index finger and rust cuff, points toward a HIGH felt practice pad on a compact little ivory stand. A matching rust blank high-lane practice sheet with an upper projecting paper tab is being filed beneath a small deck. A different lower-tab practice sheet waits outside the deck at LOW height, ready to follow the new direction. No labels or printed zone symbols, one finger-glove only, no human arms or face. Clear exaggerated scale and office martial-arts direction gag, small supports only. Reference ONLY for tactile layered cut-paper/felt rendering, muted ivory/teal/rust/navy/brass, crisp folds and heavy local soft shadows; no ruler/glove/tray arrangement copied. Compact complete4:3transparent-alpha office-prop still life with whole props and margins. No broad stage/mat, room, text, numbers, UI, people, injury or glossy plastic.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "generator": "included image_gen reference-based illustration",
+  "inspection": "Held: Paid Attack folder shown above the deck instead of below it; v3 corrects the zone-copy payment cue.",
+  "publicationGate": "Register only after the preceding artwork checkpoint is exported and saved."
+}
