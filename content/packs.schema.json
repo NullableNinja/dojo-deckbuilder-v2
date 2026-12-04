@@ -192,10 +192,13 @@
               "mode": { "$ref": "#/$defs/id" },
               "summary": { "type": "string" },
               "extraMeritPerOpponent": { "$ref": "#/$defs/nonNegativeInteger" },
-              "stageMeritMultipliers": { "type": "object", "additionalProperties": { "type": "number", "minimum": 0 } }
+              "stageMeritMultipliers": { "type": "object", "additionalProperties": { "type": "number", "minimum": 0 } },
+              "extraMeritOnWin": { "type": "boolean", "description": "Pay extraMeritPerOpponent on a win as well as a loss." },
+              "effortMeritMultiplier": { "type": "number", "minimum": 1, "description": "Longer modes pay more: the result Merit times this, shown as its own payroll line. Never below 1, so no mode pays less than Quick Duel." }
             }
           }
         },
+        "eventMeritMultipliers": { "type": "object", "description": "Special matches that pay more by event kind (the Field Test: HP carries between bouts). Never below 1.", "additionalProperties": { "type": "number", "minimum": 1 } },
         "tables": {
           "type": "array",
           "items": {

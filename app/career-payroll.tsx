@@ -24,12 +24,15 @@ const BONUS_LABELS: Record<string, (times: number) => string> = {
   "win-against-master-difficulty": () => "Beat a Master opponent",
 };
 
+const EFFORT_NAMES: Record<string, string> = { "tag-team": "Tag Team", "dojo-drama": "Boss Fight", "standard-clash": "Free-for-All", "field-test": "Field Test" };
+
 function lineLabel(line: PayrollLine) {
   if (line.id === "win" || line.id === "loss") {
     const base = line.id === "win" ? "Match won" : "Match closed";
     return line.multiplier && line.multiplier.value !== 1 ? `${base} · ${titleCase(line.multiplier.key)} ×${line.multiplier.value}` : base;
   }
   if (line.id === "extra-opponents") return `Extra opponents ×${line.times ?? 1}`;
+  if (line.id === "effort") return `Effort bonus · ${EFFORT_NAMES[line.multiplier?.key ?? ""] ?? titleCase(line.multiplier?.key ?? "")} ×${line.multiplier?.value ?? 1}`;
   const when = economy.packs.earnRules.bonuses.find((bonus) => bonus.id === line.id)?.when ?? "";
   return BONUS_LABELS[when]?.(line.times ?? 1) ?? titleCase(line.id);
 }

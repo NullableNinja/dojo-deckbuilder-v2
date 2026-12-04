@@ -170,7 +170,8 @@ test("three stubs become a ticket", () => {
 test("rewards by table and mode: Clash losers, Boss Blitz stages, Open Dojo, short matches and repeats", () => {
   const clash = earn.modes.find((mode) => mode.extraMeritPerOpponent);
   const clashLoss = economy.applyMatchResult(fresh(), receipt({ mode: clash.mode, result: "loss", opponents: 4 })).payroll;
-  assert.equal(clashLoss.merit, earn.matchResults.loss.merit + clash.extraMeritPerOpponent * 3);
+  const lossMerit = earn.matchResults.loss.merit;
+  assert.equal(clashLoss.merit, lossMerit + Math.round(lossMerit * ((clash.effortMeritMultiplier ?? 1) - 1)) + clash.extraMeritPerOpponent * 3, "loss + effort bonus + extra opponents");
   const boss = earn.modes.find((mode) => mode.stageMeritMultipliers);
   const [stage, multiplier] = Object.entries(boss.stageMeritMultipliers).at(-1);
   const bossWin = economy.applyMatchResult({ ...fresh(), streak: { current: 0, best: 0, lastWinDay: "2026-11-27" } }, receipt({ mode: boss.mode, bossStage: stage, difficulty: "student" })).payroll;
@@ -410,4 +411,23 @@ test("a completed series can be reprinted in foil, one new foil per ticket, unti
   }
   assert.equal(economy.foilReprintBlocker(state, booster.id), "all-foil");
   assert.equal(economy.foilReprintBlocker({ ...state, foils: [] , wallet: { [TICKET]: 0, [STUB]: 0 } }, booster.id), "no-ticket");
+});
+
+// ---- Effort ---------------------------------------------------------------------------------
+
+test("longer modes pay more, never less: an effort line on top of the result's own Merit", () => {
+  const pay = (over) => economy.applyMatchResult(fresh(), { matchId: `e${Math.random()}`, mode: "quick-duel", table: "vs-bots", result: "win", rounds: 6, difficulty: "certified", promotions: 0, opponents: 1, day: "2026-12-04", at: "2026-12-04T00:00:00Z", ...over }).payroll;
+  const quick = pay({});
+  const effort = (payroll) => payroll.lines.find((line) => line.id === "effort")?.merit ?? 0;
+  const result = (payroll) => payroll.lines.find((line) => line.id === "win" || line.id === "loss").merit;
+  assert.equal(effort(quick), 0);
+  const tag = pay({ mode: "tag-team" });
+  assert.equal(result(tag), result(quick), "the result line is unchanged");
+  assert.equal(effort(tag), result(quick), "Tag Team doubles it");
+  const boss = pay({ mode: "dojo-drama", bossStage: "final-boss" });
+  assert.equal(result(boss) + effort(boss), 300, "a Final Boss win: 100 × 1.5 stage × 2 effort");
+  const ffa = pay({ mode: "standard-clash", opponents: 4 });
+  assert.equal(ffa.lines.find((line) => line.id === "extra-opponents").merit, 45, "15 per extra opponent, on a win too");
+  assert.ok(effort(pay({ event: "field-test" })) > 0, "Field Test bouts pay a little more");
+  for (const mode of ["standard-clash", "tag-team", "dojo-drama"]) assert.ok(pay({ mode }).merit >= quick.merit, `${mode} pays at least a Quick Duel`);
 });

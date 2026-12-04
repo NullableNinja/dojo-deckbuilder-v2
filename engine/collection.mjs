@@ -321,7 +321,11 @@ export function createEconomy(packs, cards, stamps = null) {
       multiplierLabel = { kind: "difficulty", key: receipt.difficulty, value: multiplier };
     }
     lines.push({ id: won ? "win" : "loss", merit: wholeMerit((base.merit ?? 0) * multiplier), tickets: base[TICKET] ?? 0, stubs: base[STUB] ?? 0, multiplier: multiplierLabel });
-    if (!won && mode.extraMeritPerOpponent && Number(receipt.opponents) > 1) lines.push({ id: "extra-opponents", merit: mode.extraMeritPerOpponent * (Number(receipt.opponents) - 1), tickets: 0, stubs: 0, times: Number(receipt.opponents) - 1 });
+    // Effort: longer modes and special events pay more (packs.json effortMeritMultiplier, eventMeritMultipliers), as
+    // their own line, on top of the result's own Merit. Never below 1, so nothing pays less than Quick Duel.
+    const effort = Math.max(1, mode.effortMeritMultiplier ?? 1) * Math.max(1, earn.eventMeritMultipliers?.[receipt.event] ?? 1);
+    if (effort > 1) lines.push({ id: "effort", merit: wholeMerit(lines[0].merit * (effort - 1)), tickets: 0, stubs: 0, multiplier: { kind: "effort", key: receipt.event && earn.eventMeritMultipliers?.[receipt.event] ? receipt.event : receipt.mode, value: effort } });
+    if ((!won || mode.extraMeritOnWin) && mode.extraMeritPerOpponent && Number(receipt.opponents) > 1) lines.push({ id: "extra-opponents", merit: mode.extraMeritPerOpponent * (Number(receipt.opponents) - 1), tickets: 0, stubs: 0, times: Number(receipt.opponents) - 1 });
 
     const streakCurrent = won ? state.streak.current + 1 : 0;
     for (const { bonus, times } of qualifyingBonuses(state, receipt, streakCurrent)) {

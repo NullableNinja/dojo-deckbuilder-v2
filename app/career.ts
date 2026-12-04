@@ -46,7 +46,7 @@ export type CareerState = {
   openDojo: boolean;
 };
 export type Reward = { kind: string; count?: number; pack?: string; catalogId?: string; name?: string; id?: string; choiceGroup?: string };
-export type PayrollLine = { id: string; merit: number; tickets: number; stubs: number; times?: number; multiplier?: { kind: "difficulty" | "stage"; key: string; value: number } | null };
+export type PayrollLine = { id: string; merit: number; tickets: number; stubs: number; times?: number; multiplier?: { kind: "difficulty" | "stage" | "effort"; key: string; value: number } | null };
 export type StampEarned = { key: string; stamp: string; unlocks: string };
 export type StampRung = { id: string; name: string; plays: number; wins: number; unlocks: string };
 export type Payroll = {
@@ -61,7 +61,7 @@ export type Payroll = {
   stubsExchanged: number; ticketsConverted: number; meritFromTickets: number;
   unlocked: { characters: string[]; bosses: string[] };
 };
-export type MatchReceipt = { matchId: string; mode: string; table: string; result: "win" | "loss"; rounds: number; difficulty?: string; promotions: number; opponents: number; bossStage?: string; day: string; at: string; played?: Record<string, number> };
+export type MatchReceipt = { matchId: string; mode: string; table: string; result: "win" | "loss"; rounds: number; difficulty?: string; promotions: number; opponents: number; bossStage?: string; day: string; at: string; played?: Record<string, number>; event?: string };
 export type SeriesStatus = { id: string; name: string; unlockLevel: number | null; unlocked: boolean; owned: number; total: number; complete: boolean; completionReward: Reward | null };
 export type UnlockSourceInfo =
   | { kind: "starting" } | { kind: "standard" }
