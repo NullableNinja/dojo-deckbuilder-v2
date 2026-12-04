@@ -4,6 +4,7 @@
 // identity footer. HTML and CSS only, so it is crisp at any size, translatable and readable by screen readers.
 // `finish="foil"` adds the collectible foil sheen. Presentation only.
 import type { CSSProperties, ReactNode } from "react";
+import { useCardLayout, type CardLayout } from "./card-style";
 import "./foil.css";
 import "./card-face.css";
 
@@ -63,11 +64,12 @@ function Art({ card }: { card: FaceCard }) {
   </div>;
 }
 
-export function CardFace({ card, finish = "plain", size = "md", className = "", style }: { card: FaceCard; finish?: "plain" | "foil"; size?: "sm" | "md" | "lg"; className?: string; style?: CSSProperties }) {
+export function CardFace({ card, finish = "plain", size = "md", className = "", style, layout }: { card: FaceCard; finish?: "plain" | "foil"; size?: "sm" | "md" | "lg"; className?: string; style?: CSSProperties; layout?: CardLayout }) {
+  const chosen = useCardLayout();
   const family = familyOf(card.designType);
   const rail = (card.rail ?? []).filter((entry) => !RAIL_SKIP.has(entry.label)).slice(0, 3);
   const label = `${card.name}, ${card.designType}${card.fpCost !== null && card.fpCost !== undefined ? `, costs ${card.fpCost}` : ""}${finish === "foil" ? ", foil" : ""}`;
-  return <article className={`pf-face ${className}`} data-family={family} data-finish={finish} data-size={size} style={style} aria-label={label}>
+  return <article className={`pf-face ${className}`} data-family={family} data-finish={finish} data-size={size} data-layout={layout ?? chosen} style={style} aria-label={label}>
     <div className="pf-face-sheet">
       <header className="pf-face-head">
         <span className="pf-face-series">{card.series ?? "Second Printing"} · {card.designType}</span>
@@ -75,7 +77,7 @@ export function CardFace({ card, finish = "plain", size = "md", className = "", 
         {card.fpCost !== null && card.fpCost !== undefined && <span className="pf-face-coin" title="Cost"><small>Cost</small>{card.fpCost}</span>}
       </header>
       <span className="pf-face-tab" aria-hidden="true">{card.designType}</span>
-      <div className="pf-face-art"><Art card={card} /></div>
+      <div className="pf-face-art"><Art card={card} />{finish === "foil" && <span className="foil-sheen pf-face-art-sheen" aria-hidden="true" />}</div>
       {rail.length > 0 && <dl className="pf-face-rail" data-count={rail.length}>
         {rail.map((entry) => <div key={entry.label} data-role={entry.role ?? ""}><dt>{entry.label}</dt><dd data-long={String(entry.value).length > 4 || undefined}>{railValue(entry.value)}</dd></div>)}
       </dl>}
@@ -89,6 +91,5 @@ export function CardFace({ card, finish = "plain", size = "md", className = "", 
         {card.focusValue !== null && card.focusValue !== undefined && <span className="pf-face-focus"><small>Focus</small>+{card.focusValue}</span>}
       </footer>
     </div>
-    {finish === "foil" && <span className="foil-sheen" aria-hidden="true" />}
   </article>;
 }

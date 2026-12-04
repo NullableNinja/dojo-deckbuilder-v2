@@ -1,6 +1,7 @@
 "use client";
 
 import { EDITIONS, EDITION_IDS, editionName, saveEdition, useEdition } from "./editions";
+import { CardStyleSettings } from "./card-style-settings";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { AVATAR_IMAGES } from "./avatar-catalog";
 import { economy, walletOf } from "./career";
@@ -87,6 +88,7 @@ export default function SettingsPage({ theme, accent, displayName, avatar, prese
       <div className="settings-choice-grid">{EDITION_IDS.map((id) => <SettingChoice key={id} label={editionName(id)} detail={EDITIONS[id].blurb} selected={edition === id} onClick={() => { if (edition !== id) { saveEdition(id); onToast({ kind: "stamp", eyebrow: "Game edition", title: `${EDITIONS[id].name} filed`, message: "New matches use this printing.", duration: 2800 }); } }} />)}</div>
     </section>
 
+    <CardStyleSettings onToast={onToast} />
     <section className="settings-section paper-stack" aria-labelledby="accent-title">
       <div className="settings-section-heading"><div><span className="eyebrow">01 / House colors</span><h2 id="accent-title">Pick your accent</h2><p>The accent travels through buttons, stamps, route transitions, progress marks, and the little moments that say “this is yours.” Severity colors still keep their meaning where the interface needs them to.</p></div><div className="settings-current-swatch" style={{ "--settings-swatch": ACCENT_HEX[accent] } as CSSProperties}><i aria-hidden="true" /><span>Current filing<strong>{selectedAccent.label}</strong></span></div></div>
       <div className="accent-grid" role="radiogroup" aria-label="Website accent color">

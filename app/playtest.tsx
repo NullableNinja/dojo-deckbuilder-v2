@@ -3022,6 +3022,7 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
   const specials: SpecialCard[] = [
     { id: "daily", group: "today", kicker: "Same matchup for everyone today", title: "Daily Bout", hook: "One fight a day. Your first finish is your score; keep a streak going.", action: "Fight today's bout", onSelect: () => launchDailyBout() },
     { id: "friends", group: "today", kicker: "Same device or by link", title: "Fight a Friend", hook: "Pass one phone back and forth, or send a duel by link and take turns over days.", action: "Find an opponent", onSelect: () => navigate({ page: "duel" }) },
+    { id: "fieldtest", group: "practice", kicker: "Roguelite run", title: "The Field Test", hook: "Three floors, one stop at a time: auto-battle or fight, pick one of three finds, beat each floor's boss. Lose once and it's over.", action: "Start a run", onSelect: () => navigate({ page: "fieldtest" }) },
     { id: "kata", group: "practice", kicker: "Earn card backs and titles", title: "Kata Problems", hook: "Short puzzles: find the knockout in one turn.", action: "Solve a puzzle", onSelect: () => navigate({ page: "kata" }) },
     { id: "cases", group: "practice", kicker: "Boss Fight campaign", title: "Case Files", hook: "Four cases to close, from Rival to Final Boss, with a team you pick.", action: "Open the Case Files", onSelect: () => navigate({ page: "cases" }) },
   ];
