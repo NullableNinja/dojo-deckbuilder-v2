@@ -20,36 +20,28 @@ The game gets two **editions**, chosen in Personal settings and on the Play scre
 | D1 | Names: "First Printing" / "Second Printing"? | Yes. Code IDs `first-printing` / `second-printing`. |
 | D2 | Default edition for new players | First Printing until Second Printing passes the certification gate (section 8), then flip. |
 | D3 | Does v1 drop **all five** v1.7 modules (status effects, durability, new cards, retunes, arena dummy) or only the status/visual layer? | Drop status effects and durability from v1 and keep the v1.7 *card* additions only if you want them; otherwise v1 is exactly the canonical 597. This partly reverses owner decision 120 for v1. |
-| D4 | Ship Second Printing with only the cards whose effects run, or wait for all 646? | Ship in waves: a card enters the v2 Market only once its program runs and has a scenario test. Rules-text-only cards are shown in the Library as "Not yet in play". |
+| D4 | Ship Second Printing with only the cards the engine can already run, or wait for all 646? | Ship in waves: a card enters the v2 Market only once the engine runs its program and it has a scenario test. Cards still waiting are shown in the Library as "Not yet in play". |
 | D5 | Durability as specced (hidden d100 wear roll, no visible meter) | Implement with the seeded game RNG so replays stay exact, but ask ChatGPT to confirm the "hidden" part; players may want the visible meter. |
 | D6 | Fighters and Bosses | Fighters are locked to source (`fighter-lock.json`), so reuse their existing abilities in both editions. Bosses: reuse the current Boss Blitz data in v2 until the 45 boss models get programs. |
-| D7 | Who authors the 298 missing effect programs? | ChatGPT (Systems Architect) authors the JSON programs in batches; Claude implements the interpreter, validates every batch and writes scenario tests (section 5). |
+| D7 | Who writes the 16 Learned Combos that still have no effect program? | Claude drafts them from their rules text in the same format; ChatGPT reviews them like any other card. Everything else is already written (section 3). |
 | D8 | Art for cards without finished illustrations | Render a complete digital card anyway (section 6) with the illustration-cast placeholder, and swap art in as it lands. |
 
 ## 3. What exists today (measured Dec 4)
 
 - **Rules data, complete:** `redesign/combat-v3/published-models.json` holds 646 models: 87 Attack, 57 Defense, 70 Kata, 71 Consumable, 69 Weapon, 49 Armor, 26 Gear, 15 Reaction Item, 59 Learned Combo, 56 Location, 41 Fighter, 45 Boss pieces, 1 Junk. Each has cost, Focus, timing, zone, power, tags, rules, flavor, decision/weakness notes, rulings and examples.
-- **Executable effects, partial:** 348 models carry an `effectProgram`; 298 do not.
+- **Effect programs, nearly complete** (re-measured against GitHub `main` after Tommy's Dec 3 push, commit `1f39770`): **589 of 646** models carry an `effectProgram`. Every Attack, Defense, Kata, Consumable, Weapon, Armor, Gear, Reaction Item, Location and Boss piece is programmed.
 
-  | Type | With program | Missing |
+  | Missing | Count | Plan |
   |---|---|---|
-  | Attack | 83 | 4 |
-  | Defense | 53 | 4 |
-  | Kata | 52 | 18 |
-  | Consumable | 71 | 0 |
-  | Weapon | 69 | 0 |
-  | Armor | 16 | 33 |
-  | Gear | 0 | 26 |
-  | Learned Combo | 4 | 55 |
-  | Location | 0 | 56 |
-  | Reaction Item | 0 | 15 |
-  | Fighter | 0 | 41 (locked, reuse) |
-  | Boss pieces | 0 | 45 (reuse Boss Blitz) |
-  | Junk | 0 | 1 |
+  | Fighters | 41 | Locked to source (`fighter-lock.json`): reuse their existing structured abilities |
+  | Learned Combos `DDB-CMB-CORE-001…020` (16 of them) | 16 | Still "proposed data only": Claude writes their programs from the rules text (D7) |
 
-  Weapons and Consumables are fully programmed. The gaps are Locations, Combos, Armor, Gear and Reaction Items (plus fighters and bosses, which reuse existing data).
-
-- **Program vocabulary:** 22 actions (`choice` 413, `applyStatus` 142, `conditional` 119, `draw` 86, `discard` 76, `exhaustSource` 71, `modifyAttackPower` 61, `inspect` 54, `removeStatus` 49, `gainFocus` 30, `bottomDeck` 27, `heal`, `piercing`, `chooseZone`, `grantFlow`, `loseHP`, `destroyJunk`, `destroySource`, `repair`, `modifySpeed`, `modifyGuard`, `repeatStrike`); 11 triggers (`onPlay`, `afterResolve`, `activate`, `onHit`, `onBlock`, `onAttackDeclared`, `passive`, `onDefenseDeclared`, `onHide`, `onInitiate`, `onEquip`); 10 statuses (Ink Blot, Scorch, Crumpled, Wet Floor, Barrier, Paper Cut, Rush Order, Stapled, Laminate, Denied); 98 named custom resolvers, almost all used by a single card.
+  An earlier draft of this plan said 298 cards were unprogrammed. That figure came from a stale local copy; it is corrected here.
+- **What the engine must learn to run (the real size of this project):**
+  - 22 actions: `choice` 814, `conditional` 243, `applyStatus` 179, `draw` 147, `exhaustSource` 125, `discard` 118, `modifyAttackPower` 106, `inspect` 68, `removeStatus` 60, `bottomDeck` 48, `gainFocus` 39, `heal` 26, `piercing` 23, `chooseZone` 21, `loseHP` 19, `grantFlow` 19, `destroySource` 17, `destroyJunk` 15, `modifyGuard` 9, `modifySpeed` 7, `repair` 4, `repeatStrike` 2.
+  - 11 triggers: `onPlay` 339, `activate` 260, `afterResolve` 203, `passive` 190, `onHit` 112, `onBlock` 97, `onAttackDeclared` 78, `onDefenseDeclared` 49, `onInitiate` 17, `onHide` 11, `onEquip` 5.
+  - 10 statuses: Barrier, Ink Blot, Scorch, Wet Floor, Crumpled, Paper Cut, Rush Order, Stapled, Denied, Laminate.
+  - **188 named custom resolvers, 164 of them used by a single card, touching 225 cards.** This is the largest single piece of work: the data says *what* each card does, but each of these needs engine code (generic wherever two cards share a shape) and a test.
 - **Art:** every model names an art file. About 192 finished independent illustrations exist (`redesign/artwork/`), and 278 models are flagged `artNeedsRevision`.
 - **Engine:** `engine/core.mjs` already resolves structured effects by trigger and resolver, and has a status layer (`engine/arena-rules.mjs`) and durability (`engine/paper-fu-durability.mjs`) from the v1.7 modules. These become the starting point for the v2 services, re-parameterized from combat-v3's `authoring-contract.json` (caps, ticks, expiry).
 
@@ -94,15 +86,15 @@ Each phase ends with `npm run build`, `npm test`, both themes on desktop and pho
 - Durability is seeded through `game.rng` (per D5).
 - One scenario test per action and per status (positions from `engine/positions.mjs` make these cheap), plus the 15 scenarios in `redesign/combat-v2/PLAYTEST-SCENARIOS.md`.
 
-**Phase 4: Resolvers and the playable pool.**
-- Implement the 98 custom resolvers, generic first.
-- A card joins the Second Printing Market only when its program runs and its scenario test passes.
-- Target for a first playable Second Printing: Attacks, Defenses, Katas, Consumables and Weapons (about 330 cards), plus the programmed Armor. That's enough for full matches.
+**Phase 4: The 188 custom resolvers (the core of the project).**
+- Group them by shape before writing code: zone and target permissions, reveal-and-reserve, deck search and selection, equipment choices (ready, exhaust, bounce, mark), repeated or copied strikes, damage classification, and counters and records.
+- Implement each shape once as a generic resolver with data parameters. The 164 single-card resolvers should collapse into a few dozen.
+- Work in waves by card type so a playable pool grows steadily: Attacks and Defenses, then Katas and Consumables, then Weapons, Armor and Gear, then Reaction Items and Locations, then Learned Combos, then Bosses.
+- A card joins the Second Printing Market only when the engine runs its whole program and its scenario test passes. The coverage report tracks this card by card (**runs** / **blocked by resolver X**).
 
-**Phase 5: The remaining programs.**
-- Batch handoffs to ChatGPT, 25 to 40 cards per batch: Gear 26, Locations 56, Combos 55, Armor 33, Reaction Items 15, Katas 18, and 8 Attacks/Defenses.
-- Each batch is validated, tested and merged.
-- Fighters and Bosses reuse their existing data (D6).
+**Phase 5: The last 16 Combos and the fighters.**
+- Claude writes programs for the 16 unprogrammed Learned Combos from their rules text, and ChatGPT reviews them (D7).
+- Fighters keep their existing structured abilities in both editions. Bosses use their new combat-v3 programs once Phase 4 reaches them, and the current Boss Blitz data until then.
 
 **Phase 6: Digital cards (section 6).** This can run in parallel from Phase 2 onward.
 
@@ -150,7 +142,7 @@ Second Printing stops being a preview only when all of these hold:
 
 ## 9. Risks
 
-- **Scale:** 98 custom resolvers and 298 missing programs. Mitigation: waves and the coverage gate.
+- **Scale:** 188 custom resolvers across 225 cards. Mitigation: group by shape, waves by card type, and the coverage gate.
 - **Hidden durability may frustrate players.** Mitigation: D5.
 - **Two card sets double the balance surface.** Mitigation: First Printing is frozen; balance work happens only in Second Printing.
 - **Old saves and replays.** Mitigation: the edition defaults to First Printing, and a format bump with migration tests.
@@ -158,5 +150,5 @@ Second Printing stops being a preview only when all of these hold:
 ## 10. Order of work when the next session starts
 
 1. Phase 1, the edition switch, gated on decisions D1 to D3. If they aren't answered, proceed with the recommendations and mark them provisional in `docs/owner-decisions.md`.
-2. Phase 2, the pipeline and coverage report: produces the exact runnable and blocked list.
+2. Phase 2, the pipeline and coverage report: produces the exact runnable and blocked list, and groups the 188 resolvers by shape for Phase 4.
 3. Phase 6 card faces, rendering the whole 646 from JSON in the Library behind an edition filter, then Phase 3.
