@@ -1,6 +1,9 @@
 import { Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type DragEvent, type KeyboardEvent as ReactKeyboardEvent, type SetStateAction } from "react";
 import { lazyWithRetry } from "./lazy-with-retry";
 import { MODE_META, type ModeMeta } from "./mode-card";
+import { ModeBoard, ReadyBar, SetupStep, type FormatCard, type SpecialCard } from "./play-stepper";
+import { launchDailyBout } from "./daily-launch";
+import { navigate } from "./routing";
 import { useCardMotion } from "./use-card-motion";
 import { cardMotionDisabled } from "./card-motion";
 import { SceneReveal } from "./scene-reveal";
@@ -62,9 +65,8 @@ import { readUserPreferences } from "./user-preferences";
 import { economy, playableBosses, playableCharacters } from "./career";
 import { useCareer } from "./use-career";
 import { SetupPayroll } from "./career-ui";
-import { ExperimentPanel } from "./experiment-panel";
 import { VictoryTape } from "./victory-tape";
-import { ChoiceCards, FighterStats, FighterTile, ModeSwitcher, MysteryTile, RandomButton, SavedTeams, Segmented, SettingsDialog, SettingsSummary, SettingsTabs, SignatureAbility, Switch, fighterArt } from "./play-setup-parts";
+import { ChoiceCards, FighterStats, FighterTile, MysteryTile, RandomButton, SavedTeams, Segmented, SettingsTabs, SignatureAbility, Switch, fighterArt } from "./play-setup-parts";
 import { experimentsOnCount, experimentsTableOption, loadExperimentSettings, saveExperimentSettings, visualOn, type ExperimentSettings } from "./experiment-settings";
 
 /**
@@ -2986,12 +2988,12 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
   const toggleHouseRule = (id: string) => setSettings({ ...settings, houseRuleIds: settings.houseRuleIds.includes(id) ? settings.houseRuleIds.filter((entry) => entry !== id) : [...settings.houseRuleIds, id] });
   const selectedMode = CANONICAL_GAME_MODES.find((entry) => entry.id === mode) ?? CANONICAL_GAME_MODES[0];
   const modeMeta = GAME_MODE_META[mode];
-  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [step, setStep] = useState<1 | 2 | 3>(1);
   const roll = tagMode ? randomTeam : randomize;
   // "R" rolls the dice, unless you are typing or a dialog is open.
   useEffect(() => {
     const onKey = (event: globalThis.KeyboardEvent) => {
-      if (event.key.toLowerCase() !== "r" || event.metaKey || event.ctrlKey || event.altKey || event.repeat || settingsOpen) return;
+      if (event.key.toLowerCase() !== "r" || event.metaKey || event.ctrlKey || event.altKey || event.repeat || step !== 2) return;
       const target = event.target as HTMLElement | null;
       if (target?.closest("input, textarea, select, [contenteditable='true'], dialog")) return;
       event.preventDefault();
@@ -3007,7 +3009,6 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
     ...(!bossMode ? [{ label: "Opponent", value: DIFFICULTIES[settings.difficulty].label }] : []),
     { label: "Table", value: tableNames.length ? tableNames.join(" · ") : "Bare mat" },
     { label: "House rules", value: houseNames.length ? houseNames.join(" · ") : "None", on: houseNames.length > 0 },
-    ...(!clashMode ? [{ label: "Test updates", value: experimentsOnCount(experiments) ? `${experimentsOnCount(experiments)} on` : "Off", on: experimentsOnCount(experiments) > 0 }] : []),
     { label: "Coach · Motion", value: `${settings.guided ? "Coach on" : "Coach off"} · ${settings.motion === "full" ? "Full impact" : settings.motion === "reduced" ? "Reduced" : "Motion off"}` },
   ];
   const resetSettings = () => { setSettings({ ...settings, tempo: true, locations: true, balancedMarket: true, guided: true, difficulty: "certified", motion: "full", houseRuleIds: [], rulesEngine: "shared" }); setExperiments({ modules: [], exclude: [], visuals: [] }); };
@@ -3015,12 +3016,25 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
   const formatBrief = clashMode ? <>A free-for-all for {opponents + 1} fighters: you and {opponents} computer opponents, each with one Character and the same starter deck. Attack anyone; they will attack you and each other. Win by being the last fighter standing or by certifying Black Belt.</> : bossMode ? <>Your three-fighter team climbs a Boss ladder: Rival (30 HP), Mini-Boss (45 HP, +1 Attack) and Final Boss (60 HP, +2 Attack, two Attacks once Enraged at 30 HP). Bosses act from a 32-card Arsenal: Techniques fire, Defenses become Boss Guard, Attacks come at your active fighter. Clear a stage for +5 XP and 8 HP. Lose all three fighters and the file closes.{clearedBosses ? ` Bosses are drawn from the ${clearedBosses.size} Boss Profiles cleared in My Collection.` : ""}</> : tagMode ? <>Three fighters each, one on the mat at a time. Tag once during Initiate before equipping; Equipment and injuries stay with each fighter. A knockout sends in your next fighter; lose all three and the file closes. Reach Black Belt to win outright.</> : <>One fighter. One tactical opponent. A complete {starterIds.length}-card curriculum, persistent Market, Locations, Reversals, Combos, and Belt progression.</>;
   const launchLabel = clashMode ? "Open the Clash table" : tagMode ? (team.length === 3 ? (bossMode ? "Enter the Boss room" : "Open the Tag Team mat") : `Pick ${3 - team.length} more fighter${3 - team.length === 1 ? "" : "s"}`) : "Open the Quick Duel mat";
   const launch = () => clashMode ? begin({ mode: "standard-clash", fighterId: selectedId, opponents }) : tagMode ? begin({ mode: bossMode ? "boss-blitz" : "tag-team", team }) : begin();
-  return <main className="playtest-shell playtest-shell--setup shell play-desk">
+  const formats: FormatCard[] = CANONICAL_GAME_MODES.map((entry) => ({ id: entry.id, number: GAME_MODE_META[entry.id as GameModeId]?.number ?? "", title: entry.title, players: entry.players, fighters: entry.fighters, hook: GAME_MODE_META[entry.id as GameModeId]?.hook ?? "", tone: GAME_MODE_META[entry.id as GameModeId]?.tone }));
+  const specials: SpecialCard[] = [
+    { id: "daily", kicker: "Same fight for everyone", title: "Daily Bout", hook: "Today's seeded matchup. The first finish is your official result; streaks and a shareable receipt.", action: "Fight today's bout", onSelect: () => launchDailyBout() },
+    { id: "friends", kicker: "One device or by link", title: "Fight a Friend", hook: "Pass and play on this screen, or send a postcard duel that travels by link, over minutes or days.", action: "Find an opponent", onSelect: () => navigate({ page: "duel" }) },
+    { id: "cases", kicker: "Boss Blitz campaign", title: "Case Files", hook: "Four cases, every Boss on file. Pick a task force and close each ladder from Rival to Final Boss.", action: "Open the Case Files", onSelect: () => navigate({ page: "cases" }) },
+    { id: "kata", kicker: "Puzzles on the real engine", title: "Kata Problems", hook: "Drop into the middle of a fight and find the knockout. Solve them to earn rewards.", action: "Solve a puzzle", onSelect: () => navigate({ page: "kata" }) },
+  ];
+  const fighterSummary = tagMode ? (team.length ? `${team.map((id) => cardFor(id)?.name ?? "").join(", ")}${team.length < 3 ? ` (${team.length} of 3)` : ""}` : "Pick three") : selected.name;
+  const settingsSummary = summaryRows.map((row) => row.value).join(" · ");
+  const readySummary = `${selectedMode.title} · ${fighterSummary}${bossMode ? "" : ` · ${DIFFICULTIES[settings.difficulty].label}`}`;
+  return <main className="playtest-shell playtest-shell--setup shell play-desk play-desk--steps">
     <header className="play-desk__bar">
       <div className="play-desk__title"><span className="play-label">Play · {characters.length} fighters on file</span><h1>Choose your mat</h1></div>
-      <ModeSwitcher modes={CANONICAL_GAME_MODES} value={mode} onChange={(id) => setMode(id as GameModeId)} numberFor={(id) => GAME_MODE_META[id as GameModeId]?.number ?? ""} />
     </header>
-    {modeMeta.live ? <section className={`play-desk__grid${tagMode ? " is-team" : ""}`} aria-label={`${selectedMode.title} setup`}>
+    <SetupStep id="play-step-mode" number={1} title="How do you want to fight?" summary={`${selectedMode.title} · ${selectedMode.players}`} open={step === 1} onOpen={() => setStep(1)}>
+      <ModeBoard formats={formats} value={mode} onChoose={(id) => { setMode(id as GameModeId); setStep(2); }} specials={specials} />
+    </SetupStep>
+    <SetupStep id="play-step-fighter" number={2} title={tagMode ? "Who is on your team?" : "Who is fighting?"} summary={fighterSummary} open={step === 2} onOpen={() => setStep(2)}>
+      <section className={`play-desk__grid${tagMode ? " is-team" : ""}`} aria-label={`${selectedMode.title} fighters`}>
       <div className="play-roster">
         <div className="play-roster__tools">
           <RandomButton label={tagMode ? "Random team" : "Random fighter"} hint={tagMode ? "Roll three fighters" : "Let the dice decide"} onRoll={roll} motion={settings.motion} />
@@ -3039,16 +3053,14 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
         </article>
         <SignatureAbility key={`sig-${selected.id}`} fighter={selected as never} />
         {tagMode && <div className="play-slots" aria-label="Your team"><span className="play-label">Your team · {team.length} / 3</span><ol>{[0, 1, 2].map((slot) => { const id = team[slot]; const card = id ? cardFor(id) : null; return <li key={slot} className={`play-slot${card ? " is-filled" : ""}${slot === 0 && card ? " is-starter" : ""}`}>{card ? <><button type="button" className="play-slot__face" onClick={() => { makeStarter(card.id); setSelectedId(card.id); }} aria-label={slot === 0 ? `${card.name} starts on the mat` : `Make ${card.name} the starter`}><img src={fighterArt(card as never)} alt="" /><span><b>{card.name}</b><small>{slot === 0 ? "Starts" : "Bench · tap to start"}</small></span></button><button type="button" className="play-slot__remove" onClick={() => chooseCharacter(card.id)} aria-label={`Remove ${card.name} from the team`}>×</button></> : <span className="play-slot__empty">{slot === 0 ? "Starter" : `Bench ${slot}`}</span>}</li>; })}</ol></div>}
-        <SetupPayroll mode={mode} difficulty={settings.difficulty} />
-        <div className="play-format">
-          <div className="play-format__facts"><span><b>{selectedMode.title}</b></span><span>{selectedMode.players}</span><span>{selectedMode.win}</span></div>
-          {clashMode && <label className="play-inline-select"><span>Opponents</span><select value={opponents} onChange={(event) => setOpponents(Number(event.target.value))}>{[2, 3, 4, 5].map((count) => <option value={count} key={count}>{count} opponents · {count + 1} fighters</option>)}</select></label>}
-          <SettingsSummary rows={summaryRows} onOpen={() => setSettingsOpen(true)} />
-        </div>
-        <button type="button" className="button primary field-test-launch play-launch" disabled={tagMode && team.length !== 3} onClick={launch}>{launchLabel} <span aria-hidden="true">→</span></button>
+        <button type="button" className="button primary play-step-next" disabled={tagMode && team.length !== 3} onClick={() => setStep(3)}>{tagMode && team.length !== 3 ? `Pick ${3 - team.length} more fighter${3 - team.length === 1 ? "" : "s"}` : "Next: match settings"} <span aria-hidden="true">→</span></button>
       </aside>
-      <SettingsDialog open={settingsOpen} onClose={() => setSettingsOpen(false)} title={selectedMode.title} onReset={resetSettings}>
-        <SettingsTabs key={mode} tabs={[
+      </section>
+    </SetupStep>
+    <SetupStep id="play-step-settings" number={3} title="Match settings" summary={settingsSummary} open={step === 3} onOpen={() => setStep(3)}>
+      <div className="play-step-settings">
+        <div className="play-step-settings__tabs">
+          <SettingsTabs key={mode} tabs={[
           ...(!bossMode ? [{ id: "opponent", label: "Opponent", content: <>
             <h3 className="play-panel-title">Who sits across the mat</h3>
             <ChoiceCards label="Opponent difficulty" value={settings.difficulty} onChange={(value) => setSettings({ ...settings, difficulty: value as Difficulty })} options={(Object.entries(DIFFICULTIES) as [Difficulty, (typeof DIFFICULTIES)[Difficulty]][]).map(([id, option]) => ({ id, title: option.label, eyebrow: option.eyebrow, detail: option.detail, badge: id === "certified" ? "Default" : undefined }))} />
@@ -3064,14 +3076,13 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
             <h3 className="play-panel-title">Your experience</h3>
             <div className="play-switch-list"><Switch label="Decision Coach" description="Explains each phase and suggests a sensible move while you learn." checked={settings.guided} onChange={(value) => setSettings({ ...settings, guided: value })} /></div>
             <Segmented label="Combat motion" value={settings.motion} onChange={(value) => setSettings({ ...settings, motion: value as MotionMode })} options={[{ id: "full", label: "Full impact", hint: "Screen shake, impact words and card motion." }, { id: "reduced", label: "Reduced", hint: "Short cues without shake or travel." }, { id: "off", label: "Off", hint: "No combat animation at all." }]} />
-            {!clashMode && <Segmented label="Rules engine" value={settings.rulesEngine ?? "shared"} onChange={(value) => setSettings({ ...settings, rulesEngine: value as "classic" | "shared" })} options={[{ id: "shared", label: "Shared engine", hint: "The current engine: every mode, test updates and saves." }, { id: "classic", label: "Classic mat", hint: "The retiring first mat. Quick Duel only; no test updates." }]} />}
+            {!clashMode && <Segmented label="Rules engine" value={settings.rulesEngine ?? "shared"} onChange={(value) => setSettings({ ...settings, rulesEngine: value as "classic" | "shared" })} options={[{ id: "shared", label: "Shared engine", hint: "The current engine: every mode, every feature and saves." }, { id: "classic", label: "Classic mat", hint: "The retiring first mat. Quick Duel only; the newer features are missing." }]} />}
           </> },
           { id: "house", label: "House rules", badge: settings.houseRuleIds.length, content: <>
             <h3 className="play-panel-title">Optional house rules</h3>
             <p className="play-field-hint">Only variants the engine can enforce for every fighter appear here.</p>
             <div className="play-switch-list">{QUICK_DUEL_HOUSE_RULES.map((rule) => <Switch key={rule.id} label={rule.name} description={rule.summary || rule.rule} checked={settings.houseRuleIds.includes(rule.id)} onChange={() => toggleHouseRule(rule.id)} />)}</div>
           </> },
-          ...(!clashMode ? [{ id: "tests", label: "Test updates", badge: experimentsOnCount(experiments), content: <ExperimentPanel value={experiments} onChange={setExperiments} disabled={settings.rulesEngine === "classic"} /> }] : []),
           { id: "about", label: "About", content: <>
             <h3 className="play-panel-title">{selectedMode.title}</h3>
             <p className="play-about">{formatBrief}</p>
@@ -3079,8 +3090,19 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
             <button type="button" className="text-link" onClick={() => goTo("rules")}>Read the full rules →</button>
           </> },
         ]} />
-      </SettingsDialog>
-    </section> : <section className="play-brief paper-stack" aria-live="polite"><span className="play-label">Format briefing</span><h2>{selectedMode.title}</h2><p>{selectedMode.detail || modeMeta.hook}</p><div className="play-format__facts"><span>{selectedMode.players}</span><span>{selectedMode.fighters}</span><span>{selectedMode.win}</span></div><div className="play-brief__actions"><button type="button" className="button ghost" onClick={() => goTo("quickstart")}>Read the full brief <span aria-hidden="true">→</span></button><button type="button" className="button primary" onClick={() => setMode("quick-duel")}>Play Quick Duel <span aria-hidden="true">→</span></button></div></section>}
+        </div>
+        <aside className="play-step-settings__card" aria-label="Your fight card">
+          <div className="play-format">
+            <div className="play-format__facts"><span><b>{selectedMode.title}</b></span><span>{selectedMode.players}</span><span>{selectedMode.win}</span></div>
+            {clashMode && <label className="play-inline-select"><span>Opponents</span><select value={opponents} onChange={(event) => setOpponents(Number(event.target.value))}>{[2, 3, 4, 5].map((count) => <option value={count} key={count}>{count} opponents · {count + 1} fighters</option>)}</select></label>}
+          </div>
+          <SetupPayroll mode={mode} difficulty={settings.difficulty} />
+          <button type="button" className="button ghost" onClick={resetSettings}>Reset to defaults</button>
+          <button type="button" className="button primary field-test-launch play-launch" disabled={tagMode && team.length !== 3} onClick={launch}>{launchLabel} <span aria-hidden="true">→</span></button>
+        </aside>
+      </div>
+    </SetupStep>
+    <ReadyBar summary={readySummary} label={launchLabel} disabled={tagMode && team.length !== 3} onLaunch={launch} onReplays={() => navigate({ page: "replay" })} />
     <footer className="play-desk__foot"><span>Progress saves on this device.</span><button type="button" className="text-link" onClick={() => goTo("rules")}>Check the rules →</button></footer>
   </main>;
 }

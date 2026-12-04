@@ -147,7 +147,6 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     ? (seat: EngineSeat) => arenaCardDecor((seat as EngineSeat & { arena?: ArenaSeatState }).arena, arenaMomentsFor(game, seat.id), seat.id === HUMAN ? "right" : "left")
     : undefined;
   const seatDecor = hostDecor ?? statusDecor;
-  const experimentsOn = (((game as unknown as { setup?: unknown }).setup as { table?: { experiments?: { modules: string[] } } }).table?.experiments?.modules ?? []).length;
   if (import.meta.env.DEV) (window as unknown as { __ddbSession?: EngineSession }).__ddbSession = session;
   const [tick, setTick] = useState(0);
   const rerender = () => setTick((value) => value + 1);
@@ -366,7 +365,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
 
     <header className="playtest-topbar battle-versus-hud">
       <HudFighter seat={human} side="player" title={agentName} kicker={friendly ? undefined : wornTitle} />
-      <div className="versus-center" aria-label={`Round ${game.round}`}><span>ROUND</span><b>{game.round}</b>{experimentsOn > 0 && <em className="versus-experiments" title="Experimental updates are on for this match (set in the match setup)">TEST RULES · {experimentsOn}</em>}</div>
+      <div className="versus-center" aria-label={`Round ${game.round}`}><span>ROUND</span><b>{game.round}</b></div>
       <HudFighter seat={computer} side="ai" title={computer.isBoss ? bossTitle(game) : opponentTitle ?? "COMPUTER"} kicker={opponentTitle ? "OPPONENT" : undefined} />
     </header>
 

@@ -5,6 +5,7 @@ import cardsJson from "./data/cards.json";
 import { artistUrl, fighterIllustrationUrl } from "./card-art";
 import { CASE_FILES, caseOpen, readCaseProgress, type CaseFile } from "./case-files.ts";
 import { queueLaunch } from "./launch-queue.ts";
+import { STANDARD_EXPERIMENTS } from "./standard-features.ts";
 import { newSeed } from "./engine-session.ts";
 import { navigate } from "./routing";
 import "./cases.css";
@@ -17,7 +18,7 @@ const STAGES = ["Rival", "Mini-Boss", "Final Boss"];
 const shortName = (name = "") => name.split(/[,:]/)[0];
 
 function openCase(file: CaseFile, team: string[]) {
-  queueLaunch({ mode: "dojo-drama", fighterId: team[0], opponentId: team[0], team, seed: newSeed(), table: file.table, difficulty: "certified", event: { kind: "case", id: file.id }, bossProfiles: file.bosses });
+  queueLaunch({ mode: "dojo-drama", fighterId: team[0], opponentId: team[0], team, seed: newSeed(), table: { ...file.table, experiments: STANDARD_EXPERIMENTS }, difficulty: "certified", event: { kind: "case", id: file.id }, bossProfiles: file.bosses });
   navigate({ page: "playtest" });
 }
 

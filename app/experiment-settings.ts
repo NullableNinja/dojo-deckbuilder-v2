@@ -17,15 +17,18 @@ const KNOWN = new Set(registry.modules.map((module) => module.id));
 const KNOWN_VISUALS = new Set<string>(VISUAL_EXPERIMENTS.map((entry) => entry.id));
 export const EMPTY_EXPERIMENTS: ExperimentSettings = { modules: [], exclude: [], visuals: ["fighter-sprites"] };
 
+/**
+ * The v1.7 modules are standard features now (app/standard-features.ts): every module is always on, and the only
+ * device setting left is the look-and-feel list. Older saved switches are ignored rather than deleted.
+ */
 export function loadExperimentSettings(): ExperimentSettings {
+  const modules = [...KNOWN];
   try {
     const saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "null") as Partial<ExperimentSettings> | null;
-    if (!saved) return EMPTY_EXPERIMENTS;
-    const modules = Array.isArray(saved.modules) ? saved.modules.filter((id) => typeof id === "string" && KNOWN.has(id)) : [];
-    const exclude = Array.isArray(saved.exclude) ? saved.exclude.filter((id) => typeof id === "string") : [];
+    if (!saved) return { ...EMPTY_EXPERIMENTS, modules };
     const visuals = Array.isArray(saved.visuals) ? saved.visuals.filter((id) => typeof id === "string" && KNOWN_VISUALS.has(id)) : EMPTY_EXPERIMENTS.visuals;
-    return { modules, exclude, visuals };
-  } catch { return EMPTY_EXPERIMENTS; }
+    return { modules, exclude: [], visuals };
+  } catch { return { ...EMPTY_EXPERIMENTS, modules }; }
 }
 
 export function saveExperimentSettings(settings: ExperimentSettings) {

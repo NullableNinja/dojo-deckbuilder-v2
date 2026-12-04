@@ -2,16 +2,17 @@
 // everyone. A weekly Incident (a real table variant: a house rule, an experiment, or a stripped-down table),
 // a featured Kata Problem, a fighter of the week and a rivalry on file. Pure: the week decides everything.
 import { DAY_MS, daySeed } from "./daily-bout.ts";
+import { STANDARD_EXPERIMENTS } from "./standard-features.ts";
 
-export type Incident = { id: string; title: string; notice: string; table: { tempo: boolean; locations: boolean; balancedMarket: boolean; houseRules: string[]; cardPool: null; experiments?: { modules: string[] } } };
+export type Incident = { id: string; title: string; notice: string; table: { tempo: boolean; locations: boolean; balancedMarket: boolean; houseRules: string[]; cardPool: null; experiments: { modules: string[] } } };
 
-const BASE = { tempo: true, locations: true, balancedMarket: true, houseRules: [] as string[], cardPool: null };
+const BASE = { tempo: true, locations: true, balancedMarket: true, houseRules: [] as string[], cardPool: null, experiments: STANDARD_EXPERIMENTS };
 export const INCIDENTS: Incident[] = [
   { id: "market-scramble", title: "Market Scramble Week", notice: "A clerical error has the Market replaced every round. Buy what you see; it will not be there tomorrow.", table: { ...BASE, houseRules: ["market-scramble"] } },
   { id: "fast-belts", title: "Fast Belts Week", notice: "The exam board is short-staffed. Later promotions arrive three XP sooner. Belt up early, belt up often.", table: { ...BASE, houseRules: ["fast-belts"] } },
-  { id: "status-week", title: "Paperwork Statuses Week", notice: "The draft status effects are on the mat: Scorch, Ink Blot, Laminated and friends. Test rules, real bruises.", table: { ...BASE, experiments: { modules: ["status-effects"] } } },
+  { id: "no-tempo", title: "Slow Motion Week", notice: "Tempo has been suspended pending review. Nobody gets the speed bonus, so every exchange comes down to the cards.", table: { ...BASE, tempo: false } },
   { id: "power-outage", title: "Power Outage", notice: "The lights are out. No Locations, no scene changes and no Tempo: just two fighters and their decks.", table: { ...BASE, tempo: false, locations: false } },
-  { id: "paperwork-week", title: "Paperwork Cards Week", notice: "Thirty experimental Paperwork cards have been slipped into the Market. Read the fine print before you buy it.", table: { ...BASE, experiments: { modules: ["paperwork-cards"] } } },
+  { id: "open-market", title: "Open Market Week", notice: "The Market opens straight off the top of the deck: no balanced opening row. Whatever shows up is what you get.", table: { ...BASE, balancedMarket: false } },
 ];
 
 /** Weeks counted from the Monday of the Daily Bout's first week (Monday, Nov 23, 2026). */

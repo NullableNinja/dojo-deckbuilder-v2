@@ -3,13 +3,14 @@
 // (setup + decisions, see app/replay-code.ts), addressed to the seat that moves next. Anyone can read or edit
 // their copy (an open game); the engine replays every move, so a bad postcard simply refuses to open.
 import type { EngineGame, EnginePending, SessionSetup } from "./engine-session.ts";
+import { STANDARD_EXPERIMENTS } from "./standard-features.ts";
 import { decodeBlob, decodeMatch, encodeBlob, encodeMatch } from "./replay-code.ts";
 import type { SavedSession } from "./engine-session.ts";
 
 export const INVITE_PREFIX = "PFI1";
 export const POSTCARD_PREFIX = "PFP1";
 /** Friendlies use the whole catalog and the default table, so neither friend's collection decides the match. */
-export const FRIEND_TABLE = { tempo: true, locations: true, balancedMarket: true, houseRules: [] as string[], cardPool: null };
+export const FRIEND_TABLE = { tempo: true, locations: true, balancedMarket: true, houseRules: [] as string[], cardPool: null, experiments: STANDARD_EXPERIMENTS };
 
 /** "auto": the Department answers my defense windows while I am away (best block). "ask": send me a postcard. */
 export type Orders = "auto" | "ask";

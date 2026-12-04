@@ -2,11 +2,13 @@
 // Market, same opening Location, the full catalog and the default table. Only the decisions differ. Pure and
 // framework-free: the page, the mat and the tests share it.
 
+import { STANDARD_EXPERIMENTS } from "./standard-features.ts";
+
 export const DAY_MS = 86_400_000;
 /** Daily Bout #1 is Nov 29, 2026 (UTC). */
 export const DAILY_EPOCH_DAY = Math.floor(Date.UTC(2026, 10, 29) / DAY_MS);
 export const DAILY_DIFFICULTY = "certified";
-export const DAILY_TABLE = { tempo: true, locations: true, balancedMarket: true, houseRules: [] as string[], cardPool: null };
+export const DAILY_TABLE = { tempo: true, locations: true, balancedMarket: true, houseRules: [] as string[], cardPool: null, experiments: STANDARD_EXPERIMENTS };
 
 export const utcDay = (now = Date.now()) => Math.floor(now / DAY_MS);
 export const dailyNumber = (day: number) => day - DAILY_EPOCH_DAY + 1;
