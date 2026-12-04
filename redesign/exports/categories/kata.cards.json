@@ -1533,7 +1533,7 @@
     },
     {
       "id": "technique-deck-505-lost-and-found-meditation",
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-035.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -1677,7 +1677,7 @@
       "stats": {
         "Value": "—"
       },
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-036.png",
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-036",
@@ -1768,7 +1768,7 @@
     },
     {
       "id": "technique-deck-506-margin-of-error-meditation",
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-037.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -1852,7 +1852,7 @@
       "stats": {
         "Value": "—"
       },
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-038.png",
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-038",
@@ -1885,7 +1885,7 @@
     },
     {
       "id": "technique-deck-551-morning-shift-meditation",
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-039.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -2004,7 +2004,7 @@
     },
     {
       "id": "technique-deck-558-off-peak-enlightenment",
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-041.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -2089,7 +2089,7 @@
       "stats": {
         "Value": "—"
       },
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-042.png",
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-042",
@@ -2209,7 +2209,7 @@
       "stats": {
         "Value": "—"
       },
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-043.png",
       "sourceSheet": "v2.0 Reversal Package",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-043",
@@ -2325,7 +2325,7 @@
       "stats": {
         "Value": "—"
       },
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-040.png",
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-040",
@@ -2384,7 +2384,7 @@
       "stats": {
         "Value": "—"
       },
-      "image": null,
+      "image": "/artwork/DDB-KAT-CORE-044.png",
       "sourceSheet": "Techniques - Kata",
       "details": {
         "Catalog ID": "DDB-KAT-CORE-044",

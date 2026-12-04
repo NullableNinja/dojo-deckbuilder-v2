@@ -20036,7 +20036,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-025__first-drawer-best-drawer__new.png",
         "catalogId": "DDB-KAT-CORE-025",
         "category": "Kata",
         "imageUrl": "/artwork/DDB-KAT-CORE-025.png",
@@ -20123,7 +20123,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-026__beginner-s-zoning-permit__new.png",
         "catalogId": "DDB-KAT-CORE-026",
         "category": "Kata",
         "imageUrl": "/artwork/DDB-KAT-CORE-026.png",
@@ -20210,7 +20210,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-027__peaceful-retirement-of-the-fist__new.png",
         "catalogId": "DDB-KAT-CORE-027",
         "category": "Kata",
         "imageUrl": "/artwork/DDB-KAT-CORE-027.png",
@@ -20297,7 +20297,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-028__the-patient-in-tray__new.png",
         "catalogId": "DDB-KAT-CORE-028",
         "category": "Kata",
         "imageUrl": "/artwork/DDB-KAT-CORE-028.png",
@@ -20384,7 +20384,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-029__skylight-filing-method__new.png",
         "catalogId": "DDB-KAT-CORE-029",
         "category": "Kata",
         "imageUrl": "/artwork/DDB-KAT-CORE-029.png",
@@ -20471,7 +20471,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-030__where-did-i-park-my-gear__new.png",
         "catalogId": "DDB-KAT-CORE-030",
         "category": "Kata",
         "imageUrl": "/artwork/DDB-KAT-CORE-030.png",
@@ -20558,7 +20558,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-031__bad-habit-buyback-scheme__new.png",
         "catalogId": "DDB-KAT-CORE-031",
         "category": "Kata",
         "imageUrl": "/artwork/DDB-KAT-CORE-031.png",
@@ -20645,7 +20645,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-032__look-up-file-down__new.png",
         "catalogId": "DDB-KAT-CORE-032",
         "category": "Kata",
         "imageUrl": "/artwork/DDB-KAT-CORE-032.png",
@@ -20732,7 +20732,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-033__ledger-line-footwork__new.png",
         "catalogId": "DDB-KAT-CORE-033",
         "category": "Kata",
         "imageUrl": "/artwork/DDB-KAT-CORE-033.png",
@@ -20819,7 +20819,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-034__please-remain-on-this-screen__new.png",
         "catalogId": "DDB-KAT-CORE-034",
         "category": "Kata",
         "imageUrl": "/artwork/DDB-KAT-CORE-034.png",
@@ -20857,6 +20857,876 @@
       "sourceMode": "RGBA",
       "sourcePixelSha256": "d03815efdfca0b26b228061c7caf6b25775aa0b17eaeba405ba17e1ffdba4971",
       "sourceSha256": "53fd18e83b10bc254305e467e40d09d6ad44b8279ad47f7e2d331ff5b76806c0",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-KAT-CORE-035",
+      "category": "Kata",
+      "contentBounds": [
+        77,
+        33,
+        1468,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-KAT-CORE-035.png",
+      "name": "Lost-Property Exchange Stance",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-KAT-CORE-035.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "6e365bcb8966fa0e918b98f4dedea84ad51b9451306013ca67cf00ec66cd00df",
+      "outputSha256": "9290d4bdce4fc929fe71a2aaeaf3776fab0508489e0901fa60716dd524ed3f34",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-KAT-CORE-035",
+        "category": "Kata",
+        "imageUrl": "/artwork/DDB-KAT-CORE-035.png",
+        "name": "Lost-Property Exchange Stance",
+        "output": "redesign/artwork/DDB-KAT-CORE-035.png",
+        "retained": false,
+        "source": "redesign/katas/art/ddb-kat-core-035__art-v3.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:0bc872e6b7172afb3b9082fa1cb899e64ad68552cd23a041a26fd0b094036f9c",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/katas/art/ddb-kat-core-035__art-v3.png",
+      "sourceContentBounds": [
+        33,
+        0,
+        1424,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "cace86c882b2980f2c94e1f017c61006689ea4b3041fe621e5836ca5e3ebfe8d",
+      "sourceSha256": "0bc872e6b7172afb3b9082fa1cb899e64ad68552cd23a041a26fd0b094036f9c",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-KAT-CORE-036",
+      "category": "Kata",
+      "contentBounds": [
+        44,
+        33,
+        1442,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-KAT-CORE-036.png",
+      "name": "Mall Demonstration Waiver",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-KAT-CORE-036.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "09f085f4fa8045d159363ff1c97de1d533c7d3d706c6ff54de5b03ef6c3c8860",
+      "outputSha256": "240e1acf071041f066da92a152dc52e0771764dce9de0fada8fcfad503cb7ede",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-KAT-CORE-036",
+        "category": "Kata",
+        "imageUrl": "/artwork/DDB-KAT-CORE-036.png",
+        "name": "Mall Demonstration Waiver",
+        "output": "redesign/artwork/DDB-KAT-CORE-036.png",
+        "retained": false,
+        "source": "redesign/katas/art/ddb-kat-core-036__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:aab7b9ea471c16499b64bd0bca01b206beb20d1b3f1018c5df11eaef1b575eb9",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/katas/art/ddb-kat-core-036__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        0,
+        1398,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "ec682c5998c2ae7278a9bd715516a66eb55004bfacc646b0394be6e443a20ea3",
+      "sourceSha256": "aab7b9ea471c16499b64bd0bca01b206beb20d1b3f1018c5df11eaef1b575eb9",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-KAT-CORE-037",
+      "category": "Kata",
+      "contentBounds": [
+        44,
+        33,
+        1484,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-KAT-CORE-037.png",
+      "name": "Margin-of-Error Insurance",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-KAT-CORE-037.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "b8a082a5e7fed6234855ca3d11ed12a9f3f438371fdb3c24c1da0cb878b0ce6b",
+      "outputSha256": "504d8ff1e273a8e89a7833e9750cc56e1d05429d99a84cdb276030d44bd859b3",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-KAT-CORE-037",
+        "category": "Kata",
+        "imageUrl": "/artwork/DDB-KAT-CORE-037.png",
+        "name": "Margin-of-Error Insurance",
+        "output": "redesign/artwork/DDB-KAT-CORE-037.png",
+        "retained": false,
+        "source": "redesign/katas/art/ddb-kat-core-037__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:194703eebea84eb5b2c4e097a9ba2329614aec136d7ae1dff30a84934bfb79c5",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/katas/art/ddb-kat-core-037__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        0,
+        1440,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "c3cf4be45ae706b0af44d7c2776557984cacbbd16143fdcac062ebbb29f16d69",
+      "sourceSha256": "194703eebea84eb5b2c4e097a9ba2329614aec136d7ae1dff30a84934bfb79c5",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-KAT-CORE-038",
+      "category": "Kata",
+      "contentBounds": [
+        44,
+        33,
+        1475,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-KAT-CORE-038.png",
+      "name": "Mirror the Overflowing Inbox",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-KAT-CORE-038.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "d05a26f245bf81082f035961134a43a954c091ab13c793307f603e055cb8acfb",
+      "outputSha256": "1c607a8418d4d241057b36d1cf6f2d59266569e20154a0e9db1cb22a5f178ecf",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-KAT-CORE-038",
+        "category": "Kata",
+        "imageUrl": "/artwork/DDB-KAT-CORE-038.png",
+        "name": "Mirror the Overflowing Inbox",
+        "output": "redesign/artwork/DDB-KAT-CORE-038.png",
+        "retained": false,
+        "source": "redesign/katas/art/ddb-kat-core-038__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:fc9bd1f4c6fb66814c0ac70c0062b1378fe68f66b3e50de246fcf05718808ac2",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/katas/art/ddb-kat-core-038__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        0,
+        1431,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "bfb76d427555c4a2c519bad8a102ae47db44fdc8f28b4f2411941849aeb77a81",
+      "sourceSha256": "fc9bd1f4c6fb66814c0ac70c0062b1378fe68f66b3e50de246fcf05718808ac2",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-KAT-CORE-039",
+      "category": "Kata",
+      "contentBounds": [
+        44,
+        33,
+        1478,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-KAT-CORE-039.png",
+      "name": "Morning-Shift Waste Sorting",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-KAT-CORE-039.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "41cc6145638fe492211fc7467fb40872aa676e30b13d4e71c370157ccdda5f53",
+      "outputSha256": "289b32dc758a39a9cee1db1893770d242507309b5afe1aef310cf9ca1a5d8391",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-KAT-CORE-039",
+        "category": "Kata",
+        "imageUrl": "/artwork/DDB-KAT-CORE-039.png",
+        "name": "Morning-Shift Waste Sorting",
+        "output": "redesign/artwork/DDB-KAT-CORE-039.png",
+        "retained": false,
+        "source": "redesign/katas/art/ddb-kat-core-039__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:39b772e02bb6aade159338694fbd39efccb0d44d4f881c0aa29a2ea740f14ffd",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/katas/art/ddb-kat-core-039__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        0,
+        1434,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "3941a2df2e12fb26ea5ad28702b37bbf8c2c5abe96bfd7f7d25a71c8065af334",
+      "sourceSha256": "39b772e02bb6aade159338694fbd39efccb0d44d4f881c0aa29a2ea740f14ffd",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-KAT-CORE-040",
+      "category": "Kata",
+      "contentBounds": [
+        44,
+        33,
+        1456,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-KAT-CORE-040.png",
+      "name": "Persistent Knocking Stance",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-KAT-CORE-040.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "a0cf32b4d6617e9ffabc248e434d6aa8a8be5dd313022eb615797c234348ed68",
+      "outputSha256": "b5effdbddf6bafbe6acf4a001902a84e55e0c1d0d8bb6a2f03bdf181d4952c7b",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-KAT-CORE-040",
+        "category": "Kata",
+        "imageUrl": "/artwork/DDB-KAT-CORE-040.png",
+        "name": "Persistent Knocking Stance",
+        "output": "redesign/artwork/DDB-KAT-CORE-040.png",
+        "retained": false,
+        "source": "redesign/katas/art/ddb-kat-core-040__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:02b9f22bc0f601b8fbfda7201790d280982320e4e0ff72e219d52282d1e34279",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/katas/art/ddb-kat-core-040__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        0,
+        1412,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "95b4c8c8876de1b36cf98f498eaa8cf52721fff24e781b1e79e984d27b98c890",
+      "sourceSha256": "02b9f22bc0f601b8fbfda7201790d280982320e4e0ff72e219d52282d1e34279",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-KAT-CORE-041",
+      "category": "Kata",
+      "contentBounds": [
+        44,
+        56,
+        1478,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-KAT-CORE-041.png",
+      "name": "Off-Peak Enlightenment",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-KAT-CORE-041.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "83756e4b6c2d5e6e1755c3992f30a7d44a7a3429deef23e0a9a647839e7cdcb2",
+      "outputSha256": "c4a5d658a429cadc8ebe40c1b5bc3668d316600c335ded84539275451aefd994",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-KAT-CORE-041",
+        "category": "Kata",
+        "imageUrl": "/artwork/DDB-KAT-CORE-041.png",
+        "name": "Off-Peak Enlightenment",
+        "output": "redesign/artwork/DDB-KAT-CORE-041.png",
+        "retained": false,
+        "source": "redesign/katas/art/ddb-kat-core-041__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:40c0bfbaba14017b2a01b14480e0fed26114ecb308a719eb50cb22fd32dfc9c0",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/katas/art/ddb-kat-core-041__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        23,
+        1434,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "9d57461a8757f02c0ef2af9427d7d2046c5dbd5bb8ec389bb7fdbebb8faefbb9",
+      "sourceSha256": "40c0bfbaba14017b2a01b14480e0fed26114ecb308a719eb50cb22fd32dfc9c0",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-KAT-CORE-042",
+      "category": "Kata",
+      "contentBounds": [
+        44,
+        33,
+        1492,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-KAT-CORE-042.png",
+      "name": "One More Time From the Top",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-KAT-CORE-042.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "27a01a77e3047facd294a043a06d8759c6044544aa3d4293fe8e12bee4fc0661",
+      "outputSha256": "de443df4eb16c244b067eb3b41309ac5809ed48b94f915652d59b9cf6d7dc825",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-KAT-CORE-042",
+        "category": "Kata",
+        "imageUrl": "/artwork/DDB-KAT-CORE-042.png",
+        "name": "One More Time From the Top",
+        "output": "redesign/artwork/DDB-KAT-CORE-042.png",
+        "retained": false,
+        "source": "redesign/katas/art/ddb-kat-core-042__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:97004ccb2fb0088333d291daa96889948f9cd6badd0f52258cbc1310375dc5a0",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/katas/art/ddb-kat-core-042__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        0,
+        1448,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "b1c6e9499f444e16a85c79b353d230c5617a1472d641389df3799ee2c3b280ba",
+      "sourceSha256": "97004ccb2fb0088333d291daa96889948f9cd6badd0f52258cbc1310375dc5a0",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-KAT-CORE-043",
+      "category": "Kata",
+      "contentBounds": [
+        44,
+        45,
+        1478,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-KAT-CORE-043.png",
+      "name": "Parking-Lot Physics Seminar",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-KAT-CORE-043.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "e97bfdf5e9ead95a3d75a045e796485c219f2469979017c6b1b9566221266e67",
+      "outputSha256": "80756c56a52378b7f79e59d62157943997d101fd07aa36a7a8b01969aad67182",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-KAT-CORE-043",
+        "category": "Kata",
+        "imageUrl": "/artwork/DDB-KAT-CORE-043.png",
+        "name": "Parking-Lot Physics Seminar",
+        "output": "redesign/artwork/DDB-KAT-CORE-043.png",
+        "retained": false,
+        "source": "redesign/katas/art/ddb-kat-core-043__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:c059ef0b20d42ebd63225f243c76488832bdda9c245075f9c912665223b0221a",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/katas/art/ddb-kat-core-043__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        12,
+        1434,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "44228e25dc97c0c3c4aa8239ec51bbc743fe26d2185f93eee072ddeae1e7eada",
+      "sourceSha256": "c059ef0b20d42ebd63225f243c76488832bdda9c245075f9c912665223b0221a",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-KAT-CORE-044",
+      "category": "Kata",
+      "contentBounds": [
+        44,
+        45,
+        1491,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-KAT-CORE-044.png",
+      "name": "Pinan: Advance Deposit",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-KAT-CORE-044.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "5cf637190194ba0933c4e3e07eef548fe332db265780fc77cd22d7a5761f6c4e",
+      "outputSha256": "6128eed839e9546f8810fa18ecb08eab6b83541f12c7d537a9620da18a41369b",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-KAT-CORE-044",
+        "category": "Kata",
+        "imageUrl": "/artwork/DDB-KAT-CORE-044.png",
+        "name": "Pinan: Advance Deposit",
+        "output": "redesign/artwork/DDB-KAT-CORE-044.png",
+        "retained": false,
+        "source": "redesign/katas/art/ddb-kat-core-044__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:5ec8ac99f4f27de6aaf7aff521cdfb8b4dfe3218d61c3af3da36f9314754b2f8",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/katas/art/ddb-kat-core-044__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        12,
+        1447,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "361fdc26284647e1e2f35598faf9651b3054721af2c97f2cf340a3c06dcae957",
+      "sourceSha256": "5ec8ac99f4f27de6aaf7aff521cdfb8b4dfe3218d61c3af3da36f9314754b2f8",
       "sourceUnchanged": true,
       "upscaled": false
     },
@@ -20950,7 +21820,7 @@
       "upscaled": false
     }
   ],
-  "availableCount": 218,
+  "availableCount": 228,
   "canvas": {
     "background": "transparent",
     "backgroundRgba": [
@@ -20968,9 +21838,9 @@
   "contract": "redesign/full-library/artwork-contract.json",
   "contractSha256": "cfbe7fd60bd622089c76c4b31279c952cfc33a15d153060ac43abd9f3f4a6999",
   "downsampledCount": 1,
-  "exportedCount": 218,
+  "exportedCount": 228,
   "input": "redesign/full-library/artwork-jobs.json",
-  "inputSha256": "c4b881b47981011af486ef37d94b77c217ebc2e1c06282d30b30cd6c629c9ca8",
+  "inputSha256": "d4c051c53240396c285e35113343674ad740b3160532961a784af301be5d5c62",
   "kind": "independent-illustration-export",
   "missing": [],
   "missingCount": 0,
@@ -24066,6 +24936,34 @@
       "unchanged": true
     },
     {
+      "bytes": 1648161,
+      "catalogIds": [
+        "DDB-KAT-CORE-040"
+      ],
+      "contentBounds": [
+        0,
+        0,
+        1412,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:02b9f22bc0f601b8fbfda7201790d280982320e4e0ff72e219d52282d1e34279",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/katas/art/ddb-kat-core-040__art-v2.png"
+      ],
+      "pixelSha256": "95b4c8c8876de1b36cf98f498eaa8cf52721fff24e781b1e79e984d27b98c890",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "02b9f22bc0f601b8fbfda7201790d280982320e4e0ff72e219d52282d1e34279",
+      "unchanged": true
+    },
+    {
       "bytes": 1984721,
       "catalogIds": [
         "DDB-ATK-CORE-036"
@@ -24347,6 +25245,34 @@
         "selected-native"
       ],
       "sha256": "0b6c6e7a5d083609456468986a544b668c60a22138c2e214f13f9d51ecf0f154",
+      "unchanged": true
+    },
+    {
+      "bytes": 1525187,
+      "catalogIds": [
+        "DDB-KAT-CORE-035"
+      ],
+      "contentBounds": [
+        33,
+        0,
+        1424,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:0bc872e6b7172afb3b9082fa1cb899e64ad68552cd23a041a26fd0b094036f9c",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/katas/art/ddb-kat-core-035__art-v3.png"
+      ],
+      "pixelSha256": "cace86c882b2980f2c94e1f017c61006689ea4b3041fe621e5836ca5e3ebfe8d",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "0bc872e6b7172afb3b9082fa1cb899e64ad68552cd23a041a26fd0b094036f9c",
       "unchanged": true
     },
     {
@@ -24695,6 +25621,34 @@
         "upstream-native"
       ],
       "sha256": "180267ef41634923e25c9bde81f68c5686fce83e21ed911c539a42f536c61d84",
+      "unchanged": true
+    },
+    {
+      "bytes": 2366779,
+      "catalogIds": [
+        "DDB-KAT-CORE-037"
+      ],
+      "contentBounds": [
+        0,
+        0,
+        1440,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:194703eebea84eb5b2c4e097a9ba2329614aec136d7ae1dff30a84934bfb79c5",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/katas/art/ddb-kat-core-037__art-v2.png"
+      ],
+      "pixelSha256": "c3cf4be45ae706b0af44d7c2776557984cacbbd16143fdcac062ebbb29f16d69",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "194703eebea84eb5b2c4e097a9ba2329614aec136d7ae1dff30a84934bfb79c5",
       "unchanged": true
     },
     {
@@ -25614,6 +26568,34 @@
       "unchanged": true
     },
     {
+      "bytes": 1983470,
+      "catalogIds": [
+        "DDB-KAT-CORE-039"
+      ],
+      "contentBounds": [
+        0,
+        0,
+        1434,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:39b772e02bb6aade159338694fbd39efccb0d44d4f881c0aa29a2ea740f14ffd",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/katas/art/ddb-kat-core-039__art-v2.png"
+      ],
+      "pixelSha256": "3941a2df2e12fb26ea5ad28702b37bbf8c2c5abe96bfd7f7d25a71c8065af334",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "39b772e02bb6aade159338694fbd39efccb0d44d4f881c0aa29a2ea740f14ffd",
+      "unchanged": true
+    },
+    {
       "bytes": 1759249,
       "catalogIds": [
         "DDB-ATK-CORE-059"
@@ -25839,6 +26821,34 @@
         "selected-native"
       ],
       "sha256": "3fd3a3fa0551003527322fdd26055bf5f981f59773e558b460f5db4f44d65a00",
+      "unchanged": true
+    },
+    {
+      "bytes": 1414132,
+      "catalogIds": [
+        "DDB-KAT-CORE-041"
+      ],
+      "contentBounds": [
+        0,
+        23,
+        1434,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:40c0bfbaba14017b2a01b14480e0fed26114ecb308a719eb50cb22fd32dfc9c0",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/katas/art/ddb-kat-core-041__art-v2.png"
+      ],
+      "pixelSha256": "9d57461a8757f02c0ef2af9427d7d2046c5dbd5bb8ec389bb7fdbebb8faefbb9",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "40c0bfbaba14017b2a01b14480e0fed26114ecb308a719eb50cb22fd32dfc9c0",
       "unchanged": true
     },
     {
@@ -26729,6 +27739,34 @@
         "upstream-native"
       ],
       "sha256": "5ec88213e049ed22f6b1adb6f5c0623c52f2e1255d4e8869ac96d2c9688fb622",
+      "unchanged": true
+    },
+    {
+      "bytes": 1388575,
+      "catalogIds": [
+        "DDB-KAT-CORE-044"
+      ],
+      "contentBounds": [
+        0,
+        12,
+        1447,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:5ec8ac99f4f27de6aaf7aff521cdfb8b4dfe3218d61c3af3da36f9314754b2f8",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/katas/art/ddb-kat-core-044__art-v2.png"
+      ],
+      "pixelSha256": "361fdc26284647e1e2f35598faf9651b3054721af2c97f2cf340a3c06dcae957",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "5ec8ac99f4f27de6aaf7aff521cdfb8b4dfe3218d61c3af3da36f9314754b2f8",
       "unchanged": true
     },
     {
@@ -28454,6 +29492,34 @@
       "unchanged": true
     },
     {
+      "bytes": 1996804,
+      "catalogIds": [
+        "DDB-KAT-CORE-042"
+      ],
+      "contentBounds": [
+        0,
+        0,
+        1448,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:97004ccb2fb0088333d291daa96889948f9cd6badd0f52258cbc1310375dc5a0",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/katas/art/ddb-kat-core-042__art-v2.png"
+      ],
+      "pixelSha256": "b1c6e9499f444e16a85c79b353d230c5617a1472d641389df3799ee2c3b280ba",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "97004ccb2fb0088333d291daa96889948f9cd6badd0f52258cbc1310375dc5a0",
+      "unchanged": true
+    },
+    {
       "bytes": 1789895,
       "catalogIds": [
         "DDB-DEF-CORE-039"
@@ -28939,6 +30005,34 @@
         "selected-native"
       ],
       "sha256": "a8987be6f92a756364646c375fcbacf280f383f3b6a57ae546b7511c3c5860c2",
+      "unchanged": true
+    },
+    {
+      "bytes": 1504063,
+      "catalogIds": [
+        "DDB-KAT-CORE-036"
+      ],
+      "contentBounds": [
+        0,
+        0,
+        1398,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:aab7b9ea471c16499b64bd0bca01b206beb20d1b3f1018c5df11eaef1b575eb9",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/katas/art/ddb-kat-core-036__art-v2.png"
+      ],
+      "pixelSha256": "ec682c5998c2ae7278a9bd715516a66eb55004bfacc646b0394be6e443a20ea3",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "aab7b9ea471c16499b64bd0bca01b206beb20d1b3f1018c5df11eaef1b575eb9",
       "unchanged": true
     },
     {
@@ -29695,6 +30789,34 @@
         "upstream-native"
       ],
       "sha256": "c055e9c6ecc83e9a83dcea4a80e1ad167710ac2baf2a5545580872b9f4cf1922",
+      "unchanged": true
+    },
+    {
+      "bytes": 1738686,
+      "catalogIds": [
+        "DDB-KAT-CORE-043"
+      ],
+      "contentBounds": [
+        0,
+        12,
+        1434,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:c059ef0b20d42ebd63225f243c76488832bdda9c245075f9c912665223b0221a",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/katas/art/ddb-kat-core-043__art-v2.png"
+      ],
+      "pixelSha256": "44228e25dc97c0c3c4aa8239ec51bbc743fe26d2185f93eee072ddeae1e7eada",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "c059ef0b20d42ebd63225f243c76488832bdda9c245075f9c912665223b0221a",
       "unchanged": true
     },
     {
@@ -31346,6 +32468,34 @@
       "unchanged": true
     },
     {
+      "bytes": 2224449,
+      "catalogIds": [
+        "DDB-KAT-CORE-038"
+      ],
+      "contentBounds": [
+        0,
+        0,
+        1431,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:fc9bd1f4c6fb66814c0ac70c0062b1378fe68f66b3e50de246fcf05718808ac2",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/katas/art/ddb-kat-core-038__art-v2.png"
+      ],
+      "pixelSha256": "bfb76d427555c4a2c519bad8a102ae47db44fdc8f28b4f2411941849aeb77a81",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "fc9bd1f4c6fb66814c0ac70c0062b1378fe68f66b3e50de246fcf05718808ac2",
+      "unchanged": true
+    },
+    {
       "bytes": 2025789,
       "catalogIds": [
         "DDB-DEF-CORE-030"
@@ -31413,6 +32563,6 @@
     "pillow": "13.0.0",
     "zlib": "1.3.2"
   },
-  "totalJobs": 218,
-  "unresizedCount": 217
+  "totalJobs": 228,
+  "unresizedCount": 227
 }
