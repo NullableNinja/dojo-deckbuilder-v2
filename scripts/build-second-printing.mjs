@@ -131,6 +131,10 @@ const write = (name, value) => writeFileSync(`${OUT}/${name}`, `${JSON.stringify
 write("cards.json", { schemaVersion: 1, edition: "second-printing", cards });
 write("effects.json", { schemaVersion: 1, edition: "second-printing", programs: effects });
 write("coverage.json", { schemaVersion: 1, totals, byType, nextMostWanted, contractExtensions: Object.entries(extensions).map(([target, ids]) => ({ kind: "target", name: target, cards: [...new Set(ids)] })), resolverShapes: shapes, cards: perCard });
+// The runtime pack the browser plays with: only Market cards whose whole program runs (small, imported by the mat).
+const MARKET_TYPES = new Set(["Attack", "Defense", "Kata", "Consumable", "Weapon", "Armor", "Gear"]);
+const running = perCard.filter((card) => card.status === "runs" && MARKET_TYPES.has(card.type)).map((card) => card.catalogId);
+write("runtime.json", { schemaVersion: 1, edition: "second-printing", source: sha256, cards: cards.filter((card) => running.includes(card.catalogId)), programs: Object.fromEntries(running.map((id) => [id, effects[id]])) });
 write("statuses.json", { schemaVersion: 1, edition: "second-printing", statuses: contract.statuses, removed: contract.removedActiveStatuses ?? [] });
 write("manifest.json", { schemaVersion: 1, edition: "second-printing", source: SOURCE, sha256, counts: { cards: cards.length, programs: Object.keys(effects).length, customResolvers: resolverCards.size }, vocabulary: { triggers: [...vocabulary.triggers], actions: [...vocabulary.actions], targets: [...vocabulary.targets], statuses: [...vocabulary.statuses] } });
 // A readable summary next to the JSON, for people following along.

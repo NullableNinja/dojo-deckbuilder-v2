@@ -36,3 +36,11 @@ test("coverage adds up, and a card only counts as running when nothing blocks it
     if (card.status === "blocked") { assert.ok(missing.length > 0, card.catalogId); assert.deepEqual(card.blockers, missing, card.catalogId); }
   }
 });
+
+test("the runtime pack the mat plays holds exactly the Market cards that run", () => {
+  const runtime = read(`${dir}/runtime.json`);
+  const market = new Set(["Attack", "Defense", "Kata", "Consumable", "Weapon", "Armor", "Gear"]);
+  const runs = coverage.cards.filter((card) => card.status === "runs" && market.has(card.type)).map((card) => card.catalogId).sort();
+  assert.deepEqual(runtime.cards.map((card) => card.catalogId).sort(), runs);
+  for (const id of runs) assert.deepEqual(runtime.programs[id], effects[id]);
+});

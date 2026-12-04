@@ -58,3 +58,20 @@ test("shared events are pinned to First Printing; friend matches carry their edi
   assert.equal(friend(undefined).edition, "first-printing", "older invites have no edition");
   assert.equal(editionOf(friend("second-printing")), "second-printing");
 });
+
+test("Second Printing Quick Duel plays the redesigned cards on their own engine, and replays exactly", async () => {
+  const { EngineSession } = await import("../app/engine-session.ts");
+  const { withEdition } = await import("../app/editions.ts");
+  const table = withEdition({ tempo: true, locations: true, balancedMarket: true, houseRules: [], cardPool: ["DDB-ATK-CORE-001"] }, "second-printing");
+  assert.equal(table.printing, "combat-v3");
+  const session = new EngineSession({ mode: "quick-duel", seed: 21, fighters: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-002"], humanSeats: [], rulesVersion: "test", table, difficulty: "certified" });
+  assert.equal(session.game.constructor.name, "SecondPrintingGame");
+  assert.equal(session.setup.table.cardPool, null, "the preview Market is every card that runs, not the collection");
+  assert.ok(session.game.market.every((card) => card.edition === "second-printing"));
+  for (let step = 0; step < 600 && session.game.winner === null; step += 1) session.stepBots(200);
+  assert.notEqual(session.game.winner, null);
+  const replay = EngineSession.restore(session.save());
+  assert.equal(replay.game.winner, session.game.winner);
+  const firstPrinting = new EngineSession({ mode: "quick-duel", seed: 21, fighters: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-002"], humanSeats: [], rulesVersion: "test", table: withEdition({ tempo: true }, "first-printing") });
+  assert.notEqual(firstPrinting.game.constructor.name, "SecondPrintingGame");
+});

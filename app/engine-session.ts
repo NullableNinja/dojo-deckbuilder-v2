@@ -4,6 +4,9 @@
 import { createModeGame } from "../engine/game-factory.mjs";
 import { clashData, type EngineCard } from "./clash-engine.ts";
 import { difficultyPolicy } from "../engine/difficulty.mjs";
+import { createSecondPrintingData, SecondPrintingGame } from "../engine/second-printing-game.mjs";
+import secondPrintingPack from "../content/editions/second-printing/runtime.json" with { type: "json" };
+import secondPrintingStatuses from "../content/editions/second-printing/statuses.json" with { type: "json" };
 import { applyPosition } from "../engine/positions.mjs";
 import { tableCardPool } from "./career.ts";
 import arenaEffects from "../content/experimental/status-effects.json" with { type: "json" };
@@ -63,7 +66,8 @@ export type SessionSetup = {
 };
 /** `cardPool`: the Catalog IDs this table plays with (the seated players' collections); null is the full catalog. */
 /** `experiments`: optional v1.7 test packages (engine/experiments.mjs); left out when none are on. */
-export type TableOptions = { tempo?: boolean; locations?: boolean; balancedMarket?: boolean; houseRules?: string[]; cardPool?: string[] | null; experiments?: { modules: string[]; exclude?: string[] } };
+/** `printing`: "combat-v3" plays Quick Duel with the Second Printing cards that run (engine/second-printing-game.mjs). */
+export type TableOptions = { tempo?: boolean; locations?: boolean; balancedMarket?: boolean; houseRules?: string[]; cardPool?: string[] | null; experiments?: { modules: string[]; exclude?: string[] }; printing?: "combat-v3" };
 export type Decision = { kind: "action"; action: EngineAction } | { kind: "choice"; optionId: string };
 export type SavedSession = { format: 1; setup: SessionSetup; decisions: Decision[] };
 export type BotPolicy = { chooseAction(game: EngineGame, legal: EngineAction[]): EngineAction; chooseChoice(game: EngineGame, pending: EnginePending): { optionId: string } };
@@ -80,11 +84,22 @@ function characterFor(catalogId: string, extra: EngineCard[] = []) {
   return card;
 }
 
+/** Quick Duel at a Second Printing table: the redesigned cards that run, on their own engine. */
+const playsSecondPrinting = (setup: SessionSetup) => setup.table?.printing === "combat-v3" && (setup.mode ?? "quick-duel") === "quick-duel" && !setup.variant;
+
 /** The setup with its card pool decided once, so saves and replays reproduce the same table. */
 function withCardPool(setup: SessionSetup, source: () => string[] | null): SessionSetup {
+  // Second Printing is a preview the collection does not cover yet: its Market is every card that runs.
+  if (playsSecondPrinting(setup)) return { ...setup, table: { ...setup.table, cardPool: null } };
   if (setup.table && "cardPool" in setup.table) return setup;
   const cardPool = source();
   return cardPool ? { ...setup, table: { ...setup.table, cardPool } } : setup;
+}
+
+let spData: unknown = null;
+/** The Second Printing game data, built once from the runtime pack. */
+function secondPrintingData() {
+  return spData ??= createSecondPrintingData(clashData(), { cards: (secondPrintingPack as unknown as { cards: unknown[] }).cards, programs: (secondPrintingPack as unknown as { programs: Record<string, unknown> }).programs, statuses: secondPrintingStatuses });
 }
 
 export function newSeed() {
@@ -107,13 +122,21 @@ export class EngineSession {
     this.setup = { ...withCardPool(setup, EngineSession.cardPoolSource), edition: editionOf(setup) };
     this.policy = policy ?? (setup.difficulty ? difficultyPolicy(setup.difficulty) as BotPolicy : defaultPolicy);
     const seats = setup.rosters?.length ?? setup.fighters.length;
+    if (playsSecondPrinting(this.setup)) {
+      const { experiments: _modules, printing: _printing, ...table } = this.setup.table ?? {};
+      this.game = new SecondPrintingGame(secondPrintingData(), { seed: setup.seed, players: 2, characters: setup.fighters.map((id) => characterFor(id, setup.characterCards)), strategies: ["balanced", "balanced"], table }) as unknown as EngineGame;
+      if (setup.position) applyPosition(this.game, setup.position);
+      this.game.advanceAutomaticEvents();
+      return;
+    }
     this.game = createModeGame(clashData(), {
       seed: setup.seed,
       mode: setup.mode,
       players: seats,
       ...(setup.rosters ? { rosters: setup.rosters } : { characters: setup.fighters.map((id) => characterFor(id, setup.characterCards)) }),
       strategies: Array.from({ length: seats }, () => "balanced"),
-      ...(this.setup.table ? { table: this.setup.table } : {}),
+      // The printing is the session's switch, not an engine table option.
+      ...(this.setup.table ? { table: (({ printing: _printing, ...table }) => table)(this.setup.table) } : {}),
       ...(setup.variant === "arena" ? { variant: "arena", arenaEffects } : {}),
       ...(setup.bossProfiles ? { bossProfiles: setup.bossProfiles } : {}),
     }) as unknown as EngineGame;

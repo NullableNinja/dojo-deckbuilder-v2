@@ -15,22 +15,26 @@ export const DEFAULT_EDITION: Edition = "first-printing";
 
 export const EDITIONS: Record<Edition, { name: string; short: string; blurb: string; preview: boolean }> = {
   "first-printing": { name: "First Printing", short: "1st", blurb: "The original cards and rules. No status effects or item wear: the classic game.", preview: false },
-  "second-printing": { name: "Second Printing", short: "2nd", blurb: "The redesigned game: status effects like Ink Blot and Scorch, item wear and the newer cards. In preview while the new card set is wired in.", preview: true },
+  "second-printing": { name: "Second Printing", short: "2nd", blurb: "The redesigned game. Quick Duel deals the redesigned cards that already run on the engine, with status effects like Ink Blot and Scorch and item wear; other modes preview the statuses on the original cards. In preview while the rest of the new set is wired in.", preview: true },
 };
 
 export const editionName = (edition: Edition) => `${EDITIONS[edition].name}${EDITIONS[edition].preview ? " (preview)" : ""}`;
 export const isEdition = (value: unknown): value is Edition => value === "first-printing" || value === "second-printing";
 
-type Table = { experiments?: { modules: string[]; exclude?: string[] } } & Record<string, unknown>;
+type Table = { experiments?: { modules: string[]; exclude?: string[] }; printing?: string } & Record<string, unknown>;
 
 /** The v1.7 modules an edition switches on (undefined: none). */
 export const editionExperiments = (edition: Edition) => edition === "second-printing" ? { ...STANDARD_EXPERIMENTS, modules: [...STANDARD_EXPERIMENTS.modules] } : undefined;
 
-/** A table for this edition: the same options, with the edition's modules on (or removed for First Printing). */
+/**
+ * A table for this edition: the same options, with the edition's modules on (or removed for First Printing).
+ * Second Printing also names its card pack (`printing: "combat-v3"`): Quick Duel then plays the redesigned cards that
+ * run on the engine (engine/second-printing-game.mjs); other modes keep the v1.7 modules until they are ported.
+ */
 export function withEdition<T extends Table>(table: T, edition: Edition): T {
-  const { experiments: _drop, ...rest } = table;
+  const { experiments: _drop, printing: _printing, ...rest } = table;
   const experiments = editionExperiments(edition);
-  return (experiments ? { ...rest, experiments } : rest) as T;
+  return (experiments ? { ...rest, experiments, printing: "combat-v3" } : rest) as T;
 }
 
 /** The edition a setup was played in. Older saves have no label: a table with v1.7 modules on was Second Printing. */

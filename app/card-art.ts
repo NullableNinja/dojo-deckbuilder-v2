@@ -2,7 +2,7 @@
 import starterJabArtUrl from "./assets/starter/starter-jab-art-v2.webp";
 import highGuardArtUrl from "./assets/starter/high-guard-art-v2.webp";
 
-export type ArtCard = { name: string; catalogId: string; image?: string | null; cardType?: string };
+export type ArtCard = { name: string; catalogId: string; image?: string | null; cardType?: string; edition?: string };
 
 const cardArtModules = import.meta.glob<string>("./assets/cards/{attacks,defenses,katas,consumables,defense-equipment,gear,weapons,reactions,combos,characters,starters,locations,bosses}/*.webp", { eager: true, query: "?url", import: "default" });
 const fighterIllustrationModules = import.meta.glob<string>("./assets/fighters/*/portrait.webp", { eager: true, query: "?url", import: "default" });
@@ -24,7 +24,12 @@ export function presentationSlug(value: string) {
   return value.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
+// Second Printing cards share catalog IDs with the First Printing, so their art is looked up by edition.
+const editionArtModules = import.meta.glob<string>("./assets/editions/second-printing/*.webp", { eager: true, query: "?url", import: "default" });
+const SECOND_PRINTING_ART = new Map(Object.entries(editionArtModules).map(([path, url]) => [path.split("/").at(-1)!.replace(".webp", "").toUpperCase(), url]));
+
 export function artistUrl(card: ArtCard): string | undefined {
+  if (card.edition === "second-printing") return SECOND_PRINTING_ART.get(card.catalogId);
   if (card.image && CARD_ART[card.image]) return CARD_ART[card.image];
   return CARD_ART_BY_CATALOG_ID[card.catalogId] ?? STARTER_ART_OVERRIDES[card.catalogId];
 }
