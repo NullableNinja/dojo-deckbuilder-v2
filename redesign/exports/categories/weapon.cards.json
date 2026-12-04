@@ -471,7 +471,7 @@
         "Hands": "2",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-035.png",
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-035",
@@ -785,7 +785,7 @@
         "Hands": "2",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-030.png",
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-030",
@@ -910,7 +910,7 @@
         "Hands": "1",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-033.png",
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-033",
@@ -1348,7 +1348,7 @@
         "Hands": "1",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-029.png",
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-029",
@@ -1660,7 +1660,7 @@
         "Hands": "1",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-025.png",
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-025",
@@ -1722,7 +1722,7 @@
         "Hands": "1",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-026.png",
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-026",
@@ -1785,7 +1785,7 @@
         "Hands": "1",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-028.png",
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-028",
@@ -1910,7 +1910,7 @@
         "Hands": "1",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-027.png",
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-027",
@@ -2098,7 +2098,7 @@
         "Hands": "1",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-031.png",
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-031",
@@ -3481,7 +3481,7 @@
         "Hands": "1",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-034.png",
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-034",
@@ -4297,7 +4297,7 @@
         "Hands": "2",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-WPN-CORE-032.png",
       "sourceSheet": "Items - Weapons",
       "details": {
         "Catalog ID": "DDB-WPN-CORE-032",

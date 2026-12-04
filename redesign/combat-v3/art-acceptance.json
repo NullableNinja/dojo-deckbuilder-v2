@@ -1573,6 +1573,138 @@
       "inspection": "Pass: blank folding-sign staff with two grips, two short differently surfaced lanes, two different-height spent forms and physical courier ribbon, no printed signage.",
       "method": "included image_gen reference-based illustration",
       "provenance": "redesign/full-library/art/ddb-wpn-core-024__art-v2.json"
+    },
+    "DDB-WPN-CORE-025": {
+      "artFile": "ddb-wpn-core-025__art-v3.png",
+      "modelArtIdentity": "92b039da7d012909b125b44112b321eece9b6495998575ac4b56952302134a26",
+      "rawSha256": "f6fbf16d1c4421d04ad36e07521bf896c857e7b10cdbdc441c1559e429c7166d",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: both unearned loose Focus disks removed; frozen foil-paper burrito, two repair patches and drooping physical practice arrow retained.",
+      "method": "included image_gen precise reference correction",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-025__art-v3.json"
+    },
+    "DDB-WPN-CORE-026": {
+      "artFile": "ddb-wpn-core-026__art-v3.png",
+      "modelArtIdentity": "61a723c8b3bfd71322186de58d07f081f5de5b8f34aaa63551d86bc821dcf786",
+      "rawSha256": "636c4edcc8548d259920343caddc0a3120169fa5c9df30a66a5c691421c0c1f4",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: paid red high-lane folder is now visibly beneath the ivory deck; giant foam finger, high pad and separate low-tab form preserved.",
+      "method": "included image_gen precise reference correction",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-026__art-v3.json"
+    },
+    "DDB-WPN-CORE-027": {
+      "artFile": "ddb-wpn-core-027__art-v2.png",
+      "modelArtIdentity": "ac7744dae195eb89c51e6005fd6ca6672f2fd1d336b842c8829432650effe257",
+      "rawSha256": "18c54fa5e6775a3f1ab4904eafc7ff79e38a30e35c461486b6aaaea3f8289e19",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: whole rounded inbox-divider tool with single grip, reserved blue guard in an independent closing tray, completed teal drill form and separate ordinary deck.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-027__art-v2.json"
+    },
+    "DDB-WPN-CORE-028": {
+      "artFile": "ddb-wpn-core-028__art-v2.png",
+      "modelArtIdentity": "5340c20cc60eb63245a96dc01d3416f522dfe4515bf8bdd5cf29e8dbcaa65e63",
+      "rawSha256": "46ee68b6f5c5699da0cf5fe28942becc34be85a9bad3c2e5df5c41984c96a5ed",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: worn wooden spoon presses one crumpled gray habit form, discrete launch/receiving trays, padded target and narrow curved return channel; no broad stage.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-028__art-v2.json"
+    },
+    "DDB-WPN-CORE-029": {
+      "artFile": "ddb-wpn-core-029__art-v2.png",
+      "modelArtIdentity": "716002c28b8b0fb704401f540ff9e76c0aaa48bc6c0d9355117a48fc200d686f",
+      "rawSha256": "5a2157dd0ef78d8816e972085e2df146f84e0d7ce35d46f4a2543a6646cb22f2",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: whole fire-door tool at one intact armor seam, single rust ember tab and one paid Focus disk in safety dish; adjacent panels stay whole.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-029__art-v2.json"
+    },
+    "DDB-WPN-CORE-030": {
+      "artFile": "ddb-wpn-core-030__art-v2.png",
+      "modelArtIdentity": "2dabba23305f0c3579e906ea956610fb0d730f53b6cf5749cfad8253ea3ee818",
+      "rawSha256": "1d33e9cac384cddb46f8a0d0b345fd184f08e87e2ae7b64716420c43b9126d96",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: matched pair of coat-hook tools pins one routing strip at target middle, with a separate blue sheet below an ivory deck.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-030__art-v2.json"
+    },
+    "DDB-WPN-CORE-031": {
+      "artFile": "ddb-wpn-core-031__art-v2.png",
+      "modelArtIdentity": "f18ee0f909a691b8b6896f8f8aeeb63336eedaf6dbf908aa83f46d1eb1c60a74",
+      "rawSha256": "5439dd802cf9328b6ea402a7496d07a8a6acffe662c76b9d05b569bb084cc2b3",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: whole letter-opening foil, blue return envelope, one teal drill sheet clearly on top of deck and physical paper Flow ribbon.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-031__art-v2.json"
+    },
+    "DDB-WPN-CORE-032": {
+      "artFile": "ddb-wpn-core-032__art-v2.png",
+      "modelArtIdentity": "9d0c9d5063e41083d370ab266ee519d0d6dc4e6d4500bdef308af4cb00d906fa",
+      "rawSha256": "ff61366b79ebb3941c6fa719b40bae4c4bae9e4540b3d952aba80936da53f458",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: whole giant marker staff with two grip bands, single navy ink drop, completed teal drill form, paid sheet/out-tray and pale Flow ribbon.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-032__art-v2.json"
+    },
+    "DDB-WPN-CORE-033": {
+      "artFile": "ddb-wpn-core-033__art-v2.png",
+      "modelArtIdentity": "3ac12753b9647a009c75215303ce274ce6459844e71d95a6133b5d6f61decf43",
+      "rawSha256": "1619266b97abb469744c5cb0814f824cad26dfa0e4cb7dcb5cdabb593b68cb5b",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: two approved connected paper hands, two correction rollers in one baton grip, white reinforcing strip on blue guard, partner tool poised over discard and independent return channel.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-033__art-v2.json"
+    },
+    "DDB-WPN-CORE-034": {
+      "artFile": "ddb-wpn-core-034__art-v2.png",
+      "modelArtIdentity": "4b9a1bec0b3b540da7f9a0a99de5f89ef9b4a28663b6d93d881ae34869dc2c96",
+      "rawSha256": "85bc026be6c677a615368712255012765894f46a14d3282b18189038578d3cb0",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: completely faceless form, two connected hands/legs, one hooked staple-lifter returning its own intact chest armor into a small tray, inner torso unharmed and Flow/impact paper cues.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-034__art-v2.json"
+    },
+    "DDB-WPN-CORE-035": {
+      "artFile": "ddb-wpn-core-035__art-v2.png",
+      "modelArtIdentity": "bc1f1b9adb6aec17aa2296f29fe77bea3693889deb191a736fb9f34d4c8afeba",
+      "rawSha256": "a33a6327c8821407f02ce287743e4f6e7eb46b2e9c66c81dea20ad407ecd2d9b",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: two approved paper hands with connected forearms grip an unwieldy whole bench plank, single small cushion unfolds one protective tab; no broad platform or extra props.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-035__art-v2.json"
     }
   },
   "rejectedStyleExamples": {

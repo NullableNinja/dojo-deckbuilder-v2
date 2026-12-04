@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-CORE-034",
+  "file": "ddb-wpn-core-034__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-ab647430-c2ba-4cd8-b399-fc5f519a508d.png",
+  "prompt": "Use case: identity-preserve. Keep exact anonymous ivory folded-paper form with rust joints, slate shins and an entirely BLANK FACELESS oval head: no eyes/nose/mouth. Remove bellows/target. It holds ONE hooked brass-paper STAPLE-LIFTER SICKLE in one connected hand, gently peeling its OWN intact cardboard CHEST ARMOR panel away toward a small ivory return tray. Its other hand steadies the returning panel; exactly two connected arms and two legs/full feet. Beneath the removed armor lies a plain intact ivory inner torso, not injury; a small rust impact wedge and ONE pale physical paper Flow ribbon point into the newly open lane. Armor is returned whole, never destroyed, no extra figure or external victim. Exact approved tactile layered cut-paper/felt, muted ivory/teal/rust/navy/brass, crisp angular folds and heavy local soft shadows. Complete compact4:3transparent-alpha cutout with whole hero props/margins. No broad stage/mat/platform, room, text, numbers, UI, arrows, injury or glossy plastic.",
+  "references": [
+    "redesign/full-library/art/ddb-kat-core-007__art-v2.png"
+  ],
+  "generator": "included image_gen reference-based illustration",
+  "inspection": "Pass: completely faceless form, two connected hands/legs, one hooked staple-lifter returning its own intact chest armor into a small tray, inner torso unharmed and Flow/impact paper cues.",
+  "publicationGate": "Inspected; ready for next Weapon checkpoint."
+}

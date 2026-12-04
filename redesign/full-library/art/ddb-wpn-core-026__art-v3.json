@@ -1,0 +1,13 @@
+{
+  "catalogId": "DDB-WPN-CORE-026",
+  "file": "ddb-wpn-core-026__art-v3.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-67d9d664-a2df-42ce-b49e-e2635a6995e3.png",
+  "prompt": "Use case: precise-object-edit. Correct ONLY the location of the rust-red high-lane paper folder at the small deck in this exact Giant Foam Finger illustration. It is currently on TOP; move that SAME single red folder BELOW the entire ivory card stack, visibly bottom-decked, leaving the stack's TOP plain ivory. Preserve the enormous empty teal foam finger/pointing pose, high red practice pad/stand, the separate waiting low-tab ivory form outside the deck, navy tray and all materials/shadows. Do not add another red folder, change the gesture or add labels/arrows/UI. Whole scene remains transparent alpha. The only change is the paid red folder now visibly beneath the deck.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-026__art-v2.png"
+  ],
+  "generator": "included image_gen precise reference correction",
+  "inspection": "Pass: paid red high-lane folder is now visibly beneath the ivory deck; giant foam finger, high pad and separate low-tab form preserved.",
+  "supersedes": "ddb-wpn-core-026__art-v2.png; correct a misleading resource/deck-position cue",
+  "publicationGate": "Inspected; ready for next Weapon checkpoint."
+}

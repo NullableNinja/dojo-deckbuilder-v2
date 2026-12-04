@@ -23,6 +23,10 @@ for p in (REDESIGN/'exports').glob('*.json'):
     files[p.relative_to(REDESIGN).as_posix()]=p
 for p in (REDESIGN/'exports/categories').glob('*.json'):
     files[p.relative_to(REDESIGN).as_posix()]=p
+for p in (REDESIGN/'handoff').glob('CONTINUE-PAPER-FU-ARTWORK-*.md'):
+    files[p.relative_to(REDESIGN).as_posix()]=p
+for p in (REDESIGN/'combat-v3').glob('artwork-*-card-milestone-*.json'):
+    files[p.relative_to(REDESIGN).as_posix()]=p
 for rel in ['exports/README.md','combat-v3/art-only-checks.json']:
     files[rel]=REDESIGN/rel
 for name in ['coverage.json','manifest.json','statuses.json']:
