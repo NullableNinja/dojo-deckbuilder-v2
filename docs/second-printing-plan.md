@@ -60,7 +60,7 @@ app/card-face/                     -> one digital card renderer for both edition
 - `SessionSetup.edition` is required on new saves; old saves default to `first-printing`. The replay format version bumps once.
 - Edition data is lazy-loaded per match, so neither edition's card set weighs on the other's first load.
 - Bots: `choice` and `conditional` need bot answers. Extend `engine/policies.mjs` with a generic chooser (score each option by the preview engine), never a card-specific branch.
-- **No branching on card IDs or names, ever.** The 98 custom resolvers become generic resolvers where two or more cards share a shape. True one-offs get a named generic resolver with a data parameter, plus a test.
+- **No branching on card IDs or names, ever.** The 188 custom resolvers become generic resolvers where two or more cards share a shape. True one-offs get a named generic resolver with a data parameter, plus a test.
 
 ## 5. Phases
 
