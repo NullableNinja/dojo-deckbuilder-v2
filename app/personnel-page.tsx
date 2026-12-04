@@ -3,7 +3,9 @@
 // exchanges, the fighter's three-chapter campaign, classified records (sealed until the campaign, then the Gold
 // Seal), and the cases and cards that mention them. Under the cabinet sits the Investigation Archive. Dossiers load
 // when a file is opened; locked text is never put on the page, so it cannot be found by search or hover.
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { playFoley } from "./paper-foley";
 import cardsJson from "./data/cards.json";
 import { artistUrl, fighterIllustrationUrl } from "./card-art";
 import { favouriteCards, sealsFor, sealTitle, usePersonnel, type FighterRecord, type Personnel } from "./personnel.ts";
@@ -242,6 +244,85 @@ function FileDetail({ fighter, record, save, facts, onClose, onOpen, onOpenCase 
   </section>;
 }
 
+// ---------- The file as a pop-up ----------
+
+type Origin = { left: number; top: number; width: number; height: number };
+const FLIGHT_MS = 420, HINGE_MS = 520, CLOSE_MS = 200;
+
+/**
+ * Opens a fighter's file over the page: the manila cover lifts out of the cabinet from the folder you clicked, flies
+ * to the middle of the screen, takes a CONFIDENTIAL stamp, then swings open on its hinge to reveal the file. A
+ * dialog: focus stays inside, Escape, the close button or the backdrop folds it away, and focus returns to the
+ * folder. Opening another file from inside flips the page instead. With reduced motion it simply fades.
+ */
+function FileModal({ fighter, origin, onClose, children }: { fighter: Fighter; origin: Origin | null; onClose: () => void; children: (close: () => void) => ReactNode }) {
+  const [phase, setPhase] = useState<"flying" | "hinging" | "open" | "closing">(() => origin && !reduceMotion() ? "flying" : "open");
+  const frame = useRef<HTMLDivElement>(null);
+  const cover = useRef<HTMLDivElement>(null);
+  const dialog = useRef<HTMLDivElement>(null);
+  const timers = useRef<number[]>([]);
+  const later = (ms: number, run: () => void) => { timers.current.push(window.setTimeout(run, ms)); };
+  useLayoutEffect(() => {
+    const overflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    if (phase === "flying" && origin && frame.current && cover.current && typeof cover.current.animate === "function") {
+      const target = frame.current.getBoundingClientRect();
+      const dx = origin.left + origin.width / 2 - (target.left + target.width / 2);
+      const dy = origin.top + origin.height / 2 - (target.top + target.height / 2);
+      cover.current.animate([
+        { transform: `translate(${dx}px, ${dy}px) scale(${origin.width / target.width}, ${origin.height / target.height}) rotate(-3deg)` },
+        { transform: "translate(0, -12px) scale(1.01) rotate(.6deg)", offset: .82 },
+        { transform: "none" },
+      ], { duration: FLIGHT_MS, easing: "cubic-bezier(.2, .8, .25, 1)" });
+      playFoley("whoosh", 0.6);
+      later(FLIGHT_MS - 40, () => { playFoley("stamp", 0.8); setPhase("hinging"); });
+      later(FLIGHT_MS + 140, () => playFoley("slide", 0.7));
+      later(FLIGHT_MS + HINGE_MS, () => setPhase("open"));
+    }
+    dialog.current?.focus({ preventScroll: true });
+    return () => { timers.current.forEach((timer) => window.clearTimeout(timer)); document.documentElement.style.overflow = overflow; };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const closing = useRef(false);
+  const close = () => {
+    if (closing.current) return;
+    closing.current = true;
+    if (reduceMotion()) { onClose(); return; }
+    setPhase("closing");
+    later(CLOSE_MS, onClose);
+  };
+  // Opening another file from inside swaps the content: keep focus in the dialog (the link that was focused is gone).
+  const first = useRef(true);
+  useEffect(() => { if (first.current) { first.current = false; return; } dialog.current?.focus({ preventScroll: true }); dialog.current?.querySelector(".file-modal-sheet")?.scrollTo({ top: 0 }); }, [fighter.catalogId]);
+  // Escape works wherever focus is, unless a story scene is playing on top (it handles its own Escape).
+  useEffect(() => {
+    const onEscape = (event: globalThis.KeyboardEvent) => { if (event.key === "Escape" && !document.querySelector(".story-scene") && !event.defaultPrevented) { event.preventDefault(); close(); } };
+    window.addEventListener("keydown", onEscape);
+    return () => window.removeEventListener("keydown", onEscape);
+  }); // eslint-disable-line react-hooks/exhaustive-deps
+  const onKey = (event: KeyboardEvent) => {
+    if (event.key !== "Tab" || !dialog.current) return;
+    const focusable = [...dialog.current.querySelectorAll<HTMLElement>("button:not([disabled]), [href], [tabindex='0']")].filter((element) => element.offsetParent !== null && !element.closest(".story-scene"));
+    if (!focusable.length) return;
+    const first = focusable[0], last = focusable[focusable.length - 1];
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog.current)) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  };
+  return createPortal(<div className={`file-modal is-${phase}`} onMouseDown={(event) => { if (event.target === event.currentTarget) close(); }}>
+    <div ref={dialog} className="file-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="personnel-file-title" tabIndex={-1} onKeyDown={onKey}>
+      <div ref={frame} className="file-modal-frame">
+        <div className="file-modal-sheet">{children(close)}</div>
+        {phase !== "open" && phase !== "closing" && <div ref={cover} className="file-modal-cover" aria-hidden="true">
+          <span className="file-modal-cover-tab">{fighter.name}</span>
+          <img src={fighterIllustrationUrl(fighter)} alt="" />
+          <b className="file-modal-cover-title">Personnel File</b>
+          <small>{fighter.catalogId}</small>
+          <span className="file-modal-cover-stamp">Confidential</span>
+        </div>}
+      </div>
+    </div>
+  </div>, document.body);
+}
+
 // ---------- The Investigation Archive ----------
 
 function CaseRecord({ file, access, focused }: { file: CaseFile; access: "sealed" | "teaser" | "open"; focused: boolean }) {
@@ -283,20 +364,29 @@ export default function PersonnelPage() {
   const save = useLivingSave();
   const facts = useMemo(() => factsFor(save, personnel), [save, personnel]);
   const [open, setOpen] = useState<string | null>(null);
+  // Where the clicked folder sat, so the file can fly out of it. Null when switching files inside the pop-up.
+  const [origin, setOrigin] = useState<Origin | null>(null);
   const [caseFocus, setCaseFocus] = useState<string | null>(null);
+  // The folder that opened the pop-up gets focus back when it closes.
+  const returnTo = useRef<HTMLElement | null>(null);
   const played = useMemo(() => FIGHTERS.filter((fighter) => personnel.fighters[fighter.catalogId]?.matches), [personnel]);
   const sealsEarned = FIGHTERS.reduce((sum, fighter) => sum + sealsFor(personnel.fighters[fighter.catalogId]).filter((seal) => seal.earned).length, 0);
   const campaigns = FIGHTERS.filter((fighter) => campaignDone(save, fighter.catalogId)).length;
   const chosen = open ? byId.get(open) : null;
-  const openFile = (id: string) => { setOpen(id); window.scrollTo({ top: 0, behavior: reduceMotion() ? "auto" : "smooth" }); };
+  const openFile = (id: string, from?: HTMLElement) => {
+    if (from) { const rect = from.getBoundingClientRect(); setOrigin({ left: rect.left, top: rect.top, width: rect.width, height: rect.height }); returnTo.current = from; }
+    setOpen(id);
+  };
   return <main className="page-shell shell personnel-page" aria-labelledby="personnel-title">
     <header className="replay-hero"><div><span className="eyebrow">Human resources · strictly confidential</span><h1 id="personnel-title">Personnel Files</h1><p>Every fighter has a file: who they are, who they argue with, and a three-fight campaign of their own. Play them to build their record and earn Bronze, Silver and Gold seals; finish their campaign to open the classified pages.</p></div><div className="kata-tally"><b>{campaigns}</b><span>of {FIGHTERS.length} campaigns · {played.length} on file · {sealsEarned} seals</span></div></header>
-    {chosen && <FileDetail key={chosen.catalogId} fighter={chosen} record={personnel.fighters[chosen.catalogId]} save={save} facts={facts} onClose={() => setOpen(null)} onOpen={openFile} onOpenCase={(id) => { setCaseFocus(null); window.setTimeout(() => setCaseFocus(id), 0); }} />}
+    {chosen && <FileModal key={origin ? `${origin.left}:${origin.top}` : "file"} fighter={chosen} origin={origin} onClose={() => { setOpen(null); setOrigin(null); window.requestAnimationFrame(() => returnTo.current?.focus({ preventScroll: true })); }}>{(close) =>
+      <FileDetail key={chosen.catalogId} fighter={chosen} record={personnel.fighters[chosen.catalogId]} save={save} facts={facts} onClose={close} onOpen={(id) => openFile(id)} onOpenCase={(id) => { close(); setCaseFocus(null); window.setTimeout(() => setCaseFocus(id), CLOSE_MS + 40); }} />}
+    </FileModal>}
     <ol className="personnel-cabinet">{FIGHTERS.map((fighter) => {
       const record = personnel.fighters[fighter.catalogId];
       const won = save.campaigns[fighter.catalogId]?.nodes.length ?? 0;
       const done = campaignDone(save, fighter.catalogId);
-      return <li key={fighter.catalogId}><button type="button" className={`personnel-folder${record?.matches ? "" : " is-empty"}${open === fighter.catalogId ? " is-open" : ""}`} onClick={() => openFile(fighter.catalogId)} aria-label={`${fighter.name}: ${record?.matches ? `${record.wins} wins in ${record.matches} matches` : "no record on file"}. Campaign ${done ? "complete" : `${won} of 3`}.`}>
+      return <li key={fighter.catalogId}><button type="button" className={`personnel-folder${record?.matches ? "" : " is-empty"}${open === fighter.catalogId ? " is-lifted" : ""}`} onClick={(event) => openFile(fighter.catalogId, event.currentTarget)} aria-haspopup="dialog" aria-label={`${fighter.name}: ${record?.matches ? `${record.wins} wins in ${record.matches} matches` : "no record on file"}. Campaign ${done ? "complete" : `${won} of 3`}.`}>
         <span className="personnel-folder-tab">{fighter.name}</span>
         <img src={fighterIllustrationUrl(fighter)} alt="" loading="lazy" decoding="async" />
         <span className="personnel-folder-line">{record?.matches ? `${record.wins}–${record.matches - record.wins}` : "No record on file"}</span>
