@@ -4,7 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { EFFECT_CAPABILITIES } from "../engine/effect-capabilities.mjs";
+import { inspectProgram } from "../engine/effect-program.mjs";
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const dir = "content/editions/second-printing";
@@ -29,10 +29,10 @@ test("every card has a unique catalog ID, a known engine type, and its program k
 test("coverage adds up, and a card only counts as running when nothing blocks it", () => {
   const { runs, blocked, unprogrammed, locked } = coverage.totals;
   assert.equal(runs + blocked + unprogrammed + locked, cards.length);
-  const capability = Object.fromEntries(Object.entries(EFFECT_CAPABILITIES).map(([kind, list]) => [kind, new Set(list)]));
+  // The interpreter's own inspection is the only judge: a card runs exactly when it reports nothing missing.
   for (const card of coverage.cards) {
-    const missing = Object.entries(card.needs).flatMap(([kind, list]) => list.filter((item) => !capability[kind]?.has(item)));
+    const missing = effects[card.catalogId] ? inspectProgram(effects[card.catalogId]) : ["no program"];
     if (card.status === "runs") assert.deepEqual(missing, [], card.catalogId);
-    if (card.status === "blocked") assert.ok(missing.length > 0, card.catalogId);
+    if (card.status === "blocked") { assert.ok(missing.length > 0, card.catalogId); assert.deepEqual(card.blockers, missing, card.catalogId); }
   }
 });

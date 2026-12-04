@@ -1,0 +1,532 @@
+// Second Printing on the shared engine (docs/second-printing-plan.md, Phase 3).
+//
+// SecondPrintingGame is the normal Game with three additions, each through the engine's existing seams:
+//   - the ten combat-v3 statuses (engine/status-service.mjs): Speed and Character DEF floors, the strike damage
+//     pipeline (Crumpled, Laminate's tear, the strike cap, Barrier), Attack-play costs (Paper Cut, Laminate),
+//     Honor ticks (Ink Blot, Scorch), Rush Order's draw at Initiate, Denied on printed Focus, Stapled before an Attack;
+//   - effect programs (engine/effect-program.mjs) instead of the canonical effect registry for every card that has
+//     one; this class is the interpreter's host;
+//   - hidden equipment durability (engine/paper-fu-durability.mjs), rolled with the game's own seeded RNG (D5).
+//
+// Only cards whose whole program runs are dealt (createSecondPrintingData). Fighters and the starter deck keep their
+// canonical cards and abilities. Learned Combos and Locations stay out until their programs run (Phases 4 and 5).
+// It never branches on a card's name or ID.
+import { Game } from "./core.mjs";
+import { attackPower, focus } from "./bots.mjs";
+import { applyStatus, attackPlayed, beginTurn, characterDefenseDelta, createStatusLedger, hideExpiry, honorTick, printedFocusGain, removeStatus, speedDelta, stacksOf, stapledZone, statusName, statusRules, statusesOf, strikeDamage } from "./status-service.mjs";
+import { choiceOptions, conditionsPass, inspectProgram, PENDING, preflightPasses, resume, runTrigger } from "./effect-program.mjs";
+import { createDurabilityState, settleDurabilityUse } from "./paper-fu-durability.mjs";
+
+const PERMANENT = new Set(["Weapon", "Gear", "Defense Equipment"]);
+const MARKET_SUBTYPES = new Set(["Attack", "Defense", "Kata", "Consumable", "Weapon", "Gear", "Defense Equipment"]);
+const TECHNIQUES = new Set(["Attack", "Defense", "Kata"]);
+const QUALITY = { Flimsy: "Flimsy", "Office Grade": "OfficeGrade", OfficeGrade: "OfficeGrade", Reinforced: "Reinforced", Industrial: "Industrial" };
+const ZONES = ["High", "Mid", "Low"];
+const clone = (value) => structuredClone(value);
+
+/** The engine's card for a Second Printing card: printed values only; equipment bonuses come from the program. */
+function engineCard(card) {
+  const stats = {};
+  if (card.stats?.["Attack Power"] !== undefined) stats["Attack Power"] = String(card.stats["Attack Power"]);
+  if (card.subtype === "Defense" && card.stats?.Guard !== undefined) stats.Guard = String(card.stats.Guard);
+  if (card.stats?.Hands !== undefined) stats.Hands = String(card.stats.Hands);
+  const zone = String(card.zone ?? "Any").split(/\s*[/,]\s*/).filter(Boolean).join(", ");
+  return {
+    catalogId: card.catalogId, id: card.id, name: card.name, cardType: card.cardType, subtype: card.subtype, designType: card.designType,
+    deck: TECHNIQUES.has(card.subtype) ? "Technique Deck" : "Item Deck", fpCost: card.fpCost ?? 0, focusValue: card.focusValue ?? 0,
+    zone: zone || "Any", timing: card.timing, tags: [...(card.tags ?? [])], stats, rulesText: card.rulesText, flavorText: card.flavorText,
+    quality: card.stats?.Quality ?? null, edition: "second-printing",
+  };
+}
+
+/**
+ * Game data for Second Printing: the canonical rules, fighters and starter deck, plus every Second Printing card whose
+ * whole program runs. `pack` is { cards, programs, statuses } from content/editions/second-printing/.
+ */
+export function createSecondPrintingData(base, pack) {
+  const rules = statusRules(pack.statuses);
+  const starters = new Set(base.definition.starterDeck.map((entry) => entry.catalogId));
+  const retained = base.cards.filter((card) => card.cardType === "Character" || starters.has(card.catalogId));
+  const retainedIds = new Set(retained.map((card) => card.catalogId));
+  const programs = new Map(), support = [], playable = [];
+  for (const card of pack.cards) {
+    if (retainedIds.has(card.catalogId) || card.designType === "Fighter") continue;
+    const program = pack.programs[card.catalogId];
+    const reasons = program ? inspectProgram(program) : ["no effect program"];
+    const runs = !reasons.length && MARKET_SUBTYPES.has(card.subtype);
+    support.push({ catalogId: card.catalogId, name: card.name, type: card.designType, runs, reasons: runs || reasons.length ? reasons : [`not dealt yet: ${card.designType}`] });
+    if (!runs) continue;
+    programs.set(card.catalogId, clone(program));
+    playable.push(engineCard(card));
+  }
+  const cards = [...retained.map(clone), ...playable];
+  const effects = new Map(retained.map((card) => [card.catalogId, clone(base.cardEffectById.get(card.catalogId) ?? { name: card.name, effects: [] })]));
+  for (const card of playable) effects.set(card.catalogId, { name: card.name, effects: [] });
+  const definition = clone(base.definition);
+  return {
+    ...base, definition, cards, byId: new Map(cards.map((card) => [card.catalogId, card])),
+    cardEffects: { ...base.cardEffects, cards: Object.fromEntries(effects) }, cardEffectById: effects,
+    comboRequirements: { ...base.comboRequirements, cards: {} },
+    secondPrinting: { rules, programs, support },
+  };
+}
+
+const opponentSeat = (game, player) => game.opponentOf(player);
+
+export class SecondPrintingGame extends Game {
+  constructor(data, config = {}) {
+    if (!data.secondPrinting) throw new TypeError("Build Second Printing data with createSecondPrintingData first");
+    super(data, { ...config, table: { ...(config.table ?? {}), locations: false } });
+    this.sp();
+  }
+
+  /** Second Printing state, created on first use (the base constructor calls overridden methods before ours runs). */
+  sp() {
+    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity };
+  }
+
+  get statusRules() { return this.data.secondPrinting.rules; }
+  program(card) { return card ? this.data.secondPrinting.programs.get(card.catalogId) ?? null : null; }
+
+  // ---------- Status service ----------
+
+  spEmit(events) { for (const event of events) this.emit({ type: "status", ...event, player: event.seat }); }
+  statusStacks(player, name) { return stacksOf(this.sp().ledger, player.id, statusName(this.statusRules, name)); }
+  giveStatus(player, name, amount, options = {}) {
+    if (!player || player.hp <= 0) return false;
+    const result = applyStatus(this.sp().ledger, this.statusRules, player.id, name, amount, options);
+    this.spEmit(result.events);
+    return result.applied;
+  }
+  takeStatus(player, name, amount = "all") {
+    const result = removeStatus(this.sp().ledger, this.statusRules, player.id, name, amount);
+    this.spEmit(result.events);
+    return result.removed;
+  }
+  /** Direct HP loss: no Armor, Guard or Barrier, no Hit. */
+  loseHp(player, amount, source) {
+    const lost = Math.min(player.hp, Math.max(0, amount));
+    if (!lost) return 0;
+    player.hp -= lost;
+    this.emit({ type: "direct-hp-loss", player: player.id, amount: lost, source });
+    return lost;
+  }
+
+  currentSpeed(player) { return Math.max(0, super.currentSpeed(player) + speedDelta(this.sp().ledger, player.id)); }
+  trainingSpeed(player) { return this.currentSpeed(player); }
+  trainingCharacterDefense(player) { return Math.max(0, player.def + characterDefenseDelta(this.sp().ledger, player.id)); }
+  trainingAttackPower(attacker, card, power) { return Math.max(0, power - (this.sp().attack?.powerPenalty ?? 0)); }
+  trainingDamage(attacker, defender, card, damage) {
+    const result = strikeDamage(this.sp().ledger, this.statusRules, defender.id, damage, this.sp().strikeCap);
+    this.spEmit(result.events);
+    if (this.sp().attack) { this.sp().attack.bonus += result.bonus; this.sp().attack.absorbed += result.absorbed; }
+    return result.damage;
+  }
+
+  gainPrintedFocus(player, card) {
+    const gained = super.gainPrintedFocus(player, card);
+    const { reduction, events } = printedFocusGain(this.sp().ledger, this.statusRules, player.id, gained, player.id === this.activePlayer);
+    if (reduction) { player.focus -= reduction; this.telemetry.focusGenerated -= reduction; this.spEmit(events); }
+    return gained - reduction;
+  }
+
+  startTurn(player) {
+    super.startTurn(player);
+    const { extraDraws } = beginTurn(this.sp().ledger, player.id);
+    if (extraDraws) this.draw(player, extraDraws);
+  }
+
+  hide(player) {
+    super.hide(player);
+    this.spEmit(hideExpiry(this.sp().ledger, this.statusRules, player.id));
+  }
+
+  advanceAutomaticEvents() {
+    if (this.winner !== null || this.pendingChoice || this.phase !== "Honor") return super.advanceAutomaticEvents();
+    const { losses, events } = honorTick(this.sp().ledger, this.statusRules);
+    for (const loss of losses) this.loseHp(this.players[loss.seat], loss.amount, loss.status);
+    this.spEmit(events);
+    if (this.checkWinner()) return true;
+    return super.advanceAutomaticEvents();
+  }
+
+  // ---------- Attacks ----------
+
+  beginAttack(playerId, card, action = {}) {
+    const attacker = this.players[playerId];
+    if (!card || !attacker) return false;
+    // Stapled: before the Attack is declared, use the recorded zone or discard 1 card to remove it.
+    const staple = stapledZone(this.sp().ledger, playerId);
+    if (staple && !action.stapleSettled) {
+      const others = attacker.hand.filter((other) => other !== card);
+      const zones = this.attackZoneOptions(attacker, card).map((option) => option.zone);
+      const options = [...(zones.includes(staple) ? [{ id: "staple-zone", label: `Attack ${staple} (Stapled)` }] : []), ...others.map((other) => ({ id: other.instanceId, label: `Discard ${other.name} to pull the staple` }))];
+      if (!options.length) return false;
+      return this.offerChoice({ kind: "sp-stapled", playerId, cardId: card.instanceId, action, options });
+    }
+    // A labelled choice on the Attack is made as it is played, before Reactions.
+    const pending = !action.spChosen && this.attackChoice(attacker, card);
+    if (pending) return this.offerChoice({ kind: "sp-precommit", playerId, cardId: card.instanceId, action, options: pending.map((option) => ({ id: String(option.index), label: option.label })) });
+    return super.beginAttack(playerId, card, action);
+  }
+
+  /** The options of the first labelled choice an Attack makes when played, if there is a real decision. */
+  attackChoice(attacker, card) {
+    const program = this.program(card);
+    if (!program) return null;
+    const op = program.find((entry) => ["onPlay", "onAttackDeclared"].includes(entry.trigger) && entry.action === "choice" && Array.isArray(entry.options));
+    if (!op) return null;
+    const run = this.runFor(attacker, card, op.trigger, { attackCard: card });
+    const options = this.availableOptions(run, op);
+    return options.length > 1 ? options.map(({ index, option }) => ({ index, label: option.label })) : null;
+  }
+
+  availableOptions(run, op) { return conditionsPass(run, op.conditions) ? choiceOptions(run, op) : []; }
+
+  resolveAttack(attacker, defender, card, options = {}) {
+    if (!card || !attacker.hand.includes(card)) return super.resolveAttack(attacker, defender, card, options);
+    const { powerPenalty, hpLoss, events } = attackPlayed(this.sp().ledger, this.statusRules, attacker.id);
+    this.spEmit(events);
+    if (hpLoss) this.loseHp(attacker, hpLoss, "Paper Cut");
+    const previous = this.sp().attack;
+    this.sp().attack = { powerPenalty, defenseCard: options.defenseCard ?? null, bonus: 0, absorbed: 0 };
+    const deniedBefore = stacksOf(this.sp().ledger, attacker.id, "Denied");
+    try {
+      const result = super.resolveAttack(attacker, defender, card, options);
+      this.noteStatusDamage(result);
+      if (deniedBefore && !options.reversal && attacker.id === this.activePlayer && focus(card) > 0) {
+        const { reduction, events: denied } = printedFocusGain(this.sp().ledger, this.statusRules, attacker.id, focus(card), true);
+        if (reduction) { attacker.focus = Math.max(0, attacker.focus - reduction); this.telemetry.focusGenerated -= reduction; this.spEmit(denied); }
+      }
+      return result;
+    } finally { this.sp().attack = previous; }
+  }
+
+  /** The attack event says what statuses did to the strike: Crumpled and Laminate's bonus, Barrier's absorption. */
+  noteStatusDamage(result) {
+    const { bonus, absorbed } = this.sp().attack;
+    const event = [...this.events].reverse().find((entry) => entry.type === "attack");
+    if (!result || !event || (!bonus && !absorbed)) return;
+    event.breakdown.status = { bonus, absorbed };
+    event.breakdown.prevented = Math.max(0, event.breakdown.prevented + bonus);
+  }
+
+  // ---------- Effect programs ----------
+
+  runFor(player, card, trigger, ctx) {
+    return { host: this.host(), actorId: player.id, sourceId: card?.instanceId ?? null, catalogId: card?.catalogId ?? "", ctx, actionKey: this.sp().action, trigger };
+  }
+
+  /** Which program triggers a core trigger runs for this card. */
+  programTriggers(card, trigger, context) {
+    if (attackPower(card) > 0 && TECHNIQUES.has(card.subtype)) {
+      if (trigger === "onAttackDeclared") return ["onPlay", "onAttackDeclared"];
+      if (trigger === "afterResolve") return context.damage === 0 && (context.defenseCard ?? this.sp().attack?.defenseCard) ? ["onBlock", "afterResolve"] : ["afterResolve"];
+      if (trigger === "onBlock") return [];
+      return [trigger];
+    }
+    if (card.subtype === "Defense" && trigger === "onDefenseDeclared") return ["onPlay", "onDefenseDeclared"];
+    if (trigger === "onPlay" && !PERMANENT.has(card.subtype)) return ["onPlay", "afterResolve"];
+    if (trigger === "afterResolve" && PERMANENT.has(card.subtype)) return context.role === "attacker" && context.damage === 0 && context.defenseCard ? ["onBlock", "afterResolve"] : ["afterResolve"];
+    return [trigger];
+  }
+
+  applyCardEffects(player, card, trigger, context = {}) {
+    const program = this.program(card);
+    if (!program || context.effectOverride) return super.applyCardEffects(player, card, trigger, context);
+    const ctx = { player, opponent: context.opponent ?? opponentSeat(this, player), sourceCard: card, ...context };
+    if (ctx.attackCard && ctx.defenseCard === undefined && this.sp().attack) ctx.defenseCard = this.sp().attack.defenseCard;
+    if (ctx.role === undefined) ctx.role = this.combat ? (this.combat.attackerId === player.id ? "attacker" : "defender") : null;
+    for (const name of this.programTriggers(card, trigger, ctx)) {
+      const outcome = runTrigger(this.runFor(player, card, name, ctx), program, name);
+      if (!outcome.done) this.queueProgramChoice(outcome.continuation);
+    }
+    this.track(card, "effectApplications", player);
+    return ctx;
+  }
+
+  /** Equipment with a program answers combat triggers through it; other equipment through the registry. */
+  applyEquipmentTrigger(player, trigger, context = {}, flags = {}) {
+    // Program cards have no registry effects, so the base pass skips them.
+    const totals = super.applyEquipmentTrigger(player, trigger, context, flags);
+    for (const card of player.equipment.filter((entry) => this.program(entry)?.some((op) => this.programTriggers(entry, trigger, context).includes(op.trigger)))) {
+      const result = this.applyCardEffects(player, card, trigger, { opponent: opponentSeat(this, player), ...context, sourceCard: card });
+      for (const key of ["attackPowerModifier", "opponentAttackPowerModifier", "guardModifier", "defenseModifier", "damagePrevention", "piercing"]) if (result[key] !== undefined) totals[key] = (totals[key] ?? 0) + (result[key] ?? 0) - (context[key] ?? 0);
+      if (result.flow) totals.flow = true;
+    }
+    return totals;
+  }
+
+  canPlayCard(player, card) {
+    if (!super.canPlayCard(player, card)) return false;
+    const program = this.program(card);
+    return !program || card.subtype === "Attack" || attackPower(card) > 0 || preflightPasses(this.runFor(player, card, "onPlay", { attackCard: null }), program);
+  }
+
+  equipmentHasManualActivation(card) { return Boolean(this.program(card)?.some((op) => op.trigger === "activate")) || super.equipmentHasManualActivation(card); }
+  activateEquipment(player, card) {
+    if (!this.program(card)) return super.activateEquipment(player, card);
+    if (!card || !player.equipment.includes(card) || this.equipmentIsExhausted(player, card)) return false;
+    const outcome = runTrigger(this.runFor(player, card, "activate", { attackCard: null }), this.program(card), "activate");
+    if (!outcome.done) this.queueProgramChoice(outcome.continuation);
+    return true;
+  }
+
+  /** Program equipment with an own-Yell activation can be used during Yell, once ready. */
+  yellActivations(player) {
+    if (this.phase !== "Yell" || player.id !== this.activePlayer || this.pendingChoice) return [];
+    return player.equipment.filter((card) => !this.equipmentIsExhausted(player, card) && this.program(card)?.some((op) => op.trigger === "activate" && op.options?.window === "ownYell"))
+      .map((card) => ({ type: "activate-equipment", playerId: player.id, cardId: card.instanceId }));
+  }
+  getLegalActions(playerId = this.activePlayer) {
+    const legal = super.getLegalActions(playerId);
+    const extra = this.yellActivations(this.players[playerId]);
+    return extra.length ? [...legal.filter((action) => action.type !== "pass"), ...extra, ...legal.filter((action) => action.type === "pass")] : legal;
+  }
+
+  // ---------- Choices ----------
+
+  /** A program choice outside a strike waits for its player; inside a strike the answer must be immediate. */
+  queueProgramChoice(continuation) {
+    const request = continuation.request;
+    const player = this.players[continuation.actorId];
+    const options = request.kind === "option"
+      ? request.options.map((option) => ({ id: `option:${option.index}`, label: option.label }))
+      : [...request.cards.map((id) => ({ id, label: this.cardByInstance(player.id, id)?.name ?? this.lookedCard(player, id)?.name ?? id })), ...((request.picked?.length ?? 0) >= request.min ? [{ id: "done", label: "Done" }] : [])];
+    this.offerChoice({ kind: "sp-program", playerId: player.id, prompt: request.prompt, continuation, options });
+  }
+
+  lookedCard(player, id) { return player.spLooked?.find((card) => card.instanceId === id) ?? null; }
+
+  resolveChoiceInner(choice) {
+    const pending = this.pendingChoice;
+    if (!pending || !["sp-program", "sp-precommit", "sp-stapled"].includes(pending.kind)) return super.resolveChoiceInner(choice);
+    const selected = choice?.optionId ?? choice?.id ?? choice;
+    if (!pending.options.some((option) => option.id === selected)) return false;
+    this.telemetry.choicesResolved += 1; this.lastPresentedChoice = null;
+    this.pendingChoice = null;
+    const player = this.players[pending.playerId];
+    if (pending.kind === "sp-stapled") {
+      const card = player.hand.find((entry) => entry.instanceId === pending.cardId);
+      if (!card) return true;
+      if (selected === "staple-zone") return this.beginAttack(player.id, card, { ...pending.action, zone: stapledZone(this.sp().ledger, player.id), stapleSettled: true }) || true;
+      const cost = player.hand.find((entry) => entry.instanceId === selected);
+      if (cost) { this.discardCard(player, cost); this.takeStatus(player, "Stapled"); }
+      return this.beginAttack(player.id, card, { ...pending.action, stapleSettled: true }) || true;
+    }
+    if (pending.kind === "sp-precommit") {
+      const card = player.hand.find((entry) => entry.instanceId === pending.cardId);
+      this.sp().precommit[pending.cardId] = Number(selected);
+      return card ? this.beginAttack(player.id, card, { ...pending.action, spChosen: true }) || true : true;
+    }
+    const continuation = pending.continuation;
+    const request = continuation.request;
+    if (request.kind === "cards" && selected !== "done") {
+      const picked = [...(request.picked ?? []), selected];
+      if (picked.length < request.max && request.cards.length > picked.length) {
+        this.queueProgramChoice({ ...continuation, request: { ...request, picked, cards: request.cards.filter((id) => !picked.includes(id)) } });
+        return true;
+      }
+      return this.continueProgram(continuation, picked);
+    }
+    const answer = request.kind === "cards" ? request.picked ?? [] : Number(String(selected).replace("option:", ""));
+    return this.continueProgram(continuation, answer);
+  }
+
+  continueProgram(continuation, answer) {
+    const player = this.players[continuation.actorId];
+    const card = this.findInstance(player, continuation.sourceId);
+    const run = { host: this.host(), actorId: player.id, sourceId: continuation.sourceId, catalogId: continuation.catalogId, ctx: { player, opponent: opponentSeat(this, player), sourceCard: card, attackCard: null }, actionKey: continuation.actionKey };
+    const outcome = resume(run, continuation, answer);
+    if (!outcome.done) this.queueProgramChoice(outcome.continuation);
+    this.checkWinner();
+    return true;
+  }
+
+  findInstance(player, instanceId) {
+    if (!instanceId) return null;
+    return ["hand", "played", "equipment", "deck", "discard", "destroyed"].flatMap((zone) => player[zone] ?? []).find((card) => card.instanceId === instanceId) ?? null;
+  }
+
+  defaultChoice() {
+    const pending = this.pendingChoice;
+    if (pending?.kind === "sp-program" || pending?.kind === "sp-precommit") return { optionId: pending.options[0].id };
+    if (pending?.kind === "sp-stapled") return { optionId: pending.options[0].id };
+    return super.defaultChoice();
+  }
+
+  // ---------- Durability ----------
+
+  itemState(card) {
+    const items = this.sp().items;
+    const quality = QUALITY[card.quality];
+    if (!quality) return null;
+    return items[card.instanceId] ??= createDurabilityState({ instanceId: card.instanceId, quality, zone: "Equipped" });
+  }
+  markUse(player, card) { if (this.itemState(card)) this.sp().used[card.instanceId] = player.id; }
+
+  /** After every action: each item used in it wears once and may break (one d100 from the game's RNG). */
+  settleWear() {
+    const used = this.sp().used;
+    this.sp().used = {};
+    for (const [instanceId, playerId] of Object.entries(used)) {
+      const player = this.players[playerId];
+      const card = player.equipment.find((entry) => entry.instanceId === instanceId);
+      const state = this.sp().items[instanceId];
+      if (!card || !state || state.broken) continue;
+      const settled = settleDurabilityUse(state, { actionId: `action-${this.sp().action}`, qualifies: true, effectResolved: true }, () => 1 + Math.floor(this.rng.next() * 100));
+      this.sp().items[instanceId] = settled.state;
+      if (settled.transition?.broke) {
+        player.equipment = player.equipment.filter((entry) => entry !== card);
+        this.destroyCard(player, card);
+        this.emit({ type: "equipment-broke", player: player.id, card: card.catalogId });
+      }
+    }
+  }
+
+  applyAction(action) {
+    this.sp().action += 1;
+    const player = this.players[action?.playerId ?? this.activePlayer];
+    const yell = action?.type === "activate-equipment" && this.yellActivations(player).some((legal) => legal.cardId === action.cardId);
+    const result = yell ? this.activateEquipment(player, player.equipment.find((card) => card.instanceId === action.cardId)) : super.applyAction(action);
+    this.settleWear();
+    return result;
+  }
+  resolveChoice(choice) {
+    this.sp().action += 1;
+    const result = super.resolveChoice(choice);
+    this.settleWear();
+    return result;
+  }
+
+  // ---------- The interpreter's host ----------
+
+  host() {
+    const game = this;
+    const seat = (id) => game.players[id];
+    const strike = (run) => run.ctx;
+    return {
+      isActive: (id) => id === game.activePlayer,
+      isBoss: (id) => Boolean(seat(id)?.isBoss),
+      phase: () => game.phase,
+      hp: (id) => seat(id)?.hp ?? 0,
+      maxHp: (id) => seat(id)?.maxHp ?? 0,
+      hasTempo: (id) => Boolean(seat(id)?.tempo),
+      opponentId: (id) => game.opponentOf(seat(id))?.id ?? null,
+      statusStacks: (id, name) => game.statusStacks(seat(id), name),
+      periodKey: (period) => period === "round" ? `${game.round}` : `${game.round}:${game.turns}`,
+      limitUses: (key) => game.sp().usage[key] ?? 0,
+      useLimit: (key) => { game.sp().usage[key] = (game.sp().usage[key] ?? 0) + 1; },
+      cards: (id, zone) => seat(id)?.[zone] ?? [],
+      attackedThisTurn: (id) => Boolean(seat(id)?.turnStats?.attacked),
+      returnSourceToSupply: (run) => { const player = seat(run.actorId); const card = game.findInstance(player, run.sourceId); if (card && player.played.includes(card)) game.returnToBox(player, card); },
+      sourceReady: (run) => { const card = game.findInstance(seat(run.actorId), run.sourceId); return Boolean(card && seat(run.actorId).equipment.includes(card) && !game.equipmentIsExhausted(seat(run.actorId), card)); },
+      choose: (run, request) => {
+        if (request.kind === "option" && run.sourceId in game.sp().precommit) {
+          const index = game.sp().precommit[run.sourceId];
+          delete game.sp().precommit[run.sourceId];
+          return request.options.some((option) => option.index === index) ? index : request.options[0].index;
+        }
+        // Before damage, a strike cannot wait for an answer: the first legal answer is taken (a known Phase 3 limit,
+        // logged). After the strike (onHit, onBlock, afterResolve) the choice waits for its player like any other.
+        if (game.combat && !["onHit", "onBlock", "afterResolve"].includes(run.trigger)) {
+          game.emit({ type: "program-auto-choice", player: run.actorId, card: run.catalogId, kind: request.kind });
+          return request.kind === "option" ? request.options[0].index : request.cards.slice(0, request.min);
+        }
+        return PENDING;
+      },
+      contribution: (run, op) => {
+        const ctx = strike(run);
+        const player = seat(run.actorId);
+        const card = game.findInstance(player, run.sourceId);
+        if (!card || !player.equipment.includes(card) || !ctx.attackCard) return;
+        const defending = ctx.defensePlayed !== undefined;
+        if (op.options.handler === "paperfu.weaponContribution" && !defending) { ctx.attackPowerModifier = (ctx.attackPowerModifier ?? 0) + op.options.amount; game.markUse(player, card); }
+        if (op.options.handler === "paperfu.armorContribution" && defending && op.options.zones.includes(ctx.zone)) { ctx.defenseModifier = (ctx.defenseModifier ?? 0) + op.options.amount; game.markUse(player, card); }
+      },
+      applyStatus: (run, id, status, amount, options) => game.giveStatus(seat(id), status, amount, { zone: ZONES.includes(options.zone) ? options.zone : null }),
+      removeStatus: (run, id, status, amount) => game.takeStatus(seat(id), status, amount),
+      draw: (id, amount) => game.draw(seat(id), amount),
+      gainFocus: (run, amount, { printed }) => {
+        const player = seat(run.actorId);
+        let gained = amount;
+        if (printed) gained -= printedFocusGain(game.sp().ledger, game.statusRules, player.id, amount, player.id === game.activePlayer).reduction;
+        game.gainFocusFor(player, Math.max(0, gained));
+      },
+      heal: (id, amount) => { const player = seat(id); player.hp = Math.min(player.maxHp, player.hp + amount); },
+      loseHP: (run, id, amount) => game.loseHp(seat(id), amount, run.catalogId),
+      modifyAttackPower: (run, op, amount, scope) => {
+        const ctx = strike(run);
+        const player = seat(run.actorId);
+        if (scope === "nextAttack" || !ctx.attackCard) { player.nextAttackPower += amount; return; }
+        if (op.target === "opponent") ctx.opponentAttackPowerModifier = (ctx.opponentAttackPowerModifier ?? 0) + amount;
+        else ctx.attackPowerModifier = (ctx.attackPowerModifier ?? 0) + amount;
+      },
+      modifyGuard: (run, op, amount) => {
+        const ctx = strike(run);
+        if (op.target === "opponent") ctx.opponentGuardModifier = (ctx.opponentGuardModifier ?? 0) + amount;
+        else ctx.guardModifier = (ctx.guardModifier ?? 0) + amount;
+      },
+      piercing: (run, amount) => { const ctx = strike(run); if (ctx.attackCard) ctx.piercing = (ctx.piercing ?? 0) + amount; else game.addStatus(seat(run.actorId), { action: "piercing", amount, duration: "nextAttack", sourceId: run.sourceId }); },
+      grantFlow: (run) => { const ctx = strike(run); if (ctx.attackCard) ctx.flow = true; else seat(run.actorId).nextAttackFlow = true; },
+      exhaustSource: (run) => {
+        const player = seat(run.actorId);
+        const card = game.findInstance(player, run.sourceId);
+        if (!card || !player.equipment.includes(card) || game.equipmentIsExhausted(player, card)) return false;
+        game.setEquipmentReady(player, card, false); game.markUse(player, card);
+        return true;
+      },
+      destroySource: (run) => { const player = seat(run.actorId); const card = game.findInstance(player, run.sourceId); if (card) { player.equipment = player.equipment.filter((entry) => entry !== card); game.destroyCard(player, card); } },
+      discard: (id, ids) => { const player = seat(id); for (const instanceId of ids) { const card = player.hand.find((entry) => entry.instanceId === instanceId); if (card) game.discardCard(player, card); } },
+      bottomDeck: (id, ids) => { const player = seat(id); for (const instanceId of ids) { const card = player.hand.find((entry) => entry.instanceId === instanceId); if (card) { player.hand.splice(player.hand.indexOf(card), 1); player.deck.unshift(card); } } },
+      destroyJunk: (id, ids) => { const player = seat(id); for (const instanceId of ids) { const card = game.findInstance(player, instanceId); if (card) game.destroyCard(player, card); } },
+      lookAtTop: (id, amount) => {
+        // The deck draws from its end: the top card is the last one.
+        const player = seat(id);
+        const seen = player.deck.slice(-amount).reverse();
+        player.spLooked = seen;
+        return seen;
+      },
+      settleLook: (id, seenIds, takenIds, remainder) => {
+        const player = seat(id);
+        const seen = seenIds.map((instanceId) => player.deck.find((card) => card.instanceId === instanceId)).filter(Boolean);
+        player.deck = player.deck.filter((card) => !seen.includes(card));
+        const taken = seen.filter((card) => takenIds.includes(card.instanceId));
+        const rest = seen.filter((card) => !takenIds.includes(card.instanceId));
+        player.hand.push(...taken);
+        if (remainder === "deckBottom") player.deck.unshift(...rest);
+        else if (remainder === "discard") player.discard.push(...rest);
+        else player.deck.push(...rest.reverse());
+        player.spLooked = null;
+      },
+      repair: (run, amount, options) => {
+        const player = seat(run.actorId);
+        const types = options.types ?? ["Weapon", "Defense Equipment"];
+        const target = player.equipment.find((card) => types.includes(card.subtype) && game.sp().items[card.instanceId] && !game.sp().items[card.instanceId].broken);
+        if (!target) return;
+        const state = game.sp().items[target.instanceId];
+        game.sp().items[target.instanceId] = Object.freeze({ ...state, condition: Math.min(options.cap ?? 100, state.condition + amount) });
+      },
+    };
+  }
+
+  // ---------- State ----------
+
+  getState() {
+    const state = super.getState();
+    state.edition = "second-printing";
+    for (const player of state.players) {
+      player.speed = this.currentSpeed(this.players[player.id]);
+      player.statuses = [...(player.statuses ?? []), ...statusesOf(this.sp().ledger, player.id).map((token) => ({ id: `status:${token.name}`, action: token.name, amount: token.stacks, ...(token.zone ? { zone: token.zone } : {}) }))];
+    }
+    return state;
+  }
+
+  checkInvariants() {
+    const failures = super.checkInvariants();
+    for (const player of this.players) for (const token of statusesOf(this.sp().ledger, player.id)) if (token.stacks < 1 || token.stacks > this.statusRules.caps[token.name]) failures.push(`Invalid ${token.name} stacks`);
+    return failures;
+  }
+}
+
+export const createSecondPrintingGame = (base, pack, config = {}) => new SecondPrintingGame(createSecondPrintingData(base, pack), config);

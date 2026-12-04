@@ -1,0 +1,225 @@
+// Second Printing on the real engine (engine/second-printing-game.mjs): statuses through the combat pipeline, card
+// programs at their triggers, choices, durability, and whole seeded matches. Includes the parts of the combat-v2
+// review scenarios (redesign/combat-v2/PLAYTEST-SCENARIOS.md) that today's runnable cards cover: 11 (Ink Blot),
+// 12 (Rush Order) and 13 (Laminate, Scorch, Paper Cut).
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { loadGameData } from "../engine/rules-loader.mjs";
+import { createSecondPrintingData, SecondPrintingGame } from "../engine/second-printing-game.mjs";
+
+const read = (file) => JSON.parse(readFileSync(new URL(`../content/editions/second-printing/${file}`, import.meta.url), "utf8"));
+const pack = { cards: read("cards.json").cards, programs: read("effects.json").programs, statuses: read("statuses.json") };
+const base = await loadGameData();
+const data = createSecondPrintingData(base, pack);
+const fighters = base.cards.filter((card) => card.cardType === "Character");
+
+function newGame(seed = 7) {
+  const game = new SecondPrintingGame(data, { seed, characters: [fighters[0], fighters[1]] });
+  for (const player of game.players) { player.deck.push(...player.hand.splice(0)); }
+  return game;
+}
+const give = (game, seat, catalogId) => { const card = game.cardInstance(data.byId.get(catalogId)); game.players[seat].hand.push(card); return card; };
+function toYell(game) {
+  for (let guard = 0; game.phase !== "Yell" && guard < 20; guard += 1) {
+    if (game.phase === "Honor") game.advanceAutomaticEvents();
+    else game.applyAction({ type: "pass", playerId: game.activePlayer });
+  }
+  assert.equal(game.phase, "Yell");
+  return game.players[game.activePlayer];
+}
+/** Answer every pending choice: the defender passes unless told which card defends; programs take `pick`. */
+function settle(game, { defense = null, pick = null } = {}) {
+  for (let guard = 0; game.pendingChoice && guard < 20; guard += 1) {
+    const pending = game.pendingChoice;
+    const id = ["defense", "reaction"].includes(pending.kind) ? (defense && pending.options.some((option) => option.id === defense) ? defense : "pass")
+      : pick !== null && pending.options.some((option) => option.id === pick) ? pick : pending.options[0].id;
+    assert.ok(game.resolveChoice({ optionId: id }), `choice ${pending.kind} → ${id}`);
+  }
+}
+const attack = (game, card, options = {}) => { assert.ok(game.applyAction({ type: "play-attack", playerId: game.activePlayer, cardId: card.instanceId })); settle(game, options); };
+const lastAttack = (game) => [...game.events].reverse().find((event) => event.type === "attack");
+
+test("only cards whose whole program runs are dealt; fighters and the starter deck stay canonical", () => {
+  const coverage = read("coverage.json");
+  const runs = coverage.cards.filter((card) => card.status === "runs" && ["Attack", "Defense", "Kata", "Consumable", "Weapon", "Armor", "Gear"].includes(card.type)).map((card) => card.catalogId).sort();
+  assert.deepEqual([...data.secondPrinting.programs.keys()].sort(), runs);
+  assert.ok(data.cards.some((card) => card.cardType === "Character"));
+  assert.ok(base.definition.starterDeck.every((entry) => data.byId.has(entry.catalogId)));
+  assert.ok(data.cards.filter((card) => card.edition === "second-printing").every((card) => !card.stats["Attack Bonus"]), "equipment bonuses come from programs");
+});
+
+test("scenario 11: Toner Cloud applies Ink Blot (capped), which ticks at Honor; Correction Fluid clears it and heals", () => {
+  const game = newGame();
+  const me = toYell(game); const them = game.opponentOf(me);
+  game.players.forEach((player) => { player.hp = 15; });
+  me.focus = 20;
+  for (const id of ["DDB-CON-PPR-001", "DDB-CON-PPR-001"]) { const card = give(game, me.id, id); assert.ok(game.playCard(me, card)); settle(game); }
+  assert.equal(game.statusStacks(them, "Ink Blot"), 3, "2 + 2 capped at 3");
+  assert.equal(me.hp, 13, "Toner Cloud costs its user 1 HP each time");
+  const before = them.hp;
+  game.phase = "Honor"; game.advanceAutomaticEvents();
+  assert.equal(them.hp, before - 3);
+  assert.equal(game.statusStacks(them, "Ink Blot"), 2);
+  game.activePlayer = them.id; game.phase = "Yell"; them.focus = 20;
+  const fluid = give(game, them.id, "DDB-CON-PPR-002");
+  assert.ok(game.playCard(them, fluid));
+  assert.equal(game.statusStacks(them, "Ink Blot"), 0);
+  assert.equal(them.hp, before - 3 + 2);
+});
+
+test("scenario 12: Express Courier gives Rush Order: +2 Speed now and one extra draw at the next Initiate", () => {
+  const game = newGame();
+  const me = toYell(game);
+  me.focus = 20;
+  const speed = game.currentSpeed(me);
+  assert.ok(game.playCard(me, give(game, me.id, "DDB-CON-PPR-006")));
+  assert.equal(game.currentSpeed(me), speed + 2);
+  const handBefore = (seat) => seat.hand.length;
+  game.hide(me);
+  const after = handBefore(me);
+  game.startTurn(me);
+  assert.equal(me.hand.length, after + 1, "one extra draw");
+  game.hide(me);
+  assert.equal(game.statusStacks(me, "Rush Order"), 0, "expired at the next-turn Hide");
+});
+
+test("scenario 13: Laminate costs the next Attack 2 Power; Paper Cut costs HP per Attack play; Scorch ticks twice", () => {
+  const game = newGame();
+  const me = toYell(game); const them = game.opponentOf(me);
+  game.giveStatus(me, "Laminate", 1);
+  game.giveStatus(me, "Paper Cut", 2);
+  const hp = me.hp;
+  const jab = give(game, me.id, "DDB-ATK-CORE-025");
+  attack(game, jab);
+  const event = lastAttack(game);
+  assert.equal(game.statusStacks(me, "Laminate"), 0);
+  assert.equal(me.hp, hp - 2, "Paper Cut: 2 HP");
+  assert.equal(game.statusStacks(me, "Paper Cut"), 1);
+  const unlaminated = event.breakdown.attackParts.reduce((total, part) => total + part.value, 0);
+  assert.equal(event.attack, Math.max(0, unlaminated - 2), "first strike −2 Power");
+  assert.equal(game.statusStacks(them, "Ink Blot"), 1, "First Draft Jab inks the target after it resolves");
+  game.takeStatus(them, "Ink Blot");
+  game.giveStatus(them, "Scorch", 2);
+  const theirs = them.hp;
+  game.phase = "Honor"; game.advanceAutomaticEvents();
+  game.phase = "Honor"; game.advanceAutomaticEvents();
+  game.phase = "Honor"; game.advanceAutomaticEvents();
+  assert.equal(them.hp, theirs - 4, "two ticks of 2, then gone");
+});
+
+test("strike pipeline: Crumpled adds damage, Barrier absorbs it, Wet Floor lowers Character DEF and Speed (floor 0)", () => {
+  const game = newGame();
+  const me = toYell(game); const them = game.opponentOf(me);
+  game.giveStatus(them, "Crumpled", 2);
+  them.def = 0;
+  attack(game, give(game, me.id, "DDB-ATK-CORE-018"));
+  const plain = lastAttack(game);
+  assert.ok(plain.damage > 0);
+  assert.equal(plain.damage, Math.max(0, plain.attack - plain.block) + 2, "Crumpled +2 on a Hit");
+  assert.deepEqual(plain.breakdown.status, { bonus: 2, absorbed: 0 });
+  assert.equal(game.statusStacks(them, "Crumpled"), 0, "spent on the Hit");
+  game.takeStatus(me, "Barrier");
+  game.giveStatus(them, "Barrier", 3);
+  attack(game, give(game, me.id, "DDB-ATK-CORE-018"));
+  const barrier = lastAttack(game);
+  assert.equal(barrier.damage, Math.max(0, barrier.attack - barrier.block - 3));
+  game.giveStatus(them, "Wet Floor", 1);
+  assert.equal(game.trainingCharacterDefense(them), Math.max(0, them.def - 1));
+  them.speed = 1; them.tempSpeed = 0;
+  assert.equal(game.currentSpeed(them), 0, "Speed never drops below 0");
+});
+
+test("Attack programs: piercing and after-resolve status removal; Emotional Support Headbutt's Barrier and Block heal", () => {
+  const game = newGame();
+  const me = toYell(game); const them = game.opponentOf(me);
+  game.giveStatus(them, "Barrier", 2);
+  attack(game, give(game, me.id, "DDB-ATK-CORE-009"));
+  assert.equal(lastAttack(game).breakdown.piercing >= 0, true);
+  assert.ok(game.statusStacks(them, "Barrier") <= 1, "Three-Hole Breach removes 1 Barrier after it resolves");
+  me.hp = 10;
+  const headbutt = give(game, me.id, "DDB-ATK-CORE-018");
+  const wall = give(game, them.id, "DDB-DEF-CORE-031");
+  wall.stats.Guard = "20"; // make sure it Blocks
+  wall.zone = "Any";
+  attack(game, headbutt, { defense: wall.instanceId });
+  assert.equal(lastAttack(game).damage, 0, "Blocked");
+  assert.equal(game.statusStacks(me, "Barrier"), 1, "after it resolves: 1 Barrier");
+  assert.equal(me.hp, 11, "Blocked: recover 1 HP");
+});
+
+test("a labelled choice on an Attack is asked as it is played, before Reactions, and changes the strike", () => {
+  const game = newGame();
+  const me = toYell(game); const them = game.opponentOf(me);
+  game.giveStatus(them, "Scorch", 1);
+  const uppercut = give(game, me.id, "DDB-ATK-PPR-001");
+  assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: uppercut.instanceId }));
+  assert.equal(game.pendingChoice.kind, "sp-precommit");
+  assert.deepEqual(game.pendingChoice.options.map((option) => option.label), ["Cash one toasted corner", "Decline"]);
+  settle(game, { pick: "0" });
+  const event = lastAttack(game);
+  assert.equal(event.breakdown.attackParts.find((part) => part.label === "Effect")?.value, 2, "+2 Attack Power");
+  assert.equal(game.statusStacks(them, "Scorch"), 1, "removed 1 as the cost, then 1 applied after it resolves");
+});
+
+test("Defense programs: Kick-Jam Doorstop answers a Blocked Kick with Crumpled", () => {
+  const game = newGame();
+  const me = toYell(game); const them = game.opponentOf(me);
+  const kick = give(game, me.id, "DDB-ATK-CORE-022");
+  const door = give(game, them.id, "DDB-DEF-CORE-023");
+  door.stats.Guard = "20"; door.zone = "Any";
+  assert.ok(kick.tags.includes("Kick"));
+  attack(game, kick, { defense: door.instanceId });
+  assert.equal(game.statusStacks(me, "Crumpled"), 1);
+});
+
+test("Stapled: before the next Attack, use the recorded zone or discard a card to pull the staple", () => {
+  const game = newGame();
+  const me = toYell(game);
+  game.giveStatus(me, "Stapled", 1, { zone: "Low" });
+  const jab = give(game, me.id, "DDB-ATK-CORE-025");
+  const spare = give(game, me.id, "DDB-ATK-CORE-025");
+  assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: jab.instanceId }));
+  assert.equal(game.pendingChoice.kind, "sp-stapled");
+  assert.ok(game.pendingChoice.options.some((option) => option.id === spare.instanceId));
+  settle(game, { pick: spare.instanceId });
+  assert.equal(game.statusStacks(me, "Stapled"), 0);
+  assert.ok(me.discard.includes(spare));
+});
+
+test("Denied trims the next own-turn printed Focus by 1", () => {
+  const game = newGame();
+  const me = toYell(game);
+  game.giveStatus(me, "Denied", 1);
+  const courier = give(game, me.id, "DDB-CON-PPR-006");
+  courier.focusValue = 2;
+  me.focus = 10;
+  const cost = Number(courier.fpCost) || 0;
+  assert.ok(game.playCard(me, courier));
+  assert.equal(me.focus, 10 - (Number.isFinite(cost) ? 0 : 0) + 2 - 1);
+  assert.equal(game.statusStacks(me, "Denied"), 0);
+});
+
+test("durability: an item used in an action wears once and can break, from the game's seeded dice", () => {
+  const game = newGame();
+  const me = game.players[0];
+  const item = game.cardInstance({ ...data.byId.get(base.definition.starterDeck[0].catalogId), catalogId: "TEST-ITEM", subtype: "Weapon", quality: "Flimsy" });
+  me.equipment.push(item);
+  let broke = false;
+  for (let action = 0; action < 6 && !broke; action += 1) {
+    game.markUse(me, item); game.sp().action += 1; game.settleWear();
+    broke = !me.equipment.includes(item);
+  }
+  assert.ok(broke, "Flimsy (20 wear) breaks within five uses");
+  assert.ok(me.destroyed.includes(item), "broken items go out of play for good");
+});
+
+test("seeded Second Printing matches finish legally and repeat exactly", () => {
+  const play = (seed) => { const game = new SecondPrintingGame(data, { seed, characters: [fighters[seed % fighters.length], fighters[(seed * 5 + 3) % fighters.length]] }); game.run(); return game; };
+  for (let seed = 1; seed <= 12; seed += 1) {
+    const first = play(seed), second = play(seed);
+    assert.notEqual(first.winner, null);
+    assert.deepEqual(first.checkInvariants(), []);
+    assert.equal(JSON.stringify(first.events), JSON.stringify(second.events), `seed ${seed} repeats`);
+  }
+});

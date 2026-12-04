@@ -86,6 +86,15 @@ Each phase ends with `npm run build`, `npm test`, both themes on desktop and pho
 - Durability is seeded through `game.rng` (per D5).
 - One scenario test per action and per status (positions from `engine/positions.mjs` make these cheap), plus the 15 scenarios in `redesign/combat-v2/PLAYTEST-SCENARIOS.md`.
 
+*Status (Dec 4): built.*
+- `engine/status-service.mjs` holds the ten statuses as plain data.
+- `engine/effect-program.mjs` is the interpreter. It runs conditions, shared limits, costs before benefits, labelled choices that can wait and resume, conditional branches, card selections, optional costed uses by window, and the remaining contract actions. Its `inspectProgram` is the only judge of what "runs", so the coverage report can never claim more than the engine does.
+- `engine/second-printing-game.mjs` is the host on the shared engine (statuses through the existing combat seams, durability on `game.rng`).
+- The strict check found more than the 188 named resolvers: handlers, windows, choice kinds and procedures are also engine work. Today 28 cards run; `COVERAGE.md` ranks the rest.
+- Not wired into the Play screen yet. Second Printing (preview) still plays today's game with the v1.7 modules until the pool is big enough for a Market (Phase 4).
+- Scenarios 11 to 13 of the combat-v2 list are covered. The others need repeated strikes, ultimates, the Combo market and Momentum, and come with Phase 4.
+- Known limit: a choice that must be answered before damage, other than an Attack's own choice when played, takes its first legal answer and logs a `program-auto-choice` event.
+
 **Phase 4: The 188 custom resolvers (the core of the project).**
 - Group them by shape before writing code: zone and target permissions, reveal-and-reserve, deck search and selection, equipment choices (ready, exhaust, bounce, mark), repeated or copied strikes, damage classification, and counters and records.
 - Implement each shape once as a generic resolver with data parameters. The 164 single-card resolvers should collapse into a few dozen.
