@@ -8,20 +8,8 @@
   "designedNonfighters": 605,
   "retainedFighters": 41,
   "remainingDesigns": 0,
-  "readyPngCards": 284,
+  "readyPngCards": 296,
   "pendingIllustrations": [
-    "DDB-WPN-CORE-036",
-    "DDB-WPN-CORE-037",
-    "DDB-WPN-CORE-038",
-    "DDB-WPN-CORE-039",
-    "DDB-WPN-CORE-040",
-    "DDB-WPN-CORE-041",
-    "DDB-WPN-CORE-042",
-    "DDB-WPN-CORE-043",
-    "DDB-WPN-CORE-044",
-    "DDB-WPN-CORE-045",
-    "DDB-WPN-CORE-046",
-    "DDB-WPN-CORE-047",
     "DDB-WPN-CORE-048",
     "DDB-WPN-CORE-049",
     "DDB-WPN-CORE-050",
@@ -411,8 +399,8 @@
       "expected": 69,
       "assetFolder": "weapons",
       "designed": 69,
-      "artReady": 35,
-      "pngReady": 35
+      "artReady": 47,
+      "pngReady": 47
     },
     {
       "sourceCategory": "Defense Equipment",

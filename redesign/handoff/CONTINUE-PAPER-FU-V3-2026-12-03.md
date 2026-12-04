@@ -1,3 +1,11 @@
+# Continue Paper-Fu artwork from the 296-card checkpoint
+
+Latest update: all646written/native records remain complete.296current illustrations/fronts/comparisons;298normalized PNGs(two historical);350art jobs remain. All83Attacks,53Defenses,68Kata and first47Weapons are illustrated. Next WeaponCORE048;22Weapons remain. Raw048onward may already be generated but unregistered; inspect provenance/actual files before generating.296pipeline passed native compatibility, mechanics preservation and four review layouts. Source mechanics/stat rails remain equal f49bb84.
+
+Last saved production milestone:284,commit6352b550b2d1c5895991f3cc7980ac9b6ddab7b9,CI/Pages success run47390132770.296save is in progress: inspect Git refs/package receipt before reporting completion. The portable100-card milestone prompt remains CONTINUE-PAPER-FU-ARTWORK-284-2026-12-04.md. The detailed reference below describes that prior checkpoint; this latest paragraph supersedes its counts and next-card instructions.
+
+---
+
 # Continue Paper-Fu artwork from the 284-card checkpoint
 
 ## Mission and current authorization

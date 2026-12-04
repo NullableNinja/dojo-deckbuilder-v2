@@ -2,176 +2,192 @@
   "pass": true,
   "rendered": [
     {
-      "id": "DDB-WPN-CORE-025",
+      "id": "DDB-WPN-CORE-036",
       "category": "Weapon",
       "front": {
-        "file": "output/rebuilt/DDB-WPN-CORE-025__frozen-burrito__new.png",
+        "file": "output/rebuilt/DDB-WPN-CORE-036__box-cutter-hook__new.png",
         "width": 1146,
         "height": 1572,
-        "artHeight": 192.578125
+        "artHeight": 197.953125
       },
       "comparison": {
-        "file": "output/comparisons/DDB-WPN-CORE-025__comparison.png",
+        "file": "output/comparisons/DDB-WPN-CORE-036__comparison.png",
         "width": 1668,
         "height": 1288,
-        "artHeight": 192.578125
+        "artHeight": 197.953125
       }
     },
     {
-      "id": "DDB-WPN-CORE-026",
+      "id": "DDB-WPN-CORE-037",
       "category": "Weapon",
       "front": {
-        "file": "output/rebuilt/DDB-WPN-CORE-026__giant-foam-finger__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 182.5625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-WPN-CORE-026__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 182.5625
-      }
-    },
-    {
-      "id": "DDB-WPN-CORE-027",
-      "category": "Weapon",
-      "front": {
-        "file": "output/rebuilt/DDB-WPN-CORE-027__inbox-divider-gladius__new.png",
+        "file": "output/rebuilt/DDB-WPN-CORE-037__boardroom-paper-katana__new.png",
         "width": 1146,
         "height": 1572,
         "artHeight": 197.171875
       },
       "comparison": {
-        "file": "output/comparisons/DDB-WPN-CORE-027__comparison.png",
+        "file": "output/comparisons/DDB-WPN-CORE-037__comparison.png",
         "width": 1668,
         "height": 1288,
         "artHeight": 197.171875
       }
     },
     {
-      "id": "DDB-WPN-CORE-028",
+      "id": "DDB-WPN-CORE-038",
       "category": "Weapon",
       "front": {
-        "file": "output/rebuilt/DDB-WPN-CORE-028__grandma-s-wooden-spoon__new.png",
+        "file": "output/rebuilt/DDB-WPN-CORE-038__ribbon-cutting-scissors__new.png",
         "width": 1146,
         "height": 1572,
         "artHeight": 187.15625
       },
       "comparison": {
-        "file": "output/comparisons/DDB-WPN-CORE-028__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 187.15625
-      }
-    },
-    {
-      "id": "DDB-WPN-CORE-029",
-      "category": "Weapon",
-      "front": {
-        "file": "output/rebuilt/DDB-WPN-CORE-029__fire-door-hatchet__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 192.578125
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-WPN-CORE-029__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 192.578125
-      }
-    },
-    {
-      "id": "DDB-WPN-CORE-030",
-      "category": "Weapon",
-      "front": {
-        "file": "output/rebuilt/DDB-WPN-CORE-030__coat-hook-swords__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 192.578125
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-WPN-CORE-030__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 192.578125
-      }
-    },
-    {
-      "id": "DDB-WPN-CORE-031",
-      "category": "Weapon",
-      "front": {
-        "file": "output/rebuilt/DDB-WPN-CORE-031__letter-opening-foil__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 182.5625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-WPN-CORE-031__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 182.5625
-      }
-    },
-    {
-      "id": "DDB-WPN-CORE-032",
-      "category": "Weapon",
-      "front": {
-        "file": "output/rebuilt/DDB-WPN-CORE-032__whiteboard-marker-staff__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 187.15625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-WPN-CORE-032__comparison.png",
+        "file": "output/comparisons/DDB-WPN-CORE-038__comparison.png",
         "width": 1668,
         "height": 1288,
         "artHeight": 187.15625
       }
     },
     {
-      "id": "DDB-WPN-CORE-033",
+      "id": "DDB-WPN-CORE-039",
       "category": "Weapon",
       "front": {
-        "file": "output/rebuilt/DDB-WPN-CORE-033__correction-tape-batons__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 187.15625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-WPN-CORE-033__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 187.15625
-      }
-    },
-    {
-      "id": "DDB-WPN-CORE-034",
-      "category": "Weapon",
-      "front": {
-        "file": "output/rebuilt/DDB-WPN-CORE-034__staple-lifter-sickle__new.png",
+        "file": "output/rebuilt/DDB-WPN-CORE-039__keychain-kubotan__new.png",
         "width": 1146,
         "height": 1572,
         "artHeight": 192.578125
       },
       "comparison": {
-        "file": "output/comparisons/DDB-WPN-CORE-034__comparison.png",
+        "file": "output/comparisons/DDB-WPN-CORE-039__comparison.png",
         "width": 1668,
         "height": 1288,
         "artHeight": 192.578125
       }
     },
     {
-      "id": "DDB-WPN-CORE-035",
+      "id": "DDB-WPN-CORE-040",
       "category": "Weapon",
       "front": {
-        "file": "output/rebuilt/DDB-WPN-CORE-035__breakroom-bench-plank__new.png",
+        "file": "output/rebuilt/DDB-WPN-CORE-040__pushpin-throwing-kit__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 192.578125
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-WPN-CORE-040__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 192.578125
+      }
+    },
+    {
+      "id": "DDB-WPN-CORE-041",
+      "category": "Weapon",
+      "front": {
+        "file": "output/rebuilt/DDB-WPN-CORE-041__suspended-desk-pendulum__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 187.15625
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-WPN-CORE-041__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 187.15625
+      }
+    },
+    {
+      "id": "DDB-WPN-CORE-042",
+      "category": "Weapon",
+      "front": {
+        "file": "output/rebuilt/DDB-WPN-CORE-042__parking-lot-patience-stick__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 187.15625
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-WPN-CORE-042__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 187.15625
+      }
+    },
+    {
+      "id": "DDB-WPN-CORE-043",
+      "category": "Weapon",
+      "front": {
+        "file": "output/rebuilt/DDB-WPN-CORE-043__municipal-training-tonfa__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 187.15625
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-WPN-CORE-043__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 187.15625
+      }
+    },
+    {
+      "id": "DDB-WPN-CORE-044",
+      "category": "Weapon",
+      "front": {
+        "file": "output/rebuilt/DDB-WPN-CORE-044__mop-handle-polearm__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 192.578125
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-WPN-CORE-044__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 192.578125
+      }
+    },
+    {
+      "id": "DDB-WPN-CORE-045",
+      "category": "Weapon",
+      "front": {
+        "file": "output/rebuilt/DDB-WPN-CORE-045__telephone-cord-nunchaku__new.png",
         "width": 1146,
         "height": 1572,
         "artHeight": 197.171875
       },
       "comparison": {
-        "file": "output/comparisons/DDB-WPN-CORE-035__comparison.png",
+        "file": "output/comparisons/DDB-WPN-CORE-045__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 197.171875
+      }
+    },
+    {
+      "id": "DDB-WPN-CORE-046",
+      "category": "Weapon",
+      "front": {
+        "file": "output/rebuilt/DDB-WPN-CORE-046__orange-permit-puncher__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 197.171875
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-WPN-CORE-046__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 197.171875
+      }
+    },
+    {
+      "id": "DDB-WPN-CORE-047",
+      "category": "Weapon",
+      "front": {
+        "file": "output/rebuilt/DDB-WPN-CORE-047__pocket-mechanical-pencil__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 197.171875
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-WPN-CORE-047__comparison.png",
         "width": 1668,
         "height": 1288,
         "artHeight": 197.171875
