@@ -6247,3 +6247,10 @@ button.clash-seat:hover { transform: translateY(-2px); }
 .clash-preview--lethal { border-color: var(--pf-action-deep); background: color-mix(in srgb, var(--pf-action) 18%, var(--pf-surface-raised)); }
 .clash-preview--stopped, .clash-preview--avoided { border-style: dashed; }
 .clash-preview.is-inline { margin-top: 6px; text-align: left; font-weight: 400; text-transform: none; }
+
+/* A dedicated Location backdrop (app/assets/locations/backdrops): the place itself, sharp and only dimmed, so the
+   scene reads behind the fighters; it fades in when the scene changes. The Location card's art stays blurred. */
+.mat-stage.has-backdrop > img { inset: 0; width: 100%; height: 100%; object-position: center 45%; filter: saturate(1.05) brightness(.72); opacity: 1; animation: mat-backdrop-in .6s ease-out both; }
+:root[data-theme="dark"] .mat-stage.has-backdrop > img { filter: saturate(.95) brightness(.55); }
+@keyframes mat-backdrop-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mat-stage.has-backdrop > img { animation: none; } }

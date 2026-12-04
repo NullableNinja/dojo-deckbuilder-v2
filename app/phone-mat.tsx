@@ -10,7 +10,7 @@
 // Designed from how phone card games handle a hand (docs/phone-mat.md): cards big enough to hit, the legal ones
 // raised and lit, a read step before a play so a card is never played by accident, and the clash in the middle.
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
-import { artistUrl, fighterIllustrationUrl, presentationSlug } from "./card-art";
+import { artistUrl, fighterIllustrationUrl, hasLocationBackdrop, locationBackdropUrl, presentationSlug } from "./card-art";
 import type { EngineCard } from "./clash-engine.ts";
 import type { EngineAction, EngineGame, EnginePending, EngineSeat } from "./engine-session.ts";
 import { FighterSprite, useFighterPose } from "./fighter-sprite";
@@ -173,10 +173,11 @@ type ArenaProps = PhoneMatProps["arena"] & { game: EngineGame; me: EngineSeat; t
 
 function PhoneArena({ game, me, them, phase, incoming, exchange, latest, coach, takeTheHit, thinking, vfx, location, selected, selectedPreview, still, onInspect }: ArenaProps) {
   const hotZone = game.pendingChoice?.zone ?? (selected ? selected.zone : incoming?.zone ?? exchange?.zone ?? exchange?.attackCard?.zone) ?? null;
-  const scene = location ? artistUrl(location) : undefined;
+  const scene = location ? locationBackdropUrl(location) : undefined;
+  const backdrop = hasLocationBackdrop(location);
   const line = (selected && selectedPreview) || (incoming ? takeTheHit : null);
   return <section className={`pm-arena${hotZone ? " has-zone" : ""}`} aria-label="The mat">
-    <div className="pm-scene" aria-hidden="true">{scene && <img src={scene} alt="" decoding="async" />}<span className="pm-floor" /></div>
+    <div className={`pm-scene${backdrop ? " has-backdrop" : ""}`} aria-hidden="true">{scene && <img key={location?.catalogId} src={scene} alt="" decoding="async" />}<span className="pm-floor" /></div>
     {location && <button type="button" className="pm-location" onClick={() => onInspect(location)} aria-label={`Scene: ${location.name}. Read its rule`}><span>Scene</span><b>{location.name}</b></button>}
     <div className="pm-zones" aria-hidden="true">{ZONES.map((zone) => <span key={zone} className={hotZone?.includes(zone) || hotZone === "Any" ? "is-hot" : ""}><b>{zone}</b></span>)}</div>
     <PhoneFighter game={game} seat={me} side="player" vfx={vfx} still={still} onInspect={onInspect} />

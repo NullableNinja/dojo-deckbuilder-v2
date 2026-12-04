@@ -38,6 +38,17 @@ export function fighterIllustrationUrl(card: ArtCard): string | undefined {
   return FIGHTER_ILLUSTRATION_BY_SLUG[presentationSlug(card.name)];
 }
 
+// Location backdrops (app/assets/locations/backdrops/README.md): a dedicated picture of the place, by catalog ID or name.
+const backdropModules = import.meta.glob<string>("./assets/locations/backdrops/*.{webp,jpg,jpeg,png}", { eager: true, query: "?url", import: "default" });
+const BACKDROPS = new Map(Object.entries(backdropModules).map(([path, url]) => [path.split("/").at(-1)!.replace(/\.[a-z]+$/i, "").toLowerCase(), url]));
+
+/** The fight's backdrop for a Location: its dedicated backdrop when there is one, else the Location card's art. */
+export function locationBackdropUrl(card: ArtCard | null | undefined): string | undefined {
+  if (!card) return undefined;
+  return BACKDROPS.get(card.catalogId.toLowerCase()) ?? BACKDROPS.get(presentationSlug(card.name)) ?? artistUrl(card);
+}
+export const hasLocationBackdrop = (card: ArtCard | null | undefined) => Boolean(card && (BACKDROPS.has(card.catalogId.toLowerCase()) || BACKDROPS.has(presentationSlug(card.name))));
+
 /** Colour family for a Location's stage lighting. */
 export function locationTheme(card: { name: string } | null | undefined) {
   const name = card?.name.toLocaleLowerCase() ?? "";
