@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-CORE-053",
+  "file": "ddb-wpn-core-053__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-8ddad102-2320-4c4a-a8c5-d4de3cae9c01.png",
+  "prompt": "Use case: stylized-concept. New independent Paper-Fu BINDER-CLIP TRIDENT artwork, exact matte tactile layered cut-paper/felt material and muted ivory/teal/rust/navy palette of reference with crisp angular folds and heavy localized shadows; replace all reference objects. One SHORT navy trident handle ends in exactly THREE small brass binder clips. Their jaws close a thin clear ivory-edged lamination sleeve around ONE rebounding rust-red Attack sheet. An intact separate blue Guard form braced just behind the sheet shows the successful Block before this response. Exactly ONE teal folded Kata drill page drops into a SMALL rust discard tray as payment. Clear binder-clip wire handles and visible transparent sleeve edge, no blade or extra clips. No humans, hands, coins, arrows, letters, numbers, UI, card border, room, floor or broad stage. Complete compact landscape4:3 transparent-alpha prop vignette.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "generator": "included image_gen reference-based illustration",
+  "inspection": "Pass: three brass binder clips close one transparent sleeve around rust Attack sheet after intact blue Guard; one teal Kata payment in small discard tray.",
+  "publicationGate": "Inspected; unregistered until preceding checkpoint fully saved."
+}

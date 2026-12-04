@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-DEQ-CORE-006",
+  "file": "ddb-deq-core-006__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-3868a1f7-cad3-429e-ba1f-eefa2130150a.png",
+  "prompt": "Use case: stylized-concept. Independent Paper-Fu CARDBOARD CHESTPLATE artwork. Reference ONLY for exact tactile layered cut-paper/felt surfaces, muted warm manila/ivory/navy/teal/rust and localized heavy soft shadows; replace all its props. ONE simple manila shipping-box chestplate has peeled completely OFF a pair of navy shoulder/chest straps that now hang visibly EMPTY behind it. The removed SINGLE whole cardboard front panel folds at its outer edges into exactly TWO pale ivory protective tabs/buffers flaring toward an incoming small rust padded practice glove. Clear gap between empty straps and removed armor: the armor itself is no longer worn during this strike. No body, wearer, face or hands, extra plate, health symbols, coins, text, arrows, digits, UI, card border, room or broad stage. Full complete compact props, angular matte paper folds, landscape4:3 genuinely transparent-alpha cutout.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "generator": "included image_gen reference-based prop illustration",
+  "inspection": "Pass: one removed cardboard front panel with two pale protective folds, separate empty navy straps and incoming practice glove; no wearer or extra armor.",
+  "publicationGate": "Raw inspection passed; alpha/composite check and export gate pending"
+}

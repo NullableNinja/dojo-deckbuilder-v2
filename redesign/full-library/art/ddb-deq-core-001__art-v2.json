@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-DEQ-CORE-001",
+  "file": "ddb-deq-core-001__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-7a79f056-0b87-4139-87f0-49dfdac34217.png",
+  "prompt": "Use case: precise-object-edit. Update this EXACT approved Personnel File Fortress illustration for the new filing mechanic. Keep Bob and Alice's faces, adult body/head proportions, skin tones, hair, costumes, paper/felt materials, composition, navy chest straps and the manila filing armor unchanged. Change ONLY the filing detail and Alice's extended hand: Bob still holds exactly TWO blank ivory forms in the same two hands, but lift those forms slightly so their bottom edges are clearly ABOVE TWO EMPTY filing slots at the top of his chest armor, ready to be tucked in. Show exactly two clearly empty dark slot openings, no already-filed cards. Alice's extended padded fist becomes her same extended hand pointing an index finger toward those two slots; retain her existing determined expression/other hand/pose. No extra characters, limbs, symbols, text or objects. Same landscape4:3 cropped approved composition, genuine transparent-alpha background and heavy localized paper shadows.",
+  "references": [
+    "redesign/prototype/art/personnel-file-fortress-review-v1.png"
+  ],
+  "generator": "included image_gen exact reference cast/prop illustration",
+  "inspection": "Pass: exact existing Personnel File Fortress composition/cast retained; two forms held above two empty filing slots and Alice points at them.",
+  "publicationGate": "Raw inspection passed; alpha/composite check and export gate pending"
+}

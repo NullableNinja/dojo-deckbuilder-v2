@@ -1,0 +1,178 @@
+{
+  "pass": true,
+  "scope": "Raw PNG alpha data; actual composite inspection separate",
+  "cards": [
+    {
+      "catalogId": "DDB-DEQ-CORE-001",
+      "file": "ddb-deq-core-001__art-v2.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.265,
+      "pass": true
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-002",
+      "file": "ddb-deq-core-002__art-v2.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.666,
+      "pass": true
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-003",
+      "file": "ddb-deq-core-003__art-v2.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.662,
+      "pass": true
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-004",
+      "file": "ddb-deq-core-004__art-v3.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.688,
+      "pass": true
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-005",
+      "file": "ddb-deq-core-005__art-v2.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.43,
+      "pass": true
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-006",
+      "file": "ddb-deq-core-006__art-v2.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.537,
+      "pass": true
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-007",
+      "file": "ddb-deq-core-007__art-v3.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.388,
+      "pass": true
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-008",
+      "file": "ddb-deq-core-008__art-v2.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.63,
+      "pass": true
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-009",
+      "file": "ddb-deq-core-009__art-v2.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.348,
+      "pass": true
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-010",
+      "file": "ddb-deq-core-010__art-v2.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.462,
+      "pass": true
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-011",
+      "file": "ddb-deq-core-011__art-v2.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.728,
+      "pass": true
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-012",
+      "file": "ddb-deq-core-012__art-v2.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.569,
+      "pass": true
+    }
+  ],
+  "visualInspection": {
+    "pass": true,
+    "scope": "Parent raw and actual light/dark contact sheet inspected all12. Same adult approved cast.004/007v3 corrections accepted; original001/009 cropped prototype framing preserved intentionally. No independent helper review claimed."
+  }
+}

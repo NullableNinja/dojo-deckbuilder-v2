@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-DEQ-CORE-010",
+  "file": "ddb-deq-core-010__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-fac72209-3bc1-4ac4-974a-36552946cc3a.png",
+  "prompt": "Use case: identity-preserve. New Paper-Fu DOJO DOOR artwork. Keep exact approved broad adult Bob from reference, same face/head scale, hair/skin/rust gi/ivory belt/navy trousers, white-and-iris eyes and restrained determined expression, matte layered paper/felt and heavy localized soft shadows. Bob laboriously carries ONE unmistakable full-height manila-and-navy dojo DOOR, using TWO connected hands on two side handles. Door has solid padded HIGH and MID panels and exactly ONE OPEN LOW LETTERBOX with clearly visible transparent gap as vulnerable opening. Door not attached to room/frame/building. Full door including top/bottom and Bob's feet visible, cumbersome weight shown by stance. No extra arms, files, badges, coins, text, digits, arrows, UI, card border, room, floor or broad decorative platform. Compact landscape4:3 true transparent alpha, muted approved palette.",
+  "references": [
+    "redesign/prototype/art/cast/bob-master-v1.png"
+  ],
+  "generator": "included image_gen reference-based cast/prop illustration",
+  "inspection": "Pass: adult Bob carries full padded dojo door with two connected hands and solid High/Mid panels; one open Low letterbox visibly remains.",
+  "publicationGate": "Raw inspection passed; alpha/composite check and export gate pending"
+}

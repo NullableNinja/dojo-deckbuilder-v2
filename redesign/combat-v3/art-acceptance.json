@@ -1705,6 +1705,558 @@
       "inspection": "Pass: two approved paper hands with connected forearms grip an unwieldy whole bench plank, single small cushion unfolds one protective tab; no broad platform or extra props.",
       "method": "included image_gen reference-based illustration",
       "provenance": "redesign/full-library/art/ddb-wpn-core-035__art-v2.json"
+    },
+    "DDB-WPN-CORE-036": {
+      "artFile": "ddb-wpn-core-036__art-v2.png",
+      "modelArtIdentity": "ec2cafce7132238615ce6f1510feb4dc4fb358479697406a846758be80aebe41",
+      "rawSha256": "20e81399f1e13f9d28ba6db7791ebf3989f760aa33c939bfc89c6330e5290892",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: one safely guarded hook lifts one connected rust nick into a folded striking wedge over the same intact parcel; exact approved angular paper materials.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-036__art-v2.json"
+    },
+    "DDB-WPN-CORE-037": {
+      "artFile": "ddb-wpn-core-037__art-v2.png",
+      "modelArtIdentity": "2113c512dc14dea55df45aba35d39a82c33b5973d03208c94cd98fb823455fe2",
+      "rawSha256": "6b97f2b31ebe3b52dd08eb078d6dd209243e414316c55e38c297eaad27d50c7d",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: one long folded-paper katana with two grip wraps, one oversized rust practice sheet and two smaller rust sheets closed under the scabbard band; complete angular matte-paper props with no broad stage.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-037__art-v2.json"
+    },
+    "DDB-WPN-CORE-038": {
+      "artFile": "ddb-wpn-core-038__art-v2.png",
+      "modelArtIdentity": "34a8ebc70ccae4e9165db83d3b0fc0df9997d74ee700dfff737accbf0d704cdc",
+      "rawSha256": "2e0472c373a72a7012c918ab275dde288ff81c11babe357393d346ba4766a769",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: ceremonial scissors interrupt one teal ribbon on the same padded package; one ivory payment form falls into a small rust tray and one rust impact wedge stays on target.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-038__art-v2.json"
+    },
+    "DDB-WPN-CORE-039": {
+      "artFile": "ddb-wpn-core-039__art-v2.png",
+      "modelArtIdentity": "c15e6d0b2038fb77cfaa5370e917e4d63ddc3cc0e8b3df17d16200487f858c65",
+      "rawSha256": "505fb211cdb4fe3607cfc9da9f2e45267be74f83fbb6ca0ad69c6f206abb360d",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: navy keychain kubotan retrieves one teal guard from small rust waste tray after a glove has passed a dented Mid pad. Exact muted tactile-paper construction; no added stage or unwanted symbols.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-039__art-v2.json"
+    },
+    "DDB-WPN-CORE-040": {
+      "artFile": "ddb-wpn-core-040__art-v2.png",
+      "modelArtIdentity": "aa62ce81132cdf22b693afbe2f6437cd2805562feef420fda81f590f8f66a0f9",
+      "rawSha256": "796cb0c9e30c41f3899f731df47e989efbfaa5c3748864c74af9b70cedf091c9",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: rounded paper pushpins tumble into one ink well, exactly two upper navy blots on target, open case falls toward rust discard tray; complete object silhouettes and no injury.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-040__art-v2.json"
+    },
+    "DDB-WPN-CORE-041": {
+      "artFile": "ddb-wpn-core-041__art-v2.png",
+      "modelArtIdentity": "3654f70121230f3c8dfabf14bdaf9a29c3a299d5ff9d7daab78420be7703c00e",
+      "rawSha256": "cc4b3a337b891fc2ed090c9fda4048ecafbdecd7a0a2c300d63e0a97b0675885",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: exact adult faceless paper form and two connected gripping hands; pendulum cord passes beneath teal partition, separate blue reaction guard remains upright, red payment sheet is visibly below ivory deck. No added decorative stage.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-041__art-v2.json"
+    },
+    "DDB-WPN-CORE-042": {
+      "artFile": "ddb-wpn-core-042__art-v2.png",
+      "modelArtIdentity": "785a3be1aaa6ca79764134f4de99f709cd998724717f803e499a2a36c193cdf3",
+      "rawSha256": "2e536ef1debcde7b5d5616e38cd0b5c76cb1aa64aa26bc61c72ac7de68852f9b",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: one sealed rust Attack envelope clipped to patience stick beside empty teal waiting chair; single courier ribbon leads toward empty small inbox. No broad stage.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-042__art-v2.json"
+    },
+    "DDB-WPN-CORE-043": {
+      "artFile": "ddb-wpn-core-043__art-v2.png",
+      "modelArtIdentity": "4c407bbe4aff5337777f7f6660f4a547315ad8c538a3d79bda575c986801b361",
+      "rawSha256": "b62650c746e255e0d89d9b09462c74173825895c442cd28ec2347db5852cac39",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: padded tonfa lifts one Attack form from rust discard tray toward guarded practice parcel; separate narrow return chute leads below the ivory deck with red sheet underneath.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-043__art-v2.json"
+    },
+    "DDB-WPN-CORE-044": {
+      "artFile": "ddb-wpn-core-044__art-v2.png",
+      "modelArtIdentity": "21f6e2a8ca8fd0d8235524a5adf763a9ab87ac824bb57006646c89a58f32aa9a",
+      "rawSha256": "b62167fab09772d813785370b0f1a8d2e002bbf97ca925a2ec114d7ee4531193",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: two connected paper hands grip one long scraper at two wraps; three thin lifted armor layers, intact separate blue guard and exactly two brass payment disks.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-044__art-v2.json"
+    },
+    "DDB-WPN-CORE-045": {
+      "artFile": "ddb-wpn-core-045__art-v2.png",
+      "modelArtIdentity": "6b6d036144f98fd4336fd58013754691e1dbd2ce9c71f091eeb4b4f02f9a7c6b",
+      "rawSha256": "de07ca7acc8b8a343e94dc260b6eab3dd4dccd35d0ddb4cd0cc5395df05db6d8",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: connected coiled telephone cord and paired handset batons link two rust Attack sheets, closed intake flap and one-for-one fresh/worn form exchange; no electricity.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-045__art-v2.json"
+    },
+    "DDB-WPN-CORE-046": {
+      "artFile": "ddb-wpn-core-046__art-v2.png",
+      "modelArtIdentity": "ea01d00e6a90bd3f3442b460b6a3eadb79c55c15d79afa92204ac13e396cce19",
+      "rawSha256": "55203d206f08584846df1b7dec1722eecd9679f9acc34d45a02336922c186dc2",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: whole orange permit puncher, two visibly scorched holes, intact blue defense and small discard tray with exactly one brass payment disk. No injury.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-046__art-v2.json"
+    },
+    "DDB-WPN-CORE-047": {
+      "artFile": "ddb-wpn-core-047__art-v2.png",
+      "modelArtIdentity": "e4b9e9c86a4cc6a4fcd02e2f533d4ab866231dffe6f2eee9f7d7774463ed2899",
+      "rawSha256": "ff6d3f69cf206ab6c9095c57996f56425f75455b6a0e43118880e1bb7171ac6a",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: one mechanical pencil with attached ink reservoir marks one navy droplet; teal drill sheet lies below ivory deck beside rust Attack form.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-047__art-v2.json"
+    },
+    "DDB-WPN-CORE-048": {
+      "artFile": "ddb-wpn-core-048__art-v2.png",
+      "modelArtIdentity": "f9bb90a9ddf74933d53008fffc9414e652eba9710f4aec310ef2cf3d8c37ba76",
+      "rawSha256": "15f977177a6698692ec8c347095a7f637aa1155c4aa8ae273fe3f8b9bae2637e",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: single bent teal pool noodle meets intact blue Guard and two angular target crumple creases, with same noodle falling into small rust discard tray.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-048__art-v2.json"
+    },
+    "DDB-WPN-CORE-049": {
+      "artFile": "ddb-wpn-core-049__art-v2.png",
+      "modelArtIdentity": "7b44c2b9b891e4bc28695b6653ae552ad95067518d346ab7c278d15cb7c7262a",
+      "rawSha256": "cdcfa1ff954586b6e17af9dbff76ef3265d904cb037ce0aaa4c86f515e562ac2",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: exact faceless adult paper form with connected two-hand presentation pointer, small High red point on clear sleeve and exactly two Focus payment disks.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-049__art-v2.json"
+    },
+    "DDB-WPN-CORE-050": {
+      "artFile": "ddb-wpn-core-050__art-v3.png",
+      "modelArtIdentity": "e87454cac75d1bc13eb6fbec2ff202bb6f13e0b5501d081aa45a76648c83861b",
+      "rawSha256": "3e4c8a29fa131de0e9c71636dc5af4ff197820ef768432f8a4503024092fae5f",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: corrected v3 keeps single target spindle and removes duplicate from discarded base; empty socket, Mid rejected form and two inspected top cards stay readable.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-050__art-v3.json"
+    },
+    "DDB-WPN-CORE-051": {
+      "artFile": "ddb-wpn-core-051__art-v2.png",
+      "modelArtIdentity": "0ec5945be233c253003d81db9e950a5ad49d521973260483c59ff25ae6fcb3b7",
+      "rawSha256": "f54cc76e85319b43c8315fe009e6b7174cf5436ee2c849686081ccf6d55d1118",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: one rolled ivory rulebook with navy wrap, tiny closed approval flap at Low target edge and one alternate brass Focus disk; no extra bonus pile.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-051__art-v2.json"
+    },
+    "DDB-WPN-CORE-052": {
+      "artFile": "ddb-wpn-core-052__art-v2.png",
+      "modelArtIdentity": "630f590d53db55c057dbcd86792dde651dd5fa3fa688f7f3ae46c26e228ba5be",
+      "rawSha256": "0368dd9c9022e850e0426d4a50a8bd36cfb1743abf7837582b352731eea5a298",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: two connected paper hands manage one continuous disconnected USB cable; damp mop ribbon/water restricted to lower practice lane, one rust Attack payment in navy tray, no electricity.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-052__art-v2.json"
+    },
+    "DDB-WPN-CORE-053": {
+      "artFile": "ddb-wpn-core-053__art-v2.png",
+      "modelArtIdentity": "97331c030a1e234bea751d732ef4349aa58a461a4ef5515cf03d5a41cb5288da",
+      "rawSha256": "f1bcc3cd872692ad19a3da08e6f8b56706b1229a72a5c4296d23d5741d62356c",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: three brass binder clips close one transparent sleeve around rust Attack sheet after intact blue Guard; one teal Kata payment in small discard tray.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-053__art-v2.json"
+    },
+    "DDB-WPN-CORE-054": {
+      "artFile": "ddb-wpn-core-054__art-v2.png",
+      "modelArtIdentity": "98cc55ecd8d6af96ef6a7bbb362c9208b150486803a90e327796c006949d2907",
+      "rawSha256": "9b862a575f7854275b107c6cc2e8134543fbc8b5164f3b9f7732dc30c47d3bdc",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: ream scythe with two grips shreds one gray obsolete form separately from one ivory discard payment; one navy droplet carried to separate target.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-054__art-v2.json"
+    },
+    "DDB-WPN-CORE-055": {
+      "artFile": "ddb-wpn-core-055__art-v3.png",
+      "modelArtIdentity": "591a9b2881c68512b651cac68d2c985f10c68c36e4e9c2411cd894f90641cada",
+      "rawSha256": "111af27f38d20b132c32ccd67a3544efe237cc7a329efe6ad0530849ff596a1d",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: corrected v3 preserves all three hinged staff sections, three zone markers and 2-draw/1-discard cue; real light/dark composites now clear with no broad cloudy background.",
+      "method": "included image_gen exact reference background correction",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-055__art-v3.json"
+    },
+    "DDB-WPN-CORE-056": {
+      "artFile": "ddb-wpn-core-056__art-v2.png",
+      "modelArtIdentity": "e4dbbd4502f65ae628c158f3d2a4f2ed6e1ea12559b1fa3bb49da889a1267da3",
+      "rawSha256": "739f647fdc4cc7c5a4da41ab815ea831351b838c4eb0d0bee1fe963610151bdf",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: guarded compact utility knife trims second of two rust Attack forms; one tiny nick on separate padded target and one ivory payment in discard tray.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-056__art-v2.json"
+    },
+    "DDB-WPN-CORE-057": {
+      "artFile": "ddb-wpn-core-057__art-v2.png",
+      "modelArtIdentity": "a695bf9082d4765982843f77cc65cd031dc058eba0305653b1cf2fde30089698",
+      "rawSha256": "68b0b4c87fbe5882c1c0065e6dee8aebfd0efd8896c89f53f332ef175142b985",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: rounded office clip fastens blue route ribbon at Low target edge; empty navy grip in small rust discard tray.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-057__art-v2.json"
+    },
+    "DDB-WPN-CORE-058": {
+      "artFile": "ddb-wpn-core-058__art-v2.png",
+      "modelArtIdentity": "111662af4fec3f7f9f34d0b4b7e6a6011cc2ca5c9f0d49ded6b92ed8f4730b4b",
+      "rawSha256": "ce24587d8bdb2604d2d1fe268402eafc3e3d5ec0a2f11300258a4e8ef39f1700",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: whole two-grip crooked heirloom staff with blank family-tree mobile; red payment below ivory deck, one teal Kata selected among three exposed sheets.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-058__art-v2.json"
+    },
+    "DDB-WPN-CORE-059": {
+      "artFile": "ddb-wpn-core-059__art-v2.png",
+      "modelArtIdentity": "5dc6b769ec431646c0dee23f9dfe579c0d0aee29d02f00636845981b3d7760c3",
+      "rawSha256": "84941890850344b489acfc06da5f3aece324a6c43d5ea4f0fbfbe7d799b1d51f",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: tactical paper baguette opens comfort slice and sealed express envelope, rust wrapper in discard tray, spare ivory card below deck; no unearned coins.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-059__art-v2.json"
+    },
+    "DDB-WPN-CORE-060": {
+      "artFile": "ddb-wpn-core-060__art-v2.png",
+      "modelArtIdentity": "9018ed5fd6defdf5d88e74571dd676227810d46deec16217677e8597d32c5403",
+      "rawSha256": "15e33452c95c5175f6bdd8095603cbe216d1749a28067e2154a551bb4221950d",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: capped letter opener lifts clear sleeve from sealed rust envelope; one blue Defense below ivory deck and one fresh form rising.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-060__art-v2.json"
+    },
+    "DDB-WPN-CORE-061": {
+      "artFile": "ddb-wpn-core-061__art-v2.png",
+      "modelArtIdentity": "e0bd4c052045369ce6ed9587ad9b6683cbfe313efb4c7b3dfaf04c9b78cf4209",
+      "rawSha256": "a2d9d10332909bc60c49ed126365973f06fd145267714ba45d20b36743c062d5",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: one connected ivory paper fist holds stapler-grip tool, one scorched rust staple in padded target and one blue Defense payment in rust tray.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-061__art-v2.json"
+    },
+    "DDB-WPN-CORE-062": {
+      "artFile": "ddb-wpn-core-062__art-v3.png",
+      "modelArtIdentity": "f0a9f29d8bf95e2a740ba16037fcd65cb2530c3bf8cac003761fe3327c168438",
+      "rawSha256": "98aca17d2a26a2d6b5a8200c1749cd4494357174f6b0f84eef59a2a19292c4fb",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: corrected continuous L-shaped tonfa now visibly joins held grip to stapler tip in front of separate blue Guard; form identity, repair patch and red bottom-deck payment preserved.",
+      "method": "included image_gen exact reference prop-connection correction",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-062__art-v3.json"
+    },
+    "DDB-WPN-CORE-063": {
+      "artFile": "ddb-wpn-core-063__art-v2.png",
+      "modelArtIdentity": "165b844bbc8f11e8f51c00fb7f20dc2ddd88834fdf5a91779f7be59c6af85a90",
+      "rawSha256": "e0709a4ae661e5ec30a462464aed8377d05b658e834839dea12f67c0dbfeb2f5",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: portable traffic cone encloses tiny water sheen; one blue Defense atop deck and two inspected ivory sheets beneath. No broad floor.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-063__art-v2.json"
+    },
+    "DDB-WPN-CORE-064": {
+      "artFile": "ddb-wpn-core-064__art-v2.png",
+      "modelArtIdentity": "f9953deae8f4d05aad879a636d9cda474555395c48cd9ded10fd2a7f8109c832",
+      "rawSha256": "7e8d2f43ed8c5399121252a3296e9f090ccb4074f4ce6051e77f48cd396c5439",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: two connected paper hands operate two-grip retractable reel; one blocked rust form enters waiting envelope, separate rust Attack pays into discard, intact blue Guard.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-064__art-v2.json"
+    },
+    "DDB-WPN-CORE-065": {
+      "artFile": "ddb-wpn-core-065__art-v2.png",
+      "modelArtIdentity": "442bd8debeb3f4acf4b6861bc671c2e9ada93cca8fc98abbe35167ddc94b07db",
+      "rawSha256": "3e96a127500fb7252c323ab76ed2d6a159bdd66093317ca275ca78d1d3a4ab9e",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: whole badge-reel yo-yo follows stored Armor in teal hand tray and pulls one express envelope toward inbox; one separate ivory discard payment.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-core-065__art-v2.json"
+    },
+    "DDB-WPN-PPR-001": {
+      "artFile": "ddb-wpn-ppr-001__art-v3.png",
+      "modelArtIdentity": "0eb3689103156e54f848ad915f7fe5fab2c16def78907e527ccaa98c780fc001",
+      "rawSha256": "c076861db74bbb80ceb50e2763c98927fe2561347a0fdb49bf4c68eeec4f6009",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: corrected v3 removes unwanted literal hand/cuff from deck and places exactly one returned ivory card on top. One ink blot and own peeling health tab remain clear.",
+      "method": "included image_gen exact reference prop correction",
+      "provenance": "redesign/full-library/art/ddb-wpn-ppr-001__art-v3.json"
+    },
+    "DDB-WPN-PPR-002": {
+      "artFile": "ddb-wpn-ppr-002__art-v3.png",
+      "modelArtIdentity": "08d69c01364d9a463d0378a811319516f906a4d5f1d57bcba3eefb7663baad12",
+      "rawSha256": "05a99474ddbe287cc5deea2313bdd99c47ed2a39740236426858d3121e2bb108",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: corrected v3 shows actual ivory envelope edge at High nick and empty navy envelope sleeve in discard tray; knife/slider removed. One fresh draw preserved.",
+      "method": "included image_gen exact reference prop correction",
+      "provenance": "redesign/full-library/art/ddb-wpn-ppr-002__art-v3.json"
+    },
+    "DDB-WPN-PPR-003": {
+      "artFile": "ddb-wpn-ppr-003__art-v2.png",
+      "modelArtIdentity": "5cd64dc789136246551f8ae3a78b4b391ac177854dcce30479ac6fa906d22800",
+      "rawSha256": "20df7d5a90afd55fefd491448879700237e385ecce95823bd3e9329830c277ac",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: one petty-cash letter opener, one tiny notched impact receipt and exactly two brass Focus disks; ivory spare form below deck, compact actual envelope prop.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-ppr-003__art-v2.json"
+    },
+    "DDB-WPN-PPR-004": {
+      "artFile": "ddb-wpn-ppr-004__art-v2.png",
+      "modelArtIdentity": "c8bb9b4691a53074dc767b20ced41625fb90cce972419473911af16eb2c0e175",
+      "rawSha256": "2c0ef86b7cf89ad48e42517a94f308c66ff5e1387bfe862b9d193c2dc93d81ee",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: one red pen tucks one correction crease in draft; one teal Kata payment, two exposed future sheets for conditional inspection.",
+      "method": "included image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-wpn-ppr-004__art-v2.json"
+    },
+    "DDB-DEQ-CORE-001": {
+      "artFile": "ddb-deq-core-001__art-v2.png",
+      "modelArtIdentity": "4657feeb8dcde7cb347a278f175260e3174063a52596b8591635199acd84f8ae",
+      "rawSha256": "672494d4d6985efbfc737b0b1cb48e3cd70a3073205f596079848a35415b636e",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: exact existing Personnel File Fortress composition/cast retained; two forms held above two empty filing slots and Alice points at them.",
+      "method": "included image_gen exact reference cast/prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-001__art-v2.json"
+    },
+    "DDB-DEQ-CORE-002": {
+      "artFile": "ddb-deq-core-002__art-v2.png",
+      "modelArtIdentity": "3f07e1376074d53840634069d394ade93da6066c2f9ef23ec6a385d61b212828",
+      "rawSha256": "0f80573eea366aee566271f1924f17c55432987ddc7c1677e99cba623ae552f0",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: exact adult Bob identity/costume with manila plated apron, one blue guard stored in rigid pocket after tea and empty future-hand tray.",
+      "method": "included image_gen exact reference cast/prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-002__art-v2.json"
+    },
+    "DDB-DEQ-CORE-003": {
+      "artFile": "ddb-deq-core-003__art-v2.png",
+      "modelArtIdentity": "6a037fc5f53b5fd30afcb68e7368fe24e09c4fd1f9e3d0762ba0d6fd4bec890a",
+      "rawSha256": "0ee70f155832d25890e8f627896affe79900ad68f5fbef03103749a5b2cdd0f2",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: exact adult Alice identity/stance; tactile bubble-wrap overshirt unfolds two protective tabs from one popped pocket and one form pays to discard.",
+      "method": "included image_gen exact reference cast/prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-003__art-v2.json"
+    },
+    "DDB-DEQ-CORE-004": {
+      "artFile": "ddb-deq-core-004__art-v3.png",
+      "modelArtIdentity": "9f8f2208333181c83dd0e327c9bc952a878fc6f45d73dfe9bff2f49acdca8b37",
+      "rawSha256": "b850799ba0d1247d82303bae57fbfd53823803d9087bca5794bc2bb56085398d",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: v3 gives all props transparent breathing room and replaces cropped red arrow with folded rust reply form through two armor layers; exact buckler/paper hand retained.",
+      "method": "included image_gen reference-based framing correction",
+      "provenance": "redesign/full-library/art/ddb-deq-core-004__art-v3.json"
+    },
+    "DDB-DEQ-CORE-005": {
+      "artFile": "ddb-deq-core-005__art-v2.png",
+      "modelArtIdentity": "6309c7c0201b15a17017b6fa230d8439c36598ea0e70a8fc701550bc1a4c9c32",
+      "rawSha256": "aab1992aca22a5f80b69df8acdd3c5a4ee77e6967e0132ac4167bc208187f25a",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: folded budget bike helmet and one crumpled gray inspected form below ivory deck, one crisp rust sheet above; complete tactile-paper props.",
+      "method": "included image_gen reference-based prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-005__art-v2.json"
+    },
+    "DDB-DEQ-CORE-006": {
+      "artFile": "ddb-deq-core-006__art-v2.png",
+      "modelArtIdentity": "d70a2ec0595ed5cb5aff0f6be586421d9bf2f198e6051a34c4fdc4deffe64269",
+      "rawSha256": "608b6bc5d6edad60cfe4db794ba34bac75f4314f24f86a4193a1f0773219aa2b",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: one removed cardboard front panel with two pale protective folds, separate empty navy straps and incoming practice glove; no wearer or extra armor.",
+      "method": "included image_gen reference-based prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-006__art-v2.json"
+    },
+    "DDB-DEQ-CORE-007": {
+      "artFile": "ddb-deq-core-007__art-v3.png",
+      "modelArtIdentity": "e834d28b0ed276e4a90e067a1d0f140a0c610493d9a1ea1f41782f92fedbc350",
+      "rawSha256": "26879edc0063e444874e317668c185e6543e8aa639563117bf45fa968db31593",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: v3 restores normal skin-colored hand holding one rectangular blue Defense card; same Bob/cutout/glove preserved.",
+      "method": "included image_gen exact reference prop correction",
+      "provenance": "redesign/full-library/art/ddb-deq-core-007__art-v3.json"
+    },
+    "DDB-DEQ-CORE-008": {
+      "artFile": "ddb-deq-core-008__art-v2.png",
+      "modelArtIdentity": "d05e31bddab38c976520e55908d67d791ebd2672a647371d87602b70f0640de8",
+      "rawSha256": "8829b8daa79e77dbb494c831b4935e189dc93b1a01291a2b1bf6a09858e27590",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: exact adult Alice checks padded Mid center circle; one rust Attack payment and two fresh ivory forms at inbox.",
+      "method": "included image_gen reference-based cast illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-008__art-v2.json"
+    },
+    "DDB-DEQ-CORE-009": {
+      "artFile": "ddb-deq-core-009__art-v2.png",
+      "modelArtIdentity": "a51469332c05d797aa4226f05943ce22575a321c7c4b4e318a18bd6138b8c398",
+      "rawSha256": "7e7fd0142b4c0613b96c922ac59138f6b18f0ff3b1ec7245f935f27a9ad2e1d1",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: existing cast identities, one cookie-sheet forearm bracer stops one oversized tool; second small tool remains clearly outside reach.",
+      "method": "included image_gen reference-based cast illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-009__art-v2.json"
+    },
+    "DDB-DEQ-CORE-010": {
+      "artFile": "ddb-deq-core-010__art-v2.png",
+      "modelArtIdentity": "c1ed6467f0518a992f5e0f20699ee94269219cd71d0647480b4e63a46c52b961",
+      "rawSha256": "de80feae93dbd067a10b5b924fb59191ed644849cf1aa7804af5bcdc2fc17086",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: adult Bob carries full padded dojo door with two connected hands and solid High/Mid panels; one open Low letterbox visibly remains.",
+      "method": "included image_gen reference-based cast/prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-010__art-v2.json"
+    },
+    "DDB-DEQ-CORE-011": {
+      "artFile": "ddb-deq-core-011__art-v2.png",
+      "modelArtIdentity": "77db44f6463caf97e80ec15bff7a6f50dc5c9e86692e4a106d6efb7a91d977a9",
+      "rawSha256": "902dcf7f17c6837f43784546fc27d35ada95c2db34cd1cdbf11165217d72013f",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: single connected paper hand releases clipboard into discard; exactly two freed forms, one rises toward hand and the other crumples into tray.",
+      "method": "included image_gen reference-based cast/prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-011__art-v2.json"
+    },
+    "DDB-DEQ-CORE-012": {
+      "artFile": "ddb-deq-core-012__art-v2.png",
+      "modelArtIdentity": "5bbd67c7b2d90d552cae3ef97e5edfd264202ac1f80d2cfbac74bc447d6fb9cf",
+      "rawSha256": "b52148e39524be87c5ba443ddf46936ea7835447353951c93a5c171d1ca3f346",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: adult Alice sacrifices blank muted-green sign against glove while intact manila chestplate returns to separate navy tray; both arms connected.",
+      "method": "included image_gen reference-based cast/prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-012__art-v2.json"
     }
   },
   "rejectedStyleExamples": {

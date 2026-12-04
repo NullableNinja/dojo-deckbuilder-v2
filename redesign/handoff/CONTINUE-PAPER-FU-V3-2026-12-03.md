@@ -1,3 +1,11 @@
+# Continue Paper-Fu artwork from the 330-card checkpoint
+
+Latest verified:646complete written/native records;330matching illustrations/fronts/comparisons;331normalized PNGs(one historical:Gear001);316art jobs remain. All83Attacks,53Defenses,68Kata,69Weapons and first12Armor complete.37Armor remain. Armor001replaced its historical illustration, so the normalized count increased by11while current count increased by12. Next ArmorCORE013 onward: raw013–030 may already exist, some inspected and some still pending. Inspect provenance and actual files before regenerating. Registration must wait until previous export is completely verified and saved; never mutate registry during publish/normalize/render/refresh/QA.
+
+330pipeline passed normal generators, actual12Armor front/comparison exports, full mechanics/native compatibility and four review layouts. Current Second Printing supports75Market cards after preserving Claude engine work; full646runtime/balance remains unverified. Last confirmed production318commit6fa8ae271e11c9ddeaf3a69122dc2e01341cebe4;CI/Pages success47439563294.330save may still be in progress: inspect actual Git/package state. Stage only completed/held raw files; exclude in-flight later Armor images. Next100-card prompt due384–409matched sets. Current paragraph supersedes old checkpoint counts below; named284prompt remains the portable100-card milestone.
+
+---
+
 # Continue Paper-Fu artwork from the 284-card checkpoint
 
 ## Mission and current authorization

@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-CORE-059",
+  "file": "ddb-wpn-core-059__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-90f7e019-cd77-401a-a6b9-08976f6233c9.png",
+  "prompt": "Use case: stylized-concept. New Paper-Fu TACTICAL BAGUETTE artwork, exact muted tactile layered-paper/felt construction from reference with crisp angular folds and heavy localized soft shadows; remove its props. ONE comically tactical long manila paper baguette with navy grip wrap opens into exactly ONE small ivory comfort bread slice and ONE small SEALED teal express envelope with a short ivory courier ribbon. Its torn blank rust wrapper falls into a SMALL navy discard tray. Beside it ONE spare plain ivory form is visibly tucked UNDER a short ivory deck, showing the second payment. Baguette remains recognizable with folded crust scoring and no labels; comfort and hurry from sacrificed snack. No Focus coins, hearts, health meter, people, hands, faces, text, digits, arrows, UI, card border, room or broad stage. Full compact landscape4:3 genuinely transparent alpha illustration.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+  ],
+  "generator": "included image_gen reference-based illustration",
+  "inspection": "Pass: tactical paper baguette opens comfort slice and sealed express envelope, rust wrapper in discard tray, spare ivory card below deck; no unearned coins.",
+  "publicationGate": "Parent raw and light/dark inspection completed; ready for next Weapon export"
+}

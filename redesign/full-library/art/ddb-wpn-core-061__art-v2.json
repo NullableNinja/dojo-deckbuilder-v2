@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-CORE-061",
+  "file": "ddb-wpn-core-061__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-4a64e334-47f4-4e0d-8535-bd2c48bf8dcf.png",
+  "prompt": "Use case: precise-object-edit. New Paper-Fu STAPLER-GRIP TEKKO illustration using only ONE of the exact approved ivory folded-paper hands with connected rust undersleeve/ivory sleeve from reference. Remove second hand, pens, ruler, old parcel and tray. The single closed paper fist wears a navy stapler-grip knuckle tool with a brass staple mechanism. It has just pressed exactly ONE warm rust SCORCHED staple into ONE padded manila paper target, a mild brown rust char rim around that single staple. One BLUE Defense payment sheet falls into a SMALL rust discard tray beside target. No extra hand, full figure, eyes, faces, blood, gore, fire, electricity, coins, text, digits, arrows, UI, card frame, room or broad stage. Exact muted tactile cut-paper/felt construction, crisp angular folds and heavy localized soft shadows, compact landscape4:3 genuine transparent alpha.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-019__art-v2.png"
+  ],
+  "generator": "included image_gen reference-based illustration",
+  "inspection": "Pass: one connected ivory paper fist holds stapler-grip tool, one scorched rust staple in padded target and one blue Defense payment in rust tray.",
+  "publicationGate": "Parent raw and light/dark inspection completed; ready for next Weapon export"
+}

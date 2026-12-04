@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-PPR-002",
+  "file": "ddb-wpn-ppr-002__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-85f2ab63-cfa7-4744-bd5f-43f4eeb26042.png",
+  "prompt": "Use case: stylized-concept. Independent Paper-Fu ENVELOPE EDGE artwork. Reference ONLY locks exact approved layered cut-paper/felt construction, warm manila/navy/teal/rust and localized heavy shadows; remove cutter, wedge and parcel. ONE stiff ivory envelope edge has left exactly ONE tiny rust nick-shaped paper tab on the HIGH upper edge of ONE upright padded manila practice target. That envelope's empty navy carrying sleeve drops into a SMALL rust discard tray, a sacrificed tool. Exactly ONE fresh ivory form rises from a separate ivory deck, showing one draw. No razor, second nick, hands, people, gore, coins, arrows, text, digits, UI, border, room, floor or broad stage. Whole objects visible in compact landscape4:3 truly transparent alpha, crisp angular folds and tactile matte texture.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-036__art-v2.png"
+  ],
+  "generator": "included image_gen reference-based illustration",
+  "inspection": "Held: Inherited cutter handle instead of envelope weapon/sleeve; corrected v3 has actual envelope and empty sleeve.",
+  "publicationGate": "Do not select"
+}

@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-DEQ-CORE-011",
+  "file": "ddb-deq-core-011__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-41fa6c20-71f2-4898-9cb9-793bf025caa0.png",
+  "prompt": "Use case: precise-object-edit. New Paper-Fu EMERGENCY CLIPBOARD. Use ONLY ONE exact ivory folded-paper hand with connected rust/ivory sleeve from reference; remove other hand and all old tools/target/tray. That single hand has just RELEASED one manila clipboard with navy edge and sprung brass clip, which falls wholly into a SMALL rust discard tray, no longer guarding. Exactly TWO blank ivory forms pop free from its open clip: ONE rises toward the still-open real paper hand, the OTHER crumples and falls into the same discard tray after inspection. No third loose form, other equipment, duplicate hand, face, coins, text, digits, arrows, UI, card frame, room or broad stage. Entire compact landscape4:3 genuine transparent-alpha prop silhouette, approved angular paper/felt texture, muted palette and localized heavy shadows.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-019__art-v2.png"
+  ],
+  "generator": "included image_gen reference-based cast/prop illustration",
+  "inspection": "Pass: single connected paper hand releases clipboard into discard; exactly two freed forms, one rises toward hand and the other crumples into tray.",
+  "publicationGate": "Raw inspection passed; alpha/composite check and export gate pending"
+}

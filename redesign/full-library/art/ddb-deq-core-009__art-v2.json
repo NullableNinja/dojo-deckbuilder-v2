@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-DEQ-CORE-009",
+  "file": "ddb-deq-core-009__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-77e8a4bd-fc19-47c8-b229-06e746ddf2fa.png",
+  "prompt": "Use case: identity-preserve. New Paper-Fu COOKIE SHEET BRACER scene using EXACT Bob and Alice from reference: preserve adult head/body scales, faces, skin tones, hair, rust/navy/ivory Bob costume and teal/ivory/rust Alice costume, white-and-iris eyes and tactile layered cut paper/felt. Remove filing chest armor/forms. Bob braces ONE navy-edged manila COOKIE SHEET strapped flat to his forearm. Alice's single oversized padded office practice baton meets that sheet and is stopped at MID height; a SECOND separate SMALL practice tool stays clearly beyond the cookie sheet's reach, not blocked. Bob's torso/costume intact, no injury; Alice focused restrained expression. All limbs connected, objects physically meet, no new playable fighters. No big smiles/chibi forms, faces on props, coins, letters, numbers, arrows, UI, card frame, room or broad stage. Compact landscape4:3 true transparent alpha, exact muted materials and localized heavy soft shadows.",
+  "references": [
+    "redesign/prototype/art/personnel-file-fortress-review-v1.png"
+  ],
+  "generator": "included image_gen reference-based cast illustration",
+  "inspection": "Pass: existing cast identities, one cookie-sheet forearm bracer stops one oversized tool; second small tool remains clearly outside reach.",
+  "publicationGate": "Raw inspection passed; alpha/composite check and export gate pending"
+}

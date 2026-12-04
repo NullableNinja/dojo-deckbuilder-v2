@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-DEQ-CORE-005",
+  "file": "ddb-deq-core-005__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-19d67a32-7174-40f2-8f22-2e38ad29d5b1.png",
+  "prompt": "Use case: stylized-concept. New independent Paper-Fu BUDGET BIKE HELMET artwork, exact tactile layered cut-paper/felt construction, muted ivory/navy/teal/rust and localized heavy shadows from reference; remove all existing props. ONE cheap navy-and-ivory cardboard bicycle helmet with oversized folded-paper air vents and visible creases. One crumpled GRAY blank form exits a vent and slides clearly UNDER a small ivory deck; ONE crisp rust-red inspected sheet remains ON TOP of that same deck. Two inspected choices, one sent to bottom, not drawing cards. Helmet complete with paper chin straps, no wearer or face. No extra forms, coins, arrows, writing, numerals, UI, card border, room, floor or broad display stage. Whole compact prop silhouettes within landscape4:3 genuine transparent alpha canvas.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+  ],
+  "generator": "included image_gen reference-based prop illustration",
+  "inspection": "Pass: folded budget bike helmet and one crumpled gray inspected form below ivory deck, one crisp rust sheet above; complete tactile-paper props.",
+  "publicationGate": "Raw inspection passed; alpha/composite check and export gate pending"
+}

@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-CORE-045",
+  "file": "ddb-wpn-core-045__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-055d3114-42a6-45a7-91cf-4849781dedb7.png",
+  "prompt": "Use case: stylized-concept. New Paper-Fu illustration TELEPHONE-CORD NUNCHAKU. Reference only locks precise matte layered cut-paper/felt construction, muted ivory/teal/rust/navy palette and heavy localized soft shadows. Replace ALL reference objects. Two short navy padded telephone handset batons linked by ONE continuous cream coiled telephone cord, arranged in a rhythmic loop. Along this loop lie exactly TWO rust-red Attack sheets in sequence: the second sheet touches a small CLOSED navy office intake flap with ivory slot sealed shut. Beside the flap a fresh blank ivory sheet lifts from a short ivory deck while ONE worn ivory sheet drops into a SMALL rust discard tray, a clear one-for-one exchange after the second hit. No electricity, sparks, red tape, faces, hands, coins, numbers, text, arrows, UI, card frame, room, floor or broad display base. Complete props in compact landscape4:3 true transparent-alpha cutout, crisp folds and absurd office martial arts.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+  ],
+  "generator": "included image_gen reference-based illustration",
+  "inspection": "Pass: connected coiled telephone cord and paired handset batons link two rust Attack sheets, closed intake flap and one-for-one fresh/worn form exchange; no electricity.",
+  "publicationGate": "Inspected; ready for next Weapon checkpoint."
+}

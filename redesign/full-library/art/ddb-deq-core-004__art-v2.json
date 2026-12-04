@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-DEQ-CORE-004",
+  "file": "ddb-deq-core-004__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-472d7e31-98e1-4402-a4b8-42167d1549ca.png",
+  "prompt": "Use case: precise-object-edit. New Paper-Fu BUCKLER artwork. Use only ONE exact approved ivory folded-paper hand and its connected rust undersleeve/ivory sleeve from reference; remove other hand, pens, ruler, parcel and tray. Single hand holds one small ROUND buckler made of layered manila cardboard, navy rim and brass center, braced after a block. Buckler rim opens a narrow gap through exactly TWO thin brown cardboard ARMOR layers beside it; a single rust-red reply Attack sheet waits directly behind that gap to show the immediate piercing counterattack. No armor destroyed, no unearned coins or cost sheet, no faces/full figures, wounds, text, numbers, arrows, UI, card frame, room or broad stage. Same angular tactile cut-paper/felt, muted ivory/teal/rust/navy and heavy localized shadows. Full compact landscape4:3 genuine transparent-alpha illustration.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-019__art-v2.png"
+  ],
+  "generator": "included image_gen reference-based prop illustration",
+  "inspection": "Held: Cropped red reply form became arrow-like; v3 corrects framing and form shape.",
+  "publicationGate": "Do not select"
+}

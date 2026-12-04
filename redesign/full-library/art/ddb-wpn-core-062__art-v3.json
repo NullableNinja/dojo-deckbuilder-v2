@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-CORE-062",
+  "file": "ddb-wpn-core-062__art-v3.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-3cef8eeb-5ee9-4b5f-ac08-532a1cfc443e.png",
+  "prompt": "Use case: precise-object-edit. Correct ONLY the disconnected tonfa in this exact Stapler-Handle Tonfa illustration. Keep the entire faceless adult paper form, blank oval head, both hands/arms/pose/costume, blue Guard and ivory repair patch, rebounding rust sheet, bottom-deck payment, palette/material/shadows/composition EXACTLY unchanged. The navy vertical grip already in the form's hand at LEFT of image must connect physically to the navy horizontal stapler-bar touching the rust sheet at RIGHT: make ONE continuous L-shaped tonfa with that same existing vertical grip as side-handle and a single long navy horizontal shaft extending across IN FRONT OF the blue Guard to the existing stapler head. Clear uninterrupted material connection from held grip to stapler tip. The other hand still holds the separate blue Guard behind it; weapon must NOT originate from or attach to the Guard. No additional hand or extra weapon, no other edits. Maintain landscape4:3 genuine transparent-alpha cutout.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-062__art-v2.png"
+  ],
+  "generator": "included image_gen exact reference prop-connection correction",
+  "inspection": "Pass: corrected continuous L-shaped tonfa now visibly joins held grip to stapler tip in front of separate blue Guard; form identity, repair patch and red bottom-deck payment preserved.",
+  "publicationGate": "Parent raw and real light/dark composite inspection passed; ready for Weapon export"
+}

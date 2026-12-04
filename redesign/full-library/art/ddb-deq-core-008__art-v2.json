@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-DEQ-CORE-008",
+  "file": "ddb-deq-core-008__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-d3f74552-fe48-459f-9637-32d95550e940.png",
+  "prompt": "Use case: identity-preserve. New Paper-Fu CHEST PROTECTOR artwork. Preserve EXACT Alice from reference, lean adult scale, same face/skin/curly puff, white-and-iris eyes, ivory gi/teal sleeves-trousers/rust belt, tactile layered paper/felt and localized heavy shadows. Remove water cooler/cups/old props. Alice checks ONE MID centerline practice circle on a padded navy/manila chest protector worn OVER her existing gi; one hand touches intact blocked center pad, other holds no tool. At her side exactly ONE rust Attack payment sheet drops into a SMALL navy discard tray and exactly TWO fresh blank ivory forms rise from deck into a small ivory inbox. Clear connected hands/arms, same restrained expression, no injury or extra limbs. No extra cards, coins, text, numbers, arrows, UI, card frame, room, floor or broad stage. Full compact landscape4:3 genuinely transparent-alpha illustration.",
+  "references": [
+    "redesign/full-library/art/ddb-kat-core-006__art-v2.png"
+  ],
+  "generator": "included image_gen reference-based cast illustration",
+  "inspection": "Pass: exact adult Alice checks padded Mid center circle; one rust Attack payment and two fresh ivory forms at inbox.",
+  "publicationGate": "Raw inspection passed; alpha/composite check and export gate pending"
+}

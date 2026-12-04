@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-WPN-CORE-050",
+  "file": "ddb-wpn-core-050__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-e0ac9643-4f77-4800-853f-52b9d28e9a80.png",
+  "prompt": "Use case: stylized-concept. Independent Paper-Fu illustration RECEIPT-SPINDLE SAI, exact tactile layered cut-paper/felt construction, muted ivory/navy/teal/rust and localized heavy soft shadows from reference, replacing every reference object. A short brass receipt spindle with blunt curved side prongs pins ONE rejected rust-red form at the MID center of ONE upright padded manila paper target, an intact teal Guard sheet braced beside it after a block. The spindle's small navy empty weighted BASE is tipped into a small rust discard tray. Beside it, exactly TWO small ivory future-draw sheets are lifted just above an ivory deck and offset left/right to show inspecting/reordering, not a new draw into hand. No characters, hands, realistic injury, blade, coins, arrows, recycling glyph, writing, numbers, UI, card border, room or broad stage. All compact props fully visible on landscape4:3 genuine transparent alpha canvas.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+  ],
+  "generator": "included image_gen reference-based illustration",
+  "inspection": "Held: Duplicate brass spindle on discarded weighted base; corrected v3 leaves empty socket.",
+  "publicationGate": "Do not select"
+}
