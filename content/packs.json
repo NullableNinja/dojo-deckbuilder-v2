@@ -301,6 +301,12 @@
     },
     "eventMeritMultipliers": {
       "field-test": 1.5
+    },
+    "fieldTestRun": {
+      "summary": "A Field Test run that ends (passed or not) files one commendation: Merit for each floor cleared, a bonus for passing, and a Booster Ticket the first time each fighter passes. Bouts are paid as matches on top.",
+      "meritPerFloorCleared": 30,
+      "pass": { "merit": 120, "booster-ticket": 1 },
+      "firstPassWithFighter": { "merit": 60, "booster-ticket": 1 }
     }
   },
   "levelTrack": {

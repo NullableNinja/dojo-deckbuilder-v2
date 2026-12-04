@@ -213,5 +213,23 @@
   },
   "winHealShareOfLost": 0.5,
   "newFloorFullHeal": true,
-  "spareUniforms": 1
+  "spareUniforms": 1,
+  "references": {
+    "summary": "Department references: every different fighter who has reached this floor in a run vouches for the next agent. Each one adds Max HP to every new run, up to the cap.",
+    "floor": 3,
+    "maxHpEach": 1,
+    "cap": 5
+  },
+  "endings": {
+    "won": [
+      "The elevator doors open on the lobby. Somebody has already framed your badge. It is still marked TEMPORARY.",
+      "The Executive Floor signs off on your probation in triplicate. One copy is for you. Two are for the people you knocked over.",
+      "Your final review comes back: Exceeds Expectations, Violates Several Policies. The Department considers this a pass."
+    ],
+    "lost": [
+      "You wake up in the Infirmary with a clipboard on your chest. It says: Please reapply.",
+      "Your probation has been extended indefinitely. The paperwork has been extended even further.",
+      "The incident report lists you as the incident. Human Resources would like you to try again tomorrow."
+    ]
+  }
 }

@@ -377,6 +377,44 @@ export function createEconomy(packs, cards, stamps = null) {
     };
   }
 
+  /**
+   * A finished Field Test run files one commendation (packs.json earnRules.fieldTestRun): Merit per floor cleared, a
+   * bonus for passing, and a first-pass bonus the first time a fighter passes (the caller knows the fighter's record).
+   * Paid once per run id, like a match. The bouts themselves are paid as matches.
+   */
+  function applyFieldTestRun(state, { runId, floorsCleared, passed, firstPassWithFighter = false, at = null }) {
+    const rules = earn.fieldTestRun;
+    const level = levelFor(state.merit);
+    const none = (reason) => ({ state, payroll: { eligible: false, reason, lines: [], merit: 0, tickets: 0, stubs: 0, levelBefore: level, levelAfter: level, levels: [], stubsExchanged: 0, ticketsConverted: 0, meritFromTickets: 0, unlocked: { characters: [], bosses: [] } } });
+    if (unlockEverything) return none("unlock-everything");
+    const matchId = `field-run:${runId}`;
+    if (!rules || state.receipts.some((entry) => entry.matchId === matchId)) return none("already-paid");
+    const grant = (id, amounts, times) => ({ id, merit: (amounts.merit ?? 0) * times, tickets: (amounts[TICKET] ?? 0) * times, stubs: (amounts[STUB] ?? 0) * times, times });
+    const floors = Math.max(0, Math.floor(Number(floorsCleared) || 0));
+    const lines = [
+      ...(floors ? [grant("field-floors", { merit: rules.meritPerFloorCleared }, floors)] : []),
+      ...(passed ? [grant("field-pass", rules.pass, 1)] : []),
+      ...(passed && firstPassWithFighter ? [grant("field-first-pass", rules.firstPassWithFighter, 1)] : []),
+    ];
+    if (!lines.length) return none("too-short");
+    const merit = lines.reduce((sum, line) => sum + line.merit, 0);
+    const tickets = lines.reduce((sum, line) => sum + line.tickets, 0);
+    const stubs = lines.reduce((sum, line) => sum + line.stubs, 0);
+    const before = unlockedRoster(state);
+    const settled = settle({
+      ...state,
+      merit: state.merit + merit,
+      wallet: addWallet(addWallet(state.wallet, TICKET, tickets), STUB, stubs),
+      receipts: [...state.receipts, { matchId, mode: "field-test", result: passed ? "win" : "loss", merit, tickets, stubs, at }].slice(-100),
+    });
+    const after = unlockedRoster(settled.state);
+    const fresh = (key) => [...after[key]].filter((id) => !before[key].has(id));
+    return {
+      state: settled.state,
+      payroll: { eligible: true, reason: null, stamps: [], lines, merit, tickets, stubs, levelBefore: level, levelAfter: levelFor(settled.state.merit), levels: settled.report.levels, stubsExchanged: settled.report.stubsExchanged, ticketsConverted: settled.report.ticketsConverted, meritFromTickets: settled.report.meritFromTickets, unlocked: { characters: fresh("characters"), bosses: fresh("bosses") } },
+    };
+  }
+
   // ---- Tables -------------------------------------------------------------------------------
   /** What one profile brings to a table: its owned collectible cards and unlocked Boss Profiles. */
   function manifest(state) {
@@ -447,7 +485,7 @@ export function createEconomy(packs, cards, stamps = null) {
   return {
     packs, unlockEverything, cardsPerPack, boosters, kits, everyProfile, levels,
     stampLadder: ladder, levelFor, levelProgress, diplomaFor, pendingKitChoices, ownedCards, seriesStatus, unlockedRoster, unlockSource,
-    collectionComplete, foilRules, ownedFoils, foilsComplete, foilReprintBlocker, openFoilReprint, settle, newCareer, chooseStarterKit, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult,
+    collectionComplete, foilRules, ownedFoils, foilsComplete, foilReprintBlocker, openFoilReprint, settle, newCareer, chooseStarterKit, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult, applyFieldTestRun,
     manifest, poolIsPlayable, resolveMatchPool, mergeCareers,
   };
 }

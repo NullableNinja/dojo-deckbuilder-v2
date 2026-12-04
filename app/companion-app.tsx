@@ -15,6 +15,7 @@ import indexPlayArtUrl from "./assets/fighters/karatesaurus/portrait.webp";
 import starterJabArtUrl from "./assets/cards/starters/ddb-sta-core-003_basic-jab.webp";
 import highGuardArtUrl from "./assets/cards/starters/ddb-sta-core-009_high-guard.webp";
 import cardsJson from "./data/cards.json";
+import { FieldTestBand } from "./field-test-band";
 import { CANONICAL_RULES, COMBAT_FORMULA_TEXT, COMBAT_SEQUENCE, COMBAT_XP_RULE, DEFENSE_WITHOUT_CARD_RULE, GAME_MODES as CANONICAL_GAME_MODES, HAND_SIZE, PHASES as CANONICAL_PHASES, PHASE_DETAILS as CANONICAL_PHASE_DETAILS, ROUND_STRUCTURE_SUMMARY, RULE_PRIORITY, SETUP_STEPS, STARTER_CARDS as CANONICAL_STARTER_CARDS, STARTER_EXAMPLES, TABLE_JUDGE_STEPS } from "./canonical-presentation";
 import { PAPER_FU_TOAST_EVENT, type PaperFuToastDetail } from "./paper-fu-events";
 import { paperScrollBehavior, ToastContext, usePaperToast, type ToastInput, type ToastKind } from "./paper-toast-context";
@@ -420,6 +421,8 @@ function HomeView({ goTo, displayName, avatar }: { goTo: (view: ViewId) => void;
       <div><span className="eyebrow">First day at the Department?</span><h2 id="orientation-band-title">Orientation Day: learn by fighting.</h2><p>A guided first match against the Crash Test Dummy. The Orientation Officer explains each part of the round the moment you need it. About ten minutes, and it pays Merit.</p></div>
       <div className="orientation-band-actions"><button type="button" className="button primary" onClick={launchOrientation}>Start Orientation Day</button><button type="button" className="button ghost" onClick={() => { setOriented(true); skipOrientation(); }}>I know the drill</button></div>
     </section>}
+
+    <FieldTestBand fighterName={(id) => (cardData.cards.find((card) => card.catalogId === id)?.name ?? "Your agent").split(",")[0]} />
 
     <BulletinBoard />
 

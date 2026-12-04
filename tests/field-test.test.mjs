@@ -2,7 +2,8 @@
 // through positions (engine/positions.mjs), and a run that ends on a loss or after the last boss.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { boutSetup, currentStop, FLOORS, newRun, offersFor, opponentFor, passStop, recordBout, shreddable, STOPS, takeOffer } from "../app/field-test.ts";
+import { boutSetup, currentStop, endingFor, floorsCleared, FLOORS, newRun, nextBest, offersFor, opponentFor, passStop, recordBout, references, shreddable, STOPS, takeOffer } from "../app/field-test.ts";
+import { boutStory } from "../app/field-test-story.ts";
 import { EngineSession } from "../app/engine-session.ts";
 import { matchReceipt } from "../app/career-match.ts";
 import { withEdition } from "../app/editions.ts";
@@ -104,4 +105,51 @@ test("a bout won above its starting HP heals nothing extra, and a bout cannot be
   assert.equal(won.hp, 14, "ended above where it started: keeps what it has, no negative patch-up");
   const lost = recordBout(hurt, { stop: hurt.stop, won: true, hpAfter: 4, opponentId: opponentFor(hurt), auto: true });
   assert.ok(lost.hp > 4 && lost.hp <= 10, "a win still patches up part of what was lost");
+});
+
+test("each fighter keeps a Field Test record; a run counts as finished once", () => {
+  const empty = { floors: 0, wins: 0, runsWon: 0, byFighter: {} };
+  const active = { ...newRun(FIGHTER, 5), stop: STOPS.findIndex((stop) => stop.floor === 2) };
+  const midway = nextBest(empty, null, active);
+  assert.deepEqual(midway.byFighter[FIGHTER], { runs: 0, bestFloor: 3, passed: 0, wins: 0 });
+  const won = { ...active, status: "won", stop: STOPS.length };
+  const passed = nextBest(midway, active, won);
+  assert.deepEqual(passed.byFighter[FIGHTER], { runs: 1, bestFloor: FLOORS.length, passed: 1, wins: 0 });
+  assert.equal(passed.runsWon, 1);
+  assert.deepEqual(nextBest(passed, won, { ...won, commended: true }), passed, "saving a finished run again changes nothing");
+  assert.equal(floorsCleared(won), FLOORS.length);
+  assert.equal(floorsCleared(active), 2);
+  assert.ok(endingFor(won).length > 0 && endingFor(won) === endingFor({ ...won }));
+});
+
+test("Department references: every different fighter who reached the references floor adds Max HP to new runs, capped", () => {
+  const record = (bestFloor) => ({ runs: 1, bestFloor, passed: 0, wins: 0 });
+  const best = { floors: 6, wins: 0, runsWon: 0, byFighter: { a: record(3), b: record(2), c: record(6) } };
+  assert.deepEqual(references(best).fighters, ["a", "c"]);
+  assert.equal(references(best).bonusHp, 2);
+  const crowd = { ...best, byFighter: Object.fromEntries(Array.from({ length: 9 }, (_, index) => [`f${index}`, record(4)])) };
+  assert.equal(references(crowd).bonusHp, references(crowd).cap);
+  const run = newRun(FIGHTER, 9, undefined, 2);
+  assert.equal(run.maxHp, newRun(FIGHTER, 9).maxHp + 2);
+  assert.equal(run.hp, run.maxHp);
+});
+
+test("an auto-battled bout reads as a story: the bell, its biggest hits in order, the knockout and the fighters' lines", () => {
+  const events = [
+    { type: "attack", round: 1, attacker: 0, defender: 1, card: "X", damage: 2 },
+    { type: "attack", round: 2, attacker: 1, defender: 0, card: "Y", damage: 6 },
+    { type: "promotion", round: 3, player: 0, belt: "Yellow" },
+    { type: "attack", round: 4, attacker: 0, defender: 1, card: "X", damage: 5 },
+    { type: "attack", round: 4, attacker: 0, defender: 1, card: "X", damage: 1 },
+    { type: "attack", round: 5, attacker: 0, defender: 1, card: "Z", damage: 7, reversal: true },
+    { type: "knockout", round: 5, player: 1 },
+  ];
+  const story = boutStory({ events, ids: [FIGHTER, "DDB-CHR-CORE-002"], names: ["Ana", "Bo"], cardName: (id) => `card ${id}`, place: "The Mailroom", winner: 0, seed: 7 });
+  assert.deepEqual(story.beats.map((beat) => beat.kind), ["bell", "hit", "promotion", "hit", "reversal", "knockout"]);
+  assert.match(story.beats[0].text, /The Mailroom/);
+  assert.equal(story.beats[1].round, 2);
+  assert.deepEqual(story, boutStory({ events, ids: [FIGHTER, "DDB-CHR-CORE-002"], names: ["Ana", "Bo"], cardName: (id) => `card ${id}`, place: "The Mailroom", winner: 0, seed: 7 }), "deterministic");
+  assert.ok(story.quotes.every((quote) => quote.text.length > 0));
+  const onPaper = boutStory({ events: events.slice(0, 4), ids: [FIGHTER, "DDB-CHR-CORE-002"], names: ["Ana", "Bo"], cardName: String, place: "The Mailroom", winner: 0, reason: "black-belt", seed: 1 });
+  assert.match(onPaper.beats.at(-1).text, /Ana certifies Black Belt/, "a bout without a knockout event still gets its finish");
 });

@@ -8,6 +8,7 @@ import config from "../content/field-test.json" with { type: "json" };
 import cardsJson from "./data/cards.json" with { type: "json" };
 import gameDefinition from "./data/game-definition.json" with { type: "json" };
 import { Rng } from "../engine/rng.mjs";
+import { FIELD_TEST_KEY } from "./field-test-status.ts";
 
 type SeededRng = { next(): number; pick<T>(array: T[]): T | undefined };
 
@@ -22,6 +23,10 @@ export type FieldRun = {
   bouts: BoutRecord[]; picks: string[]; status: "active" | "won" | "lost";
   /** Spare Uniforms left: a knockout spends one and retries the bout at half HP (content/field-test.json). */
   spares?: number;
+  /** Max HP added at the start by Department references (content/field-test.json references). */
+  references?: number;
+  /** Set once the finished run's commendation has been filed in the career. */
+  commended?: boolean;
 };
 
 type Card = { catalogId: string; name: string; cardType: string; subtype: string; deck: string; fpCost?: number | string | null; rulesText?: string };
@@ -43,11 +48,19 @@ const rngFor = (run: Pick<FieldRun, "seed">, stop: number, salt = 0) => {
   return rng;
 };
 
-export function newRun(fighterId: string, seed: number, now = new Date().toISOString()): FieldRun {
-  return { version: 1, id: `field-${seed}`, seed, fighterId, startedAt: now, stop: 0, hp: config.startingHp, maxHp: config.startingHp, added: [], removed: [], focus: 0, equipment: [], bouts: [], picks: [], status: "active", spares: config.spareUniforms ?? 0 };
+/** `bonusHp`: Max HP from Department references (referenceHp), granted at the start of the run. */
+export function newRun(fighterId: string, seed: number, now = new Date().toISOString(), bonusHp = 0): FieldRun {
+  const hp = config.startingHp + Math.max(0, bonusHp);
+  return { version: 1, id: `field-${seed}`, seed, fighterId, startedAt: now, stop: 0, hp, maxHp: hp, references: Math.max(0, bonusHp), added: [], removed: [], focus: 0, equipment: [], bouts: [], picks: [], status: "active", spares: config.spareUniforms ?? 0 };
 }
 
 export const currentStop = (run: FieldRun) => STOPS[run.stop] ?? null;
+/** Floors fully cleared: all of them for a passed run, otherwise every floor before the one the run stands on. */
+export const floorsCleared = (run: FieldRun) => run.status === "won" ? FLOORS.length : STOPS[Math.min(run.stop, STOPS.length - 1)]?.floor ?? 0;
+/** The floor a run reached (1-based), for records. */
+export const floorReached = (run: FieldRun) => run.status === "won" ? FLOORS.length : (STOPS[run.stop]?.floor ?? FLOORS.length - 1) + 1;
+/** The closing line of a finished run, stable for that run. */
+export const endingFor = (run: FieldRun) => rngFor(run, STOPS.length, 98).pick(config.endings[run.status === "won" ? "won" : "lost"]) ?? "";
 export const flavorFor = (run: FieldRun) => { const stop = currentStop(run); if (!stop) return ""; const lines = (config.flavor as Record<string, string[]>)[stop.kind] ?? [""]; return rngFor(run, run.stop, 99).pick(lines) ?? ""; };
 
 /** The opponent at a bout or boss stop: never your own fighter. */
@@ -170,21 +183,43 @@ export function recordBout(run: FieldRun, { stop, won, hpAfter, opponentId, auto
 
 // ---------- Storage ----------
 
-const KEY = "dojo-deckbuilder-v2:paper-fu-field-test-v1";
-type Saved = { run: FieldRun | null; best: { floors: number; wins: number; runsWon: number } };
+const KEY = FIELD_TEST_KEY;
+/** One fighter's Field Test record: runs finished, the furthest floor reached, runs passed, bouts won. */
+export type FighterRuns = { runs: number; bestFloor: number; passed: number; wins: number };
+export type FieldBest = { floors: number; wins: number; runsWon: number; byFighter: Record<string, FighterRuns> };
+type Saved = { run: FieldRun | null; best: FieldBest };
+const emptyBest = (): FieldBest => ({ floors: 0, wins: 0, runsWon: 0, byFighter: {} });
+const blankFighter = (): FighterRuns => ({ runs: 0, bestFloor: 0, passed: 0, wins: 0 });
+
 export function readFieldTest(): Saved {
-  try { const saved = JSON.parse(window.localStorage.getItem(KEY) ?? "null"); if (saved && typeof saved === "object") return { run: saved.run?.version === 1 ? saved.run : null, best: { floors: 0, wins: 0, runsWon: 0, ...saved.best } }; } catch { /* unreadable: start clean */ }
-  return { run: null, best: { floors: 0, wins: 0, runsWon: 0 } };
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(KEY) ?? "null");
+    if (saved && typeof saved === "object") return { run: saved.run?.version === 1 ? saved.run : null, best: { ...emptyBest(), ...saved.best, byFighter: { ...(saved.best?.byFighter ?? {}) } } };
+  } catch { /* unreadable: start clean */ }
+  return { run: null, best: emptyBest() };
 }
+
+/** The records after this save of `run`: a run counts as finished once, when it turns won or lost. Pure. */
+export function nextBest(best: FieldBest, previous: FieldRun | null, run: FieldRun | null): FieldBest {
+  if (!run) return best;
+  const reached = floorReached(run);
+  const wins = run.bouts.filter((bout) => bout.won).length;
+  const finishedNow = run.status !== "active" && !(previous?.id === run.id && previous.status !== "active");
+  const fighter = { ...blankFighter(), ...best.byFighter[run.fighterId] };
+  const record: FighterRuns = { runs: fighter.runs + (finishedNow ? 1 : 0), bestFloor: Math.max(fighter.bestFloor, reached), passed: fighter.passed + (finishedNow && run.status === "won" ? 1 : 0), wins: Math.max(fighter.wins, wins) };
+  return { floors: Math.max(best.floors, reached), wins: Math.max(best.wins, wins), runsWon: best.runsWon + (finishedNow && run.status === "won" ? 1 : 0), byFighter: { ...best.byFighter, [run.fighterId]: record } };
+}
+
 export function writeFieldTest(run: FieldRun | null) {
   const saved = readFieldTest();
-  const best = { ...saved.best };
-  if (run) {
-    const floors = run.status === "won" ? FLOORS.length : (STOPS[run.stop]?.floor ?? FLOORS.length - 1) + 1;
-    best.floors = Math.max(best.floors, floors);
-    best.wins = Math.max(best.wins, run.bouts.filter((bout) => bout.won).length);
-    if (run.status === "won" && saved.run?.id === run.id && saved.run.status !== "won") best.runsWon += 1;
-  }
+  const best = nextBest(saved.best, saved.run, run);
   try { window.localStorage.setItem(KEY, JSON.stringify({ run, best })); } catch { /* storage blocked: the run lasts this visit */ }
   return { run, best };
+}
+
+/** Department references: fighters whose record reaches the references floor, and the Max HP they add to a new run. */
+export function references(best: FieldBest) {
+  const rules = config.references;
+  const vouching = Object.entries(best.byFighter).filter(([, record]) => record.bestFloor >= rules.floor).map(([id]) => id);
+  return { fighters: vouching, bonusHp: Math.min(rules.cap, vouching.length * rules.maxHpEach), floor: rules.floor, cap: rules.cap, each: rules.maxHpEach };
 }

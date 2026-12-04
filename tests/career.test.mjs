@@ -471,3 +471,16 @@ test("each booster series has a Second Printing mirror: the same cards redesigne
   assert.ok(opened.cards.every((key) => both.ownedCards(opened.state).has(key)), "collected under their own keys");
   assert.ok(!both.ownedCards(opened.state).has(opened.cards[0].slice(3)), "the First Printing card is a separate collectible");
 });
+
+test("a finished Field Test run files one commendation: floors, the pass, and a first pass with a fighter", () => {
+  const rules = packs.earnRules.fieldTestRun;
+  const fresh = economy.newCareer({ profileId: "ft", createdAt: "2026-12-04T00:00:00Z", rngSeed: 4 });
+  const lost = economy.applyFieldTestRun(fresh, { runId: "field-1", floorsCleared: 2, passed: false });
+  assert.deepEqual(lost.payroll.lines.map((line) => line.id), ["field-floors"]);
+  assert.equal(lost.payroll.merit, rules.meritPerFloorCleared * 2);
+  assert.equal(economy.applyFieldTestRun(lost.state, { runId: "field-1", floorsCleared: 2, passed: false }).payroll.reason, "already-paid", "once per run");
+  const passed = economy.applyFieldTestRun(fresh, { runId: "field-2", floorsCleared: 6, passed: true, firstPassWithFighter: true });
+  assert.deepEqual(passed.payroll.lines.map((line) => line.id), ["field-floors", "field-pass", "field-first-pass"]);
+  assert.equal(passed.payroll.tickets, rules.pass["booster-ticket"] + rules.firstPassWithFighter["booster-ticket"]);
+  assert.equal(economy.applyFieldTestRun(fresh, { runId: "field-3", floorsCleared: 0, passed: false }).payroll.eligible, false, "a run that cleared nothing pays nothing");
+});

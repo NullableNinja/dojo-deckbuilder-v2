@@ -107,6 +107,7 @@ export type Economy = {
   isCollectible(catalogId: string): boolean;
   claimCard(state: CareerState, catalogId: string): { state: CareerState; cards: string[]; error: "not-collectible" | "owned" | null };
   applyMatchResult(state: CareerState, receipt: MatchReceipt): { state: CareerState; payroll: Payroll };
+  applyFieldTestRun(state: CareerState, run: { runId: string; floorsCleared: number; passed: boolean; firstPassWithFighter?: boolean; at?: string | null }): { state: CareerState; payroll: Payroll };
   manifest(state: CareerState): Manifest;
   poolIsPlayable(catalogIds: string[]): boolean;
   resolveMatchPool(manifests: Manifest[]): string[] | null;
@@ -393,6 +394,18 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
       let payroll = emptyPayroll("no-career");
       update((state) => {
         const paid = economy.applyMatchResult(state, { ...receipt, day: localDay(date), at: date.toISOString() });
+        payroll = paid.payroll;
+        return paid.state;
+      });
+      return payroll;
+    },
+    /** File a finished Field Test run's commendation once (packs.json earnRules.fieldTestRun). */
+    recordFieldTestRun(run: { runId: string; floorsCleared: number; passed: boolean; firstPassWithFighter?: boolean }): Payroll {
+      const current = get();
+      if (current.status !== "career" || !current.state) return emptyPayroll(current.status === "everything" ? "unlock-everything" : "no-career");
+      let payroll = emptyPayroll("no-career");
+      update((state) => {
+        const paid = economy.applyFieldTestRun(state, { ...run, at: now().toISOString() });
         payroll = paid.payroll;
         return paid.state;
       });

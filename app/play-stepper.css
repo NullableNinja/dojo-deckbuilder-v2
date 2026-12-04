@@ -50,6 +50,9 @@
   .play-special-card__hook { font-size: 13.5px; line-height: 1.4; }
   .play-special-card__kicker { color: var(--pf-brass-text); font: 700 10px/1.2 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; }
   :root[data-theme="dark"] .play-special-card__kicker { color: var(--pf-brass); }
+  /* A badge marks something waiting for you (a Field Test run in progress): a small ember stamp on the corner. */
+  .play-special-card:has(.play-special-card__badge) { border-style: solid; border-color: var(--pf-action); }
+  .play-special-card__badge { position: absolute; top: -9px; right: 12px; padding: 3px 8px; color: var(--pf-on-action); background: var(--pf-action); border-radius: 3px; box-shadow: 2px 2px 0 var(--pf-action-deep); font: 800 10px/1.2 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; transform: rotate(2deg); }
   .play-special-card__go { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: var(--pf-action); font: 700 18px/1 var(--pf-sans); }
   .play-special-card:hover .play-special-card__go { color: var(--pf-on-blue); background: var(--pf-action); }
   :root[data-theme="dark"] .play-special-card:hover .play-special-card__go { color: var(--pf-canvas-deep); }

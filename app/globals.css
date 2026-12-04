@@ -2017,6 +2017,16 @@
   .orientation-band-actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .orientation-band-actions .button { min-height: 44px; }
   @media (max-width: 860px) { .orientation-band { grid-template-columns: 1fr; } .orientation-band-stamp { display: none; } }
+  /* Home: the Field Test, with the run in progress when there is one. */
+  .field-band { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px 24px; margin-block: 20px 8px; padding: 20px 24px; border: 2px solid var(--pf-line-strong); border-left: 8px solid var(--pf-action); border-radius: 4px; color: var(--pf-ink); background: var(--pf-surface-raised); box-shadow: var(--pf-shadow-paper); }
+  .field-band .eyebrow { color: var(--pf-action-text); }
+  .field-band h2 { margin: 4px 0 6px; font: 400 clamp(24px, 3vw, 34px)/1 var(--pf-display); text-transform: uppercase; }
+  .field-band p { margin: 0; max-width: 64ch; color: var(--pf-ink-soft); }
+  .field-band-record { display: block; margin-top: 6px; color: var(--pf-muted); font: 700 11px/1.3 var(--pf-mono); letter-spacing: .06em; text-transform: uppercase; }
+  .field-band-floors { display: grid; place-items: center; align-content: center; width: 84px; height: 84px; color: #fffaf0; background: var(--pf-ink-panel); border-radius: 6px; box-shadow: 4px 4px 0 var(--pf-action); font: 700 12px/1.1 var(--pf-mono); text-transform: uppercase; }
+  .field-band-floors b { font: 400 34px/1 var(--pf-display); }
+  .field-band .button { min-height: 44px; white-space: nowrap; }
+  @media (max-width: 860px) { .field-band { grid-template-columns: auto minmax(0, 1fr); padding: 16px; } .field-band .button { grid-column: 1 / -1; justify-self: start; } .field-band-floors { width: 64px; height: 64px; } .field-band-floors b { font-size: 26px; } }
   /* Desk pages (Replays, Friends, Kata Problems): the shared paper hero with an ink spine. */
   .replay-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 22px 24px; border: 2px solid var(--pf-line-strong); border-left: 8px solid var(--pf-blue); border-radius: 4px; background: var(--pf-surface-raised); }
   .replay-hero .eyebrow { color: var(--pf-brass-text); }

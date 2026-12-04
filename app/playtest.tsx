@@ -69,6 +69,7 @@ import { VictoryTape } from "./victory-tape";
 import { ChoiceCards, FighterStats, FighterTile, MysteryTile, RandomButton, SavedTeams, Segmented, SettingsTabs, SignatureAbility, Switch, fighterArt } from "./play-setup-parts";
 import { loadExperimentSettings, saveExperimentSettings, visualOn } from "./experiment-settings";
 import { fieldTestPitch } from "./field-test-pitch";
+import { fieldTestStatus } from "./field-test-status";
 import { EDITIONS, EDITION_IDS, editionName, saveEdition, useEdition, withEdition, type Edition } from "./editions";
 
 /**
@@ -3009,10 +3010,11 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
   const launchLabel = clashMode ? "Open the Free-for-All mat" : tagMode ? (team.length === 3 ? (bossMode ? "Enter the Boss room" : "Open the Tag Team mat") : `Pick ${3 - team.length} more fighter${3 - team.length === 1 ? "" : "s"}`) : "Open the Quick Duel mat";
   const launch = () => clashMode ? begin({ mode: "standard-clash", fighterId: selectedId, opponents }) : tagMode ? begin({ mode: bossMode ? "boss-blitz" : "tag-team", team }) : begin();
   const formats: FormatCard[] = CANONICAL_GAME_MODES.map((entry) => ({ id: entry.id, number: GAME_MODE_META[entry.id as GameModeId]?.number ?? "", title: entry.title, players: entry.players, fighters: entry.fighters, hook: GAME_MODE_META[entry.id as GameModeId]?.hook ?? "", tone: GAME_MODE_META[entry.id as GameModeId]?.tone }));
+  const fieldTest = fieldTestStatus();
   const specials: SpecialCard[] = [
     { id: "daily", group: "today", kicker: "Same matchup for everyone today", title: "Daily Bout", hook: "One fight a day. Your first finish is your score; keep a streak going.", action: "Fight today's bout", onSelect: () => launchDailyBout() },
     { id: "friends", group: "today", kicker: "Same device or by link", title: "Fight a Friend", hook: "Pass one phone back and forth, or send a duel by link and take turns over days.", action: "Find an opponent", onSelect: () => navigate({ page: "duel" }) },
-    { id: "fieldtest", group: "practice", kicker: "Roguelite run", title: "The Field Test", hook: fieldTestPitch, action: "Start a run", onSelect: () => navigate({ page: "fieldtest" }) },
+    { id: "fieldtest", group: "practice", kicker: fieldTest.active ? `Run in progress · Floor ${fieldTest.active.floor} of ${fieldTest.floors}` : "Roguelite run with a story", title: "The Field Test", hook: fieldTestPitch, action: fieldTest.active ? "Continue the run" : "Start a run", badge: fieldTest.active ? "Continue" : undefined, onSelect: () => navigate({ page: "fieldtest" }) },
     { id: "kata", group: "practice", kicker: "Earn card backs and titles", title: "Kata Problems", hook: "Short puzzles: find the knockout in one turn.", action: "Solve a puzzle", onSelect: () => navigate({ page: "kata" }) },
     { id: "cases", group: "practice", kicker: "Boss Fight campaign", title: "Case Files", hook: "Four cases to close, from Rival to Final Boss, with a team you pick.", action: "Open the Case Files", onSelect: () => navigate({ page: "cases" }) },
   ];

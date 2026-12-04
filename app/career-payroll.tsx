@@ -31,6 +31,9 @@ function lineLabel(line: PayrollLine) {
     const base = line.id === "win" ? "Match won" : "Match closed";
     return line.multiplier && line.multiplier.value !== 1 ? `${base} · ${titleCase(line.multiplier.key)} ×${line.multiplier.value}` : base;
   }
+  if (line.id === "field-floors") return `Floors cleared ×${line.times ?? 1}`;
+  if (line.id === "field-pass") return "Field Test passed";
+  if (line.id === "field-first-pass") return "First pass with this fighter";
   if (line.id === "extra-opponents") return `Extra opponents ×${line.times ?? 1}`;
   if (line.id === "effort") return `Effort bonus · ${EFFORT_NAMES[line.multiplier?.key ?? ""] ?? titleCase(line.multiplier?.key ?? "")} ×${line.multiplier?.value ?? 1}`;
   const when = economy.packs.earnRules.bonuses.find((bonus) => bonus.id === line.id)?.when ?? "";
@@ -89,6 +92,11 @@ function stampCardName(key: string) {
 
 export function PayrollSlip({ session, motion, startDelay = 450 }: { session: EngineSession; motion?: string; startDelay?: number }) {
   const [payroll] = useState<Payroll | null>(() => recordSessionResult(session));
+  return <PayrollReceipt payroll={payroll} motion={motion} startDelay={startDelay} />;
+}
+
+/** The slip for a payroll already filed elsewhere (a Field Test auto-battle or run commendation). */
+export function PayrollReceipt({ payroll, motion, startDelay = 450 }: { payroll: Payroll | null; motion?: string; startDelay?: number }) {
   if (!payroll || payroll.reason === "unlock-everything") return null;
   if (!payroll.eligible) {
     const refusal = REFUSALS[payroll.reason ?? "no-career"] ?? REFUSALS["no-career"];

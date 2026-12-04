@@ -84,3 +84,54 @@
 .field-floor-intro { margin: 8px 0 0; padding: 10px 12px; background: var(--pf-surface); border-left: 4px solid var(--pf-brass); border-radius: 0 var(--pf-radius-small) var(--pf-radius-small) 0; line-height: 1.5; }
 .field-pay-note { flex-basis: 100%; color: var(--pf-muted); font-size: 13px; }
 .field-auto-error { flex-basis: 100%; margin: 0; padding: 8px 12px; color: var(--pf-ink); background: var(--pf-surface); border-left: 4px solid var(--pf-danger); }
+
+/* ---- Story: floor briefings, the face-off, the auto-battle story and the run report ---- */
+.field-briefing { position: relative; margin: 0 0 14px; padding: 16px 18px 18px; color: #fffaf0; background: var(--pf-ink-panel); border-radius: var(--pf-radius-small); box-shadow: var(--pf-shadow-paper); }
+.field-briefing-number { display: inline-block; padding: 3px 8px; color: var(--pf-ink-panel); background: var(--pf-brass-on-ink); border-radius: 3px; font: 800 11px/1.2 var(--pf-mono); letter-spacing: .1em; text-transform: uppercase; }
+.field-stage .field-briefing h2 { margin: 8px 0 6px; color: inherit; font-size: clamp(26px, 3.4vw, 34px); }
+.field-briefing p { margin: 0; max-width: 62ch; font: italic 16px/1.55 Georgia, serif; opacity: .92; }
+.field-stop-label { display: block; margin-top: 6px; color: var(--pf-muted); font: 800 11px/1.3 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; }
+
+.field-talk { display: grid; gap: 10px; margin: 14px 0 4px; padding: 0; list-style: none; }
+.field-talk li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: start; max-width: 560px; }
+.field-talk li.is-them { grid-template-columns: minmax(0, 1fr) 44px; justify-self: end; }
+.field-talk li.is-them img { order: 2; }
+.field-talk img { width: 44px; height: 44px; object-fit: contain; background: var(--pf-surface-dim); border-radius: 50%; }
+.field-talk p { position: relative; margin: 0; padding: 8px 12px; background: var(--pf-surface); border: 1px solid var(--pf-line); border-radius: 12px; line-height: 1.45; }
+.field-talk li.is-you p { border-top-left-radius: 3px; }
+.field-talk li.is-them p { border-top-right-radius: 3px; background: var(--pf-surface-dim); }
+.field-talk b { display: block; color: var(--pf-muted); font: 800 11px/1.3 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; }
+
+.field-report h2 { margin: 10px 0 8px; }
+.field-story { display: grid; gap: 6px; margin: 10px 0 12px; padding: 0; list-style: none; counter-reset: beat; }
+.field-story li { position: relative; padding: 6px 10px 6px 14px; border-left: 3px solid var(--pf-line-strong); line-height: 1.45; }
+.field-story li.is-hit { border-left-color: var(--pf-action); }
+.field-story li.is-reversal { border-left-color: var(--pf-blue); }
+.field-story li.is-promotion { border-left-color: var(--pf-brass); }
+.field-story li.is-knockout { border-left-color: var(--pf-danger); font-weight: 700; }
+.field-story li.is-bell { font: italic 15px/1.5 Georgia, serif; color: var(--pf-ink-soft); }
+.field-story-round { display: inline-block; min-width: 68px; margin-right: 6px; color: var(--pf-muted); font: 800 11px/1 var(--pf-mono); letter-spacing: .06em; text-transform: uppercase; }
+.field-report-summary { margin: 12px 0; color: var(--pf-ink-soft); }
+.field-report .payroll-slip, .field-end .payroll-slip { margin: 14px 0; }
+.field-continue { margin-top: 4px; }
+
+.field-ending { margin: 6px 0 14px; font: italic 17px/1.55 Georgia, serif; color: var(--pf-ink-soft); }
+.field-end-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin: 0 0 6px; }
+.field-end-stats > div { padding: 8px 10px; background: var(--pf-surface-raised); border: 1px solid var(--pf-line); border-radius: var(--pf-radius-small); }
+.field-end-stats dt { color: var(--pf-muted); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.field-end-stats dd { margin: 4px 0 0; font: 400 22px/1.1 var(--pf-display); }
+
+.field-references { margin: 12px 0; padding: 10px 12px; background: var(--pf-surface); border-left: 4px solid var(--pf-brass); border-radius: 0 var(--pf-radius-small) var(--pf-radius-small) 0; font-size: 14px; line-height: 1.5; }
+.field-pick-record { margin-top: 2px; padding: 2px 8px; color: var(--pf-muted); border: 1px dashed var(--pf-line-strong); border-radius: 999px; font: 800 10px/1.4 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; }
+.field-pick button.is-passed .field-pick-record { color: var(--pf-brass-text); border-style: solid; border-color: var(--pf-brass); }
+
+@media (max-width: 860px) {
+  .field-talk li { grid-template-columns: 36px minmax(0, 1fr); }
+  .field-talk li.is-them { grid-template-columns: minmax(0, 1fr) 36px; }
+  .field-talk img { width: 36px; height: 36px; }
+  .field-story-round { display: block; min-width: 0; margin: 0 0 2px; }
+  .field-briefing { padding: 14px; }
+}
+.field-report-title { scroll-margin-top: 110px; }
+.field-report-title:focus { outline: none; }
+.field-report-title:focus-visible { outline: 3px solid var(--pf-action); outline-offset: 3px; }
