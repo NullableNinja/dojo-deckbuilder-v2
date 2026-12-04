@@ -8,18 +8,8 @@
   "designedNonfighters": 605,
   "retainedFighters": 41,
   "remainingDesigns": 0,
-  "readyPngCards": 205,
+  "readyPngCards": 215,
   "pendingIllustrations": [
-    "DDB-KAT-CORE-025",
-    "DDB-KAT-CORE-026",
-    "DDB-KAT-CORE-027",
-    "DDB-KAT-CORE-028",
-    "DDB-KAT-CORE-029",
-    "DDB-KAT-CORE-030",
-    "DDB-KAT-CORE-031",
-    "DDB-KAT-CORE-032",
-    "DDB-KAT-CORE-033",
-    "DDB-KAT-CORE-034",
     "DDB-KAT-CORE-035",
     "DDB-KAT-CORE-036",
     "DDB-KAT-CORE-037",
@@ -480,8 +470,8 @@
       "expected": 68,
       "assetFolder": "katas",
       "designed": 68,
-      "artReady": 24,
-      "pngReady": 24
+      "artReady": 34,
+      "pngReady": 34
     },
     {
       "sourceCategory": "Weapon",
@@ -23524,7 +23514,7 @@
         ],
         "triggerLabel": "YELL",
         "limitLabel": "SORT THE DRAWER; FILE THE JUNK / PLAY 1 PER TURN",
-        "artFile": "ddb-kat-core-025__art-v1.png",
+        "artFile": "ddb-kat-core-025__art-v2.png",
         "artBrief": "Alice performs a forceful low drawer-opening stance; five distinct blank file shapes fan from the drawer, one selected cleanly and one crumpled sheet tucked under the cabinet. Teal cabinet, ivory papers, rust sash, deep tactile shadows, no labels.",
         "artCastIds": [
           "ILL-ALICE"
@@ -23630,7 +23620,12 @@
         "parentReviewPending": false,
         "reviewStatus": "Individually authored urgent snapshot; parent review pending",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed against Alice/cabinet reference: adult face/eyes, curls, costume and two-arm/two-leg low drawer-opening stance match. Five blank file shapes are visible with one selected; crumpled sheet is beneath the cabinet and one fresh replacement is in the side pocket. Matching paper/felt, transparent cutout, no words, stage or extra limbs.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-kat-core-025__art-v2.png"
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-025_Gekisai_Dai_Ichi.webp",
       "originalImageSha256": "2e0bff28b1faa0e6bc5416bba34f209d84dda58fe68836eb207aa0c1c981a84a",
@@ -23661,13 +23656,13 @@
         "proposalStatus": "retune candidate",
         "reviewDisposition": "carry to playtest; not approved"
       },
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "9974b0fb6e1d5fbe72a48dbb182b6efe979f7352829ca84fadcf7bd4474b9e61",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-KAT-CORE-025.png"
     },
     {
       "index": 161,
@@ -23712,7 +23707,7 @@
         ],
         "triggerLabel": "YELL",
         "limitLabel": "NAME ONE LEGAL ROUTE / PLAY 1 PER TURN",
-        "artFile": "ddb-kat-core-026__art-v1.png",
+        "artFile": "ddb-kat-core-026__art-v2.png",
         "artBrief": "Keep the anonymous form and dummy zoning lesson; show one removable staple fastening the selected zone tab, and one matching Attack form taken from a three-sheet tray.",
         "artCastIds": [
           "ILL-FORM",
@@ -23811,12 +23806,17 @@
           "Unverified schema extensions requiring explicit implementation and tests: inspect selection/filter/remainder continuation."
         ],
         "artMode": "instruction",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
         "parentReviewPending": false,
         "reviewStatus": "Individually authored urgent snapshot; parent review pending",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed against approved faceless form and square dummy: adult folded-paper anatomy, blank form head and dummy identity preserved. Three physical zone tabs, one staple on the middle navy tab, one matching held sheet and two candidate sheets in the tray communicate zoning. Complete transparent composition, no writing or extra figures/limbs.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-kat-core-026__art-v2.png"
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-026_Heian_Shodan.webp",
       "originalImageSha256": "903d3b333d634827f41f0c3f89ffc28619c1a7895d667107f233c421ae8dab65",
@@ -23824,13 +23824,13 @@
       "newPng": "katas/output/rebuilt/DDB-KAT-CORE-026__beginner-s-zoning-permit__new.png",
       "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-026__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "3a1bad4266df9ec5bc14a4780edf09e3caeb24d2d23f25b1fadb3031b04da3ea",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-KAT-CORE-026.png"
     },
     {
       "index": 162,
@@ -23875,7 +23875,7 @@
         ],
         "triggerLabel": "YELL",
         "limitLabel": "RETIRE ONE ATTACK / PLAY 1 PER TURN",
-        "artFile": "ddb-kat-core-027__art-v1.png",
+        "artFile": "ddb-kat-core-027__art-v2.png",
         "artBrief": "Bob permanently retires one padded Attack cue into a small shredder while three clean lesson sheets unfold. Two sharp paper-edge tabs are safely swept from his mat. Red, navy, ivory and felt depth; no injury or text.",
         "artCastIds": [
           "ILL-BOB"
@@ -23972,12 +23972,17 @@
           "Paper Cut"
         ],
         "artMode": "scene",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
         "parentReviewPending": false,
         "reviewStatus": "Individually authored urgent snapshot; parent review pending",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed against Bob/shredder reference: angular adult face/eyes, costume and full crouch anatomy match. One rust practice card is being permanently shredded; three fresh sheets stand ready; two paper-edge tabs are swept into the out-pocket. Tiny paper retirement-party hat supplies the card-specific joke. No injury, words, stage or extra limbs.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-kat-core-027__art-v2.png"
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-027_Inner_Peace_Outer_Violence.webp",
       "originalImageSha256": "8a73b97306c12652ad2e9d7c7c00434d893ff649a078cfa7dba9c48b6b9a6bbd",
@@ -23985,13 +23990,13 @@
       "newPng": "katas/output/rebuilt/DDB-KAT-CORE-027__peaceful-retirement-of-the-fist__new.png",
       "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-027__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "e67e3c91a1fdd2f190c14b53399b1b868fa74ce1bcaf498c29cea23d46f6fb62",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-KAT-CORE-027.png"
     },
     {
       "index": 163,
@@ -24035,7 +24040,7 @@
         ],
         "triggerLabel": "YELL",
         "limitLabel": "KEEP TOMORROW'S PACKET / PLAY 1 PER TURN",
-        "artFile": "ddb-kat-core-028__art-v1.png",
+        "artFile": "ddb-kat-core-028__art-v2.png",
         "artBrief": "Two blank sheets wait face down in a private lower in-tray beside a separate fresh next-hand stack. One closed Kata scroll rests beyond reach until cleanup. Ivory paper, teal felt, rust dividers and heavy soft shadows; no letters.",
         "artCastIds": [],
         "decision": "Carry exact Attack or Defense pieces into the next hand without drawing them again.",
@@ -24130,12 +24135,17 @@
           "Unverified schema extensions requiring explicit implementation and tests: choice.registerFiniteEffect; choice.reserveHandCards; choice.restrictActions; choice.returnBoundCards; registerFiniteEffect; reserveHandCards; restrictActions; returnBoundCards."
         ],
         "artMode": "object",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
         "parentReviewPending": false,
         "reviewStatus": "Individually authored urgent snapshot; parent review pending",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed: exactly two face-down slate-backed reserved sheets wait in a private lower tan tray, separate from the fresh next-hand packet in a teal holder. A sealed folded Kata parcel/scroll rests behind the divider. Tactile object-only cutout, no people, writing or broad stage.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-kat-core-028__art-v2.png"
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-028_Jion.webp",
       "originalImageSha256": "444dbae9bf245248ad6ce92491525b6a299dacce050b09b7aaefc88d318efb11",
@@ -24143,13 +24153,13 @@
       "newPng": "katas/output/rebuilt/DDB-KAT-CORE-028__the-patient-in-tray__new.png",
       "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-028__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "bb018c27c13b475fbb6ca905585574b0d3560d6575ed14837100ee88fd91466b",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-KAT-CORE-028.png"
     },
     {
       "index": 164,
@@ -24193,7 +24203,7 @@
         ],
         "triggerLabel": "YELL",
         "limitLabel": "SELECT AND ORDER / PLAY 1 PER TURN",
-        "artFile": "ddb-kat-core-029__art-v1.png",
+        "artFile": "ddb-kat-core-029__art-v2.png",
         "artBrief": "An anonymous paper form raises a square skylight cutout over four floating blank folders; one descends into its hand while two pass below a floor flap. Clear upward-looking pose, ivory and slate joints, teal felt and heavy soft shadows, no writing.",
         "artCastIds": [
           "ILL-FORM"
@@ -24272,7 +24282,12 @@
         "parentReviewPending": false,
         "reviewStatus": "Individually authored urgent snapshot; parent review pending",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed: same adult faceless ivory form and folded joints, two arms/two legs. Four folders are represented exactly: one held, one above the square skylight frame and two bottom-filed below a small flap. All solid shapes fit within the alpha canvas; no text, eyes, broad stage or extra limbs.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-kat-core-029__art-v2.png"
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-029_Kanku_Dai.webp",
       "originalImageSha256": "f23a2ce265c7d4f5d64512194a3c007e33ab5b09d3e5e63052f7f27dd83b2128",
@@ -24303,13 +24318,13 @@
         "proposalStatus": "retune candidate",
         "reviewDisposition": "carry to playtest; not approved"
       },
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "c46707264ada1c157a6382f39c78c953a816abd8bd617ae54c2712c011a57b0e",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-KAT-CORE-029.png"
     },
     {
       "index": 165,
@@ -24354,7 +24369,7 @@
         ],
         "triggerLabel": "YELL",
         "limitLabel": "RETRIEVE ONE PARKED TOOL / PLAY 1 PER TURN",
-        "artFile": "ddb-kat-core-030__art-v1.png",
+        "artFile": "ddb-kat-core-030__art-v2.png",
         "artBrief": "Alice peers into an absurdly small lost-property drawer while a large ceremonial office helmet conceals an ordinary keyring. One recovered desk gadget glows only through warm paper color. Teal, rust, ivory fibers and soft shadows, no written labels.",
         "artCastIds": [
           "ILL-ALICE"
@@ -24458,7 +24473,12 @@
         "parentReviewPending": false,
         "reviewStatus": "Individually authored urgent snapshot; parent review pending",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed against Alice reference: adult angular face, white/iris eyes, curls and gi preserved in a puzzled complete kneel. One intact mustard desk gadget comes from a tiny lost-property drawer; a huge ivory/rust office helmet partly hides the two-key ring. Warm paper color without visible glow, no text or extra limbs.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-kat-core-030__art-v2.png"
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-030_Kata_of_the_Lost_Car_Keys.webp",
       "originalImageSha256": "634173b7634601abc57370a8ec0f3199633b5805fed6eb4480fdd41a62a83295",
@@ -24466,13 +24486,13 @@
       "newPng": "katas/output/rebuilt/DDB-KAT-CORE-030__where-did-i-park-my-gear__new.png",
       "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-030__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "8a8ce9b80922da6e094d18ebc164beecdec53b0600fba3216a0823b09a1b7bd5",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-KAT-CORE-030.png"
     },
     {
       "index": 166,
@@ -24517,7 +24537,7 @@
         ],
         "triggerLabel": "YELL",
         "limitLabel": "RECYCLE BEFORE THE SHUFFLE / PLAY 1 PER TURN",
-        "artFile": "ddb-kat-core-031__art-v1.png",
+        "artFile": "ddb-kat-core-031__art-v2.png",
         "artBrief": "Bob trades one crumpled Junk ball into a shredder, files one current sheet beneath a stack, and receives two clean sheets. Existing red, navy and ivory layers, teal felt and soft shadows; no payout coins or text.",
         "artCastIds": [
           "ILL-BOB"
@@ -24609,12 +24629,17 @@
           "Needs hand-or-discard Junk selection as a gated optional destruction cost."
         ],
         "artMode": "scene",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
         "parentReviewPending": false,
         "reviewStatus": "Individually authored urgent snapshot; parent review pending",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed against Bob: adult face/eyes, costume and kneeling anatomy preserved. One Junk ball is shredded, one current sheet is filed beneath the stack and exactly two fresh sheets wait separately. Functional small desk, matching tactile materials, clean alpha, no coins, words or extra limbs.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-kat-core-031__art-v2.png"
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-031_Kata_of_the_Unlearned_Bad_Habit.webp",
       "originalImageSha256": "5e24ac4351a93bc7060d91623fa9d162f341791abafcbed19eeb56d28f7a7ab2",
@@ -24645,13 +24670,13 @@
         "proposalStatus": "retune candidate",
         "reviewDisposition": "carry to playtest; not approved"
       },
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "cc2437db3adf023bbb0e8a72e52f23cea8148bfeb6f1ee983cd75200fb7bdc68",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-KAT-CORE-031.png"
     },
     {
       "index": 167,
@@ -24696,7 +24721,7 @@
         ],
         "triggerLabel": "YELL",
         "limitLabel": "INVITE HIGH; FILE LOW / PLAY 1 PER TURN",
-        "artFile": "ddb-kat-core-032__art-v1.png",
+        "artFile": "ddb-kat-core-032__art-v2.png",
         "artBrief": "Alice raises an oversized folder High and Bob lifts a High shield to follow it, exposing a low armor filing seam. Two fresh sheets appear beside the first exchange. Ivory, teal, red paper, felt depth; no lettering.",
         "artCastIds": [
           "ILL-ALICE",
@@ -24777,12 +24802,17 @@
           "Unverified schema extensions requiring explicit implementation and tests: choice.registerFiniteEffect; registerFiniteEffect."
         ],
         "artMode": "scene",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
         "parentReviewPending": false,
         "reviewStatus": "Individually authored urgent snapshot; parent review pending",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed against both approved identities: exactly Alice and Bob, two arms/two legs each, correct adult faces/iris eyes/costumes. Alice raises a High folder; Bob follows with a High shield, exposing the narrow Low paper-armor seam. Exactly two fresh sheets wait in the tray. No wound, extra figure, stage or lettering.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-kat-core-032__art-v2.png"
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-032_Kusanku.webp",
       "originalImageSha256": "efc9311514a1929dc6dbabefc4f2cb2dc58d246decada88b6f85bec6e3f612b4",
@@ -24790,13 +24820,13 @@
       "newPng": "katas/output/rebuilt/DDB-KAT-CORE-032__look-up-file-down__new.png",
       "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-032__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "db9844c89a90fde14d78a352a17493a71ea77847eb865bc6dc7c7143d4b985c1",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-KAT-CORE-032.png"
     },
     {
       "index": 168,
@@ -24841,7 +24871,7 @@
         ],
         "triggerLabel": "YELL",
         "limitLabel": "BUDGET ONE ZONE / PLAY 1 PER TURN",
-        "artFile": "ddb-kat-core-033__art-v1.png",
+        "artFile": "ddb-kat-core-033__art-v2.png",
         "artBrief": "A featureless form performs three measured foot placements along one raised paper ledger crease, moving three blank brass counting disks into a single channel. Ivory paper, teal felt, slate joints and heavy soft shadows, no lines of writing or numerals.",
         "artCastIds": [
           "ILL-FORM"
@@ -24940,7 +24970,12 @@
         "parentReviewPending": false,
         "reviewStatus": "Individually authored urgent snapshot; parent review pending",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed: exact adult faceless paper form with two real feet, three separate physical step markers on one narrow ledger crease and three blank brass disks entering a single channel. Upright posture and folded materials match, no numerals, ghost limbs, words or display platform.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-kat-core-033__art-v2.png"
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-033_Ledger_Line_Footwork.webp",
       "originalImageSha256": "03eef5718bfc9361d1b3b51ce15ba0abfc9ba78fa71ac48252f6abd619577e8f",
@@ -24948,13 +24983,13 @@
       "newPng": "katas/output/rebuilt/DDB-KAT-CORE-033__ledger-line-footwork__new.png",
       "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-033__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "07908ca481b991b466efdf42b7887bd4ad0bd8deee22c94ebfb56c5f79023cc9",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-KAT-CORE-033.png"
     },
     {
       "index": 169,
@@ -24998,7 +25033,7 @@
         ],
         "triggerLabel": "YELL",
         "limitLabel": "SAVE ONE MORE WINDOW / PLAY 1 PER TURN",
-        "artFile": "ddb-kat-core-034__art-v1.png",
+        "artFile": "ddb-kat-core-034__art-v2.png",
         "artBrief": "A chunky blank ivory monitor contains a physical paper carousel: two sheets emerge after a fresh hand packet, and exactly one returns to a top slot. Teal casing, rust knob, tactile paper and deep soft shadows; no UI or text.",
         "artCastIds": [],
         "decision": "Buy a larger next hand while controlling the following draw.",
@@ -25076,12 +25111,17 @@
           "Unverified schema extensions requiring explicit implementation and tests: choice.registerFiniteEffect; choice.selectCards; registerFiniteEffect; selectCards."
         ],
         "artMode": "object",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
         "parentReviewPending": false,
         "reviewStatus": "Individually authored urgent snapshot; parent review pending",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Viewed: object-only ivory/slate-teal monitor containing a physical folded-paper carousel, two separate extra output sheets, one sheet returning to the top slot and a separate fresh-hand packet. Rust physical knob, tactile layer shadows and clean alpha; no digital UI, people, text or broad stage.",
+        "artSource": "included image_gen reference edit",
+        "artVersion": "ddb-kat-core-034__art-v2.png"
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-034_Loading_Screen_Kata.webp",
       "originalImageSha256": "56f688bab42fdd6617235dca60f85cf040a7438fecdfa934b209d672bcbf2dac",
@@ -25089,13 +25129,13 @@
       "newPng": "katas/output/rebuilt/DDB-KAT-CORE-034__please-remain-on-this-screen__new.png",
       "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-034__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "0bdb1e93b69940465f976b3777faac2bc21b52bf2de919eb13ad6766fb262559",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-KAT-CORE-034.png"
     },
     {
       "index": 170,

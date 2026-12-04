@@ -2821,5 +2821,155 @@
       "height": 1288,
       "artHeight": 211.875
     }
+  },
+  "DDB-KAT-CORE-025": {
+    "fingerprint": "9974b0fb6e1d5fbe72a48dbb182b6efe979f7352829ca84fadcf7bd4474b9e61",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-025__first-drawer-best-drawer__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 211.875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-025__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 211.875
+    }
+  },
+  "DDB-KAT-CORE-026": {
+    "fingerprint": "3a1bad4266df9ec5bc14a4780edf09e3caeb24d2d23f25b1fadb3031b04da3ea",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-026__beginner-s-zoning-permit__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 201.859375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-026__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 201.859375
+    }
+  },
+  "DDB-KAT-CORE-027": {
+    "fingerprint": "e67e3c91a1fdd2f190c14b53399b1b868fa74ce1bcaf498c29cea23d46f6fb62",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-027__peaceful-retirement-of-the-fist__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 190.96875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-027__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 190.96875
+    }
+  },
+  "DDB-KAT-CORE-028": {
+    "fingerprint": "bb018c27c13b475fbb6ca905585574b0d3560d6575ed14837100ee88fd91466b",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-028__the-patient-in-tray__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 207.28125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-028__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 207.28125
+    }
+  },
+  "DDB-KAT-CORE-029": {
+    "fingerprint": "c46707264ada1c157a6382f39c78c953a816abd8bd617ae54c2712c011a57b0e",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-029__skylight-filing-method__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 211.875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-029__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 211.875
+    }
+  },
+  "DDB-KAT-CORE-030": {
+    "fingerprint": "8a8ce9b80922da6e094d18ebc164beecdec53b0600fba3216a0823b09a1b7bd5",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-030__where-did-i-park-my-gear__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 211.875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-030__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 211.875
+    }
+  },
+  "DDB-KAT-CORE-031": {
+    "fingerprint": "cc2437db3adf023bbb0e8a72e52f23cea8148bfeb6f1ee983cd75200fb7bdc68",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-031__bad-habit-buyback-scheme__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 211.875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-031__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 211.875
+    }
+  },
+  "DDB-KAT-CORE-032": {
+    "fingerprint": "db9844c89a90fde14d78a352a17493a71ea77847eb865bc6dc7c7143d4b985c1",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-032__look-up-file-down__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 197.265625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-032__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 197.265625
+    }
+  },
+  "DDB-KAT-CORE-033": {
+    "fingerprint": "07908ca481b991b466efdf42b7887bd4ad0bd8deee22c94ebfb56c5f79023cc9",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-033__ledger-line-footwork__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 207.28125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-033__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 207.28125
+    }
+  },
+  "DDB-KAT-CORE-034": {
+    "fingerprint": "0bdb1e93b69940465f976b3777faac2bc21b52bf2de919eb13ad6766fb262559",
+    "front": {
+      "file": "output/rebuilt/DDB-KAT-CORE-034__please-remain-on-this-screen__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-KAT-CORE-034__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
   }
 }

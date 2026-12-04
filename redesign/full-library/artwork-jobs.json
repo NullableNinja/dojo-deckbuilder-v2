@@ -2084,6 +2084,106 @@
       "retained": false
     },
     {
+      "catalogId": "DDB-KAT-CORE-025",
+      "name": "First Drawer, Best Drawer",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-025__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-025.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-025.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-025__first-drawer-best-drawer__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-026",
+      "name": "Beginner's Zoning Permit",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-026__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-026.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-026.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-026__beginner-s-zoning-permit__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-027",
+      "name": "Peaceful Retirement of the Fist",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-027__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-027.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-027.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-027__peaceful-retirement-of-the-fist__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-028",
+      "name": "The Patient In-Tray",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-028__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-028.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-028.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-028__the-patient-in-tray__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-029",
+      "name": "Skylight Filing Method",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-029__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-029.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-029.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-029__skylight-filing-method__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-030",
+      "name": "Where Did I Park My Gear?",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-030__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-030.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-030.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-030__where-did-i-park-my-gear__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-031",
+      "name": "Bad-Habit Buyback Scheme",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-031__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-031.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-031.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-031__bad-habit-buyback-scheme__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-032",
+      "name": "Look Up, File Down",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-032__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-032.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-032.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-032__look-up-file-down__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-033",
+      "name": "Ledger-Line Footwork",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-033__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-033.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-033.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-033__ledger-line-footwork__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-034",
+      "name": "Please Remain on This Screen",
+      "category": "Kata",
+      "source": "redesign/katas/art/ddb-kat-core-034__art-v2.png",
+      "output": "redesign/artwork/DDB-KAT-CORE-034.png",
+      "imageUrl": "/artwork/DDB-KAT-CORE-034.png",
+      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-034__please-remain-on-this-screen__new.png",
+      "retained": false
+    },
+    {
       "catalogId": "DDB-WPN-CORE-001",
       "name": "Desktop Guillotine",
       "category": "Weapon",

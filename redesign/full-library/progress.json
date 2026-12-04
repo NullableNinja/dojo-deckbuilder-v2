@@ -8,18 +8,8 @@
   "designedNonfighters": 605,
   "retainedFighters": 41,
   "remainingDesigns": 0,
-  "readyPngCards": 205,
+  "readyPngCards": 215,
   "pendingIllustrations": [
-    "DDB-KAT-CORE-025",
-    "DDB-KAT-CORE-026",
-    "DDB-KAT-CORE-027",
-    "DDB-KAT-CORE-028",
-    "DDB-KAT-CORE-029",
-    "DDB-KAT-CORE-030",
-    "DDB-KAT-CORE-031",
-    "DDB-KAT-CORE-032",
-    "DDB-KAT-CORE-033",
-    "DDB-KAT-CORE-034",
     "DDB-KAT-CORE-035",
     "DDB-KAT-CORE-036",
     "DDB-KAT-CORE-037",
@@ -480,8 +470,8 @@
       "expected": 68,
       "assetFolder": "katas",
       "designed": 68,
-      "artReady": 24,
-      "pngReady": 24
+      "artReady": 34,
+      "pngReady": 34
     },
     {
       "sourceCategory": "Weapon",

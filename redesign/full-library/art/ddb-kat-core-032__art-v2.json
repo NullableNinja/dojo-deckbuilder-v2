@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-KAT-CORE-032",
+  "file": "ddb-kat-core-032__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-ce38bb1c-fb8f-4c6c-842a-2924277409b5.png",
+  "prompt": "Use case: identity-preserve. A friendly practice scene with exactly TWO performers: Alice from reference1 and Bob from reference2. Preserve both exact adult identities/costumes; remove every old reference prop, including cooler and cups. Alice raises one oversized ivory office folder HIGH above her head with one hand while keeping her other hand in a low open practice guard. Bob follows that folder with one broad navy padded shield lifted high by his two hands, leaving a narrow open folded-paper seam in his LOWER navy shin guard clearly exposed. It is a gap between paper layers, not a body wound. Exactly two arms and two legs per performer, all feet visible, restrained focused expressions. TWO fresh ivory sheets sit in a tiny tan tray beside this high exchange. No other figure or dummy, no actual injury, no extra strikes or duplicated limbs. Keep exact approved angular adult faces/proportions, visible eye whites/irises, layered paper hair, folded gi costumes, tactile cut-paper/felt, muted ivory/teal/rust/navy colors and heavy localized soft shadows. Complete compact 4:3 transparent-alpha cutout. No broad mat/stage, room/backdrop, glow, lettering, numbers, arrows, UI/card frame, extra characters or limbs, chibi/toy anatomy or glossy plastic.",
+  "references": [
+    "redesign/full-library/art/ddb-kat-core-006__art-v2.png",
+    "redesign/prototype/art/cast/bob-master-v1.png"
+  ],
+  "generator": "included image_gen reference edit",
+  "inspection": "Viewed against both approved identities: exactly Alice and Bob, two arms/two legs each, correct adult faces/iris eyes/costumes. Alice raises a High folder; Bob follows with a High shield, exposing the narrow Low paper-armor seam. Exactly two fresh sheets wait in the tray. No wound, extra figure, stage or lettering."
+}

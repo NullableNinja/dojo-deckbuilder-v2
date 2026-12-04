@@ -8,9 +8,9 @@ The user explicitly authorized committing/pushing the assets and merging to prod
 ## Current verified checkpoint
 There are 646 complete written/native card records: 605 redesigned nonfighters, including 49 candidates, plus 41 retained fighters. No pending wording. The 26 workbook retunes overlap existing cards.
 
-205 current illustrations have matching card-front and comparison PNGs. All 83 Attacks, all 53 Defenses and the first 24 canonical Kata are illustrated. 441 art jobs remain, including 44 Kata. There are 208 normalized separate illustration PNGs; three are historical/revision-needed. Never count every saved image as current.
+215 current illustrations have matching card-front and comparison PNGs. All 83 Attacks, all 53 Defenses and the first 34 canonical Kata are illustrated. 431 art jobs remain, including 34 Kata. There are 218 normalized separate illustration PNGs; three are historical/revision-needed. Never count every saved image as current.
 
-This batch completed 21 Kata: CORE003,004,006 through024. Existing CORE001,002,005 were already illustrated. CORE025 and026 have inspected raw art-v2 PNGs/provenance saved but are deliberately not registered or included in the 205 count. Register and export those in the NEXT batch after this checkpoint is saved. No other included image-generation calls remain pending at the time this prompt is written.
+This batch completed 21 Kata: CORE003,004,006 through024. Existing CORE001,002,005 were already illustrated. The next batch completed CORE025 through034, adding ten more for215total. CORE035v3 and036v2 are inspected and saved but unregistered; register them only after the215checkpoint is saved. CORE035v2 is held for a disconnected-looking cabinet hand; v3 fixes the anatomy. Always read actual review-checks.json, art-queue.json and art-acceptance.json before choosing work; this checkpoint may be superseded.
 
 All 486 repository tests and the application build passed in this artwork round. The full art-only check preserves all646mechanical records and41fighters/82sourceimages. Native JSON compatibility and four browser layouts pass. Full redesigned-game implementation belongs to Claude; written procedure specs alone are not executable engine support.
 
@@ -117,4 +117,4 @@ Native image URLs are /artwork/<catalogId>.png; hosting must mount redesign/artw
 
 After a complete batch, update checkpoint counts and this prompt; package with combat-v3/package-review.py, CRC-check the ignored ZIP, and mirror it to the parent's redesign/downloads. Individual assets/JSON must be committed/pushed; ZIP is too large and remains Git-ignored. Save only owned artwork/review changes and preserve concurrent work.
 
-Next: finish saving the205checkpoint, then register/export inspected Kata025/026 and continue from027. The user expects ongoing work until blocked or usage runs out. Update the standalone continuation prompt every100–125fully completed cards after catch-up, and whenever priorities change. Do not infer new canon from the user's mention that canon work is coming.
+Next: save the215checkpoint, inspect/register CORE035/036 when complete, then continue from037. The205checkpoint is already committed/pushed to production main as b0040f6. The user expects ongoing work until blocked or usage runs out. Update the standalone continuation prompt every100–125fully completed cards after catch-up, and whenever priorities change. Do not infer new canon from the user's mention that canon work is coming.

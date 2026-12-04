@@ -1,0 +1,11 @@
+{
+  "catalogId": "DDB-KAT-CORE-027",
+  "file": "ddb-kat-core-027__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-28edd4f1-28b1-4cc1-ab31-1a942d992c13.png",
+  "prompt": "Use case: identity-preserve. Exact adult Bob, same angular face and iris/white eyes, brown hair, red/ivory/navy gi and gray shoes. Repose his crouch into a calm office retirement ritual: one hand feeds ONE folded rust-red blank practice card into the small navy paper shredder; his hands remain outside its slot. Remove the brush and old incoming Junk. The shredder wears a tiny folded ivory retirement-party hat, with one blank rust paper pompom. THREE clean ivory lesson sheets unfold upright in a tan in-tray. With his free hand Bob gently sweeps TWO narrow curled paper-edge tabs into a small out-pocket beside his shoes. No injuries, no other characters, exactly two arms/two legs, restrained contented expression. The absurd joke is paperwork receiving a retirement party. Match exact angular layered cut-paper/felt, muted ivory/teal/rust/navy palette, crisp tactile folds and heavy localized soft shadows. Complete compact 4:3 cutout on true transparent alpha. No broad mat/stage, room/backdrop, glow, text, labels, numbers, UI/card frame, extra people/limbs, chibi/toy anatomy or glossy plastic.",
+  "references": [
+    "redesign/full-library/art/ddb-kat-core-010__art-v2.png"
+  ],
+  "generator": "included image_gen reference edit",
+  "inspection": "Viewed against Bob/shredder reference: angular adult face/eyes, costume and full crouch anatomy match. One rust practice card is being permanently shredded; three fresh sheets stand ready; two paper-edge tabs are swept into the out-pocket. Tiny paper retirement-party hat supplies the card-specific joke. No injury, words, stage or extra limbs."
+}

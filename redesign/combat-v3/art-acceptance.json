@@ -757,6 +757,126 @@
       "inspection": "Viewed against Bob references: adult angular face, white/iris eyes, costume, polite bow and complete two-arm/two-leg anatomy preserved. Packet has two clean attachments; one crumpled attachment is offered to plain opposing paperwork, with a smooth replacement and unused rust folder separate. Matching layered style, clean alpha, no words, stage or extra figures.",
       "method": "included image_gen reference edit",
       "provenance": "redesign/full-library/art/ddb-kat-core-024__art-v1.json"
+    },
+    "DDB-KAT-CORE-025": {
+      "artFile": "ddb-kat-core-025__art-v2.png",
+      "modelArtIdentity": "045fb6add8e1da89ddc014411d627a19cf087cfba13d463c3ac63866e7bf0124",
+      "rawSha256": "4e4c1fc6ac424bb6cc4488e0ce61ceb62594a6a590d9fc77e6f0cc58b49448c8",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against Alice/cabinet reference: adult face/eyes, curls, costume and two-arm/two-leg low drawer-opening stance match. Five blank file shapes are visible with one selected; crumpled sheet is beneath the cabinet and one fresh replacement is in the side pocket. Matching paper/felt, transparent cutout, no words, stage or extra limbs.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-025__art-v2.json"
+    },
+    "DDB-KAT-CORE-026": {
+      "artFile": "ddb-kat-core-026__art-v2.png",
+      "modelArtIdentity": "674ade217a85683a1469daa4d18ffb216a61364f95ff9c36eac948f460d864a3",
+      "rawSha256": "d840ba75737e0f65f3ab9e0d85b5532057c08c37e3a12151d3c8ecc4aac0eb2c",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against approved faceless form and square dummy: adult folded-paper anatomy, blank form head and dummy identity preserved. Three physical zone tabs, one staple on the middle navy tab, one matching held sheet and two candidate sheets in the tray communicate zoning. Complete transparent composition, no writing or extra figures/limbs.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-026__art-v2.json"
+    },
+    "DDB-KAT-CORE-027": {
+      "artFile": "ddb-kat-core-027__art-v2.png",
+      "modelArtIdentity": "b99d672bf39004720e00e24156dd5761200d129f9a4e1f3315a0b134f0c522e5",
+      "rawSha256": "1e905f550c57e63ee5f97613f0383a49202e8610216521f599e34a7f8c1859fb",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against Bob/shredder reference: angular adult face/eyes, costume and full crouch anatomy match. One rust practice card is being permanently shredded; three fresh sheets stand ready; two paper-edge tabs are swept into the out-pocket. Tiny paper retirement-party hat supplies the card-specific joke. No injury, words, stage or extra limbs.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-027__art-v2.json"
+    },
+    "DDB-KAT-CORE-028": {
+      "artFile": "ddb-kat-core-028__art-v2.png",
+      "modelArtIdentity": "9c1ace394c807d419e1751a2947e046f60452ebf3950d8bf4bf90d997542738f",
+      "rawSha256": "6a84dc987d7e3f65c5afb6625f1a63dc01cb3086b257e3b766440c46e74a32f2",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed: exactly two face-down slate-backed reserved sheets wait in a private lower tan tray, separate from the fresh next-hand packet in a teal holder. A sealed folded Kata parcel/scroll rests behind the divider. Tactile object-only cutout, no people, writing or broad stage.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-028__art-v2.json"
+    },
+    "DDB-KAT-CORE-029": {
+      "artFile": "ddb-kat-core-029__art-v2.png",
+      "modelArtIdentity": "4655df3c8412c11633893177350a78dd9ba758206854cc7a196f297284a63478",
+      "rawSha256": "966b005cf870342bbc6c168b1ac121c98dca4807ca22a66936128ec6dea1b5e5",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed: same adult faceless ivory form and folded joints, two arms/two legs. Four folders are represented exactly: one held, one above the square skylight frame and two bottom-filed below a small flap. All solid shapes fit within the alpha canvas; no text, eyes, broad stage or extra limbs.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-029__art-v2.json"
+    },
+    "DDB-KAT-CORE-030": {
+      "artFile": "ddb-kat-core-030__art-v2.png",
+      "modelArtIdentity": "fb11d43a986b0649b63afe0b3ac90a9a7f2cfc33794021552c14da15614a7928",
+      "rawSha256": "2e6c02a2cb923325fe5d03f5e3eee3a8be6078f40ab7039dc005ee7628ba0a78",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against Alice reference: adult angular face, white/iris eyes, curls and gi preserved in a puzzled complete kneel. One intact mustard desk gadget comes from a tiny lost-property drawer; a huge ivory/rust office helmet partly hides the two-key ring. Warm paper color without visible glow, no text or extra limbs.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-030__art-v2.json"
+    },
+    "DDB-KAT-CORE-031": {
+      "artFile": "ddb-kat-core-031__art-v2.png",
+      "modelArtIdentity": "119ea3135123fa3e2cdefb86c9952c93244d3a9c4deee046db5b28fbad619f4c",
+      "rawSha256": "22dedb6700c0bea4bcfe5eb0635a96bb1ae8895fe8b0c6fc9fc20662a7bae101",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against Bob: adult face/eyes, costume and kneeling anatomy preserved. One Junk ball is shredded, one current sheet is filed beneath the stack and exactly two fresh sheets wait separately. Functional small desk, matching tactile materials, clean alpha, no coins, words or extra limbs.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-031__art-v2.json"
+    },
+    "DDB-KAT-CORE-032": {
+      "artFile": "ddb-kat-core-032__art-v2.png",
+      "modelArtIdentity": "bb2cd0f6bd37030051052fb3192ce4dec53b89142041d49cf07f89c2b38cac59",
+      "rawSha256": "598860ee821c899d24985641b3aedf274eaca4ff3b85bcb797a3f69416df8bfe",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed against both approved identities: exactly Alice and Bob, two arms/two legs each, correct adult faces/iris eyes/costumes. Alice raises a High folder; Bob follows with a High shield, exposing the narrow Low paper-armor seam. Exactly two fresh sheets wait in the tray. No wound, extra figure, stage or lettering.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-032__art-v2.json"
+    },
+    "DDB-KAT-CORE-033": {
+      "artFile": "ddb-kat-core-033__art-v2.png",
+      "modelArtIdentity": "701bf49f89a631506659568d9316e6f6e557123858902270ff1d08884ed579b4",
+      "rawSha256": "1f92dd72b3ed30528981c0e0b8f66afe5227a5ace8da998546c6fec24fb6b908",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed: exact adult faceless paper form with two real feet, three separate physical step markers on one narrow ledger crease and three blank brass disks entering a single channel. Upright posture and folded materials match, no numerals, ghost limbs, words or display platform.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-033__art-v2.json"
+    },
+    "DDB-KAT-CORE-034": {
+      "artFile": "ddb-kat-core-034__art-v2.png",
+      "modelArtIdentity": "ded2bf4d592a37f212734113ab70d84f0f6160cae8d579dae0e539128f49db18",
+      "rawSha256": "53fd18e83b10bc254305e467e40d09d6ad44b8279ad47f7e2d331ff5b76806c0",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Viewed: object-only ivory/slate-teal monitor containing a physical folded-paper carousel, two separate extra output sheets, one sheet returning to the top slot and a separate fresh-hand packet. Rust physical knob, tactile layer shadows and clean alpha; no digital UI, people, text or broad stage.",
+      "method": "included image_gen reference edit",
+      "provenance": "redesign/full-library/art/ddb-kat-core-034__art-v2.json"
     }
   },
   "rejectedStyleExamples": {

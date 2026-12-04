@@ -28,8 +28,8 @@
     "compiledRedesigns": 5,
     "unsupportedRedesigns": 589,
     "retainedCanonicalRuntimeRecords": 52,
-    "currentIllustrations": 205,
-    "matchingProposedPngs": 205,
+    "currentIllustrations": 215,
+    "matchingProposedPngs": 215,
     "fullDigitalPlaytestReady": false
   },
   "nextPriority": "Finish the remaining Kata illustrations, saving independent 1536x1152 RGBA art, matching fronts/comparisons and compatible JSON asset links. Preserve all existing gameplay fields and locked fighters.",
@@ -55,5 +55,10 @@
     "repository": "NullableNinja/dojo-deckbuilder-v2",
     "targetBranch": "main"
   },
-  "runtimeImplementationOwner": "Claude, as confirmed by the user on 2026-12-03"
+  "runtimeImplementationOwner": "Claude, as confirmed by the user on 2026-12-03",
+  "lastPublishedArtwork": {
+    "currentArt": 205,
+    "commit": "b0040f6dc22cd87793bc4d2c407aafd3414f7351",
+    "branch": "main"
+  }
 }

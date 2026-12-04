@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-KAT-CORE-035",
+  "file": "ddb-kat-core-035__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-25d7a5b2-d114-4451-aac1-39fe9d5be09c.png",
+  "prompt": "Use case: identity-preserve. Exact adult Alice, brown angular face, curls, teal/ivory gi, rust belt and gray shoes, in a balanced wide lost-property EXCHANGE stance. Remove cooler/cups and old trays. At a compact tan lost-property counter she places ONE intact clipped teal desk gadget into a small exchange cubby with one hand, while her other hand receives ONE intact long ivory rolled-paper tool staff with navy padded end caps from its upright storage slot. Show no broken parts, cracks, repairs or discarded scrap. Exactly two arms/two legs, complete feet and staff visible, restrained satisfied expression. The office counter is a necessary small prop, no room or other clerk. Exact approved angular adult faces/proportions, iris-and-white eyes, layered paper hair and gi costumes; tactile cut-paper/felt, muted ivory/teal/rust/navy, crisp folds, heavy localized soft shadows. Complete compact 4:3 transparent-alpha cutout. No broad decorative mat/stage, backdrop, glow, text, numbers, arrows, UI/card frame, extra people/limbs, chibi/toy anatomy or glossy plastic.",
+  "references": [
+    "redesign/full-library/art/ddb-kat-core-006__art-v2.png"
+  ],
+  "generator": "included image_gen reference edit",
+  "inspection": "Held: secondary hand appears to emerge from the cabinet without a clear sleeve/arm connection. Actual sampled alpha is opaque, so this is not invisible RGB data. Superseded by the connected-arm v3 correction.",
+  "publicationGate": "Wait until the active 215-card export checkpoint finishes before registering."
+}

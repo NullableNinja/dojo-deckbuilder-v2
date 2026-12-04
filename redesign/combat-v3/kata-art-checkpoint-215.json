@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-03",
+  "currentIllustrations": 215,
+  "matchingFronts": 215,
+  "normalizedFiles": 218,
+  "newKataThisBatch": 10,
+  "kataComplete": 34,
+  "kataTotal": 68,
+  "remainingArt": 431,
+  "cardRecords": 646,
+  "repositoryTests": {
+    "passed": 486,
+    "failed": 0
+  },
+  "applicationBuildPassed": true,
+  "mechanicsUnchanged": 646,
+  "fighterLock": {
+    "fighters": 41,
+    "assets": 82
+  },
+  "runtimeOwner": "Claude",
+  "pendingArt": [
+    "DDB-KAT-CORE-035",
+    "DDB-KAT-CORE-036"
+  ]
+}

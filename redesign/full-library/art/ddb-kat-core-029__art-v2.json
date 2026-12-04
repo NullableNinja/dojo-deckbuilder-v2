@@ -1,0 +1,11 @@
+{
+  "catalogId": "DDB-KAT-CORE-029",
+  "file": "ddb-kat-core-029__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-864a2559-d205-4cde-9229-0db333fc9bb7.png",
+  "prompt": "Use case: identity-preserve. Exact anonymous faceless ivory paper form from the reference, preserving its blank oval head, adult body, angular ivory gi and teal/rust joints. Replace old tray and floating pages with a skylight filing trick. One arm raises a square empty ivory skylight window FRAME above its upward-tilted blank head; the other hand receives ONE descending blank ivory folder. ONE other blank folder waits above the skylight; TWO more slide below a hinged flap on a tiny teal sorting box at the form's foot, visibly bottom-filed. Exactly FOUR folders total: one held, one high, two low. Remove all old props. Two arms/two legs, complete shoes visible, no eyes or face, no real sky or wall. Match the approved angular adult cut-paper/felt style, muted ivory/teal/rust/navy palette, tactile crisp folds and heavy localized soft shadows. Complete compact 4:3 cutout on transparent alpha. No broad floor/mat/stage, room/backdrop, glow, labels, letters, numbers, arrows, UI/card frame, extra figures or limbs, chibi/toy proportions or glossy plastic.",
+  "references": [
+    "redesign/full-library/art/ddb-kat-core-016__art-v1.png"
+  ],
+  "generator": "included image_gen reference edit",
+  "inspection": "Viewed: same adult faceless ivory form and folded joints, two arms/two legs. Four folders are represented exactly: one held, one above the square skylight frame and two bottom-filed below a small flap. All solid shapes fit within the alpha canvas; no text, eyes, broad stage or extra limbs."
+}

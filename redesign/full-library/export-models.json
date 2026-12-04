@@ -58848,7 +58848,7 @@
       ],
       "triggerLabel": "YELL",
       "limitLabel": "SORT THE DRAWER; FILE THE JUNK / PLAY 1 PER TURN",
-      "artFile": "ddb-kat-core-025__art-v1.png",
+      "artFile": "ddb-kat-core-025__art-v2.png",
       "artBrief": "Alice performs a forceful low drawer-opening stance; five distinct blank file shapes fan from the drawer, one selected cleanly and one crumpled sheet tucked under the cabinet. Teal cabinet, ivory papers, rust sash, deep tactile shadows, no labels.",
       "artCastIds": [
         "ILL-ALICE"
@@ -58954,7 +58954,12 @@
       "parentReviewPending": false,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed against Alice/cabinet reference: adult face/eyes, curls, costume and two-arm/two-leg low drawer-opening stance match. Five blank file shapes are visible with one selected; crumpled sheet is beneath the cabinet and one fresh replacement is in the side pocket. Matching paper/felt, transparent cutout, no words, stage or extra limbs.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-025__art-v2.png"
     },
     {
       "id": "PF-K026",
@@ -58979,7 +58984,7 @@
       ],
       "triggerLabel": "YELL",
       "limitLabel": "NAME ONE LEGAL ROUTE / PLAY 1 PER TURN",
-      "artFile": "ddb-kat-core-026__art-v1.png",
+      "artFile": "ddb-kat-core-026__art-v2.png",
       "artBrief": "Keep the anonymous form and dummy zoning lesson; show one removable staple fastening the selected zone tab, and one matching Attack form taken from a three-sheet tray.",
       "artCastIds": [
         "ILL-FORM",
@@ -59078,12 +59083,17 @@
         "Unverified schema extensions requiring explicit implementation and tests: inspect selection/filter/remainder continuation."
       ],
       "artMode": "instruction",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
       "parentReviewPending": false,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed against approved faceless form and square dummy: adult folded-paper anatomy, blank form head and dummy identity preserved. Three physical zone tabs, one staple on the middle navy tab, one matching held sheet and two candidate sheets in the tray communicate zoning. Complete transparent composition, no writing or extra figures/limbs.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-026__art-v2.png"
     },
     {
       "id": "PF-K027",
@@ -59108,7 +59118,7 @@
       ],
       "triggerLabel": "YELL",
       "limitLabel": "RETIRE ONE ATTACK / PLAY 1 PER TURN",
-      "artFile": "ddb-kat-core-027__art-v1.png",
+      "artFile": "ddb-kat-core-027__art-v2.png",
       "artBrief": "Bob permanently retires one padded Attack cue into a small shredder while three clean lesson sheets unfold. Two sharp paper-edge tabs are safely swept from his mat. Red, navy, ivory and felt depth; no injury or text.",
       "artCastIds": [
         "ILL-BOB"
@@ -59205,12 +59215,17 @@
         "Paper Cut"
       ],
       "artMode": "scene",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
       "parentReviewPending": false,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed against Bob/shredder reference: angular adult face/eyes, costume and full crouch anatomy match. One rust practice card is being permanently shredded; three fresh sheets stand ready; two paper-edge tabs are swept into the out-pocket. Tiny paper retirement-party hat supplies the card-specific joke. No injury, words, stage or extra limbs.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-027__art-v2.png"
     },
     {
       "id": "PF-K028",
@@ -59234,7 +59249,7 @@
       ],
       "triggerLabel": "YELL",
       "limitLabel": "KEEP TOMORROW'S PACKET / PLAY 1 PER TURN",
-      "artFile": "ddb-kat-core-028__art-v1.png",
+      "artFile": "ddb-kat-core-028__art-v2.png",
       "artBrief": "Two blank sheets wait face down in a private lower in-tray beside a separate fresh next-hand stack. One closed Kata scroll rests beyond reach until cleanup. Ivory paper, teal felt, rust dividers and heavy soft shadows; no letters.",
       "artCastIds": [],
       "decision": "Carry exact Attack or Defense pieces into the next hand without drawing them again.",
@@ -59329,12 +59344,17 @@
         "Unverified schema extensions requiring explicit implementation and tests: choice.registerFiniteEffect; choice.reserveHandCards; choice.restrictActions; choice.returnBoundCards; registerFiniteEffect; reserveHandCards; restrictActions; returnBoundCards."
       ],
       "artMode": "object",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
       "parentReviewPending": false,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed: exactly two face-down slate-backed reserved sheets wait in a private lower tan tray, separate from the fresh next-hand packet in a teal holder. A sealed folded Kata parcel/scroll rests behind the divider. Tactile object-only cutout, no people, writing or broad stage.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-028__art-v2.png"
     },
     {
       "id": "PF-K029",
@@ -59358,7 +59378,7 @@
       ],
       "triggerLabel": "YELL",
       "limitLabel": "SELECT AND ORDER / PLAY 1 PER TURN",
-      "artFile": "ddb-kat-core-029__art-v1.png",
+      "artFile": "ddb-kat-core-029__art-v2.png",
       "artBrief": "An anonymous paper form raises a square skylight cutout over four floating blank folders; one descends into its hand while two pass below a floor flap. Clear upward-looking pose, ivory and slate joints, teal felt and heavy soft shadows, no writing.",
       "artCastIds": [
         "ILL-FORM"
@@ -59437,7 +59457,12 @@
       "parentReviewPending": false,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed: same adult faceless ivory form and folded joints, two arms/two legs. Four folders are represented exactly: one held, one above the square skylight frame and two bottom-filed below a small flap. All solid shapes fit within the alpha canvas; no text, eyes, broad stage or extra limbs.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-029__art-v2.png"
     },
     {
       "id": "PF-K030",
@@ -59462,7 +59487,7 @@
       ],
       "triggerLabel": "YELL",
       "limitLabel": "RETRIEVE ONE PARKED TOOL / PLAY 1 PER TURN",
-      "artFile": "ddb-kat-core-030__art-v1.png",
+      "artFile": "ddb-kat-core-030__art-v2.png",
       "artBrief": "Alice peers into an absurdly small lost-property drawer while a large ceremonial office helmet conceals an ordinary keyring. One recovered desk gadget glows only through warm paper color. Teal, rust, ivory fibers and soft shadows, no written labels.",
       "artCastIds": [
         "ILL-ALICE"
@@ -59566,7 +59591,12 @@
       "parentReviewPending": false,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed against Alice reference: adult angular face, white/iris eyes, curls and gi preserved in a puzzled complete kneel. One intact mustard desk gadget comes from a tiny lost-property drawer; a huge ivory/rust office helmet partly hides the two-key ring. Warm paper color without visible glow, no text or extra limbs.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-030__art-v2.png"
     },
     {
       "id": "PF-K031",
@@ -59591,7 +59621,7 @@
       ],
       "triggerLabel": "YELL",
       "limitLabel": "RECYCLE BEFORE THE SHUFFLE / PLAY 1 PER TURN",
-      "artFile": "ddb-kat-core-031__art-v1.png",
+      "artFile": "ddb-kat-core-031__art-v2.png",
       "artBrief": "Bob trades one crumpled Junk ball into a shredder, files one current sheet beneath a stack, and receives two clean sheets. Existing red, navy and ivory layers, teal felt and soft shadows; no payout coins or text.",
       "artCastIds": [
         "ILL-BOB"
@@ -59683,12 +59713,17 @@
         "Needs hand-or-discard Junk selection as a gated optional destruction cost."
       ],
       "artMode": "scene",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
       "parentReviewPending": false,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed against Bob: adult face/eyes, costume and kneeling anatomy preserved. One Junk ball is shredded, one current sheet is filed beneath the stack and exactly two fresh sheets wait separately. Functional small desk, matching tactile materials, clean alpha, no coins, words or extra limbs.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-031__art-v2.png"
     },
     {
       "id": "PF-K032",
@@ -59713,7 +59748,7 @@
       ],
       "triggerLabel": "YELL",
       "limitLabel": "INVITE HIGH; FILE LOW / PLAY 1 PER TURN",
-      "artFile": "ddb-kat-core-032__art-v1.png",
+      "artFile": "ddb-kat-core-032__art-v2.png",
       "artBrief": "Alice raises an oversized folder High and Bob lifts a High shield to follow it, exposing a low armor filing seam. Two fresh sheets appear beside the first exchange. Ivory, teal, red paper, felt depth; no lettering.",
       "artCastIds": [
         "ILL-ALICE",
@@ -59794,12 +59829,17 @@
         "Unverified schema extensions requiring explicit implementation and tests: choice.registerFiniteEffect; registerFiniteEffect."
       ],
       "artMode": "scene",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
       "parentReviewPending": false,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed against both approved identities: exactly Alice and Bob, two arms/two legs each, correct adult faces/iris eyes/costumes. Alice raises a High folder; Bob follows with a High shield, exposing the narrow Low paper-armor seam. Exactly two fresh sheets wait in the tray. No wound, extra figure, stage or lettering.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-032__art-v2.png"
     },
     {
       "id": "PF-K033",
@@ -59824,7 +59864,7 @@
       ],
       "triggerLabel": "YELL",
       "limitLabel": "BUDGET ONE ZONE / PLAY 1 PER TURN",
-      "artFile": "ddb-kat-core-033__art-v1.png",
+      "artFile": "ddb-kat-core-033__art-v2.png",
       "artBrief": "A featureless form performs three measured foot placements along one raised paper ledger crease, moving three blank brass counting disks into a single channel. Ivory paper, teal felt, slate joints and heavy soft shadows, no lines of writing or numerals.",
       "artCastIds": [
         "ILL-FORM"
@@ -59923,7 +59963,12 @@
       "parentReviewPending": false,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed: exact adult faceless paper form with two real feet, three separate physical step markers on one narrow ledger crease and three blank brass disks entering a single channel. Upright posture and folded materials match, no numerals, ghost limbs, words or display platform.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-033__art-v2.png"
     },
     {
       "id": "PF-K034",
@@ -59947,7 +59992,7 @@
       ],
       "triggerLabel": "YELL",
       "limitLabel": "SAVE ONE MORE WINDOW / PLAY 1 PER TURN",
-      "artFile": "ddb-kat-core-034__art-v1.png",
+      "artFile": "ddb-kat-core-034__art-v2.png",
       "artBrief": "A chunky blank ivory monitor contains a physical paper carousel: two sheets emerge after a fresh hand packet, and exactly one returns to a top slot. Teal casing, rust knob, tactile paper and deep soft shadows; no UI or text.",
       "artCastIds": [],
       "decision": "Buy a larger next hand while controlling the following draw.",
@@ -60025,12 +60070,17 @@
         "Unverified schema extensions requiring explicit implementation and tests: choice.registerFiniteEffect; choice.selectCards; registerFiniteEffect; selectCards."
       ],
       "artMode": "object",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
       "parentReviewPending": false,
       "reviewStatus": "Individually authored urgent snapshot; parent review pending",
       "identityFooter": "COMBAT V3 PROPOSAL",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artReused": false,
+      "approvedPrototype": false,
+      "artAcceptance": "Viewed: object-only ivory/slate-teal monitor containing a physical folded-paper carousel, two separate extra output sheets, one sheet returning to the top slot and a separate fresh-hand packet. Rust physical knob, tactile layer shadows and clean alpha; no digital UI, people, text or broad stage.",
+      "artSource": "included image_gen reference edit",
+      "artVersion": "ddb-kat-core-034__art-v2.png"
     },
     {
       "id": "PF-K035",

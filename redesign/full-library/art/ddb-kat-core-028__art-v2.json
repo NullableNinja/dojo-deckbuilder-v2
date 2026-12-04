@@ -1,0 +1,11 @@
+{
+  "catalogId": "DDB-KAT-CORE-028",
+  "file": "ddb-kat-core-028__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-e964f5ac-6bc5-4860-af41-781259d4e20c.png",
+  "prompt": "Use case: style-transfer. OBJECT-ONLY still life, The Patient In-Tray. Use the reference only for exact ivory/slate-teal/rust cut-paper materials and shadow depth; remove manual, laminate sleeve, shield pages and old props. Two separate blank ivory sheets wait FACE DOWN, their quiet blank slate-colored backs outward, in a private lower tan in-tray with a raised privacy lip. Beside them is a separate fresh next-hand packet of ivory sheets in an upright teal tray; make the two reserved sheets clearly distinct from the fresh packet. One closed ivory Kata scroll with a simple rust clasp rests beyond a small tan divider, out of reach until cleanup. No people, faces, hands, weapons, writing, arrows or printed symbols. A small patient office filing arrangement with exactly two reserved sheets and a separate packet. Match exact angular layered cut-paper/felt, muted ivory/teal/rust/navy palette, crisp tactile folds and heavy localized soft shadows. Complete compact 4:3 cutout on true transparent alpha. No broad mat/stage, room/backdrop, glow, text, labels, numbers, UI/card frame, extra people/limbs, chibi/toy anatomy or glossy plastic.",
+  "references": [
+    "redesign/full-library/art/ddb-kat-core-020__art-v1.png"
+  ],
+  "generator": "included image_gen reference edit",
+  "inspection": "Viewed: exactly two face-down slate-backed reserved sheets wait in a private lower tan tray, separate from the fresh next-hand packet in a teal holder. A sealed folded Kata parcel/scroll rests behind the divider. Tactile object-only cutout, no people, writing or broad stage."
+}

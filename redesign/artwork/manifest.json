@@ -19688,7 +19688,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-021__fast-lane-slow-paperwork__new.png",
         "catalogId": "DDB-KAT-CORE-021",
         "category": "Kata",
         "imageUrl": "/artwork/DDB-KAT-CORE-021.png",
@@ -19775,7 +19775,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-022__form-27b-replace-the-problem__new.png",
         "catalogId": "DDB-KAT-CORE-022",
         "category": "Kata",
         "imageUrl": "/artwork/DDB-KAT-CORE-022.png",
@@ -19862,7 +19862,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-023__form-82-c-scheduled-escalation__new.png",
         "catalogId": "DDB-KAT-CORE-023",
         "category": "Kata",
         "imageUrl": "/artwork/DDB-KAT-CORE-023.png",
@@ -19949,7 +19949,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-024__apology-with-attachments__new.png",
         "catalogId": "DDB-KAT-CORE-024",
         "category": "Kata",
         "imageUrl": "/artwork/DDB-KAT-CORE-024.png",
@@ -19987,6 +19987,876 @@
       "sourceMode": "RGBA",
       "sourcePixelSha256": "ef8580b26bbf98a4f6d1b8cbc8cc9b16bba1e772add9be98d60e3f54e4ceb292",
       "sourceSha256": "2e1fee002601ae318d2cba93d6bc1deb9c67db221f487f6668dda2733ed626e2",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-KAT-CORE-025",
+      "category": "Kata",
+      "contentBounds": [
+        63,
+        57,
+        1468,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-KAT-CORE-025.png",
+      "name": "First Drawer, Best Drawer",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-KAT-CORE-025.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "281b4d4ab8ee966a92c1f8275135e7a5981c3d18375c02454db7401ff7e2711d",
+      "outputSha256": "81ac122dd809afdea0a5d01ef04ce697bb73cc1e4b72865c1fda71bd5b734a48",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-KAT-CORE-025",
+        "category": "Kata",
+        "imageUrl": "/artwork/DDB-KAT-CORE-025.png",
+        "name": "First Drawer, Best Drawer",
+        "output": "redesign/artwork/DDB-KAT-CORE-025.png",
+        "retained": false,
+        "source": "redesign/katas/art/ddb-kat-core-025__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:4e4c1fc6ac424bb6cc4488e0ce61ceb62594a6a590d9fc77e6f0cc58b49448c8",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/katas/art/ddb-kat-core-025__art-v2.png",
+      "sourceContentBounds": [
+        19,
+        24,
+        1424,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "568b1623d8fc932a8b2cb4504bdd5f4282df6d20a29f22714cb89702c7999bd1",
+      "sourceSha256": "4e4c1fc6ac424bb6cc4488e0ce61ceb62594a6a590d9fc77e6f0cc58b49448c8",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-KAT-CORE-026",
+      "category": "Kata",
+      "contentBounds": [
+        44,
+        42,
+        1476,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-KAT-CORE-026.png",
+      "name": "Beginner's Zoning Permit",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-KAT-CORE-026.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "971b752bd63c7387d5aa0dae8811cbaed59a51d40b40285d90c4626ccbb1c411",
+      "outputSha256": "21c7df4fa8344b1f9dba8de9aad2b629ced96ae1fb2b0a08206c149c622b5bbf",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-KAT-CORE-026",
+        "category": "Kata",
+        "imageUrl": "/artwork/DDB-KAT-CORE-026.png",
+        "name": "Beginner's Zoning Permit",
+        "output": "redesign/artwork/DDB-KAT-CORE-026.png",
+        "retained": false,
+        "source": "redesign/katas/art/ddb-kat-core-026__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:d840ba75737e0f65f3ab9e0d85b5532057c08c37e3a12151d3c8ecc4aac0eb2c",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/katas/art/ddb-kat-core-026__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        9,
+        1432,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "f4605629cccbcbcbaf719a3461a47b24b3c540b43802b7d8a331517bcf030a0c",
+      "sourceSha256": "d840ba75737e0f65f3ab9e0d85b5532057c08c37e3a12151d3c8ecc4aac0eb2c",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-KAT-CORE-027",
+      "category": "Kata",
+      "contentBounds": [
+        77,
+        33,
+        1476,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-KAT-CORE-027.png",
+      "name": "Peaceful Retirement of the Fist",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-KAT-CORE-027.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "3f68f359e13149f1eb05b60ab17afa3e0b0917b08483eb02247bef6a23bccf76",
+      "outputSha256": "0dc97ee6d564ae352701040e29a3830979e58ea437c44e9b6c2c5c742424096f",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-KAT-CORE-027",
+        "category": "Kata",
+        "imageUrl": "/artwork/DDB-KAT-CORE-027.png",
+        "name": "Peaceful Retirement of the Fist",
+        "output": "redesign/artwork/DDB-KAT-CORE-027.png",
+        "retained": false,
+        "source": "redesign/katas/art/ddb-kat-core-027__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:1e905f550c57e63ee5f97613f0383a49202e8610216521f599e34a7f8c1859fb",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/katas/art/ddb-kat-core-027__art-v2.png",
+      "sourceContentBounds": [
+        33,
+        0,
+        1432,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "6f7c006da00429a8dccc1bae9f99aaac5402d3961aeba79b9bcb6cd4f9b70f07",
+      "sourceSha256": "1e905f550c57e63ee5f97613f0383a49202e8610216521f599e34a7f8c1859fb",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-KAT-CORE-028",
+      "category": "Kata",
+      "contentBounds": [
+        44,
+        72,
+        1479,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-KAT-CORE-028.png",
+      "name": "The Patient In-Tray",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-KAT-CORE-028.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "1b8c9c4bc6073c9a79fd9a70e6abd70d90478b67335338fcc15a479d40c47503",
+      "outputSha256": "a8fbe5f8741cc740daee4f3fd590a50b5638666ef9e3268fb54a5e1d015685e5",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-KAT-CORE-028",
+        "category": "Kata",
+        "imageUrl": "/artwork/DDB-KAT-CORE-028.png",
+        "name": "The Patient In-Tray",
+        "output": "redesign/artwork/DDB-KAT-CORE-028.png",
+        "retained": false,
+        "source": "redesign/katas/art/ddb-kat-core-028__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:6a84dc987d7e3f65c5afb6625f1a63dc01cb3086b257e3b766440c46e74a32f2",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/katas/art/ddb-kat-core-028__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        39,
+        1435,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "794230ddb201de054c27a6e86920e86907aacdb05db954ad0ccc2c3585e6daac",
+      "sourceSha256": "6a84dc987d7e3f65c5afb6625f1a63dc01cb3086b257e3b766440c46e74a32f2",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-KAT-CORE-029",
+      "category": "Kata",
+      "contentBounds": [
+        85,
+        33,
+        1472,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-KAT-CORE-029.png",
+      "name": "Skylight Filing Method",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-KAT-CORE-029.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "3aeb679098c171c45a69085776c2041822e569edb060d5dd669219f55b6649f5",
+      "outputSha256": "5ff1c84f603afd6e5c6af594c4187e9d8a84b9fae7c670e2d686f791cd488429",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-KAT-CORE-029",
+        "category": "Kata",
+        "imageUrl": "/artwork/DDB-KAT-CORE-029.png",
+        "name": "Skylight Filing Method",
+        "output": "redesign/artwork/DDB-KAT-CORE-029.png",
+        "retained": false,
+        "source": "redesign/katas/art/ddb-kat-core-029__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:966b005cf870342bbc6c168b1ac121c98dca4807ca22a66936128ec6dea1b5e5",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/katas/art/ddb-kat-core-029__art-v2.png",
+      "sourceContentBounds": [
+        41,
+        0,
+        1428,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "a79cfa8852bcfad4a19e5b6328d301ab42e1ca6b843a23cc84f304cf10fb8d26",
+      "sourceSha256": "966b005cf870342bbc6c168b1ac121c98dca4807ca22a66936128ec6dea1b5e5",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-KAT-CORE-030",
+      "category": "Kata",
+      "contentBounds": [
+        44,
+        44,
+        1491,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-KAT-CORE-030.png",
+      "name": "Where Did I Park My Gear?",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-KAT-CORE-030.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "8f8440d2bc936137fb862f2f17b16c91fdf78e42b56775d3aa4d189723798d6b",
+      "outputSha256": "00bab63c992ee64d09da570ffb4d6d1873a655da7ff6d375730acaffbb6f7882",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-KAT-CORE-030",
+        "category": "Kata",
+        "imageUrl": "/artwork/DDB-KAT-CORE-030.png",
+        "name": "Where Did I Park My Gear?",
+        "output": "redesign/artwork/DDB-KAT-CORE-030.png",
+        "retained": false,
+        "source": "redesign/katas/art/ddb-kat-core-030__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:2e6c02a2cb923325fe5d03f5e3eee3a8be6078f40ab7039dc005ee7628ba0a78",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/katas/art/ddb-kat-core-030__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        11,
+        1447,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "0b28261b2f0a1e1381712064d8673c6eda1a0251dfa19c0fde96cccd38eb58b7",
+      "sourceSha256": "2e6c02a2cb923325fe5d03f5e3eee3a8be6078f40ab7039dc005ee7628ba0a78",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-KAT-CORE-031",
+      "category": "Kata",
+      "contentBounds": [
+        44,
+        33,
+        1466,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-KAT-CORE-031.png",
+      "name": "Bad-Habit Buyback Scheme",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-KAT-CORE-031.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "90dbbb5f9b5ac066e4c1dfee2dbea4dd3023d8aaa7ecde0821a5a12b95030e70",
+      "outputSha256": "e3e535d8696818a7698a578c07e95c8052ebd11c2855c1038634f70c0d4b7492",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-KAT-CORE-031",
+        "category": "Kata",
+        "imageUrl": "/artwork/DDB-KAT-CORE-031.png",
+        "name": "Bad-Habit Buyback Scheme",
+        "output": "redesign/artwork/DDB-KAT-CORE-031.png",
+        "retained": false,
+        "source": "redesign/katas/art/ddb-kat-core-031__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:22dedb6700c0bea4bcfe5eb0635a96bb1ae8895fe8b0c6fc9fc20662a7bae101",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/katas/art/ddb-kat-core-031__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        0,
+        1422,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "17d3afb8aecef610fbe1748b94daf326f02a6392fe965631961f9eda5caa6fc6",
+      "sourceSha256": "22dedb6700c0bea4bcfe5eb0635a96bb1ae8895fe8b0c6fc9fc20662a7bae101",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-KAT-CORE-032",
+      "category": "Kata",
+      "contentBounds": [
+        44,
+        46,
+        1486,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-KAT-CORE-032.png",
+      "name": "Look Up, File Down",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-KAT-CORE-032.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "7c67104344dbdd43e3e0d50eb991fddb3be31537ce1f28f2363d9bab2d4d81d2",
+      "outputSha256": "9cccaec7a8954ad3c8626b3a0f0e64cac7c6d667536be1fcb9bee0bc866e4f94",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-KAT-CORE-032",
+        "category": "Kata",
+        "imageUrl": "/artwork/DDB-KAT-CORE-032.png",
+        "name": "Look Up, File Down",
+        "output": "redesign/artwork/DDB-KAT-CORE-032.png",
+        "retained": false,
+        "source": "redesign/katas/art/ddb-kat-core-032__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:598860ee821c899d24985641b3aedf274eaca4ff3b85bcb797a3f69416df8bfe",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/katas/art/ddb-kat-core-032__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        13,
+        1442,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "f780875df40a05cf10ac656590a2a140b5ef53fd10077a5a250a1c3cbfa9e5dc",
+      "sourceSha256": "598860ee821c899d24985641b3aedf274eaca4ff3b85bcb797a3f69416df8bfe",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-KAT-CORE-033",
+      "category": "Kata",
+      "contentBounds": [
+        44,
+        42,
+        1492,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-KAT-CORE-033.png",
+      "name": "Ledger-Line Footwork",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-KAT-CORE-033.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "62e4bf22ad85ba2fe065c67800acd69a4bc63806835ffd2333876e3c8510fe34",
+      "outputSha256": "b9a5b20fa4055a48041b88c43b0924a3ff3555c0ad3d07341427787b53dfbe2d",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-KAT-CORE-033",
+        "category": "Kata",
+        "imageUrl": "/artwork/DDB-KAT-CORE-033.png",
+        "name": "Ledger-Line Footwork",
+        "output": "redesign/artwork/DDB-KAT-CORE-033.png",
+        "retained": false,
+        "source": "redesign/katas/art/ddb-kat-core-033__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:1f92dd72b3ed30528981c0e0b8f66afe5227a5ace8da998546c6fec24fb6b908",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/katas/art/ddb-kat-core-033__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        9,
+        1448,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "f56d80c71bc993eb0aed468a5b96020f09ec63532e656e02656ffe53aed98374",
+      "sourceSha256": "1f92dd72b3ed30528981c0e0b8f66afe5227a5ace8da998546c6fec24fb6b908",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-KAT-CORE-034",
+      "category": "Kata",
+      "contentBounds": [
+        44,
+        41,
+        1474,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-KAT-CORE-034.png",
+      "name": "Please Remain on This Screen",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-KAT-CORE-034.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "17da5f74cbd16c20e9142dce44552cd8d05175ab5d445294001f30d7d78f4825",
+      "outputSha256": "0b66fedacec687fdb2054bf01eb906bb78446e29e3b8454d4c12898c2fbd234c",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-KAT-CORE-034",
+        "category": "Kata",
+        "imageUrl": "/artwork/DDB-KAT-CORE-034.png",
+        "name": "Please Remain on This Screen",
+        "output": "redesign/artwork/DDB-KAT-CORE-034.png",
+        "retained": false,
+        "source": "redesign/katas/art/ddb-kat-core-034__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:53fd18e83b10bc254305e467e40d09d6ad44b8279ad47f7e2d331ff5b76806c0",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/katas/art/ddb-kat-core-034__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        8,
+        1430,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "d03815efdfca0b26b228061c7caf6b25775aa0b17eaeba405ba17e1ffdba4971",
+      "sourceSha256": "53fd18e83b10bc254305e467e40d09d6ad44b8279ad47f7e2d331ff5b76806c0",
       "sourceUnchanged": true,
       "upscaled": false
     },
@@ -20080,7 +20950,7 @@
       "upscaled": false
     }
   ],
-  "availableCount": 208,
+  "availableCount": 218,
   "canvas": {
     "background": "transparent",
     "backgroundRgba": [
@@ -20098,9 +20968,9 @@
   "contract": "redesign/full-library/artwork-contract.json",
   "contractSha256": "cfbe7fd60bd622089c76c4b31279c952cfc33a15d153060ac43abd9f3f4a6999",
   "downsampledCount": 1,
-  "exportedCount": 208,
+  "exportedCount": 218,
   "input": "redesign/full-library/artwork-jobs.json",
-  "inputSha256": "a035b55d49289592e8950131f09793ae1c5175e3926b8aa80c099201aa90f639",
+  "inputSha256": "c4b881b47981011af486ef37d94b77c217ebc2e1c06282d30b30cd6c629c9ca8",
   "kind": "independent-illustration-export",
   "missing": [],
   "missingCount": 0,
@@ -23916,6 +24786,34 @@
       "unchanged": true
     },
     {
+      "bytes": 1841303,
+      "catalogIds": [
+        "DDB-KAT-CORE-027"
+      ],
+      "contentBounds": [
+        33,
+        0,
+        1432,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:1e905f550c57e63ee5f97613f0383a49202e8610216521f599e34a7f8c1859fb",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/katas/art/ddb-kat-core-027__art-v2.png"
+      ],
+      "pixelSha256": "6f7c006da00429a8dccc1bae9f99aaac5402d3961aeba79b9bcb6cd4f9b70f07",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "1e905f550c57e63ee5f97613f0383a49202e8610216521f599e34a7f8c1859fb",
+      "unchanged": true
+    },
+    {
       "bytes": 38338,
       "catalogIds": [
         "DDB-CHR-CORE-022"
@@ -23941,6 +24839,34 @@
         "upstream-native"
       ],
       "sha256": "1ea69135b358a543bb0a359a32adcab4438b46e9d667f4ddfbe5c613ce58ad41",
+      "unchanged": true
+    },
+    {
+      "bytes": 912141,
+      "catalogIds": [
+        "DDB-KAT-CORE-033"
+      ],
+      "contentBounds": [
+        0,
+        9,
+        1448,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:1f92dd72b3ed30528981c0e0b8f66afe5227a5ace8da998546c6fec24fb6b908",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/katas/art/ddb-kat-core-033__art-v2.png"
+      ],
+      "pixelSha256": "f56d80c71bc993eb0aed468a5b96020f09ec63532e656e02656ffe53aed98374",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "1f92dd72b3ed30528981c0e0b8f66afe5227a5ace8da998546c6fec24fb6b908",
       "unchanged": true
     },
     {
@@ -24027,6 +24953,34 @@
         "selected-native"
       ],
       "sha256": "22ddb4d8d9f23a8ee9f0dd2948bbdaf5c5f3438496a2236aaec6094f696a3d27",
+      "unchanged": true
+    },
+    {
+      "bytes": 1875861,
+      "catalogIds": [
+        "DDB-KAT-CORE-031"
+      ],
+      "contentBounds": [
+        0,
+        0,
+        1422,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:22dedb6700c0bea4bcfe5eb0635a96bb1ae8895fe8b0c6fc9fc20662a7bae101",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/katas/art/ddb-kat-core-031__art-v2.png"
+      ],
+      "pixelSha256": "17d3afb8aecef610fbe1748b94daf326f02a6392fe965631961f9eda5caa6fc6",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "22dedb6700c0bea4bcfe5eb0635a96bb1ae8895fe8b0c6fc9fc20662a7bae101",
       "unchanged": true
     },
     {
@@ -24283,6 +25237,34 @@
         "upstream-native"
       ],
       "sha256": "2e258c8cd36a53f5a42f4268f510d5c4fb2ea36b04c3abebdad3a4eefdd04a48",
+      "unchanged": true
+    },
+    {
+      "bytes": 2010891,
+      "catalogIds": [
+        "DDB-KAT-CORE-030"
+      ],
+      "contentBounds": [
+        0,
+        11,
+        1447,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:2e6c02a2cb923325fe5d03f5e3eee3a8be6078f40ab7039dc005ee7628ba0a78",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/katas/art/ddb-kat-core-030__art-v2.png"
+      ],
+      "pixelSha256": "0b28261b2f0a1e1381712064d8673c6eda1a0251dfa19c0fde96cccd38eb58b7",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "2e6c02a2cb923325fe5d03f5e3eee3a8be6078f40ab7039dc005ee7628ba0a78",
       "unchanged": true
     },
     {
@@ -25148,6 +26130,34 @@
       "unchanged": true
     },
     {
+      "bytes": 2016558,
+      "catalogIds": [
+        "DDB-KAT-CORE-025"
+      ],
+      "contentBounds": [
+        19,
+        24,
+        1424,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:4e4c1fc6ac424bb6cc4488e0ce61ceb62594a6a590d9fc77e6f0cc58b49448c8",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/katas/art/ddb-kat-core-025__art-v2.png"
+      ],
+      "pixelSha256": "568b1623d8fc932a8b2cb4504bdd5f4282df6d20a29f22714cb89702c7999bd1",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "4e4c1fc6ac424bb6cc4488e0ce61ceb62594a6a590d9fc77e6f0cc58b49448c8",
+      "unchanged": true
+    },
+    {
       "bytes": 634904,
       "catalogIds": [
         "DDB-CHR-CORE-037"
@@ -25346,6 +26356,34 @@
       "unchanged": true
     },
     {
+      "bytes": 1445484,
+      "catalogIds": [
+        "DDB-KAT-CORE-034"
+      ],
+      "contentBounds": [
+        0,
+        8,
+        1430,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:53fd18e83b10bc254305e467e40d09d6ad44b8279ad47f7e2d331ff5b76806c0",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/katas/art/ddb-kat-core-034__art-v2.png"
+      ],
+      "pixelSha256": "d03815efdfca0b26b228061c7caf6b25775aa0b17eaeba405ba17e1ffdba4971",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "53fd18e83b10bc254305e467e40d09d6ad44b8279ad47f7e2d331ff5b76806c0",
+      "unchanged": true
+    },
+    {
       "bytes": 1857393,
       "catalogIds": [
         "DDB-ATK-CORE-010"
@@ -25485,6 +26523,34 @@
         "selected-native"
       ],
       "sha256": "56bf885be1a69999fb9d1471427d76c905b3197082b3d6ceb4bee09b06cf67e3",
+      "unchanged": true
+    },
+    {
+      "bytes": 1762312,
+      "catalogIds": [
+        "DDB-KAT-CORE-032"
+      ],
+      "contentBounds": [
+        0,
+        13,
+        1442,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:598860ee821c899d24985641b3aedf274eaca4ff3b85bcb797a3f69416df8bfe",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/katas/art/ddb-kat-core-032__art-v2.png"
+      ],
+      "pixelSha256": "f780875df40a05cf10ac656590a2a140b5ef53fd10077a5a250a1c3cbfa9e5dc",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "598860ee821c899d24985641b3aedf274eaca4ff3b85bcb797a3f69416df8bfe",
       "unchanged": true
     },
     {
@@ -25921,6 +26987,34 @@
         "upstream-native"
       ],
       "sha256": "69cda9507cf918628dd8c76c696397b504d9dcac9381a8098bcd24b4c419b0fc",
+      "unchanged": true
+    },
+    {
+      "bytes": 2368271,
+      "catalogIds": [
+        "DDB-KAT-CORE-028"
+      ],
+      "contentBounds": [
+        0,
+        39,
+        1435,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:6a84dc987d7e3f65c5afb6625f1a63dc01cb3086b257e3b766440c46e74a32f2",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/katas/art/ddb-kat-core-028__art-v2.png"
+      ],
+      "pixelSha256": "794230ddb201de054c27a6e86920e86907aacdb05db954ad0ccc2c3585e6daac",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "6a84dc987d7e3f65c5afb6625f1a63dc01cb3086b257e3b766440c46e74a32f2",
       "unchanged": true
     },
     {
@@ -27301,6 +28395,34 @@
         "upstream-native"
       ],
       "sha256": "9640fd2365ead31bdac9052100025253f2cbd91c9635af7d7e2315323a529080",
+      "unchanged": true
+    },
+    {
+      "bytes": 984984,
+      "catalogIds": [
+        "DDB-KAT-CORE-029"
+      ],
+      "contentBounds": [
+        41,
+        0,
+        1428,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:966b005cf870342bbc6c168b1ac121c98dca4807ca22a66936128ec6dea1b5e5",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/katas/art/ddb-kat-core-029__art-v2.png"
+      ],
+      "pixelSha256": "a79cfa8852bcfad4a19e5b6328d301ab42e1ca6b843a23cc84f304cf10fb8d26",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "966b005cf870342bbc6c168b1ac121c98dca4807ca22a66936128ec6dea1b5e5",
       "unchanged": true
     },
     {
@@ -29094,6 +30216,34 @@
       "unchanged": true
     },
     {
+      "bytes": 1573923,
+      "catalogIds": [
+        "DDB-KAT-CORE-026"
+      ],
+      "contentBounds": [
+        0,
+        9,
+        1432,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:d840ba75737e0f65f3ab9e0d85b5532057c08c37e3a12151d3c8ecc4aac0eb2c",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/katas/art/ddb-kat-core-026__art-v2.png"
+      ],
+      "pixelSha256": "f4605629cccbcbcbaf719a3461a47b24b3c540b43802b7d8a331517bcf030a0c",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "d840ba75737e0f65f3ab9e0d85b5532057c08c37e3a12151d3c8ecc4aac0eb2c",
+      "unchanged": true
+    },
+    {
       "bytes": 501250,
       "catalogIds": [
         "DDB-CHR-CORE-032"
@@ -30263,6 +31413,6 @@
     "pillow": "13.0.0",
     "zlib": "1.3.2"
   },
-  "totalJobs": 208,
-  "unresizedCount": 207
+  "totalJobs": 218,
+  "unresizedCount": 217
 }
