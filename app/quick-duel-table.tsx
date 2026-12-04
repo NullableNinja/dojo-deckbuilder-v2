@@ -42,7 +42,7 @@ import { commentaryEnabled } from "./local-toggle";
 import { OrientationCoach, OrientationDiploma, useOrientation } from "./orientation-coach";
 import { playFoleyCues, setFoleySettings, useFoleySettings } from "./paper-foley";
 import { CardPicture, isDigitalCard, DockButton, useHpTrail, type DeskView, type Vfx, type VfxKind, NativeCardArt, OpponentRing, dockButtons, dockExtras, PHASE_WORD, PREVIEW_ICON, SeatContext, StatGlyph, actionHint, answerHint, bossTitle, cardKind, coachLine, dockLabel, handHeading, healthTier, hpBand, hpMood, hpText, previewClass, previewSentence, primaryAction, useSeats, zoneText, type MatCard } from "./mat-parts";
-import { PhoneMat, usePhoneMat, type PhoneMatProps } from "./phone-mat";
+import { PhoneDesk, PhoneMat, usePhoneMat, type PhoneDeskProps, type PhoneMatProps } from "./phone-mat";
 import "./quick-duel-hand.css";
 import "./hp-bar.css";
 import "./ffa-ring.css";
@@ -346,6 +346,25 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   const dockState = { game, phase, human, legal, selected, selectedUse, handChoice, takeTheHit: previews.takeTheHit, act, choose, deskAct, commit: commitHandCard, deselect: () => setSelectedId(null), openDesk: (view: "market" | "belt") => setDeskView((current) => current ?? view), stripeHeal: () => stripeStatus(game, human, true).healHp, findCard: (id: string) => findInstance(game, id) };
   const buttons = dockButtons(dockState);
   const extras = dockExtras(dockState);
+  /** The Ascend desk as the phone shows it; the Combo and Belt steps are the table's own stations. */
+  const phoneDeskProps = (view: DeskView): PhoneDeskProps => {
+    const promote = phase === "player-ascend" ? legal.find((action) => action.type === "promote") : undefined;
+    const recover = phase === "player-ascend" ? legal.find((action) => action.type === "recover-training-stripe") : undefined;
+    const req = beltRequirements(game, human);
+    const live = game.activePlayer === HUMAN && game.phase === "Ascend";
+    return {
+      view, live, focus: human.focus,
+      market: game.market.map((card) => ({ card, price: game.purchaseCost(human, card), buy: legal.find((action) => action.type === "purchase" && action.cardId === card.instanceId) ?? null })),
+      combo: <ComboStation game={game} offer={human.comboOffered as MatCard | null} learn={legal.find((action) => action.type === "learn-combo")} decline={legal.find((action) => action.type === "decline-combo")} onAct={deskAct} onInspect={setInspected} />,
+      belt: <BeltCheck game={game} seat={human} req={req} live={live} promote={promote} recover={recover} onAct={deskAct} />,
+      comboNote: human.comboOffered ? "offer waiting" : "no offer",
+      beltNote: req.ready ? "promote now" : recover ? "heal ready" : "requirements",
+      promote: promote && req.next ? { label: `Promote to ${req.next.name} Belt →`, open: () => setDeskView("belt") } : null,
+      onView: setDeskView, onBuy: deskAct, onInspect: setInspected,
+      onFinish: pass && phase === "player-ascend" ? () => { setDeskView(null); act(pass); } : null,
+      onClose: () => setDeskView(null),
+    };
+  };
   const phoneProps: PhoneMatProps = {
     game, me: human, them: computer, phase, over, still: reducedMotion,
     names: { me: agentName, meKicker: friendly ? undefined : wornTitle !== "Field Agent" ? wornTitle : undefined, them: computer.isBoss ? "Boss" : opponentTitle ?? (crowd ? "Target" : "Computer"), themKicker: opponentTitle ? "Opponent" : undefined },
@@ -409,7 +428,8 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     </footer>
     </>}
 
-    {deskView && <AscendDesk game={game} view={deskView} legal={legal} note={lesson ? <OrientationCoach key={lesson.id} inline lesson={lesson} progress={orientation.progress} onDismiss={() => orientation.dismiss(lesson.id)} onSkip={orientation.skip} /> : null} onView={setDeskView} onAct={deskAct} onInspect={setInspected} onClose={() => setDeskView(null)} onFinish={pass && phase === "player-ascend" ? () => act(pass) : null} />}
+    {deskView && phone && <PhoneDesk {...phoneDeskProps(deskView)} />}
+    {deskView && !phone && <AscendDesk game={game} view={deskView} legal={legal} note={lesson ? <OrientationCoach key={lesson.id} inline lesson={lesson} progress={orientation.progress} onDismiss={() => orientation.dismiss(lesson.id)} onSkip={orientation.skip} /> : null} onView={setDeskView} onAct={deskAct} onInspect={setInspected} onClose={() => setDeskView(null)} onFinish={pass && phase === "player-ascend" ? () => act(pass) : null} />}
     {equipChoices && <div className="qd-choice" role="presentation"><section className="qd-choice__sheet tone-action" role="dialog" aria-modal="true" aria-labelledby="equip-choice-title" aria-describedby="equip-choice-prompt">
       <header className="qd-choice__head"><div><span className="qd-choice__eyebrow">Two Hands, no more</span><h2 id="equip-choice-title">Make room for {findInstance(game, equipChoices[0].cardId!)?.name}</h2><p id="equip-choice-prompt">Your Hands are full. Equipping this Weapon discards {equipChoices.length > 1 ? "the Weapon you choose" : "the Weapon below"} first.</p></div></header>
       <div className="qd-choice__options has-cards">{equipChoices.map((action, index) => { const replaced = (action.replaceCardIds ?? []).map((id) => findInstance(game, id)).filter(Boolean) as MatCard[]; return <button type="button" className="is-card" autoFocus={index === 0} key={(action.replaceCardIds ?? []).join("+") || index} onClick={() => { setEquipChoices(null); act(action); }}>

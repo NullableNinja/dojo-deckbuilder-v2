@@ -9,7 +9,7 @@
 // The table (app/quick-duel-table.tsx) owns the session and every decision; this file is only a layout.
 // Designed from how phone card games handle a hand (docs/phone-mat.md): cards big enough to hit, the legal ones
 // raised and lit, a read step before a play so a card is never played by accident, and the clash in the middle.
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { artistUrl, fighterIllustrationUrl, hasLocationBackdrop, locationBackdropUrl, presentationSlug } from "./card-art";
 import type { EngineCard } from "./clash-engine.ts";
 import type { EngineAction, EngineGame, EnginePending, EngineSeat } from "./engine-session.ts";
@@ -442,5 +442,64 @@ function PhoneMenu({ open, onClose, desk, loadout, log, exit, tableLayout, sound
         <button type="button" className="button ghost pm-leave" onClick={then(exit)}>Leave the mat</button>
       </footer>
     </div>
+  </dialog>;
+}
+
+// ---------- Ascend desk (phones) ----------
+
+export type PhoneDeskProps = {
+  view: DeskView;
+  live: boolean;
+  focus: number;
+  market: { card: EngineCard; price: number; buy: EngineAction | null }[];
+  combo: ReactNode;
+  belt: ReactNode;
+  comboNote: string;
+  beltNote: string;
+  promote: { label: string; open: () => void } | null;
+  onView: (view: DeskView) => void;
+  onBuy: (action: EngineAction) => void;
+  onInspect: (card: MatCard) => void;
+  onFinish: (() => void) | null;
+  onClose: () => void;
+};
+
+const DESK_TABS: { view: DeskView; label: string }[] = [{ view: "market", label: "Buy" }, { view: "combo", label: "Combo" }, { view: "belt", label: "Belt" }];
+
+/**
+ * The Ascend desk on a phone: your Focus pinned at the top (it updates as you buy), the three steps as tabs, the
+ * Market as a grid of digital cards with their price and a Buy button, and Finish pinned to the thumb zone.
+ */
+export function PhoneDesk({ view, live, focus, market, combo, belt, comboNote, beltNote, promote, onView, onBuy, onInspect, onFinish, onClose }: PhoneDeskProps) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = ref.current;
+    if (dialog && typeof dialog.showModal === "function" && !dialog.open) dialog.showModal();
+  }, []);
+  const inReach = market.filter((entry) => entry.buy).length;
+  const notes: Record<DeskView, string> = { market: inReach ? `${inReach} in reach` : "none in reach", combo: comboNote, belt: beltNote };
+  return <dialog ref={ref} className="pm-desk" aria-labelledby="pm-desk-title" onClose={onClose} onCancel={(event) => { event.preventDefault(); onClose(); }}>
+    <header className="pm-desk-head">
+      <div><span className="eyebrow">{live ? "Ascend" : "Look only"}</span><h2 id="pm-desk-title">{view === "market" ? "Market" : view === "combo" ? "Combo docket" : "Belt check"}</h2></div>
+      <b className="pm-desk-focus" aria-live="polite" aria-label={`${focus} Focus to spend`}><StatGlyph stat="FP" /><span>{focus}</span><small>FOCUS</small></b>
+      <button type="button" className="pm-icon pm-desk-close" onClick={onClose} aria-label="Close the Ascend desk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+    </header>
+    <nav className="pm-desk-tabs" aria-label="Ascend steps">{DESK_TABS.map((tab) => <button type="button" key={tab.view} aria-current={view === tab.view ? "step" : undefined} onClick={() => onView(tab.view)}><b>{tab.label}</b><small>{notes[tab.view]}</small></button>)}</nav>
+    <div className="pm-desk-body">
+      {view === "market" && <ul className="pm-desk-market" aria-label="Market">
+        {market.map(({ card, price, buy }) => <li key={card.instanceId} className={buy ? "is-affordable" : ""}>
+          <button type="button" className="pm-desk-card" onClick={() => onInspect(card as MatCard)} aria-label={`Read ${card.name}`}><CardPicture card={card} /></button>
+          <button type="button" className="pm-desk-buy" disabled={!buy || !live} onClick={() => buy && onBuy(buy)} aria-label={buy ? `Buy ${card.name} for ${price} Focus` : `${card.name} costs ${price} Focus`}>
+            {!live ? <>Costs <span>{price}</span></> : buy ? <>Buy <span>{price}</span></> : price > focus ? <>Need <span>{price - focus}</span> more</> : <>Costs <span>{price}</span></>}
+          </button>
+        </li>)}
+      </ul>}
+      {view === "combo" && <div className="pm-desk-station">{combo}</div>}
+      {view === "belt" && <div className="pm-desk-station">{belt}</div>}
+    </div>
+    {onFinish && <footer className="pm-desk-foot">
+      {promote && view !== "belt" && <button type="button" className="pm-desk-promote" onClick={promote.open}>{promote.label}</button>}
+      <button type="button" className={`pm-desk-finish${promote ? " is-quiet" : ""}`} onClick={onFinish}>{promote ? "Finish without promoting" : "Finish turn → Hide"}</button>
+    </footer>}
   </dialog>;
 }
