@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 217,
-    "blocked": 372,
+    "runs": 230,
+    "blocked": 359,
     "unprogrammed": 16,
     "locked": 41
   },
   "byType": {
     "Attack": {
       "total": 87,
-      "runs": 51,
-      "blocked": 36,
+      "runs": 57,
+      "blocked": 30,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -65,22 +65,22 @@
     },
     "Consumable": {
       "total": 71,
-      "runs": 46,
-      "blocked": 25,
+      "runs": 48,
+      "blocked": 23,
       "unprogrammed": 0,
       "locked": 0
     },
     "Defense": {
       "total": 57,
-      "runs": 42,
-      "blocked": 15,
+      "runs": 44,
+      "blocked": 13,
       "unprogrammed": 0,
       "locked": 0
     },
     "Armor": {
       "total": 49,
-      "runs": 10,
-      "blocked": 39,
+      "runs": 11,
+      "blocked": 38,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -121,8 +121,8 @@
     },
     "Weapon": {
       "total": 69,
-      "runs": 29,
-      "blocked": 40,
+      "runs": 31,
+      "blocked": 38,
       "unprogrammed": 0,
       "locked": 0
     }
@@ -237,10 +237,6 @@
       "cardsBlocked": 5
     },
     {
-      "piece": "handler paperfu.afterCurrentStrike",
-      "cardsBlocked": 5
-    },
-    {
       "piece": "inspect remainder \"deckTopControllerOrder\"",
       "cardsBlocked": 5
     },
@@ -287,6 +283,10 @@
     {
       "piece": "condition eventIsAttackConsumingSourceBossGuard",
       "cardsBlocked": 3
+    },
+    {
+      "piece": "procedure armNextBossAttackPower",
+      "cardsBlocked": 3
     }
   ],
   "unlockOrder": [
@@ -326,267 +326,267 @@
       "runnableAfter": 15
     },
     {
-      "piece": "handler paperfu.afterCurrentStrike",
+      "piece": "condition targetControllerHandSizeAtDeclaration",
       "finishes": 1,
       "runnableAfter": 16
     },
     {
-      "piece": "condition tempoSpentOnSource",
+      "piece": "handler paperfu.afterNextAttackFirstStrikeThisYell",
       "finishes": 1,
       "runnableAfter": 17
     },
     {
-      "piece": "condition targetControllerHandSizeAtDeclaration",
+      "piece": "grantFlow option scope, sharedFirstFlowDrawPerTurn",
       "finishes": 1,
       "runnableAfter": 18
     },
     {
-      "piece": "handler paperfu.afterNextAttackFirstStrikeThisYell",
+      "piece": "cost choice",
       "finishes": 1,
       "runnableAfter": 19
     },
     {
-      "piece": "grantFlow option scope, sharedFirstFlowDrawPerTurn",
+      "piece": "resolver resubmitStrike",
       "finishes": 1,
       "runnableAfter": 20
     },
     {
-      "piece": "cost choice",
+      "piece": "resolver selectedArmorOnly",
       "finishes": 1,
       "runnableAfter": 21
     },
     {
-      "piece": "resolver resubmitStrike",
+      "piece": "resolver copyEarlierAttackBaseAndZone",
       "finishes": 1,
       "runnableAfter": 22
     },
     {
-      "piece": "resolver selectedArmorOnly",
+      "piece": "resolver returnEnablingDefense",
       "finishes": 1,
       "runnableAfter": 23
     },
     {
-      "piece": "resolver copyEarlierAttackBaseAndZone",
+      "piece": "resolver otherOpposingActiveFighters",
       "finishes": 1,
       "runnableAfter": 24
     },
     {
-      "piece": "resolver returnEnablingDefense",
+      "piece": "resolver replaceNormalTempoBonus",
       "finishes": 1,
       "runnableAfter": 25
     },
     {
-      "piece": "resolver otherOpposingActiveFighters",
+      "piece": "resolver postReactionZoneChange",
       "finishes": 1,
       "runnableAfter": 26
     },
     {
-      "piece": "resolver characterDefenseOnly",
+      "piece": "resolver sceneChangeAfterCombat",
       "finishes": 1,
       "runnableAfter": 27
     },
     {
-      "piece": "resolver replaceNormalTempoBonus",
+      "piece": "resolver opponentRevealOrHeadPierce",
       "finishes": 1,
       "runnableAfter": 28
     },
     {
-      "piece": "resolver postReactionZoneChange",
+      "piece": "resolver bounceEquippedGear",
       "finishes": 1,
       "runnableAfter": 29
     },
     {
-      "piece": "resolver sceneChangeAfterCombat",
+      "piece": "resolver moveSourceAfterCombat",
       "finishes": 1,
       "runnableAfter": 30
     },
     {
-      "piece": "resolver opponentRevealOrHeadPierce",
+      "piece": "resolver clarificationRevealFork",
       "finishes": 1,
       "runnableAfter": 31
     },
     {
-      "piece": "resolver bounceEquippedGear",
+      "piece": "resolver reverseCharacterContribution",
       "finishes": 1,
       "runnableAfter": 32
     },
     {
-      "piece": "resolver entireHand",
+      "piece": "resolver exchangeDeckTopAndHand",
       "finishes": 1,
       "runnableAfter": 33
     },
     {
-      "piece": "resolver moveSourceAfterCombat",
+      "piece": "resolver postReactionChangeOrder",
       "finishes": 1,
       "runnableAfter": 34
     },
     {
-      "piece": "resolver clarificationRevealFork",
+      "piece": "resolver millAndCountTypes",
       "finishes": 1,
       "runnableAfter": 35
     },
     {
-      "piece": "resolver reverseCharacterContribution",
+      "piece": "resolver threeZoneStrikeSchedule",
       "finishes": 1,
       "runnableAfter": 36
     },
     {
-      "piece": "resolver exchangeDeckTopAndHand",
+      "piece": "resolver replaceArmorZones",
       "finishes": 1,
       "runnableAfter": 37
     },
     {
-      "piece": "condition defenderSpentTempoOnThisStrike",
+      "piece": "procedure ignoreGuardComponent",
       "finishes": 1,
       "runnableAfter": 38
     },
     {
-      "piece": "resolver postReactionChangeOrder",
+      "piece": "condition targetTempoUsed",
       "finishes": 1,
       "runnableAfter": 39
     },
     {
-      "piece": "resolver millAndCountTypes",
+      "piece": "procedure revealAndDiscardRecordedDefenderHandCard",
       "finishes": 1,
       "runnableAfter": 40
     },
     {
-      "piece": "resolver threeZoneStrikeSchedule",
+      "piece": "condition targetControllerInitiateBegunThisRound",
       "finishes": 1,
       "runnableAfter": 41
     },
     {
-      "piece": "resolver replaceArmorZones",
+      "piece": "procedure preventNextVoluntaryInitiateTagByRecordedFighter",
       "finishes": 1,
       "runnableAfter": 42
     },
     {
-      "piece": "procedure ignoreGuardComponent",
+      "piece": "condition previousBossAttackDeclaredZoneThisBossTurn",
       "finishes": 1,
       "runnableAfter": 43
     },
     {
-      "piece": "condition targetTempoUsed",
+      "piece": "procedure directHPToOtherActivePlayerFighters",
       "finishes": 1,
       "runnableAfter": 44
     },
     {
-      "piece": "procedure revealAndDiscardRecordedDefenderHandCard",
+      "piece": "procedure drawForRecordedDefendingController",
       "finishes": 1,
       "runnableAfter": 45
     },
     {
-      "piece": "condition targetControllerInitiateBegunThisRound",
+      "piece": "resolver coffeeDebt",
       "finishes": 1,
       "runnableAfter": 46
     },
     {
-      "piece": "procedure preventNextVoluntaryInitiateTagByRecordedFighter",
+      "piece": "resolver markEquipmentForNextHit",
       "finishes": 1,
       "runnableAfter": 47
     },
     {
-      "piece": "condition previousBossAttackDeclaredZoneThisBossTurn",
+      "piece": "resolver triplicateCopies",
       "finishes": 1,
       "runnableAfter": 48
     },
     {
-      "piece": "procedure directHPToOtherActivePlayerFighters",
+      "piece": "resolver normalReversalAnyZone",
       "finishes": 1,
       "runnableAfter": 49
     },
     {
-      "piece": "procedure drawForRecordedDefendingController",
+      "piece": "resolver normalReversalFromDiscard",
       "finishes": 1,
       "runnableAfter": 50
     },
     {
-      "piece": "resolver coffeeDebt",
+      "piece": "resolver reserveCardsForGuard",
       "finishes": 1,
       "runnableAfter": 51
     },
     {
-      "piece": "resolver markEquipmentForNextHit",
+      "piece": "resolver revealMatchingCostForGuard",
       "finishes": 1,
       "runnableAfter": 52
     },
     {
-      "piece": "resolver triplicateCopies",
+      "piece": "resolver normalReversalCopyPrintedPower",
       "finishes": 1,
       "runnableAfter": 53
     },
     {
-      "piece": "resolver normalReversalAnyZone",
+      "piece": "resolver guardFromFreeHands",
       "finishes": 1,
       "runnableAfter": 54
     },
     {
-      "piece": "resolver normalReversalFromDiscard",
+      "piece": "resolver reserveWitnessAgainstNextAttack",
       "finishes": 1,
       "runnableAfter": 55
     },
     {
-      "piece": "resolver reserveCardsForGuard",
+      "piece": "resolver v3.ignoreNegativeDefenseGuardModifiers",
       "finishes": 1,
       "runnableAfter": 56
     },
     {
-      "piece": "resolver normalReversalCopyPrintedPower",
+      "piece": "resolver v3.preventFirstBoundStatusApplication",
       "finishes": 1,
       "runnableAfter": 57
     },
     {
-      "piece": "resolver guardFromFreeHands",
+      "piece": "choice kind ignoreSpecificArmorContribution",
       "finishes": 1,
       "runnableAfter": 58
     },
     {
-      "piece": "resolver reserveWitnessAgainstNextAttack",
+      "piece": "choice kind storeCardUnderSource",
       "finishes": 1,
       "runnableAfter": 59
     },
     {
-      "piece": "resolver v3.ignoreNegativeDefenseGuardModifiers",
+      "piece": "choice kind chooseCardType",
       "finishes": 1,
       "runnableAfter": 60
     },
     {
-      "piece": "resolver v3.preventFirstBoundStatusApplication",
+      "piece": "registerFiniteEffect event afterPlayedDefenseBlocks",
       "finishes": 1,
       "runnableAfter": 61
     },
     {
-      "piece": "choice kind ignoreSpecificArmorContribution",
+      "piece": "choice kind improveSharedComboMarketAttempt",
       "finishes": 1,
       "runnableAfter": 62
     },
     {
-      "piece": "choice kind storeCardUnderSource",
+      "piece": "choice kind prepareTwoAttackZoneSequence",
       "finishes": 1,
       "runnableAfter": 63
     },
     {
-      "piece": "choice kind chooseCardType",
+      "piece": "inspect option zone, optional, destinations, private, oncePerAttackCardNotStrike",
       "finishes": 1,
       "runnableAfter": 64
     },
     {
-      "piece": "registerFiniteEffect event afterPlayedDefenseBlocks",
+      "piece": "procedure breathingDrillNextAttack",
       "finishes": 1,
       "runnableAfter": 65
     },
     {
-      "piece": "choice kind improveSharedComboMarketAttempt",
+      "piece": "procedure centerGuardNextMidAttackPower",
       "finishes": 1,
       "runnableAfter": 66
     },
     {
-      "piece": "choice kind prepareTwoAttackZoneSequence",
+      "piece": "handler paperfu.nextAttackArmorTransform",
       "finishes": 1,
       "runnableAfter": 67
     },
     {
-      "piece": "inspect option zone, optional, destinations, private, oncePerAttackCardNotStrike",
+      "piece": "optionalCostedUse option paymentExcludesEventCard, validateTargetsBeforePayment",
       "finishes": 1,
       "runnableAfter": 68
     }
@@ -2321,10 +2321,8 @@
       "catalogId": "DDB-ATK-CORE-015",
       "name": "Discount Dim Mak",
       "type": "Attack",
-      "status": "blocked",
-      "blockers": [
-        "resolver characterDefenseOnly"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
@@ -2430,7 +2428,6 @@
       "type": "Attack",
       "status": "blocked",
       "blockers": [
-        "condition tempoSpentOnSource",
         "resolver replaceNormalTempoBonus"
       ],
       "needs": {
@@ -2746,10 +2743,8 @@
       "catalogId": "DDB-ATK-CORE-031",
       "name": "Desk-Clearing Elbow",
       "type": "Attack",
-      "status": "blocked",
-      "blockers": [
-        "resolver entireHand"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
@@ -3208,11 +3203,8 @@
       "catalogId": "DDB-ATK-CORE-048",
       "name": "Refundable Elbow",
       "type": "Attack",
-      "status": "blocked",
-      "blockers": [
-        "duration afterCombat on gainFocus self",
-        "gainFocus option refundOnly"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
@@ -3260,11 +3252,8 @@
       "catalogId": "DDB-ATK-CORE-050",
       "name": "Circular Memo Kick",
       "type": "Attack",
-      "status": "blocked",
-      "blockers": [
-        "selectAndMove from play",
-        "selectAndMove to deckBottom"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -3429,10 +3418,8 @@
       "catalogId": "DDB-ATK-CORE-056",
       "name": "Lanyard Hook Kick",
       "type": "Attack",
-      "status": "blocked",
-      "blockers": [
-        "condition defenderSpentTempoOnThisStrike"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onDefenseDeclared",
@@ -3750,10 +3737,8 @@
       "catalogId": "DDB-ATK-CORE-068",
       "name": "Turnstile Side Kick",
       "type": "Attack",
-      "status": "blocked",
-      "blockers": [
-        "condition tempoSpentOnSource"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve"
@@ -4184,8 +4169,7 @@
       "status": "blocked",
       "blockers": [
         "resolver recycledTypeBenefits",
-        "selectAndMove option reveal, rememberAs",
-        "selectAndMove to deckBottom"
+        "selectAndMove option reveal, rememberAs"
       ],
       "needs": {
         "triggers": [
@@ -8392,11 +8376,8 @@
       "catalogId": "DDB-DEF-CORE-017",
       "name": "Folding-Screen Guard",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "condition paidBoundItemUse",
-        "resolver exhaustOneItemForGuard"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onBlock",
@@ -8815,7 +8796,6 @@
       "type": "Defense",
       "status": "blocked",
       "blockers": [
-        "condition paidBoundCard",
         "resolver revealMatchingCostForGuard"
       ],
       "needs": {
@@ -9042,11 +9022,8 @@
       "catalogId": "DDB-DEF-CORE-043",
       "name": "Sprawl on the Backlog",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "condition paidBoundCardCount",
-        "resolver bottomJunkForGuard"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onBlock",
@@ -10545,11 +10522,8 @@
       "catalogId": "DDB-DEQ-CORE-040",
       "name": "Stunt Double",
       "type": "Armor",
-      "status": "blocked",
-      "blockers": [
-        "discard filter function",
-        "resolver v3.capBoundStrikeDamage"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -17145,7 +17119,6 @@
       "status": "blocked",
       "blockers": [
         "eligibility ownLegalDefenseAgainstIncomingStrike",
-        "handler paperfu.afterCurrentStrike",
         "modifyGuard component playedDefenseGuard",
         "modifyGuard option scope",
         "window onDefenseDeclared"
@@ -17259,11 +17232,8 @@
       "catalogId": "DDB-WPN-CORE-020",
       "name": "Executive Foam Sword",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "handler paperfu.afterCurrentStrike",
-        "handler paperfu.strikeDamageCap"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onAttackDeclared",
@@ -17347,10 +17317,8 @@
       "catalogId": "DDB-WPN-CORE-023",
       "name": "Folding Chair of Destiny",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "handler paperfu.afterCurrentStrike"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onAttackDeclared",
@@ -17643,7 +17611,6 @@
       "status": "blocked",
       "blockers": [
         "eligibility ownLegalDefenseAndOtherHandDifferentWeapon",
-        "handler paperfu.afterCurrentStrike",
         "handler paperfu.moveSelectedCard",
         "handler paperfu.optionalRecordedPartnerSacrifice",
         "modifyGuard component playedDefenseGuard",
@@ -19283,11 +19250,8 @@
       "catalogId": "DDB-CON-CORE-023",
       "name": "Fresh Fruit",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "choice shape",
-        "condition costPaid"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -19887,11 +19851,8 @@
       "catalogId": "DDB-CON-CORE-043",
       "name": "Toner Pocket Sand",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "choice shape",
-        "condition chosenMode"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",

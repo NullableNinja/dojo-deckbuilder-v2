@@ -101,6 +101,13 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   Reaction cards, in the zones the window names; an item asked as the strike is declared), the struck fighter's item
   uses after a Low Hit, "Any" Armor covering every zone, the v3 exhaust cost (`requireReady`, `equipment.exhaust`),
   and riders that give Flow only to a Low Kick or let the next Attack go Low for -1: 217 cards.
+  Wave 30 (2026-12-05): strike changes held per Attack (a damage cap before Barrier, Character DEF ignored), from the
+  Attack itself, a declared item use, or a Reaction-Window item; follow-ups "after this strike" that read its outcome;
+  what a Defense paid remembered by name until it Blocks; Tempo spent on this strike (the Attack's own +1 is counted
+  once both sides' Tempo is settled); discarding the whole hand; a refund after combat; a played Kata moved to the
+  bottom of the deck; "if you paid that cost" and named modes read as labelled options. Fixes: a Weapon paid away as
+  its Attack is declared no longer gives that strike its Weapon ATK; "destroy this" is a payable item cost (it was never
+  offered); the audit now records "after combat" effects that happen: 230 cards.
   Every dealt card passes its trial.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock

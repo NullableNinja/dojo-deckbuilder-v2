@@ -121,7 +121,7 @@ export class SecondPrintingGame extends Game {
 
   /** Second Printing state, created on first use (the base constructor calls overridden methods before ours runs). */
   sp() {
-    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [], played: {}, hitSinceHide: {}, blockedSinceHide: {}, turnBound: {}, declaredHand: {}, cleansed: {}, discounts: [], blockedAttacks: {}, blockingDefenses: {}, playBonus: {}, deferred: [], guardStamps: [], riders: [], kataBonus: {} };
+    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [], played: {}, hitSinceHide: {}, blockedSinceHide: {}, turnBound: {}, declaredHand: {}, cleansed: {}, discounts: [], blockedAttacks: {}, blockingDefenses: {}, playBonus: {}, deferred: [], guardStamps: [], riders: [], kataBonus: {}, strikeMods: {} };
   }
 
   get statusRules() { return this.data.secondPrinting.rules; }
@@ -162,10 +162,29 @@ export class SecondPrintingGame extends Game {
 
   currentSpeed(player) { return Math.max(0, super.currentSpeed(player) + speedDelta(this.sp().ledger, player.id)); }
   trainingSpeed(player) { return this.currentSpeed(player); }
-  trainingCharacterDefense(player) { return Math.max(0, player.def + characterDefenseDelta(this.sp().ledger, player.id)); }
-  trainingAttackPower(attacker, card, power) { return Math.max(0, power - (this.sp().attack?.powerPenalty ?? 0)); }
+  trainingCharacterDefense(player) {
+    // "Ignore up to N Character DEF for this strike" (the struck fighter's, never below 0).
+    const attack = this.sp().attack;
+    const ignored = attack && attack.defenderId === player.id ? this.sp().strikeMods[attack.cardId]?.ignoreCharacterDefense ?? 0 : 0;
+    return Math.max(0, player.def + characterDefenseDelta(this.sp().ledger, player.id) - ignored);
+  }
+  trainingAttackPower(attacker, card, power) { return Math.max(0, power + this.attackPowerAfterDefense(attacker, card) - (this.sp().attack?.powerPenalty ?? 0)); }
+
+  /** An Attack's own "once the defender has answered" effects ("if the target spends Tempo on its Defense, +1"): they
+   * run where both sides' Tempo is settled, just before the strike's Attack Power is final. Returns the Power they add. */
+  attackPowerAfterDefense(attacker, card) {
+    const attack = this.sp().attack;
+    const program = this.program(card);
+    if (!attack || attack.cardId !== card?.instanceId || !TECHNIQUES.has(card.subtype) || !program?.some((op) => op.trigger === "onDefenseDeclared")) return 0;
+    const ctx = { player: attacker, opponent: this.players[attack.defenderId], sourceCard: card, attackCard: card, defenseCard: attack.defenseCard, role: "attacker" };
+    const outcome = runTrigger(this.runFor(attacker, card, "onDefenseDeclared", ctx), program, "onDefenseDeclared");
+    if (!outcome.done) this.queueProgramChoice(outcome.continuation);
+    return ctx.attackPowerModifier ?? 0;
+  }
   trainingDamage(attacker, defender, card, damage) {
-    const result = strikeDamage(this.sp().ledger, this.statusRules, defender.id, damage, this.sp().strikeCap);
+    // "Cap this strike's damage at N before Barrier" (after its vulnerability bonuses).
+    const cap = Math.min(this.sp().strikeCap, this.sp().strikeMods[this.sp().attack?.cardId]?.cap ?? Infinity);
+    const result = strikeDamage(this.sp().ledger, this.statusRules, defender.id, damage, cap);
     this.spEmit(result.events);
     if (this.sp().attack) { this.sp().attack.bonus += result.bonus; this.sp().attack.absorbed += result.absorbed; }
     if (this.sp().attack?.preventExact !== undefined && result.damage === this.sp().attack.preventExact) {
@@ -246,6 +265,8 @@ export class SecondPrintingGame extends Game {
     delete this.sp().kataBonus[player.id];
     // A strike that never resolved (cancelled) pays nothing: its held effects end with the turn.
     this.sp().deferred = this.sp().deferred.filter((entry) => entry.player !== player.id);
+    // Changes held for a strike that never resolved end with the turn.
+    this.sp().strikeMods = {};
     this.sp().blockedSinceHide[player.id] = false;
     this.sp().blockingDefenses[player.id] = [];
     // A returned card's bonus lasts for that turn only.
@@ -400,7 +421,9 @@ export class SecondPrintingGame extends Game {
     this.spEmit(events);
     if (hpLoss) { const lost = this.loseHp(attacker, hpLoss, "Paper Cut"); if (lost) this.matCue("cut", attacker.id, "Paper Cut", { amount: lost }); }
     const previous = this.sp().attack;
-    this.sp().attack = { powerPenalty, defenseCard: options.defenseCard ?? null, bonus: 0, absorbed: 0, after: [] };
+    // Who strikes whom with what, each side's Tempo before the strike (spent on it?), and what its cards paid by name.
+    this.sp().attack = { powerPenalty, defenseCard: options.defenseCard ?? null, bonus: 0, absorbed: 0, after: [], cardId: card.instanceId, attackerId: attacker.id, defenderId: defender.id,
+      attackerTempoBefore: Boolean(attacker.tempo), defenderTempoBefore: Boolean(defender.tempo), paid: {} };
     const deniedBefore = stacksOf(this.sp().ledger, attacker.id, "Denied");
     try {
       const result = super.resolveAttack(attacker, defender, card, options);
@@ -436,6 +459,7 @@ export class SecondPrintingGame extends Game {
       return result;
     } finally {
       this.sp().attack = previous;
+      delete this.sp().strikeMods[card.instanceId];
       // Cards revealed and reserved for this combat are free again once it is over.
       if (!previous) this.sp().reserved = [];
       // Answers given at declaration that the strike never asked for do not carry over to a later Attack.
@@ -454,6 +478,16 @@ export class SecondPrintingGame extends Game {
       const outcome = runTrigger(this.runFor(defender, item, "afterResolve", { ...ctx, sourceCard: item }), uses, "afterResolve");
       if (!outcome.done) this.queueProgramChoice(outcome.continuation);
     }
+  }
+
+  /** A Weapon paid away as its own Attack is declared ("discard this equipped Weapon: ...") is no longer equipped when
+   * the strike's Power is counted: the Weapon ATK it gave this strike is taken back. */
+  withdrawContribution(run, card) {
+    const player = this.players[run.actorId];
+    const attack = this.sp().attack;
+    if (!attack || attack.attackerId !== player.id || run.ctx.role !== "attacker" || run.ctx.attackCard?.instanceId !== attack.cardId || !player.equipment.includes(card)) return;
+    const given = (this.program(card) ?? []).filter((op) => op.trigger === "passive" && op.options?.handler === "paperfu.weaponContribution").reduce((total, op) => total + op.options.amount, 0);
+    if (given) run.ctx.attackPowerModifier = (run.ctx.attackPowerModifier ?? 0) - given;
   }
 
   /** Effects a Reaction held for this strike ("if it is Blocked", "after that strike") run now, with its outcome. */
@@ -820,8 +854,32 @@ export class SecondPrintingGame extends Game {
       strikeOutcome: () => { const event = [...game.events].reverse().find((entry) => entry.type === "attack"); return event ? { damage: event.damage, blocked: event.damage === 0 && Boolean(event.defense), zone: event.zone } : {}; },
       blockedSinceOwnHide: (id) => Boolean(game.sp().blockedSinceHide[id]),
       afterStrike: (run, effect) => { if (game.sp().attack) game.sp().attack.after.push(effect); else effect(); },
+      /** "After this strike, ...": these operations run once the strike resolves, with its outcome. */
+      runAfterStrike: (run, ops) => {
+        const host = game.host();
+        host.afterStrike(run, () => {
+          const outcome = runOps({ ...run, host, ctx: { ...run.ctx, ...host.strikeOutcome() } }, ops);
+          if (!outcome.done) game.queueProgramChoice(outcome.continuation);
+        });
+      },
+      /** Changes to the strike of the Attack in this run's context: Character DEF ignored, a damage cap before Barrier. */
+      adjustStrike: (run, { ignoreCharacterDefense = 0, cap }) => {
+        const id = run.ctx.attackCard?.instanceId ?? run.ctx.attackCardId;
+        if (!id) return false;
+        const mods = game.sp().strikeMods[id] ??= {};
+        if (ignoreCharacterDefense) mods.ignoreCharacterDefense = (mods.ignoreCharacterDefense ?? 0) + ignoreCharacterDefense;
+        if (cap !== undefined) mods.cap = Math.min(mods.cap ?? Infinity, cap);
+        return true;
+      },
+      /** What this card paid under a name earlier in this strike (a Defense's cost, read again when it Blocks). */
+      rememberPaid: (run, name, paid) => { if (game.sp().attack) game.sp().attack.paid[`${run.sourceId}|${name}`] = paid; },
+      paidThisStrike: (run, name) => game.sp().attack?.paid?.[`${run.sourceId}|${name}`],
+      /** Did the struck fighter spend Tempo on its Defense against this strike (by the normal rule or a card's trade)? */
+      defenderSpentTempoOnStrike: () => { const attack = game.sp().attack; return Boolean(attack?.defenseCard) && Boolean(attack.defenderTempoBefore) && !seat(attack.defenderId)?.tempo; },
+      /** Did this Attack's player spend Tempo on it? */
+      tempoSpentOnStrike: (run) => { const attack = game.sp().attack; return Boolean(attack) && attack.attackerId === run.actorId && Boolean(attack.attackerTempoBefore) && !seat(run.actorId)?.tempo; },
       sourceInPlay: (run) => { const card = game.findInstance(seat(run.actorId), run.sourceId); return Boolean(card && (seat(run.actorId).equipment.includes(card) || seat(run.actorId).played.includes(card))); },
-      discardSource: (run) => { const player = seat(run.actorId); const card = game.findInstance(player, run.sourceId); if (card) { player.equipment = player.equipment.filter((entry) => entry !== card); game.discardCard(player, card); } },
+      discardSource: (run) => { const player = seat(run.actorId); const card = game.findInstance(player, run.sourceId); if (card) { game.withdrawContribution(run, card); player.equipment = player.equipment.filter((entry) => entry !== card); game.discardCard(player, card); } },
       returnSourceToSupply: (run) => { const player = seat(run.actorId); const card = game.findInstance(player, run.sourceId); if (card && player.played.includes(card)) game.returnToBox(player, card); },
       sourceReady: (run) => { const card = game.findInstance(seat(run.actorId), run.sourceId); return Boolean(card && seat(run.actorId).equipment.includes(card) && !game.equipmentIsExhausted(seat(run.actorId), card)); },
       choose: (run, request) => {
@@ -888,7 +946,7 @@ export class SecondPrintingGame extends Game {
         game.setEquipmentReady(player, card, false); game.markUse(player, card);
         return true;
       },
-      destroySource: (run) => { const player = seat(run.actorId); const card = game.findInstance(player, run.sourceId); if (card) { player.equipment = player.equipment.filter((entry) => entry !== card); game.destroyCard(player, card); } },
+      destroySource: (run) => { const player = seat(run.actorId); const card = game.findInstance(player, run.sourceId); if (card) { game.withdrawContribution(run, card); player.equipment = player.equipment.filter((entry) => entry !== card); game.destroyCard(player, card); } },
       discard: (id, ids) => { const player = seat(id); for (const instanceId of ids) { const card = player.hand.find((entry) => entry.instanceId === instanceId); if (card) game.discardCard(player, card); } },
       bottomDeck: (id, ids) => { const player = seat(id); for (const instanceId of ids) { const card = player.hand.find((entry) => entry.instanceId === instanceId); if (card) { player.hand.splice(player.hand.indexOf(card), 1); player.deck.unshift(card); } } },
       destroyJunk: (id, ids) => { const player = seat(id); for (const instanceId of ids) { const card = game.findInstance(player, instanceId); if (card) game.destroyCard(player, card); } },
@@ -923,12 +981,13 @@ export class SecondPrintingGame extends Game {
       findCard: (id, instanceId) => game.findInstance(seat(id), instanceId),
       moveCard: (run, ownerId, instanceId, from, to) => {
         const owner = seat(ownerId);
-        const zones = from === "source" ? ["played", "discard", "hand"] : [from];
+        const zones = from === "source" ? ["played", "discard", "hand"] : from === "play" ? ["played"] : [from];
         for (const zone of zones) {
           const index = (owner[zone] ?? []).findIndex((card) => card.instanceId === instanceId);
           if (index < 0) continue;
           const [card] = owner[zone].splice(index, 1);
           if (to === "sourceEscrow") game.sp().escrow.push({ player: ownerId, card });
+          else if (to === "deckBottom") owner.deck.unshift(card);
           else owner.deck.push(card); // the deck draws from its end: that end is the top
           return;
         }

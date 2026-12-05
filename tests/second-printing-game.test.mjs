@@ -1532,3 +1532,196 @@ test("Phase 4 wave 29: Foot Guards' Flow rides only on a Low Kick; Pool Noodle l
   attack(plain, give(plain, other.id, "DDB-STA-CORE-003"));
   assert.equal(changed.event.attack, lastAttack(plain).attack - 1, "-1 on the changed strike");
 });
+
+// ---------- Phase 4 wave 30: strike caps, Character DEF ignored, after-strike follow-ups, costs remembered by name ----------
+
+const optionLabelled = (pattern) => (pending) => pending.options.find((option) => pattern.test(option.label))?.id;
+
+test("Phase 4 wave 30: Discount Dim Mak ignores 3 Character DEF and deals at most 2 before Barrier", () => {
+  const strike = (attackId, atk) => {
+    const game = newGame(301);
+    const me = toYell(game);
+    const defender = game.players[1 - me.id];
+    defender.def = 4; me.atk = atk;
+    attack(game, give(game, me.id, attackId));
+    return lastAttack(game);
+  };
+  const plain = strike("DDB-STA-CORE-002", 0), dimMak = strike("DDB-ATK-CORE-015", 0);
+  assert.equal(plain.block - dimMak.block, 3, "3 Character DEF ignored");
+  assert.equal(strike("DDB-ATK-CORE-015", 12).damage, 2, "capped at 2");
+});
+
+test("Phase 4 wave 30: Desk-Clearing Elbow discards the whole hand (2 or more) for +2 and Crumpled after the strike", () => {
+  const run = (clear) => {
+    const game = newGame(302);
+    const me = toYell(game);
+    give(game, me.id, "DDB-STA-CORE-001"); give(game, me.id, "DDB-STA-CORE-001");
+    const elbow = give(game, me.id, "DDB-ATK-CORE-031");
+    assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: elbow.instanceId }));
+    answerAll(game, (pending) => pending.kind === "sp-precommit" ? optionLabelled(clear ? /Clear/ : /Decline/)(pending) : "pass");
+    return { game, me, event: lastAttack(game) };
+  };
+  const paid = run(true), kept = run(false);
+  assert.equal(paid.event.attack - kept.event.attack, 2);
+  assert.equal(paid.me.hand.length, 0, "the whole hand was discarded");
+  assert.equal(paid.game.statusStacks(paid.game.players[1 - paid.me.id], "Crumpled") > 0 || paid.event.damage > 0, true, "Crumpled applied after the strike (spent at once if it Hit)");
+  assert.equal(kept.me.hand.length, 2);
+});
+
+test("Phase 4 wave 30: Refundable Elbow refunds its 1 Focus after combat only when Blocked", () => {
+  const run = (block) => {
+    const game = newGame(303);
+    const me = toYell(game);
+    const defender = game.players[1 - me.id];
+    me.focus = 1; defender.def = 20;
+    const guard = block ? give(game, defender.id, "DDB-STA-CORE-006") : null;
+    const elbow = give(game, me.id, "DDB-ATK-CORE-048");
+    assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: elbow.instanceId }));
+    answerAll(game, (pending) => pending.kind === "sp-precommit" ? optionLabelled(/refundable/)(pending) : pending.kind === "defense" ? guard?.instanceId ?? "pass" : "pass");
+    return { focus: me.focus, event: lastAttack(game) };
+  };
+  const blocked = run(true), taken = run(false);
+  assert.equal(blocked.event.damage, 0);
+  assert.equal(blocked.focus, 1, "paid 1, refunded 1");
+  assert.equal(taken.focus, 0, "no Block: no refund");
+});
+
+test("Phase 4 wave 30: Lanyard Hook Kick gets +1 when the target spends Tempo on its Defense; Turnstile draws after a Tempo strike", () => {
+  const lanyard = (tempo) => {
+    const game = newGame(304);
+    const me = toYell(game);
+    const defender = game.players[1 - me.id];
+    me.tempo = false; defender.tempo = tempo; defender.speed = me.speed + 5;
+    const guard = give(game, defender.id, "DDB-STA-CORE-010");
+    attack(game, give(game, me.id, "DDB-ATK-CORE-056"), { defense: guard.instanceId });
+    return { attack: lastAttack(game).attack, spent: !defender.tempo };
+  };
+  const spent = lanyard(true), kept = lanyard(false);
+  assert.ok(spent.spent);
+  assert.equal(spent.attack - kept.attack, 1);
+  const turnstile = (tempo) => {
+    const game = newGame(305);
+    const me = toYell(game);
+    const defender = game.players[1 - me.id];
+    me.tempo = tempo; me.speed = defender.speed + 5; defender.tempo = false;
+    for (let index = 0; index < 5; index += 1) me.deck.push(game.cardInstance(data.byId.get("DDB-STA-CORE-001")));
+    attack(game, give(game, me.id, "DDB-ATK-CORE-068"));
+    return { hand: me.hand.length, rush: game.statusStacks(me, "Rush Order") };
+  };
+  const fast = turnstile(true), slow = turnstile(false);
+  assert.equal(fast.hand - slow.hand, 1, "drew 1 after spending Tempo on it");
+  assert.equal(fast.rush, 1); assert.equal(slow.rush, 1);
+});
+
+test("Phase 4 wave 30: Circular Memo Kick puts a played Kata on the bottom of the deck, then draws 1", () => {
+  const game = newGame(306);
+  const me = toYell(game);
+  const drill = give(game, me.id, "DDB-STA-CORE-005");
+  play(game, drill);
+  assert.ok(me.played.includes(drill));
+  const hand = me.hand.length;
+  const kick = give(game, me.id, "DDB-ATK-CORE-050");
+  assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: kick.instanceId }));
+  answerAll(game, (pending) => pending.kind === "sp-program" ? (optionLabelled(/Circulate/)(pending) ?? drill.instanceId) : pending.kind === "attack-zone" ? "Mid" : "pass");
+  assert.equal(me.deck[0], drill, "the Kata went to the bottom");
+  assert.equal(me.hand.length, hand + 1, "drew 1");
+});
+
+test("Phase 4 wave 30: Sprawl on the Backlog bottoms 2 Junk for +2 Guard, then Scorches the attacker when it Blocks", () => {
+  const game = newGame(307);
+  const me = toYell(game);
+  const defender = game.players[1 - me.id];
+  defender.def = 10;
+  const junk = [give(game, defender.id, "DDB-STA-CORE-001"), give(game, defender.id, "DDB-STA-CORE-001")];
+  const sprawl = give(game, defender.id, "DDB-DEF-CORE-043");
+  assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: give(game, me.id, "DDB-STA-CORE-004").instanceId }));
+  answerAll(game, (pending) => pending.kind === "defense" ? sprawl.instanceId : pending.kind === "sp-precommit" ? optionLabelled(/Bottom 2/)(pending) : "pass");
+  assert.equal(lastAttack(game).damage, 0, "Blocked");
+  assert.ok(junk.every((card) => defender.deck.slice(0, 2).includes(card)), "both Junk on the bottom");
+  assert.equal(game.statusStacks(me, "Scorch"), 1);
+});
+
+test("Phase 4 wave 30: Folding-Screen Guard exhausts an item for +2 Guard and Laminates the attacker when it Blocks", () => {
+  const run = (exhaust) => {
+    const game = newGame(308);
+    const me = toYell(game);
+    const defender = game.players[1 - me.id];
+    defender.def = 10;
+    const item = equip(game, defender.id, "DDB-WPN-CORE-018");
+    const screen = give(game, defender.id, "DDB-DEF-CORE-017");
+    assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: give(game, me.id, "DDB-STA-CORE-003").instanceId }));
+    answerAll(game, (pending) => pending.kind === "defense" ? screen.instanceId : pending.kind === "sp-precommit" ? optionLabelled(exhaust ? /Exhaust/ : /Decline/)(pending) : pending.kind === "sp-program" ? "option:1" : "pass");
+    return { block: lastAttack(game).block, laminate: game.statusStacks(me, "Laminate"), exhausted: game.equipmentIsExhausted(defender, item) };
+  };
+  const used = run(true), plain = run(false);
+  assert.equal(used.block - plain.block, 2);
+  assert.ok(used.exhausted && !plain.exhausted);
+  assert.equal(used.laminate, 1); assert.equal(plain.laminate, 0);
+});
+
+test("Phase 4 wave 30: Stunt Double caps the strike at 2; Executive Foam Sword caps at 1 and pays 2 Focus on a Hit", () => {
+  const game = newGame(309);
+  const me = toYell(game);
+  const defender = game.players[1 - me.id];
+  me.atk = 12;
+  const double = equip(game, defender.id, "DDB-DEQ-CORE-040");
+  const fodder = give(game, defender.id, "DDB-STA-CORE-003");
+  assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: give(game, me.id, "DDB-STA-CORE-002").instanceId }));
+  assert.ok(game.resolveChoice({ optionId: `activate:${double.instanceId}` }));
+  answerAll(game, (pending) => pending.kind === "sp-program" ? fodder.instanceId : "pass");
+  assert.ok(defender.destroyed.includes(double) && defender.discard.includes(fodder), "destroyed, and an Attack discarded");
+  assert.equal(lastAttack(game).damage, 2);
+  const other = newGame(310);
+  const attacker = toYell(other);
+  attacker.atk = 12;
+  equip(other, attacker.id, "DDB-WPN-CORE-020");
+  const focus = attacker.focus;
+  assert.ok(other.applyAction({ type: "play-attack", playerId: attacker.id, cardId: give(other, attacker.id, "DDB-STA-CORE-002").instanceId }));
+  answerAll(other, (pending) => pending.kind === "sp-declare-use" ? "use" : "pass");
+  assert.equal(lastAttack(other).damage, 1, "capped at 1");
+  assert.ok(attacker.focus >= focus + 2, "+2 Focus on the Hit");
+});
+
+test("Phase 4 wave 30: Folding Chair of Destiny is discarded for +3; a Blocked strike costs its wielder 1 HP", () => {
+  const run = (use) => {
+    const game = newGame(311);
+    const me = toYell(game);
+    const defender = game.players[1 - me.id];
+    defender.def = 30;
+    const chair = equip(game, me.id, "DDB-WPN-CORE-023");
+    const guard = give(game, defender.id, "DDB-STA-CORE-006");
+    const hp = me.hp;
+    assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: give(game, me.id, "DDB-STA-CORE-002").instanceId }));
+    answerAll(game, (pending) => pending.kind === "sp-declare-use" ? (use ? "use" : "skip") : pending.kind === "defense" ? guard.instanceId : "pass");
+    return { attack: lastAttack(game).attack, lost: hp - me.hp, discarded: me.discard.includes(chair) };
+  };
+  const used = run(true), kept = run(false);
+  assert.ok(used.discarded && !kept.discarded);
+  assert.equal(used.attack - kept.attack, 3 - 2, "+3 for the strike, without the +2 Weapon ATK of a chair no longer equipped");
+  assert.equal(used.lost, 1); assert.equal(kept.lost, 0);
+});
+
+test("Phase 4 wave 30: Fresh Fruit adds Wet Floor only if its discard was paid; Toner Pocket Sand's second mode trades Rush Order for Barrier", () => {
+  const fruit = (pay) => {
+    const game = newGame(312);
+    const me = toYell(game);
+    me.hp = me.maxHp - 5; me.focus = 10;
+    const spare = give(game, me.id, "DDB-STA-CORE-001");
+    assert.ok(game.applyAction({ type: "play-card", playerId: me.id, cardId: give(game, me.id, "DDB-CON-CORE-023").instanceId }));
+    answerAll(game, (pending) => pending.kind === "sp-program" ? (optionLabelled(pay ? /Discard/ : /Do not pay/)(pending) ?? spare.instanceId) : "pass");
+    return { missing: me.maxHp - me.hp, wet: game.statusStacks(game.players[1 - me.id], "Wet Floor"), spare: me.discard.includes(spare) };
+  };
+  const paid = fruit(true), free = fruit(false);
+  assert.equal(paid.missing, 2); assert.equal(free.missing, 2);
+  assert.equal(paid.wet, 1); assert.equal(free.wet, 0);
+  assert.ok(paid.spare && !free.spare);
+  const game = newGame(313);
+  const me = toYell(game);
+  const them = game.players[1 - me.id];
+  me.focus = 10;
+  game.giveStatus(them, "Rush Order", 1);
+  assert.ok(game.applyAction({ type: "play-card", playerId: me.id, cardId: give(game, me.id, "DDB-CON-CORE-043").instanceId }));
+  answerAll(game, optionLabelled(/Deadline/));
+  assert.equal(game.statusStacks(them, "Rush Order"), 0);
+  assert.equal(game.statusStacks(me, "Barrier"), 1);
+});

@@ -197,7 +197,29 @@ const COMPOSITIONS = {
   // "Your next Attack this Yell gains Flow if it is a Low Kick. Any next Attack consumes this permission."
   "paperfu.nextAttackConditionalFlow": (op, o) => exactly(o, { handler: o.handler, requiredZone: o.requiredZone, requiredTag: o.requiredTag, expires: "yellEnd", consumeOnAnyAttack: true }) && ["High", "Mid", "Low"].includes(o.requiredZone) && typeof o.requiredTag === "string"
     && { trigger: op.trigger, action: "choice", target: "self", options: { operation: "nextAttackRider", flow: true, requiredZone: o.requiredZone, requiredTag: o.requiredTag } },
+  // "Discard your entire remaining hand, at least 2 cards" (a cost).
+  entireHand: (op, o) => op.action === "discard" && (op.target ?? "self") === "self" && exactly(o, { minimum: o.minimum }) && Number.isInteger(o.minimum)
+    && { ...(op.trigger ? { trigger: op.trigger } : {}), action: "discard", target: "self", options: { from: "hand", excludeSource: true, entireHand: true, minimum: o.minimum } },
+  // "Ignore up to 3 Character DEF for this strike. This strike can deal at most 2 damage before Barrier."
+  characterDefenseOnly: (op, o) => op.action === "piercing" && op.target === "opponent" && op.duration === "thisStrike" && Number.isInteger(op.amount) && exactly(o, { damageCapBeforeBarrier: o.damageCapBeforeBarrier }) && Number.isInteger(o.damageCapBeforeBarrier)
+    && [{ trigger: op.trigger, action: "choice", target: "self", ...(op.limit ? { limit: op.limit } : {}), options: { kind: "ignoreCharacterDefense", amount: op.amount } },
+      { trigger: op.trigger, action: "choice", target: "self", ...(op.limit ? { limit: op.limit } : {}), options: { kind: "capStrikeDamage", cap: o.damageCapBeforeBarrier } }],
+  // "You may bottom up to 2 Junk from hand for +1 Guard each" (what was paid is remembered under the printed name).
+  bottomJunkForGuard: (op, o) => exactly(o, { maximum: 2, guardPerCard: 1, bind: o.bind }) && typeof o.bind === "string" && op.trigger === "onDefenseDeclared"
+    && choose(op, [2, 1].map((count) => ({ label: `Bottom ${count} Junk: +${count * o.guardPerCard} Guard`, costs: [{ action: "bottomDeck", target: "self", amount: count, options: { from: "hand", controllerChooses: true, excludeSource: true, cardType: "Junk", rememberAs: o.bind } }], effects: [guardThisStrike(count * o.guardPerCard)] })).concat([decline()])),
+  // "You may exhaust 1 ready permanent item for +2 Guard" (a qualifying use; the item is remembered under the printed name).
+  exhaustOneItemForGuard: (op, o) => exactly(o, { guard: o.guard, qualityWear: true, bind: o.bind }) && Number.isInteger(o.guard) && typeof o.bind === "string" && op.trigger === "onDefenseDeclared"
+    && choose(op, [{ label: `Exhaust an item: +${o.guard} Guard`, conditions: [{ kind: "readyItemCount", operator: ">=", value: 1 }], costs: [{ action: "choice", target: "self", options: { operation: "exhaustChosenEquipmentAsCost", owner: "self", equipped: true, ready: true, unbroken: true, naturalWear: true, rememberAs: o.bind } }], effects: [guardThisStrike(o.guard)] }, decline()]),
+  // "Cap that strike's damage at 2 before Barrier" (the strike in whose Reaction Window this was used).
+  "v3.capBoundStrikeDamage": (op, o) => exactly(o, { maximum: o.maximum, afterComparisonAndDamageModifiers: true, beforeBarrier: true, scope: "boundIncomingStrike" }) && Number.isInteger(o.maximum)
+    && { ...(op.trigger ? { trigger: op.trigger } : {}), action: "choice", target: "self", options: { kind: "capStrikeDamage", cap: o.maximum } },
   // Handlers (options.handler) are read the same way.
+  // "Cap its first strike's damage at 1 before Barrier."
+  "paperfu.strikeDamageCap": (op, o) => exactly(o, { handler: o.handler, cap: o.cap, strike: "currentFirst", stage: "afterBonusesBeforeBarrier" }) && Number.isInteger(o.cap)
+    && { ...(op.trigger ? { trigger: op.trigger } : {}), action: "choice", target: "self", options: { kind: "capStrikeDamage", cap: o.cap } },
+  // "If that strike Hits / is Blocked, ...": the follow-up waits for the current strike.
+  "paperfu.afterCurrentStrike": (op, o) => exactly(o, { handler: o.handler }) && op.then
+    && { ...(op.trigger ? { trigger: op.trigger } : {}), action: "choice", target: "self", options: { kind: "afterThisStrike" }, then: [].concat(op.then) },
   // "Remove Stapled or 1 Paper Cut from your fighter. If a token or stack was actually removed, ..." (the follow-up rides
   // on the option that removed something).
   "paperfu.choosePresentStatusRemoval": (op, o) => exactly(o, { handler: o.handler, choices: o.choices, requireActualRemoval: true }) && Array.isArray(o.choices) && o.choices.every((entry) => exactly(entry, { status: entry.status, amount: entry.amount }) && Number.isInteger(entry.amount))
@@ -244,6 +266,33 @@ const PATTERNS = [
   (op) => op.action === "gainFocus" && op.duration === "thisTurn" && JSON.stringify(op.conditions) === JSON.stringify([{ kind: "nextActualKataPlayedAfterSourceThisTurn" }, { kind: "ownTurn" }])
     ? { trigger: op.trigger, action: "choice", target: "self", ...(op.limit ? { limit: op.limit } : {}), options: { operation: "nextKataBonus", focus: op.amount } } : null,
 ];
+
+/** The operations with every conditional on exactly `[condition]` replaced by the branch that holds (null if `[condition]`
+ * is used any other way). */
+function settleCondition(ops, condition, holds) {
+  const key = JSON.stringify([condition]);
+  return [].concat(ops ?? []).flatMap((op) => {
+    if (op?.action === "conditional" && JSON.stringify(op.conditions) === key) return [].concat((holds ? op.then : op.else) ?? []);
+    return [op];
+  });
+}
+
+// "You may discard 1 other card as a cost. ... If you paid that cost, ...": two labelled options, the paid one with the
+// discard as its cost; the "if you paid" conditional becomes the branch each option implies.
+PATTERNS.push((op) => {
+  const o = op.options;
+  if (op.action !== "choice" || !o || Array.isArray(o) || !exactly(o, { optionalCost: o.optionalCost, bind: o.bind }) || typeof o.bind !== "string") return null;
+  const cost = o.optionalCost;
+  if (!exactly(cost, { action: "discard", target: "self", amount: 1, excludeSource: true })) return null;
+  const paid = { kind: "costPaid", value: o.bind };
+  return choose(op, [{ label: "Discard 1 card first", costs: [discardFromHand(1)], effects: settleCondition(op.then, paid, true) }, { label: "Do not pay", effects: settleCondition(op.then, paid, false) }]);
+});
+// "Choose one: ink; or deadline" printed as named modes that a following conditional reads.
+PATTERNS.push((op) => {
+  const o = op.options;
+  if (op.action !== "choice" || !o || Array.isArray(o) || !exactly(o, { modes: o.modes }) || !Array.isArray(o.modes) || o.modes.length < 2 || !o.modes.every((mode) => typeof mode === "string")) return null;
+  return choose(op, o.modes.map((mode) => ({ label: mode[0].toUpperCase() + mode.slice(1), effects: settleCondition(op.then, { kind: "chosenMode", value: mode }, true).flatMap((child) => child?.action === "conditional" && child.conditions?.[0]?.kind === "chosenMode" && child.conditions.length === 1 ? [].concat(child.else ?? []) : [child]) })));
+});
 
 /** Labelled options whose one cost is "remove one chosen status" become one option per status that can be removed. */
 function expandChosenStatusCost(option) {
