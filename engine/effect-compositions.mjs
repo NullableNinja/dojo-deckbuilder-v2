@@ -194,6 +194,9 @@ const COMPOSITIONS = {
   // "Add its printed Attack Bonus, maximum +2, to this strike" (the Weapon paid for it, remembered by name).
   paidCardPrintedAttackBonus: (op, o) => op.action === "modifyAttackPower" && op.target === "source" && exactly(o, { binding: o.binding, minimum: 0, cap: 2 }) && typeof o.binding === "string"
     && { trigger: op.trigger, action: "choice", target: "self", options: { kind: "powerFromPaidWeapon", binding: o.binding, cap: o.cap } },
+  // "Your next Attack this Yell gains Flow if it is a Low Kick. Any next Attack consumes this permission."
+  "paperfu.nextAttackConditionalFlow": (op, o) => exactly(o, { handler: o.handler, requiredZone: o.requiredZone, requiredTag: o.requiredTag, expires: "yellEnd", consumeOnAnyAttack: true }) && ["High", "Mid", "Low"].includes(o.requiredZone) && typeof o.requiredTag === "string"
+    && { trigger: op.trigger, action: "choice", target: "self", options: { operation: "nextAttackRider", flow: true, requiredZone: o.requiredZone, requiredTag: o.requiredTag } },
   // Handlers (options.handler) are read the same way.
   // "Remove Stapled or 1 Paper Cut from your fighter. If a token or stack was actually removed, ..." (the follow-up rides
   // on the option that removed something).
@@ -232,6 +235,11 @@ const PATTERNS = [
     ? { trigger: op.trigger, action: "choice", target: "self", options: { operation: "nextAttackRider", flow: true } } : null,
   (op) => op.action === "grantFlow" && op.duration === "thisTurn" && exactly(op.options, { nextAttackOnly: true, sharedFlowDrawCap: "player once/turn" })
     ? { ...(op.trigger ? { trigger: op.trigger } : {}), action: "choice", target: "self", options: { operation: "nextAttackRider", flow: true } } : null,
+  // "Your next Attack this Yell may be declared Low instead of its printed zone. If changed this way, its first strike
+  // gets -1 Attack Power. Any next Attack consumes the permission."
+  (op) => op.action === "chooseZone" && op.nativeEffect === "combat.chooseZone" && ["High", "Mid", "Low"].includes(op.options?.alternative) && Number.isInteger(op.options?.changedZoneFirstStrikePower)
+    && exactly(op.options, { scope: "nextAttackThisYell", alternative: op.options.alternative, optional: true, changedZoneFirstStrikePower: op.options.changedZoneFirstStrikePower, consumeOnAnyNextAttack: true, respectCannot: true, expires: "yellEnd" })
+    ? { ...(op.trigger ? { trigger: op.trigger } : {}), action: "choice", target: "self", options: { operation: "nextAttackRider", alsoZone: op.options.alternative, changedZonePower: op.options.changedZoneFirstStrikePower } } : null,
   // "Your next Kata this turn grants 2 bonus Focus after it resolves" (does not stack across copies).
   (op) => op.action === "gainFocus" && op.duration === "thisTurn" && JSON.stringify(op.conditions) === JSON.stringify([{ kind: "nextActualKataPlayedAfterSourceThisTurn" }, { kind: "ownTurn" }])
     ? { trigger: op.trigger, action: "choice", target: "self", ...(op.limit ? { limit: op.limit } : {}), options: { operation: "nextKataBonus", focus: op.amount } } : null,

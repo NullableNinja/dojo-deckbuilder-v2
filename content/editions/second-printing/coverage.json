@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 210,
-    "blocked": 379,
+    "runs": 217,
+    "blocked": 372,
     "unprogrammed": 16,
     "locked": 41
   },
@@ -79,8 +79,8 @@
     },
     "Armor": {
       "total": 49,
-      "runs": 4,
-      "blocked": 45,
+      "runs": 10,
+      "blocked": 39,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -121,8 +121,8 @@
     },
     "Weapon": {
       "total": 69,
-      "runs": 28,
-      "blocked": 41,
+      "runs": 29,
+      "blocked": 40,
       "unprogrammed": 0,
       "locked": 0
     }
@@ -143,14 +143,6 @@
     {
       "piece": "resolver location.v3.payCosts",
       "cardsBlocked": 27
-    },
-    {
-      "piece": "native effect equipment.exhaust",
-      "cardsBlocked": 25
-    },
-    {
-      "piece": "exhaustSource option requireReady",
-      "cardsBlocked": 23
     },
     {
       "piece": "native effect core.moveCard",
@@ -193,10 +185,6 @@
       "cardsBlocked": 9
     },
     {
-      "piece": "window incomingStrikeReaction",
-      "cardsBlocked": 8
-    },
-    {
       "piece": "native effect equipment.modifyDefenseContribution",
       "cardsBlocked": 8
     },
@@ -206,10 +194,6 @@
     },
     {
       "piece": "resolver v3.deferBoundEvent",
-      "cardsBlocked": 7
-    },
-    {
-      "piece": "chooseZone zones",
       "cardsBlocked": 7
     },
     {
@@ -234,6 +218,10 @@
     },
     {
       "piece": "resolver v3.moveSelectedCard",
+      "cardsBlocked": 6
+    },
+    {
+      "piece": "chooseZone zones",
       "cardsBlocked": 6
     },
     {
@@ -287,6 +275,18 @@
     {
       "piece": "modifyAttackPower option firstOpportunity, requireCurrentLocation",
       "cardsBlocked": 4
+    },
+    {
+      "piece": "procedure discardFaceUpBossGuard",
+      "cardsBlocked": 3
+    },
+    {
+      "piece": "condition recordedTargetConscious",
+      "cardsBlocked": 3
+    },
+    {
+      "piece": "condition eventIsAttackConsumingSourceBossGuard",
+      "cardsBlocked": 3
     }
   ],
   "unlockOrder": [
@@ -341,217 +341,217 @@
       "runnableAfter": 18
     },
     {
-      "piece": "window incomingMidStrikeReaction",
+      "piece": "handler paperfu.afterNextAttackFirstStrikeThisYell",
       "finishes": 1,
       "runnableAfter": 19
     },
     {
-      "piece": "handler paperfu.afterNextAttackFirstStrikeThisYell",
+      "piece": "grantFlow option scope, sharedFirstFlowDrawPerTurn",
       "finishes": 1,
       "runnableAfter": 20
     },
     {
-      "piece": "grantFlow option scope, sharedFirstFlowDrawPerTurn",
+      "piece": "cost choice",
       "finishes": 1,
       "runnableAfter": 21
     },
     {
-      "piece": "cost choice",
+      "piece": "resolver resubmitStrike",
       "finishes": 1,
       "runnableAfter": 22
     },
     {
-      "piece": "resolver resubmitStrike",
+      "piece": "resolver selectedArmorOnly",
       "finishes": 1,
       "runnableAfter": 23
     },
     {
-      "piece": "resolver selectedArmorOnly",
+      "piece": "resolver copyEarlierAttackBaseAndZone",
       "finishes": 1,
       "runnableAfter": 24
     },
     {
-      "piece": "resolver copyEarlierAttackBaseAndZone",
+      "piece": "resolver returnEnablingDefense",
       "finishes": 1,
       "runnableAfter": 25
     },
     {
-      "piece": "resolver returnEnablingDefense",
+      "piece": "resolver otherOpposingActiveFighters",
       "finishes": 1,
       "runnableAfter": 26
     },
     {
-      "piece": "resolver otherOpposingActiveFighters",
+      "piece": "resolver characterDefenseOnly",
       "finishes": 1,
       "runnableAfter": 27
     },
     {
-      "piece": "resolver characterDefenseOnly",
+      "piece": "resolver replaceNormalTempoBonus",
       "finishes": 1,
       "runnableAfter": 28
     },
     {
-      "piece": "resolver replaceNormalTempoBonus",
+      "piece": "resolver postReactionZoneChange",
       "finishes": 1,
       "runnableAfter": 29
     },
     {
-      "piece": "resolver postReactionZoneChange",
+      "piece": "resolver sceneChangeAfterCombat",
       "finishes": 1,
       "runnableAfter": 30
     },
     {
-      "piece": "resolver sceneChangeAfterCombat",
+      "piece": "resolver opponentRevealOrHeadPierce",
       "finishes": 1,
       "runnableAfter": 31
     },
     {
-      "piece": "resolver opponentRevealOrHeadPierce",
+      "piece": "resolver bounceEquippedGear",
       "finishes": 1,
       "runnableAfter": 32
     },
     {
-      "piece": "resolver bounceEquippedGear",
+      "piece": "resolver entireHand",
       "finishes": 1,
       "runnableAfter": 33
     },
     {
-      "piece": "resolver entireHand",
+      "piece": "resolver moveSourceAfterCombat",
       "finishes": 1,
       "runnableAfter": 34
     },
     {
-      "piece": "resolver moveSourceAfterCombat",
+      "piece": "resolver clarificationRevealFork",
       "finishes": 1,
       "runnableAfter": 35
     },
     {
-      "piece": "resolver clarificationRevealFork",
+      "piece": "resolver reverseCharacterContribution",
       "finishes": 1,
       "runnableAfter": 36
     },
     {
-      "piece": "resolver reverseCharacterContribution",
+      "piece": "resolver exchangeDeckTopAndHand",
       "finishes": 1,
       "runnableAfter": 37
     },
     {
-      "piece": "resolver exchangeDeckTopAndHand",
+      "piece": "condition defenderSpentTempoOnThisStrike",
       "finishes": 1,
       "runnableAfter": 38
     },
     {
-      "piece": "condition defenderSpentTempoOnThisStrike",
+      "piece": "resolver postReactionChangeOrder",
       "finishes": 1,
       "runnableAfter": 39
     },
     {
-      "piece": "resolver postReactionChangeOrder",
+      "piece": "resolver millAndCountTypes",
       "finishes": 1,
       "runnableAfter": 40
     },
     {
-      "piece": "resolver millAndCountTypes",
+      "piece": "resolver threeZoneStrikeSchedule",
       "finishes": 1,
       "runnableAfter": 41
     },
     {
-      "piece": "resolver threeZoneStrikeSchedule",
+      "piece": "resolver replaceArmorZones",
       "finishes": 1,
       "runnableAfter": 42
     },
     {
-      "piece": "resolver replaceArmorZones",
+      "piece": "procedure ignoreGuardComponent",
       "finishes": 1,
       "runnableAfter": 43
     },
     {
-      "piece": "procedure ignoreGuardComponent",
+      "piece": "condition targetTempoUsed",
       "finishes": 1,
       "runnableAfter": 44
     },
     {
-      "piece": "condition targetTempoUsed",
+      "piece": "procedure revealAndDiscardRecordedDefenderHandCard",
       "finishes": 1,
       "runnableAfter": 45
     },
     {
-      "piece": "procedure revealAndDiscardRecordedDefenderHandCard",
+      "piece": "condition targetControllerInitiateBegunThisRound",
       "finishes": 1,
       "runnableAfter": 46
     },
     {
-      "piece": "condition targetControllerInitiateBegunThisRound",
+      "piece": "procedure preventNextVoluntaryInitiateTagByRecordedFighter",
       "finishes": 1,
       "runnableAfter": 47
     },
     {
-      "piece": "procedure preventNextVoluntaryInitiateTagByRecordedFighter",
+      "piece": "condition previousBossAttackDeclaredZoneThisBossTurn",
       "finishes": 1,
       "runnableAfter": 48
     },
     {
-      "piece": "condition previousBossAttackDeclaredZoneThisBossTurn",
+      "piece": "procedure directHPToOtherActivePlayerFighters",
       "finishes": 1,
       "runnableAfter": 49
     },
     {
-      "piece": "procedure directHPToOtherActivePlayerFighters",
+      "piece": "procedure drawForRecordedDefendingController",
       "finishes": 1,
       "runnableAfter": 50
     },
     {
-      "piece": "procedure drawForRecordedDefendingController",
+      "piece": "resolver coffeeDebt",
       "finishes": 1,
       "runnableAfter": 51
     },
     {
-      "piece": "resolver coffeeDebt",
+      "piece": "resolver markEquipmentForNextHit",
       "finishes": 1,
       "runnableAfter": 52
     },
     {
-      "piece": "resolver markEquipmentForNextHit",
+      "piece": "resolver triplicateCopies",
       "finishes": 1,
       "runnableAfter": 53
     },
     {
-      "piece": "resolver triplicateCopies",
+      "piece": "resolver normalReversalAnyZone",
       "finishes": 1,
       "runnableAfter": 54
     },
     {
-      "piece": "resolver normalReversalAnyZone",
+      "piece": "resolver normalReversalFromDiscard",
       "finishes": 1,
       "runnableAfter": 55
     },
     {
-      "piece": "resolver normalReversalFromDiscard",
+      "piece": "resolver reserveCardsForGuard",
       "finishes": 1,
       "runnableAfter": 56
     },
     {
-      "piece": "resolver reserveCardsForGuard",
+      "piece": "resolver normalReversalCopyPrintedPower",
       "finishes": 1,
       "runnableAfter": 57
     },
     {
-      "piece": "resolver normalReversalCopyPrintedPower",
+      "piece": "resolver guardFromFreeHands",
       "finishes": 1,
       "runnableAfter": 58
     },
     {
-      "piece": "resolver guardFromFreeHands",
+      "piece": "resolver reserveWitnessAgainstNextAttack",
       "finishes": 1,
       "runnableAfter": 59
     },
     {
-      "piece": "resolver reserveWitnessAgainstNextAttack",
+      "piece": "resolver v3.ignoreNegativeDefenseGuardModifiers",
       "finishes": 1,
       "runnableAfter": 60
     },
     {
-      "piece": "handler paperfu.nextAttackConditionalFlow",
+      "piece": "resolver v3.preventFirstBoundStatusApplication",
       "finishes": 1,
       "runnableAfter": 61
     },
@@ -6629,8 +6629,7 @@
         "choice operation select",
         "choice operation snapshot",
         "exhaustSource option bind, mandatoryPayment, ignorePassiveStats, naturalWear",
-        "native effect core.choice",
-        "native effect equipment.exhaust"
+        "native effect core.choice"
       ],
       "needs": {
         "triggers": [
@@ -6881,8 +6880,7 @@
         "choice operation playPhysicalAttack",
         "choice operation select",
         "exhaustSource option bind, mandatoryPayment, ignorePassiveStats, naturalWear",
-        "native effect core.choice",
-        "native effect equipment.exhaust"
+        "native effect core.choice"
       ],
       "needs": {
         "triggers": [
@@ -9371,11 +9369,8 @@
       "catalogId": "DDB-DEQ-CORE-003",
       "name": "Bubble Wrap Gi",
       "type": "Armor",
-      "status": "blocked",
-      "blockers": [
-        "armor contribution zones",
-        "window incomingStrikeReaction"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate",
@@ -9404,7 +9399,6 @@
       "type": "Armor",
       "status": "blocked",
       "blockers": [
-        "armor contribution zones",
         "eligibility playedDefenseBlockedAndNormalReversalAvailable",
         "piercing option scope, component"
       ],
@@ -9458,10 +9452,8 @@
       "catalogId": "DDB-DEQ-CORE-006",
       "name": "Cardboard Chestplate",
       "type": "Armor",
-      "status": "blocked",
-      "blockers": [
-        "window incomingMidStrikeReaction"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate",
@@ -9491,8 +9483,7 @@
       "blockers": [
         "cost choice",
         "destroySource option reason",
-        "handler paperfu.revealHandCards",
-        "window incomingStrikeReaction"
+        "handler paperfu.revealHandCards"
       ],
       "needs": {
         "triggers": [
@@ -9546,8 +9537,7 @@
       "status": "blocked",
       "blockers": [
         "eligibility attackerHasPositiveWeaponATK",
-        "handler paperfu.ignoreWeaponContribution",
-        "window incomingHighOrMidStrikeReaction"
+        "handler paperfu.ignoreWeaponContribution"
       ],
       "needs": {
         "triggers": [
@@ -9599,11 +9589,8 @@
       "catalogId": "DDB-DEQ-CORE-011",
       "name": "Emergency Clipboard",
       "type": "Armor",
-      "status": "blocked",
-      "blockers": [
-        "optionalCostedUse option noExtraPriority",
-        "window incomingHighStrikeReaction"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate",
@@ -9631,8 +9618,7 @@
       "blockers": [
         "destroySource option reason",
         "handler paperfu.afterCurrentStrike",
-        "handler paperfu.afterWearOptionalArmorReturn",
-        "window incomingStrikeReaction"
+        "handler paperfu.afterWearOptionalArmorReturn"
       ],
       "needs": {
         "triggers": [
@@ -9720,10 +9706,8 @@
       "catalogId": "DDB-DEQ-CORE-015",
       "name": "Foot Guards",
       "type": "Armor",
-      "status": "blocked",
-      "blockers": [
-        "handler paperfu.nextAttackConditionalFlow"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate",
@@ -9751,8 +9735,7 @@
         "cost choice",
         "eligibility incomingNormalPiercingPositive",
         "handler paperfu.reduceIncomingPiercing",
-        "handler paperfu.revealHandCards",
-        "window incomingHighOrMidStrikeReaction"
+        "handler paperfu.revealHandCards"
       ],
       "needs": {
         "triggers": [
@@ -9776,11 +9759,8 @@
       "catalogId": "DDB-DEQ-CORE-017",
       "name": "Groin Guard",
       "type": "Armor",
-      "status": "blocked",
-      "blockers": [
-        "exhaustSource option requireReady",
-        "native effect equipment.exhaust"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve"
@@ -9888,10 +9868,8 @@
       "type": "Armor",
       "status": "blocked",
       "blockers": [
-        "exhaustSource option requireReady",
         "inspect option origin, availableOnly, select",
-        "inspect remainder \"deckTopControllerOrder\"",
-        "native effect equipment.exhaust"
+        "inspect remainder \"deckTopControllerOrder\""
       ],
       "needs": {
         "triggers": [
@@ -9950,10 +9928,8 @@
       "status": "blocked",
       "blockers": [
         "condition playedDefenseSinceLastHide",
-        "exhaustSource option requireReady",
         "grantFlow option sharedFirstFlowDrawPerTurn, scope, requiredZone, consumeOnAnyNextAttack, expires",
-        "native effect combat.grantFlow",
-        "native effect equipment.exhaust"
+        "native effect combat.grantFlow"
       ],
       "needs": {
         "triggers": [
@@ -9988,9 +9964,7 @@
         "condition allStrikesBlocked",
         "condition attackTag (target)",
         "condition boundAttackMovable",
-        "exhaustSource option requireReady",
         "native effect core.moveCard",
-        "native effect equipment.exhaust",
         "window afterOwnFullAttackBeforeNormalDiscard"
       ],
       "needs": {
@@ -10027,13 +10001,10 @@
       "blockers": [
         "condition incomingPositiveWeaponATK",
         "condition operator in",
-        "exhaustSource option requireReady",
-        "native effect equipment.exhaust",
         "native effect equipment.modifyDefenseContribution",
         "resolver v3.armorContribution",
         "resolver v3.deferBoundEvent",
-        "resolver v3.opponentChooseDiscardWeaponOrHand",
-        "window incomingHighOrMidStrikeReaction"
+        "resolver v3.opponentChooseDiscardWeaponOrHand"
       ],
       "needs": {
         "triggers": [
@@ -10079,8 +10050,7 @@
         "resolver v3.deferBoundEvent",
         "resolver v3.instanceResource",
         "resolver v3.moveSelectedCard",
-        "resolver v3.spendInstanceResource",
-        "window incomingMidStrikeReaction"
+        "resolver v3.spendInstanceResource"
       ],
       "needs": {
         "triggers": [
@@ -10118,10 +10088,7 @@
       "type": "Armor",
       "status": "blocked",
       "blockers": [
-        "exhaustSource option requireReady",
-        "native effect equipment.exhaust",
-        "resolver v3.ignoreNegativeDefenseGuardModifiers",
-        "window incomingStrikeReaction"
+        "resolver v3.ignoreNegativeDefenseGuardModifiers"
       ],
       "needs": {
         "triggers": [
@@ -10217,8 +10184,6 @@
       "status": "blocked",
       "blockers": [
         "condition attackZoneMatchesBinding",
-        "exhaustSource option requireReady",
-        "native effect equipment.exhaust",
         "resolver v3.chooseRecordedZone",
         "resolver v3.opponentMayPayOrElse",
         "window incomingRecordedZoneStrikeReaction"
@@ -10257,10 +10222,7 @@
       "type": "Armor",
       "status": "blocked",
       "blockers": [
-        "exhaustSource option requireReady",
-        "native effect equipment.exhaust",
-        "resolver v3.preventFirstBoundStatusApplication",
-        "window incomingStrikeReaction"
+        "resolver v3.preventFirstBoundStatusApplication"
       ],
       "needs": {
         "triggers": [
@@ -10324,9 +10286,7 @@
         "choice operation gainEffectXP",
         "condition normalDefenseXpGained",
         "condition xpBehindLeadingPlayer",
-        "exhaustSource option requireReady",
         "native effect core.gainXP",
-        "native effect equipment.exhaust",
         "window afterNormalDefenseXpAward"
       ],
       "needs": {
@@ -10360,9 +10320,7 @@
       "status": "blocked",
       "blockers": [
         "condition attackAvailableInDiscardAfterProposedCost",
-        "exhaustSource option requireReady",
         "native effect core.moveCard",
-        "native effect equipment.exhaust",
         "resolver v3.moveSelectedCard"
       ],
       "needs": {
@@ -10392,13 +10350,8 @@
       "catalogId": "DDB-DEQ-CORE-034",
       "name": "Pool Noodle Shield",
       "type": "Armor",
-      "status": "blocked",
-      "blockers": [
-        "chooseZone zones",
-        "exhaustSource option requireReady",
-        "native effect combat.chooseZone",
-        "native effect equipment.exhaust"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -10426,10 +10379,8 @@
       "status": "blocked",
       "blockers": [
         "condition attackerSpentTempoOnBoundStrike",
-        "exhaustSource option requireReady",
         "modifyAttackPower option consumeOnNextAttackEvenIfBlockedOrCancelled",
         "modifyAttackPower scope wearerNextAttackThroughNextTurnHide",
-        "native effect equipment.exhaust",
         "window incomingStrikeReactionAfterTempoSpend"
       ],
       "needs": {
@@ -10462,8 +10413,6 @@
       "status": "blocked",
       "blockers": [
         "condition ownLegalAttackTempoSpend",
-        "exhaustSource option requireReady",
-        "native effect equipment.exhaust",
         "window afterOwnLegalTempoSpendBeforeStrikeResolution"
       ],
       "needs": {
@@ -10498,8 +10447,6 @@
       "blockers": [
         "condition firstStrikeOfBoundAttack",
         "condition hasAnyNegativeStatus",
-        "exhaustSource option requireReady",
-        "native effect equipment.exhaust",
         "resolver v3.chooseNegativeStatusToRemove",
         "window afterOwnAttackFirstStrikeBlocked"
       ],
@@ -10537,9 +10484,7 @@
       "blockers": [
         "condition kickInOwnDiscard",
         "condition playedDefenseBlocked",
-        "exhaustSource option requireReady",
         "native effect core.moveCard",
-        "native effect equipment.exhaust",
         "resolver v3.moveSelectedCard",
         "window afterLegalDefenseBlockBeforeNormalReversalChoice"
       ],
@@ -10603,8 +10548,7 @@
       "status": "blocked",
       "blockers": [
         "discard filter function",
-        "resolver v3.capBoundStrikeDamage",
-        "window incomingStrikeReaction"
+        "resolver v3.capBoundStrikeDamage"
       ],
       "needs": {
         "triggers": [
@@ -10634,8 +10578,6 @@
       "status": "blocked",
       "blockers": [
         "condition attackTag (target)",
-        "exhaustSource option requireReady",
-        "native effect equipment.exhaust",
         "piercing option component, scope, requiredZone, requiredTag, consumeOnAnyNextAttack, expires",
         "window ownYellAfterOwnMidKickHit"
       ],
@@ -10673,9 +10615,7 @@
         "bottomDeck option excludeBoundResolvedCard",
         "condition playedFromHand",
         "condition resolvedFunctionMatchesBinding",
-        "exhaustSource option requireReady",
         "native effect core.moveCard",
-        "native effect equipment.exhaust",
         "resolver v3.chooseCardFunction",
         "window ownYellAfterBoundCardFullyResolves"
       ],
@@ -10715,10 +10655,7 @@
       "blockers": [
         "chooseZone zones",
         "condition zoneChangePermitted",
-        "exhaustSource option requireReady",
-        "native effect combat.chooseZone",
-        "native effect equipment.exhaust",
-        "window incomingHighStrikeReaction"
+        "native effect combat.chooseZone"
       ],
       "needs": {
         "triggers": [
@@ -10751,8 +10688,6 @@
       "status": "blocked",
       "blockers": [
         "destroyJunk option origin, filter, destination, printedCost",
-        "exhaustSource option requireReady",
-        "native effect equipment.exhaust",
         "native effect equipment.modifyDefenseContribution",
         "resolver v3.armorContribution"
       ],
@@ -10785,10 +10720,7 @@
       "blockers": [
         "condition numericPrintedPowersEqual",
         "cost choice",
-        "exhaustSource option requireReady",
-        "native effect equipment.exhaust",
-        "resolver v3.revealHandCards",
-        "window incomingStrikeReaction"
+        "resolver v3.revealHandCards"
       ],
       "needs": {
         "triggers": [
@@ -10822,9 +10754,7 @@
       "status": "blocked",
       "blockers": [
         "condition playedDefense",
-        "exhaustSource option requireReady",
         "native effect core.moveCard",
-        "native effect equipment.exhaust",
         "native effect equipment.modifyDefenseContribution",
         "resolver v3.armorContribution",
         "window afterIncomingStrikeBlockedWithoutPlayedDefense"
@@ -10864,8 +10794,6 @@
         "applyStatus option bindTarget",
         "condition buyerHasLegalActiveFighter",
         "condition opponentPaidMarketPurchase",
-        "exhaustSource option requireReady",
-        "native effect equipment.exhaust",
         "window afterOpponentPaidMarketPurchase"
       ],
       "needs": {
@@ -10933,10 +10861,8 @@
       "status": "blocked",
       "blockers": [
         "condition playedDefenseBlocked",
-        "exhaustSource option requireReady",
         "heal option cap, noInkBlotInteraction",
         "native effect core.moveCard",
-        "native effect equipment.exhaust",
         "window afterLegalDefenseBlockBeforeNormalReversalChoice"
       ],
       "needs": {
@@ -17278,11 +17204,8 @@
       "catalogId": "DDB-WPN-CORE-018",
       "name": "Emotional Support Brick",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "eligibility sourceFighterIsCurrentTarget",
-        "window incomingStrikeReaction"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onAttackDeclared"

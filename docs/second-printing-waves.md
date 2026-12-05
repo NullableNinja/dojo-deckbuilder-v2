@@ -97,6 +97,10 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   Wave 28 (2026-12-05): "spend 1 existing Focus" as a cost, "if this strike deals at least N", next-Attack Flow and
   next-Kata bonus Focus (exact printed patterns with no resolver name, read like the compositions). Fix: "no Katas"
   restrictions now stop the starter Katas too (they print subtype Starter with a Kata tag): 210 cards.
+  Wave 29 (2026-12-05): items used in an incoming strike's Reaction Window ("Use Cardboard Chestplate" next to the
+  Reaction cards, in the zones the window names; an item asked as the strike is declared), the struck fighter's item
+  uses after a Low Hit, "Any" Armor covering every zone, the v3 exhaust cost (`requireReady`, `equipment.exhaust`),
+  and riders that give Flow only to a Low Kick or let the next Attack go Low for -1: 217 cards.
   Every dealt card passes its trial.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock

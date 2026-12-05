@@ -1415,3 +1415,120 @@ test("Phase 4 wave 28: 'no Katas for a while' also stops the starter Katas", () 
   const drill = give(game, me.id, "DDB-STA-CORE-005");
   assert.ok(!game.getLegalActions(me.id).some((action) => action.cardId === drill.instanceId && action.type === "play-card"), "Breathing Drill cannot be played");
 });
+
+// ---------- Phase 4 wave 29: items used in the Reaction Window, the struck side's item uses, conditional riders ----------
+
+test("Phase 4 wave 29: Cardboard Chestplate is used in a Mid strike's Reaction Window: discarded for 2 Barrier", () => {
+  const game = newGame(281);
+  const me = toYell(game);
+  const defender = game.players[1 - me.id];
+  const plate = equip(game, defender.id, "DDB-DEQ-CORE-006");
+  assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: give(game, me.id, "DDB-STA-CORE-002").instanceId }));
+  assert.equal(game.pendingChoice?.kind, "reaction");
+  const use = `activate:${plate.instanceId}`;
+  assert.ok(game.pendingChoice.options.some((option) => option.id === use), "offered against a Mid strike");
+  assert.ok(game.resolveChoice({ optionId: use }));
+  assert.ok(defender.discard.includes(plate) && !defender.equipment.includes(plate), "discarded as the cost");
+  assert.equal(game.statusStacks(defender, "Barrier"), 2);
+  assert.ok(!(game.pendingChoice?.options ?? []).some((option) => option.id === use), "once a round");
+  settle(game);
+  // Not offered against a High strike.
+  const other = newGame(282);
+  const attacker = toYell(other);
+  equip(other, 1 - attacker.id, "DDB-DEQ-CORE-006");
+  assert.ok(other.applyAction({ type: "play-attack", playerId: attacker.id, cardId: give(other, attacker.id, "DDB-STA-CORE-003").instanceId }));
+  assert.ok(!(other.pendingChoice?.options ?? []).some((option) => String(option.id).startsWith("activate:")));
+});
+
+test("Phase 4 wave 29: Bubble Wrap Gi covers every zone and trades an exhaust and a discard for 2 Barrier", () => {
+  const block = (armored) => {
+    const game = newGame(283);
+    const me = toYell(game);
+    if (armored) equip(game, 1 - me.id, "DDB-DEQ-CORE-003");
+    attack(game, give(game, me.id, "DDB-STA-CORE-003"));
+    return lastAttack(game).block;
+  };
+  assert.equal(block(true) - block(false), 1, "Any Armor DEF 1 against a High strike");
+  const game = newGame(284);
+  const me = toYell(game);
+  const defender = game.players[1 - me.id];
+  const gi = equip(game, defender.id, "DDB-DEQ-CORE-003");
+  const spare = give(game, defender.id, "DDB-STA-CORE-001");
+  assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: give(game, me.id, "DDB-STA-CORE-004").instanceId }));
+  assert.ok(game.resolveChoice({ optionId: `activate:${gi.instanceId}` }));
+  answerAll(game, (pending) => pending.kind === "sp-program" ? spare.instanceId : "pass");
+  assert.ok(defender.discard.includes(spare), "discarded 1");
+  assert.ok(game.equipmentIsExhausted(defender, gi), "exhausted");
+  assert.ok(game.events.some((event) => event.type === "status" && event.status === "Barrier" && event.player === defender.id), "gained Barrier before the strike");
+});
+
+test("Phase 4 wave 29: Groin Guard answers a Low Hit on its wearer with Crumpled on the attacker", () => {
+  const game = newGame(285);
+  const me = toYell(game);
+  const defender = game.players[1 - me.id];
+  const guard = equip(game, defender.id, "DDB-DEQ-CORE-017");
+  defender.hand = [];
+  assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: give(game, me.id, "DDB-STA-CORE-004").instanceId }));
+  answerAll(game, (pending) => pending.kind === "sp-program" ? "option:0" : "pass");
+  assert.ok(lastAttack(game).damage > 0, "the Low strike Hit");
+  assert.equal(game.statusStacks(me, "Crumpled"), 1);
+  assert.ok(game.equipmentIsExhausted(defender, guard));
+  // A High Hit does not offer it.
+  const other = newGame(286);
+  const attacker = toYell(other);
+  equip(other, 1 - attacker.id, "DDB-DEQ-CORE-017");
+  attack(other, give(other, attacker.id, "DDB-STA-CORE-003"));
+  assert.equal(other.statusStacks(attacker, "Crumpled"), 0);
+});
+
+test("Phase 4 wave 29: Emotional Support Brick is offered as a strike is declared against its wearer", () => {
+  const game = newGame(287);
+  const me = toYell(game);
+  const defender = game.players[1 - me.id];
+  equip(game, defender.id, "DDB-WPN-CORE-018");
+  const spare = give(game, defender.id, "DDB-STA-CORE-001");
+  assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: give(game, me.id, "DDB-STA-CORE-003").instanceId }));
+  assert.equal(game.pendingChoice?.kind, "sp-program", "Use it?");
+  answerAll(game, (pending) => pending.kind === "sp-program" ? (pending.options.some((option) => option.id === spare.instanceId) ? spare.instanceId : "option:0") : "pass");
+  assert.ok(defender.discard.includes(spare));
+  assert.ok(game.events.some((event) => event.type === "status" && event.status === "Barrier" && event.player === defender.id));
+});
+
+test("Phase 4 wave 29: Foot Guards' Flow rides only on a Low Kick; Pool Noodle lets the next Attack go Low for -1", () => {
+  const flow = (attackId) => {
+    const game = newGame(288);
+    const me = toYell(game);
+    const guards = equip(game, me.id, "DDB-DEQ-CORE-015");
+    assert.ok(game.applyAction({ type: "activate-equipment", playerId: me.id, cardId: guards.instanceId }));
+    settle(game);
+    assert.equal(game.sp().riders.length, 1);
+    attack(game, give(game, me.id, attackId));
+    assert.equal(game.sp().riders.length, 0, "any next Attack consumes it");
+    return Boolean(me.turnStats.flowDrawUsed);
+  };
+  assert.equal(flow("DDB-STA-CORE-004"), true, "a Low Kick gains Flow");
+  assert.equal(flow("DDB-STA-CORE-003"), false, "a High Punch does not");
+  const low = (noodle) => {
+    const game = newGame(289);
+    const me = toYell(game);
+    if (noodle) {
+      const shield = equip(game, me.id, "DDB-DEQ-CORE-034");
+      assert.ok(game.applyAction({ type: "activate-equipment", playerId: me.id, cardId: shield.instanceId }));
+      settle(game);
+    }
+    const jab = give(game, me.id, "DDB-STA-CORE-003");
+    const zones = game.attackZoneOptions(me, jab).map((option) => option.zone);
+    if (!noodle) return { zones };
+    assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: jab.instanceId }));
+    answerAll(game, (pending) => pending.kind === "attack-zone" ? "Low" : "pass");
+    return { zones, event: lastAttack(game) };
+  };
+  assert.ok(!low(false).zones.includes("Low"));
+  const changed = low(true);
+  assert.ok(changed.zones.includes("Low"), "Low is offered");
+  assert.equal(changed.event.zone, "Low");
+  const plain = newGame(289);
+  const other = toYell(plain);
+  attack(plain, give(plain, other.id, "DDB-STA-CORE-003"));
+  assert.equal(changed.event.attack, lastAttack(plain).attack - 1, "-1 on the changed strike");
+});

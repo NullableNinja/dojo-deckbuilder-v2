@@ -33,6 +33,9 @@ const TRIGGERS = new Set(["onPlay", "onHit", "onBlock", "afterResolve", "onEquip
 const NATIVE = new Set(["core.destroy", "core.draw", "core.heal", "core.gainFocus", "combat.modifyAttackPower", "combat.modifyGuard", "combat.piercing", "combat.preventDamage", "core.discard"]);
 // A nativeEffect option that names the operation's own First Printing effect is a label only (it changes nothing).
 const NATIVE_OF = { destroySource: "core.destroy", draw: "core.draw", discard: "core.discard", heal: "core.heal", gainFocus: "core.gainFocus", modifyAttackPower: "combat.modifyAttackPower", modifyGuard: "combat.modifyGuard", piercing: "combat.piercing" };
+// An operation-level nativeEffect that names that operation's own effect (a label only): "equipment.exhaust" on an
+// exhaust cost.
+const NATIVE_LABEL = { "equipment.exhaust": "exhaustSource" };
 // A labelled choice may come wrapped: { options: [...labelled options], ...flags }. Only these flags are understood:
 //   chooser "playerController"     the card's controller chooses (the default);
 //   atomicPayment                  an option's costs are judged together when offered and paid in full (as always);
@@ -277,6 +280,8 @@ const defending = (run) => run.ctx.role === "defender";
 const hit = (run) => attacking(run) && run.ctx.damage > 0;
 const ownAttackBlocked = (run) => attacking(run) && run.ctx.damage === 0 && Boolean(run.ctx.defenseCard);
 const ownYell = (run) => run.host.isActive(run.actorId) && run.host.phase() === "Yell";
+/** A strike declared against this fighter, in one of these zones (its Reaction Window). */
+const incomingStrike = (run, zones) => Boolean(run.ctx.incomingAttackTargetsSelf) && Boolean(run.ctx.attackCard) && zones.includes(run.ctx.zone);
 const resolvedOwn = (run, test) => ownYell(run) && !run.ctx.role && Boolean(run.ctx.resolvedCard) && test(run.ctx.resolvedCard);
 const attackResolved = (run, test) => ownYell(run) && attacking(run) && Boolean(run.ctx.resolvedCard) && test(run.ctx.resolvedCard);
 
@@ -292,6 +297,11 @@ const WINDOWS = {
   ownYellAfterOwnAttack: (run) => attackResolved(run, () => true),
   afterBoundIncomingLowStrike: (run) => defending(run) && run.ctx.damage > 0 && run.ctx.zone === "Low",
   ownInitiateAfterEquip: (run) => run.host.isActive(run.actorId) && run.host.phase() === "Initiate",
+  // "In an incoming (High / Mid / High or Mid) strike's Reaction Window": a strike declared against this fighter.
+  incomingStrikeReaction: (run) => incomingStrike(run, ZONES),
+  incomingHighStrikeReaction: (run) => incomingStrike(run, ["High"]),
+  incomingMidStrikeReaction: (run) => incomingStrike(run, ["Mid"]),
+  incomingHighOrMidStrikeReaction: (run) => incomingStrike(run, ["High", "Mid"]),
   // "When declaring your Attack": asked as it is declared (before Reactions); the use itself lands with the strike.
   ownYellDeclarationBeforeReactions: (run) => ownYell(run) && attacking(run) && Boolean(run.ctx.attackCard) && !run.ctx.isReversal,
 };
@@ -324,6 +334,8 @@ const ELIGIBILITY = {
   firstOwnActualAttackCardThisYell: (run) => run.host.attackFacts(run.actorId).length === 0,
   ownPriorActualAttackCardThisYell: (run) => run.host.attackFacts(run.actorId).length > 0,
   ownLowAttackDeclared: (run) => run.ctx.zone === "Low",
+  // "Your fighter is the current target" (the strike in whose Reaction Window this is used).
+  sourceFighterIsCurrentTarget: (run) => Boolean(run.ctx.incomingAttackTargetsSelf) && Boolean(run.ctx.attackCard),
   currentTargetHasRushOrder: (run) => run.host.statusStacks(opponentId(run), "Rush Order") > 0,
   currentFighterBlockedIncomingMidStrikeThisRound: (run) => run.host.blocksThisRound(run.actorId).some((fact) => fact.incomingZone === "Mid"),
 };
@@ -471,7 +483,8 @@ const ACTION_RULES = {
     if (!Number.isInteger(op.amount) || op.amount < 1) reasons.push("piercing amount");
   },
   grantFlow: (op, reasons) => { const extra = only(op.options, ["normalSharedFlowLimit"]); if (extra.length) reasons.push(`grantFlow option ${extra.join(", ")}`); },
-  exhaustSource: (op, reasons) => { if (only(op.options, []).length) reasons.push(`exhaustSource option ${only(op.options, []).join(", ")}`); },
+  // requireReady: only a ready item can pay (as every exhaust cost here already requires).
+  exhaustSource: (op, reasons) => { if (only(op.options, ["requireReady"]).length || (op.options?.requireReady !== undefined && op.options.requireReady !== true)) reasons.push(`exhaustSource option ${only(op.options, ["requireReady"]).join(", ") || "requireReady"}`); },
   destroySource: (op, reasons) => {
     // As a printed cost ("Destroy this: ..."): from the resolving Reaction (or its equipped slot) to Destroyed.
     const extra = only(op.options, ["afterSourceCardResolution", "origin", "destination", "printedCost"]);
@@ -523,7 +536,9 @@ const ACTION_RULES = {
       const extra = only(op.options, ["handler", "amount", "zones", "scope", "component", "positiveContributionQualifiesForWear", "remainsWhileExhausted"]);
       if (extra.length) reasons.push(`${handler} option ${extra.join(", ")}`);
       if (op.trigger !== "passive" || op.options.scope !== "whileEquipped" || !Number.isInteger(op.options.amount)) reasons.push(`${handler} shape`);
-      if (handler === "paperfu.armorContribution" && (!Array.isArray(op.options.zones) || op.options.zones.some((zone) => !ZONES.includes(zone)))) reasons.push("armor contribution zones");
+      // "Any Armor" covers every zone (rules: Armor and Gear, "Any" is Universal); it is printed alone.
+      const zones = op.options.zones;
+      if (handler === "paperfu.armorContribution" && (!Array.isArray(zones) || !(JSON.stringify(zones) === '["Any"]' || zones.every((zone) => ZONES.includes(zone))))) reasons.push("armor contribution zones");
       return;
     }
     if (op.options?.kind === "optionalGearUse") {
@@ -542,7 +557,9 @@ const ACTION_RULES = {
     }
     if (handler === "paperfu.optionalCostedUse") {
       // beforeNormalReversalChoice: Block triggers already resolve before the Reversal window opens.
-      const extra = only(op.options, ["handler", "optional", "costs", "validateAllCostsBeforePayment", "reserveLimitAtCommit", "window", "eligibility", "snapshotBeforePayment", "beforeNormalReversalChoice"]);
+      // noExtraPriority: using it opens no further Reaction priority (the engine has none to open).
+      const extra = only(op.options, ["handler", "optional", "costs", "validateAllCostsBeforePayment", "reserveLimitAtCommit", "window", "eligibility", "snapshotBeforePayment", "beforeNormalReversalChoice", "noExtraPriority"]);
+      if (op.options.noExtraPriority !== undefined && op.options.noExtraPriority !== true) reasons.push("optionalCostedUse noExtraPriority");
       if (extra.length) reasons.push(`optionalCostedUse option ${extra.join(", ")}`);
       if (op.options.snapshotBeforePayment !== undefined && JSON.stringify(op.options.snapshotBeforePayment) !== '["opponentDenied"]') reasons.push("optionalCostedUse snapshotBeforePayment");
       if (op.options.beforeNormalReversalChoice !== undefined && (op.options.beforeNormalReversalChoice !== true || op.options.window !== "onBlock")) reasons.push("optionalCostedUse beforeNormalReversalChoice");
@@ -628,7 +645,7 @@ const ACTION_RULES = {
     if (op.options?.operation === "nextKataBonus") { if (only(op.options, ["operation", "focus"]).length || !Number.isInteger(op.options.focus)) reasons.push("nextKataBonus shape"); return; }
     if (op.options?.kind === "powerFromPriorZones") { if (only(op.options, ["kind", "max"]).length) reasons.push("powerFromPriorZones shape"); return; }
     if (op.options?.kind === "powerFromPaidWeapon") { if (only(op.options, ["kind", "binding", "cap"]).length) reasons.push("powerFromPaidWeapon shape"); return; }
-    if (op.options?.operation === "nextAttackRider") { if (only(op.options, ["operation", "power", "flow", "unlessZone", "anyZoneExceptThis"]).length) reasons.push("nextAttackRider shape"); return; }
+    if (op.options?.operation === "nextAttackRider") { if (only(op.options, ["operation", "power", "flow", "unlessZone", "anyZoneExceptThis", "requiredZone", "requiredTag", "alsoZone", "changedZonePower"]).length) reasons.push("nextAttackRider shape"); return; }
     if (op.options?.kind === "spendTempoForGuard") { if (only(op.options, ["kind", "guard"]).length || !Number.isInteger(op.options.guard)) reasons.push("spendTempoForGuard shape"); return; }
     if (op.options?.operation === "spendReversal") { if (only(op.options, ["operation"]).length) reasons.push("spendReversal shape"); return; }
     if (op.options?.operation === "guardStamp") { if (only(op.options, ["operation", "guard"]).length || !Number.isInteger(op.options.guard)) reasons.push("guardStamp shape"); return; }
@@ -771,7 +788,7 @@ function inspectOp(op, reasons, { cost = false } = {}) {
   if (op.duration !== undefined && !OP_DURATIONS.has(op.duration)) reasons.push(`duration ${op.duration}`);
   if (op.duration === "afterThisStrike" && op.action !== "applyStatus") reasons.push(`duration afterThisStrike on ${op.action}`);
   if (DURATION_SHAPES[op.duration] && !DURATION_SHAPES[op.duration](op)) reasons.push(`duration ${op.duration} on ${op.action} ${op.target ?? "self"}`);
-  if (op.nativeEffect !== undefined && !NATIVE.has(op.nativeEffect)) reasons.push(`native effect ${op.nativeEffect}`);
+  if (op.nativeEffect !== undefined && !NATIVE.has(op.nativeEffect) && NATIVE_LABEL[op.nativeEffect] !== op.action) reasons.push(`native effect ${op.nativeEffect}`);
   if (op.options?.nativeEffect !== undefined && typeof op.options.nativeEffect === "string" && !NATIVE.has(op.options.nativeEffect)) reasons.push(`native effect ${op.options.nativeEffect}`);
   if (op.options && !Array.isArray(op.options) && typeof op.options.resolver === "string" && op.action !== "choice" && op.action !== "conditional") {
     const validate = op.action === "inspect" ? CARD_RESOLVERS[op.options.resolver] : null;
@@ -1156,7 +1173,8 @@ function step(run, task, queue) {
       // A rider the player's next Attack this Yell takes as it is declared (consumed by that Attack whatever it is).
       if (op.options?.operation === "nextAttackRider") {
         const options = op.options;
-        host.addNextAttackRider(run, { power: options.power ?? 0, flow: Boolean(options.flow), unlessZone: options.unlessZone ?? null, exceptZone: options.anyZoneExceptThis ? run.ctx.zone ?? null : undefined });
+        host.addNextAttackRider(run, { power: options.power ?? 0, flow: Boolean(options.flow), unlessZone: options.unlessZone ?? null, exceptZone: options.anyZoneExceptThis ? run.ctx.zone ?? null : undefined,
+          requiredZone: options.requiredZone ?? null, requiredTag: options.requiredTag ?? null, alsoZone: options.alsoZone, changedZonePower: options.changedZonePower ?? 0 });
         break;
       }
       if (op.options?.kind === "spendTempoForGuard") {

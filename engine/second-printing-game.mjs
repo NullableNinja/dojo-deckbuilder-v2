@@ -96,6 +96,11 @@ export function timingWindows(timing) {
 // Printing reports its statuses in that shape, so the same visuals serve both until the reworked ones land.
 const MAT_ID = { "Ink Blot": "poison", Scorch: "burn", Laminate: "freeze", Stapled: "stapled", Denied: "denied", "Paper Cut": "papercut", "Wet Floor": "wetfloor", Barrier: "barrier", "Rush Order": "haste", Crumpled: "brittle" };
 
+/** Windows in which an equipped item's activation answers a strike declared against its fighter. */
+const REACTION_USE_WINDOWS = new Set(["incomingStrikeReaction", "incomingHighStrikeReaction", "incomingMidStrikeReaction", "incomingHighOrMidStrikeReaction"]);
+/** Windows of an item's use that belong to the struck fighter's side, after the strike. */
+const STRUCK_SIDE_WINDOWS = new Set(["afterBoundIncomingLowStrike"]);
+
 /** A labelled choice, plain or wrapped (engine/effect-program.mjs). */
 const isLabelled = (op) => Array.isArray(op.options) || Array.isArray(op.options?.options);
 
@@ -319,16 +324,21 @@ export class SecondPrintingGame extends Game {
     this.sp().riders = this.sp().riders.filter((rider) => !riders.includes(rider));
     for (const rider of riders) {
       if (rider.power && rider.unlessZone !== zone) attacker.nextAttackPower += rider.power;
-      if (rider.flow) attacker.nextAttackFlow = true;
+      // "Gains Flow if it is a Low Kick": the permission is consumed either way.
+      if (rider.flow && (!rider.requiredZone || rider.requiredZone === zone) && (!rider.requiredTag || card.tags?.includes(rider.requiredTag))) attacker.nextAttackFlow = true;
+      // "May be declared Low instead of its printed zone; if changed this way, -1 on its first strike."
+      if (rider.alsoZone === zone && rider.changedZonePower && !super.attackZoneOptions(attacker, card).some((option) => option.zone === zone)) attacker.nextAttackPower += rider.changedZonePower;
     }
   }
 
   /** "Your next Attack this Yell may use any zone except this one": the zones it adds to the next Attack's choices. */
   attackZoneOptions(player, card, flags = {}) {
     const options = super.attackZoneOptions(player, card, flags);
-    const rider = this.sp().riders.find((entry) => entry.player === player.id && entry.exceptZone !== undefined && entry.sourceId !== card?.instanceId);
-    if (!rider || flags.reversal) return options;
-    const extra = ["High", "Mid", "Low"].filter((zone) => zone !== rider.exceptZone && !options.some((option) => option.zone === zone)).map((zone) => ({ zone, grant: "sp.zonePermission" }));
+    if (flags.reversal) return options;
+    const riders = this.sp().riders.filter((entry) => entry.player === player.id && entry.sourceId !== card?.instanceId);
+    // "Any zone except this one", or "may be declared Low instead".
+    const granted = riders.flatMap((rider) => rider.exceptZone !== undefined ? ZONES.filter((zone) => zone !== rider.exceptZone) : rider.alsoZone ? [rider.alsoZone] : []);
+    const extra = [...new Set(granted)].filter((zone) => !options.some((option) => option.zone === zone)).map((zone) => ({ zone, grant: "sp.zonePermission" }));
     return [...options, ...extra];
   }
 
@@ -344,7 +354,18 @@ export class SecondPrintingGame extends Game {
     const context = { ...this.incomingAttackContext(window), role: "defender" };
     const extra = defender.hand.filter((card) => card.subtype === "Reaction Item" && this.program(card) && !base.some((option) => option.id === card.instanceId) && this.canPlayCard(defender, card)
       && this.program(card).some((op) => op.trigger === "onPlay" && op.action === "conditional" && conditionsPass(this.runFor(defender, card, "onPlay", context), op.conditions)));
-    return [...base, ...extra.map((card) => ({ id: card.instanceId, label: card.name }))];
+    // Equipment whose printed use answers this strike ("once/round in an incoming strike's Reaction Window, ...").
+    const items = defender.equipment.filter((card) => this.program(card)?.some((op) => op.trigger === "activate" && REACTION_USE_WINDOWS.has(op.options?.window)) && activationUsable(this.runFor(defender, card, "activate", context), this.program(card)));
+    return [...base, ...extra.map((card) => ({ id: card.instanceId, label: card.name })), ...items.map((card) => ({ id: `activate:${card.instanceId}`, label: `Use ${card.name}` }))];
+  }
+
+  /** A program item used in the Reaction Window: its activation runs against the incoming strike. */
+  activateEquipmentAgainst(player, equipment, context) {
+    if (!this.program(equipment)) return super.activateEquipmentAgainst(player, equipment, context);
+    const ctx = { player, sourceCard: equipment, ...context, role: "defender" };
+    const outcome = runTrigger(this.runFor(player, equipment, "activate", ctx), this.program(equipment), "activate");
+    if (!outcome.done) this.queueProgramChoice(outcome.continuation);
+    return ctx;
   }
 
   playReactionItem(player, card, trigger, context) {
@@ -400,6 +421,7 @@ export class SecondPrintingGame extends Game {
       // Effects that wait for the strike ("after this strike") land now, in the order they were made.
       for (const effect of this.sp().attack.after.splice(0)) effect();
       if (!options.reversal && attacker.id === this.activePlayer) this.afterOwnAttackResolves(attacker);
+      this.defenderItemsAfterStrike(defender, attacker, card, landed);
       this.resolveDeferredFor(card, attacker, landed);
       // "After this resolves" on the played Defense: the core runs it for the Attack only, so it runs here, once.
       const defenseCard = result?.defense;
@@ -418,6 +440,19 @@ export class SecondPrintingGame extends Game {
       if (!previous) this.sp().reserved = [];
       // Answers given at declaration that the strike never asked for do not carry over to a later Attack.
       for (const item of attacker.equipment) delete this.sp().precommit[item.instanceId];
+    }
+  }
+
+  /** "After a Low strike Hits your fighter, exhaust this: ...": the struck fighter's items with such a use, once the
+   * strike has resolved (only uses printed for the struck side; the attacker's items had their own pass). */
+  defenderItemsAfterStrike(defender, attacker, card, landed) {
+    if (!landed || landed.defender !== defender.id) return;
+    const ctx = { player: defender, opponent: attacker, attackCard: card, damage: landed.damage, zone: landed.zone ?? null, role: "defender", blocked: landed.damage === 0 && Boolean(landed.defense) };
+    for (const item of [...defender.equipment]) {
+      const uses = (this.program(item) ?? []).filter((op) => op.trigger === "afterResolve" && STRUCK_SIDE_WINDOWS.has(op.options?.window));
+      if (!uses.length) continue;
+      const outcome = runTrigger(this.runFor(defender, item, "afterResolve", { ...ctx, sourceCard: item }), uses, "afterResolve");
+      if (!outcome.done) this.queueProgramChoice(outcome.continuation);
     }
   }
 
@@ -810,7 +845,7 @@ export class SecondPrintingGame extends Game {
         if (!card || !player.equipment.includes(card) || !ctx.attackCard) return;
         const defending = ctx.defensePlayed !== undefined;
         if (op.options.handler === "paperfu.weaponContribution" && !defending) { ctx.attackPowerModifier = (ctx.attackPowerModifier ?? 0) + op.options.amount; game.markUse(player, card); }
-        if (op.options.handler === "paperfu.armorContribution" && defending && op.options.zones.includes(ctx.zone)) { ctx.defenseModifier = (ctx.defenseModifier ?? 0) + op.options.amount; game.markUse(player, card); }
+        if (op.options.handler === "paperfu.armorContribution" && defending && (op.options.zones.includes(ctx.zone) || op.options.zones.includes("Any"))) { ctx.defenseModifier = (ctx.defenseModifier ?? 0) + op.options.amount; game.markUse(player, card); }
       },
       applyStatus: (run, id, status, amount, options) => game.giveStatus(seat(id), status, amount, { zone: ZONES.includes(options.zone) ? options.zone : null }),
       removeStatus: (run, id, status, amount) => {
