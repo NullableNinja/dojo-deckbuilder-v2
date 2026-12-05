@@ -103,6 +103,8 @@ Honest scale: 778 distinct engine pieces block the rest, and 612 of them are use
 order finishes about 1.5 cards per piece. Most of the remaining work is card-specific behaviour the published models
 describe exactly; it lands in waves, each proven by the trials.
 
+See also `docs/engine-handoff-prompt.md`: a self-contained brief for continuing these waves (with another model or person).
+
 ## The effect audit
 
 The trials also record every printed operation the interpreter carries out (`executedOps`, keyed by card and printed
