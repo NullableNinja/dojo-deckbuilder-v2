@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 194,
-    "blocked": 395,
+    "runs": 197,
+    "blocked": 392,
     "unprogrammed": 16,
     "locked": 41
   },
@@ -72,8 +72,8 @@
     },
     "Defense": {
       "total": 57,
-      "runs": 39,
-      "blocked": 18,
+      "runs": 42,
+      "blocked": 15,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -506,87 +506,87 @@
       "runnableAfter": 51
     },
     {
-      "piece": "resolver spendUnusedTempoForGuard",
+      "piece": "resolver normalReversalFromDiscard",
       "finishes": 1,
       "runnableAfter": 52
     },
     {
-      "piece": "resolver normalReversalFromDiscard",
+      "piece": "resolver reserveCardsForGuard",
       "finishes": 1,
       "runnableAfter": 53
     },
     {
-      "piece": "resolver reserveCardsForGuard",
+      "piece": "resolver normalReversalCopyPrintedPower",
       "finishes": 1,
       "runnableAfter": 54
     },
     {
-      "piece": "resolver spendNormalReversalForBarrier",
+      "piece": "resolver guardFromFreeHands",
       "finishes": 1,
       "runnableAfter": 55
     },
     {
-      "piece": "resolver chooseDeniedOrGuardStamp",
+      "piece": "resolver reserveWitnessAgainstNextAttack",
       "finishes": 1,
       "runnableAfter": 56
     },
     {
-      "piece": "resolver normalReversalCopyPrintedPower",
+      "piece": "handler paperfu.nextAttackConditionalFlow",
       "finishes": 1,
       "runnableAfter": 57
     },
     {
-      "piece": "resolver guardFromFreeHands",
+      "piece": "choice kind ignoreSpecificArmorContribution",
       "finishes": 1,
       "runnableAfter": 58
     },
     {
-      "piece": "resolver reserveWitnessAgainstNextAttack",
+      "piece": "choice kind storeCardUnderSource",
       "finishes": 1,
       "runnableAfter": 59
     },
     {
-      "piece": "handler paperfu.nextAttackConditionalFlow",
+      "piece": "choice kind chooseCardType",
       "finishes": 1,
       "runnableAfter": 60
     },
     {
-      "piece": "choice kind ignoreSpecificArmorContribution",
+      "piece": "registerFiniteEffect event afterPlayedDefenseBlocks",
       "finishes": 1,
       "runnableAfter": 61
     },
     {
-      "piece": "choice kind storeCardUnderSource",
+      "piece": "choice kind improveSharedComboMarketAttempt",
       "finishes": 1,
       "runnableAfter": 62
     },
     {
-      "piece": "choice kind chooseCardType",
+      "piece": "choice kind prepareTwoAttackZoneSequence",
       "finishes": 1,
       "runnableAfter": 63
     },
     {
-      "piece": "registerFiniteEffect event afterPlayedDefenseBlocks",
+      "piece": "inspect option zone, optional, destinations, private, oncePerAttackCardNotStrike",
       "finishes": 1,
       "runnableAfter": 64
     },
     {
-      "piece": "choice kind improveSharedComboMarketAttempt",
+      "piece": "procedure breathingDrillNextAttack",
       "finishes": 1,
       "runnableAfter": 65
     },
     {
-      "piece": "choice kind prepareTwoAttackZoneSequence",
+      "piece": "procedure centerGuardNextMidAttackPower",
       "finishes": 1,
       "runnableAfter": 66
     },
     {
-      "piece": "inspect option zone, optional, destinations, private, oncePerAttackCardNotStrike",
+      "piece": "handler paperfu.nextAttackArmorTransform",
       "finishes": 1,
       "runnableAfter": 67
     },
     {
-      "piece": "procedure breathingDrillNextAttack",
+      "piece": "optionalCostedUse option paymentExcludesEventCard, validateTargetsBeforePayment",
       "finishes": 1,
       "runnableAfter": 68
     }
@@ -8147,10 +8147,8 @@
       "catalogId": "DDB-DEF-CORE-006",
       "name": "Last-Bus Sidestep",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver spendUnusedTempoForGuard"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onDefenseDeclared"
@@ -8457,10 +8455,8 @@
       "catalogId": "DDB-DEF-CORE-018",
       "name": "Desktop Forearm Frame",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver spendNormalReversalForBarrier"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onBlock"
@@ -8801,10 +8797,8 @@
       "catalogId": "DDB-DEF-CORE-032",
       "name": "Rubber-Stamp Parry",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver chooseDeniedOrGuardStamp"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onBlock"
@@ -16739,7 +16733,7 @@
       "status": "blocked",
       "blockers": [
         "condition hasIndependentlyLegalAttackInHandForImmediateReversal",
-        "condition normalReversalAvailable",
+        "condition normalReversalAvailable (operator, value)",
         "cost conditional",
         "procedure highGuardShownNormalReversalPower",
         "procedure revealOneLegalAttackInHand"

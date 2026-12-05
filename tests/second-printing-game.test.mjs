@@ -1307,3 +1307,32 @@ test("Phase 4 wave 24: Carbon-Wing Bong Sao can bottom another Defense to come b
   assert.ok(defender.hand.includes(wing), "back in hand");
   assert.equal(defender.deck[0], spare, "the other Defense went to the bottom");
 });
+
+// ---------- Phase 4 wave 25: Tempo, Reversal allowance and zone stamps traded by Defenses ----------
+
+test("Phase 4 wave 25: a zone stamp gives the next Defense in that zone +2 Guard (starters too), then clears", () => {
+  const block = (stamped) => {
+    const game = newGame(241);
+    const me = toYell(game);
+    const defender = game.players[1 - me.id];
+    if (stamped) game.sp().guardStamps.push({ player: defender.id, zone: "High", guard: 2 });
+    const guard = give(game, defender.id, "DDB-STA-CORE-009");
+    attack(game, give(game, me.id, "DDB-STA-CORE-003"), { defense: guard.instanceId });
+    return { block: lastAttack(game).block, left: game.sp().guardStamps.length };
+  };
+  const plain = block(false), stamped = block(true);
+  assert.equal(stamped.block - plain.block, 2);
+  assert.equal(stamped.left, 0, "used once");
+});
+
+test("Phase 4 wave 25: Last-Bus Sidestep's Tempo trade totals +2 Guard, never the normal Tempo Guard on top", () => {
+  const game = newGame(242);
+  const me = toYell(game);
+  const defender = game.players[1 - me.id];
+  defender.tempo = true;
+  const host = game.host();
+  const extra = host.spendTempoForGuard({ actorId: defender.id }, 2);
+  const normal = game.hasTempoAdvantage(defender, me) ? Number(game.definition.turn.tempoDefenseGuard) : 0;
+  assert.equal(extra + normal, 2, "+2 in all, instead of the normal benefit");
+  if (!normal) assert.equal(defender.tempo, false, "spent here when the normal benefit would not apply");
+});

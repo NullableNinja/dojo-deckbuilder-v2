@@ -116,7 +116,7 @@ export class SecondPrintingGame extends Game {
 
   /** Second Printing state, created on first use (the base constructor calls overridden methods before ours runs). */
   sp() {
-    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [], played: {}, hitSinceHide: {}, blockedSinceHide: {}, turnBound: {}, declaredHand: {}, cleansed: {}, discounts: [], blockedAttacks: {}, blockingDefenses: {}, playBonus: {}, deferred: [] };
+    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [], played: {}, hitSinceHide: {}, blockedSinceHide: {}, turnBound: {}, declaredHand: {}, cleansed: {}, discounts: [], blockedAttacks: {}, blockingDefenses: {}, playBonus: {}, deferred: [], guardStamps: [] };
   }
 
   get statusRules() { return this.data.secondPrinting.rules; }
@@ -209,6 +209,8 @@ export class SecondPrintingGame extends Game {
     this.liftRestrictions(player.id, (entry) => entry.expires === "nextOwnInitiate");
     this.sp().played[player.id] = [];
     this.sp().cleansed = {};
+    // A zone stamp lasts "before your next Initiate".
+    this.sp().guardStamps = this.sp().guardStamps.filter((stamp) => stamp.player !== player.id);
     this.sp().blockedAttacks[player.id] = [];
     // Cards set aside "until your next Initiate" return now; a bonus Focus waits on a play of that card this turn.
     const returning = this.sp().escrow.filter((entry) => entry.player === player.id && entry.release === "nextInitiate");
@@ -489,6 +491,18 @@ export class SecondPrintingGame extends Game {
   }
 
   applyCardEffects(player, card, trigger, context = {}) {
+    const result = this.programEffects(player, card, trigger, context);
+    // "Your next Defense against the marked zone gets +2 Guard, then clears it" (any Defense, starters included).
+    // (A starter Defense has subtype "Starter" and a printed Guard.)
+    const isDefense = card?.subtype === "Defense" || Number(card?.stats?.Guard) > 0;
+    if (trigger === "onDefenseDeclared" && isDefense && result) {
+      const stamp = this.sp().guardStamps.find((entry) => entry.player === player.id && entry.zone === (context.zone ?? result.zone));
+      if (stamp) { this.sp().guardStamps = this.sp().guardStamps.filter((entry) => entry !== stamp); result.guardModifier = (result.guardModifier ?? 0) + stamp.guard; }
+    }
+    return result;
+  }
+
+  programEffects(player, card, trigger, context = {}) {
     const program = this.program(card);
     if (!program || context.effectOverride) return super.applyCardEffects(player, card, trigger, context);
     const ctx = { player, opponent: context.opponent ?? opponentSeat(this, player), sourceCard: card, ...context };
@@ -858,6 +872,19 @@ export class SecondPrintingGame extends Game {
         }
       },
       equipment: (id) => seat(id)?.equipment ?? [],
+      /** Spend Tempo for Guard "instead of its normal benefit": when the normal benefit applies anyway (faster, Tempo
+       * unspent), only the difference is added; otherwise the Tempo is spent here. Returns the Guard to add. */
+      spendTempoForGuard: (run, guard) => {
+        const player = seat(run.actorId);
+        if (!player?.tempo) return 0;
+        const attacker = game.opponentOf(player);
+        const normal = game.hasTempoAdvantage(player, attacker) ? Number(game.definition.turn.tempoDefenseGuard) || 0 : 0;
+        if (!normal) player.tempo = false;
+        return guard - normal;
+      },
+      reversalAvailable: (id) => !seat(id)?.reversalUsedThisRound && !game.restricted(id, "normalReversal"),
+      spendReversal: (id) => { seat(id).reversalUsedThisRound = true; },
+      guardStamp: (run, zone, guard) => { game.sp().guardStamps.push({ player: run.actorId, zone, guard }); },
       /** Move the card itself (wherever it went after resolving) to the bottom of its owner's deck. */
       moveSourceTo: (run, destination) => {
         const player = seat(run.actorId);

@@ -111,6 +111,7 @@ const CONDITION_FIELDS = {
   handLacksType: ["value"],
   handHasType: ["value"],
   readyItemCount: ["operator", "value"],
+  normalReversalAvailable: [],
   incomingAttackTargetsSelf: ["target", "value"],
   incomingStrikeWindow: ["value"],
   discardHasType: ["value", "otherThanSource"],
@@ -204,6 +205,7 @@ export function conditionsPass(run, conditions = []) {
         return Boolean(ctx.incomingAttackTargetsSelf) && Boolean(ctx.attackCard) && zones.includes(ctx.zone);
       }
       case "handHasType": return host.cards(run.actorId, "hand").some((card) => card.instanceId !== run.sourceId && (condition.value === null || isType(card, condition.value)));
+      case "normalReversalAvailable": return host.reversalAvailable(run.actorId);
       case "readyItemCount": return compare(host.readyItems(run.actorId).length, condition);
       case "handLacksType": return !host.cards(run.actorId, "hand").some((card) => card.instanceId !== run.sourceId && isType(card, condition.value));
       case "discardHasType": return host.cards(run.actorId, "discard").some((card) => (!condition.otherThanSource || card.instanceId !== run.sourceId) && isType(card, condition.value));
@@ -606,6 +608,9 @@ const ACTION_RULES = {
       for (const mode of modes) for (const effect of mode.effects ?? []) inspectOp(effect, reasons);
       return;
     }
+    if (op.options?.kind === "spendTempoForGuard") { if (only(op.options, ["kind", "guard"]).length || !Number.isInteger(op.options.guard)) reasons.push("spendTempoForGuard shape"); return; }
+    if (op.options?.operation === "spendReversal") { if (only(op.options, ["operation"]).length) reasons.push("spendReversal shape"); return; }
+    if (op.options?.operation === "guardStamp") { if (only(op.options, ["operation", "guard"]).length || !Number.isInteger(op.options.guard)) reasons.push("guardStamp shape"); return; }
     if (op.options?.kind === "inspectDestroyJunk") { if (only(op.options, ["kind", "count"]).length || !Number.isInteger(op.options.count)) reasons.push("inspectDestroyJunk shape"); return; }
     if (op.options?.operation === "moveSourceTo") { if (only(op.options, ["operation", "destination"]).length || !["deckBottom", "hand"].includes(op.options.destination)) reasons.push("moveSourceTo shape"); return; }
     if (op.options?.kind === "deferToStrike") { if (only(op.options, ["kind", "event"]).length || !op.then) reasons.push("deferToStrike shape"); return; }
@@ -1111,6 +1116,13 @@ function step(run, task, queue) {
         after([{ t: "op", op: { ...cost, options: { ...cost.options, optional: true }, then: [...[].concat(cost.then ?? []), ...[].concat(op.then ?? [])] } }]);
         break;
       }
+      if (op.options?.kind === "spendTempoForGuard") {
+        const extra = host.spendTempoForGuard(run, op.options.guard);
+        if (extra > 0) after([{ t: "op", op: { action: "modifyGuard", target: "source", amount: extra, options: { duration: "currentStrike" } } }]);
+        break;
+      }
+      if (op.options?.operation === "spendReversal") { host.spendReversal(run.actorId); break; }
+      if (op.options?.operation === "guardStamp") { if (!run.ctx.zone) return null; host.guardStamp(run, run.ctx.zone, op.options.guard); break; }
       if (op.options?.kind === "inspectDestroyJunk") {
         if (!task.looked) task.looked = host.lookAtTop(run.actorId, op.options.count);
         const seen = task.looked;

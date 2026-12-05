@@ -86,6 +86,9 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   Wave 24 (2026-12-05): Defenses kept in play until your Initiate, doing what they print then (a set-aside card
   with an "on return" program), exhausting items or returning a Weapon for Guard, top-decking from the discard, and
   bottoming a Defense to take one back. Fix: a Weapon returned to hand leaves the exhausted list: 194 cards.
+  Wave 25 (2026-12-05): Defenses that trade a normal allowance: Tempo for Guard "instead of its normal benefit" (never
+  both), this round's Reversal for Barrier, and a zone stamp giving the next Defense in that zone +2 Guard (starter
+  Defenses included): 197 cards.
   Every dealt card passes its trial.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock

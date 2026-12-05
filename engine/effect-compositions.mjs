@@ -165,6 +165,16 @@ const COMPOSITIONS = {
   // draw 1 card, then discard this."
   reserveOneUntilInitiate: (op, o) => exactly(o, { optional: true, returnStoredCard: true, drawAtInitiate: 1, discardSource: true }) && op.trigger === "onDefenseDeclared"
     && choose(op, [{ label: "Tuck a card under it until your Initiate", conditions: [{ kind: "handHasType", value: null }], effects: [{ action: "choice", target: "self", options: { operation: "setHandCardAside", release: "nextInitiate" } }, { action: "choice", target: "self", options: { kind: "deferToStrike", event: "boundStrikeResolved" }, then: [{ action: "choice", target: "self", options: { operation: "setSourceAside", release: "nextInitiate", onReturn: [draw(o.drawAtInitiate), { action: "choice", target: "source", options: { operation: "discardSource" } }] } }] }] }, decline()]),
+  // "You may spend your unused Tempo for +2 Guard instead of its normal benefit, even if you are not faster."
+  spendUnusedTempoForGuard: (op, o) => exactly(o, { guard: 2, requiresFaster: false, consumesNormalTempo: true }) && op.trigger === "onDefenseDeclared"
+    && choose(op, [{ label: `Spend your Tempo: +${o.guard} Guard`, conditions: [{ kind: "hasTempo", target: "self" }], effects: [{ action: "choice", target: "self", options: { kind: "spendTempoForGuard", guard: o.guard } }] }, decline()]),
+  // "If this Blocks and your normal Reversal is available, you may spend that allowance without attacking to gain 2 Barrier."
+  spendNormalReversalForBarrier: (op, o) => exactly(o, { amount: 2, cap: 3, noAttack: true }) && op.trigger === "onBlock"
+    && choose(op, [{ label: `Spend your Reversal: +${o.amount} Barrier`, conditions: [{ kind: "normalReversalAvailable" }], effects: [{ action: "choice", target: "self", options: { operation: "spendReversal" } }, { action: "applyStatus", target: "self", status: "Barrier", amount: o.amount }] }, decline()]),
+  // "If this Blocks, choose one: apply Denied to the attacker; or mark this zone. Your next Defense against the marked zone
+  // before your next Initiate gets +2 Guard, then clears it."
+  chooseDeniedOrGuardStamp: (op, o) => exactly(o, { denied: { target: "opponent", amount: 1 }, guardStamp: { zone: "currentStrikeZone", guard: 2, expires: "nextInitiate", nextDefenseOnly: true } }) && op.trigger === "onBlock"
+    && choose(op, [{ label: "Deny the attacker", effects: [{ action: "applyStatus", target: "opponent", status: "Denied", amount: o.denied.amount }] }, { label: `Stamp this zone: +${o.guardStamp.guard} Guard on your next Defense there`, effects: [{ action: "choice", target: "self", options: { operation: "guardStamp", guard: o.guardStamp.guard } }] }]),
   // Handlers (options.handler) are read the same way.
   // "Remove Stapled or 1 Paper Cut from your fighter. If a token or stack was actually removed, ..." (the follow-up rides
   // on the option that removed something).
