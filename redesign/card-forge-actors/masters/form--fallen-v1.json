@@ -1,0 +1,19 @@
+{
+  "id": "ILL-FORM--fallen",
+  "actor": "form",
+  "pose": "fallen",
+  "name": "Fallen on the ground",
+  "index": 13,
+  "file": "form--fallen-v1.png",
+  "sourceReference": "redesign/prototype/art/cast/anonymous-form-master-v1.png",
+  "references": [
+    "redesign/prototype/art/cast/anonymous-form-master-v1.png"
+  ],
+  "prompt": "Use case: identity-preserve. Asset: ONE reusable transparent character pose sprite for Paper-Fu Card Forge, not a card or a sprite sheet. Input image: authoritative original Anonymous form identity and material reference; change ONLY the pose described below. Identity lock: Featureless ivory oval head, pale gray articulated paper body, mitten-like hands and flat feet, no face, hair, costume identity or sash. Preserve EXACT face structure, skin tone, hairstyle, costume colors, adult body proportions/head size, folded paper geometry, tactile matte paper/felt texture and soft LOCAL material shadows. The form must remain entirely faceless: blank ivory oval, no eyes, mouth, nose, hair or expression. Keep its ivory mitten hands and angular gray articulated paper limbs. Pose: Lying completely on the side horizontally across the lower half of the canvas, head toward screen-left, knees gently bent, one arm bracing beneath shoulder. Conscious and comically winded, not dead or injured. Show entire body and both feet; no drawn ground. Frame: landscape 4:3, one complete figure facing screen-right in the same slight three-quarter camera as the original. Preserve human figure scale across the set: upright height about 900px on a 1448x1086 image, head proportion unchanged; crouched/kneeling/fallen poses stay naturally shorter at the SAME body scale, not enlarged. Imaginary standing baseline around y1000; keep all hair, hands and feet inside at least 50px transparent margins. For extended kicks use enough width so no crop. Genuine transparent ALPHA background. Remove any inherited reference haze. No other actors, weapons, props, ground, floor shadow, display pedestal (except dummy's own original base), background glow, aura, scenery, text, labels, watermarks, grids, UI, motion trails or impact effects. Do not illustrate an opponent or cause of a hit. Exactly ONE complete pose per image.",
+  "mode": "generate",
+  "inspection": "Passed: actual full-set light/dark alpha composites inspected; requested pose readable, identity/costume/paper material retained, no extra actor/prop/background; form stays faceless and dummy stays limbless.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-23758664-6daf-4ce2-974c-d168b50d0e4f.png",
+  "generator": "included image_gen; original actor reference; one pose per call",
+  "publicationGate": "Approved after actual source/composite visual inspection",
+  "inspectedOn": "2026-12-04"
+}

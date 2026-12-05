@@ -1,4 +1,4 @@
-// Review-only streaming server, including the two explicit Forge sprite folders.
+// Review-only streaming server with explicitly allowed Forge sprite folders.
 // No production files or application routes are changed.
 import {createServer} from 'node:http';
 import {createReadStream} from 'node:fs';
@@ -8,7 +8,7 @@ import {fileURLToPath} from 'node:url';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const port=Number(process.argv.find(a=>a.startsWith('--port='))?.slice(7)??50678);
-const allowedRoots=['/redesign/','/app/assets/forge/props/','/app/assets/editions/cast/'];
+const allowedRoots=['/redesign/','/app/assets/forge/props/','/app/assets/forge/actors/','/app/assets/editions/cast/'];
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.md':'text/plain; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.zip':'application/zip'};
 createServer(async(req,res)=>{
  try{

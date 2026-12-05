@@ -1,3 +1,11 @@
+# Latest delivery:72CardForge actor sprites; await user direction
+
+The user resumed only to build actor packs and explicitly requested GitHub upload.72sprites complete:20each Alice/Bob/faceless form,12limbless dummy target reactions.1536×1152RGBA PNG+losslessWebP,4half-resolution atlases with JSON,4ZIPs, all exact masters/prompts and a composition preview. Read CARD-FORGE-ACTORS-2026-12-04.md, redesign/card-forge-actors/manifest.json and verification receipts. Source/alpha/lossless/21browserchecks/6layouts plus629tests and build passed. Verify Git refs for upload status.
+
+Do not automatically continue library artwork or mechanics after this asset delivery. Library remains342matching card sets,646complete written records,304remaining art jobs;25genericprops are preserved. Older pause/continue text below is historical and superseded by the newest explicit user request.
+
+---
+
 # PAUSED:25Forge props delivered;342card sets preserved
 
 LATEST USER INSTRUCTION: upload the25generic CardForge prop images to GitHub, then pause ALL work until the user explicitly asks to resume. This overrides all older continuation instructions below. Do not begin additional library artwork, card mechanics, canon or engine work.

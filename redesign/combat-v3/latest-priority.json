@@ -1,6 +1,6 @@
 {
   "date": "2026-12-04",
-  "priority": "The25genericCardForge props are complete. Finish publishing the delivery, then PAUSE ALL WORK until the user explicitly asks to resume.",
+  "priority": "Publish the completed72CardForge actor sprites and4packs to GitHub, then await the next user direction. Library art/mechanics remain on hold.",
   "userApproval": "Assume proposed cards are approved for continued development; provide every card for inspection at least once. Do not stop for per-card approval.",
   "sourceComparison": "Use CURRENT NullableNinja/dojo-deckbuilder main, verified b06fb4f9642b3f551b3084c4b4104911b3d67aed,597v2.3. All597original image Git blobs match local originals. Use direct side-by-side current rules/images, not collapsed historical-only reference. All49new candidates have no original counterpart.",
   "governingCurrentRules": "redesign/comparison/current-main/rules.json",
@@ -34,7 +34,7 @@
     "legacyAdapterMetricsOnly": true,
     "currentRuntimeCoverage": "content/editions/second-printing/coverage.json"
   },
-  "nextPriority": "PAUSED after25prop delivery. Do not resume the304remaininglibrary art jobs, heldArmor027, mechanics, canon or runtime work without a new user instruction.",
+  "nextPriority": "After the actor-pack delivery, wait for the user direction. Do not automatically resume the304remaininglibrary illustrations or heldArmor027.",
   "previousMechanicsPriority": "Every card must have complete playable wording and coherent mechanics; finish working-game behavior before any further image generation.",
   "artResumeAuthorization": {
     "date": "2026-12-03",
@@ -68,11 +68,9 @@
   "libraryArtworkOnHoldForForgeProps": true,
   "latestUserRequest": {
     "date": "2026-12-04",
-    "props": 25,
-    "charactersProvided": true,
-    "propsOnly": true,
-    "publishToGitHub": true,
-    "pauseAfterCompletion": true
+    "request": "Build a sprite pack for each CardForge actor with punches,kicks,blocks,high/mid/low hit reactions,fallen,crouch and useful fighter poses; upload to GitHub once done.",
+    "dummyPreference": "Keep the dummy as an inanimate target with reaction poses; no limbs.",
+    "scope": "Actor asset packs only; no game mechanics or runtime changes."
   },
   "allWorkPausedAfterPublication": true,
   "cardForgePropDelivery": {
@@ -93,5 +91,33 @@
     "package": "redesign/card-forge-props/card-forge-props-v1.zip",
     "runtimeIntegration": "Asset delivery only. Claude owns Forge runtime wiring.",
     "publicationTarget": "NullableNinja/dojo-deckbuilder-v2 main"
+  },
+  "actorPacksOnly": true,
+  "libraryArtworkOnHoldForForgeActors": true,
+  "cardForgeActorDelivery": {
+    "date": "2026-12-04",
+    "actors": 4,
+    "plannedSprites": 72,
+    "poses": {
+      "alice": 20,
+      "bob": 20,
+      "form": 20,
+      "dummy": 12
+    },
+    "newPoses": 68,
+    "reusedOriginalReadyPoses": 4,
+    "canvas": {
+      "width": 1536,
+      "height": 1152
+    },
+    "formats": [
+      "RGBA PNG",
+      "lossless WebP"
+    ],
+    "atlases": "Half-resolution768×576tiles plus JSON metadata",
+    "manifest": "redesign/card-forge-actors/manifest.json",
+    "preview": "redesign/card-forge-actors/index.html",
+    "packages": "redesign/card-forge-actors/packs/",
+    "status": "Complete:72sprites,4atlases,4ZIPs; source/alpha/lossless/browser checks and629tests/build passed. GitHub publication next; inspect Git refs for receipt."
   }
 }

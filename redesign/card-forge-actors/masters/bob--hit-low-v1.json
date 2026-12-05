@@ -1,0 +1,19 @@
+{
+  "id": "ILL-BOB--hit-low",
+  "actor": "bob",
+  "pose": "hit-low",
+  "name": "Taking a low hit",
+  "index": 12,
+  "file": "bob--hit-low-v1.png",
+  "sourceReference": "redesign/prototype/art/cast/bob-master-v1.png",
+  "references": [
+    "redesign/prototype/art/cast/bob-master-v1.png"
+  ],
+  "prompt": "Use case: identity-preserve. Asset: ONE reusable transparent character pose sprite for Paper-Fu Card Forge, not a card or a sprite sheet. Input image: authoritative original Bob identity and material reference; change ONLY the pose described below. Identity lock: Broad stocky adult man, warm light-tan skin, short wavy chestnut hair, clean-shaven face, brick-red gi, navy trousers, plain ivory sash, charcoal shoes. Preserve EXACT face structure, skin tone, hairstyle, costume colors, adult body proportions/head size, folded paper geometry, tactile matte paper/felt texture and soft LOCAL material shadows. Keep exactly two connected arms with ordinary hands and exactly two legs, consistent adult anatomy and restrained expression; no toy/chibi makeover. Pose: A non-graphic low-hit reaction at shin/thigh: one leg lifted and bent away from screen-right, weight on opposite leg, torso off balance with hands spread. No crotch focus, attacker, impact marks or injury. Frame: landscape 4:3, one complete figure facing screen-right in the same slight three-quarter camera as the original. Preserve human figure scale across the set: upright height about 900px on a 1448x1086 image, head proportion unchanged; crouched/kneeling/fallen poses stay naturally shorter at the SAME body scale, not enlarged. Imaginary standing baseline around y1000; keep all hair, hands and feet inside at least 50px transparent margins. For extended kicks use enough width so no crop. Genuine transparent ALPHA background. Remove any inherited reference haze. No other actors, weapons, props, ground, floor shadow, display pedestal (except dummy's own original base), background glow, aura, scenery, text, labels, watermarks, grids, UI, motion trails or impact effects. Do not illustrate an opponent or cause of a hit. Exactly ONE complete pose per image.",
+  "mode": "generate",
+  "inspection": "Passed: actual full-set light/dark alpha composites inspected; requested pose readable, identity/costume/paper material retained, no extra actor/prop/background; form stays faceless and dummy stays limbless.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-08ac8d52-e17e-406a-a3b5-d14bc392e7c2.png",
+  "generator": "included image_gen; original actor reference; one pose per call",
+  "publicationGate": "Approved after actual source/composite visual inspection",
+  "inspectedOn": "2026-12-04"
+}
