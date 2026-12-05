@@ -153,11 +153,11 @@ Each card that runs plays 3 seeded full matches with copies stacked in seat 0's 
 | DDB-BAT-CORE-003 | Belt-Loop Eviction | Boss Attack | — | condition targetOccupiedHands; modifyAttackPower option check; procedure exhaustRecordedTargetEquipmentSlot |
 | DDB-BAT-CORE-004 | Duplicate-Form Press | Boss Attack | — | condition targetControllerHandSizeAtDeclaration |
 | DDB-BAT-CORE-005 | Archive-Lid Guillotine | Boss Attack | — | condition faceUpBossGuardZone; modifyAttackPower option check; procedure discardFaceUpBossGuard |
-| DDB-BAT-CORE-006 | Loading-Dock Landslide | Boss Attack | — | discard option owner, nativeEffect; discard target opponent; procedure capCurrentStrikeDamage |
+| DDB-BAT-CORE-006 | Loading-Dock Landslide | Boss Attack | — | discard option owner; discard target opponent; procedure capCurrentStrikeDamage |
 | DDB-BAT-CORE-007 | Rubber-Stamp Halo | Boss Attack | — | condition recordedTargetConscious |
 | DDB-BAT-CORE-008 | Parking-Meter Punt | Boss Attack | — | native effect economy.modifyCost; procedure nextPaidMarketPurchaseSurcharge |
 | DDB-BAT-CORE-009 | Raised-Floor Collapse | Boss Attack | — | procedure ignoreGuardComponent |
-| DDB-BAT-CORE-010 | Eight-Hour Mandatory Meeting | Boss Attack | — | choice shape |
+| DDB-BAT-CORE-010 | Eight-Hour Mandatory Meeting | Boss Attack | — | choice wrapper actingController, noCardAvailable, optionalCostBeforeBenefit; procedure preventRecordedFighterNormalReversal |
 | DDB-BAT-CORE-011 | Wet-Paint Hopscotch | Boss Attack | — | condition targetTempoUsed |
 | DDB-BAT-CORE-012 | Triplicate Impact Notice | Boss Attack | — | procedure revealAndDiscardRecordedDefenderHandCard |
 | DDB-BAT-CORE-013 | Delivery-Window Body Check | Boss Attack | — | condition targetControllerInitiateBegunThisRound |

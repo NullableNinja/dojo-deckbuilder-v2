@@ -20,6 +20,35 @@ const OP_KEYS = new Set(["trigger", "action", "target", "amount", "status", "con
 const OP_DURATIONS = new Set(["thisStrike", "thisAttack", "firstStrike", "currentStrike", "afterThisStrike"]);
 const TRIGGERS = new Set(["onPlay", "onHit", "onBlock", "afterResolve", "onEquip", "onInitiate", "onHide", "onAttackDeclared", "onDefenseDeclared", "passive", "activate"]);
 const NATIVE = new Set(["core.draw", "core.heal", "core.gainFocus", "combat.modifyAttackPower", "combat.modifyGuard", "combat.piercing", "combat.preventDamage", "core.discard"]);
+// A nativeEffect option that names the operation's own First Printing effect is a label only (it changes nothing).
+const NATIVE_OF = { draw: "core.draw", discard: "core.discard", heal: "core.heal", gainFocus: "core.gainFocus", modifyAttackPower: "combat.modifyAttackPower", modifyGuard: "combat.modifyGuard", piercing: "combat.piercing" };
+// A labelled choice may come wrapped: { options: [...labelled options], ...flags }. Only these flags are understood:
+//   chooser "playerController"     the card's controller chooses (the default);
+//   atomicPayment                  an option's costs are judged together when offered and paid in full (as always);
+//   beforeNormalReversalDecision   the choice is answered before the Reversal window (the engine opens that window
+//                                  only once every choice a Block created is answered);
+//   noBadHabitFocus                a discard paid here never pays Bad Habit's Focus (only Bad Habit's own action does);
+//   spendLimitOnlyOnPaidExchange   the enclosing limit is spent only when an option with a cost is taken;
+//   notDefensePractice             not offered when the Defense is played as practice: a choice triggered by
+//                                  declaring or blocking with a Defense only ever runs from a real defense;
+//   window "declarationBeforePrintedFocus"  asked when the Defense is declared (its costs never involve Focus).
+const DEFENSE_TRIGGERS = new Set(["onDefenseDeclared", "onBlock"]);
+const CHOICE_WRAPPER_FLAGS = {
+  chooser: (value) => value === "playerController",
+  atomicPayment: (value) => value === true,
+  beforeNormalReversalDecision: (value) => value === true,
+  noBadHabitFocus: (value) => value === true,
+  spendLimitOnlyOnPaidExchange: (value) => value === true,
+  notDefensePractice: (value, op) => value === true && DEFENSE_TRIGGERS.has(op.trigger),
+  window: (value, op) => value === "declarationBeforePrintedFocus" && op.trigger === "onDefenseDeclared",
+};
+// Procedures the interpreter runs, each in exactly the shape the cards print.
+const PROCEDURES = {
+  // "You cannot make a Reversal from this Block": the defender forgoes this Block's Reversal window only.
+  forgoNormalReversalFromThisBlock: { automatic: true, descriptiveOnly: true, doesNotSpendUnusedAllowanceForLaterBlocks: true },
+};
+/** The labelled options of a choice, plain or wrapped; null when the choice is some other kind. */
+const labelledOptions = (op) => Array.isArray(op.options) ? op.options : Array.isArray(op.options?.options) ? op.options.options : null;
 
 // ---------- Conditions ----------
 
@@ -271,7 +300,9 @@ const ACTION_RULES = {
     if (op.options?.component && op.options.component !== "playedDefenseOnly") reasons.push(`modifyGuard component ${op.options.component}`);
     if (op.options?.duration && op.options.duration !== "currentStrike") reasons.push(`modifyGuard duration ${op.options.duration}`);
     if (!Number.isInteger(op.amount)) reasons.push("modifyGuard amount");
-    if (!FIGHTER_TARGETS.has(op.target ?? "self")) reasons.push(`modifyGuard target ${op.target}`);
+    // "This Defense gets +N Guard for the current strike" is the guarding side's Guard for that strike.
+    const sourceThisStrike = op.target === "source" && op.options?.duration === "currentStrike";
+    if (!FIGHTER_TARGETS.has(op.target ?? "self") && !sourceThisStrike) reasons.push(`modifyGuard target ${op.target}`);
   },
   piercing: (op, reasons) => {
     const extra = only(op.options, ["nativeEffect", "strike"]);
@@ -301,9 +332,15 @@ const ACTION_RULES = {
     if (op.options?.revealCondition) reasons.push("repair revealCondition");
   },
   choice: (op, reasons) => {
-    if (Array.isArray(op.options)) {
-      if (!op.options.length) reasons.push("choice without options");
-      for (const option of op.options) {
+    if (!Array.isArray(op.options) && Array.isArray(op.options?.options)) {
+      const flags = Object.keys(op.options).filter((key) => key !== "options");
+      const unknown = flags.filter((key) => !CHOICE_WRAPPER_FLAGS[key] || !CHOICE_WRAPPER_FLAGS[key](op.options[key], op));
+      if (unknown.length) reasons.push(`choice wrapper ${unknown.join(", ")}`);
+    }
+    const labelled = labelledOptions(op);
+    if (labelled) {
+      if (!labelled.length) reasons.push("choice without options");
+      for (const option of labelled) {
         const extra = only(option, ["label", "costs", "effects", "conditions"]);
         if (extra.length) reasons.push(`choice option field ${extra.join(", ")}`);
         for (const condition of option.conditions ?? []) inspectCondition(condition, reasons);
@@ -395,7 +432,12 @@ const ACTION_RULES = {
   },
   conditional: (op, reasons) => {
     const options = op.options ?? {};
-    if (options.procedure) { reasons.push(`procedure ${options.procedure}`); return; }
+    if (options.procedure) {
+      const shape = PROCEDURES[options.procedure];
+      const exact = shape && Object.keys(options).length === Object.keys(shape).length + 1 && Object.entries(shape).every(([key, value]) => options[key] === value) && !op.then && !op.else && !op.conditions?.length;
+      if (!exact) reasons.push(`procedure ${options.procedure}`);
+      return;
+    }
     if (options.resolver) { reasons.push(`resolver ${options.resolver}`); return; }
     const extra = only(options, ["phase", "ordered", "preflightMandatoryCosts", "requireAllMandatoryCostsAndTargetsBeforePlay", "printedFocusAfterSuccessfulCostPreflight", "consumeAllowanceOnLegalPlayOnly", "preflightMandatoryCostsAndSelections", "printedFocusAfterCostsBeforeEffects", "requiredPlayConditions"]);
     for (const condition of options.requiredPlayConditions ?? []) if (!PLAY_CONDITIONS.has(condition?.kind) || only(condition, ["kind", "target"]).length || (condition.target ?? "self") !== "self") reasons.push(`play condition ${condition?.kind}`);
@@ -437,6 +479,10 @@ function strikeModifier(op, reasons, action) {
 
 function inspectOp(op, reasons, { cost = false } = {}) {
   if (!op || typeof op !== "object") { reasons.push("malformed operation"); return; }
+  if (op.options?.nativeEffect !== undefined && op.options.nativeEffect === NATIVE_OF[op.action]) {
+    const { nativeEffect: _label, ...options } = op.options;
+    op = { ...op, options };
+  }
   const extra = Object.keys(op).filter((field) => !OP_KEYS.has(field));
   if (extra.length) reasons.push(`operation field ${extra.join(", ")}`);
   if (op.trigger !== undefined && !TRIGGERS.has(op.trigger)) reasons.push(`trigger ${op.trigger}`);
@@ -559,8 +605,9 @@ function payable(run, op) {
 
 /** The options of a labelled choice that can be taken now: their conditions hold and their costs can be paid. */
 export function choiceOptions(run, op) {
-  if (!Array.isArray(op.options)) return [];
-  return op.options.map((option, index) => ({ index, option })).filter(({ option }) => conditionsPass(run, option.conditions) && (option.costs ?? []).every((cost) => payable(run, cost)));
+  const labelled = labelledOptions(op);
+  if (!labelled) return [];
+  return labelled.map((option, index) => ({ index, option })).filter(({ option }) => conditionsPass(run, option.conditions) && (option.costs ?? []).every((cost) => payable(run, cost)));
 }
 
 /** Mandatory costs a play needs before it may be played (Kata preflight): every cost in its onPlay costs. */
@@ -679,6 +726,7 @@ function step(run, task, queue) {
   const after = (tasks) => queue.unshift(...tasks);
   switch (op.action) {
     case "conditional": {
+      if (op.options?.procedure === "forgoNormalReversalFromThisBlock") { host.forgoBlockReversal(run); return null; }
       const branch = [].concat((task.branchPass ?? true) ? op.then ?? [] : op.else ?? []);
       after([...branch.map((child) => ({ t: "op", op: child })), ...(op.limit && branch.length ? [{ t: "spend", op }] : [])]);
       return null;
@@ -734,9 +782,10 @@ function step(run, task, queue) {
         after([].concat(op.then ?? []).map((child) => ({ t: "op", op: child })));
         break;
       }
-      if (!Array.isArray(op.options)) { host.contribution(run, op); return null; }
+      const labelled = labelledOptions(op);
+      if (!labelled) { host.contribution(run, op); return null; }
       // The options on offer are fixed when the choice is asked, so a resumed answer means the same option.
-      const available = task.offered ? task.offered.map((index) => ({ index, option: op.options[index] })) : choiceOptions(run, op);
+      const available = task.offered ? task.offered.map((index) => ({ index, option: labelled[index] })) : choiceOptions(run, op);
       task.offered = available.map(({ index }) => index);
       if (!available.length) return null;
       const picked = available.length === 1 ? 0 : ask(run, task, { kind: "option", actorId: run.actorId, prompt: "Choose one", options: available.map(({ index, option }) => ({ index, label: option.label })) });
@@ -745,6 +794,12 @@ function step(run, task, queue) {
       // Costs were judged payable when the option was offered; each effect judges its own conditions (a conditional
       // among them picks its branch now).
       const work = [...(chosen.option.costs ?? []).map((child) => ({ t: "op", op: child, checked: true, cost: true })), ...(chosen.option.effects ?? []).map((child) => ({ t: "op", op: child }))];
+      // "Spend the limit only on a paid exchange": a free option leaves the enclosing limit (queued after this
+      // choice by its conditional) unspent.
+      if (op.options?.spendLimitOnlyOnPaidExchange && !(chosen.option.costs ?? []).length) {
+        const spend = queue.findIndex((queued) => queued.t === "spend");
+        if (spend >= 0) queue.splice(spend, 1);
+      }
       after([...work, ...(op.limit && work.length ? [{ t: "spend", op }] : [])]);
       return null;
     }

@@ -803,7 +803,7 @@
    "name": "Loading-Dock Landslide",
    "type": "Boss Attack",
    "verdict": "not wired",
-   "reason": "discard option owner, nativeEffect; discard target opponent; procedure capCurrentStrikeDamage",
+   "reason": "discard option owner; discard target opponent; procedure capCurrentStrikeDamage",
    "plays": []
   },
   {
@@ -835,7 +835,7 @@
    "name": "Eight-Hour Mandatory Meeting",
    "type": "Boss Attack",
    "verdict": "not wired",
-   "reason": "choice shape",
+   "reason": "choice wrapper actingController, noCardAvailable, optionalCostBeforeBenefit; procedure preventRecordedFighterNormalReversal",
    "plays": []
   },
   {

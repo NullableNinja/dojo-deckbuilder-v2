@@ -2192,6 +2192,8 @@ export class Game {
     if (defenseCard) this.track(defenseCard, damage === 0 ? "blocks" : "damagePrevented", defender, damage === 0 ? 1 : Math.max(0, block - attack + damage));
     this.emit({ type: "attack", attacker: attacker.id, defender: defender.id, card: card.catalogId, defense: defenseCard?.catalogId ?? null, attack, block, damage, defenseFocus: defenseCard && defender.id === this.activePlayer ? focus(defenseCard) : 0, zone: zone ?? card.zone ?? null, reversal, breakdown });
     if (openWindows && blocked) this.afterDefenseBlocked(defender, attacker, { zone, reversal });
+    // "No Reversal from this Block" lasts for this strike only.
+    delete defender.forgoBlockReversal;
     this.combat = previousCombat; this.checkWinner();
     return { attack, block, damage, defense: defenseCard, reversal, breakdown };
   }
@@ -2218,7 +2220,9 @@ export class Game {
   // created (draws, discards, "when you Block" picks) has been answered.
   afterDefenseBlocked(defender, attacker, { zone, reversal }) {
     // "A Reversal Attack cannot trigger another Reversal." After-Block Reactions are still offered first.
-    this.queuedReversal = { playerId: defender.id, attackerId: attacker.id, zone: zone ?? null, defenderFighter: defender.activeIndex ?? 0, attackerFighter: attacker.activeIndex ?? 0, reversalAllowed: !reversal, blockReactionsOffered: false };
+    // A defender may have given up the Reversal from this Block (forgoBlockReversal, set by an effect during this
+    // strike): the window stays shut, and the once-per-round Reversal allowance is not spent.
+    this.queuedReversal = { playerId: defender.id, attackerId: attacker.id, zone: zone ?? null, defenderFighter: defender.activeIndex ?? 0, attackerFighter: attacker.activeIndex ?? 0, reversalAllowed: !reversal && !defender.forgoBlockReversal, blockReactionsOffered: false };
   }
 
   reversalCandidates(player, target) {
