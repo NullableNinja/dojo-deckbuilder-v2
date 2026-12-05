@@ -95,6 +95,9 @@ export function timingWindows(timing) {
 // Printing reports its statuses in that shape, so the same visuals serve both until the reworked ones land.
 const MAT_ID = { "Ink Blot": "poison", Scorch: "burn", Laminate: "freeze", Stapled: "stapled", Denied: "denied", "Paper Cut": "papercut", "Wet Floor": "wetfloor", Barrier: "barrier", "Rush Order": "haste", Crumpled: "brittle" };
 
+/** A labelled choice, plain or wrapped (engine/effect-program.mjs). */
+const isLabelled = (op) => Array.isArray(op.options) || Array.isArray(op.options?.options);
+
 export class SecondPrintingGame extends Game {
   constructor(data, config = {}) {
     if (!data.secondPrinting) throw new TypeError("Build Second Printing data with createSecondPrintingData first");
@@ -243,10 +246,19 @@ export class SecondPrintingGame extends Game {
   attackChoice(attacker, card) {
     const program = this.program(card);
     if (!program) return null;
-    const op = program.find((entry) => ["onPlay", "onAttackDeclared"].includes(entry.trigger) && entry.action === "choice" && Array.isArray(entry.options));
+    const op = program.find((entry) => ["onPlay", "onAttackDeclared"].includes(entry.trigger) && entry.action === "choice" && isLabelled(entry));
     if (!op) return null;
     const run = this.runFor(attacker, card, op.trigger, { attackCard: card });
     const options = this.availableOptions(run, op);
+    return options.length > 1 ? options.map(({ index, option }) => ({ index, label: option.label })) : null;
+  }
+
+  /** Likewise for a Defense: the first labelled choice it makes when declared, asked as it is chosen. */
+  defenseChoice(defender, card) {
+    const program = card && this.program(card);
+    const op = program?.find((entry) => entry.trigger === "onDefenseDeclared" && entry.action === "choice" && isLabelled(entry));
+    if (!op) return null;
+    const options = this.availableOptions(this.runFor(defender, card, op.trigger, { defenseCard: card }), op);
     return options.length > 1 ? options.map(({ index, option }) => ({ index, label: option.label })) : null;
   }
 
@@ -389,6 +401,18 @@ export class SecondPrintingGame extends Game {
 
   resolveChoiceInner(choice) {
     const pending = this.pendingChoice;
+    // A Defense with a choice on declaration: ask it as the Defense is chosen (a strike cannot wait for it later),
+    // then carry on with that Defense.
+    if (pending?.kind === "defense" && !pending.spDefenseChosen) {
+      const selected = choice?.optionId ?? choice?.id ?? choice;
+      const defender = this.players[pending.playerId];
+      const card = defender?.hand.find((entry) => entry.instanceId === selected);
+      const options = card && this.defenseChoice(defender, card);
+      if (options) {
+        this.pendingChoice = { kind: "sp-precommit", playerId: pending.playerId, cardId: card.instanceId, defensePending: pending, options: options.map((option) => ({ id: String(option.index), label: option.label })) };
+        return true;
+      }
+    }
     if (!pending || !["sp-program", "sp-precommit", "sp-stapled"].includes(pending.kind)) return super.resolveChoiceInner(choice);
     const selected = choice?.optionId ?? choice?.id ?? choice;
     if (!pending.options.some((option) => option.id === selected)) return false;
@@ -402,6 +426,11 @@ export class SecondPrintingGame extends Game {
       const cost = player.hand.find((entry) => entry.instanceId === selected);
       if (cost) { this.discardCard(player, cost); this.takeStatus(player, "Stapled"); }
       return this.beginAttack(player.id, card, { ...pending.action, stapleSettled: true }) || true;
+    }
+    if (pending.kind === "sp-precommit" && pending.defensePending) {
+      this.sp().precommit[pending.cardId] = Number(selected);
+      this.pendingChoice = { ...pending.defensePending, spDefenseChosen: true };
+      return super.resolveChoiceInner({ optionId: pending.cardId });
     }
     if (pending.kind === "sp-precommit") {
       const card = player.hand.find((entry) => entry.instanceId === pending.cardId);
@@ -554,6 +583,8 @@ export class SecondPrintingGame extends Game {
         if (op.target === "opponent") ctx.opponentAttackPowerModifier = (ctx.opponentAttackPowerModifier ?? 0) + amount;
         else ctx.attackPowerModifier = (ctx.attackPowerModifier ?? 0) + amount;
       },
+      /** "You cannot make a Reversal from this Block": the core keeps this Block's Reversal window shut. */
+      forgoBlockReversal: (run) => { seat(run.actorId).forgoBlockReversal = true; },
       modifyGuard: (run, op, amount) => {
         const ctx = strike(run);
         if (op.target === "opponent") ctx.opponentGuardModifier = (ctx.opponentGuardModifier ?? 0) + amount;

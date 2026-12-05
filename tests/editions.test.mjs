@@ -26,7 +26,11 @@ test("First Printing strips every v1.7 module; Second Printing turns them all on
 test("every session is stamped with its edition, and an unlabelled older save is inferred from its table", () => {
   assert.equal(new EngineSession(setup(withEdition(base, "first-printing"))).setup.edition, "first-printing");
   assert.equal(new EngineSession(setup(withEdition(base, "second-printing"))).setup.edition, "second-printing");
-  assert.equal(editionOf({ table: { experiments: { modules: ["status-effects"] } } }), "second-printing");
+  // One module (the Card Forge's status layer) is still a First Printing table; Second Printing names its card pack,
+  // and older saves switched on the whole standard set.
+  assert.equal(editionOf({ table: { experiments: { modules: ["status-effects"] } } }), "first-printing");
+  assert.equal(editionOf({ table: withEdition(base, "second-printing") }), "second-printing");
+  assert.equal(editionOf({ table: { experiments: withEdition(base, "second-printing").experiments } }), "second-printing");
   assert.equal(editionOf({ table: {} }), "first-printing");
   assert.equal(editionOf({ edition: "nonsense", table: {} }), "first-printing");
 });

@@ -42,7 +42,9 @@ const lastAttack = (game) => [...game.events].reverse().find((event) => event.ty
 
 test("only cards whose whole program runs are dealt; fighters and the starter deck stay canonical", () => {
   const coverage = read("coverage.json");
-  const runs = coverage.cards.filter((card) => card.status === "runs" && ["Attack", "Defense", "Kata", "Consumable", "Weapon", "Armor", "Gear"].includes(card.type)).map((card) => card.catalogId).sort();
+  // The canonical starter deck stays: a redesigned starter can run without being dealt.
+  const starters = new Set(base.definition.starterDeck.map((entry) => entry.catalogId));
+  const runs = coverage.cards.filter((card) => card.status === "runs" && !starters.has(card.catalogId) && ["Attack", "Defense", "Kata", "Consumable", "Weapon", "Armor", "Gear"].includes(card.type)).map((card) => card.catalogId).sort();
   assert.deepEqual([...data.secondPrinting.programs.keys()].sort(), runs);
   assert.ok(data.cards.some((card) => card.cardType === "Character"));
   assert.ok(base.definition.starterDeck.every((entry) => data.byId.has(entry.catalogId)));
@@ -333,4 +335,82 @@ test("Phase 4 wave 3: 'if any was removed' reads the stacks the removal took", (
   settle(game, { pick: "option:0" });
   assert.equal(game.statusStacks(me, "Paper Cut"), 0);
   assert.equal(me.hand.length, count - 1 + 1, "Paper Cut removed: draw 1");
+});
+
+/** Play out pending choices with `answer(pending)` (an option id, or undefined for the first), recording their kinds. */
+function answerAll(game, answer) {
+  const kinds = [];
+  for (let guard = 0; game.pendingChoice && guard < 30; guard += 1) {
+    const pending = game.pendingChoice;
+    kinds.push(pending.kind);
+    const wanted = answer(pending);
+    const id = wanted !== undefined && pending.options.some((option) => option.id === wanted) ? wanted : pending.options[0].id;
+    assert.ok(game.resolveChoice({ optionId: id }), `choice ${pending.kind} → ${id}`);
+  }
+  return kinds;
+}
+
+// The redesigned starters are not dealt yet (Second Printing keeps the canonical starter deck), so wave 4's pieces are
+// proved through copies of their programs dealt as ordinary Market Defenses under test-only catalog IDs.
+const asMarketCard = (catalogId, testId) => ({ ...pack.cards.find((card) => card.catalogId === catalogId), catalogId: testId });
+const waveData = createSecondPrintingData(base, { ...pack, cards: [...pack.cards, asMarketCard("DDB-STA-CORE-007", "DDB-DEF-TEST-007"), asMarketCard("DDB-STA-CORE-010", "DDB-DEF-TEST-010")], programs: { ...pack.programs, "DDB-DEF-TEST-007": pack.programs["DDB-STA-CORE-007"], "DDB-DEF-TEST-010": pack.programs["DDB-STA-CORE-010"] } });
+function waveGame(seed) {
+  const game = new SecondPrintingGame(waveData, { seed, characters: [fighters[0], fighters[1]] });
+  for (const player of game.players) { player.deck.push(...player.hand.splice(0)); }
+  return game;
+}
+const giveWave = (game, seat, catalogId) => { const card = game.cardInstance(waveData.byId.get(catalogId)); game.players[seat].hand.push(card); return card; };
+
+test("Phase 4 wave 4: Cover Up can sacrifice an Attack for +1 Guard, and then that Block offers no Reversal", () => {
+  const run = (sacrifice) => {
+    const game = waveGame(11);
+    const me = toYell(game);
+    const jab = giveWave(game, me.id, "DDB-STA-CORE-003");
+    const defender = game.players[1 - me.id];
+    const cover = giveWave(game, defender.id, "DDB-DEF-TEST-007");
+    const spare = giveWave(game, defender.id, "DDB-STA-CORE-003");
+    const reply = giveWave(game, defender.id, "DDB-STA-CORE-003");
+    assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: jab.instanceId }));
+    const kinds = answerAll(game, (pending) => {
+      if (pending.kind === "defense") return cover.instanceId;
+      if (pending.kind === "reversal") return "pass";
+      if (pending.options.some((option) => option.id === spare.instanceId)) return spare.instanceId;
+      return sacrifice ? "1" : "0";
+    });
+    return { game, kinds, block: lastAttack(game).block, spareInHand: defender.hand.includes(spare), replyInHand: defender.hand.includes(reply) };
+  };
+  const plain = run(false);
+  const sacrificed = run(true);
+  assert.ok(!sacrificed.spareInHand, "the sacrificed Attack was discarded");
+  assert.equal(sacrificed.block, plain.block + 1, "+1 Guard for this strike");
+  if (lastAttack(plain.game).damage === 0) assert.ok(plain.kinds.includes("reversal"), "an ordinary cover Block offers its Reversal");
+  assert.ok(!sacrificed.kinds.includes("reversal"), "after the sacrifice, no Reversal from this Block");
+  assert.equal(sacrificed.game.players[1 - sacrificed.game.activePlayer]?.forgoBlockReversal, undefined, "the mark ends with the strike");
+});
+
+test("Phase 4 wave 4: Low Guard's exchange after blocking a Kick spends its once-a-round limit only when taken", () => {
+  const block = (exchange) => {
+    const game = waveGame(13);
+    const me = toYell(game);
+    const kick = giveWave(game, me.id, "DDB-STA-CORE-004");
+    const defender = game.players[1 - me.id];
+    const low = giveWave(game, defender.id, "DDB-DEF-TEST-010");
+    const junk = giveWave(game, defender.id, "DDB-STA-CORE-003");
+    const handBefore = defender.hand.length;
+    assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: kick.instanceId }));
+    const byLabel = (pending, pattern) => pending.options.find((option) => pattern.test(option.label))?.id;
+    const kinds = answerAll(game, (pending) => pending.kind === "defense" ? low.instanceId : pending.kind === "reversal" ? "pass"
+      : pending.options.find((option) => option.id.includes(junk.instanceId))?.id ?? byLabel(pending, exchange ? /Exchange/ : /Keep/));
+    return { game, defender, kinds, junkGone: !defender.hand.includes(junk), handDelta: defender.hand.length - handBefore };
+  };
+  const kept = block(false);
+  const exchanged = block(true);
+  assert.equal(lastAttack(exchanged.game).damage, 0, "Low Guard blocks the Low Kick");
+  assert.ok(exchanged.junkGone, "one other card was discarded");
+  assert.equal(exchanged.handDelta, -1, "Low Guard played, one discarded, one drawn");
+  assert.ok(!kept.junkGone, "keeping the hand discards nothing");
+  // The interpreter's limits live in the game's usage ledger (host limitUses / useLimit).
+  const spent = (game) => Object.values(game.sp().usage).reduce((sum, uses) => sum + uses, 0);
+  assert.equal(spent(kept.game), 0, "keeping the hand leaves the round's limit unspent");
+  assert.equal(spent(exchanged.game), 1, "the paid exchange spends it");
 });

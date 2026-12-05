@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 75,
-    "blocked": 514,
+    "runs": 77,
+    "blocked": 512,
     "unprogrammed": 16,
     "locked": 41
   },
@@ -72,8 +72,8 @@
     },
     "Defense": {
       "total": 57,
-      "runs": 4,
-      "blocked": 53,
+      "runs": 6,
+      "blocked": 51,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -205,10 +205,6 @@
       "cardsBlocked": 9
     },
     {
-      "piece": "choice shape",
-      "cardsBlocked": 8
-    },
-    {
       "piece": "window incomingStrikeReaction",
       "cardsBlocked": 8
     },
@@ -287,308 +283,312 @@
     {
       "piece": "handler paperfu.afterCurrentStrike",
       "cardsBlocked": 5
+    },
+    {
+      "piece": "inspect remainder \"deckTopControllerOrder\"",
+      "cardsBlocked": 5
     }
   ],
   "unlockOrder": [
     {
-      "piece": "choice shape",
-      "finishes": 4,
-      "runnableAfter": 4
-    },
-    {
       "piece": "inspect choose shape",
       "finishes": 3,
-      "runnableAfter": 7
+      "runnableAfter": 3
     },
     {
       "piece": "procedure retainedCoreBossStage",
       "finishes": 3,
-      "runnableAfter": 10
+      "runnableAfter": 6
     },
     {
       "piece": "inspect option origin, handler, select, rest",
       "finishes": 2,
-      "runnableAfter": 12
+      "runnableAfter": 8
     },
     {
       "piece": "bottomDeck option cardType, choice",
       "finishes": 2,
-      "runnableAfter": 14
+      "runnableAfter": 10
     },
     {
       "piece": "condition recordedTargetConscious",
       "finishes": 2,
-      "runnableAfter": 16
+      "runnableAfter": 12
     },
     {
       "piece": "resolver searchTop",
       "finishes": 2,
-      "runnableAfter": 18
+      "runnableAfter": 14
     },
     {
       "piece": "resolver chooseOwnReadyEquipment",
       "finishes": 2,
-      "runnableAfter": 20
+      "runnableAfter": 16
     },
     {
       "piece": "choice operation registerNextAttackPreparation",
       "finishes": 2,
-      "runnableAfter": 22
+      "runnableAfter": 18
     },
     {
       "piece": "applyStatus Stapled without a printed zone",
       "finishes": 1,
-      "runnableAfter": 23
+      "runnableAfter": 19
     },
     {
       "piece": "action chooseZone",
       "finishes": 2,
-      "runnableAfter": 25
+      "runnableAfter": 21
     },
     {
       "piece": "bottomDeck option choice",
       "finishes": 1,
-      "runnableAfter": 26
+      "runnableAfter": 22
     },
     {
       "piece": "handler paperfu.moveSelectedCard",
       "finishes": 1,
-      "runnableAfter": 27
+      "runnableAfter": 23
     },
     {
       "piece": "discard option cardType",
       "finishes": 1,
-      "runnableAfter": 28
+      "runnableAfter": 24
     },
     {
       "piece": "duration afterCombat",
       "finishes": 1,
-      "runnableAfter": 29
+      "runnableAfter": 25
     },
     {
       "piece": "atomicCost costs",
       "finishes": 1,
-      "runnableAfter": 30
+      "runnableAfter": 26
     },
     {
       "piece": "draw amount",
       "finishes": 1,
-      "runnableAfter": 31
+      "runnableAfter": 27
     },
     {
       "piece": "choice kind chooseOpponent",
       "finishes": 1,
-      "runnableAfter": 32
+      "runnableAfter": 28
     },
     {
       "piece": "condition freeHands",
       "finishes": 1,
-      "runnableAfter": 33
-    },
-    {
-      "piece": "native effect combat.chooseZone",
-      "finishes": 1,
-      "runnableAfter": 34
+      "runnableAfter": 29
     },
     {
       "piece": "duration nextAttackThisTurnFirstStrike",
       "finishes": 1,
-      "runnableAfter": 35
+      "runnableAfter": 30
     },
     {
       "piece": "condition tempoSpentOnSource",
       "finishes": 1,
-      "runnableAfter": 36
+      "runnableAfter": 31
     },
     {
       "piece": "condition targetControllerHandSizeAtDeclaration",
       "finishes": 1,
-      "runnableAfter": 37
+      "runnableAfter": 32
     },
     {
       "piece": "inspect option chooseTop",
       "finishes": 1,
-      "runnableAfter": 38
+      "runnableAfter": 33
     },
     {
       "piece": "condition actualStrikeHpLoss",
       "finishes": 1,
-      "runnableAfter": 39
+      "runnableAfter": 34
     },
     {
       "piece": "window incomingMidStrikeReaction",
       "finishes": 1,
-      "runnableAfter": 40
+      "runnableAfter": 35
     },
     {
       "piece": "registerFiniteEffect event afterOwnAttackResolves",
       "finishes": 1,
-      "runnableAfter": 41
+      "runnableAfter": 36
     },
     {
       "piece": "optionalCostedUse option snapshotBeforePayment",
       "finishes": 1,
-      "runnableAfter": 42
+      "runnableAfter": 37
     },
     {
       "piece": "choice operation returnDiscardToHand",
       "finishes": 1,
-      "runnableAfter": 43
+      "runnableAfter": 38
     },
     {
       "piece": "removeStatus option preserveRemainingCounter",
       "finishes": 1,
-      "runnableAfter": 44
+      "runnableAfter": 39
     },
     {
       "piece": "resolver resubmitStrike",
       "finishes": 1,
-      "runnableAfter": 45
+      "runnableAfter": 40
     },
     {
       "piece": "resolver selectedArmorOnly",
       "finishes": 1,
-      "runnableAfter": 46
+      "runnableAfter": 41
     },
     {
       "piece": "resolver copyEarlierAttackBaseAndZone",
       "finishes": 1,
-      "runnableAfter": 47
+      "runnableAfter": 42
     },
     {
       "piece": "resolver destroyRecordedBlockingDefense",
       "finishes": 1,
-      "runnableAfter": 48
+      "runnableAfter": 43
     },
     {
       "piece": "resolver returnEnablingDefense",
       "finishes": 1,
-      "runnableAfter": 49
+      "runnableAfter": 44
     },
     {
       "piece": "resolver otherOpposingActiveFighters",
       "finishes": 1,
-      "runnableAfter": 50
+      "runnableAfter": 45
     },
     {
       "piece": "resolver characterDefenseOnly",
       "finishes": 1,
-      "runnableAfter": 51
+      "runnableAfter": 46
     },
     {
       "piece": "resolver replaceNormalTempoBonus",
       "finishes": 1,
-      "runnableAfter": 52
+      "runnableAfter": 47
     },
     {
       "piece": "resolver postReactionZoneChange",
       "finishes": 1,
-      "runnableAfter": 53
+      "runnableAfter": 48
     },
     {
       "piece": "resolver sceneChangeAfterCombat",
       "finishes": 1,
-      "runnableAfter": 54
+      "runnableAfter": 49
     },
     {
       "piece": "resolver opponentRevealOrHeadPierce",
       "finishes": 1,
-      "runnableAfter": 55
+      "runnableAfter": 50
     },
     {
       "piece": "resolver bounceEquippedGear",
       "finishes": 1,
-      "runnableAfter": 56
+      "runnableAfter": 51
     },
     {
       "piece": "resolver returnBlockedAttackThisYell",
       "finishes": 1,
-      "runnableAfter": 57
+      "runnableAfter": 52
     },
     {
       "piece": "resolver entireHand",
       "finishes": 1,
-      "runnableAfter": 58
+      "runnableAfter": 53
     },
     {
       "piece": "resolver equipmentCountFocus",
       "finishes": 1,
-      "runnableAfter": 59
+      "runnableAfter": 54
     },
     {
       "piece": "resolver drawThenCloseAttackWindow",
       "finishes": 1,
-      "runnableAfter": 60
+      "runnableAfter": 55
     },
     {
       "piece": "destroyJunk option requireExact, rememberAs",
       "finishes": 1,
-      "runnableAfter": 61
+      "runnableAfter": 56
     },
     {
       "piece": "resolver moveSourceAfterCombat",
       "finishes": 1,
-      "runnableAfter": 62
+      "runnableAfter": 57
     },
     {
       "piece": "resolver clarificationRevealFork",
       "finishes": 1,
-      "runnableAfter": 63
+      "runnableAfter": 58
     },
     {
       "piece": "resolver reverseCharacterContribution",
       "finishes": 1,
-      "runnableAfter": 64
+      "runnableAfter": 59
     },
     {
       "piece": "resolver closeAttackWindow",
       "finishes": 1,
-      "runnableAfter": 65
+      "runnableAfter": 60
     },
     {
       "piece": "condition handSizeAtDeclaration",
       "finishes": 1,
-      "runnableAfter": 66
+      "runnableAfter": 61
     },
     {
       "piece": "resolver exchangeDeckTopAndHand",
       "finishes": 1,
-      "runnableAfter": 67
+      "runnableAfter": 62
     },
     {
       "piece": "condition defenderSpentTempoOnThisStrike",
       "finishes": 1,
-      "runnableAfter": 68
+      "runnableAfter": 63
     },
     {
       "piece": "condition attackPlayOrdinalThisYell",
       "finishes": 1,
-      "runnableAfter": 69
+      "runnableAfter": 64
     },
     {
       "piece": "condition previousAttackOppositeHighLow",
       "finishes": 1,
-      "runnableAfter": 70
+      "runnableAfter": 65
     },
     {
       "piece": "resolver postReactionChangeOrder",
       "finishes": 1,
-      "runnableAfter": 71
+      "runnableAfter": 66
     },
     {
       "piece": "condition hasEquipment",
       "finishes": 1,
-      "runnableAfter": 72
+      "runnableAfter": 67
     },
     {
       "piece": "condition lastThreeAttackZonesDistinct",
       "finishes": 1,
-      "runnableAfter": 73
+      "runnableAfter": 68
     },
     {
       "piece": "condition playedPunchKickKataThisYell",
       "finishes": 1,
-      "runnableAfter": 74
+      "runnableAfter": 69
+    },
+    {
+      "piece": "resolver millAndCountTypes",
+      "finishes": 1,
+      "runnableAfter": 70
+    },
+    {
+      "piece": "resolver threeZoneStrikeSchedule",
+      "finishes": 1,
+      "runnableAfter": 71
     }
   ],
   "contractExtensions": [
@@ -4438,7 +4438,7 @@
       "type": "Boss Attack",
       "status": "blocked",
       "blockers": [
-        "discard option owner, nativeEffect",
+        "discard option owner",
         "discard target opponent",
         "procedure capCurrentStrikeDamage"
       ],
@@ -4542,7 +4542,8 @@
       "type": "Boss Attack",
       "status": "blocked",
       "blockers": [
-        "choice shape"
+        "choice wrapper actingController, noCardAvailable, optionalCostBeforeBenefit",
+        "procedure preventRecordedFighterNormalReversal"
       ],
       "needs": {
         "triggers": [
@@ -16876,10 +16877,8 @@
       "catalogId": "DDB-STA-CORE-007",
       "name": "Cover Up",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "choice shape"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onDefenseDeclared"
@@ -16931,7 +16930,11 @@
       "type": "Defense",
       "status": "blocked",
       "blockers": [
-        "choice shape"
+        "condition hasIndependentlyLegalAttackInHandForImmediateReversal",
+        "condition normalReversalAvailable",
+        "cost conditional",
+        "procedure highGuardShownNormalReversalPower",
+        "procedure revealOneLegalAttackInHand"
       ],
       "needs": {
         "triggers": [
@@ -16956,10 +16959,8 @@
       "catalogId": "DDB-STA-CORE-010",
       "name": "Low Guard",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "choice shape"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onBlock"
@@ -16987,8 +16988,11 @@
       "status": "blocked",
       "blockers": [
         "action chooseZone",
-        "choice shape",
-        "native effect combat.chooseZone"
+        "choice wrapper window, oncePerCardPlayNotStrike",
+        "condition printedFocusGainAfterOtherReductions",
+        "cost conditional",
+        "native effect combat.chooseZone",
+        "procedure forgoPrintedFocusBeforeGain"
       ],
       "needs": {
         "triggers": [

@@ -319,3 +319,8 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .pm-desk-finish.is-quiet { color: #fffaf0; background: transparent; border-color: color-mix(in srgb, #fffaf0 55%, transparent); box-shadow: none; }
 .pm-desk :is(button):focus-visible { outline: 3px solid var(--pf-action); outline-offset: 2px; }
 @media (max-width: 360px) { .pm-desk-market { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* The menu says so: an icon alone was easy to miss, and it is the only way off the mat. */
+.phone-mat .pm-menu-button { display: inline-flex; align-items: center; gap: 4px; width: auto; padding: 0 10px 0 8px; }
+.phone-mat .pm-menu-button span { font: 800 11px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; }
+.phone-mat .pm-menu-button svg { flex: none; width: 22px; height: 22px; }
+.pm-menu[data-fallback], .pm-desk[data-fallback] { display: flex; flex-direction: column; justify-content: flex-end; }

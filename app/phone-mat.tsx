@@ -9,6 +9,7 @@
 // The table (app/quick-duel-table.tsx) owns the session and every decision; this file is only a layout.
 // Designed from how phone card games handle a hand (docs/phone-mat.md): cards big enough to hit, the legal ones
 // raised and lit, a read step before a play so a card is never played by accident, and the clash in the middle.
+import { useModalDialog } from "./modal-dialog";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { artistUrl, facingProps, fighterIllustrationUrl, hasLocationBackdrop, locationBackdropUrl, presentationSlug } from "./card-art";
 import type { EngineCard } from "./clash-engine.ts";
@@ -114,7 +115,7 @@ function PhoneTopBar({ round, phase, over, onMenu, onLog }: { round: number; pha
   const yourTurn = STEPS.some((step) => step.phase === phase);
   const reacting = phase === "defense-window" || phase === "reversal-window";
   return <header className="pm-top">
-    <button type="button" className="pm-icon" onClick={onMenu} aria-haspopup="dialog" aria-label="Mat menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button>
+    <button type="button" className="pm-icon pm-menu-button" onClick={onMenu} aria-haspopup="dialog" aria-label="Mat menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg><span aria-hidden="true">Menu</span></button>
     <div className="pm-turn" aria-live="polite">
       <b className="pm-round" aria-label={`Round ${round}`}><small>RD</small>{round}</b>
       {over ? <span className="pm-turn-word">Match over</span>
@@ -417,12 +418,7 @@ function PhoneDock({ status, buttons, extras, tags, tag, phase }: PhoneMatProps[
 
 function PhoneMenu({ open, onClose, desk, loadout, log, exit, tableLayout, sound, meId, themId, canDesk }: { open: boolean; onClose: () => void; sound: PhoneMatProps["sound"]; meId: number; themId: number; canDesk: boolean } & PhoneMatProps["open"]) {
   const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const dialog = ref.current;
-    if (!dialog || typeof dialog.showModal !== "function") return;
-    if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
-  }, [open]);
+  useModalDialog(ref, open);
   const then = (run: () => void) => () => { onClose(); run(); };
   return <dialog ref={ref} className="pm-menu" aria-labelledby="pm-menu-title" onClose={onClose} onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
     <div className="pm-menu-sheet">
@@ -472,10 +468,7 @@ const DESK_TABS: { view: DeskView; label: string }[] = [{ view: "market", label:
  */
 export function PhoneDesk({ view, live, focus, market, combo, belt, comboNote, beltNote, promote, onView, onBuy, onInspect, onFinish, onClose }: PhoneDeskProps) {
   const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const dialog = ref.current;
-    if (dialog && typeof dialog.showModal === "function" && !dialog.open) dialog.showModal();
-  }, []);
+  useModalDialog(ref, true);
   const inReach = market.filter((entry) => entry.buy).length;
   const notes: Record<DeskView, string> = { market: inReach ? `${inReach} in reach` : "none in reach", combo: comboNote, belt: beltNote };
   return <dialog ref={ref} className="pm-desk" aria-labelledby="pm-desk-title" onClose={onClose} onCancel={(event) => { event.preventDefault(); onClose(); }}>

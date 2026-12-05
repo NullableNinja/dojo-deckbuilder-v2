@@ -1,37 +1,40 @@
 // The Card Forge (#forge): design a card that really plays. A design is picked from a menu (content/card-forge.json):
-// Attack or Defense, a zone, a power within range, and up to two effects with set amounts. Its Focus cost and rules
-// text are written by the same engine code that builds it into a playable card (engine/custom-cards.mjs), so the card
-// on screen is the card the engine plays. The name, flavor and art are yours. Designs are saved on this device and
-// shared as a code in the link (without an uploaded picture, which stays on this device).
+// Attack, Defense or Kata, a zone and power where the type has them, and up to two effects with set amounts (status
+// effects among them). Its Focus cost and rules text are written by the same engine code that builds it into a playable
+// card (engine/custom-cards.mjs), so the card on screen is the card the engine plays. The name, flavor and art are
+// yours: the art is a scene of cast and props you place (app/forge-scene.ts), or your own picture. Designs are saved on
+// this device and shared as a code in the link (without an uploaded picture, which stays on this device).
 import menuJson from "../content/card-forge.json" with { type: "json" };
-import { buildCustomCard, customCardCost, customCardText } from "../engine/custom-cards.mjs";
+import { buildCustomCard, customCardCost, customCardsNeedStatuses, customCardText } from "../engine/custom-cards.mjs";
+import { cleanScene, sceneFromCast, type Scene } from "./forge-scene.ts";
 
-export type ForgeKind = "Attack" | "Defense";
+export type ForgeKind = "Attack" | "Defense" | "Kata";
 export type ForgeEffect = { id: string; amount: number };
 export type ForgeDesign = {
   v: 2;
   name: string; kind: ForgeKind; zone: string; power: number; effects: ForgeEffect[];
-  flavor: string; cast: string[]; foil: boolean;
+  flavor: string; scene: Scene; foil: boolean;
   /** An uploaded picture as a small data URL (this device only; never in a share code). */
   picture?: string | null;
 };
-type MenuEffect = { id: string; kinds: string[]; label: string; min: number; max: number; weight: number; text: string };
-export type ForgeMenu = { kinds: Record<ForgeKind, { stat: string; min: number; max: number; triggerLabel: string; verb: string }>; zones: string[]; maxEffects: number; maxCost: number; focusValue: number; effects: MenuEffect[] };
+type MenuEffect = { id: string; kinds: string[]; label: string; min: number; max: number; weight: number; text: string; status?: string };
+export type ForgeMenu = { kinds: Record<ForgeKind, { stat: string | null; min: number; max: number; zone: boolean; minEffects?: number; triggerLabel: string; verb: string }>; zones: string[]; maxEffects: number; maxCost: number; focusValue: number; effects: MenuEffect[] };
 export const FORGE_MENU = menuJson as unknown as ForgeMenu;
 export const FORGE_KINDS = Object.keys(FORGE_MENU.kinds) as ForgeKind[];
 export const effectsFor = (kind: ForgeKind) => FORGE_MENU.effects.filter((effect) => effect.kinds.includes(kind));
 
-export const CAST = [{ id: "ILL-ALICE", name: "Alice" }, { id: "ILL-BOB", name: "Bob" }, { id: "ILL-DUMMY", name: "The paper dummy" }, { id: "ILL-FORM", name: "The form" }];
+/** Status effects, for the menu's own group. */
+export const isStatusEffect = (effect: { status?: string }) => Boolean(effect.status);
 
 const LIMITS = { name: 40, flavor: 140 } as const;
 const clip = (value: unknown, max: number) => String(value ?? "").replace(/[\u0000-\u001f]/g, " ").slice(0, max);
 const clamp = (value: unknown, min: number, max: number) => Math.max(min, Math.min(max, Math.round(Number(value) || min)));
 
 export function blankDesign(): ForgeDesign {
-  return { v: 2, name: "Unpaid Overtime Uppercut", kind: "Attack", zone: "High", power: 3, effects: [{ id: "draw", amount: 1 }], flavor: "Clocked out. Swung anyway.", cast: ["ILL-ALICE", "ILL-DUMMY"], foil: false, picture: null };
+  return { v: 2, name: "Unpaid Overtime Uppercut", kind: "Attack", zone: "High", power: 3, effects: [{ id: "draw", amount: 1 }], flavor: "Clocked out. Swung anyway.", scene: sceneFromCast(["ILL-ALICE", "ILL-DUMMY"]), foil: false, picture: null };
 }
 
-type Legacy = { designType?: string; rail?: { label?: string; value?: string }[] };
+type Legacy = { designType?: string; rail?: { label?: string; value?: string }[]; cast?: string[] };
 /** Keep a design within the menu, whatever it came from (a share code, an old free-text design, an old save). */
 export function cleanDesign(raw: (Partial<ForgeDesign> & Legacy) | null | undefined): ForgeDesign {
   const base = blankDesign();
@@ -49,19 +52,27 @@ export function cleanDesign(raw: (Partial<ForgeDesign> & Legacy) | null | undefi
     const effect = offered.find((candidate) => candidate.id === entry?.id);
     if (effect && !effects.some((chosen) => chosen.id === effect.id) && effects.length < FORGE_MENU.maxEffects) effects.push({ id: effect.id, amount: clamp(entry.amount, effect.min, effect.max) });
   }
+  // A Kata needs an effect to do anything: a Kata with none starts with the first one on offer.
+  if (effects.length < (range.minEffects ?? 0) && offered[0]) effects.push({ id: offered[0].id, amount: offered[0].min });
   return {
     v: 2,
     name: clip(raw.name ?? base.name, LIMITS.name).trim() || "Untitled",
-    kind, zone, power: clamp(raw.power ?? legacyPower ?? 3, range.min, range.max), effects,
+    kind, zone, power: range.stat ? clamp(raw.power ?? legacyPower ?? 3, range.min, range.max) : 0, effects,
     flavor: clip(raw.flavor ?? "", LIMITS.flavor),
-    cast: (Array.isArray(raw.cast) ? raw.cast : []).filter((id) => CAST.some((member) => member.id === id)).slice(0, 2),
+    // Designs from before scenes picked up to two cast members: they become a scene of the two, facing each other.
+    scene: raw.scene ? cleanScene(raw.scene) : sceneFromCast(Array.isArray(raw.cast) ? raw.cast : []),
     foil: Boolean(raw.foil),
     picture: typeof raw.picture === "string" && raw.picture.startsWith("data:image/") && raw.picture.length < 400_000 ? raw.picture : null,
   };
 }
 
 /** The design as the engine's card spec (engine/custom-cards.mjs). `slot` keeps several forged cards apart. */
-export const specOf = (design: ForgeDesign, slot = 1) => ({ catalogId: `FORGE-${slot}`, name: design.name, kind: design.kind, zone: design.zone, power: design.power, effects: design.effects, flavor: design.flavor, cast: design.cast });
+export const specOf = (design: ForgeDesign, slot = 1) => ({
+  catalogId: `FORGE-${slot}`, name: design.name, kind: design.kind, effects: design.effects, flavor: design.flavor, art: { scene: design.scene },
+  ...(FORGE_MENU.kinds[design.kind].zone ? { zone: design.zone, power: design.power } : {}),
+});
+/** Whether these designs need the status layer on their table (a status effect among them). */
+export const needsStatuses = (designs: ForgeDesign[]) => customCardsNeedStatuses(FORGE_MENU, designs.map((design, index) => specOf(design, index + 1))) as boolean;
 export const costOf = (design: ForgeDesign) => customCardCost(FORGE_MENU, specOf(design)) as number;
 export const rulesOf = (design: ForgeDesign) => customCardText(FORGE_MENU, specOf(design)) as string;
 
@@ -71,20 +82,27 @@ export function faceOf(design: ForgeDesign) {
   const kind = FORGE_MENU.kinds[design.kind];
   return {
     catalogId: "FORGE", name: design.name, designType: design.kind, fpCost: card.fpCost, focusValue: card.focusValue,
-    rail: [{ label: design.kind === "Attack" ? "Power" : "Guard", value: String(design.power), role: "power" }, { label: "Zone", value: design.zone, role: "zone" }],
+    rail: railOf(design.kind, String(design.power), design.zone),
     triggerLabel: design.effects.length ? kind.triggerLabel : null, limitLabel: null, rulesText: card.rulesText, flavorText: design.flavor || null,
-    art: { castIds: design.cast }, artUrl: design.picture ?? null, series: "Card Forge",
+    art: { scene: design.scene }, artUrl: design.picture ?? null, series: "Card Forge",
   };
 }
 
+/** The stat rail: power and zone for an Attack or Defense; a Kata names its timing instead. */
+function railOf(kind: ForgeKind, power: string, zone: string | null | undefined) {
+  if (!FORGE_MENU.kinds[kind]?.zone) return [{ label: "Kata", value: "Your turn", role: "power" }];
+  return [{ label: kind === "Attack" ? "Power" : "Guard", value: power, role: "power" }, { label: "Zone", value: zone ?? "", role: "zone" }];
+}
+
 /** A forged card as the engine dealt it (engine/custom-cards.mjs), as a CardFace card for the mat. */
-export function faceOfDealt(card: { catalogId: string; name: string; subtype?: string; fpCost?: number | string; focusValue?: number | string; zone?: string; stats?: Record<string, string>; rulesText?: string | null; flavorText?: string | null; art?: { castIds?: string[] } }) {
-  const kind = FORGE_MENU.kinds[card.subtype as ForgeKind];
+export function faceOfDealt(card: { catalogId: string; name: string; subtype?: string; fpCost?: number | string; focusValue?: number | string; zone?: string | null; stats?: Record<string, string>; rulesText?: string | null; flavorText?: string | null; art?: { scene?: Scene } }) {
+  const kindName = (card.subtype ?? "Attack") as ForgeKind;
+  const kind = FORGE_MENU.kinds[kindName];
   return {
-    catalogId: card.catalogId, name: card.name, designType: card.subtype ?? "Attack", fpCost: Number(card.fpCost ?? 0), focusValue: Number(card.focusValue ?? 1),
-    rail: [{ label: card.subtype === "Defense" ? "Guard" : "Power", value: kind ? card.stats?.[kind.stat] ?? "" : "", role: "power" }, { label: "Zone", value: card.zone ?? "", role: "zone" }],
+    catalogId: card.catalogId, name: card.name, designType: kindName, fpCost: Number(card.fpCost ?? 0), focusValue: Number(card.focusValue ?? 1),
+    rail: railOf(kindName, kind?.stat ? card.stats?.[kind.stat] ?? "" : "", card.zone),
     triggerLabel: card.rulesText ? kind?.triggerLabel ?? null : null, limitLabel: null, rulesText: card.rulesText ?? "", flavorText: card.flavorText || null,
-    art: { castIds: card.art?.castIds ?? [] }, artUrl: null, series: "Card Forge",
+    art: { scene: cleanScene(card.art?.scene) }, artUrl: null, series: "Card Forge",
   };
 }
 

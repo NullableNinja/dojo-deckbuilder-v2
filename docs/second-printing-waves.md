@@ -9,7 +9,10 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
 - `content/editions/second-printing/TRIALS.md`: every card that runs, tried in seeded full matches.
 - Wave 1 (Phase 4, 2026-12-03): 47 cards. Wave 2 (2026-12-04): 17 Katas, 64 cards. Wave 3 (2026-12-04): reveal and
   reserve, set aside until after the Hide draw, moves from a discard, "if any was removed", Tempo spent this round,
-  window-based optional uses: 75 cards. Every dealt card passes its trial.
+  window-based optional uses: 75 cards. Wave 4 (2026-12-05): labelled choices in a wrapper (with the flags their cards
+  print), nativeEffect labels that name the operation's own effect, "no Reversal from this Block", +1 Guard on the
+  played Defense for its strike, and a Defense's choice asked as it is chosen (like an Attack's precommit): 77 cards.
+  Every dealt card passes its trial.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock
 order finishes about 1.5 cards per piece. Most of the remaining work is card-specific behaviour the published models
@@ -35,6 +38,12 @@ describe exactly; it lands in waves, each proven by the trials.
   not their order within a pile.
 - Before damage, a strike cannot wait for an answer: a choice there takes its first legal option and logs
   `program-auto-choice` (Phase 3 limit).
+
+## Starters
+
+Second Printing matches keep the canonical starter deck, so a redesigned starter that runs (Low Guard, Cover Up) is
+not dealt yet. Its pieces are proved through test copies dealt as Market cards (`tests/second-printing-game.test.mjs`,
+wave 4). Switching to the redesigned starters is a separate decision.
 
 ## Not in the waves yet
 
