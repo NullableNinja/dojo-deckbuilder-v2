@@ -58,6 +58,9 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   Wave 15 (2026-12-05): "your next Market purchase costs N less, minimum M" (2 less for permanent Equipment where
   printed; a second copy does not stack): a discount register the price and the purchase both read, used once and
   gone at that player's Hide: 162 cards.
+  Wave 16 (2026-12-05): reveal-the-top cards that compare (its cost against the Attack's printed Power; its printed
+  Focus), your Attacks Blocked this Yell and your Defenses that Blocked since your Hide (recorded by the game), and
+  "no Reversal for the rest of this round" (compositions may now stand for two operations): 167 cards.
   Every dealt card passes its trial.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock

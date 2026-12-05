@@ -116,7 +116,7 @@ export class SecondPrintingGame extends Game {
 
   /** Second Printing state, created on first use (the base constructor calls overridden methods before ours runs). */
   sp() {
-    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [], played: {}, hitSinceHide: {}, blockedSinceHide: {}, turnBound: {}, declaredHand: {}, cleansed: {}, discounts: [] };
+    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [], played: {}, hitSinceHide: {}, blockedSinceHide: {}, turnBound: {}, declaredHand: {}, cleansed: {}, discounts: [], blockedAttacks: {}, blockingDefenses: {} };
   }
 
   get statusRules() { return this.data.secondPrinting.rules; }
@@ -195,6 +195,9 @@ export class SecondPrintingGame extends Game {
     this.liftRestrictions(player.id, (entry) => entry.expires === "nextOwnInitiate");
     this.sp().played[player.id] = [];
     this.sp().cleansed = {};
+    this.sp().blockedAttacks[player.id] = [];
+    // "For the rest of this round": restrictions from an earlier round end as a new round's turns begin.
+    this.sp().restrictions = (this.sp().restrictions ?? []).filter((entry) => entry.expires !== "thisRound" || entry.round === this.round);
     super.startTurn(player);
     const { extraDraws } = beginTurn(this.sp().ledger, player.id);
     if (extraDraws) { this.draw(player, extraDraws); this.matCue("rush-draw", player.id, "Rush Order"); }
@@ -204,6 +207,7 @@ export class SecondPrintingGame extends Game {
     super.hide(player);
     this.sp().hitSinceHide[player.id] = false;
     this.sp().blockedSinceHide[player.id] = false;
+    this.sp().blockingDefenses[player.id] = [];
     // "Your next purchase this turn / before your next Hide": unused discounts end at this player's Hide.
     this.sp().discounts = this.sp().discounts.filter((entry) => entry.player !== player.id);
     // Effects that last "until Hide" end now, used or not.
@@ -313,7 +317,11 @@ export class SecondPrintingGame extends Game {
       // "If an Attack Hit this fighter since your last Hide": a strike that cost the defender HP.
       const landed = [...this.events].reverse().find((entry) => entry.type === "attack");
       if (landed && landed.damage > 0) this.sp().hitSinceHide[landed.defender] = true;
-      if (landed && landed.damage === 0 && landed.defense) this.sp().blockedSinceHide[landed.attacker] = true;
+      if (landed && landed.damage === 0 && landed.defense) {
+        this.sp().blockedSinceHide[landed.attacker] = true;
+        if (!options.reversal) (this.sp().blockedAttacks[attacker.id] ??= []).push(card.instanceId);
+        if (result?.defense) (this.sp().blockingDefenses[defender.id] ??= []).push(result.defense.instanceId);
+      }
       // "Until you play a High Attack": an actual High Attack card play by that player lifts it.
       const zone = [...this.events].reverse().find((entry) => entry.type === "attack")?.zone;
       if (zone === "High" && !options.reversal) this.liftRestrictions(attacker.id, (entry) => entry.release === "ownActualHighAttackPlayedAfterRegistration");
@@ -766,6 +774,10 @@ export class SecondPrintingGame extends Game {
         }
       },
       equipment: (id) => seat(id)?.equipment ?? [],
+      revealCards: (run, ids) => game.emit({ type: "cards-revealed", player: run.actorId, cards: ids.map((id) => game.findInstance(seat(run.actorId), id)?.catalogId ?? game.lookedCard(seat(run.actorId), id)?.catalogId ?? id), source: run.catalogId }),
+      blockedAttacksThisTurn: (id) => (seat(id)?.played ?? []).filter((card) => (game.sp().blockedAttacks[id] ?? []).includes(card.instanceId)),
+      returnPlayedToHand: (id, ids) => { const player = seat(id); for (const instanceId of ids) { const card = player.played.find((entry) => entry.instanceId === instanceId); if (card && !player.equipment.includes(card)) { player.played.splice(player.played.indexOf(card), 1); player.hand.push(card); } } },
+      blockingDefenses: (id) => game.sp().blockingDefenses[id] ?? [],
       registerDiscount: (run, discount) => {
         if (discount.notStacking && game.sp().discounts.some((entry) => entry.player === run.actorId && entry.catalogId === run.catalogId)) return;
         game.sp().discounts.push({ ...discount, player: run.actorId, catalogId: run.catalogId });
@@ -799,7 +811,7 @@ export class SecondPrintingGame extends Game {
         if (kind === "completedConsumableUseThisYell") return (stats.consumableCount ?? 0) > 0;
         return false;
       },
-      restrictActions: (run, options) => { game.sp().restrictions.push({ player: run.actorId, actions: [...options.actions], expires: options.expires, release: options.releaseEvent ?? null, source: run.catalogId }); },
+      restrictActions: (run, options) => { game.sp().restrictions.push({ player: run.actorId, actions: [...options.actions], expires: options.expires, release: options.releaseEvent ?? null, source: run.catalogId, round: game.round }); },
       registerFiniteEffect: (run, options, ops) => { game.sp().finite.push({ player: run.actorId, event: options.event, expires: options.expires, ops: structuredClone(ops), sourceId: run.sourceId, catalogId: run.catalogId }); },
       moveFromHand: (id, ids, destination) => {
         const player = seat(id);

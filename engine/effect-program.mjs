@@ -319,7 +319,7 @@ const CARD_FILTER_FIELDS = ["type", "typeIn", "numericPrintedFocus", "printedGua
 const FIGHTER_SELECTORS = { recordedTarget: "opponent", chosenActive: "either", boundWearerOrPlayingFighter: "self", chosenLivingActiveOpponent: "opponent" };
 /** Actions a card can forbid for a while (restrictActions), when they expire and what lifts them early. */
 const RESTRICTABLE = new Set(["playAttack", "playKata", "normalReversal"]);
-const RESTRICTION_EXPIRY = new Set(["thisTurnEnd", "nextOwnInitiate"]);
+const RESTRICTION_EXPIRY = new Set(["thisTurnEnd", "nextOwnInitiate", "thisRound"]);
 const RESTRICTION_RELEASE = new Set(["ownActualHighAttackPlayedAfterRegistration"]);
 /** Where a selection from hand can send cards. */
 const SELECT_DESTINATIONS = new Set(["Destroyed", "deckTop", "deckBottom", "discard"]);
@@ -568,6 +568,16 @@ const ACTION_RULES = {
       for (const mode of modes) for (const effect of mode.effects ?? []) inspectOp(effect, reasons);
       return;
     }
+    if (op.options?.kind === "revealTopCostForGuard") { if (only(op.options, ["kind", "guard"]).length || !Number.isInteger(op.options.guard)) reasons.push("revealTopCostForGuard shape"); return; }
+    if (op.options?.operation === "returnBlockedAttack") { if (only(op.options, ["operation", "excludeCatalogIds"]).length) reasons.push("returnBlockedAttack shape"); return; }
+    if (op.options?.operation === "destroyRecordedBlockingDefense") { if (only(op.options, ["operation"]).length) reasons.push("destroyRecordedBlockingDefense shape"); return; }
+    // "Reveal the top card. If its numeric printed Focus is 0, put it into your hand; otherwise bottom it and gain its
+    // Focus (maximum 2; a missing or non-numeric value gives 0)."
+    if (op.options?.kind === "resolveTopPrintedFocus") {
+      const expected = { kind: "resolveTopPrintedFocus", from: "deckTop", count: 1, reshuffle: false, reveal: true, numericZero: { destination: "hand", countsAsDraw: false }, otherwise: { destination: "deckBottom", gainBonusFocusFromPrintedValue: true, maximum: 2, nonnumericFallback: 0 } };
+      if (JSON.stringify(op.options) !== JSON.stringify(expected)) reasons.push("resolveTopPrintedFocus shape");
+      return;
+    }
     if (op.options?.operation === "registerMarketDiscount") {
       const options = op.options;
       if (only(options, ["operation", "amount", "equipmentAmount", "floor", "notStacking"]).length || !Number.isInteger(options.amount) || !Number.isInteger(options.floor)) reasons.push("registerMarketDiscount shape");
@@ -687,7 +697,7 @@ function inspectOp(op, reasons, { cost = false } = {}) {
   for (const condition of op.conditions ?? []) inspectCondition(condition, reasons);
   const limit = normalizeLimit(op.limit);
   if (typeof limit === "string") reasons.push(limit);
-  const itemCost = op.action === "choice" && op.options?.operation === "exhaustChosenEquipmentAsCost";
+  const itemCost = op.action === "choice" && ["exhaustChosenEquipmentAsCost", "destroyRecordedBlockingDefense"].includes(op.options?.operation);
   if (cost && !["discard", "exhaustSource", "loseHP", "modifyAttackPower", "destroyJunk", "removeStatus", "bottomDeck"].includes(op.action) && !isCardResolver(op) && !itemCost) reasons.push(`cost ${op.action}`);
   const rule = ACTION_RULES[op.action];
   if (!rule) reasons.push(`action ${op.action}`);
@@ -777,6 +787,9 @@ function junkCandidates(run, op) {
   return junkPiles(op).flatMap((zone) => run.host.cards(run.actorId, zone)).filter((card) => isType(card, "Junk") && card.instanceId !== run.sourceId);
 }
 
+/** Defenses of yours in your discard that Blocked this opponent since your last Hide (recorded by the game). */
+const recordedBlockers = (run) => run.host.cards(run.actorId, "discard").filter((card) => run.host.blockingDefenses(run.actorId).includes(card.instanceId));
+
 /** Cards of a type in hand, other than the card being played. */
 const handOfType = (run, type) => run.host.cards(run.actorId, "hand").filter((card) => card.instanceId !== run.sourceId && !run.host.isReserved(card.instanceId) && isType(card, type));
 
@@ -801,6 +814,7 @@ function payable(run, op) {
       if (op.options?.kind === "atomicCost") return op.options.costs.every((cost) => cost.action === "discard") ? op.options.costs.every((cost) => payable(run, { ...cost, options: { ...cost.options, excludeSource: true } })) : run.host.hasTempo(run.actorId);
       if (op.options?.operation === "topDeckHandAttackAsCost") return handOfType(run, "Attack").length >= op.options.amount;
       if (op.options?.operation === "exhaustChosenEquipmentAsCost") return run.host.readyItems(run.actorId, op.options.type).length > 0;
+      if (op.options?.operation === "destroyRecordedBlockingDefense") return recordedBlockers(run).length > 0;
       return false;
     default: return false;
   }
@@ -1018,6 +1032,48 @@ function step(run, task, queue) {
         // "You may pay X to Y": the cost is asked with "none" allowed, and Y follows only when it is paid.
         const cost = op.options.cost;
         after([{ t: "op", op: { ...cost, options: { ...cost.options, optional: true }, then: [...[].concat(cost.then ?? []), ...[].concat(op.then ?? [])] } }]);
+        break;
+      }
+      if (op.options?.kind === "revealTopCostForGuard") {
+        const [top] = host.lookAtTop(run.actorId, 1);
+        if (!top) break; // an empty deck reveals nothing and is not reshuffled
+        host.revealCards(run, [top.instanceId]);
+        const price = Number(top.fpCost), power = Number(run.ctx.attackCard?.stats?.["Attack Power"]);
+        host.settleLook(run.actorId, [top.instanceId], [], "deckBottom");
+        if (Number.isFinite(price) && Number.isFinite(power) && price >= power) after([{ t: "op", op: { action: "modifyGuard", target: "source", amount: op.options.guard, options: { duration: "currentStrike" } } }]);
+        break;
+      }
+      if (op.options?.kind === "resolveTopPrintedFocus") {
+        const [top] = host.lookAtTop(run.actorId, 1);
+        if (!top) break;
+        host.revealCards(run, [top.instanceId]);
+        const value = Number(top.focusValue);
+        if (Number.isFinite(value) && value === 0) { host.settleLook(run.actorId, [top.instanceId], [top.instanceId], "deckTop"); break; }
+        host.settleLook(run.actorId, [top.instanceId], [], "deckBottom");
+        const bonus = Math.min(2, Number.isFinite(value) ? value : 0);
+        if (bonus > 0) host.gainFocus(run, bonus, { printed: false });
+        break;
+      }
+      if (op.options?.operation === "returnBlockedAttack") {
+        const excluded = new Set(op.options.excludeCatalogIds);
+        const candidates = host.blockedAttacksThisTurn(run.actorId).filter((card) => card.instanceId !== run.sourceId && !excluded.has(card.catalogId));
+        if (!candidates.length) return null;
+        const answer = ask(run, task, { kind: "cards", actorId: run.actorId, prompt: "Return a Blocked Attack to your hand", min: 0, max: 1, cards: candidates.map((card) => card.instanceId), prefer: "max" });
+        if (answer === PENDING) return PENDING;
+        const picked = [].concat(answer).filter((id) => candidates.some((card) => card.instanceId === id)).slice(0, 1);
+        if (!picked.length) return null;
+        host.returnPlayedToHand(run.actorId, picked);
+        break;
+      }
+      if (op.options?.operation === "destroyRecordedBlockingDefense") {
+        const candidates = recordedBlockers(run);
+        if (!candidates.length) return null;
+        const answer = candidates.length === 1 ? [candidates[0].instanceId] : ask(run, task, { kind: "cards", actorId: run.actorId, prompt: "Destroy which Defense?", min: 1, max: 1, cards: candidates.map((card) => card.instanceId) });
+        if (answer === PENDING) return PENDING;
+        const picked = [].concat(answer).filter((id) => candidates.some((card) => card.instanceId === id)).slice(0, 1);
+        if (!picked.length) return null;
+        host.destroyJunk(run.actorId, picked); // destroys the chosen card wherever it is (the helper is not Junk-specific)
+        after([].concat(op.then ?? []).map((child) => ({ t: "op", op: child })));
         break;
       }
       if (op.options?.operation === "registerMarketDiscount") { host.registerDiscount(run, { amount: op.options.amount, equipmentAmount: op.options.equipmentAmount, floor: op.options.floor, notStacking: Boolean(op.options.notStacking) }); break; }

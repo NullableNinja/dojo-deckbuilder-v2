@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 162,
-    "blocked": 427,
+    "runs": 167,
+    "blocked": 422,
     "unprogrammed": 16,
     "locked": 41
   },
   "byType": {
     "Attack": {
       "total": 87,
-      "runs": 38,
-      "blocked": 49,
+      "runs": 40,
+      "blocked": 47,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -72,8 +72,8 @@
     },
     "Defense": {
       "total": 57,
-      "runs": 22,
-      "blocked": 35,
+      "runs": 24,
+      "blocked": 33,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -93,8 +93,8 @@
     },
     "Kata": {
       "total": 70,
-      "runs": 29,
-      "blocked": 41,
+      "runs": 30,
+      "blocked": 40,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -361,232 +361,232 @@
       "runnableAfter": 22
     },
     {
-      "piece": "resolver destroyRecordedBlockingDefense",
+      "piece": "resolver returnEnablingDefense",
       "finishes": 1,
       "runnableAfter": 23
     },
     {
-      "piece": "resolver returnEnablingDefense",
+      "piece": "resolver otherOpposingActiveFighters",
       "finishes": 1,
       "runnableAfter": 24
     },
     {
-      "piece": "resolver otherOpposingActiveFighters",
+      "piece": "resolver characterDefenseOnly",
       "finishes": 1,
       "runnableAfter": 25
     },
     {
-      "piece": "resolver characterDefenseOnly",
+      "piece": "resolver replaceNormalTempoBonus",
       "finishes": 1,
       "runnableAfter": 26
     },
     {
-      "piece": "resolver replaceNormalTempoBonus",
+      "piece": "resolver sceneChangeAfterCombat",
       "finishes": 1,
       "runnableAfter": 27
     },
     {
-      "piece": "resolver sceneChangeAfterCombat",
+      "piece": "resolver opponentRevealOrHeadPierce",
       "finishes": 1,
       "runnableAfter": 28
     },
     {
-      "piece": "resolver opponentRevealOrHeadPierce",
+      "piece": "resolver bounceEquippedGear",
       "finishes": 1,
       "runnableAfter": 29
     },
     {
-      "piece": "resolver bounceEquippedGear",
+      "piece": "resolver entireHand",
       "finishes": 1,
       "runnableAfter": 30
     },
     {
-      "piece": "resolver returnBlockedAttackThisYell",
+      "piece": "resolver moveSourceAfterCombat",
       "finishes": 1,
       "runnableAfter": 31
     },
     {
-      "piece": "resolver entireHand",
+      "piece": "resolver reverseCharacterContribution",
       "finishes": 1,
       "runnableAfter": 32
     },
     {
-      "piece": "resolver moveSourceAfterCombat",
+      "piece": "resolver exchangeDeckTopAndHand",
       "finishes": 1,
       "runnableAfter": 33
     },
     {
-      "piece": "resolver reverseCharacterContribution",
+      "piece": "condition defenderSpentTempoOnThisStrike",
       "finishes": 1,
       "runnableAfter": 34
     },
     {
-      "piece": "resolver exchangeDeckTopAndHand",
+      "piece": "resolver postReactionChangeOrder",
       "finishes": 1,
       "runnableAfter": 35
     },
     {
-      "piece": "condition defenderSpentTempoOnThisStrike",
+      "piece": "resolver millAndCountTypes",
       "finishes": 1,
       "runnableAfter": 36
     },
     {
-      "piece": "resolver postReactionChangeOrder",
+      "piece": "resolver threeZoneStrikeSchedule",
       "finishes": 1,
       "runnableAfter": 37
     },
     {
-      "piece": "resolver millAndCountTypes",
+      "piece": "resolver replaceArmorZones",
       "finishes": 1,
       "runnableAfter": 38
     },
     {
-      "piece": "resolver threeZoneStrikeSchedule",
+      "piece": "procedure ignoreGuardComponent",
       "finishes": 1,
       "runnableAfter": 39
     },
     {
-      "piece": "resolver replaceArmorZones",
+      "piece": "condition targetTempoUsed",
       "finishes": 1,
       "runnableAfter": 40
     },
     {
-      "piece": "procedure ignoreGuardComponent",
+      "piece": "procedure revealAndDiscardRecordedDefenderHandCard",
       "finishes": 1,
       "runnableAfter": 41
     },
     {
-      "piece": "condition targetTempoUsed",
+      "piece": "condition targetControllerInitiateBegunThisRound",
       "finishes": 1,
       "runnableAfter": 42
     },
     {
-      "piece": "procedure revealAndDiscardRecordedDefenderHandCard",
+      "piece": "procedure preventNextVoluntaryInitiateTagByRecordedFighter",
       "finishes": 1,
       "runnableAfter": 43
     },
     {
-      "piece": "condition targetControllerInitiateBegunThisRound",
+      "piece": "condition previousBossAttackDeclaredZoneThisBossTurn",
       "finishes": 1,
       "runnableAfter": 44
     },
     {
-      "piece": "procedure preventNextVoluntaryInitiateTagByRecordedFighter",
+      "piece": "procedure directHPToOtherActivePlayerFighters",
       "finishes": 1,
       "runnableAfter": 45
     },
     {
-      "piece": "condition previousBossAttackDeclaredZoneThisBossTurn",
+      "piece": "procedure drawForRecordedDefendingController",
       "finishes": 1,
       "runnableAfter": 46
     },
     {
-      "piece": "procedure directHPToOtherActivePlayerFighters",
+      "piece": "resolver coffeeDebt",
       "finishes": 1,
       "runnableAfter": 47
     },
     {
-      "piece": "procedure drawForRecordedDefendingController",
+      "piece": "resolver markEquipmentForNextHit",
       "finishes": 1,
       "runnableAfter": 48
     },
     {
-      "piece": "resolver coffeeDebt",
+      "piece": "resolver triplicateCopies",
       "finishes": 1,
       "runnableAfter": 49
     },
     {
-      "piece": "resolver markEquipmentForNextHit",
+      "piece": "resolver returnPrintedPowerAsDirectDamage",
       "finishes": 1,
       "runnableAfter": 50
     },
     {
-      "piece": "resolver triplicateCopies",
+      "piece": "resolver exhaustItemsForGuard",
       "finishes": 1,
       "runnableAfter": 51
     },
     {
-      "piece": "resolver returnPrintedPowerAsDirectDamage",
+      "piece": "resolver normalReversalAnyZone",
       "finishes": 1,
       "runnableAfter": 52
     },
     {
-      "piece": "resolver exhaustItemsForGuard",
+      "piece": "resolver bottomOtherDefenseToReturnSource",
       "finishes": 1,
       "runnableAfter": 53
     },
     {
-      "piece": "resolver normalReversalAnyZone",
+      "piece": "resolver spendUnusedTempoForGuard",
       "finishes": 1,
       "runnableAfter": 54
     },
     {
-      "piece": "resolver bottomOtherDefenseToReturnSource",
+      "piece": "resolver normalReversalFromDiscard",
       "finishes": 1,
       "runnableAfter": 55
     },
     {
-      "piece": "resolver spendUnusedTempoForGuard",
+      "piece": "resolver reserveCardsForGuard",
       "finishes": 1,
       "runnableAfter": 56
     },
     {
-      "piece": "resolver normalReversalFromDiscard",
+      "piece": "resolver lastHandGuardAndBottomSource",
       "finishes": 1,
       "runnableAfter": 57
     },
     {
-      "piece": "resolver discardAttackForGuardAndWaiveReversal",
+      "piece": "resolver spendNormalReversalForBarrier",
       "finishes": 1,
       "runnableAfter": 58
     },
     {
-      "piece": "resolver reserveCardsForGuard",
+      "piece": "resolver reserveOneUntilInitiate",
       "finishes": 1,
       "runnableAfter": 59
     },
     {
-      "piece": "resolver lastHandGuardAndBottomSource",
+      "piece": "resolver reduceGuardForAfterResolveSelection",
       "finishes": 1,
       "runnableAfter": 60
     },
     {
-      "piece": "resolver spendNormalReversalForBarrier",
+      "piece": "resolver inspectDestroyJunkAndCut",
       "finishes": 1,
       "runnableAfter": 61
     },
     {
-      "piece": "resolver reserveOneUntilInitiate",
+      "piece": "resolver returnEquippedWeaponForGuard",
       "finishes": 1,
       "runnableAfter": 62
     },
     {
-      "piece": "resolver revealTopCostAgainstPrintedPower",
+      "piece": "resolver preventExactFinalDamage",
       "finishes": 1,
       "runnableAfter": 63
     },
     {
-      "piece": "resolver reduceGuardForAfterResolveSelection",
+      "piece": "resolver chooseDeniedOrGuardStamp",
       "finishes": 1,
       "runnableAfter": 64
     },
     {
-      "piece": "resolver inspectDestroyJunkAndCut",
+      "piece": "resolver holdPermitUntilInitiate",
       "finishes": 1,
       "runnableAfter": 65
     },
     {
-      "piece": "resolver returnEquippedWeaponForGuard",
+      "piece": "resolver topdeckOtherDiscardThenDrawIfZeroFocus",
       "finishes": 1,
       "runnableAfter": 66
     },
     {
-      "piece": "resolver preventExactFinalDamage",
+      "piece": "resolver setSourceAsideForBarrierAndDelayedReturn",
       "finishes": 1,
       "runnableAfter": 67
     },
     {
-      "piece": "resolver chooseDeniedOrGuardStamp",
+      "piece": "resolver reflectActualSmallHpLoss",
       "finishes": 1,
       "runnableAfter": 68
     }
@@ -2221,10 +2221,8 @@
       "catalogId": "DDB-ATK-CORE-011",
       "name": "Service-Desk Knee",
       "type": "Attack",
-      "status": "blocked",
-      "blockers": [
-        "resolver destroyRecordedBlockingDefense"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve"
@@ -2734,10 +2732,8 @@
       "catalogId": "DDB-ATK-CORE-030",
       "name": "Callback Hook",
       "type": "Attack",
-      "status": "blocked",
-      "blockers": [
-        "resolver returnBlockedAttackThisYell"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onHit"
@@ -8280,10 +8276,8 @@
       "catalogId": "DDB-DEF-CORE-010",
       "name": "Crossed-Out X-Block",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver discardAttackForGuardAndWaiveReversal"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onDefenseDeclared"
@@ -8585,10 +8579,8 @@
       "catalogId": "DDB-DEF-CORE-022",
       "name": "Inspection-Grade Tilt",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver revealTopCostAgainstPrintedPower"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onDefenseDeclared"
@@ -13142,10 +13134,8 @@
       "catalogId": "DDB-KAT-CORE-045",
       "name": "Pocket-Change Breathing",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "choice kind resolveTopPrintedFocus"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"

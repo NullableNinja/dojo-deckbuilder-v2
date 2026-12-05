@@ -89,6 +89,21 @@ const COMPOSITIONS = {
   // copy does not stack.)
   nextMarketDiscount: (op, o) => exactly(o, { equipmentDiscount: 2, otherDiscount: 1, floor: 1, expires: "nextHide", sharedPlayerCatalog: true, notStacking: true })
     && { trigger: op.trigger, action: "choice", target: "self", options: { operation: "registerMarketDiscount", amount: o.otherDiscount, equipmentAmount: o.equipmentDiscount, floor: o.floor, notStacking: true } },
+  // "Reveal the top card of your deck. If its Focus Cost is at least the Attack's printed Power, this gets +2 Guard. Put
+  // the revealed card on the bottom of your deck."
+  revealTopCostAgainstPrintedPower: (op, o) => exactly(o, { guard: 2, numericCostAndPowerOnly: true, unpricedFails: true, emptyDeckNoReshuffle: true, destination: "deckBottom" })
+    && { trigger: op.trigger, action: "choice", target: "self", options: { kind: "revealTopCostForGuard", guard: o.guard } },
+  // "Return 1 other Attack you played this Yell that was Blocked from your play area to hand."
+  returnBlockedAttackThisYell: (op, o) => exactly(o, { from: "play", to: "hand", excludeCatalogIds: o.excludeCatalogIds, optional: true }) && Array.isArray(o.excludeCatalogIds)
+    && { trigger: op.trigger, action: "choice", target: "self", ...(op.conditions ? { conditions: op.conditions } : {}), ...(op.limit ? { limit: op.limit } : {}), options: { operation: "returnBlockedAttack", excludeCatalogIds: o.excludeCatalogIds } },
+  // "You may destroy that Defense (the one you played that Blocked this fighter since your last Hide) from your discard."
+  destroyRecordedBlockingDefense: (op, o) => op.action === "inspect" && exactly(o, { from: "discard", sameOpponent: true, since: "lastOwnHide" })
+    && { action: "choice", target: "self", options: { operation: "destroyRecordedBlockingDefense" } },
+  // "You may discard 1 Attack for +3 Guard. After this resolves, you cannot make a Reversal for the rest of this round."
+  // Two operations: the choice stays a top-level choice (asked as the Defense is chosen); the waiver always applies.
+  discardAttackForGuardAndWaiveReversal: (op, o) => exactly(o, { guard: 3, expires: "thisRound", mandatoryWaiverEvenWithoutDiscard: true })
+    && [choose(op, [{ label: `Discard an Attack: +${o.guard} Guard`, costs: [discardFromHand(1, "Attack")], effects: [guardThisStrike(o.guard)] }, decline()]),
+      { trigger: op.trigger, action: "choice", target: "self", options: { kind: "restrictActions", actions: ["normalReversal"], expires: "thisRound" } }],
   // "If this Blocks, apply Stapled to the attacker. Record High or Low."
   chooseRecordedZoneAndApplyStatus: (op, o) => exactly(o, { status: "Stapled", amount: 1, zones: ["High", "Low"], target: "opponent" })
     && choose(op, o.zones.map((zone) => ({ label: `Staple them ${zone}`, effects: [{ action: "applyStatus", target: "opponent", status: o.status, amount: o.amount, options: { zone } }] }))),
@@ -103,14 +118,18 @@ function expandChosenStatusCost(option) {
   return o.statuses.map((status) => ({ ...option, label: `${option.label}: ${status}`, conditions: [...(option.conditions ?? []), { kind: "hasStatus", target: "self", status }], costs: [{ action: "removeStatus", target: "self", status, amount: "all", options: { noTearBonus: true } }] }));
 }
 
-/** One operation with every known composition inside it written out. */
-function plainOp(op) {
-  if (!op || typeof op !== "object") return op;
+/** The operations one printed operation stands for (most compositions are one operation; a few are two). */
+function plainOps(op) {
+  if (!op || typeof op !== "object") return [op];
   const compose = typeof op.options?.resolver === "string" && !Array.isArray(op.options) ? COMPOSITIONS[op.options.resolver] : null;
-  const rewritten = compose ? compose(op, op.options) || op : op;
+  return [].concat(compose ? compose(op, op.options) || op : op).map(plainOne);
+}
+
+/** One operation with every known composition inside it written out. */
+function plainOne(rewritten) {
   const out = { ...rewritten };
-  for (const branch of ["then", "else"]) if (out[branch]) out[branch] = [].concat(out[branch]).map(plainOp);
-  if (Array.isArray(out.options)) out.options = out.options.flatMap(expandChosenStatusCost).map((option) => ({ ...option, ...(option.costs ? { costs: option.costs.map(plainOp) } : {}), ...(option.effects ? { effects: option.effects.map(plainOp) } : {}) }));
+  for (const branch of ["then", "else"]) if (out[branch]) out[branch] = [].concat(out[branch]).flatMap(plainOps);
+  if (Array.isArray(out.options)) out.options = out.options.flatMap(expandChosenStatusCost).map((option) => ({ ...option, ...(option.costs ? { costs: option.costs.flatMap(plainOps) } : {}), ...(option.effects ? { effects: option.effects.flatMap(plainOps) } : {}) }));
   return out;
 }
 
@@ -118,6 +137,6 @@ const cache = new WeakMap();
 /** A program with its known compositions written out as plain operations (the printed program is never changed). */
 export function plainProgram(program) {
   if (!Array.isArray(program)) return program;
-  if (!cache.has(program)) cache.set(program, program.map(plainOp));
+  if (!cache.has(program)) cache.set(program, program.flatMap(plainOps));
   return cache.get(program);
 }

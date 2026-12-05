@@ -991,3 +991,49 @@ test("Phase 4 wave 15: Dojo Coupon takes 2 off the next purchase (minimum 1), is
   unused.hide(player);
   assert.equal(unused.sp().discounts.length, 0, "unused at the Hide: gone");
 });
+
+// ---------- Phase 4 wave 16: reveals that compare, Blocked Attacks and blocking Defenses remembered, round-long waivers ----------
+
+test("Phase 4 wave 16: Pocket-Change Breathing takes a 0-Focus top card, or bottoms it for its Focus (max 2)", () => {
+  const run = (focusValue) => {
+    const game = newGame(131);
+    const me = toYell(game);
+    const top = game.cardInstance({ ...data.byId.get("DDB-STA-CORE-003"), focusValue });
+    me.deck.push(top);
+    const kata = give(game, me.id, "DDB-KAT-CORE-045");
+    const focus = me.focus;
+    play(game, kata);
+    return { inHand: me.hand.includes(top), bottom: me.deck[0] === top, gained: me.focus - focus };
+  };
+  const zero = run(0), three = run(3);
+  assert.ok(zero.inHand, "printed Focus 0: into your hand");
+  assert.ok(three.bottom, "otherwise: to the bottom");
+  assert.equal(three.gained - zero.gained, 2, "its Focus, maximum 2");
+});
+
+test("Phase 4 wave 16: Crossed-Out X-Block waives Reversals for the rest of the round, even without the discard", () => {
+  const game = newGame(132);
+  const me = toYell(game);
+  const defender = game.players[1 - me.id];
+  const block = give(game, defender.id, "DDB-DEF-CORE-010");
+  const jab = give(game, me.id, block.zone === "Low" ? "DDB-STA-CORE-004" : block.zone === "Mid" ? "DDB-STA-CORE-002" : "DDB-STA-CORE-003");
+  assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: jab.instanceId }));
+  const kinds = answerAll(game, (pending) => pending.kind === "defense" ? block.instanceId : pending.options.find((option) => /Decline/.test(option.label))?.id);
+  assert.ok(!kinds.includes("reversal"), "no Reversal window");
+  assert.ok(game.restricted(defender.id, "normalReversal"), "waived for the round");
+});
+
+test("Phase 4 wave 16: Callback Hook returns another Attack of yours Blocked this Yell", () => {
+  const game = newGame(133);
+  const me = toYell(game);
+  const defender = game.players[1 - me.id];
+  const guard = give(game, defender.id, "DDB-STA-CORE-009");
+  const jab = give(game, me.id, "DDB-STA-CORE-003");
+  attack(game, jab, { defense: guard.instanceId });
+  assert.equal(lastAttack(game).damage, 0, "the Jab was Blocked");
+  assert.deepEqual(game.sp().blockedAttacks[me.id], [jab.instanceId]);
+  const hook = give(game, me.id, "DDB-ATK-CORE-030");
+  assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: hook.instanceId }));
+  answerAll(game, (pending) => pending.kind === "defense" ? "pass" : pending.options.some((option) => option.id === jab.instanceId) ? jab.instanceId : undefined);
+  if (lastAttack(game).damage > 0) assert.ok(me.hand.includes(jab), "the Blocked Jab is back in hand");
+});
