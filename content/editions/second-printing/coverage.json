@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 112,
-    "blocked": 477,
+    "runs": 121,
+    "blocked": 468,
     "unprogrammed": 16,
     "locked": 41
   },
@@ -79,8 +79,8 @@
     },
     "Armor": {
       "total": 49,
-      "runs": 2,
-      "blocked": 47,
+      "runs": 3,
+      "blocked": 46,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -121,8 +121,8 @@
     },
     "Weapon": {
       "total": 69,
-      "runs": 10,
-      "blocked": 59,
+      "runs": 18,
+      "blocked": 51,
       "unprogrammed": 0,
       "locked": 0
     }
@@ -241,10 +241,6 @@
       "cardsBlocked": 6
     },
     {
-      "piece": "applyStatus Stapled without a printed zone",
-      "cardsBlocked": 6
-    },
-    {
       "piece": "action modifySpeed",
       "cardsBlocked": 6
     },
@@ -266,6 +262,10 @@
     },
     {
       "piece": "draw amount",
+      "cardsBlocked": 5
+    },
+    {
+      "piece": "applyStatus Stapled without a printed zone",
       "cardsBlocked": 5
     },
     {
@@ -326,269 +326,269 @@
       "runnableAfter": 16
     },
     {
-      "piece": "applyStatus Stapled without a printed zone",
+      "piece": "condition tempoSpentOnSource",
       "finishes": 1,
       "runnableAfter": 17
     },
     {
-      "piece": "action chooseZone",
-      "finishes": 2,
-      "runnableAfter": 19
-    },
-    {
-      "piece": "condition tempoSpentOnSource",
-      "finishes": 1,
-      "runnableAfter": 20
-    },
-    {
       "piece": "condition targetControllerHandSizeAtDeclaration",
       "finishes": 1,
-      "runnableAfter": 21
+      "runnableAfter": 18
     },
     {
       "piece": "condition actualStrikeHpLoss",
       "finishes": 1,
-      "runnableAfter": 22
+      "runnableAfter": 19
     },
     {
       "piece": "window incomingMidStrikeReaction",
       "finishes": 1,
-      "runnableAfter": 23
+      "runnableAfter": 20
     },
     {
       "piece": "registerFiniteEffect event afterOwnAttackResolves",
       "finishes": 1,
-      "runnableAfter": 24
-    },
-    {
-      "piece": "optionalCostedUse option snapshotBeforePayment",
-      "finishes": 1,
-      "runnableAfter": 25
+      "runnableAfter": 21
     },
     {
       "piece": "resolver resubmitStrike",
       "finishes": 1,
-      "runnableAfter": 26
+      "runnableAfter": 22
     },
     {
       "piece": "resolver selectedArmorOnly",
       "finishes": 1,
-      "runnableAfter": 27
+      "runnableAfter": 23
     },
     {
       "piece": "resolver copyEarlierAttackBaseAndZone",
       "finishes": 1,
-      "runnableAfter": 28
+      "runnableAfter": 24
     },
     {
       "piece": "resolver destroyRecordedBlockingDefense",
       "finishes": 1,
-      "runnableAfter": 29
+      "runnableAfter": 25
     },
     {
       "piece": "resolver returnEnablingDefense",
       "finishes": 1,
-      "runnableAfter": 30
+      "runnableAfter": 26
     },
     {
       "piece": "resolver otherOpposingActiveFighters",
       "finishes": 1,
-      "runnableAfter": 31
+      "runnableAfter": 27
     },
     {
       "piece": "resolver characterDefenseOnly",
       "finishes": 1,
-      "runnableAfter": 32
+      "runnableAfter": 28
     },
     {
       "piece": "resolver replaceNormalTempoBonus",
       "finishes": 1,
-      "runnableAfter": 33
-    },
-    {
-      "piece": "resolver postReactionZoneChange",
-      "finishes": 1,
-      "runnableAfter": 34
+      "runnableAfter": 29
     },
     {
       "piece": "resolver sceneChangeAfterCombat",
       "finishes": 1,
-      "runnableAfter": 35
+      "runnableAfter": 30
     },
     {
       "piece": "resolver opponentRevealOrHeadPierce",
       "finishes": 1,
-      "runnableAfter": 36
+      "runnableAfter": 31
     },
     {
       "piece": "resolver bounceEquippedGear",
       "finishes": 1,
-      "runnableAfter": 37
+      "runnableAfter": 32
     },
     {
       "piece": "resolver returnBlockedAttackThisYell",
       "finishes": 1,
-      "runnableAfter": 38
+      "runnableAfter": 33
     },
     {
       "piece": "resolver entireHand",
       "finishes": 1,
-      "runnableAfter": 39
+      "runnableAfter": 34
     },
     {
       "piece": "resolver equipmentCountFocus",
       "finishes": 1,
-      "runnableAfter": 40
+      "runnableAfter": 35
     },
     {
       "piece": "resolver drawThenCloseAttackWindow",
       "finishes": 1,
-      "runnableAfter": 41
+      "runnableAfter": 36
     },
     {
       "piece": "destroyJunk option requireExact, rememberAs",
       "finishes": 1,
-      "runnableAfter": 42
+      "runnableAfter": 37
     },
     {
       "piece": "resolver moveSourceAfterCombat",
       "finishes": 1,
-      "runnableAfter": 43
-    },
-    {
-      "piece": "resolver clarificationRevealFork",
-      "finishes": 1,
-      "runnableAfter": 44
+      "runnableAfter": 38
     },
     {
       "piece": "resolver reverseCharacterContribution",
       "finishes": 1,
-      "runnableAfter": 45
+      "runnableAfter": 39
     },
     {
       "piece": "resolver closeAttackWindow",
       "finishes": 1,
-      "runnableAfter": 46
+      "runnableAfter": 40
     },
     {
       "piece": "resolver exchangeDeckTopAndHand",
       "finishes": 1,
-      "runnableAfter": 47
+      "runnableAfter": 41
     },
     {
       "piece": "condition defenderSpentTempoOnThisStrike",
       "finishes": 1,
-      "runnableAfter": 48
-    },
-    {
-      "piece": "condition previousAttackOppositeHighLow",
-      "finishes": 1,
-      "runnableAfter": 49
+      "runnableAfter": 42
     },
     {
       "piece": "resolver postReactionChangeOrder",
       "finishes": 1,
-      "runnableAfter": 50
-    },
-    {
-      "piece": "condition lastThreeAttackZonesDistinct",
-      "finishes": 1,
-      "runnableAfter": 51
+      "runnableAfter": 43
     },
     {
       "piece": "resolver millAndCountTypes",
       "finishes": 1,
-      "runnableAfter": 52
+      "runnableAfter": 44
     },
     {
       "piece": "resolver threeZoneStrikeSchedule",
       "finishes": 1,
-      "runnableAfter": 53
+      "runnableAfter": 45
     },
     {
       "piece": "resolver replaceArmorZones",
       "finishes": 1,
-      "runnableAfter": 54
+      "runnableAfter": 46
     },
     {
       "piece": "resolver removeOneChosenStatus",
       "finishes": 1,
-      "runnableAfter": 55
+      "runnableAfter": 47
     },
     {
       "piece": "condition targetBlockedEarlierAttackSinceOwnHide",
       "finishes": 1,
-      "runnableAfter": 56
+      "runnableAfter": 48
     },
     {
       "piece": "procedure ignoreGuardComponent",
       "finishes": 1,
-      "runnableAfter": 57
+      "runnableAfter": 49
     },
     {
       "piece": "condition targetTempoUsed",
       "finishes": 1,
-      "runnableAfter": 58
+      "runnableAfter": 50
     },
     {
       "piece": "procedure revealAndDiscardRecordedDefenderHandCard",
       "finishes": 1,
-      "runnableAfter": 59
+      "runnableAfter": 51
     },
     {
       "piece": "condition targetControllerInitiateBegunThisRound",
       "finishes": 1,
-      "runnableAfter": 60
+      "runnableAfter": 52
     },
     {
       "piece": "procedure preventNextVoluntaryInitiateTagByRecordedFighter",
       "finishes": 1,
-      "runnableAfter": 61
+      "runnableAfter": 53
     },
     {
       "piece": "condition previousBossAttackDeclaredZoneThisBossTurn",
       "finishes": 1,
-      "runnableAfter": 62
+      "runnableAfter": 54
     },
     {
       "piece": "procedure directHPToOtherActivePlayerFighters",
       "finishes": 1,
-      "runnableAfter": 63
+      "runnableAfter": 55
     },
     {
       "piece": "procedure drawForRecordedDefendingController",
       "finishes": 1,
-      "runnableAfter": 64
+      "runnableAfter": 56
     },
     {
       "piece": "resolver coffeeDebt",
       "finishes": 1,
-      "runnableAfter": 65
+      "runnableAfter": 57
     },
     {
       "piece": "resolver markEquipmentForNextHit",
       "finishes": 1,
-      "runnableAfter": 66
+      "runnableAfter": 58
     },
     {
       "piece": "condition equipmentConditionBeforeRepair",
       "finishes": 1,
-      "runnableAfter": 67
+      "runnableAfter": 59
     },
     {
       "piece": "resolver nextMarketPurchaseDiscount",
       "finishes": 1,
-      "runnableAfter": 68
+      "runnableAfter": 60
     },
     {
       "piece": "resolver triplicateCopies",
       "finishes": 1,
-      "runnableAfter": 69
+      "runnableAfter": 61
     },
     {
       "piece": "resolver returnPrintedPowerAsDirectDamage",
       "finishes": 1,
-      "runnableAfter": 70
+      "runnableAfter": 62
+    },
+    {
+      "piece": "resolver exhaustItemsForGuard",
+      "finishes": 1,
+      "runnableAfter": 63
+    },
+    {
+      "piece": "resolver normalReversalAnyZone",
+      "finishes": 1,
+      "runnableAfter": 64
+    },
+    {
+      "piece": "resolver bottomOtherDefenseToReturnSource",
+      "finishes": 1,
+      "runnableAfter": 65
+    },
+    {
+      "piece": "resolver spendUnusedTempoForGuard",
+      "finishes": 1,
+      "runnableAfter": 66
+    },
+    {
+      "piece": "resolver normalReversalFromDiscard",
+      "finishes": 1,
+      "runnableAfter": 67
+    },
+    {
+      "piece": "resolver discardAttackForGuardAndWaiveReversal",
+      "finishes": 1,
+      "runnableAfter": 68
+    },
+    {
+      "piece": "resolver chooseRecordedZoneAndApplyStatus",
+      "finishes": 1,
+      "runnableAfter": 69
     }
   ],
   "contractExtensions": [
@@ -9659,10 +9659,8 @@
       "catalogId": "DDB-DEQ-CORE-008",
       "name": "Chest Protector",
       "type": "Armor",
-      "status": "blocked",
-      "blockers": [
-        "eligibility currentFighterBlockedIncomingMidStrikeThisRound"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate",
@@ -17496,10 +17494,8 @@
       "catalogId": "DDB-WPN-CORE-019",
       "name": "Paired Highlighters",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "eligibility ownAttackHitOtherHandDifferentWeaponAndLaminateApplicationLegal"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onHit"
@@ -17649,10 +17645,8 @@
       "catalogId": "DDB-WPN-CORE-024",
       "name": "Folding-Sign Staff",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "eligibility exactlySecondOwnAttackDifferentZoneFromFirst"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -17823,10 +17817,8 @@
       "catalogId": "DDB-WPN-CORE-030",
       "name": "Coat-Hook Swords",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "applyStatus Stapled without a printed zone"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onHit",
@@ -18275,10 +18267,8 @@
       "catalogId": "DDB-WPN-CORE-045",
       "name": "Telephone-Cord Nunchaku",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "eligibility ownSecondActualAttackCardThisYellHit"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onHit"
@@ -18461,10 +18451,8 @@
       "catalogId": "DDB-WPN-CORE-051",
       "name": "Rolled-Up Rulebook",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "optionalCostedUse option snapshotBeforePayment"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onHit"
@@ -18526,10 +18514,8 @@
       "catalogId": "DDB-WPN-CORE-053",
       "name": "Binder-Clip Trident",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "eligibility playedDefenseBlockedAndAttackerLaminateApplicationLegal"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onBlock"
@@ -18587,10 +18573,8 @@
       "catalogId": "DDB-WPN-CORE-055",
       "name": "Three-Section Tripod Staff",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "eligibility ownActualAttackPlaysCoverAllThreeZonesThisYell"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -18789,10 +18773,8 @@
       "catalogId": "DDB-WPN-CORE-062",
       "name": "Stapler-Handle Tonfa",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "optionalCostedUse option beforeNormalReversalChoice"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onBlock"
@@ -19006,7 +18988,7 @@
       "blockers": [
         "inspect option origin",
         "inspect remainder \"deckTopControllerOrder\"",
-        "optionalCostedUse option snapshotBeforePayment"
+        "optionalCostedUse snapshotBeforePayment"
       ],
       "needs": {
         "triggers": [

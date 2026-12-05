@@ -78,6 +78,7 @@ const CONDITION_FIELDS = {
   missingHP: ["target", "value", "operator", "amount"],
   hasTempo: ["target", "value", "operator"],
   previousHadStatus: ["status", "target", "value", "operator", "snapshot"],
+
   tempoSpentThisRound: ["target", "value", "operator"],
   // Wave 5: facts about hands, HP, equipment and what was played or hit, in exactly the shapes the cards print.
   hasEquipment: ["target", "value", "operator"],
@@ -144,7 +145,7 @@ export function conditionsPass(run, conditions = []) {
       case "hasTempo": return compare(host.hasTempo(subject), condition);
       // "If any was removed" / "if you had none before paying": the stacks recorded at that moment, else the current ones.
       case "previousHadStatus": {
-        const recorded = condition.snapshot === "beforePayment" ? run.bindings?.beforePayment?.[subject]?.[condition.status] : run.bindings?.removed?.[subject]?.[condition.status];
+        const recorded = ["beforePayment", "beforeActivation"].includes(condition.snapshot) ? run.bindings?.beforePayment?.[subject]?.[condition.status] : run.bindings?.removed?.[subject]?.[condition.status];
         return compare((recorded ?? host.statusStacks(subject, condition.status)) > 0, condition);
       }
       case "tempoSpentThisRound": return compare(host.tempoSpent(subject), condition);
@@ -236,6 +237,17 @@ const ELIGIBILITY = {
   opponentHasPaperCut: (run) => run.host.statusStacks(opponentId(run), "Paper Cut") > 0,
   selfHasStapledOrPaperCut: (run) => run.host.statusStacks(run.actorId, "Stapled") > 0 || run.host.statusStacks(run.actorId, "Paper Cut") > 0,
   noOwnAttackCardPlayedThisYell: (run) => !run.host.attackedThisTurn(run.actorId),
+  // Wave 9: this Yell's Attack plays (the one resolving is already recorded), other Hands, Laminate's lock, blocks this round.
+  exactlySecondOwnAttackDifferentZoneFromFirst: (run) => { const attacks = run.host.attackFacts(run.actorId); return attacking(run) && attacks.length === 2 && attacks[1].zone !== attacks[0].zone; },
+  ownSecondActualAttackCardThisYellHit: (run) => hit(run) && run.host.attackFacts(run.actorId).length === 2,
+  ownActualAttackPlaysCoverAllThreeZonesThisYell: (run) => { const zones = new Set(run.host.attackFacts(run.actorId).map((fact) => fact.zone)); return ZONES.every((zone) => zones.has(zone)); },
+  ownAttackHitOtherHandDifferentWeaponAndLaminateApplicationLegal: (run) => {
+    const source = run.host.findCard(run.actorId, run.sourceId);
+    const other = run.host.equipment(run.actorId).some((card) => card.instanceId !== run.sourceId && isType(card, "Weapon") && card.catalogId !== source?.catalogId);
+    return hit(run) && other && run.host.statusApplicable(opponentId(run), "Laminate");
+  },
+  playedDefenseBlockedAndAttackerLaminateApplicationLegal: (run) => defending(run) && run.ctx.damage === 0 && Boolean(run.ctx.defenseCard) && run.host.statusApplicable(opponentId(run), "Laminate"),
+  currentFighterBlockedIncomingMidStrikeThisRound: (run) => run.host.blocksThisRound(run.actorId).some((fact) => fact.incomingZone === "Mid"),
 };
 
 /** Gear events (optionalGearUse) as windows. */
@@ -313,7 +325,7 @@ const ACTION_RULES = {
     if (op.options?.optional !== undefined && op.options.optional !== true) reasons.push("applyStatus optional");
     if (!Number.isInteger(op.amount) || op.amount < 1) reasons.push("applyStatus amount");
     if (!FIGHTER_TARGETS.has(op.target ?? "self")) reasons.push(`applyStatus target ${op.target}`);
-    if (op.status === "Stapled" && !ZONES.includes(op.options?.zone ?? op.options?.recordedZone)) reasons.push("applyStatus Stapled without a printed zone");
+    if (op.status === "Stapled" && !ZONES.includes(op.options?.zone ?? op.options?.recordedZone) && op.options?.recordedZone !== "eventStrikeZone") reasons.push("applyStatus Stapled without a printed zone");
     // Which fighter of that side: in every mode today one fighter per side is on the mat, so each selector names it.
     const selector = op.options?.targetFighter;
     if (selector !== undefined && FIGHTER_SELECTORS[selector] !== (op.target ?? "self") && FIGHTER_SELECTORS[selector] !== "either") reasons.push(`applyStatus targetFighter ${selector}`);
@@ -428,8 +440,11 @@ const ACTION_RULES = {
       return;
     }
     if (handler === "paperfu.optionalCostedUse") {
-      const extra = only(op.options, ["handler", "optional", "costs", "validateAllCostsBeforePayment", "reserveLimitAtCommit", "window", "eligibility"]);
+      // beforeNormalReversalChoice: Block triggers already resolve before the Reversal window opens.
+      const extra = only(op.options, ["handler", "optional", "costs", "validateAllCostsBeforePayment", "reserveLimitAtCommit", "window", "eligibility", "snapshotBeforePayment", "beforeNormalReversalChoice"]);
       if (extra.length) reasons.push(`optionalCostedUse option ${extra.join(", ")}`);
+      if (op.options.snapshotBeforePayment !== undefined && JSON.stringify(op.options.snapshotBeforePayment) !== '["opponentDenied"]') reasons.push("optionalCostedUse snapshotBeforePayment");
+      if (op.options.beforeNormalReversalChoice !== undefined && (op.options.beforeNormalReversalChoice !== true || op.options.window !== "onBlock")) reasons.push("optionalCostedUse beforeNormalReversalChoice");
       if (!WINDOWS[op.options.window]) reasons.push(`window ${op.options.window}`);
       if (op.options.eligibility !== undefined && !ELIGIBILITY[op.options.eligibility]) reasons.push(`eligibility ${op.options.eligibility}`);
       for (const cost of op.options.costs ?? []) inspectOp(cost, reasons, { cost: true });
@@ -790,7 +805,9 @@ function drain(run, queue) {
     const task = queue.shift();
     const outcome = step(run, task, queue);
     if (outcome === PENDING) {
-      return { done: false, continuation: structuredClone({ queue: [task, ...queue], bindings: run.bindings, trigger: run.trigger, actionKey: run.actionKey, sourceId: run.sourceId, catalogId: run.catalogId, actorId: run.actorId, request: task.request }) };
+      // The strike's facts (zone, damage, role) travel with a waiting choice, so its effects still know the strike.
+      const strike = Object.fromEntries(["zone", "damage", "role", "blocked"].filter((key) => run.ctx?.[key] !== undefined).map((key) => [key, run.ctx[key]]));
+      return { done: false, continuation: structuredClone({ queue: [task, ...queue], bindings: run.bindings, trigger: run.trigger, actionKey: run.actionKey, sourceId: run.sourceId, catalogId: run.catalogId, actorId: run.actorId, request: task.request, strike }) };
     }
   }
   return { done: true };
@@ -917,7 +934,7 @@ function step(run, task, queue) {
           if (picked !== 0) return null;
         }
         // "If you had none before paying": what the actor held when the use was committed, before any cost.
-        run.bindings.beforePayment = { ...(run.bindings.beforePayment ?? {}), [run.actorId]: host.statusSnapshot(run.actorId) };
+        run.bindings.beforePayment = { ...(run.bindings.beforePayment ?? {}), [run.actorId]: host.statusSnapshot(run.actorId), [opponentId(run)]: host.statusSnapshot(opponentId(run)) };
         after([...costs.map((cost) => ({ t: "op", op: cost, checked: true, cost: true })), ...[].concat(op.then ?? []).map((child) => ({ t: "op", op: child })), ...(op.limit ? [{ t: "spend", op }] : [])]);
         return null;
       }
@@ -988,7 +1005,9 @@ function step(run, task, queue) {
         if (picked === PENDING) return PENDING;
         if (picked !== 0) return null;
       }
-      const apply = () => host.applyStatus(run, targetId(run, op.target), op.status, amount, { zone: op.options?.zone ?? op.options?.recordedZone ?? null });
+      // "Recording the triggering strike's zone": the zone of the strike this runs in.
+      const recorded = op.options?.recordedZone === "eventStrikeZone" ? run.ctx.zone ?? null : op.options?.recordedZone;
+      const apply = () => host.applyStatus(run, targetId(run, op.target), op.status, amount, { zone: op.options?.zone ?? recorded ?? null });
       // "After this strike": during an Attack the status waits for the strike to resolve.
       if (op.duration === "afterThisStrike" && run.ctx.attackCard) host.afterStrike(run, apply); else apply();
       break;

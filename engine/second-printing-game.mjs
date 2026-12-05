@@ -235,7 +235,8 @@ export class SecondPrintingGame extends Game {
     if (!card || !attacker) return false;
     // Stapled: before the Attack is declared, use the recorded zone or discard 1 card to remove it.
     const staple = stapledZone(this.sp().ledger, playerId);
-    if (staple && !action.stapleSettled) {
+    // (Settled once, before any zone cost: an Attack resumed after paying to change its zone is past this check.)
+    if (staple && !action.stapleSettled && !action.zoneCostPaid) {
       const others = attacker.hand.filter((other) => other !== card);
       const zones = this.attackZoneOptions(attacker, card).map((option) => option.zone);
       const options = [...(zones.includes(staple) ? [{ id: "staple-zone", label: `Attack ${staple} (Stapled)` }] : []), ...others.map((other) => ({ id: other.instanceId, label: `Discard ${other.name} to pull the staple` }))];
@@ -474,7 +475,7 @@ export class SecondPrintingGame extends Game {
   continueProgram(continuation, answer) {
     const player = this.players[continuation.actorId];
     const card = this.findInstance(player, continuation.sourceId);
-    const run = { host: this.host(), actorId: player.id, sourceId: continuation.sourceId, catalogId: continuation.catalogId, ctx: { player, opponent: opponentSeat(this, player), sourceCard: card, attackCard: null }, actionKey: continuation.actionKey };
+    const run = { host: this.host(), actorId: player.id, sourceId: continuation.sourceId, catalogId: continuation.catalogId, ctx: { player, opponent: opponentSeat(this, player), sourceCard: card, attackCard: null, ...(continuation.strike ?? {}) }, actionKey: continuation.actionKey };
     const outcome = resume(run, continuation, answer);
     if (!outcome.done) this.queueProgramChoice(outcome.continuation);
     this.checkWinner();
@@ -666,6 +667,8 @@ export class SecondPrintingGame extends Game {
         }
       },
       equipment: (id) => seat(id)?.equipment ?? [],
+      attackFacts: (id) => seat(id)?.comboFacts?.turnAttacks ?? [],
+      blocksThisRound: (id) => seat(id)?.comboFacts?.roundBlocks ?? [],
       /** Whether applying a status now would take (Laminate's reapplication lock refuses it). */
       statusApplicable: (id, name) => statusName(game.statusRules, name) !== "Laminate" || game.sp().ledger.honor >= (game.sp().ledger.seats[id]?.laminateLockedUntilHonor ?? 0),
       returnToHand: (id, ids) => { const player = seat(id); for (const instanceId of ids) { const card = player.discard.find((entry) => entry.instanceId === instanceId); if (card) { player.discard.splice(player.discard.indexOf(card), 1); player.hand.push(card); } } },

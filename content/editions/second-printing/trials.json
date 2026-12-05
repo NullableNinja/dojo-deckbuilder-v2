@@ -6,8 +6,8 @@
   29
  ],
  "tally": {
-  "not wired": 488,
-  "pass": 106
+  "not wired": 479,
+  "pass": 115
  },
  "cards": [
   {
@@ -43,7 +43,7 @@
    "plays": [
     8,
     8,
-    14
+    13
    ]
   },
   {
@@ -54,8 +54,8 @@
    "reason": "",
    "plays": [
     13,
-    11,
-    20
+    13,
+    19
    ]
   },
   {
@@ -67,7 +67,7 @@
    "plays": [
     9,
     9,
-    18
+    25
    ]
   },
   {
@@ -85,9 +85,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    9,
+    8,
     10,
-    18
+    16
    ]
   },
   {
@@ -97,9 +97,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    8,
     9,
-    16
+    9,
+    15
    ]
   },
   {
@@ -110,8 +110,8 @@
    "reason": "",
    "plays": [
     8,
-    8,
-    11
+    9,
+    10
    ]
   },
   {
@@ -131,7 +131,7 @@
    "plays": [
     6,
     6,
-    11
+    9
    ]
   },
   {
@@ -185,9 +185,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    9,
     8,
-    18
+    9,
+    16
    ]
   },
   {
@@ -222,8 +222,8 @@
    "reason": "",
    "plays": [
     11,
-    13,
-    22
+    12,
+    18
    ]
   },
   {
@@ -249,9 +249,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    9,
     8,
-    19
+    9,
+    17
    ]
   },
   {
@@ -271,7 +271,7 @@
    "plays": [
     9,
     8,
-    15
+    12
    ]
   },
   {
@@ -314,8 +314,8 @@
    "reason": "",
    "plays": [
     9,
-    11,
-    35
+    10,
+    16
    ]
   },
   {
@@ -327,7 +327,7 @@
    "plays": [
     6,
     6,
-    10
+    11
    ]
   },
   {
@@ -337,9 +337,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    8,
     9,
-    16
+    9,
+    15
    ]
   },
   {
@@ -439,7 +439,7 @@
    "plays": [
     9,
     9,
-    16
+    15
    ]
   },
   {
@@ -449,9 +449,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    16,
-    11,
-    34
+    14,
+    14,
+    25
    ]
   },
   {
@@ -485,9 +485,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    8,
     9,
-    16
+    9,
+    15
    ]
   },
   {
@@ -505,9 +505,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    7,
     8,
-    8,
-    15
+    11
    ]
   },
   {
@@ -569,9 +569,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    9,
     8,
-    8,
-    14
+    11
    ]
   },
   {
@@ -581,9 +581,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    6,
+    7,
     5,
-    10
+    9
    ]
   },
   {
@@ -601,9 +601,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    9,
     8,
-    19
+    9,
+    16
    ]
   },
   {
@@ -689,9 +689,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    8,
-    8,
-    15
+    9,
+    9,
+    14
    ]
   },
   {
@@ -703,7 +703,7 @@
    "plays": [
     9,
     9,
-    16
+    15
    ]
   },
   {
@@ -721,9 +721,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
+    9,
     10,
-    17
+    15
    ]
   },
   {
@@ -751,7 +751,7 @@
    "plays": [
     8,
     8,
-    14
+    13
    ]
   },
   {
@@ -761,9 +761,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
-    10,
-    36
+    13,
+    8,
+    16
    ]
   },
   {
@@ -773,9 +773,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    8,
     9,
-    16
+    9,
+    15
    ]
   },
   {
@@ -1651,7 +1651,7 @@
    "plays": [
     13,
     13,
-    14
+    13
    ]
   },
   {
@@ -1669,9 +1669,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    9,
     8,
-    11,
-    17
+    13
    ]
   },
   {
@@ -1703,7 +1703,7 @@
    "plays": [
     8,
     8,
-    8
+    10
    ]
   },
   {
@@ -1723,7 +1723,7 @@
    "plays": [
     8,
     8,
-    8
+    10
    ]
   },
   {
@@ -1735,7 +1735,7 @@
    "plays": [
     8,
     8,
-    8
+    10
    ]
   },
   {
@@ -1746,7 +1746,7 @@
    "reason": "",
    "plays": [
     8,
-    9,
+    8,
     8
    ]
   },
@@ -1757,9 +1757,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    13,
     12,
-    18
+    13,
+    13
    ]
   },
   {
@@ -1769,9 +1769,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
-    10,
-    10
+    8,
+    8,
+    8
    ]
   },
   {
@@ -1933,9 +1933,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    8,
-    7,
-    29
+    6,
+    11,
+    17
    ]
   },
   {
@@ -1969,9 +1969,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    6,
-    8,
-    28
+    4,
+    7,
+    18
    ]
   },
   {
@@ -2037,9 +2037,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    7,
-    7,
-    28
+    6,
+    11,
+    22
    ]
   },
   {
@@ -2113,9 +2113,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    6,
-    7,
-    36
+    8,
+    8,
+    20
    ]
   },
   {
@@ -2282,9 +2282,13 @@
    "catalogId": "DDB-DEQ-CORE-008",
    "name": "Chest Protector",
    "type": "Armor",
-   "verdict": "not wired",
-   "reason": "eligibility currentFighterBlockedIncomingMidStrikeThisRound",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    10,
+    11,
+    19
+   ]
   },
   {
    "catalogId": "DDB-DEQ-CORE-009",
@@ -2471,7 +2475,7 @@
    "plays": [
     12,
     12,
-    19
+    12
    ]
   },
   {
@@ -2611,7 +2615,7 @@
    "plays": [
     8,
     8,
-    11
+    8
    ]
   },
   {
@@ -2861,9 +2865,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    12,
-    14,
-    20
+    13,
+    10,
+    26
    ]
   },
   {
@@ -2873,9 +2877,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    13,
     16,
-    35
+    9,
+    34
    ]
   },
   {
@@ -2885,9 +2889,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    16,
-    16,
-    28
+    15,
+    11,
+    30
    ]
   },
   {
@@ -2953,9 +2957,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    14,
-    14,
-    33
+    11,
+    10,
+    27
    ]
   },
   {
@@ -2965,9 +2969,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    8,
-    8,
-    16
+    5,
+    6,
+    15
    ]
   },
   {
@@ -2993,9 +2997,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    4,
-    4,
-    16
+    9,
+    2,
+    3
    ]
   },
   {
@@ -3006,8 +3010,8 @@
    "reason": "",
    "plays": [
     19,
-    22,
-    40
+    16,
+    47
    ]
   },
   {
@@ -3017,9 +3021,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    5,
+    4,
     1,
-    15
+    8
    ]
   },
   {
@@ -3029,9 +3033,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    14,
-    15,
-    40
+    18,
+    16,
+    24
    ]
   },
   {
@@ -3057,9 +3061,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    14,
-    9,
-    34
+    12,
+    7,
+    13
    ]
   },
   {
@@ -3069,9 +3073,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    17,
-    23,
-    29
+    16,
+    25,
+    31
    ]
   },
   {
@@ -3089,9 +3093,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    17,
     10,
-    27
+    12,
+    8
    ]
   },
   {
@@ -3109,8 +3113,8 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    24,
-    22,
+    23,
+    21,
     41
    ]
   },
@@ -3129,9 +3133,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
-    19,
-    34
+    16,
+    13,
+    30
    ]
   },
   {
@@ -3157,9 +3161,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    19,
-    17,
-    29
+    18,
+    18,
+    32
    ]
   },
   {
@@ -3217,9 +3221,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    14,
-    14,
-    37
+    11,
+    10,
+    22
    ]
   },
   {
@@ -3246,8 +3250,8 @@
    "reason": "",
    "plays": [
     16,
-    15,
-    50
+    14,
+    31
    ]
   },
   {
@@ -3273,9 +3277,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    18,
-    21,
-    40
+    17,
+    15,
+    54
    ]
   },
   {
@@ -3301,9 +3305,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
+    8,
     7,
-    34
+    17
    ]
   },
   {
@@ -3313,9 +3317,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
+    10,
     16,
-    29
+    33
    ]
   },
   {
@@ -3325,9 +3329,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
     14,
-    26
+    12,
+    27
    ]
   },
   {
@@ -3345,9 +3349,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    14,
-    18,
-    29
+    17,
+    16,
+    26
    ]
   },
   {
@@ -3387,11 +3391,11 @@
    "name": "Three-Receipt Rhythm",
    "type": "Kata",
    "verdict": "pass",
-   "reason": "its conditions came up in 2 of 3 matches",
+   "reason": "its conditions came up in 1 of 3 matches",
    "plays": [
     0,
-    1,
-    18
+    0,
+    2
    ]
   },
   {
@@ -3425,9 +3429,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    9,
-    16,
-    23
+    10,
+    11,
+    22
    ]
   },
   {
@@ -3445,9 +3449,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
     9,
-    24
+    9,
+    20
    ]
   },
   {
@@ -3457,9 +3461,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    18,
     16,
-    33
+    14,
+    31
    ]
   },
   {
@@ -3477,9 +3481,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    9,
     12,
-    25
+    12,
+    26
    ]
   },
   {
@@ -4073,9 +4077,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    12,
+    13,
     14,
-    44
+    33
    ]
   },
   {
@@ -4101,9 +4105,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    8,
-    12,
-    42
+    9,
+    11,
+    29
    ]
   },
   {
@@ -4137,9 +4141,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    12,
-    13,
-    26
+    11,
+    14,
+    36
    ]
   },
   {
@@ -4210,9 +4214,13 @@
    "catalogId": "DDB-WPN-CORE-019",
    "name": "Paired Highlighters",
    "type": "Weapon",
-   "verdict": "not wired",
-   "reason": "eligibility ownAttackHitOtherHandDifferentWeaponAndLaminateApplicationLegal",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    9,
+    12,
+    38
+   ]
   },
   {
    "catalogId": "DDB-WPN-CORE-020",
@@ -4250,9 +4258,13 @@
    "catalogId": "DDB-WPN-CORE-024",
    "name": "Folding-Sign Staff",
    "type": "Weapon",
-   "verdict": "not wired",
-   "reason": "eligibility exactlySecondOwnAttackDifferentZoneFromFirst",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    14,
+    14,
+    28
+   ]
   },
   {
    "catalogId": "DDB-WPN-CORE-025",
@@ -4261,9 +4273,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    18,
-    17,
-    123
+    16,
+    20,
+    52
    ]
   },
   {
@@ -4302,9 +4314,13 @@
    "catalogId": "DDB-WPN-CORE-030",
    "name": "Coat-Hook Swords",
    "type": "Weapon",
-   "verdict": "not wired",
-   "reason": "applyStatus Stapled without a printed zone",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    13,
+    14,
+    29
+   ]
   },
   {
    "catalogId": "DDB-WPN-CORE-031",
@@ -4385,9 +4401,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    8,
-    11,
-    40
+    9,
+    12,
+    30
    ]
   },
   {
@@ -4426,9 +4442,13 @@
    "catalogId": "DDB-WPN-CORE-045",
    "name": "Telephone-Cord Nunchaku",
    "type": "Weapon",
-   "verdict": "not wired",
-   "reason": "eligibility ownSecondActualAttackCardThisYellHit",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    13,
+    14,
+    29
+   ]
   },
   {
    "catalogId": "DDB-WPN-CORE-046",
@@ -4453,9 +4473,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    8,
-    11,
-    45
+    9,
+    12,
+    29
    ]
   },
   {
@@ -4478,9 +4498,13 @@
    "catalogId": "DDB-WPN-CORE-051",
    "name": "Rolled-Up Rulebook",
    "type": "Weapon",
-   "verdict": "not wired",
-   "reason": "optionalCostedUse option snapshotBeforePayment",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    8,
+    12,
+    29
+   ]
   },
   {
    "catalogId": "DDB-WPN-CORE-052",
@@ -4494,9 +4518,13 @@
    "catalogId": "DDB-WPN-CORE-053",
    "name": "Binder-Clip Trident",
    "type": "Weapon",
-   "verdict": "not wired",
-   "reason": "eligibility playedDefenseBlockedAndAttackerLaminateApplicationLegal",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    9,
+    12,
+    29
+   ]
   },
   {
    "catalogId": "DDB-WPN-CORE-054",
@@ -4510,9 +4538,13 @@
    "catalogId": "DDB-WPN-CORE-055",
    "name": "Three-Section Tripod Staff",
    "type": "Weapon",
-   "verdict": "not wired",
-   "reason": "eligibility ownActualAttackPlaysCoverAllThreeZonesThisYell",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    13,
+    14,
+    30
+   ]
   },
   {
    "catalogId": "DDB-WPN-CORE-056",
@@ -4545,9 +4577,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    21,
     18,
-    42
+    22,
+    61
    ]
   },
   {
@@ -4557,9 +4589,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
-    15,
-    54
+    14,
+    13,
+    27
    ]
   },
   {
@@ -4569,18 +4601,22 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    8,
-    11,
-    42
+    9,
+    13,
+    33
    ]
   },
   {
    "catalogId": "DDB-WPN-CORE-062",
    "name": "Stapler-Handle Tonfa",
    "type": "Weapon",
-   "verdict": "not wired",
-   "reason": "optionalCostedUse option beforeNormalReversalChoice",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    9,
+    12,
+    37
+   ]
   },
   {
    "catalogId": "DDB-WPN-CORE-063",
@@ -4621,8 +4657,8 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    9,
     12,
+    10,
     36
    ]
   },
@@ -4639,7 +4675,7 @@
    "name": "Red Pen",
    "type": "Weapon",
    "verdict": "not wired",
-   "reason": "inspect option origin; inspect remainder \"deckTopControllerOrder\"; optionalCostedUse option snapshotBeforePayment",
+   "reason": "inspect option origin; inspect remainder \"deckTopControllerOrder\"; optionalCostedUse snapshotBeforePayment",
    "plays": []
   },
   {
@@ -4650,8 +4686,8 @@
    "reason": "",
    "plays": [
     8,
-    9,
-    8
+    10,
+    10
    ]
   },
   {
@@ -4662,7 +4698,7 @@
    "reason": "",
    "plays": [
     8,
-    10,
+    8,
     8
    ]
   },
@@ -4681,9 +4717,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    12,
-    12,
-    15
+    10,
+    14,
+    16
    ]
   },
   {
@@ -4693,9 +4729,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    12,
-    10,
-    16
+    9,
+    8,
+    15
    ]
   },
   {
@@ -4723,7 +4759,7 @@
    "plays": [
     8,
     8,
-    8
+    10
    ]
   },
   {
@@ -4775,7 +4811,7 @@
    "plays": [
     8,
     8,
-    11
+    8
    ]
   },
   {
@@ -4793,9 +4829,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
+    10,
     12,
-    14
+    13
    ]
   },
   {
@@ -4837,9 +4873,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    2,
     5,
-    10
+    5,
+    5
    ]
   },
   {
@@ -4871,7 +4907,7 @@
    "plays": [
     8,
     8,
-    10
+    8
    ]
   },
   {
@@ -4881,9 +4917,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    10,
     8,
-    8,
-    12
+    8
    ]
   },
   {
@@ -4893,9 +4929,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    4,
     5,
-    5,
-    19
+    6
    ]
   },
   {
@@ -4951,11 +4987,11 @@
    "name": "Solvent Muscle Ointment",
    "type": "Consumable",
    "verdict": "pass",
-   "reason": "its conditions came up in 1 of 3 matches",
+   "reason": "its conditions came up in 2 of 3 matches",
    "plays": [
     0,
-    0,
-    17
+    1,
+    2
    ]
   },
   {
@@ -4966,8 +5002,8 @@
    "reason": "",
    "plays": [
     6,
-    8,
-    11
+    5,
+    8
    ]
   },
   {
@@ -4986,8 +5022,8 @@
    "reason": "",
    "plays": [
     8,
-    9,
-    8
+    10,
+    10
    ]
   },
   {
@@ -4997,9 +5033,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    10,
     8,
-    8,
-    10
+    8
    ]
   },
   {
@@ -5073,9 +5109,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    6,
     7,
-    7,
-    18
+    10
    ]
   },
   {
@@ -5085,9 +5121,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
-    6,
-    15
+    9,
+    5,
+    14
    ]
   },
   {
@@ -5123,7 +5159,7 @@
    "plays": [
     8,
     8,
-    10
+    8
    ]
   },
   {

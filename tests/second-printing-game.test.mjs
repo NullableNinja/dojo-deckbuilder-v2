@@ -659,3 +659,53 @@ test("Phase 4 wave 8: Hot Coffee Spill needs another card to discard; Staple Rem
   assert.equal(drawsWith(true), 1, "the staple came off: draw 1");
   assert.equal(drawsWith(false), 0, "nothing removed: no draw");
 });
+
+// ---------- Phase 4 wave 9: weapon and armor uses that read this Yell's Attacks, Laminate's lock and the strike ----------
+
+/** Equip a card directly (the test puts it in play; equipping rules are the core's). */
+const equip = (game, seat, catalogId) => { const card = game.cardInstance(data.byId.get(catalogId)); game.players[seat].equipment.push(card); return card; };
+const useIt = (pending) => pending.options.find((option) => /use it/i.test(option.label))?.id;
+
+test("Phase 4 wave 9: Coat-Hook Swords staples the opponent at the zone of the strike that Hit", () => {
+  const game = newGame(61);
+  const me = toYell(game);
+  equip(game, me.id, "DDB-WPN-CORE-030");
+  const guard = give(game, me.id, "DDB-STA-CORE-009");
+  const jab = give(game, me.id, "DDB-STA-CORE-003");
+  assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: jab.instanceId }));
+  answerAll(game, (pending) => pending.kind === "defense" ? "pass" : useIt(pending) ?? (pending.options.some((option) => option.id === guard.instanceId) ? guard.instanceId : undefined));
+  const opponent = game.players[1 - me.id];
+  assert.ok(lastAttack(game).damage > 0, "the Jab Hit");
+  assert.equal(game.statusStacks(opponent, "Stapled"), 1);
+  assert.equal(game.sp().ledger.seats[opponent.id].tokens.Stapled.zone, lastAttack(game).zone, "stapled at the strike's zone");
+});
+
+test("Phase 4 wave 9: Rolled-Up Rulebook applies Denied, or gains 1 Focus when the target already had it", () => {
+  const run = (alreadyDenied) => {
+    const game = newGame(62);
+    const me = toYell(game);
+    equip(game, me.id, "DDB-WPN-CORE-051");
+    const opponent = game.players[1 - me.id];
+    if (alreadyDenied) game.giveStatus(opponent, "Denied", 1);
+    const kick = give(game, me.id, "DDB-STA-CORE-004");
+    assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: kick.instanceId }));
+    const focus = me.focus;
+    answerAll(game, (pending) => pending.kind === "defense" ? "pass" : useIt(pending));
+    return { hit: lastAttack(game).damage > 0 && lastAttack(game).zone === "Low", denied: game.statusStacks(opponent, "Denied"), focus: me.focus - focus };
+  };
+  const fresh = run(false), stacked = run(true);
+  assert.ok(fresh.hit && stacked.hit, "both Low Kicks Hit");
+  assert.equal(fresh.denied, 1, "Denied applied");
+  assert.equal(stacked.focus - fresh.focus, 1, "already Denied: 1 Focus instead");
+});
+
+test("Phase 4 wave 9: an Attack under Stapled that pays to change its zone is not asked about the staple again", () => {
+  const game = newGame(63);
+  const me = toYell(game);
+  game.giveStatus(me, "Stapled", 1, { zone: "Mid" });
+  const kick = give(game, me.id, "DDB-STA-CORE-004");
+  // Straight to the resumed Attack, as the core does after the zone discard is paid.
+  const sent = game.beginAttack(me.id, kick, { zone: "Mid", zoneCostPaid: true });
+  assert.notEqual(game.pendingChoice?.kind, "sp-stapled", "no second staple question");
+  assert.ok(sent !== false || game.pendingChoice, "the Attack goes ahead");
+});

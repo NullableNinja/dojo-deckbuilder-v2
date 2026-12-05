@@ -29,6 +29,11 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   Wave 8 (2026-12-05): a printed-Guard filter, "apply X" that must be legal before the card is played (Laminate's
   reapplication lock), an optional Junk from hand or your own discard, "take exactly one if any", a discard paid all
   at once ("discard 1 other card: ..."), and "if a token was removed": 112 cards.
+  Wave 9 (2026-12-05): weapon and armor uses that read this Yell's Attack plays (the second one, a different zone
+  from the first, all three zones), another Weapon in the other Hand, Laminate's reapplication lock, a Mid strike
+  blocked this round, Stapled at the strike's zone, and the opponent's statuses before payment. Fixes: a choice that
+  waits for its player keeps the strike's zone, damage and role; an Attack under Stapled that paid to change its zone
+  is not asked about the staple a second time (it lost the Attack): 121 cards.
   Every dealt card passes its trial.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock
