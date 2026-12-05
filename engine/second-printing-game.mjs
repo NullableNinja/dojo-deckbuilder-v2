@@ -666,6 +666,8 @@ export class SecondPrintingGame extends Game {
         }
       },
       equipment: (id) => seat(id)?.equipment ?? [],
+      /** Whether applying a status now would take (Laminate's reapplication lock refuses it). */
+      statusApplicable: (id, name) => statusName(game.statusRules, name) !== "Laminate" || game.sp().ledger.honor >= (game.sp().ledger.seats[id]?.laminateLockedUntilHonor ?? 0),
       returnToHand: (id, ids) => { const player = seat(id); for (const instanceId of ids) { const card = player.discard.find((entry) => entry.instanceId === instanceId); if (card) { player.discard.splice(player.discard.indexOf(card), 1); player.hand.push(card); } } },
       freeHands: (id) => Math.max(0, Number(game.definition.equipment?.weaponHands?.capacity ?? 2) - game.handsOccupied(seat(id))),
       attacksThisTurn: (id) => seat(id)?.comboFacts?.turnAttacks?.length ?? 0,

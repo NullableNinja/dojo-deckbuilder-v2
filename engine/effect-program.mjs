@@ -91,6 +91,7 @@ const CONDITION_FIELDS = {
   fighterHitSinceLastOwnHide: ["target"],
   activeFighterHitSinceLastOwnHide: ["target", "physicalFighter", "positiveActualStrikeHPLoss"],
   playedPunchKickKataThisYell: [],
+  statusRemovedByThisSource: ["value", "operator"],
 };
 /** Fields a condition must carry exactly as printed (anything else is a different rule). */
 const CONDITION_EXACT = {
@@ -157,6 +158,8 @@ export function conditionsPass(run, conditions = []) {
       case "attackPlayOrdinalThisYell": return compare(host.attacksThisTurn(run.actorId) + 1, condition);
       case "actualAttackCardsPlayedThisTurn": return compare(host.attacksThisTurn(run.actorId), condition);
       case "fighterHitSinceLastOwnHide": case "activeFighterHitSinceLastOwnHide": return host.hitSinceOwnHide(subject);
+      // "If a token was removed": a removal earlier in this card's resolution took at least one stack.
+      case "statusRemovedByThisSource": return compare(Object.values(run.bindings?.removed ?? {}).some((byStatus) => Object.values(byStatus).some((stacks) => stacks > 0)), condition);
       case "playedPunchKickKataThisYell": {
         const earlier = host.playedThisTurn(run.actorId, run.sourceId);
         return ["Punch", "Kick"].every((tag) => earlier.some((card) => card.tags?.includes(tag))) && earlier.some((card) => isType(card, "Kata"));
@@ -261,7 +264,7 @@ const DESCRIPTIVE_STATUS_OPTIONS = ["obeyContractLifecycle", "statusDefinition",
   "honor", "damage", "healingPenalty", "futureHonorTicks", "onApply", "refresh", "nextAttack", "respectReapplicationLock", "tear", "consume", "guardPenalty",
   "escape", "affectsBonusFocus", "cancelPlay", "printedOwnTurnGainOnly", "actualAttackCardPlayOnly", "grantsZonePermission", "honorTicks",
   "refreshSharedTickCounter", "removesLaminateWithoutTear", "targetFighter"];
-const CARD_FILTER_FIELDS = ["type", "typeIn", "numericPrintedFocus"];
+const CARD_FILTER_FIELDS = ["type", "typeIn", "numericPrintedFocus", "printedGuard"];
 /** Fighter selectors and the side each one names ("either": the op's own target). */
 const FIGHTER_SELECTORS = { recordedTarget: "opponent", chosenActive: "either", boundWearerOrPlayingFighter: "self", chosenLivingActiveOpponent: "opponent" };
 /** Actions a card can forbid for a while (restrictActions), when they expire and what lifts them early. */
@@ -305,7 +308,7 @@ const isCardResolver = (op) => op.action === "inspect" && Boolean(CARD_RESOLVERS
 /** Allowed option fields per action; a function returns extra reasons for values it cannot run. */
 const ACTION_RULES = {
   applyStatus: (op, reasons) => {
-    const extra = only(op.options, ["zone", "recordedZone", "optional", ...DESCRIPTIVE_STATUS_OPTIONS]);
+    const extra = only(op.options, ["zone", "recordedZone", "optional", "requireLegalApplicationAtPreflight", ...DESCRIPTIVE_STATUS_OPTIONS]);
     if (extra.length) reasons.push(`applyStatus option ${extra.join(", ")}`);
     if (op.options?.optional !== undefined && op.options.optional !== true) reasons.push("applyStatus optional");
     if (!Number.isInteger(op.amount) || op.amount < 1) reasons.push("applyStatus amount");
@@ -336,9 +339,11 @@ const ACTION_RULES = {
   discard: (op, reasons) => cardMove(op, reasons, "discard"),
   bottomDeck: (op, reasons) => cardMove(op, reasons, "bottomDeck"),
   destroyJunk: (op, reasons) => {
-    const extra = only(op.options, ["from", "optional", "mandatory", "cost", "role"]);
+    const extra = only(op.options, ["from", "fromIn", "excludeZones", "optional", "mandatory", "cost", "role", "failure"]);
     if (extra.length) reasons.push(`destroyJunk option ${extra.join(", ")}`);
-    const from = [].concat(op.options?.from ?? "hand");
+    if (op.options?.failure !== undefined && !COST_FAILURES.has(op.options.failure)) reasons.push(`destroyJunk failure ${op.options.failure}`);
+    if (op.options?.excludeZones && op.options.excludeZones.some((zone) => !["Scrap", "Destroyed", "supply"].includes(zone))) reasons.push("destroyJunk excludeZones");
+    const from = junkPiles(op);
     if (!from.length || from.some((zone) => !["hand", "discard"].includes(zone))) reasons.push(`destroyJunk from ${op.options?.from}`);
   },
   modifyAttackPower: (op, reasons) => strikeModifier(op, reasons, "modifyAttackPower"),
@@ -362,7 +367,8 @@ const ACTION_RULES = {
   exhaustSource: (op, reasons) => { if (only(op.options, []).length) reasons.push(`exhaustSource option ${only(op.options, []).join(", ")}`); },
   destroySource: (op, reasons) => { const extra = only(op.options, ["afterSourceCardResolution"]); if (extra.length) reasons.push(`destroySource option ${extra.join(", ")}`); },
   inspect: (op, reasons) => {
-    const extra = only(op.options, ["reshuffle", "choose", "remainder", "countsAsDraw", "from", "snapshot", "chooseTop"]);
+    const extra = only(op.options, ["reshuffle", "choose", "remainder", "countsAsDraw", "from", "snapshot", "chooseTop", "chooseExactlyOneIfAvailable"]);
+    if (op.options?.chooseExactlyOneIfAvailable !== undefined && (op.options.chooseExactlyOneIfAvailable !== true || op.options.choose?.max !== 1)) reasons.push("inspect chooseExactlyOneIfAvailable shape");
     if (extra.length) reasons.push(`inspect option ${extra.join(", ")}`);
     // "Put 1 back on top and the rest on the bottom": exactly one kept on top, the rest to the bottom, nothing taken.
     if (op.options?.chooseTop !== undefined && (op.options.chooseTop !== 1 || op.options.choose || remainderOf(op.options.remainder).destination !== "deckBottom")) reasons.push("inspect chooseTop shape");
@@ -463,7 +469,10 @@ const ACTION_RULES = {
       const extra = only(options, ["kind", "costs", "mandatory", "preflightBeforePlayAndPrintedFocus", "rejectWithoutMutation"]);
       if (extra.length) reasons.push(`atomicCost option ${extra.join(", ")}`);
       const tempo = (cost) => cost?.action === "choice" && cost.options?.kind === "spendUnusedTempo" && !only(cost.options, ["kind", "normalCombatSpend", "requireHigherSpeed"]).length && cost.options.normalCombatSpend !== true && cost.options.requireHigherSpeed !== true;
-      if (!Array.isArray(options.costs) || !options.costs.length || !options.costs.every(tempo)) reasons.push("atomicCost costs");
+      // A discard paid all at once ("discard 1 other card: ..."), checked as an ordinary cost.
+      const discard = (cost) => cost?.action === "discard" && (cost.target ?? "self") === "self";
+      if (!Array.isArray(options.costs) || !options.costs.length || !(options.costs.every(tempo) || options.costs.every(discard))) reasons.push("atomicCost costs");
+      for (const cost of options.costs ?? []) if (discard(cost)) inspectOp(cost, reasons, { cost: true });
       return;
     }
     if (op.options?.kind === "registerFiniteEffect") {
@@ -626,6 +635,9 @@ function matchesFilter(card, filter) {
   if (filter?.typeIn && !filter.typeIn.some((type) => isType(card, type))) return false;
   const focusRule = filter?.numericPrintedFocus;
   if (focusRule && !compare(printedFocus(card, focusRule.nonnumericFallback ?? 0), { operator: focusRule.operator, value: focusRule.value })) return false;
+  // "A Defense with numeric printed Guard 2 or more": the printed Guard, as a number.
+  const guardRule = filter?.printedGuard;
+  if (guardRule) { const guard = Number(card.stats?.Guard); if (!Number.isFinite(guard) || guard < (guardRule.minimum ?? 0)) return false; }
   return true;
 }
 /** An inspect's remainder: a destination word, or { destination, order, ... }. */
@@ -668,8 +680,10 @@ export function describeOps(ops) {
 }
 
 /** Junk a destroyJunk can take, from the pile or piles it names (hand by default). */
+/** The piles a destroyJunk names: "personalDiscard" is your discard pile (never the shared Scrap). */
+const junkPiles = (op) => [].concat(op.options?.fromIn ?? op.options?.from ?? "hand").map((zone) => zone === "personalDiscard" ? "discard" : zone);
 function junkCandidates(run, op) {
-  return [].concat(op.options?.from ?? "hand").flatMap((zone) => run.host.cards(run.actorId, zone)).filter((card) => isType(card, "Junk") && card.instanceId !== run.sourceId);
+  return junkPiles(op).flatMap((zone) => run.host.cards(run.actorId, zone)).filter((card) => isType(card, "Junk") && card.instanceId !== run.sourceId);
 }
 
 /** Cards of a type in hand, other than the card being played. */
@@ -693,7 +707,7 @@ function payable(run, op) {
     case "inspect": return isCardResolver(op) ? resolverCandidates(run, op).length >= (op.options.resolver === "revealAndReserveHandCard" ? op.amount : 1) && (!op.options.exactTypes || op.options.exactTypes.every((type, index) => resolverCandidates(run, op).filter((card) => isType(card, type)).length >= op.options.exactTypes.filter((other) => other === type).length)) : false;
     case "choice":
       if (op.options?.kind === "selectCards") return selectable(run, op.options).length >= Math.max(1, op.options.min ?? 1);
-      if (op.options?.kind === "atomicCost") return run.host.hasTempo(run.actorId);
+      if (op.options?.kind === "atomicCost") return op.options.costs.every((cost) => cost.action === "discard") ? op.options.costs.every((cost) => payable(run, { ...cost, options: { ...cost.options, excludeSource: true } })) : run.host.hasTempo(run.actorId);
       if (op.options?.operation === "topDeckHandAttackAsCost") return handOfType(run, "Attack").length >= op.options.amount;
       return false;
     default: return false;
@@ -733,10 +747,13 @@ export function preflightPasses(run, program) {
     if (op.action === "choice" && op.options?.kind === "selectCards" && op.options.role === "cost" && op.options.mandatory) costs.push(op);
     if (op.action === "choice" && op.options?.kind === "atomicCost" && op.options.mandatory) costs.push(op);
     if (op.action === "choice" && op.options?.operation === "topDeckHandAttackAsCost") costs.push(op);
+    // "Apply X" that must be a legal application before the card may be played (Laminate's reapplication lock).
+    if (op.action === "applyStatus" && op.options?.requireLegalApplicationAtPreflight) required.push({ status: op });
+    for (const child of [].concat(op.then ?? [])) if (["discard", "bottomDeck", "destroyJunk"].includes(op.action)) collect({ ...child, trigger: run.trigger });
   };
   const required = [];
   program.forEach(collect);
-  return costs.every((op) => payable(run, op)) && required.every((condition) => run.host.yellFact(run.actorId, condition.kind));
+  return costs.every((op) => payable(run, op)) && required.every((condition) => condition.status ? run.host.statusApplicable(targetId(run, condition.status.target), condition.status.status) : run.host.yellFact(run.actorId, condition.kind));
 }
 
 function cardRequest(run, op, candidates, count, prompt) {
@@ -907,6 +924,14 @@ function step(run, task, queue) {
       const kind = op.options?.kind;
       if (kind === "restrictActions") { host.restrictActions(run, op.options); break; }
       if (kind === "registerFiniteEffect") { host.registerFiniteEffect(run, op.options, [].concat(op.then ?? [])); break; }
+      if (kind === "atomicCost" && op.options.costs.every((cost) => cost.action === "discard")) {
+        const costs = op.options.costs.map((cost) => ({ ...cost, options: { ...cost.options, excludeSource: true } }));
+        if (!costs.every((cost) => payable(run, cost))) return null;
+        // Each discard runs the rest when it is paid: the last one carries the effects.
+        const chain = costs.reduceRight((rest, cost) => [{ ...cost, then: rest }], [].concat(op.then ?? []));
+        after(chain.map((child) => ({ t: "op", op: child, checked: true, cost: true })));
+        break;
+      }
       if (kind === "atomicCost") {
         if (!host.hasTempo(run.actorId)) return null;
         host.spendTempo(run.actorId);
@@ -1015,7 +1040,9 @@ function step(run, task, queue) {
       // From one pile the Junk is the same card either way; from hand or discard, the player picks which.
       const count = Math.min(amount, junk.length);
       const piles = new Set(junk.map((card) => host.cards(run.actorId, "hand").includes(card) ? "hand" : "discard"));
-      const chosen = piles.size > 1 ? ask(run, task, { kind: "cards", actorId: run.actorId, prompt: `Destroy ${count} Junk`, min: count, max: count, cards: junk.map((card) => card.instanceId) }) : junk.slice(0, count).map((card) => card.instanceId);
+      const optional = op.options?.optional === true || op.options?.failure === "skipBranch";
+      const chosen = optional ? ask(run, task, { kind: "cards", actorId: run.actorId, prompt: `You may destroy ${count} Junk`, min: 0, max: count, cards: junk.map((card) => card.instanceId) })
+        : piles.size > 1 ? ask(run, task, { kind: "cards", actorId: run.actorId, prompt: `Destroy ${count} Junk`, min: count, max: count, cards: junk.map((card) => card.instanceId) }) : junk.slice(0, count).map((card) => card.instanceId);
       if (chosen === PENDING) return PENDING;
       const picked = [].concat(chosen).filter((id) => junk.some((card) => card.instanceId === id)).slice(0, count);
       if (!picked.length) return null;
@@ -1048,7 +1075,7 @@ function step(run, task, queue) {
         let picked = [];
         if (eligible.length && choose.max > 0) {
           // Taking into hand is the benefit, so an answer that cannot wait (mid-strike) takes as many as allowed.
-          const answer = ask(run, task, { kind: "cards", actorId: run.actorId, prompt: `Take up to ${choose.max}`, min: Math.min(choose.min ?? 0, eligible.length), max: Math.min(choose.max, eligible.length), cards: eligible.map((card) => card.instanceId), prefer: "max" });
+          const answer = ask(run, task, { kind: "cards", actorId: run.actorId, prompt: `Take up to ${choose.max}`, min: Math.min(options.chooseExactlyOneIfAvailable ? 1 : choose.min ?? 0, eligible.length), max: Math.min(choose.max, eligible.length), cards: eligible.map((card) => card.instanceId), prefer: "max" });
           if (answer === PENDING) return PENDING;
           picked = [].concat(answer).filter((id) => eligible.some((card) => card.instanceId === id)).slice(0, choose.max);
         }

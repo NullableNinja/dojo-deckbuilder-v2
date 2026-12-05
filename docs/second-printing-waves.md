@@ -26,6 +26,9 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   Wave 7 (2026-12-05): return a card of a type from the discard, put a hand card on the deck (top, or either end
   when the card says so), "you may pay X to Y", top-deck an Attack as a cost (needed to play the card), and "look at
   the top N, take one of a type, bottom the rest" (searchTop, read as the plain look-and-take): 106 cards.
+  Wave 8 (2026-12-05): a printed-Guard filter, "apply X" that must be legal before the card is played (Laminate's
+  reapplication lock), an optional Junk from hand or your own discard, "take exactly one if any", a discard paid all
+  at once ("discard 1 other card: ..."), and "if a token was removed": 112 cards.
   Every dealt card passes its trial.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock

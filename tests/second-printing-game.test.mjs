@@ -607,3 +607,55 @@ test("Phase 4 wave 7: In-Tray Crescent looks at 3, may take a Kata, and bottoms 
   assert.ok(me.hand.includes(kata), "the Kata was taken");
   for (const card of top.filter((card) => card !== kata)) assert.ok(me.deck.indexOf(card) < 2, "the others went to the bottom");
 });
+
+// ---------- Phase 4 wave 8: Kata costs and picks, "if a token was removed" ----------
+
+test("Phase 4 wave 8: Exhibit A needs a Defense with printed Guard 2 or more to bottom-deck", () => {
+  const game = newGame(51);
+  const me = toYell(game);
+  me.deck.push(...me.hand.splice(0));
+  const exhibit = give(game, me.id, "DDB-KAT-CORE-018");
+  const low = give(game, me.id, "DDB-STA-CORE-007");
+  assert.equal(Number(low.stats?.Guard), 1, "Cover Up prints Guard 1");
+  assert.ok(!game.canPlayCard(me, exhibit), "Guard 1 is not enough");
+  const high = give(game, me.id, "DDB-STA-CORE-009");
+  assert.ok(game.canPlayCard(me, exhibit));
+  const before = me.hand.length;
+  play(game, exhibit);
+  assert.equal(me.deck[0], high, "the Guard 2 Defense went to the bottom");
+  assert.equal(me.hand.length, before - 2 + 3, "Exhibit and the Defense left; 3 drawn");
+  assert.equal(game.statusStacks(game.players[1 - me.id], "Paper Cut"), 1);
+});
+
+test("Phase 4 wave 8: Fold the Safety Manual cannot be played while the opponent's Laminate is locked", () => {
+  const game = newGame(52);
+  const me = toYell(game);
+  give(game, me.id, "DDB-STA-CORE-009");
+  const fold = give(game, me.id, "DDB-KAT-CORE-020");
+  assert.ok(game.canPlayCard(me, fold));
+  const opponent = game.players[1 - me.id];
+  game.sp().ledger.seats[opponent.id].laminateLockedUntilHonor = game.sp().ledger.honor + 1;
+  assert.ok(!game.canPlayCard(me, fold), "Laminate would not take: not playable");
+});
+
+test("Phase 4 wave 8: Hot Coffee Spill needs another card to discard; Staple Remover draws only if a token came off", () => {
+  const game = newGame(53);
+  const me = toYell(game);
+  me.deck.push(...me.hand.splice(0));
+  const coffee = give(game, me.id, "DDB-KAT-PPR-001");
+  assert.ok(!game.canPlayCard(me, coffee), "nothing else to discard");
+  give(game, me.id, "DDB-STA-CORE-003");
+  play(game, coffee);
+  assert.equal(game.statusStacks(game.players[1 - me.id], "Scorch"), 1);
+  const drawsWith = (stapled) => {
+    const g = newGame(54);
+    const player = toYell(g);
+    if (stapled) g.giveStatus(player, "Stapled", 1, { zone: "High" });
+    const remover = give(g, player.id, "DDB-CON-PPR-008");
+    const before = player.hand.length;
+    play(g, remover);
+    return player.hand.length - before + 1;
+  };
+  assert.equal(drawsWith(true), 1, "the staple came off: draw 1");
+  assert.equal(drawsWith(false), 0, "nothing removed: no draw");
+});
