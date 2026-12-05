@@ -414,3 +414,83 @@ test("Phase 4 wave 4: Low Guard's exchange after blocking a Kick spends its once
   assert.equal(spent(kept.game), 0, "keeping the hand leaves the round's limit unspent");
   assert.equal(spent(exchanged.game), 1, "the paid exchange spends it");
 });
+
+// ---------- Phase 4 wave 5: facts about hands, HP, equipment, and what was played or hit ----------
+
+/** Play a Kata or Consumable from hand and answer whatever it asks with the first option. */
+const play = (game, card) => { assert.ok(game.applyAction({ type: "play-card", playerId: game.activePlayer, cardId: card.instanceId }), `play ${card.name}`); settle(game); };
+
+test("Phase 4 wave 5: Second Wind draws 2 and recovers at half HP or less, otherwise draws 1", () => {
+  const drawn = (hurt) => {
+    const game = newGame(21);
+    const me = toYell(game);
+    if (hurt) me.hp = Math.floor(me.maxHp / 2);
+    const hpBefore = me.hp;
+    const kata = give(game, me.id, "DDB-KAT-CORE-051");
+    const before = me.hand.length;
+    play(game, kata);
+    return { drew: me.hand.length - before + 1, healed: me.hp - hpBefore };
+  };
+  assert.deepEqual(drawn(true), { drew: 2, healed: 1 });
+  assert.deepEqual(drawn(false), { drew: 1, healed: 0 });
+});
+
+test("Phase 4 wave 5: Instant Noodles draws 2 only when it was the last card in hand", () => {
+  const drawn = (alone) => {
+    const game = newGame(22);
+    const me = toYell(game);
+    me.deck.push(...me.hand.splice(0));
+    if (!alone) give(game, me.id, "DDB-STA-CORE-003");
+    const noodles = give(game, me.id, "DDB-CON-CORE-028");
+    const before = me.hand.length;
+    play(game, noodles);
+    return me.hand.length - before + 1;
+  };
+  assert.equal(drawn(true), 2);
+  assert.equal(drawn(false), 0);
+});
+
+test("Phase 4 wave 5: Rubber-Band Snap Kick gets +2 Power with 4 or more other cards in hand at declaration", () => {
+  const power = (cards) => {
+    const game = newGame(23);
+    const me = toYell(game);
+    me.deck.push(...me.hand.splice(0));
+    for (let index = 0; index < cards; index += 1) give(game, me.id, "DDB-STA-CORE-003");
+    attack(game, give(game, me.id, "DDB-ATK-CORE-053"));
+    return lastAttack(game).attack;
+  };
+  assert.equal(power(4) - power(3), 2);
+});
+
+test("Phase 4 wave 5: a strike that costs HP is remembered until that fighter's own Hide; Seisan reads it", () => {
+  const game = newGame(24);
+  const me = toYell(game);
+  const defender = game.players[1 - me.id];
+  attack(game, give(game, me.id, "DDB-STA-CORE-003"));
+  assert.equal(game.sp().hitSinceHide[defender.id], lastAttack(game).damage > 0);
+  game.sp().hitSinceHide[me.id] = true;
+  const seisan = give(game, me.id, "DDB-KAT-CORE-054");
+  const before = me.hand.length;
+  play(game, seisan);
+  assert.equal(me.hand.length - before + 1, 2, "hit since the last Hide: draw 2");
+  game.hide(me);
+  assert.equal(game.sp().hitSinceHide[me.id], false, "the Hide clears it");
+});
+
+test("Phase 4 wave 5: Do-Not-Disturb Teep cuts deeper against an armed target; Protein Shake reads Attacks this turn", () => {
+  const cuts = (armed) => {
+    const game = newGame(25);
+    const me = toYell(game);
+    const defender = game.players[1 - me.id];
+    if (armed) defender.equipment.push(game.cardInstance(data.cards.find((card) => card.subtype === "Weapon" && card.edition === "second-printing") ?? data.cards.find((card) => card.subtype === "Weapon")));
+    attack(game, give(game, me.id, "DDB-ATK-CORE-060"));
+    return lastAttack(game).damage > 0 ? game.statusStacks(defender, "Paper Cut") : null;
+  };
+  const plain = cuts(false), armed = cuts(true);
+  assert.ok(plain !== null && armed !== null, "both Teeps landed");
+  assert.equal(armed - plain, 1, "a second Paper Cut against a Weapon");
+  const game = newGame(26);
+  const me = toYell(game);
+  play(game, give(game, me.id, "DDB-CON-CORE-039"));
+  assert.equal(game.statusStacks(me, "Denied"), 1, "no Attacks yet this turn: Denied");
+});

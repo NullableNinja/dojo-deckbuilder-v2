@@ -70,8 +70,25 @@ const CONDITION_FIELDS = {
   hasTempo: ["target", "value", "operator"],
   previousHadStatus: ["status", "target", "value", "operator", "snapshot"],
   tempoSpentThisRound: ["target", "value", "operator"],
+  // Wave 5: facts about hands, HP, equipment and what was played or hit, in exactly the shapes the cards print.
+  hasEquipment: ["target", "value", "operator"],
+  freeHands: ["target", "value", "operator"],
+  currentHPAtMostHalfMax: ["target", "compare"],
+  handSizeAtDeclaration: ["value", "operator"],
+  handCountExcludingSource: ["value", "operator"],
+  statusStacksBelowCap: ["target", "status", "value"],
+  attackPlayOrdinalThisYell: ["value", "operator"],
+  actualAttackCardsPlayedThisTurn: ["value", "operator"],
+  fighterHitSinceLastOwnHide: ["target"],
+  activeFighterHitSinceLastOwnHide: ["target", "physicalFighter", "positiveActualStrikeHPLoss"],
+  playedPunchKickKataThisYell: [],
 };
-const OPERATORS = new Set([undefined, "==", "eq", "!=", "neq", ">=", "<=", ">", "<"]);
+/** Fields a condition must carry exactly as printed (anything else is a different rule). */
+const CONDITION_EXACT = {
+  currentHPAtMostHalfMax: { compare: "2*currentHP<=maxHP" },
+  activeFighterHitSinceLastOwnHide: { physicalFighter: true, positiveActualStrikeHPLoss: true },
+};
+const OPERATORS = new Set([undefined, "==", "eq", "!=", "neq", ">=", "gte", "<=", ">", "<"]);
 
 function inspectCondition(condition, reasons) {
   const fields = CONDITION_FIELDS[condition?.kind];
@@ -79,13 +96,15 @@ function inspectCondition(condition, reasons) {
   if (Object.keys(condition).some((field) => field !== "kind" && !fields.includes(field))) reasons.push(`condition ${condition.kind} (${Object.keys(condition).filter((field) => field !== "kind" && !fields.includes(field)).join(", ")})`);
   if (!OPERATORS.has(condition.operator)) reasons.push(`condition operator ${condition.operator}`);
   if (condition.target !== undefined && !FIGHTER_TARGETS.has(condition.target)) reasons.push(`condition target ${condition.target}`);
+  for (const [field, value] of Object.entries(CONDITION_EXACT[condition.kind] ?? {})) if (condition[field] !== undefined && condition[field] !== value) reasons.push(`condition ${condition.kind} ${field} ${condition[field]}`);
+  if (condition.kind === "hasEquipment" && !["Weapon", "Armor", "Gear"].includes(condition.value)) reasons.push(`condition hasEquipment ${condition.value}`);
 }
 
 function compare(actual, condition, fallback = true) {
   const expected = condition.value ?? fallback;
   switch (condition.operator) {
     case "!=": case "neq": return actual !== expected;
-    case ">=": return actual >= expected;
+    case ">=": case "gte": return actual >= expected;
     case "<=": return actual <= expected;
     case ">": return actual > expected;
     case "<": return actual < expected;
@@ -119,6 +138,20 @@ export function conditionsPass(run, conditions = []) {
         return compare((recorded ?? host.statusStacks(subject, condition.status)) > 0, condition);
       }
       case "tempoSpentThisRound": return compare(host.tempoSpent(subject), condition);
+      case "hasEquipment": return host.equipment(subject).some((card) => isType(card, condition.value));
+      case "freeHands": return compare(host.freeHands(subject), condition);
+      case "currentHPAtMostHalfMax": return 2 * host.hp(subject) <= host.maxHp(subject);
+      // The hand as the Attack is declared: every card in it but the Attack itself.
+      case "handSizeAtDeclaration": case "handCountExcludingSource": return compare(host.cards(run.actorId, "hand").filter((card) => card.instanceId !== run.sourceId).length, condition);
+      case "statusStacksBelowCap": return host.statusStacks(subject, condition.status) < condition.value;
+      // This Attack's place among this Yell's Attack plays (the Attacks already made, plus this one).
+      case "attackPlayOrdinalThisYell": return compare(host.attacksThisTurn(run.actorId) + 1, condition);
+      case "actualAttackCardsPlayedThisTurn": return compare(host.attacksThisTurn(run.actorId), condition);
+      case "fighterHitSinceLastOwnHide": case "activeFighterHitSinceLastOwnHide": return host.hitSinceOwnHide(subject);
+      case "playedPunchKickKataThisYell": {
+        const earlier = host.playedThisTurn(run.actorId, run.sourceId);
+        return ["Punch", "Kick"].every((tag) => earlier.some((card) => card.tags?.includes(tag))) && earlier.some((card) => isType(card, "Kata"));
+      }
       default: throw new Error(`Unsupported condition ${condition.kind}`);
     }
   });
@@ -143,7 +176,10 @@ function limitKey(run, op, limit) {
   const window = limit.period === "action" ? `action:${run.actionKey}` : `${limit.period}:${run.host.periodKey(limit.period)}`;
   return `${run.actorId}|${run.catalogId}|${limit.ability}|${window}|${limit.period === "action" ? opIndexKey(op) : ""}`;
 }
-const opIndexKey = (op) => op.id ?? `${op.trigger ?? ""}:${op.action}`;
+// "Once per action" belongs to each printed effect: two effects with the same trigger and action (a first stack, and a
+// second stack under a condition) each get their own use, so the key is the whole printed record.
+const opKeys = new WeakMap();
+const opIndexKey = (op) => { if (op.id) return op.id; if (!opKeys.has(op)) opKeys.set(op, JSON.stringify(op)); return opKeys.get(op); };
 const limitOpen = (run, op) => { const limit = normalizeLimit(op.limit); return !limit || run.host.limitUses(limitKey(run, op, limit)) < limit.max; };
 const spendLimit = (run, op) => { const limit = normalizeLimit(op.limit); if (limit) run.host.useLimit(limitKey(run, op, limit)); };
 

@@ -12,6 +12,11 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   window-based optional uses: 75 cards. Wave 4 (2026-12-05): labelled choices in a wrapper (with the flags their cards
   print), nativeEffect labels that name the operation's own effect, "no Reversal from this Block", +1 Guard on the
   played Defense for its strike, and a Defense's choice asked as it is chosen (like an Attack's precommit): 77 cards.
+  Wave 5 (2026-12-05): conditions on hands (at declaration, excluding the source), HP at half or less, free Hands,
+  equipped Weapons, Attack plays this Yell and turn, Punch + Kick + Kata played earlier this Yell, a status below its
+  cap, and "an Attack Hit this fighter since your last Hide" (recorded by the game, cleared at that player's Hide).
+  It also fixed "once per action" limits so two printed effects with the same trigger and action each get their own
+  use (Do-Not-Disturb Teep's second Paper Cut): 88 cards.
   Every dealt card passes its trial.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock

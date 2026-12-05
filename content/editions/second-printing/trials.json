@@ -6,8 +6,8 @@
   29
  ],
  "tally": {
-  "not wired": 523,
-  "pass": 71
+  "not wired": 512,
+  "pass": 82
  },
  "cards": [
   {
@@ -43,7 +43,7 @@
    "plays": [
     8,
     8,
-    14
+    13
    ]
   },
   {
@@ -55,7 +55,7 @@
    "plays": [
     13,
     13,
-    17
+    16
    ]
   },
   {
@@ -65,9 +65,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    9,
+    11,
     12,
-    17
+    20
    ]
   },
   {
@@ -86,8 +86,8 @@
    "reason": "",
    "plays": [
     9,
-    9,
-    15
+    11,
+    14
    ]
   },
   {
@@ -98,8 +98,8 @@
    "reason": "",
    "plays": [
     9,
-    8,
-    14
+    10,
+    16
    ]
   },
   {
@@ -111,7 +111,7 @@
    "plays": [
     8,
     8,
-    10
+    11
    ]
   },
   {
@@ -131,7 +131,7 @@
    "plays": [
     6,
     6,
-    10
+    9
    ]
   },
   {
@@ -166,7 +166,7 @@
    "reason": "",
    "plays": [
     4,
-    8,
+    9,
     8
    ]
   },
@@ -185,9 +185,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    11,
     9,
-    9,
-    19
+    20
    ]
   },
   {
@@ -221,9 +221,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    12,
-    8,
-    18
+    11,
+    11,
+    21
    ]
   },
   {
@@ -250,8 +250,8 @@
    "reason": "",
    "plays": [
     9,
-    8,
-    20
+    9,
+    15
    ]
   },
   {
@@ -269,9 +269,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    9,
     8,
-    13
+    8,
+    11
    ]
   },
   {
@@ -321,7 +321,7 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    7,
+    6,
     6,
     10
    ]
@@ -333,9 +333,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    9,
-    8,
-    16
+    11,
+    10,
+    14
    ]
   },
   {
@@ -434,8 +434,8 @@
    "reason": "",
    "plays": [
     9,
-    8,
-    16
+    10,
+    14
    ]
   },
   {
@@ -445,9 +445,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    13,
-    10,
-    29
+    15,
+    12,
+    24
    ]
   },
   {
@@ -494,9 +494,13 @@
    "catalogId": "DDB-ATK-CORE-053",
    "name": "Rubber-Band Snap Kick",
    "type": "Attack",
-   "verdict": "not wired",
-   "reason": "condition handSizeAtDeclaration",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    7,
+    9,
+    11
+   ]
   },
   {
    "catalogId": "DDB-ATK-CORE-054",
@@ -526,9 +530,13 @@
    "catalogId": "DDB-ATK-CORE-057",
    "name": "Executive Fly-In",
    "type": "Attack",
-   "verdict": "not wired",
-   "reason": "condition attackPlayOrdinalThisYell",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    5,
+    5,
+    7
+   ]
   },
   {
    "catalogId": "DDB-ATK-CORE-058",
@@ -550,9 +558,13 @@
    "catalogId": "DDB-ATK-CORE-060",
    "name": "Do-Not-Disturb Teep",
    "type": "Attack",
-   "verdict": "not wired",
-   "reason": "condition hasEquipment",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    8,
+    8,
+    13
+   ]
   },
   {
    "catalogId": "DDB-ATK-CORE-061",
@@ -578,9 +590,13 @@
    "catalogId": "DDB-ATK-CORE-063",
    "name": "Three-Stamp Roundhouse",
    "type": "Attack",
-   "verdict": "not wired",
-   "reason": "condition playedPunchKickKataThisYell",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    11,
+    9,
+    16
+   ]
   },
   {
    "catalogId": "DDB-ATK-CORE-064",
@@ -653,9 +669,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    7,
     6,
-    8
+    6,
+    9
    ]
   },
   {
@@ -673,9 +689,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    9,
-    8,
-    16
+    10,
+    10,
+    14
    ]
   },
   {
@@ -694,8 +710,8 @@
    "reason": "",
    "plays": [
     9,
-    8,
-    14
+    10,
+    15
    ]
   },
   {
@@ -726,9 +742,13 @@
    "catalogId": "DDB-ATK-PPR-009",
    "name": "Crumple Zone",
    "type": "Attack",
-   "verdict": "not wired",
-   "reason": "condition statusStacksBelowCap",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    12,
+    10,
+    13
+   ]
   },
   {
    "catalogId": "DDB-ATK-PPR-010",
@@ -737,9 +757,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    9,
-    8,
-    19
+    10,
+    10,
+    14
    ]
   },
   {
@@ -1650,7 +1670,7 @@
    "reason": "",
    "plays": [
     8,
-    8,
+    9,
     8
    ]
   },
@@ -1662,8 +1682,8 @@
    "reason": "",
    "plays": [
     8,
-    10,
-    8
+    8,
+    11
    ]
   },
   {
@@ -1682,8 +1702,8 @@
    "reason": "",
    "plays": [
     10,
-    8,
-    10
+    9,
+    11
    ]
   },
   {
@@ -1693,9 +1713,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
-    9,
-    8
+    8,
+    8,
+    10
    ]
   },
   {
@@ -1707,7 +1727,7 @@
    "plays": [
     8,
     8,
-    10
+    9
    ]
   },
   {
@@ -1717,9 +1737,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
+    13,
     12,
-    14
+    15
    ]
   },
   {
@@ -1889,9 +1909,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    5,
-    8,
-    32
+    7,
+    9,
+    38
    ]
   },
   {
@@ -1925,9 +1945,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    6,
-    4,
-    27
+    11,
+    9,
+    10
    ]
   },
   {
@@ -1993,9 +2013,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    5,
     8,
-    28
+    8,
+    31
    ]
   },
   {
@@ -2069,9 +2089,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    6,
-    4,
-    25
+    10,
+    9,
+    10
    ]
   },
   {
@@ -2422,9 +2442,13 @@
    "catalogId": "DDB-DEQ-CORE-031",
    "name": "Padded Gi",
    "type": "Armor",
-   "verdict": "not wired",
-   "reason": "condition freeHands",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    12,
+    11,
+    15
+   ]
   },
   {
    "catalogId": "DDB-DEQ-CORE-032",
@@ -2561,7 +2585,7 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    8,
+    10,
     8,
     8
    ]
@@ -2813,9 +2837,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    14,
-    8,
-    42
+    12,
+    12,
+    19
    ]
   },
   {
@@ -2825,9 +2849,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    17,
-    14,
-    33
+    16,
+    15,
+    35
    ]
   },
   {
@@ -2837,9 +2861,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    15,
-    18,
-    25
+    16,
+    19,
+    49
    ]
   },
   {
@@ -2902,9 +2926,13 @@
    "catalogId": "DDB-KAT-CORE-014",
    "name": "Emergency Oxygen Circular",
    "type": "Kata",
-   "verdict": "not wired",
-   "reason": "condition fighterHitSinceLastOwnHide",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    16,
+    14,
+    25
+   ]
   },
   {
    "catalogId": "DDB-KAT-CORE-015",
@@ -2913,8 +2941,8 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    11,
     8,
-    7,
     13
    ]
   },
@@ -2923,7 +2951,7 @@
    "name": "Empty-Hand Expense Account",
    "type": "Kata",
    "verdict": "not wired",
-   "reason": "condition freeHands; play condition freeHands; restrictActions actions equipWeapon; restrictActions option allEquipRoutes",
+   "reason": "condition freeHands (amount); play condition freeHands; restrictActions actions equipWeapon; restrictActions option allEquipRoutes",
    "plays": []
   },
   {
@@ -2949,9 +2977,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    25,
-    19,
-    81
+    18,
+    23,
+    48
    ]
   },
   {
@@ -2969,9 +2997,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    15,
     17,
-    26
+    9,
+    27
    ]
   },
   {
@@ -2997,9 +3025,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    13,
-    13,
-    17
+    11,
+    9,
+    23
    ]
   },
   {
@@ -3009,9 +3037,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    30,
-    15,
-    34
+    19,
+    20,
+    45
    ]
   },
   {
@@ -3029,9 +3057,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    18,
-    10,
-    12
+    11,
+    15,
+    13
    ]
   },
   {
@@ -3049,9 +3077,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    23,
-    21,
-    41
+    18,
+    24,
+    59
    ]
   },
   {
@@ -3093,9 +3121,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    20,
     21,
-    30
+    19,
+    37
    ]
   },
   {
@@ -3153,9 +3181,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    13,
-    8,
-    32
+    14,
+    14,
+    31
    ]
   },
   {
@@ -3181,9 +3209,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    20,
     18,
-    17,
-    33
+    36
    ]
   },
   {
@@ -3209,9 +3237,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    21,
-    13,
-    91
+    18,
+    23,
+    51
    ]
   },
   {
@@ -3237,18 +3265,22 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    14,
-    5,
-    25
+    8,
+    8,
+    64
    ]
   },
   {
    "catalogId": "DDB-KAT-CORE-051",
    "name": "Second Wind, First Form",
    "type": "Kata",
-   "verdict": "not wired",
-   "reason": "condition currentHPAtMostHalfMax",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    16,
+    16,
+    47
+   ]
   },
   {
    "catalogId": "DDB-KAT-CORE-052",
@@ -3257,9 +3289,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    16,
     13,
-    12,
-    23
+    21
    ]
   },
   {
@@ -3274,9 +3306,13 @@
    "catalogId": "DDB-KAT-CORE-054",
    "name": "Seisan: Count the Bruises",
    "type": "Kata",
-   "verdict": "not wired",
-   "reason": "condition activeFighterHitSinceLastOwnHide",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    14,
+    17,
+    32
+   ]
   },
   {
    "catalogId": "DDB-KAT-CORE-055",
@@ -3317,9 +3353,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    3,
     1,
-    1,
-    5
+    10
    ]
   },
   {
@@ -3369,9 +3405,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    9,
-    11,
-    16
+    14,
+    10,
+    31
    ]
   },
   {
@@ -3397,9 +3433,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    13,
     14,
-    11,
-    29
+    34
    ]
   },
   {
@@ -3663,7 +3699,7 @@
    "name": "No-Parking Loading Dock",
    "type": "Location",
    "verdict": "not wired",
-   "reason": "condition equippedWeaponCount; condition freeHands; condition freeHandsAfterEquip; condition freeHandsBeforeEquip; condition locationEvent; modifyAttackPower option firstOpportunity, requireCurrentLocation; modifyAttackPower scope eventAttackFirstStrike; resolver location.v3.requestSceneChange",
+   "reason": "condition equippedWeaponCount; condition freeHandsAfterEquip; condition freeHandsBeforeEquip; condition locationEvent; modifyAttackPower option firstOpportunity, requireCurrentLocation; modifyAttackPower scope eventAttackFirstStrike; resolver location.v3.requestSceneChange",
    "plays": []
   },
   {
@@ -3994,8 +4030,8 @@
    "reason": "",
    "plays": [
     14,
-    12,
-    35
+    11,
+    41
    ]
   },
   {
@@ -4021,9 +4057,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
-    10,
-    35
+    13,
+    8,
+    42
    ]
   },
   {
@@ -4058,8 +4094,8 @@
    "reason": "",
    "plays": [
     12,
-    12,
-    24
+    10,
+    29
    ]
   },
   {
@@ -4302,8 +4338,8 @@
    "reason": "",
    "plays": [
     14,
-    11,
-    41
+    9,
+    40
    ]
   },
   {
@@ -4369,9 +4405,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    15,
-    9,
-    37
+    14,
+    8,
+    47
    ]
   },
   {
@@ -4526,8 +4562,8 @@
    "reason": "",
    "plays": [
     13,
-    9,
-    49
+    8,
+    39
    ]
   },
   {
@@ -4553,7 +4589,7 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    8,
+    9,
     8,
     8
    ]
@@ -4567,7 +4603,7 @@
    "plays": [
     8,
     8,
-    10
+    8
    ]
   },
   {
@@ -4585,8 +4621,8 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    12,
-    11,
+    13,
+    13,
     15
    ]
   },
@@ -4599,7 +4635,7 @@
    "plays": [
     12,
     12,
-    14
+    13
    ]
   },
   {
@@ -4625,7 +4661,7 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
+    8,
     8,
     8
    ]
@@ -4677,9 +4713,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    10,
     8,
-    8,
-    10
+    8
    ]
   },
   {
@@ -4697,7 +4733,7 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    12,
+    11,
     14,
     13
    ]
@@ -4741,9 +4777,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    8,
-    8,
-    8
+    10,
+    10,
+    10
    ]
   },
   {
@@ -4769,8 +4805,8 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    8,
-    8,
+    10,
+    9,
     10
    ]
   },
@@ -4778,9 +4814,13 @@
    "catalogId": "DDB-CON-CORE-028",
    "name": "Instant Noodles",
    "type": "Consumable",
-   "verdict": "not wired",
-   "reason": "condition handCountExcludingSource",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    8,
+    8,
+    10
+   ]
   },
   {
    "catalogId": "DDB-CON-CORE-029",
@@ -4806,8 +4846,8 @@
    "reason": "",
    "plays": [
     8,
-    9,
-    10
+    8,
+    8
    ]
   },
   {
@@ -4833,7 +4873,7 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
+    8,
     8,
     8
    ]
@@ -4869,8 +4909,8 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    10,
     8,
-    9,
     8
    ]
   },
@@ -4878,9 +4918,13 @@
    "catalogId": "DDB-CON-CORE-039",
    "name": "Overbooked Protein Shake",
    "type": "Consumable",
-   "verdict": "not wired",
-   "reason": "condition actualAttackCardsPlayedThisTurn",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    8,
+    8,
+    10
+   ]
   },
   {
    "catalogId": "DDB-CON-CORE-040",

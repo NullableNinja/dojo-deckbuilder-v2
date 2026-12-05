@@ -115,7 +115,7 @@ export class SecondPrintingGame extends Game {
 
   /** Second Printing state, created on first use (the base constructor calls overridden methods before ours runs). */
   sp() {
-    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [] };
+    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [], played: {}, hitSinceHide: {} };
   }
 
   get statusRules() { return this.data.secondPrinting.rules; }
@@ -191,6 +191,7 @@ export class SecondPrintingGame extends Game {
 
   startTurn(player) {
     this.liftRestrictions(player.id, (entry) => entry.expires === "nextOwnInitiate");
+    this.sp().played[player.id] = [];
     super.startTurn(player);
     const { extraDraws } = beginTurn(this.sp().ledger, player.id);
     if (extraDraws) { this.draw(player, extraDraws); this.matCue("rush-draw", player.id, "Rush Order"); }
@@ -198,6 +199,7 @@ export class SecondPrintingGame extends Game {
 
   hide(player) {
     super.hide(player);
+    this.sp().hitSinceHide[player.id] = false;
     this.spEmit(hideExpiry(this.sp().ledger, this.statusRules, player.id));
     this.liftRestrictions(player.id, (entry) => entry.expires === "thisTurnEnd");
     // Cards set aside face down this turn join the new hand after the Hide draw.
@@ -275,6 +277,9 @@ export class SecondPrintingGame extends Game {
     try {
       const result = super.resolveAttack(attacker, defender, card, options);
       this.noteStatusDamage(result);
+      // "If an Attack Hit this fighter since your last Hide": a strike that cost the defender HP.
+      const landed = [...this.events].reverse().find((entry) => entry.type === "attack");
+      if (landed && landed.damage > 0) this.sp().hitSinceHide[landed.defender] = true;
       // "Until you play a High Attack": an actual High Attack card play by that player lifts it.
       const zone = [...this.events].reverse().find((entry) => entry.type === "attack")?.zone;
       if (zone === "High" && !options.reversal) this.liftRestrictions(attacker.id, (entry) => entry.release === "ownActualHighAttackPlayedAfterRegistration");
@@ -299,6 +304,12 @@ export class SecondPrintingGame extends Game {
     if (!result || !event || (!bonus && !absorbed)) return;
     event.breakdown.status = { bonus, absorbed };
     event.breakdown.prevented = Math.max(0, event.breakdown.prevented + bonus);
+  }
+
+  /** The cards a player plays on their own turn, as cards, for "earlier this Yell" (defense cards and Reversals are not). */
+  markComboCardPlayed(player, card, zone = "", options = {}) {
+    super.markComboCardPlayed(player, card, zone, options);
+    if (!options.outsideTurn && player.id === this.activePlayer && this.phase === "Yell") (this.sp().played[player.id] ??= []).push(card);
   }
 
   // ---------- Effect programs ----------
@@ -644,6 +655,11 @@ export class SecondPrintingGame extends Game {
           return;
         }
       },
+      equipment: (id) => seat(id)?.equipment ?? [],
+      freeHands: (id) => Math.max(0, Number(game.definition.equipment?.weaponHands?.capacity ?? 2) - game.handsOccupied(seat(id))),
+      attacksThisTurn: (id) => seat(id)?.comboFacts?.turnAttacks?.length ?? 0,
+      hitSinceOwnHide: (id) => Boolean(game.sp().hitSinceHide[id]),
+      playedThisTurn: (id, exceptId) => (game.sp().played[id] ?? []).filter((card) => card.instanceId !== exceptId),
       yellFact: (id, kind) => {
         const stats = seat(id)?.turnStats ?? {};
         if (kind === "completedActualAttackThisYell") return Boolean(stats.attacked);
