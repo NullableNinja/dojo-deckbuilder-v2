@@ -22,7 +22,7 @@ export type Scene = { layers: SceneLayer[] };
 export const MAX_LAYERS = 6;
 export const SCALE_RANGE = { min: 0.3, max: 2.5 };
 /** A layer's height at scale 1, as a share of the art box height. */
-export const NATURAL_HEIGHT: Record<SceneLayer["kind"], number> = { cast: 0.92, prop: 0.42 };
+export const NATURAL_HEIGHT: Record<SceneLayer["kind"], number> = { cast: 0.95, prop: 0.45 };
 
 const clamp = (value: unknown, min: number, max: number, fallback: number) => { const number = Number(value); return Number.isFinite(number) ? Math.max(min, Math.min(max, number)) : fallback; };
 const SLUG = /^[a-z0-9][a-z0-9_-]{0,47}$/;

@@ -2,7 +2,8 @@
 // without pictures, and the card on screen is the card the engine builds.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { blankDesign, cleanDesign, costOf, decodeDesign, encodeDesign, faceOf, FORGE_MENU, rulesOf, specOf } from "../app/card-forge.ts";
+import { readFileSync } from "node:fs";
+import { blankDesign, cleanDesign, costOf, decodeDesign, encodeDesign, faceOf, FORGE_MENU, randomName, rulesOf, specOf } from "../app/card-forge.ts";
 import { buildCustomCard } from "../engine/custom-cards.mjs";
 
 test("a share code round-trips a design, leaving an uploaded picture on the device", () => {
@@ -50,4 +51,16 @@ test("a Kata design has no zone or power on its spec, always has an effect, and 
   const { card } = buildCustomCard(FORGE_MENU, spec);
   assert.equal(card.subtype, "Kata");
   assert.deepEqual(card.art.scene.layers.map((layer) => layer.id), kata.scene.layers.map((layer) => layer.id));
+});
+
+test("the random name generator draws one word from each list, the last naming the card's type, within 40 characters", () => {
+  const names = JSON.parse(readFileSync(new URL("../content/forge-names.json", import.meta.url), "utf8"));
+  for (const list of [names.first, names.second, ...Object.values(names.finals)]) assert.equal(new Set(list).size, 50);
+  let seed = 1;
+  const random = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  for (const kind of ["Attack", "Defense", "Kata"]) for (let draw = 0; draw < 200; draw += 1) {
+    const name = randomName(kind, random);
+    assert.ok(name.length <= 40, name);
+    assert.ok(names.finals[kind].some((word) => name.endsWith(word)), `${name} ends with a ${kind} word`);
+  }
 });

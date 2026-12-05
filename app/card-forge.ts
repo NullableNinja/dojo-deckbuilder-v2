@@ -5,6 +5,7 @@
 // yours: the art is a scene of cast and props you place (app/forge-scene.ts), or your own picture. Designs are saved on
 // this device and shared as a code in the link (without an uploaded picture, which stays on this device).
 import menuJson from "../content/card-forge.json" with { type: "json" };
+import namesJson from "../content/forge-names.json" with { type: "json" };
 import { buildCustomCard, customCardCost, customCardsNeedStatuses, customCardText } from "../engine/custom-cards.mjs";
 import { cleanScene, sceneFromCast, type Scene } from "./forge-scene.ts";
 
@@ -22,6 +23,17 @@ export type ForgeMenu = { kinds: Record<ForgeKind, { stat: string | null; min: n
 export const FORGE_MENU = menuJson as unknown as ForgeMenu;
 export const FORGE_KINDS = Object.keys(FORGE_MENU.kinds) as ForgeKind[];
 export const effectsFor = (kind: ForgeKind) => FORGE_MENU.effects.filter((effect) => effect.kinds.includes(kind));
+
+/** A random name: a word from each of the three lists, the last one naming the card's type ("Unpaid Overtime Uppercut"). */
+export function randomName(kind: ForgeKind, random: () => number = Math.random) {
+  const names = namesJson as unknown as { first: string[]; second: string[]; finals: Record<ForgeKind, string[]> };
+  const pick = (list: string[]) => list[Math.floor(random() * list.length) % list.length];
+  for (let tries = 0; tries < 20; tries += 1) {
+    const name = `${pick(names.first)} ${pick(names.second)} ${pick(names.finals[kind])}`;
+    if (name.length <= LIMITS.name) return name;
+  }
+  return `${pick(names.second)} ${pick(names.finals[kind])}`;
+}
 
 /** Status effects, for the menu's own group. */
 export const isStatusEffect = (effect: { status?: string }) => Boolean(effect.status);

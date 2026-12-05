@@ -6,9 +6,9 @@
 import { useEffect, useMemo, useState } from "react";
 import cardsJson from "./data/cards.json";
 import { CardFace } from "./card-face";
-import { BINDER_MATCH, BINDER_SIZE, blankDesign, cleanDesign, costOf, decodeDesign, effectsFor, encodeDesign, faceOf, FORGE_KINDS, FORGE_MENU, isStatusEffect, needsStatuses, readBinder, specOf, writeBinder, type ForgeDesign, type ForgeKind, type Saved } from "./card-forge";
+import { BINDER_MATCH, BINDER_SIZE, blankDesign, randomName, cleanDesign, costOf, decodeDesign, effectsFor, encodeDesign, faceOf, FORGE_KINDS, FORGE_MENU, isStatusEffect, needsStatuses, readBinder, specOf, writeBinder, type ForgeDesign, type ForgeKind, type Saved } from "./card-forge";
 import { MAX_LAYERS, newLayer, SCALE_RANGE, type Scene, type SceneLayer } from "./forge-scene";
-import { CAST_MEMBERS, poseLabel, PROPS } from "./forge-assets";
+import { CAST_MEMBERS, DEFAULT_POSE, poseLabel, PROPS } from "./forge-assets";
 import { ForgeSceneEditor, layerName } from "./forge-scene-view";
 import { careerStore } from "./career";
 import { readCollection } from "./collection";
@@ -121,7 +121,10 @@ export function CardForgePage({ code }: { code?: string }) {
       <form className="forge-form paper-stack" onSubmit={(event) => { event.preventDefault(); save(); }}>
         <fieldset>
           <legend>The card</legend>
-          <label className="forge-wide"><span>Name</span><input value={design.name} maxLength={40} onChange={(event) => set("name", event.target.value)} /></label>
+          <div className="forge-wide forge-name">
+            <label><span>Name</span><input value={design.name} maxLength={40} onChange={(event) => set("name", event.target.value)} /></label>
+            <button type="button" className="button ghost" onClick={() => set("name", randomName(design.kind))} aria-label="Random name">🎲 Random</button>
+          </div>
           <div className="forge-wide forge-segment" role="radiogroup" aria-label="Type">{FORGE_KINDS.map((kind) => <button type="button" role="radio" key={kind} aria-checked={design.kind === kind} onClick={() => setKind(kind)}>{kind}</button>)}</div>
           {range.zone && <div className="forge-wide forge-segment" role="radiogroup" aria-label="Zone">{FORGE_MENU.zones.map((zone) => <button type="button" role="radio" key={zone} aria-checked={design.zone === zone} onClick={() => set("zone", zone)}>{zone}</button>)}</div>}
           {range.stat && <label className="forge-wide forge-power"><span>{range.stat} <b>{design.power}</b> <small>({range.min} to {range.max})</small></span><input type="range" min={range.min} max={range.max} step={1} value={design.power} onChange={(event) => set("power", Number(event.target.value))} /></label>}
@@ -150,8 +153,8 @@ export function CardForgePage({ code }: { code?: string }) {
           {active && <div className="forge-wide forge-layer-tools" role="group" aria-label={`Selected: ${layerName(active)}`}>
             <b className="forge-layer-name">{layerName(active)}</b>
             {member && <label><span>Pose</span><select value={active.pose ?? ""} onChange={(event) => editLayer({ pose: event.target.value || null })}>
-              <option value="">{poseLabel(null)}</option>
-              {member.poses.map((pose) => <option key={pose.id} value={pose.id}>{poseLabel(pose.id)}</option>)}
+              <option value="">{poseLabel(null, member.id)}</option>
+              {member.poses.filter((pose) => pose.id !== DEFAULT_POSE).map((pose) => <option key={pose.id} value={pose.id}>{pose.name}</option>)}
             </select>{!member.poses.length && <small className="forge-hint">More poses appear here as their sprites arrive.</small>}</label>}
             <button type="button" className="button ghost" aria-pressed={active.flip} onClick={() => editLayer({ flip: !active.flip })}>Facing {active.flip ? "left" : "right"} ⇄</button>
             <label className="forge-size"><span>Size</span><input type="range" min={SCALE_RANGE.min} max={SCALE_RANGE.max} step={0.05} value={active.scale} onChange={(event) => editLayer({ scale: Number(event.target.value) })} /></label>
@@ -161,7 +164,7 @@ export function CardForgePage({ code }: { code?: string }) {
           </div>}
           <div className="forge-wide">
             <h3 className="forge-group-title">Add a character <small>{layers.length}/{MAX_LAYERS} layers</small></h3>
-            <div className="forge-chips" role="group" aria-label="Add a character">{CAST_MEMBERS.map((entry) => <button type="button" key={entry.id} onClick={() => addLayer("cast", entry.id)} disabled={layers.length >= MAX_LAYERS}>{entry.name}{entry.poses.length ? ` · ${entry.poses.length + 1} poses` : ""}</button>)}</div>
+            <div className="forge-chips" role="group" aria-label="Add a character">{CAST_MEMBERS.map((entry) => <button type="button" key={entry.id} onClick={() => addLayer("cast", entry.id)} disabled={layers.length >= MAX_LAYERS}>{entry.name}{entry.poses.length > 1 ? ` · ${entry.poses.length} poses` : ""}</button>)}</div>
           </div>
           <div className="forge-wide">
             <h3 className="forge-group-title">Add a prop</h3>

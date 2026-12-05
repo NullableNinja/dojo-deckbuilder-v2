@@ -76,3 +76,5 @@
 .forge-props button:disabled { opacity: .45; cursor: not-allowed; }
 .forge-props img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 .forge-page :is(.forge-props button, .forge-layer-tools .button):focus-visible { outline: 3px solid var(--pf-action); outline-offset: 2px; }
+.forge-name { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px; }
+.forge-name .button { min-height: 44px; white-space: nowrap; }

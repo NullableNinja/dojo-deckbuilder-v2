@@ -1,5 +1,10 @@
 # Illustration cast: standing images and poses
 
+**The Card Forge now uses the actor packs** in `app/assets/forge/actors/<actor>/` (72 poses, delivered 2026-12-05),
+shipped as web copies in `app/assets/forge/actors-runtime/` by `python3 scripts/build-forge-props.py`. Add new poses
+there (a PNG on the shared 1536 × 1152 canvas, then rerun the script). The standing images below remain for Second
+Printing cards still waiting for finished art, and as a fallback for any cast member without a pack.
+
 The Card Forge (and Second Printing cards still waiting for finished art) draw these cast members. Each one has a
 standing image here, and any number of poses in its own folder. **No code changes are needed to add poses**: the Forge
 finds them from the files (`app/forge-assets.ts`) and offers them in each character's Pose list.

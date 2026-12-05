@@ -12,7 +12,7 @@ const layerStyle = (layer: SceneLayer): CSSProperties => ({
   transform: `translate(-50%, -100%)${layer.flip ? " scaleX(-1)" : ""}`,
 });
 export const layerName = (layer: SceneLayer) => layer.kind === "cast"
-  ? `${CAST_MEMBERS.find((member) => member.id === layer.id)?.name ?? layer.id}${layer.pose ? `, ${poseLabel(layer.pose)}` : ""}`
+  ? `${CAST_MEMBERS.find((member) => member.id === layer.id)?.name ?? layer.id}${layer.pose ? `, ${poseLabel(layer.pose, layer.id)}` : ""}`
   : PROPS.find((prop) => prop.id === layer.id)?.name ?? layer.id;
 
 /** A scene as it prints on a card. */
