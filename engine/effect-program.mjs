@@ -103,6 +103,8 @@ const CONDITION_FIELDS = {
   snapshotContainsTypes: ["binding", "types"],
   handEmptyAtDeclaration: [],
   actualStrikeHpLoss: ["target", "operator", "amount"],
+  previousAttackOppositeHighLow: [],
+  lastThreeAttackZonesDistinct: [],
   earlierOwnEffectRemovedNegativeStatusFromSameFighterThisTurn: ["exclude"],
   // Written by the compositions (engine/effect-compositions.mjs), never printed directly.
   equipmentCount: ["target", "operator", "value"],
@@ -160,7 +162,8 @@ export function conditionsPass(run, conditions = []) {
       case "missingHP": return compare(host.maxHp(subject) - host.hp(subject), { operator: condition.operator ?? ">=", value: condition.value ?? condition.amount ?? 1 });
       case "hasTempo": return compare(host.hasTempo(subject), condition);
       // "If any was removed" / "if you had none before paying": the stacks recorded at that moment, else the current ones.
-      case "previousHadStatus": {
+      // "If they already had X before this play": read before the card's own application (the ops run in printed order).
+      case "previousHadStatus": if (condition.value === "beforeSourcePlay") return host.statusStacks(subject, condition.status) > 0; {
         const recorded = ["beforePayment", "beforeActivation"].includes(condition.snapshot) ? run.bindings?.beforePayment?.[subject]?.[condition.status] : run.bindings?.removed?.[subject]?.[condition.status];
         return compare((recorded ?? host.statusStacks(subject, condition.status)) > 0, condition);
       }
@@ -190,6 +193,10 @@ export function conditionsPass(run, conditions = []) {
       case "canNewlyApplyStatus": return host.statusStacks(subject, condition.status) === 0 && host.statusApplicable(subject, condition.status);
       // The hand as the Attack was declared (recorded by the game then), not as it is after the strike.
       // "If this strike deals exactly N HP damage to you": the defender's run, after the strike.
+      // "If your immediately previous Attack play this Yell used the other of High and Low" (this one is not recorded yet).
+      case "previousAttackOppositeHighLow": { const previous = host.attackFacts(run.actorId).at(-1)?.zone; return ["High", "Low"].includes(previous) && ["High", "Low"].includes(ctx.zone) && previous !== ctx.zone; }
+      // "If this completes three consecutive Attack plays this Yell in three different zones" (after it resolves).
+      case "lastThreeAttackZonesDistinct": { const last = host.attackFacts(run.actorId).slice(-3); return last.length === 3 && new Set(last.map((fact) => fact.zone)).size === 3; }
       case "actualStrikeHpLoss": return run.ctx.role === "defender" && compare(Number(run.ctx.damage) || 0, { operator: condition.operator, value: condition.amount });
       case "handEmptyAtDeclaration": return host.handAtDeclaration(run.actorId) === 0;
       // "If you removed a negative status from your fighter earlier this turn" (by your own effects).
@@ -368,7 +375,8 @@ const ACTION_RULES = {
     if (op.options?.optional !== undefined && op.options.optional !== true) reasons.push("applyStatus optional");
     if (!Number.isInteger(op.amount) || op.amount < 1) reasons.push("applyStatus amount");
     if (!FIGHTER_TARGETS.has(op.target ?? "self")) reasons.push(`applyStatus target ${op.target}`);
-    if (op.status === "Stapled" && !ZONES.includes(op.options?.zone ?? op.options?.recordedZone) && op.options?.recordedZone !== "eventStrikeZone") reasons.push("applyStatus Stapled without a printed zone");
+    // recordedZone: a zone, the strike's zone ("eventStrikeZone"), or the name of a zone bound earlier by chooseZone.
+    if (op.status === "Stapled" && !ZONES.includes(op.options?.zone) && typeof op.options?.recordedZone !== "string") reasons.push("applyStatus Stapled without a printed zone");
     // Which fighter of that side: in every mode today one fighter per side is on the mat, so each selector names it.
     const selector = op.options?.targetFighter;
     if (selector !== undefined && FIGHTER_SELECTORS[selector] !== (op.target ?? "self") && FIGHTER_SELECTORS[selector] !== "either") reasons.push(`applyStatus targetFighter ${selector}`);
@@ -610,6 +618,14 @@ const ACTION_RULES = {
       return;
     }
     reasons.push(handler ? `handler ${handler}` : op.options?.resolver ? `resolver ${op.options.resolver}` : op.options?.kind ? `choice kind ${op.options.kind}` : op.options?.operation ? `choice operation ${op.options.operation}` : "choice shape");
+  },
+  chooseZone: (op, reasons) => {
+    const options = op.options ?? {};
+    if (!Array.isArray(options.zones) || !options.zones.length || options.zones.some((zone) => !ZONES.includes(zone))) { reasons.push("chooseZone zones"); return; }
+    // The Attack's own declared zone: the zone question the Attack already asks as it is declared.
+    if (op.target === "source") { if (only(options, ["zones", "stage"]).length || options.stage !== "declaration") reasons.push("chooseZone declaration shape"); return; }
+    // A zone chosen and bound for what follows (a status that records it).
+    if (!["self", "opponent"].includes(op.target ?? "self") || only(options, ["zones", "bind"]).length || typeof options.bind !== "string") reasons.push("chooseZone shape");
   },
   conditional: (op, reasons) => {
     const options = op.options ?? {};
@@ -860,7 +876,7 @@ export function preflightPasses(run, program) {
     const optional = op.options?.optional === true || op.options?.failure === "skipBranch";
     if (["discard", "destroyJunk", "bottomDeck"].includes(op.action) && ["cost", "mandatoryCost"].includes(op.options?.role) && !optional) costs.push(op);
     // "Do X: Y" with X printed as a cost: a play that cannot pay it is not a legal play.
-    if (["discard", "destroyJunk", "bottomDeck", "removeStatus"].includes(op.action) && op.options?.cost === true && op.target !== "source" && !optional) costs.push(op);
+    if (["discard", "destroyJunk", "bottomDeck", "removeStatus", "loseHP"].includes(op.action) && op.options?.cost === true && op.target !== "source" && !optional) costs.push(op);
     if (op.action === "choice" && op.options?.kind === "selectCards" && op.options.role === "cost" && op.options.mandatory) costs.push(op);
     if (op.action === "choice" && op.options?.kind === "atomicCost" && op.options.mandatory) costs.push(op);
     if (op.action === "choice" && ["topDeckHandAttackAsCost", "exhaustChosenEquipmentAsCost"].includes(op.options?.operation)) costs.push(op);
@@ -1201,8 +1217,11 @@ function step(run, task, queue) {
         if (picked !== 0) return null;
       }
       // "Recording the triggering strike's zone": the zone of the strike this runs in.
-      const recorded = op.options?.recordedZone === "eventStrikeZone" ? run.ctx.zone ?? null : op.options?.recordedZone;
-      const apply = () => host.applyStatus(run, targetId(run, op.target), op.status, amount, { zone: op.options?.zone ?? recorded ?? null });
+      const named = op.options?.recordedZone;
+      const recorded = named === "eventStrikeZone" ? run.ctx.zone ?? null : ZONES.includes(named) ? named : run.bindings.zones?.[named] ?? null;
+      const zone = ZONES.includes(op.options?.zone) ? op.options.zone : recorded;
+      if (op.status === "Stapled" && !zone) return null; // no zone was recorded: nothing to staple
+      const apply = () => host.applyStatus(run, targetId(run, op.target), op.status, amount, { zone });
       // "After this strike": during an Attack the status waits for the strike to resolve.
       if (op.duration === "afterThisStrike" && run.ctx.attackCard) host.afterStrike(run, apply); else apply();
       break;
@@ -1307,9 +1326,22 @@ function step(run, task, queue) {
       host.settleLook(run.actorId, seen.map((card) => card.instanceId), taken, { destination: "splitTopBottom", top: [].concat(top) });
       break;
     }
+    case "chooseZone": {
+      if (op.target === "source") break; // asked with the Attack's declaration
+      const zones = op.options.zones;
+      const picked = zones.length === 1 ? 0 : ask(run, task, { kind: "option", actorId: run.actorId, prompt: "Choose a zone", options: zones.map((zone, index) => ({ index, label: zone })) });
+      if (picked === PENDING) return PENDING;
+      run.bindings.zones = { ...(run.bindings.zones ?? {}), [op.options.bind]: zones[picked] ?? zones[0] };
+      break;
+    }
     case "repair": { const before = host.repair(run, amount, op.options ?? {}); if (before !== undefined) run.bindings.repairedFrom = before; break; }
     default: throw new Error(`Unsupported action ${op.action}`);
   }
+  // "Do X, then Y" on a simple action: Y follows once X has happened (actions that pay or choose queue their own).
+  if (FOLLOWS_THROUGH.has(op.action) && op.then) after([].concat(op.then).map((child) => ({ t: "op", op: child })));
   if (task.t === "op" && op.limit) spendLimit(run, op);
   return null;
 }
+
+/** Simple actions whose printed "then" runs right after them (the others queue their follow-ups as they resolve). */
+const FOLLOWS_THROUGH = new Set(["draw", "heal", "gainFocus", "applyStatus", "loseHP", "modifyAttackPower", "modifyGuard", "piercing", "grantFlow", "chooseZone", "repair", "exhaustSource", "destroySource"]);

@@ -118,6 +118,16 @@ const COMPOSITIONS = {
     && choose(op, o.zones.map((zone) => ({ label: `Staple them ${zone}`, effects: [{ action: "applyStatus", target: "opponent", status: o.status, amount: o.amount, options: { zone } }] }))),
 };
 
+/** "Apply Stapled ... Record High or Low for Stapled": the zone is chosen first and bound, then the status records it. */
+function zoneBeforeStatus(effects) {
+  const ask = effects.find((effect) => effect.action === "chooseZone" && effect.options?.forStatus);
+  if (!ask) return effects;
+  const status = ask.options.forStatus;
+  const bind = `zoneFor${status.replace(/\W/g, "")}`;
+  if (!effects.some((effect) => effect.action === "applyStatus" && effect.status === status && !effect.options?.zone && !effect.options?.recordedZone)) return effects;
+  return [{ ...ask, options: { zones: ask.options.zones, bind } }, ...effects.filter((effect) => effect !== ask).map((effect) => effect.action === "applyStatus" && effect.status === status ? { ...effect, options: { ...(effect.options ?? {}), recordedZone: bind } } : effect)];
+}
+
 /** Labelled options whose one cost is "remove one chosen status" become one option per status that can be removed. */
 function expandChosenStatusCost(option) {
   const [cost] = option.costs ?? [];
@@ -138,7 +148,7 @@ function plainOps(op) {
 function plainOne(rewritten) {
   const out = { ...rewritten };
   for (const branch of ["then", "else"]) if (out[branch]) out[branch] = [].concat(out[branch]).flatMap(plainOps);
-  if (Array.isArray(out.options)) out.options = out.options.flatMap(expandChosenStatusCost).map((option) => ({ ...option, ...(option.costs ? { costs: option.costs.flatMap(plainOps) } : {}), ...(option.effects ? { effects: option.effects.flatMap(plainOps) } : {}) }));
+  if (Array.isArray(out.options)) out.options = out.options.flatMap(expandChosenStatusCost).map((option) => ({ ...option, ...(option.costs ? { costs: option.costs.flatMap(plainOps) } : {}), ...(option.effects ? { effects: zoneBeforeStatus(option.effects.flatMap(plainOps)) } : {}) }));
   return out;
 }
 

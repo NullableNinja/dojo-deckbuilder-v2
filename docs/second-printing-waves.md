@@ -64,6 +64,11 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   Wave 17 (2026-12-05): Defenses that answer the strike's damage: direct damage equal to the Attack's printed Power
   (capped), reflect 1 or 2 strike damage, "if this strike deals exactly 1", and prevent a final damage of exactly 1
   (read where the strike's damage is final, after Barrier): 171 cards.
+  Wave 18 (2026-12-05): zones: an Attack's declared-zone choice (the zone question the Attack already asks), a zone
+  named and bound for a status that records it ("Record High or Low for Stapled" is asked first), the previous Attack
+  in the other of High and Low, three Attacks in three zones. Fix: a printed "then" on a simple action (draw, heal,
+  lose HP, apply ...) now runs: Overtime Espresso charged 1 HP and gave nothing; HP costs are checked before play:
+  175 cards.
   Every dealt card passes its trial.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock

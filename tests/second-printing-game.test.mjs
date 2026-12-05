@@ -1071,3 +1071,35 @@ test("Phase 4 wave 17: Not the Face! prevents a final 1 damage; Liability Should
   };
   assert.deepEqual([reflect(1), reflect(2), reflect(3)], [1, 2, 0]);
 });
+
+// ---------- Phase 4 wave 18: zones chosen for a status, zone history, and "then" on simple actions ----------
+
+test("Phase 4 wave 18: Overtime Espresso's 'Lose 1 HP: gain Rush Order and draw 1' now gives what it charges for", () => {
+  const game = newGame(151);
+  const me = toYell(game);
+  const espresso = give(game, me.id, "DDB-CON-CORE-040");
+  const hp = me.hp, hand = me.hand.length;
+  play(game, espresso);
+  assert.equal(hp - me.hp, 1, "paid 1 HP");
+  assert.equal(game.statusStacks(me, "Rush Order"), 1, "gained Rush Order");
+  assert.equal(me.hand.length, hand - 1 + 1, "drew 1 (the Espresso left the hand)");
+});
+
+test("Phase 4 wave 18: Rubber Chicken staples at the zone you name; Form 27-B asks its zone before stapling", () => {
+  const game = newGame(152);
+  const me = toYell(game);
+  const chicken = give(game, me.id, "DDB-CON-CORE-046");
+  assert.ok(game.applyAction({ type: "play-card", playerId: me.id, cardId: chicken.instanceId }));
+  answerAll(game, (pending) => pending.options.find((option) => option.label === "Mid")?.id);
+  const opponent = game.players[1 - me.id];
+  assert.equal(game.sp().ledger.seats[opponent.id].tokens.Stapled?.zone, "Mid");
+  const form = newGame(153);
+  const player = toYell(form);
+  give(form, player.id, "DDB-STA-CORE-003");
+  const filed = give(form, player.id, "DDB-CON-PPR-003");
+  assert.ok(form.applyAction({ type: "play-card", playerId: player.id, cardId: filed.instanceId }));
+  answerAll(form, (pending) => pending.options.find((option) => option.label === "Low")?.id);
+  const target = form.players[1 - player.id];
+  assert.equal(form.statusStacks(target, "Denied"), 1);
+  assert.equal(form.sp().ledger.seats[target.id].tokens.Stapled?.zone, "Low");
+});
