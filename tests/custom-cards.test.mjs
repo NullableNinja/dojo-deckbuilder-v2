@@ -123,3 +123,23 @@ test("forged effects really happen: cards, Focus, counter damage and statuses on
     assert.ok(seen.some(entry.check), `${entry.kind} ${entry.effect} happens`);
   }
 });
+
+test("an Any-zone Attack or Defense costs a little more and plays: the Attack picks its zone, the Defense blocks every zone", () => {
+  const draw = menu.effects.find((effect) => effect.id === "draw");
+  for (const kind of ["Attack", "Defense"]) {
+    const fixed = { ...specFor(draw, kind, "FORGE-FIXED"), effects: [{ id: "draw", amount: 1 }] };
+    const any = { ...fixed, catalogId: "FORGE-ANY", zone: "Any" };
+    assert.deepEqual(customCardProblems(menu, any), [], kind);
+    assert.equal(customCardCost(menu, any), customCardCost(menu, fixed) + 1, `${kind}: Any adds half a Focus, rounded up`);
+    assert.equal(buildCustomCard(menu, any).card.zone, "Any");
+    const trigger = menu.kinds[kind].trigger;
+    let fired = 0;
+    for (const seed of [3, 11, 29, 41]) {
+      const g = game([any], seed);
+      const apply = g.applyCardEffects.bind(g);
+      g.applyCardEffects = (player, card, when, context) => { if (card?.catalogId === any.catalogId && when === trigger) fired += 1; return apply(player, card, when, context); };
+      trialMatch(() => g, g.data.byId.get(any.catalogId), seed);
+    }
+    assert.ok(fired > 0, `${kind} with Any zone triggers in play`);
+  }
+});

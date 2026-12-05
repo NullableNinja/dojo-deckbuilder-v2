@@ -19,7 +19,7 @@ export type ForgeDesign = {
   picture?: string | null;
 };
 type MenuEffect = { id: string; kinds: string[]; label: string; min: number; max: number; weight: number; text: string; status?: string };
-export type ForgeMenu = { kinds: Record<ForgeKind, { stat: string | null; min: number; max: number; zone: boolean; minEffects?: number; triggerLabel: string; verb: string }>; zones: string[]; maxEffects: number; maxCost: number; focusValue: number; effects: MenuEffect[] };
+export type ForgeMenu = { kinds: Record<ForgeKind, { stat: string | null; min: number; max: number; zone: boolean; minEffects?: number; triggerLabel: string; verb: string }>; zones: string[]; zoneCost?: Record<string, number>; maxEffects: number; maxCost: number; focusValue: number; effects: MenuEffect[] };
 export const FORGE_MENU = menuJson as unknown as ForgeMenu;
 export const FORGE_KINDS = Object.keys(FORGE_MENU.kinds) as ForgeKind[];
 export const effectsFor = (kind: ForgeKind) => FORGE_MENU.effects.filter((effect) => effect.kinds.includes(kind));
