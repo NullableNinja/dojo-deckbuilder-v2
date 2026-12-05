@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 88,
-    "blocked": 501,
+    "runs": 100,
+    "blocked": 489,
     "unprogrammed": 16,
     "locked": 41
   },
   "byType": {
     "Attack": {
       "total": 87,
-      "runs": 26,
-      "blocked": 61,
+      "runs": 28,
+      "blocked": 59,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -65,8 +65,8 @@
     },
     "Consumable": {
       "total": 71,
-      "runs": 22,
-      "blocked": 49,
+      "runs": 28,
+      "blocked": 43,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -121,8 +121,8 @@
     },
     "Weapon": {
       "total": 69,
-      "runs": 6,
-      "blocked": 63,
+      "runs": 10,
+      "blocked": 59,
       "unprogrammed": 0,
       "locked": 0
     }
@@ -201,10 +201,6 @@
       "cardsBlocked": 9
     },
     {
-      "piece": "bottomDeck option cardType, choice",
-      "cardsBlocked": 9
-    },
-    {
       "piece": "window incomingStrikeReaction",
       "cardsBlocked": 8
     },
@@ -257,10 +253,6 @@
       "cardsBlocked": 6
     },
     {
-      "piece": "bottomDeck option choice",
-      "cardsBlocked": 6
-    },
-    {
       "piece": "selectCards from personalDiscard",
       "cardsBlocked": 6
     },
@@ -277,15 +269,23 @@
       "cardsBlocked": 5
     },
     {
-      "piece": "discard option cardType",
-      "cardsBlocked": 5
-    },
-    {
       "piece": "handler paperfu.afterCurrentStrike",
       "cardsBlocked": 5
     },
     {
       "piece": "inspect remainder \"deckTopControllerOrder\"",
+      "cardsBlocked": 5
+    },
+    {
+      "piece": "gainFocus amount",
+      "cardsBlocked": 5
+    },
+    {
+      "piece": "selectCards destination hand",
+      "cardsBlocked": 5
+    },
+    {
+      "piece": "resolver location.v3.moveCards",
       "cardsBlocked": 5
     }
   ],
@@ -296,38 +296,38 @@
       "runnableAfter": 3
     },
     {
-      "piece": "procedure retainedCoreBossStage",
+      "piece": "inspect option origin, handler, select, rest",
       "finishes": 3,
       "runnableAfter": 6
     },
     {
-      "piece": "inspect option origin, handler, select, rest",
-      "finishes": 2,
-      "runnableAfter": 8
-    },
-    {
-      "piece": "bottomDeck option cardType, choice",
-      "finishes": 2,
-      "runnableAfter": 10
+      "piece": "procedure retainedCoreBossStage",
+      "finishes": 3,
+      "runnableAfter": 9
     },
     {
       "piece": "condition recordedTargetConscious",
       "finishes": 2,
-      "runnableAfter": 12
+      "runnableAfter": 11
     },
     {
       "piece": "resolver searchTop",
       "finishes": 2,
-      "runnableAfter": 14
+      "runnableAfter": 13
     },
     {
       "piece": "resolver chooseOwnReadyEquipment",
       "finishes": 2,
-      "runnableAfter": 16
+      "runnableAfter": 15
     },
     {
       "piece": "choice operation registerNextAttackPreparation",
       "finishes": 2,
+      "runnableAfter": 17
+    },
+    {
+      "piece": "handler paperfu.moveSelectedCard",
+      "finishes": 1,
       "runnableAfter": 18
     },
     {
@@ -341,252 +341,252 @@
       "runnableAfter": 21
     },
     {
-      "piece": "bottomDeck option choice",
+      "piece": "atomicCost costs",
       "finishes": 1,
       "runnableAfter": 22
     },
     {
-      "piece": "handler paperfu.moveSelectedCard",
+      "piece": "draw amount",
       "finishes": 1,
       "runnableAfter": 23
     },
     {
-      "piece": "discard option cardType",
+      "piece": "choice kind chooseOpponent",
       "finishes": 1,
       "runnableAfter": 24
     },
     {
-      "piece": "duration afterCombat",
+      "piece": "condition tempoSpentOnSource",
       "finishes": 1,
       "runnableAfter": 25
     },
     {
-      "piece": "atomicCost costs",
+      "piece": "condition targetControllerHandSizeAtDeclaration",
       "finishes": 1,
       "runnableAfter": 26
     },
     {
-      "piece": "draw amount",
+      "piece": "condition actualStrikeHpLoss",
       "finishes": 1,
       "runnableAfter": 27
     },
     {
-      "piece": "choice kind chooseOpponent",
+      "piece": "window incomingMidStrikeReaction",
       "finishes": 1,
       "runnableAfter": 28
     },
     {
-      "piece": "duration nextAttackThisTurnFirstStrike",
+      "piece": "registerFiniteEffect event afterOwnAttackResolves",
       "finishes": 1,
       "runnableAfter": 29
     },
     {
-      "piece": "condition tempoSpentOnSource",
+      "piece": "optionalCostedUse option snapshotBeforePayment",
       "finishes": 1,
       "runnableAfter": 30
     },
     {
-      "piece": "condition targetControllerHandSizeAtDeclaration",
+      "piece": "choice operation returnDiscardToHand",
       "finishes": 1,
       "runnableAfter": 31
     },
     {
-      "piece": "inspect option chooseTop",
+      "piece": "resolver resubmitStrike",
       "finishes": 1,
       "runnableAfter": 32
     },
     {
-      "piece": "condition actualStrikeHpLoss",
+      "piece": "resolver selectedArmorOnly",
       "finishes": 1,
       "runnableAfter": 33
     },
     {
-      "piece": "window incomingMidStrikeReaction",
+      "piece": "resolver copyEarlierAttackBaseAndZone",
       "finishes": 1,
       "runnableAfter": 34
     },
     {
-      "piece": "registerFiniteEffect event afterOwnAttackResolves",
+      "piece": "resolver destroyRecordedBlockingDefense",
       "finishes": 1,
       "runnableAfter": 35
     },
     {
-      "piece": "optionalCostedUse option snapshotBeforePayment",
+      "piece": "resolver returnEnablingDefense",
       "finishes": 1,
       "runnableAfter": 36
     },
     {
-      "piece": "choice operation returnDiscardToHand",
+      "piece": "resolver otherOpposingActiveFighters",
       "finishes": 1,
       "runnableAfter": 37
     },
     {
-      "piece": "removeStatus option preserveRemainingCounter",
+      "piece": "resolver characterDefenseOnly",
       "finishes": 1,
       "runnableAfter": 38
     },
     {
-      "piece": "resolver resubmitStrike",
+      "piece": "resolver replaceNormalTempoBonus",
       "finishes": 1,
       "runnableAfter": 39
     },
     {
-      "piece": "resolver selectedArmorOnly",
+      "piece": "resolver postReactionZoneChange",
       "finishes": 1,
       "runnableAfter": 40
     },
     {
-      "piece": "resolver copyEarlierAttackBaseAndZone",
+      "piece": "resolver sceneChangeAfterCombat",
       "finishes": 1,
       "runnableAfter": 41
     },
     {
-      "piece": "resolver destroyRecordedBlockingDefense",
+      "piece": "resolver opponentRevealOrHeadPierce",
       "finishes": 1,
       "runnableAfter": 42
     },
     {
-      "piece": "resolver returnEnablingDefense",
+      "piece": "resolver bounceEquippedGear",
       "finishes": 1,
       "runnableAfter": 43
     },
     {
-      "piece": "resolver otherOpposingActiveFighters",
+      "piece": "resolver returnBlockedAttackThisYell",
       "finishes": 1,
       "runnableAfter": 44
     },
     {
-      "piece": "resolver characterDefenseOnly",
+      "piece": "resolver entireHand",
       "finishes": 1,
       "runnableAfter": 45
     },
     {
-      "piece": "resolver replaceNormalTempoBonus",
+      "piece": "resolver equipmentCountFocus",
       "finishes": 1,
       "runnableAfter": 46
     },
     {
-      "piece": "resolver postReactionZoneChange",
+      "piece": "resolver drawThenCloseAttackWindow",
       "finishes": 1,
       "runnableAfter": 47
     },
     {
-      "piece": "resolver sceneChangeAfterCombat",
+      "piece": "destroyJunk option requireExact, rememberAs",
       "finishes": 1,
       "runnableAfter": 48
     },
     {
-      "piece": "resolver opponentRevealOrHeadPierce",
+      "piece": "resolver moveSourceAfterCombat",
       "finishes": 1,
       "runnableAfter": 49
     },
     {
-      "piece": "resolver bounceEquippedGear",
+      "piece": "resolver clarificationRevealFork",
       "finishes": 1,
       "runnableAfter": 50
     },
     {
-      "piece": "resolver returnBlockedAttackThisYell",
+      "piece": "resolver reverseCharacterContribution",
       "finishes": 1,
       "runnableAfter": 51
     },
     {
-      "piece": "resolver entireHand",
+      "piece": "resolver closeAttackWindow",
       "finishes": 1,
       "runnableAfter": 52
     },
     {
-      "piece": "resolver equipmentCountFocus",
+      "piece": "resolver exchangeDeckTopAndHand",
       "finishes": 1,
       "runnableAfter": 53
     },
     {
-      "piece": "resolver drawThenCloseAttackWindow",
+      "piece": "condition defenderSpentTempoOnThisStrike",
       "finishes": 1,
       "runnableAfter": 54
     },
     {
-      "piece": "destroyJunk option requireExact, rememberAs",
+      "piece": "condition previousAttackOppositeHighLow",
       "finishes": 1,
       "runnableAfter": 55
     },
     {
-      "piece": "resolver moveSourceAfterCombat",
+      "piece": "resolver postReactionChangeOrder",
       "finishes": 1,
       "runnableAfter": 56
     },
     {
-      "piece": "resolver clarificationRevealFork",
+      "piece": "condition lastThreeAttackZonesDistinct",
       "finishes": 1,
       "runnableAfter": 57
     },
     {
-      "piece": "resolver reverseCharacterContribution",
+      "piece": "resolver millAndCountTypes",
       "finishes": 1,
       "runnableAfter": 58
     },
     {
-      "piece": "resolver closeAttackWindow",
+      "piece": "resolver threeZoneStrikeSchedule",
       "finishes": 1,
       "runnableAfter": 59
     },
     {
-      "piece": "resolver exchangeDeckTopAndHand",
+      "piece": "resolver replaceArmorZones",
       "finishes": 1,
       "runnableAfter": 60
     },
     {
-      "piece": "condition defenderSpentTempoOnThisStrike",
+      "piece": "resolver removeOneChosenStatus",
       "finishes": 1,
       "runnableAfter": 61
     },
     {
-      "piece": "condition previousAttackOppositeHighLow",
+      "piece": "condition targetBlockedEarlierAttackSinceOwnHide",
       "finishes": 1,
       "runnableAfter": 62
     },
     {
-      "piece": "resolver postReactionChangeOrder",
+      "piece": "procedure ignoreGuardComponent",
       "finishes": 1,
       "runnableAfter": 63
     },
     {
-      "piece": "condition lastThreeAttackZonesDistinct",
+      "piece": "condition targetTempoUsed",
       "finishes": 1,
       "runnableAfter": 64
     },
     {
-      "piece": "resolver millAndCountTypes",
+      "piece": "procedure revealAndDiscardRecordedDefenderHandCard",
       "finishes": 1,
       "runnableAfter": 65
     },
     {
-      "piece": "resolver threeZoneStrikeSchedule",
+      "piece": "condition targetControllerInitiateBegunThisRound",
       "finishes": 1,
       "runnableAfter": 66
     },
     {
-      "piece": "resolver replaceArmorZones",
+      "piece": "procedure preventNextVoluntaryInitiateTagByRecordedFighter",
       "finishes": 1,
       "runnableAfter": 67
     },
     {
-      "piece": "resolver removeOneChosenStatus",
+      "piece": "condition previousBossAttackDeclaredZoneThisBossTurn",
       "finishes": 1,
       "runnableAfter": 68
     },
     {
-      "piece": "applyStatus option optional",
+      "piece": "procedure directHPToOtherActivePlayerFighters",
       "finishes": 1,
       "runnableAfter": 69
     },
     {
-      "piece": "condition targetBlockedEarlierAttackSinceOwnHide",
+      "piece": "procedure drawForRecordedDefendingController",
       "finishes": 1,
       "runnableAfter": 70
     },
     {
-      "piece": "procedure ignoreGuardComponent",
+      "piece": "resolver coffeeDebt",
       "finishes": 1,
       "runnableAfter": 71
     }
@@ -2905,7 +2905,6 @@
       "status": "blocked",
       "blockers": [
         "discard option rememberAs",
-        "duration afterCombat",
         "resolver paidCardPrintedAttackBonus"
       ],
       "needs": {
@@ -3048,8 +3047,7 @@
       "type": "Attack",
       "status": "blocked",
       "blockers": [
-        "destroyJunk option requireExact, rememberAs",
-        "duration afterCombat"
+        "destroyJunk option requireExact, rememberAs"
       ],
       "needs": {
         "triggers": [
@@ -3248,7 +3246,7 @@
       "status": "blocked",
       "blockers": [
         "cost gainFocus",
-        "duration afterCombat",
+        "duration afterCombat on gainFocus self",
         "gainFocus option refundOnly",
         "gainFocus option requireAvailable, isPayment"
       ],
@@ -3951,10 +3949,8 @@
       "catalogId": "DDB-ATK-PPR-002",
       "name": "Cold Storage Kick",
       "type": "Attack",
-      "status": "blocked",
-      "blockers": [
-        "applyStatus option optional"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve"
@@ -4132,10 +4128,8 @@
       "catalogId": "DDB-ATK-PPR-008",
       "name": "Overnight Delivery Kick",
       "type": "Attack",
-      "status": "blocked",
-      "blockers": [
-        "duration afterCombat"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onHit"
@@ -7722,10 +7716,8 @@
       "catalogId": "DDB-CON-CORE-020",
       "name": "Fine-Print Fortune Cookie",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "inspect option chooseTop"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
@@ -9676,7 +9668,6 @@
       "type": "Armor",
       "status": "blocked",
       "blockers": [
-        "discard option cardType",
         "eligibility currentFighterBlockedIncomingMidStrikeThisRound"
       ],
       "needs": {
@@ -10144,7 +10135,7 @@
       "type": "Armor",
       "status": "blocked",
       "blockers": [
-        "bottomDeck option choice, mustStillExist, replacesNormalDiscard",
+        "bottomDeck option mustStillExist, replacesNormalDiscard",
         "bottomDeck origin boundResolvingAttack",
         "condition allStrikesBlocked",
         "condition attackTag (target)",
@@ -10834,7 +10825,7 @@
       "type": "Armor",
       "status": "blocked",
       "blockers": [
-        "bottomDeck option choice, excludeBoundResolvedCard",
+        "bottomDeck option excludeBoundResolvedCard",
         "condition playedFromHand",
         "condition resolvedFunctionMatchesBinding",
         "exhaustSource option requireReady",
@@ -10986,7 +10977,6 @@
       "type": "Armor",
       "status": "blocked",
       "blockers": [
-        "bottomDeck option choice",
         "condition playedDefense",
         "exhaustSource option requireReady",
         "native effect core.moveCard",
@@ -11098,7 +11088,6 @@
       "type": "Armor",
       "status": "blocked",
       "blockers": [
-        "bottomDeck option choice",
         "condition playedDefenseBlocked",
         "exhaustSource option requireReady",
         "heal option cap, noInkBlotInteraction",
@@ -16128,8 +16117,8 @@
       "blockers": [
         "condition actualJunkDestroyed",
         "condition locationEvent",
+        "inspect chooseTop shape",
         "inspect from ownDeckTop",
-        "inspect option chooseTop",
         "resolver location.v3.forEachPlayer",
         "resolver location.v3.optionalCycle"
       ],
@@ -17113,7 +17102,6 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "bottomDeck option cardType, choice",
         "handler paperfu.moveSelectedCard",
         "optionalCostedUse option paymentExcludesEventCard, validateTargetsBeforePayment"
       ],
@@ -17311,7 +17299,6 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "bottomDeck option choice",
         "inspect option origin, handler, select"
       ],
       "needs": {
@@ -17472,7 +17459,6 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "bottomDeck option choice",
         "handler paperfu.moveSelectedCard"
       ],
       "needs": {
@@ -17623,7 +17609,6 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "bottomDeck option cardType, choice",
         "eligibility ownLegalDefenseIncomingHighOrMid",
         "handler paperfu.guardFromPaidPrintedFocus",
         "window onDefenseDeclared"
@@ -17712,10 +17697,8 @@
       "catalogId": "DDB-WPN-CORE-025",
       "name": "Frozen Burrito",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "heal option cappedAtMaxHP, revive"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -17741,7 +17724,6 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "bottomDeck option cardType, choice",
         "eligibility hasSinglePrintedZoneAttackToPay",
         "handler paperfu.zoneFromPaidCard"
       ],
@@ -17796,7 +17778,7 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "discard option cardType, rememberAs",
+        "discard option rememberAs",
         "handler paperfu.afterNextAttackFirstStrikeThisYell",
         "handler paperfu.moveSelectedCard"
       ],
@@ -17861,8 +17843,7 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "applyStatus Stapled without a printed zone",
-        "bottomDeck option cardType, choice"
+        "applyStatus Stapled without a printed zone"
       ],
       "needs": {
         "triggers": [
@@ -18201,7 +18182,6 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "bottomDeck option cardType, choice",
         "handler paperfu.ignoreGuardComponent",
         "window ownYellDeclarationBeforeReactions"
       ],
@@ -18378,7 +18358,6 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "bottomDeck option cardType, choice",
         "eligibility firstOwnActualAttackCardThisYell",
         "window ownYellDeclarationBeforeReactions"
       ],
@@ -18535,7 +18514,6 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "discard option cardType",
         "eligibility ownLowAttackDeclared",
         "window ownYellDeclarationBeforeReactions"
       ],
@@ -18568,7 +18546,6 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "discard option cardType",
         "eligibility playedDefenseBlockedAndAttackerLaminateApplicationLegal"
       ],
       "needs": {
@@ -18719,7 +18696,6 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "bottomDeck option cardType, choice",
         "inspect option origin, handler, select, rest"
       ],
       "needs": {
@@ -18746,10 +18722,8 @@
       "catalogId": "DDB-WPN-CORE-059",
       "name": "Tactical Baguette",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "bottomDeck option choice"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -18776,10 +18750,8 @@
       "catalogId": "DDB-WPN-CORE-060",
       "name": "Capped Letter Opener",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "bottomDeck option cardType, choice"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -18806,10 +18778,8 @@
       "catalogId": "DDB-WPN-CORE-061",
       "name": "Stapler-Grip Tekko",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "discard option cardType"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onHit",
@@ -18839,7 +18809,6 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "bottomDeck option cardType, choice",
         "optionalCostedUse option beforeNormalReversalChoice"
       ],
       "needs": {
@@ -18904,7 +18873,7 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "discard option cardType, excludesEventCard",
+        "discard option excludesEventCard",
         "handler paperfu.moveSelectedCard",
         "handler paperfu.restrictRecordedCardPlay",
         "optionalCostedUse option validateTargetsBeforePayment"
@@ -19024,7 +18993,6 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "bottomDeck option choice",
         "eligibility ownStrikeActualHPLossEquals1AndSourceFighterConscious",
         "window ownYellAfterOwnHit"
       ],
@@ -19054,7 +19022,6 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "discard option cardType",
         "inspect option origin",
         "inspect remainder \"deckTopControllerOrder\"",
         "optionalCostedUse option snapshotBeforePayment"
@@ -19407,8 +19374,7 @@
       "status": "blocked",
       "blockers": [
         "duration nextAttackThisTurn",
-        "grantFlow option consumeOn, normalFlowLimit, drawAfterAttackResolve",
-        "removeStatus option preserveRemainingCounter"
+        "grantFlow option consumeOn, normalFlowLimit, drawAfterAttackResolve"
       ],
       "needs": {
         "triggers": [
@@ -19558,7 +19524,6 @@
       "status": "blocked",
       "blockers": [
         "condition preparedNextAttackFirstHit",
-        "duration nextAttackThisTurnFirstStrike",
         "duration thisTurnOnly",
         "limit period sourcePreparation"
       ],
@@ -19846,10 +19811,8 @@
       "catalogId": "DDB-CON-CORE-029",
       "name": "Kombucha",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "destroyJunk from hand,discard"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -20041,10 +20004,8 @@
       "catalogId": "DDB-CON-CORE-035",
       "name": "Solvent Muscle Ointment",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "removeStatus option cost"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -20248,10 +20209,8 @@
       "catalogId": "DDB-CON-CORE-042",
       "name": "Flambé Plum Wine",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "duration nextAttackThisTurnFirstStrike"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -20443,10 +20402,8 @@
       "catalogId": "DDB-CON-CORE-049",
       "name": "Smoke Bomb",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "duration boundPendingAttackFirstStrike"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -20648,8 +20605,7 @@
       "status": "blocked",
       "blockers": [
         "choice operation chooseMode",
-        "condition removedStackCount",
-        "duration nextAttackThisTurnFirstStrike"
+        "condition removedStackCount"
       ],
       "needs": {
         "triggers": [
@@ -20713,10 +20669,8 @@
       "catalogId": "DDB-CON-CORE-059",
       "name": "Water Balloon",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "removeStatus option preserveRemainingCounter"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -20785,7 +20739,7 @@
       "type": "Consumable",
       "status": "blocked",
       "blockers": [
-        "discard option cardType, prevalidateEquipment",
+        "discard option prevalidateEquipment",
         "repair option targetBinding, conditionScale, maximum, unbrokenOnly, equippedOnly, type, naturalWear"
       ],
       "needs": {

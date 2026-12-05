@@ -6,8 +6,8 @@
   29
  ],
  "tally": {
-  "not wired": 512,
-  "pass": 82
+  "not wired": 500,
+  "pass": 94
  },
  "cards": [
   {
@@ -43,7 +43,7 @@
    "plays": [
     8,
     8,
-    13
+    12
    ]
   },
   {
@@ -54,8 +54,8 @@
    "reason": "",
    "plays": [
     13,
-    13,
-    16
+    11,
+    18
    ]
   },
   {
@@ -65,8 +65,8 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
-    12,
+    9,
+    9,
     20
    ]
   },
@@ -86,7 +86,7 @@
    "reason": "",
    "plays": [
     9,
-    11,
+    9,
     14
    ]
   },
@@ -98,7 +98,7 @@
    "reason": "",
    "plays": [
     9,
-    10,
+    9,
     16
    ]
   },
@@ -111,7 +111,7 @@
    "plays": [
     8,
     8,
-    11
+    10
    ]
   },
   {
@@ -131,7 +131,7 @@
    "plays": [
     6,
     6,
-    9
+    10
    ]
   },
   {
@@ -185,9 +185,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
     9,
-    20
+    10,
+    16
    ]
   },
   {
@@ -221,9 +221,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
-    11,
-    21
+    13,
+    13,
+    17
    ]
   },
   {
@@ -251,7 +251,7 @@
    "plays": [
     9,
     9,
-    15
+    17
    ]
   },
   {
@@ -271,7 +271,7 @@
    "plays": [
     8,
     8,
-    11
+    12
    ]
   },
   {
@@ -323,7 +323,7 @@
    "plays": [
     6,
     6,
-    10
+    11
    ]
   },
   {
@@ -333,8 +333,8 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
-    10,
+    9,
+    9,
     14
    ]
   },
@@ -351,7 +351,7 @@
    "name": "Loading-Dock Lunge",
    "type": "Attack",
    "verdict": "not wired",
-   "reason": "discard option rememberAs; duration afterCombat; resolver paidCardPrintedAttackBonus",
+   "reason": "discard option rememberAs; resolver paidCardPrintedAttackBonus",
    "plays": []
   },
   {
@@ -391,7 +391,7 @@
    "name": "Severance Palm",
    "type": "Attack",
    "verdict": "not wired",
-   "reason": "destroyJunk option requireExact, rememberAs; duration afterCombat",
+   "reason": "destroyJunk option requireExact, rememberAs",
    "plays": []
   },
   {
@@ -433,9 +433,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    9,
+    11,
     10,
-    14
+    13
    ]
   },
   {
@@ -445,9 +445,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    15,
-    12,
-    24
+    14,
+    10,
+    23
    ]
   },
   {
@@ -455,7 +455,7 @@
    "name": "Refundable Elbow",
    "type": "Attack",
    "verdict": "not wired",
-   "reason": "cost gainFocus; duration afterCombat; gainFocus option refundOnly; gainFocus option requireAvailable, isPayment",
+   "reason": "cost gainFocus; duration afterCombat on gainFocus self; gainFocus option refundOnly; gainFocus option requireAvailable, isPayment",
    "plays": []
   },
   {
@@ -497,9 +497,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    7,
-    9,
-    11
+    8,
+    8,
+    12
    ]
   },
   {
@@ -533,7 +533,7 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    5,
+    6,
     5,
     7
    ]
@@ -562,8 +562,8 @@
    "reason": "",
    "plays": [
     8,
-    8,
-    13
+    9,
+    11
    ]
   },
   {
@@ -593,8 +593,8 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
     9,
+    10,
     16
    ]
   },
@@ -671,16 +671,20 @@
    "plays": [
     6,
     6,
-    9
+    8
    ]
   },
   {
    "catalogId": "DDB-ATK-PPR-002",
    "name": "Cold Storage Kick",
    "type": "Attack",
-   "verdict": "not wired",
-   "reason": "applyStatus option optional",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    8,
+    9,
+    13
+   ]
   },
   {
    "catalogId": "DDB-ATK-PPR-003",
@@ -689,8 +693,8 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
-    10,
+    12,
+    9,
     14
    ]
   },
@@ -709,9 +713,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    12,
     9,
-    10,
-    15
+    14
    ]
   },
   {
@@ -734,9 +738,13 @@
    "catalogId": "DDB-ATK-PPR-008",
    "name": "Overnight Delivery Kick",
    "type": "Attack",
-   "verdict": "not wired",
-   "reason": "duration afterCombat",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    8,
+    8,
+    12
+   ]
   },
   {
    "catalogId": "DDB-ATK-PPR-009",
@@ -745,9 +753,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    12,
-    10,
-    13
+    14,
+    8,
+    16
    ]
   },
   {
@@ -757,8 +765,8 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
-    10,
+    9,
+    9,
     14
    ]
   },
@@ -1630,9 +1638,13 @@
    "catalogId": "DDB-CON-CORE-020",
    "name": "Fine-Print Fortune Cookie",
    "type": "Consumable",
-   "verdict": "not wired",
-   "reason": "inspect option chooseTop",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    13,
+    13,
+    13
+   ]
   },
   {
    "catalogId": "DDB-CON-CORE-045",
@@ -1649,9 +1661,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    12,
+    9,
     8,
-    14
+    15
    ]
   },
   {
@@ -1670,7 +1682,7 @@
    "reason": "",
    "plays": [
     8,
-    9,
+    8,
     8
    ]
   },
@@ -1682,8 +1694,8 @@
    "reason": "",
    "plays": [
     8,
-    8,
-    11
+    10,
+    8
    ]
   },
   {
@@ -1701,9 +1713,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
-    9,
-    11
+    8,
+    8,
+    8
    ]
   },
   {
@@ -1714,7 +1726,7 @@
    "reason": "",
    "plays": [
     8,
-    8,
+    10,
     10
    ]
   },
@@ -1725,9 +1737,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    10,
     8,
-    8,
-    9
+    8
    ]
   },
   {
@@ -1737,7 +1749,7 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    13,
+    12,
     12,
     15
    ]
@@ -1909,9 +1921,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    7,
-    9,
-    38
+    6,
+    6,
+    22
    ]
   },
   {
@@ -1945,9 +1957,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
-    9,
-    10
+    6,
+    6,
+    19
    ]
   },
   {
@@ -2013,9 +2025,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    8,
-    8,
-    31
+    5,
+    9,
+    24
    ]
   },
   {
@@ -2089,9 +2101,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
-    9,
-    10
+    8,
+    6,
+    17
    ]
   },
   {
@@ -2259,7 +2271,7 @@
    "name": "Chest Protector",
    "type": "Armor",
    "verdict": "not wired",
-   "reason": "discard option cardType; eligibility currentFighterBlockedIncomingMidStrikeThisRound",
+   "reason": "eligibility currentFighterBlockedIncomingMidStrikeThisRound",
    "plays": []
   },
   {
@@ -2379,7 +2391,7 @@
    "name": "Knee Pads",
    "type": "Armor",
    "verdict": "not wired",
-   "reason": "bottomDeck option choice, mustStillExist, replacesNormalDiscard; bottomDeck origin boundResolvingAttack; condition allStrikesBlocked; condition attackTag (target); condition boundAttackMovable; exhaustSource option requireReady; native effect core.moveCard; native effect equipment.exhaust; window afterOwnFullAttackBeforeNormalDiscard",
+   "reason": "bottomDeck option mustStillExist, replacesNormalDiscard; bottomDeck origin boundResolvingAttack; condition allStrikesBlocked; condition attackTag (target); condition boundAttackMovable; exhaustSource option requireReady; native effect core.moveCard; native effect equipment.exhaust; window afterOwnFullAttackBeforeNormalDiscard",
    "plays": []
   },
   {
@@ -2447,7 +2459,7 @@
    "plays": [
     12,
     11,
-    15
+    13
    ]
   },
   {
@@ -2535,7 +2547,7 @@
    "name": "Three-Ring Binder Cuirass",
    "type": "Armor",
    "verdict": "not wired",
-   "reason": "bottomDeck option choice, excludeBoundResolvedCard; condition playedFromHand; condition resolvedFunctionMatchesBinding; exhaustSource option requireReady; native effect core.moveCard; native effect equipment.exhaust; resolver v3.chooseCardFunction; window ownYellAfterBoundCardFullyResolves",
+   "reason": "bottomDeck option excludeBoundResolvedCard; condition playedFromHand; condition resolvedFunctionMatchesBinding; exhaustSource option requireReady; native effect core.moveCard; native effect equipment.exhaust; resolver v3.chooseCardFunction; window ownYellAfterBoundCardFullyResolves",
    "plays": []
   },
   {
@@ -2567,7 +2579,7 @@
    "name": "Yoga Mat Cape",
    "type": "Armor",
    "verdict": "not wired",
-   "reason": "bottomDeck option choice; condition playedDefense; exhaustSource option requireReady; native effect core.moveCard; native effect equipment.exhaust; native effect equipment.modifyDefenseContribution; resolver v3.armorContribution; window afterIncomingStrikeBlockedWithoutPlayedDefense",
+   "reason": "condition playedDefense; exhaustSource option requireReady; native effect core.moveCard; native effect equipment.exhaust; native effect equipment.modifyDefenseContribution; resolver v3.armorContribution; window afterIncomingStrikeBlockedWithoutPlayedDefense",
    "plays": []
   },
   {
@@ -2585,7 +2597,7 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
+    8,
     8,
     8
    ]
@@ -2595,7 +2607,7 @@
    "name": "Expense Report Buckler",
    "type": "Armor",
    "verdict": "not wired",
-   "reason": "bottomDeck option choice; condition playedDefenseBlocked; exhaustSource option requireReady; heal option cap, noInkBlotInteraction; native effect core.moveCard; native effect equipment.exhaust; window afterLegalDefenseBlockBeforeNormalReversalChoice",
+   "reason": "condition playedDefenseBlocked; exhaustSource option requireReady; heal option cap, noInkBlotInteraction; native effect core.moveCard; native effect equipment.exhaust; window afterLegalDefenseBlockBeforeNormalReversalChoice",
    "plays": []
   },
   {
@@ -2837,9 +2849,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    12,
-    12,
-    19
+    16,
+    8,
+    24
    ]
   },
   {
@@ -2849,9 +2861,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    16,
-    15,
-    35
+    14,
+    13,
+    23
    ]
   },
   {
@@ -2861,9 +2873,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    16,
-    19,
-    49
+    17,
+    21,
+    22
    ]
   },
   {
@@ -2930,8 +2942,8 @@
    "reason": "",
    "plays": [
     16,
-    14,
-    25
+    11,
+    32
    ]
   },
   {
@@ -2941,9 +2953,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
+    7,
     8,
-    13
+    10
    ]
   },
   {
@@ -2977,9 +2989,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    19,
     18,
-    23,
-    48
+    42
    ]
   },
   {
@@ -2998,8 +3010,8 @@
    "reason": "",
    "plays": [
     17,
-    9,
-    27
+    8,
+    21
    ]
   },
   {
@@ -3025,9 +3037,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
-    9,
-    23
+    13,
+    10,
+    20
    ]
   },
   {
@@ -3037,9 +3049,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    19,
     20,
-    45
+    18,
+    27
    ]
   },
   {
@@ -3057,9 +3069,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
-    15,
-    13
+    17,
+    12,
+    7
    ]
   },
   {
@@ -3077,9 +3089,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    18,
     24,
-    59
+    22,
+    42
    ]
   },
   {
@@ -3121,9 +3133,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    21,
+    29,
     19,
-    37
+    27
    ]
   },
   {
@@ -3181,9 +3193,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    14,
-    14,
-    31
+    15,
+    15,
+    21
    ]
   },
   {
@@ -3209,9 +3221,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    20,
-    18,
-    36
+    15,
+    17,
+    27
    ]
   },
   {
@@ -3237,9 +3249,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    18,
-    23,
-    51
+    17,
+    16,
+    85
    ]
   },
   {
@@ -3265,9 +3277,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    12,
     8,
-    8,
-    64
+    17
    ]
   },
   {
@@ -3277,9 +3289,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    16,
-    16,
-    47
+    11,
+    10,
+    25
    ]
   },
   {
@@ -3289,9 +3301,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    16,
-    13,
-    21
+    14,
+    14,
+    23
    ]
   },
   {
@@ -3309,8 +3321,8 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    14,
-    17,
+    16,
+    16,
     32
    ]
   },
@@ -3351,11 +3363,12 @@
    "name": "Three-Receipt Rhythm",
    "type": "Kata",
    "verdict": "pass",
-   "reason": "",
+   "reason": "its conditions came up in 1 of 4 matches",
    "plays": [
-    3,
-    1,
-    10
+    0,
+    0,
+    0,
+    1
    ]
   },
   {
@@ -3405,9 +3418,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    14,
-    10,
-    31
+    11,
+    9,
+    26
    ]
   },
   {
@@ -3433,9 +3446,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    13,
-    14,
-    34
+    12,
+    11,
+    19
    ]
   },
   {
@@ -3883,7 +3896,7 @@
    "name": "Archive Basement",
    "type": "Location",
    "verdict": "not wired",
-   "reason": "condition actualJunkDestroyed; condition locationEvent; inspect from ownDeckTop; inspect option chooseTop; resolver location.v3.forEachPlayer; resolver location.v3.optionalCycle",
+   "reason": "condition actualJunkDestroyed; condition locationEvent; inspect chooseTop shape; inspect from ownDeckTop; resolver location.v3.forEachPlayer; resolver location.v3.optionalCycle",
    "plays": []
   },
   {
@@ -4029,9 +4042,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    14,
-    11,
-    41
+    12,
+    13,
+    32
    ]
   },
   {
@@ -4047,7 +4060,7 @@
    "name": "Binder-Ring Knuckles",
    "type": "Weapon",
    "verdict": "not wired",
-   "reason": "bottomDeck option cardType, choice; handler paperfu.moveSelectedCard; optionalCostedUse option paymentExcludesEventCard, validateTargetsBeforePayment",
+   "reason": "handler paperfu.moveSelectedCard; optionalCostedUse option paymentExcludesEventCard, validateTargetsBeforePayment",
    "plays": []
   },
   {
@@ -4057,9 +4070,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    13,
-    8,
-    42
+    9,
+    14,
+    33
    ]
   },
   {
@@ -4093,9 +4106,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    12,
-    10,
-    29
+    9,
+    9,
+    27
    ]
   },
   {
@@ -4111,7 +4124,7 @@
    "name": "Letter-Sorter Saber",
    "type": "Weapon",
    "verdict": "not wired",
-   "reason": "bottomDeck option choice; inspect option origin, handler, select",
+   "reason": "inspect option origin, handler, select",
    "plays": []
   },
   {
@@ -4151,7 +4164,7 @@
    "name": "Inbox Snow-Shovel Paddle",
    "type": "Weapon",
    "verdict": "not wired",
-   "reason": "bottomDeck option choice; handler paperfu.moveSelectedCard",
+   "reason": "handler paperfu.moveSelectedCard",
    "plays": []
   },
   {
@@ -4191,7 +4204,7 @@
    "name": "Folding Payroll Fan",
    "type": "Weapon",
    "verdict": "not wired",
-   "reason": "bottomDeck option cardType, choice; eligibility ownLegalDefenseIncomingHighOrMid; handler paperfu.guardFromPaidPrintedFocus; window onDefenseDeclared",
+   "reason": "eligibility ownLegalDefenseIncomingHighOrMid; handler paperfu.guardFromPaidPrintedFocus; window onDefenseDeclared",
    "plays": []
   },
   {
@@ -4214,16 +4227,20 @@
    "catalogId": "DDB-WPN-CORE-025",
    "name": "Frozen Burrito",
    "type": "Weapon",
-   "verdict": "not wired",
-   "reason": "heal option cappedAtMaxHP, revive",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    20,
+    15,
+    53
+   ]
   },
   {
    "catalogId": "DDB-WPN-CORE-026",
    "name": "Giant Foam Finger",
    "type": "Weapon",
    "verdict": "not wired",
-   "reason": "bottomDeck option cardType, choice; eligibility hasSinglePrintedZoneAttackToPay; handler paperfu.zoneFromPaidCard",
+   "reason": "eligibility hasSinglePrintedZoneAttackToPay; handler paperfu.zoneFromPaidCard",
    "plays": []
   },
   {
@@ -4239,7 +4256,7 @@
    "name": "Grandma's Wooden Spoon",
    "type": "Weapon",
    "verdict": "not wired",
-   "reason": "discard option cardType, rememberAs; handler paperfu.afterNextAttackFirstStrikeThisYell; handler paperfu.moveSelectedCard",
+   "reason": "discard option rememberAs; handler paperfu.afterNextAttackFirstStrikeThisYell; handler paperfu.moveSelectedCard",
    "plays": []
   },
   {
@@ -4255,7 +4272,7 @@
    "name": "Coat-Hook Swords",
    "type": "Weapon",
    "verdict": "not wired",
-   "reason": "applyStatus Stapled without a printed zone; bottomDeck option cardType, choice",
+   "reason": "applyStatus Stapled without a printed zone",
    "plays": []
   },
   {
@@ -4337,9 +4354,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    14,
+    10,
     9,
-    40
+    28
    ]
   },
   {
@@ -4347,7 +4364,7 @@
    "name": "Suspended Desk Pendulum",
    "type": "Weapon",
    "verdict": "not wired",
-   "reason": "bottomDeck option cardType, choice; handler paperfu.ignoreGuardComponent; window ownYellDeclarationBeforeReactions",
+   "reason": "handler paperfu.ignoreGuardComponent; window ownYellDeclarationBeforeReactions",
    "plays": []
   },
   {
@@ -4395,7 +4412,7 @@
    "name": "Pocket Mechanical Pencil",
    "type": "Weapon",
    "verdict": "not wired",
-   "reason": "bottomDeck option cardType, choice; eligibility firstOwnActualAttackCardThisYell; window ownYellDeclarationBeforeReactions",
+   "reason": "eligibility firstOwnActualAttackCardThisYell; window ownYellDeclarationBeforeReactions",
    "plays": []
   },
   {
@@ -4405,9 +4422,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    14,
-    8,
-    47
+    10,
+    9,
+    33
    ]
   },
   {
@@ -4439,7 +4456,7 @@
    "name": "Charging-Cable Rope Dart",
    "type": "Weapon",
    "verdict": "not wired",
-   "reason": "discard option cardType; eligibility ownLowAttackDeclared; window ownYellDeclarationBeforeReactions",
+   "reason": "eligibility ownLowAttackDeclared; window ownYellDeclarationBeforeReactions",
    "plays": []
   },
   {
@@ -4447,7 +4464,7 @@
    "name": "Binder-Clip Trident",
    "type": "Weapon",
    "verdict": "not wired",
-   "reason": "discard option cardType; eligibility playedDefenseBlockedAndAttackerLaminateApplicationLegal",
+   "reason": "eligibility playedDefenseBlockedAndAttackerLaminateApplicationLegal",
    "plays": []
   },
   {
@@ -4487,39 +4504,51 @@
    "name": "Staff of Questionable Lineage",
    "type": "Weapon",
    "verdict": "not wired",
-   "reason": "bottomDeck option cardType, choice; inspect option origin, handler, select, rest",
+   "reason": "inspect option origin, handler, select, rest",
    "plays": []
   },
   {
    "catalogId": "DDB-WPN-CORE-059",
    "name": "Tactical Baguette",
    "type": "Weapon",
-   "verdict": "not wired",
-   "reason": "bottomDeck option choice",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    21,
+    19,
+    69
+   ]
   },
   {
    "catalogId": "DDB-WPN-CORE-060",
    "name": "Capped Letter Opener",
    "type": "Weapon",
-   "verdict": "not wired",
-   "reason": "bottomDeck option cardType, choice",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    12,
+    9,
+    32
+   ]
   },
   {
    "catalogId": "DDB-WPN-CORE-061",
    "name": "Stapler-Grip Tekko",
    "type": "Weapon",
-   "verdict": "not wired",
-   "reason": "discard option cardType",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    8,
+    13,
+    28
+   ]
   },
   {
    "catalogId": "DDB-WPN-CORE-062",
    "name": "Stapler-Handle Tonfa",
    "type": "Weapon",
    "verdict": "not wired",
-   "reason": "bottomDeck option cardType, choice; optionalCostedUse option beforeNormalReversalChoice",
+   "reason": "optionalCostedUse option beforeNormalReversalChoice",
    "plays": []
   },
   {
@@ -4535,7 +4564,7 @@
    "name": "Retractable Lanyard Whip",
    "type": "Weapon",
    "verdict": "not wired",
-   "reason": "discard option cardType, excludesEventCard; handler paperfu.moveSelectedCard; handler paperfu.restrictRecordedCardPlay; optionalCostedUse option validateTargetsBeforePayment",
+   "reason": "discard option excludesEventCard; handler paperfu.moveSelectedCard; handler paperfu.restrictRecordedCardPlay; optionalCostedUse option validateTargetsBeforePayment",
    "plays": []
   },
   {
@@ -4561,9 +4590,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    13,
-    8,
-    39
+    11,
+    10,
+    29
    ]
   },
   {
@@ -4571,7 +4600,7 @@
    "name": "Petty Cash Letter Opener",
    "type": "Weapon",
    "verdict": "not wired",
-   "reason": "bottomDeck option choice; eligibility ownStrikeActualHPLossEquals1AndSourceFighterConscious; window ownYellAfterOwnHit",
+   "reason": "eligibility ownStrikeActualHPLossEquals1AndSourceFighterConscious; window ownYellAfterOwnHit",
    "plays": []
   },
   {
@@ -4579,7 +4608,7 @@
    "name": "Red Pen",
    "type": "Weapon",
    "verdict": "not wired",
-   "reason": "discard option cardType; inspect option origin; inspect remainder \"deckTopControllerOrder\"; optionalCostedUse option snapshotBeforePayment",
+   "reason": "inspect option origin; inspect remainder \"deckTopControllerOrder\"; optionalCostedUse option snapshotBeforePayment",
    "plays": []
   },
   {
@@ -4589,8 +4618,8 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    9,
     8,
+    10,
     8
    ]
   },
@@ -4603,7 +4632,7 @@
    "plays": [
     8,
     8,
-    8
+    10
    ]
   },
   {
@@ -4622,8 +4651,8 @@
    "reason": "",
    "plays": [
     13,
-    13,
-    15
+    8,
+    13
    ]
   },
   {
@@ -4695,7 +4724,7 @@
    "name": "Electrolyte Popsicle",
    "type": "Consumable",
    "verdict": "not wired",
-   "reason": "duration nextAttackThisTurn; grantFlow option consumeOn, normalFlowLimit, drawAfterAttackResolve; removeStatus option preserveRemainingCounter",
+   "reason": "duration nextAttackThisTurn; grantFlow option consumeOn, normalFlowLimit, drawAfterAttackResolve",
    "plays": []
   },
   {
@@ -4713,7 +4742,7 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
+    8,
     8,
     8
    ]
@@ -4734,8 +4763,8 @@
    "reason": "",
    "plays": [
     11,
-    14,
-    13
+    12,
+    12
    ]
   },
   {
@@ -4743,7 +4772,7 @@
    "name": "Expired Protein Shake",
    "type": "Consumable",
    "verdict": "not wired",
-   "reason": "condition preparedNextAttackFirstHit; duration nextAttackThisTurnFirstStrike; duration thisTurnOnly; limit period sourcePreparation",
+   "reason": "condition preparedNextAttackFirstHit; duration thisTurnOnly; limit period sourcePreparation",
    "plays": []
   },
   {
@@ -4777,9 +4806,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
-    10,
-    10
+    5,
+    3,
+    5
    ]
   },
   {
@@ -4806,8 +4835,8 @@
    "reason": "",
    "plays": [
     10,
-    9,
-    10
+    8,
+    8
    ]
   },
   {
@@ -4819,16 +4848,20 @@
    "plays": [
     8,
     8,
-    10
+    8
    ]
   },
   {
    "catalogId": "DDB-CON-CORE-029",
    "name": "Kombucha",
    "type": "Consumable",
-   "verdict": "not wired",
-   "reason": "destroyJunk from hand,discard",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    5,
+    5,
+    5
+   ]
   },
   {
    "catalogId": "DDB-CON-CORE-030",
@@ -4846,8 +4879,8 @@
    "reason": "",
    "plays": [
     8,
-    8,
-    8
+    10,
+    10
    ]
   },
   {
@@ -4873,7 +4906,7 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    8,
+    11,
     8,
     8
    ]
@@ -4882,9 +4915,13 @@
    "catalogId": "DDB-CON-CORE-035",
    "name": "Solvent Muscle Ointment",
    "type": "Consumable",
-   "verdict": "not wired",
-   "reason": "removeStatus option cost",
-   "plays": []
+   "verdict": "pass",
+   "reason": "its conditions came up in 1 of 3 matches",
+   "plays": [
+    0,
+    1,
+    0
+   ]
   },
   {
    "catalogId": "DDB-CON-CORE-036",
@@ -4909,9 +4946,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
     8,
-    8
+    8,
+    10
    ]
   },
   {
@@ -4923,7 +4960,7 @@
    "plays": [
     8,
     8,
-    10
+    8
    ]
   },
   {
@@ -4950,9 +4987,13 @@
    "catalogId": "DDB-CON-CORE-042",
    "name": "Flambé Plum Wine",
    "type": "Consumable",
-   "verdict": "not wired",
-   "reason": "duration nextAttackThisTurnFirstStrike",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    9,
+    8,
+    8
+   ]
   },
   {
    "catalogId": "DDB-CON-CORE-043",
@@ -4998,9 +5039,13 @@
    "catalogId": "DDB-CON-CORE-049",
    "name": "Smoke Bomb",
    "type": "Consumable",
-   "verdict": "not wired",
-   "reason": "duration boundPendingAttackFirstStrike",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    10,
+    8,
+    12
+   ]
   },
   {
    "catalogId": "DDB-CON-CORE-051",
@@ -5047,7 +5092,7 @@
    "name": "Tiger Balm",
    "type": "Consumable",
    "verdict": "not wired",
-   "reason": "choice operation chooseMode; condition removedStackCount; duration nextAttackThisTurnFirstStrike",
+   "reason": "choice operation chooseMode; condition removedStackCount",
    "plays": []
   },
   {
@@ -5062,9 +5107,13 @@
    "catalogId": "DDB-CON-CORE-059",
    "name": "Water Balloon",
    "type": "Consumable",
-   "verdict": "not wired",
-   "reason": "removeStatus option preserveRemainingCounter",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    8,
+    8,
+    10
+   ]
   },
   {
    "catalogId": "DDB-CON-CORE-060",
@@ -5079,7 +5128,7 @@
    "name": "Weighted Vest",
    "type": "Consumable",
    "verdict": "not wired",
-   "reason": "discard option cardType, prevalidateEquipment; repair option targetBinding, conditionScale, maximum, unbrokenOnly, equippedOnly, type, naturalWear",
+   "reason": "discard option prevalidateEquipment; repair option targetBinding, conditionScale, maximum, unbrokenOnly, equippedOnly, type, naturalWear",
    "plays": []
   },
   {

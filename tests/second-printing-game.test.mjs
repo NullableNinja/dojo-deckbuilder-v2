@@ -494,3 +494,60 @@ test("Phase 4 wave 5: Do-Not-Disturb Teep cuts deeper against an armed target; P
   play(game, give(game, me.id, "DDB-CON-CORE-039"));
   assert.equal(game.statusStacks(me, "Denied"), 1, "no Attacks yet this turn: Denied");
 });
+
+// ---------- Phase 4 wave 6: durations, costs printed as "X: Y", optional statuses, look-and-keep-one ----------
+
+test("Phase 4 wave 6: Plum Wine's +2 waits for the next Attack this turn, and is gone at the Hide if unused", () => {
+  const game = newGame(31);
+  const me = toYell(game);
+  play(game, give(game, me.id, "DDB-CON-CORE-042"));
+  assert.equal(me.nextAttackPower, 2);
+  game.hide(me);
+  assert.equal(me.nextAttackPower, 0, "unused this turn: gone");
+  const used = newGame(32);
+  const attacker = toYell(used);
+  play(used, give(used, attacker.id, "DDB-CON-CORE-042"));
+  attack(used, give(used, attacker.id, "DDB-STA-CORE-003"));
+  assert.equal(attacker.nextAttackPower, 0, "the Attack used it");
+  assert.equal(used.sp().turnBound[attacker.id], 0);
+});
+
+test("Phase 4 wave 6: a cost printed as 'X: Y' must be payable to play the card (Kombucha needs a Junk)", () => {
+  const game = newGame(33);
+  const me = toYell(game);
+  me.deck.push(...me.hand.splice(0)); me.discard.splice(0);
+  const kombucha = give(game, me.id, "DDB-CON-CORE-029");
+  assert.ok(!game.canPlayCard(me, kombucha), "no Junk anywhere: not playable");
+  const junk = game.cardInstance(data.cards.find((card) => card.tags?.includes("Junk") || card.subtype === "Junk"));
+  me.discard.push(junk);
+  assert.ok(game.canPlayCard(me, kombucha), "a Junk in the discard pays for it");
+  play(game, kombucha);
+  assert.ok(!me.discard.includes(junk), "the Junk was destroyed");
+});
+
+test("Phase 4 wave 6: Fortune Cookie keeps exactly one of the top two on top; the other goes to the bottom", () => {
+  const game = newGame(34);
+  const me = toYell(game);
+  const [second, first] = me.deck.slice(-2);
+  const cookie = give(game, me.id, "DDB-CON-CORE-020");
+  assert.ok(game.applyAction({ type: "play-card", playerId: me.id, cardId: cookie.instanceId }));
+  answerAll(game, (pending) => pending.options.some((option) => option.id === second.instanceId) ? second.instanceId : undefined);
+  assert.equal(me.deck.at(-1), second, "the chosen card is back on top");
+  assert.equal(me.deck[0], first, "the other is at the bottom");
+});
+
+test("Phase 4 wave 6: an activation is offered only when it would do something (Frozen Burrito: own Yell only)", () => {
+  const game = newGame(35);
+  const me = toYell(game);
+  const burrito = game.cardInstance(data.byId.get("DDB-WPN-CORE-025"));
+  me.equipment.push(burrito);
+  const offered = () => game.getLegalActions(me.id).some((action) => action.type === "activate-equipment" && action.cardId === burrito.instanceId);
+  assert.ok(offered(), "offered in your Yell");
+  assert.ok(game.applyAction({ type: "pass", playerId: me.id }));
+  assert.equal(game.phase, "Ascend");
+  assert.ok(!offered(), "not outside your Yell");
+  const opponent = game.players[1 - me.id];
+  const theirs = game.cardInstance(data.byId.get("DDB-WPN-CORE-025"));
+  opponent.equipment.push(theirs);
+  assert.ok(!game.activationUsable(opponent, theirs), "never on someone else's turn");
+});

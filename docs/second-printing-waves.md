@@ -17,6 +17,12 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   cap, and "an Attack Hit this fighter since your last Hide" (recorded by the game, cleared at that player's Hide).
   It also fixed "once per action" limits so two printed effects with the same trigger and action each get their own
   use (Do-Not-Disturb Teep's second Paper Cut): 88 cards.
+  Wave 6 (2026-12-05): "your next Attack this turn" (gone at your Hide if unused), a Reaction's change to the Attack
+  it answers, "draw after combat", Junk destroyed from hand or discard, discards and bottom-decks of a printed card
+  type, optional statuses ("you may apply"), "put 1 back on top and the rest on the bottom", "remove X: Y", heal
+  that cannot revive. Costs printed as "X: Y" must be payable for the card to be played, and an equipped card's
+  activation is offered only when it would do something (Frozen Burrito looped the computer at Initiate): 100 cards.
+  Trials give a card that needs circumstances up to six more seeded matches before calling it never played.
   Every dealt card passes its trial.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock

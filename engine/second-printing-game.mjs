@@ -14,7 +14,7 @@
 import { Game } from "./core.mjs";
 import { attackPower, focus } from "./bots.mjs";
 import { applyStatus, attackPlayed, beginTurn, characterDefenseDelta, createStatusLedger, hideExpiry, honorTick, printedFocusGain, removeStatus, speedDelta, stacksOf, stapledZone, statusName, statusRules, statusesOf, strikeDamage } from "./status-service.mjs";
-import { choiceOptions, conditionsPass, inspectProgram, PENDING, preflightPasses, resume, runOps, runTrigger } from "./effect-program.mjs";
+import { activationUsable, choiceOptions, conditionsPass, inspectProgram, PENDING, preflightPasses, resume, runOps, runTrigger } from "./effect-program.mjs";
 import { createDurabilityState, settleDurabilityUse } from "./paper-fu-durability.mjs";
 
 const PERMANENT = new Set(["Weapon", "Gear", "Defense Equipment"]);
@@ -115,7 +115,7 @@ export class SecondPrintingGame extends Game {
 
   /** Second Printing state, created on first use (the base constructor calls overridden methods before ours runs). */
   sp() {
-    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [], played: {}, hitSinceHide: {} };
+    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [], played: {}, hitSinceHide: {}, turnBound: {} };
   }
 
   get statusRules() { return this.data.secondPrinting.rules; }
@@ -200,6 +200,10 @@ export class SecondPrintingGame extends Game {
   hide(player) {
     super.hide(player);
     this.sp().hitSinceHide[player.id] = false;
+    // "Your next Attack this turn": a bonus no Attack used is gone at the end of the turn.
+    const unused = this.sp().turnBound[player.id] ?? 0;
+    if (unused) player.nextAttackPower = Math.max(0, player.nextAttackPower - unused);
+    this.sp().turnBound[player.id] = 0;
     this.spEmit(hideExpiry(this.sp().ledger, this.statusRules, player.id));
     this.liftRestrictions(player.id, (entry) => entry.expires === "thisTurnEnd");
     // Cards set aside face down this turn join the new hand after the Hide draw.
@@ -277,6 +281,8 @@ export class SecondPrintingGame extends Game {
     try {
       const result = super.resolveAttack(attacker, defender, card, options);
       this.noteStatusDamage(result);
+      // The Attack used any "next Attack" bonus, this turn's included.
+      if (!options.reversal) this.sp().turnBound[attacker.id] = 0;
       // "If an Attack Hit this fighter since your last Hide": a strike that cost the defender HP.
       const landed = [...this.events].reverse().find((entry) => entry.type === "attack");
       if (landed && landed.damage > 0) this.sp().hitSinceHide[landed.defender] = true;
@@ -378,20 +384,23 @@ export class SecondPrintingGame extends Game {
   equipmentHasManualActivation(card) { return Boolean(this.program(card)?.some((op) => op.trigger === "activate")) || super.equipmentHasManualActivation(card); }
   activateEquipment(player, card) {
     if (!this.program(card)) return super.activateEquipment(player, card);
-    if (!card || !player.equipment.includes(card) || this.equipmentIsExhausted(player, card)) return false;
+    if (!card || !player.equipment.includes(card) || this.equipmentIsExhausted(player, card) || !this.activationUsable(player, card)) return false;
     const outcome = runTrigger(this.runFor(player, card, "activate", { attackCard: null }), this.program(card), "activate");
     if (!outcome.done) this.queueProgramChoice(outcome.continuation);
     return true;
   }
 
+  activationUsable(player, card) { const program = this.program(card); return !program || activationUsable(this.runFor(player, card, "activate", { attackCard: null }), program); }
+
   /** Program equipment with an own-Yell activation can be used during Yell, once ready. */
   yellActivations(player) {
     if (this.phase !== "Yell" || player.id !== this.activePlayer || this.pendingChoice) return [];
-    return player.equipment.filter((card) => !this.equipmentIsExhausted(player, card) && this.program(card)?.some((op) => op.trigger === "activate" && (op.options?.window === "ownYell" || (op.options?.kind === "optionalGearUse" && op.options.event === "ownYell"))))
+    return player.equipment.filter((card) => !this.equipmentIsExhausted(player, card) && this.program(card)?.some((op) => op.trigger === "activate" && (op.options?.window === "ownYell" || (op.options?.kind === "optionalGearUse" && op.options.event === "ownYell"))) && this.activationUsable(player, card))
       .map((card) => ({ type: "activate-equipment", playerId: player.id, cardId: card.instanceId }));
   }
   baseLegalActions(playerId) {
-    const legal = super.getLegalActions(playerId);
+    // An Initiate activation is offered only when it would do something now.
+    const legal = super.getLegalActions(playerId).filter((action) => action.type !== "activate-equipment" || this.activationUsable(this.players[playerId], this.players[playerId].equipment.find((card) => card.instanceId === action.cardId)));
     const extra = this.yellActivations(this.players[playerId]);
     return extra.length ? [...legal.filter((action) => action.type !== "pass"), ...extra, ...legal.filter((action) => action.type === "pass")] : legal;
   }
@@ -590,6 +599,7 @@ export class SecondPrintingGame extends Game {
       modifyAttackPower: (run, op, amount, scope) => {
         const ctx = strike(run);
         const player = seat(run.actorId);
+        if (scope === "nextAttackThisTurn") { player.nextAttackPower += amount; game.sp().turnBound[player.id] = (game.sp().turnBound[player.id] ?? 0) + amount; return; }
         if (scope === "nextAttack" || !ctx.attackCard) { player.nextAttackPower += amount; return; }
         if (op.target === "opponent") ctx.opponentAttackPowerModifier = (ctx.opponentAttackPowerModifier ?? 0) + amount;
         else ctx.attackPowerModifier = (ctx.attackPowerModifier ?? 0) + amount;

@@ -14,6 +14,8 @@ const STEP_BUDGET = 4000;
 const COPIES_IN_HAND = 4;
 const COPIES_ON_DECK = 4;
 export const TRIAL_SEEDS = [3, 11, 29];
+/** More seeded matches for a card whose circumstances did not come up in the standard ones, tried in order until it is played. */
+export const RESERVE_SEEDS = [8, 13, 16, 19, 23, 31];
 
 const usesCard = (catalogId) => (id) => typeof id === "string" && (id === catalogId || id.startsWith(`${catalogId}#`) || id.includes(`${catalogId}#`));
 
@@ -84,6 +86,11 @@ export function trialMatch(createGame, card, seed) {
 /** Every seeded match for one card, and its verdict. */
 export function trialCard(createGame, card, seeds = TRIAL_SEEDS) {
   const matches = seeds.map((seed) => trialMatch(createGame, card, seed));
+  // A card that needs circumstances gets more matches (the standard seeds only), each of which must also finish legally.
+  if (seeds === TRIAL_SEEDS) for (const seed of RESERVE_SEEDS) {
+    if (matches.some((match) => match.plays > 0 || match.error || match.invariant || match.stuck || !match.finished)) break;
+    matches.push(trialMatch(createGame, card, seed));
+  }
   const problem = matches.find((match) => match.error || match.invariant || match.stuck);
   const unfinished = matches.find((match) => !match.finished);
   // Some cards need circumstances (an Attack and a Consumable earlier this Yell, a wound to heal), so a card passes when
