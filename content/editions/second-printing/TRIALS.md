@@ -21,7 +21,7 @@ Each card that runs plays 3 seeded full matches with copies stacked in seat 0's 
 | DDB-ATK-CORE-016 | Two-Factor Punch | Attack | 4 · 9 · 8 | — |
 | DDB-ATK-CORE-018 | Emotional Support Headbutt | Attack | 10 · 10 · 17 | — |
 | DDB-ATK-CORE-022 | Air-Mail Front Kick | Attack | 11 · 12 · 19 | — |
-| DDB-ATK-CORE-025 | First Draft Jab | Attack | 10 · 10 · 19 | — |
+| DDB-ATK-CORE-025 | First Draft Jab | Attack | 12 · 11 · 19 | — |
 | DDB-ATK-CORE-027 | Stapler Hammerfist | Attack | 8 · 8 · 12 | — |
 | DDB-ATK-CORE-030 | Callback Hook | Attack | 7 · 7 · 11 | — |
 | DDB-ATK-CORE-032 | In-Tray Crescent | Attack | 9 · 9 · 20 | — |
@@ -37,7 +37,7 @@ Each card that runs plays 3 seeded full matches with copies stacked in seat 0's 
 | DDB-ATK-CORE-052 | Partition Side Kick | Attack | 6 · 7 · 19 | — |
 | DDB-ATK-CORE-053 | Rubber-Band Snap Kick | Attack | 7 · 8 · 10 | — |
 | DDB-ATK-CORE-055 | Office-Chair Elbow | Attack | 10 · 10 · 17 | — |
-| DDB-ATK-CORE-057 | Executive Fly-In | Attack | 5 · 5 · 7 | — |
+| DDB-ATK-CORE-057 | Executive Fly-In | Attack | 6 · 6 · 8 | — |
 | DDB-ATK-CORE-058 | Letterhead Swan Kick | Attack | 10 · 9 · 14 | — |
 | DDB-ATK-CORE-060 | Do-Not-Disturb Teep | Attack | 9 · 8 · 14 | — |
 | DDB-ATK-CORE-061 | Inbox Blitz | Attack | 6 · 5 · 9 | — |
@@ -48,7 +48,7 @@ Each card that runs plays 3 seeded full matches with copies stacked in seat 0's 
 | DDB-ATK-PPR-002 | Cold Storage Kick | Attack | 9 · 8 · 17 | — |
 | DDB-ATK-PPR-003 | Laminate Ripper | Attack | 10 · 9 · 14 | — |
 | DDB-ATK-PPR-004 | Appeal Rejected | Attack | 10 · 9 · 17 | — |
-| DDB-ATK-PPR-005 | Sharp Memo | Attack | 10 · 9 · 17 | — |
+| DDB-ATK-PPR-005 | Sharp Memo | Attack | 11 · 11 · 17 | — |
 | DDB-ATK-PPR-008 | Overnight Delivery Kick | Attack | 8 · 8 · 13 | — |
 | DDB-ATK-PPR-009 | Crumple Zone | Attack | 9 · 9 · 18 | — |
 | DDB-ATK-PPR-010 | Paper Shredder | Attack | 10 · 9 · 14 | — |
@@ -57,7 +57,7 @@ Each card that runs plays 3 seeded full matches with copies stacked in seat 0's 
 | DDB-CON-CORE-058 | Warranty-Approved Ice Pop | Consumable | 8 · 9 · 8 | — |
 | DDB-CON-PPR-001 | Toner Cloud | Consumable | 8 · 8 · 8 | — |
 | DDB-CON-PPR-002 | Correction Fluid | Consumable | 8 · 8 · 8 | — |
-| DDB-CON-PPR-003 | Form 27-B | Consumable | 12 · 12 · 13 | — |
+| DDB-CON-PPR-003 | Form 27-B | Consumable | 12 · 13 · 13 | — |
 | DDB-CON-PPR-004 | First-Aid Tape | Consumable | 8 · 8 · 8 | — |
 | DDB-CON-PPR-005 | Mop Bucket | Consumable | 8 · 8 · 8 | — |
 | DDB-CON-PPR-006 | Express Courier | Consumable | 8 · 8 · 10 | — |
@@ -65,36 +65,36 @@ Each card that runs plays 3 seeded full matches with copies stacked in seat 0's 
 | DDB-CON-PPR-008 | Staple Remover | Consumable | 8 · 8 · 10 | — |
 | DDB-CON-PPR-009 | Clean Counter | Consumable | 8 · 8 · 8 | — |
 | DDB-DEF-CORE-002 | Return to Sender | Defense | 13 · 11 · 20 | — |
-| DDB-DEF-CORE-007 | Calculated Flinch | Defense | 16 · 8 · 36 | — |
-| DDB-DEF-CORE-010 | Crossed-Out X-Block | Defense | 21 · 15 · 43 | — |
+| DDB-DEF-CORE-007 | Calculated Flinch | Defense | 16 · 8 · 41 | — |
+| DDB-DEF-CORE-010 | Crossed-Out X-Block | Defense | 21 · 19 · 40 | — |
 | DDB-DEF-CORE-011 | Do-Not-Enter Stance | Defense | 6 · 5 · 20 | — |
-| DDB-DEF-CORE-012 | Two-Forearm Filing | Defense | 5 · 4 · 24 | — |
+| DDB-DEF-CORE-012 | Two-Forearm Filing | Defense | 5 · 4 · 21 | — |
 | DDB-DEF-CORE-013 | Desk-Sweep Down Block | Defense | 6 · 9 · 17 | — |
 | DDB-DEF-CORE-015 | Pivot-Table Evade | Defense | 15 · 9 · 36 | — |
 | DDB-DEF-CORE-019 | Duplicate-Receipt Parry | Defense | 6 · 9 · 22 | — |
-| DDB-DEF-CORE-021 | Internal-Mail Block | Defense | 6 · 7 · 14 | — |
+| DDB-DEF-CORE-021 | Internal-Mail Block | Defense | 6 · 7 · 13 | — |
 | DDB-DEF-CORE-022 | Inspection-Grade Tilt | Defense | 7 · 8 · 19 | — |
 | DDB-DEF-CORE-023 | Kick-Jam Doorstop | Defense | 7 · 4 · 19 | — |
 | DDB-DEF-CORE-027 | Lunch-Tray Lid | Defense | 8 · 11 · 30 | — |
 | DDB-DEF-CORE-028 | Not the Face! | Defense | 6 · 8 · 18 | — |
-| DDB-DEF-CORE-029 | Office-Chair Rollaway | Defense | 9 · 10 · 31 | — |
+| DDB-DEF-CORE-029 | Office-Chair Rollaway | Defense | 9 · 11 · 31 | — |
 | DDB-DEF-CORE-030 | Outgoing-Mail Block | Defense | 7 · 9 · 18 | — |
 | DDB-DEF-CORE-031 | Palm-Receipt Parry | Defense | 7 · 8 · 18 | — |
 | DDB-DEF-CORE-037 | Quick-Release Guard | Defense | 6 · 5 · 21 | — |
 | DDB-DEF-CORE-038 | Hands-Up Roll Call | Defense | 7 · 5 · 20 | — |
 | DDB-DEF-CORE-040 | Shin-Splint Check | Defense | 6 · 4 · 15 | — |
-| DDB-DEF-CORE-041 | Liability Shoulder Roll | Defense | 13 · 9 · 35 | — |
+| DDB-DEF-CORE-041 | Liability Shoulder Roll | Defense | 13 · 9 · 45 | — |
 | DDB-DEF-CORE-042 | Out-of-Office Slip | Defense | 9 · 8 · 13 | — |
 | DDB-DEF-CORE-044 | Step-Back Revision | Defense | 14 · 6 · 27 | — |
 | DDB-DEF-CORE-045 | Expense-Account Wing | Defense | 7 · 8 · 16 | — |
 | DDB-DEF-CORE-047 | Stand-Up Reassessment | Defense | 6 · 4 · 19 | — |
-| DDB-DEF-PPR-001 | Pinning Stance | Defense | 15 · 12 · 36 | — |
-| DDB-DEF-PPR-002 | File in Triplicate | Defense | 15 · 10 · 36 | — |
+| DDB-DEF-PPR-001 | Pinning Stance | Defense | 15 · 13 · 36 | — |
+| DDB-DEF-PPR-002 | File in Triplicate | Defense | 15 · 10 · 37 | — |
 | DDB-DEQ-CORE-008 | Chest Protector | Armor | 11 · 10 · 19 | — |
-| DDB-DEQ-CORE-031 | Padded Gi | Armor | 11 · 12 · 12 | — |
-| DDB-DEQ-PPR-002 | Accordion Folder | Armor | 8 · 8 · 8 | — |
+| DDB-DEQ-CORE-031 | Padded Gi | Armor | 8 · 7 · 9 | — |
+| DDB-DEQ-PPR-002 | Accordion Folder | Armor | 8 · 8 · 9 | — |
 | DDB-KAT-CORE-004 | Capital Expenditure Hearing | Kata | 13 · 8 · 19 | — |
-| DDB-KAT-CORE-005 | Lunchbox Breathing | Kata | 16 · 16 · 31 | — |
+| DDB-KAT-CORE-005 | Lunchbox Breathing | Kata | 16 · 16 · 29 | — |
 | DDB-KAT-CORE-006 | Water-Cooler Sidestep | Kata | 14 · 16 · 30 | — |
 | DDB-KAT-CORE-008 | Syncopated Paper Jam | Kata | 16 · 16 · 34 | — |
 | DDB-KAT-CORE-014 | Emergency Oxygen Circular | Kata | 16 · 10 · 27 | — |
@@ -113,8 +113,8 @@ Each card that runs plays 3 seeded full matches with copies stacked in seat 0's 
 | DDB-KAT-CORE-041 | Off-Peak Enlightenment | Kata | 12 · 14 · 24 | — |
 | DDB-KAT-CORE-044 | Pinan: Advance Deposit | Kata | 19 · 15 · 41 | — |
 | DDB-KAT-CORE-045 | Pocket-Change Breathing | Kata | 15 · 9 · 30 | — |
-| DDB-KAT-CORE-047 | Recovery Stance: Desk Duty | Kata | 21 · 15 · 41 | — |
-| DDB-KAT-CORE-050 | Sanchin: Lock the Desk | Kata | 10 · 10 · 25 | — |
+| DDB-KAT-CORE-047 | Recovery Stance: Desk Duty | Kata | 21 · 22 · 41 | — |
+| DDB-KAT-CORE-050 | Sanchin: Lock the Desk | Kata | 10 · 10 · 26 | — |
 | DDB-KAT-CORE-051 | Second Wind, First Form | Kata | 14 · 12 · 38 | — |
 | DDB-KAT-CORE-052 | Second-Cup Centering | Kata | 16 · 16 · 24 | — |
 | DDB-KAT-CORE-054 | Seisan: Count the Bruises | Kata | 16 · 11 · 31 | — |
@@ -124,19 +124,19 @@ Each card that runs plays 3 seeded full matches with copies stacked in seat 0's 
 | DDB-KAT-PPR-004 | Index Finger Feng Shui | Kata | 15 · 16 · 36 | — |
 | DDB-KAT-PPR-006 | Open-Hand Ledger | Kata | 13 · 13 · 30 | — |
 | DDB-WPN-CORE-003 | Thumbtack Dispenser | Weapon | 11 · 8 · 46 | — |
-| DDB-WPN-CORE-006 | Chipped Coffee Mug | Weapon | 11 · 9 · 36 | — |
-| DDB-WPN-CORE-010 | Rubber Mallet of Calibration | Weapon | 9 · 9 · 22 | — |
+| DDB-WPN-CORE-006 | Chipped Coffee Mug | Weapon | 12 · 9 · 36 | — |
+| DDB-WPN-CORE-010 | Rubber Mallet of Calibration | Weapon | 9 · 10 · 22 | — |
 | DDB-WPN-CORE-019 | Paired Highlighters | Weapon | 11 · 8 · 36 | — |
 | DDB-WPN-CORE-021 | Extension-Cord Nunchaku | Weapon | 11 · 10 · 24 | — |
 | DDB-WPN-CORE-024 | Folding-Sign Staff | Weapon | 14 · 13 · 37 | — |
-| DDB-WPN-CORE-025 | Frozen Burrito | Weapon | 19 · 15 · 88 | — |
+| DDB-WPN-CORE-025 | Frozen Burrito | Weapon | 19 · 15 · 80 | — |
 | DDB-WPN-CORE-030 | Coat-Hook Swords | Weapon | 13 · 10 · 37 | — |
 | DDB-WPN-CORE-038 | Ribbon-Cutting Scissors | Weapon | 9 · 8 · 41 | — |
 | DDB-WPN-CORE-040 | Pushpin Throwing Kit | Weapon | 11 · 8 · 39 | — |
-| DDB-WPN-CORE-045 | Telephone-Cord Nunchaku | Weapon | 15 · 14 · 40 | — |
+| DDB-WPN-CORE-045 | Telephone-Cord Nunchaku | Weapon | 8 · 11 · 39 | — |
 | DDB-WPN-CORE-047 | Pocket Mechanical Pencil | Weapon | 11 · 8 · 36 | — |
 | DDB-WPN-CORE-048 | Pool Noodle of Shame | Weapon | 11 · 9 · 36 | — |
-| DDB-WPN-CORE-051 | Rolled-Up Rulebook | Weapon | 9 · 8 · 41 | — |
+| DDB-WPN-CORE-051 | Rolled-Up Rulebook | Weapon | 10 · 8 · 41 | — |
 | DDB-WPN-CORE-052 | Charging-Cable Rope Dart | Weapon | 13 · 8 · 34 | — |
 | DDB-WPN-CORE-053 | Binder-Clip Trident | Weapon | 11 · 8 · 36 | — |
 | DDB-WPN-CORE-055 | Three-Section Tripod Staff | Weapon | 14 · 9 · 37 | — |
@@ -144,11 +144,11 @@ Each card that runs plays 3 seeded full matches with copies stacked in seat 0's 
 | DDB-WPN-CORE-057 | Bulldog-Clip Throwing Star | Weapon | 12 · 13 · 33 | — |
 | DDB-WPN-CORE-059 | Tactical Baguette | Weapon | 21 · 18 · 66 | — |
 | DDB-WPN-CORE-060 | Capped Letter Opener | Weapon | 13 · 9 · 32 | — |
-| DDB-WPN-CORE-061 | Stapler-Grip Tekko | Weapon | 11 · 9 · 23 | — |
+| DDB-WPN-CORE-061 | Stapler-Grip Tekko | Weapon | 14 · 9 · 23 | — |
 | DDB-WPN-CORE-062 | Stapler-Handle Tonfa | Weapon | 11 · 8 · 52 | — |
-| DDB-WPN-PPR-002 | Envelope Edge | Weapon | 15 · 9 · 37 | — |
+| DDB-WPN-PPR-002 | Envelope Edge | Weapon | 12 · 9 · 39 | — |
 | DDB-CON-CORE-002 | Banana Peel | Consumable | 8 · 8 · 10 | — |
-| DDB-CON-CORE-003 | Bandages | Consumable | 8 · 8 · 10 | — |
+| DDB-CON-CORE-003 | Bandages | Consumable | 8 · 8 · 9 | — |
 | DDB-CON-CORE-005 | Bubble Wrap | Consumable | 13 · 9 · 13 | — |
 | DDB-CON-CORE-006 | Caffeinated Mochi | Consumable | 8 · 12 · 14 | — |
 | DDB-CON-CORE-008 | Complimentary Fruit Cup | Consumable | 8 · 8 · 8 | — |
@@ -609,3 +609,53 @@ Each card that runs plays 3 seeded full matches with copies stacked in seat 0's 
 | DDB-CON-CORE-057 | Vitamins | Consumable | — | condition distinctEarlierPlayedPrintedTypesThisTurn; heal amount; heal option excludeSource |
 | DDB-CON-CORE-060 | Water Bottle | Consumable | — | choice operation orderInspectedCards; inspect option upTo, reveal, bind |
 | DDB-CON-CORE-061 | Weighted Vest | Consumable | — | discard option prevalidateEquipment; repair option targetBinding, conditionScale, maximum, unbrokenOnly, equippedOnly, type, naturalWear |
+
+## Operations that never happened (43 cards)
+
+Read each: a circumstance that did not come up, an option the bot never chose, or a branch the engine never reaches (a bug).
+
+| Card | Name | Never happened |
+|---|---|---|
+| DDB-ATK-CORE-004 | Redundancy Axe Kick | onPlay applyStatus Crumpled |
+| DDB-ATK-CORE-034 | Letter-Opener Chop | onPlay removeStatus Barrier, onPlay modifyAttackPower, onPlay removeStatus Barrier, onPlay modifyAttackPower |
+| DDB-ATK-CORE-035 | Expense-Report Body Shot | · conditional, · gainFocus, · gainFocus |
+| DDB-ATK-CORE-037 | Mall Ninja Flying Side Kick | · choice, onPlay modifyAttackPower |
+| DDB-ATK-CORE-040 | Overtime Open-Palm | · draw, · choice |
+| DDB-ATK-CORE-041 | Severance Palm | onPlay draw |
+| DDB-ATK-CORE-051 | Second Opinion Straight | afterResolve inspect |
+| DDB-ATK-CORE-055 | Office-Chair Elbow | · choice, onPlay grantFlow, onPlay applyStatus Crumpled |
+| DDB-ATK-CORE-060 | Do-Not-Disturb Teep | onHit applyStatus Paper Cut |
+| DDB-ATK-CORE-069 | Staple-Lifter Uppercut | · removeStatus Stapled, onPlay modifyAttackPower, · removeStatus Laminate, onPlay modifyAttackPower |
+| DDB-ATK-PPR-002 | Cold Storage Kick | afterResolve removeStatus Wet Floor, afterResolve draw |
+| DDB-ATK-PPR-003 | Laminate Ripper | onPlay removeStatus Laminate, onPlay modifyAttackPower, onPlay piercing |
+| DDB-ATK-PPR-008 | Overnight Delivery Kick | onHit removeStatus Rush Order, onHit draw |
+| DDB-ATK-PPR-010 | Paper Shredder | onPlay removeStatus Crumpled, onPlay modifyAttackPower, onPlay applyStatus Paper Cut, onPlay removeStatus Crumpled, onPlay modifyAttackPower, onPlay applyStatus Paper Cut |
+| DDB-CON-CORE-020 | Fine-Print Fortune Cookie | · removeStatus Stapled |
+| DDB-CON-CORE-058 | Warranty-Approved Ice Pop | · draw, · discard |
+| DDB-CON-PPR-004 | First-Aid Tape | · draw, · repair |
+| DDB-CON-PPR-005 | Mop Bucket | · removeStatus Wet Floor, · conditional, · draw, · discard |
+| DDB-CON-PPR-007 | Margin Notes | · destroyJunk, · draw |
+| DDB-CON-PPR-008 | Staple Remover | · removeStatus Laminate, · draw |
+| DDB-DEF-CORE-011 | Do-Not-Enter Stance | · applyStatus Stapled |
+| DDB-DEF-CORE-037 | Quick-Release Guard | · removeStatus Stapled |
+| DDB-DEF-CORE-047 | Stand-Up Reassessment | · removeStatus Laminate, · removeStatus Stapled, · removeStatus Denied, · removeStatus Wet Floor, · removeStatus Crumpled |
+| DDB-DEF-PPR-002 | File in Triplicate | · applyStatus Barrier |
+| DDB-KAT-CORE-005 | Lunchbox Breathing | · applyStatus Barrier, · choice |
+| DDB-KAT-CORE-014 | Emergency Oxygen Circular | · heal |
+| DDB-KAT-CORE-021 | Fast Lane, Slow Paperwork | · draw, · discard |
+| DDB-KAT-CORE-024 | Apology With Attachments | · applyStatus Crumpled |
+| DDB-KAT-CORE-041 | Off-Peak Enlightenment | · draw |
+| DDB-KAT-CORE-059 | Three-Receipt Rhythm | onPlay conditional, · draw, · gainFocus |
+| DDB-KAT-PPR-001 | Hot Coffee Spill | · discard |
+| DDB-KAT-PPR-003 | Carpet Shuffle | · applyStatus Wet Floor, · choice |
+| DDB-WPN-CORE-038 | Ribbon-Cutting Scissors | onAttackDeclared modifyAttackPower, onAttackDeclared exhaustSource, onAttackDeclared discard, onAttackDeclared removeStatus Rush Order |
+| DDB-CON-CORE-008 | Complimentary Fruit Cup | · draw |
+| DDB-CON-CORE-025 | Green Tea | · choice |
+| DDB-CON-CORE-028 | Instant Noodles | · draw |
+| DDB-CON-CORE-031 | Laminated Pep Talk | · draw |
+| DDB-CON-CORE-035 | Solvent Muscle Ointment | onPlay removeStatus Laminate, · removeStatus Barrier, · draw, afterResolve choice |
+| DDB-CON-CORE-038 | Night-Shift Noodles | · removeStatus Scorch, · applyStatus Scorch |
+| DDB-CON-CORE-047 | Seaweed Wrap | · gainFocus |
+| DDB-CON-CORE-049 | Smoke Bomb | · draw |
+| DDB-CON-CORE-056 | Tiger Balm | · modifyAttackPower, · removeStatus Wet Floor, · removeStatus Laminate |
+| DDB-CON-CORE-062 | Pocket Yoyo | · applyStatus Crumpled |

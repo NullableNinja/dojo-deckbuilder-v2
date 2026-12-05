@@ -15,7 +15,7 @@ import { Game } from "./core.mjs";
 import { attackPower, focus } from "./bots.mjs";
 import { applyStatus, attackPlayed, beginTurn, characterDefenseDelta, createStatusLedger, hideExpiry, honorTick, printedFocusGain, removeStatus, speedDelta, stacksOf, stapledZone, statusName, statusRules, statusesOf, strikeDamage } from "./status-service.mjs";
 import { plainProgram } from "./effect-compositions.mjs";
-import { activationUsable, costedUseOpen, choiceOptions, conditionsPass, inspectProgram, PENDING, preflightPasses, resume, runOps, runTrigger } from "./effect-program.mjs";
+import { activationUsable, costedUseOpen, offeredUseStillPayable, choiceOptions, conditionsPass, inspectProgram, PENDING, preflightPasses, resume, runOps, runTrigger } from "./effect-program.mjs";
 import { createDurabilityState, settleDurabilityUse } from "./paper-fu-durability.mjs";
 
 const PERMANENT = new Set(["Weapon", "Gear", "Defense Equipment"]);
@@ -442,7 +442,9 @@ export class SecondPrintingGame extends Game {
   applyEquipmentTrigger(player, trigger, context = {}, flags = {}) {
     // Program cards have no registry effects, so the base pass skips them.
     const totals = super.applyEquipmentTrigger(player, trigger, context, flags);
-    for (const card of player.equipment.filter((entry) => this.program(entry)?.some((op) => this.programTriggers(entry, trigger, context).includes(op.trigger)))) {
+    // The fighter's side of the strike decides which program triggers apply ("after your Attack is Blocked" is onBlock).
+    const sided = { ...context, role: context.role ?? (this.combat ? (this.combat.attackerId === player.id ? "attacker" : "defender") : null) };
+    for (const card of player.equipment.filter((entry) => this.program(entry)?.some((op) => this.programTriggers(entry, trigger, sided).includes(op.trigger)))) {
       const result = this.applyCardEffects(player, card, trigger, { opponent: opponentSeat(this, player), ...context, sourceCard: card });
       for (const key of ["attackPowerModifier", "opponentAttackPowerModifier", "guardModifier", "defenseModifier", "damagePrevention", "piercing"]) if (result[key] !== undefined) totals[key] = (totals[key] ?? 0) + (result[key] ?? 0) - (context[key] ?? 0);
       if (result.flow) totals.flow = true;
@@ -615,6 +617,19 @@ export class SecondPrintingGame extends Game {
     }
   }
 
+  /** A queued "Use it?" that an earlier use made unpayable (a shared once-a-round limit, a spent cost) is not shown. */
+  refreshChoice(choice) {
+    const first = choice?.kind === "sp-program" ? choice.continuation?.queue?.[0] : null;
+    const options = first?.op?.options;
+    const offer = Boolean(first?.opened) && (options?.handler === "paperfu.optionalCostedUse" || options?.resolver === "v3.optionalCostedUse" || options?.kind === "optionalGearUse");
+    if (offer) {
+      const player = this.players[choice.continuation.actorId];
+      const run = { host: this.host(), actorId: player.id, sourceId: choice.continuation.sourceId, catalogId: choice.continuation.catalogId, ctx: { player, opponent: opponentSeat(this, player), attackCard: null, ...(choice.continuation.strike ?? {}) }, actionKey: choice.continuation.actionKey, bindings: choice.continuation.bindings };
+      if (!offeredUseStillPayable(run, first.op)) return null;
+    }
+    return super.refreshChoice(choice);
+  }
+
   /** An item that broke cannot pay for a use it was still offering ("Use it?" not yet answered): the offer is withdrawn. */
   withdrawOfferFrom(card) {
     const pending = this.pendingChoice;
@@ -778,6 +793,7 @@ export class SecondPrintingGame extends Game {
         }
       },
       equipment: (id) => seat(id)?.equipment ?? [],
+      statusName: (name) => { try { return statusName(game.statusRules, name); } catch { return name; } },
       /** "If this strike would deal exactly N after all other prevention, prevent it": read where the strike's damage is final. */
       preventExactStrikeDamage: (run, exact) => { if (game.sp().attack) game.sp().attack.preventExact = exact; },
       revealCards: (run, ids) => game.emit({ type: "cards-revealed", player: run.actorId, cards: ids.map((id) => game.findInstance(seat(run.actorId), id)?.catalogId ?? game.lookedCard(seat(run.actorId), id)?.catalogId ?? id), source: run.catalogId }),

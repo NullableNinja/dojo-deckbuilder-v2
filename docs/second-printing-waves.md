@@ -75,6 +75,16 @@ Honest scale: 778 distinct engine pieces block the rest, and 612 of them are use
 order finishes about 1.5 cards per piece. Most of the remaining work is card-specific behaviour the published models
 describe exactly; it lands in waves, each proven by the trials.
 
+## The effect audit
+
+The trials also record every printed operation the interpreter carries out (`executedOps`, keyed by card and printed
+content). TRIALS.md lists, per card, the operations that never happened in any match. Read each one: most are
+circumstances (a status the target never had, an option the trial bot never picks), but the first audit (2026-12-05)
+found five real bugs, now fixed: "your first Attack this Yell" was never true (no context provided it), a status not
+held before paying was read from after paying, an attacker's weapon never offered "after your Attack is Blocked" (the
+equipment filter lacked the fighter's side of the strike), a second copy's queued "Use it?" could break a shared
+once-a-round limit, and Overtime Espresso's "then" never ran (wave 18).
+
 ## One wave
 
 1. Pick pieces from the unlock order (`COVERAGE.md`), or a family (for example every Kata piece), and read the exact

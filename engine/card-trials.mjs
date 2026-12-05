@@ -9,6 +9,7 @@
 // Framework-free and deterministic (the engine's seeded RNG), so `node scripts/card-trials.mjs` and the test suite
 // report the same thing every time. No rules live here: the engine decides what is legal and what each card does.
 import { difficultyPolicy } from "./difficulty.mjs";
+import { executedOps, operationKey } from "./effect-program.mjs";
 
 const STEP_BUDGET = 4000;
 const COPIES_IN_HAND = 4;
@@ -83,8 +84,26 @@ export function trialMatch(createGame, card, seed) {
   return result;
 }
 
+/** Every printed operation of a program, nested ones included (branches, choice options, modes, costs). */
+export function programOperations(program) {
+  const found = [];
+  const visit = (op) => {
+    if (!op || typeof op !== "object") return;
+    found.push(op);
+    for (const child of [].concat(op.then ?? [], op.else ?? [])) if (op.options?.kind !== "registerFiniteEffect") visit(child);
+    const options = op.options;
+    if (Array.isArray(options)) for (const option of options) for (const child of [...(option.costs ?? []), ...(option.effects ?? [])]) visit(child);
+    else if (options && typeof options === "object") {
+      for (const child of [...(options.costs ?? []), ...(options.modes ?? []).flatMap((mode) => [].concat(mode.then ?? mode.effects ?? []))]) visit(child);
+      if (Array.isArray(options.options)) for (const option of options.options) for (const child of [...(option.costs ?? []), ...(option.effects ?? [])]) visit(child);
+    }
+  };
+  for (const op of program ?? []) visit(op);
+  return found;
+}
+
 /** Every seeded match for one card, and its verdict. */
-export function trialCard(createGame, card, seeds = TRIAL_SEEDS) {
+export function trialCard(createGame, card, seeds = TRIAL_SEEDS, program = null) {
   const matches = seeds.map((seed) => trialMatch(createGame, card, seed));
   // A card that needs circumstances gets more matches (the standard seeds only), each of which must also finish legally.
   if (seeds === TRIAL_SEEDS) for (const seed of RESERVE_SEEDS) {
@@ -98,5 +117,7 @@ export function trialCard(createGame, card, seeds = TRIAL_SEEDS) {
   const played = matches.filter((match) => match.plays > 0).length;
   const verdict = problem || unfinished ? "fail" : played ? "pass" : "never played";
   const reason = problem ? (problem.error ?? problem.invariant ?? `stuck: ${problem.stuck}`) : unfinished ? `match ${unfinished.seed} did not finish in ${STEP_BUDGET} decisions` : played < matches.length ? `its conditions came up in ${played} of ${matches.length} matches` : "";
-  return { catalogId: card.catalogId, name: card.name, type: card.designType ?? card.subtype, verdict, reason, plays: matches.map((match) => match.plays) };
+  // The audit: printed operations that never happened in any match (a branch that never came up, or one that never fires).
+  const unexercised = program ? programOperations(program).filter((op) => !executedOps.has(operationKey(card.catalogId, op))).map((op) => `${op.trigger ?? "·"} ${op.action}${op.status ? ` ${op.status}` : ""}`) : [];
+  return { catalogId: card.catalogId, name: card.name, type: card.designType ?? card.subtype, verdict, reason, plays: matches.map((match) => match.plays), ...(unexercised.length ? { unexercised } : {}) };
 }

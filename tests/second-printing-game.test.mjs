@@ -1103,3 +1103,47 @@ test("Phase 4 wave 18: Rubber Chicken staples at the zone you name; Form 27-B as
   assert.equal(form.statusStacks(target, "Denied"), 1);
   assert.equal(form.sp().ledger.seats[target.id].tokens.Stapled?.zone, "Low");
 });
+
+// ---------- The effect audit: printed operations that never happened (engine/card-trials.mjs, "unexercised") ----------
+
+test("audit: 'your first Attack this Yell' is counted by the game (First Draft Jab draws on the first only)", () => {
+  const game = newGame(161);
+  const me = toYell(game);
+  const handAfter = (card) => { attack(game, card); return me.hand.length; };
+  const first = give(game, me.id, "DDB-ATK-CORE-025");
+  const before = me.hand.length - 1;
+  assert.equal(handAfter(first), before, "first Attack: drew 1, bottomed 1");
+  const second = give(game, me.id, "DDB-ATK-CORE-025");
+  const before2 = me.hand.length - 1;
+  assert.equal(handAfter(second), before2, "second Attack: no draw, no bottom");
+});
+
+test("audit: a status not held before paying counts as none (Accordion Folder draws when you had no Barrier)", () => {
+  const game = newGame(162);
+  for (let guard = 0; game.phase !== "Initiate" && guard < 5; guard += 1) game.advanceAutomaticEvents();
+  const me = game.players[game.activePlayer];
+  const folder = equip(game, me.id, "DDB-DEQ-PPR-002");
+  give(game, me.id, "DDB-STA-CORE-003");
+  const hand = me.hand.length;
+  assert.ok(game.applyAction({ type: "pass", playerId: me.id }), "Initiate effects fire as the turn moves on");
+  answerAll(game, (pending) => pending.options.find((option) => /use it/i.test(option.label))?.id);
+  assert.equal(game.statusStacks(me, "Barrier"), 1);
+  assert.equal(me.hand.length, hand - 1 + 1, "discarded 1, drew 1 (no Barrier before paying)");
+  assert.ok(folder);
+});
+
+test("audit: an attacker's weapon offers its 'after your Attack is Blocked' use, once even with two copies", () => {
+  const game = newGame(163);
+  const me = toYell(game);
+  equip(game, me.id, "DDB-WPN-CORE-048");
+  equip(game, me.id, "DDB-WPN-CORE-048");
+  const defender = game.players[1 - me.id];
+  const guard = give(game, defender.id, "DDB-STA-CORE-009");
+  const jab = give(game, me.id, "DDB-STA-CORE-003");
+  assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: jab.instanceId }));
+  let offers = 0;
+  answerAll(game, (pending) => { if (pending.kind === "defense") return guard.instanceId; if (pending.kind === "reversal") return "pass"; if (pending.options.some((option) => /use it/i.test(option.label))) offers += 1; return pending.options.find((option) => /use it/i.test(option.label))?.id; });
+  assert.equal(lastAttack(game).damage, 0, "Blocked");
+  assert.equal(offers, 1, "asked once: the second copy's use would break the once-a-round limit");
+  assert.equal(game.statusStacks(defender, "Crumpled"), 2);
+});

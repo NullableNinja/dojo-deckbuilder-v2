@@ -153,7 +153,13 @@ export function conditionsPass(run, conditions = []) {
       case "attackTag": case "attackHasTag": return compare(Boolean(ctx.attackCard?.tags?.includes(condition.value)), { ...condition, value: true });
       case "attackHit": return compare(ctx.damage > 0, condition);
       case "attackBlocked": return compare(ctx.blocked === true || (ctx.damage === 0 && Boolean(ctx.defenseCard)), condition);
-      case "firstAttack": return compare(Boolean(ctx.firstAttack), condition);
+      // "If this is your first Attack play this Yell": this Yell's Attacks, counting this one once it has resolved.
+      case "firstAttack": {
+        if (ctx.firstAttack !== undefined) return compare(Boolean(ctx.firstAttack), condition);
+        const made = host.attackFacts(run.actorId).length;
+        const resolved = ["afterResolve", "onHit", "onBlock"].includes(run.trigger);
+        return compare(host.isActive(run.actorId) && made === (resolved ? 1 : 0), condition);
+      }
       case "firstStrike": return compare(ctx.strike === undefined || ctx.strike === 1, condition);
       case "phase": return compare(host.phase(), condition, null);
       case "actorIsPlayer": return compare(!host.isBoss(run.actorId), condition);
@@ -164,7 +170,9 @@ export function conditionsPass(run, conditions = []) {
       // "If any was removed" / "if you had none before paying": the stacks recorded at that moment, else the current ones.
       // "If they already had X before this play": read before the card's own application (the ops run in printed order).
       case "previousHadStatus": if (condition.value === "beforeSourcePlay") return host.statusStacks(subject, condition.status) > 0; {
-        const recorded = ["beforePayment", "beforeActivation"].includes(condition.snapshot) ? run.bindings?.beforePayment?.[subject]?.[condition.status] : run.bindings?.removed?.[subject]?.[condition.status];
+        // A snapshot lists only the statuses held then: one it does not list was held at 0.
+        const snapshot = ["beforePayment", "beforeActivation"].includes(condition.snapshot) ? run.bindings?.beforePayment?.[subject] : undefined;
+        const recorded = snapshot ? snapshot[statusNameOf(run, condition.status)] ?? snapshot[condition.status] ?? 0 : ["beforePayment", "beforeActivation"].includes(condition.snapshot) ? undefined : run.bindings?.removed?.[subject]?.[condition.status];
         return compare((recorded ?? host.statusStacks(subject, condition.status)) > 0, condition);
       }
       case "tempoSpentThisRound": return compare(host.tempoSpent(subject), condition);
@@ -743,6 +751,8 @@ export function inspectProgram(printed) {
 // ---------- Execution ----------
 
 const opponentId = (run) => run.host.opponentId(run.actorId);
+/** A status's canonical name ("Haste" is Rush Order), as snapshots record it. */
+const statusNameOf = (run, name) => run.host.statusName?.(name) ?? name;
 const targetId = (run, target) => target === "opponent" ? opponentId(run) : run.actorId;
 /** A starter card's kind comes from its stats and tags: Attack Power → Attack, Guard → Defense, the Kata and Junk tags. */
 function starterKind(card) {
@@ -850,6 +860,12 @@ export function activationUsable(run, program) {
     const costed = op.action === "choice" && (op.options?.handler === "paperfu.optionalCostedUse" || op.options?.resolver === "v3.optionalCostedUse" || op.options?.kind === "optionalGearUse");
     return !costed || (optionalUseOpen(run, op) && (op.options.costs ?? []).every((cost) => payable(run, cost)));
   });
+}
+
+/** Whether a use already offered could still be paid: its limit unused and every cost payable (the window was judged
+ * when it was offered). */
+export function offeredUseStillPayable(run, op) {
+  return limitOpen(run, op) && (op.options?.costs ?? []).every((cost) => payable(run, cost));
 }
 
 /** Whether an optional costed use could be taken now: conditions, limit, window, eligibility and every cost. */
@@ -975,6 +991,13 @@ function cardResolverStep(run, task, op) {
   return true;
 }
 
+/**
+ * Every printed operation the interpreter has carried out, as "catalogId|operation" (for the card trials' audit of
+ * effects that never happen). Keyed by content, so an operation resumed from a saved continuation still counts.
+ */
+export const executedOps = new Set();
+export const operationKey = (catalogId, op) => `${catalogId}|${JSON.stringify(op)}`;
+
 function step(run, task, queue) {
   if (task.t === "spend") { spendLimit(run, task.op); return null; }
   const op = task.op;
@@ -995,6 +1018,7 @@ function step(run, task, queue) {
     if (!limitOpen(run, op)) return null;
     task.checked = true;
   }
+  if (task.t === "op") executedOps.add(operationKey(run.catalogId, op));
   const { host } = run;
   const amount = op.amount ?? 1;
   const after = (tasks) => queue.unshift(...tasks);
@@ -1143,6 +1167,9 @@ function step(run, task, queue) {
           const picked = ask(run, task, { kind: "option", actorId: run.actorId, prompt: "Use it?", options: [{ index: 0, label: "Use it" }, { index: 1, label: "Not now" }] });
           if (picked === PENDING) return PENDING;
           if (picked !== 0) return null;
+          // A use answered later (its question was queued behind another) is judged again: an earlier use may have
+          // spent the shared limit or what it needed to pay.
+          if (!limitOpen(run, op) || !costs.every((cost) => payable(run, cost))) return null;
         }
         // "If you had none before paying": what the actor held when the use was committed, before any cost.
         run.bindings.beforePayment = { ...(run.bindings.beforePayment ?? {}), [run.actorId]: host.statusSnapshot(run.actorId), [opponentId(run)]: host.statusSnapshot(opponentId(run)) };

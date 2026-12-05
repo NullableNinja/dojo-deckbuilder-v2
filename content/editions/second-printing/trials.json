@@ -44,6 +44,9 @@
     8,
     8,
     13
+   ],
+   "unexercised": [
+    "onPlay applyStatus Crumpled"
    ]
   },
   {
@@ -253,8 +256,8 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
-    10,
+    12,
+    11,
     19
    ]
   },
@@ -348,6 +351,12 @@
     10,
     9,
     14
+   ],
+   "unexercised": [
+    "onPlay removeStatus Barrier",
+    "onPlay modifyAttackPower",
+    "onPlay removeStatus Barrier",
+    "onPlay modifyAttackPower"
    ]
   },
   {
@@ -360,6 +369,11 @@
     8,
     7,
     11
+   ],
+   "unexercised": [
+    "· conditional",
+    "· gainFocus",
+    "· gainFocus"
    ]
   },
   {
@@ -380,6 +394,10 @@
     7,
     7,
     12
+   ],
+   "unexercised": [
+    "· choice",
+    "onPlay modifyAttackPower"
    ]
   },
   {
@@ -408,6 +426,10 @@
     6,
     6,
     8
+   ],
+   "unexercised": [
+    "· draw",
+    "· choice"
    ]
   },
   {
@@ -420,6 +442,9 @@
     8,
     7,
     17
+   ],
+   "unexercised": [
+    "onPlay draw"
    ]
   },
   {
@@ -512,6 +537,9 @@
     10,
     9,
     14
+   ],
+   "unexercised": [
+    "afterResolve inspect"
    ]
   },
   {
@@ -556,6 +584,11 @@
     10,
     10,
     17
+   ],
+   "unexercised": [
+    "· choice",
+    "onPlay grantFlow",
+    "onPlay applyStatus Crumpled"
    ]
   },
   {
@@ -573,9 +606,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    5,
-    5,
-    7
+    6,
+    6,
+    8
    ]
   },
   {
@@ -608,6 +641,9 @@
     9,
     8,
     14
+   ],
+   "unexercised": [
+    "onHit applyStatus Paper Cut"
    ]
   },
   {
@@ -696,6 +732,12 @@
     10,
     10,
     17
+   ],
+   "unexercised": [
+    "· removeStatus Stapled",
+    "onPlay modifyAttackPower",
+    "· removeStatus Laminate",
+    "onPlay modifyAttackPower"
    ]
   },
   {
@@ -736,6 +778,10 @@
     9,
     8,
     17
+   ],
+   "unexercised": [
+    "afterResolve removeStatus Wet Floor",
+    "afterResolve draw"
    ]
   },
   {
@@ -748,6 +794,11 @@
     10,
     9,
     14
+   ],
+   "unexercised": [
+    "onPlay removeStatus Laminate",
+    "onPlay modifyAttackPower",
+    "onPlay piercing"
    ]
   },
   {
@@ -769,8 +820,8 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
-    9,
+    11,
+    11,
     17
    ]
   },
@@ -800,6 +851,10 @@
     8,
     8,
     13
+   ],
+   "unexercised": [
+    "onHit removeStatus Rush Order",
+    "onHit draw"
    ]
   },
   {
@@ -824,6 +879,14 @@
     10,
     9,
     14
+   ],
+   "unexercised": [
+    "onPlay removeStatus Crumpled",
+    "onPlay modifyAttackPower",
+    "onPlay applyStatus Paper Cut",
+    "onPlay removeStatus Crumpled",
+    "onPlay modifyAttackPower",
+    "onPlay applyStatus Paper Cut"
    ]
   },
   {
@@ -1700,6 +1763,9 @@
     14,
     13,
     13
+   ],
+   "unexercised": [
+    "· removeStatus Stapled"
    ]
   },
   {
@@ -1732,6 +1798,10 @@
     8,
     9,
     8
+   ],
+   "unexercised": [
+    "· draw",
+    "· discard"
    ]
   },
   {
@@ -1766,7 +1836,7 @@
    "reason": "",
    "plays": [
     12,
-    12,
+    13,
     13
    ]
   },
@@ -1780,6 +1850,10 @@
     8,
     8,
     8
+   ],
+   "unexercised": [
+    "· draw",
+    "· repair"
    ]
   },
   {
@@ -1792,6 +1866,12 @@
     8,
     8,
     8
+   ],
+   "unexercised": [
+    "· removeStatus Wet Floor",
+    "· conditional",
+    "· draw",
+    "· discard"
    ]
   },
   {
@@ -1816,6 +1896,10 @@
     12,
     12,
     13
+   ],
+   "unexercised": [
+    "· destroyJunk",
+    "· draw"
    ]
   },
   {
@@ -1828,6 +1912,10 @@
     8,
     8,
     10
+   ],
+   "unexercised": [
+    "· removeStatus Laminate",
+    "· draw"
    ]
   },
   {
@@ -1903,7 +1991,7 @@
    "plays": [
     16,
     8,
-    36
+    41
    ]
   },
   {
@@ -1930,8 +2018,8 @@
    "reason": "",
    "plays": [
     21,
-    15,
-    43
+    19,
+    40
    ]
   },
   {
@@ -1944,6 +2032,9 @@
     6,
     5,
     20
+   ],
+   "unexercised": [
+    "· applyStatus Stapled"
    ]
   },
   {
@@ -1955,7 +2046,7 @@
    "plays": [
     5,
     4,
-    24
+    21
    ]
   },
   {
@@ -2043,7 +2134,7 @@
    "plays": [
     6,
     7,
-    14
+    13
    ]
   },
   {
@@ -2126,7 +2217,7 @@
    "reason": "",
    "plays": [
     9,
-    10,
+    11,
     31
    ]
   },
@@ -2204,6 +2295,9 @@
     6,
     5,
     21
+   ],
+   "unexercised": [
+    "· removeStatus Stapled"
    ]
   },
   {
@@ -2247,7 +2341,7 @@
    "plays": [
     13,
     9,
-    35
+    45
    ]
   },
   {
@@ -2312,6 +2406,13 @@
     6,
     4,
     19
+   ],
+   "unexercised": [
+    "· removeStatus Laminate",
+    "· removeStatus Stapled",
+    "· removeStatus Denied",
+    "· removeStatus Wet Floor",
+    "· removeStatus Crumpled"
    ]
   },
   {
@@ -2346,7 +2447,7 @@
    "reason": "",
    "plays": [
     15,
-    12,
+    13,
     36
    ]
   },
@@ -2359,7 +2460,10 @@
    "plays": [
     15,
     10,
-    36
+    37
+   ],
+   "unexercised": [
+    "· applyStatus Barrier"
    ]
   },
   {
@@ -2621,9 +2725,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
-    12,
-    12
+    8,
+    7,
+    9
    ]
   },
   {
@@ -2763,7 +2867,7 @@
    "plays": [
     8,
     8,
-    8
+    9
    ]
   },
   {
@@ -3027,7 +3131,11 @@
    "plays": [
     16,
     16,
-    31
+    29
+   ],
+   "unexercised": [
+    "· applyStatus Barrier",
+    "· choice"
    ]
   },
   {
@@ -3112,6 +3220,9 @@
     16,
     10,
     27
+   ],
+   "unexercised": [
+    "· heal"
    ]
   },
   {
@@ -3188,6 +3299,10 @@
     13,
     14,
     25
+   ],
+   "unexercised": [
+    "· draw",
+    "· discard"
    ]
   },
   {
@@ -3216,6 +3331,9 @@
     12,
     9,
     15
+   ],
+   "unexercised": [
+    "· applyStatus Crumpled"
    ]
   },
   {
@@ -3380,6 +3498,9 @@
     12,
     14,
     24
+   ],
+   "unexercised": [
+    "· draw"
    ]
   },
   {
@@ -3438,7 +3559,7 @@
    "reason": "",
    "plays": [
     21,
-    15,
+    22,
     41
    ]
   },
@@ -3467,7 +3588,7 @@
    "plays": [
     10,
     10,
-    25
+    26
    ]
   },
   {
@@ -3559,6 +3680,11 @@
     0,
     0,
     2
+   ],
+   "unexercised": [
+    "onPlay conditional",
+    "· draw",
+    "· gainFocus"
    ]
   },
   {
@@ -3595,6 +3721,9 @@
     13,
     13,
     21
+   ],
+   "unexercised": [
+    "· discard"
    ]
   },
   {
@@ -3615,6 +3744,10 @@
     10,
     8,
     26
+   ],
+   "unexercised": [
+    "· applyStatus Wet Floor",
+    "· choice"
    ]
   },
   {
@@ -4268,7 +4401,7 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
+    12,
     9,
     36
    ]
@@ -4305,7 +4438,7 @@
    "reason": "",
    "plays": [
     9,
-    9,
+    10,
     22
    ]
   },
@@ -4442,7 +4575,7 @@
    "plays": [
     19,
     15,
-    88
+    80
    ]
   },
   {
@@ -4555,6 +4688,12 @@
     9,
     8,
     41
+   ],
+   "unexercised": [
+    "onAttackDeclared modifyAttackPower",
+    "onAttackDeclared exhaustSource",
+    "onAttackDeclared discard",
+    "onAttackDeclared removeStatus Rush Order"
    ]
   },
   {
@@ -4616,9 +4755,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    15,
-    14,
-    40
+    8,
+    11,
+    39
    ]
   },
   {
@@ -4676,7 +4815,7 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    9,
+    10,
     8,
     41
    ]
@@ -4788,7 +4927,7 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
+    14,
     9,
     23
    ]
@@ -4844,9 +4983,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    15,
+    12,
     9,
-    37
+    39
    ]
   },
   {
@@ -4886,7 +5025,7 @@
    "plays": [
     8,
     8,
-    10
+    9
    ]
   },
   {
@@ -4939,6 +5078,9 @@
     8,
     8,
     8
+   ],
+   "unexercised": [
+    "· draw"
    ]
   },
   {
@@ -5092,6 +5234,9 @@
     17,
     15,
     15
+   ],
+   "unexercised": [
+    "· choice"
    ]
   },
   {
@@ -5124,6 +5269,9 @@
     8,
     8,
     8
+   ],
+   "unexercised": [
+    "· draw"
    ]
   },
   {
@@ -5156,6 +5304,9 @@
     8,
     8,
     8
+   ],
+   "unexercised": [
+    "· draw"
    ]
   },
   {
@@ -5196,6 +5347,12 @@
     0,
     1,
     0
+   ],
+   "unexercised": [
+    "onPlay removeStatus Laminate",
+    "· removeStatus Barrier",
+    "· draw",
+    "afterResolve choice"
    ]
   },
   {
@@ -5228,6 +5385,10 @@
     8,
     8,
     10
+   ],
+   "unexercised": [
+    "· removeStatus Scorch",
+    "· applyStatus Scorch"
    ]
   },
   {
@@ -5312,6 +5473,9 @@
     8,
     8,
     8
+   ],
+   "unexercised": [
+    "· gainFocus"
    ]
   },
   {
@@ -5336,6 +5500,9 @@
     8,
     7,
     13
+   ],
+   "unexercised": [
+    "· draw"
    ]
   },
   {
@@ -5392,6 +5559,11 @@
     8,
     8,
     8
+   ],
+   "unexercised": [
+    "· modifyAttackPower",
+    "· removeStatus Wet Floor",
+    "· removeStatus Laminate"
    ]
   },
   {
@@ -5440,6 +5612,9 @@
     12,
     12,
     13
+   ],
+   "unexercised": [
+    "· applyStatus Crumpled"
    ]
   }
  ]
