@@ -6,8 +6,6 @@ export type SiteNavigationItem = {
   label: string;
   shortLabel: string;
   description: string;
-  desktop: boolean;
-  mobileMenu: boolean;
   mobileBottom: boolean;
   mobileBottomIcon?: string;
   order: number;
@@ -19,8 +17,6 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     label: "Home",
     shortLabel: "Home",
     description: "Return to the Dojo Desk.",
-    desktop: false,
-    mobileMenu: true,
     mobileBottom: true,
     mobileBottomIcon: "⌂",
     order: 0,
@@ -30,8 +26,6 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     label: "Play the Game",
     shortLabel: "Play",
     description: "Fight the computer using the live card catalog.",
-    desktop: true,
-    mobileMenu: true,
     mobileBottom: true,
     mobileBottomIcon: "✦",
     order: 10,
@@ -41,8 +35,6 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     label: "Quick Start",
     shortLabel: "Start",
     description: "Set up and play the first round.",
-    desktop: true,
-    mobileMenu: true,
     mobileBottom: false,
     order: 20,
   },
@@ -51,8 +43,6 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     label: "Backstory",
     shortLabel: "Story",
     description: "Why a filing cabinet became sacred.",
-    desktop: true,
-    mobileMenu: true,
     mobileBottom: false,
     order: 30,
   },
@@ -61,8 +51,6 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     label: "Full Rules",
     shortLabel: "Rules",
     description: "Every official procedure.",
-    desktop: true,
-    mobileMenu: true,
     mobileBottom: true,
     mobileBottomIcon: "§",
     order: 40,
@@ -72,8 +60,6 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     label: "Card Library",
     shortLabel: "Cards",
     description: "Search the registered curriculum.",
-    desktop: true,
-    mobileMenu: true,
     mobileBottom: true,
     mobileBottomIcon: "▤",
     order: 50,
@@ -83,8 +69,6 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     label: "Collection",
     shortLabel: "Collection",
     description: "Your Clearance Level, tickets, series and unlocks.",
-    desktop: false,
-    mobileMenu: true,
     mobileBottom: false,
     order: 55,
   },
@@ -93,8 +77,6 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     label: "Daily Bout",
     shortLabel: "Daily",
     description: "One seeded fight a day, the same for everyone.",
-    desktop: false,
-    mobileMenu: false,
     mobileBottom: false,
     order: 57,
   },
@@ -103,8 +85,6 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     label: "The Job Board",
     shortLabel: "Jobs",
     description: "Three to five contracts a day: short stories that end in a fight, with a fee for each one you win.",
-    desktop: false,
-    mobileMenu: false,
     mobileBottom: false,
     order: 57.1,
   },
@@ -113,8 +93,6 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     label: "Case Files",
     shortLabel: "Cases",
     description: "A Boss Blitz campaign: four cases, every Boss on file.",
-    desktop: false,
-    mobileMenu: false,
     mobileBottom: false,
     order: 55.2,
   },
@@ -123,8 +101,6 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     label: "Personnel Files",
     shortLabel: "Files",
     description: "Every fighter's record, seals and favourite cards.",
-    desktop: false,
-    mobileMenu: true,
     mobileBottom: false,
     order: 55.5,
   },
@@ -133,8 +109,6 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     label: "The Corporate Ladder",
     shortLabel: "Run",
     description: fieldTestSummary,
-    desktop: false,
-    mobileMenu: true,
     mobileBottom: false,
     order: 55.8,
   },
@@ -143,8 +117,6 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     label: "Card Forge",
     shortLabel: "Forge",
     description: "Design your own card in the Paper-Fu frame and share it.",
-    desktop: false,
-    mobileMenu: true,
     mobileBottom: false,
     order: 56.7,
   },
@@ -153,8 +125,6 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     label: "Kata Problems",
     shortLabel: "Puzzles",
     description: "Find the knockout: puzzles on the real engine.",
-    desktop: false,
-    mobileMenu: true,
     mobileBottom: false,
     order: 57.5,
   },
@@ -163,8 +133,6 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     label: "Fight a Friend",
     shortLabel: "Friends",
     description: "Pass and play, or a postcard duel by link.",
-    desktop: false,
-    mobileMenu: false,
     mobileBottom: false,
     order: 56,
   },
@@ -173,8 +141,6 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     label: "Instant Replay",
     shortLabel: "Replays",
     description: "Watch your recent matches again, or a shared one.",
-    desktop: false,
-    mobileMenu: false,
     mobileBottom: false,
     order: 58,
   },
@@ -183,8 +149,6 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     label: "Rulings & Variants",
     shortLabel: "Rulings",
     description: "Official clarifications and optional table variants.",
-    desktop: true,
-    mobileMenu: true,
     mobileBottom: false,
     order: 60,
   },
@@ -193,8 +157,6 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     label: "Glossary",
     shortLabel: "Terms",
     description: "Find every defined term.",
-    desktop: true,
-    mobileMenu: true,
     mobileBottom: true,
     mobileBottomIcon: "Aa",
     order: 70,
@@ -203,9 +165,23 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
 
 export const SITE_NAVIGATION: SiteNavigationItem[] = SITE_NAVIGATION_ITEMS.sort((a, b) => a.order - b.order);
 
-export const DESKTOP_NAVIGATION = SITE_NAVIGATION.filter((item) => item.desktop);
-export const MOBILE_MENU_NAVIGATION = SITE_NAVIGATION.filter((item) => item.mobileMenu);
 export const MOBILE_BOTTOM_NAVIGATION = SITE_NAVIGATION.filter((item) => item.mobileBottom);
+
+/**
+ * The Index groups every page into a few hubs (owner, Dec 5: consolidate like things to limit menu options). Each hub is
+ * one card in the drawer with its pages as links; the first page leads (its picture heads the card).
+ */
+export type NavigationHub = { id: string; label: string; blurb: string; pages: Exclude<SitePage, "search">[] };
+export const NAVIGATION_HUBS: NavigationHub[] = [
+  { id: "today", label: "Today", blurb: "Fresh every day: the same bout and contracts for everyone.", pages: ["daily", "jobs"] },
+  { id: "play", label: "Play", blurb: "Every way to fight: modes, the Corporate Ladder, campaigns and friends.", pages: ["playtest", "fieldtest", "cases", "duel"] },
+  { id: "train", label: "Train", blurb: "Learn the mat, then sharpen it with puzzles.", pages: ["quickstart", "kata"] },
+  { id: "story", label: "Story", blurb: "The world, and the people in it.", pages: ["story", "personnel"] },
+  { id: "collection", label: "Collection", blurb: "Your cards, every card, and the workshop.", pages: ["collection", "cards", "forge"] },
+  { id: "rules", label: "Rules", blurb: "The rulebook, rulings and every term.", pages: ["rules", "rulings", "glossary"] },
+];
+const BY_PAGE = new Map(SITE_NAVIGATION_ITEMS.map((item) => [item.page, item]));
+export const hubItems = (hub: NavigationHub) => hub.pages.map((page) => BY_PAGE.get(page)).filter((item): item is SiteNavigationItem => Boolean(item));
 
 /** Pages that live inside another page's entry: the Second Printing is a tab of the Card Library. */
 const PARENT_PAGE: Partial<Record<SiteRoute["page"], SiteRoute["page"]>> = { printing: "cards" };

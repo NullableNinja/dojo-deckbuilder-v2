@@ -44,7 +44,7 @@ import { CareerBand, CareerPanel, CareerRing, useCareerSummary } from "./career-
 import { ModeCard, modeMetaFor } from "./mode-card";
 import { navigate, readRoute, replaceRoute, subscribeToRoute, topLevelRoute, type RulingsTab, type SitePage, type SiteRoute } from "./routing";
 import { SEARCH_GROUP_LABELS, groupSearchResults, normalizeSearchQuery, searchDojo, type CardEntry, type SearchResult } from "./search";
-import { MOBILE_BOTTOM_NAVIGATION, MOBILE_MENU_NAVIGATION, navigationItemIsActive } from "./site-navigation";
+import { hubItems, MOBILE_BOTTOM_NAVIGATION, NAVIGATION_HUBS, navigationItemIsActive } from "./site-navigation";
 import { AVATAR_OPTIONS, applyThemeToDocument, readInitialTheme, readUserPreferences, THEME_STORAGE_KEY, updateUserPreferences, type AccentKey, type AvatarKey, type PresentationPreferences } from "./user-preferences";
 
 // The game client is the largest chunk; load it only when someone opens the mat.
@@ -936,13 +936,13 @@ export default function CompanionApp() {
     {menuOpen && <><button className="menu-scrim" onClick={() => closeMenu()} aria-label="Close the Dojo Index" tabIndex={-1} /><aside className="dojo-index" id="mobile-menu" role="dialog" aria-modal="true" aria-labelledby="dojo-index-title">
       <div className="dojo-index-inner shell">
         <div className="dojo-index-heading"><div><span className="eyebrow">Dojo Index · drawer 01</span><h2 id="dojo-index-title">Where to, Agent?</h2></div><button className="mobile-menu-close" onClick={() => closeMenu()} aria-label="Close the Dojo Index">×</button></div>
-        <nav className="dojo-index-cards" aria-label="All site pages">{MOBILE_MENU_NAVIGATION.map((item, index) => { const active = navigationItemIsActive(item, route); const art = INDEX_ART_FILES[item.page] ?? INDEX_ART[item.page]; return <button type="button" key={item.page} className={`index-card${active ? " is-active" : ""}${item.page === "playtest" ? " is-play" : ""}`} aria-current={active ? "page" : undefined} onClick={() => goTo(item.page)} style={{ "--index-tilt": `${((index % 3) - 1) * .6}deg` } as CSSProperties}>
+        <nav className="dojo-index-cards dojo-index-hubs" aria-label="All site pages">{NAVIGATION_HUBS.map((hub, index) => { const items = hubItems(hub); const lead = items[0]; const art = lead && (INDEX_ART_FILES[lead.page] ?? INDEX_ART[lead.page]); const here = items.some((item) => navigationItemIsActive(item, route)); return <section key={hub.id} className={`index-card index-hub${here ? " is-active" : ""}${hub.id === "play" ? " is-play" : ""}`} aria-labelledby={`index-hub-${hub.id}`} style={{ "--index-tilt": `${((index % 3) - 1) * .6}deg` } as CSSProperties}>
           <span className="index-card-tab">{String(index + 1).padStart(2, "0")}</span>
-          {art ? <span className="index-card-art"><img src={art} alt="" loading="lazy" decoding="async" /></span> : <span className="index-card-art index-card-art--pending" aria-hidden="true"><i className="index-card-monogram">{indexMonogram(item.label)}</i><em>Art pending</em></span>}
-          {item.page === "collection" && careerSummary && <span className="index-card-level" aria-hidden="true"><CareerRing fraction={careerSummary.fraction} size={58} stroke={5}><b>{careerSummary.level}</b><small>Level</small></CareerRing></span>}
-          <span className="index-card-copy"><b>{item.label}</b><small>{item.description}</small></span>
-          {active && <span className="index-card-stamp" aria-hidden="true">You are here</span>}
-        </button>; })}</nav>
+          {art ? <span className="index-card-art"><img src={art} alt="" loading="lazy" decoding="async" /></span> : <span className="index-card-art index-card-art--pending" aria-hidden="true"><i className="index-card-monogram">{indexMonogram(hub.label)}</i></span>}
+          {hub.id === "collection" && careerSummary && <span className="index-card-level" aria-hidden="true"><CareerRing fraction={careerSummary.fraction} size={58} stroke={5}><b>{careerSummary.level}</b><small>Level</small></CareerRing></span>}
+          <span className="index-card-copy"><b id={`index-hub-${hub.id}`}>{hub.label}</b><small>{hub.blurb}</small></span>
+          <ul className="index-hub-links">{items.map((item) => { const active = navigationItemIsActive(item, route); return <li key={item.page}><button type="button" className={active ? "is-active" : ""} aria-current={active ? "page" : undefined} onClick={() => goTo(item.page)}><span>{item.label}</span>{active ? <em>You are here</em> : <i aria-hidden="true">→</i>}</button></li>; })}</ul>
+        </section>; })}</nav>
         <button type="button" className="dojo-index-search" onClick={(event) => openSearchPalette(event)}><span aria-hidden="true">⌕</span>Search cards, rules and rulings<kbd>/</kbd></button>
       </div>
     </aside></>}

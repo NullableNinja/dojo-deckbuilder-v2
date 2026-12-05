@@ -1907,6 +1907,20 @@
   .index-card.is-play .index-card-copy b { color: var(--pf-action); }
   .index-card.is-active { border-color: var(--pf-action); box-shadow: 4px 5px 0 var(--pf-action); }
   .index-card-stamp { position: absolute; top: 58px; right: 10px; border: 2px solid var(--pf-action); border-radius: 4px; padding: 3px 8px; color: var(--pf-action); background: color-mix(in srgb, var(--pf-surface-raised) 86%, transparent); font-family: var(--pf-impact); font-size: 11px; text-transform: uppercase; transform: rotate(-9deg); }
+  /* Hubs: one card per group of pages, its pages as links. */
+  .dojo-index-hubs { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: auto; gap: 22px 16px; }
+  .index-hub { grid-template-rows: auto auto 1fr; cursor: default; }
+  .index-hub:hover, .index-hub:focus-within { transform: rotate(0deg); box-shadow: 6px 8px 0 var(--pf-line-strong); }
+  .index-hub.is-active:hover, .index-hub.is-active:focus-within { box-shadow: 6px 8px 0 var(--pf-action); }
+  .index-hub .index-card-copy { padding-bottom: 6px; }
+  .index-hub-links { display: grid; align-content: start; margin: 0; padding: 0 10px 12px; list-style: none; }
+  .index-hub-links button { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; border: 0; border-top: 1px dashed var(--pf-line); padding: 0 6px; color: var(--pf-ink); background: transparent; font: 700 15px/1.2 var(--pf-sans); text-align: left; cursor: pointer; }
+  .index-hub-links li:first-child button { border-top: 0; }
+  .index-hub-links button:hover { color: var(--pf-action-text); }
+  .index-hub-links button i { color: var(--pf-muted); font-style: normal; }
+  .index-hub-links button.is-active { color: var(--pf-action-text); }
+  .index-hub-links button em { border: 2px solid var(--pf-action); border-radius: 3px; padding: 1px 6px; color: var(--pf-action-text); font: 800 9px/1.4 var(--pf-mono); font-style: normal; letter-spacing: .08em; text-transform: uppercase; transform: rotate(-3deg); }
+  .index-hub-links button:focus-visible { outline: 3px solid var(--pf-blue); outline-offset: -2px; }
   .dojo-index-search { width: 100%; min-height: 52px; display: flex; align-items: center; gap: 12px; margin-top: 22px; border: 2px dashed var(--pf-line-strong); border-radius: 6px; padding: 0 16px; color: var(--pf-muted); background: transparent; font-size: 15px; cursor: pointer; }
   .dojo-index-search span { font-size: 20px; }
   .dojo-index-search kbd { margin-left: auto; border: 1px solid var(--pf-line-strong); border-radius: 3px; padding: 1px 7px; font-family: var(--pf-mono); font-size: 11px; }
@@ -1932,6 +1946,7 @@
   @keyframes pf-palette-in { from { opacity: 0; transform: translateY(-14px) scale(.98); } to { opacity: 1; transform: none; } }
 
   @media (max-width: 1100px) { .dojo-index-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 1100px) and (min-width: 861px) { .dojo-index-hubs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 860px) {
     .site-header .header-inner { min-height: 60px; gap: 8px; }
     .page-tab { display: none; }
@@ -1941,6 +1956,8 @@
     .index-button { min-width: 46px; padding: 0 10px; }
     .dojo-index { padding-top: 74px; padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
     .dojo-index-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+    .dojo-index-hubs { grid-template-columns: 1fr; gap: 18px; }
+    .index-hub .index-card-copy small { display: block; }
     .index-card-art { height: 70px; }
     .index-card-monogram { font-size: 32px; }
     .index-card-art--pending em { display: none; }
