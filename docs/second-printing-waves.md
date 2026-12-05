@@ -37,6 +37,12 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   Wave 10 (2026-12-05): "after combat" draws judge their condition and limit once the strike is over, a Block of
   your Attack remembered until your Hide, the condition a repair found, an HP cost that names itself, and "until
   Hide, after your next Attack in a different zone from the previous one" (fires once, ends at the Hide): 126 cards.
+  Wave 11 (2026-12-05): **named compositions** (`engine/effect-compositions.mjs`): resolvers that are an exact
+  combination of pieces the interpreter already runs are written out as those pieces when the program is read (an
+  optional Junk discard to draw, shed Stapled or Wet Floor for Guard, reveal for Guard, choose Guard or Barrier,
+  return from the discard, close the Attack window, Focus by the target's Equipment count, and more). Each matches
+  only its exact published shape; anything else keeps blocking. Fix: an item that breaks from wear withdraws a
+  "Use it?" offer it could no longer pay for: 143 cards.
   Every dealt card passes its trial.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock

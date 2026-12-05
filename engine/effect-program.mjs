@@ -14,6 +14,8 @@
 
 export const PENDING = Object.freeze({ pending: true });
 
+import { plainProgram } from "./effect-compositions.mjs";
+
 const ZONES = ["High", "Mid", "Low"];
 const FIGHTER_TARGETS = new Set(["self", "opponent"]);
 const OP_KEYS = new Set(["trigger", "action", "target", "amount", "status", "conditions", "limit", "options", "then", "else", "duration", "id", "nativeEffect"]);
@@ -95,6 +97,10 @@ const CONDITION_FIELDS = {
   statusRemovedByThisSource: ["value", "operator"],
   targetBlockedEarlierAttackSinceOwnHide: [],
   equipmentConditionBeforeRepair: ["operator", "amount"],
+  // Written by the compositions (engine/effect-compositions.mjs), never printed directly.
+  equipmentCount: ["target", "operator", "value"],
+  handLacksType: ["value"],
+  discardHasType: ["value", "otherThanSource"],
 };
 /** Fields a condition must carry exactly as printed (anything else is a different rule). */
 const CONDITION_EXACT = {
@@ -166,6 +172,9 @@ export function conditionsPass(run, conditions = []) {
       case "targetBlockedEarlierAttackSinceOwnHide": return run.host.blockedSinceOwnHide(run.actorId);
       // "If its condition was at most N before repair": the condition the repair found.
       case "equipmentConditionBeforeRepair": return run.bindings?.repairedFrom !== undefined && compare(run.bindings.repairedFrom, { operator: condition.operator, value: condition.amount });
+      case "equipmentCount": return compare(host.equipment(subject).filter((card) => ["Weapon", "Armor", "Gear"].some((type) => isType(card, type))).length, condition);
+      case "handLacksType": return !host.cards(run.actorId, "hand").some((card) => card.instanceId !== run.sourceId && isType(card, condition.value));
+      case "discardHasType": return host.cards(run.actorId, "discard").some((card) => (!condition.otherThanSource || card.instanceId !== run.sourceId) && isType(card, condition.value));
       case "statusRemovedByThisSource": return compare(Object.values(run.bindings?.removed ?? {}).some((byStatus) => Object.values(byStatus).some((stacks) => stacks > 0)), condition);
       case "playedPunchKickKataThisYell": {
         const earlier = host.playedThisTurn(run.actorId, run.sourceId);
@@ -513,7 +522,7 @@ const ACTION_RULES = {
     }
     if (op.options?.operation === "returnDiscardToHand") {
       const options = op.options;
-      if (only(options, ["operation", "cardType", "amount", "optional"]).length || !["Attack", "Defense", "Kata"].includes(options.cardType) || !Number.isInteger(options.amount) || options.amount < 1) reasons.push("returnDiscardToHand shape");
+      if (only(options, ["operation", "cardType", "amount", "optional", "otherThanSource", "printedPower"]).length || !["Attack", "Defense", "Kata"].includes(options.cardType) || !Number.isInteger(options.amount) || options.amount < 1) reasons.push("returnDiscardToHand shape");
       return;
     }
     if (op.options?.operation === "moveHandCard") {
@@ -634,9 +643,11 @@ function inspectOp(op, reasons, { cost = false } = {}) {
   for (const branch of ["then", "else"]) for (const child of [].concat(op[branch] ?? [])) inspectOp(child, reasons);
 }
 
-/** Every reason a program cannot run yet (deduplicated, sorted). Empty: it runs. */
-export function inspectProgram(program) {
-  if (!Array.isArray(program) || !program.length) return ["no effect program"];
+/** Every reason a program cannot run yet (deduplicated, sorted). Empty: it runs. Known compositions are read as the
+ * plain operations they stand for (engine/effect-compositions.mjs). */
+export function inspectProgram(printed) {
+  if (!Array.isArray(printed) || !printed.length) return ["no effect program"];
+  const program = plainProgram(printed);
   const reasons = [];
   for (const op of program) {
     if (!TRIGGERS.has(op?.trigger)) reasons.push(`trigger ${op?.trigger}`);
@@ -902,7 +913,8 @@ function step(run, task, queue) {
       if (op.options?.operation === "returnSourceToSupply") { host.returnSourceToSupply(run); break; }
       if (op.options?.operation === "returnDiscardToHand") {
         const options = op.options;
-        const candidates = host.cards(run.actorId, "discard").filter((card) => isType(card, options.cardType));
+        // otherThanSource: never the card resolving; printedPower: an Attack printing exactly that numeric Power.
+        const candidates = host.cards(run.actorId, "discard").filter((card) => isType(card, options.cardType) && (!options.otherThanSource || card.instanceId !== run.sourceId) && (options.printedPower === undefined || Number(card.stats?.["Attack Power"]) === options.printedPower));
         const count = Math.min(options.amount, candidates.length);
         if (!count) return null;
         const answer = ask(run, task, { kind: "cards", actorId: run.actorId, prompt: `Return ${count} ${options.cardType} to your hand`, min: options.optional ? 0 : count, max: count, cards: candidates.map((card) => card.instanceId) });

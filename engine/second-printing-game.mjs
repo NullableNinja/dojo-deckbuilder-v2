@@ -14,6 +14,7 @@
 import { Game } from "./core.mjs";
 import { attackPower, focus } from "./bots.mjs";
 import { applyStatus, attackPlayed, beginTurn, characterDefenseDelta, createStatusLedger, hideExpiry, honorTick, printedFocusGain, removeStatus, speedDelta, stacksOf, stapledZone, statusName, statusRules, statusesOf, strikeDamage } from "./status-service.mjs";
+import { plainProgram } from "./effect-compositions.mjs";
 import { activationUsable, choiceOptions, conditionsPass, inspectProgram, PENDING, preflightPasses, resume, runOps, runTrigger } from "./effect-program.mjs";
 import { createDurabilityState, settleDurabilityUse } from "./paper-fu-durability.mjs";
 
@@ -119,7 +120,8 @@ export class SecondPrintingGame extends Game {
   }
 
   get statusRules() { return this.data.secondPrinting.rules; }
-  program(card) { return card ? this.data.secondPrinting.programs.get(card.catalogId) ?? null : null; }
+  /** A card's program, with its known compositions written out as plain operations. */
+  program(card) { return card ? plainProgram(this.data.secondPrinting.programs.get(card.catalogId) ?? null) : null; }
 
   // ---------- Status service ----------
 
@@ -536,8 +538,20 @@ export class SecondPrintingGame extends Game {
         player.equipment = player.equipment.filter((entry) => entry !== card);
         this.destroyCard(player, card);
         this.emit({ type: "equipment-broke", player: player.id, card: card.catalogId });
+        this.withdrawOfferFrom(card);
       }
     }
+  }
+
+  /** An item that broke cannot pay for a use it was still offering ("Use it?" not yet answered): the offer is withdrawn. */
+  withdrawOfferFrom(card) {
+    const pending = this.pendingChoice;
+    const first = pending?.kind === "sp-program" ? pending.continuation?.queue?.[0] : null;
+    const options = first?.op?.options;
+    const offer = Boolean(first?.opened) && (options?.handler === "paperfu.optionalCostedUse" || options?.resolver === "v3.optionalCostedUse" || options?.kind === "optionalGearUse");
+    if (!first || !offer || pending.continuation.sourceId !== card.instanceId) return;
+    this.pendingChoice = null;
+    this.emit({ type: "program-offer-withdrawn", player: pending.playerId, card: card.catalogId, reason: "broke" });
   }
 
   applyAction(action) {

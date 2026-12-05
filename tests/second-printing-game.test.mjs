@@ -666,16 +666,24 @@ test("Phase 4 wave 8: Hot Coffee Spill needs another card to discard; Staple Rem
 const equip = (game, seat, catalogId) => { const card = game.cardInstance(data.byId.get(catalogId)); game.players[seat].equipment.push(card); return card; };
 const useIt = (pending) => pending.options.find((option) => /use it/i.test(option.label))?.id;
 
-test("Phase 4 wave 9: Coat-Hook Swords staples the opponent at the zone of the strike that Hit", () => {
-  const game = newGame(61);
+for (const seed of [61, 64, 65]) test(`Phase 4 wave 9: Coat-Hook Swords staples the opponent at the zone of the strike that Hit (seed ${seed})`, () => {
+  const game = newGame(seed);
   const me = toYell(game);
   equip(game, me.id, "DDB-WPN-CORE-030");
   const guard = give(game, me.id, "DDB-STA-CORE-009");
   const jab = give(game, me.id, "DDB-STA-CORE-003");
   assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: jab.instanceId }));
-  answerAll(game, (pending) => pending.kind === "defense" ? "pass" : useIt(pending) ?? (pending.options.some((option) => option.id === guard.instanceId) ? guard.instanceId : undefined));
+  const asked = [];
+  answerAll(game, (pending) => { asked.push(pending.options.map((option) => option.label).join("/")); return pending.kind === "defense" ? "pass" : useIt(pending) ?? (pending.options.some((option) => option.id === guard.instanceId) ? guard.instanceId : undefined); });
   const opponent = game.players[1 - me.id];
   assert.ok(lastAttack(game).damage > 0, "the Jab Hit");
+  // Items wear from the game's seeded dice: when the swords break on this strike, their use is withdrawn, never offered for nothing.
+  if (game.events.some((event) => event.type === "equipment-broke" && event.card === "DDB-WPN-CORE-030")) {
+    assert.equal(game.statusStacks(opponent, "Stapled"), 0);
+    assert.ok(game.events.some((event) => event.type === "program-offer-withdrawn"), "the offer was withdrawn");
+    assert.equal(game.pendingChoice, null);
+    return;
+  }
   assert.equal(game.statusStacks(opponent, "Stapled"), 1);
   assert.equal(game.sp().ledger.seats[opponent.id].tokens.Stapled.zone, lastAttack(game).zone, "stapled at the strike's zone");
 });
@@ -760,4 +768,45 @@ test("Phase 4 wave 10: Syncopated Paper Jam fires once when an Attack follows on
   play(game, give(game, me.id, "DDB-KAT-CORE-008"));
   game.hide(me);
   assert.equal(game.sp().finite.filter((entry) => entry.player === me.id).length, 0, "unused at the Hide: gone");
+});
+
+// ---------- Phase 4 wave 11: named compositions (resolvers that are exact combinations of existing pieces) ----------
+
+test("Phase 4 wave 11: compositions are read as plain operations, and only in their exact printed shape", async () => {
+  const { plainProgram } = await import("../engine/effect-compositions.mjs");
+  const { inspectProgram } = await import("../engine/effect-program.mjs");
+  const printed = [{ trigger: "onBlock", action: "choice", target: "self", options: { resolver: "optionalDiscardJunkToDraw", discard: 1, draw: 1, from: "hand" } }];
+  const [plain] = plainProgram(printed);
+  assert.equal(plain.action, "discard");
+  assert.deepEqual(plain.then, [{ action: "draw", target: "self", amount: 1 }]);
+  assert.deepEqual(inspectProgram(printed), []);
+  const other = [{ ...printed[0], options: { ...printed[0].options, draw: 2 } }];
+  assert.deepEqual(inspectProgram(other), ["resolver optionalDiscardJunkToDraw"], "a different shape keeps blocking");
+});
+
+test("Phase 4 wave 11: Quick-Release Guard sheds Stapled for +2 Guard, asked as the Defense is chosen", () => {
+  const run = (shed) => {
+    const game = newGame(81);
+    const me = toYell(game);
+    const defender = game.players[1 - me.id];
+    game.giveStatus(defender, "Stapled", 1, { zone: "High" });
+    const quick = give(game, defender.id, "DDB-DEF-CORE-037");
+    const jab = give(game, me.id, quick.zone === "Low" ? "DDB-STA-CORE-004" : "DDB-STA-CORE-003");
+    assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: jab.instanceId }));
+    const asked = answerAll(game, (pending) => pending.kind === "defense" ? quick.instanceId : pending.kind === "reversal" ? "pass" : pending.options.find((option) => (shed ? /Shed/ : /Decline/).test(option.label))?.id);
+    return { block: lastAttack(game).block, stapled: game.statusStacks(defender, "Stapled"), asked };
+  };
+  const kept = run(false), shed = run(true);
+  assert.ok(shed.asked.includes("sp-precommit"), "asked when the Defense is chosen");
+  assert.equal(shed.stapled, 0, "the staple came off");
+  assert.equal(shed.block - kept.block, 2, "+2 Guard");
+});
+
+test("Phase 4 wave 11: Partition Side Kick gives 2 Barrier and shuts further Attacks this Yell", () => {
+  const game = newGame(82);
+  const me = toYell(game);
+  attack(game, give(game, me.id, "DDB-ATK-CORE-052"));
+  const jab = give(game, me.id, "DDB-STA-CORE-003");
+  assert.ok(!game.getLegalActions(me.id).some((action) => action.type === "play-attack" && action.cardId === jab.instanceId), "no more Attacks this Yell");
+  assert.equal(game.statusStacks(me, "Barrier"), 2);
 });

@@ -1,0 +1,106 @@
+/**
+ * Named compositions: many Second Printing resolvers are an exact combination of pieces the interpreter already runs
+ * ("you may discard 1 Junk to draw 1", "remove Stapled or Wet Floor for +2 Guard"). Each one here rewrites a resolver
+ * printed in exactly its published shape into those plain operations, so the cards run on the same rules as every
+ * other card. A resolver in any other shape is left as it is, and keeps blocking its card.
+ *
+ * Pure data in, data out: no card names or IDs, no game state.
+ */
+
+const STATUS_LIST = ["Ink Blot", "Scorch", "Laminate", "Stapled", "Denied", "Paper Cut", "Wet Floor", "Crumpled"];
+
+/** True when `options` holds exactly these fields (besides `resolver`) with these values. */
+function exactly(options, expected) {
+  const keys = Object.keys(options ?? {}).filter((key) => key !== "resolver");
+  return keys.length === Object.keys(expected).length && keys.every((key) => JSON.stringify(options[key]) === JSON.stringify(expected[key]));
+}
+
+const draw = (amount) => ({ action: "draw", target: "self", amount });
+const guardThisStrike = (amount) => ({ action: "modifyGuard", target: "source", amount, options: { duration: "currentStrike" } });
+const discardFromHand = (amount, cardType) => ({ action: "discard", target: "self", amount, options: { from: "hand", controllerChooses: true, excludeSource: true, ...(cardType ? { cardType } : {}) } });
+const bottomFromHand = (amount) => ({ action: "bottomDeck", target: "self", amount, options: { from: "hand", controllerChooses: true, excludeSource: true } });
+const reveal = (amount, type) => ({ action: "inspect", target: "self", amount, options: { resolver: "revealAndReserveHandCard", filter: { type }, release: "combatEnd" } });
+const decline = (label = "Decline") => ({ label, effects: [] });
+const choose = (op, options) => ({ trigger: op.trigger, action: "choice", target: "self", ...(op.limit ? { limit: op.limit } : {}), ...(op.conditions ? { conditions: op.conditions } : {}), options });
+
+/** Resolver name -> (op, options) => plain operation, or null when the printed shape is not the one known here. */
+const COMPOSITIONS = {
+  // "You may then discard 1 Junk from hand to draw 1 card."
+  optionalDiscardJunkToDraw: (op, o) => exactly(o, { discard: 1, draw: 1, from: "hand" })
+    && { trigger: op.trigger, action: "discard", target: "self", amount: 1, options: { from: "hand", filter: { type: "Junk" }, excludeSource: true, optional: true }, then: [draw(1)] },
+  // "You may discard 1 card to remove all stacks of one negative status from yourself."
+  discardToCleanseOneStatus: (op, o) => exactly(o, { discard: 1, statuses: STATUS_LIST, allStacks: true })
+    && choose(op, [...o.statuses.map((status) => ({ label: `Discard 1: clear ${status}`, conditions: [{ kind: "hasStatus", target: "self", status }], costs: [discardFromHand(1)], effects: [{ action: "removeStatus", target: "self", status, amount: "all" }] })), decline("Keep it")]),
+  // "You may remove Stapled or Wet Floor from your fighter for +2 Guard on this strike."
+  removeStapledOrWetFloorForGuard: (op, o) => exactly(o, { statuses: ["Stapled", "Wet Floor"], removeActualToken: true, guard: 2 })
+    && choose(op, [...o.statuses.map((status) => ({ label: `Shed ${status}: +${o.guard} Guard`, conditions: [{ kind: "hasStatus", target: "self", status }], costs: [{ action: "removeStatus", target: "self", status, amount: "all" }], effects: [guardThisStrike(o.guard)] })), decline()]),
+  // "If this Blocks, you may bottom 1 card from hand to gain Rush Order."
+  optionalBottomCardForStatus: (op, o) => exactly(o, { from: "hand", status: "Rush Order", amount: 1, target: "self" })
+    && { trigger: op.trigger, action: "bottomDeck", target: "self", amount: 1, options: { from: "hand", controllerChooses: true, excludeSource: true, optional: true }, then: [{ action: "applyStatus", target: "self", status: o.status, amount: o.amount }] },
+  // "If this Blocks, apply Stapled to the attacker, recording this strike's zone."
+  applyStapledAtResolvedZone: (op, o) => exactly(o, { status: "Stapled", amount: 1, target: "opponent", recordZone: "currentStrikeZone", normalDiscardEscape: true })
+    && { trigger: op.trigger, action: "applyStatus", target: "opponent", status: "Stapled", amount: 1, options: { recordedZone: "eventStrikeZone" } },
+  // "Choose one: +2 Guard for this strike; or gain 2 Barrier after this resolves."
+  chooseGuardOrDelayedBarrier: (op, o) => exactly(o, { guardNow: 2, orBarrierAfterResolve: 2, barrierCap: 3, requiresBlock: false })
+    && choose(op, [{ label: `+${o.guardNow} Guard now`, effects: [guardThisStrike(o.guardNow)] }, { label: `${o.orBarrierAfterResolve} Barrier after the strike`, effects: [{ action: "applyStatus", target: "self", status: "Barrier", amount: o.orBarrierAfterResolve, duration: "afterThisStrike" }] }]),
+  // "You may discard 1 card. If you do, draw 2 cards, then put 1 card from your hand on the bottom of your deck."
+  optionalDiscardDrawAndBottom: (op, o) => exactly(o, { discard: 1, draw: 2, bottom: 1, mandatoryCostBeforeBenefits: true })
+    && choose(op, [{ label: "Discard 1: draw 2, bottom 1", costs: [discardFromHand(1)], effects: [draw(2), { ...bottomFromHand(1), options: { from: "hand", controllerChooses: true } }] }, decline()]),
+  // "You may bottom 2 cards from hand to draw 2 cards and remove 1 Ink Blot from yourself."
+  bottomTwoDrawTwoClearInk: (op, o) => exactly(o, { mandatoryCost: 2, draw: 2, removeStatus: "Ink Blot", removeAmount: 1 })
+    && choose(op, [{ label: "Bottom 2: draw 2, clear 1 Ink Blot", costs: [bottomFromHand(2)], effects: [draw(2), { action: "removeStatus", target: "self", status: o.removeStatus, amount: o.removeAmount }] }, decline()]),
+  // "You may discard 1 Attack to return 1 other Defense from your discard pile to your hand."
+  discardAttackRetrieveOtherDefense: (op, o) => exactly(o, { from: "hand", retrieveFrom: "personalDiscard", notDraw: true })
+    && choose(op, [{ label: "Discard an Attack: take back a Defense", conditions: [{ kind: "discardHasType", value: "Defense", otherThanSource: true }], costs: [discardFromHand(1, "Attack")], effects: [{ action: "choice", options: { operation: "returnDiscardToHand", cardType: "Defense", amount: 1, otherThanSource: true } }] }, decline()]),
+  // "You may return 1 Attack with numeric printed Power 1 from your discard pile to your hand."
+  retrievePrintedPowerOneAttack: (op, o) => exactly(o, { from: "personalDiscard", numericPrintedPower: 1, maximum: 1, notDraw: true })
+    && { trigger: op.trigger, action: "choice", options: { operation: "returnDiscardToHand", cardType: "Attack", amount: 1, optional: true, printedPower: 1 } },
+  // "Reveal your hand. If it contains no Defense cards, this gets +2 Guard."
+  revealHandNoOtherDefense: (op, o) => exactly(o, { guard: 2, excludesSource: true, starterDefenseCounts: true })
+    && { trigger: op.trigger, action: "conditional", conditions: [{ kind: "handLacksType", value: "Defense" }], then: [guardThisStrike(o.guard)] },
+  // "Reveal 1 Consumable from your hand for +2 Guard. Keep it in hand" (reserved until the combat ends).
+  revealConsumableForGuard: (op, o) => exactly(o, { guard: 2, lockFromPlayAndCostsDuringCombat: true })
+    && choose(op, [{ label: `Reveal a Consumable: +${o.guard} Guard`, costs: [reveal(1, "Consumable")], effects: [guardThisStrike(o.guard)] }, decline()]),
+  // "Reveal up to 2 other Defense cards from your hand for +1 Guard each."
+  revealOtherDefensesForGuard: (op, o) => exactly(o, { max: 2, guardPerCard: 1, lockFromCostsDuringCombat: true })
+    && choose(op, [{ label: "Reveal 2 Defenses: +2 Guard", costs: [reveal(2, "Defense")], effects: [guardThisStrike(2)] }, { label: "Reveal 1 Defense: +1 Guard", costs: [reveal(1, "Defense")], effects: [guardThisStrike(1)] }, decline()]),
+  // "You cannot play another Attack this Yell."
+  closeAttackWindow: (op, o) => exactly(o, { forbid: "AttackCardPlay", until: "thisYellEnd" })
+    && { trigger: op.trigger, action: "choice", target: "self", ...(op.conditions ? { conditions: op.conditions } : {}), ...(op.limit ? { limit: op.limit } : {}), options: { kind: "restrictActions", actions: ["playAttack"], expires: "thisTurnEnd" } },
+  // "Gain 1 bonus Focus if the target has any permanent Equipment; gain 2 instead if they have at least 3."
+  equipmentCountFocus: (op, o) => exactly(o, { target: "opponent", countKinds: ["Weapon", "Armor", "Gear"], base: 1, threshold: 3, thresholdAmount: 2, cap: 2 }) && op.action === "gainFocus"
+    && { trigger: op.trigger, action: "conditional", ...(op.limit ? { limit: op.limit } : {}),
+      conditions: (op.conditions ?? []).map((condition) => condition.kind === "hasEquipment" && condition.amount !== undefined ? { kind: "equipmentCount", target: condition.target, operator: condition.operator ?? ">=", value: condition.amount } : condition),
+      then: [{ action: "conditional", conditions: [{ kind: "equipmentCount", target: o.target, operator: ">=", value: o.threshold }], then: [{ action: "gainFocus", target: "self", amount: o.thresholdAmount }], else: [{ action: "gainFocus", target: "self", amount: o.base }] }] },
+  // "If this Blocks, apply Stapled to the attacker. Record High or Low."
+  chooseRecordedZoneAndApplyStatus: (op, o) => exactly(o, { status: "Stapled", amount: 1, zones: ["High", "Low"], target: "opponent" })
+    && choose(op, o.zones.map((zone) => ({ label: `Staple them ${zone}`, effects: [{ action: "applyStatus", target: "opponent", status: o.status, amount: o.amount, options: { zone } }] }))),
+};
+
+/** Labelled options whose one cost is "remove one chosen status" become one option per status that can be removed. */
+function expandChosenStatusCost(option) {
+  const [cost] = option.costs ?? [];
+  const o = cost?.options;
+  if (option.costs?.length !== 1 || o?.resolver !== "removeOneChosenStatus") return [option];
+  if (!exactly(o, { statuses: ["Stapled", "Laminate"], requirePresent: true, removeAllOfChosen: true, stage: "beforeDeclaration", noTearBonus: true })) return [option];
+  return o.statuses.map((status) => ({ ...option, label: `${option.label}: ${status}`, conditions: [...(option.conditions ?? []), { kind: "hasStatus", target: "self", status }], costs: [{ action: "removeStatus", target: "self", status, amount: "all", options: { noTearBonus: true } }] }));
+}
+
+/** One operation with every known composition inside it written out. */
+function plainOp(op) {
+  if (!op || typeof op !== "object") return op;
+  const compose = typeof op.options?.resolver === "string" && !Array.isArray(op.options) ? COMPOSITIONS[op.options.resolver] : null;
+  const rewritten = compose ? compose(op, op.options) || op : op;
+  const out = { ...rewritten };
+  for (const branch of ["then", "else"]) if (out[branch]) out[branch] = [].concat(out[branch]).map(plainOp);
+  if (Array.isArray(out.options)) out.options = out.options.flatMap(expandChosenStatusCost).map((option) => ({ ...option, ...(option.costs ? { costs: option.costs.map(plainOp) } : {}), ...(option.effects ? { effects: option.effects.map(plainOp) } : {}) }));
+  return out;
+}
+
+const cache = new WeakMap();
+/** A program with its known compositions written out as plain operations (the printed program is never changed). */
+export function plainProgram(program) {
+  if (!Array.isArray(program)) return program;
+  if (!cache.has(program)) cache.set(program, program.map(plainOp));
+  return cache.get(program);
+}

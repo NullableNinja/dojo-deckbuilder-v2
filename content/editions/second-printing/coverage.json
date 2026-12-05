@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 126,
-    "blocked": 463,
+    "runs": 143,
+    "blocked": 446,
     "unprogrammed": 16,
     "locked": 41
   },
   "byType": {
     "Attack": {
       "total": 87,
-      "runs": 32,
-      "blocked": 55,
+      "runs": 35,
+      "blocked": 52,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -72,8 +72,8 @@
     },
     "Defense": {
       "total": 57,
-      "runs": 6,
-      "blocked": 51,
+      "runs": 20,
+      "blocked": 37,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -411,182 +411,182 @@
       "runnableAfter": 33
     },
     {
-      "piece": "resolver equipmentCountFocus",
+      "piece": "resolver drawThenCloseAttackWindow",
       "finishes": 1,
       "runnableAfter": 34
     },
     {
-      "piece": "resolver drawThenCloseAttackWindow",
+      "piece": "resolver moveSourceAfterCombat",
       "finishes": 1,
       "runnableAfter": 35
     },
     {
-      "piece": "resolver moveSourceAfterCombat",
+      "piece": "resolver reverseCharacterContribution",
       "finishes": 1,
       "runnableAfter": 36
     },
     {
-      "piece": "resolver reverseCharacterContribution",
+      "piece": "resolver exchangeDeckTopAndHand",
       "finishes": 1,
       "runnableAfter": 37
     },
     {
-      "piece": "resolver closeAttackWindow",
+      "piece": "condition defenderSpentTempoOnThisStrike",
       "finishes": 1,
       "runnableAfter": 38
     },
     {
-      "piece": "resolver exchangeDeckTopAndHand",
+      "piece": "resolver postReactionChangeOrder",
       "finishes": 1,
       "runnableAfter": 39
     },
     {
-      "piece": "condition defenderSpentTempoOnThisStrike",
+      "piece": "resolver millAndCountTypes",
       "finishes": 1,
       "runnableAfter": 40
     },
     {
-      "piece": "resolver postReactionChangeOrder",
+      "piece": "resolver threeZoneStrikeSchedule",
       "finishes": 1,
       "runnableAfter": 41
     },
     {
-      "piece": "resolver millAndCountTypes",
+      "piece": "resolver replaceArmorZones",
       "finishes": 1,
       "runnableAfter": 42
     },
     {
-      "piece": "resolver threeZoneStrikeSchedule",
+      "piece": "procedure ignoreGuardComponent",
       "finishes": 1,
       "runnableAfter": 43
     },
     {
-      "piece": "resolver replaceArmorZones",
+      "piece": "condition targetTempoUsed",
       "finishes": 1,
       "runnableAfter": 44
     },
     {
-      "piece": "resolver removeOneChosenStatus",
+      "piece": "procedure revealAndDiscardRecordedDefenderHandCard",
       "finishes": 1,
       "runnableAfter": 45
     },
     {
-      "piece": "procedure ignoreGuardComponent",
+      "piece": "condition targetControllerInitiateBegunThisRound",
       "finishes": 1,
       "runnableAfter": 46
     },
     {
-      "piece": "condition targetTempoUsed",
+      "piece": "procedure preventNextVoluntaryInitiateTagByRecordedFighter",
       "finishes": 1,
       "runnableAfter": 47
     },
     {
-      "piece": "procedure revealAndDiscardRecordedDefenderHandCard",
+      "piece": "condition previousBossAttackDeclaredZoneThisBossTurn",
       "finishes": 1,
       "runnableAfter": 48
     },
     {
-      "piece": "condition targetControllerInitiateBegunThisRound",
+      "piece": "procedure directHPToOtherActivePlayerFighters",
       "finishes": 1,
       "runnableAfter": 49
     },
     {
-      "piece": "procedure preventNextVoluntaryInitiateTagByRecordedFighter",
+      "piece": "procedure drawForRecordedDefendingController",
       "finishes": 1,
       "runnableAfter": 50
     },
     {
-      "piece": "condition previousBossAttackDeclaredZoneThisBossTurn",
+      "piece": "resolver coffeeDebt",
       "finishes": 1,
       "runnableAfter": 51
     },
     {
-      "piece": "procedure directHPToOtherActivePlayerFighters",
+      "piece": "resolver markEquipmentForNextHit",
       "finishes": 1,
       "runnableAfter": 52
     },
     {
-      "piece": "procedure drawForRecordedDefendingController",
+      "piece": "resolver nextMarketPurchaseDiscount",
       "finishes": 1,
       "runnableAfter": 53
     },
     {
-      "piece": "resolver coffeeDebt",
+      "piece": "resolver triplicateCopies",
       "finishes": 1,
       "runnableAfter": 54
     },
     {
-      "piece": "resolver markEquipmentForNextHit",
+      "piece": "resolver returnPrintedPowerAsDirectDamage",
       "finishes": 1,
       "runnableAfter": 55
     },
     {
-      "piece": "resolver nextMarketPurchaseDiscount",
+      "piece": "resolver exhaustItemsForGuard",
       "finishes": 1,
       "runnableAfter": 56
     },
     {
-      "piece": "resolver triplicateCopies",
+      "piece": "resolver normalReversalAnyZone",
       "finishes": 1,
       "runnableAfter": 57
     },
     {
-      "piece": "resolver returnPrintedPowerAsDirectDamage",
+      "piece": "resolver bottomOtherDefenseToReturnSource",
       "finishes": 1,
       "runnableAfter": 58
     },
     {
-      "piece": "resolver exhaustItemsForGuard",
+      "piece": "resolver spendUnusedTempoForGuard",
       "finishes": 1,
       "runnableAfter": 59
     },
     {
-      "piece": "resolver normalReversalAnyZone",
+      "piece": "resolver normalReversalFromDiscard",
       "finishes": 1,
       "runnableAfter": 60
     },
     {
-      "piece": "resolver bottomOtherDefenseToReturnSource",
+      "piece": "resolver discardAttackForGuardAndWaiveReversal",
       "finishes": 1,
       "runnableAfter": 61
     },
     {
-      "piece": "resolver spendUnusedTempoForGuard",
+      "piece": "resolver reserveCardsForGuard",
       "finishes": 1,
       "runnableAfter": 62
     },
     {
-      "piece": "resolver normalReversalFromDiscard",
+      "piece": "resolver transferRushOrderWithDiscard",
       "finishes": 1,
       "runnableAfter": 63
     },
     {
-      "piece": "resolver discardAttackForGuardAndWaiveReversal",
+      "piece": "resolver lastHandGuardAndBottomSource",
       "finishes": 1,
       "runnableAfter": 64
     },
     {
-      "piece": "resolver chooseRecordedZoneAndApplyStatus",
+      "piece": "resolver spendNormalReversalForBarrier",
       "finishes": 1,
       "runnableAfter": 65
     },
     {
-      "piece": "resolver revealOtherDefensesForGuard",
+      "piece": "resolver reserveOneUntilInitiate",
       "finishes": 1,
       "runnableAfter": 66
     },
     {
-      "piece": "resolver optionalDiscardJunkToDraw",
+      "piece": "resolver revealTopCostAgainstPrintedPower",
       "finishes": 1,
       "runnableAfter": 67
     },
     {
-      "piece": "resolver reserveCardsForGuard",
+      "piece": "resolver reduceGuardForAfterResolveSelection",
       "finishes": 1,
       "runnableAfter": 68
     },
     {
-      "piece": "resolver transferRushOrderWithDiscard",
+      "piece": "resolver inspectDestroyJunkAndCut",
       "finishes": 1,
       "runnableAfter": 69
     }
@@ -2871,10 +2871,8 @@
       "catalogId": "DDB-ATK-CORE-035",
       "name": "Expense-Report Body Shot",
       "type": "Attack",
-      "status": "blocked",
-      "blockers": [
-        "resolver equipmentCountFocus"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onHit"
@@ -3354,10 +3352,8 @@
       "catalogId": "DDB-ATK-CORE-052",
       "name": "Partition Side Kick",
       "type": "Attack",
-      "status": "blocked",
-      "blockers": [
-        "resolver closeAttackWindow"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve"
@@ -3823,10 +3819,8 @@
       "catalogId": "DDB-ATK-CORE-069",
       "name": "Staple-Lifter Uppercut",
       "type": "Attack",
-      "status": "blocked",
-      "blockers": [
-        "resolver removeOneChosenStatus"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
@@ -8319,10 +8313,8 @@
       "catalogId": "DDB-DEF-CORE-011",
       "name": "Do-Not-Enter Stance",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver chooseRecordedZoneAndApplyStatus"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onBlock"
@@ -8347,10 +8339,8 @@
       "catalogId": "DDB-DEF-CORE-012",
       "name": "Two-Forearm Filing",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver revealOtherDefensesForGuard"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onDefenseDeclared"
@@ -8372,10 +8362,8 @@
       "catalogId": "DDB-DEF-CORE-013",
       "name": "Desk-Sweep Down Block",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver optionalDiscardJunkToDraw"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onBlock"
@@ -8584,10 +8572,8 @@
       "catalogId": "DDB-DEF-CORE-021",
       "name": "Internal-Mail Block",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver discardAttackRetrieveOtherDefense"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve"
@@ -8740,10 +8726,8 @@
       "catalogId": "DDB-DEF-CORE-027",
       "name": "Lunch-Tray Lid",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver revealConsumableForGuard"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onDefenseDeclared"
@@ -8794,10 +8778,8 @@
       "catalogId": "DDB-DEF-CORE-029",
       "name": "Office-Chair Rollaway",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver optionalBottomCardForStatus"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onBlock"
@@ -8821,10 +8803,8 @@
       "catalogId": "DDB-DEF-CORE-030",
       "name": "Outgoing-Mail Block",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver retrievePrintedPowerOneAttack"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onBlock"
@@ -9006,10 +8986,8 @@
       "catalogId": "DDB-DEF-CORE-037",
       "name": "Quick-Release Guard",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver removeStapledOrWetFloorForGuard"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onDefenseDeclared"
@@ -9031,10 +9009,8 @@
       "catalogId": "DDB-DEF-CORE-038",
       "name": "Hands-Up Roll Call",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver revealHandNoOtherDefense"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onDefenseDeclared"
@@ -9140,10 +9116,8 @@
       "catalogId": "DDB-DEF-CORE-042",
       "name": "Out-of-Office Slip",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver bottomTwoDrawTwoClearInk"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onDefenseDeclared"
@@ -9199,10 +9173,8 @@
       "catalogId": "DDB-DEF-CORE-044",
       "name": "Step-Back Revision",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver optionalDiscardDrawAndBottom"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onDefenseDeclared"
@@ -9274,10 +9246,8 @@
       "catalogId": "DDB-DEF-CORE-047",
       "name": "Stand-Up Reassessment",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver discardToCleanseOneStatus"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onBlock"
@@ -9374,10 +9344,8 @@
       "catalogId": "DDB-DEF-PPR-001",
       "name": "Pinning Stance",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver applyStapledAtResolvedZone"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onBlock"
@@ -9402,10 +9370,8 @@
       "catalogId": "DDB-DEF-PPR-002",
       "name": "File in Triplicate",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver chooseGuardOrDelayedBarrier"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onDefenseDeclared"
