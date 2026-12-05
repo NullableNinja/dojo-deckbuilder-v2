@@ -127,6 +127,7 @@ export function CardForgePage({ code }: { code?: string }) {
           </div>
           <div className="forge-wide forge-segment" role="radiogroup" aria-label="Type">{FORGE_KINDS.map((kind) => <button type="button" role="radio" key={kind} aria-checked={design.kind === kind} onClick={() => setKind(kind)}>{kind}</button>)}</div>
           {range.zone && <div className="forge-wide forge-segment" role="radiogroup" aria-label="Zone">{FORGE_MENU.zones.map((zone) => <button type="button" role="radio" key={zone} aria-checked={design.zone === zone} onClick={() => set("zone", zone)}>{zone}</button>)}</div>}
+          {range.zone && design.zone === "Any" && <p className="forge-wide forge-hint">{design.kind === "Attack" ? "Any zone: you choose High, Mid or Low each time you play it." : "Any zone: it can block an Attack to any zone."} Costs a little more Focus.</p>}
           {range.stat && <label className="forge-wide forge-power"><span>{range.stat} <b>{design.power}</b> <small>({range.min} to {range.max})</small></span><input type="range" min={range.min} max={range.max} step={1} value={design.power} onChange={(event) => set("power", Number(event.target.value))} /></label>}
           {!range.zone && <p className="forge-wide forge-hint">A Kata is played on your turn for its effect: no zone or power, and at least one effect.</p>}
         </fieldset>

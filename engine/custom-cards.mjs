@@ -15,11 +15,12 @@ const int = (value) => (Number.isInteger(value) ? value : NaN);
 const effectOf = (menu, id) => menu.effects.find((effect) => effect.id === id);
 const weightOf = (effect, kind) => effect.weightByKind?.[kind] ?? effect.weight;
 
-/** The Focus cost the menu sets for a spec (power and the kind's base, then each effect's weight x amount; rounded up; capped). */
+/** The Focus cost the menu sets for a spec (power, the kind's base and the zone's cost, then each effect's weight x amount; rounded up; capped). */
 export function customCardCost(menu, spec) {
   const kind = menu.kinds[spec.kind];
   const effects = (spec.effects ?? []).reduce((sum, entry) => { const effect = effectOf(menu, entry.id); return sum + (effect ? weightOf(effect, spec.kind) * entry.amount : 0); }, 0);
-  return Math.min(menu.maxCost, Math.ceil((kind?.stat ? spec.power : 0) + (kind?.baseCost ?? 1) + effects));
+  const zone = kind?.zone ? menu.zoneCost?.[spec.zone] ?? 0 : 0;
+  return Math.min(menu.maxCost, Math.ceil((kind?.stat ? spec.power : 0) + (kind?.baseCost ?? 1) + zone + effects));
 }
 
 /** The rules text for a spec, written from the menu: "If this Hits, draw 1 card and gain 1 Focus." */

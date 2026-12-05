@@ -1,5 +1,5 @@
 {
-  "description": "The Card Forge's menu: what a forged card may be, and how its Focus cost is set. A forged card is built from these pieces only, so the engine can play it (engine/custom-cards.mjs). Effects are the exact records printed cards (and, for statuses, the status-effects experiment's cards) already use with no conditions. Cost = power + the kind's baseCost + each effect's weight x amount, rounded up, at most maxCost; printed cards price the same way on average. Status effects need the status layer on the table (the status-effects experiment), which the Forge's test bench turns on.",
+  "description": "The Card Forge's menu: what a forged card may be, and how its Focus cost is set. A forged card is built from these pieces only, so the engine can play it (engine/custom-cards.mjs). Effects are the exact records printed cards (and, for statuses, the status-effects experiment's cards) already use with no conditions. Cost = power + the kind's baseCost + the zone's cost (Any adds 0.5: printed Any cards cost about that much more) + each effect's weight x amount, rounded up, at most maxCost; printed cards price the same way on average. Status effects need the status layer on the table (the status-effects experiment), which the Forge's test bench turns on.",
   "kinds": {
     "Attack": {
       "stat": "Attack Power",
@@ -39,7 +39,8 @@
   "zones": [
     "High",
     "Mid",
-    "Low"
+    "Low",
+    "Any"
   ],
   "maxEffects": 2,
   "baseCost": 1,
@@ -318,5 +319,8 @@
         "status": "haste"
       }
     }
-  ]
+  ],
+  "zoneCost": {
+    "Any": 0.5
+  }
 }
