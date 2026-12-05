@@ -115,3 +115,47 @@ test("dispatched contracts pay half the Merit; a filled punch card pays once", (
   assert.equal(punch.state.wallet["booster-ticket"] ?? 0, (state.wallet["booster-ticket"] ?? 0) + packs.earnRules.jobBoard.punchCard["booster-ticket"]);
   assert.equal(economy.applyPunchCard(punch.state, { card: 1 }).payroll.eligible, false);
 });
+
+import { awayFighters, backIn, fieldKits, planDispatch, synergyOf, teamFor } from "../app/job-dispatch.ts";
+import { EngineSession } from "../app/engine-session.ts";
+
+test("dispatch: a crew of two brings the client; allies add Focus, rivals cost HP", () => {
+  const contract = board.contracts.find((entry) => entry.id === "job-01");
+  assert.deepEqual(teamFor(contract, ["A", "B"]), ["A", "B", contract.client]);
+  assert.deepEqual(teamFor(contract, ["A"]), ["A"]);
+  const synergy = synergyOf(["A", "B", "C"], [{ a: "A", b: "B", type: "ally" }, { a: "B", b: "A", type: "ally" }, { a: "A", b: "C", type: "professional_rival" }, { a: "A", b: "Z", type: "mentor" }]);
+  assert.equal(synergy.friends.length, 1, "a tie recorded on both sides counts once; ties outside the crew don't count");
+  assert.equal(synergy.focus, 1);
+  assert.equal(synergy.hpPenalty, 2);
+});
+
+test("dispatch: field kits are three seeded cards per fighter from one booster series", () => {
+  const kits = fieldKits("2026-12-05/job-01", ["DDB-CHR-CORE-001", "DDB-CHR-CORE-002"]);
+  assert.deepEqual(kits, fieldKits("2026-12-05/job-01", ["DDB-CHR-CORE-001", "DDB-CHR-CORE-002"]));
+  for (const ids of Object.values(kits.kits)) { assert.equal(ids.length, 3); for (const id of ids) assert.ok(ids.includes(id) && cards.some((card) => card.catalogId === id)); }
+});
+
+test("dispatch: a planned crew plays out to a winner on the engine, solo and as a Tag Team", () => {
+  const contract = board.contracts.find((entry) => entry.tier === "hazardous");
+  for (const crew of [["DDB-CHR-CORE-020"], ["DDB-CHR-CORE-020", "DDB-CHR-CORE-021"], ["DDB-CHR-CORE-020", "DDB-CHR-CORE-021", "DDB-CHR-CORE-022"]]) {
+    const plan = planDispatch("2026-12-05", contract, crew, [{ a: "DDB-CHR-CORE-020", b: "DDB-CHR-CORE-021", type: "ally" }]);
+    const session = new EngineSession({ ...plan.setup, humanSeats: [], rulesVersion: "test", table: { tempo: true, locations: false, balancedMarket: true, houseRules: [] } });
+    for (let guard = 0; guard < 3000 && session.game.winner === null; guard += 1) session.stepBots(200);
+    assert.notEqual(session.game.winner, null, `crew of ${crew.length} finishes`);
+    assert.equal(plan.setup.mode, crew.length === 1 ? "quick-duel" : "tag-team");
+    if (crew.length > 1) assert.equal(new Set([...plan.team, ...plan.opponents]).size, 6, "six different fighters");
+  }
+});
+
+test("dispatch: fighters are away until their crew is back", () => {
+  const progress = { version: 2, completions: [], dispatches: [{ id: "d/1", crew: ["X"], readyAt: "2026-12-05T10:30:00Z" }, { id: "d/2", crew: ["Y"], readyAt: "2026-12-05T09:00:00Z" }] };
+  const away = awayFighters(Date.parse("2026-12-05T10:00:00Z"), progress);
+  assert.deepEqual([...away.keys()], ["X"]);
+  assert.equal(backIn("2026-12-05T10:30:00Z", Date.parse("2026-12-05T10:00:00Z")), "back in 30 min");
+  assert.equal(backIn("2026-12-05T11:05:00Z", Date.parse("2026-12-05T10:00:00Z")), "back in 1 h 5 min");
+});
+
+test("progress keeps dispatches and drops malformed ones", () => {
+  const progress = parseJobProgress({ version: 2, completions: [], dispatches: [{ id: "d/1", crew: ["X"], readyAt: "2026-12-05T10:30:00Z" }, { id: 3 }] });
+  assert.equal(progress.dispatches.length, 1);
+});

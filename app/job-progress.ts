@@ -20,7 +20,10 @@ export function parseJobProgress(raw: unknown, clientOf: (contractId: string) =>
   if (!raw || typeof raw !== "object") return emptyJobProgress();
   const value = raw as Partial<JobProgress> & Record<string, unknown>;
   if (value.version === 2 && Array.isArray(value.completions)) {
-    return { version: 2, completions: value.completions.filter((entry): entry is Completion => Boolean(entry && typeof entry.day === "string" && typeof entry.contractId === "string")) };
+    const completions = value.completions.filter((entry): entry is Completion => Boolean(entry && typeof entry.day === "string" && typeof entry.contractId === "string"));
+    // Dispatches (app/job-dispatch.ts) ride along in the same record; anything malformed is dropped.
+    const dispatches = Array.isArray(value.dispatches) ? (value.dispatches as { id?: unknown; crew?: unknown; readyAt?: unknown }[]).filter((entry) => entry && typeof entry.id === "string" && Array.isArray(entry.crew) && typeof entry.readyAt === "string") : [];
+    return { version: 2, completions, ...(dispatches.length ? { dispatches } : {}) } as JobProgress;
   }
   const days = Object.entries(value).filter(([day, ids]) => /^\d{4}-\d{2}-\d{2}$/.test(day) && Array.isArray(ids));
   return { version: 2, completions: days.flatMap(([day, ids]) => (ids as string[]).map((contractId) => ({ day, contractId, client: clientOf(contractId), fighters: [], at: `${day}T00:00:00.000Z` }))) };

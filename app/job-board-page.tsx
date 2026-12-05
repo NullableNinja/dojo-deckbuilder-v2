@@ -11,6 +11,8 @@ import { BOARD, boardDay, boardFor, completedOn, contractSetup, readJobs, tierOf
 import { PUNCHES_PER_CARD, tallyJobs, TRUST_JOBS } from "./job-progress";
 import { COSMETICS, requirementLabel } from "./cosmetics";
 import { queueLaunch } from "./launch-queue";
+import { awayFighters } from "./job-dispatch";
+import { DispatchPanel } from "./job-dispatch-panel";
 import { navigate } from "./routing";
 import "./job-board.css";
 
@@ -35,7 +37,7 @@ function Portrait({ id, className }: { id: string; className: string }) {
   return <span className={className} aria-hidden="true">{url && <img src={url} alt="" loading="lazy" decoding="async" {...facingProps(url)} />}</span>;
 }
 
-function ContractCard({ contract, day, fighterId, done }: { contract: Contract; day: string; fighterId: string; done: boolean }) {
+function ContractCard({ contract, day, fighterId, done, roster, away, onChange }: { contract: Contract; day: string; fighterId: string; done: boolean; roster: string[]; away: Map<string, string>; onChange: () => void }) {
   const tier = tierOf(contract);
   const twists = twistLines(contract, cardName);
   const againstSelf = fighterId === contract.opponent;
@@ -63,6 +65,7 @@ function ContractCard({ contract, day, fighterId, done }: { contract: Contract; 
     <button type="button" className={`button ${done ? "ghost" : "primary"}`} onClick={take} disabled={!fighterId || againstSelf}>
       {againstSelf ? "You can't take a job against yourself" : done ? "Fight it again" : "Take the job"} {!againstSelf && <span aria-hidden="true">→</span>}
     </button>
+    <DispatchPanel contract={contract} day={day} roster={roster} away={away} done={done} onChange={onChange} />
   </article>;
 }
 
@@ -93,15 +96,19 @@ export default function JobBoardPage() {
   const board = boardFor(day);
   const done = completedOn(day);
   const owns = useMemo(() => readCollection("career", careerStore.get()).owns, []);
-  const roster = CARDS.filter((card) => card.cardType === "Character" && owns(card.catalogId));
-  const [fighterId, setFighterId] = useState(() => roster[0]?.catalogId ?? "");
+  const [, refresh] = useState(0);
+  const away = awayFighters();
+  const owned = CARDS.filter((card) => card.cardType === "Character" && owns(card.catalogId));
+  const roster = owned.filter((card) => !away.has(card.catalogId));
+  const [picked, setFighterId] = useState(() => roster[0]?.catalogId ?? "");
+  const fighterId = roster.some((card) => card.catalogId === picked) ? picked : roster[0]?.catalogId ?? "";
   const finished = board.filter((contract) => done.has(contract.id)).length;
   return <main className="page-shell shell jobs-page" aria-labelledby="jobs-title">
     <header className="replay-hero">
       <div>
         <span className="eyebrow">Posted {LONG_DAY.format(new Date())} · new contracts at midnight</span>
         <h1 id="jobs-title">{BOARD.title}</h1>
-        <p>Fighters around the Dojo need a hand. Each contract is a short story that ends in a fight. Win it and the client pays a fee, once per contract each day; the bout pays Merit as a match on top. Everyone sees the same board today.</p>
+        <p>Fighters around the Dojo need a hand. Each contract is a short story that ends in a fight. Win it and the client pays a fee, once per contract each day; the bout pays Merit as a match on top. Busy? Send a crew instead: they handle it on their own for half the fee. Everyone sees the same board today.</p>
       </div>
       <div className="kata-tally"><b>{finished}</b><span>of {board.length} done today</span></div>
     </header>
@@ -110,7 +117,7 @@ export default function JobBoardPage() {
       <select value={fighterId} onChange={(event) => setFighterId(event.target.value)}>{roster.map((card) => <option key={card.catalogId} value={card.catalogId}>{card.name}</option>)}</select>
     </label>
     <ul className="jobs-board" aria-label="Today's contracts">{board.map((contract) => <li key={contract.id}>
-      <ContractCard contract={contract} day={day} fighterId={fighterId} done={done.has(contract.id)} />
+      <ContractCard contract={contract} day={day} fighterId={fighterId} done={done.has(contract.id)} roster={owned.map((card) => card.catalogId)} away={away} onChange={() => refresh((value) => value + 1)} />
     </li>)}</ul>
   </main>;
 }

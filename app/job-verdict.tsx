@@ -1,31 +1,22 @@
 // Under a Job Board bout's result: the client's verdict and, on a win, the contract fee (paid once per contract per
 // day). Filed once per result, even when the result screen renders more than once.
 import cardsJson from "./data/cards.json";
-import { careerStore, type Payroll } from "./career";
 import { PayrollReceipt } from "./career-payroll";
-import { fileCompletion, parseContractEvent, tierOf } from "./job-board";
-import { PUNCHES_PER_CARD, tallyJobs, TRUST_JOBS, jobsForClient } from "./job-progress";
+import { parseContractEvent, tierOf } from "./job-board";
+import { PUNCHES_PER_CARD } from "./job-progress";
+import { settleContract, unsettled, type Settled } from "./job-settle";
 import { navigate } from "./routing";
 
 type Card = { catalogId: string; name: string };
 const NAMES = new Map((cardsJson as unknown as { cards: Card[] }).cards.map((card) => [card.catalogId, card.name.split(",")[0]]));
-type Filed = { payroll: Payroll | null; punch: Payroll | null; punches: number; filledCard: number; trustedNow: boolean };
-const filedResults = new Map<string, Filed>();
+const filedResults = new Map<string, Settled>();
 
-function fileResult(eventId: string, won: boolean, resultId: string, fighterId: string): Filed {
+/** Filed once per result, even when the result screen renders more than once. */
+function fileResult(eventId: string, won: boolean, resultId: string, fighterId: string): Settled {
   const known = filedResults.get(resultId);
   if (known) return known;
   const parsed = parseContractEvent(eventId);
-  const filed: Filed = { payroll: null, punch: null, punches: 0, filledCard: 0, trustedNow: false };
-  if (parsed && won) {
-    const { before, after } = fileCompletion(parsed.day, parsed.contract, [fighterId]);
-    const [was, now] = [tallyJobs(before), tallyJobs(after)];
-    const career = careerStore.get().status === "career";
-    if (career) filed.payroll = careerStore.recordContract({ day: parsed.day, contractId: parsed.contract.id, tier: parsed.contract.tier });
-    filed.punches = now.punches;
-    if (now.cardsFilled > was.cardsFilled) { filed.filledCard = now.cardsFilled; if (career) filed.punch = careerStore.recordPunchCard(now.cardsFilled); }
-    filed.trustedNow = jobsForClient(before, parsed.contract.client) < TRUST_JOBS && jobsForClient(after, parsed.contract.client) >= TRUST_JOBS;
-  }
+  const filed = parsed && won ? settleContract(parsed.day, parsed.contract, [fighterId]) : unsettled();
   filedResults.set(resultId, filed);
   return filed;
 }
