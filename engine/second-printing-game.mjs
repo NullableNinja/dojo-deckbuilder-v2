@@ -116,7 +116,7 @@ export class SecondPrintingGame extends Game {
 
   /** Second Printing state, created on first use (the base constructor calls overridden methods before ours runs). */
   sp() {
-    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [], played: {}, hitSinceHide: {}, blockedSinceHide: {}, turnBound: {}, declaredHand: {}, cleansed: {}, discounts: [], blockedAttacks: {}, blockingDefenses: {} };
+    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [], played: {}, hitSinceHide: {}, blockedSinceHide: {}, turnBound: {}, declaredHand: {}, cleansed: {}, discounts: [], blockedAttacks: {}, blockingDefenses: {}, playBonus: {} };
   }
 
   get statusRules() { return this.data.secondPrinting.rules; }
@@ -200,6 +200,10 @@ export class SecondPrintingGame extends Game {
     this.sp().played[player.id] = [];
     this.sp().cleansed = {};
     this.sp().blockedAttacks[player.id] = [];
+    // Cards set aside "until your next Initiate" return now; a bonus Focus waits on a play of that card this turn.
+    const returning = this.sp().escrow.filter((entry) => entry.player === player.id && entry.release === "nextInitiate");
+    this.sp().escrow = this.sp().escrow.filter((entry) => !returning.includes(entry));
+    for (const entry of returning) { player.hand.push(entry.card); if (entry.bonusFocus) this.sp().playBonus[entry.card.instanceId] = { player: player.id, amount: entry.bonusFocus }; }
     // "For the rest of this round": restrictions from an earlier round end as a new round's turns begin.
     this.sp().restrictions = (this.sp().restrictions ?? []).filter((entry) => entry.expires !== "thisRound" || entry.round === this.round);
     super.startTurn(player);
@@ -212,6 +216,8 @@ export class SecondPrintingGame extends Game {
     this.sp().hitSinceHide[player.id] = false;
     this.sp().blockedSinceHide[player.id] = false;
     this.sp().blockingDefenses[player.id] = [];
+    // A returned card's bonus lasts for that turn only.
+    for (const [id, bonus] of Object.entries(this.sp().playBonus)) if (bonus.player === player.id) delete this.sp().playBonus[id];
     // "Your next purchase this turn / before your next Hide": unused discounts end at this player's Hide.
     this.sp().discounts = this.sp().discounts.filter((entry) => entry.player !== player.id);
     // Effects that last "until Hide" end now, used or not.
@@ -222,8 +228,8 @@ export class SecondPrintingGame extends Game {
     this.sp().turnBound[player.id] = 0;
     this.spEmit(hideExpiry(this.sp().ledger, this.statusRules, player.id));
     this.liftRestrictions(player.id, (entry) => entry.expires === "thisTurnEnd");
-    // Cards set aside face down this turn join the new hand after the Hide draw.
-    const back = (this.sp().escrow ?? []).filter((entry) => entry.player === player.id);
+    // Cards set aside face down "until after the Hide draw" join the new hand now (those waiting for the Initiate stay).
+    const back = (this.sp().escrow ?? []).filter((entry) => entry.player === player.id && (entry.release ?? "afterHideDraw") === "afterHideDraw");
     this.sp().escrow = (this.sp().escrow ?? []).filter((entry) => !back.includes(entry));
     for (const entry of back) player.hand.push(entry.card);
     // Effects registered for "after this Hide's normal draw" fire now, once, then end.
@@ -377,6 +383,9 @@ export class SecondPrintingGame extends Game {
   markComboCardPlayed(player, card, zone = "", options = {}) {
     super.markComboCardPlayed(player, card, zone, options);
     if (!options.outsideTurn && player.id === this.activePlayer && this.phase === "Yell") (this.sp().played[player.id] ??= []).push(card);
+    // "If you play that Kata during that turn, gain 1 extra Focus" (only an actual play on its owner's turn).
+    const bonus = this.sp().playBonus[card.instanceId];
+    if (bonus && bonus.player === player.id && !options.outsideTurn && player.id === this.activePlayer) { delete this.sp().playBonus[card.instanceId]; this.gainFocusFor(player, bonus.amount); }
   }
 
   // ---------- Market discounts ----------
@@ -793,6 +802,17 @@ export class SecondPrintingGame extends Game {
         }
       },
       equipment: (id) => seat(id)?.equipment ?? [],
+      /** Set a card (from hand or the play area) aside face down until a later moment: after the next Hide draw, or the
+       * next Initiate. A bonus Focus rides along for a card played on that next turn. */
+      setAside: (run, instanceId, release, bonusFocus = 0) => {
+        const player = seat(run.actorId);
+        const zone = ["hand", "played"].find((name) => player[name].some((card) => card.instanceId === instanceId));
+        if (!zone) return false;
+        const card = player[zone].find((entry) => entry.instanceId === instanceId);
+        player[zone].splice(player[zone].indexOf(card), 1);
+        game.sp().escrow.push({ player: player.id, card, release, ...(bonusFocus ? { bonusFocus } : {}) });
+        return true;
+      },
       statusName: (name) => { try { return statusName(game.statusRules, name); } catch { return name; } },
       /** "If this strike would deal exactly N after all other prevention, prevent it": read where the strike's damage is final. */
       preventExactStrikeDamage: (run, exact) => { if (game.sp().attack) game.sp().attack.preventExact = exact; },

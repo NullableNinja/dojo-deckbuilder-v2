@@ -109,6 +109,7 @@ const CONDITION_FIELDS = {
   // Written by the compositions (engine/effect-compositions.mjs), never printed directly.
   equipmentCount: ["target", "operator", "value"],
   handLacksType: ["value"],
+  handHasType: ["value"],
   discardHasType: ["value", "otherThanSource"],
 };
 /** Fields a condition must carry exactly as printed (anything else is a different rule). */
@@ -192,6 +193,7 @@ export function conditionsPass(run, conditions = []) {
       // "If its condition was at most N before repair": the condition the repair found.
       case "equipmentConditionBeforeRepair": return run.bindings?.repairedFrom !== undefined && compare(run.bindings.repairedFrom, { operator: condition.operator, value: condition.amount });
       case "equipmentCount": return compare(host.equipment(subject).filter((card) => ["Weapon", "Armor", "Gear"].some((type) => isType(card, type))).length, condition);
+      case "handHasType": return host.cards(run.actorId, "hand").some((card) => card.instanceId !== run.sourceId && isType(card, condition.value));
       case "handLacksType": return !host.cards(run.actorId, "hand").some((card) => card.instanceId !== run.sourceId && isType(card, condition.value));
       case "discardHasType": return host.cards(run.actorId, "discard").some((card) => (!condition.otherThanSource || card.instanceId !== run.sourceId) && isType(card, condition.value));
       // "If a stack was removed": the count a removal bound under that name.
@@ -591,6 +593,8 @@ const ACTION_RULES = {
     if (op.options?.kind === "reflectStrikeLoss") { if (only(op.options, ["kind", "values"]).length || !Array.isArray(op.options.values)) reasons.push("reflectStrikeLoss shape"); return; }
     if (op.options?.kind === "preventExactStrikeDamage") { if (only(op.options, ["kind", "exact"]).length || !Number.isInteger(op.options.exact)) reasons.push("preventExactStrikeDamage shape"); return; }
     if (op.options?.kind === "revealTopCostForGuard") { if (only(op.options, ["kind", "guard"]).length || !Number.isInteger(op.options.guard)) reasons.push("revealTopCostForGuard shape"); return; }
+    if (op.options?.operation === "setSourceAside") { if (only(op.options, ["operation", "release"]).length || !["afterHideDraw", "nextInitiate"].includes(op.options.release)) reasons.push("setSourceAside shape"); return; }
+    if (op.options?.operation === "setHandCardAside") { if (only(op.options, ["operation", "type", "release", "bonusFocus"]).length || !["afterHideDraw", "nextInitiate"].includes(op.options.release)) reasons.push("setHandCardAside shape"); return; }
     if (op.options?.operation === "returnBlockedAttack") { if (only(op.options, ["operation", "excludeCatalogIds"]).length) reasons.push("returnBlockedAttack shape"); return; }
     if (op.options?.operation === "destroyRecordedBlockingDefense") { if (only(op.options, ["operation"]).length) reasons.push("destroyRecordedBlockingDefense shape"); return; }
     // "Reveal the top card. If its numeric printed Focus is 0, put it into your hand; otherwise bottom it and gain its
@@ -1109,6 +1113,16 @@ function step(run, task, queue) {
         host.settleLook(run.actorId, [top.instanceId], [], "deckBottom");
         const bonus = Math.min(2, Number.isFinite(value) ? value : 0);
         if (bonus > 0) host.gainFocus(run, bonus, { printed: false });
+        break;
+      }
+      if (op.options?.operation === "setSourceAside") { if (!host.setAside(run, run.sourceId, op.options.release)) return null; break; }
+      if (op.options?.operation === "setHandCardAside") {
+        const candidates = host.cards(run.actorId, "hand").filter((card) => card.instanceId !== run.sourceId && !host.isReserved(card.instanceId) && (!op.options.type || isType(card, op.options.type)));
+        if (!candidates.length) return null;
+        const answer = candidates.length === 1 ? [candidates[0].instanceId] : ask(run, task, { kind: "cards", actorId: run.actorId, prompt: "Set aside which card?", min: 1, max: 1, cards: candidates.map((card) => card.instanceId) });
+        if (answer === PENDING) return PENDING;
+        const picked = candidates.find((card) => [].concat(answer).includes(card.instanceId));
+        if (!picked || !host.setAside(run, picked.instanceId, op.options.release, op.options.bonusFocus)) return null;
         break;
       }
       if (op.options?.operation === "returnBlockedAttack") {

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 175,
-    "blocked": 414,
+    "runs": 177,
+    "blocked": 412,
     "unprogrammed": 16,
     "locked": 41
   },
@@ -72,8 +72,8 @@
     },
     "Defense": {
       "total": 57,
-      "runs": 28,
-      "blocked": 29,
+      "runs": 30,
+      "blocked": 27,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -576,17 +576,17 @@
       "runnableAfter": 65
     },
     {
-      "piece": "resolver setSourceAsideForBarrierAndDelayedReturn",
+      "piece": "resolver normalReversalCopyPrintedPower",
       "finishes": 1,
       "runnableAfter": 66
     },
     {
-      "piece": "resolver reserveKataForNextOwnTurnFocus",
+      "piece": "resolver guardFromFreeHands",
       "finishes": 1,
       "runnableAfter": 67
     },
     {
-      "piece": "resolver normalReversalCopyPrintedPower",
+      "piece": "resolver reserveWitnessAgainstNextAttack",
       "finishes": 1,
       "runnableAfter": 68
     }
@@ -8924,10 +8924,8 @@
       "catalogId": "DDB-DEF-CORE-036",
       "name": "Rolling-Chair Retreat",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver setSourceAsideForBarrierAndDelayedReturn"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onBlock"
@@ -9180,10 +9178,8 @@
       "catalogId": "DDB-DEF-CORE-046",
       "name": "Palm-Up Paperwork",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver reserveKataForNextOwnTurnFocus"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onBlock"

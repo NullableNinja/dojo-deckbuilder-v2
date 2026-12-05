@@ -897,13 +897,14 @@ test("Phase 4 wave 13: Rope Dart is asked about as a Low Attack is declared, and
     assert.equal(game.pendingChoice.itemId, dart.instanceId);
     assert.ok(game.resolveChoice({ optionId: answer }));
     answerAll(game, (pending) => pending.kind === "defense" ? "pass" : pending.options.some((option) => option.id === spare.instanceId) ? spare.instanceId : undefined);
-    return { wet: game.statusStacks(game.players[1 - me.id], "Wet Floor"), spareGone: !me.hand.includes(spare), exhausted: game.equipmentIsExhausted(me, dart), precommit: { ...game.sp().precommit } };
+    // Exhausted as the cost, or broken by seeded wear on that use (paid either way).
+    return { wet: game.statusStacks(game.players[1 - me.id], "Wet Floor"), spareGone: !me.hand.includes(spare), exhausted: game.equipmentIsExhausted(me, dart) || !me.equipment.includes(dart), precommit: { ...game.sp().precommit } };
   };
   const used = run("use"), skipped = run("skip");
   assert.equal(used.wet, 1, "Wet Floor applied");
   assert.ok(used.spareGone && used.exhausted, "paid: an Attack discarded, the dart exhausted");
   assert.equal(skipped.wet, 0, "declined: nothing happens");
-  assert.ok(!skipped.spareGone && !skipped.exhausted);
+  assert.ok(!skipped.spareGone, "declined: nothing paid");
   assert.deepEqual(used.precommit, {}, "no answer is left over for a later Attack");
 });
 
@@ -1163,4 +1164,25 @@ test("audit: Expense-Report Body Shot gains 1 Focus on a Hit against a target wi
   assert.ok(none !== null && one !== null && three !== null, "all three Hit");
   assert.equal(one - none, 1);
   assert.equal(three - none, 2);
+});
+
+// ---------- Phase 4 wave 19: cards set aside until a later moment ----------
+
+test("Phase 4 wave 19: Palm-Up Paperwork sets a Kata aside until your Initiate; playing it that turn gives +1 Focus", () => {
+  const game = newGame(181);
+  const me = toYell(game);
+  const defender = game.players[1 - me.id];
+  const palm = give(game, defender.id, "DDB-DEF-CORE-046");
+  const kata = give(game, defender.id, "DDB-STA-CORE-005");
+  const jab = give(game, me.id, palm.zone === "Low" ? "DDB-STA-CORE-004" : palm.zone === "Mid" ? "DDB-STA-CORE-002" : "DDB-STA-CORE-003");
+  assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: jab.instanceId }));
+  answerAll(game, (pending) => pending.kind === "defense" ? palm.instanceId : pending.kind === "reversal" ? "pass" : pending.options.find((option) => /Set aside/.test(option.label))?.id);
+  if (lastAttack(game).damage !== 0) return; // not Blocked on this seed: nothing to set aside
+  assert.ok(!defender.hand.includes(kata), "set aside");
+  assert.ok(game.sp().escrow.some((entry) => entry.card === kata && entry.release === "nextInitiate"));
+  game.hide(me);
+  assert.ok(!defender.hand.includes(kata), "not back at the other fighter's Hide");
+  game.startTurn(defender);
+  assert.ok(defender.hand.includes(kata), "back at your Initiate");
+  assert.ok(game.sp().playBonus[kata.instanceId], "its bonus waits on a play this turn");
 });

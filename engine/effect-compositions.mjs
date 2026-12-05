@@ -113,6 +113,13 @@ const COMPOSITIONS = {
   // "If this strike would deal exactly 1 HP damage to you after all other prevention, prevent it."
   preventExactFinalDamage: (op, o) => exactly(o, { exact: 1, prevent: 1 }) && op.trigger === "onDefenseDeclared"
     && { trigger: op.trigger, action: "choice", target: "self", options: { kind: "preventExactStrikeDamage", exact: o.exact } },
+  // "If this Blocks, you may set it aside to gain 1 Barrier. Return it to hand after your next Hide draw."
+  setSourceAsideForBarrierAndDelayedReturn: (op, o) => exactly(o, { barrier: 1, return: "afterNextHideDraw", cannotPlayWhileReserved: true }) && op.trigger === "onBlock"
+    && choose(op, [{ label: `Set it aside: +${o.barrier} Barrier`, effects: [{ action: "choice", target: "self", options: { operation: "setSourceAside", release: "afterHideDraw" } }, { action: "applyStatus", target: "self", status: "Barrier", amount: o.barrier }] }, decline("Keep it")]),
+  // "If this Blocks, you may set aside 1 Kata from hand. Return it at your next Initiate. If you play that Kata during
+  // that turn, gain 1 extra Focus."
+  reserveKataForNextOwnTurnFocus: (op, o) => exactly(o, { from: "hand", return: "nextInitiate", bonusFocus: 1, onlyOnActualOwnTurnPlay: true, expires: "nextTurnHide" }) && op.trigger === "onBlock"
+    && choose(op, [{ label: "Set aside a Kata until your Initiate", conditions: [{ kind: "handHasType", value: "Kata" }], effects: [{ action: "choice", target: "self", options: { operation: "setHandCardAside", type: "Kata", release: "nextInitiate", bonusFocus: o.bonusFocus } }] }, decline()]),
   // "If this Blocks, apply Stapled to the attacker. Record High or Low."
   chooseRecordedZoneAndApplyStatus: (op, o) => exactly(o, { status: "Stapled", amount: 1, zones: ["High", "Low"], target: "opponent" })
     && choose(op, o.zones.map((zone) => ({ label: `Staple them ${zone}`, effects: [{ action: "applyStatus", target: "opponent", status: o.status, amount: o.amount, options: { zone } }] }))),
