@@ -14,6 +14,8 @@ and online play with friends.
 
 ## The options
 
+Prices and free-tier limits are as last known (2025); confirm them on each provider's pricing page before deciding.
+
 | | What it is | Sign-in | Data | Cost at our size | Notes |
 |---|---|---|---|---|---|
 | **Supabase** (recommended) | Hosted Postgres with auth and realtime | Google, Apple, Discord, e-mail magic link | SQL tables with row-level security | Free tier (50,000 monthly users, 500 MB); Pro $25/month later | Open source, can self-host; SQL suits leaderboards and duels; realtime for live play later |
