@@ -604,6 +604,8 @@ const ACTION_RULES = {
       for (const mode of modes) for (const effect of mode.effects ?? []) inspectOp(effect, reasons);
       return;
     }
+    if (op.options?.kind === "inspectDestroyJunk") { if (only(op.options, ["kind", "count"]).length || !Number.isInteger(op.options.count)) reasons.push("inspectDestroyJunk shape"); return; }
+    if (op.options?.operation === "moveSourceTo") { if (only(op.options, ["operation", "destination"]).length || op.options.destination !== "deckBottom") reasons.push("moveSourceTo shape"); return; }
     if (op.options?.kind === "deferToStrike") { if (only(op.options, ["kind", "event"]).length || !op.then) reasons.push("deferToStrike shape"); return; }
     if (op.options?.kind === "directDamageFromAttackPower") { if (only(op.options, ["kind", "cap"]).length || !Number.isInteger(op.options.cap)) reasons.push("directDamageFromAttackPower shape"); return; }
     if (op.options?.kind === "reflectStrikeLoss") { if (only(op.options, ["kind", "values"]).length || !Array.isArray(op.options.values)) reasons.push("reflectStrikeLoss shape"); return; }
@@ -1100,6 +1102,21 @@ function step(run, task, queue) {
         after([{ t: "op", op: { ...cost, options: { ...cost.options, optional: true }, then: [...[].concat(cost.then ?? []), ...[].concat(op.then ?? [])] } }]);
         break;
       }
+      if (op.options?.kind === "inspectDestroyJunk") {
+        if (!task.looked) task.looked = host.lookAtTop(run.actorId, op.options.count);
+        const seen = task.looked;
+        const junk = seen.filter((card) => isType(card, "Junk"));
+        const answer = junk.length ? ask(run, task, { kind: "cards", actorId: run.actorId, prompt: "You may destroy 1 Junk", min: 0, max: 1, cards: junk.map((card) => card.instanceId), prefer: "max" }) : [];
+        if (answer === PENDING) return PENDING;
+        const picked = [].concat(answer).filter((id) => junk.some((card) => card.instanceId === id)).slice(0, 1);
+        // The rest go back on top in their original order; a destroyed Junk passes through the hand to be destroyed.
+        host.settleLook(run.actorId, seen.map((card) => card.instanceId), picked, "deckTop");
+        if (!picked.length) break;
+        host.destroyJunk(run.actorId, picked);
+        after([].concat(op.then ?? []).map((child) => ({ t: "op", op: child })));
+        break;
+      }
+      if (op.options?.operation === "moveSourceTo") { host.moveSourceTo(run, op.options.destination); break; }
       // The follow-up waits for the strike this answers (its Block, or its end); it runs with the strike's outcome then.
       if (op.options?.kind === "deferToStrike") { if (!host.deferToStrike(run, op.options.event, [].concat(op.then ?? []))) return null; break; }
       if (op.options?.kind === "directDamageFromAttackPower") {

@@ -848,6 +848,15 @@ export class SecondPrintingGame extends Game {
         }
       },
       equipment: (id) => seat(id)?.equipment ?? [],
+      /** Move the card itself (wherever it went after resolving) to the bottom of its owner's deck. */
+      moveSourceTo: (run, destination) => {
+        const player = seat(run.actorId);
+        const zone = ["played", "discard", "hand"].find((name) => player[name].some((card) => card.instanceId === run.sourceId));
+        if (!zone || destination !== "deckBottom") return;
+        const card = player[zone].find((entry) => entry.instanceId === run.sourceId);
+        player[zone].splice(player[zone].indexOf(card), 1);
+        player.deck.unshift(card);
+      },
       /** Hold effects for the incoming strike a Reaction answered: when it is Blocked, or once it has resolved. */
       deferToStrike: (run, event, ops) => {
         const attackId = run.ctx.attackCard?.instanceId;

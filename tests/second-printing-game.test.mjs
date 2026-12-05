@@ -1255,3 +1255,20 @@ test("Phase 4 wave 22: Burn After Reading waits for the strike: Scorch, draw and
   assert.ok(!hit.blocked && hit.scorch === 0, "Hit: nothing");
   assert.equal(blocked.held + hit.held, 0, "nothing left waiting");
 });
+
+test("Phase 4 wave 23: Final-Notice Shell goes to the bottom of the deck after the strike; +2 Guard with 2 or fewer cards left", () => {
+  const run = (extra) => {
+    const game = newGame(221);
+    const me = toYell(game);
+    const defender = game.players[1 - me.id];
+    defender.deck.push(...defender.hand.splice(0));
+    for (let index = 0; index < extra; index += 1) give(game, defender.id, "DDB-STA-CORE-003");
+    const shell = give(game, defender.id, "DDB-DEF-CORE-016");
+    const jab = give(game, me.id, shell.zone === "Low" ? "DDB-STA-CORE-004" : shell.zone === "Mid" ? "DDB-STA-CORE-002" : "DDB-STA-CORE-003");
+    attack(game, jab, { defense: shell.instanceId });
+    return { block: lastAttack(game).block, bottom: defender.deck[0] === shell };
+  };
+  const few = run(1), many = run(4);
+  assert.ok(few.bottom && many.bottom, "on the bottom of the deck after the strike");
+  assert.equal(few.block - many.block, 2, "+2 Guard with 2 or fewer cards left");
+});

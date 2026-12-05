@@ -133,6 +133,19 @@ const COMPOSITIONS = {
   // "If you are conscious, gain Rush Order. If the strike Hit, also gain 1 Crumpled."
   "v3.gainRushAndConditionalSelfCrumpled": (op, o) => exactly(o, { requireConscious: true, onHitCrumpled: 1 })
     && { action: "conditional", conditions: [{ kind: "conscious", target: "self" }], then: [{ action: "applyStatus", target: "self", status: "Rush Order", amount: 1 }, { action: "conditional", conditions: [{ kind: "attackHit" }], then: [{ action: "applyStatus", target: "self", status: "Crumpled", amount: o.onHitCrumpled }] }] },
+  // "If this Blocks, inspect up to 3 cards atop your deck. You may destroy 1 Junk among them; if you do, apply 1 Paper
+  // Cut to the attacker. Return the rest in their original order."
+  inspectDestroyJunkAndCut: (op, o) => exactly(o, { inspect: 3, reshuffle: false, destroyUpTo: 1, filter: "Junk", onActualDestroy: o.onActualDestroy, remainder: "originalDeckOrder" }) && o.onActualDestroy?.action === "applyStatus"
+    && { trigger: op.trigger, action: "choice", target: "self", options: { kind: "inspectDestroyJunk", count: o.inspect }, then: [{ ...o.onActualDestroy }] },
+  // "If you have 2 or fewer cards left in hand after playing this, it gets +2 Guard. After this resolves, put it on the
+  // bottom of your deck."
+  lastHandGuardAndBottomSource: (op, o) => exactly(o, { maximumRemainingHand: 2, guard: 2, afterResolve: "deckBottom" }) && op.trigger === "onDefenseDeclared"
+    && [{ trigger: op.trigger, action: "conditional", conditions: [{ kind: "handCountExcludingSource", operator: "<=", value: o.maximumRemainingHand }], then: [guardThisStrike(o.guard)] },
+      { trigger: op.trigger, action: "choice", target: "self", options: { kind: "deferToStrike", event: "boundStrikeResolved" }, then: [{ action: "choice", target: "self", options: { operation: "moveSourceTo", destination: "deckBottom" } }] }],
+  // "You may give this -1 Guard. If you do, after this resolves look at the top 2 cards of your deck; put 1 into your
+  // hand and the other on the bottom."
+  reduceGuardForAfterResolveSelection: (op, o) => exactly(o, { guardCost: 1, inspect: 2, take: 1, remainder: "deckBottom", reshuffle: false, notDraw: true }) && op.trigger === "onDefenseDeclared"
+    && choose(op, [{ label: `-${o.guardCost} Guard: after the strike, look at ${o.inspect} and take ${o.take}`, effects: [guardThisStrike(-o.guardCost), { action: "choice", target: "self", options: { kind: "deferToStrike", event: "boundStrikeResolved" }, then: [{ action: "inspect", target: "self", amount: o.inspect, options: { choose: { min: o.take, max: o.take, destination: "hand" }, remainder: "deckBottom" } }] }] }, decline()]),
   // Handlers (options.handler) are read the same way.
   // "Remove Stapled or 1 Paper Cut from your fighter. If a token or stack was actually removed, ..." (the follow-up rides
   // on the option that removed something).

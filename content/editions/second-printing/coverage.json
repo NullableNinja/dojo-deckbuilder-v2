@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 185,
-    "blocked": 404,
+    "runs": 188,
+    "blocked": 401,
     "unprogrammed": 16,
     "locked": 41
   },
@@ -72,8 +72,8 @@
     },
     "Defense": {
       "total": 57,
-      "runs": 30,
-      "blocked": 27,
+      "runs": 33,
+      "blocked": 24,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -531,62 +531,62 @@
       "runnableAfter": 56
     },
     {
-      "piece": "resolver lastHandGuardAndBottomSource",
+      "piece": "resolver spendNormalReversalForBarrier",
       "finishes": 1,
       "runnableAfter": 57
     },
     {
-      "piece": "resolver spendNormalReversalForBarrier",
+      "piece": "resolver reserveOneUntilInitiate",
       "finishes": 1,
       "runnableAfter": 58
     },
     {
-      "piece": "resolver reserveOneUntilInitiate",
+      "piece": "resolver returnEquippedWeaponForGuard",
       "finishes": 1,
       "runnableAfter": 59
     },
     {
-      "piece": "resolver reduceGuardForAfterResolveSelection",
+      "piece": "resolver chooseDeniedOrGuardStamp",
       "finishes": 1,
       "runnableAfter": 60
     },
     {
-      "piece": "resolver inspectDestroyJunkAndCut",
+      "piece": "resolver holdPermitUntilInitiate",
       "finishes": 1,
       "runnableAfter": 61
     },
     {
-      "piece": "resolver returnEquippedWeaponForGuard",
+      "piece": "resolver topdeckOtherDiscardThenDrawIfZeroFocus",
       "finishes": 1,
       "runnableAfter": 62
     },
     {
-      "piece": "resolver chooseDeniedOrGuardStamp",
+      "piece": "resolver normalReversalCopyPrintedPower",
       "finishes": 1,
       "runnableAfter": 63
     },
     {
-      "piece": "resolver holdPermitUntilInitiate",
+      "piece": "resolver guardFromFreeHands",
       "finishes": 1,
       "runnableAfter": 64
     },
     {
-      "piece": "resolver topdeckOtherDiscardThenDrawIfZeroFocus",
+      "piece": "resolver reserveWitnessAgainstNextAttack",
       "finishes": 1,
       "runnableAfter": 65
     },
     {
-      "piece": "resolver normalReversalCopyPrintedPower",
+      "piece": "handler paperfu.nextAttackConditionalFlow",
       "finishes": 1,
       "runnableAfter": 66
     },
     {
-      "piece": "resolver guardFromFreeHands",
+      "piece": "choice kind ignoreSpecificArmorContribution",
       "finishes": 1,
       "runnableAfter": 67
     },
     {
-      "piece": "resolver reserveWitnessAgainstNextAttack",
+      "piece": "choice kind storeCardUnderSource",
       "finishes": 1,
       "runnableAfter": 68
     }
@@ -8406,10 +8406,8 @@
       "catalogId": "DDB-DEF-CORE-016",
       "name": "Final-Notice Shell",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver lastHandGuardAndBottomSource"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onDefenseDeclared"
@@ -8611,10 +8609,8 @@
       "catalogId": "DDB-DEF-CORE-024",
       "name": "Knee-High Privacy Screen",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver reduceGuardForAfterResolveSelection"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onDefenseDeclared"
@@ -8636,10 +8632,8 @@
       "catalogId": "DDB-DEF-CORE-025",
       "name": "Letter-Opener Block",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver inspectDestroyJunkAndCut"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onBlock"

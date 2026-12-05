@@ -80,6 +80,9 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   card to discard is no longer listed as legal: 183 cards.
   Wave 22 (2026-12-05): a Reaction's effects held for the strike it answered ("if it is Blocked", "after that
   strike"), run with the strike's outcome; a strike that never resolves pays nothing: 185 cards.
+  Wave 23 (2026-12-05): Defenses that act after the strike they block (held with the strike, like Reactions):
+  look at the top 3 and destroy a Junk among them, put the Defense itself on the bottom of the deck, a Guard trade for
+  a look-and-take after the strike: 188 cards.
   Every dealt card passes its trial.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock
