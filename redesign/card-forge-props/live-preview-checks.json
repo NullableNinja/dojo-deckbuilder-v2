@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-04",
+  "livePreview": "passed",
+  "url": "http://127.0.0.1:50679/redesign/card-forge-props/index.html",
+  "props": 25,
+  "spritePathsVerified": 50,
+  "separateCastPathsVerified": 4,
+  "zipAndGalleryHTTP": 200,
+  "restrictedUnrelatedRoutes": 404,
+  "libraryArtworkWorkRemainsPaused": true
+}
