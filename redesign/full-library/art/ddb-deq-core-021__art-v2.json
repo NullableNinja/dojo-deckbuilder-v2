@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-DEQ-CORE-021",
+  "file": "ddb-deq-core-021__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-9b0852a4-2415-4d07-bd11-86a8d0e3ddc7.png",
+  "prompt": "Use case: identity-preserve. New Paper-Fu KENDO DO armor illustration. Keep exact adult anonymous ivory folded-paper form from reference: blank oval faceless head, same adult proportions, rust underfolds and teal shin panels, matte tactile cut-paper/felt and heavy localized shadows. Remove accordion/instrument/box/target. Form stands in compact upright KENDO guard stance wearing ONE thick curved navy/manila torso Do plate, arms close in a defensive posture, no weapon or Attack card played. One side seam of that rigid plate has a narrow visibly OPEN flexible gap as the front knee edges toward a lunge, showing the defensive bonus will end on commitment to attack. No second pose/figure, eyes/face, extra limbs, cards, coins, arrows, numerals, text, UI, frame, room or broad stage. Full compact landscape4:3 genuine transparent-alpha silhouette.",
+  "references": [
+    "redesign/full-library/art/ddb-kat-core-007__art-v2.png"
+  ],
+  "generator": "included image_gen reference-based cast/prop illustration",
+  "inspection": "Pass: same faceless adult paper form in compact kendo guard wearing curved torso plate with visible vulnerable side seam; no Attack played or unrequested face.",
+  "publicationGate": "Raw inspection passed; full alpha/export gate pending"
+}

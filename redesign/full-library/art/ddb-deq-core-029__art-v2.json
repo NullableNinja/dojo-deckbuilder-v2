@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-DEQ-CORE-029",
+  "file": "ddb-deq-core-029__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-9adceb20-9e5c-403a-ba36-19ac97f73736.png",
+  "prompt": "Use case: stylized-concept. New Paper-Fu MUSEUM ROPE BARRIER artwork. Reference ONLY for exact matte tactile layered cut-paper/felt materials, muted ivory/teal/rust/navy, angular folds and heavy localized shadows; remove all its props. THREE small freestanding manila office entry frames staggered HIGH, MID and LOW, compact with no wall or floor. ONE navy velvet PAPER MUSEUM ROPE between two small brass stanchions blocks ONLY the MID entry opening; other two openings stay clear. At that selected opening ONE plain ivory admission form is held forward by a single anonymous folded-paper hand/sleeve, implying pay one card or weaken the strike. No whole visitor, face, coins, arrows, lettering, numbers, labels, UI, card border, room or broad display base. Complete compact props in landscape4:3 genuine transparent-alpha cutout.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "generator": "included image_gen reference-based cast/prop illustration",
+  "inspection": "Pass: three staggered entry frames, rope blocks selected Mid opening, one admission form offered by anonymous paper hand; clear transparent background.",
+  "publicationGate": "Raw/light-dark inspection passed; not registered, normalized or rendered as a current card set"
+}

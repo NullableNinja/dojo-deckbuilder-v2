@@ -874,7 +874,7 @@
         "Hands": "0",
         "Quality": "Flimsy"
       },
-      "image": null,
+      "image": "/artwork/DDB-DEQ-CORE-013.png",
       "sourceSheet": "Items - Defense",
       "details": {
         "Catalog ID": "DDB-DEQ-CORE-013",
@@ -974,7 +974,7 @@
     },
     {
       "id": "item-deck-514-fire-code-padded-vest",
-      "image": null,
+      "image": "/artwork/DDB-DEQ-CORE-014.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -1068,7 +1068,7 @@
         "Hands": "0",
         "Quality": "Reinforced"
       },
-      "image": null,
+      "image": "/artwork/DDB-DEQ-CORE-015.png",
       "sourceSheet": "Items - Defense",
       "details": {
         "Catalog ID": "DDB-DEQ-CORE-015",
@@ -1133,7 +1133,7 @@
         "Hands": "0",
         "Quality": "Reinforced"
       },
-      "image": null,
+      "image": "/artwork/DDB-DEQ-CORE-016.png",
       "sourceSheet": "Items - Defense",
       "details": {
         "Catalog ID": "DDB-DEQ-CORE-016",
@@ -1197,7 +1197,7 @@
         "Hands": "0",
         "Quality": "Reinforced"
       },
-      "image": null,
+      "image": "/artwork/DDB-DEQ-CORE-017.png",
       "sourceSheet": "Items - Defense",
       "details": {
         "Catalog ID": "DDB-DEQ-CORE-017",
@@ -1261,7 +1261,7 @@
         "Hands": "0",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-DEQ-CORE-018.png",
       "sourceSheet": "Items - Defense",
       "details": {
         "Catalog ID": "DDB-DEQ-CORE-018",
@@ -1325,7 +1325,7 @@
         "Hands": "0",
         "Quality": "Flimsy"
       },
-      "image": null,
+      "image": "/artwork/DDB-DEQ-CORE-019.png",
       "sourceSheet": "Items - Defense",
       "details": {
         "Catalog ID": "DDB-DEQ-CORE-019",
@@ -1361,7 +1361,7 @@
     },
     {
       "id": "item-deck-513-inspection-grade-headgear",
-      "image": null,
+      "image": "/artwork/DDB-DEQ-CORE-020.png",
       "lineage": null,
       "chiCost": null,
       "details": {
@@ -1453,7 +1453,7 @@
         "Hands": "0",
         "Quality": "Reinforced"
       },
-      "image": null,
+      "image": "/artwork/DDB-DEQ-CORE-021.png",
       "sourceSheet": "Items - Defense",
       "details": {
         "Catalog ID": "DDB-DEQ-CORE-021",
@@ -1517,7 +1517,7 @@
         "Hands": "0",
         "Quality": "Reinforced"
       },
-      "image": null,
+      "image": "/artwork/DDB-DEQ-CORE-022.png",
       "sourceSheet": "Items - Defense",
       "details": {
         "Catalog ID": "DDB-DEQ-CORE-022",
@@ -1581,7 +1581,7 @@
         "Hands": "0",
         "Quality": "Office Grade"
       },
-      "image": null,
+      "image": "/artwork/DDB-DEQ-CORE-023.png",
       "sourceSheet": "Items - Defense",
       "details": {
         "Catalog ID": "DDB-DEQ-CORE-023",
@@ -1645,7 +1645,7 @@
         "Hands": "0",
         "Quality": "Reinforced"
       },
-      "image": null,
+      "image": "/artwork/DDB-DEQ-CORE-024.png",
       "sourceSheet": "Items - Defense",
       "details": {
         "Catalog ID": "DDB-DEQ-CORE-024",

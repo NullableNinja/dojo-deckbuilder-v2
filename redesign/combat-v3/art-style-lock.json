@@ -41,7 +41,8 @@
     "ddb-wpn-ppr-001__art-v2.png",
     "ddb-wpn-ppr-002__art-v2.png",
     "ddb-deq-core-004__art-v2.png",
-    "ddb-deq-core-007__art-v2.png"
+    "ddb-deq-core-007__art-v2.png",
+    "ddb-deq-core-027__art-v2.png"
   ],
   "holdReasons": {
     "ddb-atk-ppr-007__art-v2.png": "Gray background haze; corrected v3 is accepted.",
@@ -59,7 +60,8 @@
     "ddb-wpn-ppr-001__art-v2.png": "Unrequested literal paper hand/cuff on deck; corrected v3 has one returned card.",
     "ddb-wpn-ppr-002__art-v2.png": "Inherited cutter handle instead of envelope weapon/sleeve; corrected v3 has actual envelope and empty sleeve.",
     "ddb-deq-core-004__art-v2.png": "Cropped red reply form became arrow-like; v3 corrects framing and form shape.",
-    "ddb-deq-core-007__art-v2.png": "Revealed Defense incorrectly became blue glove; v3 restores real hand holding a rectangular card."
+    "ddb-deq-core-007__art-v2.png": "Revealed Defense incorrectly became blue glove; v3 restores real hand holding a rectangular card.",
+    "ddb-deq-core-027__art-v2.png": "Literal paper hands in future-hand tray instead of cards; pending v3 correction."
   },
   "alphaInspectionPolicy": "For transparent PNGs, inspect actual browser composites on light and dark backgrounds. Generator previews can expose arbitrary RGB color beneath alpha-zero pixels; that invisible data is not visible haze and is not grounds for regeneration. Preserve original alpha.",
   "inspectionCorrections": {

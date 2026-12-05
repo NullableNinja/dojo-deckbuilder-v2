@@ -1,0 +1,994 @@
+{
+  "schemaVersion": 1,
+  "name": "Paper-Fu Card Forge generic props",
+  "date": "2026-12-04",
+  "assetCount": 25,
+  "canvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "pathBase": "repository root",
+  "charactersIncluded": false,
+  "mechanicsCoupled": false,
+  "runtimeIntegration": "Asset delivery only; no changes to Forge runtime, card schema or supplied cast.",
+  "anchorNotes": "Normalized bottom center of the visible silhouette (alpha >16), not an authored hand/grip anchor. Very faint source alpha speckles preserved; use visibleAlphaBounds for positioning. Position, scale and mirror props independently of cast.",
+  "assets": [
+    {
+      "id": "FORGE-PROP-001",
+      "name": "Clipboard",
+      "slug": "clipboard",
+      "placement": "handheld",
+      "png": "app/assets/forge/props/clipboard.png",
+      "webp": "app/assets/forge/props/clipboard.webp",
+      "master": "redesign/card-forge-props/masters/001-clipboard-v1.png",
+      "provenance": "redesign/card-forge-props/masters/001-clipboard-v1.json",
+      "width": 1536,
+      "height": 1152,
+      "alphaBounds": [
+        85,
+        75,
+        1478,
+        1101
+      ],
+      "visibleAlphaBounds": [
+        309,
+        79,
+        1208,
+        1090
+      ],
+      "visibleAlphaThreshold": 16,
+      "bottomCenterAnchor": {
+        "x": 0.493815,
+        "y": 0.946181
+      },
+      "gripAnchor": null,
+      "sha256": {
+        "png": "668709a2bfce1d3fa0b9e2f6f474d993885f5f0055c90e23b456e6b093e80c7c",
+        "webp": "244e61187fdc21ef7a0cf2a00d69cf3088bac96a60024b1a55f04148d3285153"
+      },
+      "preview": {
+        "x": 68,
+        "y": 62,
+        "width": 43
+      }
+    },
+    {
+      "id": "FORGE-PROP-002",
+      "name": "File folder",
+      "slug": "file-folder",
+      "placement": "handheld",
+      "png": "app/assets/forge/props/file-folder.png",
+      "webp": "app/assets/forge/props/file-folder.webp",
+      "master": "redesign/card-forge-props/masters/002-file-folder-v1.png",
+      "provenance": "redesign/card-forge-props/masters/002-file-folder-v1.json",
+      "width": 1536,
+      "height": 1152,
+      "alphaBounds": [
+        44,
+        56,
+        1470,
+        1095
+      ],
+      "visibleAlphaBounds": [
+        255,
+        197,
+        1263,
+        1004
+      ],
+      "visibleAlphaThreshold": 16,
+      "bottomCenterAnchor": {
+        "x": 0.494141,
+        "y": 0.871528
+      },
+      "gripAnchor": null,
+      "sha256": {
+        "png": "f023e67ab6bcc18be0b1f9027f840df9a56b57bc7c4ca9b2208bfbdfb9edc5ca",
+        "webp": "a4328bf2fe934d7522d7875c2f3c6df9d57d9ca4cbc8f58102ff7f3f00f18c36"
+      },
+      "preview": {
+        "x": 68,
+        "y": 62,
+        "width": 43
+      }
+    },
+    {
+      "id": "FORGE-PROP-003",
+      "name": "Paper stack",
+      "slug": "paper-stack",
+      "placement": "handheld-or-floor",
+      "png": "app/assets/forge/props/paper-stack.png",
+      "webp": "app/assets/forge/props/paper-stack.webp",
+      "master": "redesign/card-forge-props/masters/003-paper-stack-v1.png",
+      "provenance": "redesign/card-forge-props/masters/003-paper-stack-v1.json",
+      "width": 1536,
+      "height": 1152,
+      "alphaBounds": [
+        44,
+        115,
+        1425,
+        1119
+      ],
+      "visibleAlphaBounds": [
+        186,
+        193,
+        1347,
+        961
+      ],
+      "visibleAlphaThreshold": 16,
+      "bottomCenterAnchor": {
+        "x": 0.499023,
+        "y": 0.834201
+      },
+      "gripAnchor": null,
+      "sha256": {
+        "png": "aa6cc326505fea7804e1ea974da5b5d7683438d1b29b47ad774405e778e00f60",
+        "webp": "5c0862a78d1e42131b8e5c4eed4cd82fb2877d1c41156b6cd3ecfd1fc205c097"
+      },
+      "preview": {
+        "x": 68,
+        "y": 82,
+        "width": 43
+      }
+    },
+    {
+      "id": "FORGE-PROP-004",
+      "name": "Office manual",
+      "slug": "office-manual",
+      "placement": "handheld",
+      "png": "app/assets/forge/props/office-manual.png",
+      "webp": "app/assets/forge/props/office-manual.webp",
+      "master": "redesign/card-forge-props/masters/004-office-manual-v1.png",
+      "provenance": "redesign/card-forge-props/masters/004-office-manual-v1.json",
+      "width": 1536,
+      "height": 1152,
+      "alphaBounds": [
+        117,
+        56,
+        1420,
+        1103
+      ],
+      "visibleAlphaBounds": [
+        241,
+        160,
+        1278,
+        1009
+      ],
+      "visibleAlphaThreshold": 16,
+      "bottomCenterAnchor": {
+        "x": 0.494466,
+        "y": 0.875868
+      },
+      "gripAnchor": null,
+      "sha256": {
+        "png": "fc3e7854b8257d7c57f752452e903af6e52a6bd7ef4eda3af96d492e9ea08f18",
+        "webp": "24cfc9b25d92020856fd8d8e6456f304de8e58d37e27964d562a66ace374ed3c"
+      },
+      "preview": {
+        "x": 68,
+        "y": 62,
+        "width": 43
+      }
+    },
+    {
+      "id": "FORGE-PROP-005",
+      "name": "Rolled document",
+      "slug": "rolled-document",
+      "placement": "handheld",
+      "png": "app/assets/forge/props/rolled-document.png",
+      "webp": "app/assets/forge/props/rolled-document.webp",
+      "master": "redesign/card-forge-props/masters/005-rolled-document-v1.png",
+      "provenance": "redesign/card-forge-props/masters/005-rolled-document-v1.json",
+      "width": 1536,
+      "height": 1152,
+      "alphaBounds": [
+        44,
+        97,
+        1448,
+        1022
+      ],
+      "visibleAlphaBounds": [
+        165,
+        215,
+        1378,
+        958
+      ],
+      "visibleAlphaThreshold": 16,
+      "bottomCenterAnchor": {
+        "x": 0.502279,
+        "y": 0.831597
+      },
+      "gripAnchor": null,
+      "sha256": {
+        "png": "76664b364b58b92b9bc4f34c0c2c39fd1b115bf56ab5dc2a47922455c3c7cc0f",
+        "webp": "a6c571f6b7dec1930d2e2b28df3a6e548a43b77fa28f8af355cd97065775fe1e"
+      },
+      "preview": {
+        "x": 68,
+        "y": 62,
+        "width": 43
+      }
+    },
+    {
+      "id": "FORGE-PROP-006",
+      "name": "Ruler",
+      "slug": "ruler",
+      "placement": "handheld",
+      "png": "app/assets/forge/props/ruler.png",
+      "webp": "app/assets/forge/props/ruler.webp",
+      "master": "redesign/card-forge-props/masters/006-ruler-v1.png",
+      "provenance": "redesign/card-forge-props/masters/006-ruler-v1.json",
+      "width": 1536,
+      "height": 1152,
+      "alphaBounds": [
+        71,
+        52,
+        1462,
+        1119
+      ],
+      "visibleAlphaBounds": [
+        113,
+        237,
+        1431,
+        957
+      ],
+      "visibleAlphaThreshold": 16,
+      "bottomCenterAnchor": {
+        "x": 0.502604,
+        "y": 0.830729
+      },
+      "gripAnchor": null,
+      "sha256": {
+        "png": "7b0d271303571b5795f670fcb371002187e4b2b93f2b5d30667c815ad4801c96",
+        "webp": "e93f5675d61f8b926fc0750120879ba64b46d70236a747ee82cbba9992174f95"
+      },
+      "preview": {
+        "x": 68,
+        "y": 62,
+        "width": 43
+      }
+    },
+    {
+      "id": "FORGE-PROP-007",
+      "name": "Fountain pen",
+      "slug": "fountain-pen",
+      "placement": "handheld",
+      "png": "app/assets/forge/props/fountain-pen.png",
+      "webp": "app/assets/forge/props/fountain-pen.webp",
+      "master": "redesign/card-forge-props/masters/007-fountain-pen-v1.png",
+      "provenance": "redesign/card-forge-props/masters/007-fountain-pen-v1.json",
+      "width": 1536,
+      "height": 1152,
+      "alphaBounds": [
+        71,
+        52,
+        1412,
+        1081
+      ],
+      "visibleAlphaBounds": [
+        162,
+        287,
+        1407,
+        874
+      ],
+      "visibleAlphaThreshold": 16,
+      "bottomCenterAnchor": {
+        "x": 0.510742,
+        "y": 0.758681
+      },
+      "gripAnchor": null,
+      "sha256": {
+        "png": "8f9d01747b8127800743cf691e696ddb134bb37cf1c7ae908fb92d21873f411d",
+        "webp": "228dd7925058a46437e86b6571388c2c7e80f46e55664cdcafb963c62e9869d0"
+      },
+      "preview": {
+        "x": 68,
+        "y": 62,
+        "width": 43
+      }
+    },
+    {
+      "id": "FORGE-PROP-008",
+      "name": "Stapler",
+      "slug": "stapler",
+      "placement": "handheld-or-floor",
+      "png": "app/assets/forge/props/stapler.png",
+      "webp": "app/assets/forge/props/stapler.webp",
+      "master": "redesign/card-forge-props/masters/008-stapler-v1.png",
+      "provenance": "redesign/card-forge-props/masters/008-stapler-v1.json",
+      "width": 1536,
+      "height": 1152,
+      "alphaBounds": [
+        44,
+        33,
+        1432,
+        1119
+      ],
+      "visibleAlphaBounds": [
+        170,
+        205,
+        1335,
+        979
+      ],
+      "visibleAlphaThreshold": 16,
+      "bottomCenterAnchor": {
+        "x": 0.489909,
+        "y": 0.849826
+      },
+      "gripAnchor": null,
+      "sha256": {
+        "png": "90208c68e49cc61edb7d726ed43a564a0e5a02574d7d16977c1a4495c948c1a9",
+        "webp": "ee3161c17eb4dcae964821d0406c633f5f9b2a2f4298f1c2a7e1a2c1a4fa0bb7"
+      },
+      "preview": {
+        "x": 68,
+        "y": 82,
+        "width": 43
+      }
+    },
+    {
+      "id": "FORGE-PROP-009",
+      "name": "Tape dispenser",
+      "slug": "tape-dispenser",
+      "placement": "handheld-or-floor",
+      "png": "app/assets/forge/props/tape-dispenser.png",
+      "webp": "app/assets/forge/props/tape-dispenser.webp",
+      "master": "redesign/card-forge-props/masters/009-tape-dispenser-v1.png",
+      "provenance": "redesign/card-forge-props/masters/009-tape-dispenser-v1.json",
+      "width": 1536,
+      "height": 1152,
+      "alphaBounds": [
+        44,
+        46,
+        1470,
+        1119
+      ],
+      "visibleAlphaBounds": [
+        196,
+        227,
+        1280,
+        955
+      ],
+      "visibleAlphaThreshold": 16,
+      "bottomCenterAnchor": {
+        "x": 0.480469,
+        "y": 0.828993
+      },
+      "gripAnchor": null,
+      "sha256": {
+        "png": "8ba9ad317452751868fe0daaedfe83b169de51834215e0916d74b8fb0c8d7f78",
+        "webp": "35541e7c57986243f75c33280604c781e690f7831ba82af0401f9cc9a7e195f3"
+      },
+      "preview": {
+        "x": 68,
+        "y": 82,
+        "width": 43
+      }
+    },
+    {
+      "id": "FORGE-PROP-010",
+      "name": "Binder clip",
+      "slug": "binder-clip",
+      "placement": "handheld",
+      "png": "app/assets/forge/props/binder-clip.png",
+      "webp": "app/assets/forge/props/binder-clip.webp",
+      "master": "redesign/card-forge-props/masters/010-binder-clip-v1.png",
+      "provenance": "redesign/card-forge-props/masters/010-binder-clip-v1.json",
+      "width": 1536,
+      "height": 1152,
+      "alphaBounds": [
+        44,
+        50,
+        1474,
+        1119
+      ],
+      "visibleAlphaBounds": [
+        200,
+        82,
+        1300,
+        1086
+      ],
+      "visibleAlphaThreshold": 16,
+      "bottomCenterAnchor": {
+        "x": 0.488281,
+        "y": 0.942708
+      },
+      "gripAnchor": null,
+      "sha256": {
+        "png": "57f8940b224ff4ec4afacc872e1c3179f85e22920bd84c273415ac5403651dad",
+        "webp": "8e7481882aca270838f37e96c487d6422a7b54fd346c8986d8be8b4b05bd0f1b"
+      },
+      "preview": {
+        "x": 68,
+        "y": 62,
+        "width": 43
+      }
+    },
+    {
+      "id": "FORGE-PROP-011",
+      "name": "Paper clip",
+      "slug": "paper-clip",
+      "placement": "handheld",
+      "png": "app/assets/forge/props/paper-clip.png",
+      "webp": "app/assets/forge/props/paper-clip.webp",
+      "master": "redesign/card-forge-props/masters/011-paper-clip-v1.png",
+      "provenance": "redesign/card-forge-props/masters/011-paper-clip-v1.json",
+      "width": 1536,
+      "height": 1152,
+      "alphaBounds": [
+        44,
+        62,
+        1454,
+        1077
+      ],
+      "visibleAlphaBounds": [
+        155,
+        129,
+        1398,
+        1053
+      ],
+      "visibleAlphaThreshold": 16,
+      "bottomCenterAnchor": {
+        "x": 0.505534,
+        "y": 0.914062
+      },
+      "gripAnchor": null,
+      "sha256": {
+        "png": "2bfefd5e72129a2415253276ff5a83c8ac53a01e29a59c7e2db568c85a7f9a57",
+        "webp": "64942cc98fea1dd770e3de8bc8c28a9333dee49b2a12aa379d58075680c67cff"
+      },
+      "preview": {
+        "x": 68,
+        "y": 62,
+        "width": 43
+      }
+    },
+    {
+      "id": "FORGE-PROP-012",
+      "name": "Rubber stamp",
+      "slug": "rubber-stamp",
+      "placement": "handheld",
+      "png": "app/assets/forge/props/rubber-stamp.png",
+      "webp": "app/assets/forge/props/rubber-stamp.webp",
+      "master": "redesign/card-forge-props/masters/012-rubber-stamp-v1.png",
+      "provenance": "redesign/card-forge-props/masters/012-rubber-stamp-v1.json",
+      "width": 1536,
+      "height": 1152,
+      "alphaBounds": [
+        44,
+        69,
+        1464,
+        1086
+      ],
+      "visibleAlphaBounds": [
+        336,
+        106,
+        1150,
+        1045
+      ],
+      "visibleAlphaThreshold": 16,
+      "bottomCenterAnchor": {
+        "x": 0.483724,
+        "y": 0.907118
+      },
+      "gripAnchor": null,
+      "sha256": {
+        "png": "fcc2364bcf935b6eb81a629f88c04189d9e18eb2839441c73490ccc3e20190ee",
+        "webp": "78f6c9b8fb8c66d9daba43fa4b24075caae424cd123a923a0e9a0aa2eeb49751"
+      },
+      "preview": {
+        "x": 68,
+        "y": 62,
+        "width": 43
+      }
+    },
+    {
+      "id": "FORGE-PROP-013",
+      "name": "Envelope",
+      "slug": "envelope",
+      "placement": "handheld",
+      "png": "app/assets/forge/props/envelope.png",
+      "webp": "app/assets/forge/props/envelope.webp",
+      "master": "redesign/card-forge-props/masters/013-envelope-v1.png",
+      "provenance": "redesign/card-forge-props/masters/013-envelope-v1.json",
+      "width": 1536,
+      "height": 1152,
+      "alphaBounds": [
+        69,
+        54,
+        1422,
+        1119
+      ],
+      "visibleAlphaBounds": [
+        202,
+        241,
+        1292,
+        944
+      ],
+      "visibleAlphaThreshold": 16,
+      "bottomCenterAnchor": {
+        "x": 0.486328,
+        "y": 0.819444
+      },
+      "gripAnchor": null,
+      "sha256": {
+        "png": "b4e315b8be32b9849dd0d4a7fda575cf690c7de5b96aad16306c5b523d42f99a",
+        "webp": "62c03c2d875728c3e70c4a40e1d44fa36e52c885b0be2ba76217fadb88d0d474"
+      },
+      "preview": {
+        "x": 68,
+        "y": 62,
+        "width": 43
+      }
+    },
+    {
+      "id": "FORGE-PROP-014",
+      "name": "Desk bell",
+      "slug": "desk-bell",
+      "placement": "handheld-or-floor",
+      "png": "app/assets/forge/props/desk-bell.png",
+      "webp": "app/assets/forge/props/desk-bell.webp",
+      "master": "redesign/card-forge-props/masters/014-desk-bell-v1.png",
+      "provenance": "redesign/card-forge-props/masters/014-desk-bell-v1.json",
+      "width": 1536,
+      "height": 1152,
+      "alphaBounds": [
+        44,
+        54,
+        1474,
+        1103
+      ],
+      "visibleAlphaBounds": [
+        306,
+        122,
+        1212,
+        1028
+      ],
+      "visibleAlphaThreshold": 16,
+      "bottomCenterAnchor": {
+        "x": 0.494141,
+        "y": 0.892361
+      },
+      "gripAnchor": null,
+      "sha256": {
+        "png": "524ec231be49d4e411b07737a4859f10cbfc0666ac2b803c7861d316c9c2e258",
+        "webp": "f440d190b2e3129fa07aa7147e8b1b6c83f8b3f2ab2b60893aa4873fce1b3e27"
+      },
+      "preview": {
+        "x": 68,
+        "y": 82,
+        "width": 43
+      }
+    },
+    {
+      "id": "FORGE-PROP-015",
+      "name": "Coffee mug",
+      "slug": "coffee-mug",
+      "placement": "handheld",
+      "png": "app/assets/forge/props/coffee-mug.png",
+      "webp": "app/assets/forge/props/coffee-mug.webp",
+      "master": "redesign/card-forge-props/masters/015-coffee-mug-v1.png",
+      "provenance": "redesign/card-forge-props/masters/015-coffee-mug-v1.json",
+      "width": 1536,
+      "height": 1152,
+      "alphaBounds": [
+        44,
+        65,
+        1464,
+        1119
+      ],
+      "visibleAlphaBounds": [
+        328,
+        141,
+        1250,
+        1032
+      ],
+      "visibleAlphaThreshold": 16,
+      "bottomCenterAnchor": {
+        "x": 0.513672,
+        "y": 0.895833
+      },
+      "gripAnchor": null,
+      "sha256": {
+        "png": "533e1943049e11fe940f77dc52643b3ffbb9099d62a2ddb4dfdad212f7ae1c14",
+        "webp": "b0ba28c55096d1c29273926dfda111faec5a93c048aabfb51bf4b80d7d81e449"
+      },
+      "preview": {
+        "x": 68,
+        "y": 62,
+        "width": 43
+      }
+    },
+    {
+      "id": "FORGE-PROP-016",
+      "name": "Inbox tray",
+      "slug": "inbox-tray",
+      "placement": "floor",
+      "png": "app/assets/forge/props/inbox-tray.png",
+      "webp": "app/assets/forge/props/inbox-tray.webp",
+      "master": "redesign/card-forge-props/masters/016-inbox-tray-v1.png",
+      "provenance": "redesign/card-forge-props/masters/016-inbox-tray-v1.json",
+      "width": 1536,
+      "height": 1152,
+      "alphaBounds": [
+        67,
+        86,
+        1462,
+        1119
+      ],
+      "visibleAlphaBounds": [
+        190,
+        277,
+        1370,
+        949
+      ],
+      "visibleAlphaThreshold": 16,
+      "bottomCenterAnchor": {
+        "x": 0.507812,
+        "y": 0.823785
+      },
+      "gripAnchor": null,
+      "sha256": {
+        "png": "f18f95f2c4aaea4c16f2b1bd567a41dcbc70ce91bf8f60aab3e636abbdd9b42e",
+        "webp": "0cb2337669d0c117fa42c8e57b757f32206798edf28a2a577af61be00746b891"
+      },
+      "preview": {
+        "x": 68,
+        "y": 82,
+        "width": 43
+      }
+    },
+    {
+      "id": "FORGE-PROP-017",
+      "name": "Umbrella",
+      "slug": "umbrella",
+      "placement": "handheld",
+      "png": "app/assets/forge/props/umbrella.png",
+      "webp": "app/assets/forge/props/umbrella.webp",
+      "master": "redesign/card-forge-props/masters/017-umbrella-v1.png",
+      "provenance": "redesign/card-forge-props/masters/017-umbrella-v1.json",
+      "width": 1536,
+      "height": 1152,
+      "alphaBounds": [
+        131,
+        81,
+        1392,
+        1068
+      ],
+      "visibleAlphaBounds": [
+        245,
+        95,
+        1286,
+        1060
+      ],
+      "visibleAlphaThreshold": 16,
+      "bottomCenterAnchor": {
+        "x": 0.498372,
+        "y": 0.920139
+      },
+      "gripAnchor": null,
+      "sha256": {
+        "png": "2c71772d9fc44e5f23dba7ca4dc1d7ae6f893aad9b1c30ebd263eed06e61c830",
+        "webp": "1177a91ece08326367cb3fd238d84c8b1c4985d5ac7e20fee97f518f7084d720"
+      },
+      "preview": {
+        "x": 68,
+        "y": 62,
+        "width": 43
+      }
+    },
+    {
+      "id": "FORGE-PROP-018",
+      "name": "Accordion folder",
+      "slug": "accordion-folder",
+      "placement": "handheld",
+      "png": "app/assets/forge/props/accordion-folder.png",
+      "webp": "app/assets/forge/props/accordion-folder.webp",
+      "master": "redesign/card-forge-props/masters/018-accordion-folder-v1.png",
+      "provenance": "redesign/card-forge-props/masters/018-accordion-folder-v1.json",
+      "width": 1536,
+      "height": 1152,
+      "alphaBounds": [
+        44,
+        35,
+        1452,
+        1097
+      ],
+      "visibleAlphaBounds": [
+        160,
+        114,
+        1376,
+        1060
+      ],
+      "visibleAlphaThreshold": 16,
+      "bottomCenterAnchor": {
+        "x": 0.5,
+        "y": 0.920139
+      },
+      "gripAnchor": null,
+      "sha256": {
+        "png": "53db538c6e9d353c30b51b116da74282130225b4d997548dc6e9127a58d57079",
+        "webp": "5322896ed3523650a82099bf6907570561dcb881a5e68a97662f1d2057a45fd8"
+      },
+      "preview": {
+        "x": 68,
+        "y": 62,
+        "width": 43
+      }
+    },
+    {
+      "id": "FORGE-PROP-019",
+      "name": "Wastepaper basket",
+      "slug": "waste-basket",
+      "placement": "floor",
+      "png": "app/assets/forge/props/waste-basket.png",
+      "webp": "app/assets/forge/props/waste-basket.webp",
+      "master": "redesign/card-forge-props/masters/019-waste-basket-v1.png",
+      "provenance": "redesign/card-forge-props/masters/019-waste-basket-v1.json",
+      "width": 1536,
+      "height": 1152,
+      "alphaBounds": [
+        44,
+        53,
+        1456,
+        1102
+      ],
+      "visibleAlphaBounds": [
+        354,
+        118,
+        1179,
+        1061
+      ],
+      "visibleAlphaThreshold": 16,
+      "bottomCenterAnchor": {
+        "x": 0.499023,
+        "y": 0.921007
+      },
+      "gripAnchor": null,
+      "sha256": {
+        "png": "3d600c207215db74495630b8fe26b7b847f666740a79bc49991081ae1a186039",
+        "webp": "5f3c168027b96900344b033c7082863c834d84e92ae0ab0e06c64560444742f7"
+      },
+      "preview": {
+        "x": 68,
+        "y": 82,
+        "width": 43
+      }
+    },
+    {
+      "id": "FORGE-PROP-020",
+      "name": "Desk fan",
+      "slug": "desk-fan",
+      "placement": "floor",
+      "png": "app/assets/forge/props/desk-fan.png",
+      "webp": "app/assets/forge/props/desk-fan.webp",
+      "master": "redesign/card-forge-props/masters/020-desk-fan-v2.png",
+      "provenance": "redesign/card-forge-props/masters/020-desk-fan-v2.json",
+      "width": 1536,
+      "height": 1152,
+      "alphaBounds": [
+        166,
+        72,
+        1416,
+        1072
+      ],
+      "visibleAlphaBounds": [
+        404,
+        115,
+        1096,
+        1065
+      ],
+      "visibleAlphaThreshold": 16,
+      "bottomCenterAnchor": {
+        "x": 0.488281,
+        "y": 0.924479
+      },
+      "gripAnchor": null,
+      "sha256": {
+        "png": "bdd5be7130129bc9f388ea54a75fc808a9d31225729841127eb124f87558a78a",
+        "webp": "f28383d82a2d5b3d8386c6520be06447301433482d518c8c9553a297305f755c"
+      },
+      "preview": {
+        "x": 68,
+        "y": 82,
+        "width": 43
+      }
+    },
+    {
+      "id": "FORGE-PROP-021",
+      "name": "Swivel chair",
+      "slug": "swivel-chair",
+      "placement": "floor",
+      "png": "app/assets/forge/props/swivel-chair.png",
+      "webp": "app/assets/forge/props/swivel-chair.webp",
+      "master": "redesign/card-forge-props/masters/021-swivel-chair-v1.png",
+      "provenance": "redesign/card-forge-props/masters/021-swivel-chair-v1.json",
+      "width": 1536,
+      "height": 1152,
+      "alphaBounds": [
+        77,
+        79,
+        1416,
+        1106
+      ],
+      "visibleAlphaBounds": [
+        408,
+        82,
+        1123,
+        1103
+      ],
+      "visibleAlphaThreshold": 16,
+      "bottomCenterAnchor": {
+        "x": 0.498372,
+        "y": 0.957465
+      },
+      "gripAnchor": null,
+      "sha256": {
+        "png": "cec425c8fc20cb432d56d20e4c2882d9b952acad84bfb149075599be6c2adc53",
+        "webp": "c62b30cde105a16145f0aaee813eef84bcebbde81fb8f6ce65dda64de3fdd416"
+      },
+      "preview": {
+        "x": 68,
+        "y": 82,
+        "width": 43
+      }
+    },
+    {
+      "id": "FORGE-PROP-022",
+      "name": "Traffic cone",
+      "slug": "traffic-cone",
+      "placement": "floor",
+      "png": "app/assets/forge/props/traffic-cone.png",
+      "webp": "app/assets/forge/props/traffic-cone.webp",
+      "master": "redesign/card-forge-props/masters/022-traffic-cone-v1.png",
+      "provenance": "redesign/card-forge-props/masters/022-traffic-cone-v1.json",
+      "width": 1536,
+      "height": 1152,
+      "alphaBounds": [
+        135,
+        87,
+        1460,
+        1095
+      ],
+      "visibleAlphaBounds": [
+        397,
+        149,
+        1133,
+        1025
+      ],
+      "visibleAlphaThreshold": 16,
+      "bottomCenterAnchor": {
+        "x": 0.498047,
+        "y": 0.889757
+      },
+      "gripAnchor": null,
+      "sha256": {
+        "png": "3cecec020437662d6e2871fb66019fb97f905ca7fc09f884f1f5c547d7d560d8",
+        "webp": "e1eb9eaebd0bdffe00ffe04e433ab8c2fbce4c53afb341e8b35ed44e383e7f07"
+      },
+      "preview": {
+        "x": 68,
+        "y": 82,
+        "width": 43
+      }
+    },
+    {
+      "id": "FORGE-PROP-023",
+      "name": "Cardboard parcel",
+      "slug": "parcel",
+      "placement": "handheld-or-floor",
+      "png": "app/assets/forge/props/parcel.png",
+      "webp": "app/assets/forge/props/parcel.webp",
+      "master": "redesign/card-forge-props/masters/023-parcel-v1.png",
+      "provenance": "redesign/card-forge-props/masters/023-parcel-v1.json",
+      "width": 1536,
+      "height": 1152,
+      "alphaBounds": [
+        44,
+        48,
+        1486,
+        1119
+      ],
+      "visibleAlphaBounds": [
+        194,
+        220,
+        1333,
+        993
+      ],
+      "visibleAlphaThreshold": 16,
+      "bottomCenterAnchor": {
+        "x": 0.49707,
+        "y": 0.861979
+      },
+      "gripAnchor": null,
+      "sha256": {
+        "png": "d0adde392a6f1285242fdc95e8f5ac9aa6b5620afe58fd8aa3d401be2c387ea4",
+        "webp": "1f9b55cba5896d2cb5ddcbfa539e9fbdeee13424fdc827d2bd05d804cca5066f"
+      },
+      "preview": {
+        "x": 68,
+        "y": 82,
+        "width": 43
+      }
+    },
+    {
+      "id": "FORGE-PROP-024",
+      "name": "Office clock",
+      "slug": "wall-clock",
+      "placement": "handheld-or-floor",
+      "png": "app/assets/forge/props/wall-clock.png",
+      "webp": "app/assets/forge/props/wall-clock.webp",
+      "master": "redesign/card-forge-props/masters/024-wall-clock-v1.png",
+      "provenance": "redesign/card-forge-props/masters/024-wall-clock-v1.json",
+      "width": 1536,
+      "height": 1152,
+      "alphaBounds": [
+        139,
+        55,
+        1446,
+        1087
+      ],
+      "visibleAlphaBounds": [
+        292,
+        83,
+        1237,
+        1078
+      ],
+      "visibleAlphaThreshold": 16,
+      "bottomCenterAnchor": {
+        "x": 0.497721,
+        "y": 0.935764
+      },
+      "gripAnchor": null,
+      "sha256": {
+        "png": "17198de0f50273fe45be05653c97e9b6d84aa347c0b8c72cce8516e09cd6cdfc",
+        "webp": "dba406d005739933445c267a923af898c382ff49bdbe6137f882c6f35119de63"
+      },
+      "preview": {
+        "x": 68,
+        "y": 82,
+        "width": 43
+      }
+    },
+    {
+      "id": "FORGE-PROP-025",
+      "name": "Paper airplane",
+      "slug": "paper-airplane",
+      "placement": "handheld",
+      "png": "app/assets/forge/props/paper-airplane.png",
+      "webp": "app/assets/forge/props/paper-airplane.webp",
+      "master": "redesign/card-forge-props/masters/025-paper-airplane-v1.png",
+      "provenance": "redesign/card-forge-props/masters/025-paper-airplane-v1.json",
+      "width": 1536,
+      "height": 1152,
+      "alphaBounds": [
+        44,
+        33,
+        1434,
+        1095
+      ],
+      "visibleAlphaBounds": [
+        124,
+        200,
+        1396,
+        954
+      ],
+      "visibleAlphaThreshold": 16,
+      "bottomCenterAnchor": {
+        "x": 0.494792,
+        "y": 0.828125
+      },
+      "gripAnchor": null,
+      "sha256": {
+        "png": "22023483634139e77f912e2cff639d5bc721a88596d4fbe9f550967939f04176",
+        "webp": "2f1aff65825af3d8ece9334a86b84db1de19249166634673f665e05915c5056a"
+      },
+      "preview": {
+        "x": 68,
+        "y": 62,
+        "width": 43
+      }
+    }
+  ]
+}

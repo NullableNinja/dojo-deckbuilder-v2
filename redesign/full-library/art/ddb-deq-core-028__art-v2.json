@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-DEQ-CORE-028",
+  "file": "ddb-deq-core-028__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-aff21cec-df57-4c28-a45c-fcd0fdc27d07.png",
+  "prompt": "Use case: identity-preserve. New Paper-Fu MOUTHGUARD artwork. Use EXACT Alice face/skin/curly puff/adult head-to-body scale, white-and-iris eyes, ivory-teal gi and rust belt from reference. New compact upper-body practice pose, connected ordinary hands. Alice keeps her LAST single blank ivory HAND CARD pinched safely between normal fingers, its four rectangular edges clearly visible. Her other hand places ONE padded navy/ivory curved MOUTHGUARD on TOP of a short ivory deck instead of surrendering that last card. The mouthguard's curved grip briefly protects the held card, a sacrifice to preserve it. No card goes to discard. Remove water cooler/cups/old props. No extra hand, literal hand on deck, coins, written text, numbers, arrows, UI, card border, room or broad stage. Exact muted tactile layered cut-paper/felt, angular folds and localized heavy shadows, compact landscape4:3 true transparent alpha.",
+  "references": [
+    "redesign/full-library/art/ddb-kat-core-006__art-v2.png"
+  ],
+  "generator": "included image_gen reference-based cast/prop illustration",
+  "inspection": "Pass: exact adult Alice keeps one last blank card while placing mouthguard above ivory deck; no card discarded.",
+  "publicationGate": "Raw/light-dark inspection passed; not registered, normalized or rendered as a current card set"
+}

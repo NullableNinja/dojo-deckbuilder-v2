@@ -1,0 +1,200 @@
+{
+  "date": "2026-12-04",
+  "result": "passed",
+  "propCount": 25,
+  "webpDecodeCount": 25,
+  "layers": "Separate cast and prop layers, selection, scale, flip, depth, reset and keyboard focus checked",
+  "checks": [
+    {
+      "prop": 1,
+      "name": "Clipboard",
+      "selection": "passed"
+    },
+    {
+      "prop": 2,
+      "name": "File folder",
+      "selection": "passed"
+    },
+    {
+      "prop": 3,
+      "name": "Paper stack",
+      "selection": "passed"
+    },
+    {
+      "prop": 4,
+      "name": "Office manual",
+      "selection": "passed"
+    },
+    {
+      "prop": 5,
+      "name": "Rolled document",
+      "selection": "passed"
+    },
+    {
+      "prop": 6,
+      "name": "Ruler",
+      "selection": "passed"
+    },
+    {
+      "prop": 7,
+      "name": "Fountain pen",
+      "selection": "passed"
+    },
+    {
+      "prop": 8,
+      "name": "Stapler",
+      "selection": "passed"
+    },
+    {
+      "prop": 9,
+      "name": "Tape dispenser",
+      "selection": "passed"
+    },
+    {
+      "prop": 10,
+      "name": "Binder clip",
+      "selection": "passed"
+    },
+    {
+      "prop": 11,
+      "name": "Paper clip",
+      "selection": "passed"
+    },
+    {
+      "prop": 12,
+      "name": "Rubber stamp",
+      "selection": "passed"
+    },
+    {
+      "prop": 13,
+      "name": "Envelope",
+      "selection": "passed"
+    },
+    {
+      "prop": 14,
+      "name": "Desk bell",
+      "selection": "passed"
+    },
+    {
+      "prop": 15,
+      "name": "Coffee mug",
+      "selection": "passed"
+    },
+    {
+      "prop": 16,
+      "name": "Inbox tray",
+      "selection": "passed"
+    },
+    {
+      "prop": 17,
+      "name": "Umbrella",
+      "selection": "passed"
+    },
+    {
+      "prop": 18,
+      "name": "Accordion folder",
+      "selection": "passed"
+    },
+    {
+      "prop": 19,
+      "name": "Wastepaper basket",
+      "selection": "passed"
+    },
+    {
+      "prop": 20,
+      "name": "Desk fan",
+      "selection": "passed"
+    },
+    {
+      "prop": 21,
+      "name": "Swivel chair",
+      "selection": "passed"
+    },
+    {
+      "prop": 22,
+      "name": "Traffic cone",
+      "selection": "passed"
+    },
+    {
+      "prop": 23,
+      "name": "Cardboard parcel",
+      "selection": "passed"
+    },
+    {
+      "prop": 24,
+      "name": "Office clock",
+      "selection": "passed"
+    },
+    {
+      "prop": 25,
+      "name": "Paper airplane",
+      "selection": "passed"
+    },
+    {
+      "theme": "light",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "result": "passed",
+      "overflow": false,
+      "images": true,
+      "status": "25 independent props · 25 PNGs + 25 lossless WebPs"
+    },
+    {
+      "theme": "light",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "result": "passed",
+      "overflow": false,
+      "images": true,
+      "status": "25 independent props · 25 PNGs + 25 lossless WebPs"
+    },
+    {
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "result": "passed",
+      "overflow": false,
+      "images": true,
+      "status": "25 independent props · 25 PNGs + 25 lossless WebPs"
+    },
+    {
+      "theme": "dark",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "result": "passed",
+      "overflow": false,
+      "images": true,
+      "status": "25 independent props · 25 PNGs + 25 lossless WebPs"
+    },
+    {
+      "theme": "dark",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "result": "passed",
+      "overflow": false,
+      "images": true,
+      "status": "25 independent props · 25 PNGs + 25 lossless WebPs"
+    },
+    {
+      "theme": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "result": "passed",
+      "overflow": false,
+      "images": true,
+      "status": "25 independent props · 25 PNGs + 25 lossless WebPs"
+    }
+  ]
+}

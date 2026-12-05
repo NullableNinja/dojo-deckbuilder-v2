@@ -1944,6 +1944,126 @@
       "retained": false
     },
     {
+      "catalogId": "DDB-DEQ-CORE-013",
+      "name": "Emotional Support Pillow",
+      "category": "Defense Equipment",
+      "source": "redesign/armor/art/ddb-deq-core-013__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-013.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-013.png",
+      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-013__emotional-support-pillow__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-014",
+      "name": "Fire-Code Padded Vest",
+      "category": "Defense Equipment",
+      "source": "redesign/armor/art/ddb-deq-core-014__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-014.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-014.png",
+      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-014__fire-code-padded-vest__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-015",
+      "name": "Foot Guards",
+      "category": "Defense Equipment",
+      "source": "redesign/armor/art/ddb-deq-core-015__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-015.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-015.png",
+      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-015__foot-guards__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-016",
+      "name": "Forearm Guards",
+      "category": "Defense Equipment",
+      "source": "redesign/armor/art/ddb-deq-core-016__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-016.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-016.png",
+      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-016__forearm-guards__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-017",
+      "name": "Groin Guard",
+      "category": "Defense Equipment",
+      "source": "redesign/armor/art/ddb-deq-core-017__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-017.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-017.png",
+      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-017__groin-guard__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-018",
+      "name": "Helmet Made of Smaller Helmets",
+      "category": "Defense Equipment",
+      "source": "redesign/armor/art/ddb-deq-core-018__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-018.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-018.png",
+      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-018__helmet-made-of-smaller-helmets__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-019",
+      "name": "Inflatable Sumo Suit",
+      "category": "Defense Equipment",
+      "source": "redesign/armor/art/ddb-deq-core-019__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-019.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-019.png",
+      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-019__inflatable-sumo-suit__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-020",
+      "name": "Inspection-Grade Headgear",
+      "category": "Defense Equipment",
+      "source": "redesign/armor/art/ddb-deq-core-020__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-020.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-020.png",
+      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-020__inspection-grade-headgear__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-021",
+      "name": "Kendo Do",
+      "category": "Defense Equipment",
+      "source": "redesign/armor/art/ddb-deq-core-021__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-021.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-021.png",
+      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-021__kendo-do__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-022",
+      "name": "Kendo Men",
+      "category": "Defense Equipment",
+      "source": "redesign/armor/art/ddb-deq-core-022__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-022.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-022.png",
+      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-022__kendo-men__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-023",
+      "name": "Knee Pads",
+      "category": "Defense Equipment",
+      "source": "redesign/armor/art/ddb-deq-core-023__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-023.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-023.png",
+      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-023__knee-pads__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-024",
+      "name": "Kote",
+      "category": "Defense Equipment",
+      "source": "redesign/armor/art/ddb-deq-core-024__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-024.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-024.png",
+      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-024__kote__new.png",
+      "retained": false
+    },
+    {
       "catalogId": "DDB-GEA-CORE-001",
       "name": "Carbon Copy Clip",
       "category": "Gear",

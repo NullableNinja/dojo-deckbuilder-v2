@@ -1,0 +1,13 @@
+{
+  "catalogId": "DDB-DEQ-CORE-015",
+  "file": "ddb-deq-core-015__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-b1b5988d-f158-4f06-a80f-9e9e9e4d1cd6.png",
+  "prompt": "Use case: identity-preserve. New Paper-Fu FOOT GUARDS illustration. Image1 locks exact adult faceless ivory paper form with blank oval head, rust underfolds and teal shin panels; image2 ONLY locks exact square ivory paper-faced training dummy with manila accordion torso, dark paper dot eyes, rust folded mouth and small metal binder clips. Remove all other props, people, chair and accordion instrument. Form performs ONE LOW KICK in modest navy/manila foot guards against the dummy's LOW support pad, no upper-body strike. ONE clean pale physical Flow ribbon trails the kicking foot; no drawn cards or second hand. Preserve adult proportions and connected limbs, dummy paper identity and muted tactile cut-paper/felt construction with heavy localized shadows. No eyes/face on form, extra limbs, text, coins, digits, UI, card frame, room or broad stage. Full compact landscape4:3 genuine transparent alpha.",
+  "references": [
+    "redesign/full-library/art/ddb-kat-core-007__art-v2.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+  ],
+  "generator": "included image_gen reference-based cast/prop illustration",
+  "inspection": "Pass: exact faceless adult form performs one guarded Low Kick at approved square dummy with one pale Flow ribbon; no drawn cards or changed cast identity.",
+  "publicationGate": "Raw inspection passed; full alpha/export gate pending"
+}

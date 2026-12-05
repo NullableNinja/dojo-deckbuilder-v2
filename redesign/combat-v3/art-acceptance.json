@@ -2257,6 +2257,150 @@
       "inspection": "Pass: adult Alice sacrifices blank muted-green sign against glove while intact manila chestplate returns to separate navy tray; both arms connected.",
       "method": "included image_gen reference-based cast/prop illustration",
       "provenance": "redesign/full-library/art/ddb-deq-core-012__art-v2.json"
+    },
+    "DDB-DEQ-CORE-013": {
+      "artFile": "ddb-deq-core-013__art-v2.png",
+      "modelArtIdentity": "ee2cc5b78ddecb15730c4914e8fdaaabfb091cd42d118e601538164b8556d14c",
+      "rawSha256": "a23335c27469042ff73e32370af76c5c6f5927b3b7df224f4af6f24448edc2e7",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: single soft paper pillow pocket stores one hidden-face blue rectangular form, modest folded protective corners; no added stage or characters.",
+      "method": "included image_gen reference-based cast/prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-013__art-v2.json"
+    },
+    "DDB-DEQ-CORE-014": {
+      "artFile": "ddb-deq-core-014__art-v2.png",
+      "modelArtIdentity": "afda527372602b886b0a24223e4d9593c9b622aa662b7ba3525e966806aa7d85",
+      "rawSha256": "45b90922454afd0a1a2b7b88690aa5fb84847787d91e78532959563fedac10a5",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: exact adult Bob wears padded vest and pats two rust paper embers; one ivory discard payment and two inspected future sheets.",
+      "method": "included image_gen reference-based cast/prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-014__art-v2.json"
+    },
+    "DDB-DEQ-CORE-015": {
+      "artFile": "ddb-deq-core-015__art-v2.png",
+      "modelArtIdentity": "a9a1e425a697db424f177b3bbb8369e74c229698c2714817490db5c28dc2ceab",
+      "rawSha256": "883ba61f2a5b988ca94e0e2c53a81e131dfe1f435a014e1ef6cef9e0fce4a511",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: exact faceless adult form performs one guarded Low Kick at approved square dummy with one pale Flow ribbon; no drawn cards or changed cast identity.",
+      "method": "included image_gen reference-based cast/prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-015__art-v2.json"
+    },
+    "DDB-DEQ-CORE-016": {
+      "artFile": "ddb-deq-core-016__art-v2.png",
+      "modelArtIdentity": "f3c573241294c6799dea2290149deda72b786a28439007a0e982ac133346d45b",
+      "rawSha256": "5b911938cf7b360c93d30842d12c1822b80088b87b9cecee1f444e9b11669d10",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: two connected paper forearms in paired guards, ordinary ivory fingers reveal two visibly distinct blue rectangular cards, one blunt paper practice dart held off; no discarded card.",
+      "method": "included image_gen reference-based cast/prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-016__art-v2.json"
+    },
+    "DDB-DEQ-CORE-017": {
+      "artFile": "ddb-deq-core-017__art-v2.png",
+      "modelArtIdentity": "c9cc399665d527a7b84f56feef51da404231316ea2213b97e128a64fc08aa535",
+      "rawSha256": "4c394096a673c521e7f95becd0f63f833aa314bdace85e2871e6c8a50f20f055",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: exact adult Bob, fully clothed, presents absurd padded sports cup with offended dignity and creases one rust grievance sheet.",
+      "method": "included image_gen reference-based cast/prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-017__art-v2.json"
+    },
+    "DDB-DEQ-CORE-018": {
+      "artFile": "ddb-deq-core-018__art-v2.png",
+      "modelArtIdentity": "9eeec61e06d38047dfd497a650229bc09448d1144230d01c64ee4a48d0f41c65",
+      "rawSha256": "7cc67e14df346684c88c727141b8f59519361d16ea41506126f719cb217c6bcb",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: whole helmet made from distinct nested miniature helmets; one smaller teal helmet enters one front socket, clear paper/corrugated boundaries.",
+      "method": "included image_gen reference-based cast/prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-018__art-v2.json"
+    },
+    "DDB-DEQ-CORE-019": {
+      "artFile": "ddb-deq-core-019__art-v2.png",
+      "modelArtIdentity": "78636a4982258e77d636c4efb05691d325d9242a51513ad5079042ebb018d5b6",
+      "rawSha256": "db994e118102049c78f7f4bcda71c6b03a40186b414750ff1b160d1660b2d461",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: exact adult Bob in inflated paper sumo shell with teal release valve, one empty deflated sleeve and connected hand pump; same head/face identity.",
+      "method": "included image_gen reference-based cast/prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-019__art-v2.json"
+    },
+    "DDB-DEQ-CORE-020": {
+      "artFile": "ddb-deq-core-020__art-v2.png",
+      "modelArtIdentity": "21b1d6bdc4be55685fc50b06b3655db0a2c0b946063710c74c4162badeafd9ed",
+      "rawSha256": "7774fd11dae2d8500b17752b3ac2c19c57bdd386a58a558da62104e4706a0153",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: complete folded inspection helmet and magnifying visor enlarge blue Defense shield; one blue inspected card forward to small attached hand tray, rust card stays above deck.",
+      "method": "included image_gen reference-based cast/prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-020__art-v2.json"
+    },
+    "DDB-DEQ-CORE-021": {
+      "artFile": "ddb-deq-core-021__art-v2.png",
+      "modelArtIdentity": "a6d01489aa260dde345f735bc603c81dd89d396df2b0e499e7a15897febb657e",
+      "rawSha256": "98a7513d04e21d40d50ba8e0a7c24870cec7f2fb9c9891d919b5cedb27350a52",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: same faceless adult paper form in compact kendo guard wearing curved torso plate with visible vulnerable side seam; no Attack played or unrequested face.",
+      "method": "included image_gen reference-based cast/prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-021__art-v2.json"
+    },
+    "DDB-DEQ-CORE-022": {
+      "artFile": "ddb-deq-core-022__art-v2.png",
+      "modelArtIdentity": "60ad5453d19edce4800b2613c66d5942441379d3f1613645bef5b5d00f60dfa0",
+      "rawSha256": "5bf2cb8bab6b1ee9e555aae07d2eb6492c95749b11268a88cffbdfad0a6ab4a0",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: whole empty kendo grille and one ivory Flow ribbon toward High fist marker; no hidden face or extra card draw, actual light/dark composites clear.",
+      "method": "included image_gen reference-based cast/prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-022__art-v2.json"
+    },
+    "DDB-DEQ-CORE-023": {
+      "artFile": "ddb-deq-core-023__art-v2.png",
+      "modelArtIdentity": "eef82e89c88b6aecd6411acd5df7388cf81b9ae00b6f9bb6180dcd74a8662374",
+      "rawSha256": "817a388a41d53bbd90051ce055986cbc7cadad7f782633d76ab810190fef2680",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: exact adult Alice in plausible padded-knee landing after Low Kick at approved square dummy; spent rust Attack below deck and one new ivory draw.",
+      "method": "included image_gen reference-based cast/prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-023__art-v2.json"
+    },
+    "DDB-DEQ-CORE-024": {
+      "artFile": "ddb-deq-core-024__art-v2.png",
+      "modelArtIdentity": "9a8f7de5e28b150aeb9b3153824e4d1890024f2732f2d214d446d964004c83c7",
+      "rawSha256": "d1a629d0644aafd3e21404536125cfecc5cc3b5c24e625dfd981b4d340c1abb7",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: exact adult Bob/Alice identities, four connected hands, kote catches ruler-bearing wrist, Bob holds alternate ivory card and Alice pays separate ivory card to discard.",
+      "method": "included image_gen reference-based cast/prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-024__art-v2.json"
     }
   },
   "rejectedStyleExamples": {

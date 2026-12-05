@@ -4666,5 +4666,185 @@
       "height": 1288,
       "artHeight": 182.5625
     }
+  },
+  "DDB-DEQ-CORE-013": {
+    "fingerprint": "05649dcddc358b41eee35ea31e6fa071eb662a41cb8b409705d6acbbb52294ac",
+    "front": {
+      "file": "output/rebuilt/DDB-DEQ-CORE-013__emotional-support-pillow__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 171.765625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEQ-CORE-013__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 171.765625
+    }
+  },
+  "DDB-DEQ-CORE-014": {
+    "fingerprint": "b65a93c54ddf5e4fdbcfb738803879ef24eb8597b8e6b66df8977a071c8ad659",
+    "front": {
+      "file": "output/rebuilt/DDB-DEQ-CORE-014__fire-code-padded-vest__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 187.15625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEQ-CORE-014__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 187.15625
+    }
+  },
+  "DDB-DEQ-CORE-015": {
+    "fingerprint": "b77858e4ba7d097022c02e78446a90291257fdd9b8cc63ee1ea8baa26ddd6235",
+    "front": {
+      "file": "output/rebuilt/DDB-DEQ-CORE-015__foot-guards__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 192.578125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEQ-CORE-015__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 192.578125
+    }
+  },
+  "DDB-DEQ-CORE-016": {
+    "fingerprint": "9f36430113899f2c79c8968b742a1a348bb4333a7e4cf7671ef7cd5ef01c1629",
+    "front": {
+      "file": "output/rebuilt/DDB-DEQ-CORE-016__forearm-guards__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 182.5625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEQ-CORE-016__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 182.5625
+    }
+  },
+  "DDB-DEQ-CORE-017": {
+    "fingerprint": "e326c6232f110c4894eecb6cc1d6f40d806cad98da957898e3408e194a5d6816",
+    "front": {
+      "file": "output/rebuilt/DDB-DEQ-CORE-017__groin-guard__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEQ-CORE-017__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    }
+  },
+  "DDB-DEQ-CORE-018": {
+    "fingerprint": "68b0d09260e2f3be710f2958fbfec7ea3bc9888c9a1bc1897e2643579b74b81a",
+    "front": {
+      "file": "output/rebuilt/DDB-DEQ-CORE-018__helmet-made-of-smaller-helmets__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 190.96875
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEQ-CORE-018__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 190.96875
+    }
+  },
+  "DDB-DEQ-CORE-019": {
+    "fingerprint": "35baabb05fa96919edb74b5633b5c6f90ede93fd8ef3d88aa0e687cd548f2fad",
+    "front": {
+      "file": "output/rebuilt/DDB-DEQ-CORE-019__inflatable-sumo-suit__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 207.28125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEQ-CORE-019__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 207.28125
+    }
+  },
+  "DDB-DEQ-CORE-020": {
+    "fingerprint": "e1ca2b1772aa176358f82cacc1cf4a87a59e102b3ad96e6302edc4a148ef2ac1",
+    "front": {
+      "file": "output/rebuilt/DDB-DEQ-CORE-020__inspection-grade-headgear__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 228.609375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEQ-CORE-020__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 228.609375
+    }
+  },
+  "DDB-DEQ-CORE-021": {
+    "fingerprint": "1c3e68e03033a8ca4c0d4682c9a18da7fa332e80a371b5572cf9a3bef45d036e",
+    "front": {
+      "file": "output/rebuilt/DDB-DEQ-CORE-021__kendo-do__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 207.28125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEQ-CORE-021__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 207.28125
+    }
+  },
+  "DDB-DEQ-CORE-022": {
+    "fingerprint": "6a9438fd73230ba8af5cf953fac9872f76037017aac2dfc0c1c63f9383bc66e1",
+    "front": {
+      "file": "output/rebuilt/DDB-DEQ-CORE-022__kendo-men__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 207.28125
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEQ-CORE-022__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 207.28125
+    }
+  },
+  "DDB-DEQ-CORE-023": {
+    "fingerprint": "097bffb9ed75b00bc4c0bff4025eb365a503666d90784e806e9a5bcca3458faa",
+    "front": {
+      "file": "output/rebuilt/DDB-DEQ-CORE-023__knee-pads__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEQ-CORE-023__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
+  },
+  "DDB-DEQ-CORE-024": {
+    "fingerprint": "c557e3627ecc3e2ac662931972f940dee5408b977054a9142d75748903a10009",
+    "front": {
+      "file": "output/rebuilt/DDB-DEQ-CORE-024__kote__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 197.265625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-DEQ-CORE-024__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 197.265625
+    }
   }
 }
