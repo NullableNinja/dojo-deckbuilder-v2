@@ -966,3 +966,28 @@ test("Phase 4 wave 14: Mall Ninja Flying Side Kick exhausts a chosen ready Weapo
   play(game, mix);
   assert.equal(game.statusStacks(me, "Barrier"), 2);
 });
+
+// ---------- Phase 4 wave 15: "your next Market purchase costs less" ----------
+
+test("Phase 4 wave 15: Dojo Coupon takes 2 off the next purchase (minimum 1), is used once, and ends at the Hide", () => {
+  const game = newGame(121);
+  const me = toYell(game);
+  play(game, give(game, me.id, "DDB-CON-CORE-011"));
+  const card = game.market.find((entry) => Number(entry.fpCost) >= 4) ?? game.market[0];
+  const printed = game.purchasePlan(me, card).price + 2;
+  assert.equal(game.purchaseCost(me, card), Math.max(1, printed - 2), "2 less, minimum 1");
+  const cheap = game.market.find((entry) => Number(entry.fpCost) <= 1);
+  if (cheap) assert.ok(game.purchaseCost(me, cheap) <= 1, "never raised to the minimum");
+  assert.ok(game.applyAction({ type: "pass", playerId: me.id }), "on to Ascend");
+  me.focus = 20;
+  const before = game.purchaseCost(me, card);
+  assert.ok(game.applyAction({ type: "purchase", playerId: me.id, cardId: card.instanceId }));
+  assert.equal(me.focus, 20 - before, "paid the discounted price");
+  assert.equal(game.sp().discounts.length, 0, "used once");
+  const unused = newGame(122);
+  const player = toYell(unused);
+  play(unused, give(unused, player.id, "DDB-CON-CORE-011"));
+  assert.equal(unused.sp().discounts.length, 1);
+  unused.hide(player);
+  assert.equal(unused.sp().discounts.length, 0, "unused at the Hide: gone");
+});

@@ -116,7 +116,7 @@ export class SecondPrintingGame extends Game {
 
   /** Second Printing state, created on first use (the base constructor calls overridden methods before ours runs). */
   sp() {
-    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [], played: {}, hitSinceHide: {}, blockedSinceHide: {}, turnBound: {}, declaredHand: {}, cleansed: {} };
+    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [], played: {}, hitSinceHide: {}, blockedSinceHide: {}, turnBound: {}, declaredHand: {}, cleansed: {}, discounts: [] };
   }
 
   get statusRules() { return this.data.secondPrinting.rules; }
@@ -204,6 +204,8 @@ export class SecondPrintingGame extends Game {
     super.hide(player);
     this.sp().hitSinceHide[player.id] = false;
     this.sp().blockedSinceHide[player.id] = false;
+    // "Your next purchase this turn / before your next Hide": unused discounts end at this player's Hide.
+    this.sp().discounts = this.sp().discounts.filter((entry) => entry.player !== player.id);
     // Effects that last "until Hide" end now, used or not.
     this.sp().finite = (this.sp().finite ?? []).filter((entry) => !(entry.player === player.id && entry.expires === "thisHide"));
     // "Your next Attack this turn": a bonus no Attack used is gone at the end of the turn.
@@ -363,6 +365,31 @@ export class SecondPrintingGame extends Game {
   markComboCardPlayed(player, card, zone = "", options = {}) {
     super.markComboCardPlayed(player, card, zone, options);
     if (!options.outsideTurn && player.id === this.activePlayer && this.phase === "Yell") (this.sp().played[player.id] ??= []).push(card);
+  }
+
+  // ---------- Market discounts ----------
+
+  /** The first discount a player registered that applies ("your next purchase"), and what it takes off this card. */
+  spDiscountFor(player, card) {
+    const entry = this.sp().discounts.find((discount) => discount.player === player.id);
+    if (!entry) return null;
+    const permanent = ["Weapon", "Armor", "Gear", "Defense Equipment"].includes(card?.subtype) || ["Weapon", "Armor", "Gear"].includes(card?.designType);
+    return { entry, amount: permanent && entry.equipmentAmount !== undefined ? entry.equipmentAmount : entry.amount };
+  }
+
+  purchasePlan(player, card) {
+    const plan = super.purchasePlan(player, card);
+    const discount = card && Number.isFinite(plan.price) ? this.spDiscountFor(player, card) : null;
+    // "Costs N less, minimum M": never below the minimum, and never raises a price already below it.
+    if (!discount || plan.price <= discount.entry.floor) return plan;
+    return { ...plan, price: Math.max(discount.entry.floor, plan.price - discount.amount), spDiscount: discount.entry };
+  }
+
+  buy(player, card) {
+    const plan = this.purchasePlan(player, card);
+    const bought = super.buy(player, card);
+    if (bought && plan.spDiscount) this.sp().discounts = this.sp().discounts.filter((entry) => entry !== plan.spDiscount);
+    return bought;
   }
 
   // ---------- Effect programs ----------
@@ -739,6 +766,10 @@ export class SecondPrintingGame extends Game {
         }
       },
       equipment: (id) => seat(id)?.equipment ?? [],
+      registerDiscount: (run, discount) => {
+        if (discount.notStacking && game.sp().discounts.some((entry) => entry.player === run.actorId && entry.catalogId === run.catalogId)) return;
+        game.sp().discounts.push({ ...discount, player: run.actorId, catalogId: run.catalogId });
+      },
       handAtDeclaration: (id) => game.sp().declaredHand[id] ?? null,
       cleansedThisTurn: (id) => Boolean(game.sp().cleansed[id]),
       /** Ready, unbroken equipped items of a type (any type when none is named). */

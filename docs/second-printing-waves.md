@@ -55,6 +55,9 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   Wave 14 (2026-12-05): the hand as an Attack is declared (recorded then), "if your own effect removed a negative
   status this turn", a chosen ready item exhausted as a cost (a qualifying use where printed), and the Rush Order
   transfer: 159 cards.
+  Wave 15 (2026-12-05): "your next Market purchase costs N less, minimum M" (2 less for permanent Equipment where
+  printed; a second copy does not stack): a discount register the price and the purchase both read, used once and
+  gone at that player's Hide: 162 cards.
   Every dealt card passes its trial.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock

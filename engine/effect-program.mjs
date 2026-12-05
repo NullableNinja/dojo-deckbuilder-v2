@@ -568,6 +568,18 @@ const ACTION_RULES = {
       for (const mode of modes) for (const effect of mode.effects ?? []) inspectOp(effect, reasons);
       return;
     }
+    if (op.options?.operation === "registerMarketDiscount") {
+      const options = op.options;
+      if (only(options, ["operation", "amount", "equipmentAmount", "floor", "notStacking"]).length || !Number.isInteger(options.amount) || !Number.isInteger(options.floor)) reasons.push("registerMarketDiscount shape");
+      return;
+    }
+    // "Your next ordinary Market purchase this Ascend costs 2 less Focus, minimum 1" (Combos and other acquisitions excluded).
+    if (op.options?.operation === "registerPurchaseDiscount") {
+      const expected = { operation: "registerPurchaseDiscount", market: "ordinary", qualifyingPurchases: 1, consumeOn: "completedPaidPurchase", expires: "thisHide", exclude: ["ComboAcquisition", "universalAbility", "ultimate"] };
+      const options = op.options;
+      if (only(options, [...Object.keys(expected), "reduction", "minimumFinalCost"]).length || Object.entries(expected).some(([key, value]) => JSON.stringify(options[key]) !== JSON.stringify(value)) || !Number.isInteger(options.reduction) || !Number.isInteger(options.minimumFinalCost)) reasons.push("registerPurchaseDiscount shape");
+      return;
+    }
     if (op.options?.operation === "exhaustChosenEquipmentAsCost") {
       const options = op.options;
       if (only(options, ["operation", "owner", "equipped", "ready", "unbroken", "naturalWear", "type"]).length || options.owner !== "self" || options.equipped !== true || options.ready !== true || options.unbroken !== true || typeof options.naturalWear !== "boolean" || (options.type !== undefined && !["Weapon", "Gear", "Armor"].includes(options.type))) reasons.push("exhaustChosenEquipmentAsCost shape");
@@ -1008,6 +1020,8 @@ function step(run, task, queue) {
         after([{ t: "op", op: { ...cost, options: { ...cost.options, optional: true }, then: [...[].concat(cost.then ?? []), ...[].concat(op.then ?? [])] } }]);
         break;
       }
+      if (op.options?.operation === "registerMarketDiscount") { host.registerDiscount(run, { amount: op.options.amount, equipmentAmount: op.options.equipmentAmount, floor: op.options.floor, notStacking: Boolean(op.options.notStacking) }); break; }
+      if (op.options?.operation === "registerPurchaseDiscount") { host.registerDiscount(run, { amount: op.options.reduction, floor: op.options.minimumFinalCost, notStacking: false }); break; }
       if (op.options?.operation === "exhaustChosenEquipmentAsCost") {
         const items = host.readyItems(run.actorId, op.options.type);
         if (!items.length) return null;

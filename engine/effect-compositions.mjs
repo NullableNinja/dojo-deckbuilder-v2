@@ -82,6 +82,13 @@ const COMPOSITIONS = {
   // "If this Blocks and the attacker has Rush Order, you may discard 1 card: remove their Rush Order and gain it yourself."
   transferRushOrderWithDiscard: (op, o) => exactly(o, { mandatoryExistingOpponentToken: true, discard: 1, target: "opponent", selfRefreshNeverQueuesExtraDraw: true })
     && choose(op, [{ label: "Discard 1: take their Rush Order", conditions: [{ kind: "hasStatus", target: "opponent", status: "Rush Order" }], costs: [discardFromHand(1)], effects: [{ action: "removeStatus", target: "opponent", status: "Rush Order", amount: "all" }, { action: "applyStatus", target: "self", status: "Rush Order", amount: 1 }] }, decline()]),
+  // "Your next Market purchase this turn costs 1 less Focus, minimum 1."
+  nextMarketPurchaseDiscount: (op, o) => exactly(o, { amount: 1, floor: 1, expires: "thisHide" })
+    && { trigger: op.trigger, action: "choice", target: "self", options: { operation: "registerMarketDiscount", amount: o.amount, floor: o.floor } },
+  // "Your next Market purchase before your next Hide costs 2 less if it is permanent Equipment, otherwise 1 less." (A second
+  // copy does not stack.)
+  nextMarketDiscount: (op, o) => exactly(o, { equipmentDiscount: 2, otherDiscount: 1, floor: 1, expires: "nextHide", sharedPlayerCatalog: true, notStacking: true })
+    && { trigger: op.trigger, action: "choice", target: "self", options: { operation: "registerMarketDiscount", amount: o.otherDiscount, equipmentAmount: o.equipmentDiscount, floor: o.floor, notStacking: true } },
   // "If this Blocks, apply Stapled to the attacker. Record High or Low."
   chooseRecordedZoneAndApplyStatus: (op, o) => exactly(o, { status: "Stapled", amount: 1, zones: ["High", "Low"], target: "opponent" })
     && choose(op, o.zones.map((zone) => ({ label: `Staple them ${zone}`, effects: [{ action: "applyStatus", target: "opponent", status: o.status, amount: o.amount, options: { zone } }] }))),

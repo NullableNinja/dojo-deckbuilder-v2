@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 159,
-    "blocked": 430,
+    "runs": 162,
+    "blocked": 427,
     "unprogrammed": 16,
     "locked": 41
   },
@@ -65,15 +65,15 @@
     },
     "Consumable": {
       "total": 71,
-      "runs": 40,
-      "blocked": 31,
+      "runs": 42,
+      "blocked": 29,
       "unprogrammed": 0,
       "locked": 0
     },
     "Defense": {
       "total": 57,
-      "runs": 21,
-      "blocked": 36,
+      "runs": 22,
+      "blocked": 35,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -501,92 +501,92 @@
       "runnableAfter": 50
     },
     {
-      "piece": "resolver nextMarketPurchaseDiscount",
+      "piece": "resolver triplicateCopies",
       "finishes": 1,
       "runnableAfter": 51
     },
     {
-      "piece": "resolver triplicateCopies",
+      "piece": "resolver returnPrintedPowerAsDirectDamage",
       "finishes": 1,
       "runnableAfter": 52
     },
     {
-      "piece": "resolver returnPrintedPowerAsDirectDamage",
+      "piece": "resolver exhaustItemsForGuard",
       "finishes": 1,
       "runnableAfter": 53
     },
     {
-      "piece": "resolver exhaustItemsForGuard",
+      "piece": "resolver normalReversalAnyZone",
       "finishes": 1,
       "runnableAfter": 54
     },
     {
-      "piece": "resolver normalReversalAnyZone",
+      "piece": "resolver bottomOtherDefenseToReturnSource",
       "finishes": 1,
       "runnableAfter": 55
     },
     {
-      "piece": "resolver bottomOtherDefenseToReturnSource",
+      "piece": "resolver spendUnusedTempoForGuard",
       "finishes": 1,
       "runnableAfter": 56
     },
     {
-      "piece": "resolver spendUnusedTempoForGuard",
+      "piece": "resolver normalReversalFromDiscard",
       "finishes": 1,
       "runnableAfter": 57
     },
     {
-      "piece": "resolver normalReversalFromDiscard",
+      "piece": "resolver discardAttackForGuardAndWaiveReversal",
       "finishes": 1,
       "runnableAfter": 58
     },
     {
-      "piece": "resolver discardAttackForGuardAndWaiveReversal",
+      "piece": "resolver reserveCardsForGuard",
       "finishes": 1,
       "runnableAfter": 59
     },
     {
-      "piece": "resolver reserveCardsForGuard",
+      "piece": "resolver lastHandGuardAndBottomSource",
       "finishes": 1,
       "runnableAfter": 60
     },
     {
-      "piece": "resolver lastHandGuardAndBottomSource",
+      "piece": "resolver spendNormalReversalForBarrier",
       "finishes": 1,
       "runnableAfter": 61
     },
     {
-      "piece": "resolver spendNormalReversalForBarrier",
+      "piece": "resolver reserveOneUntilInitiate",
       "finishes": 1,
       "runnableAfter": 62
     },
     {
-      "piece": "resolver reserveOneUntilInitiate",
+      "piece": "resolver revealTopCostAgainstPrintedPower",
       "finishes": 1,
       "runnableAfter": 63
     },
     {
-      "piece": "resolver revealTopCostAgainstPrintedPower",
+      "piece": "resolver reduceGuardForAfterResolveSelection",
       "finishes": 1,
       "runnableAfter": 64
     },
     {
-      "piece": "resolver reduceGuardForAfterResolveSelection",
+      "piece": "resolver inspectDestroyJunkAndCut",
       "finishes": 1,
       "runnableAfter": 65
     },
     {
-      "piece": "resolver inspectDestroyJunkAndCut",
+      "piece": "resolver returnEquippedWeaponForGuard",
       "finishes": 1,
       "runnableAfter": 66
     },
     {
-      "piece": "resolver returnEquippedWeaponForGuard",
+      "piece": "resolver preventExactFinalDamage",
       "finishes": 1,
       "runnableAfter": 67
     },
     {
-      "piece": "resolver preventExactFinalDamage",
+      "piece": "resolver chooseDeniedOrGuardStamp",
       "finishes": 1,
       "runnableAfter": 68
     }
@@ -8015,10 +8015,8 @@
       "catalogId": "DDB-CON-PPR-009",
       "name": "Clean Counter",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "resolver nextMarketPurchaseDiscount"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
@@ -9188,10 +9186,8 @@
       "catalogId": "DDB-DEF-CORE-045",
       "name": "Expense-Account Wing",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver nextMarketDiscount"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onBlock"
@@ -19197,10 +19193,8 @@
       "catalogId": "DDB-CON-CORE-011",
       "name": "Dojo Coupon",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "choice operation registerPurchaseDiscount"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
