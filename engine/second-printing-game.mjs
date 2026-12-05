@@ -572,7 +572,7 @@ export class SecondPrintingGame extends Game {
         // logged). After the strike (onHit, onBlock, afterResolve) the choice waits for its player like any other.
         if (game.combat && !["onHit", "onBlock", "afterResolve"].includes(run.trigger)) {
           game.emit({ type: "program-auto-choice", player: run.actorId, card: run.catalogId, kind: request.kind });
-          return request.kind === "option" ? request.options[0].index : request.cards.slice(0, request.min);
+          return request.kind === "option" ? request.options[0].index : request.cards.slice(0, request.prefer === "max" ? request.max : request.min);
         }
         return PENDING;
       },
@@ -666,6 +666,7 @@ export class SecondPrintingGame extends Game {
         }
       },
       equipment: (id) => seat(id)?.equipment ?? [],
+      returnToHand: (id, ids) => { const player = seat(id); for (const instanceId of ids) { const card = player.discard.find((entry) => entry.instanceId === instanceId); if (card) { player.discard.splice(player.discard.indexOf(card), 1); player.hand.push(card); } } },
       freeHands: (id) => Math.max(0, Number(game.definition.equipment?.weaponHands?.capacity ?? 2) - game.handsOccupied(seat(id))),
       attacksThisTurn: (id) => seat(id)?.comboFacts?.turnAttacks?.length ?? 0,
       hitSinceOwnHide: (id) => Boolean(game.sp().hitSinceHide[id]),

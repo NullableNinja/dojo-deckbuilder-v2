@@ -474,6 +474,25 @@ const ACTION_RULES = {
       if (options.maxTriggers !== 1 || options.expires !== "thisHideEnd") reasons.push("registerFiniteEffect timing");
       return;
     }
+    if (op.options?.operation === "returnDiscardToHand") {
+      const options = op.options;
+      if (only(options, ["operation", "cardType", "amount", "optional"]).length || !["Attack", "Defense", "Kata"].includes(options.cardType) || !Number.isInteger(options.amount) || options.amount < 1) reasons.push("returnDiscardToHand shape");
+      return;
+    }
+    if (op.options?.operation === "moveHandCard") {
+      const options = op.options;
+      if (only(options, ["operation", "amount", "destinations"]).length || options.amount !== 1 || !Array.isArray(options.destinations) || !options.destinations.length || options.destinations.some((place) => !["deckTop", "deckBottom"].includes(place))) reasons.push("moveHandCard shape");
+      return;
+    }
+    if (op.options?.operation === "optionalCost") {
+      if (only(op.options, ["operation", "cost"]).length || !["bottomDeck", "discard"].includes(op.options.cost?.action)) { reasons.push("optionalCost shape"); return; }
+      inspectOp(op.options.cost, reasons, { cost: true });
+      return;
+    }
+    if (op.options?.operation === "topDeckHandAttackAsCost") {
+      if (only(op.options, ["operation", "amount"]).length || op.options.amount !== 1) reasons.push("topDeckHandAttackAsCost shape");
+      return;
+    }
     if (op.options?.operation === "returnSourceToSupply") {
       if (only(op.options, ["operation", "afterSourceCardResolution"]).length) reasons.push("returnSourceToSupply shape");
       return;
@@ -529,8 +548,24 @@ function strikeModifier(op, reasons, action) {
   if (!["self", "source", "opponent", undefined].includes(op.target)) reasons.push(`${action} target ${op.target}`);
 }
 
+/**
+ * "Look at the top N; you may take one (of a type) into hand; bottom the rest" (resolver searchTop) is the plain inspect
+ * with a pick, so it is read as one. Returns the operation unchanged when it is anything else, or null when its shape
+ * is not that exact one.
+ */
+const SEARCH_TOP_TAKE = ["type", "max", "optional", "reveal", "to"];
+function searchTopAsInspect(op) {
+  const options = op.options ?? {};
+  if (op.action !== "inspect" || options.resolver !== "searchTop") return op;
+  const take = options.take ?? {};
+  if (only(options, ["resolver", "from", "reshuffle", "take", "rest", "restOrder"]).length || only(take, SEARCH_TOP_TAKE).length) return null;
+  if (options.reshuffle !== false || options.rest !== "deckBottom" || take.to !== "hand" || !Number.isInteger(take.max) || take.max < 1) return null;
+  return { ...op, options: { from: options.from, choose: { max: take.max, min: take.optional ? 0 : take.max, ...(take.type ? { filter: { type: take.type } } : {}), destination: "hand", ...(take.reveal ? { reveal: true } : {}) }, remainder: { destination: "deckBottom", order: options.restOrder } } };
+}
+
 function inspectOp(op, reasons, { cost = false } = {}) {
   if (!op || typeof op !== "object") { reasons.push("malformed operation"); return; }
+  if (op.options?.resolver === "searchTop") { const plain = searchTopAsInspect(op); if (!plain) { reasons.push("resolver searchTop shape"); return; } op = plain; }
   if (op.options?.nativeEffect !== undefined && op.options.nativeEffect === NATIVE_OF[op.action]) {
     const { nativeEffect: _label, ...options } = op.options;
     op = { ...op, options };
@@ -637,6 +672,9 @@ function junkCandidates(run, op) {
   return [].concat(op.options?.from ?? "hand").flatMap((zone) => run.host.cards(run.actorId, zone)).filter((card) => isType(card, "Junk") && card.instanceId !== run.sourceId);
 }
 
+/** Cards of a type in hand, other than the card being played. */
+const handOfType = (run, type) => run.host.cards(run.actorId, "hand").filter((card) => card.instanceId !== run.sourceId && !run.host.isReserved(card.instanceId) && isType(card, type));
+
 function handCandidates(run, op) {
   const options = op.options ?? {};
   return run.host.cards(run.actorId, "hand").filter((card) => (!(options.otherThanSource || options.excludeSource) || card.instanceId !== run.sourceId) && !run.host.isReserved(card.instanceId) && matchesFilter(card, options.filter) && (!options.cardType || isType(card, options.cardType)));
@@ -656,6 +694,7 @@ function payable(run, op) {
     case "choice":
       if (op.options?.kind === "selectCards") return selectable(run, op.options).length >= Math.max(1, op.options.min ?? 1);
       if (op.options?.kind === "atomicCost") return run.host.hasTempo(run.actorId);
+      if (op.options?.operation === "topDeckHandAttackAsCost") return handOfType(run, "Attack").length >= op.options.amount;
       return false;
     default: return false;
   }
@@ -693,6 +732,7 @@ export function preflightPasses(run, program) {
     if (["discard", "destroyJunk", "bottomDeck", "removeStatus"].includes(op.action) && op.options?.cost === true && op.target !== "source" && !optional) costs.push(op);
     if (op.action === "choice" && op.options?.kind === "selectCards" && op.options.role === "cost" && op.options.mandatory) costs.push(op);
     if (op.action === "choice" && op.options?.kind === "atomicCost" && op.options.mandatory) costs.push(op);
+    if (op.action === "choice" && op.options?.operation === "topDeckHandAttackAsCost") costs.push(op);
   };
   const required = [];
   program.forEach(collect);
@@ -803,6 +843,50 @@ function step(run, task, queue) {
     }
     case "choice": {
       if (op.options?.operation === "returnSourceToSupply") { host.returnSourceToSupply(run); break; }
+      if (op.options?.operation === "returnDiscardToHand") {
+        const options = op.options;
+        const candidates = host.cards(run.actorId, "discard").filter((card) => isType(card, options.cardType));
+        const count = Math.min(options.amount, candidates.length);
+        if (!count) return null;
+        const answer = ask(run, task, { kind: "cards", actorId: run.actorId, prompt: `Return ${count} ${options.cardType} to your hand`, min: options.optional ? 0 : count, max: count, cards: candidates.map((card) => card.instanceId) });
+        if (answer === PENDING) return PENDING;
+        const picked = [].concat(answer).filter((id) => candidates.some((card) => card.instanceId === id)).slice(0, count);
+        if (!picked.length) return null;
+        host.returnToHand(run.actorId, picked);
+        break;
+      }
+      if (op.options?.operation === "moveHandCard") {
+        const candidates = host.cards(run.actorId, "hand").filter((card) => card.instanceId !== run.sourceId && !host.isReserved(card.instanceId));
+        // The card is picked once; a resumed run asking where it goes keeps that pick.
+        if (!task.picked) {
+          if (!candidates.length) return null;
+          const answer = candidates.length === 1 ? [candidates[0].instanceId] : ask(run, task, { kind: "cards", actorId: run.actorId, prompt: "Put 1 card from your hand on your deck", min: 1, max: 1, cards: candidates.map((card) => card.instanceId) });
+          if (answer === PENDING) return PENDING;
+          task.picked = [].concat(answer).filter((id) => candidates.some((card) => card.instanceId === id)).slice(0, 1);
+        }
+        const places = op.options.destinations;
+        const place = places.length === 1 ? 0 : ask(run, task, { kind: "option", actorId: run.actorId, prompt: "Where does it go?", options: places.map((where, index) => ({ index, label: where === "deckTop" ? "On top of your deck" : "On the bottom of your deck" })) });
+        if (place === PENDING) return PENDING;
+        if (task.picked.length) host.moveFromHand(run.actorId, task.picked, places[place] ?? places[0]);
+        break;
+      }
+      if (op.options?.operation === "optionalCost") {
+        // "You may pay X to Y": the cost is asked with "none" allowed, and Y follows only when it is paid.
+        const cost = op.options.cost;
+        after([{ t: "op", op: { ...cost, options: { ...cost.options, optional: true }, then: [...[].concat(cost.then ?? []), ...[].concat(op.then ?? [])] } }]);
+        break;
+      }
+      if (op.options?.operation === "topDeckHandAttackAsCost") {
+        const candidates = handOfType(run, "Attack");
+        if (candidates.length < op.options.amount) return null;
+        const answer = candidates.length === 1 ? [candidates[0].instanceId] : ask(run, task, { kind: "cards", actorId: run.actorId, prompt: "Put an Attack from your hand on top of your deck", min: 1, max: 1, cards: candidates.map((card) => card.instanceId) });
+        if (answer === PENDING) return PENDING;
+        const picked = [].concat(answer).filter((id) => candidates.some((card) => card.instanceId === id)).slice(0, 1);
+        if (!picked.length) return null;
+        host.moveFromHand(run.actorId, picked, "deckTop");
+        after([].concat(op.then ?? []).map((child) => ({ t: "op", op: child })));
+        break;
+      }
       if (op.options?.handler === "paperfu.optionalCostedUse" || op.options?.resolver === "v3.optionalCostedUse" || op.options?.kind === "optionalGearUse") {
         const costs = op.options.costs ?? [];
         // The window is judged when the use is offered; a resumed answer keeps that judgement (task.opened).
@@ -940,6 +1024,7 @@ function step(run, task, queue) {
       break;
     }
     case "inspect": {
+      if (op.options?.resolver === "searchTop") { after([{ t: "op", op: searchTopAsInspect(op), checked: true }]); return null; }
       if (isCardResolver(op)) {
         const moved = cardResolverStep(run, task, op);
         if (moved === PENDING) return PENDING;
@@ -962,7 +1047,8 @@ function step(run, task, queue) {
       if (!task.taken) {
         let picked = [];
         if (eligible.length && choose.max > 0) {
-          const answer = ask(run, task, { kind: "cards", actorId: run.actorId, prompt: `Take up to ${choose.max}`, min: Math.min(choose.min ?? 0, eligible.length), max: Math.min(choose.max, eligible.length), cards: eligible.map((card) => card.instanceId) });
+          // Taking into hand is the benefit, so an answer that cannot wait (mid-strike) takes as many as allowed.
+          const answer = ask(run, task, { kind: "cards", actorId: run.actorId, prompt: `Take up to ${choose.max}`, min: Math.min(choose.min ?? 0, eligible.length), max: Math.min(choose.max, eligible.length), cards: eligible.map((card) => card.instanceId), prefer: "max" });
           if (answer === PENDING) return PENDING;
           picked = [].concat(answer).filter((id) => eligible.some((card) => card.instanceId === id)).slice(0, choose.max);
         }

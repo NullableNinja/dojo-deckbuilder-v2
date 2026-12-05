@@ -551,3 +551,59 @@ test("Phase 4 wave 6: an activation is offered only when it would do something (
   opponent.equipment.push(theirs);
   assert.ok(!game.activationUsable(opponent, theirs), "never on someone else's turn");
 });
+
+// ---------- Phase 4 wave 7: cards moved between hand, deck and discard by choice ----------
+
+test("Phase 4 wave 7: Muscle Relaxant needs an Attack in hand, puts it on top of the deck, then gives 3 Barrier", () => {
+  const game = newGame(41);
+  const me = toYell(game);
+  me.deck.push(...me.hand.splice(0));
+  const relaxant = give(game, me.id, "DDB-CON-CORE-036");
+  assert.ok(!game.canPlayCard(me, relaxant), "no Attack to put back: not playable");
+  const jab = give(game, me.id, "DDB-STA-CORE-003");
+  play(game, relaxant);
+  assert.equal(me.deck.at(-1), jab, "the Attack is on top of the deck");
+  assert.equal(game.statusStacks(me, "Barrier"), 3);
+});
+
+test("Phase 4 wave 7: Green Tea draws 2, then puts a chosen card on top (or the bottom with Rush Order)", () => {
+  for (const rushed of [false, true]) {
+    const game = newGame(42);
+    const me = toYell(game);
+    if (rushed) game.giveStatus(me, "Rush Order", 1);
+    const tea = give(game, me.id, "DDB-CON-CORE-025");
+    const keep = give(game, me.id, "DDB-STA-CORE-003");
+    assert.ok(game.applyAction({ type: "play-card", playerId: me.id, cardId: tea.instanceId }));
+    const asked = answerAll(game, (pending) => pending.options.some((option) => option.id === keep.instanceId) ? keep.instanceId : pending.options.find((option) => /bottom/i.test(option.label))?.id);
+    assert.equal(rushed ? me.deck[0] : me.deck.at(-1), keep, rushed ? "bottom, by choice" : "on top");
+    assert.equal(asked.length, rushed ? 2 : 1, "where it goes is asked only with Rush Order");
+  }
+});
+
+test("Phase 4 wave 7: Sensei's Advice destroys a Junk for 2 Focus and may return a Defense from the discard", () => {
+  const game = newGame(43);
+  const me = toYell(game);
+  const junk = game.cardInstance(data.cards.find((card) => card.tags?.includes("Junk") || card.subtype === "Junk"));
+  me.hand.push(junk);
+  const guard = game.cardInstance(data.byId.get("DDB-STA-CORE-009"));
+  me.discard.push(guard);
+  const focus = me.focus;
+  const advice = give(game, me.id, "DDB-CON-CORE-048");
+  assert.ok(game.applyAction({ type: "play-card", playerId: me.id, cardId: advice.instanceId }));
+  answerAll(game, (pending) => pending.options.some((option) => option.id === guard.instanceId) ? guard.instanceId : undefined);
+  assert.ok(!me.hand.includes(junk) && !me.discard.includes(junk), "the Junk is destroyed");
+  assert.ok(me.hand.includes(guard), "the Defense came back");
+  assert.ok(me.focus >= focus + 2, "2 Focus (plus the card's printed Focus)");
+});
+
+test("Phase 4 wave 7: In-Tray Crescent looks at 3, may take a Kata, and bottoms the rest", () => {
+  const game = newGame(44);
+  const me = toYell(game);
+  const kata = game.cardInstance(data.byId.get("DDB-STA-CORE-005"));
+  me.deck.push(kata);
+  const top = me.deck.slice(-3);
+  attack(game, give(game, me.id, "DDB-ATK-CORE-032"), { pick: null });
+  answerAll(game, (pending) => pending.options.some((option) => option.id === kata.instanceId) ? kata.instanceId : undefined);
+  assert.ok(me.hand.includes(kata), "the Kata was taken");
+  for (const card of top.filter((card) => card !== kata)) assert.ok(me.deck.indexOf(card) < 2, "the others went to the bottom");
+});

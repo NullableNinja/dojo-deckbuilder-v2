@@ -23,6 +23,9 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   that cannot revive. Costs printed as "X: Y" must be payable for the card to be played, and an equipped card's
   activation is offered only when it would do something (Frozen Burrito looped the computer at Initiate): 100 cards.
   Trials give a card that needs circumstances up to six more seeded matches before calling it never played.
+  Wave 7 (2026-12-05): return a card of a type from the discard, put a hand card on the deck (top, or either end
+  when the card says so), "you may pay X to Y", top-deck an Attack as a cost (needed to play the card), and "look at
+  the top N, take one of a type, bottom the rest" (searchTop, read as the plain look-and-take): 106 cards.
   Every dealt card passes its trial.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock
@@ -48,7 +51,8 @@ describe exactly; it lands in waves, each proven by the trials.
 - "Put the rest back in any order" keeps the order the cards were seen in; the player chooses which cards and where,
   not their order within a pile.
 - Before damage, a strike cannot wait for an answer: a choice there takes its first legal option and logs
-  `program-auto-choice` (Phase 3 limit).
+  `program-auto-choice` (Phase 3 limit). A pick that puts cards into your hand takes as many as allowed instead
+  (In-Tray Crescent takes its Kata).
 
 ## Starters
 
