@@ -4,6 +4,7 @@
 // position; its fee is paid once per contract per day (content/packs.json earnRules.jobBoard).
 import config from "../content/job-board.json" with { type: "json" };
 import { Rng } from "../engine/rng.mjs";
+import { completedOnDay, completeContract, readJobProgress, writeJobProgress } from "./job-progress.ts";
 
 export type Tier = keyof typeof config.tiers;
 export type Twist = { opponentHp?: number; yourHp?: number; yourFocus?: number; opponentEquipment?: string[]; yourEquipment?: string[] };
@@ -85,20 +86,16 @@ export function parseContractEvent(id: string) {
   return day && contract ? { day, contract } : null;
 }
 
-// ---------- Store: the contracts you completed, by day ----------
-const KEY = "dojo-deckbuilder-v2:paper-fu-job-board-v1";
-type Done = Record<string, string[]>;
-function readDone(): Done {
-  try { const saved = JSON.parse(window.localStorage.getItem(KEY) ?? "{}"); return saved && typeof saved === "object" ? saved as Done : {}; } catch { return {}; }
-}
+// ---------- Progress (app/job-progress.ts) ----------
+/** Your Job Board progress, reading version 1 saves with each contract's client. */
+export const readJobs = () => readJobProgress((contractId) => contractById(contractId)?.client ?? "");
 /** The contracts completed on `day`. */
-export const completedOn = (day = boardDay()) => new Set(readDone()[day] ?? []);
-/** Mark a contract completed on `day`; keeps the last two weeks. */
-export function markCompleted(day: string, contractId: string) {
-  const done = readDone();
-  const days = { ...done, [day]: [...new Set([...(done[day] ?? []), contractId])] };
-  const kept = Object.fromEntries(Object.entries(days).sort(([a], [b]) => b.localeCompare(a)).slice(0, 14));
-  try { window.localStorage.setItem(KEY, JSON.stringify(kept)); } catch { /* storage blocked: lasts this visit */ }
+export const completedOn = (day = boardDay()) => completedOnDay(readJobs(), day);
+/** File a won contract: who did it, for whom, and whether it was dispatched. Returns the progress before and after. */
+export function fileCompletion(day: string, contract: Contract, fighters: string[], dispatched = false) {
+  const before = readJobs();
+  const after = writeJobProgress(completeContract(before, { day, contractId: contract.id, client: contract.client, fighters, ...(dispatched ? { dispatched } : {}), at: new Date().toISOString() }));
+  return { before, after };
 }
 
 /** A twist in words, for the contract card. */

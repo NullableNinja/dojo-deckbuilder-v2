@@ -71,3 +71,47 @@ test("a won contract pays its tier's fee once per contract per day", () => {
   assert.equal(again.payroll.reason, "already-paid");
   assert.equal(economy.applyJobBoard(state, { day: "2026-12-06", contractId: "job-10", tier: "hazardous" }).payroll.eligible, true, "a new day pays again");
 });
+
+import { completeContract, emptyJobProgress, jobsByFighter, jobsForClient, parseJobProgress, tallyJobs, trusts } from "../app/job-progress.ts";
+import { recordOpen } from "../app/living-dojo.ts";
+
+test("progress: a contract counts once a day; ten fill a punch card; three jobs earn a client's trust", () => {
+  let progress = emptyJobProgress();
+  const job = (day, contractId, client, fighter) => { progress = completeContract(progress, { day, contractId, client, fighters: [fighter], at: `${day}T10:00:00Z` }); };
+  job("2026-12-05", "job-01", "DDB-CHR-CORE-001", "DDB-CHR-CORE-020");
+  job("2026-12-05", "job-01", "DDB-CHR-CORE-001", "DDB-CHR-CORE-020");
+  assert.equal(tallyJobs(progress).won, 1, "the same contract the same day counts once");
+  job("2026-12-06", "job-01", "DDB-CHR-CORE-001", "DDB-CHR-CORE-020");
+  job("2026-12-06", "job-25", "DDB-CHR-CORE-001", "DDB-CHR-CORE-021");
+  assert.equal(trusts(progress, "DDB-CHR-CORE-001"), true);
+  assert.equal(jobsForClient(progress, "DDB-CHR-CORE-001"), 3);
+  assert.equal(jobsByFighter(progress, "DDB-CHR-CORE-020"), 2);
+  for (let index = 2; index <= 8; index += 1) job("2026-12-07", `job-${String(index).padStart(2, "0")}`, "DDB-CHR-CORE-002", "DDB-CHR-CORE-020");
+  assert.deepEqual(tallyJobs(progress), { won: 10, punches: 0, cardsFilled: 1, ledger: 9 });
+});
+
+test("progress: version 1 saves (contract IDs by day) are read with each contract's client", () => {
+  const progress = parseJobProgress({ "2026-12-05": ["job-01", "job-02"] }, (id) => `client-of-${id}`);
+  assert.equal(progress.completions.length, 2);
+  assert.equal(progress.completions[0].client, "client-of-job-01");
+  assert.deepEqual(parseJobProgress("garbage"), emptyJobProgress());
+});
+
+test("trust opens a fighter's confidential record, never the highly classified one", () => {
+  const facts = { completed: () => false, mastered: () => false, trusted: (id) => id === "F" };
+  assert.equal(recordOpen({ classification: "confidential", unlock: { kind: "campaign_completed", fighterId: "F" } }, "F", facts), true);
+  assert.equal(recordOpen({ classification: "highly_classified", unlock: { kind: "fighter_mastered", fighterId: "F" } }, "F", facts), false);
+  assert.equal(recordOpen({ classification: "confidential", unlock: { kind: "campaign_completed", fighterId: "G" } }, "G", facts), false);
+});
+
+test("dispatched contracts pay half the Merit; a filled punch card pays once", () => {
+  const packs = read("content/packs.json");
+  const economy = createEconomy(packs, cards);
+  const state = economy.newCareer({ profileId: "jobs", createdAt: "2026-12-05T09:00:00Z", rngSeed: 3 });
+  const sent = economy.applyJobBoard(state, { day: "2026-12-05", contractId: "job-03", tier: "standard", dispatched: true });
+  assert.equal(sent.payroll.merit, Math.round(packs.earnRules.jobBoard.fees.standard.merit * packs.earnRules.jobBoard.dispatchShare));
+  const punch = economy.applyPunchCard(state, { card: 1 });
+  assert.equal(punch.payroll.eligible, true);
+  assert.equal(punch.state.wallet["booster-ticket"] ?? 0, (state.wallet["booster-ticket"] ?? 0) + packs.earnRules.jobBoard.punchCard["booster-ticket"]);
+  assert.equal(economy.applyPunchCard(punch.state, { card: 1 }).payroll.eligible, false);
+});

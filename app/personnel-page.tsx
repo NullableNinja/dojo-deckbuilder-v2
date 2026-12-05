@@ -3,6 +3,7 @@
 // exchanges, the fighter's three-chapter campaign, classified records (sealed until the campaign, then the Gold
 // Seal), and the cases and cards that mention them. Under the cabinet sits the Investigation Archive. Dossiers load
 // when a file is opened; locked text is never put on the page, so it cannot be found by search or hover.
+import { jobsByFighter, jobsForClient, readJobProgress, trusts, TRUST_JOBS, type JobProgress } from "./job-progress";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { playFoley } from "./paper-foley";
@@ -15,7 +16,7 @@ import { clashCardByCatalogId } from "./clash-engine.ts";
 import { queueLaunch } from "./launch-queue.ts";
 import { readEdition, withEdition } from "./editions.ts";
 import { navigate } from "./routing";
-import { campaignDone, caseAccess, nextNode, unlocked, unlockHint, useLivingSave, type CampaignNode, type CaseFile, type Dossier, type Facts, type LivingSave } from "./living-dojo";
+import { campaignDone, caseAccess, nextNode, recordOpen, unlockHint, useLivingSave, type CampaignNode, type CaseFile, type Dossier, type Facts, type LivingSave } from "./living-dojo";
 import { livingEntry, useArchive, useDossier } from "./living-dojo-load";
 import { ChapterLauncher, StoryScene, campaignOutro, chapterIntro, type StoryScript } from "./story-runner";
 import "./personnel.css";
@@ -34,8 +35,9 @@ function fightAs(fighter: Fighter) {
   navigate({ page: "playtest" });
 }
 
-const factsFor = (save: LivingSave, personnel: Personnel): Facts => ({
+const factsFor = (save: LivingSave, personnel: Personnel, jobs: JobProgress = readJobProgress()): Facts => ({
   completed: (id) => campaignDone(save, id),
+  trusted: (id) => trusts(jobs, id),
   mastered: (id) => Boolean(sealsFor(personnel.fighters[id]).find((seal) => seal.id === "gold")?.earned),
 });
 
@@ -97,6 +99,7 @@ function RecordPanel({ fighter, record }: { fighter: Fighter; record: FighterRec
   const seals = sealsFor(record);
   const powers = fighterPowers((clashCardByCatalogId(fighter.catalogId) as { rulesText?: string } | undefined)?.rulesText);
   const favourites = favouriteCards(record);
+  const jobs = readJobProgress();
   return <div className="personnel-record">
     <dl className="personnel-stats">
       <div><dt>Matches</dt><dd>{record?.matches ?? 0}</dd></div>
@@ -104,6 +107,8 @@ function RecordPanel({ fighter, record }: { fighter: Fighter; record: FighterRec
       <div><dt>Damage dealt</dt><dd>{record?.damage ?? 0}</dd></div>
       <div><dt>Biggest hit</dt><dd>{record?.biggest ?? 0}</dd></div>
       <div><dt>Fastest win</dt><dd>{record?.fastestWin ? `R${record.fastestWin}` : "—"}</dd></div>
+      <div><dt>Jobs done</dt><dd>{jobsByFighter(jobs, fighter.catalogId)}</dd></div>
+      <div><dt>Jobs posted for you</dt><dd>{jobsForClient(jobs, fighter.catalogId)}</dd></div>
     </dl>
     <h3>Mastery seals</h3>
     <ol className="personnel-seal-list">{seals.map((seal) => <li key={seal.id} className={`is-${seal.id}${seal.earned ? " is-earned" : ""}`}><b>{seal.name}</b><span>{seal.need}</span><i role="meter" aria-label={`${seal.name} progress`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(seal.progress * 100)}><em style={{ width: `${seal.progress * 100}%` }} /></i></li>)}</ol>
@@ -172,14 +177,15 @@ function CampaignPanel({ dossier, save, onPlay, onReplay }: { dossier: Dossier; 
 const CLASS_LABEL: Record<string, string> = { confidential: "Confidential", highly_classified: "Highly classified" };
 
 function ClassifiedPanel({ dossier, facts }: { dossier: Dossier; facts: Facts }) {
+  const jobs = jobsForClient(readJobProgress(), dossier.id);
   const records = dossier.profile.classified;
   if (!records.length) return <p className="personnel-empty">Nothing classified. Suspicious in itself.</p>;
   return <ul className="personnel-classified">{records.map((record) => {
-    const open = unlocked(record.unlock, facts);
+    const open = recordOpen(record, dossier.id, facts);
     return <li key={record.id} className={`is-${record.classification}${open ? " is-open" : " is-sealed"}`}>
       <span className="personnel-classified-stamp">{CLASS_LABEL[record.classification] ?? record.classification}</span>
       {/* A sealed record keeps its text off the page entirely. */}
-      {open ? <p>{record.text}</p> : <p className="personnel-redacted"><span aria-hidden="true">████████ ██████ ███ ██████████ ████</span><span className="sr-only">Sealed.</span> <b>{unlockHint(record.unlock, nameOf)}.</b></p>}
+      {open ? <p>{record.text}</p> : <p className="personnel-redacted"><span aria-hidden="true">████████ ██████ ███ ██████████ ████</span><span className="sr-only">Sealed.</span> <b>{unlockHint(record.unlock, nameOf)}{record.classification === "confidential" ? `, or do ${TRUST_JOBS} Job Board jobs for ${nameOf(dossier.id)} (${Math.min(jobs, TRUST_JOBS)} of ${TRUST_JOBS})` : ""}.</b></p>}
     </li>;
   })}</ul>;
 }
@@ -208,7 +214,7 @@ function FileDetail({ fighter, record, save, facts, onClose, onOpen, onOpenCase,
   const title = sealTitle(fighter.name, seals);
   const entry = livingEntry(fighter.catalogId);
   const won = save.campaigns[fighter.catalogId]?.nodes.length ?? 0;
-  const openRecords = dossier ? dossier.profile.classified.filter((item) => unlocked(item.unlock, facts)).length : 0;
+  const openRecords = dossier ? dossier.profile.classified.filter((item) => recordOpen(item, fighter.catalogId, facts)).length : 0;
   const badges: Partial<Record<TabId, string>> = { campaign: campaignDone(save, fighter.catalogId) ? "✓" : `${won}/${entry?.nodes ?? 3}`, classified: dossier ? `${openRecords}/${dossier.profile.classified.length}` : undefined, relationships: entry ? String(entry.relationships) : undefined };
   let panel: ReactNode = null;
   if (dossier === undefined) panel = <p className="personnel-empty" role="status">Pulling the file from the cabinet…</p>;

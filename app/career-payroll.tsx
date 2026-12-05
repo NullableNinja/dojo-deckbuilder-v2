@@ -31,7 +31,8 @@ function lineLabel(line: PayrollLine) {
     const base = line.id === "win" ? "Match won" : "Match closed";
     return line.multiplier && line.multiplier.value !== 1 ? `${base} · ${titleCase(line.multiplier.key)} ×${line.multiplier.value}` : base;
   }
-  if (line.id === "contract-fee") return `Job Board contract fee · ${titleCase(line.tier ?? "")}`;
+  if (line.id === "contract-fee") return `Job Board contract fee · ${titleCase(line.tier ?? "")}${line.dispatched ? " · dispatched" : ""}`;
+  if (line.id === "punch-card") return `Job Board punch card #${line.times ?? 1} filled`;
   if (line.id === "weekly-milestone") return `Quarterly Review: ${line.times ?? 0} damage`;
   if (line.id === "daily-cap") return `Daily auto-battle limit reached (${line.cap ?? 0} Merit)`;
   if (line.id === "field-floors") return `Floors cleared ×${line.times ?? 1}`;

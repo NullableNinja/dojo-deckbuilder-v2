@@ -49,7 +49,7 @@ export type CareerState = {
   capped?: Record<string, { day: string | null; merit: number }>;
 };
 export type Reward = { kind: string; count?: number; pack?: string; catalogId?: string; name?: string; id?: string; choiceGroup?: string };
-export type PayrollLine = { id: string; merit: number; tickets: number; stubs: number; times?: number; cap?: number; tier?: string; multiplier?: { kind: "difficulty" | "stage" | "effort"; key: string; value: number } | null };
+export type PayrollLine = { id: string; merit: number; tickets: number; stubs: number; times?: number; cap?: number; tier?: string; dispatched?: boolean; multiplier?: { kind: "difficulty" | "stage" | "effort"; key: string; value: number } | null };
 export type StampEarned = { key: string; stamp: string; unlocks: string };
 export type StampRung = { id: string; name: string; plays: number; wins: number; unlocks: string };
 export type Payroll = {
@@ -110,7 +110,8 @@ export type Economy = {
   claimCard(state: CareerState, catalogId: string): { state: CareerState; cards: string[]; error: "not-collectible" | "owned" | null };
   applyMatchResult(state: CareerState, receipt: MatchReceipt): { state: CareerState; payroll: Payroll };
   applyWeeklyBoss(state: CareerState, result: { week: string; damage: number; at?: string | null }): { state: CareerState; payroll: Payroll };
-  applyJobBoard(state: CareerState, result: { day: string; contractId: string; tier: string; at?: string | null }): { state: CareerState; payroll: Payroll };
+  applyJobBoard(state: CareerState, result: { day: string; contractId: string; tier: string; dispatched?: boolean; at?: string | null }): { state: CareerState; payroll: Payroll };
+  applyPunchCard(state: CareerState, result: { card: number; at?: string | null }): { state: CareerState; payroll: Payroll };
   applyFieldTestRun(state: CareerState, run: { runId: string; floorsCleared: number; passed: boolean; firstPassWithFighter?: boolean; foughtShare?: number; day?: string | null; at?: string | null }): { state: CareerState; payroll: Payroll };
   manifest(state: CareerState): Manifest;
   poolIsPlayable(catalogIds: string[]): boolean;
@@ -430,12 +431,24 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
       return payroll;
     },
     /** File a won Job Board contract's fee, once per contract per day (packs.json earnRules.jobBoard). */
-    recordContract(result: { day: string; contractId: string; tier: string }): Payroll {
+    recordContract(result: { day: string; contractId: string; tier: string; dispatched?: boolean }): Payroll {
       const current = get();
       if (current.status !== "career" || !current.state) return emptyPayroll(current.status === "everything" ? "unlock-everything" : "no-career");
       let payroll = emptyPayroll("no-career");
       update((state) => {
         const paid = economy.applyJobBoard(state, { ...result, at: now().toISOString() });
+        payroll = paid.payroll;
+        return paid.state;
+      });
+      return payroll;
+    },
+    /** File a filled Job Board punch card's prize, once per card (packs.json earnRules.jobBoard.punchCard). */
+    recordPunchCard(card: number): Payroll {
+      const current = get();
+      if (current.status !== "career" || !current.state) return emptyPayroll(current.status === "everything" ? "unlock-everything" : "no-career");
+      let payroll = emptyPayroll("no-career");
+      update((state) => {
+        const paid = economy.applyPunchCard(state, { card, at: now().toISOString() });
         payroll = paid.payroll;
         return paid.state;
       });

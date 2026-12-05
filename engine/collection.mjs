@@ -488,24 +488,23 @@ export function createEconomy(packs, cards, stamps = null) {
   }
 
   /**
-   * The Job Board (packs.json earnRules.jobBoard): a contract won pays its tier's fee once per contract per day, as the
-   * receipt `contract:<day>:<contractId>`. The bout itself is paid as a match on top.
+   * Pays one grant once: `receiptId` names it, so filing it again pays nothing ("already-paid").
+   * `line` is the payroll line (its merit, tickets and stubs are what is paid).
    */
-  function applyJobBoard(state, { day, contractId, tier, at = null }) {
+  function noGrant(state, reason) {
     const level = levelFor(state.merit);
-    const none = (reason) => ({ state, payroll: { eligible: false, reason, lines: [], merit: 0, tickets: 0, stubs: 0, levelBefore: level, levelAfter: level, levels: [], stubsExchanged: 0, ticketsConverted: 0, meritFromTickets: 0, unlocked: { characters: [], bosses: [] } } });
-    if (unlockEverything) return none("unlock-everything");
-    const fee = earn.jobBoard?.fees?.[tier];
-    if (!fee) return none("no-fee");
-    const receiptId = `contract:${day}:${contractId}`;
-    if (state.receipts.some((entry) => entry.matchId === receiptId)) return none("already-paid");
-    const line = { id: "contract-fee", merit: fee.merit ?? 0, tickets: fee[TICKET] ?? 0, stubs: fee[STUB] ?? 0, tier };
+    return { state, payroll: { eligible: false, reason, lines: [], merit: 0, tickets: 0, stubs: 0, levelBefore: level, levelAfter: level, levels: [], stubsExchanged: 0, ticketsConverted: 0, meritFromTickets: 0, unlocked: { characters: [], bosses: [] } } };
+  }
+  function grantOnce(state, { receiptId, mode, line, at = null }) {
+    const level = levelFor(state.merit);
+    if (unlockEverything) return noGrant(state, "unlock-everything");
+    if (state.receipts.some((entry) => entry.matchId === receiptId)) return noGrant(state, "already-paid");
     const before = unlockedRoster(state);
     const settled = settle({
       ...state,
       merit: state.merit + line.merit,
       wallet: addWallet(addWallet(state.wallet, TICKET, line.tickets), STUB, line.stubs),
-      receipts: [...state.receipts, { matchId: receiptId, mode: "job-board", result: "win", merit: line.merit, tickets: line.tickets, stubs: line.stubs, at }].slice(-100),
+      receipts: [...state.receipts, { matchId: receiptId, mode, result: "win", merit: line.merit, tickets: line.tickets, stubs: line.stubs, at }].slice(-100),
     });
     const after = unlockedRoster(settled.state);
     const fresh = (key) => [...after[key]].filter((id) => !before[key].has(id));
@@ -513,6 +512,27 @@ export function createEconomy(packs, cards, stamps = null) {
       state: settled.state,
       payroll: { eligible: true, reason: null, stamps: [], lines: [line], merit: line.merit, tickets: line.tickets, stubs: line.stubs, levelBefore: level, levelAfter: levelFor(settled.state.merit), levels: settled.report.levels, stubsExchanged: settled.report.stubsExchanged, ticketsConverted: settled.report.ticketsConverted, meritFromTickets: settled.report.meritFromTickets, unlocked: { characters: fresh("characters"), bosses: fresh("bosses") } },
     };
+  }
+  const grantLine = (id, grant, extra = {}) => ({ id, merit: grant.merit ?? 0, tickets: grant[TICKET] ?? 0, stubs: grant[STUB] ?? 0, ...extra });
+
+  /**
+   * The Job Board (packs.json earnRules.jobBoard): a contract won pays its tier's fee once per contract per day, as the
+   * receipt `contract:<day>:<contractId>`; a dispatched contract pays `dispatchShare` of it. The bout itself is paid as
+   * a match on top.
+   */
+  function applyJobBoard(state, { day, contractId, tier, dispatched = false, at = null }) {
+    const fee = earn.jobBoard?.fees?.[tier];
+    if (!fee) return noGrant(state, "no-fee");
+    const share = dispatched ? earn.jobBoard.dispatchShare ?? 1 : 1;
+    const paid = { merit: Math.round((fee.merit ?? 0) * share), [TICKET]: dispatched ? 0 : fee[TICKET] ?? 0, [STUB]: Math.floor((fee[STUB] ?? 0) * share) };
+    return grantOnce(state, { receiptId: `contract:${day}:${contractId}`, mode: "job-board", line: grantLine("contract-fee", paid, { tier, ...(dispatched ? { dispatched } : {}) }), at });
+  }
+
+  /** A filled Job Board punch card (packs.json earnRules.jobBoard.punchCard) pays once, as `punch-card:<number>`. */
+  function applyPunchCard(state, { card, at = null }) {
+    const prize = earn.jobBoard?.punchCard;
+    if (!prize) return noGrant(state, "no-prize");
+    return grantOnce(state, { receiptId: `punch-card:${card}`, mode: "job-board", line: grantLine("punch-card", prize, { times: card }), at });
   }
 
   // ---- Tables -------------------------------------------------------------------------------
@@ -597,7 +617,7 @@ export function createEconomy(packs, cards, stamps = null) {
   return {
     packs, unlockEverything, cardsPerPack, boosters, kits, everyProfile, levels,
     stampLadder: ladder, levelFor, levelProgress, diplomaFor, pendingKitChoices, ownedCards, seriesStatus, unlockedRoster, unlockSource,
-    collectionComplete, foilRules, ownedFoils, foilsComplete, foilReprintBlocker, openFoilReprint, settle, newCareer, chooseStarterKit, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult, applyFieldTestRun, applyWeeklyBoss, applyJobBoard,
+    collectionComplete, foilRules, ownedFoils, foilsComplete, foilReprintBlocker, openFoilReprint, settle, newCareer, chooseStarterKit, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult, applyFieldTestRun, applyWeeklyBoss, applyJobBoard, applyPunchCard,
     manifest, poolIsPlayable, resolveMatchPool, mergeCareers,
   };
 }

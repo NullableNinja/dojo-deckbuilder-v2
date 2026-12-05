@@ -4,16 +4,18 @@
 import { useSyncExternalStore } from "react";
 import catalog from "../content/cosmetics.json" with { type: "json" };
 import { kataTally, type KataTally } from "./kata-progress.ts";
+import { jobTally, type JobTally } from "./job-progress.ts";
 
-/** An item is paid by one of: a Clearance Level, a number of Kata Problems solved, or a number of clean solves. */
-export type Cosmetic = { id: string; name: string; level?: number; kata?: number; clean?: number; blurb?: string };
+/** An item is paid by one of: a Clearance Level, Kata Problems solved, clean solves, or different Job Board contracts completed. */
+export type Cosmetic = { id: string; name: string; level?: number; kata?: number; clean?: number; contracts?: number; blurb?: string };
 export type Slot = "cardBack" | "matFrame" | "title";
 export type Equipped = Record<Slot, string>;
 export const COSMETICS = { cardBack: catalog.cardBacks as Cosmetic[], matFrame: catalog.matFrames as Cosmetic[], title: catalog.titles as Cosmetic[] };
 export const DIPLOMAS = catalog.diplomas as { belt: string; level: number; color: string }[];
 
 /** Whether the player has earned an item: their level, and the Kata tally on this device. */
-export function isUnlocked(item: Cosmetic, level: number, tally: KataTally = kataTally()) {
+export function isUnlocked(item: Cosmetic, level: number, tally: KataTally = kataTally(), jobs: Pick<JobTally, "ledger"> = jobTally()) {
+  if (item.contracts !== undefined) return jobs.ledger >= item.contracts;
   if (item.kata !== undefined) return tally.solved >= item.kata;
   if (item.clean !== undefined) return tally.clean >= item.clean;
   return (item.level ?? Infinity) <= level;
@@ -21,6 +23,7 @@ export function isUnlocked(item: Cosmetic, level: number, tally: KataTally = kat
 
 /** What still pays for a locked item, in the words the Wardrobe and the Kata ladder use. */
 export function requirementLabel(item: Cosmetic) {
+  if (item.contracts !== undefined) return `Complete ${item.contracts} different Job Board contracts`;
   if (item.kata !== undefined) return `Solve ${item.kata} Kata Problems`;
   if (item.clean !== undefined) return `${item.clean} clean Kata solves`;
   return `Level ${item.level}`;

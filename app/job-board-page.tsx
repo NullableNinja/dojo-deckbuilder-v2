@@ -7,7 +7,9 @@ import { artistUrl, facingProps, fighterIllustrationUrl } from "./card-art";
 import { careerStore, economy } from "./career";
 import { readCollection } from "./collection";
 import { withEdition } from "./editions";
-import { BOARD, boardDay, boardFor, completedOn, contractSetup, tierOf, twistLines, type Contract } from "./job-board";
+import { BOARD, boardDay, boardFor, completedOn, contractSetup, readJobs, tierOf, twistLines, type Contract } from "./job-board";
+import { PUNCHES_PER_CARD, tallyJobs, TRUST_JOBS } from "./job-progress";
+import { COSMETICS, requirementLabel } from "./cosmetics";
 import { queueLaunch } from "./launch-queue";
 import { navigate } from "./routing";
 import "./job-board.css";
@@ -64,6 +66,28 @@ function ContractCard({ contract, day, fighterId, done }: { contract: Contract; 
   </article>;
 }
 
+const PUNCH_PRIZE = (economy.packs.earnRules as { jobBoard?: { punchCard?: { "booster-ticket"?: number; merit?: number } } }).jobBoard?.punchCard;
+const LEDGER_REWARDS = [...COSMETICS.title, ...COSMETICS.cardBack].filter((item) => item.contracts !== undefined).sort((a, b) => (a.contracts ?? 0) - (b.contracts ?? 0));
+
+/** The punch card (every contract won punches one hole) and the contract ledger (different contracts completed). */
+function JobRecords() {
+  const tally = tallyJobs(readJobs());
+  const prize = PUNCH_PRIZE?.["booster-ticket"] ? `${PUNCH_PRIZE["booster-ticket"]} booster packs` : PUNCH_PRIZE?.merit ? `${PUNCH_PRIZE.merit} Merit` : "a prize";
+  const next = LEDGER_REWARDS.find((item) => (item.contracts ?? 0) > tally.ledger);
+  return <section className="jobs-records" aria-label="Your Job Board record">
+    <div className="jobs-punch paper-stack">
+      <span className="eyebrow">Punch card{tally.cardsFilled ? ` · ${tally.cardsFilled} filled` : ""}</span>
+      <ol aria-label={`${tally.punches} of ${PUNCHES_PER_CARD} punched`}>{Array.from({ length: PUNCHES_PER_CARD }, (_, index) => <li key={index} className={index < tally.punches ? "is-punched" : ""} aria-hidden="true" />)}</ol>
+      <small>Every contract you win punches a hole. A full card pays {prize}.</small>
+    </div>
+    <div className="jobs-ledger paper-stack">
+      <span className="eyebrow">Contract ledger</span>
+      <b>{tally.ledger} <small>of {BOARD.contracts.length} contracts filed</small></b>
+      <small>{next ? `Next: ${next.name} (${requirementLabel(next).replace(/^C/, "c")}).` : "Every contract is on file. The Fixer, at your service."} Clients you do {TRUST_JOBS} jobs for trust you with their confidential file.</small>
+    </div>
+  </section>;
+}
+
 export default function JobBoardPage() {
   const day = boardDay();
   const board = boardFor(day);
@@ -81,6 +105,7 @@ export default function JobBoardPage() {
       </div>
       <div className="kata-tally"><b>{finished}</b><span>of {board.length} done today</span></div>
     </header>
+    <JobRecords />
     <label className="jobs-fighter"><span>Taking jobs as</span>
       <select value={fighterId} onChange={(event) => setFighterId(event.target.value)}>{roster.map((card) => <option key={card.catalogId} value={card.catalogId}>{card.name}</option>)}</select>
     </label>

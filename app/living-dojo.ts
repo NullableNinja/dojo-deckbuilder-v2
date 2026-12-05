@@ -63,7 +63,13 @@ export function nextNode(campaign: Campaign, save: LivingSave, fighterId: string
 
 // ---------- Gates ----------
 
-export type Facts = { completed: (fighterId: string) => boolean; mastered: (fighterId: string) => boolean };
+/** `trusted`: the fighter trusts you after Job Board work for them, which opens their confidential record too. */
+export type Facts = { completed: (fighterId: string) => boolean; mastered: (fighterId: string) => boolean; trusted?: (fighterId: string) => boolean };
+
+/** Whether one of a fighter's classified records is open: its own unlock, or (confidential only) the fighter's trust. */
+export function recordOpen(record: Pick<ClassifiedRecord, "classification" | "unlock">, fighterId: string, facts: Facts): boolean {
+  return unlocked(record.unlock, facts) || (record.classification === "confidential" && Boolean(facts.trusted?.(fighterId)));
+}
 
 /** Whether an unlock condition is met. Unknown kinds stay locked rather than guessing. */
 export function unlocked(unlock: Unlock | undefined, facts: Facts): boolean {
