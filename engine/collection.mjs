@@ -455,6 +455,38 @@ export function createEconomy(packs, cards, stamps = null) {
     };
   }
 
+  /**
+   * The Quarterly Review (packs.json earnRules.weeklyBoss): every milestone this week's best damage reaches pays once.
+   * Each milestone is its own receipt, `weekly:<week>:<damage>`, so a second attempt pays only milestones it newly
+   * reaches.
+   */
+  function applyWeeklyBoss(state, { week, damage, at = null }) {
+    const level = levelFor(state.merit);
+    const none = (reason) => ({ state, payroll: { eligible: false, reason, lines: [], merit: 0, tickets: 0, stubs: 0, levelBefore: level, levelAfter: level, levels: [], stubsExchanged: 0, ticketsConverted: 0, meritFromTickets: 0, unlocked: { characters: [], bosses: [] } } });
+    if (unlockEverything) return none("unlock-everything");
+    const milestones = earn.weeklyBoss?.milestones ?? [];
+    const receiptId = (milestone) => `weekly:${week}:${milestone.damage}`;
+    const reached = milestones.filter((milestone) => Number(damage) >= milestone.damage && !state.receipts.some((entry) => entry.matchId === receiptId(milestone)));
+    if (!reached.length) return none("already-paid");
+    const lines = reached.map((milestone) => ({ id: "weekly-milestone", merit: milestone.merit ?? 0, tickets: milestone[TICKET] ?? 0, stubs: milestone[STUB] ?? 0, times: milestone.damage }));
+    const merit = lines.reduce((sum, line) => sum + line.merit, 0);
+    const tickets = lines.reduce((sum, line) => sum + line.tickets, 0);
+    const stubs = lines.reduce((sum, line) => sum + line.stubs, 0);
+    const before = unlockedRoster(state);
+    const settled = settle({
+      ...state,
+      merit: state.merit + merit,
+      wallet: addWallet(addWallet(state.wallet, TICKET, tickets), STUB, stubs),
+      receipts: [...state.receipts, ...reached.map((milestone, index) => ({ matchId: receiptId(milestone), mode: "weekly-boss", result: "win", merit: lines[index].merit, tickets: lines[index].tickets, stubs: lines[index].stubs, at }))].slice(-100),
+    });
+    const after = unlockedRoster(settled.state);
+    const fresh = (key) => [...after[key]].filter((id) => !before[key].has(id));
+    return {
+      state: settled.state,
+      payroll: { eligible: true, reason: null, stamps: [], lines, merit, tickets, stubs, levelBefore: level, levelAfter: levelFor(settled.state.merit), levels: settled.report.levels, stubsExchanged: settled.report.stubsExchanged, ticketsConverted: settled.report.ticketsConverted, meritFromTickets: settled.report.meritFromTickets, unlocked: { characters: fresh("characters"), bosses: fresh("bosses") } },
+    };
+  }
+
   // ---- Tables -------------------------------------------------------------------------------
   /** What one profile brings to a table: its owned collectible cards and unlocked Boss Profiles. */
   function manifest(state) {
@@ -537,7 +569,7 @@ export function createEconomy(packs, cards, stamps = null) {
   return {
     packs, unlockEverything, cardsPerPack, boosters, kits, everyProfile, levels,
     stampLadder: ladder, levelFor, levelProgress, diplomaFor, pendingKitChoices, ownedCards, seriesStatus, unlockedRoster, unlockSource,
-    collectionComplete, foilRules, ownedFoils, foilsComplete, foilReprintBlocker, openFoilReprint, settle, newCareer, chooseStarterKit, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult, applyFieldTestRun,
+    collectionComplete, foilRules, ownedFoils, foilsComplete, foilReprintBlocker, openFoilReprint, settle, newCareer, chooseStarterKit, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult, applyFieldTestRun, applyWeeklyBoss,
     manifest, poolIsPlayable, resolveMatchPool, mergeCareers,
   };
 }

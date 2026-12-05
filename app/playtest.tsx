@@ -70,6 +70,7 @@ import { ChoiceCards, FighterStats, FighterTile, MysteryTile, RandomButton, Save
 import { loadExperimentSettings, saveExperimentSettings, visualOn } from "./experiment-settings";
 import { fieldTestPitch } from "./field-test-pitch";
 import { fieldTestStatus } from "./field-test-status";
+import { attemptsLeft, readReview, REVIEW } from "./quarterly-review";
 import { EDITIONS, EDITION_IDS, editionName, saveEdition, useEdition, withEdition, type Edition } from "./editions";
 
 /**
@@ -3011,10 +3012,12 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
   const launch = () => clashMode ? begin({ mode: "standard-clash", fighterId: selectedId, opponents }) : tagMode ? begin({ mode: bossMode ? "boss-blitz" : "tag-team", team }) : begin();
   const formats: FormatCard[] = CANONICAL_GAME_MODES.map((entry) => ({ id: entry.id, number: GAME_MODE_META[entry.id as GameModeId]?.number ?? "", title: entry.title, players: entry.players, fighters: entry.fighters, hook: GAME_MODE_META[entry.id as GameModeId]?.hook ?? "", tone: GAME_MODE_META[entry.id as GameModeId]?.tone }));
   const fieldTest = fieldTestStatus();
+  const weeklyLeft = attemptsLeft(readReview());
   const specials: SpecialCard[] = [
     { id: "daily", group: "today", kicker: "Same matchup for everyone today", title: "Daily Bout", hook: "One fight a day. Your first finish is your score; keep a streak going.", action: "Fight today's bout", onSelect: () => launchDailyBout() },
     { id: "friends", group: "today", kicker: "Same device or by link", title: "Fight a Friend", hook: "Pass one phone back and forth, or send a duel by link and take turns over days.", action: "Find an opponent", onSelect: () => navigate({ page: "duel" }) },
     { id: "fieldtest", group: "practice", kicker: fieldTest.active ? `Run in progress · Floor ${fieldTest.active.floor} of ${fieldTest.floors}` : "Roguelite run with a story", title: "The Corporate Ladder", hook: fieldTestPitch, action: fieldTest.active ? "Continue the run" : "Start a run", badge: fieldTest.active ? "Continue" : undefined, onSelect: () => navigate({ page: "fieldtest" }) },
+    { id: "weekly", group: "today", kicker: `Weekly boss · ${weeklyLeft} of ${REVIEW.attemptsPerDay} attempts left today`, title: REVIEW.title, hook: `This week's Regional Manager has ${REVIEW.bossHp} HP. Deal as much damage as you can before you go down; milestones pay once a week.`, action: "Open the review", onSelect: () => navigate({ page: "fieldtest" }) },
     { id: "kata", group: "practice", kicker: "Earn card backs and titles", title: "Kata Problems", hook: "Short puzzles: find the knockout in one turn.", action: "Solve a puzzle", onSelect: () => navigate({ page: "kata" }) },
     { id: "cases", group: "practice", kicker: "Boss Fight campaign", title: "Case Files", hook: "Four cases to close, from Rival to Final Boss, with a team you pick.", action: "Open the Case Files", onSelect: () => navigate({ page: "cases" }) },
   ];

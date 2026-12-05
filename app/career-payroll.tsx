@@ -24,13 +24,14 @@ const BONUS_LABELS: Record<string, (times: number) => string> = {
   "win-against-master-difficulty": () => "Beat a Master opponent",
 };
 
-const EFFORT_NAMES: Record<string, string> = { "tag-team": "Tag Team", "dojo-drama": "Boss Fight", "standard-clash": "Free-for-All", "field-test": "Corporate Ladder" };
+const EFFORT_NAMES: Record<string, string> = { "tag-team": "Tag Team", "dojo-drama": "Boss Fight", "standard-clash": "Free-for-All", "field-test": "Corporate Ladder", "weekly": "Quarterly Review" };
 
 function lineLabel(line: PayrollLine) {
   if (line.id === "win" || line.id === "loss") {
     const base = line.id === "win" ? "Match won" : "Match closed";
     return line.multiplier && line.multiplier.value !== 1 ? `${base} · ${titleCase(line.multiplier.key)} ×${line.multiplier.value}` : base;
   }
+  if (line.id === "weekly-milestone") return `Quarterly Review: ${line.times ?? 0} damage`;
   if (line.id === "daily-cap") return `Daily auto-battle limit reached (${line.cap ?? 0} Merit)`;
   if (line.id === "field-floors") return `Floors cleared ×${line.times ?? 1}`;
   if (line.id === "field-pass") return "Corporate Ladder climbed";

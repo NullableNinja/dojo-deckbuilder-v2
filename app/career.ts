@@ -109,6 +109,7 @@ export type Economy = {
   isCollectible(catalogId: string): boolean;
   claimCard(state: CareerState, catalogId: string): { state: CareerState; cards: string[]; error: "not-collectible" | "owned" | null };
   applyMatchResult(state: CareerState, receipt: MatchReceipt): { state: CareerState; payroll: Payroll };
+  applyWeeklyBoss(state: CareerState, result: { week: string; damage: number; at?: string | null }): { state: CareerState; payroll: Payroll };
   applyFieldTestRun(state: CareerState, run: { runId: string; floorsCleared: number; passed: boolean; firstPassWithFighter?: boolean; foughtShare?: number; day?: string | null; at?: string | null }): { state: CareerState; payroll: Payroll };
   manifest(state: CareerState): Manifest;
   poolIsPlayable(catalogIds: string[]): boolean;
@@ -410,6 +411,18 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
       update((state) => {
         const date = now();
         const paid = economy.applyFieldTestRun(state, { ...run, day: localDay(date), at: date.toISOString() });
+        payroll = paid.payroll;
+        return paid.state;
+      });
+      return payroll;
+    },
+    /** File the Quarterly Review milestones this week's damage reaches, once each (packs.json earnRules.weeklyBoss). */
+    recordWeeklyBoss(result: { week: string; damage: number }): Payroll {
+      const current = get();
+      if (current.status !== "career" || !current.state) return emptyPayroll(current.status === "everything" ? "unlock-everything" : "no-career");
+      let payroll = emptyPayroll("no-career");
+      update((state) => {
+        const paid = economy.applyWeeklyBoss(state, { ...result, at: now().toISOString() });
         payroll = paid.payroll;
         return paid.state;
       });

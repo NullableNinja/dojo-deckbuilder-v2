@@ -1,0 +1,14 @@
+{
+  "description": "The Quarterly Review: the weekly boss. Each ISO week one fighter becomes the Regional Manager, with far more HP than anyone can take away, at Master difficulty and carrying one piece of Equipment. You fight it yourself (no auto-battle) and your score is the damage you deal before you go down; your best attempt of the week counts. The week's seed fixes the matchup, the Equipment and the shuffle, the same for everyone that week. Damage milestones pay once a week (content/packs.json earnRules.weeklyBoss). Presentation and bookkeeping only: the bout is a normal Quick Duel set up with an engine position.",
+  "title": "The Quarterly Review",
+  "bossTitle": "Regional Manager",
+  "bossHp": 250,
+  "difficulty": "master",
+  "attemptsPerDay": 3,
+  "briefings": [
+    "The Regional Manager has flown in for the quarter. Nobody has ever finished a review with them. The question is how much of a dent you make.",
+    "This quarter's numbers are bad, and someone is going to answer for them. The Regional Manager would like that someone to be you.",
+    "The Regional Manager does not lose reviews. They merely conclude them. Show the Department what you are worth before yours concludes.",
+    "Your quarterly review is scheduled for now. Bring your best work, your best moves and, ideally, a second set of teeth."
+  ]
+}

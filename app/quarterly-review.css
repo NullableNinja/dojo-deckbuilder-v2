@@ -1,0 +1,39 @@
+/* The Quarterly Review (app/quarterly-review-panel.tsx): an ink-blue dossier with the week's boss. Tokens only, so
+   both themes are designed. */
+.qr-panel { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 20px; margin: 0 0 24px; padding: 18px 20px; color: #fffaf0; background: radial-gradient(120% 120% at 0% 0%, var(--pf-stage-glow), var(--pf-ink-panel) 60%); border-radius: var(--pf-radius); box-shadow: 8px 9px 0 var(--pf-stage-edge), var(--pf-shadow-paper); }
+.qr-panel .eyebrow { color: var(--pf-brass-on-ink); }
+.qr-boss { display: grid; place-items: end center; overflow: hidden; background: color-mix(in srgb, #000 22%, transparent); border: 2px solid var(--pf-brass); border-radius: var(--pf-radius-small); }
+.qr-boss img { width: 100%; height: 200px; object-fit: contain; object-position: bottom; transform: scaleX(-1); filter: drop-shadow(4px 5px 0 rgba(0, 0, 0, .35)); }
+.qr-body h2 { margin: 4px 0 6px; font: 400 clamp(22px, 2.8vw, 30px)/1.08 var(--pf-display); }
+.qr-briefing { margin: 0 0 6px; max-width: 64ch; font: italic 15px/1.5 Georgia, serif; opacity: .92; }
+.qr-facts { margin: 0 0 14px; color: var(--pf-brass-on-ink); font: 700 11px/1.5 var(--pf-mono); letter-spacing: .04em; text-transform: uppercase; }
+.qr-milestones { position: relative; height: 10px; margin: 18px 12px 26px 0; padding: 0; list-style: none; background: color-mix(in srgb, #fffaf0 18%, transparent); border-radius: 5px; }
+.qr-milestones-fill { position: absolute; inset: 0 auto 0 0; background: var(--pf-action); border-radius: 5px; }
+.qr-milestones li { position: absolute; top: 50%; display: grid; place-items: center; width: 26px; height: 26px; color: var(--pf-ink-panel); background: #fffaf0; border: 2px solid var(--pf-brass); border-radius: 50%; transform: translate(-50%, -50%); }
+.qr-milestones li b { position: absolute; top: 28px; color: #fffaf0; font: 800 11px/1 var(--pf-mono); }
+.qr-milestones li.is-reached { color: var(--pf-ink-panel); background: var(--pf-brass); }
+.qr-milestones li.is-reached::after { content: "✓"; font-size: 12px; font-weight: 800; }
+.qr-stats { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0 0 14px; }
+.qr-stats dt { color: var(--pf-brass-on-ink); font: 800 10px/1.3 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; }
+.qr-stats dd { margin: 2px 0 0; font: 400 24px/1.1 var(--pf-display); }
+.qr-stats dd small { font: 600 12px/1 var(--pf-sans); opacity: .85; }
+.qr-actions { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.qr-fighter { display: grid; gap: 4px; min-width: min(260px, 100%); font: 800 10px/1.3 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--pf-brass-on-ink); }
+.qr-fighter select { min-height: 44px; padding: 0 10px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 2px solid var(--pf-brass); border-radius: var(--pf-radius-small); font: 600 15px/1 var(--pf-sans); text-transform: none; letter-spacing: 0; }
+.qr-actions .button { min-height: 44px; }
+.qr-note { display: block; margin-top: 10px; font-size: 12.5px; opacity: .8; }
+.qr-panel :is(button, select):focus-visible { outline: 3px solid var(--pf-brass); outline-offset: 3px; }
+.qr-verdict { margin-top: 12px; padding: 12px 14px; border-left: 4px solid var(--pf-brass); background: var(--pf-surface); }
+.qr-verdict p { margin: 4px 0 10px; }
+.qr-verdict .button { min-height: 44px; margin-top: 8px; }
+@media (max-width: 720px) {
+  /* Phones: the Manager's portrait sits beside the title instead of taking a column. */
+  .qr-panel { display: block; padding: 14px; }
+  .qr-panel::after { content: ""; display: table; clear: both; }
+  .qr-boss { float: right; width: 92px; height: 116px; margin: 0 0 8px 12px; }
+  .qr-boss img { height: 112px; }
+  .qr-milestones { margin-right: 10px; }
+  .qr-milestones li { width: 20px; height: 20px; }
+  .qr-milestones li b { top: 22px; }
+  .qr-actions { display: grid; }
+}

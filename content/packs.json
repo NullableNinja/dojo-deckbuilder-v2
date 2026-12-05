@@ -310,6 +310,16 @@
       "pass": { "merit": 120, "booster-ticket": 1 },
       "firstPassWithFighter": { "merit": 60, "booster-ticket": 1 },
       "ticketsNeedFoughtShare": 0.5
+    },
+    "weeklyBoss": {
+      "summary": "The Quarterly Review: each week's damage milestones pay once, the first time your damage that week reaches them. The bout itself is paid as a match on top.",
+      "milestones": [
+        { "damage": 20, "merit": 40 },
+        { "damage": 40, "merit": 60, "ticket-stub": 1 },
+        { "damage": 60, "merit": 80, "ticket-stub": 1 },
+        { "damage": 90, "merit": 100, "booster-ticket": 1 },
+        { "damage": 120, "merit": 150, "booster-ticket": 1 }
+      ]
     }
   },
   "levelTrack": {

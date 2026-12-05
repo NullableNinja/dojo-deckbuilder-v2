@@ -24,6 +24,7 @@ import { queueLaunch } from "./launch-queue";
 import { recordPersonnel } from "./personnel";
 import { navigate } from "./routing";
 import { LadderMap, STOP_LABEL } from "./ladder-map";
+import { QuarterlyReview } from "./quarterly-review-panel";
 import "./field-test.css";
 
 type Card = { catalogId: string; name: string; cardType: string; stats?: Record<string, string> };
@@ -262,6 +263,8 @@ export function FieldTestPage() {
       </div>
       <dl className="field-best"><div><dt>Furthest floor</dt><dd>{saved.best.floors}/{FLOORS.length}</dd></div><div><dt>Most bouts won</dt><dd>{saved.best.wins}</dd></div><div><dt>Runs passed</dt><dd>{saved.best.runsWon}</dd></div></dl>
     </header>
+
+    <QuarterlyReview />
 
     {!run && <FighterPick best={saved.best} onPick={start} />}
 
