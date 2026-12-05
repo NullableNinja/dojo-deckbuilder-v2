@@ -1,6 +1,6 @@
 {
   "date": "2026-12-04",
-  "priority": "Publish the completed72CardForge actor sprites and4packs to GitHub, then await the next user direction. Library art/mechanics remain on hold.",
+  "priority": "First four fighter sprite packs complete:128 inspected/verified PNGs and128 runtime WebPs,32 per character. Finish publication, then await the next selected character batch.",
   "userApproval": "Assume proposed cards are approved for continued development; provide every card for inspection at least once. Do not stop for per-card approval.",
   "sourceComparison": "Use CURRENT NullableNinja/dojo-deckbuilder main, verified b06fb4f9642b3f551b3084c4b4104911b3d67aed,597v2.3. All597original image Git blobs match local originals. Use direct side-by-side current rules/images, not collapsed historical-only reference. All49new candidates have no original counterpart.",
   "governingCurrentRules": "redesign/comparison/current-main/rules.json",
@@ -34,7 +34,7 @@
     "legacyAdapterMetricsOnly": true,
     "currentRuntimeCoverage": "content/editions/second-printing/coverage.json"
   },
-  "nextPriority": "After the actor-pack delivery, wait for the user direction. Do not automatically resume the304remaininglibrary illustrations or heldArmor027.",
+  "nextPriority": "Publish these4 completed packs, then await the next user-selected fighter; unrelated library art/mechanics/canon remain on hold.",
   "previousMechanicsPriority": "Every card must have complete playable wording and coherent mechanics; finish working-game behavior before any further image generation.",
   "artResumeAuthorization": {
     "date": "2026-12-03",
@@ -68,9 +68,8 @@
   "libraryArtworkOnHoldForForgeProps": true,
   "latestUserRequest": {
     "date": "2026-12-04",
-    "request": "Build a sprite pack for each CardForge actor with punches,kicks,blocks,high/mid/low hit reactions,fallen,crouch and useful fighter poses; upload to GitHub once done.",
-    "dummyPreference": "Keep the dummy as an inanimate target with reaction poses; no limbs.",
-    "scope": "Actor asset packs only; no game mechanics or runtime changes."
+    "request": "Resume playable character sprite packs:Honorable Trash Panda,Doodle Bopper,Punchline Pete,Sentry Bobby in the first pass.",
+    "scope": "32 existing named fighter poses each; preserve canonical identities, game mechanics and newer runtime work."
   },
   "allWorkPausedAfterPublication": true,
   "cardForgePropDelivery": {
@@ -92,7 +91,7 @@
     "runtimeIntegration": "Asset delivery only. Claude owns Forge runtime wiring.",
     "publicationTarget": "NullableNinja/dojo-deckbuilder-v2 main"
   },
-  "actorPacksOnly": true,
+  "actorPacksOnly": false,
   "libraryArtworkOnHoldForForgeActors": true,
   "cardForgeActorDelivery": {
     "date": "2026-12-04",
@@ -119,5 +118,66 @@
     "preview": "redesign/card-forge-actors/index.html",
     "packages": "redesign/card-forge-actors/packs/",
     "status": "Complete:72sprites,4atlases,4ZIPs; source/alpha/lossless/browser checks and629tests/build passed. GitHub publication next; inspect Git refs for receipt."
+  },
+  "activeFighterSpritePass": {
+    "directory": "redesign/fighter-sprite-packs/pass-1",
+    "characters": [
+      "honorable-trash-panda",
+      "doodle-bopper",
+      "punchline-pete",
+      "sentry-bobby"
+    ],
+    "poseSetVersion": 32,
+    "plannedSprites": 128,
+    "canvas": {
+      "width": 1147,
+      "height": 1372,
+      "background": "transparent",
+      "colorMode": "RGBA"
+    },
+    "groundAnchorY": 1360,
+    "style": "Original canonical portrait for each fighter; preserve identity and source-specific material.",
+    "sentryBobby": "Limbless training bust; actions via original torso/post/base.",
+    "status": "Complete; publication ready",
+    "date": "2026-12-04",
+    "fighters": [
+      "honorable-trash-panda",
+      "doodle-bopper",
+      "punchline-pete",
+      "sentry-bobby"
+    ],
+    "completed": 128,
+    "planned": 128,
+    "remaining": 0,
+    "manifest": "redesign/fighter-sprite-packs/pass-1/manifest.json",
+    "preview": "redesign/fighter-sprite-packs/pass-1/index.html",
+    "handoff": "redesign/handoff/FIGHTER-SPRITE-PASS-1-2026-12-04.md",
+    "runtime": "Existing fighter sprite loader auto-discovers the compatible WebP folders. No engine edits by this task.",
+    "publicationStatus": "ready-to-push",
+    "active": false
+  },
+  "fighterSpritePass": {
+    "date": "2026-12-04",
+    "fighters": [
+      "honorable-trash-panda",
+      "doodle-bopper",
+      "punchline-pete",
+      "sentry-bobby"
+    ],
+    "completed": 128,
+    "planned": 128,
+    "remaining": 0,
+    "poseSetVersion": 32,
+    "canvas": {
+      "width": 1147,
+      "height": 1372,
+      "background": "transparent",
+      "colorMode": "RGBA"
+    },
+    "manifest": "redesign/fighter-sprite-packs/pass-1/manifest.json",
+    "preview": "redesign/fighter-sprite-packs/pass-1/index.html",
+    "handoff": "redesign/handoff/FIGHTER-SPRITE-PASS-1-2026-12-04.md",
+    "runtime": "Existing fighter sprite loader auto-discovers the compatible WebP folders. No engine edits by this task.",
+    "publicationStatus": "ready-to-push"
   }
 }

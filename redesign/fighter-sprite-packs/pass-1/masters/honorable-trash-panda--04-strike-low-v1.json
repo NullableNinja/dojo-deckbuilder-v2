@@ -1,0 +1,37 @@
+{
+  "id": "honorable-trash-panda--strike-low",
+  "fighter": "honorable-trash-panda",
+  "catalogId": "DDB-CHR-CORE-015",
+  "number": 4,
+  "key": "strike-low",
+  "name": "Strike Low",
+  "file": "honorable-trash-panda--04-strike-low-v1.png",
+  "references": [
+    "redesign/fighter-sprite-packs/pass-1/references/honorable-trash-panda-original.png"
+  ],
+  "prompt": "Use case: identity-preserve. Asset: ONE high-quality individual transparent fighter pose PNG for the existing Dojo Deckbuilder character Honorable Trash Panda, not a grid, card, scene or atlas. Input image is the authoritative ORIGINAL CHARACTER identity/material reference; animate this exact character into a new pose. Identity lock: Exactly the source anthropomorphic gray raccoon: broad dark eye mask with ivory brow rim and muzzle, rounded gray ears with black centers, black oval nose, large source-shaped cream-and-black eyes, gray paw hands and bare paw feet, cream gi with black belt, one large bushy gray/black ringed tail. Preserve the original species proportions, head size and facial construction; never replace with a human. Pose 4: A low sweep kick toward screen-right at ankle height, other knee bent and bearing weight, guard up; angle the action in three-quarter view so the entire extended foot fits.   Preserve the exact source face, species, body/head proportions, costume, accessories, palette and 2D illustrated cut-paper construction. Crisp smooth detailed edges and clear internal paper layers at close zoom, shallow adjacent-piece shadows only. No plastic/foam toy, thick extrusion, embossed 3D makeover, new sticker border, bright halo, airbrushing or unrelated cast style. One complete character facing SCREEN-RIGHT in slight three-quarter view on portrait approximately5:6 canvas; target export1147x1372. Keep entire head/hair, hands/paws/gloves, feet/boots, cape, tail and original base inside generous transparent margins; never crop. Consistent imaginary ground baseline near the bottom with16px margin. Keep source body scale in crouch/seated poses, rather than enlarging the head to fill canvas. GENUINE TRANSPARENT ALPHA background, no floor, broad floor shadow, scenery, other people, motion lines, impact effects or status symbols. NO text, new logos, watermarks, UI, labels or cell divisions. The existing red O/X marks on Doodle's costume are preserved design details, not added text. No weapons or held objects unless the specified use-item pose permits one. Produce exactly one full pose.",
+  "status": "inspected-source",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-9feeb442-96bf-4ac4-9f29-036acc14e511.png",
+  "generator": "Included image_gen; original fighter reference, one individual pose per call",
+  "inspection": {
+    "status": "passed",
+    "reviewer": "Codex visual review",
+    "round": "1",
+    "reviewedAt": "2026-12-05T05:19:20+00:00",
+    "sourceSha256": "6fdc2e6325fd7011d4d707c6e99798a66447e4ddafd5039cb803892b50a6bf96",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "method": "Inspected actual source contact sheets over both surfaces; full source examined when needed",
+    "notes": "Raccoon mask, cream gi, black belt, single ringed tail and paw anatomy preserved; pose silhouettes recognizable."
+  },
+  "publicationGate": "Agent visual inspection passed; technical export and package checks still required",
+  "recovery": {
+    "eventId": "exec-9feeb442-96bf-4ac4-9f29-036acc14e511",
+    "timestamp": "2026-12-05T04:57:54.074Z",
+    "exactRequestedPromptMatch": true,
+    "sourceSha256": "6fdc2e6325fd7011d4d707c6e99798a66447e4ddafd5039cb803892b50a6bf96",
+    "method": "Completed generation event in the current chat; no inferred pose assignment"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "mode": "build",
+  "started": "2026-12-05T05:30:52.921Z",
+  "finished": "2026-12-05T05:32:45.311Z",
+  "exitCode": 0,
+  "result": "passed",
+  "sourceCommit": "6a076a74a2d858d3622361ddce97771ff0863c7c",
+  "command": "npm run build",
+  "summary": [
+    "dist/assets/cards-DQFiujMD.js                                                                           1,893.77 kB │ gzip: 279.29 kB",
+    "",
+    "\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0mapp/profile-bundle.ts is dynamically imported by app/companion-app.tsx but also statically imported by app/profile-save.tsx, dynamic import will not move module into another chunk.",
+    "",
+    "[plugin builtin:vite-reporter] ",
+    "(!) Some chunks are larger than 500 kB after minification. Consider:",
+    "- Using dynamic import() to code-split the application",
+    "- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting",
+    "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.",
+    "\u001b[33m[PLUGIN_TIMINGS] \u001b[0mYour build spent significant time in plugins. Here is a breakdown:",
+    "  - vite:asset (79%)",
+    "  - vite:css-post (12%)",
+    "See https://rolldown.rs/options/checks#plugintimings for more details.",
+    "",
+    "✓ built in 13.05s",
+    "[card-inspector-bundle] CardInspector is no longer lazy-loaded by the playtest chunk; no export bridge is required."
+  ]
+}

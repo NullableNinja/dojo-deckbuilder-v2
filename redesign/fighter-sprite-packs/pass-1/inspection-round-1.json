@@ -1,0 +1,470 @@
+{
+  "round": "1",
+  "approved": 92,
+  "skipped": [
+    "punchline-pete--critical-impact"
+  ],
+  "sourceReviewGeneratedAt": "2026-12-05T05:14:22+00:00",
+  "poses": [
+    {
+      "id": "honorable-trash-panda--ready-stance",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/honorable-trash-panda--01-ready-stance-v1.png",
+      "sha256": "c48516f5e24ecc15e50d3160ad4072b7e44a8758527be03fb7aca3623b9ac521"
+    },
+    {
+      "id": "honorable-trash-panda--strike-high",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/honorable-trash-panda--02-strike-high-v1.png",
+      "sha256": "23b5e0ebfaa6bf57d45d4a68557b4b56089af8e71297811cf8d63dd8de610b43"
+    },
+    {
+      "id": "honorable-trash-panda--strike-mid",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/honorable-trash-panda--03-strike-mid-v1.png",
+      "sha256": "7f91117d873494aef1b803574afe70a417e41aba8384ea82d156b1a24f1b6eb6"
+    },
+    {
+      "id": "honorable-trash-panda--strike-low",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/honorable-trash-panda--04-strike-low-v1.png",
+      "sha256": "6fdc2e6325fd7011d4d707c6e99798a66447e4ddafd5039cb803892b50a6bf96"
+    },
+    {
+      "id": "honorable-trash-panda--guard-high",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/honorable-trash-panda--05-guard-high-v1.png",
+      "sha256": "487c155873af243d2759434d90dd5e2ac24e18de998f0071c80efde53313b221"
+    },
+    {
+      "id": "honorable-trash-panda--guard-mid",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/honorable-trash-panda--06-guard-mid-v1.png",
+      "sha256": "9ca3de75183614f9144328adab10be2527cfabfba3994f37c164915753747de1"
+    },
+    {
+      "id": "honorable-trash-panda--guard-low",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/honorable-trash-panda--07-guard-low-v1.png",
+      "sha256": "ba9dccff6c384b2d496c7921c97c649ee79ce36daa0db8cae4506c7195c6f008"
+    },
+    {
+      "id": "honorable-trash-panda--block-impact",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/honorable-trash-panda--08-block-impact-v1.png",
+      "sha256": "a38dc57ce140fa205b7aebfb6497987aa57e3ed641e5bc29f9de3fd4706e2a84"
+    },
+    {
+      "id": "honorable-trash-panda--hit-reel",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/honorable-trash-panda--09-hit-reel-v1.png",
+      "sha256": "691d828bbaee112dedd35523c867f4e5ef2b21a890dc759bc2d5f5cbb6ebc5f0"
+    },
+    {
+      "id": "honorable-trash-panda--dodge",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/honorable-trash-panda--10-dodge-v1.png",
+      "sha256": "7cddc34de92a9f82efec585db05e2fde83b638abc3d64a05e8a687e3c0b06b0f"
+    },
+    {
+      "id": "honorable-trash-panda--attack-windup",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/honorable-trash-panda--11-attack-windup-v1.png",
+      "sha256": "4444bb2ca8f59890a14add25c47d350e5cf3e80502a785ac53d3daee8021df85"
+    },
+    {
+      "id": "honorable-trash-panda--attack-recovery",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/honorable-trash-panda--12-attack-recovery-v1.png",
+      "sha256": "aefd94a37a0533d967c65ff54f0e88e69d262d73f4997e104bb43b9849f98ebd"
+    },
+    {
+      "id": "honorable-trash-panda--advance-lunge",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/honorable-trash-panda--13-advance-lunge-v1.png",
+      "sha256": "edaad0345aae3e139d486368e72700c62d536bf75c446682f8bee5ae5e5b4dcd"
+    },
+    {
+      "id": "honorable-trash-panda--counterattack",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/honorable-trash-panda--15-counterattack-v1.png",
+      "sha256": "3970fc9921762a4c2a68b7abd42a04a25a803e3f61e01a1d3754ff9a0a3787bf"
+    },
+    {
+      "id": "honorable-trash-panda--knockdown",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/honorable-trash-panda--16-knockdown-v1.png",
+      "sha256": "b73f2d010e1c93538c1c0a578a1ca3ce5deccb1984f66cd055a509ce9acb4f44"
+    },
+    {
+      "id": "honorable-trash-panda--get-up",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/honorable-trash-panda--17-get-up-v1.png",
+      "sha256": "cbe522d6c48da69f66640e13a6733ba409fc59ef43d71a9157d42cd6343ee50d"
+    },
+    {
+      "id": "doodle-bopper--ready-stance",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/doodle-bopper--01-ready-stance-v1.png",
+      "sha256": "b3c9ce2fbe4d2d9183237ad6244aa5b660cee51e2af1cdd2906de59cce1863fe"
+    },
+    {
+      "id": "doodle-bopper--strike-high",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/doodle-bopper--02-strike-high-v1.png",
+      "sha256": "1cab510a6d1011577a978b98441048647c0a5df044ead20593dc3ab090188734"
+    },
+    {
+      "id": "doodle-bopper--strike-mid",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/doodle-bopper--03-strike-mid-v1.png",
+      "sha256": "53b5f976148822f54950e885be58b9335587df4d3f0a2634194b5797a0d601e4"
+    },
+    {
+      "id": "doodle-bopper--strike-low",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/doodle-bopper--04-strike-low-v1.png",
+      "sha256": "34cbd6a1ebf4610dde8626f1430cd70947dbb06e3fe073a18b339697b7913143"
+    },
+    {
+      "id": "doodle-bopper--guard-high",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/doodle-bopper--05-guard-high-v1.png",
+      "sha256": "43494a52f418cd187aebcabc98b5b38967ee2680ba510f8fc09befabb9acef05"
+    },
+    {
+      "id": "doodle-bopper--guard-mid",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/doodle-bopper--06-guard-mid-v1.png",
+      "sha256": "5b9c6ec3765ba01cbed34bb3e5db0bd858d8c9c4273149b0267adb24e3060f59"
+    },
+    {
+      "id": "doodle-bopper--guard-low",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/doodle-bopper--07-guard-low-v1.png",
+      "sha256": "83fe57d6bc02a5786c9c90763eb9227f1551afc417f87b43f2de6762f28158f5"
+    },
+    {
+      "id": "doodle-bopper--block-impact",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/doodle-bopper--08-block-impact-v1.png",
+      "sha256": "f8d16f8aafaa4a74d2c537299fd9118cda9e3dfeed52b935aca351af97bf5be8"
+    },
+    {
+      "id": "doodle-bopper--hit-reel",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/doodle-bopper--09-hit-reel-v1.png",
+      "sha256": "9ae9436f6d59ab1e7dbf0a10b41ade81c9e3bf7753ccb200ef667d5fc658a265"
+    },
+    {
+      "id": "doodle-bopper--dodge",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/doodle-bopper--10-dodge-v1.png",
+      "sha256": "181f949ad6a29e8717d7d95214d216cd1643722e4006056fd40fe2ba0b405cb2"
+    },
+    {
+      "id": "doodle-bopper--attack-windup",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/doodle-bopper--11-attack-windup-v1.png",
+      "sha256": "cff8715611f10f08dffb0e3b8f855a15a2e78874264b2cb833ed50a957d6b3af"
+    },
+    {
+      "id": "doodle-bopper--attack-recovery",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/doodle-bopper--12-attack-recovery-v1.png",
+      "sha256": "6fb514f8c4482b63437c60188eb8008ebf7eb29364884453e063135fe6bafab1"
+    },
+    {
+      "id": "doodle-bopper--advance-lunge",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/doodle-bopper--13-advance-lunge-v1.png",
+      "sha256": "c8bf5385bf49432d7eb0362912485eace4c6fd276429e2b1eff618854857e5c0"
+    },
+    {
+      "id": "doodle-bopper--retreat",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/doodle-bopper--14-retreat-v1.png",
+      "sha256": "a570d7d0f151ff3a37c64b041b6d1184cf2491d8bec88d057255ae00e09d5644"
+    },
+    {
+      "id": "doodle-bopper--counterattack",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/doodle-bopper--15-counterattack-v1.png",
+      "sha256": "778439264508d3132064efb5ef2b60ed08b6a6cb45c0903eb7ea7fe35997eefd"
+    },
+    {
+      "id": "doodle-bopper--knockdown",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/doodle-bopper--16-knockdown-v1.png",
+      "sha256": "1bc9b90e0bcbb8f03809fe2ffd8b69332bbe68a4cf3f577811a5f5fcb0ae0bbf"
+    },
+    {
+      "id": "doodle-bopper--get-up",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/doodle-bopper--17-get-up-v1.png",
+      "sha256": "de3e12f3aa8499e0b2ec5e01e077c8fc40b6dc83f76e0751aabc52e4d3d9b6a7"
+    },
+    {
+      "id": "doodle-bopper--critical-strike",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/doodle-bopper--18-critical-strike-v1.png",
+      "sha256": "fc1312f8bbd5bc6741951a6a9dd536973c3d417d97d01ad269a00cb64bdde675"
+    },
+    {
+      "id": "doodle-bopper--focus",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/doodle-bopper--20-focus-v1.png",
+      "sha256": "78ea7bc6d1c74a107fca1d9080be8558000b884d75607ac3a470d73938888ed6"
+    },
+    {
+      "id": "doodle-bopper--kata",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/doodle-bopper--21-kata-v1.png",
+      "sha256": "5954c96bf1120812a5645f9aacb4195c76f4b5ae2ac8e7ccf796fe6a467e57e3"
+    },
+    {
+      "id": "doodle-bopper--use-item",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/doodle-bopper--22-use-item-v1.png",
+      "sha256": "14a56db6792bcde36dd4b5fe6f2a99ddaaeee0330c9e6b15ddd8c9832110509d"
+    },
+    {
+      "id": "doodle-bopper--signature-attack",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/doodle-bopper--23-signature-attack-v1.png",
+      "sha256": "4d73977e68b696d789cf26fa2e23ab9cf20b21e7a1ab149813152afd3771a9b4"
+    },
+    {
+      "id": "doodle-bopper--thinking",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/doodle-bopper--26-thinking-v1.png",
+      "sha256": "eb91cbb1f8602a0de132d4203e7f6e38bc29edc54d9d12fff7a5481efe10a9b5"
+    },
+    {
+      "id": "doodle-bopper--status-affliction",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/doodle-bopper--27-status-affliction-v1.png",
+      "sha256": "fce8e599e9587b886c9f310771a73df4dcbb7505a5e6af631e0b9ab577abf53b"
+    },
+    {
+      "id": "doodle-bopper--weakened",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/doodle-bopper--28-weakened-v1.png",
+      "sha256": "9f61c8b75ca46afd331e7bb8797afe1cd6a182a1af0b7bc8d162dcf4c87ed48f"
+    },
+    {
+      "id": "punchline-pete--ready-stance",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/punchline-pete--01-ready-stance-v1.png",
+      "sha256": "43ab3350e9bbf2a13cd6fb514fb48c520608c91206db486b657f9f25652b75f6"
+    },
+    {
+      "id": "punchline-pete--strike-high",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/punchline-pete--02-strike-high-v1.png",
+      "sha256": "184afbbd14f09bcdc1d449842148f0c37402d9787e9217d7d654e006e3dabb5a"
+    },
+    {
+      "id": "punchline-pete--strike-mid",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/punchline-pete--03-strike-mid-v1.png",
+      "sha256": "002959963d6c57cdfeb658bb435f40293d66f6c06b1b7e940f3886ae2c6ccf8d"
+    },
+    {
+      "id": "punchline-pete--strike-low",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/punchline-pete--04-strike-low-v1.png",
+      "sha256": "6a3d08f6f51b3ee52edcac816931ace1bfeed3b0d884178b433f08a8de570149"
+    },
+    {
+      "id": "punchline-pete--guard-high",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/punchline-pete--05-guard-high-v1.png",
+      "sha256": "9d1d141c5a7cae8d4e8541414d125dd771d4f25571ebc11aeeab993dc6f4124d"
+    },
+    {
+      "id": "punchline-pete--guard-mid",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/punchline-pete--06-guard-mid-v1.png",
+      "sha256": "2ea6eff144d55a67d06df6e8bafa18c6383a2d8ec7076f1baf40a1d8e82f9a7f"
+    },
+    {
+      "id": "punchline-pete--guard-low",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/punchline-pete--07-guard-low-v1.png",
+      "sha256": "2ef93f42ab1ab85197772bd0f28841d257e21bc1a797b94136494a6f7d774898"
+    },
+    {
+      "id": "punchline-pete--block-impact",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/punchline-pete--08-block-impact-v1.png",
+      "sha256": "8ca78b29be546d40d77384bebc88e7473b8fcf2b078bed1b5de5bbda80879167"
+    },
+    {
+      "id": "punchline-pete--hit-reel",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/punchline-pete--09-hit-reel-v1.png",
+      "sha256": "ad7ed8e444d6683a17b4cd02da8e44e2f2d7136931bf21489c3e079ed8f6d8d5"
+    },
+    {
+      "id": "punchline-pete--dodge",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/punchline-pete--10-dodge-v1.png",
+      "sha256": "a78208d1199255e3c8f11bce3ecce320e642fb217178af20f39d66f87ef104c2"
+    },
+    {
+      "id": "punchline-pete--attack-windup",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/punchline-pete--11-attack-windup-v1.png",
+      "sha256": "d77d748f22178ab13536c51ad712f765ebd0337a7890825eafcda19ecd4ae36d"
+    },
+    {
+      "id": "punchline-pete--attack-recovery",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/punchline-pete--12-attack-recovery-v1.png",
+      "sha256": "ac6a21f40e4e20305a1aabc582441644f7b66d00ed96930441af1273ba2ee9f2"
+    },
+    {
+      "id": "punchline-pete--advance-lunge",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/punchline-pete--13-advance-lunge-v1.png",
+      "sha256": "53de3a41603adfd5b76d1ea26b42f2e5122b9a31c061552f840f6ccfdc53be67"
+    },
+    {
+      "id": "punchline-pete--retreat",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/punchline-pete--14-retreat-v1.png",
+      "sha256": "309bfeb7e921a92e863026d0e6c356c826f849b75474631ca74f20946187446e"
+    },
+    {
+      "id": "punchline-pete--counterattack",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/punchline-pete--15-counterattack-v1.png",
+      "sha256": "1f6740a05349f914636c6bc41151e84022fffa4f682fb562959b66d1e75f52b1"
+    },
+    {
+      "id": "punchline-pete--knockdown",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/punchline-pete--16-knockdown-v1.png",
+      "sha256": "a447ea39d75c00043e3b81ca938e413da8bcc8a4e17073a4a45936140095657b"
+    },
+    {
+      "id": "punchline-pete--critical-strike",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/punchline-pete--18-critical-strike-v1.png",
+      "sha256": "a4f6ef0275a10f180c559fb997d3b302e505266b336e7dcee9a15836f1ce97e8"
+    },
+    {
+      "id": "punchline-pete--focus",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/punchline-pete--20-focus-v1.png",
+      "sha256": "5e2dda77a4333c3f64e34354284053a8807de13535afefba5548c3575cee035c"
+    },
+    {
+      "id": "punchline-pete--kata",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/punchline-pete--21-kata-v1.png",
+      "sha256": "db9f693774f74a185b67917eff26ad3dbdff4d9954fcef201741288f62c0f4c0"
+    },
+    {
+      "id": "punchline-pete--use-item",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/punchline-pete--22-use-item-v1.png",
+      "sha256": "fe2310daade562426e2249e0d4019e0f88d08f70b15ebd540aec946e086eb751"
+    },
+    {
+      "id": "punchline-pete--power-up",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/punchline-pete--24-power-up-v1.png",
+      "sha256": "b0383303eb68a5c947dd240c408b8f67d99078f311f5c36f0ee955ddef4d8fa9"
+    },
+    {
+      "id": "punchline-pete--thinking",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/punchline-pete--26-thinking-v1.png",
+      "sha256": "01eacf9a09c3a2b593f45626f450aa24279febbdf765e2b2de793683eebe52cc"
+    },
+    {
+      "id": "punchline-pete--status-affliction",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/punchline-pete--27-status-affliction-v1.png",
+      "sha256": "62b22a42c8fdf2f4750e42ffdfb889ca112a3a362d741eb8d5a08590651b492c"
+    },
+    {
+      "id": "punchline-pete--entrance",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/punchline-pete--29-entrance-v1.png",
+      "sha256": "2f325cb1d8bde17adcb513865b74a4602d85dbf178df0c93784ab45c99e42cdb"
+    },
+    {
+      "id": "sentry-bobby--ready-stance",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/sentry-bobby--01-ready-stance-v1.png",
+      "sha256": "1ffbb98919cb9edde3443fc766e2171dfa3ac659607ae1f3df20a1030a820384"
+    },
+    {
+      "id": "sentry-bobby--strike-high",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/sentry-bobby--02-strike-high-v1.png",
+      "sha256": "05ac6a2574e6228cd8e174c56914ee77efcb695303b54664fd759a8ecb8d81f3"
+    },
+    {
+      "id": "sentry-bobby--strike-mid",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/sentry-bobby--03-strike-mid-v1.png",
+      "sha256": "c7e1e584ab6481e2a85222f8ab3de783fb8acd4113b2102d434a0eacc7f21c47"
+    },
+    {
+      "id": "sentry-bobby--strike-low",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/sentry-bobby--04-strike-low-v1.png",
+      "sha256": "011c613e581d386b21e17ce01fd969a67b9920dd83922cfb82512392373c2434"
+    },
+    {
+      "id": "sentry-bobby--guard-high",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/sentry-bobby--05-guard-high-v1.png",
+      "sha256": "370df31a6266bcc5d66c85acbccd85d277a6fa60abf94637e83914f81fc9a593"
+    },
+    {
+      "id": "sentry-bobby--guard-mid",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/sentry-bobby--06-guard-mid-v1.png",
+      "sha256": "8d53369bab8c19b9900cc74757b9f5a1736316bd0db50923a932d3af677be376"
+    },
+    {
+      "id": "sentry-bobby--guard-low",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/sentry-bobby--07-guard-low-v1.png",
+      "sha256": "1874604d2af8e279f36c3f2db9743c5562f1e21aa6819e1d3e5c2879592f4ee8"
+    },
+    {
+      "id": "sentry-bobby--block-impact",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/sentry-bobby--08-block-impact-v1.png",
+      "sha256": "8bb650c46280b04a5c354b6d83dcb9b4eb689fa9fdde5f33565dbcf2a047098f"
+    },
+    {
+      "id": "sentry-bobby--hit-reel",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/sentry-bobby--09-hit-reel-v1.png",
+      "sha256": "fe653a07e1d258d0fbf1aa891f646424e8ca77283d61ed0306b954e37962000a"
+    },
+    {
+      "id": "sentry-bobby--dodge",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/sentry-bobby--10-dodge-v1.png",
+      "sha256": "7e0b5f0c53dc206de71719b9813db71f30d75d5d1394e09b39a40b298ef4d7e4"
+    },
+    {
+      "id": "sentry-bobby--attack-windup",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/sentry-bobby--11-attack-windup-v1.png",
+      "sha256": "b258625e095e443b73d05b436b88abb2ac0a72ce03bf7d8182ce83626beab6ce"
+    },
+    {
+      "id": "sentry-bobby--attack-recovery",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/sentry-bobby--12-attack-recovery-v1.png",
+      "sha256": "13fc890e643b3f5e32657fa1a57baf89233bfe0eb8331450b2e355d92c89feec"
+    },
+    {
+      "id": "sentry-bobby--advance-lunge",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/sentry-bobby--13-advance-lunge-v1.png",
+      "sha256": "f5e147423e7b4076e535688ca160c47ebb5d92af2165fb966a52deb521b77dab"
+    },
+    {
+      "id": "sentry-bobby--retreat",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/sentry-bobby--14-retreat-v1.png",
+      "sha256": "fe91ba24edcc9542ae73cf8962459604766117f589e0e3c9b78259cfe36bb482"
+    },
+    {
+      "id": "sentry-bobby--counterattack",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/sentry-bobby--15-counterattack-v1.png",
+      "sha256": "cd0c1d09e887a7374025b682810ea85ec2f37ea8bee078354474b82fd88e03b5"
+    },
+    {
+      "id": "sentry-bobby--get-up",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/sentry-bobby--17-get-up-v1.png",
+      "sha256": "7e96d986363d97315220535acc92053ae7ad0fc2e535bb6fdd1a6c962dc6051f"
+    },
+    {
+      "id": "sentry-bobby--critical-strike",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/sentry-bobby--18-critical-strike-v1.png",
+      "sha256": "b840faebe9b53f17a30dea8d52b4eb1e44a2fdcaa1f39c9417264253d79b5a64"
+    },
+    {
+      "id": "sentry-bobby--critical-impact",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/sentry-bobby--19-critical-impact-v1.png",
+      "sha256": "26568281ed1520df6544a15128689b33e8061f4dbfdaee92740342edc9753f5c"
+    },
+    {
+      "id": "sentry-bobby--focus",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/sentry-bobby--20-focus-v1.png",
+      "sha256": "3a1150a0821bf76a891406d6f2cf382b632184aad8622fd6fec812b7a524519d"
+    },
+    {
+      "id": "sentry-bobby--kata",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/sentry-bobby--21-kata-v1.png",
+      "sha256": "6e1c60b92e82f81ed011bbe75b33726d8f3fda026c54d9d5c65eb349a0baf1e9"
+    },
+    {
+      "id": "sentry-bobby--use-item",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/sentry-bobby--22-use-item-v1.png",
+      "sha256": "48e60492f3475798f384c16d6f32d35fafacdc5d2d7612cabe1f0c298ba9232a"
+    },
+    {
+      "id": "sentry-bobby--signature-attack",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/sentry-bobby--23-signature-attack-v1.png",
+      "sha256": "6e3b4ca7d2941153ec3c92da2c257adba698aba4db369332161bd6fcf2b0e4c9"
+    },
+    {
+      "id": "sentry-bobby--power-up",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/sentry-bobby--24-power-up-v1.png",
+      "sha256": "aec409a77397880bcd6517870526452c655f4e9184877c3c8ff46b6c9167363a"
+    },
+    {
+      "id": "sentry-bobby--thinking",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/sentry-bobby--26-thinking-v1.png",
+      "sha256": "a14330f29041dd74b32992cbea53eb1641d15211361bbdc849c1438b30e5881a"
+    },
+    {
+      "id": "sentry-bobby--status-affliction",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/sentry-bobby--27-status-affliction-v1.png",
+      "sha256": "c498caa80dd1b1240c249f0e8b0b180f12978aead9790c4006ca753131f3036f"
+    },
+    {
+      "id": "sentry-bobby--taunt",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/sentry-bobby--30-taunt-v1.png",
+      "sha256": "6b785222dea5c45345913b9ebbcadcce4fdb1bd6ddaed557dd4ad749fbf7a525"
+    },
+    {
+      "id": "sentry-bobby--victory",
+      "master": "redesign/fighter-sprite-packs/pass-1/masters/sentry-bobby--31-victory-v1.png",
+      "sha256": "eb18c7f535eec902ead25ca30014a9bc505f1faad0b20dad1c0e87d3c6b06769"
+    }
+  ]
+}

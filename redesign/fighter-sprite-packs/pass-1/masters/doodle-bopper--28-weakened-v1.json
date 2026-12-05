@@ -1,0 +1,37 @@
+{
+  "id": "doodle-bopper--weakened",
+  "fighter": "doodle-bopper",
+  "catalogId": "DDB-CHR-CORE-010",
+  "number": 28,
+  "key": "weakened",
+  "name": "Weakened",
+  "file": "doodle-bopper--28-weakened-v1.png",
+  "references": [
+    "redesign/fighter-sprite-packs/pass-1/references/doodle-bopper-original.png"
+  ],
+  "prompt": "Use case: identity-preserve. Asset: ONE high-quality individual transparent fighter pose PNG for the existing Dojo Deckbuilder character Doodle Bopper, not a grid, card, scene or atlas. Input image is the authoritative ORIGINAL CHARACTER identity/material reference; animate this exact character into a new pose. Identity lock: Exactly the source torn notebook-paper fighter: cream lined-paper skin and bare feet with horizontal pale blue ruling, rough black marker face and oval ink eyes, wild black-and-rust crayon spiked hair, cobalt blue crayon-textured gi with existing red O/X decorative marks, scarlet sash with silver paperclip at knot, yellow tape patches on upper arm and thigh. Preserve sketchy crayon/ink construction and irregular cut-paper edges. Do not turn into smooth felt, realistic skin or a generic human. Pose 28: Weakened: bent over with one hand resting on knee and other at ribs, head lowered and tired face, both feet planted.   Preserve the exact source face, species, body/head proportions, costume, accessories, palette and 2D illustrated cut-paper construction. Crisp smooth detailed edges and clear internal paper layers at close zoom, shallow adjacent-piece shadows only. No plastic/foam toy, thick extrusion, embossed 3D makeover, new sticker border, bright halo, airbrushing or unrelated cast style. One complete character facing SCREEN-RIGHT in slight three-quarter view on portrait approximately5:6 canvas; target export1147x1372. Keep entire head/hair, hands/paws/gloves, feet/boots, cape, tail and original base inside generous transparent margins; never crop. Consistent imaginary ground baseline near the bottom with16px margin. Keep source body scale in crouch/seated poses, rather than enlarging the head to fill canvas. GENUINE TRANSPARENT ALPHA background, no floor, broad floor shadow, scenery, other people, motion lines, impact effects or status symbols. NO text, new logos, watermarks, UI, labels or cell divisions. The existing red O/X marks on Doodle's costume are preserved design details, not added text. No weapons or held objects unless the specified use-item pose permits one. Produce exactly one full pose.",
+  "status": "inspected-source",
+  "generator": "Included image_gen; original fighter reference; one individual pose per call",
+  "inspection": {
+    "status": "passed",
+    "reviewer": "Codex visual review",
+    "round": "1",
+    "reviewedAt": "2026-12-05T05:19:21+00:00",
+    "sourceSha256": "9f61c8b75ca46afd331e7bb8797afe1cd6a182a1af0b7bc8d162dcf4c87ed48f",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "method": "Inspected actual source contact sheets over both surfaces; full source examined when needed",
+    "notes": "Ruled paper skin, crayon hair/blue gi, red sash/paperclip and tape patches preserved; no generic material makeover."
+  },
+  "publicationGate": "Agent visual inspection passed; technical export and package checks still required",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-6048aa56-4e0f-4a41-a130-cbd0a1546281.png",
+  "recovery": {
+    "eventId": "exec-6048aa56-4e0f-4a41-a130-cbd0a1546281",
+    "timestamp": "2026-12-05T05:04:29.372Z",
+    "exactRequestedPromptMatch": true,
+    "sourceSha256": "9f61c8b75ca46afd331e7bb8797afe1cd6a182a1af0b7bc8d162dcf4c87ed48f",
+    "method": "Completed generation event in the current chat; no inferred pose assignment"
+  }
+}

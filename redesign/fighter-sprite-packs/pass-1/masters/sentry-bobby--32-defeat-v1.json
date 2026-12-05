@@ -1,0 +1,30 @@
+{
+  "id": "sentry-bobby--defeat",
+  "fighter": "sentry-bobby",
+  "catalogId": "DDB-CHR-CORE-031",
+  "number": 32,
+  "key": "defeat",
+  "name": "Defeat",
+  "file": "sentry-bobby--32-defeat-v1.png",
+  "references": [
+    "redesign/fighter-sprite-packs/pass-1/references/sentry-bobby-original.png"
+  ],
+  "prompt": "Use case: identity-preserve. Asset: ONE high-quality individual transparent fighter pose PNG for the existing Dojo Deckbuilder character Sentry Bobby, not a grid, card, scene or atlas. Input image is the authoritative ORIGINAL CHARACTER identity/material reference; animate this exact character into a new pose. Identity lock: Exactly the source INANIMATE freestanding paper training bust: bald angular tan/manila head with black dot eyes, folded pointed nose, angular brows and flat stern mouth, muscular faceted bare tan torso with the two original black round chest pins, shoulder stumps, white cloth belt at waist, charcoal flexible support post and broad round tiered charcoal base. It has NO ARMS, HANDS, LEGS OR FEET; NEVER invent them, gloves, sleeves, a human lower body, square pedestal or different stand. All 32 poses reinterpret action through its existing bust, post and base. Preserve exact original anatomy/material. Pose 32: Defeat: complete intact bust, post and original round base lying horizontally on the side across the lower canvas, head bowed sideways, no detached parts or limbs.   Preserve the exact source face, species, body/head proportions, costume, accessories, palette and 2D illustrated cut-paper construction. Crisp smooth detailed edges and clear internal paper layers at close zoom, shallow adjacent-piece shadows only. No plastic/foam toy, thick extrusion, embossed 3D makeover, new sticker border, bright halo, airbrushing or unrelated cast style. One complete character facing SCREEN-RIGHT in slight three-quarter view on portrait approximately5:6 canvas; target export1147x1372. Keep entire head/hair, hands/paws/gloves, feet/boots, cape, tail and original base inside generous transparent margins; never crop. Consistent imaginary ground baseline near the bottom with16px margin. Keep source body scale in crouch/seated poses, rather than enlarging the head to fill canvas. GENUINE TRANSPARENT ALPHA background, no floor, broad floor shadow, scenery, other people, motion lines, impact effects or status symbols. NO text, new logos, watermarks, UI, labels or cell divisions. The existing red O/X marks on Doodle's costume are preserved design details, not added text. No weapons or held objects unless the specified use-item pose permits one. Produce exactly one full pose.",
+  "status": "inspected-source",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-bc469fc5-bedb-4f34-b2e7-75c032c90760.png",
+  "generator": "Included image_gen; original fighter reference; one individual pose per call",
+  "inspection": {
+    "status": "passed",
+    "reviewer": "Codex visual review",
+    "round": "2",
+    "reviewedAt": "2026-12-05T05:27:54+00:00",
+    "sourceSha256": "7681b11b4185144a24da029ed8a4f196827db81ca96e83d36f8f5e86a6968594",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "method": "Inspected actual source contact sheets over both surfaces; full source examined when needed",
+    "notes": "Limbless torso/post/round-base anatomy preserved in all reviewed poses; motion is expressed by bust/post tilt, spring bend and base angle. No invented limbs."
+  },
+  "publicationGate": "Agent visual inspection passed; technical export and package checks still required"
+}

@@ -14,7 +14,7 @@ All69Weapons and first24Armor are illustrated, in addition to completedAttack/De
 
 Use catalogId for joins; inheritedinternal-IDcollisionWPN020/024is documented. Keep engine implementation owned by Claude and read current content/editions/second-printing/coverage.json. Current illustrations do not establish whole-library runtime or balance.
 
-CURRENT STATUS:25genericprops preserved;72actor pose sprites and4packs complete. Publish the actor delivery, then await new user direction. Remaining library artwork/mechanics remain on hold.
+CURRENT STATUS:25genericprops and72CardForge actor sprites are preserved on main. The first4playable fighter packs now contain128verified PNG/WebP pose pairs,32each:Honorable Trash Panda,Doodle Bopper,Punchline Pete,Sentry Bobby. Read redesign/fighter-sprite-packs/pass-1/delivery.json for publication state. Remaining library artwork/mechanics/canon stay on hold; await the next selected character batch after this publication.
 
 ## Card Forge props
 
@@ -35,3 +35,11 @@ Library342publication:114a6e817ca30310104a3d8511ef34a952bbb502 on main; CI474733
 -Handoff: redesign/handoff/CARD-FORGE-ACTORS-2026-12-04.md
 -Full visual/alpha/lossless checks and72PNG/72WebP browser verification passed.
 -Actual Forge renderer/schema integration remains owned by the game runtime project.
+
+## Playable fighter packs: first four
+
+-128transparent1147×1372PNG sprites: redesign/fighter-sprite-packs/pass-1/png/
+-128runtimeWebPs and compatible32-pose manifests: app/assets/fighters/<fighter>/sprites/
+-4ZIPs, original-vs-pose gallery, source masters, exact prompts and verification: redesign/fighter-sprite-packs/pass-1/
+-Handoff: redesign/handoff/FIGHTER-SPRITE-PASS-1-2026-12-04.md
+-The existing fighter sprite loader discovers the new named poses at build time. Canonical stats/rules and engine behavior are unchanged by the asset work.

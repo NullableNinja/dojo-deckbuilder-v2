@@ -1,0 +1,27 @@
+{
+  "mode": "test",
+  "started": "2026-12-05T05:29:31.648Z",
+  "finished": "2026-12-05T05:34:25.346Z",
+  "exitCode": 0,
+  "result": "passed",
+  "sourceCommit": "6a076a74a2d858d3622361ddce97771ff0863c7c",
+  "command": "Existing npm test file list; Node test-concurrency=4",
+  "summary": [
+    "✔ tag once during Initiate, before anything is equipped; player-owned state never moves (2.7086ms)",
+    "✔ a knockout discards that fighter's Equipment and brings in the healthiest, unless the owner chose (2.9537ms)",
+    "✔ a side stands while any fighter is conscious and falls when the roster is gone (5.0278ms)",
+    "✔ bots tag a badly hurt fighter out only for a clearly healthier one (1.4536ms)",
+    "✔ boards without a roster behave exactly like Quick Duel (0.9839ms)",
+    "✔ headless result is replayable with identical telemetry and state (678.2492ms)",
+    "✔ scenario overlays are isolated and executable (451.9974ms)",
+    "✔ invariants reject negative HP and cross-zone duplicate cards (83.219ms)",
+    "ℹ tests 636",
+    "ℹ suites 0",
+    "ℹ pass 636",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0",
+    "ℹ duration_ms 293369.152"
+  ]
+}

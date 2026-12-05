@@ -1,0 +1,1450 @@
+{
+  "date": "2026-12-05T05:37:59.827Z",
+  "result": "passed",
+  "checks": [
+    {
+      "name": "All requested sprites available",
+      "passed": true,
+      "details": {
+        "exported": "128",
+        "pending": "0",
+        "fighters": [
+          "honorable-trash-panda",
+          "doodle-bopper",
+          "punchline-pete",
+          "sentry-bobby"
+        ]
+      }
+    },
+    {
+      "name": "honorable-trash-panda / 32 complete thumbnails and original portrait",
+      "passed": true,
+      "details": {
+        "tiles": 32,
+        "loaded": 32,
+        "reference": true,
+        "count": "32 / 32 exported",
+        "pack": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/packs/honorable-trash-panda-sprite-pack-v1.zip"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / ready-stance",
+      "passed": true,
+      "details": {
+        "key": "ready-stance",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/01-ready-stance.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/01-ready-stance.webp"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / strike-high",
+      "passed": true,
+      "details": {
+        "key": "strike-high",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/02-strike-high.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/02-strike-high.webp"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / strike-mid",
+      "passed": true,
+      "details": {
+        "key": "strike-mid",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/03-strike-mid.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/03-strike-mid.webp"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / strike-low",
+      "passed": true,
+      "details": {
+        "key": "strike-low",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/04-strike-low.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/04-strike-low.webp"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / guard-high",
+      "passed": true,
+      "details": {
+        "key": "guard-high",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/05-guard-high.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/05-guard-high.webp"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / guard-mid",
+      "passed": true,
+      "details": {
+        "key": "guard-mid",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/06-guard-mid.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/06-guard-mid.webp"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / guard-low",
+      "passed": true,
+      "details": {
+        "key": "guard-low",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/07-guard-low.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/07-guard-low.webp"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / block-impact",
+      "passed": true,
+      "details": {
+        "key": "block-impact",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/08-block-impact.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/08-block-impact.webp"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / hit-reel",
+      "passed": true,
+      "details": {
+        "key": "hit-reel",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/09-hit-reel.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/09-hit-reel.webp"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / dodge",
+      "passed": true,
+      "details": {
+        "key": "dodge",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/10-dodge.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/10-dodge.webp"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / attack-windup",
+      "passed": true,
+      "details": {
+        "key": "attack-windup",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/11-attack-windup.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/11-attack-windup.webp"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / attack-recovery",
+      "passed": true,
+      "details": {
+        "key": "attack-recovery",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/12-attack-recovery.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/12-attack-recovery.webp"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / advance-lunge",
+      "passed": true,
+      "details": {
+        "key": "advance-lunge",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/13-advance-lunge.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/13-advance-lunge.webp"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / retreat",
+      "passed": true,
+      "details": {
+        "key": "retreat",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/14-retreat.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/14-retreat.webp"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / counterattack",
+      "passed": true,
+      "details": {
+        "key": "counterattack",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/15-counterattack.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/15-counterattack.webp"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / knockdown",
+      "passed": true,
+      "details": {
+        "key": "knockdown",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/16-knockdown.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/16-knockdown.webp"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / get-up",
+      "passed": true,
+      "details": {
+        "key": "get-up",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/17-get-up.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/17-get-up.webp"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / critical-strike",
+      "passed": true,
+      "details": {
+        "key": "critical-strike",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/18-critical-strike.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/18-critical-strike.webp"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / critical-impact",
+      "passed": true,
+      "details": {
+        "key": "critical-impact",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/19-critical-impact.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/19-critical-impact.webp"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / focus",
+      "passed": true,
+      "details": {
+        "key": "focus",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/20-focus.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/20-focus.webp"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / kata",
+      "passed": true,
+      "details": {
+        "key": "kata",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/21-kata.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/21-kata.webp"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / use-item",
+      "passed": true,
+      "details": {
+        "key": "use-item",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/22-use-item.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/22-use-item.webp"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / signature-attack",
+      "passed": true,
+      "details": {
+        "key": "signature-attack",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/23-signature-attack.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/23-signature-attack.webp"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / power-up",
+      "passed": true,
+      "details": {
+        "key": "power-up",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/24-power-up.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/24-power-up.webp"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / recover-heal",
+      "passed": true,
+      "details": {
+        "key": "recover-heal",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/25-recover-heal.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/25-recover-heal.webp"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / thinking",
+      "passed": true,
+      "details": {
+        "key": "thinking",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/26-thinking.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/26-thinking.webp"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / status-affliction",
+      "passed": true,
+      "details": {
+        "key": "status-affliction",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/27-status-affliction.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/27-status-affliction.webp"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / weakened",
+      "passed": true,
+      "details": {
+        "key": "weakened",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/28-weakened.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/28-weakened.webp"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / entrance",
+      "passed": true,
+      "details": {
+        "key": "entrance",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/29-entrance.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/29-entrance.webp"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / taunt",
+      "passed": true,
+      "details": {
+        "key": "taunt",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/30-taunt.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/30-taunt.webp"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / victory",
+      "passed": true,
+      "details": {
+        "key": "victory",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/31-victory.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/31-victory.webp"
+      }
+    },
+    {
+      "name": "honorable-trash-panda / defeat",
+      "passed": true,
+      "details": {
+        "key": "defeat",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/honorable-trash-panda/32-defeat.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/honorable-trash-panda/sprites/32-defeat.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / 32 complete thumbnails and original portrait",
+      "passed": true,
+      "details": {
+        "tiles": 32,
+        "loaded": 32,
+        "reference": true,
+        "count": "32 / 32 exported",
+        "pack": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/packs/doodle-bopper-sprite-pack-v1.zip"
+      }
+    },
+    {
+      "name": "doodle-bopper / ready-stance",
+      "passed": true,
+      "details": {
+        "key": "ready-stance",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/01-ready-stance.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/01-ready-stance.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / strike-high",
+      "passed": true,
+      "details": {
+        "key": "strike-high",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/02-strike-high.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/02-strike-high.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / strike-mid",
+      "passed": true,
+      "details": {
+        "key": "strike-mid",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/03-strike-mid.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/03-strike-mid.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / strike-low",
+      "passed": true,
+      "details": {
+        "key": "strike-low",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/04-strike-low.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/04-strike-low.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / guard-high",
+      "passed": true,
+      "details": {
+        "key": "guard-high",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/05-guard-high.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/05-guard-high.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / guard-mid",
+      "passed": true,
+      "details": {
+        "key": "guard-mid",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/06-guard-mid.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/06-guard-mid.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / guard-low",
+      "passed": true,
+      "details": {
+        "key": "guard-low",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/07-guard-low.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/07-guard-low.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / block-impact",
+      "passed": true,
+      "details": {
+        "key": "block-impact",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/08-block-impact.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/08-block-impact.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / hit-reel",
+      "passed": true,
+      "details": {
+        "key": "hit-reel",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/09-hit-reel.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/09-hit-reel.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / dodge",
+      "passed": true,
+      "details": {
+        "key": "dodge",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/10-dodge.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/10-dodge.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / attack-windup",
+      "passed": true,
+      "details": {
+        "key": "attack-windup",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/11-attack-windup.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/11-attack-windup.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / attack-recovery",
+      "passed": true,
+      "details": {
+        "key": "attack-recovery",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/12-attack-recovery.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/12-attack-recovery.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / advance-lunge",
+      "passed": true,
+      "details": {
+        "key": "advance-lunge",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/13-advance-lunge.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/13-advance-lunge.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / retreat",
+      "passed": true,
+      "details": {
+        "key": "retreat",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/14-retreat.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/14-retreat.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / counterattack",
+      "passed": true,
+      "details": {
+        "key": "counterattack",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/15-counterattack.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/15-counterattack.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / knockdown",
+      "passed": true,
+      "details": {
+        "key": "knockdown",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/16-knockdown.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/16-knockdown.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / get-up",
+      "passed": true,
+      "details": {
+        "key": "get-up",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/17-get-up.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/17-get-up.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / critical-strike",
+      "passed": true,
+      "details": {
+        "key": "critical-strike",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/18-critical-strike.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/18-critical-strike.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / critical-impact",
+      "passed": true,
+      "details": {
+        "key": "critical-impact",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/19-critical-impact.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/19-critical-impact.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / focus",
+      "passed": true,
+      "details": {
+        "key": "focus",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/20-focus.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/20-focus.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / kata",
+      "passed": true,
+      "details": {
+        "key": "kata",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/21-kata.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/21-kata.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / use-item",
+      "passed": true,
+      "details": {
+        "key": "use-item",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/22-use-item.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/22-use-item.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / signature-attack",
+      "passed": true,
+      "details": {
+        "key": "signature-attack",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/23-signature-attack.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/23-signature-attack.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / power-up",
+      "passed": true,
+      "details": {
+        "key": "power-up",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/24-power-up.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/24-power-up.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / recover-heal",
+      "passed": true,
+      "details": {
+        "key": "recover-heal",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/25-recover-heal.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/25-recover-heal.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / thinking",
+      "passed": true,
+      "details": {
+        "key": "thinking",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/26-thinking.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/26-thinking.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / status-affliction",
+      "passed": true,
+      "details": {
+        "key": "status-affliction",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/27-status-affliction.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/27-status-affliction.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / weakened",
+      "passed": true,
+      "details": {
+        "key": "weakened",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/28-weakened.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/28-weakened.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / entrance",
+      "passed": true,
+      "details": {
+        "key": "entrance",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/29-entrance.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/29-entrance.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / taunt",
+      "passed": true,
+      "details": {
+        "key": "taunt",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/30-taunt.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/30-taunt.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / victory",
+      "passed": true,
+      "details": {
+        "key": "victory",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/31-victory.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/31-victory.webp"
+      }
+    },
+    {
+      "name": "doodle-bopper / defeat",
+      "passed": true,
+      "details": {
+        "key": "defeat",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/doodle-bopper/32-defeat.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/doodle-bopper/sprites/32-defeat.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / 32 complete thumbnails and original portrait",
+      "passed": true,
+      "details": {
+        "tiles": 32,
+        "loaded": 32,
+        "reference": true,
+        "count": "32 / 32 exported",
+        "pack": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/packs/punchline-pete-sprite-pack-v1.zip"
+      }
+    },
+    {
+      "name": "punchline-pete / ready-stance",
+      "passed": true,
+      "details": {
+        "key": "ready-stance",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/01-ready-stance.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/01-ready-stance.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / strike-high",
+      "passed": true,
+      "details": {
+        "key": "strike-high",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/02-strike-high.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/02-strike-high.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / strike-mid",
+      "passed": true,
+      "details": {
+        "key": "strike-mid",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/03-strike-mid.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/03-strike-mid.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / strike-low",
+      "passed": true,
+      "details": {
+        "key": "strike-low",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/04-strike-low.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/04-strike-low.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / guard-high",
+      "passed": true,
+      "details": {
+        "key": "guard-high",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/05-guard-high.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/05-guard-high.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / guard-mid",
+      "passed": true,
+      "details": {
+        "key": "guard-mid",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/06-guard-mid.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/06-guard-mid.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / guard-low",
+      "passed": true,
+      "details": {
+        "key": "guard-low",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/07-guard-low.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/07-guard-low.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / block-impact",
+      "passed": true,
+      "details": {
+        "key": "block-impact",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/08-block-impact.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/08-block-impact.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / hit-reel",
+      "passed": true,
+      "details": {
+        "key": "hit-reel",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/09-hit-reel.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/09-hit-reel.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / dodge",
+      "passed": true,
+      "details": {
+        "key": "dodge",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/10-dodge.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/10-dodge.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / attack-windup",
+      "passed": true,
+      "details": {
+        "key": "attack-windup",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/11-attack-windup.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/11-attack-windup.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / attack-recovery",
+      "passed": true,
+      "details": {
+        "key": "attack-recovery",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/12-attack-recovery.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/12-attack-recovery.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / advance-lunge",
+      "passed": true,
+      "details": {
+        "key": "advance-lunge",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/13-advance-lunge.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/13-advance-lunge.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / retreat",
+      "passed": true,
+      "details": {
+        "key": "retreat",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/14-retreat.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/14-retreat.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / counterattack",
+      "passed": true,
+      "details": {
+        "key": "counterattack",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/15-counterattack.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/15-counterattack.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / knockdown",
+      "passed": true,
+      "details": {
+        "key": "knockdown",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/16-knockdown.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/16-knockdown.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / get-up",
+      "passed": true,
+      "details": {
+        "key": "get-up",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/17-get-up.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/17-get-up.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / critical-strike",
+      "passed": true,
+      "details": {
+        "key": "critical-strike",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/18-critical-strike.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/18-critical-strike.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / critical-impact",
+      "passed": true,
+      "details": {
+        "key": "critical-impact",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/19-critical-impact.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/19-critical-impact.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / focus",
+      "passed": true,
+      "details": {
+        "key": "focus",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/20-focus.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/20-focus.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / kata",
+      "passed": true,
+      "details": {
+        "key": "kata",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/21-kata.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/21-kata.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / use-item",
+      "passed": true,
+      "details": {
+        "key": "use-item",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/22-use-item.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/22-use-item.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / signature-attack",
+      "passed": true,
+      "details": {
+        "key": "signature-attack",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/23-signature-attack.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/23-signature-attack.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / power-up",
+      "passed": true,
+      "details": {
+        "key": "power-up",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/24-power-up.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/24-power-up.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / recover-heal",
+      "passed": true,
+      "details": {
+        "key": "recover-heal",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/25-recover-heal.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/25-recover-heal.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / thinking",
+      "passed": true,
+      "details": {
+        "key": "thinking",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/26-thinking.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/26-thinking.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / status-affliction",
+      "passed": true,
+      "details": {
+        "key": "status-affliction",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/27-status-affliction.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/27-status-affliction.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / weakened",
+      "passed": true,
+      "details": {
+        "key": "weakened",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/28-weakened.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/28-weakened.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / entrance",
+      "passed": true,
+      "details": {
+        "key": "entrance",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/29-entrance.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/29-entrance.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / taunt",
+      "passed": true,
+      "details": {
+        "key": "taunt",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/30-taunt.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/30-taunt.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / victory",
+      "passed": true,
+      "details": {
+        "key": "victory",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/31-victory.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/31-victory.webp"
+      }
+    },
+    {
+      "name": "punchline-pete / defeat",
+      "passed": true,
+      "details": {
+        "key": "defeat",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/punchline-pete/32-defeat.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/punchline-pete/sprites/32-defeat.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / 32 complete thumbnails and original portrait",
+      "passed": true,
+      "details": {
+        "tiles": 32,
+        "loaded": 32,
+        "reference": true,
+        "count": "32 / 32 exported",
+        "pack": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/packs/sentry-bobby-sprite-pack-v1.zip"
+      }
+    },
+    {
+      "name": "sentry-bobby / ready-stance",
+      "passed": true,
+      "details": {
+        "key": "ready-stance",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/01-ready-stance.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/01-ready-stance.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / strike-high",
+      "passed": true,
+      "details": {
+        "key": "strike-high",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/02-strike-high.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/02-strike-high.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / strike-mid",
+      "passed": true,
+      "details": {
+        "key": "strike-mid",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/03-strike-mid.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/03-strike-mid.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / strike-low",
+      "passed": true,
+      "details": {
+        "key": "strike-low",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/04-strike-low.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/04-strike-low.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / guard-high",
+      "passed": true,
+      "details": {
+        "key": "guard-high",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/05-guard-high.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/05-guard-high.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / guard-mid",
+      "passed": true,
+      "details": {
+        "key": "guard-mid",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/06-guard-mid.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/06-guard-mid.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / guard-low",
+      "passed": true,
+      "details": {
+        "key": "guard-low",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/07-guard-low.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/07-guard-low.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / block-impact",
+      "passed": true,
+      "details": {
+        "key": "block-impact",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/08-block-impact.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/08-block-impact.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / hit-reel",
+      "passed": true,
+      "details": {
+        "key": "hit-reel",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/09-hit-reel.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/09-hit-reel.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / dodge",
+      "passed": true,
+      "details": {
+        "key": "dodge",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/10-dodge.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/10-dodge.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / attack-windup",
+      "passed": true,
+      "details": {
+        "key": "attack-windup",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/11-attack-windup.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/11-attack-windup.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / attack-recovery",
+      "passed": true,
+      "details": {
+        "key": "attack-recovery",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/12-attack-recovery.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/12-attack-recovery.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / advance-lunge",
+      "passed": true,
+      "details": {
+        "key": "advance-lunge",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/13-advance-lunge.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/13-advance-lunge.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / retreat",
+      "passed": true,
+      "details": {
+        "key": "retreat",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/14-retreat.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/14-retreat.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / counterattack",
+      "passed": true,
+      "details": {
+        "key": "counterattack",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/15-counterattack.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/15-counterattack.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / knockdown",
+      "passed": true,
+      "details": {
+        "key": "knockdown",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/16-knockdown.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/16-knockdown.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / get-up",
+      "passed": true,
+      "details": {
+        "key": "get-up",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/17-get-up.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/17-get-up.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / critical-strike",
+      "passed": true,
+      "details": {
+        "key": "critical-strike",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/18-critical-strike.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/18-critical-strike.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / critical-impact",
+      "passed": true,
+      "details": {
+        "key": "critical-impact",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/19-critical-impact.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/19-critical-impact.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / focus",
+      "passed": true,
+      "details": {
+        "key": "focus",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/20-focus.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/20-focus.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / kata",
+      "passed": true,
+      "details": {
+        "key": "kata",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/21-kata.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/21-kata.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / use-item",
+      "passed": true,
+      "details": {
+        "key": "use-item",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/22-use-item.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/22-use-item.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / signature-attack",
+      "passed": true,
+      "details": {
+        "key": "signature-attack",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/23-signature-attack.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/23-signature-attack.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / power-up",
+      "passed": true,
+      "details": {
+        "key": "power-up",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/24-power-up.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/24-power-up.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / recover-heal",
+      "passed": true,
+      "details": {
+        "key": "recover-heal",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/25-recover-heal.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/25-recover-heal.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / thinking",
+      "passed": true,
+      "details": {
+        "key": "thinking",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/26-thinking.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/26-thinking.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / status-affliction",
+      "passed": true,
+      "details": {
+        "key": "status-affliction",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/27-status-affliction.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/27-status-affliction.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / weakened",
+      "passed": true,
+      "details": {
+        "key": "weakened",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/28-weakened.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/28-weakened.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / entrance",
+      "passed": true,
+      "details": {
+        "key": "entrance",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/29-entrance.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/29-entrance.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / taunt",
+      "passed": true,
+      "details": {
+        "key": "taunt",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/30-taunt.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/30-taunt.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / victory",
+      "passed": true,
+      "details": {
+        "key": "victory",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/31-victory.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/31-victory.webp"
+      }
+    },
+    {
+      "name": "sentry-bobby / defeat",
+      "passed": true,
+      "details": {
+        "key": "defeat",
+        "loaded": true,
+        "png": "http://127.0.0.1:64122/redesign/fighter-sprite-packs/pass-1/png/sentry-bobby/32-defeat.png",
+        "webp": "http://127.0.0.1:64122/app/assets/fighters/sentry-bobby/sprites/32-defeat.webp"
+      }
+    },
+    {
+      "name": "desktop / light layout",
+      "passed": true,
+      "details": {
+        "theme": "light",
+        "width": 1440,
+        "scrollWidth": 1440,
+        "visible": true,
+        "image": true,
+        "contained": true
+      }
+    },
+    {
+      "name": "desktop / dark layout",
+      "passed": true,
+      "details": {
+        "theme": "dark",
+        "width": 1440,
+        "scrollWidth": 1440,
+        "visible": true,
+        "image": true,
+        "contained": true
+      }
+    },
+    {
+      "name": "tablet / light layout",
+      "passed": true,
+      "details": {
+        "theme": "light",
+        "width": 820,
+        "scrollWidth": 820,
+        "visible": true,
+        "image": true,
+        "contained": true
+      }
+    },
+    {
+      "name": "tablet / dark layout",
+      "passed": true,
+      "details": {
+        "theme": "dark",
+        "width": 820,
+        "scrollWidth": 820,
+        "visible": true,
+        "image": true,
+        "contained": true
+      }
+    },
+    {
+      "name": "mobile / light layout",
+      "passed": true,
+      "details": {
+        "theme": "light",
+        "width": 390,
+        "scrollWidth": 390,
+        "visible": true,
+        "image": true,
+        "contained": true
+      }
+    },
+    {
+      "name": "mobile / dark layout",
+      "passed": true,
+      "details": {
+        "theme": "dark",
+        "width": 390,
+        "scrollWidth": 390,
+        "visible": true,
+        "image": true,
+        "contained": true
+      }
+    },
+    {
+      "name": "No page errors",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "local gallery",
+      "passed": true,
+      "details": {
+        "status": 200
+      }
+    },
+    {
+      "name": "fighter public assets",
+      "passed": true,
+      "details": {
+        "status": 200
+      }
+    },
+    {
+      "name": "canonical files remain excluded",
+      "passed": true,
+      "details": {
+        "status": 404
+      }
+    }
+  ],
+  "screenshots": [
+    "screenshots/desktop-light.png",
+    "screenshots/desktop-dark.png",
+    "screenshots/tablet-light.png",
+    "screenshots/tablet-dark.png",
+    "screenshots/mobile-light.png",
+    "screenshots/mobile-dark.png"
+  ]
+}

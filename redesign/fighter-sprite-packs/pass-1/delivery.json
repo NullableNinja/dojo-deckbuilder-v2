@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2026-12-05T05:34:20+00:00",
+  "characters": 4,
+  "posesPerCharacter": 32,
+  "png": 128,
+  "webp": 128,
+  "sourceMasters": 129,
+  "heldMasters": 1,
+  "canvas": {
+    "width": 1147,
+    "height": 1372,
+    "background": "transparent",
+    "colorMode": "RGBA"
+  },
+  "packages": [
+    {
+      "fighter": "honorable-trash-panda",
+      "path": "redesign/fighter-sprite-packs/pass-1/packs/honorable-trash-panda-sprite-pack-v1.zip"
+    },
+    {
+      "fighter": "doodle-bopper",
+      "path": "redesign/fighter-sprite-packs/pass-1/packs/doodle-bopper-sprite-pack-v1.zip"
+    },
+    {
+      "fighter": "punchline-pete",
+      "path": "redesign/fighter-sprite-packs/pass-1/packs/punchline-pete-sprite-pack-v1.zip"
+    },
+    {
+      "fighter": "sentry-bobby",
+      "path": "redesign/fighter-sprite-packs/pass-1/packs/sentry-bobby-sprite-pack-v1.zip"
+    }
+  ],
+  "visualInspection": "128 selected masters reviewed over light/dark surfaces; Pete critical-impact v1 held and v2 selected",
+  "imageGenerator": "Included image_gen, with original fighter references, one pose per image call",
+  "publicationStatus": "ready-to-push"
+}
