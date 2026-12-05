@@ -4,7 +4,7 @@
 // Seal), and the cases and cards that mention them. Under the cabinet sits the Investigation Archive. Dossiers load
 // when a file is opened; locked text is never put on the page, so it cannot be found by search or hover.
 import { jobsByFighter, jobsForClient, readJobProgress, trusts, TRUST_JOBS, type JobProgress } from "./job-progress";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { playFoley } from "./paper-foley";
 import cardsJson from "./data/cards.json";
@@ -101,7 +101,7 @@ function RecordPanel({ fighter, record }: { fighter: Fighter; record: FighterRec
   const favourites = favouriteCards(record);
   const jobs = readJobProgress();
   return <div className="personnel-record">
-    <dl className="personnel-stats">
+    <dl className="pf-sheet-fields">
       <div><dt>Matches</dt><dd>{record?.matches ?? 0}</dd></div>
       <div><dt>Wins</dt><dd>{record?.wins ?? 0}</dd></div>
       <div><dt>Damage dealt</dt><dd>{record?.damage ?? 0}</dd></div>
@@ -232,32 +232,38 @@ function FileDetail({ fighter, record, save, facts, onClose, onOpen, onOpenCase,
     ["Seals", `${seals.filter((seal) => seal.earned).length}/${seals.length}`],
     ...(dossier?.campaign ? [["Campaign", campaignDone(save, fighter.catalogId) ? "Complete" : `${won}/${entry?.nodes ?? 3}`] as [string, string]] : []),
   ];
-  // A reader in the card inspector's style: the portrait and actions stay put on the left, the file reads on the right.
-  return <section className="personnel-file pf-reader" aria-labelledby="personnel-file-title">
-    <header className="pf-reader-bar">
-      <button type="button" className="pf-reader-step" disabled={!prev} onClick={() => prev && onOpen(prev.catalogId)} aria-label={prev ? `Previous file: ${prev.name}` : "No previous file"}><span aria-hidden="true">←</span><span><small>Previous</small><b>{prev?.name ?? "First file"}</b></span></button>
-      <span className="pf-reader-count">File {position} of {total}</span>
-      <button type="button" className="pf-reader-step is-next" disabled={!next} onClick={() => next && onOpen(next.catalogId)} aria-label={next ? `Next file: ${next.name}` : "No next file"}><span><small>Next</small><b>{next?.name ?? "Last file"}</b></span><span aria-hidden="true">→</span></button>
-      <button type="button" className="pf-reader-close" onClick={onClose} aria-label="Close the file">×</button>
-    </header>
-    <div className="pf-reader-body">
-      <aside className="pf-reader-art" aria-label={`${fighter.name}'s photo and actions`}>
-        <figure><span className="pf-reader-tape" aria-hidden="true" /><img src={fighterIllustrationUrl(fighter)} alt="" /><figcaption>{title ?? "No seal yet"}</figcaption></figure>
+  // An open manila folder: the inside of the front cover on the left (the clipped photo, the seals, what you can do),
+  // the record sheet lying on the back cover on the right, with index dividers for its sections.
+  return <section className="pf-open" aria-labelledby="personnel-file-title">
+    <nav className="pf-open-nav" aria-label="Personnel files">
+      <button type="button" className="pf-open-step" disabled={!prev} onClick={() => prev && onOpen(prev.catalogId)} aria-label={prev ? `Previous file: ${prev.name}` : "No previous file"}><span aria-hidden="true">←</span><span><small>Previous file</small><b>{prev?.name ?? "First in the drawer"}</b></span></button>
+      <span className="pf-open-count">File {position} of {total}</span>
+      <button type="button" className="pf-open-step is-next" disabled={!next} onClick={() => next && onOpen(next.catalogId)} aria-label={next ? `Next file: ${next.name}` : "No next file"}><span><small>Next file</small><b>{next?.name ?? "Last in the drawer"}</b></span><span aria-hidden="true">→</span></button>
+      <button type="button" className="pf-open-close" onClick={onClose} aria-label="Close the file">×</button>
+    </nav>
+    <div className="pf-open-spread">
+      <aside className="pf-open-left" aria-label={`${fighter.name}'s photo and actions`}>
+        <figure className="pf-photo"><i className="pf-clip" aria-hidden="true" /><img src={fighterIllustrationUrl(fighter)} alt="" /><figcaption>{title ?? "No seal yet"}</figcaption></figure>
         <SealRow record={record} />
-        <div className="pf-reader-actions">
-          <button type="button" className="bout-fight" onClick={() => fightAs(fighter)}>Fight as {fighter.name.split(",")[0]} <span aria-hidden="true">→</span></button>
+        <p className="pf-file-number"><span>File no.</span> {fighter.catalogId}</p>
+        <div className="pf-open-actions">
+          <button type="button" className="button primary" onClick={() => fightAs(fighter)}>Fight as {fighter.name.split(",")[0]} <span aria-hidden="true">→</span></button>
           {dossier?.campaign && <button type="button" className="button ghost" onClick={() => setTab("campaign")}>{campaignDone(save, fighter.catalogId) ? "Campaign complete ✓" : won ? `Continue the campaign (${won}/3)` : "Start the campaign"}</button>}
           <button type="button" className="button ghost" onClick={() => navigate({ page: "cards", cardId: fighter.catalogId })}>See the card</button>
         </div>
       </aside>
-      <div className="pf-reader-copy">
-        <span className="eyebrow">{fighter.catalogId} · Personnel file{dossier?.biography.arcTitle ? ` · ${dossier.biography.arcTitle}` : ""}</span>
-        <h2 id="personnel-file-title">{fighter.name}</h2>
-        {fighter.flavorText && <p className="pf-reader-flavor">{fighter.flavorText}</p>}
-        <dl className="pf-reader-stats">{stats.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-        {dossier?.biography.motivation ? <div className="pf-reader-callout"><span>Wants</span><p>{dossier.biography.motivation}</p></div> : <blockquote className="pf-reader-callout"><span>On the record</span><p>“{voiceLine(fighter.catalogId, "taunt", 0)}”</p></blockquote>}
-        <FileTabs value={tab} onChange={setTab} badges={badges} />
-        <div className="personnel-panel pf-reader-panel" role="tabpanel" id={`personnel-panel-${tab}`} aria-labelledby={`personnel-tab-${tab}`} tabIndex={0}>{panel}</div>
+      <div className="pf-open-right">
+        <span className="pf-open-tab" aria-hidden="true">{fighter.name}</span>
+        <article className="pf-sheet">
+          <header className="pf-letterhead"><span>Department of Competitive Safety</span><span>Personnel record · Form PF-41</span></header>
+          <span className="pf-sheet-kicker">{dossier?.biography.arcTitle ?? "Fighter on file"}</span>
+          <h2 id="personnel-file-title">{fighter.name}</h2>
+          {fighter.flavorText && <p className="pf-sheet-flavor">{fighter.flavorText}</p>}
+          <dl className="pf-sheet-fields">{stats.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+          {dossier?.biography.motivation ? <div className="pf-sheet-wants"><span>Wants</span><p>{dossier.biography.motivation}</p></div> : <blockquote className="pf-sheet-wants"><span>On the record</span><p>“{voiceLine(fighter.catalogId, "taunt", 0)}”</p></blockquote>}
+          <FileTabs value={tab} onChange={setTab} badges={badges} />
+          <div className="personnel-panel" role="tabpanel" id={`personnel-panel-${tab}`} aria-labelledby={`personnel-tab-${tab}`} tabIndex={0}>{panel}</div>
+        </article>
       </div>
     </div>
     {playing && dossier && <ChapterLauncher dossier={dossier} node={playing.node} withOpening={playing.withOpening} onClose={() => setPlaying(null)} />}
@@ -287,7 +293,7 @@ function FileModal({ fighter, origin, onClose, children }: { fighter: Fighter; o
     const overflow = document.documentElement.style.overflow;
     document.documentElement.style.overflow = "hidden";
     if (phase === "flying" && origin && frame.current && cover.current && typeof cover.current.animate === "function") {
-      const target = frame.current.getBoundingClientRect();
+      const target = cover.current.getBoundingClientRect();
       const dx = origin.left + origin.width / 2 - (target.left + target.width / 2);
       const dy = origin.top + origin.height / 2 - (target.top + target.height / 2);
       cover.current.animate([
@@ -332,12 +338,10 @@ function FileModal({ fighter, origin, onClose, children }: { fighter: Fighter; o
     <div ref={dialog} className="file-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="personnel-file-title" tabIndex={-1} onKeyDown={onKey}>
       <div ref={frame} className="file-modal-frame">
         <div className="file-modal-sheet">{children(close)}</div>
-        {phase !== "open" && phase !== "closing" && <div ref={cover} className="file-modal-cover" aria-hidden="true">
-          <span className="file-modal-cover-tab">{fighter.name}</span>
-          <img src={fighterIllustrationUrl(fighter)} alt="" />
-          <b className="file-modal-cover-title">Personnel File</b>
-          <small>{fighter.catalogId}</small>
-          <span className="file-modal-cover-stamp">Confidential</span>
+        {phase !== "open" && phase !== "closing" && <div ref={cover} className="pf-cover" aria-hidden="true">
+          <span className="pf-cover-tab">{fighter.name}</span>
+          <span className="pf-cover-label"><small>Personnel file</small><b>{fighter.name}</b><small>{fighter.catalogId}</small></span>
+          <span className="pf-cover-stamp">Confidential</span>
         </div>}
       </div>
     </div>
@@ -404,16 +408,19 @@ export default function PersonnelPage() {
     {chosen && <FileModal key={origin ? `${origin.left}:${origin.top}` : "file"} fighter={chosen} origin={origin} onClose={() => { setOpen(null); setOrigin(null); window.requestAnimationFrame(() => returnTo.current?.focus({ preventScroll: true })); }}>{(close) =>
       <FileDetail key={chosen.catalogId} {...neighbours(chosen.catalogId)} fighter={chosen} record={personnel.fighters[chosen.catalogId]} save={save} facts={facts} onClose={close} onOpen={(id) => openFile(id)} onOpenCase={(id) => { close(); setCaseFocus(null); window.setTimeout(() => setCaseFocus(id), CLOSE_MS + 40); }} />}
     </FileModal>}
-    <ol className="personnel-cabinet">{FIGHTERS.map((fighter) => {
+    <ol className="personnel-cabinet">{FIGHTERS.map((fighter, index) => {
       const record = personnel.fighters[fighter.catalogId];
       const won = save.campaigns[fighter.catalogId]?.nodes.length ?? 0;
       const done = campaignDone(save, fighter.catalogId);
-      return <li key={fighter.catalogId}><button type="button" className={`personnel-folder${record?.matches ? "" : " is-empty"}${open === fighter.catalogId ? " is-lifted" : ""}`} onClick={(event) => openFile(fighter.catalogId, event.currentTarget)} aria-haspopup="dialog" aria-label={`${fighter.name}: ${record?.matches ? `${record.wins} wins in ${record.matches} matches` : "no record on file"}. Campaign ${done ? "complete" : `${won} of 3`}.`}>
-        <span className="personnel-folder-tab">{fighter.name}</span>
-        <img src={fighterIllustrationUrl(fighter)} alt="" loading="lazy" decoding="async" />
-        <span className="personnel-folder-line">{record?.matches ? `${record.wins}–${record.matches - record.wins}` : "No record on file"}</span>
-        <span className={`personnel-folder-campaign${done ? " is-done" : ""}`} aria-hidden="true">{done ? "Campaign ✓" : won ? `Campaign ${won}/3` : "Campaign"}</span>
-        <SealRow record={record} />
+      // A hanging folder: the back panel with its tab (tabs staggered left, middle, right like a real drawer), the
+      // record sheet with the clipped photo peeking out, and the front panel with its typed label.
+      return <li key={fighter.catalogId}><button type="button" className={`personnel-folder${record?.matches ? "" : " is-empty"}${open === fighter.catalogId ? " is-lifted" : ""}`} style={{ "--tab-slot": index % 3 } as CSSProperties} onClick={(event) => openFile(fighter.catalogId, event.currentTarget)} aria-haspopup="dialog" aria-label={`${fighter.name}: ${record?.matches ? `${record.wins} wins in ${record.matches} matches` : "no record on file"}. Campaign ${done ? "complete" : `${won} of 3`}.`}>
+        <span className="personnel-folder-back" aria-hidden="true"><span className="personnel-folder-tab">{fighter.name.split(",")[0]}</span></span>
+        <span className="personnel-folder-sheet" aria-hidden="true"><i className="pf-clip" /><img src={fighterIllustrationUrl(fighter)} alt="" loading="lazy" decoding="async" /></span>
+        <span className="personnel-folder-front" aria-hidden="true">
+          <span className="personnel-folder-label">File {fighter.catalogId.slice(-3)}<span className="personnel-folder-record"> · {record?.matches ? `${record.wins}–${record.matches - record.wins}` : "no record"}</span></span>
+          <span className="personnel-folder-foot"><SealRow record={record} /><span className={`personnel-folder-campaign${done ? " is-done" : ""}`}>{done ? "Campaign ✓" : won ? `Campaign ${won}/3` : "Campaign"}</span></span>
+        </span>
       </button></li>;
     })}</ol>
     <InvestigationArchive facts={facts} focus={caseFocus} />
