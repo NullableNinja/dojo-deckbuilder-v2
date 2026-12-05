@@ -52,13 +52,13 @@ export function FaceOff({ left, right, matchId, mode, still, onDone }: { left: E
   };
   const current = turns[Math.min(shown, turns.length) - 1];
   const art = (seat: EngineSeat) => fighterIllustrationUrl(seat.character) ?? artistUrl(seat.character);
-  const rivalry = talk?.kind === "lines" ? talk.rivalry : null;
+  const rivalry = talk && talk.kind !== "silence" ? talk.rivalry ?? null : null;
   const leftLine = latest("left"), rightLine = latest("right");
   return <div className={`face-off${still ? " is-still" : ""}${talk?.kind === "conversation" ? " is-conversation" : ""}`} role="dialog" aria-modal="true" aria-labelledby="face-off-title">
     <span className="face-off-rays" aria-hidden="true" />
     <h2 id="face-off-title" className="sr-only">{left.character.name} versus {right.character.name}{rivalry ? `: ${rivalry}` : ""}</h2>
     {rivalry && <p className="face-off-rivalry"><span>Rivalry on file</span><b>{rivalry}</b></p>}
-    {talk?.kind === "conversation" && <p className="face-off-rivalry is-banter"><span>Overheard at the mat</span><b>{turns.length > 1 ? `${Math.min(shown, turns.length)} of ${turns.length}` : "Banter"}</b></p>}
+    {talk?.kind === "conversation" && !rivalry && <p className="face-off-rivalry is-banter"><span>Overheard at the mat</span><b>{turns.length > 1 ? `${Math.min(shown, turns.length)} of ${turns.length}` : "Banter"}</b></p>}
     <div className="face-off-ring">
       <figure className={`face-off-fighter face-off-fighter--left${current && current.speakerId !== leftId ? " is-listening" : ""}`}>
         {leftLine && <Bubble said={leftLine} />}

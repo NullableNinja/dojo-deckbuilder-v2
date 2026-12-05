@@ -115,3 +115,49 @@ test("memory files each match once, keeps streaks, remembers picks, and survives
   assert.deepEqual(parseBanterMemory("{oops"), emptyBanterMemory());
   assert.deepEqual(parseBanterMemory(JSON.stringify({ version: 9 })), emptyBanterMemory());
 });
+
+// Draft 7 coherence (personnel-v7/Dialogue_Revision_Integration.md): only lines authored together read as a conversation.
+const unconnected = (() => {
+  for (const x of ids) for (const y of ids) {
+    if (x >= y || index.juniorFighterIds.includes(x) || index.juniorFighterIds.includes(y)) continue;
+    const linked = [...ctx.voices[x].conversations, ...ctx.voices[y].conversations].some((entry) => pairKey(...entry.fighters) === pairKey(x, y));
+    if (!linked) return [x, y];
+  }
+  return null;
+})();
+
+test("fallback: unconnected fighters say one standalone line, never a synthetic exchange", () => {
+  assert.ok(unconnected, "a pair with no authored exchange exists");
+  const [x, y] = unconnected;
+  for (let match = 0; match < 30; match += 1) {
+    const pick = selectPreMatch(context({ matchId: `u${match}` }), { left: x, right: y, priorPairMatches: 1, facts: {} });
+    assert.equal(pick.kind, "lines");
+    assert.equal(pick.lines.filter(Boolean).length, 1, "exactly one speaker");
+    assert.notEqual(pick.lines.find(Boolean).kind, "conversation");
+  }
+});
+
+test("fallback: a reactive line has exactly one speaker", () => {
+  const [x, y] = unconnected;
+  const pick = selectPreMatch(ctx, { left: x, right: y, facts: { [x]: { hasPlayedBefore: true, daysSinceLastPlay: 30 }, [y]: {} } });
+  if (pick.kind === "lines") assert.equal(pick.lines.filter(Boolean).length, 1);
+});
+
+test("a named rivalry plays in its authored order whichever seats the fighters take", () => {
+  const rivalry = { name: "Test Rivalry", fighters: unconnected, lines: ["Setup line.", "Payoff line."] };
+  for (const [left, right] of [unconnected, [...unconnected].reverse()]) {
+    const pick = selectPreMatch(context({ legacyRivalry: rivalry }), { left, right, facts: {} });
+    assert.equal(pick.kind, "conversation");
+    assert.equal(pick.rivalry, "Test Rivalry");
+    assert.deepEqual(pick.turns.map((turn) => [turn.speakerId, turn.text]), [[unconnected[0], "Setup line."], [unconnected[1], "Payoff line."]]);
+  }
+});
+
+test("reply fragments (rivalry_exchange) are never picked as standalone pre-match lines", () => {
+  const exchangeIds = new Set(ids.flatMap((id) => (ctx.voices[id].lines ?? []).filter((line) => line.context === "rivalry_exchange").map((line) => line.id)));
+  assert.ok(exchangeIds.size > 0, "reply fragments exist in the data");
+  for (const x of ids.slice(0, 12)) for (const y of ids.slice(12, 24)) {
+    const pick = selectPreMatch(context({ matchId: `${x}${y}` }), { left: x, right: y, priorPairMatches: 1, facts: {} });
+    if (pick.kind === "lines") for (const line of pick.lines.filter(Boolean)) assert.ok(!exchangeIds.has(line.id), line.id);
+  }
+});

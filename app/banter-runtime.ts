@@ -6,7 +6,7 @@ import { eventBanterMode } from "./match-events.ts";
 import { useEffect, useState } from "react";
 import index from "./data/living-dojo/index.json";
 import { faceOff as legacyFaceOff, rivalryFor, voiceLine } from "./fighter-voices.ts";
-import { fileResult, parseBanterMemory, priorPairMatches, rememberPick, selectInMatch, selectPostMatch, selectPreMatch, pairKey, type BanterContext, type BanterMemory, type Facts, type PreMatch, type Said, type Trigger, type Voice } from "./banter.ts";
+import { fileResult, parseBanterMemory, priorPairMatches, rememberPick, rivalryExchange, seededPick, selectInMatch, selectPostMatch, selectPreMatch, statement, pairKey, type BanterContext, type BanterMemory, type Facts, type PreMatch, type Said, type Trigger, type Voice } from "./banter.ts";
 import { campaignDone, readLivingSave } from "./living-dojo";
 import { readPersonnel, sealsFor } from "./personnel.ts";
 
@@ -69,9 +69,14 @@ export function useFaceOffBanter({ matchId, mode, left, right, rightIsBoss }: { 
   useEffect(() => {
     if (talk || voices === undefined) return;
     if (voices === null) {
+      // No voice files: the same rules with the legacy lines. A rivalry in its authored order (never for a junior),
+      // else one taunt from one side, picked by the match.
       const legacy = legacyFaceOff(left, right, matchId.length);
+      if (legacy.rivalry && !JUNIOR.includes(left) && !JUNIOR.includes(right)) { setTalk(rivalryExchange(legacy.rivalry, () => "spoken")); return; }
       const said = (speakerId: string, text: string | null): Said | null => text ? { speakerId, text, delivery: "spoken", id: `legacy:${speakerId}`, kind: "legacy" } : null;
-      setTalk({ kind: "lines", rivalry: legacy.rivalry?.name ?? null, lines: [said(left, legacy.left), rightIsBoss ? null : said(right, legacy.right)] });
+      const sides = [said(left, legacy.left) && { id: "left" as const, line: said(left, legacy.left)! }, !rightIsBoss && said(right, legacy.right) && { id: "right" as const, line: said(right, legacy.right)! }].filter((side): side is { id: "left" | "right"; line: Said } => Boolean(side));
+      const chosen = seededPick(sides, matchId, "pre_match:speaker", pairKey(left, right));
+      setTalk(chosen ? statement(chosen.line, chosen.id) : { kind: "silence" });
       return;
     }
     const memory = readBanterMemory();

@@ -21,7 +21,9 @@ export type Facts = Partial<Record<string, number | boolean>>;
 
 export type Said = { speakerId: string; text: string; delivery: Delivery; id: string; kind: "conversation" | "reactive" | "rivalry" | "targeted" | "meeting" | "general" | "combat" | "victory" | "defeat" | "legacy" };
 /** In "lines", the first entry is the left fighter's and the second the right fighter's (null when silent). */
-export type PreMatch = { kind: "conversation"; id: string; turns: Said[] } | { kind: "lines"; rivalry: string | null; lines: [Said | null, Said | null] } | { kind: "silence" };
+/** A "conversation" is only ever turns authored together (an exact-pair exchange, or a named rivalry in its authored
+ * order); "lines" holds at most one independent statement (Draft 7: a second fighter's line is never presented as a reply). */
+export type PreMatch = { kind: "conversation"; id: string; turns: Said[]; rivalry?: string | null } | { kind: "lines"; rivalry: string | null; lines: [Said | null, Said | null] } | { kind: "silence" };
 
 // ---------- Determinism ----------
 
@@ -109,7 +111,8 @@ function lineFrom(context: BanterContext, speakerId: string, opponentId: string,
 /** A speaker's pre-match line, from the most specific tier that has one. */
 function preMatchLine(context: BanterContext, speakerId: string, opponentId: string, priorPairMatches: number | undefined, opponentIsBoss: boolean, key = "pre_match"): Said | null {
   if (opponentIsBoss) return lineFrom(context, speakerId, opponentId, ["boss_intro"], key, "general", { ignoreCooldown: true });
-  return lineFrom(context, speakerId, opponentId, ["rivalry_intro", "ally_intro", "rivalry_exchange"], key, "targeted", { targeted: true })
+  // Reply fragments ("rivalry_exchange") are never picked alone: only lines written to open a meeting.
+  return lineFrom(context, speakerId, opponentId, ["rivalry_intro", "ally_intro"], key, "targeted", { targeted: true })
     ?? (speakerId === opponentId ? lineFrom(context, speakerId, opponentId, ["mirror_match"], key, "meeting") : null)
     ?? (priorPairMatches === undefined ? null : lineFrom(context, speakerId, opponentId, [priorPairMatches > 0 ? "rematch" : "first_meeting"], key, "meeting"))
     ?? lineFrom(context, speakerId, opponentId, ["general"], key, "general", { ignoreCooldown: true });
@@ -129,18 +132,29 @@ export function selectPreMatch(context: BanterContext, input: { left: string; ri
     const talk = seededPick(fresh(pool, context.recent[pairKey(left, right)]), context.matchId, "pre_match:conversation", pairKey(left, right));
     if (talk) return { kind: "conversation", id: talk.id, turns: talk.turns.map((turn) => ({ speakerId: turn.speakerId, text: turn.text, delivery: turn.delivery, id: talk.id, kind: "conversation" as const })) };
   }
-  // 2. A reactive line for one speaker; the other answers from their own pool.
+  // 2. A reactive line: that speaker alone (the other fighter does not answer with an unrelated line).
   const reactive = reactiveFor(context, "pre_match", [{ id: left, opponent: right, facts: input.facts[left] ?? {} }, ...(input.rightIsBoss ? [] : [{ id: right, opponent: left, facts: input.facts[right] ?? {} }])], "pre_match");
-  // 3. The named rivalry (legacy), when no one has a reactive line and neither side is a junior pairing.
+  // In a mirror match both seats are the same fighter: the line goes to the left seat.
+  if (reactive) return statement(reactive, reactive.speakerId === left ? "left" : "right");
+  // 3. The named rivalry (legacy), played in its authored order whichever seats they sit in; never in a junior pairing.
   const rivalry = context.legacyRivalry;
-  if (!reactive && rivalry && !juniorPair(context, left, right)) {
-    const leftFirst = rivalry.fighters[0] === left;
-    return { kind: "lines", rivalry: rivalry.name, lines: [{ speakerId: left, text: rivalry.lines[leftFirst ? 0 : 1], delivery: context.voices[left]?.delivery ?? "spoken", id: `rivalry:${rivalry.name}:0`, kind: "rivalry" }, { speakerId: right, text: rivalry.lines[leftFirst ? 1 : 0], delivery: context.voices[right]?.delivery ?? "spoken", id: `rivalry:${rivalry.name}:1`, kind: "rivalry" }] };
-  }
-  const leftLine = reactive && reactive.speakerId === left ? reactive : preMatchLine(context, left, right, priorPairMatches, Boolean(input.rightIsBoss));
-  // In a mirror match both seats are the same fighter: the reactive line (if any) goes to the left seat only.
-  const rightLine = input.rightIsBoss ? null : reactive && reactive.speakerId === right && left !== right ? reactive : preMatchLine(context, right, left, priorPairMatches, false, left === right ? "pre_match:mirror" : "pre_match");
-  return leftLine || rightLine ? { kind: "lines", rivalry: null, lines: [leftLine, rightLine] } : { kind: "silence" };
+  if (rivalry && !juniorPair(context, left, right)) return rivalryExchange(rivalry, (id) => context.voices[id]?.delivery ?? "spoken");
+  // 4. One standalone remark, from one side picked by the match's seed; the other fighter is silent.
+  const leftLine = preMatchLine(context, left, right, priorPairMatches, Boolean(input.rightIsBoss));
+  const rightLine = input.rightIsBoss ? null : preMatchLine(context, right, left, priorPairMatches, false, left === right ? "pre_match:mirror" : "pre_match");
+  const sides = [leftLine && { id: "left", line: leftLine }, rightLine && { id: "right", line: rightLine }].filter((side): side is { id: "left" | "right"; line: Said } => Boolean(side));
+  const chosen = seededPick(sides, context.matchId, "pre_match:speaker", pairKey(left, right));
+  return chosen ? statement(chosen.line, chosen.id) : { kind: "silence" };
+}
+
+/** One independent statement on its speaker's side. */
+export function statement(line: Said, side: "left" | "right"): PreMatch {
+  return { kind: "lines", rivalry: null, lines: side === "left" ? [line, null] : [null, line] };
+}
+
+/** A named rivalry's exchange as a conversation: the first named fighter opens, the second replies. */
+export function rivalryExchange(rivalry: { name: string; fighters: string[]; lines: string[] }, deliveryOf: (id: string) => Delivery): PreMatch {
+  return { kind: "conversation", id: `rivalry:${rivalry.name}`, rivalry: rivalry.name, turns: rivalry.fighters.slice(0, 2).map((speakerId, index) => ({ speakerId, text: rivalry.lines[index], delivery: deliveryOf(speakerId), id: `rivalry:${rivalry.name}:${index}`, kind: "rivalry" as const })) };
 }
 
 /** During the match: the one special cue, if any. Reactive first; a combat line only at a heavy hit. */
