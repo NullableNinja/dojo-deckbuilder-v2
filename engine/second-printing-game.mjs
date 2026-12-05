@@ -895,6 +895,13 @@ export class SecondPrintingGame extends Game {
         }
       },
       equipment: (id) => seat(id)?.equipment ?? [],
+      focus: (id) => seat(id)?.focus ?? 0,
+      spendFocus: (id, amount) => { const player = seat(id); if (!player || player.focus < amount) return false; player.focus -= amount; return true; },
+      /** A Weapon's printed Attack Bonus: the amount its program contributes while equipped. */
+      printedWeaponBonus: (catalogId) => {
+        const op = plainProgram(game.data.secondPrinting.programs.get(catalogId) ?? [])?.find((entry) => entry.options?.handler === "paperfu.weaponContribution");
+        return Number(op?.options?.amount) || 0;
+      },
       addNextAttackRider: (run, rider) => { game.sp().riders.push({ player: run.actorId, sourceId: run.sourceId, ...rider }); },
       /** Spend Tempo for Guard "instead of its normal benefit": when the normal benefit applies anyway (faster, Tempo
        * unspent), only the difference is added; otherwise the Tempo is spent here. Returns the Guard to add. */

@@ -1368,3 +1368,31 @@ test("Phase 4 wave 26: Revolving-Door Crescent lets the next Attack use any zone
   assert.ok(!zones.includes(used) || jab.zone === used, "not the zone just used (unless the Jab prints it)");
   assert.ok(zones.length >= 2, "other zones open");
 });
+
+// ---------- Phase 4 wave 27: paid cards remembered, Focus spent, zones counted ----------
+
+test("Phase 4 wave 27: Overhead Allocation spends 1 or 2 Focus for +1 each; Caster-Wheel counts earlier zones", () => {
+  const power = (label, focus) => {
+    const game = newGame(261);
+    const me = toYell(game);
+    me.focus = focus;
+    const allocation = give(game, me.id, "DDB-ATK-CORE-039");
+    assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: allocation.instanceId }));
+    answerAll(game, (pending) => pending.kind === "defense" ? "pass" : pending.options.find((option) => option.label === label)?.id);
+    return { attack: lastAttack(game).attack, focus: me.focus };
+  };
+  const base = power("Use base Power", 3), two = power("Allocate 2 Focus", 3);
+  assert.equal(two.attack - base.attack, 2);
+  assert.ok(two.focus <= base.focus - 2 + 1, "2 Focus spent (the card's own printed Focus may come back)");
+  const game = newGame(262);
+  const me = toYell(game);
+  attack(game, give(game, me.id, "DDB-STA-CORE-003"));
+  attack(game, give(game, me.id, "DDB-STA-CORE-002"));
+  const plain = newGame(262);
+  const other = toYell(plain);
+  attack(game, give(game, me.id, "DDB-ATK-CORE-071"));
+  attack(plain, give(plain, other.id, "DDB-ATK-CORE-071"));
+  const zones = new Set(game.sp().played[me.id].map((card) => card.zone)).size;
+  assert.ok(lastAttack(game).attack > lastAttack(plain).attack, "earlier zones add Power");
+  assert.ok(zones >= 1);
+});

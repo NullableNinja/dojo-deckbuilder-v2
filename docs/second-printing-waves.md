@@ -91,6 +91,9 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   Defenses included): 197 cards.
   Wave 26 (2026-12-05): riders for "your next Attack this Yell" (+1 first-strike power, Flow, +1 only if it changes
   zone, any zone but this one), taken by the next Attack as it is declared and gone at the Hide: 201 cards.
+  Wave 27 (2026-12-05): discards that remember what they paid (by name: "if a discarded card was Junk", "add its
+  printed Attack Bonus", read from the Weapon's own program), Focus spent as a cost, and Power from the zones your
+  earlier Attacks used: 205 cards.
   Every dealt card passes its trial.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock

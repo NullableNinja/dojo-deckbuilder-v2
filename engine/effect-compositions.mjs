@@ -188,6 +188,12 @@ const COMPOSITIONS = {
   // "Your next Attack this Yell may use any zone except this one."
   nextAttackZonePermission: (op, o) => op.action === "chooseZone" && op.duration === "nextAttackThisYell" && exactly(o, { excludeSourceDeclaredZone: true, consumeOnAnyNextAttack: true })
     && { trigger: op.trigger, action: "choice", target: "self", ...(op.limit ? { limit: op.limit } : {}), options: { operation: "nextAttackRider", anyZoneExceptThis: true } },
+  // "+1 Attack Power per different zone used by your other Attack plays earlier this Yell, maximum +3."
+  countPriorDistinctAttackZones: (op, o) => op.action === "modifyAttackPower" && op.target === "source" && exactly(o, { max: 3, excludeSource: true })
+    && { trigger: op.trigger, action: "choice", target: "self", ...(op.conditions ? { conditions: op.conditions } : {}), ...(op.limit ? { limit: op.limit } : {}), options: { kind: "powerFromPriorZones", max: o.max } },
+  // "Add its printed Attack Bonus, maximum +2, to this strike" (the Weapon paid for it, remembered by name).
+  paidCardPrintedAttackBonus: (op, o) => op.action === "modifyAttackPower" && op.target === "source" && exactly(o, { binding: o.binding, minimum: 0, cap: 2 }) && typeof o.binding === "string"
+    && { trigger: op.trigger, action: "choice", target: "self", options: { kind: "powerFromPaidWeapon", binding: o.binding, cap: o.cap } },
   // Handlers (options.handler) are read the same way.
   // "Remove Stapled or 1 Paper Cut from your fighter. If a token or stack was actually removed, ..." (the follow-up rides
   // on the option that removed something).

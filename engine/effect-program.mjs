@@ -112,6 +112,8 @@ const CONDITION_FIELDS = {
   handHasType: ["value"],
   readyItemCount: ["operator", "value"],
   normalReversalAvailable: [],
+  priorDistinctAttackZoneCount: ["operator", "value"],
+  paidCardsIncludeJunk: ["value"],
   incomingAttackTargetsSelf: ["target", "value"],
   incomingStrikeWindow: ["value"],
   discardHasType: ["value", "otherThanSource"],
@@ -205,6 +207,8 @@ export function conditionsPass(run, conditions = []) {
         return Boolean(ctx.incomingAttackTargetsSelf) && Boolean(ctx.attackCard) && zones.includes(ctx.zone);
       }
       case "handHasType": return host.cards(run.actorId, "hand").some((card) => card.instanceId !== run.sourceId && (condition.value === null || isType(card, condition.value)));
+      case "priorDistinctAttackZoneCount": return compare(new Set(host.attackFacts(run.actorId).map((fact) => fact.zone)).size, condition);
+      case "paidCardsIncludeJunk": return (run.bindings?.paid?.[condition.value] ?? []).some((card) => isType(card, "Junk"));
       case "normalReversalAvailable": return host.reversalAvailable(run.actorId);
       case "readyItemCount": return compare(host.readyItems(run.actorId).length, condition);
       case "handLacksType": return !host.cards(run.actorId, "hand").some((card) => card.instanceId !== run.sourceId && isType(card, condition.value));
@@ -413,7 +417,14 @@ const ACTION_RULES = {
     if (!FIGHTER_TARGETS.has(op.target ?? "self")) reasons.push(`removeStatus target ${op.target}`);
   },
   draw: (op, reasons) => { const extra = only(op.options, ["actualDraw", "normalReshuffle"]); if (extra.length) reasons.push(`draw option ${extra.join(", ")}`); if (!Number.isInteger(op.amount) || op.amount < 0) reasons.push("draw amount"); if ((op.target ?? "self") !== "self") reasons.push(`draw target ${op.target}`); },
-  gainFocus: (op, reasons) => { const extra = only(op.options, ["printed"]); if (extra.length) reasons.push(`gainFocus option ${extra.join(", ")}`); if (!Number.isInteger(op.amount)) reasons.push("gainFocus amount"); if ((op.target ?? "self") !== "self") reasons.push(`gainFocus target ${op.target}`); },
+  gainFocus: (op, reasons) => {
+    // A negative gain marked as a payment ("spend 1 Focus") needs that Focus available.
+    const extra = only(op.options, ["printed", "requireAvailable", "isPayment"]);
+    if (extra.length) reasons.push(`gainFocus option ${extra.join(", ")}`);
+    if (!Number.isInteger(op.amount)) reasons.push("gainFocus amount");
+    if (op.amount < 0 && !(op.options?.requireAvailable === true && op.options?.isPayment === true)) reasons.push("gainFocus negative without payment");
+    if ((op.target ?? "self") !== "self") reasons.push(`gainFocus target ${op.target}`);
+  },
   heal: (op, reasons) => { const extra = only(op.options, ["capAtMaxHP", "cappedAtMaxHP", "cannotRevive", "consciousOnly", "maxHP", "nativeEffect", "revive"]); if (op.options?.revive === true) reasons.push("heal revive"); if (extra.length) reasons.push(`heal option ${extra.join(", ")}`); if (!Number.isInteger(op.amount) || op.amount < 0) reasons.push("heal amount"); if ((op.target ?? "self") !== "self") reasons.push(`heal target ${op.target}`); },
   loseHP: (op, reasons) => {
     // finishCommittedEffectBeforeKOReplacement: the effect finishes before any K.O. is handled (one fighter a side: it always does).
@@ -608,6 +619,8 @@ const ACTION_RULES = {
       for (const mode of modes) for (const effect of mode.effects ?? []) inspectOp(effect, reasons);
       return;
     }
+    if (op.options?.kind === "powerFromPriorZones") { if (only(op.options, ["kind", "max"]).length) reasons.push("powerFromPriorZones shape"); return; }
+    if (op.options?.kind === "powerFromPaidWeapon") { if (only(op.options, ["kind", "binding", "cap"]).length) reasons.push("powerFromPaidWeapon shape"); return; }
     if (op.options?.operation === "nextAttackRider") { if (only(op.options, ["operation", "power", "flow", "unlessZone", "anyZoneExceptThis"]).length) reasons.push("nextAttackRider shape"); return; }
     if (op.options?.kind === "spendTempoForGuard") { if (only(op.options, ["kind", "guard"]).length || !Number.isInteger(op.options.guard)) reasons.push("spendTempoForGuard shape"); return; }
     if (op.options?.operation === "spendReversal") { if (only(op.options, ["operation"]).length) reasons.push("spendReversal shape"); return; }
@@ -699,7 +712,8 @@ function cardMove(op, reasons, action) {
   if (op.options?.origin !== undefined && op.options.origin !== "hand") reasons.push(`${action} origin ${op.options.origin}`);
   if (op.options?.cardType !== undefined && !["Attack", "Defense", "Kata", "Junk"].includes(op.options.cardType)) reasons.push(`${action} cardType ${op.options.cardType}`);
   if (op.options?.choice !== undefined && op.options.choice !== "controller") reasons.push(`${action} choice ${op.options.choice}`);
-  const extra = only(op.options, ["from", "origin", "controllerChooses", "otherThanSource", "excludeSource", "filter", "cardType", "mandatory", "ifAble", "upToAvailable", "cost", "role", "preflight", "order", "optional", "failure", "preflightBeforePlayAndPrintedFocus", "choice"]);
+  if (op.options?.requireExact !== undefined && op.options.requireExact !== true) reasons.push(`${action} requireExact`);
+  const extra = only(op.options, ["from", "origin", "controllerChooses", "otherThanSource", "excludeSource", "filter", "cardType", "rememberAs", "requireExact", "mandatory", "ifAble", "upToAvailable", "cost", "role", "preflight", "order", "optional", "failure", "preflightBeforePlayAndPrintedFocus", "choice"]);
   if (op.options?.failure !== undefined && !COST_FAILURES.has(op.options.failure)) reasons.push(`${action} failure ${op.options.failure}`);
   if (extra.length) reasons.push(`${action} option ${extra.join(", ")}`);
   if (!["hand", undefined].includes(op.options?.from)) reasons.push(`${action} from ${op.options?.from}`);
@@ -765,7 +779,8 @@ function inspectOp(op, reasons, { cost = false } = {}) {
   const limit = normalizeLimit(op.limit);
   if (typeof limit === "string") reasons.push(limit);
   const itemCost = op.action === "choice" && ["exhaustChosenEquipmentAsCost", "destroyRecordedBlockingDefense"].includes(op.options?.operation);
-  if (cost && !["discard", "exhaustSource", "loseHP", "modifyAttackPower", "destroyJunk", "removeStatus", "bottomDeck", "destroySource"].includes(op.action) && !isCardResolver(op) && !itemCost) reasons.push(`cost ${op.action}`);
+  const focusCost = op.action === "gainFocus" && op.amount < 0 && op.options?.isPayment === true;
+  if (cost && !["discard", "exhaustSource", "loseHP", "modifyAttackPower", "destroyJunk", "removeStatus", "bottomDeck", "destroySource"].includes(op.action) && !isCardResolver(op) && !itemCost && !focusCost) reasons.push(`cost ${op.action}`);
   const rule = ACTION_RULES[op.action];
   if (!rule) reasons.push(`action ${op.action}`);
   else rule(op, reasons);
@@ -877,6 +892,7 @@ function payable(run, op) {
     case "destroyJunk": return junkCandidates(run, op).length >= (op.amount ?? 1);
     case "removeStatus": return run.host.statusStacks(targetId(run, op.target), op.status) >= (op.amount === "all" ? 1 : amount);
     case "modifyAttackPower": return Boolean(run.ctx.attackCard);
+    case "gainFocus": return op.amount >= 0 || run.host.focus(run.actorId) >= -op.amount;
     case "inspect": return isCardResolver(op) ? resolverCandidates(run, op).length >= (op.options.resolver === "revealAndReserveHandCard" ? op.amount : 1) && (!op.options.exactTypes || op.options.exactTypes.every((type, index) => resolverCandidates(run, op).filter((card) => isType(card, type)).length >= op.options.exactTypes.filter((other) => other === type).length)) : false;
     case "choice":
       if (op.options?.kind === "selectCards") return selectable(run, op.options).length >= Math.max(1, op.options.min ?? 1);
@@ -1115,6 +1131,18 @@ function step(run, task, queue) {
         // "You may pay X to Y": the cost is asked with "none" allowed, and Y follows only when it is paid.
         const cost = op.options.cost;
         after([{ t: "op", op: { ...cost, options: { ...cost.options, optional: true }, then: [...[].concat(cost.then ?? []), ...[].concat(op.then ?? [])] } }]);
+        break;
+      }
+      if (op.options?.kind === "powerFromPriorZones") {
+        const zones = new Set(host.attackFacts(run.actorId).map((fact) => fact.zone)).size;
+        const bonus = Math.min(op.options.max, zones);
+        if (bonus > 0) host.modifyAttackPower(run, { target: "source" }, bonus, "strike");
+        break;
+      }
+      if (op.options?.kind === "powerFromPaidWeapon") {
+        const [weapon] = run.bindings?.paid?.[op.options.binding] ?? [];
+        const bonus = Math.min(op.options.cap, Math.max(0, weapon ? host.printedWeaponBonus(weapon.catalogId) : 0));
+        if (bonus > 0) host.modifyAttackPower(run, { target: "source" }, bonus, "strike");
         break;
       }
       // A rider the player's next Attack this Yell takes as it is declared (consumed by that Attack whatever it is).
@@ -1365,7 +1393,7 @@ function step(run, task, queue) {
       break;
     }
     case "draw": if (op.duration === "afterCombat" && run.ctx.attackCard) host.afterStrike(run, () => host.draw(run.actorId, amount)); else host.draw(run.actorId, amount); break;
-    case "gainFocus": host.gainFocus(run, amount, { printed: Boolean(op.options?.printed) }); break;
+    case "gainFocus": if (amount < 0) { if (!host.spendFocus(run.actorId, -amount)) return null; } else host.gainFocus(run, amount, { printed: Boolean(op.options?.printed) }); break;
     case "heal": if (host.hp(run.actorId) > 0 || !(op.options?.cannotRevive || op.options?.revive === false)) host.heal(run.actorId, amount); break;
     case "loseHP": host.loseHP(run, targetId(run, op.target), amount); break;
     case "modifyAttackPower": {
@@ -1392,6 +1420,8 @@ function step(run, task, queue) {
       if (chosen === PENDING) return PENDING;
       const picked = [].concat(chosen).filter((id) => candidates.some((card) => card.instanceId === id)).slice(0, count);
       if (!picked.length) return null;
+      // "rememberAs": the cards paid, kept by name for what the card reads next ("if a discarded card was Junk").
+      if (op.options?.rememberAs) run.bindings.paid = { ...(run.bindings.paid ?? {}), [op.options.rememberAs]: candidates.filter((card) => picked.includes(card.instanceId)).map((card) => ({ catalogId: card.catalogId, designType: card.designType, subtype: card.subtype, cardType: card.cardType, tags: card.tags, stats: card.stats })) };
       if (op.action === "discard") host.discard(run.actorId, picked); else host.bottomDeck(run.actorId, picked);
       after([].concat(op.then ?? []).map((child) => ({ t: "op", op: child })));
       break;
