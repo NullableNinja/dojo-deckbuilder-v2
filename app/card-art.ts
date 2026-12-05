@@ -2,6 +2,7 @@
 import starterJabArtUrl from "./assets/starter/starter-jab-art-v2.webp";
 import highGuardArtUrl from "./assets/starter/high-guard-art-v2.webp";
 import facing from "./assets/fighters/facing.json";
+import { EXAMINER_ACTORS } from "./examiner-actors";
 
 export type ArtCard = { name: string; catalogId: string; image?: string | null; cardType?: string; edition?: string };
 
@@ -46,8 +47,14 @@ export function artistUrl(card: ArtCard): string | undefined {
   return CARD_ART_BY_CATALOG_ID[card.catalogId] ?? STARTER_ART_OVERRIDES[card.catalogId];
 }
 
+// The Fundamentals' examiners are drawn with the Forge actor packs: their ready pose is their portrait.
+const actorReadyModules = import.meta.glob<string>("./assets/forge/actors-runtime/*/ready.webp", { eager: true, query: "?url", import: "default" });
+const ACTOR_READY = Object.fromEntries(Object.entries(actorReadyModules).map(([path, url]) => [path.split("/").at(-2)!, url]));
+const EXAMINER_PORTRAITS: Record<string, string> = Object.fromEntries(EXAMINER_ACTORS.flatMap(([slug, actor]) => ACTOR_READY[actor] ? [[slug, ACTOR_READY[actor]]] : []));
+
 export function fighterIllustrationUrl(card: ArtCard): string | undefined {
-  return FIGHTER_ILLUSTRATION_BY_SLUG[presentationSlug(card.name)];
+  const slug = presentationSlug(card.name);
+  return FIGHTER_ILLUSTRATION_BY_SLUG[slug] ?? EXAMINER_PORTRAITS[slug];
 }
 
 // Location backdrops (app/assets/locations/backdrops/README.md): a dedicated picture of the place, by catalog ID or name.

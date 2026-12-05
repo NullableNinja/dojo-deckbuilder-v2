@@ -80,7 +80,7 @@ type TableProps = {
 
 export const ENGINE_DUEL_STORAGE_KEY = "dojo-deckbuilder-v2:ddb-engine-duel";
 /** A launch can fix the seed, table and difficulty (the Daily Bout, puzzles, Case Files); otherwise the player's settings apply. */
-export type QuickDuelStart = { mode?: SessionMode; fighterId: string; opponentId: string; team?: string[]; opponentTeam?: string[]; seed?: number; table?: TableOptions; difficulty?: string; event?: SessionSetup["event"]; restore?: SavedSession; viewSeat?: number; friends?: FriendMeta; bossProfiles?: string[]; position?: SessionSetup["position"]; opponents?: string[] } | "resume";
+export type QuickDuelStart = { mode?: SessionMode; fighterId: string; opponentId: string; team?: string[]; opponentTeam?: string[]; seed?: number; table?: TableOptions; difficulty?: string; event?: SessionSetup["event"]; restore?: SavedSession; viewSeat?: number; friends?: FriendMeta; bossProfiles?: string[]; position?: SessionSetup["position"]; opponents?: string[]; characterCards?: SessionSetup["characterCards"] } | "resume";
 export type QuickDuelMatProps = Omit<TableProps, "session" | "sessionKey" | "onSave"> & { start: QuickDuelStart; startKey: number; rulesVersion: string; table: TableOptions; difficulty: string };
 
 function readSaved(): SavedSession | null {
@@ -100,7 +100,7 @@ export default function QuickDuelMat({ start, startKey, rulesVersion, table, dif
     }
     const mode = start.mode ?? "quick-duel";
     const rosters = mode === "tag-team" ? [start.team!, start.opponentTeam!] : mode === "dojo-drama" ? [start.team!] : undefined;
-    return new EngineSession({ mode, seed: start.seed ?? newSeed(), fighters: rosters ? rosters.map((roster) => roster[0]) : mode === "standard-clash" && start.opponents?.length ? [start.fighterId, ...start.opponents] : [start.fighterId, start.opponentId], ...(rosters ? { rosters } : {}), humanSeats: [0], rulesVersion, table: start.table ?? table, difficulty: start.difficulty ?? difficulty, ...(start.event ? { event: start.event } : {}), ...(start.bossProfiles ? { bossProfiles: start.bossProfiles } : {}), ...(start.position ? { position: start.position } : {}) });
+    return new EngineSession({ mode, seed: start.seed ?? newSeed(), fighters: rosters ? rosters.map((roster) => roster[0]) : mode === "standard-clash" && start.opponents?.length ? [start.fighterId, ...start.opponents] : [start.fighterId, start.opponentId], ...(rosters ? { rosters } : {}), humanSeats: [0], rulesVersion, table: start.table ?? table, difficulty: start.difficulty ?? difficulty, ...(start.event ? { event: start.event } : {}), ...(start.bossProfiles ? { bossProfiles: start.bossProfiles } : {}), ...(start.position ? { position: start.position } : {}), ...(start.characterCards ? { characterCards: start.characterCards } : {}) });
   });
   useEffect(() => {
     if (!session) { clearSaved(); onExit(); }

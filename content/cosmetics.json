@@ -1,5 +1,5 @@
 {
-  "$comment": "Cosmetics earned on the Clearance Level track (content/packs.json names them by id) on the Kata Problems ladder (kata: problems solved; clean: problems solved first try without a hint) and on the Job Board ledger (contracts: different contracts completed). Presentation only: none changes a rule. Diplomas follow the plan in docs/packs-and-progression-plan.md.",
+  "$comment": "Cosmetics earned on the Clearance Level track (content/packs.json names them by id) on the Kata Problems ladder (kata: problems solved; clean: problems solved first try without a hint) on the Job Board ledger (contracts: different contracts completed) and in The Fundamentals (exams: exams passed). Presentation only: none changes a rule. Diplomas follow the plan in docs/packs-and-progression-plan.md.",
   "version": 1,
   "cardBacks": [
     {
@@ -123,6 +123,11 @@
       "id": "title:the-fixer",
       "name": "The Fixer",
       "contracts": 50
+    },
+    {
+      "id": "title:certified-recruit",
+      "name": "Certified Recruit",
+      "exams": 4
     }
   ],
   "diplomas": [

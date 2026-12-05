@@ -81,6 +81,14 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     order: 57,
   },
   {
+    page: "fundamentals",
+    label: "The Fundamentals",
+    shortLabel: "Exams",
+    description: "Four examiners, from the Dummy to Formless: learn the game by passing their exams.",
+    mobileBottom: false,
+    order: 57.05,
+  },
+  {
     page: "jobs",
     label: "The Job Board",
     shortLabel: "Jobs",
@@ -175,7 +183,7 @@ export type NavigationHub = { id: string; label: string; blurb: string; pages: E
 export const NAVIGATION_HUBS: NavigationHub[] = [
   { id: "today", label: "Today", blurb: "Fresh every day: the same bout and contracts for everyone.", pages: ["daily", "jobs"] },
   { id: "play", label: "Play", blurb: "Every way to fight: modes, the Corporate Ladder, campaigns and friends.", pages: ["playtest", "fieldtest", "cases", "duel"] },
-  { id: "train", label: "Train", blurb: "Learn the mat, then sharpen it with puzzles.", pages: ["quickstart", "kata"] },
+  { id: "train", label: "Train", blurb: "Learn the mat, pass the examiners, sharpen it with puzzles.", pages: ["fundamentals", "quickstart", "kata"] },
   { id: "story", label: "Story", blurb: "The world, and the people in it.", pages: ["story", "personnel"] },
   { id: "collection", label: "Collection", blurb: "Your cards, every card, and the workshop.", pages: ["collection", "cards", "forge"] },
   { id: "rules", label: "Rules", blurb: "The rulebook, rulings and every term.", pages: ["rules", "rulings", "glossary"] },

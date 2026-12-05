@@ -27,6 +27,8 @@ export type LaunchRequest = {
   friends?: FriendMeta;
   /** Start mid-run (a Field Test bout): the run's HP, deck changes, Focus and Equipment (engine/positions.mjs). */
   position?: SessionSetup["position"];
+  /** Fighters not in the catalog (The Fundamentals' examiners), carried in the setup so saves rebuild them. */
+  characterCards?: SessionSetup["characterCards"];
 };
 
 const KEY = "dojo-deckbuilder-v2:paper-fu-launch-v1";

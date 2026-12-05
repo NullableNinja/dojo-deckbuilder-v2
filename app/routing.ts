@@ -21,7 +21,8 @@ export type SitePage =
   | "replay"
   | "search"
   | "daily"
-  | "jobs";
+  | "jobs"
+  | "fundamentals";
 
 export type RulingsTab = "official" | "house";
 
@@ -48,7 +49,8 @@ export type SiteRoute =
   | { page: "replay"; code?: string }
   | { page: "search"; query?: string }
   | { page: "daily" }
-  | { page: "jobs" };
+  | { page: "jobs" }
+  | { page: "fundamentals" };
 
 const SITE_PAGES = new Set<SitePage>([
   "home",
@@ -74,6 +76,7 @@ const SITE_PAGES = new Set<SitePage>([
   "search",
   "daily",
   "jobs",
+  "fundamentals",
 ]);
 
 const listeners = new Set<(route: SiteRoute) => void>();
@@ -164,6 +167,7 @@ export function parseRoute(location: string): SiteRoute {
     case "replay": { const code = nonEmpty(parts.join("/")); return code ? { page: "replay", code } : { page: "replay" }; }
     case "daily": return { page: "daily" };
     case "jobs": return { page: "jobs" };
+    case "fundamentals": return { page: "fundamentals" };
     case "search": {
       const query = nonEmpty(parts.join("/"));
       return query ? { page: "search", query } : { page: "search" };
@@ -202,6 +206,7 @@ export function serializeRoute(route: SiteRoute): string {
     case "replay": return `#replay${route.code ? `/${encodePart(route.code)}` : ""}`;
     case "daily": return "#daily";
     case "jobs": return "#jobs";
+    case "fundamentals": return "#fundamentals";
     case "search": return `#search${route.query ? `/${encodePart(route.query)}` : ""}`;
   }
 }
@@ -303,6 +308,7 @@ export const topLevelRoute = (page: SitePage): SiteRoute => {
     case "replay": return { page: "replay" };
     case "daily": return { page: "daily" };
     case "jobs": return { page: "jobs" };
+    case "fundamentals": return { page: "fundamentals" };
     case "search": return { page: "search" };
   }
 };

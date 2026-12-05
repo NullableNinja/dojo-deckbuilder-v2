@@ -22,6 +22,7 @@ export const MATCH_EVENTS: Record<string, EventSpec> = {
   "field-test": { label: "Corporate Ladder", pays: true },
   weekly: { label: "Quarterly Review", pays: true },
   contract: { label: "Job Board", pays: true },
+  exam: { label: "The Fundamentals", pays: true },
   personnel: { label: "Personnel Files", pays: false },
   kata: { label: "Kata Problems", pays: false },
 };

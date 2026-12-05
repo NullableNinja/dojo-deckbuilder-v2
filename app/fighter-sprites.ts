@@ -8,6 +8,7 @@
 // Missing poses never break anything: a pose falls back to the closest pose the fighter has, then to any sprite
 // the fighter has, then to the fighter's current portrait. A fighter with no sprites looks exactly as before.
 import { fighterIllustrationUrl, presentationSlug, type ArtCard } from "./card-art";
+import { ACTOR_POSES, EXAMINER_ACTORS } from "./examiner-actors";
 
 export const POSES = [
   { id: "ready-stance", name: "Ready Stance", group: "Fight", when: "Idle on the mat" },
@@ -116,6 +117,15 @@ for (const [path, url] of Object.entries(spriteModules)) {
   else if (!pose) entry.unmatched.push(file);
 }
 for (const [slug, poses] of Object.entries(V2_SPRITES)) Object.assign(SPRITES[slug].poses, poses);
+// The Fundamentals' examiners use the Forge actor packs as their sprites (app/examiner-actors.ts).
+const actorModules = import.meta.glob<string>("./assets/forge/actors-runtime/*/*.webp", { eager: true, query: "?url", import: "default" });
+for (const [examinerSlug, actor] of EXAMINER_ACTORS) {
+  const entry = SPRITES[examinerSlug] ??= { poses: {}, unmatched: [] };
+  for (const [path, url] of Object.entries(actorModules)) {
+    const [, folder, file] = path.match(/actors-runtime\/([^/]+)\/([^/]+)\.webp$/) ?? [];
+    if (folder === actor && ACTOR_POSES[file]) entry.poses[ACTOR_POSES[file] as PoseId] = url;
+  }
+}
 
 const slugOf = (card: ArtCard) => presentationSlug(card.name);
 

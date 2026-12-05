@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { matchIdFor } from "./career";
 import { CaseVerdict } from "./case-verdict";
 import { DailyReceipt } from "./daily-bout-ui";
+import { ExamVerdict } from "./exam-verdict";
 import type { EngineGame, SessionSetup } from "./engine-session";
 import { FieldTestVerdict } from "./field-test-verdict";
 import { JobVerdict } from "./job-verdict";
@@ -21,6 +22,7 @@ const VERDICTS: Record<string, (match: Finished) => ReactNode> = {
   story: ({ game, human, id }) => <StoryVerdict game={game} eventId={id} won={game.winner === human} />,
   "field-test": ({ game, setup, human, id }) => <FieldTestVerdict eventId={id} opponentId={setup.fighters[1]} won={game.winner === human} hpAfter={game.players[human].hp} />,
   weekly: ({ game, setup, resultId, id }) => <QuarterlyVerdict week={id} damage={Math.max(0, game.players[1].maxHp - game.players[1].hp)} fighterId={setup.fighters[0]} resultId={resultId} />,
+  exam: ({ game, human, resultId, id }) => <ExamVerdict examinerId={id} won={game.winner === human} resultId={resultId} />,
   contract: ({ game, setup, human, resultId, id }) => <JobVerdict eventId={id} won={game.winner === human} resultId={resultId} fighterId={setup.fighters[0]} />,
 };
 // Kinds whose verdict needs no event id.
