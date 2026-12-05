@@ -114,6 +114,7 @@ const CONDITION_FIELDS = {
   normalReversalAvailable: [],
   priorDistinctAttackZoneCount: ["operator", "value"],
   paidCardsIncludeJunk: ["value"],
+  sourceStrikeHPDamage: ["operator", "value"],
   incomingAttackTargetsSelf: ["target", "value"],
   incomingStrikeWindow: ["value"],
   discardHasType: ["value", "otherThanSource"],
@@ -208,6 +209,8 @@ export function conditionsPass(run, conditions = []) {
       }
       case "handHasType": return host.cards(run.actorId, "hand").some((card) => card.instanceId !== run.sourceId && (condition.value === null || isType(card, condition.value)));
       case "priorDistinctAttackZoneCount": return compare(new Set(host.attackFacts(run.actorId).map((fact) => fact.zone)).size, condition);
+      // "If this strike deals at least N actual HP damage" (the attacker's run, after the strike).
+      case "sourceStrikeHPDamage": return ctx.role === "attacker" && compare(Number(ctx.damage) || 0, condition);
       case "paidCardsIncludeJunk": return (run.bindings?.paid?.[condition.value] ?? []).some((card) => isType(card, "Junk"));
       case "normalReversalAvailable": return host.reversalAvailable(run.actorId);
       case "readyItemCount": return compare(host.readyItems(run.actorId).length, condition);
@@ -394,6 +397,9 @@ const CARD_RESOLVERS = {
 };
 const isCardResolver = (op) => op.action === "inspect" && Boolean(CARD_RESOLVERS[op.options?.resolver]);
 
+/** "Spend N Focus" printed as a negative gain: a payment from Focus already held (never from a later printed gain). */
+const isFocusPayment = (op) => (op.options?.requireAvailable === true && op.options?.isPayment === true) || (op.options?.reason === "cost" && op.options?.requireExisting === true);
+
 /** Allowed option fields per action; a function returns extra reasons for values it cannot run. */
 const ACTION_RULES = {
   applyStatus: (op, reasons) => {
@@ -419,10 +425,10 @@ const ACTION_RULES = {
   draw: (op, reasons) => { const extra = only(op.options, ["actualDraw", "normalReshuffle"]); if (extra.length) reasons.push(`draw option ${extra.join(", ")}`); if (!Number.isInteger(op.amount) || op.amount < 0) reasons.push("draw amount"); if ((op.target ?? "self") !== "self") reasons.push(`draw target ${op.target}`); },
   gainFocus: (op, reasons) => {
     // A negative gain marked as a payment ("spend 1 Focus") needs that Focus available.
-    const extra = only(op.options, ["printed", "requireAvailable", "isPayment"]);
+    const extra = only(op.options, ["printed", "requireAvailable", "isPayment", "reason", "requireExisting", "cannotUseLaterPrintedGain"]);
     if (extra.length) reasons.push(`gainFocus option ${extra.join(", ")}`);
     if (!Number.isInteger(op.amount)) reasons.push("gainFocus amount");
-    if (op.amount < 0 && !(op.options?.requireAvailable === true && op.options?.isPayment === true)) reasons.push("gainFocus negative without payment");
+    if (op.amount < 0 && !isFocusPayment(op)) reasons.push("gainFocus negative without payment");
     if ((op.target ?? "self") !== "self") reasons.push(`gainFocus target ${op.target}`);
   },
   heal: (op, reasons) => { const extra = only(op.options, ["capAtMaxHP", "cappedAtMaxHP", "cannotRevive", "consciousOnly", "maxHP", "nativeEffect", "revive"]); if (op.options?.revive === true) reasons.push("heal revive"); if (extra.length) reasons.push(`heal option ${extra.join(", ")}`); if (!Number.isInteger(op.amount) || op.amount < 0) reasons.push("heal amount"); if ((op.target ?? "self") !== "self") reasons.push(`heal target ${op.target}`); },
@@ -470,7 +476,7 @@ const ACTION_RULES = {
     // As a printed cost ("Destroy this: ..."): from the resolving Reaction (or its equipped slot) to Destroyed.
     const extra = only(op.options, ["afterSourceCardResolution", "origin", "destination", "printedCost"]);
     if (extra.length) reasons.push(`destroySource option ${extra.join(", ")}`);
-    if (op.options?.destination !== undefined && op.options.destination !== "Destroyed") reasons.push(`destroySource destination ${op.options.destination}`);
+    if (op.options?.destination !== undefined && !["Destroyed", "destroyed"].includes(op.options.destination)) reasons.push(`destroySource destination ${op.options.destination}`);
     if (op.options?.origin !== undefined && op.options.origin !== "resolvingReactionOrEquipped") reasons.push(`destroySource origin ${op.options.origin}`);
   },
   inspect: (op, reasons) => {
@@ -619,6 +625,7 @@ const ACTION_RULES = {
       for (const mode of modes) for (const effect of mode.effects ?? []) inspectOp(effect, reasons);
       return;
     }
+    if (op.options?.operation === "nextKataBonus") { if (only(op.options, ["operation", "focus"]).length || !Number.isInteger(op.options.focus)) reasons.push("nextKataBonus shape"); return; }
     if (op.options?.kind === "powerFromPriorZones") { if (only(op.options, ["kind", "max"]).length) reasons.push("powerFromPriorZones shape"); return; }
     if (op.options?.kind === "powerFromPaidWeapon") { if (only(op.options, ["kind", "binding", "cap"]).length) reasons.push("powerFromPaidWeapon shape"); return; }
     if (op.options?.operation === "nextAttackRider") { if (only(op.options, ["operation", "power", "flow", "unlessZone", "anyZoneExceptThis"]).length) reasons.push("nextAttackRider shape"); return; }
@@ -779,7 +786,7 @@ function inspectOp(op, reasons, { cost = false } = {}) {
   const limit = normalizeLimit(op.limit);
   if (typeof limit === "string") reasons.push(limit);
   const itemCost = op.action === "choice" && ["exhaustChosenEquipmentAsCost", "destroyRecordedBlockingDefense"].includes(op.options?.operation);
-  const focusCost = op.action === "gainFocus" && op.amount < 0 && op.options?.isPayment === true;
+  const focusCost = op.action === "gainFocus" && op.amount < 0 && isFocusPayment(op);
   if (cost && !["discard", "exhaustSource", "loseHP", "modifyAttackPower", "destroyJunk", "removeStatus", "bottomDeck", "destroySource"].includes(op.action) && !isCardResolver(op) && !itemCost && !focusCost) reasons.push(`cost ${op.action}`);
   const rule = ACTION_RULES[op.action];
   if (!rule) reasons.push(`action ${op.action}`);
@@ -1133,6 +1140,7 @@ function step(run, task, queue) {
         after([{ t: "op", op: { ...cost, options: { ...cost.options, optional: true }, then: [...[].concat(cost.then ?? []), ...[].concat(op.then ?? [])] } }]);
         break;
       }
+      if (op.options?.operation === "nextKataBonus") { host.nextKataBonus(run, op.options.focus); break; }
       if (op.options?.kind === "powerFromPriorZones") {
         const zones = new Set(host.attackFacts(run.actorId).map((fact) => fact.zone)).size;
         const bonus = Math.min(op.options.max, zones);

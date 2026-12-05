@@ -222,6 +222,21 @@ function zoneBeforeStatus(effects) {
   return [{ ...ask, options: { zones: ask.options.zones, bind } }, ...effects.filter((effect) => effect !== ask).map((effect) => effect.action === "applyStatus" && effect.status === status ? { ...effect, options: { ...(effect.options ?? {}), recordedZone: bind } } : effect)];
 }
 
+/**
+ * Exact printed patterns with no resolver name, each read as plain operations: (op) => rewrite, or null when it is not
+ * that pattern.
+ */
+const PATTERNS = [
+  // "Your next Attack this turn gains Flow" (printed as a Flow with a next-Attack duration): a rider the next Attack takes.
+  (op) => op.action === "grantFlow" && op.duration === "nextAttackThisTurn" && exactly(op.options, { consumeOn: "declaration", normalFlowLimit: true, drawAfterAttackResolve: true })
+    ? { trigger: op.trigger, action: "choice", target: "self", options: { operation: "nextAttackRider", flow: true } } : null,
+  (op) => op.action === "grantFlow" && op.duration === "thisTurn" && exactly(op.options, { nextAttackOnly: true, sharedFlowDrawCap: "player once/turn" })
+    ? { ...(op.trigger ? { trigger: op.trigger } : {}), action: "choice", target: "self", options: { operation: "nextAttackRider", flow: true } } : null,
+  // "Your next Kata this turn grants 2 bonus Focus after it resolves" (does not stack across copies).
+  (op) => op.action === "gainFocus" && op.duration === "thisTurn" && JSON.stringify(op.conditions) === JSON.stringify([{ kind: "nextActualKataPlayedAfterSourceThisTurn" }, { kind: "ownTurn" }])
+    ? { trigger: op.trigger, action: "choice", target: "self", ...(op.limit ? { limit: op.limit } : {}), options: { operation: "nextKataBonus", focus: op.amount } } : null,
+];
+
 /** Labelled options whose one cost is "remove one chosen status" become one option per status that can be removed. */
 function expandChosenStatusCost(option) {
   const [cost] = option.costs ?? [];
@@ -236,7 +251,8 @@ function plainOps(op) {
   if (!op || typeof op !== "object") return [op];
   const name = !Array.isArray(op.options) ? op.options?.resolver ?? op.options?.handler : null;
   const compose = typeof name === "string" ? COMPOSITIONS[name] : null;
-  return [].concat(compose ? compose(op, op.options) || op : op).map(plainOne);
+  const pattern = compose ? null : PATTERNS.map((rewrite) => rewrite(op)).find(Boolean);
+  return [].concat(compose ? compose(op, op.options) || op : pattern ?? op).map(plainOne);
 }
 
 /** One operation with every known composition inside it written out. */

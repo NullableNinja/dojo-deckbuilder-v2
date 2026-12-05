@@ -1396,3 +1396,22 @@ test("Phase 4 wave 27: Overhead Allocation spends 1 or 2 Focus for +1 each; Cast
   assert.ok(lastAttack(game).attack > lastAttack(plain).attack, "earlier zones add Power");
   assert.ok(zones >= 1);
 });
+
+test("Phase 4 wave 28: Pocket Thermos gives 2 bonus Focus to your next Kata this turn, once", () => {
+  const game = newGame(271);
+  const me = toYell(game);
+  play(game, give(game, me.id, "DDB-CON-CORE-044"));
+  assert.ok(game.sp().kataBonus[me.id], "waiting for a Kata");
+  const focus = me.focus;
+  play(game, give(game, me.id, "DDB-STA-CORE-005"));
+  assert.ok(me.focus >= focus + 2, "+2 bonus Focus (plus the Kata's own)");
+  assert.equal(game.sp().kataBonus[me.id], undefined, "used");
+});
+
+test("Phase 4 wave 28: 'no Katas for a while' also stops the starter Katas", () => {
+  const game = newGame(272);
+  const me = toYell(game);
+  game.sp().restrictions.push({ player: me.id, actions: ["playKata"], expires: "thisTurnEnd", release: null, source: "test" });
+  const drill = give(game, me.id, "DDB-STA-CORE-005");
+  assert.ok(!game.getLegalActions(me.id).some((action) => action.cardId === drill.instanceId && action.type === "play-card"), "Breathing Drill cannot be played");
+});

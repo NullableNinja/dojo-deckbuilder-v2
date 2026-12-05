@@ -116,7 +116,7 @@ export class SecondPrintingGame extends Game {
 
   /** Second Printing state, created on first use (the base constructor calls overridden methods before ours runs). */
   sp() {
-    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [], played: {}, hitSinceHide: {}, blockedSinceHide: {}, turnBound: {}, declaredHand: {}, cleansed: {}, discounts: [], blockedAttacks: {}, blockingDefenses: {}, playBonus: {}, deferred: [], guardStamps: [], riders: [] };
+    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [], played: {}, hitSinceHide: {}, blockedSinceHide: {}, turnBound: {}, declaredHand: {}, cleansed: {}, discounts: [], blockedAttacks: {}, blockingDefenses: {}, playBonus: {}, deferred: [], guardStamps: [], riders: [], kataBonus: {} };
   }
 
   get statusRules() { return this.data.secondPrinting.rules; }
@@ -189,7 +189,7 @@ export class SecondPrintingGame extends Game {
     if (!(this.sp().restrictions ?? []).length) return legal;
     return legal.filter((action) => {
       if (action.type === "play-attack" && this.restricted(playerId, "playAttack")) return false;
-      if (action.type === "play-card" && this.restricted(playerId, "playKata") && this.findInstance(this.players[playerId], action.cardId)?.subtype === "Kata") return false;
+      if (action.type === "play-card" && this.restricted(playerId, "playKata") && isKataCard(this.findInstance(this.players[playerId], action.cardId))) return false;
       return true;
     });
   }
@@ -238,6 +238,7 @@ export class SecondPrintingGame extends Game {
     this.sp().hitSinceHide[player.id] = false;
     // "Your next Attack this Yell": unused riders end with the turn.
     this.sp().riders = this.sp().riders.filter((rider) => rider.player !== player.id);
+    delete this.sp().kataBonus[player.id];
     // A strike that never resolved (cancelled) pays nothing: its held effects end with the turn.
     this.sp().deferred = this.sp().deferred.filter((entry) => entry.player !== player.id);
     this.sp().blockedSinceHide[player.id] = false;
@@ -461,6 +462,9 @@ export class SecondPrintingGame extends Game {
   markComboCardPlayed(player, card, zone = "", options = {}) {
     super.markComboCardPlayed(player, card, zone, options);
     if (!options.outsideTurn && player.id === this.activePlayer && this.phase === "Yell") (this.sp().played[player.id] ??= []).push(card);
+    // "Your next Kata this turn grants 2 bonus Focus" (an actual Kata play on its owner's turn, not the card that set it).
+    const kataBonus = this.sp().kataBonus[player.id];
+    if (kataBonus && isKataCard(card) && card.instanceId !== kataBonus.sourceId && !options.outsideTurn && player.id === this.activePlayer) { delete this.sp().kataBonus[player.id]; this.gainFocusFor(player, kataBonus.focus); }
     // "If you play that Kata during that turn, gain 1 extra Focus" (only an actual play on its owner's turn).
     const bonus = this.sp().playBonus[card.instanceId];
     if (bonus && bonus.player === player.id && !options.outsideTurn && player.id === this.activePlayer) { delete this.sp().playBonus[card.instanceId]; this.gainFocusFor(player, bonus.amount); }
@@ -895,6 +899,8 @@ export class SecondPrintingGame extends Game {
         }
       },
       equipment: (id) => seat(id)?.equipment ?? [],
+      /** "Your next Kata this turn grants N bonus Focus" (one at a time: copies do not stack). */
+      nextKataBonus: (run, focus) => { game.sp().kataBonus[run.actorId] = { focus, sourceId: run.sourceId }; },
       focus: (id) => seat(id)?.focus ?? 0,
       spendFocus: (id, amount) => { const player = seat(id); if (!player || player.focus < amount) return false; player.focus -= amount; return true; },
       /** A Weapon's printed Attack Bonus: the amount its program contributes while equipped. */
@@ -1042,6 +1048,9 @@ export class SecondPrintingGame extends Game {
     return failures;
   }
 }
+
+/** A Kata, the starter Katas included (they print subtype "Starter" and a Kata tag). */
+const isKataCard = (card) => Boolean(card) && (card.subtype === "Kata" || card.designType === "Kata" || (card.subtype === "Starter" && Boolean(card.tags?.includes("Kata"))));
 
 /** Statuses that help their fighter: removing one is not "removing a negative status". */
 const POSITIVE_STATUSES = new Set(["Barrier", "Rush Order"]);
