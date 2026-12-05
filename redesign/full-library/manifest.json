@@ -8,20 +8,8 @@
   "designedNonfighters": 605,
   "retainedFighters": 41,
   "remainingDesigns": 0,
-  "readyPngCards": 330,
+  "readyPngCards": 342,
   "pendingIllustrations": [
-    "DDB-DEQ-CORE-013",
-    "DDB-DEQ-CORE-014",
-    "DDB-DEQ-CORE-015",
-    "DDB-DEQ-CORE-016",
-    "DDB-DEQ-CORE-017",
-    "DDB-DEQ-CORE-018",
-    "DDB-DEQ-CORE-019",
-    "DDB-DEQ-CORE-020",
-    "DDB-DEQ-CORE-021",
-    "DDB-DEQ-CORE-022",
-    "DDB-DEQ-CORE-023",
-    "DDB-DEQ-CORE-024",
     "DDB-DEQ-CORE-025",
     "DDB-DEQ-CORE-026",
     "DDB-DEQ-CORE-027",
@@ -375,8 +363,8 @@
       "expected": 49,
       "assetFolder": "defense-equipment",
       "designed": 49,
-      "artReady": 12,
-      "pngReady": 12
+      "artReady": 24,
+      "pngReady": 24
     },
     {
       "sourceCategory": "Gear",
@@ -46775,12 +46763,12 @@
         ],
         "triggerLabel": "SLEEP ON ONE DECISION",
         "limitLabel": "SHARED ONCE / TURN",
-        "artFile": "ddb-deq-core-013__art-v1.png",
+        "artFile": "ddb-deq-core-013__art-v2.png",
         "artBrief": "A soft paper pillow holds one sealed blue guard form inside a single pocket, its folded outer corners forming a modest all-lane protective silhouette. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
-        "artNeedsRevision": true,
-        "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
         "decision": "Save a chosen next-turn option and buy overnight protection with the same card.",
         "weakness": "No Armor while empty; removal sacrifices the saved option and the protection.",
         "ruling": "Capacity one per pillow and one store per turn across copies. The card is unavailable to hand effects. Return at the player's next Initiate even if the wearer is benched. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Quality: Flimsy. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 20, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -46914,7 +46902,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: single soft paper pillow pocket stores one hidden-face blue rectangular form, modest folded protective corners; no added stage or characters.",
+        "artSource": "included image_gen reference-based cast/prop illustration",
+        "artVersion": "ddb-deq-core-013__art-v2.png"
       },
       "originalImage": "app/assets/cards/defense-equipment/ddb-deq-core-013_emotional-support-pillow.webp",
       "originalImageSha256": "56d290ac1dd441b9d155a90f513f3d2fcbc9f1e252c031fcf843469870b38925",
@@ -46922,13 +46915,13 @@
       "newPng": "armor/output/rebuilt/DDB-DEQ-CORE-013__emotional-support-pillow__new.png",
       "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-013__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Armor & Shields",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "05649dcddc358b41eee35ea31e6fa071eb662a41cb8b409705d6acbbb52294ac",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-DEQ-CORE-013.png"
     },
     {
       "index": 286,
@@ -46974,14 +46967,14 @@
         ],
         "triggerLabel": "RUN THE PERSONAL FIRE DRILL",
         "limitLabel": "SHARED ONCE / TURN",
-        "artFile": "ddb-deq-core-014__art-v1.png",
+        "artFile": "ddb-deq-core-014__art-v2.png",
         "artBrief": "Bob pats out two warm rust paper embers on a fire-code padded vest while a spare form feeds a safety tray and two fresh pages wait in order. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [
           "ILL-BOB"
         ],
         "artMode": "scene",
-        "artNeedsRevision": true,
-        "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
         "decision": "Spend a hand card early to cancel future burn ticks and prepare the next draw.",
         "weakness": "The Initiate window cannot undo a preceding Honor tick; Ink Blot remains.",
         "ruling": "The activation is legal without Scorch but still pays the card. Remove the shared Scorch counter with its stacks. Inspection is not draw. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Scorch caps at 3; each application refreshes its shared counter to two future Honor steps. At each, lose 1 direct HP per stack; after the second remove all. Applying it removes Laminate without a tear bonus. Quality: Office Grade. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 10, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -47122,7 +47115,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: exact adult Bob wears padded vest and pats two rust paper embers; one ivory discard payment and two inspected future sheets.",
+        "artSource": "included image_gen reference-based cast/prop illustration",
+        "artVersion": "ddb-deq-core-014__art-v2.png"
       },
       "originalImage": "app/assets/cards/defense-equipment/ddb-deq-core-014_fire-code-padded-vest.webp",
       "originalImageSha256": "92ef0114137f12ebc1b8e8a4c609a01c45d0e7a9471eed90b64adddd6b4ce87a",
@@ -47130,13 +47128,13 @@
       "newPng": "armor/output/rebuilt/DDB-DEQ-CORE-014__fire-code-padded-vest__new.png",
       "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-014__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Armor & Shields",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "b65a93c54ddf5e4fdbcfb738803879ef24eb8597b8e6b66df8977a071c8ad659",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-DEQ-CORE-014.png"
     },
     {
       "index": 287,
@@ -47182,15 +47180,15 @@
         ],
         "triggerLabel": "STAMP THE LOW ROUTE",
         "limitLabel": "SHARED ONCE / TURN",
-        "artFile": "ddb-deq-core-015__art-v1.png",
+        "artFile": "ddb-deq-core-015__art-v2.png",
         "artBrief": "Anonymous folded-paper foot guards stamp a Low route beside the approved training dummy, trailing one clean pale Flow ribbon rather than a second hand of cards. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [
           "ILL-FORM",
           "ILL-DUMMY"
         ],
         "artMode": "instruction",
-        "artNeedsRevision": true,
-        "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
         "decision": "Align a Low Kick with a possible shared Flow draw while retaining Low protection.",
         "weakness": "A different next Attack wastes the permission; an already-used Flow draw gives no new card.",
         "ruling": "Check the actual declared zone and Kick tag. Flow can draw after a Block under its ordinary once-per-turn rule; this creates no second budget. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Quality: Reinforced. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 5, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -47315,7 +47313,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: exact faceless adult form performs one guarded Low Kick at approved square dummy with one pale Flow ribbon; no drawn cards or changed cast identity.",
+        "artSource": "included image_gen reference-based cast/prop illustration",
+        "artVersion": "ddb-deq-core-015__art-v2.png"
       },
       "originalImage": "app/assets/cards/defense-equipment/ddb-deq-core-015_foot-guards.webp",
       "originalImageSha256": "dbb3585bb962d4a27ae3261209573b948539fe65f1e52c9120478660fc1bb760",
@@ -47323,13 +47326,13 @@
       "newPng": "armor/output/rebuilt/DDB-DEQ-CORE-015__foot-guards__new.png",
       "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-015__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Armor & Shields",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "b77858e4ba7d097022c02e78446a90291257fdd9b8cc63ee1ea8baa26ddd6235",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-DEQ-CORE-015.png"
     },
     {
       "index": 288,
@@ -47375,14 +47378,14 @@
         ],
         "triggerLabel": "BRACE BOTH SUPPORTING FORMS",
         "limitLabel": "SHARED ONCE / ROUND",
-        "artFile": "ddb-deq-core-016__art-v1.png",
+        "artFile": "ddb-deq-core-016__art-v2.png",
         "artBrief": "Two anonymous paper forearms brace paired guards behind two distinct blue forms, blunting a narrow practice piercing arrow before it reaches the armor. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [
           "ILL-FORM"
         ],
         "artMode": "instruction",
-        "artNeedsRevision": true,
-        "artStatus": "Existing art reference retained; new depiction brief is pending parent review and actual artwork.",
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
         "decision": "Build a defensive hand to preserve Armor against a piercing attack without discarding it.",
         "weakness": "Needs two distinct hand cards and does nothing to direct Armor-ignore effects or Character DEF bypass.",
         "ruling": "Reveal two physical Defense cards, not two names printed on one. Keep both in hand; they are not played. Reduce only the normal matching-Armor Piercing value. One actual HP loss after all protection, strike caps and Barrier is a Hit; zero is Blocked. Repeated strikes are not extra card plays. A normal Reversal needs a real Defense-card Block and an unused normal allowance; Reversals cannot chain. Return, storage and inspection are not draws or plays. Printed healing is capped at Max HP and never Revives. Limits are player-and-catalog shared across copies and survive moves, replacement and readying. Quality: Reinforced. Hidden condition starts at 100. After each qualifying use fully resolves, subtract 5, then roll d100: break into Scrap if the roll exceeds remaining condition; at 0 break automatically. No visible condition meter. Deduplicate natural wear by item instance and action; never reset condition by moving, readying or equipping. Preserve the physical item instance and its hidden condition through all moves and readies. A positive Weapon ATK or Guard contribution, a positive matching Armor contribution left after bypass, or a committed qualifying activated use causes quality wear. Deduplicate by item instance and actual action, including its repeated strikes and any activation during that same action. Separate preparation and later Attack are separate actions. Finish the entire final-use action and required riders before settling the break into Scrap; no ordinary retrieval reaches Scrap. Exhaustion retains passive stats. Never refresh condition on Equip.",
@@ -47523,7 +47526,12 @@
             "role": "utility"
           }
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: two connected paper forearms in paired guards, ordinary ivory fingers reveal two visibly distinct blue rectangular cards, one blunt paper practice dart held off; no discarded card.",
+        "artSource": "included image_gen reference-based cast/prop illustration",
+        "artVersion": "ddb-deq-core-016__art-v2.png"
       },
       "originalImage": "app/assets/cards/defense-equipment/ddb-deq-core-016_forearm-guards.webp",
       "originalImageSha256": "bf67f8a1dc3309c212f53f127de23599726287345aecd8a6e30e8798d42ed5b3",
@@ -47531,13 +47539,13 @@
       "newPng": "armor/output/rebuilt/DDB-DEQ-CORE-016__forearm-guards__new.png",
       "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-016__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Armor & Shields",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "9f36430113899f2c79c8968b742a1a348bb4333a7e4cf7671ef7cd5ef01c1629",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-DEQ-CORE-016.png"
     },
     {
       "index": 289,
@@ -47562,7 +47570,7 @@
       },
       "card": {
         "id": "PF-E017",
-        "artFile": "ddb-deq-core-017__art-v1.png",
+        "artFile": "ddb-deq-core-017__art-v2.png",
         "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-DEQ-CORE-017",
         "sourceCategory": "Defense Equipment",
@@ -47740,7 +47748,13 @@
         "runtimeNotes": [
           "Named procedures and event windows are explicit implementation specifications, not installed handlers."
         ],
-        "artNeedsRevision": true
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: exact adult Bob, fully clothed, presents absurd padded sports cup with offended dignity and creases one rust grievance sheet.",
+        "artSource": "included image_gen reference-based cast/prop illustration",
+        "artVersion": "ddb-deq-core-017__art-v2.png"
       },
       "originalImage": "app/assets/cards/defense-equipment/ddb-deq-core-017_groin-guard.webp",
       "originalImageSha256": "5b66a8318490eef865703c78d63f12477bf6e9feb45d19a59fd98bd9ebfededa",
@@ -47748,13 +47762,13 @@
       "newPng": "armor/output/rebuilt/DDB-DEQ-CORE-017__groin-guard__new.png",
       "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-017__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Armor & Shields",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "e326c6232f110c4894eecb6cc1d6f40d806cad98da957898e3408e194a5d6816",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-DEQ-CORE-017.png"
     },
     {
       "index": 290,
@@ -47779,7 +47793,7 @@
       },
       "card": {
         "id": "PF-E018",
-        "artFile": "ddb-deq-core-018__art-v1.png",
+        "artFile": "ddb-deq-core-018__art-v2.png",
         "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-DEQ-CORE-018",
         "sourceCategory": "Defense Equipment",
@@ -47987,7 +48001,13 @@
         "runtimeNotes": [
           "Named procedures and event windows are explicit implementation specifications, not installed handlers."
         ],
-        "artNeedsRevision": true
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: whole helmet made from distinct nested miniature helmets; one smaller teal helmet enters one front socket, clear paper/corrugated boundaries.",
+        "artSource": "included image_gen reference-based cast/prop illustration",
+        "artVersion": "ddb-deq-core-018__art-v2.png"
       },
       "originalImage": "app/assets/cards/defense-equipment/ddb-deq-core-018_helmet-made-of-smaller-helmets.webp",
       "originalImageSha256": "b06b44294ce1eab21a9bae7af3aede4170d4f76ebb46819f02d86a2deeaa3789",
@@ -47995,13 +48015,13 @@
       "newPng": "armor/output/rebuilt/DDB-DEQ-CORE-018__helmet-made-of-smaller-helmets__new.png",
       "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-018__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Armor & Shields",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "68b0d09260e2f3be710f2958fbfec7ea3bc9888c9a1bc1897e2643579b74b81a",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-DEQ-CORE-018.png"
     },
     {
       "index": 291,
@@ -48026,7 +48046,7 @@
       },
       "card": {
         "id": "PF-E019",
-        "artFile": "ddb-deq-core-019__art-v1.png",
+        "artFile": "ddb-deq-core-019__art-v2.png",
         "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-DEQ-CORE-019",
         "sourceCategory": "Defense Equipment",
@@ -48256,7 +48276,13 @@
         "runtimeNotes": [
           "Named procedures and event windows are explicit implementation specifications, not installed handlers."
         ],
-        "artNeedsRevision": true
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: exact adult Bob in inflated paper sumo shell with teal release valve, one empty deflated sleeve and connected hand pump; same head/face identity.",
+        "artSource": "included image_gen reference-based cast/prop illustration",
+        "artVersion": "ddb-deq-core-019__art-v2.png"
       },
       "originalImage": "app/assets/cards/defense-equipment/ddb-deq-core-019_inflatable-sumo-suit.webp",
       "originalImageSha256": "e43758a8cb2464e0c2a6b17414e6e80ccfe3b6f22cc126ae98faa901e1e2a2bc",
@@ -48264,13 +48290,13 @@
       "newPng": "armor/output/rebuilt/DDB-DEQ-CORE-019__inflatable-sumo-suit__new.png",
       "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-019__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Armor & Shields",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "35baabb05fa96919edb74b5633b5c6f90ede93fd8ef3d88aa0e687cd548f2fad",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-DEQ-CORE-019.png"
     },
     {
       "index": 292,
@@ -48295,7 +48321,7 @@
       },
       "card": {
         "id": "PF-E020",
-        "artFile": "ddb-deq-core-020__art-v1.png",
+        "artFile": "ddb-deq-core-020__art-v2.png",
         "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-DEQ-CORE-020",
         "sourceCategory": "Defense Equipment",
@@ -48461,7 +48487,13 @@
         "runtimeNotes": [
           "Named procedures and event windows are explicit implementation specifications, not installed handlers."
         ],
-        "artNeedsRevision": true
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: complete folded inspection helmet and magnifying visor enlarge blue Defense shield; one blue inspected card forward to small attached hand tray, rust card stays above deck.",
+        "artSource": "included image_gen reference-based cast/prop illustration",
+        "artVersion": "ddb-deq-core-020__art-v2.png"
       },
       "originalImage": "app/assets/cards/defense-equipment/ddb-deq-core-020_inspection-grade-headgear.webp",
       "originalImageSha256": "d965dd2d32af9c87f80ec6f50e1f89996f4a37016b595853ccf905d645891e92",
@@ -48469,13 +48501,13 @@
       "newPng": "armor/output/rebuilt/DDB-DEQ-CORE-020__inspection-grade-headgear__new.png",
       "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-020__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Armor & Shields",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "e1ca2b1772aa176358f82cacc1cf4a87a59e102b3ad96e6302edc4a148ef2ac1",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-DEQ-CORE-020.png"
     },
     {
       "index": 293,
@@ -48500,7 +48532,7 @@
       },
       "card": {
         "id": "PF-E021",
-        "artFile": "ddb-deq-core-021__art-v1.png",
+        "artFile": "ddb-deq-core-021__art-v2.png",
         "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-DEQ-CORE-021",
         "sourceCategory": "Defense Equipment",
@@ -48628,7 +48660,13 @@
         "runtimeNotes": [
           "Named procedures and event windows are explicit implementation specifications, not installed handlers."
         ],
-        "artNeedsRevision": true
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: same faceless adult paper form in compact kendo guard wearing curved torso plate with visible vulnerable side seam; no Attack played or unrequested face.",
+        "artSource": "included image_gen reference-based cast/prop illustration",
+        "artVersion": "ddb-deq-core-021__art-v2.png"
       },
       "originalImage": "app/assets/cards/defense-equipment/ddb-deq-core-021_kendo-do.webp",
       "originalImageSha256": "c0cd7831d61662bacc40bee60524c7ac9d6bd75f14805cd77f93738450f37e7f",
@@ -48636,13 +48674,13 @@
       "newPng": "armor/output/rebuilt/DDB-DEQ-CORE-021__kendo-do__new.png",
       "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-021__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Armor & Shields",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "1c3e68e03033a8ca4c0d4682c9a18da7fa332e80a371b5572cf9a3bef45d036e",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-DEQ-CORE-021.png"
     },
     {
       "index": 294,
@@ -48667,7 +48705,7 @@
       },
       "card": {
         "id": "PF-E022",
-        "artFile": "ddb-deq-core-022__art-v1.png",
+        "artFile": "ddb-deq-core-022__art-v2.png",
         "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-DEQ-CORE-022",
         "sourceCategory": "Defense Equipment",
@@ -48829,7 +48867,13 @@
         "runtimeNotes": [
           "Named procedures and event windows are explicit implementation specifications, not installed handlers."
         ],
-        "artNeedsRevision": true
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: whole empty kendo grille and one ivory Flow ribbon toward High fist marker; no hidden face or extra card draw, actual light/dark composites clear.",
+        "artSource": "included image_gen reference-based cast/prop illustration",
+        "artVersion": "ddb-deq-core-022__art-v2.png"
       },
       "originalImage": "app/assets/cards/defense-equipment/ddb-deq-core-022_kendo-men.webp",
       "originalImageSha256": "100428c8bccc5c81529b2a310ca90e34e3fd4a021ab22edcd098e880736f7dba",
@@ -48837,13 +48881,13 @@
       "newPng": "armor/output/rebuilt/DDB-DEQ-CORE-022__kendo-men__new.png",
       "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-022__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Armor & Shields",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "6a9438fd73230ba8af5cf953fac9872f76037017aac2dfc0c1c63f9383bc66e1",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-DEQ-CORE-022.png"
     },
     {
       "index": 295,
@@ -48868,7 +48912,7 @@
       },
       "card": {
         "id": "PF-E023",
-        "artFile": "ddb-deq-core-023__art-v1.png",
+        "artFile": "ddb-deq-core-023__art-v2.png",
         "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-DEQ-CORE-023",
         "sourceCategory": "Defense Equipment",
@@ -49075,7 +49119,13 @@
         "runtimeNotes": [
           "Named procedures and event windows are explicit implementation specifications, not installed handlers."
         ],
-        "artNeedsRevision": true
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: exact adult Alice in plausible padded-knee landing after Low Kick at approved square dummy; spent rust Attack below deck and one new ivory draw.",
+        "artSource": "included image_gen reference-based cast/prop illustration",
+        "artVersion": "ddb-deq-core-023__art-v2.png"
       },
       "originalImage": "app/assets/cards/defense-equipment/ddb-deq-core-023_knee-pads.webp",
       "originalImageSha256": "9a1671f3a351b4c3eb45e5fd9df4ce47044e93005d38c85a5233d1d093e437a5",
@@ -49083,13 +49133,13 @@
       "newPng": "armor/output/rebuilt/DDB-DEQ-CORE-023__knee-pads__new.png",
       "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-023__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Armor & Shields",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "097bffb9ed75b00bc4c0bff4025eb365a503666d90784e806e9a5bcca3458faa",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-DEQ-CORE-023.png"
     },
     {
       "index": 296,
@@ -49114,7 +49164,7 @@
       },
       "card": {
         "id": "PF-E024",
-        "artFile": "ddb-deq-core-024__art-v1.png",
+        "artFile": "ddb-deq-core-024__art-v2.png",
         "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-DEQ-CORE-024",
         "sourceCategory": "Defense Equipment",
@@ -49405,7 +49455,13 @@
         "runtimeNotes": [
           "Named procedures and event windows are explicit implementation specifications, not installed handlers."
         ],
-        "artNeedsRevision": true
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artReused": false,
+        "approvedPrototype": false,
+        "artAcceptance": "Pass: exact adult Bob/Alice identities, four connected hands, kote catches ruler-bearing wrist, Bob holds alternate ivory card and Alice pays separate ivory card to discard.",
+        "artSource": "included image_gen reference-based cast/prop illustration",
+        "artVersion": "ddb-deq-core-024__art-v2.png"
       },
       "originalImage": "app/assets/cards/defense-equipment/ddb-deq-core-024_kote.webp",
       "originalImageSha256": "3806a44914c464d2759339e29e0e94f6d40c02bb460d056b0a953021177a4213",
@@ -49413,13 +49469,13 @@
       "newPng": "armor/output/rebuilt/DDB-DEQ-CORE-024__kote__new.png",
       "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-024__comparison.png",
       "retune": null,
-      "artReady": false,
+      "artReady": true,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Armor & Shields",
-      "pngReady": false,
-      "renderFingerprint": null,
+      "pngReady": true,
+      "renderFingerprint": "c557e3627ecc3e2ac662931972f940dee5408b977054a9142d75748903a10009",
       "baselineReady": true,
-      "independentArtwork": null
+      "independentArtwork": "artwork/DDB-DEQ-CORE-024.png"
     },
     {
       "index": 297,

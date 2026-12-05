@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-DEQ-CORE-016",
+  "file": "ddb-deq-core-016__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-e888d357-479d-4c10-aff2-8ee61be86088.png",
+  "prompt": "Use case: precise-object-edit. New Paper-Fu FOREARM GUARDS artwork. Use EXACT TWO connected anonymous ivory paper hands/forearms with rust undersleeve/ivory sleeve from reference, remove pens/ruler/target/tray. Both forearms brace side by side, wearing navy/manila forearm guards. The normal ivory fingers visibly HOLD exactly TWO DIFFERENT flat BLUE rectangular Defense CARDS behind the guards, one card with single center fold and one with an offset clipped paper corner, clearly four card edges and NOT blue gloves. A single narrow blunt rust paper practice DART is stopped before the guards; no armor pierced or skin injury. Requiring two revealed defenses blunts piercing; neither card discarded. No face/full body, extra hands, coins, writing, digits, UI, card frame, room, floor or broad stage. Same angular matte tactile cut-paper/felt, muted palette, heavy localized shadows, whole compact landscape4:3 genuinely transparent-alpha cutout.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-019__art-v2.png"
+  ],
+  "generator": "included image_gen reference-based cast/prop illustration",
+  "inspection": "Pass: two connected paper forearms in paired guards, ordinary ivory fingers reveal two visibly distinct blue rectangular cards, one blunt paper practice dart held off; no discarded card.",
+  "publicationGate": "Raw inspection passed; full alpha/export gate pending"
+}

@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-DEQ-CORE-024",
+  "file": "ddb-deq-core-024__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-c8d6e925-1399-48c9-929f-3c3aca440c6e.png",
+  "prompt": "Use case: identity-preserve. New Paper-Fu KOTE illustration using EXACT adult Bob and Alice identities from reference: same head/body scales, faces, skin/hair, white-and-iris eyes, rust/navy/ivory Bob and ivory/teal/rust Alice costumes, tactile cut-paper/felt and localized heavy shadows. Remove filing armor/forms. Alice wears ONE pair of navy/manila padded kote forearm gloves. Her forward kote catches Bob's ruler-bearing wrist safely ABOVE one small padded manila practice pad. Bob holds ONE navy/brass office ruler in that hand and ONE separate blank ivory card in his OTHER hand, visibly deciding which to relinquish. Alice's other hand has just let ONE plain ivory payment card fall into a SMALL rust discard tray. Four connected natural arms/hands total, safe mild practice contact, no wound. No extra tools, coins, writing/digits, arrows, UI, card frame, room or broad stage. Compact landscape4:3 true transparent alpha, preserve cast faces/adult anatomy carefully.",
+  "references": [
+    "redesign/prototype/art/personnel-file-fortress-review-v1.png"
+  ],
+  "generator": "included image_gen reference-based cast/prop illustration",
+  "inspection": "Pass: exact adult Bob/Alice identities, four connected hands, kote catches ruler-bearing wrist, Bob holds alternate ivory card and Alice pays separate ivory card to discard.",
+  "publicationGate": "Parent raw and actual light/dark inspection passed; ready for Armor export"
+}

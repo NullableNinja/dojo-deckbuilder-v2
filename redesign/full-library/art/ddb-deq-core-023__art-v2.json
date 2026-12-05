@@ -1,0 +1,13 @@
+{
+  "catalogId": "DDB-DEQ-CORE-023",
+  "file": "ddb-deq-core-023__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-36b3c6c5-5be3-4d45-be0c-e4439361573c.png",
+  "prompt": "Use case: identity-preserve. New Paper-Fu KNEE PADS illustration. Image1 locks EXACT lean adult Alice identity/proportions/skin/curly puff/white-and-iris eyes/ivory-teal gi/rust belt; image2 ONLY locks exact approved square paper-faced manila accordion training dummy. Remove water cooler, cups, man, chair and other old props. Alice lands gently on ONE teal padded KNEE after a LOW kick has rebounded harmlessly from dummy's low pad. Both legs and arms connected in a plausible crouched landing, no extra limb, actual stance adult. Beside her ONE spent rust Attack form visibly rolls UNDER an ivory deck, all ivory cards above; exactly ONE fresh ivory card rises from that deck. Blocked kick is recycled, no damage. Exact tactile layered cut paper/felt, muted palette and localized heavy shadows. No coins, letters, digits, arrows, UI, frame, room or broad stage. Full compact landscape4:3 genuine transparent alpha.",
+  "references": [
+    "redesign/full-library/art/ddb-kat-core-006__art-v2.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+  ],
+  "generator": "included image_gen reference-based cast/prop illustration",
+  "inspection": "Pass: exact adult Alice in plausible padded-knee landing after Low Kick at approved square dummy; spent rust Attack below deck and one new ivory draw.",
+  "publicationGate": "Parent raw and actual light/dark inspection passed; ready for Armor export"
+}

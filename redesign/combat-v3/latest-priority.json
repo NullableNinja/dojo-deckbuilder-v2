@@ -1,6 +1,6 @@
 {
   "date": "2026-12-04",
-  "priority": "Resume approved reference-based card artwork, category by category. The user has Claude implementing the redesigned game runtime; keep artwork work separate from engine implementation.",
+  "priority": "Publish completed card work; create exactly25generic prop-only Card Forge images using supplied cast poses, upload all assets to GitHub, then pause all work until the user explicitly resumes.",
   "userApproval": "Assume proposed cards are approved for continued development; provide every card for inspection at least once. Do not stop for per-card approval.",
   "sourceComparison": "Use CURRENT NullableNinja/dojo-deckbuilder main, verified b06fb4f9642b3f551b3084c4b4104911b3d67aed,597v2.3. All597original image Git blobs match local originals. Use direct side-by-side current rules/images, not collapsed historical-only reference. All49new candidates have no original counterpart.",
   "governingCurrentRules": "redesign/comparison/current-main/rules.json",
@@ -28,13 +28,13 @@
     "compiledRedesigns": 5,
     "unsupportedRedesigns": 589,
     "retainedCanonicalRuntimeRecords": 52,
-    "currentIllustrations": 330,
-    "matchingProposedPngs": 330,
+    "currentIllustrations": 342,
+    "matchingProposedPngs": 342,
     "fullDigitalPlaytestReady": false,
     "legacyAdapterMetricsOnly": true,
     "currentRuntimeCoverage": "content/editions/second-printing/coverage.json"
   },
-  "nextPriority": "All69Weapons and first12Armor complete. Continue ArmorCORE013 onward; raw013–030 may already exist, inspect exact provenance before generating.37Armor/316total art jobs remain. Next100-card prompt due384–409.",
+  "nextPriority": "Complete25CardForge props only, publish, then PAUSE. Library has342matched sets;25–30Armor raw saved (027held for literal hand props). Do not resume library art automatically.",
   "previousMechanicsPriority": "Every card must have complete playable wording and coherent mechanics; finish working-game behavior before any further image generation.",
   "artResumeAuthorization": {
     "date": "2026-12-03",
@@ -64,5 +64,14 @@
     "branch": "main",
     "ci": "passed",
     "workflowRun": 47439563294
+  },
+  "libraryArtworkOnHoldForForgeProps": true,
+  "latestUserRequest": {
+    "date": "2026-12-04",
+    "props": 25,
+    "charactersProvided": true,
+    "propsOnly": true,
+    "publishToGitHub": true,
+    "pauseAfterCompletion": true
   }
 }
