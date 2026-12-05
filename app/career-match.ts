@@ -3,9 +3,8 @@
 import { usageKey } from "../engine/card-stamps.mjs";
 import { careerStore, matchIdFor, type CareerStore, type MatchReceipt, type Payroll } from "./career.ts";
 import { playsSecondPrinting, type EngineSession } from "./engine-session.ts";
+import { eventPays } from "./match-events.ts";
 
-/** Special matches that pay Merit even though they are played with the full catalog. */
-const PAYING_EVENTS = new Set(["daily", "orientation", "incident", "case", "story", "field-test", "weekly", "contract"]);
 
 type SeatFacts = { id: number; team?: number | string; isBoss?: boolean };
 type BossFacts = { stageIndex?: number; bossRules?: { stages: { id: string }[] } };
@@ -46,7 +45,7 @@ export function matchReceipt(session: EngineSession, { auto = false }: { auto?: 
     // A table with a card pool is a career table; without one it is Open Dojo (earns nothing).
     // The Daily Bout and Orientation Day use the full catalog (the same table for everyone) and still pay.
     // A table with forged cards (the Card Forge's test bench) never pays: it files as Open Dojo.
-    table: setup.table?.customCards?.length ? "open-dojo" : auto ? "auto-battle" : setup.career || setup.table?.cardPool || PAYING_EVENTS.has(setup.event?.kind ?? "") ? "vs-bots" : "open-dojo",
+    table: setup.table?.customCards?.length ? "open-dojo" : auto ? "auto-battle" : setup.career || setup.table?.cardPool || eventPays(setup.event?.kind) ? "vs-bots" : "open-dojo",
     played: auto ? {} : cardsPlayed(session, humans[0] ?? 0),
     ...(setup.event?.kind ? { event: setup.event.kind } : {}),
     result: won ? "win" : "loss",

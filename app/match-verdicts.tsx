@@ -1,0 +1,35 @@
+// The verdict under a special match's result certificate, by event kind (app/match-events.ts names the kinds).
+// Each entry turns the finished match into its event's own receipt: the Daily Bout's score, a Case File's verdict,
+// a campaign chapter, a Corporate Ladder bout, the Quarterly Review's damage, a Job Board contract.
+import type { ReactNode } from "react";
+import { matchIdFor } from "./career";
+import { CaseVerdict } from "./case-verdict";
+import { DailyReceipt } from "./daily-bout-ui";
+import type { EngineGame, SessionSetup } from "./engine-session";
+import { FieldTestVerdict } from "./field-test-verdict";
+import { JobVerdict } from "./job-verdict";
+import { OrientationDiploma } from "./orientation-coach";
+import { QuarterlyVerdict } from "./quarterly-review-panel";
+import { StoryVerdict } from "./story-runner";
+
+/** What a verdict knows: the finished game, its setup, the human seat and a stable id for this result. */
+type Finished = { game: EngineGame; setup: SessionSetup; human: number; resultId: string; id: string };
+const VERDICTS: Record<string, (match: Finished) => ReactNode> = {
+  daily: ({ game, setup }) => <DailyReceipt game={game} setup={setup} />,
+  orientation: ({ game, human }) => <OrientationDiploma won={game.winner === human} />,
+  case: ({ game, human, id }) => <CaseVerdict game={game} caseId={id} won={game.winner === human} />,
+  story: ({ game, human, id }) => <StoryVerdict game={game} eventId={id} won={game.winner === human} />,
+  "field-test": ({ game, setup, human, id }) => <FieldTestVerdict eventId={id} opponentId={setup.fighters[1]} won={game.winner === human} hpAfter={game.players[human].hp} />,
+  weekly: ({ game, setup, resultId, id }) => <QuarterlyVerdict week={id} damage={Math.max(0, game.players[1].maxHp - game.players[1].hp)} fighterId={setup.fighters[0]} resultId={resultId} />,
+  contract: ({ game, setup, human, resultId, id }) => <JobVerdict eventId={id} won={game.winner === human} resultId={resultId} fighterId={setup.fighters[0]} />,
+};
+// Kinds whose verdict needs no event id.
+const NEEDS_NO_ID = new Set(["daily", "orientation"]);
+
+/** The verdict for a finished special match, or null for an ordinary one. `decisions` makes the result id unique. */
+export function EventVerdict({ game, setup, human, decisions }: { game: EngineGame; setup: SessionSetup; human: number; decisions: number }) {
+  const kind = setup.event?.kind;
+  const verdict = kind ? VERDICTS[kind] : undefined;
+  if (!verdict || (!setup.event?.id && !NEEDS_NO_ID.has(kind!))) return null;
+  return <>{verdict({ game, setup, human, resultId: `${matchIdFor(setup)}:${decisions}`, id: setup.event?.id ?? "" })}</>;
+}

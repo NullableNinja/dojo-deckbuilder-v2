@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import { UnlockReveal, type Unlock } from "./unlock-reveal";
 import { careerStore, economy, walletOf, type Payroll, type PayrollLine } from "./career";
 import { recordSessionResult } from "./career-match";
+import { eventLabel } from "./match-events";
 import type { EngineSession } from "./engine-session";
 import { navigate } from "./routing";
 import { plural, rewardLabel, titleCase } from "./career-labels";
@@ -24,7 +25,9 @@ const BONUS_LABELS: Record<string, (times: number) => string> = {
   "win-against-master-difficulty": () => "Beat a Master opponent",
 };
 
-const EFFORT_NAMES: Record<string, string> = { "tag-team": "Tag Team", "dojo-drama": "Boss Fight", "standard-clash": "Free-for-All", "field-test": "Corporate Ladder", "weekly": "Quarterly Review", "contract": "Job Board" };
+// Effort bonuses are keyed by mode or by event kind (app/match-events.ts names the events).
+const MODE_NAMES: Record<string, string> = { "tag-team": "Tag Team", "dojo-drama": "Boss Fight", "standard-clash": "Free-for-All" };
+const effortName = (key: string) => MODE_NAMES[key] ?? eventLabel(key) ?? titleCase(key);
 
 function lineLabel(line: PayrollLine) {
   if (line.id === "win" || line.id === "loss") {
@@ -39,7 +42,7 @@ function lineLabel(line: PayrollLine) {
   if (line.id === "field-pass") return "Corporate Ladder climbed";
   if (line.id === "field-first-pass") return "First pass with this fighter";
   if (line.id === "extra-opponents") return `Extra opponents ×${line.times ?? 1}`;
-  if (line.id === "effort") return `Effort bonus · ${EFFORT_NAMES[line.multiplier?.key ?? ""] ?? titleCase(line.multiplier?.key ?? "")} ×${line.multiplier?.value ?? 1}`;
+  if (line.id === "effort") return `Effort bonus · ${effortName(line.multiplier?.key ?? "")} ×${line.multiplier?.value ?? 1}`;
   const when = economy.packs.earnRules.bonuses.find((bonus) => bonus.id === line.id)?.when ?? "";
   return BONUS_LABELS[when]?.(line.times ?? 1) ?? titleCase(line.id);
 }

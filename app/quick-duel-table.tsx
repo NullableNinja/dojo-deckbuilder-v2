@@ -22,17 +22,11 @@ import { comboRequirementText } from "./combo-engine.ts";
 import { beltRequirements, beltRoad, promotionThisTurn, stripeStatus, type BeltRequirements, type BeltStop, type StripeStatus } from "./belt-progress.ts";
 import { arenaCardDecor, arenaMomentsFor, type ArenaSeatState } from "./arena-card-fx";
 import { foleyCuesFor } from "./foley-cues";
-import { DailyReceipt } from "./daily-bout-ui";
 import type { FriendMeta } from "./friend-duel";
 import { FaceOff } from "./face-off";
 import { KoComic, koStory } from "./ko-comic";
 import { recordPersonnel } from "./personnel";
 import { banterMode, deliveryNote, useMatchCue, usePostMatchBanter } from "./banter-runtime";
-import { StoryVerdict } from "./story-runner";
-import { FieldTestVerdict } from "./field-test-verdict";
-import { QuarterlyVerdict } from "./quarterly-review-panel";
-import { JobVerdict } from "./job-verdict";
-import { CaseVerdict } from "./case-verdict";
 import { titleName, useEquipped } from "./cosmetics";
 import { careerStore, economy } from "./career";
 import { matchIdFor } from "./career";
@@ -42,7 +36,8 @@ import { CommentaryDesk, CommentaryTranscript } from "./commentary-desk";
 import { IncidentReportPanel } from "./incident-report-ui";
 import { SenseiReviewPanel } from "./sensei-review-ui";
 import { commentaryEnabled } from "./local-toggle";
-import { OrientationCoach, OrientationDiploma, useOrientation } from "./orientation-coach";
+import { OrientationCoach, useOrientation } from "./orientation-coach";
+import { EventVerdict } from "./match-verdicts";
 import { playFoleyCues, setFoleySettings, useFoleySettings } from "./paper-foley";
 import { CardPicture, isDigitalCard, DockButton, useHpTrail, type DeskView, type Vfx, type VfxKind, NativeCardArt, OpponentRing, TargetChips, dockButtons, dockExtras, PHASE_WORD, PREVIEW_ICON, SeatContext, StatGlyph, actionHint, answerHint, bossTitle, cardKind, coachLine, dockLabel, handHeading, healthTier, hpBand, hpMood, hpText, previewClass, previewSentence, primaryAction, useSeats, zoneText, type MatCard } from "./mat-parts";
 import { PhoneDesk, PhoneMat, usePhoneMat, type PhoneDeskProps, type PhoneMatProps } from "./phone-mat";
@@ -419,7 +414,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     </>}
 
     {comicOpen && story && <KoComic game={game} story={story} still={reducedMotion} onDone={() => setComicDone(true)} />}
-    {settled && !resultless && !comicOpen && <ResultCertificate game={game} friendly={friendly} matchId={matchIdFor(session.setup)} mode={banterMode(session.setup.event?.kind)} personnelId={finished ? `${matchIdFor(session.setup)}:${finished.decisions.length}` : ""} report={finished && game.players.length === 2 && session.setup.mode === "quick-duel" ? <><IncidentReportPanel saved={finished} labels={game.players.map((seat) => seat.character.name)} />{!friendly && !session.setup.position && <SenseiReviewPanel saved={finished} />}</> : null} addendum={session.setup.event?.kind === "daily" ? <DailyReceipt game={game} setup={session.setup} /> : orienting ? <OrientationDiploma won={game.winner === HUMAN} /> : session.setup.event?.kind === "case" && session.setup.event.id ? <CaseVerdict game={game} caseId={session.setup.event.id} won={game.winner === HUMAN} /> : session.setup.event?.kind === "story" && session.setup.event.id ? <StoryVerdict game={game} eventId={session.setup.event.id} won={game.winner === HUMAN} /> : session.setup.event?.kind === "field-test" && session.setup.event.id ? <FieldTestVerdict eventId={session.setup.event.id} opponentId={session.setup.fighters[1]} won={game.winner === HUMAN} hpAfter={game.players[HUMAN].hp} /> : session.setup.event?.kind === "weekly" && session.setup.event.id ? <QuarterlyVerdict week={session.setup.event.id} damage={Math.max(0, game.players[1].maxHp - game.players[1].hp)} fighterId={session.setup.fighters[0]} resultId={`${matchIdFor(session.setup)}:${finished?.decisions.length ?? 0}`} /> : session.setup.event?.kind === "contract" && session.setup.event.id ? <JobVerdict eventId={session.setup.event.id} won={game.winner === HUMAN} resultId={`${matchIdFor(session.setup)}:${finished?.decisions.length ?? 0}`} fighterId={session.setup.fighters[0]} /> : null} payroll={<button type="button" className="button ghost result-payroll-reopen" onClick={() => setPayrollOpen(true)}>View this match's payroll</button>} onRematch={onRematch} onExit={onExit} />}
+    {settled && !resultless && !comicOpen && <ResultCertificate game={game} friendly={friendly} matchId={matchIdFor(session.setup)} mode={banterMode(session.setup.event?.kind)} personnelId={finished ? `${matchIdFor(session.setup)}:${finished.decisions.length}` : ""} report={finished && game.players.length === 2 && session.setup.mode === "quick-duel" ? <><IncidentReportPanel saved={finished} labels={game.players.map((seat) => seat.character.name)} />{!friendly && !session.setup.position && <SenseiReviewPanel saved={finished} />}</> : null} addendum={<EventVerdict game={game} setup={session.setup} human={HUMAN} decisions={finished?.decisions.length ?? 0} />} payroll={<button type="button" className="button ghost result-payroll-reopen" onClick={() => setPayrollOpen(true)}>View this match's payroll</button>} onRematch={onRematch} onExit={onExit} />}
     {loadoutSeat !== null && <LoadoutPanel game={game} seat={game.players[loadoutSeat]} title={loadoutSeat === HUMAN ? "You" : "Opponent"} onInspect={(card) => { setLoadoutSeat(null); setInspected(card as MatCard); }} onClose={() => setLoadoutSeat(null)} />}
     {settled && !friendly && !resultless && !comicOpen && <PayrollDialog open={payrollOpen} onClose={() => setPayrollOpen(false)} delay={reducedMotion ? 300 : 1900}><PayrollSlip session={session} motion={motion} startDelay={500} /></PayrollDialog>}
 

@@ -1,0 +1,32 @@
+// Special matches ("events") in one place: a match's setup may carry `event: { kind, id }` (engine-session.ts); the
+// engine never reads it. This registry says, per kind, what the match is called and whether it pays Merit although it
+// is played with the full catalog (the same table for everyone). The verdict shown under each kind's result lives in
+// app/match-verdicts.tsx. Add a new kind here (and a verdict there) instead of wiring it through the mat.
+// Framework-free, so the career code and Node tests read it.
+
+type EventSpec = {
+  /** What the payroll and other labels call it. */
+  label: string;
+  /** Pays as a career match although its table names no card pool. */
+  pays: boolean;
+  /** Story chapters keep their scripts: no generic banter around them. */
+  banter?: "campaign";
+};
+
+export const MATCH_EVENTS: Record<string, EventSpec> = {
+  daily: { label: "Daily Bout", pays: true },
+  orientation: { label: "Orientation Day", pays: true },
+  incident: { label: "Weekly Incident", pays: true },
+  case: { label: "Case Files", pays: true },
+  story: { label: "Campaign chapter", pays: true, banter: "campaign" },
+  "field-test": { label: "Corporate Ladder", pays: true },
+  weekly: { label: "Quarterly Review", pays: true },
+  contract: { label: "Job Board", pays: true },
+  personnel: { label: "Personnel Files", pays: false },
+  kata: { label: "Kata Problems", pays: false },
+};
+
+export const eventPays = (kind: string | undefined) => Boolean(kind && MATCH_EVENTS[kind]?.pays);
+export const eventLabel = (kind: string | undefined) => (kind && MATCH_EVENTS[kind]?.label) || null;
+/** The banter mode around a match: campaign chapters keep their own scripts. */
+export const eventBanterMode = (kind: string | undefined): "campaign" | "match" => kind && MATCH_EVENTS[kind]?.banter === "campaign" ? "campaign" : "match";

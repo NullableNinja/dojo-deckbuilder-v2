@@ -2,6 +2,7 @@
 // knows (the banter memory, the Personnel record, the Living Dojo save, the match's own event log and active time),
 // asks app/banter.ts what to say, and remembers the pick per match so a rerender or reload never re-rolls or replays
 // it. Missing voice files fall back to the legacy lines in content/fighter-voices.json.
+import { eventBanterMode } from "./match-events.ts";
 import { useEffect, useState } from "react";
 import index from "./data/living-dojo/index.json";
 import { faceOff as legacyFaceOff, rivalryFor, voiceLine } from "./fighter-voices.ts";
@@ -43,7 +44,7 @@ function context(matchId: string, mode: string, voices: Record<string, Voice | u
 }
 
 /** Matches run in campaign mode only for story chapters, where scripts take precedence. */
-export const banterMode = (eventKind: string | undefined) => eventKind === "story" ? "campaign" : "match";
+export const banterMode = eventBanterMode;
 
 function useVoices(ids: string[]): Record<string, Voice | undefined> | null | undefined {
   const [voices, setVoices] = useState<Record<string, Voice | undefined> | null | undefined>(undefined);
