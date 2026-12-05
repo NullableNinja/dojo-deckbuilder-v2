@@ -101,6 +101,8 @@ const CONDITION_FIELDS = {
   removedStackCount: ["value", "operator", "amount"],
   canNewlyApplyStatus: ["target", "status", "respectReapplicationLock"],
   snapshotContainsTypes: ["binding", "types"],
+  handEmptyAtDeclaration: [],
+  earlierOwnEffectRemovedNegativeStatusFromSameFighterThisTurn: ["exclude"],
   // Written by the compositions (engine/effect-compositions.mjs), never printed directly.
   equipmentCount: ["target", "operator", "value"],
   handLacksType: ["value"],
@@ -121,6 +123,7 @@ function inspectCondition(condition, reasons) {
   if (condition.target !== undefined && !FIGHTER_TARGETS.has(condition.target)) reasons.push(`condition target ${condition.target}`);
   for (const [field, value] of Object.entries(CONDITION_EXACT[condition.kind] ?? {})) if (condition[field] !== undefined && condition[field] !== value) reasons.push(`condition ${condition.kind} ${field} ${condition[field]}`);
   if (condition.kind === "hasEquipment" && !["Weapon", "Armor", "Gear"].includes(condition.value)) reasons.push(`condition hasEquipment ${condition.value}`);
+  if (condition.kind === "earlierOwnEffectRemovedNegativeStatusFromSameFighterThisTurn" && JSON.stringify(condition.exclude) !== '["expiry","consumption","opponentEffect"]') reasons.push("condition earlierOwnEffectRemovedNegativeStatus exclude");
 }
 
 function compare(actual, condition, fallback = true) {
@@ -184,6 +187,10 @@ export function conditionsPass(run, conditions = []) {
       case "removedStackCount": return compare(run.bindings?.removedCounts?.[condition.value] ?? 0, { operator: condition.operator, value: condition.amount });
       // "Play only if X can be newly applied": none on the fighter now, and nothing (Laminate's lock) would refuse it.
       case "canNewlyApplyStatus": return host.statusStacks(subject, condition.status) === 0 && host.statusApplicable(subject, condition.status);
+      // The hand as the Attack was declared (recorded by the game then), not as it is after the strike.
+      case "handEmptyAtDeclaration": return host.handAtDeclaration(run.actorId) === 0;
+      // "If you removed a negative status from your fighter earlier this turn" (by your own effects).
+      case "earlierOwnEffectRemovedNegativeStatusFromSameFighterThisTurn": return host.cleansedThisTurn(run.actorId);
       case "snapshotContainsTypes": return (condition.types ?? []).every((type) => (run.bindings?.snapshots?.[condition.binding] ?? []).some((card) => isType(card, type)));
       case "statusRemovedByThisSource": return compare(Object.values(run.bindings?.removed ?? {}).some((byStatus) => Object.values(byStatus).some((stacks) => stacks > 0)), condition);
       case "playedPunchKickKataThisYell": {
@@ -561,6 +568,11 @@ const ACTION_RULES = {
       for (const mode of modes) for (const effect of mode.effects ?? []) inspectOp(effect, reasons);
       return;
     }
+    if (op.options?.operation === "exhaustChosenEquipmentAsCost") {
+      const options = op.options;
+      if (only(options, ["operation", "owner", "equipped", "ready", "unbroken", "naturalWear", "type"]).length || options.owner !== "self" || options.equipped !== true || options.ready !== true || options.unbroken !== true || typeof options.naturalWear !== "boolean" || (options.type !== undefined && !["Weapon", "Gear", "Armor"].includes(options.type))) reasons.push("exhaustChosenEquipmentAsCost shape");
+      return;
+    }
     if (op.options?.operation === "topDeckHandAttackAsCost") {
       if (only(op.options, ["operation", "amount"]).length || op.options.amount !== 1) reasons.push("topDeckHandAttackAsCost shape");
       return;
@@ -663,7 +675,8 @@ function inspectOp(op, reasons, { cost = false } = {}) {
   for (const condition of op.conditions ?? []) inspectCondition(condition, reasons);
   const limit = normalizeLimit(op.limit);
   if (typeof limit === "string") reasons.push(limit);
-  if (cost && !["discard", "exhaustSource", "loseHP", "modifyAttackPower", "destroyJunk", "removeStatus", "bottomDeck"].includes(op.action) && !isCardResolver(op)) reasons.push(`cost ${op.action}`);
+  const itemCost = op.action === "choice" && op.options?.operation === "exhaustChosenEquipmentAsCost";
+  if (cost && !["discard", "exhaustSource", "loseHP", "modifyAttackPower", "destroyJunk", "removeStatus", "bottomDeck"].includes(op.action) && !isCardResolver(op) && !itemCost) reasons.push(`cost ${op.action}`);
   const rule = ACTION_RULES[op.action];
   if (!rule) reasons.push(`action ${op.action}`);
   else rule(op, reasons);
@@ -775,6 +788,7 @@ function payable(run, op) {
       if (op.options?.kind === "selectCards") return selectable(run, op.options).length >= Math.max(1, op.options.min ?? 1);
       if (op.options?.kind === "atomicCost") return op.options.costs.every((cost) => cost.action === "discard") ? op.options.costs.every((cost) => payable(run, { ...cost, options: { ...cost.options, excludeSource: true } })) : run.host.hasTempo(run.actorId);
       if (op.options?.operation === "topDeckHandAttackAsCost") return handOfType(run, "Attack").length >= op.options.amount;
+      if (op.options?.operation === "exhaustChosenEquipmentAsCost") return run.host.readyItems(run.actorId, op.options.type).length > 0;
       return false;
     default: return false;
   }
@@ -817,7 +831,7 @@ export function preflightPasses(run, program) {
     if (["discard", "destroyJunk", "bottomDeck", "removeStatus"].includes(op.action) && op.options?.cost === true && op.target !== "source" && !optional) costs.push(op);
     if (op.action === "choice" && op.options?.kind === "selectCards" && op.options.role === "cost" && op.options.mandatory) costs.push(op);
     if (op.action === "choice" && op.options?.kind === "atomicCost" && op.options.mandatory) costs.push(op);
-    if (op.action === "choice" && op.options?.operation === "topDeckHandAttackAsCost") costs.push(op);
+    if (op.action === "choice" && ["topDeckHandAttackAsCost", "exhaustChosenEquipmentAsCost"].includes(op.options?.operation)) costs.push(op);
     // "Play only if ...": the conditional's conditions must hold for the card to be played.
     if (op.action === "conditional" && op.options?.playRequirement) required.push({ conditions: op.conditions });
     // "Apply X" that must be a legal application before the card may be played (Laminate's reapplication lock).
@@ -992,6 +1006,16 @@ function step(run, task, queue) {
         // "You may pay X to Y": the cost is asked with "none" allowed, and Y follows only when it is paid.
         const cost = op.options.cost;
         after([{ t: "op", op: { ...cost, options: { ...cost.options, optional: true }, then: [...[].concat(cost.then ?? []), ...[].concat(op.then ?? [])] } }]);
+        break;
+      }
+      if (op.options?.operation === "exhaustChosenEquipmentAsCost") {
+        const items = host.readyItems(run.actorId, op.options.type);
+        if (!items.length) return null;
+        const answer = items.length === 1 ? [items[0].instanceId] : ask(run, task, { kind: "cards", actorId: run.actorId, prompt: "Exhaust which item?", min: 1, max: 1, cards: items.map((card) => card.instanceId) });
+        if (answer === PENDING) return PENDING;
+        const picked = items.find((card) => [].concat(answer).includes(card.instanceId));
+        if (!picked || !host.exhaustItem(run, picked.instanceId, op.options.naturalWear)) return null;
+        after([].concat(op.then ?? []).map((child) => ({ t: "op", op: child })));
         break;
       }
       if (op.options?.operation === "topDeckHandAttackAsCost") {

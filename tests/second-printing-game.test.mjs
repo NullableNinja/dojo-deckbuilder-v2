@@ -916,3 +916,53 @@ test("Phase 4 wave 13: an item whose use is not open is not asked about (Rope Da
   assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: jab.instanceId }));
   assert.notEqual(game.pendingChoice?.kind, "sp-declare-use");
 });
+
+// ---------- Phase 4 wave 14: hand at declaration, own cleanses this turn, chosen items as costs ----------
+
+test("Phase 4 wave 14: Overtime Open-Palm reads the hand as declared: empty means draw 2 and no more Attacks", () => {
+  const game = newGame(111);
+  const me = toYell(game);
+  me.deck.push(...me.hand.splice(0));
+  attack(game, give(game, me.id, "DDB-ATK-CORE-040"));
+  assert.equal(game.sp().declaredHand[me.id], 0);
+  assert.equal(me.hand.length, 2, "drew 2 after combat");
+  const jab = give(game, me.id, "DDB-STA-CORE-003");
+  assert.ok(!game.getLegalActions(me.id).some((action) => action.type === "play-attack" && action.cardId === jab.instanceId), "no more Attacks this Yell");
+});
+
+test("Phase 4 wave 14: Fruit Cup draws only after your own effect cleared a negative status this turn", () => {
+  const drawn = (cleanseFirst) => {
+    const game = newGame(112);
+    const me = toYell(game);
+    if (cleanseFirst) { game.giveStatus(me, "Paper Cut", 1); play(game, give(game, me.id, "DDB-CON-CORE-047")); }
+    const cup = give(game, me.id, "DDB-CON-CORE-008");
+    const before = me.hand.length;
+    play(game, cup);
+    return me.hand.length - before + 1;
+  };
+  assert.equal(drawn(true), 1);
+  assert.equal(drawn(false), 0);
+});
+
+test("Phase 4 wave 14: Mall Ninja Flying Side Kick exhausts a chosen ready Weapon for +2; Trail Mix needs a ready item", () => {
+  const power = (commit) => {
+    const game = newGame(113);
+    const me = toYell(game);
+    const weapon = equip(game, me.id, "DDB-WPN-CORE-061");
+    const kick = give(game, me.id, "DDB-ATK-CORE-037");
+    assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: kick.instanceId }));
+    answerAll(game, (pending) => pending.kind === "defense" ? "pass" : pending.options.find((option) => (commit ? /Commit/ : /Decline/).test(option.label))?.id);
+    return { attack: lastAttack(game).attack, exhausted: game.equipmentIsExhausted(me, weapon) };
+  };
+  const committed = power(true), kept = power(false);
+  assert.equal(committed.attack - kept.attack, 2);
+  assert.ok(committed.exhausted && !kept.exhausted);
+  const game = newGame(114);
+  const me = toYell(game);
+  const mix = give(game, me.id, "DDB-CON-CORE-010");
+  assert.ok(!game.canPlayCard(me, mix), "no ready item: not playable");
+  equip(game, me.id, "DDB-WPN-CORE-061");
+  assert.ok(game.canPlayCard(me, mix));
+  play(game, mix);
+  assert.equal(game.statusStacks(me, "Barrier"), 2);
+});

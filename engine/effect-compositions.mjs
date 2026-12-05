@@ -72,6 +72,16 @@ const COMPOSITIONS = {
     && { trigger: op.trigger, action: "conditional", ...(op.limit ? { limit: op.limit } : {}),
       conditions: (op.conditions ?? []).map((condition) => condition.kind === "hasEquipment" && condition.amount !== undefined ? { kind: "equipmentCount", target: condition.target, operator: condition.operator ?? ">=", value: condition.amount } : condition),
       then: [{ action: "conditional", conditions: [{ kind: "equipmentCount", target: o.target, operator: ">=", value: o.threshold }], then: [{ action: "gainFocus", target: "self", amount: o.thresholdAmount }], else: [{ action: "gainFocus", target: "self", amount: o.base }] }] },
+  // "If your hand is empty immediately after declaration, draw 2 after combat. If you draw this way, you cannot play
+  // more Attacks this Yell." (Runs after the strike, so the draw is already after combat.)
+  drawThenCloseAttackWindow: (op, o) => exactly(o, { draw: 2, forbid: "AttackCardPlay", until: "thisYellEnd", onlyIfDrewAtLeastOne: true }) && op.action === "inspect" && op.trigger === "afterResolve"
+    && { trigger: op.trigger, action: "conditional", ...(op.limit ? { limit: op.limit } : {}), conditions: op.conditions ?? [], then: [draw(o.draw), { action: "choice", target: "self", options: { kind: "restrictActions", actions: ["playAttack"], expires: "thisTurnEnd" } }] },
+  // "You may exhaust 1 ready equipped Weapon (or Gear) ...": a chosen ready item of yours, exhausted as the cost (a use).
+  chooseOwnReadyEquipment: (op, o) => op.action === "exhaustSource" && op.target === "chosenEquipment" && ["Weapon", "Gear"].includes(o.filter?.type) && exactly(o, { filter: { type: o.filter.type }, qualifyingItemUse: true, dedupWearBy: "itemInstance+action" })
+    && { action: "choice", target: "self", options: { operation: "exhaustChosenEquipmentAsCost", owner: "self", equipped: true, ready: true, unbroken: true, naturalWear: true, type: o.filter.type } },
+  // "If this Blocks and the attacker has Rush Order, you may discard 1 card: remove their Rush Order and gain it yourself."
+  transferRushOrderWithDiscard: (op, o) => exactly(o, { mandatoryExistingOpponentToken: true, discard: 1, target: "opponent", selfRefreshNeverQueuesExtraDraw: true })
+    && choose(op, [{ label: "Discard 1: take their Rush Order", conditions: [{ kind: "hasStatus", target: "opponent", status: "Rush Order" }], costs: [discardFromHand(1)], effects: [{ action: "removeStatus", target: "opponent", status: "Rush Order", amount: "all" }, { action: "applyStatus", target: "self", status: "Rush Order", amount: 1 }] }, decline()]),
   // "If this Blocks, apply Stapled to the attacker. Record High or Low."
   chooseRecordedZoneAndApplyStatus: (op, o) => exactly(o, { status: "Stapled", amount: 1, zones: ["High", "Low"], target: "opponent" })
     && choose(op, o.zones.map((zone) => ({ label: `Staple them ${zone}`, effects: [{ action: "applyStatus", target: "opponent", status: o.status, amount: o.amount, options: { zone } }] }))),

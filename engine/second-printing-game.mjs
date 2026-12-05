@@ -116,7 +116,7 @@ export class SecondPrintingGame extends Game {
 
   /** Second Printing state, created on first use (the base constructor calls overridden methods before ours runs). */
   sp() {
-    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [], played: {}, hitSinceHide: {}, blockedSinceHide: {}, turnBound: {} };
+    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [], played: {}, hitSinceHide: {}, blockedSinceHide: {}, turnBound: {}, declaredHand: {}, cleansed: {} };
   }
 
   get statusRules() { return this.data.secondPrinting.rules; }
@@ -194,6 +194,7 @@ export class SecondPrintingGame extends Game {
   startTurn(player) {
     this.liftRestrictions(player.id, (entry) => entry.expires === "nextOwnInitiate");
     this.sp().played[player.id] = [];
+    this.sp().cleansed = {};
     super.startTurn(player);
     const { extraDraws } = beginTurn(this.sp().ledger, player.id);
     if (extraDraws) { this.draw(player, extraDraws); this.matCue("rush-draw", player.id, "Rush Order"); }
@@ -260,6 +261,8 @@ export class SecondPrintingGame extends Game {
    * fires with the strike, so the player decides it and never has it decided for them mid-strike.
    */
   declareAttack(attacker, defender, card, zone, reversal, strike = {}) {
+    // "Immediately after declaration": the hand without the Attack, as it is declared.
+    this.sp().declaredHand[attacker.id] = attacker.hand.filter((entry) => entry !== card).length;
     const offer = reversal ? null : this.declarationOffers(attacker, defender, card, zone)[0];
     if (offer) return this.offerChoice({ kind: "sp-declare-use", playerId: attacker.id, prompt: `As you declare: use ${offer.name}?`, itemId: offer.instanceId, args: { defenderId: defender.id, cardId: card.instanceId, zone, strike }, options: [{ id: "use", label: `Use ${offer.name}` }, { id: "skip", label: "Not now" }] });
     return super.declareAttack(attacker, defender, card, zone, reversal, strike);
@@ -651,7 +654,12 @@ export class SecondPrintingGame extends Game {
         if (op.options.handler === "paperfu.armorContribution" && defending && op.options.zones.includes(ctx.zone)) { ctx.defenseModifier = (ctx.defenseModifier ?? 0) + op.options.amount; game.markUse(player, card); }
       },
       applyStatus: (run, id, status, amount, options) => game.giveStatus(seat(id), status, amount, { zone: ZONES.includes(options.zone) ? options.zone : null }),
-      removeStatus: (run, id, status, amount) => game.takeStatus(seat(id), status, amount),
+      removeStatus: (run, id, status, amount) => {
+        const before = game.statusStacks(seat(id), status);
+        game.takeStatus(seat(id), status, amount);
+        // Your own effect clearing a negative status from your own fighter ("if you removed a negative status earlier this turn").
+        if (id === run.actorId && before > game.statusStacks(seat(id), status) && !POSITIVE_STATUSES.has(statusName(game.statusRules, status))) game.sp().cleansed[id] = true;
+      },
       draw: (id, amount) => game.draw(seat(id), amount),
       gainFocus: (run, amount, { printed }) => {
         const player = seat(run.actorId);
@@ -731,6 +739,19 @@ export class SecondPrintingGame extends Game {
         }
       },
       equipment: (id) => seat(id)?.equipment ?? [],
+      handAtDeclaration: (id) => game.sp().declaredHand[id] ?? null,
+      cleansedThisTurn: (id) => Boolean(game.sp().cleansed[id]),
+      /** Ready, unbroken equipped items of a type (any type when none is named). */
+      readyItems: (id, type) => (seat(id)?.equipment ?? []).filter((card) => !game.equipmentIsExhausted(seat(id), card) && !game.sp().items[card.instanceId]?.broken && (!type || card.subtype === type || card.designType === type)),
+      /** Exhaust a chosen item as a cost; a "qualifying use" wears it like any use. */
+      exhaustItem: (run, instanceId, wears) => {
+        const player = seat(run.actorId);
+        const card = player.equipment.find((entry) => entry.instanceId === instanceId);
+        if (!card || game.equipmentIsExhausted(player, card)) return false;
+        game.setEquipmentReady(player, card, false);
+        if (wears) game.markUse(player, card);
+        return true;
+      },
       revealHand: (run, ids) => game.emit({ type: "cards-revealed", player: run.actorId, cards: ids.map((id) => game.cardByInstance(run.actorId, id)?.catalogId ?? id), source: run.catalogId }),
       attackFacts: (id) => seat(id)?.comboFacts?.turnAttacks ?? [],
       blocksThisRound: (id) => seat(id)?.comboFacts?.roundBlocks ?? [],
@@ -791,5 +812,8 @@ export class SecondPrintingGame extends Game {
     return failures;
   }
 }
+
+/** Statuses that help their fighter: removing one is not "removing a negative status". */
+const POSITIVE_STATUSES = new Set(["Barrier", "Rush Order"]);
 
 export const createSecondPrintingGame = (base, pack, config = {}) => new SecondPrintingGame(createSecondPrintingData(base, pack), config);

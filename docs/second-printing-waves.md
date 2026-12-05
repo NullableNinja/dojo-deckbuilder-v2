@@ -52,6 +52,9 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   time and before any Reaction ("Use the Rope Dart?" / "Not now"); the answer is kept for when the use fires with the
   strike, so it is never decided for the player mid-strike. Eligibilities: your first Attack this Yell, an Attack
   after another, a Low Attack, a target with Rush Order: 153 cards.
+  Wave 14 (2026-12-05): the hand as an Attack is declared (recorded then), "if your own effect removed a negative
+  status this turn", a chosen ready item exhausted as a cost (a qualifying use where printed), and the Rush Order
+  transfer: 159 cards.
   Every dealt card passes its trial.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock
