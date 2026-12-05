@@ -42,7 +42,7 @@ export default function CasesPage() {
   const [chosen, setChosen] = useState(Math.max(0, firstOpen));
   const closed = CASE_FILES.filter((file) => progress[file.id]?.closed).length;
   return <main className="page-shell shell cases-page" aria-labelledby="cases-title">
-    <header className="replay-hero"><div><span className="eyebrow">Dojo Drama · Boss Blitz campaign</span><h1 id="cases-title">Department Case Files</h1><p>Four cases, every Boss on file. Pick a task force of three and take each ladder from Rival to Final Boss. Close the first three and the original case reopens.</p></div><div className="kata-tally"><b>{closed}</b><span>of {CASE_FILES.length} closed</span></div></header>
+    <header className="page-hero"><div><span className="eyebrow">Dojo Drama · Boss Blitz campaign</span><h1 id="cases-title">Department Case Files</h1><p>Four cases, every Boss on file. Pick a task force of three and take each ladder from Rival to Final Boss. Close the first three and the original case reopens.</p></div><div className="page-hero-tally"><b>{closed}</b><span>of {CASE_FILES.length} closed</span></div></header>
     <ol className="case-folders">{CASE_FILES.map((file, index) => {
       const open = caseOpen(index, progress);
       const entry = progress[file.id];

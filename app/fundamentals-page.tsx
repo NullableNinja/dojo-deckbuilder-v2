@@ -62,13 +62,13 @@ export default function FundamentalsPage() {
   const [fighterId, setFighterId] = useState(() => roster[0]?.catalogId ?? "");
   const done = certified(progress);
   return <main className="page-shell shell fundamentals-page" aria-labelledby="fundamentals-title">
-    <header className="replay-hero">
+    <header className="page-hero">
       <div>
         <span className="eyebrow">Train · the four introductory encounters</span>
         <h1 id="fundamentals-title">{FUNDAMENTALS.title}</h1>
         <p>New recruits start with a patient sack of flour and finish with an examiner who changes the question. Each exam teaches one part of the game; the Kata Problems beside it are good practice but never required. Exams pay Merit like any match, and passing all four earns the title Certified Recruit.</p>
       </div>
-      <div className="kata-tally"><b>{passedCount(progress)}</b><span>of {EXAMINERS.length} exams passed</span></div>
+      <div className="page-hero-tally"><b>{passedCount(progress)}</b><span>of {EXAMINERS.length} exams passed</span></div>
     </header>
     {done && <section className="exam-finale paper-stack" aria-label="Certification"><span className="eyebrow">Certified</span><p>{FUNDAMENTALS.finale.narration}</p><p><b>{FUNDAMENTALS.finale.certification}</b> {FUNDAMENTALS.finale.next}</p></section>}
     <label className="jobs-fighter exam-fighter"><span>Taking the exams as</span>

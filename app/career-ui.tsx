@@ -60,7 +60,7 @@ export function CareerBand({ summary, onGo }: { summary: CareerSummary; onGo: (p
     ? `${summary.tickets} Booster ${summary.tickets === 1 ? "Ticket is" : "Tickets are"} waiting to be opened.`
     : summary.level === 1 && summary.merit === 0 ? "Win or finish a match to start your record." : `${summary.nextLevel ? summary.progress.next! - summary.merit : 0} Merit to Level ${summary.nextLevel?.level ?? summary.level}.`;
   return <section className="shell home-block career-band" aria-labelledby="career-band-title">
-    <header className="home-block-head"><span className="home-block-tab">★</span><div><h2 id="career-band-title">Your dojo record.</h2><p>{headline}</p></div></header>
+    <header className="home-block-head"><span className="home-block-tab" aria-hidden="true" /><div><h2 id="career-band-title">Your dojo record.</h2><p>{headline}</p></div></header>
     <div className="career-band-card">
       <CareerRing fraction={summary.fraction} size={104} stroke={8} className="career-band-ring"><b>{summary.level}</b><small>Level</small></CareerRing>
       <div className="career-band-main">

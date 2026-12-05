@@ -31,7 +31,7 @@ export function BulletinBoard() {
     navigate({ page: "playtest" });
   };
   return <section className="shell bulletin" aria-labelledby="bulletin-title">
-    <header className="bulletin-head"><span className="home-block-tab">★</span><div><h2 id="bulletin-title">Department Bulletin</h2><p>Week of {dayLabel(board.startDay)}. New notices every Monday, the same for every agent.</p></div></header>
+    <header className="bulletin-head"><span className="home-block-tab" aria-hidden="true" /><div><h2 id="bulletin-title">Department Bulletin</h2><p>Week of {dayLabel(board.startDay)}. New notices every Monday, the same for every agent.</p></div></header>
     <div className="bulletin-cork">
       <article className="bulletin-notice bulletin-notice--incident">
         <i className="bulletin-pin" aria-hidden="true" />

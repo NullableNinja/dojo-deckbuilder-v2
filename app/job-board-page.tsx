@@ -104,13 +104,13 @@ export default function JobBoardPage() {
   const fighterId = roster.some((card) => card.catalogId === picked) ? picked : roster[0]?.catalogId ?? "";
   const finished = board.filter((contract) => done.has(contract.id)).length;
   return <main className="page-shell shell jobs-page" aria-labelledby="jobs-title">
-    <header className="replay-hero">
+    <header className="page-hero">
       <div>
         <span className="eyebrow">Posted {LONG_DAY.format(new Date())} · new contracts at midnight</span>
         <h1 id="jobs-title">{BOARD.title}</h1>
         <p>Fighters around the Dojo need a hand. Each contract is a short story that ends in a fight. Win it and the client pays a fee, once per contract each day; the bout pays Merit as a match on top. Busy? Send a crew instead: they handle it on their own for half the fee. Everyone sees the same board today.</p>
       </div>
-      <div className="kata-tally"><b>{finished}</b><span>of {board.length} done today</span></div>
+      <div className="page-hero-tally"><b>{finished}</b><span>of {board.length} done today</span></div>
     </header>
     <JobRecords />
     <label className="jobs-fighter"><span>Taking jobs as</span>

@@ -1,13 +1,5 @@
 /* The Field Test (#fieldtest). Paper-Fu tokens only, so light and dark are both covered. */
 .field-page { padding-bottom: 88px; }
-.field-hero { display: flex; flex-wrap: wrap; gap: 18px 32px; align-items: end; justify-content: space-between; margin-bottom: 22px; }
-.field-hero > div { max-width: 680px; }
-.field-hero h1 { margin: 6px 0 10px; font-family: var(--pf-display); font-size: clamp(30px, 4vw, 44px); line-height: 1.02; }
-.field-hero p { margin: 0; color: var(--pf-muted); line-height: 1.55; }
-.field-best { display: flex; gap: 10px; margin: 0; }
-.field-best > div { min-width: 92px; padding: 10px 12px; background: var(--pf-surface-raised); border: 1px solid var(--pf-line); border-radius: var(--pf-radius-small); box-shadow: var(--pf-shadow-paper); }
-.field-best dt { color: var(--pf-muted); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-.field-best dd { margin: 4px 0 0; font-family: var(--pf-display); font-size: 24px; }
 
 .field-pick h2 { font-family: var(--pf-display); }
 .field-pick ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }

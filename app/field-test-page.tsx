@@ -255,13 +255,13 @@ export function FieldTestPage() {
   };
 
   return <main className="page-shell shell field-page" aria-labelledby="field-title">
-    <header className="field-hero">
+    <header className="page-hero">
       <div>
         <span className="eyebrow">Department of Competitive Safety · probation exercise</span>
         <h1 id="field-title">The Corporate Ladder</h1>
-        <p>Climb seven floors of office trouble, one stop at a time. Auto-battle a bout or fight it yourself; between bouts, pick finds, raid the Supply Closet, pay HP at vending machines and talk your way through Office Incidents. Elites drop Locker Keys. Your HP and deck carry, each new floor starts fresh, and one Spare Uniform buys a second chance. Every bout counts for your fighter's Personnel File, and every run pays a commendation.</p>
+        <p>Climb seven floors of office trouble, one stop at a time: fight or auto-battle each bout, pick finds between them, and beat each floor's boss. Your HP and deck carry; one Spare Uniform buys a second chance. Every run pays a commendation.</p>
       </div>
-      <dl className="field-best"><div><dt>Furthest floor</dt><dd>{saved.best.floors}/{FLOORS.length}</dd></div><div><dt>Most bouts won</dt><dd>{saved.best.wins}</dd></div><div><dt>Runs passed</dt><dd>{saved.best.runsWon}</dd></div></dl>
+      <dl className="page-hero-tally"><div><dt>Furthest floor</dt><dd>{saved.best.floors}/{FLOORS.length}</dd></div><div><dt>Most bouts won</dt><dd>{saved.best.wins}</dd></div><div><dt>Runs passed</dt><dd>{saved.best.runsWon}</dd></div></dl>
     </header>
 
     <QuarterlyReview />

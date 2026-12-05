@@ -161,7 +161,7 @@ export default function ReplayPage({ code }: { code?: string }) {
     return () => { live = false; };
   }, [code]);
   return <main className="page-shell shell replay-page" aria-labelledby="replay-title">
-    <header className="replay-hero"><div><span className="eyebrow">Department film room</span><h1 id="replay-title">Instant Replay</h1><p>Every match is its setup plus its moves, so the engine can play any of them back exactly. Scrub, step, or let it run with the commentary.</p></div>{code && <button type="button" className="button ghost" onClick={() => navigate({ page: "replay" })}>All replays</button>}</header>
+    <header className="page-hero"><div><span className="eyebrow">Department film room</span><h1 id="replay-title">Instant Replay</h1><p>Every match is its setup plus its moves, so the engine can play any of them back exactly. Scrub, step, or let it run with the commentary.</p></div>{code && <button type="button" className="button ghost" onClick={() => navigate({ page: "replay" })}>All replays</button>}</header>
     {saved === "loading" && <p className="replay-quiet">Unsealing the evidence…</p>}
     {saved === "invalid" && <p className="replay-error">That replay code could not be read. It may be cut short, or from a different version of the rules.</p>}
     {saved && typeof saved === "object" && <Viewer saved={saved} code={code ?? null} />}

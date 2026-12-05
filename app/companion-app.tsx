@@ -15,7 +15,6 @@ import indexPlayArtUrl from "./assets/fighters/karatesaurus/portrait.webp";
 import starterJabArtUrl from "./assets/cards/starters/ddb-sta-core-003_basic-jab.webp";
 import highGuardArtUrl from "./assets/cards/starters/ddb-sta-core-009_high-guard.webp";
 import cardsJson from "./data/cards.json";
-import { FieldTestBand } from "./field-test-band";
 import { CANONICAL_RULES, COMBAT_FORMULA_TEXT, COMBAT_SEQUENCE, COMBAT_XP_RULE, DEFENSE_WITHOUT_CARD_RULE, GAME_MODES as CANONICAL_GAME_MODES, HAND_SIZE, PHASES as CANONICAL_PHASES, PHASE_DETAILS as CANONICAL_PHASE_DETAILS, ROUND_STRUCTURE_SUMMARY, RULE_PRIORITY, SETUP_STEPS, STARTER_CARDS as CANONICAL_STARTER_CARDS, STARTER_EXAMPLES, TABLE_JUDGE_STEPS } from "./canonical-presentation";
 import { PAPER_FU_TOAST_EVENT, type PaperFuToastDetail } from "./paper-fu-events";
 import { paperScrollBehavior, ToastContext, usePaperToast, type ToastInput, type ToastKind } from "./paper-toast-context";
@@ -429,22 +428,20 @@ function HomeView({ goTo, displayName, avatar }: { goTo: (view: ViewId) => void;
 
     <TodayChecklist />
 
-    <FieldTestBand fighterName={(id) => (cardData.cards.find((card) => card.catalogId === id)?.name ?? "Your agent").split(",")[0]} />
-
     <BulletinBoard />
+
+    {careerSummary && <CareerBand summary={careerSummary} onGo={(page) => goTo(page)} />}
 
     {/* 2. Formats. */}
     <section className="shell home-block" aria-labelledby="formats-title">
-      <header className="home-block-head"><span className="home-block-tab">01</span><div><h2 id="formats-title">Four ways to start trouble.</h2><p>All four formats are playable right now: Quick Duel, Tag Team, Standard Clash and Boss Blitz.</p></div></header>
-      <div className="home-mode-board">{CANONICAL_GAME_MODES.map((mode) => { const isLive = modeMetaFor(mode.id).live; return <ModeCard key={mode.id} mode={mode} action={isLive ? "Play it now" : "Read the brief"} onSelect={() => goTo(isLive ? "playtest" : "quickstart")} />; })}</div>
+      <header className="home-block-head"><span className="home-block-tab" aria-hidden="true" /><div><h2 id="formats-title">Four ways to start trouble.</h2><p>All four formats are playable right now: Quick Duel, Tag Team, Free-for-All and Boss Fight.</p></div></header>
+      <div className="home-mode-board">{[...CANONICAL_GAME_MODES].sort((a, b) => modeMetaFor(a.id).number.localeCompare(modeMetaFor(b.id).number)).map((mode) => { const isLive = modeMetaFor(mode.id).live; return <ModeCard key={mode.id} mode={mode} action={isLive ? "Play it now" : "Read the brief"} onSelect={() => goTo(isLive ? "playtest" : "quickstart")} />; })}</div>
     </section>
-
-    {careerSummary && <CareerBand summary={careerSummary} onGo={(page) => goTo(page)} />}
 
     {/* 3. One round, as five yells. */}
     <section className="hiyah" aria-labelledby="hiyah-title">
       <div className="shell">
-        <header className="home-block-head home-block-head--inverse"><span className="home-block-tab">02</span><div><h2 id="hiyah-title">Every round is five yells.</h2><p>Tap a letter. That's the whole turn order.</p></div></header>
+        <header className="home-block-head home-block-head--inverse"><span className="home-block-tab" aria-hidden="true" /><div><h2 id="hiyah-title">Every round is five yells.</h2><p>Tap a letter. That's the whole turn order.</p></div></header>
         <div className="hiyah-letters" role="tablist" aria-label="Round phases">{CANONICAL_PHASES.map((entry, index) => <button key={`${entry.name}-${index}`} type="button" role="tab" id={`hiyah-tab-${index}`} aria-selected={index === phaseIndex} aria-controls="hiyah-panel" tabIndex={index === phaseIndex ? 0 : -1} className={index === phaseIndex ? "is-active" : ""} onClick={() => setPhaseIndex(index)} onKeyDown={movePhase}><b>{entry.letter}</b><span>{entry.name}</span></button>)}</div>
         <div className="hiyah-panel" id="hiyah-panel" role="tabpanel" aria-labelledby={`hiyah-tab-${phaseIndex}`} key={phaseIndex}><span>Phase {phaseIndex + 1} of {CANONICAL_PHASES.length}</span><h3>{phase.name}</h3><p>{phase.text}</p><button type="button" className="text-link light" onClick={() => goTo("quickstart")}>Learn the full round →</button></div>
       </div>
@@ -454,7 +451,7 @@ function HomeView({ goTo, displayName, avatar }: { goTo: (view: ViewId) => void;
     <section className="shell home-block cotd" aria-labelledby="cotd-title">
       <div className="cotd-card"><button type="button" className="cotd-print" key={featuredCard.catalogId} data-card-motion="fold-in" onClick={() => navigate({ page: "cards", cardId: featuredCard.catalogId })} aria-label={`Open ${featuredCard.name} in the Card Library`}><img src={cardImageUrl(featuredCard)} alt="" decoding="async" /></button><span className="cotd-pin" aria-hidden="true" /></div>
       <div className="cotd-copy">
-        <span className="home-block-tab">03</span>
+        <span className="home-block-tab" aria-hidden="true" />
         <h2 id="cotd-title">Card of the day: <em>{featuredCard.name}</em></h2>
         <p>{featuredCard.flavorText || featuredCard.rulesText || "Filed, stamped and ready for the mat."}</p>
         <dl><div><dt>Type</dt><dd>{featuredCard.cardType}{featuredCard.subtype ? ` · ${featuredCard.subtype}` : ""}</dd></div><div><dt>Filing</dt><dd>{featuredCard.catalogId}</dd></div></dl>
@@ -465,7 +462,7 @@ function HomeView({ goTo, displayName, avatar }: { goTo: (view: ViewId) => void;
 
     {/* 5. The roster wall. */}
     <section className="roster-wall" aria-labelledby="roster-title">
-      <div className="shell"><header className="home-block-head"><span className="home-block-tab">04</span><div><h2 id="roster-title">The whole delegation.</h2><p>{HOME_FIGHTERS.length} fighters. Zero normal entrances. Pick one to read their card.</p></div></header></div>
+      <div className="shell"><header className="home-block-head"><span className="home-block-tab" aria-hidden="true" /><div><h2 id="roster-title">The whole delegation.</h2><p>{HOME_FIGHTERS.length} fighters. Zero normal entrances. Pick one to read their card.</p></div></header></div>
       <ul className="roster-shelf">{HOME_FIGHTERS.map((fighter) => <li key={fighter.card.catalogId}><button type="button" onClick={() => navigate({ page: "cards", cardId: fighter.card.catalogId })} aria-label={`${fighter.card.name}: open fighter card`}><img src={fighter.art} alt="" loading="lazy" decoding="async" /><span>{fighter.card.name}</span></button></li>)}</ul>
     </section>
 

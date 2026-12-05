@@ -112,10 +112,12 @@ export function CardForgePage({ code }: { code?: string }) {
   const offered = effectsFor(design.kind);
   const full = design.effects.length >= FORGE_MENU.maxEffects;
   return <main className="page-shell shell forge-page" aria-labelledby="forge-title">
-    <header className="forge-hero">
-      <span className="eyebrow">Department of Creative Requisitions</span>
-      <h1 id="forge-title">Card Forge</h1>
-      <p>Build a card from the Forge's menu and it really plays: an Attack, a Defense or a Kata, with up to two effects (status effects too), and the Forge sets a fair Focus cost and writes the rules. Stage the art from the cast and the props: drag, resize, flip and pose them. Test it on the mat, keep it in your binder or share it. Forged cards are unofficial and just for fun: they say so on their face, and forged matches pay no Merit. They may join friendly matches when true online play arrives.</p>
+    <header className="page-hero">
+      <div>
+        <span className="eyebrow">Department of Creative Requisitions</span>
+        <h1 id="forge-title">Card Forge</h1>
+        <p>Build a card from the Forge's menu and it really plays: pick an Attack, a Defense or a Kata, add up to two effects, and the Forge sets a fair Focus cost and writes the rules. Stage the art, test it on the mat, keep it in your binder or share it. Forged cards are unofficial and pay no Merit.</p>
+      </div>
     </header>
     <div className="forge-desk">
       <form className="forge-form paper-stack" onSubmit={(event) => { event.preventDefault(); save(); }}>
