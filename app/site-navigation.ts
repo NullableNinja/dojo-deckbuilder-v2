@@ -89,6 +89,14 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     order: 57.05,
   },
   {
+    page: "review",
+    label: "The Quarterly Review",
+    shortLabel: "Review",
+    description: "The weekly boss: deal as much damage as you can before you go down.",
+    mobileBottom: false,
+    order: 57.15,
+  },
+  {
     page: "jobs",
     label: "The Job Board",
     shortLabel: "Jobs",
@@ -181,7 +189,7 @@ export const MOBILE_BOTTOM_NAVIGATION = SITE_NAVIGATION.filter((item) => item.mo
  */
 export type NavigationHub = { id: string; label: string; blurb: string; pages: Exclude<SitePage, "search">[] };
 export const NAVIGATION_HUBS: NavigationHub[] = [
-  { id: "today", label: "Today", blurb: "Fresh every day: the same bout and contracts for everyone.", pages: ["daily", "jobs"] },
+  { id: "today", label: "Today", blurb: "Fresh every day and every week: the same bout, contracts and boss for everyone.", pages: ["daily", "jobs", "review"] },
   { id: "play", label: "Play", blurb: "Every way to fight: modes, the Corporate Ladder, campaigns and friends.", pages: ["playtest", "fieldtest", "cases", "duel"] },
   { id: "train", label: "Train", blurb: "Learn the mat, pass the examiners, sharpen it with puzzles.", pages: ["fundamentals", "quickstart", "kata"] },
   { id: "story", label: "Story", blurb: "The world, and the people in it.", pages: ["story", "personnel"] },

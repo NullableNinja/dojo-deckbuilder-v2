@@ -1,4 +1,4 @@
-// The Quarterly Review on the Corporate Ladder page: this week's Regional Manager, your best damage, the week's
+// The Quarterly Review page (#review): this week's Regional Manager, your best damage, the week's
 // milestones, today's attempts and the button that starts one. And its verdict under a finished attempt's result.
 import { useMemo, useState } from "react";
 import cardsJson from "./data/cards.json";
@@ -57,7 +57,7 @@ export function QuarterlyReview() {
     <div className="qr-boss" aria-hidden="true"><img src={portrait(boss)} alt="" {...facingProps(portrait(boss))} /></div>
     <div className="qr-body">
       <span className="eyebrow">Weekly boss · {week.replace("-W", ", week ")}</span>
-      <h2 id="qr-title">{REVIEW.title}: {REVIEW.bossTitle} {shortName(boss)}</h2>
+      <h2 id="qr-title">{REVIEW.bossTitle}: {shortName(boss)}</h2>
       <p className="qr-briefing">{review.briefing}</p>
       <p className="qr-facts">{REVIEW.bossHp} HP · {REVIEW.difficulty} difficulty · carries {BY_ID.get(review.equipment)?.name ?? "something heavy"} · score: the damage you deal before you go down</p>
       <Milestones week={week} best={record.best} />
@@ -97,6 +97,6 @@ export function QuarterlyVerdict({ week, damage, fighterId, resultId }: { week: 
     <span className="eyebrow">{REVIEW.title}</span>
     <p><b>{damage} damage</b> to the {REVIEW.bossTitle}. {improved ? (previous ? `A new best this week (up from ${previous}).` : "Your first score this week.") : `Your best this week is still ${best}.`}</p>
     {payroll?.eligible ? <PayrollReceipt payroll={payroll} startDelay={200} /> : null}
-    <button type="button" className="button primary" onClick={() => navigate({ page: "fieldtest" })}>Back to the review <span aria-hidden="true">→</span></button>
+    <button type="button" className="button primary" onClick={() => navigate({ page: "review" })}>Back to the review <span aria-hidden="true">→</span></button>
   </section>;
 }

@@ -22,7 +22,8 @@ export type SitePage =
   | "search"
   | "daily"
   | "jobs"
-  | "fundamentals";
+  | "fundamentals"
+  | "review";
 
 export type RulingsTab = "official" | "house";
 
@@ -50,7 +51,8 @@ export type SiteRoute =
   | { page: "search"; query?: string }
   | { page: "daily" }
   | { page: "jobs" }
-  | { page: "fundamentals" };
+  | { page: "fundamentals" }
+  | { page: "review" };
 
 const SITE_PAGES = new Set<SitePage>([
   "home",
@@ -77,6 +79,7 @@ const SITE_PAGES = new Set<SitePage>([
   "daily",
   "jobs",
   "fundamentals",
+  "review",
 ]);
 
 const listeners = new Set<(route: SiteRoute) => void>();
@@ -168,6 +171,7 @@ export function parseRoute(location: string): SiteRoute {
     case "daily": return { page: "daily" };
     case "jobs": return { page: "jobs" };
     case "fundamentals": return { page: "fundamentals" };
+    case "review": return { page: "review" };
     case "search": {
       const query = nonEmpty(parts.join("/"));
       return query ? { page: "search", query } : { page: "search" };
@@ -207,6 +211,7 @@ export function serializeRoute(route: SiteRoute): string {
     case "daily": return "#daily";
     case "jobs": return "#jobs";
     case "fundamentals": return "#fundamentals";
+    case "review": return "#review";
     case "search": return `#search${route.query ? `/${encodePart(route.query)}` : ""}`;
   }
 }
@@ -309,6 +314,7 @@ export const topLevelRoute = (page: SitePage): SiteRoute => {
     case "daily": return { page: "daily" };
     case "jobs": return { page: "jobs" };
     case "fundamentals": return { page: "fundamentals" };
+    case "review": return { page: "review" };
     case "search": return { page: "search" };
   }
 };

@@ -1,7 +1,7 @@
 /* The Field Test (#fieldtest). Paper-Fu tokens only, so light and dark are both covered. */
 .field-page { padding-bottom: 88px; }
 
-.field-pick h2 { font-family: var(--pf-display); }
+.field-pick h2 { margin: 26px 0 12px; font: 400 clamp(24px, 3vw, 34px)/1 var(--pf-display); text-transform: uppercase; }
 .field-pick ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
 .field-pick button { display: grid; gap: 4px; justify-items: center; width: 100%; min-height: 44px; padding: 10px 8px 12px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1px solid var(--pf-line); border-radius: var(--pf-radius); box-shadow: var(--pf-shadow-paper); cursor: pointer; font: inherit; text-align: center; transition: transform .15s ease; }
 .field-pick button:hover { transform: translateY(-3px); }
