@@ -225,6 +225,16 @@
             "firstPassWithFighter": { "$ref": "#/$defs/fieldTestGrant" }
           }
         },
+        "jobBoard": {
+          "type": "object",
+          "description": "The Job Board's contract fees by tier, paid once per contract per day (engine/collection.mjs applyJobBoard).",
+          "required": ["summary", "fees"],
+          "additionalProperties": false,
+          "properties": {
+            "summary": { "type": "string" },
+            "fees": { "type": "object", "additionalProperties": { "type": "object", "additionalProperties": false, "properties": { "merit": { "type": "integer", "minimum": 0 }, "booster-ticket": { "type": "integer", "minimum": 0 }, "ticket-stub": { "type": "integer", "minimum": 0 } } } }
+          }
+        },
         "weeklyBoss": {
           "type": "object",
           "description": "The Quarterly Review's weekly damage milestones (engine/collection.mjs applyWeeklyBoss).",

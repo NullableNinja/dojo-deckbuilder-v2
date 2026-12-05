@@ -311,6 +311,14 @@
       "firstPassWithFighter": { "merit": 60, "booster-ticket": 1 },
       "ticketsNeedFoughtShare": 0.5
     },
+    "jobBoard": {
+      "summary": "The Job Board: a contract you win pays its tier's fee once per contract per day. The bout itself is paid as a match on top.",
+      "fees": {
+        "routine": { "merit": 40 },
+        "standard": { "merit": 70 },
+        "hazardous": { "merit": 110, "ticket-stub": 1 }
+      }
+    },
     "weeklyBoss": {
       "summary": "The Quarterly Review: each week's damage milestones pay once, the first time your damage that week reaches them. The bout itself is paid as a match on top.",
       "milestones": [

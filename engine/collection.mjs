@@ -487,6 +487,34 @@ export function createEconomy(packs, cards, stamps = null) {
     };
   }
 
+  /**
+   * The Job Board (packs.json earnRules.jobBoard): a contract won pays its tier's fee once per contract per day, as the
+   * receipt `contract:<day>:<contractId>`. The bout itself is paid as a match on top.
+   */
+  function applyJobBoard(state, { day, contractId, tier, at = null }) {
+    const level = levelFor(state.merit);
+    const none = (reason) => ({ state, payroll: { eligible: false, reason, lines: [], merit: 0, tickets: 0, stubs: 0, levelBefore: level, levelAfter: level, levels: [], stubsExchanged: 0, ticketsConverted: 0, meritFromTickets: 0, unlocked: { characters: [], bosses: [] } } });
+    if (unlockEverything) return none("unlock-everything");
+    const fee = earn.jobBoard?.fees?.[tier];
+    if (!fee) return none("no-fee");
+    const receiptId = `contract:${day}:${contractId}`;
+    if (state.receipts.some((entry) => entry.matchId === receiptId)) return none("already-paid");
+    const line = { id: "contract-fee", merit: fee.merit ?? 0, tickets: fee[TICKET] ?? 0, stubs: fee[STUB] ?? 0, tier };
+    const before = unlockedRoster(state);
+    const settled = settle({
+      ...state,
+      merit: state.merit + line.merit,
+      wallet: addWallet(addWallet(state.wallet, TICKET, line.tickets), STUB, line.stubs),
+      receipts: [...state.receipts, { matchId: receiptId, mode: "job-board", result: "win", merit: line.merit, tickets: line.tickets, stubs: line.stubs, at }].slice(-100),
+    });
+    const after = unlockedRoster(settled.state);
+    const fresh = (key) => [...after[key]].filter((id) => !before[key].has(id));
+    return {
+      state: settled.state,
+      payroll: { eligible: true, reason: null, stamps: [], lines: [line], merit: line.merit, tickets: line.tickets, stubs: line.stubs, levelBefore: level, levelAfter: levelFor(settled.state.merit), levels: settled.report.levels, stubsExchanged: settled.report.stubsExchanged, ticketsConverted: settled.report.ticketsConverted, meritFromTickets: settled.report.meritFromTickets, unlocked: { characters: fresh("characters"), bosses: fresh("bosses") } },
+    };
+  }
+
   // ---- Tables -------------------------------------------------------------------------------
   /** What one profile brings to a table: its owned collectible cards and unlocked Boss Profiles. */
   function manifest(state) {
@@ -569,7 +597,7 @@ export function createEconomy(packs, cards, stamps = null) {
   return {
     packs, unlockEverything, cardsPerPack, boosters, kits, everyProfile, levels,
     stampLadder: ladder, levelFor, levelProgress, diplomaFor, pendingKitChoices, ownedCards, seriesStatus, unlockedRoster, unlockSource,
-    collectionComplete, foilRules, ownedFoils, foilsComplete, foilReprintBlocker, openFoilReprint, settle, newCareer, chooseStarterKit, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult, applyFieldTestRun, applyWeeklyBoss,
+    collectionComplete, foilRules, ownedFoils, foilsComplete, foilReprintBlocker, openFoilReprint, settle, newCareer, chooseStarterKit, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult, applyFieldTestRun, applyWeeklyBoss, applyJobBoard,
     manifest, poolIsPlayable, resolveMatchPool, mergeCareers,
   };
 }

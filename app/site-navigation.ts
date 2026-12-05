@@ -99,6 +99,16 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     order: 57,
   },
   {
+    page: "jobs",
+    label: "The Job Board",
+    shortLabel: "Jobs",
+    description: "Three to five contracts a day: short stories that end in a fight, with a fee for each one you win.",
+    desktop: false,
+    mobileMenu: false,
+    mobileBottom: false,
+    order: 57.1,
+  },
+  {
     page: "cases",
     label: "Case Files",
     shortLabel: "Cases",

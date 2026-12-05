@@ -1,3 +1,4 @@
+import { boardFor, completedOn } from "./job-board";
 import { Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type DragEvent, type KeyboardEvent as ReactKeyboardEvent, type SetStateAction } from "react";
 import { lazyWithRetry } from "./lazy-with-retry";
 import { MODE_META, type ModeMeta } from "./mode-card";
@@ -3013,8 +3014,12 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
   const formats: FormatCard[] = CANONICAL_GAME_MODES.map((entry) => ({ id: entry.id, number: GAME_MODE_META[entry.id as GameModeId]?.number ?? "", title: entry.title, players: entry.players, fighters: entry.fighters, hook: GAME_MODE_META[entry.id as GameModeId]?.hook ?? "", tone: GAME_MODE_META[entry.id as GameModeId]?.tone }));
   const fieldTest = fieldTestStatus();
   const weeklyLeft = attemptsLeft(readReview());
+  const jobsToday = boardFor();
+  const jobsPosted = jobsToday.length;
+  const jobsDone = jobsToday.filter((contract) => completedOn().has(contract.id)).length;
   const specials: SpecialCard[] = [
     { id: "daily", group: "today", kicker: "Same matchup for everyone today", title: "Daily Bout", hook: "One fight a day. Your first finish is your score; keep a streak going.", action: "Fight today's bout", onSelect: () => launchDailyBout() },
+    { id: "jobs", group: "today", kicker: `${jobsPosted} contracts posted today${jobsDone ? ` · ${jobsDone} done` : ""}`, title: "The Job Board", hook: "Short stories that end in a fight. Win a contract and the client pays a fee; new jobs every day.", action: "Read the board", onSelect: () => navigate({ page: "jobs" }) },
     { id: "friends", group: "today", kicker: "Same device or by link", title: "Fight a Friend", hook: "Pass one phone back and forth, or send a duel by link and take turns over days.", action: "Find an opponent", onSelect: () => navigate({ page: "duel" }) },
     { id: "fieldtest", group: "practice", kicker: fieldTest.active ? `Run in progress · Floor ${fieldTest.active.floor} of ${fieldTest.floors}` : "Roguelite run with a story", title: "The Corporate Ladder", hook: fieldTestPitch, action: fieldTest.active ? "Continue the run" : "Start a run", badge: fieldTest.active ? "Continue" : undefined, onSelect: () => navigate({ page: "fieldtest" }) },
     { id: "weekly", group: "today", kicker: `Weekly boss · ${weeklyLeft} of ${REVIEW.attemptsPerDay} attempts left today`, title: REVIEW.title, hook: `This week's Regional Manager has ${REVIEW.bossHp} HP. Deal as much damage as you can before you go down; milestones pay once a week.`, action: "Open the review", onSelect: () => navigate({ page: "fieldtest" }) },
