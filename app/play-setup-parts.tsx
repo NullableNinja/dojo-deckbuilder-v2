@@ -1,6 +1,7 @@
 // The #play setup desk's building blocks: the format switcher, the dice button, fighter tiles, the fight card with
 // Belt-gated powers, saved teams and the match-settings dialog. Presentation only: SetupView (playtest.tsx) owns the
 // choices and starts the match.
+import { useModalDialog } from "./modal-dialog";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { artistUrl, fighterIllustrationUrl, type ArtCard } from "./card-art";
 import cardPlaceholderUrl from "./assets/art/card-placeholder-v2.webp";
@@ -117,12 +118,7 @@ export function SavedTeams({ team, fighterById, available, onLoad }: { team: str
 /** Match settings in a native modal dialog: focus stays inside, Escape closes, and focus returns to the opener. */
 export function SettingsDialog({ open, onClose, title, children, onReset }: { open: boolean; onClose: () => void; title: string; children: ReactNode; onReset?: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const dialog = ref.current;
-    if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
-  }, [open]);
+  useModalDialog(ref, open);
   return <dialog ref={ref} className="play-settings" aria-labelledby="play-settings-title" onClose={onClose} onClick={(event) => { if (event.target === ref.current) onClose(); }}>
     <div className="play-settings__sheet">
       <header><span className="play-label">Match settings</span><h2 id="play-settings-title">{title}</h2><button type="button" className="play-settings__close" onClick={onClose} aria-label="Close match settings">×</button></header>

@@ -3,6 +3,7 @@
 // caption. It only replays a bout the engine has already finished and filed (app/bout-reel.ts).
 // A native <dialog>: focus stays inside, Escape skips to the finish, then closes. Skip and 2× speed are always there.
 // With reduced motion the poses and numbers still change beat by beat, but nothing lunges, shakes or floats.
+import { closeModal, openModal } from "./modal-dialog";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { cardMotionDisabled } from "./card-motion";
 import { resolveSprite, type PoseId } from "./fighter-sprites";
@@ -78,8 +79,8 @@ export function BoutReelDialog({ beats, fighters, start, place, cardName, onClos
 
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (dialog && !dialog.open) dialog.showModal();
-    return () => { if (dialog?.open) dialog.close(); };
+    openModal(dialog);
+    return () => closeModal(dialog);
   }, []);
 
   // Walk the beats on a timer: each strike winds up, lands at IMPACT, then the next beat starts.
