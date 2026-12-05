@@ -20,14 +20,22 @@ export const RESERVE_SEEDS = [8, 13, 16, 19, 23, 31];
 
 const usesCard = (catalogId) => (id) => typeof id === "string" && (id === catalogId || id.startsWith(`${catalogId}#`) || id.includes(`${catalogId}#`));
 
-/** A policy for seat 0 that always takes a legal decision involving the card under test. */
-function trialPolicy(catalogId, fallback) {
+/**
+ * A policy for seat 0 that always takes a legal decision involving the card under test. When the card itself asks a
+ * question with several answers (a mode, an option, "Use it?"), the answers rotate from one question to the next, so
+ * the trials try every branch the card prints rather than only its first; the rotation is a counter, so it is seeded.
+ */
+function trialPolicy(catalogId, fallback, start = 0) {
   const mine = usesCard(catalogId);
+  let turn = start;
   return {
     chooseAction(game, legal) {
       return legal.find((action) => mine(action.cardId) || mine(action.choice?.optionId)) ?? fallback.chooseAction(game, legal);
     },
     chooseChoice(game, pending) {
+      const asksAboutCard = pending.continuation?.catalogId === catalogId || mine(pending.cardId) || mine(pending.itemId);
+      const answers = (pending.options ?? []).filter((entry) => !String(entry.id).includes("#") && entry.id !== "done");
+      if (asksAboutCard && ["sp-program", "sp-precommit", "sp-declare-use"].includes(pending.kind) && answers.length > 1) return { optionId: answers[turn++ % answers.length].id };
       const option = pending.options?.find((entry) => mine(entry.id) || mine(entry.cardId) || mine(String(entry.label ?? "")));
       return option ? { optionId: option.id } : fallback.chooseChoice(game, pending);
     },
@@ -63,7 +71,7 @@ function stack(game, card) {
 export function trialMatch(createGame, card, seed) {
   const game = createGame(seed);
   stack(game, card);
-  const policies = [trialPolicy(card.catalogId, difficultyPolicy("master")), difficultyPolicy("master")];
+  const policies = [trialPolicy(card.catalogId, difficultyPolicy("master"), seed), difficultyPolicy("master")];
   const mine = usesCard(card.catalogId);
   const result = { seed, plays: 0, steps: 0, finished: false, error: null, invariant: null, stuck: null };
   try {

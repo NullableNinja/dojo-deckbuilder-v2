@@ -41,12 +41,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    8,
-    8,
-    13
-   ],
-   "unexercised": [
-    "onPlay applyStatus Crumpled"
+    7,
+    7,
+    10
    ]
   },
   {
@@ -56,9 +53,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    13,
-    11,
-    19
+    10,
+    9,
+    15
    ]
   },
   {
@@ -70,7 +67,7 @@
    "plays": [
     10,
     9,
-    21
+    22
    ]
   },
   {
@@ -88,9 +85,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
     9,
-    19
+    8,
+    14
    ]
   },
   {
@@ -114,7 +111,7 @@
    "plays": [
     8,
     9,
-    12
+    13
    ]
   },
   {
@@ -172,9 +169,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    4,
+    6,
     9,
-    8
+    10
    ]
   },
   {
@@ -440,7 +437,7 @@
    "reason": "",
    "plays": [
     8,
-    7,
+    8,
     17
    ],
    "unexercised": [
@@ -498,9 +495,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    14,
     12,
-    10,
-    29
+    28
    ]
   },
   {
@@ -534,12 +531,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
-    9,
-    14
-   ],
-   "unexercised": [
-    "afterResolve inspect"
+    14,
+    12,
+    20
    ]
   },
   {
@@ -653,9 +647,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    6,
-    5,
-    9
+    7,
+    7,
+    12
    ]
   },
   {
@@ -763,9 +757,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    6,
-    6,
-    8
+    7,
+    7,
+    10
    ]
   },
   {
@@ -777,11 +771,7 @@
    "plays": [
     9,
     8,
-    17
-   ],
-   "unexercised": [
-    "afterResolve removeStatus Wet Floor",
-    "afterResolve draw"
+    14
    ]
   },
   {
@@ -821,8 +811,8 @@
    "reason": "",
    "plays": [
     11,
-    11,
-    17
+    10,
+    15
    ]
   },
   {
@@ -866,7 +856,7 @@
    "plays": [
     9,
     9,
-    18
+    17
    ]
   },
   {
@@ -1763,9 +1753,6 @@
     14,
     13,
     13
-   ],
-   "unexercised": [
-    "· removeStatus Stapled"
    ]
   },
   {
@@ -1836,7 +1823,7 @@
    "reason": "",
    "plays": [
     12,
-    13,
+    12,
     13
    ]
   },
@@ -1852,8 +1839,7 @@
     8
    ],
    "unexercised": [
-    "· draw",
-    "· repair"
+    "· draw"
    ]
   },
   {
@@ -1868,8 +1854,6 @@
     8
    ],
    "unexercised": [
-    "· removeStatus Wet Floor",
-    "· conditional",
     "· draw",
     "· discard"
    ]
@@ -1893,13 +1877,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    12,
-    12,
-    13
-   ],
-   "unexercised": [
-    "· destroyJunk",
-    "· draw"
+    11,
+    10,
+    12
    ]
   },
   {
@@ -1914,7 +1894,6 @@
     10
    ],
    "unexercised": [
-    "· removeStatus Laminate",
     "· draw"
    ]
   },
@@ -2017,9 +1996,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    21,
-    19,
-    40
+    16,
+    12,
+    36
    ]
   },
   {
@@ -2031,10 +2010,7 @@
    "plays": [
     6,
     5,
-    20
-   ],
-   "unexercised": [
-    "· applyStatus Stapled"
+    16
    ]
   },
   {
@@ -2078,7 +2054,7 @@
    "plays": [
     15,
     9,
-    36
+    35
    ]
   },
   {
@@ -2132,9 +2108,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    6,
-    7,
-    13
+    5,
+    4,
+    23
    ]
   },
   {
@@ -2294,7 +2270,7 @@
    "plays": [
     6,
     5,
-    21
+    20
    ],
    "unexercised": [
     "· removeStatus Stapled"
@@ -2351,9 +2327,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    9,
     8,
-    13
+    9,
+    15
    ]
   },
   {
@@ -2371,9 +2347,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    14,
     6,
-    27
+    5,
+    26
    ]
   },
   {
@@ -2405,7 +2381,7 @@
    "plays": [
     6,
     4,
-    19
+    20
    ],
    "unexercised": [
     "· removeStatus Laminate",
@@ -2460,10 +2436,7 @@
    "plays": [
     15,
     10,
-    37
-   ],
-   "unexercised": [
-    "· applyStatus Barrier"
+    42
    ]
   },
   {
@@ -3130,12 +3103,8 @@
    "reason": "",
    "plays": [
     16,
-    16,
-    29
-   ],
-   "unexercised": [
-    "· applyStatus Barrier",
-    "· choice"
+    15,
+    31
    ]
   },
   {
@@ -3220,9 +3189,6 @@
     16,
     10,
     27
-   ],
-   "unexercised": [
-    "· heal"
    ]
   },
   {
@@ -3331,9 +3297,6 @@
     12,
     9,
     15
-   ],
-   "unexercised": [
-    "· applyStatus Crumpled"
    ]
   },
   {
@@ -3741,12 +3704,11 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
-    8,
-    26
+    9,
+    9,
+    21
    ],
    "unexercised": [
-    "· applyStatus Wet Floor",
     "· choice"
    ]
   },
@@ -4533,9 +4495,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
-    10,
-    24
+    13,
+    9,
+    33
    ]
   },
   {
@@ -4562,7 +4524,7 @@
    "reason": "",
    "plays": [
     14,
-    13,
+    9,
     37
    ]
   },
@@ -4789,7 +4751,7 @@
    "plays": [
     11,
     9,
-    36
+    32
    ]
   },
   {
@@ -4828,7 +4790,7 @@
    "reason": "",
    "plays": [
     13,
-    8,
+    9,
     34
    ]
   },
@@ -4859,7 +4821,7 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    14,
+    13,
     9,
     37
    ]
@@ -4885,7 +4847,7 @@
    "plays": [
     12,
     13,
-    33
+    34
    ]
   },
   {
@@ -4941,7 +4903,7 @@
    "plays": [
     11,
     8,
-    52
+    40
    ]
   },
   {
@@ -5561,9 +5523,7 @@
     8
    ],
    "unexercised": [
-    "· modifyAttackPower",
-    "· removeStatus Wet Floor",
-    "· removeStatus Laminate"
+    "· modifyAttackPower"
    ]
   },
   {

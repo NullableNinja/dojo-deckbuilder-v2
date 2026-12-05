@@ -1147,3 +1147,20 @@ test("audit: an attacker's weapon offers its 'after your Attack is Blocked' use,
   assert.equal(offers, 1, "asked once: the second copy's use would break the once-a-round limit");
   assert.equal(game.statusStacks(defender, "Crumpled"), 2);
 });
+
+test("audit: Expense-Report Body Shot gains 1 Focus on a Hit against a target with Equipment, 2 with three or more", () => {
+  const focusFrom = (items) => {
+    const game = newGame(171);
+    const me = toYell(game);
+    const defender = game.players[1 - me.id];
+    for (let index = 0; index < items; index += 1) defender.equipment.push(game.cardInstance(data.byId.get("DDB-WPN-CORE-061")));
+    const shot = give(game, me.id, "DDB-ATK-CORE-035");
+    const focus = me.focus;
+    attack(game, shot);
+    return lastAttack(game).damage > 0 ? me.focus - focus : null;
+  };
+  const none = focusFrom(0), one = focusFrom(1), three = focusFrom(3);
+  assert.ok(none !== null && one !== null && three !== null, "all three Hit");
+  assert.equal(one - none, 1);
+  assert.equal(three - none, 2);
+});
