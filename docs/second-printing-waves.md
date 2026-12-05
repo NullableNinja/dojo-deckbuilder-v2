@@ -61,6 +61,9 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   Wave 16 (2026-12-05): reveal-the-top cards that compare (its cost against the Attack's printed Power; its printed
   Focus), your Attacks Blocked this Yell and your Defenses that Blocked since your Hide (recorded by the game), and
   "no Reversal for the rest of this round" (compositions may now stand for two operations): 167 cards.
+  Wave 17 (2026-12-05): Defenses that answer the strike's damage: direct damage equal to the Attack's printed Power
+  (capped), reflect 1 or 2 strike damage, "if this strike deals exactly 1", and prevent a final damage of exactly 1
+  (read where the strike's damage is final, after Barrier): 171 cards.
   Every dealt card passes its trial.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock

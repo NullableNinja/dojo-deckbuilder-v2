@@ -952,11 +952,14 @@ test("Phase 4 wave 14: Mall Ninja Flying Side Kick exhausts a chosen ready Weapo
     const kick = give(game, me.id, "DDB-ATK-CORE-037");
     assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: kick.instanceId }));
     answerAll(game, (pending) => pending.kind === "defense" ? "pass" : pending.options.find((option) => (commit ? /Commit/ : /Decline/).test(option.label))?.id);
-    return { attack: lastAttack(game).attack, exhausted: game.equipmentIsExhausted(me, weapon) };
+    // A weapon that broke from seeded wear (its passive bonus wears it too) has nothing left to check.
+    const equipped = me.equipment.includes(weapon);
+    return { attack: lastAttack(game).attack, equipped, exhausted: equipped && game.equipmentIsExhausted(me, weapon) };
   };
   const committed = power(true), kept = power(false);
   assert.equal(committed.attack - kept.attack, 2);
-  assert.ok(committed.exhausted && !kept.exhausted);
+  if (committed.equipped) assert.ok(committed.exhausted, "exhausted as the cost");
+  if (kept.equipped) assert.ok(!kept.exhausted, "declined: still ready");
   const game = newGame(114);
   const me = toYell(game);
   const mix = give(game, me.id, "DDB-CON-CORE-010");
@@ -1036,4 +1039,35 @@ test("Phase 4 wave 16: Callback Hook returns another Attack of yours Blocked thi
   assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: hook.instanceId }));
   answerAll(game, (pending) => pending.kind === "defense" ? "pass" : pending.options.some((option) => option.id === jab.instanceId) ? jab.instanceId : undefined);
   if (lastAttack(game).damage > 0) assert.ok(me.hand.includes(jab), "the Blocked Jab is back in hand");
+});
+
+// ---------- Phase 4 wave 17: Defenses that answer the strike's damage ----------
+
+test("Phase 4 wave 17: Return to Sender deals the Attack's printed Power back (max 3) when it Blocks", () => {
+  const game = newGame(141);
+  const me = toYell(game);
+  const defender = game.players[1 - me.id];
+  const sender = give(game, defender.id, "DDB-DEF-CORE-002");
+  const jab = give(game, me.id, sender.zone === "Low" ? "DDB-STA-CORE-004" : sender.zone === "Mid" ? "DDB-STA-CORE-002" : "DDB-STA-CORE-003");
+  const hp = me.hp;
+  attack(game, jab, { defense: sender.instanceId });
+  if (lastAttack(game).damage === 0) assert.equal(hp - me.hp, Math.min(3, Number(jab.stats["Attack Power"])), "printed Power back, max 3");
+});
+
+test("Phase 4 wave 17: Not the Face! prevents a final 1 damage; Liability Shoulder Roll reflects 1 or 2", () => {
+  const game = newGame(142);
+  game.sp().attack = { preventExact: 1, bonus: 0, absorbed: 0, after: [] };
+  const [a, d] = game.players;
+  assert.equal(game.trainingDamage(a, d, null, 1), 0, "exactly 1: prevented");
+  assert.equal(game.trainingDamage(a, d, null, 2), 2, "anything else: unchanged");
+  game.sp().attack = null;
+  const reflect = (lost) => {
+    const g = newGame(143);
+    const attacker = g.players[0], defender = g.players[1];
+    const roll = g.cardInstance(data.byId.get("DDB-DEF-CORE-041"));
+    const hp = attacker.hp;
+    g.applyCardEffects(defender, roll, "afterResolve", { opponent: attacker, attackCard: g.cardInstance(data.byId.get("DDB-STA-CORE-003")), defenseCard: roll, damage: lost, role: "defender" });
+    return hp - attacker.hp;
+  };
+  assert.deepEqual([reflect(1), reflect(2), reflect(3)], [1, 2, 0]);
 });

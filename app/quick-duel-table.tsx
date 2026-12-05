@@ -546,6 +546,7 @@ function arenaCueFor(event: { [key: string]: unknown }): ArenaCue | null {
     case "cut": return { cue: `SHHK! −${amount}`, accent: "papercut", shake: false, rank: 6 };
     case "crease": return { cue: `CRINKLE +${amount}`, accent: "brittle", shake: false, rank: 5 };
     case "absorbed": return { cue: `FILED! −${amount}`, accent: "barrier", shake: false, rank: 6 };
+    case "prevented": return { cue: `SAVED! −${amount}`, accent: "barrier", shake: false, rank: 6 };
     case "reimburse": return { cue: `KA-CHING! +${amount}`, accent: "reimburse", shake: false, rank: 6 };
     case "zone-locked": return { cue: "PINNED!", accent: "stapled", shake: false, rank: 4 };
     case "rush-draw": return { cue: "+1 CARD", accent: "haste", shake: false, rank: 3 };

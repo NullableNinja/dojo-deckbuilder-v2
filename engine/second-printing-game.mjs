@@ -163,6 +163,10 @@ export class SecondPrintingGame extends Game {
     const result = strikeDamage(this.sp().ledger, this.statusRules, defender.id, damage, this.sp().strikeCap);
     this.spEmit(result.events);
     if (this.sp().attack) { this.sp().attack.bonus += result.bonus; this.sp().attack.absorbed += result.absorbed; }
+    if (this.sp().attack?.preventExact !== undefined && result.damage === this.sp().attack.preventExact) {
+      this.emit({ type: "arena-effect", kind: "prevented", player: defender.id, amount: result.damage });
+      return 0;
+    }
     return result.damage;
   }
 
@@ -774,6 +778,8 @@ export class SecondPrintingGame extends Game {
         }
       },
       equipment: (id) => seat(id)?.equipment ?? [],
+      /** "If this strike would deal exactly N after all other prevention, prevent it": read where the strike's damage is final. */
+      preventExactStrikeDamage: (run, exact) => { if (game.sp().attack) game.sp().attack.preventExact = exact; },
       revealCards: (run, ids) => game.emit({ type: "cards-revealed", player: run.actorId, cards: ids.map((id) => game.findInstance(seat(run.actorId), id)?.catalogId ?? game.lookedCard(seat(run.actorId), id)?.catalogId ?? id), source: run.catalogId }),
       blockedAttacksThisTurn: (id) => (seat(id)?.played ?? []).filter((card) => (game.sp().blockedAttacks[id] ?? []).includes(card.instanceId)),
       returnPlayedToHand: (id, ids) => { const player = seat(id); for (const instanceId of ids) { const card = player.played.find((entry) => entry.instanceId === instanceId); if (card && !player.equipment.includes(card)) { player.played.splice(player.played.indexOf(card), 1); player.hand.push(card); } } },

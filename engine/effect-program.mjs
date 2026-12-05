@@ -102,6 +102,7 @@ const CONDITION_FIELDS = {
   canNewlyApplyStatus: ["target", "status", "respectReapplicationLock"],
   snapshotContainsTypes: ["binding", "types"],
   handEmptyAtDeclaration: [],
+  actualStrikeHpLoss: ["target", "operator", "amount"],
   earlierOwnEffectRemovedNegativeStatusFromSameFighterThisTurn: ["exclude"],
   // Written by the compositions (engine/effect-compositions.mjs), never printed directly.
   equipmentCount: ["target", "operator", "value"],
@@ -188,6 +189,8 @@ export function conditionsPass(run, conditions = []) {
       // "Play only if X can be newly applied": none on the fighter now, and nothing (Laminate's lock) would refuse it.
       case "canNewlyApplyStatus": return host.statusStacks(subject, condition.status) === 0 && host.statusApplicable(subject, condition.status);
       // The hand as the Attack was declared (recorded by the game then), not as it is after the strike.
+      // "If this strike deals exactly N HP damage to you": the defender's run, after the strike.
+      case "actualStrikeHpLoss": return run.ctx.role === "defender" && compare(Number(run.ctx.damage) || 0, { operator: condition.operator, value: condition.amount });
       case "handEmptyAtDeclaration": return host.handAtDeclaration(run.actorId) === 0;
       // "If you removed a negative status from your fighter earlier this turn" (by your own effects).
       case "earlierOwnEffectRemovedNegativeStatusFromSameFighterThisTurn": return host.cleansedThisTurn(run.actorId);
@@ -568,6 +571,9 @@ const ACTION_RULES = {
       for (const mode of modes) for (const effect of mode.effects ?? []) inspectOp(effect, reasons);
       return;
     }
+    if (op.options?.kind === "directDamageFromAttackPower") { if (only(op.options, ["kind", "cap"]).length || !Number.isInteger(op.options.cap)) reasons.push("directDamageFromAttackPower shape"); return; }
+    if (op.options?.kind === "reflectStrikeLoss") { if (only(op.options, ["kind", "values"]).length || !Array.isArray(op.options.values)) reasons.push("reflectStrikeLoss shape"); return; }
+    if (op.options?.kind === "preventExactStrikeDamage") { if (only(op.options, ["kind", "exact"]).length || !Number.isInteger(op.options.exact)) reasons.push("preventExactStrikeDamage shape"); return; }
     if (op.options?.kind === "revealTopCostForGuard") { if (only(op.options, ["kind", "guard"]).length || !Number.isInteger(op.options.guard)) reasons.push("revealTopCostForGuard shape"); return; }
     if (op.options?.operation === "returnBlockedAttack") { if (only(op.options, ["operation", "excludeCatalogIds"]).length) reasons.push("returnBlockedAttack shape"); return; }
     if (op.options?.operation === "destroyRecordedBlockingDefense") { if (only(op.options, ["operation"]).length) reasons.push("destroyRecordedBlockingDefense shape"); return; }
@@ -1034,6 +1040,17 @@ function step(run, task, queue) {
         after([{ t: "op", op: { ...cost, options: { ...cost.options, optional: true }, then: [...[].concat(cost.then ?? []), ...[].concat(op.then ?? [])] } }]);
         break;
       }
+      if (op.options?.kind === "directDamageFromAttackPower") {
+        const power = Number(run.ctx.attackCard?.stats?.["Attack Power"]);
+        if (Number.isFinite(power) && power > 0) host.loseHP(run, opponentId(run), Math.min(op.options.cap, power));
+        break;
+      }
+      if (op.options?.kind === "reflectStrikeLoss") {
+        const lost = Number(run.ctx.damage) || 0;
+        if (run.ctx.role === "defender" && op.options.values.includes(lost)) host.loseHP(run, opponentId(run), lost);
+        break;
+      }
+      if (op.options?.kind === "preventExactStrikeDamage") { host.preventExactStrikeDamage(run, op.options.exact); break; }
       if (op.options?.kind === "revealTopCostForGuard") {
         const [top] = host.lookAtTop(run.actorId, 1);
         if (!top) break; // an empty deck reveals nothing and is not reshuffled

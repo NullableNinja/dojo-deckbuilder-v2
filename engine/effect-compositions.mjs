@@ -104,6 +104,15 @@ const COMPOSITIONS = {
   discardAttackForGuardAndWaiveReversal: (op, o) => exactly(o, { guard: 3, expires: "thisRound", mandatoryWaiverEvenWithoutDiscard: true })
     && [choose(op, [{ label: `Discard an Attack: +${o.guard} Guard`, costs: [discardFromHand(1, "Attack")], effects: [guardThisStrike(o.guard)] }, decline()]),
       { trigger: op.trigger, action: "choice", target: "self", options: { kind: "restrictActions", actions: ["normalReversal"], expires: "thisRound" } }],
+  // "If this Blocks, deal direct damage to the attacker equal to the Attack card's printed Power, to a maximum of 3."
+  returnPrintedPowerAsDirectDamage: (op, o) => exactly(o, { numericPrintedPowerOnly: true, cap: 3, notMomentum: true })
+    && { trigger: op.trigger, action: "choice", target: "self", options: { kind: "directDamageFromAttackPower", cap: o.cap } },
+  // "If this strike deals exactly 1 or 2 damage to your fighter, deal the same amount of direct damage to the attacker."
+  reflectActualSmallHpLoss: (op, o) => exactly(o, { actualStrikeLossValues: [1, 2], directDamageEqualsLoss: true, noMomentumFromDirect: true }) && op.trigger === "afterResolve"
+    && { trigger: op.trigger, action: "choice", target: "self", options: { kind: "reflectStrikeLoss", values: o.actualStrikeLossValues } },
+  // "If this strike would deal exactly 1 HP damage to you after all other prevention, prevent it."
+  preventExactFinalDamage: (op, o) => exactly(o, { exact: 1, prevent: 1 }) && op.trigger === "onDefenseDeclared"
+    && { trigger: op.trigger, action: "choice", target: "self", options: { kind: "preventExactStrikeDamage", exact: o.exact } },
   // "If this Blocks, apply Stapled to the attacker. Record High or Low."
   chooseRecordedZoneAndApplyStatus: (op, o) => exactly(o, { status: "Stapled", amount: 1, zones: ["High", "Low"], target: "opponent" })
     && choose(op, o.zones.map((zone) => ({ label: `Staple them ${zone}`, effects: [{ action: "applyStatus", target: "opponent", status: o.status, amount: o.amount, options: { zone } }] }))),
