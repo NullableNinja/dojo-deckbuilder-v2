@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Card Forge · Actor pose workshop</title>
+  <style>
+    /* Local subset of app/globals.css tokens; no game shell or runtime styles. */
+    :root {
+      color-scheme: light;
+      --pf-canvas: #ded6c8; --pf-canvas-deep: #c7bdad;
+      --pf-surface: #efe8dc; --pf-surface-raised: #fffaf0; --pf-surface-dim: #e5dccd;
+      --pf-ink: #17263a; --pf-ink-soft: #405064; --pf-muted: #535d6e;
+      --pf-line-strong: rgba(23,38,58,.4); --pf-blue: #183f62; --pf-on-blue: #fffaf0;
+      --pf-action: #bf4630; --pf-action-text: #893222; --pf-brass-text: #8a6214;
+      --pf-shadow: #c7bdad; --pf-sans: "Segoe UI", system-ui, sans-serif;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --pf-canvas: #202328; --pf-canvas-deep: #181a1e;
+      --pf-surface: #2a2e34; --pf-surface-raised: #343941; --pf-surface-dim: #25292e;
+      --pf-ink: #f3f1ec; --pf-ink-soft: #d5d3ce; --pf-muted: #a9adb3;
+      --pf-line-strong: rgba(243,241,236,.38); --pf-blue: #cfd3d8; --pf-on-blue: #16181b;
+      --pf-action: #f3866c; --pf-action-text: #f3866c; --pf-brass-text: #e8bd62;
+      --pf-shadow: #181a1e;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--pf-canvas); color: var(--pf-ink); font: 16px/1.5 var(--pf-sans); }
+    main { width: min(1360px, 100%); margin: auto; padding: 28px 24px 48px; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(30px, 4vw, 48px); line-height: 1.05; letter-spacing: -.045em; margin: 7px 0 14px; }
+    h2 { font-size: clamp(23px, 3vw, 30px); line-height: 1.2; }
+    p { color: var(--pf-ink-soft); max-width: 76ch; }
+    small, .caption { font-size: 14px; color: var(--pf-muted); }
+    .eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--pf-action-text); }
+    .masthead { border-top: 6px solid var(--pf-action); padding-top: 20px; display: flex; align-items: start; justify-content: space-between; gap: 24px; }
+    button, select, input { font: inherit; }
+    button, select, .link { min-height: 44px; min-width: 44px; border: 1px solid var(--pf-line-strong); border-radius: 3px; padding: 9px 12px; color: var(--pf-ink); background: var(--pf-surface-raised); }
+    button { cursor: pointer; }
+    button:hover, .link:hover { background: var(--pf-surface-dim); }
+    button:disabled, select:disabled { cursor: default; opacity: .65; }
+    a { color: var(--pf-action-text); }
+    .link { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; overflow-wrap: anywhere; }
+    :focus-visible { outline: 3px solid var(--pf-action); outline-offset: 3px; }
+    .skip { position: absolute; left: 16px; top: 8px; z-index: 10; transform: translateY(-180%); }
+    .skip:focus { transform: none; }
+    .theme { flex-shrink: 0; }
+    nav, .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    nav { margin: 20px 0; }
+    .notice { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 16px 0; }
+    .actor-tabs { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; margin: 24px 0 18px; }
+    .actor-tabs button { text-align: left; font-weight: 750; }
+    .actor-tabs small { display: block; font-weight: 400; color: inherit; }
+    .actor-tabs [aria-selected="true"] { background: var(--pf-blue); border-color: var(--pf-blue); color: var(--pf-on-blue); }
+    .workspace { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(300px,1fr); gap: 24px; align-items: start; }
+    .panel { min-width: 0; border: 1px solid var(--pf-line-strong); border-radius: 6px 3px 6px 3px; padding: 20px; background: var(--pf-surface-raised); box-shadow: 4px 5px 0 var(--pf-shadow); }
+    .panel > .eyebrow { margin-bottom: 7px; }
+    .stage { position: relative; isolation: isolate; width: 100%; aspect-ratio: 4/3; overflow: hidden; margin: 18px 0 12px; border: 1px solid var(--pf-line-strong); background-color: var(--pf-surface); background-image: linear-gradient(45deg,var(--pf-surface-dim) 25%,transparent 25%,transparent 75%,var(--pf-surface-dim) 75%),linear-gradient(45deg,var(--pf-surface-dim) 25%,transparent 25%,transparent 75%,var(--pf-surface-dim) 75%); background-size: 32px 32px; background-position: 0 0,16px 16px; }
+    .stage img { position: absolute; height: auto; aspect-ratio: 4/3; object-fit: contain; max-width: none; pointer-events: none; }
+    #actor-one { z-index: 1; } #actor-two { z-index: 2; } #prop { z-index: 3; } #prop.behind { z-index: 0; }
+    .actions { margin-top: 14px; }
+    .downloads { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--pf-line-strong); }
+    .controls { display: grid; gap: 16px; margin-top: 18px; }
+    fieldset { min-width: 0; margin: 0; padding: 12px; border: 1px solid var(--pf-line-strong); border-radius: 3px; }
+    legend { padding: 0 6px; color: var(--pf-brass-text); font-weight: 800; }
+    .field { display: grid; gap: 5px; font-size: 14px; font-weight: 650; min-width: 0; }
+    .field + .field { margin-top: 10px; }
+    select { width: 100%; min-width: 0; text-overflow: ellipsis; }
+    .placement { display: grid; gap: 5px; margin-top: 10px; }
+    .placement .field { margin: 0; }
+    .range-label { display: flex; justify-content: space-between; gap: 8px; }
+    output { font-variant-numeric: tabular-nums; color: var(--pf-muted); }
+    input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--pf-action); }
+    .check { min-height: 44px; display: flex; gap: 10px; align-items: center; font-size: 14px; cursor: pointer; }
+    input[type="checkbox"] { width: 20px; height: 20px; margin: 0; accent-color: var(--pf-action); flex-shrink: 0; }
+    .reset { width: 100%; }
+    .library { margin-top: 34px; }
+    .library h2 { margin: 6px 0 10px; }
+    .grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 14px; margin-top: 18px; }
+    .tile { display: flex; flex-direction: column; text-align: left; min-width: 0; padding: 9px; position: relative; }
+    .tile[aria-pressed="true"] { outline: 2px solid var(--pf-action); outline-offset: -3px; }
+    .tile:focus-visible { outline-offset: 3px; }
+    .tile img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: contain; background: var(--pf-surface); }
+    .tile strong { margin-top: 8px; font-size: 14px; overflow-wrap: anywhere; }
+    .tile small { font-size: 12px; overflow-wrap: anywhere; }
+    .tile[aria-pressed="true"] strong::before { content: "✓ "; }
+    footer { border-top: 1px solid var(--pf-line-strong); padding-top: 20px; margin-top: 32px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 900px) { .workspace { grid-template-columns: 1fr; } .controls { grid-template-columns: repeat(2,minmax(0,1fr)); } .controls fieldset:last-child { grid-column: 1/-1; } .grid { grid-template-columns: repeat(4,minmax(0,1fr)); } }
+    @media (max-width: 540px) { main { padding: 20px 16px 36px; } .masthead { flex-wrap: wrap; gap: 14px; } .panel { padding: 14px; } .actor-tabs { grid-template-columns: repeat(2,minmax(0,1fr)); } .controls { grid-template-columns: 1fr; } .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+<a class="link skip" href="#library">Skip to pose gallery</a>
+<main>
+  <header class="masthead">
+    <div><div class="eyebrow">Paper-Fu / Card Forge / actor workshop</div><h1>Four actors. 72 poses.</h1><p>Inspect a pose, compare two actors, or layer a generic office prop. Alice, Bob and Practice Form have 20 poses each. Dummy has 12 target reactions and no limbs.</p></div>
+    <button class="theme" id="theme" type="button" aria-pressed="false" aria-label="Dark theme">Dark theme: off</button>
+  </header>
+  <nav aria-label="Workshop resources">
+    <a class="link" href="manifest.json">Actor manifest</a>
+    <a class="link" href="../card-forge-props/index.html">Generic props</a>
+    <a class="link" href="../review-v3/index.html">Card library</a>
+  </nav>
+  <div class="notice"><p id="status" role="status" aria-live="polite">Waiting for the actor manifest…</p><button id="retry" type="button" hidden>Reload preview</button></div>
+  <div id="actor-tabs" class="actor-tabs" role="tablist" aria-label="Actor pose galleries"></div>
+  <div class="workspace">
+    <section class="panel" aria-labelledby="selected-name">
+      <div class="eyebrow">Composition / separate image layers</div>
+      <h2 id="selected-name">Pose preview</h2>
+      <p id="selected-id" class="caption">1536 × 1152 source canvas</p>
+      <div class="stage" id="stage" role="group" aria-label="Actor and prop composition" aria-describedby="stage-note">
+        <img id="actor-one" alt="" width="1536" height="1152" hidden>
+        <img id="actor-two" alt="" width="1536" height="1152" hidden>
+        <img id="prop" alt="" width="1536" height="1152" hidden>
+      </div>
+      <p class="caption" id="stage-note">Scale uses the full transparent canvas. Each layer has its own position and mirror control; the stage clips art outside its edges.</p>
+      <div class="actions" id="pose-downloads" hidden><a id="png-download" class="link" download>Selected PNG</a><a id="webp-download" class="link" download>Selected WebP</a></div>
+      <div class="downloads" id="pack-downloads" hidden><p class="caption">Selected actor pack &amp; atlas</p><div class="actions"><a id="pack-download" class="link" download>Actor ZIP</a><a id="atlas-png" class="link" download>Atlas PNG</a><a id="atlas-json" class="link">Atlas JSON</a></div></div>
+    </section>
+    <section class="panel" aria-labelledby="compose-heading">
+      <h2 id="compose-heading">Arrange the scene</h2><p class="caption">Choose layers, then adjust each independently.</p>
+      <div class="controls">
+        <fieldset id="primary-controls" disabled><legend>Primary actor</legend><label class="field">Actor<select id="cast-one"></select></label><label class="field">Pose<select id="pose-one"></select></label><div id="placement-one" class="placement"></div></fieldset>
+        <fieldset id="secondary-controls" disabled><legend>Second actor · optional</legend><label class="field">Actor<select id="cast-two"><option value="">No second actor</option></select></label><label class="field">Pose<select id="pose-two" disabled><option value="">Choose an actor first</option></select></label><div id="placement-two" class="placement"></div><div class="actions" id="second-downloads" hidden><a class="link" id="second-png" download>Second PNG</a><a class="link" id="second-webp" download>Second WebP</a></div></fieldset>
+        <fieldset id="prop-controls" disabled><legend>Generic prop · optional</legend><p class="caption" id="prop-status" role="status">Loading the existing props manifest…</p><label class="field">Prop<select id="prop-select" aria-describedby="prop-status"><option value="">No prop</option></select></label><div id="placement-prop" class="placement"></div><label class="check"><input id="behind" type="checkbox" disabled>Place prop behind both actors</label><div class="actions" id="prop-downloads" hidden><a class="link" id="prop-png" download>Prop PNG</a><a class="link" id="prop-webp" download>Prop WebP</a></div></fieldset>
+      </div>
+    </section>
+  </div>
+  <section id="library" class="library" aria-labelledby="library-heading" tabindex="-1"><div class="eyebrow">Pose inventory / 20 + 20 + 20 + 12</div><h2 id="library-heading">Choose a pose</h2><p id="library-note">Select an actor above. Each thumbnail selects the primary actor’s pose.</p><div id="galleries"></div></section>
+  <footer><p class="caption">Standalone asset preview. These controls affect this page only.</p></footer>
+</main>
+<script type="module">
+  const $ = selector => document.querySelector(selector);
+  const expectedCounts = { alice: 20, bob: 20, form: 20, dummy: 12 };
+  const state = { actors: [], props: [], primary: null, secondary: null, prop: null };
+  const defaults = { one: { size: 96, x: 50, y: 50 }, two: { size: 72, x: 70, y: 55 }, prop: { size: 43, x: 68, y: 62 } };
+
+  function assetUrl(assetPath) {
+    if (typeof assetPath !== 'string' || !assetPath || assetPath.startsWith('/') || assetPath.includes('\\') || assetPath.split('/').includes('..') || /^[a-z][a-z\d+.-]*:/i.test(assetPath)) throw new Error('Expected a repository-relative asset path');
+    return new URL('../../' + assetPath, location.href).href;
+  }
+
+  async function fetchManifest(relativePath) {
+    const response = await fetch(relativePath);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response.json();
+  }
+
+  function setDownload(selector, assetPath) { $(selector).href = assetUrl(assetPath); }
+
+  function showImage(selector, item, description) {
+    const image = $(selector);
+    image.hidden = !item;
+    if (!item) { image.removeAttribute('src'); image.alt = ''; return; }
+    image.alt = description;
+    image.src = assetUrl(item.png);
+  }
+
+  function makePlacement(layer) {
+    const fragment = document.createDocumentFragment();
+    for (const [key, text, min, max] of [['size', 'Scale / canvas width', 20, 160], ['x', 'Horizontal position', -10, 110], ['y', 'Vertical position', -10, 110]]) {
+      const label = document.createElement('label'); label.className = 'field';
+      const row = document.createElement('span'); row.className = 'range-label';
+      const title = document.createElement('span'); title.textContent = text;
+      const output = document.createElement('output'); output.id = `${layer}-${key}-value`; output.htmlFor = `${layer}-${key}`;
+      const input = document.createElement('input'); input.type = 'range'; input.id = `${layer}-${key}`; input.min = min; input.max = max; input.value = defaults[layer][key]; input.disabled = true;
+      row.append(title, output); label.append(row, input); fragment.append(label);
+      input.addEventListener('input', () => place(layer));
+    }
+    const label = document.createElement('label'); label.className = 'check';
+    const flip = document.createElement('input'); flip.type = 'checkbox'; flip.id = `${layer}-flip`; flip.disabled = true;
+    label.append(flip, document.createTextNode('Mirror this layer')); fragment.append(label);
+    flip.addEventListener('change', () => place(layer));
+    const reset = document.createElement('button'); reset.type = 'button'; reset.id = `${layer}-reset`; reset.className = 'reset'; reset.textContent = 'Reset this placement'; reset.disabled = true;
+    reset.addEventListener('click', () => resetPlacement(layer)); fragment.append(reset);
+    $(`#placement-${layer}`).append(fragment); place(layer);
+  }
+
+  function place(layer) {
+    const image = $(layer === 'prop' ? '#prop' : `#actor-${layer}`);
+    image.style.width = $(`#${layer}-size`).value + '%';
+    image.style.left = $(`#${layer}-x`).value + '%';
+    image.style.top = $(`#${layer}-y`).value + '%';
+    image.style.transform = `translate(-50%, -50%) scaleX(${$(`#${layer}-flip`).checked ? -1 : 1})`;
+    for (const key of ['size', 'x', 'y']) $(`#${layer}-${key}-value`).value = $(`#${layer}-${key}`).value + '%';
+  }
+
+  function resetPlacement(layer) {
+    for (const [key, value] of Object.entries(defaults[layer])) $(`#${layer}-${key}`).value = value;
+    $(`#${layer}-flip`).checked = false;
+    if (layer === 'prop') { $('#behind').checked = false; $('#prop').classList.remove('behind'); }
+    place(layer);
+  }
+
+  function enablePlacement(layer, enabled) {
+    for (const input of $(`#placement-${layer}`).querySelectorAll('input, button')) input.disabled = !enabled;
+  }
+
+  function fillPoses(layer, actor) {
+    const select = $(`#pose-${layer}`); select.replaceChildren(); select.disabled = !actor;
+    if (!actor) { select.add(new Option('Choose an actor first', '')); return; }
+    for (const pose of actor.poses) select.add(new Option(pose.name, pose.id));
+  }
+
+  function selectPose(layer) {
+    const actor = layer === 'one' ? state.primary : state.secondary;
+    const pose = actor?.poses.find(item => item.id === $(`#pose-${layer}`).value);
+    showImage(`#actor-${layer}`, pose, pose ? `${actor.name} · ${pose.name}${actor.slug === 'dummy' ? ' · limbless target reaction' : ''}` : '');
+    if (layer === 'two') {
+      $('#second-downloads').hidden = !pose;
+      if (pose) { setDownload('#second-png', pose.png); setDownload('#second-webp', pose.webp); }
+      return;
+    }
+    $('#selected-name').textContent = `${actor.name} / ${pose.name}`;
+    $('#selected-id').textContent = `${actor.id} · ${pose.id} · 1536 × 1152${actor.slug === 'dummy' ? ' · Target reaction / no limbs' : ''}`;
+    setDownload('#png-download', pose.png); setDownload('#webp-download', pose.webp);
+    $('#pose-downloads').hidden = false;
+    for (const button of document.querySelectorAll('.tile')) button.setAttribute('aria-pressed', String(button.dataset.actor === actor.slug && button.dataset.pose === pose.id));
+  }
+
+  function selectActor(layer) {
+    const actor = state.actors.find(item => item.slug === $(`#cast-${layer}`).value) || null;
+    state[layer === 'one' ? 'primary' : 'secondary'] = actor;
+    fillPoses(layer, actor); enablePlacement(layer, Boolean(actor)); selectPose(layer);
+    if (layer === 'two') return;
+    for (const tab of document.querySelectorAll('[role="tab"]')) { const active = tab.dataset.actor === actor.slug; tab.setAttribute('aria-selected', String(active)); tab.tabIndex = active ? 0 : -1; }
+    for (const panel of document.querySelectorAll('[role="tabpanel"]')) panel.hidden = panel.dataset.actor !== actor.slug;
+    $('#library-heading').textContent = `${actor.name} / ${actor.poses.length} ${actor.slug === 'dummy' ? 'target reactions' : 'poses'}`;
+    $('#library-note').textContent = actor.slug === 'dummy' ? 'Dummy is a limbless practice target. Select a reaction to inspect it at full size.' : 'Select a thumbnail to inspect the primary pose. The second actor and prop keep their own placements.';
+    $('#pack-download').textContent = `${actor.name} ZIP`;
+    setDownload('#pack-download', actor.download); setDownload('#atlas-png', actor.atlas.png); setDownload('#atlas-json', actor.atlas.json);
+    $('#pack-downloads').hidden = false;
+  }
+
+  function renderActor(actor) {
+    for (const layer of ['one', 'two']) $(`#cast-${layer}`).add(new Option(actor.name, actor.slug));
+    const tab = document.createElement('button'); tab.type = 'button'; tab.id = `tab-${actor.slug}`; tab.dataset.actor = actor.slug; tab.setAttribute('role', 'tab'); tab.setAttribute('aria-selected', 'false'); tab.setAttribute('aria-controls', `gallery-${actor.slug}`); tab.tabIndex = -1;
+    const title = document.createElement('span'); title.textContent = actor.name;
+    const count = document.createElement('small'); count.textContent = `${actor.poses.length} ${actor.slug === 'dummy' ? 'target reactions · no limbs' : 'poses'}`;
+    tab.append(title, count);
+    tab.addEventListener('click', () => { $('#cast-one').value = actor.slug; selectActor('one'); });
+    tab.addEventListener('keydown', event => {
+      const tabs = [...document.querySelectorAll('[role="tab"]')]; const index = tabs.indexOf(tab);
+      const next = { ArrowRight: (index + 1) % tabs.length, ArrowLeft: (index + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1 }[event.key];
+      if (next === undefined) return; event.preventDefault(); tabs[next].click(); tabs[next].focus();
+    });
+    $('#actor-tabs').append(tab);
+    const panel = document.createElement('div'); panel.id = `gallery-${actor.slug}`; panel.dataset.actor = actor.slug; panel.setAttribute('role', 'tabpanel'); panel.setAttribute('aria-labelledby', tab.id); panel.hidden = true; panel.className = 'grid';
+    for (const pose of actor.poses) {
+      const button = document.createElement('button'); button.type = 'button'; button.className = 'tile'; button.dataset.actor = actor.slug; button.dataset.pose = pose.id; button.setAttribute('aria-pressed', 'false');
+      const image = new Image(1536, 1152); image.alt = ''; image.src = assetUrl(pose.png); image.loading = 'eager'; image.decoding = 'async';
+      const name = document.createElement('strong'); name.textContent = pose.name;
+      const id = document.createElement('small'); id.textContent = pose.id;
+      button.append(image, name, id); button.addEventListener('click', () => { $(`#pose-one`).value = pose.id; selectPose('one'); }); panel.append(button);
+    }
+    $('#galleries').append(panel);
+  }
+
+  function validateActors(manifest) {
+    if (manifest.schemaVersion !== 1 || manifest.canvas?.width !== 1536 || manifest.canvas?.height !== 1152 || !Array.isArray(manifest.actors) || manifest.actors.length !== 4) throw new Error('Expected schema v1, a 1536 × 1152 canvas and four actors');
+    for (const [slug, count] of Object.entries(expectedCounts)) {
+      const matches = manifest.actors.filter(actor => actor.slug === slug); const actor = matches[0];
+      if (matches.length !== 1 || !actor.id || !actor.name || !Array.isArray(actor.poses) || actor.poses.length !== count || new Set(actor.poses.map(pose => pose.id)).size !== count) throw new Error(`Expected ${count} unique poses for ${slug}`);
+      for (const pose of actor.poses) { if (!pose.id || !pose.name) throw new Error(`Missing pose label for ${slug}`); assetUrl(pose.png); assetUrl(pose.webp); }
+      assetUrl(actor.download); assetUrl(actor.atlas?.png); assetUrl(actor.atlas?.json);
+    }
+    return Object.keys(expectedCounts).map(slug => manifest.actors.find(actor => actor.slug === slug));
+  }
+
+  async function loadActors() {
+    try {
+      state.actors = validateActors(await fetchManifest('manifest.json'));
+      for (const actor of state.actors) renderActor(actor);
+      $('#primary-controls').disabled = false; $('#secondary-controls').disabled = false;
+      $('#cast-one').value = 'alice'; selectActor('one'); selectActor('two');
+      $('#status').textContent = '72 poses / Alice 20 · Bob 20 · Practice Form 20 · Dummy 12';
+      document.documentElement.dataset.ready = 'true';
+    } catch (error) {
+      $('#status').textContent = `Actor preview unavailable: ${error.message}. Add the manifest and assets, then reload.`;
+      $('#retry').hidden = false; document.documentElement.dataset.ready = 'error';
+    }
+  }
+
+  async function loadProps() {
+    try {
+      const manifest = await fetchManifest('../card-forge-props/manifest.json');
+      if (!Array.isArray(manifest.assets) || !manifest.assets.length) throw new Error('No generic props in manifest');
+      for (const prop of manifest.assets) { assetUrl(prop.png); assetUrl(prop.webp); }
+      state.props = manifest.assets;
+      for (const prop of state.props) $('#prop-select').add(new Option(prop.name, prop.id));
+      $('#prop-controls').disabled = false; $('#prop-status').textContent = `${state.props.length} existing generic props available.`;
+      document.documentElement.dataset.propsReady = 'true';
+    } catch (error) { $('#prop-status').textContent = `Generic props unavailable: ${error.message}. Actor browsing is still available.`; document.documentElement.dataset.propsReady = 'error'; }
+  }
+
+  for (const layer of ['one', 'two', 'prop']) makePlacement(layer);
+  for (const layer of ['one', 'two']) { $(`#cast-${layer}`).addEventListener('change', () => selectActor(layer)); $(`#pose-${layer}`).addEventListener('change', () => selectPose(layer)); }
+  $('#prop-select').addEventListener('change', () => {
+    state.prop = state.props.find(prop => prop.id === $('#prop-select').value) || null;
+    showImage('#prop', state.prop, state.prop ? `${state.prop.name} · generic prop` : '');
+    enablePlacement('prop', Boolean(state.prop)); $('#behind').disabled = !state.prop; $('#prop-downloads').hidden = !state.prop;
+    if (state.prop) { setDownload('#prop-png', state.prop.png); setDownload('#prop-webp', state.prop.webp); }
+  });
+  $('#behind').addEventListener('change', () => $('#prop').classList.toggle('behind', $('#behind').checked));
+  $('#theme').addEventListener('click', () => {
+    const dark = document.documentElement.dataset.theme !== 'dark'; document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    $('#theme').setAttribute('aria-pressed', String(dark)); $('#theme').textContent = `Dark theme: ${dark ? 'on' : 'off'}`;
+  });
+  $('#retry').addEventListener('click', () => location.reload());
+  for (const image of document.querySelectorAll('.stage img')) image.addEventListener('error', () => { if (image.hasAttribute('src')) $('#status').textContent = `Image unavailable: ${image.alt}. Check the published asset path.`; });
+  loadActors(); loadProps();
+</script>
+</body>
+</html>

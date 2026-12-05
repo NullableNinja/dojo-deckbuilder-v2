@@ -14,7 +14,7 @@ All69Weapons and first24Armor are illustrated, in addition to completedAttack/De
 
 Use catalogId for joins; inheritedinternal-IDcollisionWPN020/024is documented. Keep engine implementation owned by Claude and read current content/editions/second-printing/coverage.json. Current illustrations do not establish whole-library runtime or balance.
 
-CURRENT STATUS:25generic prop-only CardForge sprites complete; after GitHub publication, ALL work is paused until the user explicitly asks to resume. Characters remain separate.
+CURRENT STATUS:25genericprops preserved;72actor pose sprites and4packs complete. Publish the actor delivery, then await new user direction. Remaining library artwork/mechanics remain on hold.
 
 ## Card Forge props
 
@@ -25,3 +25,13 @@ CURRENT STATUS:25generic prop-only CardForge sprites complete; after GitHub publ
 -Import these layers directly; the existing JPEG uploader loses transparency. Forge runtime integration remains owned by Claude.
 
 Library342publication:114a6e817ca30310104a3d8511ef34a952bbb502 on main; CI47473322907passed. The prop commit is a later asset-only delivery. Read current main rather than assuming an older continuation prompt represents authorization to continue.
+
+## Card Forge actor packs
+
+-72posePNG+72losslessWebP assets: app/assets/forge/actors/
+-Alice20,Bob20,facelessform20,dummytarget12; no new playable characters.
+-4transparent atlases with768×576tiles and frame metadata; individual sprites1536×1152.
+-4ZIPs, portable manifests, full preview, source/provenance and verification: redesign/card-forge-actors/
+-Handoff: redesign/handoff/CARD-FORGE-ACTORS-2026-12-04.md
+-Full visual/alpha/lossless checks and72PNG/72WebP browser verification passed.
+-Actual Forge renderer/schema integration remains owned by the game runtime project.

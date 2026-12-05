@@ -1,0 +1,26 @@
+[
+  {
+    "actor": "alice",
+    "sprites": 20,
+    "bytes": 34133009,
+    "crc": "passed"
+  },
+  {
+    "actor": "bob",
+    "sprites": 20,
+    "bytes": 44391945,
+    "crc": "passed"
+  },
+  {
+    "actor": "form",
+    "sprites": 20,
+    "bytes": 27696815,
+    "crc": "passed"
+  },
+  {
+    "actor": "dummy",
+    "sprites": 12,
+    "bytes": 16020900,
+    "crc": "passed"
+  }
+]
