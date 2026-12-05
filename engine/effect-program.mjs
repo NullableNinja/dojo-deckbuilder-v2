@@ -604,6 +604,7 @@ const ACTION_RULES = {
       for (const mode of modes) for (const effect of mode.effects ?? []) inspectOp(effect, reasons);
       return;
     }
+    if (op.options?.kind === "deferToStrike") { if (only(op.options, ["kind", "event"]).length || !op.then) reasons.push("deferToStrike shape"); return; }
     if (op.options?.kind === "directDamageFromAttackPower") { if (only(op.options, ["kind", "cap"]).length || !Number.isInteger(op.options.cap)) reasons.push("directDamageFromAttackPower shape"); return; }
     if (op.options?.kind === "reflectStrikeLoss") { if (only(op.options, ["kind", "values"]).length || !Array.isArray(op.options.values)) reasons.push("reflectStrikeLoss shape"); return; }
     if (op.options?.kind === "preventExactStrikeDamage") { if (only(op.options, ["kind", "exact"]).length || !Number.isInteger(op.options.exact)) reasons.push("preventExactStrikeDamage shape"); return; }
@@ -1099,6 +1100,8 @@ function step(run, task, queue) {
         after([{ t: "op", op: { ...cost, options: { ...cost.options, optional: true }, then: [...[].concat(cost.then ?? []), ...[].concat(op.then ?? [])] } }]);
         break;
       }
+      // The follow-up waits for the strike this answers (its Block, or its end); it runs with the strike's outcome then.
+      if (op.options?.kind === "deferToStrike") { if (!host.deferToStrike(run, op.options.event, [].concat(op.then ?? []))) return null; break; }
       if (op.options?.kind === "directDamageFromAttackPower") {
         const power = Number(run.ctx.attackCard?.stats?.["Attack Power"]);
         if (Number.isFinite(power) && power > 0) host.loseHP(run, opponentId(run), Math.min(op.options.cap, power));

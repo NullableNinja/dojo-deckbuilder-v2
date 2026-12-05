@@ -116,7 +116,7 @@ export class SecondPrintingGame extends Game {
 
   /** Second Printing state, created on first use (the base constructor calls overridden methods before ours runs). */
   sp() {
-    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [], played: {}, hitSinceHide: {}, blockedSinceHide: {}, turnBound: {}, declaredHand: {}, cleansed: {}, discounts: [], blockedAttacks: {}, blockingDefenses: {}, playBonus: {} };
+    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [], played: {}, hitSinceHide: {}, blockedSinceHide: {}, turnBound: {}, declaredHand: {}, cleansed: {}, discounts: [], blockedAttacks: {}, blockingDefenses: {}, playBonus: {}, deferred: [] };
   }
 
   get statusRules() { return this.data.secondPrinting.rules; }
@@ -224,6 +224,8 @@ export class SecondPrintingGame extends Game {
   hide(player) {
     super.hide(player);
     this.sp().hitSinceHide[player.id] = false;
+    // A strike that never resolved (cancelled) pays nothing: its held effects end with the turn.
+    this.sp().deferred = this.sp().deferred.filter((entry) => entry.player !== player.id);
     this.sp().blockedSinceHide[player.id] = false;
     this.sp().blockingDefenses[player.id] = [];
     // A returned card's bonus lasts for that turn only.
@@ -362,6 +364,7 @@ export class SecondPrintingGame extends Game {
       // Effects that wait for the strike ("after this strike") land now, in the order they were made.
       for (const effect of this.sp().attack.after.splice(0)) effect();
       if (!options.reversal && attacker.id === this.activePlayer) this.afterOwnAttackResolves(attacker);
+      this.resolveDeferredFor(card, attacker, landed);
       // "After this resolves" on the played Defense: the core runs it for the Attack only, so it runs here, once.
       const defenseCard = result?.defense;
       if (defenseCard && this.program(defenseCard)?.some((op) => op.trigger === "afterResolve")) {
@@ -380,6 +383,22 @@ export class SecondPrintingGame extends Game {
       // Answers given at declaration that the strike never asked for do not carry over to a later Attack.
       for (const item of attacker.equipment) delete this.sp().precommit[item.instanceId];
     }
+  }
+
+  /** Effects a Reaction held for this strike ("if it is Blocked", "after that strike") run now, with its outcome. */
+  resolveDeferredFor(card, attacker, landed) {
+    const due = this.sp().deferred.filter((entry) => entry.attackId === card.instanceId);
+    if (!due.length) return;
+    this.sp().deferred = this.sp().deferred.filter((entry) => !due.includes(entry));
+    const blocked = Boolean(landed && landed.damage === 0 && landed.defense);
+    for (const entry of due) {
+      if (entry.event === "boundStrikeBlocked" && !blocked) continue;
+      const player = this.players[entry.player];
+      const ctx = { player, opponent: attacker, attackCard: null, damage: landed?.damage ?? 0, zone: landed?.zone ?? null, role: "defender", blocked };
+      const outcome = runOps({ host: this.host(), actorId: player.id, sourceId: entry.sourceId, catalogId: entry.catalogId, ctx, actionKey: this.sp().action, trigger: "afterResolve" }, entry.ops);
+      if (!outcome.done) this.queueProgramChoice(outcome.continuation);
+    }
+    this.checkWinner();
   }
 
   /** "Until Hide, after one of your Attacks resolves in a different zone from your previous one": fire once, then end. */
@@ -829,6 +848,13 @@ export class SecondPrintingGame extends Game {
         }
       },
       equipment: (id) => seat(id)?.equipment ?? [],
+      /** Hold effects for the incoming strike a Reaction answered: when it is Blocked, or once it has resolved. */
+      deferToStrike: (run, event, ops) => {
+        const attackId = run.ctx.attackCard?.instanceId;
+        if (!attackId) return false;
+        game.sp().deferred.push({ player: run.actorId, attackId, event, ops: structuredClone(ops), sourceId: run.sourceId, catalogId: run.catalogId });
+        return true;
+      },
       /** Set a card (from hand or the play area) aside face down until a later moment: after the next Hide draw, or the
        * next Initiate. A bonus Focus rides along for a card played on that next turn. */
       setAside: (run, instanceId, release, bonusFocus = 0) => {

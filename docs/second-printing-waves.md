@@ -78,6 +78,8 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   you. Destroy this: ...") is offered in the Reaction window when its window and conditions hold, pays its costs,
   then changes the incoming strike. Fix: under Stapled, an Attack that cannot use the recorded zone and has no other
   card to discard is no longer listed as legal: 183 cards.
+  Wave 22 (2026-12-05): a Reaction's effects held for the strike it answered ("if it is Blocked", "after that
+  strike"), run with the strike's outcome; a strike that never resolves pays nothing: 185 cards.
   Every dealt card passes its trial.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock

@@ -1237,3 +1237,21 @@ test("Phase 4 wave 21: Caution: Wet Floor answers a Low strike only: -1 Attack P
   const reaction = high.pendingChoice?.kind === "reaction" ? high.pendingChoice : null;
   assert.ok(!reaction?.options.some((option) => option.id === sign.instanceId), "not offered against a High strike");
 });
+
+test("Phase 4 wave 22: Burn After Reading waits for the strike: Scorch, draw and discard only if it is Blocked", () => {
+  const run = (block) => {
+    const game = newGame(211);
+    const me = toYell(game);
+    const defender = game.players[1 - me.id];
+    const burn = give(game, defender.id, "DDB-RIT-PPR-001");
+    const guard = give(game, defender.id, "DDB-STA-CORE-009");
+    const jab = give(game, me.id, "DDB-STA-CORE-003");
+    assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: jab.instanceId }));
+    answerAll(game, (pending) => pending.kind === "reaction" ? (pending.options.some((option) => option.id === burn.instanceId) ? burn.instanceId : "pass") : pending.kind === "defense" ? (block ? guard.instanceId : "pass") : pending.kind === "reversal" ? "pass" : undefined);
+    return { blocked: lastAttack(game).damage === 0, scorch: game.statusStacks(me, "Scorch"), held: game.sp().deferred.length };
+  };
+  const blocked = run(true), hit = run(false);
+  assert.ok(blocked.blocked && blocked.scorch === 1, "Blocked: Scorch on the attacker");
+  assert.ok(!hit.blocked && hit.scorch === 0, "Hit: nothing");
+  assert.equal(blocked.held + hit.held, 0, "nothing left waiting");
+});

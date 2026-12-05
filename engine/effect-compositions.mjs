@@ -127,6 +127,12 @@ const COMPOSITIONS = {
   "v3.reactionTransaction": (op, o) => op.action === "choice" && REACTION_WINDOWS.includes(o.window) && Array.isArray(o.costs)
     && exactly(o, { window: o.window, sourceOrigin: "hand", costs: o.costs, atomicPayment: true, validateAllCostsAndEligibilityBeforePayment: true, printedFocusOwnTurn: 0, printedFocusOffTurn: 0, isDefenseCard: false, createsExtraPriority: false, bindActorsAtCommit: true })
     && { trigger: op.trigger, action: "conditional", conditions: [...(op.conditions ?? []), { kind: "incomingStrikeWindow", value: o.window }], then: [...o.costs, ...[].concat(op.then ?? [])] },
+  // "If it is Blocked, ..." / "after that strike, ...": the effects wait for the strike the Reaction answered.
+  "v3.deferBoundEvent": (op, o) => ["boundStrikeBlocked", "boundStrikeResolved"].includes(o.event) && exactly(o, { event: o.event, bindOriginalActorsAndAction: true, survivesSourceDisposal: true, noPayoffOnCancelledEvent: true })
+    && { action: "choice", target: "self", options: { kind: "deferToStrike", event: o.event }, then: [].concat(op.then ?? []) },
+  // "If you are conscious, gain Rush Order. If the strike Hit, also gain 1 Crumpled."
+  "v3.gainRushAndConditionalSelfCrumpled": (op, o) => exactly(o, { requireConscious: true, onHitCrumpled: 1 })
+    && { action: "conditional", conditions: [{ kind: "conscious", target: "self" }], then: [{ action: "applyStatus", target: "self", status: "Rush Order", amount: 1 }, { action: "conditional", conditions: [{ kind: "attackHit" }], then: [{ action: "applyStatus", target: "self", status: "Crumpled", amount: o.onHitCrumpled }] }] },
   // Handlers (options.handler) are read the same way.
   // "Remove Stapled or 1 Paper Cut from your fighter. If a token or stack was actually removed, ..." (the follow-up rides
   // on the option that removed something).
