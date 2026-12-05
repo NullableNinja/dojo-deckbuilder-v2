@@ -13,7 +13,7 @@ def read_json(p):
     return json.loads(p.read_text(encoding='utf-8-sig'))
 
 def write_json(p, value):
-    p.write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    p.write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
 
 def digest(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
