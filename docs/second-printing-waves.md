@@ -74,6 +74,10 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   Wave 20 (2026-12-05): handlers read as compositions too (choose a present status to remove, set a hand card aside
   until the Hide draw, choose a legal branch), and "has at least N stacks". Fix: HP lost to any effect now checks for a
   K.O. at once (Liability Shoulder Roll's reflected hit left a 0-HP attacker playing on): 181 cards.
+  Wave 21 (2026-12-05): **Reaction Items** are dealt: their printed play ("Reaction to a (Low) strike targeting
+  you. Destroy this: ...") is offered in the Reaction window when its window and conditions hold, pays its costs,
+  then changes the incoming strike. Fix: under Stapled, an Attack that cannot use the recorded zone and has no other
+  card to discard is no longer listed as legal: 183 cards.
   Every dealt card passes its trial.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock

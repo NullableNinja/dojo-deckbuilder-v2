@@ -19,7 +19,7 @@ import { activationUsable, costedUseOpen, offeredUseStillPayable, choiceOptions,
 import { createDurabilityState, settleDurabilityUse } from "./paper-fu-durability.mjs";
 
 const PERMANENT = new Set(["Weapon", "Gear", "Defense Equipment"]);
-const MARKET_SUBTYPES = new Set(["Attack", "Defense", "Kata", "Consumable", "Weapon", "Gear", "Defense Equipment"]);
+const MARKET_SUBTYPES = new Set(["Attack", "Defense", "Kata", "Consumable", "Weapon", "Gear", "Defense Equipment", "Reaction Item"]);
 const TECHNIQUES = new Set(["Attack", "Defense", "Kata"]);
 const QUALITY = { Flimsy: "Flimsy", "Office Grade": "OfficeGrade", OfficeGrade: "OfficeGrade", Reinforced: "Reinforced", Industrial: "Industrial" };
 const ZONES = ["High", "Mid", "Low"];
@@ -185,7 +185,7 @@ export class SecondPrintingGame extends Game {
   liftRestrictions(playerId, test) { this.sp().restrictions = (this.sp().restrictions ?? []).filter((entry) => !(entry.player === playerId && test(entry))); }
 
   getLegalActions(playerId = this.activePlayer) {
-    const legal = this.baseLegalActions(playerId);
+    const legal = this.baseLegalActions(playerId).filter((action) => action.type !== "play-attack" || this.stapleAllows(playerId, action.cardId));
     if (!(this.sp().restrictions ?? []).length) return legal;
     return legal.filter((action) => {
       if (action.type === "play-attack" && this.restricted(playerId, "playAttack")) return false;
@@ -193,6 +193,16 @@ export class SecondPrintingGame extends Game {
       return true;
     });
   }
+  /** Under Stapled an Attack must use the recorded zone, or another card must be discarded to pull the staple. */
+  stapleAllows(playerId, cardId) {
+    const staple = stapledZone(this.sp().ledger, playerId);
+    if (!staple) return true;
+    const player = this.players[playerId];
+    const card = player.hand.find((entry) => entry.instanceId === cardId);
+    if (!card) return true;
+    return this.attackZoneOptions(player, card).some((option) => option.zone === staple) || player.hand.some((other) => other !== card);
+  }
+
   reversalCandidates(player, target) { return this.restricted(player.id, "normalReversal") ? [] : super.reversalCandidates(player, target); }
 
   startTurn(player) {
@@ -287,6 +297,20 @@ export class SecondPrintingGame extends Game {
   declarationOffers(attacker, defender, card, zone) {
     return attacker.equipment.filter((item) => !(item.instanceId in this.sp().precommit) && this.program(item)?.some((op) => op.trigger === "onAttackDeclared" && op.options?.window === "ownYellDeclarationBeforeReactions"
       && costedUseOpen(this.runFor(attacker, item, "onAttackDeclared", { attackCard: card, zone, role: "attacker", opponent: defender }), op)));
+  }
+
+  /** Second Printing Reaction Items are offered when their window and conditions hold for this strike and they can pay. */
+  reactionOptions(defender, window) {
+    const base = super.reactionOptions(defender, window);
+    if (window.reactionsSuppressed) return base;
+    const context = { ...this.incomingAttackContext(window), role: "defender" };
+    const extra = defender.hand.filter((card) => card.subtype === "Reaction Item" && this.program(card) && !base.some((option) => option.id === card.instanceId) && this.canPlayCard(defender, card)
+      && this.program(card).some((op) => op.trigger === "onPlay" && op.action === "conditional" && conditionsPass(this.runFor(defender, card, "onPlay", context), op.conditions)));
+    return [...base, ...extra.map((card) => ({ id: card.instanceId, label: card.name }))];
+  }
+
+  playReactionItem(player, card, trigger, context) {
+    return super.playReactionItem(player, card, trigger, this.program(card) ? { ...context, role: "defender" } : context);
   }
 
   /** The options of the first labelled choice an Attack makes when played, if there is a real decision. */
@@ -428,6 +452,8 @@ export class SecondPrintingGame extends Game {
       return [trigger];
     }
     if (card.subtype === "Defense" && trigger === "onDefenseDeclared") return ["onPlay", "onDefenseDeclared"];
+    // A Reaction Item is played in answer to a declared Attack: its printed play.
+    if (card.subtype === "Reaction Item" && trigger === "onAttackDeclared") return ["onPlay"];
     if (trigger === "onPlay" && !PERMANENT.has(card.subtype)) return ["onPlay", "afterResolve"];
     if (trigger === "afterResolve" && PERMANENT.has(card.subtype)) return context.role === "attacker" && context.damage === 0 && context.defenseCard ? ["onBlock", "afterResolve"] : ["afterResolve"];
     return [trigger];

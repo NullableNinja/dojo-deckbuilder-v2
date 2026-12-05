@@ -44,7 +44,7 @@ test("only cards whose whole program runs are dealt; fighters and the starter de
   const coverage = read("coverage.json");
   // The canonical starter deck stays: a redesigned starter can run without being dealt.
   const starters = new Set(base.definition.starterDeck.map((entry) => entry.catalogId));
-  const runs = coverage.cards.filter((card) => card.status === "runs" && !starters.has(card.catalogId) && ["Attack", "Defense", "Kata", "Consumable", "Weapon", "Armor", "Gear"].includes(card.type)).map((card) => card.catalogId).sort();
+  const runs = coverage.cards.filter((card) => card.status === "runs" && !starters.has(card.catalogId) && ["Attack", "Defense", "Kata", "Consumable", "Weapon", "Armor", "Gear", "Reaction Item"].includes(card.type)).map((card) => card.catalogId).sort();
   assert.deepEqual([...data.secondPrinting.programs.keys()].sort(), runs);
   assert.ok(data.cards.some((card) => card.cardType === "Character"));
   assert.ok(base.definition.starterDeck.every((entry) => data.byId.has(entry.catalogId)));
@@ -1207,4 +1207,33 @@ test("Phase 4 wave 20: Staple-Remover Antlers removes Stapled or a Paper Cut, an
   answerAll(game, (pending) => pending.options.find((option) => /Paper Cut/.test(option.label))?.id);
   assert.equal(game.statusStacks(me, "Paper Cut"), 0);
   assert.equal(me.nextAttackPower, 1);
+});
+
+// ---------- Phase 4 wave 21: Reaction Items ----------
+
+test("Phase 4 wave 21: Caution: Wet Floor answers a Low strike only: -1 Attack Power, Wet Floor on the attacker, destroyed", () => {
+  const run = (react) => {
+    const game = newGame(201);
+    const me = toYell(game);
+    const defender = game.players[1 - me.id];
+    const sign = give(game, defender.id, "DDB-RIT-CORE-001");
+    const kick = give(game, me.id, "DDB-STA-CORE-004");
+    assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: kick.instanceId }));
+    const offered = [];
+    answerAll(game, (pending) => { if (pending.kind === "reaction") { offered.push(pending.options.some((option) => option.id === sign.instanceId)); return react ? sign.instanceId : "pass"; } return "pass"; });
+    return { game, me, defender, sign, offered, attack: lastAttack(game).attack };
+  };
+  const used = run(true), passed = run(false);
+  assert.ok(used.offered[0], "offered against a Low strike");
+  // -1 from the sign; Wet Floor also slows the attacker, which can cost its Tempo bonus on this strike.
+  assert.ok(passed.attack - used.attack >= 1, "that strike gets -1");
+  assert.equal(used.game.statusStacks(used.me, "Wet Floor"), 1, "Wet Floor on the attacker");
+  assert.ok(used.defender.destroyed.includes(used.sign), "destroyed as the cost");
+  const high = newGame(202);
+  const attacker = toYell(high);
+  const holder = high.players[1 - attacker.id];
+  const sign = give(high, holder.id, "DDB-RIT-CORE-001");
+  assert.ok(high.applyAction({ type: "play-attack", playerId: attacker.id, cardId: give(high, attacker.id, "DDB-STA-CORE-003").instanceId }));
+  const reaction = high.pendingChoice?.kind === "reaction" ? high.pendingChoice : null;
+  assert.ok(!reaction?.options.some((option) => option.id === sign.instanceId), "not offered against a High strike");
 });

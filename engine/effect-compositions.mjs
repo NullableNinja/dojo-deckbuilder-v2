@@ -7,6 +7,8 @@
  * Pure data in, data out: no card names or IDs, no game state.
  */
 
+/** The incoming-strike windows a Reaction Item may print (the zone it answers, or any strike). */
+export const REACTION_WINDOWS = ["incomingStrike", "incomingLowStrikeReaction", "incomingMidStrikeReaction", "incomingHighStrikeReaction", "incomingHighOrMidStrikeReaction"];
 const STATUS_LIST = ["Ink Blot", "Scorch", "Laminate", "Stapled", "Denied", "Paper Cut", "Wet Floor", "Crumpled"];
 
 /** True when `options` holds exactly these fields (besides `resolver`) with these values. */
@@ -120,6 +122,11 @@ const COMPOSITIONS = {
   // that turn, gain 1 extra Focus."
   reserveKataForNextOwnTurnFocus: (op, o) => exactly(o, { from: "hand", return: "nextInitiate", bonusFocus: 1, onlyOnActualOwnTurnPlay: true, expires: "nextTurnHide" }) && op.trigger === "onBlock"
     && choose(op, [{ label: "Set aside a Kata until your Initiate", conditions: [{ kind: "handHasType", value: "Kata" }], effects: [{ action: "choice", target: "self", options: { operation: "setHandCardAside", type: "Kata", release: "nextInitiate", bonusFocus: o.bonusFocus } }] }, decline()]),
+  // A Reaction Item's play: "Reaction to a (Low) strike targeting you. Destroy this: ..." The window becomes a condition
+  // (when it may be played), the costs are paid first, then the effects.
+  "v3.reactionTransaction": (op, o) => op.action === "choice" && REACTION_WINDOWS.includes(o.window) && Array.isArray(o.costs)
+    && exactly(o, { window: o.window, sourceOrigin: "hand", costs: o.costs, atomicPayment: true, validateAllCostsAndEligibilityBeforePayment: true, printedFocusOwnTurn: 0, printedFocusOffTurn: 0, isDefenseCard: false, createsExtraPriority: false, bindActorsAtCommit: true })
+    && { trigger: op.trigger, action: "conditional", conditions: [...(op.conditions ?? []), { kind: "incomingStrikeWindow", value: o.window }], then: [...o.costs, ...[].concat(op.then ?? [])] },
   // Handlers (options.handler) are read the same way.
   // "Remove Stapled or 1 Paper Cut from your fighter. If a token or stack was actually removed, ..." (the follow-up rides
   // on the option that removed something).

@@ -30,9 +30,9 @@ const DURATION_SHAPES = {
   afterCombat: (op) => op.action === "draw",
 };
 const TRIGGERS = new Set(["onPlay", "onHit", "onBlock", "afterResolve", "onEquip", "onInitiate", "onHide", "onAttackDeclared", "onDefenseDeclared", "passive", "activate"]);
-const NATIVE = new Set(["core.draw", "core.heal", "core.gainFocus", "combat.modifyAttackPower", "combat.modifyGuard", "combat.piercing", "combat.preventDamage", "core.discard"]);
+const NATIVE = new Set(["core.destroy", "core.draw", "core.heal", "core.gainFocus", "combat.modifyAttackPower", "combat.modifyGuard", "combat.piercing", "combat.preventDamage", "core.discard"]);
 // A nativeEffect option that names the operation's own First Printing effect is a label only (it changes nothing).
-const NATIVE_OF = { draw: "core.draw", discard: "core.discard", heal: "core.heal", gainFocus: "core.gainFocus", modifyAttackPower: "combat.modifyAttackPower", modifyGuard: "combat.modifyGuard", piercing: "combat.piercing" };
+const NATIVE_OF = { destroySource: "core.destroy", draw: "core.draw", discard: "core.discard", heal: "core.heal", gainFocus: "core.gainFocus", modifyAttackPower: "combat.modifyAttackPower", modifyGuard: "combat.modifyGuard", piercing: "combat.piercing" };
 // A labelled choice may come wrapped: { options: [...labelled options], ...flags }. Only these flags are understood:
 //   chooser "playerController"     the card's controller chooses (the default);
 //   atomicPayment                  an option's costs are judged together when offered and paid in full (as always);
@@ -110,6 +110,8 @@ const CONDITION_FIELDS = {
   equipmentCount: ["target", "operator", "value"],
   handLacksType: ["value"],
   handHasType: ["value"],
+  incomingAttackTargetsSelf: ["target", "value"],
+  incomingStrikeWindow: ["value"],
   discardHasType: ["value", "otherThanSource"],
 };
 /** Fields a condition must carry exactly as printed (anything else is a different rule). */
@@ -194,6 +196,12 @@ export function conditionsPass(run, conditions = []) {
       // "If its condition was at most N before repair": the condition the repair found.
       case "equipmentConditionBeforeRepair": return run.bindings?.repairedFrom !== undefined && compare(run.bindings.repairedFrom, { operator: condition.operator, value: condition.amount });
       case "equipmentCount": return compare(host.equipment(subject).filter((card) => ["Weapon", "Armor", "Gear"].some((type) => isType(card, type))).length, condition);
+      // A Reaction answering a strike: the strike targets this fighter, in the zone the window names.
+      case "incomingAttackTargetsSelf": return compare(Boolean(ctx.incomingAttackTargetsSelf) && Boolean(ctx.attackCard), condition);
+      case "incomingStrikeWindow": {
+        const zones = { incomingStrike: ZONES, incomingLowStrikeReaction: ["Low"], incomingMidStrikeReaction: ["Mid"], incomingHighStrikeReaction: ["High"], incomingHighOrMidStrikeReaction: ["High", "Mid"] }[condition.value] ?? [];
+        return Boolean(ctx.incomingAttackTargetsSelf) && Boolean(ctx.attackCard) && zones.includes(ctx.zone);
+      }
       case "handHasType": return host.cards(run.actorId, "hand").some((card) => card.instanceId !== run.sourceId && isType(card, condition.value));
       case "handLacksType": return !host.cards(run.actorId, "hand").some((card) => card.instanceId !== run.sourceId && isType(card, condition.value));
       case "discardHasType": return host.cards(run.actorId, "discard").some((card) => (!condition.otherThanSource || card.instanceId !== run.sourceId) && isType(card, condition.value));
@@ -443,7 +451,13 @@ const ACTION_RULES = {
   },
   grantFlow: (op, reasons) => { const extra = only(op.options, ["normalSharedFlowLimit"]); if (extra.length) reasons.push(`grantFlow option ${extra.join(", ")}`); },
   exhaustSource: (op, reasons) => { if (only(op.options, []).length) reasons.push(`exhaustSource option ${only(op.options, []).join(", ")}`); },
-  destroySource: (op, reasons) => { const extra = only(op.options, ["afterSourceCardResolution"]); if (extra.length) reasons.push(`destroySource option ${extra.join(", ")}`); },
+  destroySource: (op, reasons) => {
+    // As a printed cost ("Destroy this: ..."): from the resolving Reaction (or its equipped slot) to Destroyed.
+    const extra = only(op.options, ["afterSourceCardResolution", "origin", "destination", "printedCost"]);
+    if (extra.length) reasons.push(`destroySource option ${extra.join(", ")}`);
+    if (op.options?.destination !== undefined && op.options.destination !== "Destroyed") reasons.push(`destroySource destination ${op.options.destination}`);
+    if (op.options?.origin !== undefined && op.options.origin !== "resolvingReactionOrEquipped") reasons.push(`destroySource origin ${op.options.origin}`);
+  },
   inspect: (op, reasons) => {
     const extra = only(op.options, ["reshuffle", "choose", "remainder", "countsAsDraw", "from", "snapshot", "chooseTop", "chooseExactlyOneIfAvailable"]);
     if (op.options?.chooseExactlyOneIfAvailable !== undefined && (op.options.chooseExactlyOneIfAvailable !== true || op.options.choose?.max !== 1)) reasons.push("inspect chooseExactlyOneIfAvailable shape");
@@ -733,7 +747,7 @@ function inspectOp(op, reasons, { cost = false } = {}) {
   const limit = normalizeLimit(op.limit);
   if (typeof limit === "string") reasons.push(limit);
   const itemCost = op.action === "choice" && ["exhaustChosenEquipmentAsCost", "destroyRecordedBlockingDefense"].includes(op.options?.operation);
-  if (cost && !["discard", "exhaustSource", "loseHP", "modifyAttackPower", "destroyJunk", "removeStatus", "bottomDeck"].includes(op.action) && !isCardResolver(op) && !itemCost) reasons.push(`cost ${op.action}`);
+  if (cost && !["discard", "exhaustSource", "loseHP", "modifyAttackPower", "destroyJunk", "removeStatus", "bottomDeck", "destroySource"].includes(op.action) && !isCardResolver(op) && !itemCost) reasons.push(`cost ${op.action}`);
   const rule = ACTION_RULES[op.action];
   if (!rule) reasons.push(`action ${op.action}`);
   else rule(op, reasons);
