@@ -1,0 +1,314 @@
+{
+  "version": 1,
+  "canvas": {
+    "width": 1536,
+    "height": 1152,
+    "format": "RGBA PNG",
+    "resize": "contain, no crop or upscale"
+  },
+  "scope": "25independent generic props only; characters supplied separately; no card mechanics/runtime changes",
+  "jobs": [
+    {
+      "id": "FORGE-PROP-001",
+      "index": 1,
+      "slug": "clipboard",
+      "name": "Clipboard",
+      "placement": "handheld",
+      "file": "001-clipboard-v1.png",
+      "prompt": "Use case: stylized-concept. Asset: reusable PROP-ONLY transparent sprite for Paper-Fu Card Forge. Use the reference ONLY for its exact matte tactile layered cut-paper/felt material, angular Google-Material-like geometry, muted ivory/manila/navy/teal/rust palette and heavy LOCALIZED soft shadows; replace ALL reference content. Subject: One plain manila clipboard, navy edge, single brass spring clip at top; blank writing surface. Show exactly ONE complete standalone prop, centered with generous transparent margin on all four sides, neutral slight three-quarter view suitable to place beside or over the separate standing characters. Do not include ANY people, hands, arms, fingers, faces, characters, humanoid shapes, other objects, props from reference, stage, floor, room, background, text, letters, numbers, logos, UI, card frame, impact/motion marks or broad cast shadow. No photoreal plastic/metal: tactile folded paper/felt. Landscape4:3 genuine transparent ALPHA cutout. The characters and their poses are supplied separately; never bake them into this sprite.",
+      "references": [
+        "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+      ]
+    },
+    {
+      "id": "FORGE-PROP-002",
+      "index": 2,
+      "slug": "file-folder",
+      "name": "File folder",
+      "placement": "handheld",
+      "file": "002-file-folder-v1.png",
+      "prompt": "Use case: stylized-concept. Asset: reusable PROP-ONLY transparent sprite for Paper-Fu Card Forge. Use the reference ONLY for its exact matte tactile layered cut-paper/felt material, angular Google-Material-like geometry, muted ivory/manila/navy/teal/rust palette and heavy LOCALIZED soft shadows; replace ALL reference content. Subject: One closed warm manila office file folder with a small teal tab; no papers protruding. Show exactly ONE complete standalone prop, centered with generous transparent margin on all four sides, neutral slight three-quarter view suitable to place beside or over the separate standing characters. Do not include ANY people, hands, arms, fingers, faces, characters, humanoid shapes, other objects, props from reference, stage, floor, room, background, text, letters, numbers, logos, UI, card frame, impact/motion marks or broad cast shadow. No photoreal plastic/metal: tactile folded paper/felt. Landscape4:3 genuine transparent ALPHA cutout. The characters and their poses are supplied separately; never bake them into this sprite.",
+      "references": [
+        "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+      ]
+    },
+    {
+      "id": "FORGE-PROP-003",
+      "index": 3,
+      "slug": "paper-stack",
+      "name": "Paper stack",
+      "placement": "handheld-or-floor",
+      "file": "003-paper-stack-v1.png",
+      "prompt": "Use case: stylized-concept. Asset: reusable PROP-ONLY transparent sprite for Paper-Fu Card Forge. Use the reference ONLY for its exact matte tactile layered cut-paper/felt material, angular Google-Material-like geometry, muted ivory/manila/navy/teal/rust palette and heavy LOCALIZED soft shadows; replace ALL reference content. Subject: One small tidy stack of blank ivory rectangular paper sheets, one subtly lifted corner; no loose sheets. Show exactly ONE complete standalone prop, centered with generous transparent margin on all four sides, neutral slight three-quarter view suitable to place beside or over the separate standing characters. Do not include ANY people, hands, arms, fingers, faces, characters, humanoid shapes, other objects, props from reference, stage, floor, room, background, text, letters, numbers, logos, UI, card frame, impact/motion marks or broad cast shadow. No photoreal plastic/metal: tactile folded paper/felt. Landscape4:3 genuine transparent ALPHA cutout. The characters and their poses are supplied separately; never bake them into this sprite.",
+      "references": [
+        "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+      ]
+    },
+    {
+      "id": "FORGE-PROP-004",
+      "index": 4,
+      "slug": "office-manual",
+      "name": "Office manual",
+      "placement": "handheld",
+      "file": "004-office-manual-v1.png",
+      "prompt": "Use case: stylized-concept. Asset: reusable PROP-ONLY transparent sprite for Paper-Fu Card Forge. Use the reference ONLY for its exact matte tactile layered cut-paper/felt material, angular Google-Material-like geometry, muted ivory/manila/navy/teal/rust palette and heavy LOCALIZED soft shadows; replace ALL reference content. Subject: One closed navy hardcover office manual, ivory page block, small rust bookmark; blank cover/spine. Show exactly ONE complete standalone prop, centered with generous transparent margin on all four sides, neutral slight three-quarter view suitable to place beside or over the separate standing characters. Do not include ANY people, hands, arms, fingers, faces, characters, humanoid shapes, other objects, props from reference, stage, floor, room, background, text, letters, numbers, logos, UI, card frame, impact/motion marks or broad cast shadow. No photoreal plastic/metal: tactile folded paper/felt. Landscape4:3 genuine transparent ALPHA cutout. The characters and their poses are supplied separately; never bake them into this sprite.",
+      "references": [
+        "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+      ]
+    },
+    {
+      "id": "FORGE-PROP-005",
+      "index": 5,
+      "slug": "rolled-document",
+      "name": "Rolled document",
+      "placement": "handheld",
+      "file": "005-rolled-document-v1.png",
+      "prompt": "Use case: stylized-concept. Asset: reusable PROP-ONLY transparent sprite for Paper-Fu Card Forge. Use the reference ONLY for its exact matte tactile layered cut-paper/felt material, angular Google-Material-like geometry, muted ivory/manila/navy/teal/rust palette and heavy LOCALIZED soft shadows; replace ALL reference content. Subject: One tightly rolled ivory office document with one narrow teal paper retaining band; no printing. Show exactly ONE complete standalone prop, centered with generous transparent margin on all four sides, neutral slight three-quarter view suitable to place beside or over the separate standing characters. Do not include ANY people, hands, arms, fingers, faces, characters, humanoid shapes, other objects, props from reference, stage, floor, room, background, text, letters, numbers, logos, UI, card frame, impact/motion marks or broad cast shadow. No photoreal plastic/metal: tactile folded paper/felt. Landscape4:3 genuine transparent ALPHA cutout. The characters and their poses are supplied separately; never bake them into this sprite.",
+      "references": [
+        "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+      ]
+    },
+    {
+      "id": "FORGE-PROP-006",
+      "index": 6,
+      "slug": "ruler",
+      "name": "Ruler",
+      "placement": "handheld",
+      "file": "006-ruler-v1.png",
+      "prompt": "Use case: stylized-concept. Asset: reusable PROP-ONLY transparent sprite for Paper-Fu Card Forge. Use the reference ONLY for its exact matte tactile layered cut-paper/felt material, angular Google-Material-like geometry, muted ivory/manila/navy/teal/rust palette and heavy LOCALIZED soft shadows; replace ALL reference content. Subject: One long ivory/manila ruler with navy end grip and simple short brass measurement ticks, NO digits or letters. Show exactly ONE complete standalone prop, centered with generous transparent margin on all four sides, neutral slight three-quarter view suitable to place beside or over the separate standing characters. Do not include ANY people, hands, arms, fingers, faces, characters, humanoid shapes, other objects, props from reference, stage, floor, room, background, text, letters, numbers, logos, UI, card frame, impact/motion marks or broad cast shadow. No photoreal plastic/metal: tactile folded paper/felt. Landscape4:3 genuine transparent ALPHA cutout. The characters and their poses are supplied separately; never bake them into this sprite.",
+      "references": [
+        "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+      ]
+    },
+    {
+      "id": "FORGE-PROP-007",
+      "index": 7,
+      "slug": "fountain-pen",
+      "name": "Fountain pen",
+      "placement": "handheld",
+      "file": "007-fountain-pen-v1.png",
+      "prompt": "Use case: stylized-concept. Asset: reusable PROP-ONLY transparent sprite for Paper-Fu Card Forge. Use the reference ONLY for its exact matte tactile layered cut-paper/felt material, angular Google-Material-like geometry, muted ivory/manila/navy/teal/rust palette and heavy LOCALIZED soft shadows; replace ALL reference content. Subject: One generic navy fountain pen with brass nib and clip, closed solid barrel; no leaking ink or extra cap. Show exactly ONE complete standalone prop, centered with generous transparent margin on all four sides, neutral slight three-quarter view suitable to place beside or over the separate standing characters. Do not include ANY people, hands, arms, fingers, faces, characters, humanoid shapes, other objects, props from reference, stage, floor, room, background, text, letters, numbers, logos, UI, card frame, impact/motion marks or broad cast shadow. No photoreal plastic/metal: tactile folded paper/felt. Landscape4:3 genuine transparent ALPHA cutout. The characters and their poses are supplied separately; never bake them into this sprite.",
+      "references": [
+        "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+      ]
+    },
+    {
+      "id": "FORGE-PROP-008",
+      "index": 8,
+      "slug": "stapler",
+      "name": "Stapler",
+      "placement": "handheld-or-floor",
+      "file": "008-stapler-v1.png",
+      "prompt": "Use case: stylized-concept. Asset: reusable PROP-ONLY transparent sprite for Paper-Fu Card Forge. Use the reference ONLY for its exact matte tactile layered cut-paper/felt material, angular Google-Material-like geometry, muted ivory/manila/navy/teal/rust palette and heavy LOCALIZED soft shadows; replace ALL reference content. Subject: One compact rust-and-navy desktop stapler, slightly open paper hinge, brass paper fastener details; no staples flying. Show exactly ONE complete standalone prop, centered with generous transparent margin on all four sides, neutral slight three-quarter view suitable to place beside or over the separate standing characters. Do not include ANY people, hands, arms, fingers, faces, characters, humanoid shapes, other objects, props from reference, stage, floor, room, background, text, letters, numbers, logos, UI, card frame, impact/motion marks or broad cast shadow. No photoreal plastic/metal: tactile folded paper/felt. Landscape4:3 genuine transparent ALPHA cutout. The characters and their poses are supplied separately; never bake them into this sprite.",
+      "references": [
+        "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+      ]
+    },
+    {
+      "id": "FORGE-PROP-009",
+      "index": 9,
+      "slug": "tape-dispenser",
+      "name": "Tape dispenser",
+      "placement": "handheld-or-floor",
+      "file": "009-tape-dispenser-v1.png",
+      "prompt": "Use case: stylized-concept. Asset: reusable PROP-ONLY transparent sprite for Paper-Fu Card Forge. Use the reference ONLY for its exact matte tactile layered cut-paper/felt material, angular Google-Material-like geometry, muted ivory/manila/navy/teal/rust palette and heavy LOCALIZED soft shadows; replace ALL reference content. Subject: One simple navy tape dispenser containing one ivory tape roll, short loose tape end; no detached tape strips. Show exactly ONE complete standalone prop, centered with generous transparent margin on all four sides, neutral slight three-quarter view suitable to place beside or over the separate standing characters. Do not include ANY people, hands, arms, fingers, faces, characters, humanoid shapes, other objects, props from reference, stage, floor, room, background, text, letters, numbers, logos, UI, card frame, impact/motion marks or broad cast shadow. No photoreal plastic/metal: tactile folded paper/felt. Landscape4:3 genuine transparent ALPHA cutout. The characters and their poses are supplied separately; never bake them into this sprite.",
+      "references": [
+        "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+      ]
+    },
+    {
+      "id": "FORGE-PROP-010",
+      "index": 10,
+      "slug": "binder-clip",
+      "name": "Binder clip",
+      "placement": "handheld",
+      "file": "010-binder-clip-v1.png",
+      "prompt": "Use case: stylized-concept. Asset: reusable PROP-ONLY transparent sprite for Paper-Fu Card Forge. Use the reference ONLY for its exact matte tactile layered cut-paper/felt material, angular Google-Material-like geometry, muted ivory/manila/navy/teal/rust palette and heavy LOCALIZED soft shadows; replace ALL reference content. Subject: One oversized navy binder clip with two brass wire-loop handles; empty jaws, no attached paper. Show exactly ONE complete standalone prop, centered with generous transparent margin on all four sides, neutral slight three-quarter view suitable to place beside or over the separate standing characters. Do not include ANY people, hands, arms, fingers, faces, characters, humanoid shapes, other objects, props from reference, stage, floor, room, background, text, letters, numbers, logos, UI, card frame, impact/motion marks or broad cast shadow. No photoreal plastic/metal: tactile folded paper/felt. Landscape4:3 genuine transparent ALPHA cutout. The characters and their poses are supplied separately; never bake them into this sprite.",
+      "references": [
+        "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+      ]
+    },
+    {
+      "id": "FORGE-PROP-011",
+      "index": 11,
+      "slug": "paper-clip",
+      "name": "Paper clip",
+      "placement": "handheld",
+      "file": "011-paper-clip-v1.png",
+      "prompt": "Use case: stylized-concept. Asset: reusable PROP-ONLY transparent sprite for Paper-Fu Card Forge. Use the reference ONLY for its exact matte tactile layered cut-paper/felt material, angular Google-Material-like geometry, muted ivory/manila/navy/teal/rust palette and heavy LOCALIZED soft shadows; replace ALL reference content. Subject: One oversized brass-colored paper clip with a readable continuous double-loop silhouette, tactile layered-paper construction. Show exactly ONE complete standalone prop, centered with generous transparent margin on all four sides, neutral slight three-quarter view suitable to place beside or over the separate standing characters. Do not include ANY people, hands, arms, fingers, faces, characters, humanoid shapes, other objects, props from reference, stage, floor, room, background, text, letters, numbers, logos, UI, card frame, impact/motion marks or broad cast shadow. No photoreal plastic/metal: tactile folded paper/felt. Landscape4:3 genuine transparent ALPHA cutout. The characters and their poses are supplied separately; never bake them into this sprite.",
+      "references": [
+        "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+      ]
+    },
+    {
+      "id": "FORGE-PROP-012",
+      "index": 12,
+      "slug": "rubber-stamp",
+      "name": "Rubber stamp",
+      "placement": "handheld",
+      "file": "012-rubber-stamp-v1.png",
+      "prompt": "Use case: stylized-concept. Asset: reusable PROP-ONLY transparent sprite for Paper-Fu Card Forge. Use the reference ONLY for its exact matte tactile layered cut-paper/felt material, angular Google-Material-like geometry, muted ivory/manila/navy/teal/rust palette and heavy LOCALIZED soft shadows; replace ALL reference content. Subject: One plain manila/brass office rubber stamp, short navy handle and blank rust stamping foot; no ink pad or stamped paper. Show exactly ONE complete standalone prop, centered with generous transparent margin on all four sides, neutral slight three-quarter view suitable to place beside or over the separate standing characters. Do not include ANY people, hands, arms, fingers, faces, characters, humanoid shapes, other objects, props from reference, stage, floor, room, background, text, letters, numbers, logos, UI, card frame, impact/motion marks or broad cast shadow. No photoreal plastic/metal: tactile folded paper/felt. Landscape4:3 genuine transparent ALPHA cutout. The characters and their poses are supplied separately; never bake them into this sprite.",
+      "references": [
+        "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+      ]
+    },
+    {
+      "id": "FORGE-PROP-013",
+      "index": 13,
+      "slug": "envelope",
+      "name": "Envelope",
+      "placement": "handheld",
+      "file": "013-envelope-v1.png",
+      "prompt": "Use case: stylized-concept. Asset: reusable PROP-ONLY transparent sprite for Paper-Fu Card Forge. Use the reference ONLY for its exact matte tactile layered cut-paper/felt material, angular Google-Material-like geometry, muted ivory/manila/navy/teal/rust palette and heavy LOCALIZED soft shadows; replace ALL reference content. Subject: One sealed ivory envelope with a simple triangular flap, small rust blank wax-like paper seal; no address. Show exactly ONE complete standalone prop, centered with generous transparent margin on all four sides, neutral slight three-quarter view suitable to place beside or over the separate standing characters. Do not include ANY people, hands, arms, fingers, faces, characters, humanoid shapes, other objects, props from reference, stage, floor, room, background, text, letters, numbers, logos, UI, card frame, impact/motion marks or broad cast shadow. No photoreal plastic/metal: tactile folded paper/felt. Landscape4:3 genuine transparent ALPHA cutout. The characters and their poses are supplied separately; never bake them into this sprite.",
+      "references": [
+        "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+      ]
+    },
+    {
+      "id": "FORGE-PROP-014",
+      "index": 14,
+      "slug": "desk-bell",
+      "name": "Desk bell",
+      "placement": "handheld-or-floor",
+      "file": "014-desk-bell-v1.png",
+      "prompt": "Use case: stylized-concept. Asset: reusable PROP-ONLY transparent sprite for Paper-Fu Card Forge. Use the reference ONLY for its exact matte tactile layered cut-paper/felt material, angular Google-Material-like geometry, muted ivory/manila/navy/teal/rust palette and heavy LOCALIZED soft shadows; replace ALL reference content. Subject: One small brass-colored service desk bell with a navy base and round button; one complete object. Show exactly ONE complete standalone prop, centered with generous transparent margin on all four sides, neutral slight three-quarter view suitable to place beside or over the separate standing characters. Do not include ANY people, hands, arms, fingers, faces, characters, humanoid shapes, other objects, props from reference, stage, floor, room, background, text, letters, numbers, logos, UI, card frame, impact/motion marks or broad cast shadow. No photoreal plastic/metal: tactile folded paper/felt. Landscape4:3 genuine transparent ALPHA cutout. The characters and their poses are supplied separately; never bake them into this sprite.",
+      "references": [
+        "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+      ]
+    },
+    {
+      "id": "FORGE-PROP-015",
+      "index": 15,
+      "slug": "coffee-mug",
+      "name": "Coffee mug",
+      "placement": "handheld",
+      "file": "015-coffee-mug-v1.png",
+      "prompt": "Use case: stylized-concept. Asset: reusable PROP-ONLY transparent sprite for Paper-Fu Card Forge. Use the reference ONLY for its exact matte tactile layered cut-paper/felt material, angular Google-Material-like geometry, muted ivory/manila/navy/teal/rust palette and heavy LOCALIZED soft shadows; replace ALL reference content. Subject: One plain rust paper/felt coffee mug with ivory interior and a single handle, dark coffee surface visible; no steam or spill. Show exactly ONE complete standalone prop, centered with generous transparent margin on all four sides, neutral slight three-quarter view suitable to place beside or over the separate standing characters. Do not include ANY people, hands, arms, fingers, faces, characters, humanoid shapes, other objects, props from reference, stage, floor, room, background, text, letters, numbers, logos, UI, card frame, impact/motion marks or broad cast shadow. No photoreal plastic/metal: tactile folded paper/felt. Landscape4:3 genuine transparent ALPHA cutout. The characters and their poses are supplied separately; never bake them into this sprite.",
+      "references": [
+        "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+      ]
+    },
+    {
+      "id": "FORGE-PROP-016",
+      "index": 16,
+      "slug": "inbox-tray",
+      "name": "Inbox tray",
+      "placement": "floor",
+      "file": "016-inbox-tray-v1.png",
+      "prompt": "Use case: stylized-concept. Asset: reusable PROP-ONLY transparent sprite for Paper-Fu Card Forge. Use the reference ONLY for its exact matte tactile layered cut-paper/felt material, angular Google-Material-like geometry, muted ivory/manila/navy/teal/rust palette and heavy LOCALIZED soft shadows; replace ALL reference content. Subject: One empty teal office inbox tray with a front thumb notch and manila inner floor; no papers or labels. Show exactly ONE complete standalone prop, centered with generous transparent margin on all four sides, neutral slight three-quarter view suitable to place beside or over the separate standing characters. Do not include ANY people, hands, arms, fingers, faces, characters, humanoid shapes, other objects, props from reference, stage, floor, room, background, text, letters, numbers, logos, UI, card frame, impact/motion marks or broad cast shadow. No photoreal plastic/metal: tactile folded paper/felt. Landscape4:3 genuine transparent ALPHA cutout. The characters and their poses are supplied separately; never bake them into this sprite.",
+      "references": [
+        "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+      ]
+    },
+    {
+      "id": "FORGE-PROP-017",
+      "index": 17,
+      "slug": "umbrella",
+      "name": "Umbrella",
+      "placement": "handheld",
+      "file": "017-umbrella-v1.png",
+      "prompt": "Use case: stylized-concept. Asset: reusable PROP-ONLY transparent sprite for Paper-Fu Card Forge. Use the reference ONLY for its exact matte tactile layered cut-paper/felt material, angular Google-Material-like geometry, muted ivory/manila/navy/teal/rust palette and heavy LOCALIZED soft shadows; replace ALL reference content. Subject: One open compact navy-and-ivory umbrella, neatly folded paper canopy ribs, slender brass shaft and curved rust handle; whole silhouette. Show exactly ONE complete standalone prop, centered with generous transparent margin on all four sides, neutral slight three-quarter view suitable to place beside or over the separate standing characters. Do not include ANY people, hands, arms, fingers, faces, characters, humanoid shapes, other objects, props from reference, stage, floor, room, background, text, letters, numbers, logos, UI, card frame, impact/motion marks or broad cast shadow. No photoreal plastic/metal: tactile folded paper/felt. Landscape4:3 genuine transparent ALPHA cutout. The characters and their poses are supplied separately; never bake them into this sprite.",
+      "references": [
+        "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+      ]
+    },
+    {
+      "id": "FORGE-PROP-018",
+      "index": 18,
+      "slug": "accordion-folder",
+      "name": "Accordion folder",
+      "placement": "handheld",
+      "file": "018-accordion-folder-v1.png",
+      "prompt": "Use case: stylized-concept. Asset: reusable PROP-ONLY transparent sprite for Paper-Fu Card Forge. Use the reference ONLY for its exact matte tactile layered cut-paper/felt material, angular Google-Material-like geometry, muted ivory/manila/navy/teal/rust palette and heavy LOCALIZED soft shadows; replace ALL reference content. Subject: One partly expanded warm manila accordion file folder with navy edge strips and teal clasp; no papers inside. Show exactly ONE complete standalone prop, centered with generous transparent margin on all four sides, neutral slight three-quarter view suitable to place beside or over the separate standing characters. Do not include ANY people, hands, arms, fingers, faces, characters, humanoid shapes, other objects, props from reference, stage, floor, room, background, text, letters, numbers, logos, UI, card frame, impact/motion marks or broad cast shadow. No photoreal plastic/metal: tactile folded paper/felt. Landscape4:3 genuine transparent ALPHA cutout. The characters and their poses are supplied separately; never bake them into this sprite.",
+      "references": [
+        "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+      ]
+    },
+    {
+      "id": "FORGE-PROP-019",
+      "index": 19,
+      "slug": "waste-basket",
+      "name": "Wastepaper basket",
+      "placement": "floor",
+      "file": "019-waste-basket-v1.png",
+      "prompt": "Use case: stylized-concept. Asset: reusable PROP-ONLY transparent sprite for Paper-Fu Card Forge. Use the reference ONLY for its exact matte tactile layered cut-paper/felt material, angular Google-Material-like geometry, muted ivory/manila/navy/teal/rust palette and heavy LOCALIZED soft shadows; replace ALL reference content. Subject: One empty navy-and-manila office wastepaper basket, simple angular perforated paper lattice; no trash or loose paper. Show exactly ONE complete standalone prop, centered with generous transparent margin on all four sides, neutral slight three-quarter view suitable to place beside or over the separate standing characters. Do not include ANY people, hands, arms, fingers, faces, characters, humanoid shapes, other objects, props from reference, stage, floor, room, background, text, letters, numbers, logos, UI, card frame, impact/motion marks or broad cast shadow. No photoreal plastic/metal: tactile folded paper/felt. Landscape4:3 genuine transparent ALPHA cutout. The characters and their poses are supplied separately; never bake them into this sprite.",
+      "references": [
+        "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+      ]
+    },
+    {
+      "id": "FORGE-PROP-020",
+      "index": 20,
+      "slug": "desk-fan",
+      "name": "Desk fan",
+      "placement": "floor",
+      "file": "020-desk-fan-v2.png",
+      "prompt": "Use case: stylized-concept. Asset: reusable PROP-ONLY transparent sprite for Paper-Fu Card Forge. Use the reference ONLY for its exact matte tactile layered cut-paper/felt material, angular Google-Material-like geometry, muted ivory/manila/navy/teal/rust palette and heavy LOCALIZED soft shadows; replace ALL reference content. Subject: One small freestanding teal/navy desktop fan, three ivory blades behind a simple brass paper guard and a small weighted foot; no electricity or motion marks. Show exactly ONE complete standalone prop, centered with generous transparent margin on all four sides, neutral slight three-quarter view suitable to place beside or over the separate standing characters. Do not include ANY people, hands, arms, fingers, faces, characters, humanoid shapes, other objects, props from reference, stage, floor, room, background, text, letters, numbers, logos, UI, card frame, impact/motion marks or broad cast shadow. No photoreal plastic/metal: tactile folded paper/felt. Landscape4:3 genuine transparent ALPHA cutout. The characters and their poses are supplied separately; never bake them into this sprite.",
+      "references": [
+        "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+      ],
+      "selectedRevision": 2,
+      "revisionReason": "Reference edit removed unwanted pale halo from original."
+    },
+    {
+      "id": "FORGE-PROP-021",
+      "index": 21,
+      "slug": "swivel-chair",
+      "name": "Swivel chair",
+      "placement": "floor",
+      "file": "021-swivel-chair-v1.png",
+      "prompt": "Use case: stylized-concept. Asset: reusable PROP-ONLY transparent sprite for Paper-Fu Card Forge. Use the reference ONLY for its exact matte tactile layered cut-paper/felt material, angular Google-Material-like geometry, muted ivory/manila/navy/teal/rust palette and heavy LOCALIZED soft shadows; replace ALL reference content. Subject: One empty navy-and-teal office swivel chair, simple padded paper seat/back and five small castor feet; no desk or sitter. Show exactly ONE complete standalone prop, centered with generous transparent margin on all four sides, neutral slight three-quarter view suitable to place beside or over the separate standing characters. Do not include ANY people, hands, arms, fingers, faces, characters, humanoid shapes, other objects, props from reference, stage, floor, room, background, text, letters, numbers, logos, UI, card frame, impact/motion marks or broad cast shadow. No photoreal plastic/metal: tactile folded paper/felt. Landscape4:3 genuine transparent ALPHA cutout. The characters and their poses are supplied separately; never bake them into this sprite.",
+      "references": [
+        "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+      ]
+    },
+    {
+      "id": "FORGE-PROP-022",
+      "index": 22,
+      "slug": "traffic-cone",
+      "name": "Traffic cone",
+      "placement": "floor",
+      "file": "022-traffic-cone-v1.png",
+      "prompt": "Use case: stylized-concept. Asset: reusable PROP-ONLY transparent sprite for Paper-Fu Card Forge. Use the reference ONLY for its exact matte tactile layered cut-paper/felt material, angular Google-Material-like geometry, muted ivory/manila/navy/teal/rust palette and heavy LOCALIZED soft shadows; replace ALL reference content. Subject: One small rust-orange traffic cone with two ivory bands and a compact square foot; no text or signs. Show exactly ONE complete standalone prop, centered with generous transparent margin on all four sides, neutral slight three-quarter view suitable to place beside or over the separate standing characters. Do not include ANY people, hands, arms, fingers, faces, characters, humanoid shapes, other objects, props from reference, stage, floor, room, background, text, letters, numbers, logos, UI, card frame, impact/motion marks or broad cast shadow. No photoreal plastic/metal: tactile folded paper/felt. Landscape4:3 genuine transparent ALPHA cutout. The characters and their poses are supplied separately; never bake them into this sprite.",
+      "references": [
+        "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+      ]
+    },
+    {
+      "id": "FORGE-PROP-023",
+      "index": 23,
+      "slug": "parcel",
+      "name": "Cardboard parcel",
+      "placement": "handheld-or-floor",
+      "file": "023-parcel-v1.png",
+      "prompt": "Use case: stylized-concept. Asset: reusable PROP-ONLY transparent sprite for Paper-Fu Card Forge. Use the reference ONLY for its exact matte tactile layered cut-paper/felt material, angular Google-Material-like geometry, muted ivory/manila/navy/teal/rust palette and heavy LOCALIZED soft shadows; replace ALL reference content. Subject: One plain sealed warm manila cardboard parcel with a narrow ivory paper packing band; no address, tape labels or symbols. Show exactly ONE complete standalone prop, centered with generous transparent margin on all four sides, neutral slight three-quarter view suitable to place beside or over the separate standing characters. Do not include ANY people, hands, arms, fingers, faces, characters, humanoid shapes, other objects, props from reference, stage, floor, room, background, text, letters, numbers, logos, UI, card frame, impact/motion marks or broad cast shadow. No photoreal plastic/metal: tactile folded paper/felt. Landscape4:3 genuine transparent ALPHA cutout. The characters and their poses are supplied separately; never bake them into this sprite.",
+      "references": [
+        "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+      ]
+    },
+    {
+      "id": "FORGE-PROP-024",
+      "index": 24,
+      "slug": "wall-clock",
+      "name": "Office clock",
+      "placement": "handheld-or-floor",
+      "file": "024-wall-clock-v1.png",
+      "prompt": "Use case: stylized-concept. Asset: reusable PROP-ONLY transparent sprite for Paper-Fu Card Forge. Use the reference ONLY for its exact matte tactile layered cut-paper/felt material, angular Google-Material-like geometry, muted ivory/manila/navy/teal/rust palette and heavy LOCALIZED soft shadows; replace ALL reference content. Subject: One round ivory/navy office wall clock with simple brass hour/minute hands and twelve small plain tick marks, NO digits or letters; no wall. Show exactly ONE complete standalone prop, centered with generous transparent margin on all four sides, neutral slight three-quarter view suitable to place beside or over the separate standing characters. Do not include ANY people, hands, arms, fingers, faces, characters, humanoid shapes, other objects, props from reference, stage, floor, room, background, text, letters, numbers, logos, UI, card frame, impact/motion marks or broad cast shadow. No photoreal plastic/metal: tactile folded paper/felt. Landscape4:3 genuine transparent ALPHA cutout. The characters and their poses are supplied separately; never bake them into this sprite.",
+      "references": [
+        "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+      ]
+    },
+    {
+      "id": "FORGE-PROP-025",
+      "index": 25,
+      "slug": "paper-airplane",
+      "name": "Paper airplane",
+      "placement": "handheld",
+      "file": "025-paper-airplane-v1.png",
+      "prompt": "Use case: stylized-concept. Asset: reusable PROP-ONLY transparent sprite for Paper-Fu Card Forge. Use the reference ONLY for its exact matte tactile layered cut-paper/felt material, angular Google-Material-like geometry, muted ivory/manila/navy/teal/rust palette and heavy LOCALIZED soft shadows; replace ALL reference content. Subject: One crisp ivory folded paper airplane with a small teal underside fold, complete uncut wing tips; no motion trail. Show exactly ONE complete standalone prop, centered with generous transparent margin on all four sides, neutral slight three-quarter view suitable to place beside or over the separate standing characters. Do not include ANY people, hands, arms, fingers, faces, characters, humanoid shapes, other objects, props from reference, stage, floor, room, background, text, letters, numbers, logos, UI, card frame, impact/motion marks or broad cast shadow. No photoreal plastic/metal: tactile folded paper/felt. Landscape4:3 genuine transparent ALPHA cutout. The characters and their poses are supplied separately; never bake them into this sprite.",
+      "references": [
+        "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+      ]
+    }
+  ]
+}

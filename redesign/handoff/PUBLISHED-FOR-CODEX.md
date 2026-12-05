@@ -14,4 +14,14 @@ All69Weapons and first24Armor are illustrated, in addition to completedAttack/De
 
 Use catalogId for joins; inheritedinternal-IDcollisionWPN020/024is documented. Keep engine implementation owned by Claude and read current content/editions/second-printing/coverage.json. Current illustrations do not establish whole-library runtime or balance.
 
-LATEST TASK:make exactly25genericprop-only transparent CardForge images, uploadGitHub, then pause all work until user resumes. Characters stay separate; read redesign/card-forge-props/.
+CURRENT STATUS:25generic prop-only CardForge sprites complete; after GitHub publication, ALL work is paused until the user explicitly asks to resume. Characters remain separate.
+
+## Card Forge props
+
+-25PNG +25losslessWebP sprites: app/assets/forge/props/
+-Manifest, ZIP, preview and inspection records: redesign/card-forge-props/
+-Common transparent canvas:1536×1152
+-Characters/hands/card frames are not baked in; no mechanics are attached.
+-Import these layers directly; the existing JPEG uploader loses transparency. Forge runtime integration remains owned by Claude.
+
+Library342publication:114a6e817ca30310104a3d8511ef34a952bbb502 on main; CI47473322907passed. The prop commit is a later asset-only delivery. Read current main rather than assuming an older continuation prompt represents authorization to continue.

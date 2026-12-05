@@ -1,3 +1,13 @@
+# PAUSED:25Forge props delivered;342card sets preserved
+
+LATEST USER INSTRUCTION: upload the25generic CardForge prop images to GitHub, then pause ALL work until the user explicitly asks to resume. This overrides all older continuation instructions below. Do not begin additional library artwork, card mechanics, canon or engine work.
+
+The25props are independent1536×1152transparent PNG/lossless WebP sprites, with no characters baked in. Assets: app/assets/forge/props/. Manifest, ZIP, exact prompts/raw masters, light/dark contact sheets and isolated compositing preview: redesign/card-forge-props/. Runtime wiring belongs to Claude. Consult checks.json and preview-checks.json and verify Git refs for publication. All646written records and342matching illustrated card sets were published on main at114a6e8; CI47473322907passed.
+
+If the user explicitly resumes library work,342matching sets remain the baseline.304library art jobs remain; rawArmor025–030are saved and027is held for a literal-hand prop correction. Do not generate duplicates. No generation calls remain in flight after the prop delivery.
+
+---
+
 # Current handoff:342card sets;25Forge props then PAUSE
 
 LATEST USER REQUEST SUPERSEDES OLDER CONTINUE-UNTIL-BLOCKED INSTRUCTIONS BELOW. Finish exactly25generic transparent PROP-ONLY images for Card Forge, using supplied existing characters/poses separately. Publish to GitHub, then pause ALL work until user explicitly asks to resume. Do not automatically resume library art after props. Jobs/progress under redesign/card-forge-props/.

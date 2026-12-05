@@ -1,11 +1,11 @@
 {
   "date": "2026-12-04",
-  "priority": "Publish completed card work; create exactly25generic prop-only Card Forge images using supplied cast poses, upload all assets to GitHub, then pause all work until the user explicitly resumes.",
+  "priority": "The25genericCardForge props are complete. Finish publishing the delivery, then PAUSE ALL WORK until the user explicitly asks to resume.",
   "userApproval": "Assume proposed cards are approved for continued development; provide every card for inspection at least once. Do not stop for per-card approval.",
   "sourceComparison": "Use CURRENT NullableNinja/dojo-deckbuilder main, verified b06fb4f9642b3f551b3084c4b4104911b3d67aed,597v2.3. All597original image Git blobs match local originals. Use direct side-by-side current rules/images, not collapsed historical-only reference. All49new candidates have no original counterpart.",
   "governingCurrentRules": "redesign/comparison/current-main/rules.json",
   "missingTextExample": "DDB-LOC-CORE-004 Accreditation Stamp Room was incorrectly published as a pending placeholder after an obsolete clause was detected in old commentary. It must be replaced with complete individually reviewed rules, not merely relabeled complete.",
-  "artGenerationPaused": false,
+  "artGenerationPaused": true,
   "artResumeGate": [
     "605nonfighters have individually authored/reviewed current effects with no pending placeholders",
     "41retainedfighters preserved",
@@ -34,7 +34,7 @@
     "legacyAdapterMetricsOnly": true,
     "currentRuntimeCoverage": "content/editions/second-printing/coverage.json"
   },
-  "nextPriority": "Complete25CardForge props only, publish, then PAUSE. Library has342matched sets;25–30Armor raw saved (027held for literal hand props). Do not resume library art automatically.",
+  "nextPriority": "PAUSED after25prop delivery. Do not resume the304remaininglibrary art jobs, heldArmor027, mechanics, canon or runtime work without a new user instruction.",
   "previousMechanicsPriority": "Every card must have complete playable wording and coherent mechanics; finish working-game behavior before any further image generation.",
   "artResumeAuthorization": {
     "date": "2026-12-03",
@@ -47,9 +47,9 @@
     "style": "User confirms continued approval of current reference-edited artwork."
   },
   "pauseAuthorization": {
-    "date": "2026-12-03",
-    "request": "Pause and commit artwork, JSON and card data to the repo.",
-    "resumePolicy": "Wait for the user to resume image generation."
+    "date": "2026-12-04",
+    "request": "Once complete, please upload to GitHub and pause work until I ask you to resume",
+    "resumePolicy": "Only an explicit new user request resumes work; older continue-until-blocked instructions are superseded."
   },
   "mergeAuthorization": {
     "date": "2026-12-03",
@@ -59,11 +59,11 @@
   },
   "runtimeImplementationOwner": "Claude, as confirmed by the user on 2026-12-03",
   "lastPublishedArtwork": {
-    "currentArt": 318,
-    "commit": "6fa8ae271e11c9ddeaf3a69122dc2e01341cebe4",
+    "currentArt": 342,
+    "commit": "114a6e817ca30310104a3d8511ef34a952bbb502",
     "branch": "main",
     "ci": "passed",
-    "workflowRun": 47439563294
+    "workflowRun": 47473322907
   },
   "libraryArtworkOnHoldForForgeProps": true,
   "latestUserRequest": {
@@ -73,5 +73,25 @@
     "propsOnly": true,
     "publishToGitHub": true,
     "pauseAfterCompletion": true
+  },
+  "allWorkPausedAfterPublication": true,
+  "cardForgePropDelivery": {
+    "date": "2026-12-04",
+    "assets": 25,
+    "charactersIncluded": false,
+    "canvas": {
+      "width": 1536,
+      "height": 1152,
+      "background": "transparent"
+    },
+    "formats": [
+      "PNG",
+      "lossless WebP"
+    ],
+    "manifest": "redesign/card-forge-props/manifest.json",
+    "preview": "redesign/card-forge-props/index.html",
+    "package": "redesign/card-forge-props/card-forge-props-v1.zip",
+    "runtimeIntegration": "Asset delivery only. Claude owns Forge runtime wiring.",
+    "publicationTarget": "NullableNinja/dojo-deckbuilder-v2 main"
   }
 }

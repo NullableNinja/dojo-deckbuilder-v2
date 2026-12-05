@@ -1,0 +1,15 @@
+{
+  "id": "FORGE-PROP-020",
+  "slug": "desk-fan",
+  "file": "020-desk-fan-v2.png",
+  "prompt": "Edit the supplied fan sprite ONLY: remove the entire unwanted pale white/gray glow, haze, vignette and all background pixels around and behind the desk fan. Preserve exactly this one complete fan, its three blades, brass guard, teal/navy body and base, pose, proportions, matte folded paper/felt texture, colors, shading and angular design. Genuine transparent alpha everywhere outside the physical silhouette, and through open spaces between blades/guard/body. No white backdrop, no floor, no broad cast shadow, no aura, no motion effects, no new objects, no characters or text. Keep comfortable transparent margins on all sides; do not crop the fan. Same landscape4:3 canvas. This must composite cleanly over both dark navy and pale ivory surfaces.",
+  "references": [
+    "redesign/card-forge-props/masters/020-desk-fan-v1.png"
+  ],
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-dfb1347a-8802-45ee-9a56-9e88dc357a94.png",
+  "generator": "included image_gen; reference edit removing halo",
+  "inspection": "Passed: actual image inspected; one standalone generic prop, no characters/hands/text/card frame; consistent paper material and complete silhouette. Final light/dark alpha composites checked separately.",
+  "publicationGate": "Approved for prop export after actual visual inspection",
+  "inspectedOn": "2026-12-04",
+  "compositeInspection": "Passed: inspected exported contact-light.png and contact-dark.png; full prop visible, clean silhouette, no baked background or character; corrected fan v2 has no halo."
+}

@@ -1,0 +1,18 @@
+{
+  "id": "FORGE-PROP-014",
+  "index": 14,
+  "slug": "desk-bell",
+  "name": "Desk bell",
+  "placement": "handheld-or-floor",
+  "file": "014-desk-bell-v1.png",
+  "prompt": "Use case: stylized-concept. Asset: reusable PROP-ONLY transparent sprite for Paper-Fu Card Forge. Use the reference ONLY for its exact matte tactile layered cut-paper/felt material, angular Google-Material-like geometry, muted ivory/manila/navy/teal/rust palette and heavy LOCALIZED soft shadows; replace ALL reference content. Subject: One small brass-colored service desk bell with a navy base and round button; one complete object. Show exactly ONE complete standalone prop, centered with generous transparent margin on all four sides, neutral slight three-quarter view suitable to place beside or over the separate standing characters. Do not include ANY people, hands, arms, fingers, faces, characters, humanoid shapes, other objects, props from reference, stage, floor, room, background, text, letters, numbers, logos, UI, card frame, impact/motion marks or broad cast shadow. No photoreal plastic/metal: tactile folded paper/felt. Landscape4:3 genuine transparent ALPHA cutout. The characters and their poses are supplied separately; never bake them into this sprite.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-031__art-v2.png"
+  ],
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-00f6079c-6959-4b41-aab4-cae2d9b91bfa.png",
+  "generator": "included image_gen; reference-based prop-only sprite",
+  "inspection": "Passed: actual image inspected; one standalone generic prop, no characters/hands/text/card frame; consistent paper material and complete silhouette. Final light/dark alpha composites checked separately.",
+  "publicationGate": "Approved for prop export after actual visual inspection",
+  "inspectedOn": "2026-12-04",
+  "compositeInspection": "Passed: inspected exported contact-light.png and contact-dark.png; full prop visible, clean silhouette, no baked background or character; corrected fan v2 has no halo."
+}
