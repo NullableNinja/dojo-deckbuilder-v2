@@ -1,24 +1,305 @@
 {
-  "description": "The Card Forge's menu: what a forged card may be, and how its Focus cost is set. A forged card is built from these pieces only, so the engine can play it (engine/custom-cards.mjs). Effects are the exact shapes printed cards already use with no conditions. Cost = power + baseCost + the sum of each effect's weight x amount, rounded up, at most maxCost; printed Attacks and Defenses price the same way on average.",
+  "description": "The Card Forge's menu: what a forged card may be, and how its Focus cost is set. A forged card is built from these pieces only, so the engine can play it (engine/custom-cards.mjs). Effects are the exact records printed cards (and, for statuses, the status-effects experiment's cards) already use with no conditions. Cost = power + the kind's baseCost + each effect's weight x amount, rounded up, at most maxCost; printed cards price the same way on average. Status effects need the status layer on the table (the status-effects experiment), which the Forge's test bench turns on.",
   "kinds": {
-    "Attack": { "stat": "Attack Power", "min": 1, "max": 5, "trigger": "onHit", "triggerLabel": "ON HIT", "timing": "Turn", "verb": "If this Hits" },
-    "Defense": { "stat": "Guard", "min": 1, "max": 5, "trigger": "onBlock", "triggerLabel": "IF THIS BLOCKS", "timing": "Reaction", "verb": "If this Blocks" }
+    "Attack": {
+      "stat": "Attack Power",
+      "min": 1,
+      "max": 5,
+      "zone": true,
+      "baseCost": 1,
+      "trigger": "onHit",
+      "triggerLabel": "ON HIT",
+      "timing": "Turn",
+      "verb": "If this Hits"
+    },
+    "Defense": {
+      "stat": "Guard",
+      "min": 1,
+      "max": 5,
+      "zone": true,
+      "baseCost": 1,
+      "trigger": "onBlock",
+      "triggerLabel": "IF THIS BLOCKS",
+      "timing": "Reaction",
+      "verb": "If this Blocks"
+    },
+    "Kata": {
+      "stat": null,
+      "min": 0,
+      "max": 0,
+      "zone": false,
+      "baseCost": 2,
+      "minEffects": 1,
+      "trigger": "onPlay",
+      "triggerLabel": "WHEN PLAYED",
+      "timing": "Turn",
+      "verb": "When you play this"
+    }
   },
-  "zones": ["High", "Mid", "Low"],
+  "zones": [
+    "High",
+    "Mid",
+    "Low"
+  ],
   "maxEffects": 2,
   "baseCost": 1,
   "maxCost": 9,
   "focusValue": 1,
   "effects": [
-    { "id": "draw", "kinds": ["Attack", "Defense"], "label": "Draw cards", "min": 1, "max": 2, "weight": 1, "text": "draw {n} {cards}",
-      "record": { "target": "self", "duration": "immediate", "effect": "core.draw", "action": "draw" } },
-    { "id": "focus", "kinds": ["Attack"], "label": "Gain Focus", "min": 1, "max": 2, "weight": 0.5, "text": "gain {n} Focus",
-      "record": { "target": "self", "duration": "immediate", "effect": "core.gainFocus", "action": "gainFocus" } },
-    { "id": "weaken", "kinds": ["Attack"], "label": "Weaken their next Attack", "min": 1, "max": 2, "weight": 0.5, "negative": true, "text": "the target's next Attack this round gets −{n} Attack Power",
-      "record": { "target": "opponent", "duration": "nextAttack", "resolver": "attack.targetNextAttackPenalty", "effect": "combat.modifyAttackPower", "action": "modifyAttackPower" } },
-    { "id": "counter", "kinds": ["Defense"], "label": "Counter damage", "min": 1, "max": 2, "weight": 1, "text": "deal {n} direct damage to the attacker",
-      "record": { "target": "opponent", "duration": "immediate", "effect": "combat.dealDamage", "action": "dealDamage" } },
-    { "id": "riposte", "kinds": ["Defense"], "label": "Power up your next Attack", "min": 1, "max": 2, "weight": 0.5, "text": "your next Attack against that attacker this round gets +{n} Attack Power",
-      "record": { "target": "self", "duration": "endOfRound", "resolver": "defense.delayedAttackModifier", "effect": "combat.modifyAttackPower", "action": "modifyAttackPower" } }
+    {
+      "id": "draw",
+      "kinds": [
+        "Attack",
+        "Defense",
+        "Kata"
+      ],
+      "label": "Draw cards",
+      "min": 1,
+      "max": 2,
+      "weight": 1,
+      "text": "draw {n} {cards}",
+      "record": {
+        "target": "self",
+        "duration": "immediate",
+        "effect": "core.draw",
+        "action": "draw"
+      }
+    },
+    {
+      "id": "focus",
+      "kinds": [
+        "Attack",
+        "Kata"
+      ],
+      "label": "Gain Focus",
+      "min": 1,
+      "max": 2,
+      "weight": 0.5,
+      "text": "gain {n} Focus",
+      "record": {
+        "target": "self",
+        "duration": "immediate",
+        "effect": "core.gainFocus",
+        "action": "gainFocus"
+      }
+    },
+    {
+      "id": "weaken",
+      "kinds": [
+        "Attack"
+      ],
+      "label": "Weaken their next Attack",
+      "min": 1,
+      "max": 2,
+      "weight": 0.5,
+      "negative": true,
+      "text": "the target's next Attack this round gets −{n} Attack Power",
+      "record": {
+        "target": "opponent",
+        "duration": "nextAttack",
+        "resolver": "attack.targetNextAttackPenalty",
+        "effect": "combat.modifyAttackPower",
+        "action": "modifyAttackPower"
+      }
+    },
+    {
+      "id": "counter",
+      "kinds": [
+        "Defense"
+      ],
+      "label": "Counter damage",
+      "min": 1,
+      "max": 2,
+      "weight": 1,
+      "text": "deal {n} direct damage to the attacker",
+      "record": {
+        "target": "opponent",
+        "duration": "immediate",
+        "effect": "combat.dealDamage",
+        "action": "dealDamage"
+      }
+    },
+    {
+      "id": "riposte",
+      "kinds": [
+        "Defense"
+      ],
+      "label": "Power up your next Attack",
+      "min": 1,
+      "max": 2,
+      "weight": 0.5,
+      "text": "your next Attack against that attacker this round gets +{n} Attack Power",
+      "record": {
+        "target": "self",
+        "duration": "endOfRound",
+        "resolver": "defense.delayedAttackModifier",
+        "effect": "combat.modifyAttackPower",
+        "action": "modifyAttackPower"
+      }
+    },
+    {
+      "id": "power",
+      "kinds": [
+        "Kata"
+      ],
+      "label": "Power up your next Attack",
+      "min": 1,
+      "max": 2,
+      "weight": 0.5,
+      "text": "your next Attack this turn gets +{n} Attack Power",
+      "record": {
+        "target": "source",
+        "duration": "nextAttack",
+        "action": "modifyAttackPower"
+      }
+    },
+    {
+      "id": "speed",
+      "kinds": [
+        "Kata"
+      ],
+      "label": "Gain Speed",
+      "min": 1,
+      "max": 2,
+      "weight": 0.5,
+      "text": "gain +{n} Speed until end of round",
+      "record": {
+        "target": "self",
+        "duration": "endOfRound",
+        "action": "modifySpeed"
+      }
+    },
+    {
+      "id": "inkblot",
+      "kinds": [
+        "Attack",
+        "Kata"
+      ],
+      "status": "poison",
+      "label": "Ink Blot",
+      "min": 1,
+      "max": 2,
+      "weight": 1,
+      "text": "Ink Blot the target ×{n}",
+      "textByKind": {
+        "Kata": "Ink Blot your opponent ×{n}"
+      },
+      "record": {
+        "target": "opponent",
+        "action": "status.apply",
+        "status": "poison"
+      }
+    },
+    {
+      "id": "scorch",
+      "kinds": [
+        "Attack"
+      ],
+      "status": "burn",
+      "label": "Scorch",
+      "min": 1,
+      "max": 2,
+      "weight": 1.5,
+      "text": "Scorch the target ×{n}",
+      "record": {
+        "target": "opponent",
+        "action": "status.apply",
+        "status": "burn"
+      }
+    },
+    {
+      "id": "papercut",
+      "kinds": [
+        "Attack",
+        "Defense"
+      ],
+      "status": "papercut",
+      "label": "Paper Cut",
+      "min": 1,
+      "max": 2,
+      "weight": 1,
+      "text": "give the target {n} Paper {cuts}",
+      "textByKind": {
+        "Defense": "give the attacker {n} Paper {cuts}"
+      },
+      "record": {
+        "target": "opponent",
+        "action": "status.apply",
+        "status": "papercut"
+      }
+    },
+    {
+      "id": "wetfloor",
+      "kinds": [
+        "Attack",
+        "Defense"
+      ],
+      "status": "wetfloor",
+      "label": "Wet Floor",
+      "min": 1,
+      "max": 1,
+      "weight": 1,
+      "text": "put the target on a Wet Floor",
+      "textByKind": {
+        "Defense": "put the attacker on a Wet Floor"
+      },
+      "record": {
+        "target": "opponent",
+        "action": "status.apply",
+        "status": "wetfloor"
+      }
+    },
+    {
+      "id": "dogeared",
+      "kinds": [
+        "Attack"
+      ],
+      "status": "brittle",
+      "label": "Dog-Eared",
+      "min": 1,
+      "max": 2,
+      "weight": 1,
+      "text": "Dog-Ear the target ×{n}",
+      "record": {
+        "target": "opponent",
+        "action": "status.apply",
+        "status": "brittle"
+      }
+    },
+    {
+      "id": "barrier",
+      "kinds": [
+        "Defense",
+        "Kata"
+      ],
+      "status": "barrier",
+      "label": "Barrier",
+      "min": 1,
+      "max": 2,
+      "weight": 1,
+      "text": "gain {n} Barrier",
+      "record": {
+        "target": "self",
+        "action": "status.apply",
+        "status": "barrier"
+      }
+    },
+    {
+      "id": "rush",
+      "kinds": [
+        "Kata"
+      ],
+      "status": "haste",
+      "label": "Rush Order",
+      "min": 1,
+      "max": 1,
+      "weight": 1.5,
+      "text": "gain a Rush Order",
+      "record": {
+        "target": "self",
+        "action": "status.apply",
+        "status": "haste"
+      }
+    }
   ]
 }

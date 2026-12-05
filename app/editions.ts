@@ -38,9 +38,13 @@ export function withEdition<T extends Table>(table: T, edition: Edition): T {
 }
 
 /** The edition a setup was played in. Older saves have no label: a table with v1.7 modules on was Second Printing. */
-export function editionOf(setup: { edition?: unknown; table?: { experiments?: { modules?: string[] } } | null }): Edition {
+export function editionOf(setup: { edition?: unknown; table?: { experiments?: { modules?: string[] }; printing?: unknown } | null }): Edition {
   if (isEdition(setup.edition)) return setup.edition;
-  return setup.table?.experiments?.modules?.length ? "second-printing" : "first-printing";
+  // A First Printing table may switch on a single module (the Card Forge's status layer); the Second Printing names its
+  // card pack, and older saves switched on the whole standard set.
+  if (setup.table?.printing === "combat-v3") return "second-printing";
+  const modules = new Set(setup.table?.experiments?.modules ?? []);
+  return modules.size && STANDARD_EXPERIMENTS.modules.every((id) => modules.has(id)) ? "second-printing" : "first-printing";
 }
 
 // ---------- The player's choice on this device ----------

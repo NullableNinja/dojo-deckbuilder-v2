@@ -5,6 +5,8 @@
 // `finish="foil"` adds the collectible foil sheen. Presentation only.
 import type { CSSProperties, ReactNode } from "react";
 import { useCardLayout, useCardLook, type CardLayout } from "./card-style";
+import { ForgeScene } from "./forge-scene-view";
+import type { Scene } from "./forge-scene";
 import "./foil.css";
 import "./card-face.css";
 
@@ -12,7 +14,7 @@ export type FaceCard = {
   catalogId: string; id?: string; name: string; designType: string; fpCost?: number | null; focusValue?: number | null;
   zone?: string | null; rail?: { label: string; value: string | number; role?: string }[]; tags?: string[];
   triggerLabel?: string | null; limitLabel?: string | null; rulesText?: string; flavorText?: string | null;
-  art?: { file?: string | null; castIds?: string[]; needsRevision?: boolean };
+  art?: { file?: string | null; castIds?: string[]; needsRevision?: boolean; scene?: Scene };
   /** An image to use instead of the catalog art (the Card Forge). */
   artUrl?: string | null;
   /** Overrides the "Second Printing" series line (the Card Forge). */
@@ -57,6 +59,8 @@ const railValue = (value: string | number) => String(value).replace(/^\+?(\d)/, 
 function Art({ card }: { card: FaceCard }) {
   const url = card.artUrl ?? ART.get(card.catalogId);
   if (url) return <img src={url} alt="" loading="lazy" decoding="async" />;
+  // A Card Forge scene: the cast and props as the designer placed them.
+  if (card.art?.scene?.layers.length) return <ForgeScene scene={card.art.scene} />;
   const cast = (card.art?.castIds ?? []).map((id) => CAST.get(CAST_FILE[id])).filter(Boolean).slice(0, 2) as string[];
   return <div className="pf-face-cast" data-count={cast.length} data-chosen={card.series ? "" : undefined}>
     {cast.map((src, index) => <img key={index} src={src} alt="" loading="lazy" decoding="async" />)}
@@ -83,7 +87,7 @@ export function CardFace({ card, finish: finishProp, size = "md", className = ""
         {card.fpCost !== null && card.fpCost !== undefined && <span className="pf-face-coin" title="Cost"><small>Cost</small>{card.fpCost}</span>}
       </header>
       <span className="pf-face-tab" aria-hidden="true">{card.designType}</span>
-      <div className="pf-face-art"><Art card={card} />{look?.stamp && <span className={`pf-face-stamp is-${look.stamp.id}`} title={`${look.stamp.name} stamp`}>{look.stamp.name}</span>}{finish === "foil" && <span className="foil-sheen pf-face-art-sheen" aria-hidden="true" />}</div>
+      <div className="pf-face-art"><Art card={card} />{look?.stamp && <span className={`pf-face-stamp is-${look.stamp.id}`} title={`${look.stamp.name} stamp`}>{look.stamp.name}</span>}{finish === "foil" && <span className="foil-sheen pf-face-art-sheen" aria-hidden="true" />}{card.series === "Card Forge" && <span className="pf-face-forged" title="Made in the Card Forge: unofficial, for fun">Forged · Unofficial</span>}</div>
       {rail.length > 0 && <dl className="pf-face-rail" data-count={rail.length}>
         {rail.map((entry) => <div key={entry.label} data-role={entry.role ?? ""}><dt>{entry.label}</dt><dd data-long={String(entry.value).length > 4 || undefined}>{railValue(entry.value)}</dd></div>)}
       </dl>}

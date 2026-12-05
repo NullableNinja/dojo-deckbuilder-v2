@@ -1,0 +1,14 @@
+/* The Card Forge's scene (app/forge-scene-view.tsx): layers on the 4:3 art box, bottom-centre anchored. */
+.forge-scene { position: absolute; inset: 0; overflow: hidden; }
+.forge-layer { position: absolute; width: auto; max-width: none; object-fit: contain; pointer-events: none; user-select: none; }
+
+/* The editor: the same box, bigger, with layers you can grab. */
+.forge-scene--editor { position: relative; inset: auto; width: 100%; aspect-ratio: 4 / 3; background: repeating-linear-gradient(45deg, var(--pf-surface) 0 12px, var(--pf-surface-dim) 12px 24px); border: 2px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); touch-action: none; }
+.forge-edit-layer { position: absolute; display: grid; place-items: end center; cursor: grab; touch-action: none; outline: none; }
+.forge-edit-layer:active { cursor: grabbing; }
+.forge-edit-layer img { height: 100%; width: auto; max-width: none; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.forge-edit-layer.is-selected { outline: 2px dashed var(--pf-action); outline-offset: 2px; }
+.forge-edit-layer:focus-visible { outline: 3px solid var(--pf-action); outline-offset: 3px; }
+.forge-resize { position: absolute; top: -12px; right: -12px; width: 28px; height: 28px; background: var(--pf-action); border: 3px solid var(--pf-surface-raised); border-radius: 50%; box-shadow: 0 2px 0 var(--pf-action-deep); cursor: nesw-resize; touch-action: none; }
+.forge-layer-missing { padding: 4px 8px; color: var(--pf-muted); background: var(--pf-surface-raised); border: 1px dashed var(--pf-line-strong); font-size: 12px; }
+.forge-scene-empty { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 20px; color: var(--pf-muted); font-size: 14px; text-align: center; }
