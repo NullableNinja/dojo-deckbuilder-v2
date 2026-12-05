@@ -3,7 +3,7 @@
 // moment, Paper Foley, and the Incident Report underneath. Nothing here decides a rule: every frame is the
 // engine's own state after that decision.
 import { useEffect, useMemo, useState } from "react";
-import { artistUrl, fighterIllustrationUrl } from "./card-art";
+import { artistUrl, facingProps, fighterIllustrationUrl } from "./card-art";
 import { clashCardByCatalogId } from "./clash-engine.ts";
 import { EngineSession, type EngineEvent, type SavedSession } from "./engine-session.ts";
 import { commentaryFor, ANNOUNCERS, type CommentaryLine } from "./commentary.ts";
@@ -56,7 +56,7 @@ function ReplaySeat({ seat, side, active }: { seat: Seat; side: "left" | "right"
   const art = card ? fighterIllustrationUrl(card) ?? artistUrl(card) : undefined;
   const percent = Math.round((seat.hp / Math.max(1, seat.maxHp)) * 100);
   return <section className={`replay-seat replay-seat--${side}${active ? " is-active" : ""}`} aria-label={`${seat.name}: ${seat.hp} of ${seat.maxHp} HP, ${seat.belt} Belt`}>
-    <span className="replay-portrait" aria-hidden="true">{art && <img src={art} alt="" />}</span>
+    <span className="replay-portrait" aria-hidden="true">{art && <img src={art} alt="" {...facingProps(art)} />}</span>
     <div><b>{seat.name}</b><span className="replay-hp" aria-hidden="true"><i style={{ width: `${percent}%` }} /></span><small>{seat.hp}/{seat.maxHp} HP · {seat.belt} Belt · {seat.xp} XP</small></div>
   </section>;
 }

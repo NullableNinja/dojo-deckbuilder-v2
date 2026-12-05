@@ -2,7 +2,7 @@
 // exchange (the setup, the impact, the paperwork) before the result. Fighters with sprites strike and fall in
 // their own poses; the rest get the comic treatment on their portrait. Presentation only.
 import { useEffect, useRef } from "react";
-import { artistUrl } from "./card-art";
+import { artistUrl, facingProps } from "./card-art";
 import { resolveSprite, type PoseId } from "./fighter-sprites";
 import { clashCardByCatalogId } from "./clash-engine.ts";
 import { playFoley } from "./paper-foley";
@@ -18,7 +18,7 @@ const HOLD_MS = 5600;
 function Figure({ game, seat, pose, className }: { game: EngineGame; seat: number; pose: PoseId; className: string }) {
   const card = game.players[seat].character;
   const sprite = resolveSprite(card, pose);
-  return <span className={`ko-figure ${className}${sprite.source === "portrait" ? " is-portrait" : ""}`} aria-hidden="true">{sprite.url && <img src={sprite.url} alt="" />}</span>;
+  return <span className={`ko-figure ${className}${sprite.source === "portrait" ? " is-portrait" : ""}`} aria-hidden="true">{sprite.url && <img src={sprite.url} alt="" {...facingProps(sprite.url)} />}</span>;
 }
 
 export function KoComic({ game, story, still, onDone }: { game: EngineGame; story: KoStory; still: boolean; onDone: () => void }) {

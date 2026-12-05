@@ -21,6 +21,7 @@ import { PAPER_FU_TOAST_EVENT, type PaperFuToastDetail } from "./paper-fu-events
 import { paperScrollBehavior, ToastContext, usePaperToast, type ToastInput, type ToastKind } from "./paper-toast-context";
 import { SectionHeader } from "./section-header";
 import { CardLibrary } from "./card-library";
+import { facingProps } from "./card-art";
 import { RulesReader } from "./rules-reader";
 import { DetailModal } from "./detail-modal";
 import { GlossaryPage } from "./glossary-page";
@@ -227,7 +228,7 @@ const VIEW_LABELS: Record<SitePage, string> = {
   personnel: "Personnel Files",
   kata: "Kata Problems",
   printing: "Card Library",
-  fieldtest: "The Field Test",
+  fieldtest: "The Corporate Ladder",
   forge: "Card Forge",
   save: "Load a save",
   duel: "Friends",
@@ -366,7 +367,7 @@ const fighterStat = (card: CardEntry, key: string) => card.stats?.[key] ?? "—"
 
 function FighterStandee({ fighter, side }: { fighter: HomeFighter; side: "left" | "right" }) {
   return <figure className={`standee standee--${side}`}>
-    <div className="standee-art"><img src={fighter.art} alt={`${fighter.card.name}, Paper-Fu fighter`} decoding="async" /></div>
+    <div className="standee-art"><img {...facingProps(fighter.art)} src={fighter.art} alt={`${fighter.card.name}, Paper-Fu fighter`} decoding="async" /></div>
     <span className="standee-base" aria-hidden="true" />
     <figcaption className="standee-plate">
       <b>{fighter.card.name}</b>

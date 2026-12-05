@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { cardMotionDisabled } from "./card-motion";
 import { resolveSprite, type PoseId } from "./fighter-sprites";
-import type { ArtCard } from "./card-art";
+import { facingProps, type ArtCard } from "./card-art";
 import { playFoley } from "./paper-foley";
 import type { ReelBeat } from "./bout-reel";
 import "./bout-reel-dialog.css";
@@ -121,7 +121,7 @@ export function BoutReelDialog({ beats, fighters, start, place, cardName, onClos
         <i style={{ "--hp": share } as CSSProperties} className={share <= 0.25 ? "is-low" : share <= 0.5 ? "is-mid" : ""} />
       </div>
       <div className="reel-standee">
-        <img src={pose.url} alt="" draggable={false} className={pose.source === "portrait" ? "is-portrait" : ""} />
+        <img src={pose.url} alt="" draggable={false} {...facingProps(pose.url)} className={pose.source === "portrait" ? "is-portrait" : ""} />
         {struck && <span key={index} className={`reel-pop${struck.blocked ? " is-block" : struck.damage >= 7 ? " is-heavy" : ""}`} aria-hidden="true">{struck.blocked ? "Blocked" : struck.damage > 0 ? `−${struck.damage}` : "Miss"}</span>}
         {beat?.kind === "promotion" && beat.player === which && <span key={index} className="reel-pop is-belt" aria-hidden="true">{beat.belt} Belt</span>}
       </div>

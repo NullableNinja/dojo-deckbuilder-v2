@@ -3,7 +3,7 @@
 // its own speaker's side, or a line each (reactive, rivalry, aimed at this opponent, first meeting or rematch, or
 // general). Tap FIGHT, press Enter or Escape, or wait. Presentation only.
 import { useEffect, useRef, useState } from "react";
-import { artistUrl, fighterIllustrationUrl } from "./card-art";
+import { artistUrl, facingProps, fighterIllustrationUrl } from "./card-art";
 import { deliveryNote, useFaceOffBanter } from "./banter-runtime";
 import type { Said } from "./banter";
 import { playFoley } from "./paper-foley";
@@ -62,13 +62,13 @@ export function FaceOff({ left, right, matchId, mode, still, onDone }: { left: E
     <div className="face-off-ring">
       <figure className={`face-off-fighter face-off-fighter--left${current && current.speakerId !== leftId ? " is-listening" : ""}`}>
         {leftLine && <Bubble said={leftLine} />}
-        <img src={art(left)} alt="" />
+        <img src={art(left)} alt="" {...facingProps(art(left))} />
         <figcaption>{left.character.name}</figcaption>
       </figure>
       <b className="face-off-vs" aria-hidden="true">VS</b>
       <figure className={`face-off-fighter face-off-fighter--right${right.isBoss ? " is-boss" : ""}${current && current.speakerId !== rightId ? " is-listening" : ""}`}>
         {rightLine && <Bubble said={rightLine} />}
-        <img src={art(right)} alt="" />
+        <img src={art(right)} alt="" {...facingProps(art(right))} />
         <figcaption>{right.character.name}</figcaption>
       </figure>
     </div>

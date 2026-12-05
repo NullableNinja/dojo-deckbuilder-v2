@@ -119,6 +119,9 @@ export function parseRoute(location: string): SiteRoute {
     return { page: "rulings", tab: "house", query: nonEmpty(parts[0]) };
   }
 
+  // The roguelike run is the Corporate Ladder at #ladder; old #fieldtest links still land on it.
+  if (page === "ladder") return { page: "fieldtest" };
+
   if (!SITE_PAGES.has(page as SitePage)) return fallbackRoute();
 
   switch (page as SitePage) {
@@ -188,7 +191,7 @@ export function serializeRoute(route: SiteRoute): string {
     case "personnel": return "#personnel";
     case "kata": return "#kata";
     case "printing": return "#printing";
-    case "fieldtest": return "#fieldtest";
+    case "fieldtest": return "#ladder";
     case "forge": return `#forge${route.code ? `/${encodePart(route.code)}` : ""}`;
     case "save": return `#save${route.code ? `/${encodePart(route.code)}` : ""}`;
     case "duel": return `#duel${route.code ? `/${encodePart(route.code)}` : ""}`;

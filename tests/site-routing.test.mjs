@@ -24,3 +24,9 @@ test("other routes are unchanged", () => {
 test("the retired Test Arena route falls back to home", () => {
   assert.deepEqual(parseRoute("#arena"), { page: "home" });
 });
+
+test("the Corporate Ladder lives at #ladder, and old #fieldtest links still open it", () => {
+  assert.deepEqual(parseRoute("#ladder"), { page: "fieldtest" });
+  assert.deepEqual(parseRoute("#fieldtest"), { page: "fieldtest" });
+  assert.equal(serializeRoute({ page: "fieldtest" }), "#ladder");
+});

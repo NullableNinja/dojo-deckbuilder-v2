@@ -18,14 +18,6 @@
 .field-pick small { color: var(--pf-muted); font-size: 11px; }
 
 .field-board { display: grid; grid-template-columns: 280px minmax(0, 1fr); grid-template-areas: "track track" "kit stage" "kit abandon"; gap: 18px 24px; }
-.field-track { grid-area: track; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
-.field-floor { padding: 10px 12px; background: var(--pf-surface-raised); border: 1px solid var(--pf-line); border-radius: var(--pf-radius-small); }
-.field-floor-name { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--pf-muted); }
-.field-floor ol { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.field-stop { display: grid; place-items: center; width: 30px; height: 30px; color: var(--pf-muted); border: 2px dashed var(--pf-line-strong); border-radius: 50%; font-size: 14px; }
-.field-stop.is-done { color: var(--pf-on-blue); background: var(--pf-blue); border: 2px solid var(--pf-blue); }
-.field-stop.is-here { color: var(--pf-on-blue); background: var(--pf-action); border: 2px solid var(--pf-action); box-shadow: 0 0 0 4px color-mix(in srgb, var(--pf-action) 28%, transparent); }
-.field-stop.is-boss { border-radius: 6px; }
 
 .field-kit { grid-area: kit; align-self: start; padding: 16px; background: var(--pf-surface-raised); border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius); }
 .field-kit-head { display: flex; gap: 12px; align-items: center; }
@@ -70,9 +62,6 @@
 
 @media (max-width: 860px) {
   .field-board { grid-template-columns: 1fr; grid-template-areas: "track" "stage" "kit" "abandon"; }
-  .field-track { grid-template-columns: repeat(3, max-content); overflow-x: auto; padding-bottom: 4px; }
-  .field-floor { padding: 8px 10px; }
-  .field-stop { width: 28px; height: 28px; }
   .field-offers { grid-template-columns: 1fr; }
   .field-offer { grid-template-columns: 84px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 12px; }
   .field-offer img, .field-offer-mark { grid-row: span 2; height: 84px; }
@@ -81,7 +70,6 @@
 }
 @media (prefers-reduced-motion: reduce) { .field-stamp { animation: none; } .field-pick button, .field-offer { transition: none; } .field-pick button:hover, .field-offer:hover { transform: none; } }
 :root[data-motion="reduced"] .field-stamp { animation: none; }
-.field-floor-intro { margin: 8px 0 0; padding: 10px 12px; background: var(--pf-surface); border-left: 4px solid var(--pf-brass); border-radius: 0 var(--pf-radius-small) var(--pf-radius-small) 0; line-height: 1.5; }
 .field-pay-note { flex-basis: 100%; color: var(--pf-muted); font-size: 13px; }
 .field-auto-error { flex-basis: 100%; margin: 0; padding: 8px 12px; color: var(--pf-ink); background: var(--pf-surface); border-left: 4px solid var(--pf-danger); }
 
@@ -90,7 +78,6 @@
 .field-briefing-number { display: inline-block; padding: 3px 8px; color: var(--pf-ink-panel); background: var(--pf-brass-on-ink); border-radius: 3px; font: 800 11px/1.2 var(--pf-mono); letter-spacing: .1em; text-transform: uppercase; }
 .field-stage .field-briefing h2 { margin: 8px 0 6px; color: inherit; font-size: clamp(26px, 3.4vw, 34px); }
 .field-briefing p { margin: 0; max-width: 62ch; font: italic 16px/1.55 Georgia, serif; opacity: .92; }
-.field-stop-label { display: block; margin-top: 6px; color: var(--pf-muted); font: 800 11px/1.3 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; }
 
 .field-talk { display: grid; gap: 10px; margin: 14px 0 4px; padding: 0; list-style: none; }
 .field-talk li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: start; max-width: 560px; }
@@ -138,3 +125,26 @@
 .field-watch { display: inline-flex; flex-basis: 100%; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; font-weight: 600; cursor: pointer; }
 .field-watch input { width: 20px; height: 20px; accent-color: var(--pf-action); }
 .field-reroll[disabled] { opacity: .55; cursor: not-allowed; }
+/* Face to face: the opponent (right) is mirrored; left-facing art is already turned by its data-faces mark. */
+.field-versus img:last-of-type, .field-talk li.is-them img { transform: scaleX(-1); }
+
+/* What the last incident or elite left you with. */
+.field-notice { margin: 10px 0 0; padding: 10px 12px; background: var(--pf-surface); border-left: 4px solid var(--pf-action); border-radius: 0 var(--pf-radius-small) var(--pf-radius-small) 0; line-height: 1.45; }
+
+/* Office Incidents: a filed report with a choice. */
+.field-incident { position: relative; margin-top: 10px; padding: 16px 18px; background: var(--pf-surface); border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); box-shadow: var(--pf-shadow-paper); }
+.field-incident-stamp { position: absolute; top: 12px; right: 14px; padding: 3px 8px; color: var(--pf-danger); border: 2px solid currentColor; border-radius: 3px; font: 800 10px/1.2 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; transform: rotate(4deg); }
+.field-incident h2 { padding-right: 120px; }
+.field-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0 0; padding: 0; list-style: none; }
+.field-choice { display: grid; gap: 4px; width: 100%; height: 100%; min-height: 44px; padding: 12px 14px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); text-align: left; cursor: pointer; transition: transform .15s ease, border-color .15s ease; }
+.field-choice:hover { border-color: var(--pf-action); transform: translateY(-2px); }
+.field-choice b { font: 400 17px/1.15 var(--pf-display); }
+.field-choice span { color: var(--pf-ink-soft); font-size: 13.5px; line-height: 1.4; }
+
+/* Vending machines: a price tag on each card. */
+.field-offer-cost { justify-self: start; padding: 2px 8px; color: var(--pf-on-action); background: var(--pf-action); border-radius: 3px; font: 800 11px/1.3 var(--pf-mono); text-transform: uppercase; }
+.field-offer[disabled] { opacity: .55; cursor: not-allowed; transform: none; }
+.field-offer[disabled] .field-offer-cost { color: var(--pf-ink); background: var(--pf-surface-dim); }
+@media (max-width: 860px) { .field-incident h2 { padding-right: 0; padding-top: 18px; } .field-offer-cost { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .field-choice { transition: none; } .field-choice:hover { transform: none; } }
+.field-stop-label { display: block; margin-top: 6px; color: var(--pf-muted); font: 800 11px/1.3 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; }

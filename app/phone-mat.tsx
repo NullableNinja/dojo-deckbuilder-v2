@@ -10,7 +10,7 @@
 // Designed from how phone card games handle a hand (docs/phone-mat.md): cards big enough to hit, the legal ones
 // raised and lit, a read step before a play so a card is never played by accident, and the clash in the middle.
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
-import { artistUrl, fighterIllustrationUrl, hasLocationBackdrop, locationBackdropUrl, presentationSlug } from "./card-art";
+import { artistUrl, facingProps, fighterIllustrationUrl, hasLocationBackdrop, locationBackdropUrl, presentationSlug } from "./card-art";
 import type { EngineCard } from "./clash-engine.ts";
 import type { EngineAction, EngineGame, EnginePending, EngineSeat } from "./engine-session.ts";
 import { FighterSprite, useFighterPose } from "./fighter-sprite";
@@ -138,7 +138,7 @@ function PhoneHud({ game, seat, side, name, kicker, onLoadout, onCombos }: { gam
   const who = side === "player" ? "You" : seat.isBoss ? "Boss" : "Opponent";
   return <section className={`pm-hud pm-hud--${side} hp-tier-${healthTier(seat.hp, seat.maxHp)}${seat.isBoss ? " is-boss" : ""}`} aria-label={`${who}: ${fighter.name}, ${seat.hp} of ${seat.maxHp} HP, ${seat.focus} Focus, ${belt.name} Belt`}>
     <button type="button" className={`pm-hud-portrait${hurt ? " is-hurt" : ""}`} key={hurt} onClick={onLoadout} aria-haspopup="dialog" aria-label={`${fighter.name}: loadout and every stat source`}>
-      <img src={portrait} alt="" decoding="async" />
+      <img src={portrait} alt="" decoding="async" {...facingProps(portrait)} />
       <b className="pm-belt" data-belt={presentationSlug(belt.name)}>{belt.name}</b>
     </button>
     <div className="pm-hud-main">

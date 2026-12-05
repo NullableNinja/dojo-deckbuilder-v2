@@ -1,6 +1,7 @@
 // Card and fighter artwork lookup (presentation only). Shared by every table and the card pages.
 import starterJabArtUrl from "./assets/starter/starter-jab-art-v2.webp";
 import highGuardArtUrl from "./assets/starter/high-guard-art-v2.webp";
+import facing from "./assets/fighters/facing.json";
 
 export type ArtCard = { name: string; catalogId: string; image?: string | null; cardType?: string; edition?: string };
 
@@ -19,6 +20,17 @@ const STARTER_ART_OVERRIDES: Record<string, string> = { "DDB-STA-CORE-003": star
 const FIGHTER_ILLUSTRATION_BY_SLUG = Object.fromEntries(
   Object.entries(fighterIllustrationModules).map(([path, url]) => [path.split("/").at(-2), url]),
 );
+
+// Fighter art drawn facing left (app/assets/fighters/facing.json), by image URL.
+const FACES_LEFT = new Set(facing.portraits.map((slug) => FIGHTER_ILLUSTRATION_BY_SLUG[slug]).filter(Boolean));
+
+/**
+ * Spread onto a fighter's <img> wherever two fighters face each other: art drawn facing left is marked, and
+ * app/globals.css turns it to face right before the page's own mirroring of the right-hand fighter.
+ */
+export function facingProps(url: string | undefined): { "data-faces"?: "left" } {
+  return url && FACES_LEFT.has(url) ? { "data-faces": "left" } : {};
+}
 
 export function presentationSlug(value: string) {
   return value.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

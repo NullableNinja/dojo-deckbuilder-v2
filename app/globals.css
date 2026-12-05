@@ -152,6 +152,10 @@
 }
 
 @layer base {
+  /* Fighter art drawn facing left (app/assets/fighters/facing.json) is turned to face right first, so each page's
+     own mirroring of the right-hand fighter leaves both facing each other. The scale property composes with any
+     transform a page sets. */
+  img[data-faces="left"] { scale: -1 1; }
   body { color: var(--pf-ink); background: var(--pf-canvas); font-family: var(--pf-sans); }
   body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .34; background-image: repeating-linear-gradient(92deg, rgba(28, 42, 57, .025) 0 1px, transparent 1px 7px); }
   .site-frame { min-height: 100vh; overflow: clip; background: var(--pf-canvas); }

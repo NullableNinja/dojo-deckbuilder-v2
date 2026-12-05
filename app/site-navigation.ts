@@ -120,7 +120,7 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
   },
   {
     page: "fieldtest",
-    label: "The Field Test",
+    label: "The Corporate Ladder",
     shortLabel: "Run",
     description: fieldTestSummary,
     desktop: false,

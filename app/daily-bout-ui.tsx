@@ -1,7 +1,7 @@
 // The Daily Bout page (#daily), the receipt on the mat's result, and the launch hand-off. Every number comes
 // from app/daily-bout.ts and the engine's event log; nothing here decides a rule.
 import { useEffect, useMemo, useState } from "react";
-import { artistUrl, fighterIllustrationUrl } from "./card-art";
+import { artistUrl, facingProps, fighterIllustrationUrl } from "./card-art";
 import { biggestHit, dailyNumber, dayLabel, roundStrip, shareText, streaks, utcDay, DAY_MS, type DailyMark, type DailyResult } from "./daily-bout.ts";
 import { fileDailyResult, useDailyRecord } from "./daily-store.ts";
 import { fighterById as byId, fighterName, launchDailyBout, todaysBout } from "./daily-launch.ts";
@@ -94,7 +94,7 @@ function Standee({ catalogId, side, line }: { catalogId: string; side: "left" | 
   if (!card) return null;
   return <figure className={`daily-standee daily-standee--${side}`}>
     {line && <blockquote className="daily-taunt">“{line}”</blockquote>}
-    <img src={fighterIllustrationUrl(card) ?? artistUrl(card)} alt="" decoding="async" />
+    <img src={fighterIllustrationUrl(card) ?? artistUrl(card)} alt="" decoding="async" {...facingProps(fighterIllustrationUrl(card))} />
     <figcaption><b>{card.name}</b><span>ATK {card.stats?.ATK ?? "—"} · DEF {card.stats?.DEF ?? "—"} · SPD {card.stats?.Speed ?? "—"}</span></figcaption>
   </figure>;
 }

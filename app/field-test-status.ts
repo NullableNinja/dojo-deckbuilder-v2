@@ -11,7 +11,7 @@ export function fieldTestStatus(): FieldTestStatus {
   const floors = config.floors.length;
   try {
     const saved = JSON.parse(window.localStorage.getItem(FIELD_TEST_KEY) ?? "null");
-    const run = saved?.run?.version === 1 && saved.run.status === "active" ? saved.run : null;
+    const run = saved?.run?.version === 1 && saved.run.status === "active" && saved.run.plan === config.plan ? saved.run : null;
     const floor = run ? STOP_FLOORS[run.stop] ?? floors - 1 : 0;
     return {
       active: run ? { fighterId: String(run.fighterId), floor: floor + 1, floorName: config.floors[floor].name, hp: Number(run.hp) || 0, maxHp: Number(run.maxHp) || 0 } : null,

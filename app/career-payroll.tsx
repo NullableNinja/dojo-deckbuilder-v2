@@ -24,7 +24,7 @@ const BONUS_LABELS: Record<string, (times: number) => string> = {
   "win-against-master-difficulty": () => "Beat a Master opponent",
 };
 
-const EFFORT_NAMES: Record<string, string> = { "tag-team": "Tag Team", "dojo-drama": "Boss Fight", "standard-clash": "Free-for-All", "field-test": "Field Test" };
+const EFFORT_NAMES: Record<string, string> = { "tag-team": "Tag Team", "dojo-drama": "Boss Fight", "standard-clash": "Free-for-All", "field-test": "Corporate Ladder" };
 
 function lineLabel(line: PayrollLine) {
   if (line.id === "win" || line.id === "loss") {
@@ -33,7 +33,7 @@ function lineLabel(line: PayrollLine) {
   }
   if (line.id === "daily-cap") return `Daily auto-battle limit reached (${line.cap ?? 0} Merit)`;
   if (line.id === "field-floors") return `Floors cleared ×${line.times ?? 1}`;
-  if (line.id === "field-pass") return "Field Test passed";
+  if (line.id === "field-pass") return "Corporate Ladder climbed";
   if (line.id === "field-first-pass") return "First pass with this fighter";
   if (line.id === "extra-opponents") return `Extra opponents ×${line.times ?? 1}`;
   if (line.id === "effort") return `Effort bonus · ${EFFORT_NAMES[line.multiplier?.key ?? ""] ?? titleCase(line.multiplier?.key ?? "")} ×${line.multiplier?.value ?? 1}`;
@@ -96,7 +96,7 @@ export function PayrollSlip({ session, motion, startDelay = 450 }: { session: En
   return <PayrollReceipt payroll={payroll} motion={motion} startDelay={startDelay} />;
 }
 
-/** The slip for a payroll already filed elsewhere (a Field Test auto-battle or run commendation). */
+/** The slip for a payroll already filed elsewhere (a Corporate Ladder auto-battle or run commendation). */
 export function PayrollReceipt({ payroll, motion, startDelay = 450 }: { payroll: Payroll | null; motion?: string; startDelay?: number }) {
   if (!payroll || payroll.reason === "unlock-everything") return null;
   if (!payroll.eligible) {

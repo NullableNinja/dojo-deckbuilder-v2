@@ -16,9 +16,9 @@ export function FieldTestVerdict({ eventId, opponentId, won, hpAfter }: { eventI
     setFiled(next.status === "won" ? "over" : next.status === "lost" ? "lost" : won ? "won" : "spare");
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   if (!filed || filed === "stale") return null;
-  const copy = filed === "spare" ? "Knocked out, but you packed a Spare Uniform. You are back on your feet at half HP for another go at this bout." : filed === "over" ? "The Executive Floor is cleared. The run is won, and its commendation is waiting in the run report." : filed === "won" ? "Bout won. Your HP carries to the next stop, with a little patching up." : "The run ends here. Its commendation is waiting in the run report; every run starts fresh, with a new floor plan.";
-  return <section className="field-verdict" aria-label="Field Test">
-    <span className="eyebrow">Field Test</span>
+  const copy = filed === "spare" ? "Knocked out, but you packed a Spare Uniform. You are back on your feet at half HP for another go at this bout." : filed === "over" ? "The Executive Floor is cleared. You made it to the top, and its commendation is waiting in the run report." : filed === "won" ? "Bout won. Your HP carries to the next stop, with a little patching up." : "The run ends here. Its commendation is waiting in the run report; every run starts fresh, with a new floor plan.";
+  return <section className="field-verdict" aria-label="The Corporate Ladder">
+    <span className="eyebrow">The Corporate Ladder</span>
     <p>{copy}</p>
     <button type="button" className="button primary" onClick={() => navigate({ page: "fieldtest" })}>{filed === "over" || filed === "lost" ? "See the run report" : "Back to the run"} <span aria-hidden="true">→</span></button>
   </section>;

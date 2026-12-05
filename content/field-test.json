@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "The Field Test: a roguelite run on the real engine. Six floors of stops, one bout or choice at a time; your deck, HP and perks carry between bouts. One Spare Uniform per run: the first knockout sends you back into that bout at half HP; the next one ends the run. Early floors field weaker opponents; a win patches up half the HP you lost, and each new floor starts at full HP. Presentation and run bookkeeping only: every bout is a normal Quick Duel set up with an engine position.",
+  "description": "The Corporate Ladder (code name: field test): a roguelite run on the real engine. Seven floors of stops, one bout or choice at a time; your deck, HP and perks carry between bouts. Stops: bouts, elite bouts (tougher, drop a Locker item), floor bosses, lucky finds, the Supply Closet, vending machines (cards that cost HP), Office Incidents (a story with choices) and the Infirmary. One Spare Uniform per run: the first knockout sends you back into that bout at half HP; the next one ends the run. Presentation and run bookkeeping only: every bout is a normal Quick Duel set up with an engine position.",
   "floors": [
     {
       "id": "mailroom",
@@ -8,9 +8,11 @@
       "intro": "Welcome to orientation. Your badge is temporary, your paperwork is permanent, and the mailroom would like to discuss your right to exist.",
       "stops": [
         "bout",
+        "event",
         "boon",
         "bout",
         "supply",
+        "infirmary",
         "boss"
       ],
       "difficulty": "student",
@@ -22,8 +24,11 @@
       "name": "The Copy Room",
       "intro": "The copier has jammed at page 47. Nobody remembers who sent the job. Everybody has chosen violence.",
       "stops": [
-        "boon",
+        "event",
         "bout",
+        "boon",
+        "elite",
+        "vending",
         "bout",
         "infirmary",
         "boss"
@@ -38,9 +43,12 @@
       "intro": "Welcome to collaborative working. There are no walls, no secrets, and apparently no rules about uppercuts in a shared workspace.",
       "stops": [
         "bout",
-        "boon",
-        "bout",
+        "event",
         "supply",
+        "bout",
+        "elite",
+        "boon",
+        "infirmary",
         "boss"
       ],
       "difficulty": "certified",
@@ -48,15 +56,36 @@
       "bossHpBonus": 6
     },
     {
+      "id": "break-room",
+      "name": "The Break Room",
+      "intro": "Someone labelled the yogurt. Someone else ate it anyway. The investigation has turned physical, and the microwave is a witness.",
+      "stops": [
+        "vending",
+        "bout",
+        "event",
+        "bout",
+        "boon",
+        "elite",
+        "infirmary",
+        "boss"
+      ],
+      "difficulty": "certified",
+      "opponentHp": 19,
+      "bossHpBonus": 6
+    },
+    {
       "id": "human-resources",
       "name": "Human Resources",
       "intro": "Human Resources has reviewed your complaint and determined that you are the complaint. Please proceed to the designated resolution area.",
       "stops": [
+        "event",
+        "bout",
         "boon",
-        "bout",
-        "infirmary",
-        "bout",
+        "elite",
         "supply",
+        "bout",
+        "event",
+        "infirmary",
         "boss"
       ],
       "difficulty": "certified",
@@ -68,8 +97,10 @@
       "name": "The Server Room",
       "intro": "The temperature is set to preserve the servers, not the employees. Your access badge has been approved for exactly one terrible decision.",
       "stops": [
-        "supply",
         "bout",
+        "vending",
+        "event",
+        "elite",
         "boon",
         "bout",
         "infirmary",
@@ -84,10 +115,13 @@
       "name": "The Executive Floor",
       "intro": "The elevator opens onto carpet, silence and an expense report larger than your annual salary. Your final review is already in progress.",
       "stops": [
+        "event",
         "boon",
         "bout",
+        "elite",
         "supply",
         "bout",
+        "event",
         "infirmary",
         "boss"
       ],
@@ -209,6 +243,22 @@
       "Your supervisor has prepared feedback. It is not constructive.",
       "Your clearance request is pending one final demonstration of initiative.",
       "The next elevator requires a signature. The person holding the pen would like you to earn it."
+    ],
+    "elite": [
+      "A senior associate blocks the corridor. They have a lanyard full of keys and no interest in your timeline.",
+      "This one has a corner office and a black belt in passive aggression. Something shiny hangs from their belt.",
+      "An elite member of the Department steps out of a stairwell. Their performance review was a formality.",
+      "The person ahead has been Employee of the Month for eleven months running. The twelfth is personal.",
+      "A regional manager is visiting. They brought gloves, a clipboard and the key to a locker you want."
+    ],
+    "vending": [
+      "A vending machine hums in the corner. It does not take coins. It takes a little of your will to live.",
+      "The machine's sign reads EXACT CHANGE ONLY. The change it wants is measured in bruises.",
+      "Three items glow behind the glass. The coin slot has been replaced with a slot shaped like a fist.",
+      "A snack machine with a combat licence. Pay in HP; receive a card; do not ask about the B4 row."
+    ],
+    "event": [
+      "Something is happening in the corridor. It is probably your problem now."
     ]
   },
   "winHealShareOfLost": 0.5,
@@ -234,5 +284,278 @@
   },
   "rerollsPerRun": 1,
   "rerollSummary": "At a lucky find or the Supply Closet, a reroll swaps all three offers for three new ones. Each run starts with rerollsPerRun free rerolls and can never hold or spend more than maxRerollsPerRun in total. To fund the reroll with a rewarded ad later, set rerollsPerRun to 0 and call grantReroll (app/field-test.ts) once the ad has played.",
-  "maxRerollsPerRun": 1
+  "maxRerollsPerRun": 1,
+  "plan": 2,
+  "eliteHpBonus": 5,
+  "vendingHpCost": 4,
+  "events": [
+    {
+      "id": "vending-jam",
+      "title": "The Machine Ate Your Dollar",
+      "text": "The snack machine has your dollar, your snack and your respect. A sign says DO NOT ROCK.",
+      "choices": [
+        {
+          "label": "Rock it anyway",
+          "effects": {
+            "hp": -3,
+            "card": "market"
+          }
+        },
+        {
+          "label": "Walk away",
+          "effects": {}
+        }
+      ]
+    },
+    {
+      "id": "team-building",
+      "title": "Mandatory Team-Building",
+      "text": "Facilities has organised a trust fall. Your colleagues are standing unusually far apart.",
+      "choices": [
+        {
+          "label": "Fall anyway",
+          "effects": {
+            "gamble": {
+              "chance": 0.5,
+              "win": {
+                "hp": 8
+              },
+              "lose": {
+                "hp": -4
+              }
+            }
+          }
+        },
+        {
+          "label": "Skip it and stretch instead",
+          "effects": {
+            "hp": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "lost-badge",
+      "title": "A Lost Access Badge",
+      "text": "An executive's badge lies on the carpet. It opens the Locker room, and possibly a disciplinary hearing.",
+      "choices": [
+        {
+          "label": "Use it on the Locker room",
+          "effects": {
+            "equipment": "random",
+            "maxHp": -2
+          }
+        },
+        {
+          "label": "Hand it in",
+          "effects": {
+            "maxHp": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "copier",
+      "title": "The Copier Offers a Deal",
+      "text": "The copier blinks. It can duplicate one of your cards. It is also on fire, a little.",
+      "choices": [
+        {
+          "label": "Make a copy",
+          "effects": {
+            "copy": "added",
+            "hp": -2
+          }
+        },
+        {
+          "label": "Back away slowly",
+          "effects": {}
+        }
+      ]
+    },
+    {
+      "id": "coffee",
+      "title": "The Good Coffee",
+      "text": "Someone brewed the good coffee and left. No one is watching the pot.",
+      "choices": [
+        {
+          "label": "Drink the whole pot",
+          "effects": {
+            "focus": 1,
+            "hp": -3
+          }
+        },
+        {
+          "label": "One polite cup",
+          "effects": {
+            "hp": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "shredding-day",
+      "title": "Shredding Day",
+      "text": "The shredding truck is parked outside with its engine running. It will take anything.",
+      "choices": [
+        {
+          "label": "Feed it a starter card",
+          "effects": {
+            "shred": "starter"
+          }
+        },
+        {
+          "label": "Feed it your timesheet",
+          "effects": {
+            "hp": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "fire-drill",
+      "title": "Fire Drill",
+      "text": "The alarm sounds. Everyone files out slowly, except the person who left their Spare Uniform behind.",
+      "choices": [
+        {
+          "label": "Grab their Spare Uniform",
+          "effects": {
+            "spare": 1,
+            "hp": -5
+          }
+        },
+        {
+          "label": "Evacuate properly",
+          "effects": {
+            "hp": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "performance-review",
+      "title": "Surprise Performance Review",
+      "text": "A manager has questions about your recent conduct. Specifically, the punching.",
+      "choices": [
+        {
+          "label": "Argue your case",
+          "effects": {
+            "gamble": {
+              "chance": 0.5,
+              "win": {
+                "maxHp": 4,
+                "hp": 4
+              },
+              "lose": {
+                "hp": -5
+              }
+            }
+          }
+        },
+        {
+          "label": "Agree with everything",
+          "effects": {
+            "hp": -1,
+            "focus": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "potluck",
+      "title": "The Potluck",
+      "text": "Twelve dishes, no labels, one suspicious casserole. The table smells like victory and mild danger.",
+      "choices": [
+        {
+          "label": "Try the casserole",
+          "effects": {
+            "gamble": {
+              "chance": 0.6,
+              "win": {
+                "maxHp": 3,
+                "hp": 6
+              },
+              "lose": {
+                "hp": -4
+              }
+            }
+          }
+        },
+        {
+          "label": "Stick to the bread",
+          "effects": {
+            "hp": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "supply-audit",
+      "title": "The Supply Audit",
+      "text": "An auditor is counting staplers. You have a requisition form that is almost certainly not yours.",
+      "choices": [
+        {
+          "label": "File the form",
+          "effects": {
+            "card": "market",
+            "maxHp": -1
+          }
+        },
+        {
+          "label": "Shred the evidence",
+          "effects": {
+            "shred": "starter",
+            "hp": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "elevator",
+      "title": "The Elevator Is Out",
+      "text": "Seventeen flights of stairs, or the service lift that groans like a Boss Profile.",
+      "choices": [
+        {
+          "label": "Take the stairs",
+          "effects": {
+            "hp": -3,
+            "maxHp": 2
+          }
+        },
+        {
+          "label": "Risk the service lift",
+          "effects": {
+            "gamble": {
+              "chance": 0.5,
+              "win": {
+                "hp": 6
+              },
+              "lose": {
+                "hp": -3
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "motivational-speaker",
+      "title": "A Motivational Speaker",
+      "text": "A man in a headset is shouting about synergy. Some of it is accidentally good advice.",
+      "choices": [
+        {
+          "label": "Take notes",
+          "effects": {
+            "focus": 1,
+            "hp": -2
+          }
+        },
+        {
+          "label": "Nap in the back row",
+          "effects": {
+            "hp": 6
+          }
+        }
+      ]
+    }
+  ]
 }

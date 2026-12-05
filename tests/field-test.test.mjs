@@ -2,7 +2,7 @@
 // through positions (engine/positions.mjs), and a run that ends on a loss or after the last boss.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { boutSetup, currentStop, endingFor, floorsCleared, FLOORS, newRun, nextBest, offersFor, rerollOffers, rerollsLeft, grantReroll, opponentFor, passStop, recordBout, references, shreddable, STOPS, takeOffer } from "../app/field-test.ts";
+import { boutSetup, chooseIncident, currentStop, eliteReward, incidentFor, isFight, canAfford, endingFor, floorsCleared, FLOORS, newRun, nextBest, offersFor, rerollOffers, rerollsLeft, grantReroll, opponentFor, passStop, recordBout, references, shreddable, STOPS, takeOffer } from "../app/field-test.ts";
 import { boutStory } from "../app/field-test-story.ts";
 import { reelBeats } from "../app/bout-reel.ts";
 import { EngineSession } from "../app/engine-session.ts";
@@ -11,10 +11,18 @@ import { withEdition } from "../app/editions.ts";
 
 const FIGHTER = "DDB-CHR-CORE-001";
 
-test("a run is six floors of stops, each ending in a boss, and replays the same offers from its seed", () => {
-  assert.equal(FLOORS.length, 6);
+/** Clear one stop that is not a fight: take the first offer you can afford, make the last choice, or pass. */
+const clearStop = (run) => {
+  if (currentStop(run).kind === "event") return chooseIncident(run, incidentFor(run).choices.length - 1);
+  const offer = offersFor(run).find((entry) => canAfford(run, entry));
+  return offer ? takeOffer(run, offer) : passStop(run);
+};
+
+test("the Corporate Ladder is seven floors of stops, each ending in a boss, and replays the same offers from its seed", () => {
+  assert.equal(FLOORS.length, 7);
   assert.ok(FLOORS.every((floor) => floor.stops.at(-1) === "boss"));
-  assert.equal(STOPS.filter((stop) => stop.kind === "bout" || stop.kind === "boss").length, 18);
+  assert.equal(STOPS.filter((stop) => isFight(stop.kind)).length, 27);
+  assert.ok(["event", "elite", "vending"].every((kind) => STOPS.some((stop) => stop.kind === kind)), "incidents, elites and vending machines are on the plan");
   const run = { ...newRun(FIGHTER, 42), stop: STOPS.findIndex((stop) => stop.kind === "boon") };
   assert.deepEqual(offersFor(run), offersFor({ ...run }));
   assert.equal(offersFor(run).length, 3);
@@ -82,10 +90,9 @@ test("an auto-battle plays the whole bout on the engine, both seats by the compu
 test("a run with finds plays on the First Printing table the Field Test uses, and its auto receipt pays on the auto-battle table", () => {
   let run = newRun(FIGHTER, 21);
   // Walk to the first bout after a find, taking every offer, so the deck and Locker carry First Printing cards.
-  while (run.status === "active" && !(run.added.length + run.equipment.length > 0 && ["bout", "boss"].includes(currentStop(run).kind))) {
-    const stop = currentStop(run);
-    if (stop.kind === "bout" || stop.kind === "boss") run = recordBout(run, { stop: run.stop, won: true, hpAfter: run.hp, opponentId: opponentFor(run), auto: true });
-    else { const offers = offersFor(run); run = offers.length ? takeOffer(run, offers[0]) : passStop(run); }
+  while (run.status === "active" && !(run.added.length + run.equipment.length > 0 && isFight(currentStop(run).kind))) {
+    if (isFight(currentStop(run).kind)) run = recordBout(run, { stop: run.stop, won: true, hpAfter: run.hp, opponentId: opponentFor(run), auto: true });
+    else run = clearStop(run);
   }
   const setup = boutSetup(run);
   const table = withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] }, "first-printing");
@@ -99,7 +106,7 @@ test("a run with finds plays on the First Printing table the Field Test uses, an
 
 test("a bout won above its starting HP heals nothing extra, and a bout cannot be passed", () => {
   let run = newRun(FIGHTER, 31);
-  while (!["bout", "boss"].includes(currentStop(run).kind)) { const offers = offersFor(run); run = offers.length ? takeOffer(run, offers[0]) : passStop(run); }
+  while (!isFight(currentStop(run).kind)) run = clearStop(run);
   assert.equal(passStop(run), run, "passing a bout is refused");
   const hurt = { ...run, hp: 10 };
   const won = recordBout(hurt, { stop: hurt.stop, won: true, hpAfter: 14, opponentId: opponentFor(hurt), auto: true });
@@ -198,4 +205,38 @@ test("the bout reel of a real auto-battle ends at the bout's real final HP", () 
   assert.deepEqual(beats.at(-1).hp, [game.players[0].hp, game.players[1].hp]);
   assert.ok(beats.filter((beat) => beat.kind === "attack").length > 0);
   assert.ok(beats.every((beat) => beat.hp.every((value) => Number.isFinite(value))));
+});
+
+test("Office Incidents: a choice applies its dealt effects, never knocks you out, happens once a run, and cannot be skipped", () => {
+  const at = STOPS.findIndex((stop) => stop.kind === "event");
+  const run = { ...newRun(FIGHTER, 12), stop: at };
+  const incident = incidentFor(run);
+  assert.ok(incident && incident.choices.length >= 2);
+  assert.deepEqual(incidentFor({ ...run }), incident, "seeded");
+  assert.equal(passStop(run), run, "an incident needs a choice");
+  for (let index = 0; index < incident.choices.length; index += 1) {
+    const after = chooseIncident({ ...run, hp: 2 }, index);
+    assert.equal(after.stop, at + 1);
+    assert.ok(after.hp >= 1, "never knocked out by an incident");
+    assert.ok(after.eventsSeen.includes(incident.id));
+    assert.equal(after.notice.at, after.stop);
+  }
+  const later = STOPS.findIndex((stop, index) => index > at && stop.kind === "event");
+  assert.notEqual(incidentFor({ ...run, stop: later, eventsSeen: [incident.id] }).id, incident.id, "an incident is met once a run");
+});
+
+test("an elite plays harder and drops its Locker Key; a vending machine charges HP and never your last", () => {
+  const at = STOPS.findIndex((stop) => stop.kind === "elite");
+  const run = { ...newRun(FIGHTER, 8), stop: at };
+  const floor = FLOORS[STOPS[at].floor];
+  assert.ok(boutSetup(run).position.seats[1].hp > floor.opponentHp);
+  const reward = eliteReward(run);
+  const won = recordBout(run, { stop: at, won: true, hpAfter: run.hp, opponentId: opponentFor(run), auto: true });
+  assert.ok(won.equipment.includes(reward));
+  assert.match(won.notice.text, /Locker Key/);
+  const vend = { ...newRun(FIGHTER, 8), stop: STOPS.findIndex((stop) => stop.kind === "vending") };
+  const [offer] = offersFor(vend);
+  assert.ok(offer.cost > 0);
+  assert.equal(takeOffer(vend, offer).hp, vend.hp - offer.cost);
+  assert.equal(takeOffer({ ...vend, hp: offer.cost }, offer).stop, vend.stop, "not with your last HP");
 });
