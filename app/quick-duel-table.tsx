@@ -42,7 +42,7 @@ import { SenseiReviewPanel } from "./sensei-review-ui";
 import { commentaryEnabled } from "./local-toggle";
 import { OrientationCoach, OrientationDiploma, useOrientation } from "./orientation-coach";
 import { playFoleyCues, setFoleySettings, useFoleySettings } from "./paper-foley";
-import { CardPicture, isDigitalCard, DockButton, useHpTrail, type DeskView, type Vfx, type VfxKind, NativeCardArt, OpponentRing, dockButtons, dockExtras, PHASE_WORD, PREVIEW_ICON, SeatContext, StatGlyph, actionHint, answerHint, bossTitle, cardKind, coachLine, dockLabel, handHeading, healthTier, hpBand, hpMood, hpText, previewClass, previewSentence, primaryAction, useSeats, zoneText, type MatCard } from "./mat-parts";
+import { CardPicture, isDigitalCard, DockButton, useHpTrail, type DeskView, type Vfx, type VfxKind, NativeCardArt, OpponentRing, TargetChips, dockButtons, dockExtras, PHASE_WORD, PREVIEW_ICON, SeatContext, StatGlyph, actionHint, answerHint, bossTitle, cardKind, coachLine, dockLabel, handHeading, healthTier, hpBand, hpMood, hpText, previewClass, previewSentence, primaryAction, useSeats, zoneText, type MatCard } from "./mat-parts";
 import { PhoneDesk, PhoneMat, usePhoneMat, type PhoneDeskProps, type PhoneMatProps } from "./phone-mat";
 import "./quick-duel-hand.css";
 import "./hp-bar.css";
@@ -395,6 +395,8 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
         <HudFighter seat={human} side="player" title={agentName} kicker={friendly ? undefined : wornTitle} />
         <div className="versus-center" aria-label={`Round ${game.round}`}><span>ROUND</span><b>{game.round}</b></div>
         <HudFighter seat={computer} side="ai" title={computer.isBoss ? bossTitle(game) : opponentTitle ?? (crowd ? "TARGET" : "COMPUTER")} kicker={opponentTitle ? "OPPONENT" : undefined} />
+        {/* Free-for-All: every opponent as a chip hanging under the score bar, always on screen; tap one to target it. */}
+        {crowd && <TargetChips game={game} me={HUMAN} target={COMPUTER} attacker={declared && declared.playerId !== HUMAN ? declared.playerId : null} onTarget={(seat) => setTargetPick(seat)} />}
       </header>
     </>}
 
@@ -411,7 +413,6 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
         <div className={`combat-stage-column${crowd ? " has-ffa-ring" : ""}`}>
           <CombatStage game={game} phase={phase} location={currentLocation} selected={selected} incoming={incoming} exchange={exchange} log={log} coach={guided ? coach : null} preview={selectedPreview} takeTheHit={previews.takeTheHit} onInspect={setInspected} onDropCard={(instanceId) => { const card = human.hand.find((entry) => entry.instanceId === instanceId); if (card) commitHandCard(card); }} />
           {commentaryOn && <CommentaryDesk lines={lesson ? [] : commentary} still={reducedMotion} />}
-          {crowd && <OpponentRing game={game} me={HUMAN} target={COMPUTER} attacker={declared && declared.playerId !== HUMAN ? declared.playerId : null} onTarget={(seat) => setTargetPick(seat)} />}
           {phase === "ai-ready" && !over && <span className="ai-thinking"><i /><i /><i /> {game.pendingChoice ? "Computer is deciding" : "Clipboard thinking"}</span>}
         </div>
         <div className={`fighter-column fighter-column--enemy${computer.isBoss ? " fighter-column--boss" : ""}`}>{computer.roster && <EngineRosterRail seat={computer} tags={[]} />}<SeatPanel game={game} seat={computer} sprites={sprites} moment={vfx ? { id: vfx.id, zone: vfx.impact?.zone ?? null, damage: vfx.impact?.damage ?? 0, reversal: vfx.impact?.reversal ?? false } : null} impact={vfx?.impact?.side === "computer" ? vfx.impact : null} impactKey={vfx?.id} still={reducedMotion} onLoadout={() => setLoadoutSeat(computer.id)} overlay={seatOverlay?.(computer)} decor={seatDecor?.(computer)} label={computer.isBoss ? `Boss · ${bossTitle(game)}` : "Computer"} enemy vfx={vfx?.computer} vfxVariant={vfx ? vfx.id % 5 : undefined} onInspect={setInspected} /></div>

@@ -19,5 +19,24 @@
 .ffa-seat:focus-visible { outline: 3px solid var(--pf-action); outline-offset: 2px; }
 @media (max-width: 720px) { .ffa-ring ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ffa-seat img { width: 34px; height: 34px; } }
 @media (prefers-reduced-motion: reduce) { .ffa-seat-hp { transition: none; } }
-/* The ring sits above the combat stage, so the column grows to hold both. */
+/* On the desktop mat the ring sits above the combat stage as one compact row (the hand tray covers what is below). */
 .combat-stage-column.has-ffa-ring { height: auto; }
+.combat-stage-column.has-ffa-ring > .ffa-ring { margin: 0 0 8px; padding: 6px 8px 8px; }
+.combat-stage-column.has-ffa-ring > .ffa-ring ul { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 6px; }
+.combat-stage-column.has-ffa-ring > .ffa-ring .ffa-seat { min-height: 46px; padding: 4px 6px 8px; }
+.combat-stage-column.has-ffa-ring > .ffa-ring .ffa-seat img { width: 32px; height: 32px; }
+
+/* Desktop score bar: the Free-for-All targets as chips under the Target's HP. */
+.hud-targets { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin-top: 6px; }
+.hud-target { position: relative; display: inline-flex; align-items: center; gap: 4px; min-width: 44px; min-height: 36px; padding: 2px 8px 5px 2px; overflow: hidden; color: #fffaf0; background: color-mix(in srgb, #000 22%, transparent); border: 2px solid color-mix(in srgb, #fffaf0 30%, transparent); border-radius: 999px; font: 800 12px/1 var(--pf-mono); cursor: pointer; }
+.hud-target img { width: 28px; height: 28px; object-fit: cover; object-position: top; background: var(--pf-surface-dim); border-radius: 50%; }
+.hud-target i { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--pf-health-high); }
+.hud-target.is-target { border-color: var(--pf-action); box-shadow: 0 0 0 2px color-mix(in srgb, var(--pf-action) 40%, transparent); }
+.hud-target.is-attacking { border-color: var(--pf-danger); }
+.hud-target.is-out { opacity: .5; cursor: default; }
+.hud-target.is-out img { filter: grayscale(1); }
+.hud-target:focus-visible { outline: 3px solid var(--pf-brass); outline-offset: 2px; }
+/* The chips hang from the bottom-right of the score bar (its grid is full), over the top edge of the stage. */
+.battle-versus-hud { position: relative; }
+.battle-versus-hud > .hud-targets { position: absolute; right: 14px; top: calc(100% - 4px); z-index: 30; margin: 0; padding: 4px 6px 6px; background: var(--pf-stage); border: 2px solid var(--pf-stage-edge); border-top: 0; border-radius: 0 0 12px 12px; box-shadow: 0 4px 0 var(--pf-stage-edge); }
+.battle-versus-hud > .hud-targets .hud-target i { position: absolute; left: 0; bottom: 0; width: auto; height: 3px; border: 0; border-radius: 0; box-shadow: none; background: var(--pf-health-high); }

@@ -121,6 +121,26 @@ export function OpponentRing({ game, me, target, attacker, onTarget }: { game: E
   </section>;
 }
 
+/**
+ * The Free-for-All targets inside the desktop score bar: every opponent as a small portrait chip under the Target's HP,
+ * always on screen (the stage below it can sit under the bar). Tap one to make it your target.
+ */
+export function TargetChips({ game, me, target, attacker, onTarget }: { game: EngineGame; me: number; target: number; attacker: number | null; onTarget: (seat: number) => void }) {
+  const seats = game.players.map((seat, index) => ({ seat, index })).filter(({ index }) => index !== me);
+  return <div className="hud-targets" role="group" aria-label="Free-for-All: choose your target">
+    {seats.map(({ seat, index }) => {
+      const out = seat.eliminated || seat.hp <= 0;
+      const portrait = fighterIllustrationUrl(seat.character) ?? artistUrl(seat.character);
+      return <button key={index} type="button" className={`hud-target${index === target ? " is-target" : ""}${out ? " is-out" : ""}${index === attacker ? " is-attacking" : ""}`} aria-pressed={index === target} disabled={out} onClick={() => onTarget(index)}
+        aria-label={`${seat.character.name}, ${out ? "knocked out" : `${seat.hp} of ${seat.maxHp} HP`}${index === target ? ", your target" : ""}${index === attacker ? ", attacking you" : ""}`} title={seat.character.name}>
+        {portrait && <img src={portrait} alt="" />}
+        <span>{out ? "K.O." : seat.hp}</span>
+        <i style={{ width: `${Math.max(0, seat.hp) / Math.max(1, seat.maxHp) * 100}%` }} aria-hidden="true" />
+      </button>;
+    })}
+  </div>;
+}
+
 export function NativeCardArt({ card }: { card: MatCard }) {
   const glyph = isAttackCard(card) ? "✦" : isDefenseCard(card) ? "◆" : card.subtype === "Kata" ? "◎" : card.cardType === "Combo" ? "∞" : "✺";
   return <span className="native-card-art" aria-hidden="true"><span className="native-card-ribbon">{card.subtype || card.cardType}</span><b>{glyph}</b><strong>{card.name}</strong><small>{(card.rulesText ?? "No additional effect.").slice(0, 112)}</small><em>DDB · CERTIFIED COPY</em></span>;
