@@ -17,6 +17,7 @@ import { HitFeedback, type Impact } from "./hit-feedback";
 import { StampBurst, VictoryTape } from "./victory-tape";
 import { FighterSprite, useFighterPose, type LivePose } from "./fighter-sprite";
 import type { PoseId } from "./fighter-sprites";
+import { BEAT_GAP_MS, beatLength } from "./pose-sequence.ts";
 import { comboRequirementText } from "./combo-engine.ts";
 import { beltRequirements, beltRoad, promotionThisTurn, stripeStatus, type BeltRequirements, type BeltStop, type StripeStatus } from "./belt-progress.ts";
 import { arenaCardDecor, arenaMomentsFor, type ArenaSeatState } from "./arena-card-fx";
@@ -159,6 +160,8 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   const shellRef = useRef<HTMLElement>(null);
   const vfxSerial = useRef(0);
   const vfxTimer = useRef<number | undefined>(undefined);
+  /** When the moment on screen (a hit, a block, a K.O.) has played out; the computer waits for it before moving again. */
+  const beatUntil = useRef(0);
   const seenEvents = useRef(game.events.length);
   const seenLocation = useRef<string | null>(null);
   const reducedMotion = cardMotionDisabled(motion);
@@ -171,7 +174,10 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   // The K.O. Comic Strip plays once when a match ends on a knockout, before the result and payroll.
   const story = useMemo(() => game.winner !== null ? koStory(game) : null, [game.winner !== null]); // eslint-disable-line react-hooks/exhaustive-deps
   const [comicDone, setComicDone] = useState(false);
-  const comicOpen = Boolean(story) && !comicDone && !resultless;
+  // The match's last moment (the K.O. hit) plays out on the mat before the comic, result and payroll take over.
+  const [lastBeatDone, setLastBeatDone] = useState(false);
+  const settled = game.winner !== null && lastBeatDone;
+  const comicOpen = Boolean(story) && settled && !comicDone && !resultless;
   // Story chapters skip the face-off: their own scenes already introduced the fight (campaign scripts take precedence).
   const [facingOff, setFacingOff] = useState(() => game.players.length === 2 && session.decisions.length === 0 && game.round === 1 && game.winner === null && session.setup.event?.kind !== "story");
   // LD-02: at most one line from a fighter during the match; it never pauses play.
@@ -220,19 +226,6 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   };
   const choose = (optionId: string) => { if (session.choose(optionId)) { setSelectedId(null); afterMove(); } };
 
-  // The computer seat (and automatic Honor) moves one visible beat at a time.
-  useEffect(() => {
-    // A friend who is not at this device may have left standing orders for their defense windows.
-    const standing = !over && game.pendingChoice && game.pendingChoice.playerId !== HUMAN && autoChoice ? autoChoice(game, game.pendingChoice) : null;
-    if (standing) {
-      const timer = window.setTimeout(() => { session.choose(standing); afterMove(); }, reducedMotion ? 150 : 650);
-      return () => window.clearTimeout(timer);
-    }
-    if (over || facingOff || session.humanToAct()) return;
-    const timer = window.setTimeout(() => { session.stepBots(); afterMove(); }, reducedMotion ? 150 : 650);
-    return () => window.clearTimeout(timer);
-  }, [tick, over, facingOff]); // eslint-disable-line react-hooks/exhaustive-deps
-
   // Hide has exactly one legal action; take it for the player.
   useEffect(() => {
     const hide = legal.find((action) => action.type === "hide");
@@ -260,12 +253,36 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     const next = vfxFor(fresh, game, belts, HUMAN);
     if (!next) return;
     const id = ++vfxSerial.current;
-    setVfx({ id, ...next });
+    const ms = Math.max(beatLength({ kinds: [next.human, next.computer], damage: next.impact?.damage, cue: true }, reducedMotion), next.promotion && !reducedMotion ? PROMOTION_CEREMONY_MS : 0);
+    beatUntil.current = performance.now() + ms;
+    setVfx({ id, ms, ...next });
     // The clear-up timer outlives later ticks: a move that brings no new effect must not leave this one up for good.
     window.clearTimeout(vfxTimer.current);
-    vfxTimer.current = window.setTimeout(() => setVfx((current) => current?.id === id ? null : current), next.promotion ? PROMOTION_CEREMONY_MS : 1100);
+    vfxTimer.current = window.setTimeout(() => setVfx((current) => current?.id === id ? null : current), ms);
   }, [tick]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => window.clearTimeout(vfxTimer.current), []);
+  useEffect(() => {
+    if (!over) { setLastBeatDone(false); return; }
+    const timer = window.setTimeout(() => setLastBeatDone(true), Math.max(0, beatUntil.current - performance.now()));
+    return () => window.clearTimeout(timer);
+  }, [over]);
+
+  // The computer seat (and automatic Honor) moves one visible beat at a time, and never before the moment on screen
+  // has played out: a hit, block or K.O. is seen whole, then a short rest, then the next move.
+  // (After the effects reader below, so a beat that just started is already counted.)
+  useEffect(() => {
+    const wait = Math.max(reducedMotion ? 150 : 650, beatUntil.current - performance.now() + (reducedMotion ? 0 : BEAT_GAP_MS));
+    // A friend who is not at this device may have left standing orders for their defense windows.
+    const standing = !over && game.pendingChoice && game.pendingChoice.playerId !== HUMAN && autoChoice ? autoChoice(game, game.pendingChoice) : null;
+    if (standing) {
+      const timer = window.setTimeout(() => { session.choose(standing); afterMove(); }, wait);
+      return () => window.clearTimeout(timer);
+    }
+    if (over || facingOff || session.humanToAct()) return;
+    const timer = window.setTimeout(() => { session.stepBots(); afterMove(); }, wait);
+    return () => window.clearTimeout(timer);
+  }, [tick, over, facingOff]); // eslint-disable-line react-hooks/exhaustive-deps
+
 
   // The opening Location and every scene change take the stage once.
   useEffect(() => {
@@ -388,7 +405,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     {cue && !over && <MatchCue key={cue.id} said={cue} name={game.players.find((seat) => seat.character.catalogId === cue.speakerId)?.character.name ?? ""} side={game.players[HUMAN]?.character.catalogId === cue.speakerId ? "player" : "ai"} still={reducedMotion} />}
     {facingOff && <FaceOff left={human} right={computer} matchId={matchIdFor(session.setup)} mode={banterMode(session.setup.event?.kind)} still={reducedMotion} onDone={() => setFacingOff(false)} />}
     {sceneReveal && !over && !facingOff && <SceneReveal key={sceneReveal.key} card={sceneReveal.card} art={artistUrl(sceneReveal.card)} previousName={sceneReveal.previous} round={game.round} opening={sceneReveal.opening} targetSelector=".playtest-shell--live .combat-stage-heading > button" reducedMotion={reducedMotion} onDone={() => setSceneReveal(null)} />}
-    {vfx && <><div className="playtest-vfx-layer" aria-hidden="true"><div className={`playtest-vfx-cue playtest-vfx-cue--combat playtest-vfx-cue--${vfx.tone}${vfx.accent ? ` arena-cue arena-cue--${vfx.accent}` : ""}`} style={{ "--cue-scale": vfx.cueScale ?? 1 } as CSSProperties} key={vfx.id}><strong>{vfx.cue}</strong><small>{vfx.announcement}</small></div>{vfx.promotion && <div className={`playtest-belt-promotion playtest-belt-promotion--${vfx.promotion.side === "human" ? "player" : "ai"}`} key={`promotion-${vfx.id}`}><span>{vfx.promotion.side === "human" ? "CERTIFICATION APPROVED" : "OPPONENT FILING"}</span><strong>{vfx.promotion.belt} BELT</strong><small>{vfx.promotion.previous} → {vfx.promotion.belt}</small></div>}</div><div className="playtest-vfx-announcer" role="status" aria-live="polite">{vfx.announcement}</div></>}
+    {vfx && <><div className="playtest-vfx-layer" aria-hidden="true"><div className={`playtest-vfx-cue playtest-vfx-cue--combat playtest-vfx-cue--${vfx.tone}${vfx.accent ? ` arena-cue arena-cue--${vfx.accent}` : ""}`} style={{ "--cue-scale": vfx.cueScale ?? 1, "--beat-ms": `${vfx.ms ?? 1100}ms` } as CSSProperties} key={vfx.id}><strong>{vfx.cue}</strong><small>{vfx.announcement}</small></div>{vfx.promotion && <div className={`playtest-belt-promotion playtest-belt-promotion--${vfx.promotion.side === "human" ? "player" : "ai"}`} key={`promotion-${vfx.id}`}><span>{vfx.promotion.side === "human" ? "CERTIFICATION APPROVED" : "OPPONENT FILING"}</span><strong>{vfx.promotion.belt} BELT</strong><small>{vfx.promotion.previous} → {vfx.promotion.belt}</small></div>}</div><div className="playtest-vfx-announcer" role="status" aria-live="polite">{vfx.announcement}</div></>}
 
     {phone ? <PhoneMat {...phoneProps} /> : <>
       <header className="playtest-topbar battle-versus-hud">
@@ -401,9 +418,9 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     </>}
 
     {comicOpen && story && <KoComic game={game} story={story} still={reducedMotion} onDone={() => setComicDone(true)} />}
-    {over && !resultless && !comicOpen && <ResultCertificate game={game} friendly={friendly} matchId={matchIdFor(session.setup)} mode={banterMode(session.setup.event?.kind)} personnelId={finished ? `${matchIdFor(session.setup)}:${finished.decisions.length}` : ""} report={finished && game.players.length === 2 && session.setup.mode === "quick-duel" ? <><IncidentReportPanel saved={finished} labels={game.players.map((seat) => seat.character.name)} />{!friendly && !session.setup.position && <SenseiReviewPanel saved={finished} />}</> : null} addendum={session.setup.event?.kind === "daily" ? <DailyReceipt game={game} setup={session.setup} /> : orienting ? <OrientationDiploma won={game.winner === HUMAN} /> : session.setup.event?.kind === "case" && session.setup.event.id ? <CaseVerdict game={game} caseId={session.setup.event.id} won={game.winner === HUMAN} /> : session.setup.event?.kind === "story" && session.setup.event.id ? <StoryVerdict game={game} eventId={session.setup.event.id} won={game.winner === HUMAN} /> : session.setup.event?.kind === "field-test" && session.setup.event.id ? <FieldTestVerdict eventId={session.setup.event.id} opponentId={session.setup.fighters[1]} won={game.winner === HUMAN} hpAfter={game.players[HUMAN].hp} /> : session.setup.event?.kind === "weekly" && session.setup.event.id ? <QuarterlyVerdict week={session.setup.event.id} damage={Math.max(0, game.players[1].maxHp - game.players[1].hp)} fighterId={session.setup.fighters[0]} resultId={`${matchIdFor(session.setup)}:${finished?.decisions.length ?? 0}`} /> : null} payroll={<button type="button" className="button ghost result-payroll-reopen" onClick={() => setPayrollOpen(true)}>View this match's payroll</button>} onRematch={onRematch} onExit={onExit} />}
+    {settled && !resultless && !comicOpen && <ResultCertificate game={game} friendly={friendly} matchId={matchIdFor(session.setup)} mode={banterMode(session.setup.event?.kind)} personnelId={finished ? `${matchIdFor(session.setup)}:${finished.decisions.length}` : ""} report={finished && game.players.length === 2 && session.setup.mode === "quick-duel" ? <><IncidentReportPanel saved={finished} labels={game.players.map((seat) => seat.character.name)} />{!friendly && !session.setup.position && <SenseiReviewPanel saved={finished} />}</> : null} addendum={session.setup.event?.kind === "daily" ? <DailyReceipt game={game} setup={session.setup} /> : orienting ? <OrientationDiploma won={game.winner === HUMAN} /> : session.setup.event?.kind === "case" && session.setup.event.id ? <CaseVerdict game={game} caseId={session.setup.event.id} won={game.winner === HUMAN} /> : session.setup.event?.kind === "story" && session.setup.event.id ? <StoryVerdict game={game} eventId={session.setup.event.id} won={game.winner === HUMAN} /> : session.setup.event?.kind === "field-test" && session.setup.event.id ? <FieldTestVerdict eventId={session.setup.event.id} opponentId={session.setup.fighters[1]} won={game.winner === HUMAN} hpAfter={game.players[HUMAN].hp} /> : session.setup.event?.kind === "weekly" && session.setup.event.id ? <QuarterlyVerdict week={session.setup.event.id} damage={Math.max(0, game.players[1].maxHp - game.players[1].hp)} fighterId={session.setup.fighters[0]} resultId={`${matchIdFor(session.setup)}:${finished?.decisions.length ?? 0}`} /> : null} payroll={<button type="button" className="button ghost result-payroll-reopen" onClick={() => setPayrollOpen(true)}>View this match's payroll</button>} onRematch={onRematch} onExit={onExit} />}
     {loadoutSeat !== null && <LoadoutPanel game={game} seat={game.players[loadoutSeat]} title={loadoutSeat === HUMAN ? "You" : "Opponent"} onInspect={(card) => { setLoadoutSeat(null); setInspected(card as MatCard); }} onClose={() => setLoadoutSeat(null)} />}
-    {over && !friendly && !resultless && !comicOpen && <PayrollDialog open={payrollOpen} onClose={() => setPayrollOpen(false)} delay={reducedMotion ? 300 : 1900}><PayrollSlip session={session} motion={motion} startDelay={500} /></PayrollDialog>}
+    {settled && !friendly && !resultless && !comicOpen && <PayrollDialog open={payrollOpen} onClose={() => setPayrollOpen(false)} delay={reducedMotion ? 300 : 1900}><PayrollSlip session={session} motion={motion} startDelay={500} /></PayrollDialog>}
 
     {!phone && <>
     <section className="playtest-arena">

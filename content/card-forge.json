@@ -255,15 +255,32 @@
         "Attack"
       ],
       "status": "brittle",
-      "label": "Dog-Eared",
+      "label": "Crumpled",
       "min": 1,
       "max": 2,
       "weight": 1,
-      "text": "Dog-Ear the target ×{n}",
+      "text": "Crumple the target ×{n}",
       "record": {
         "target": "opponent",
         "action": "status.apply",
         "status": "brittle"
+      }
+    },
+    {
+      "id": "laminate",
+      "kinds": [
+        "Attack"
+      ],
+      "status": "freeze",
+      "label": "Laminate",
+      "min": 1,
+      "max": 1,
+      "weight": 2,
+      "text": "Laminate the target",
+      "record": {
+        "target": "opponent",
+        "action": "status.apply",
+        "status": "freeze"
       }
     },
     {

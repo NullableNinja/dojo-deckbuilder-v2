@@ -92,6 +92,8 @@ test("forged effects really happen: cards, Focus, counter damage and statuses on
     { kind: "Kata", effect: "draw", check: (seen) => seen.hand >= 1 },
     { kind: "Attack", effect: "inkblot", check: (seen) => seen.opponentStatus("poison") >= 1 },
     { kind: "Attack", effect: "scorch", check: (seen) => seen.opponentStatus("burn") >= 1 },
+    { kind: "Attack", effect: "dogeared", check: (seen) => seen.opponentStatus("brittle") >= 1 },
+    { kind: "Attack", effect: "laminate", check: (seen) => seen.opponentStatus("freeze") >= 1 },
     { kind: "Defense", effect: "papercut", check: (seen) => seen.opponentStatus("papercut") >= 1 },
     { kind: "Defense", effect: "barrier", check: (seen) => seen.ownStatus("barrier") >= 1 },
     { kind: "Kata", effect: "rush", check: (seen) => seen.ownStatus("haste") >= 1 },

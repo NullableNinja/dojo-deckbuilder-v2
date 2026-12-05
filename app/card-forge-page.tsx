@@ -166,10 +166,11 @@ export function CardForgePage({ code }: { code?: string }) {
             <h3 className="forge-group-title">Add a character <small>{layers.length}/{MAX_LAYERS} layers</small></h3>
             <div className="forge-chips" role="group" aria-label="Add a character">{CAST_MEMBERS.map((entry) => <button type="button" key={entry.id} onClick={() => addLayer("cast", entry.id)} disabled={layers.length >= MAX_LAYERS}>{entry.name}{entry.poses.length > 1 ? ` · ${entry.poses.length} poses` : ""}</button>)}</div>
           </div>
-          <div className="forge-wide">
-            <h3 className="forge-group-title">Add a prop</h3>
+          {/* Tucked away by default: props are an extra, so the shelf of pictures does not take over the editor. */}
+          <details className="forge-wide forge-prop-shelf">
+            <summary className="forge-group-title">Add a prop <small>{PROPS.length} office props</small></summary>
             <ul className="forge-props" aria-label="Add a prop">{PROPS.map((prop) => <li key={prop.id}><button type="button" onClick={() => addLayer("prop", prop.id)} disabled={layers.length >= MAX_LAYERS} aria-label={`Add ${prop.name}`} title={prop.name}><img src={prop.url} alt="" loading="lazy" /></button></li>)}</ul>
-          </div>
+          </details>
           <label className="forge-wide forge-upload"><span>Or use your own picture instead (stays on this device)</span><input type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => upload(event.target.files?.[0])} /></label>
           {design.picture && <button type="button" className="button ghost forge-wide" onClick={() => set("picture", null)}>Remove the picture</button>}
           <label className="forge-check forge-wide"><input type="checkbox" checked={design.foil} onChange={(event) => set("foil", event.target.checked)} /><span>Foil printing</span></label>

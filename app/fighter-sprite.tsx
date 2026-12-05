@@ -34,6 +34,9 @@ export function useFighterPose({ game, seat, vfx, vfxId, zone, damage, reversal,
   const seen = useRef({ events: game.events.length, ...snapshot(seat) });
   // The frame timers live outside the effect, so a later game update cannot cancel the return to rest.
   const timers = useRef<number[]>([]);
+  // The moment whose frames are playing, and when they finish: a later update in the same moment (another event, a
+  // counter ticking) must not start the strike over, and a small reaction must not cut into a hit or block.
+  const playing = useRef<{ vfxId?: number; until: number }>({ until: 0 });
   const clear = () => { timers.current.forEach((timer) => window.clearTimeout(timer)); timers.current = []; };
   const play = (frames: { pose: PoseId; ms: number }[]) => {
     clear();
@@ -56,7 +59,12 @@ export function useFighterPose({ game, seat, vfx, vfxId, zone, damage, reversal,
       gained: { hp: now.hp - before.hp, focus: now.focus - before.focus, equipment: now.equipment - before.equipment, statuses: now.statuses - before.statuses, kata: now.kata - before.kata, items: now.items - before.items },
     });
     if (!pose) return;
-    play(poseSequence(pose, { vfx, zone, damage, reversal }, extra, LONG_HOLD[pose] ?? HOLD_MS));
+    const at = performance.now();
+    if (vfx && playing.current.vfxId === vfxId) return;
+    if (!vfx && playing.current.until > at) return;
+    const frames = poseSequence(pose, { vfx, zone, damage, reversal }, extra, LONG_HOLD[pose] ?? HOLD_MS);
+    playing.current = vfx ? { vfxId, until: at + frames.reduce((sum, frame) => sum + frame.ms, 0) } : { until: 0 };
+    play(frames);
   }, [vfxId, game.events.length, now.hp, now.focus, now.equipment, now.statuses, now.kata, now.items]); // eslint-disable-line react-hooks/exhaustive-deps
   if (pinned) return pinned;
   // The K.O. plays out before the result poses take over.

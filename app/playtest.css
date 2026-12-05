@@ -1523,6 +1523,8 @@
   text-transform: uppercase;
   box-shadow: 4px 5px 0 rgba(23, 33, 29, .72);
   animation-name: ddb-vfx-cue-hold;
+  /* The moment's own length (--beat-ms, set by the mat); without a duration the banner would never be seen. */
+  animation-duration: var(--beat-ms, 1100ms);
   animation-timing-function: cubic-bezier(.18,.84,.28,1);
   animation-fill-mode: both;
   will-change: transform, opacity;

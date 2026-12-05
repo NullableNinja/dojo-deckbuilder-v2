@@ -225,7 +225,7 @@ export function DockButton({ button, prefix }: { button: MatButton; prefix: stri
 }
 
 export type VfxKind = "attack" | "hit" | "block" | "ko" | "certified" | "promotion";
-export type Vfx = { id: number; accent?: string; human?: VfxKind; computer?: VfxKind; screen?: "impact" | "scene"; cue: string; cueScale?: number; tone: "attack" | "damage" | "block" | "certified" | "promotion" | "summary"; announcement: string; promotion?: { side: "human" | "computer"; belt: string; previous: string }; impact?: Impact };
+export type Vfx = { id: number; /** How long the moment holds on screen. */ ms?: number; accent?: string; human?: VfxKind; computer?: VfxKind; screen?: "impact" | "scene"; cue: string; cueScale?: number; tone: "attack" | "damage" | "block" | "certified" | "promotion" | "summary"; announcement: string; promotion?: { side: "human" | "computer"; belt: string; previous: string }; impact?: Impact };
 export type DeskView = "market" | "combo" | "belt";
 
 /** The HP bar's chip trail: after a Hit the lost chunk shows in cream, then drains away; a heal flashes the bar. */

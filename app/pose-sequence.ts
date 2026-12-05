@@ -21,3 +21,27 @@ export function poseSequence(main: PoseId, moment: PoseMoment, drawn: (pose: Pos
     : [{ pose: main, ms: hold }];
   return plan.filter((frame) => !frame.optional || drawn(frame.pose)).map(({ pose, ms }) => ({ pose, ms }));
 }
+
+/** What a mat moment shows: each fighter's reaction (attack, hit, block, ko, promotion) and whether a cue banner reads. */
+export type BeatMoment = { kinds: (PoseMoment["vfx"] | undefined)[]; damage?: number; cue?: boolean };
+/** The quiet gap after a moment before the computer makes its next move, so one beat never cuts into the next. */
+export const BEAT_GAP_MS = 250;
+/** The shortest a moment holds: long enough to read its cue banner. */
+const READ_MS = 1100;
+/** With reduced motion a moment is one still frame and a fade, held just long enough to read. */
+const STILL_MS = 700;
+
+/**
+ * How long a mat moment needs on screen: the longest fighter sequence it plays (the frames poseSequence would show on
+ * a full sheet), and never less than the time to read its banner. The mat waits this long before the next move.
+ */
+export function beatLength(moment: BeatMoment, still = false): number {
+  const kinds = moment.kinds.filter(Boolean);
+  if (!kinds.length && !moment.cue) return 0;
+  if (still) return kinds.includes("promotion") ? STILL_MS + 500 : STILL_MS;
+  const all = () => true;
+  const main: Record<NonNullable<PoseMoment["vfx"]>, PoseId> = { attack: "strike-mid", hit: (moment.damage ?? 0) >= 7 ? "heavy-hit" : "hit-reel", block: "guard-mid", ko: "ko-flat", promotion: "belt-up-bow", certified: "belt-up-bow" };
+  const hold: Partial<Record<PoseId, number>> = { "belt-up-bow": 1900 };
+  const longest = Math.max(0, ...kinds.map((kind) => poseSequence(main[kind!], { vfx: kind, damage: moment.damage }, all, hold[main[kind!]] ?? 1200).reduce((sum, frame) => sum + frame.ms, 0)));
+  return Math.max(READ_MS, longest);
+}

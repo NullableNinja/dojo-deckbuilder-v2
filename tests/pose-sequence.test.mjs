@@ -29,3 +29,16 @@ test("sequences stay short", () => {
     assert.ok(total <= 2000, `${main} lasts ${total}ms`);
   }
 });
+
+test("a mat moment lasts as long as its longest fighter sequence, and at least long enough to read", async () => {
+  const { beatLength } = await import("../app/pose-sequence.ts");
+  assert.equal(beatLength({ kinds: [] }), 0);
+  assert.equal(beatLength({ kinds: [], cue: true }), 1100);
+  assert.equal(beatLength({ kinds: ["attack", "hit"] }), 1200);
+  assert.equal(beatLength({ kinds: ["attack", "hit"], damage: 8 }), 1240);
+  assert.ok(beatLength({ kinds: ["attack", "ko"] }) > beatLength({ kinds: ["attack", "hit"] }));
+  assert.ok(beatLength({ kinds: ["promotion"] }) >= 1900);
+  // Reduced motion: one still frame held to read, a little longer for a promotion.
+  assert.equal(beatLength({ kinds: ["attack", "block"] }, true), 700);
+  assert.ok(beatLength({ kinds: ["promotion"] }, true) > 700);
+});
