@@ -27,6 +27,7 @@ import { DetailModal } from "./detail-modal";
 import { GlossaryPage } from "./glossary-page";
 import { QuickstartSetup } from "./quickstart-setup";
 import { StoryPage } from "./story-page";
+import { TodayChecklist } from "./today-checklist";
 import "./rulings-docket.css";
 import { dayNumber, isFeaturable, pickBySeed } from "./daily-card";
 import SearchPage from "./search-page";
@@ -423,6 +424,8 @@ function HomeView({ goTo, displayName, avatar }: { goTo: (view: ViewId) => void;
       <div><span className="eyebrow">First day at the Department?</span><h2 id="orientation-band-title">Orientation Day: learn by fighting.</h2><p>A guided first match against the Crash Test Dummy. The Orientation Officer explains each part of the round the moment you need it. About ten minutes, and it pays Merit.</p></div>
       <div className="orientation-band-actions"><button type="button" className="button primary" onClick={launchOrientation}>Start Orientation Day</button><button type="button" className="button ghost" onClick={() => { setOriented(true); skipOrientation(); }}>I know the drill</button></div>
     </section>}
+
+    <TodayChecklist />
 
     <FieldTestBand fighterName={(id) => (cardData.cards.find((card) => card.catalogId === id)?.name ?? "Your agent").split(",")[0]} />
 
