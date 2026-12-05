@@ -174,6 +174,8 @@ if __name__ == '__main__':
     if options.review_only:
         review_sources(plan)
     elif options.package_only:
-        print(json.dumps([package_actor(a) for a in read(HERE / 'manifest.json')['actors']]))
+        receipts = [package_actor(a) for a in read(HERE / 'manifest.json')['actors']]
+        write(HERE / 'package-checks.json', receipts)
+        print(json.dumps(receipts))
     else:
         export(plan)
