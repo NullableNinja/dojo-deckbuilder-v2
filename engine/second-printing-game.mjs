@@ -213,7 +213,17 @@ export class SecondPrintingGame extends Game {
     // Cards set aside "until your next Initiate" return now; a bonus Focus waits on a play of that card this turn.
     const returning = this.sp().escrow.filter((entry) => entry.player === player.id && entry.release === "nextInitiate");
     this.sp().escrow = this.sp().escrow.filter((entry) => !returning.includes(entry));
-    for (const entry of returning) { player.hand.push(entry.card); if (entry.bonusFocus) this.sp().playBonus[entry.card.instanceId] = { player: player.id, amount: entry.bonusFocus }; }
+    for (const entry of returning) {
+      // A card kept in play until now does what it printed for this moment (from the play area); others return to hand.
+      if (entry.onReturn) {
+        player.played.push(entry.card);
+        const outcome = runOps({ host: this.host(), actorId: player.id, sourceId: entry.card.instanceId, catalogId: entry.catalogId, ctx: { player, opponent: opponentSeat(this, player), sourceCard: entry.card, attackCard: null }, actionKey: this.sp().action, trigger: "onInitiate" }, entry.onReturn);
+        if (!outcome.done) this.queueProgramChoice(outcome.continuation);
+        continue;
+      }
+      player.hand.push(entry.card);
+      if (entry.bonusFocus) this.sp().playBonus[entry.card.instanceId] = { player: player.id, amount: entry.bonusFocus };
+    }
     // "For the rest of this round": restrictions from an earlier round end as a new round's turns begin.
     this.sp().restrictions = (this.sp().restrictions ?? []).filter((entry) => entry.expires !== "thisRound" || entry.round === this.round);
     super.startTurn(player);
@@ -852,10 +862,24 @@ export class SecondPrintingGame extends Game {
       moveSourceTo: (run, destination) => {
         const player = seat(run.actorId);
         const zone = ["played", "discard", "hand"].find((name) => player[name].some((card) => card.instanceId === run.sourceId));
-        if (!zone || destination !== "deckBottom") return;
+        if (!zone || zone === destination) return false;
         const card = player[zone].find((entry) => entry.instanceId === run.sourceId);
         player[zone].splice(player[zone].indexOf(card), 1);
-        player.deck.unshift(card);
+        if (destination === "hand") player.hand.push(card); else player.deck.unshift(card);
+        return true;
+      },
+      /** An equipped Weapon back to its owner's hand, keeping its instance and condition; how many Hands it took. */
+      returnWeaponToHand: (run, instanceId) => {
+        const player = seat(run.actorId);
+        const card = player.equipment.find((entry) => entry.instanceId === instanceId);
+        if (!card) return 0;
+        const hands = game.weaponHands(card);
+        // Back in hand it is no longer equipment, ready or exhausted (its durability state travels with the instance).
+        if (game.equipmentIsExhausted(player, card)) game.setEquipmentReady(player, card, true);
+        player.equipment = player.equipment.filter((entry) => entry !== card);
+        player.played = player.played.filter((entry) => entry !== card);
+        player.hand.push(card);
+        return hands;
       },
       /** Hold effects for the incoming strike a Reaction answered: when it is Blocked, or once it has resolved. */
       deferToStrike: (run, event, ops) => {
@@ -866,13 +890,14 @@ export class SecondPrintingGame extends Game {
       },
       /** Set a card (from hand or the play area) aside face down until a later moment: after the next Hide draw, or the
        * next Initiate. A bonus Focus rides along for a card played on that next turn. */
-      setAside: (run, instanceId, release, bonusFocus = 0) => {
+      setAside: (run, instanceId, release, bonusFocus = 0, onReturn = null) => {
         const player = seat(run.actorId);
-        const zone = ["hand", "played"].find((name) => player[name].some((card) => card.instanceId === instanceId));
+        // A played Defense has already gone to the discard pile by the time its after-strike effects run.
+        const zone = ["hand", "played", "discard"].find((name) => player[name].some((card) => card.instanceId === instanceId));
         if (!zone) return false;
         const card = player[zone].find((entry) => entry.instanceId === instanceId);
         player[zone].splice(player[zone].indexOf(card), 1);
-        game.sp().escrow.push({ player: player.id, card, release, ...(bonusFocus ? { bonusFocus } : {}) });
+        game.sp().escrow.push({ player: player.id, card, release, ...(bonusFocus ? { bonusFocus } : {}), ...(onReturn ? { onReturn: structuredClone(onReturn), catalogId: run.catalogId } : {}) });
         return true;
       },
       statusName: (name) => { try { return statusName(game.statusRules, name); } catch { return name; } },

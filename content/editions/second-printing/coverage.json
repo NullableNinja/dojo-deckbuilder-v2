@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 188,
-    "blocked": 401,
+    "runs": 194,
+    "blocked": 395,
     "unprogrammed": 16,
     "locked": 41
   },
@@ -72,8 +72,8 @@
     },
     "Defense": {
       "total": 57,
-      "runs": 33,
-      "blocked": 24,
+      "runs": 39,
+      "blocked": 18,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -501,92 +501,92 @@
       "runnableAfter": 50
     },
     {
-      "piece": "resolver exhaustItemsForGuard",
+      "piece": "resolver normalReversalAnyZone",
       "finishes": 1,
       "runnableAfter": 51
     },
     {
-      "piece": "resolver normalReversalAnyZone",
+      "piece": "resolver spendUnusedTempoForGuard",
       "finishes": 1,
       "runnableAfter": 52
     },
     {
-      "piece": "resolver bottomOtherDefenseToReturnSource",
+      "piece": "resolver normalReversalFromDiscard",
       "finishes": 1,
       "runnableAfter": 53
     },
     {
-      "piece": "resolver spendUnusedTempoForGuard",
+      "piece": "resolver reserveCardsForGuard",
       "finishes": 1,
       "runnableAfter": 54
     },
     {
-      "piece": "resolver normalReversalFromDiscard",
+      "piece": "resolver spendNormalReversalForBarrier",
       "finishes": 1,
       "runnableAfter": 55
     },
     {
-      "piece": "resolver reserveCardsForGuard",
+      "piece": "resolver chooseDeniedOrGuardStamp",
       "finishes": 1,
       "runnableAfter": 56
     },
     {
-      "piece": "resolver spendNormalReversalForBarrier",
+      "piece": "resolver normalReversalCopyPrintedPower",
       "finishes": 1,
       "runnableAfter": 57
     },
     {
-      "piece": "resolver reserveOneUntilInitiate",
+      "piece": "resolver guardFromFreeHands",
       "finishes": 1,
       "runnableAfter": 58
     },
     {
-      "piece": "resolver returnEquippedWeaponForGuard",
+      "piece": "resolver reserveWitnessAgainstNextAttack",
       "finishes": 1,
       "runnableAfter": 59
     },
     {
-      "piece": "resolver chooseDeniedOrGuardStamp",
+      "piece": "handler paperfu.nextAttackConditionalFlow",
       "finishes": 1,
       "runnableAfter": 60
     },
     {
-      "piece": "resolver holdPermitUntilInitiate",
+      "piece": "choice kind ignoreSpecificArmorContribution",
       "finishes": 1,
       "runnableAfter": 61
     },
     {
-      "piece": "resolver topdeckOtherDiscardThenDrawIfZeroFocus",
+      "piece": "choice kind storeCardUnderSource",
       "finishes": 1,
       "runnableAfter": 62
     },
     {
-      "piece": "resolver normalReversalCopyPrintedPower",
+      "piece": "choice kind chooseCardType",
       "finishes": 1,
       "runnableAfter": 63
     },
     {
-      "piece": "resolver guardFromFreeHands",
+      "piece": "registerFiniteEffect event afterPlayedDefenseBlocks",
       "finishes": 1,
       "runnableAfter": 64
     },
     {
-      "piece": "resolver reserveWitnessAgainstNextAttack",
+      "piece": "choice kind improveSharedComboMarketAttempt",
       "finishes": 1,
       "runnableAfter": 65
     },
     {
-      "piece": "handler paperfu.nextAttackConditionalFlow",
+      "piece": "choice kind prepareTwoAttackZoneSequence",
       "finishes": 1,
       "runnableAfter": 66
     },
     {
-      "piece": "choice kind ignoreSpecificArmorContribution",
+      "piece": "inspect option zone, optional, destinations, private, oncePerAttackCardNotStrike",
       "finishes": 1,
       "runnableAfter": 67
     },
     {
-      "piece": "choice kind storeCardUnderSource",
+      "piece": "procedure breathingDrillNextAttack",
       "finishes": 1,
       "runnableAfter": 68
     }
@@ -8069,10 +8069,8 @@
       "catalogId": "DDB-DEF-CORE-003",
       "name": "Asset-Register Brace",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver exhaustItemsForGuard"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onBlock",
@@ -8123,10 +8121,8 @@
       "catalogId": "DDB-DEF-CORE-005",
       "name": "Carbon-Wing Bong Sao",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver bottomOtherDefenseToReturnSource"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onBlock"
@@ -8511,10 +8507,8 @@
       "catalogId": "DDB-DEF-CORE-020",
       "name": "Shrimp Under the Desk",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver reserveOneUntilInitiate"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onDefenseDeclared"
@@ -8659,10 +8653,8 @@
       "catalogId": "DDB-DEF-CORE-026",
       "name": "Long-Reach Desk Guard",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver returnEquippedWeaponForGuard"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onDefenseDeclared"
@@ -8835,10 +8827,8 @@
       "catalogId": "DDB-DEF-CORE-033",
       "name": "Permit-Pending Posture",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver holdPermitUntilInitiate"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve"
@@ -8892,10 +8882,8 @@
       "catalogId": "DDB-DEF-CORE-035",
       "name": "Top-Shelf Rising Block",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver topdeckOtherDiscardThenDrawIfZeroFocus"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onBlock"

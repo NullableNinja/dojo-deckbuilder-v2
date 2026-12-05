@@ -39,6 +39,8 @@ function settle(game, { defense = null, pick = null } = {}) {
 }
 const attack = (game, card, options = {}) => { assert.ok(game.applyAction({ type: "play-attack", playerId: game.activePlayer, cardId: card.instanceId })); settle(game, options); };
 const lastAttack = (game) => [...game.events].reverse().find((event) => event.type === "attack");
+/** A starter Attack aimed at a zone this Defense covers (Jab High, Body Kick Mid, Shin Kick Low; "Any" takes the Jab). */
+const starterAttackInto = (defense) => { const zones = String(defense.zone ?? "Any"); return /any|high/i.test(zones) ? "DDB-STA-CORE-003" : /mid/i.test(zones) ? "DDB-STA-CORE-002" : "DDB-STA-CORE-004"; };
 
 test("only cards whose whole program runs are dealt; fighters and the starter deck stay canonical", () => {
   const coverage = read("coverage.json");
@@ -819,7 +821,7 @@ test("Phase 4 wave 11: a Defense's 'after this resolves' runs (Internal-Mail Blo
   const spare = give(game, defender.id, "DDB-STA-CORE-003");
   const filed = game.cardInstance(data.byId.get("DDB-STA-CORE-009"));
   defender.discard.push(filed);
-  const jab = give(game, me.id, mail.zone === "Low" ? "DDB-STA-CORE-004" : mail.zone === "Mid" ? "DDB-STA-CORE-002" : "DDB-STA-CORE-003");
+  const jab = give(game, me.id, starterAttackInto(mail));
   assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: jab.instanceId }));
   answerAll(game, (pending) => pending.kind === "defense" ? mail.instanceId : pending.kind === "reversal" ? "pass"
     : pending.options.find((option) => /take back/i.test(option.label))?.id ?? (pending.options.some((option) => option.id === spare.instanceId) ? spare.instanceId : pending.options.some((option) => option.id === filed.instanceId) ? filed.instanceId : undefined));
@@ -1020,7 +1022,7 @@ test("Phase 4 wave 16: Crossed-Out X-Block waives Reversals for the rest of the 
   const me = toYell(game);
   const defender = game.players[1 - me.id];
   const block = give(game, defender.id, "DDB-DEF-CORE-010");
-  const jab = give(game, me.id, block.zone === "Low" ? "DDB-STA-CORE-004" : block.zone === "Mid" ? "DDB-STA-CORE-002" : "DDB-STA-CORE-003");
+  const jab = give(game, me.id, starterAttackInto(block));
   assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: jab.instanceId }));
   const kinds = answerAll(game, (pending) => pending.kind === "defense" ? block.instanceId : pending.options.find((option) => /Decline/.test(option.label))?.id);
   assert.ok(!kinds.includes("reversal"), "no Reversal window");
@@ -1049,7 +1051,7 @@ test("Phase 4 wave 17: Return to Sender deals the Attack's printed Power back (m
   const me = toYell(game);
   const defender = game.players[1 - me.id];
   const sender = give(game, defender.id, "DDB-DEF-CORE-002");
-  const jab = give(game, me.id, sender.zone === "Low" ? "DDB-STA-CORE-004" : sender.zone === "Mid" ? "DDB-STA-CORE-002" : "DDB-STA-CORE-003");
+  const jab = give(game, me.id, starterAttackInto(sender));
   const hp = me.hp;
   attack(game, jab, { defense: sender.instanceId });
   if (lastAttack(game).damage === 0) assert.equal(hp - me.hp, Math.min(3, Number(jab.stats["Attack Power"])), "printed Power back, max 3");
@@ -1174,7 +1176,7 @@ test("Phase 4 wave 19: Palm-Up Paperwork sets a Kata aside until your Initiate; 
   const defender = game.players[1 - me.id];
   const palm = give(game, defender.id, "DDB-DEF-CORE-046");
   const kata = give(game, defender.id, "DDB-STA-CORE-005");
-  const jab = give(game, me.id, palm.zone === "Low" ? "DDB-STA-CORE-004" : palm.zone === "Mid" ? "DDB-STA-CORE-002" : "DDB-STA-CORE-003");
+  const jab = give(game, me.id, starterAttackInto(palm));
   assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: jab.instanceId }));
   answerAll(game, (pending) => pending.kind === "defense" ? palm.instanceId : pending.kind === "reversal" ? "pass" : pending.options.find((option) => /Set aside/.test(option.label))?.id);
   if (lastAttack(game).damage !== 0) return; // not Blocked on this seed: nothing to set aside
@@ -1264,11 +1266,44 @@ test("Phase 4 wave 23: Final-Notice Shell goes to the bottom of the deck after t
     defender.deck.push(...defender.hand.splice(0));
     for (let index = 0; index < extra; index += 1) give(game, defender.id, "DDB-STA-CORE-003");
     const shell = give(game, defender.id, "DDB-DEF-CORE-016");
-    const jab = give(game, me.id, shell.zone === "Low" ? "DDB-STA-CORE-004" : shell.zone === "Mid" ? "DDB-STA-CORE-002" : "DDB-STA-CORE-003");
+    const jab = give(game, me.id, starterAttackInto(shell));
     attack(game, jab, { defense: shell.instanceId });
     return { block: lastAttack(game).block, bottom: defender.deck[0] === shell };
   };
   const few = run(1), many = run(4);
   assert.ok(few.bottom && many.bottom, "on the bottom of the deck after the strike");
   assert.equal(few.block - many.block, 2, "+2 Guard with 2 or fewer cards left");
+});
+
+// ---------- Phase 4 wave 24: Defenses kept until your Initiate, item and Weapon trades for Guard ----------
+
+test("Phase 4 wave 24: Permit-Pending Posture waits until your Initiate, then may be destroyed for 2 Focus and a card", () => {
+  const game = newGame(231);
+  const me = toYell(game);
+  const defender = game.players[1 - me.id];
+  const permit = give(game, defender.id, "DDB-DEF-CORE-033");
+  const jab = give(game, me.id, starterAttackInto(permit));
+  attack(game, jab, { defense: permit.instanceId });
+  assert.ok(game.sp().escrow.some((entry) => entry.card === permit), "kept aside after it resolved");
+  assert.ok(!defender.discard.includes(permit));
+  const focus = defender.focus, hand = defender.hand.length;
+  game.startTurn(defender);
+  answerAll(game, (pending) => pending.options.find((option) => /Destroy/.test(option.label))?.id);
+  assert.ok(defender.destroyed.includes(permit), "destroyed at the Initiate");
+  assert.ok(defender.focus >= focus + 2, "+2 Focus");
+  assert.ok(defender.hand.length >= hand + 1, "drew 1");
+});
+
+test("Phase 4 wave 24: Carbon-Wing Bong Sao can bottom another Defense to come back to hand", () => {
+  const game = newGame(232);
+  const me = toYell(game);
+  const defender = game.players[1 - me.id];
+  const wing = give(game, defender.id, "DDB-DEF-CORE-005");
+  const spare = give(game, defender.id, "DDB-STA-CORE-009");
+  const jab = give(game, me.id, starterAttackInto(wing));
+  assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: jab.instanceId }));
+  answerAll(game, (pending) => pending.kind === "defense" ? wing.instanceId : pending.kind === "reversal" ? "pass" : pending.options.find((option) => /Bottom a Defense/.test(option.label))?.id ?? (pending.options.some((option) => option.id === spare.instanceId) ? spare.instanceId : undefined));
+  if (lastAttack(game).damage !== 0) return; // not Blocked on this seed
+  assert.ok(defender.hand.includes(wing), "back in hand");
+  assert.equal(defender.deck[0], spare, "the other Defense went to the bottom");
 });

@@ -110,6 +110,7 @@ const CONDITION_FIELDS = {
   equipmentCount: ["target", "operator", "value"],
   handLacksType: ["value"],
   handHasType: ["value"],
+  readyItemCount: ["operator", "value"],
   incomingAttackTargetsSelf: ["target", "value"],
   incomingStrikeWindow: ["value"],
   discardHasType: ["value", "otherThanSource"],
@@ -202,7 +203,8 @@ export function conditionsPass(run, conditions = []) {
         const zones = { incomingStrike: ZONES, incomingLowStrikeReaction: ["Low"], incomingMidStrikeReaction: ["Mid"], incomingHighStrikeReaction: ["High"], incomingHighOrMidStrikeReaction: ["High", "Mid"] }[condition.value] ?? [];
         return Boolean(ctx.incomingAttackTargetsSelf) && Boolean(ctx.attackCard) && zones.includes(ctx.zone);
       }
-      case "handHasType": return host.cards(run.actorId, "hand").some((card) => card.instanceId !== run.sourceId && isType(card, condition.value));
+      case "handHasType": return host.cards(run.actorId, "hand").some((card) => card.instanceId !== run.sourceId && (condition.value === null || isType(card, condition.value)));
+      case "readyItemCount": return compare(host.readyItems(run.actorId).length, condition);
       case "handLacksType": return !host.cards(run.actorId, "hand").some((card) => card.instanceId !== run.sourceId && isType(card, condition.value));
       case "discardHasType": return host.cards(run.actorId, "discard").some((card) => (!condition.otherThanSource || card.instanceId !== run.sourceId) && isType(card, condition.value));
       // "If a stack was removed": the count a removal bound under that name.
@@ -605,13 +607,20 @@ const ACTION_RULES = {
       return;
     }
     if (op.options?.kind === "inspectDestroyJunk") { if (only(op.options, ["kind", "count"]).length || !Number.isInteger(op.options.count)) reasons.push("inspectDestroyJunk shape"); return; }
-    if (op.options?.operation === "moveSourceTo") { if (only(op.options, ["operation", "destination"]).length || op.options.destination !== "deckBottom") reasons.push("moveSourceTo shape"); return; }
+    if (op.options?.operation === "moveSourceTo") { if (only(op.options, ["operation", "destination"]).length || !["deckBottom", "hand"].includes(op.options.destination)) reasons.push("moveSourceTo shape"); return; }
     if (op.options?.kind === "deferToStrike") { if (only(op.options, ["kind", "event"]).length || !op.then) reasons.push("deferToStrike shape"); return; }
     if (op.options?.kind === "directDamageFromAttackPower") { if (only(op.options, ["kind", "cap"]).length || !Number.isInteger(op.options.cap)) reasons.push("directDamageFromAttackPower shape"); return; }
     if (op.options?.kind === "reflectStrikeLoss") { if (only(op.options, ["kind", "values"]).length || !Array.isArray(op.options.values)) reasons.push("reflectStrikeLoss shape"); return; }
     if (op.options?.kind === "preventExactStrikeDamage") { if (only(op.options, ["kind", "exact"]).length || !Number.isInteger(op.options.exact)) reasons.push("preventExactStrikeDamage shape"); return; }
     if (op.options?.kind === "revealTopCostForGuard") { if (only(op.options, ["kind", "guard"]).length || !Number.isInteger(op.options.guard)) reasons.push("revealTopCostForGuard shape"); return; }
-    if (op.options?.operation === "setSourceAside") { if (only(op.options, ["operation", "release"]).length || !["afterHideDraw", "nextInitiate"].includes(op.options.release)) reasons.push("setSourceAside shape"); return; }
+    if (op.options?.operation === "setSourceAside") {
+      if (only(op.options, ["operation", "release", "onReturn"]).length || !["afterHideDraw", "nextInitiate"].includes(op.options.release)) reasons.push("setSourceAside shape");
+      for (const child of [].concat(op.options.onReturn ?? [])) inspectOp(child, reasons);
+      return;
+    }
+    if (op.options?.operation === "returnWeaponForGuard") { if (only(op.options, ["operation", "guardPerHand", "cap"]).length) reasons.push("returnWeaponForGuard shape"); return; }
+    if (op.options?.operation === "topdeckFromDiscard") { if (only(op.options, ["operation", "drawIfPrintedFocus"]).length) reasons.push("topdeckFromDiscard shape"); return; }
+    if (op.options?.operation === "discardSource") { if (only(op.options, ["operation"]).length || op.target !== "source") reasons.push("discardSource shape"); return; }
     if (op.options?.operation === "setHandCardAside") { if (only(op.options, ["operation", "type", "release", "bonusFocus"]).length || !["afterHideDraw", "nextInitiate"].includes(op.options.release)) reasons.push("setHandCardAside shape"); return; }
     if (op.options?.operation === "returnBlockedAttack") { if (only(op.options, ["operation", "excludeCatalogIds"]).length) reasons.push("returnBlockedAttack shape"); return; }
     if (op.options?.operation === "destroyRecordedBlockingDefense") { if (only(op.options, ["operation"]).length) reasons.push("destroyRecordedBlockingDefense shape"); return; }
@@ -1116,7 +1125,7 @@ function step(run, task, queue) {
         after([].concat(op.then ?? []).map((child) => ({ t: "op", op: child })));
         break;
       }
-      if (op.options?.operation === "moveSourceTo") { host.moveSourceTo(run, op.options.destination); break; }
+      if (op.options?.operation === "moveSourceTo") { if (!host.moveSourceTo(run, op.options.destination)) return null; break; }
       // The follow-up waits for the strike this answers (its Block, or its end); it runs with the strike's outcome then.
       if (op.options?.kind === "deferToStrike") { if (!host.deferToStrike(run, op.options.event, [].concat(op.then ?? []))) return null; break; }
       if (op.options?.kind === "directDamageFromAttackPower") {
@@ -1150,7 +1159,30 @@ function step(run, task, queue) {
         if (bonus > 0) host.gainFocus(run, bonus, { printed: false });
         break;
       }
-      if (op.options?.operation === "setSourceAside") { if (!host.setAside(run, run.sourceId, op.options.release)) return null; break; }
+      if (op.options?.operation === "setSourceAside") { if (!host.setAside(run, run.sourceId, op.options.release, 0, op.options.onReturn)) return null; break; }
+      if (op.options?.operation === "discardSource") { host.discardSource(run); break; }
+      if (op.options?.operation === "returnWeaponForGuard") {
+        const weapons = host.equipment(run.actorId).filter((card) => isType(card, "Weapon"));
+        if (!weapons.length) return null;
+        const answer = weapons.length === 1 ? [weapons[0].instanceId] : ask(run, task, { kind: "cards", actorId: run.actorId, prompt: "Take which Weapon back?", min: 1, max: 1, cards: weapons.map((card) => card.instanceId) });
+        if (answer === PENDING) return PENDING;
+        const weapon = weapons.find((card) => [].concat(answer).includes(card.instanceId));
+        if (!weapon) return null;
+        const hands = host.returnWeaponToHand(run, weapon.instanceId);
+        after([{ t: "op", op: { action: "modifyGuard", target: "source", amount: Math.min(op.options.cap, hands * op.options.guardPerHand), options: { duration: "currentStrike" } } }]);
+        break;
+      }
+      if (op.options?.operation === "topdeckFromDiscard") {
+        const candidates = host.cards(run.actorId, "discard").filter((card) => card.instanceId !== run.sourceId);
+        if (!candidates.length) return null;
+        const answer = ask(run, task, { kind: "cards", actorId: run.actorId, prompt: "Put which card on top of your deck?", min: 1, max: 1, cards: candidates.map((card) => card.instanceId) });
+        if (answer === PENDING) return PENDING;
+        const picked = candidates.find((card) => [].concat(answer).includes(card.instanceId));
+        if (!picked) return null;
+        host.moveCard(run, run.actorId, picked.instanceId, "discard", "deckTop");
+        if (Number(picked.focusValue) === op.options.drawIfPrintedFocus && Number.isFinite(Number(picked.focusValue))) host.draw(run.actorId, 1);
+        break;
+      }
       if (op.options?.operation === "setHandCardAside") {
         const candidates = host.cards(run.actorId, "hand").filter((card) => card.instanceId !== run.sourceId && !host.isReserved(card.instanceId) && (!op.options.type || isType(card, op.options.type)));
         if (!candidates.length) return null;

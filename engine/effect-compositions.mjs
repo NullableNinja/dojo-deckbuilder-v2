@@ -146,6 +146,25 @@ const COMPOSITIONS = {
   // hand and the other on the bottom."
   reduceGuardForAfterResolveSelection: (op, o) => exactly(o, { guardCost: 1, inspect: 2, take: 1, remainder: "deckBottom", reshuffle: false, notDraw: true }) && op.trigger === "onDefenseDeclared"
     && choose(op, [{ label: `-${o.guardCost} Guard: after the strike, look at ${o.inspect} and take ${o.take}`, effects: [guardThisStrike(-o.guardCost), { action: "choice", target: "self", options: { kind: "deferToStrike", event: "boundStrikeResolved" }, then: [{ action: "inspect", target: "self", amount: o.inspect, options: { choose: { min: o.take, max: o.take, destination: "hand" }, remainder: "deckBottom" } }] }] }, decline()]),
+  // "You may exhaust up to 2 ready permanent items for +1 Guard each." (Those items remain exhausted; a qualifying use.)
+  exhaustItemsForGuard: (op, o) => exactly(o, { maximum: 2, guardPerItem: 1, qualityWear: true }) && op.trigger === "onDefenseDeclared"
+    && choose(op, [2, 1].map((count) => ({ label: `Exhaust ${count} item${count > 1 ? "s" : ""}: +${count * o.guardPerItem} Guard`, conditions: [{ kind: "readyItemCount", operator: ">=", value: count }], costs: Array.from({ length: count }, () => ({ action: "choice", target: "self", options: { operation: "exhaustChosenEquipmentAsCost", owner: "self", equipped: true, ready: true, unbroken: true, naturalWear: true } })), effects: [guardThisStrike(count * o.guardPerItem)] })).concat([decline()])),
+  // "You may return 1 equipped Weapon to your hand for +1 Guard per Hand it required, to a maximum of +2."
+  returnEquippedWeaponForGuard: (op, o) => exactly(o, { guardPerHand: 1, cap: 2, preserveInstanceAndCondition: true, noReadyOrWearReset: true }) && op.trigger === "onDefenseDeclared"
+    && choose(op, [{ label: "Take a Weapon back for Guard", conditions: [{ kind: "hasEquipment", target: "self", value: "Weapon" }], effects: [{ action: "choice", target: "self", options: { operation: "returnWeaponForGuard", guardPerHand: o.guardPerHand, cap: o.cap } }] }, decline()]),
+  // "If this Blocks, put 1 other card from your discard pile on top of your deck. If its printed Focus Value is 0, draw 1."
+  topdeckOtherDiscardThenDrawIfZeroFocus: (op, o) => exactly(o, { from: "personalDiscard", excludeSource: true, printedFocus: 0, notDrawUntilActualDraw: true })
+    && { trigger: op.trigger, action: "choice", target: "self", options: { operation: "topdeckFromDiscard", drawIfPrintedFocus: o.printedFocus } },
+  // "Once per turn across copies, you may then bottom 1 other Defense from hand to return this to hand."
+  bottomOtherDefenseToReturnSource: (op, o) => exactly(o, { from: "hand", limit: o.limit }) && JSON.stringify(o.limit) === JSON.stringify(op.limit)
+    && choose(op, [{ label: "Bottom a Defense: take this back", costs: [{ ...bottomFromHand(1), options: { from: "hand", controllerChooses: true, excludeSource: true, cardType: "Defense" } }], effects: [{ action: "choice", target: "self", options: { operation: "moveSourceTo", destination: "hand" } }] }, decline()]),
+  // "Keep this in play after it resolves. At your next Initiate, choose: discard it; or destroy it to gain 2 Focus and draw 1."
+  holdPermitUntilInitiate: (op, o) => exactly(o, { choices: ["discard", "destroyForFocusAndDraw"], focus: 2, draw: 1, notPrintedFocus: true }) && op.trigger === "afterResolve"
+    && { trigger: op.trigger, action: "choice", target: "self", options: { operation: "setSourceAside", release: "nextInitiate", onReturn: [{ action: "choice", target: "self", options: [{ label: "Discard it", effects: [{ action: "choice", target: "source", options: { operation: "discardSource" } }] }, { label: `Destroy it: +${o.focus} Focus, draw ${o.draw}`, effects: [{ action: "destroySource", target: "source" }, { action: "gainFocus", target: "self", amount: o.focus }, draw(o.draw)] }] }] } },
+  // "You may set aside 1 card from hand under this and keep this in play. At your next Initiate, return that card to hand,
+  // draw 1 card, then discard this."
+  reserveOneUntilInitiate: (op, o) => exactly(o, { optional: true, returnStoredCard: true, drawAtInitiate: 1, discardSource: true }) && op.trigger === "onDefenseDeclared"
+    && choose(op, [{ label: "Tuck a card under it until your Initiate", conditions: [{ kind: "handHasType", value: null }], effects: [{ action: "choice", target: "self", options: { operation: "setHandCardAside", release: "nextInitiate" } }, { action: "choice", target: "self", options: { kind: "deferToStrike", event: "boundStrikeResolved" }, then: [{ action: "choice", target: "self", options: { operation: "setSourceAside", release: "nextInitiate", onReturn: [draw(o.drawAtInitiate), { action: "choice", target: "source", options: { operation: "discardSource" } }] } }] }] }, decline()]),
   // Handlers (options.handler) are read the same way.
   // "Remove Stapled or 1 Paper Cut from your fighter. If a token or stack was actually removed, ..." (the follow-up rides
   // on the option that removed something).

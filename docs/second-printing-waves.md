@@ -83,6 +83,9 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   Wave 23 (2026-12-05): Defenses that act after the strike they block (held with the strike, like Reactions):
   look at the top 3 and destroy a Junk among them, put the Defense itself on the bottom of the deck, a Guard trade for
   a look-and-take after the strike: 188 cards.
+  Wave 24 (2026-12-05): Defenses kept in play until your Initiate, doing what they print then (a set-aside card
+  with an "on return" program), exhausting items or returning a Weapon for Guard, top-decking from the discard, and
+  bottoming a Defense to take one back. Fix: a Weapon returned to hand leaves the exhausted list: 194 cards.
   Every dealt card passes its trial.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock
