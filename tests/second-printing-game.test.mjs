@@ -882,3 +882,37 @@ test("Phase 4 wave 11: an item that breaks while its 'Use it?' is waiting withdr
   assert.equal(game.pendingChoice, null, "the offer is gone");
   assert.ok(game.events.some((event) => event.type === "program-offer-withdrawn"));
 });
+
+// ---------- Phase 4 wave 13: item uses asked as the Attack is declared ----------
+
+test("Phase 4 wave 13: Rope Dart is asked about as a Low Attack is declared, and the answer is kept for the strike", () => {
+  const run = (answer) => {
+    const game = newGame(101);
+    const me = toYell(game);
+    const dart = equip(game, me.id, "DDB-WPN-CORE-052");
+    const spare = give(game, me.id, "DDB-STA-CORE-003");
+    const kick = give(game, me.id, "DDB-STA-CORE-004");
+    assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: kick.instanceId }));
+    assert.equal(game.pendingChoice?.kind, "sp-declare-use", "asked before any Reaction or Defense");
+    assert.equal(game.pendingChoice.itemId, dart.instanceId);
+    assert.ok(game.resolveChoice({ optionId: answer }));
+    answerAll(game, (pending) => pending.kind === "defense" ? "pass" : pending.options.some((option) => option.id === spare.instanceId) ? spare.instanceId : undefined);
+    return { wet: game.statusStacks(game.players[1 - me.id], "Wet Floor"), spareGone: !me.hand.includes(spare), exhausted: game.equipmentIsExhausted(me, dart), precommit: { ...game.sp().precommit } };
+  };
+  const used = run("use"), skipped = run("skip");
+  assert.equal(used.wet, 1, "Wet Floor applied");
+  assert.ok(used.spareGone && used.exhausted, "paid: an Attack discarded, the dart exhausted");
+  assert.equal(skipped.wet, 0, "declined: nothing happens");
+  assert.ok(!skipped.spareGone && !skipped.exhausted);
+  assert.deepEqual(used.precommit, {}, "no answer is left over for a later Attack");
+});
+
+test("Phase 4 wave 13: an item whose use is not open is not asked about (Rope Dart on a High Attack)", () => {
+  const game = newGame(102);
+  const me = toYell(game);
+  equip(game, me.id, "DDB-WPN-CORE-052");
+  give(game, me.id, "DDB-STA-CORE-003");
+  const jab = give(game, me.id, "DDB-STA-CORE-003");
+  assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: jab.instanceId }));
+  assert.notEqual(game.pendingChoice?.kind, "sp-declare-use");
+});

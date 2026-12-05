@@ -245,6 +245,8 @@ const WINDOWS = {
   ownYellAfterOwnAttack: (run) => attackResolved(run, () => true),
   afterBoundIncomingLowStrike: (run) => defending(run) && run.ctx.damage > 0 && run.ctx.zone === "Low",
   ownInitiateAfterEquip: (run) => run.host.isActive(run.actorId) && run.host.phase() === "Initiate",
+  // "When declaring your Attack": asked as it is declared (before Reactions); the use itself lands with the strike.
+  ownYellDeclarationBeforeReactions: (run) => ownYell(run) && attacking(run) && Boolean(run.ctx.attackCard) && !run.ctx.isReversal,
 };
 const zoneHit = (zone) => (run) => hit(run) && run.ctx.zone === zone;
 const ELIGIBILITY = {
@@ -272,6 +274,10 @@ const ELIGIBILITY = {
     return hit(run) && other && run.host.statusApplicable(opponentId(run), "Laminate");
   },
   playedDefenseBlockedAndAttackerLaminateApplicationLegal: (run) => defending(run) && run.ctx.damage === 0 && Boolean(run.ctx.defenseCard) && run.host.statusApplicable(opponentId(run), "Laminate"),
+  firstOwnActualAttackCardThisYell: (run) => run.host.attackFacts(run.actorId).length === 0,
+  ownPriorActualAttackCardThisYell: (run) => run.host.attackFacts(run.actorId).length > 0,
+  ownLowAttackDeclared: (run) => run.ctx.zone === "Low",
+  currentTargetHasRushOrder: (run) => run.host.statusStacks(opponentId(run), "Rush Order") > 0,
   currentFighterBlockedIncomingMidStrikeThisRound: (run) => run.host.blocksThisRound(run.actorId).some((fact) => fact.incomingZone === "Mid"),
 };
 
@@ -782,6 +788,11 @@ export function activationUsable(run, program) {
     const costed = op.action === "choice" && (op.options?.handler === "paperfu.optionalCostedUse" || op.options?.resolver === "v3.optionalCostedUse" || op.options?.kind === "optionalGearUse");
     return !costed || (optionalUseOpen(run, op) && (op.options.costs ?? []).every((cost) => payable(run, cost)));
   });
+}
+
+/** Whether an optional costed use could be taken now: conditions, limit, window, eligibility and every cost. */
+export function costedUseOpen(run, op) {
+  return conditionsPass(run, op.conditions) && limitOpen(run, op) && optionalUseOpen(run, op) && (op.options?.costs ?? []).every((cost) => payable(run, cost));
 }
 
 /** The options of a labelled choice that can be taken now: their conditions hold and their costs can be paid. */

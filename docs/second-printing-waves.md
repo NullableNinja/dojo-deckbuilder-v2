@@ -48,6 +48,10 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   Wave 12 (2026-12-05): removal counts bound by name ("if a stack was removed ... otherwise ..."), "play only if X
   can be newly applied", reveal your hand and read what it held, and "choose one" modes followed by a shared
   effect: 148 cards.
+  Wave 13 (2026-12-05): item uses "when declaring your Attack" are asked as the Attack is declared, one item at a
+  time and before any Reaction ("Use the Rope Dart?" / "Not now"); the answer is kept for when the use fires with the
+  strike, so it is never decided for the player mid-strike. Eligibilities: your first Attack this Yell, an Attack
+  after another, a Low Attack, a target with Rush Order: 153 cards.
   Every dealt card passes its trial.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock

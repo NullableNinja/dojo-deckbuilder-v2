@@ -15,7 +15,7 @@ import { Game } from "./core.mjs";
 import { attackPower, focus } from "./bots.mjs";
 import { applyStatus, attackPlayed, beginTurn, characterDefenseDelta, createStatusLedger, hideExpiry, honorTick, printedFocusGain, removeStatus, speedDelta, stacksOf, stapledZone, statusName, statusRules, statusesOf, strikeDamage } from "./status-service.mjs";
 import { plainProgram } from "./effect-compositions.mjs";
-import { activationUsable, choiceOptions, conditionsPass, inspectProgram, PENDING, preflightPasses, resume, runOps, runTrigger } from "./effect-program.mjs";
+import { activationUsable, costedUseOpen, choiceOptions, conditionsPass, inspectProgram, PENDING, preflightPasses, resume, runOps, runTrigger } from "./effect-program.mjs";
 import { createDurabilityState, settleDurabilityUse } from "./paper-fu-durability.mjs";
 
 const PERMANENT = new Set(["Weapon", "Gear", "Defense Equipment"]);
@@ -254,6 +254,22 @@ export class SecondPrintingGame extends Game {
     return super.beginAttack(playerId, card, action);
   }
 
+  /**
+   * "When declaring your Attack, exhaust this ...": each equipped item with such a use that could be taken now is asked
+   * about as the Attack is declared, before Reactions, one at a time. The answer is kept (precommit) for when the use
+   * fires with the strike, so the player decides it and never has it decided for them mid-strike.
+   */
+  declareAttack(attacker, defender, card, zone, reversal, strike = {}) {
+    const offer = reversal ? null : this.declarationOffers(attacker, defender, card, zone)[0];
+    if (offer) return this.offerChoice({ kind: "sp-declare-use", playerId: attacker.id, prompt: `As you declare: use ${offer.name}?`, itemId: offer.instanceId, args: { defenderId: defender.id, cardId: card.instanceId, zone, strike }, options: [{ id: "use", label: `Use ${offer.name}` }, { id: "skip", label: "Not now" }] });
+    return super.declareAttack(attacker, defender, card, zone, reversal, strike);
+  }
+
+  declarationOffers(attacker, defender, card, zone) {
+    return attacker.equipment.filter((item) => !(item.instanceId in this.sp().precommit) && this.program(item)?.some((op) => op.trigger === "onAttackDeclared" && op.options?.window === "ownYellDeclarationBeforeReactions"
+      && costedUseOpen(this.runFor(attacker, item, "onAttackDeclared", { attackCard: card, zone, role: "attacker", opponent: defender }), op)));
+  }
+
   /** The options of the first labelled choice an Attack makes when played, if there is a real decision. */
   attackChoice(attacker, card) {
     const program = this.program(card);
@@ -314,6 +330,8 @@ export class SecondPrintingGame extends Game {
       this.sp().attack = previous;
       // Cards revealed and reserved for this combat are free again once it is over.
       if (!previous) this.sp().reserved = [];
+      // Answers given at declaration that the strike never asked for do not carry over to a later Attack.
+      for (const item of attacker.equipment) delete this.sp().precommit[item.instanceId];
     }
   }
 
@@ -459,12 +477,18 @@ export class SecondPrintingGame extends Game {
         return true;
       }
     }
-    if (!pending || !["sp-program", "sp-precommit", "sp-stapled"].includes(pending.kind)) return super.resolveChoiceInner(choice);
+    if (!pending || !["sp-program", "sp-precommit", "sp-stapled", "sp-declare-use"].includes(pending.kind)) return super.resolveChoiceInner(choice);
     const selected = choice?.optionId ?? choice?.id ?? choice;
     if (!pending.options.some((option) => option.id === selected)) return false;
     this.telemetry.choicesResolved += 1; this.lastPresentedChoice = null;
     this.pendingChoice = null;
     const player = this.players[pending.playerId];
+    if (pending.kind === "sp-declare-use") {
+      // The answer waits for the use to fire with the strike ("Use it" is its first option); then the next item, if any.
+      this.sp().precommit[pending.itemId] = selected === "use" ? 0 : 1;
+      const { defenderId, cardId, zone, strike } = pending.args;
+      return this.declareAttack(player, this.players[defenderId], this.cardByInstance(player.id, cardId), zone, false, strike) || true;
+    }
     if (pending.kind === "sp-stapled") {
       const card = player.hand.find((entry) => entry.instanceId === pending.cardId);
       if (!card) return true;
@@ -515,7 +539,7 @@ export class SecondPrintingGame extends Game {
   defaultChoice() {
     const pending = this.pendingChoice;
     if (pending?.kind === "sp-program" || pending?.kind === "sp-precommit") return { optionId: pending.options[0].id };
-    if (pending?.kind === "sp-stapled") return { optionId: pending.options[0].id };
+    if (pending?.kind === "sp-stapled" || pending?.kind === "sp-declare-use") return { optionId: pending.options[0].id };
     return super.defaultChoice();
   }
 

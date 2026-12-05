@@ -6,8 +6,8 @@
   29
  ],
  "tally": {
-  "not wired": 452,
-  "pass": 142
+  "not wired": 447,
+  "pass": 147
  },
  "cards": [
   {
@@ -54,8 +54,8 @@
    "reason": "",
    "plays": [
     13,
-    11,
-    20
+    13,
+    17
    ]
   },
   {
@@ -66,7 +66,7 @@
    "reason": "",
    "plays": [
     9,
-    10,
+    11,
     22
    ]
   },
@@ -86,7 +86,7 @@
    "reason": "",
    "plays": [
     10,
-    10,
+    11,
     16
    ]
   },
@@ -97,8 +97,8 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
-    8,
+    9,
+    9,
     15
    ]
   },
@@ -111,7 +111,7 @@
    "plays": [
     8,
     8,
-    12
+    9
    ]
   },
   {
@@ -166,8 +166,8 @@
    "reason": "",
    "plays": [
     4,
-    8,
-    8
+    9,
+    9
    ]
   },
   {
@@ -186,8 +186,8 @@
    "reason": "",
    "plays": [
     10,
-    10,
-    16
+    11,
+    19
    ]
   },
   {
@@ -221,9 +221,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    13,
-    14,
-    17
+    11,
+    11,
+    26
    ]
   },
   {
@@ -250,8 +250,8 @@
    "reason": "",
    "plays": [
     10,
-    10,
-    16
+    11,
+    18
    ]
   },
   {
@@ -271,7 +271,7 @@
    "plays": [
     8,
     8,
-    12
+    11
    ]
   },
   {
@@ -314,8 +314,8 @@
    "reason": "",
    "plays": [
     11,
-    13,
-    24
+    11,
+    19
    ]
   },
   {
@@ -337,9 +337,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
-    8,
-    15
+    9,
+    9,
+    13
    ]
   },
   {
@@ -349,9 +349,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    8,
     7,
-    7,
-    10
+    11
    ]
   },
   {
@@ -403,7 +403,7 @@
    "plays": [
     8,
     7,
-    16
+    17
    ]
   },
   {
@@ -445,9 +445,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    10,
     9,
-    8,
-    15
+    16
    ]
   },
   {
@@ -457,9 +457,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    13,
-    12,
-    29
+    16,
+    14,
+    25
    ]
   },
   {
@@ -493,9 +493,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
-    8,
-    15
+    9,
+    9,
+    13
    ]
   },
   {
@@ -505,9 +505,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
+    7,
     6,
-    36
+    22
    ]
   },
   {
@@ -519,7 +519,7 @@
    "plays": [
     7,
     8,
-    11
+    16
    ]
   },
   {
@@ -583,7 +583,7 @@
    "plays": [
     9,
     8,
-    13
+    12
    ]
   },
   {
@@ -593,9 +593,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    7,
+    6,
     5,
-    8
+    9
    ]
   },
   {
@@ -613,9 +613,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
-    10,
-    16
+    11,
+    11,
+    18
    ]
   },
   {
@@ -665,9 +665,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
     10,
-    16
+    11,
+    18
    ]
   },
   {
@@ -693,7 +693,7 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    6,
+    7,
     6,
     9
    ]
@@ -706,8 +706,8 @@
    "reason": "",
    "plays": [
     9,
-    8,
-    14
+    9,
+    17
    ]
   },
   {
@@ -717,9 +717,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
-    8,
-    15
+    9,
+    9,
+    13
    ]
   },
   {
@@ -730,8 +730,8 @@
    "reason": "",
    "plays": [
     10,
-    10,
-    16
+    11,
+    20
    ]
   },
   {
@@ -742,8 +742,8 @@
    "reason": "",
    "plays": [
     12,
-    8,
-    16
+    9,
+    20
    ]
   },
   {
@@ -781,9 +781,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
-    11,
-    18
+    10,
+    8,
+    20
    ]
   },
   {
@@ -793,9 +793,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
-    8,
-    15
+    9,
+    9,
+    13
    ]
   },
   {
@@ -1669,7 +1669,7 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    15,
+    13,
     13,
     13
    ]
@@ -1689,8 +1689,8 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
-    13,
+    8,
+    8,
     13
    ]
   },
@@ -1701,7 +1701,7 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    8,
+    9,
     8,
     8
    ]
@@ -1747,7 +1747,7 @@
    "plays": [
     8,
     8,
-    8
+    9
    ]
   },
   {
@@ -1771,7 +1771,7 @@
    "plays": [
     8,
     8,
-    10
+    8
    ]
   },
   {
@@ -1783,7 +1783,7 @@
    "plays": [
     12,
     12,
-    13
+    15
    ]
   },
   {
@@ -1795,7 +1795,7 @@
    "plays": [
     8,
     8,
-    8
+    10
    ]
   },
   {
@@ -1894,8 +1894,8 @@
    "reason": "",
    "plays": [
     6,
-    6,
-    14
+    10,
+    11
    ]
   },
   {
@@ -1905,8 +1905,8 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    7,
-    8,
+    6,
+    6,
     15
    ]
   },
@@ -1917,9 +1917,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    6,
     7,
-    23
+    8,
+    17
    ]
   },
   {
@@ -1969,9 +1969,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    5,
-    5,
-    20
+    7,
+    10,
+    27
    ]
   },
   {
@@ -1989,9 +1989,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    8,
-    8,
-    10
+    7,
+    10,
+    16
    ]
   },
   {
@@ -2009,8 +2009,8 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    5,
     8,
+    7,
     18
    ]
   },
@@ -2045,9 +2045,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
-    10,
-    38
+    9,
+    14,
+    22
    ]
   },
   {
@@ -2065,9 +2065,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    12,
     9,
-    14,
-    28
+    19
    ]
   },
   {
@@ -2077,9 +2077,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    5,
-    6,
-    20
+    7,
+    11,
+    25
    ]
   },
   {
@@ -2090,8 +2090,8 @@
    "reason": "",
    "plays": [
     7,
-    6,
-    19
+    10,
+    24
    ]
   },
   {
@@ -2141,9 +2141,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    6,
+    8,
     7,
-    15
+    21
    ]
   },
   {
@@ -2154,8 +2154,8 @@
    "reason": "",
    "plays": [
     6,
-    6,
-    10
+    7,
+    15
    ]
   },
   {
@@ -2173,9 +2173,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    5,
     7,
-    17
+    8,
+    15
    ]
   },
   {
@@ -2193,9 +2193,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    5,
     8,
-    17
+    8,
+    24
    ]
   },
   {
@@ -2213,9 +2213,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    12,
-    12,
-    24
+    10,
+    14,
+    28
    ]
   },
   {
@@ -2241,9 +2241,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    5,
+    8,
     7,
-    21
+    17
    ]
   },
   {
@@ -2277,9 +2277,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    16,
-    12,
-    34
+    11,
+    14,
+    49
    ]
   },
   {
@@ -2289,8 +2289,8 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    12,
     13,
-    14,
     37
    ]
   },
@@ -2366,8 +2366,8 @@
    "reason": "",
    "plays": [
     8,
-    12,
-    20
+    9,
+    22
    ]
   },
   {
@@ -2553,9 +2553,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
-    14,
-    12
+    12,
+    10,
+    20
    ]
   },
   {
@@ -2945,9 +2945,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    14,
-    12,
-    19
+    11,
+    10,
+    18
    ]
   },
   {
@@ -2957,9 +2957,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    17,
+    13,
     16,
-    23
+    25
    ]
   },
   {
@@ -2970,8 +2970,8 @@
    "reason": "",
    "plays": [
     15,
-    15,
-    30
+    19,
+    31
    ]
   },
   {
@@ -2989,9 +2989,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    13,
     16,
-    16,
-    30
+    32
    ]
   },
   {
@@ -3041,9 +3041,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    9,
-    14,
-    33
+    10,
+    12,
+    24
    ]
   },
   {
@@ -3053,9 +3053,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    8,
-    12,
-    25
+    9,
+    6,
+    19
    ]
   },
   {
@@ -3081,9 +3081,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
-    4,
-    18
+    3,
+    2,
+    11
    ]
   },
   {
@@ -3093,9 +3093,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    19,
-    31,
-    32
+    20,
+    24,
+    39
    ]
   },
   {
@@ -3105,9 +3105,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    7,
-    2,
-    13
+    3,
+    1,
+    5
    ]
   },
   {
@@ -3117,9 +3117,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    16,
     17,
-    29
+    14,
+    34
    ]
   },
   {
@@ -3145,9 +3145,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    6,
     10,
-    12,
-    19
+    22
    ]
   },
   {
@@ -3157,9 +3157,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    19,
     18,
-    34,
-    35
+    38
    ]
   },
   {
@@ -3177,8 +3177,8 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    15,
-    9,
+    13,
+    12,
     6
    ]
   },
@@ -3197,9 +3197,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    23,
-    22,
-    45
+    17,
+    21,
+    51
    ]
   },
   {
@@ -3217,9 +3217,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    18,
-    18,
-    32
+    12,
+    15,
+    30
    ]
   },
   {
@@ -3245,9 +3245,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    19,
+    17,
     15,
-    30
+    29
    ]
   },
   {
@@ -3265,9 +3265,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    14,
     10,
-    31
+    9,
+    21
    ]
   },
   {
@@ -3309,9 +3309,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    9,
-    10,
-    24
+    15,
+    13,
+    22
    ]
   },
   {
@@ -3337,9 +3337,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    18,
-    20,
-    39
+    19,
+    17,
+    34
    ]
   },
   {
@@ -3365,9 +3365,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    13,
-    22,
-    63
+    20,
+    28,
+    57
    ]
   },
   {
@@ -3393,9 +3393,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    8,
-    9,
-    24
+    12,
+    12,
+    54
    ]
   },
   {
@@ -3405,9 +3405,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    16,
-    19,
-    46
+    11,
+    14,
+    30
    ]
   },
   {
@@ -3417,9 +3417,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    12,
     15,
-    15,
-    21
+    30
    ]
   },
   {
@@ -3437,9 +3437,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
-    15,
-    31
+    11,
+    13,
+    30
    ]
   },
   {
@@ -3483,7 +3483,7 @@
    "plays": [
     0,
     0,
-    2
+    1
    ]
   },
   {
@@ -3517,9 +3517,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    13,
-    14,
-    25
+    11,
+    11,
+    21
    ]
   },
   {
@@ -3537,9 +3537,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    9,
-    12,
-    28
+    10,
+    14,
+    25
    ]
   },
   {
@@ -3549,7 +3549,7 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    16,
+    15,
     15,
     40
    ]
@@ -3569,9 +3569,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    9,
     13,
-    12,
-    21
+    27
    ]
   },
   {
@@ -4166,8 +4166,8 @@
    "reason": "",
    "plays": [
     13,
-    13,
-    44
+    9,
+    43
    ]
   },
   {
@@ -4193,9 +4193,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    13,
-    9,
-    37
+    8,
+    10,
+    36
    ]
   },
   {
@@ -4229,9 +4229,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    9,
     10,
-    8,
-    27
+    26
    ]
   },
   {
@@ -4305,9 +4305,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    14,
-    13,
-    52
+    8,
+    11,
+    36
    ]
   },
   {
@@ -4315,7 +4315,7 @@
    "name": "Executive Foam Sword",
    "type": "Weapon",
    "verdict": "not wired",
-   "reason": "handler paperfu.afterCurrentStrike; handler paperfu.strikeDamageCap; window ownYellDeclarationBeforeReactions",
+   "reason": "handler paperfu.afterCurrentStrike; handler paperfu.strikeDamageCap",
    "plays": []
   },
   {
@@ -4325,8 +4325,8 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
-    9,
+    14,
+    13,
     29
    ]
   },
@@ -4343,7 +4343,7 @@
    "name": "Folding Chair of Destiny",
    "type": "Weapon",
    "verdict": "not wired",
-   "reason": "handler paperfu.afterCurrentStrike; window ownYellDeclarationBeforeReactions",
+   "reason": "handler paperfu.afterCurrentStrike",
    "plays": []
   },
   {
@@ -4353,9 +4353,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    13,
-    15,
-    43
+    9,
+    14,
+    31
    ]
   },
   {
@@ -4365,9 +4365,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    19,
-    21,
-    88
+    13,
+    20,
+    89
    ]
   },
   {
@@ -4409,9 +4409,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    8,
     13,
-    14,
-    42
+    31
    ]
   },
   {
@@ -4474,9 +4474,13 @@
    "catalogId": "DDB-WPN-CORE-038",
    "name": "Ribbon-Cutting Scissors",
    "type": "Weapon",
-   "verdict": "not wired",
-   "reason": "eligibility currentTargetHasRushOrder; window ownYellDeclarationBeforeReactions",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    8,
+    8,
+    34
+   ]
   },
   {
    "catalogId": "DDB-WPN-CORE-039",
@@ -4493,9 +4497,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    14,
-    13,
-    34
+    8,
+    12,
+    40
    ]
   },
   {
@@ -4503,7 +4507,7 @@
    "name": "Suspended Desk Pendulum",
    "type": "Weapon",
    "verdict": "not wired",
-   "reason": "handler paperfu.ignoreGuardComponent; window ownYellDeclarationBeforeReactions",
+   "reason": "handler paperfu.ignoreGuardComponent",
    "plays": []
   },
   {
@@ -4537,9 +4541,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    14,
-    15,
-    50
+    11,
+    16,
+    40
    ]
   },
   {
@@ -4554,9 +4558,13 @@
    "catalogId": "DDB-WPN-CORE-047",
    "name": "Pocket Mechanical Pencil",
    "type": "Weapon",
-   "verdict": "not wired",
-   "reason": "eligibility firstOwnActualAttackCardThisYell; window ownYellDeclarationBeforeReactions",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    8,
+    11,
+    36
+   ]
   },
   {
    "catalogId": "DDB-WPN-CORE-048",
@@ -4565,9 +4573,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    14,
-    13,
-    50
+    8,
+    11,
+    36
    ]
   },
   {
@@ -4594,17 +4602,21 @@
    "reason": "",
    "plays": [
     12,
-    11,
-    42
+    15,
+    32
    ]
   },
   {
    "catalogId": "DDB-WPN-CORE-052",
    "name": "Charging-Cable Rope Dart",
    "type": "Weapon",
-   "verdict": "not wired",
-   "reason": "eligibility ownLowAttackDeclared; window ownYellDeclarationBeforeReactions",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    8,
+    14,
+    31
+   ]
   },
   {
    "catalogId": "DDB-WPN-CORE-053",
@@ -4613,9 +4625,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    14,
-    13,
-    36
+    8,
+    11,
+    37
    ]
   },
   {
@@ -4633,26 +4645,34 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    8,
     13,
-    14,
-    43
+    31
    ]
   },
   {
    "catalogId": "DDB-WPN-CORE-056",
    "name": "Utility-Knife Shortsword",
    "type": "Weapon",
-   "verdict": "not wired",
-   "reason": "eligibility ownPriorActualAttackCardThisYell; window ownYellDeclarationBeforeReactions",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    13,
+    10,
+    42
+   ]
   },
   {
    "catalogId": "DDB-WPN-CORE-057",
    "name": "Bulldog-Clip Throwing Star",
    "type": "Weapon",
-   "verdict": "not wired",
-   "reason": "eligibility ownLowAttackDeclared; window ownYellDeclarationBeforeReactions",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    17,
+    14,
+    36
+   ]
   },
   {
    "catalogId": "DDB-WPN-CORE-058",
@@ -4669,7 +4689,7 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    21,
+    18,
     25,
     52
    ]
@@ -4681,9 +4701,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    14,
     15,
-    43
+    10,
+    53
    ]
   },
   {
@@ -4693,9 +4713,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
-    9,
-    31
+    12,
+    15,
+    28
    ]
   },
   {
@@ -4705,9 +4725,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    14,
-    10,
-    37
+    8,
+    12,
+    40
    ]
   },
   {
@@ -4749,9 +4769,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    12,
-    13,
-    43
+    8,
+    10,
+    49
    ]
   },
   {
@@ -4779,7 +4799,7 @@
    "plays": [
     8,
     8,
-    10
+    8
    ]
   },
   {
@@ -4809,9 +4829,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    12,
+    8,
     13,
-    16
+    15
    ]
   },
   {
@@ -4821,9 +4841,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    11,
+    12,
     13,
-    14
+    13
    ]
   },
   {
@@ -4894,7 +4914,7 @@
    "reason": "",
    "plays": [
     4,
-    6,
+    5,
     10
    ]
   },
@@ -4925,9 +4945,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    9,
     12,
-    16
+    12,
+    13
    ]
   },
   {
@@ -4969,9 +4989,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    7,
     5,
-    7
+    3,
+    5
    ]
   },
   {
@@ -5001,7 +5021,7 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    8,
+    10,
     8,
     8
    ]
@@ -5013,9 +5033,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    9,
     8,
-    11
+    8,
+    10
    ]
   },
   {
@@ -5025,9 +5045,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    7,
     5,
-    6
+    6,
+    7
    ]
   },
   {
@@ -5045,7 +5065,7 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    9,
+    8,
     8,
     8
    ]
@@ -5075,7 +5095,7 @@
    "plays": [
     8,
     8,
-    8
+    10
    ]
   },
   {
@@ -5083,10 +5103,10 @@
    "name": "Solvent Muscle Ointment",
    "type": "Consumable",
    "verdict": "pass",
-   "reason": "its conditions came up in 1 of 3 matches",
+   "reason": "its conditions came up in 2 of 3 matches",
    "plays": [
     0,
-    0,
+    1,
     2
    ]
   },
@@ -5097,9 +5117,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    6,
-    10,
-    7
+    7,
+    7,
+    8
    ]
   },
   {
@@ -5142,7 +5162,7 @@
    "reason": "",
    "plays": [
     8,
-    10,
+    9,
     10
    ]
   },
@@ -5211,7 +5231,7 @@
    "plays": [
     6,
     6,
-    8
+    5
    ]
   },
   {
@@ -5221,9 +5241,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    5,
     10,
-    6,
-    16
+    13
    ]
   },
   {
@@ -5257,7 +5277,7 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    10,
+    9,
     8,
     8
    ]
@@ -5278,7 +5298,7 @@
    "reason": "",
    "plays": [
     8,
-    9,
+    8,
     8
    ]
   },
@@ -5325,9 +5345,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    12,
-    13,
-    16
+    11,
+    10,
+    13
    ]
   }
  ]
