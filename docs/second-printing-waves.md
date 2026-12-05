@@ -71,6 +71,9 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   175 cards.
   Wave 19 (2026-12-05): cards set aside until a later moment: "after your next Hide draw" (the existing escrow) or
   "at your next Initiate", with a bonus Focus riding on a card played that returned turn: 177 cards.
+  Wave 20 (2026-12-05): handlers read as compositions too (choose a present status to remove, set a hand card aside
+  until the Hide draw, choose a legal branch), and "has at least N stacks". Fix: HP lost to any effect now checks for a
+  K.O. at once (Liability Shoulder Roll's reflected hit left a 0-HP attacker playing on): 181 cards.
   Every dealt card passes its trial.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock

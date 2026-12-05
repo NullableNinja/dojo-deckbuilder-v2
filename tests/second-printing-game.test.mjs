@@ -1186,3 +1186,25 @@ test("Phase 4 wave 19: Palm-Up Paperwork sets a Kata aside until your Initiate; 
   assert.ok(defender.hand.includes(kata), "back at your Initiate");
   assert.ok(game.sp().playBonus[kata.instanceId], "its bonus waits on a play this turn");
 });
+
+test("Phase 4 wave 20: HP lost to an effect after the strike can end the match (a reflected hit knocks out the attacker)", () => {
+  const game = newGame(191);
+  const attacker = game.players[0], defender = game.players[1];
+  attacker.hp = 1;
+  const roll = game.cardInstance(data.byId.get("DDB-DEF-CORE-041"));
+  game.applyCardEffects(defender, roll, "afterResolve", { opponent: attacker, attackCard: game.cardInstance(data.byId.get("DDB-STA-CORE-003")), defenseCard: roll, damage: 1, role: "defender" });
+  assert.equal(attacker.hp, 0);
+  assert.equal(game.winner, defender.id, "the match ends at once");
+});
+
+test("Phase 4 wave 20: Staple-Remover Antlers removes Stapled or a Paper Cut, and only then gives +1 to the next Attack", () => {
+  const game = newGame(192);
+  const me = toYell(game);
+  equip(game, me.id, "DDB-WPN-CORE-013");
+  game.giveStatus(me, "Paper Cut", 1);
+  const antlers = me.equipment.at(-1);
+  assert.ok(game.applyAction({ type: "activate-equipment", playerId: me.id, cardId: antlers.instanceId }));
+  answerAll(game, (pending) => pending.options.find((option) => /Paper Cut/.test(option.label))?.id);
+  assert.equal(game.statusStacks(me, "Paper Cut"), 0);
+  assert.equal(me.nextAttackPower, 1);
+});

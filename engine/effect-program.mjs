@@ -65,7 +65,7 @@ const labelledOptions = (op) => Array.isArray(op.options) ? op.options : Array.i
 
 const CONDITION_FIELDS = {
   ownTurn: ["value", "target", "operator"],
-  hasStatus: ["status", "target", "value", "operator"],
+  hasStatus: ["status", "target", "value", "operator", "amount"],
   attackZone: ["value", "target", "operator"],
   attackTag: ["value", "operator"],
   attackHasTag: ["value", "operator"],
@@ -149,7 +149,8 @@ export function conditionsPass(run, conditions = []) {
     const subject = condition.target === "opponent" ? opponentId(run) : run.actorId;
     switch (condition.kind) {
       case "ownTurn": return compare(host.isActive(subject), condition);
-      case "hasStatus": return compare(host.statusStacks(subject, condition.status) > 0, condition);
+      // With an amount: "has at least N stacks" (the operator compares the stacks); without: whether it is held at all.
+      case "hasStatus": return condition.amount !== undefined ? compare(host.statusStacks(subject, condition.status), { operator: condition.operator ?? ">=", value: condition.amount }) : compare(host.statusStacks(subject, condition.status) > 0, condition);
       case "attackZone": return compare(ctx.zone ?? null, condition, null);
       case "attackTag": case "attackHasTag": return compare(Boolean(ctx.attackCard?.tags?.includes(condition.value)), { ...condition, value: true });
       case "attackHit": return compare(ctx.damage > 0, condition);

@@ -731,7 +731,8 @@ export class SecondPrintingGame extends Game {
         game.gainFocusFor(player, Math.max(0, gained));
       },
       heal: (id, amount) => { const player = seat(id); player.hp = Math.min(player.maxHp, player.hp + amount); },
-      loseHP: (run, id, amount) => game.loseHp(seat(id), amount, run.catalogId),
+      // HP lost to an effect can end the match at any moment (a reflected hit after the strike's own K.O. check).
+      loseHP: (run, id, amount) => { game.loseHp(seat(id), amount, run.catalogId); game.checkWinner(); },
       modifyAttackPower: (run, op, amount, scope) => {
         const ctx = strike(run);
         const player = seat(run.actorId);

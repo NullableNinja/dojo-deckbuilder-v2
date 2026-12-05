@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 177,
-    "blocked": 412,
+    "runs": 181,
+    "blocked": 408,
     "unprogrammed": 16,
     "locked": 41
   },
@@ -79,8 +79,8 @@
     },
     "Armor": {
       "total": 49,
-      "runs": 3,
-      "blocked": 46,
+      "runs": 4,
+      "blocked": 45,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -121,8 +121,8 @@
     },
     "Weapon": {
       "total": 69,
-      "runs": 24,
-      "blocked": 45,
+      "runs": 27,
+      "blocked": 42,
       "unprogrammed": 0,
       "locked": 0
     }
@@ -9401,10 +9401,8 @@
       "catalogId": "DDB-DEQ-CORE-002",
       "name": "Breakroom Apron Plating",
       "type": "Armor",
-      "status": "blocked",
-      "blockers": [
-        "handler paperfu.reserveUntilAfterHideDraw"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -12054,7 +12052,6 @@
       "type": "Kata",
       "status": "blocked",
       "blockers": [
-        "condition hasStatus (amount)",
         "registerFiniteEffect event afterPlayedDefenseBlocks"
       ],
       "needs": {
@@ -17217,10 +17214,8 @@
       "catalogId": "DDB-WPN-CORE-013",
       "name": "Staple-Remover Antlers",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "handler paperfu.choosePresentStatusRemoval"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -17246,10 +17241,8 @@
       "catalogId": "DDB-WPN-CORE-014",
       "name": "Dojo Mop",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "handler paperfu.chooseLegalBranch"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onHit",
@@ -17631,10 +17624,8 @@
       "catalogId": "DDB-WPN-CORE-027",
       "name": "Inbox-Divider Gladius",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "handler paperfu.reserveHandCardUntilHideDraw"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",

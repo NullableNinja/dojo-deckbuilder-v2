@@ -120,6 +120,19 @@ const COMPOSITIONS = {
   // that turn, gain 1 extra Focus."
   reserveKataForNextOwnTurnFocus: (op, o) => exactly(o, { from: "hand", return: "nextInitiate", bonusFocus: 1, onlyOnActualOwnTurnPlay: true, expires: "nextTurnHide" }) && op.trigger === "onBlock"
     && choose(op, [{ label: "Set aside a Kata until your Initiate", conditions: [{ kind: "handHasType", value: "Kata" }], effects: [{ action: "choice", target: "self", options: { operation: "setHandCardAside", type: "Kata", release: "nextInitiate", bonusFocus: o.bonusFocus } }] }, decline()]),
+  // Handlers (options.handler) are read the same way.
+  // "Remove Stapled or 1 Paper Cut from your fighter. If a token or stack was actually removed, ..." (the follow-up rides
+  // on the option that removed something).
+  "paperfu.choosePresentStatusRemoval": (op, o) => exactly(o, { handler: o.handler, choices: o.choices, requireActualRemoval: true }) && Array.isArray(o.choices) && o.choices.every((entry) => exactly(entry, { status: entry.status, amount: entry.amount }) && Number.isInteger(entry.amount))
+    && choose(op, o.choices.map((entry) => ({ label: `Remove ${entry.amount} ${entry.status}`, conditions: [{ kind: "hasStatus", target: "self", status: entry.status }], effects: [{ action: "removeStatus", target: "self", status: entry.status, amount: entry.amount }, ...[].concat(op.then ?? [])] }))),
+  // "Set aside 1 Defense (or any card) from hand. Add it to your hand after this turn's normal Hide draw."
+  "paperfu.reserveHandCardUntilHideDraw": (op, o) => exactly(o, { handler: o.handler, cardType: o.cardType, capacity: 1, return: "afterCurrentTurnHideDraw", independentOfSource: true, isDraw: false })
+    && { trigger: op.trigger, action: "choice", target: "self", options: { operation: "setHandCardAside", ...(o.cardType ? { type: o.cardType } : {}), release: "afterHideDraw" } },
+  "paperfu.reserveUntilAfterHideDraw": (op, o) => exactly(o, { handler: o.handler, origin: "hand", count: 1, sourceIndependent: true, countsAsDraw: false, expires: "thisHideEnd" })
+    && { trigger: op.trigger, action: "choice", target: "self", options: { operation: "setHandCardAside", release: "afterHideDraw" } },
+  // "Choose one" among printed branches, each with its own conditions and effects.
+  "paperfu.chooseLegalBranch": (op, o) => exactly(o, { handler: o.handler, choices: o.choices }) && Array.isArray(o.choices) && o.choices.every((entry) => !Object.keys(entry).some((key) => !["label", "conditions", "effects"].includes(key)))
+    && choose(op, o.choices.map((entry) => ({ label: entry.label, ...(entry.conditions ? { conditions: entry.conditions } : {}), effects: entry.effects }))),
   // "If this Blocks, apply Stapled to the attacker. Record High or Low."
   chooseRecordedZoneAndApplyStatus: (op, o) => exactly(o, { status: "Stapled", amount: 1, zones: ["High", "Low"], target: "opponent" })
     && choose(op, o.zones.map((zone) => ({ label: `Staple them ${zone}`, effects: [{ action: "applyStatus", target: "opponent", status: o.status, amount: o.amount, options: { zone } }] }))),
@@ -147,7 +160,8 @@ function expandChosenStatusCost(option) {
 /** The operations one printed operation stands for (most compositions are one operation; a few are two). */
 function plainOps(op) {
   if (!op || typeof op !== "object") return [op];
-  const compose = typeof op.options?.resolver === "string" && !Array.isArray(op.options) ? COMPOSITIONS[op.options.resolver] : null;
+  const name = !Array.isArray(op.options) ? op.options?.resolver ?? op.options?.handler : null;
+  const compose = typeof name === "string" ? COMPOSITIONS[name] : null;
   return [].concat(compose ? compose(op, op.options) || op : op).map(plainOne);
 }
 
