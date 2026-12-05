@@ -9,6 +9,7 @@
  * Values come from definition.modes["dojo-drama"].boss and the printed Boss cards.
  */
 import { Game } from "./core.mjs";
+import { encounterArsenal, intentAt, phaseFor, validateEncounter } from "./boss-encounter.mjs";
 
 const number = (value) => Number.parseInt(String(value ?? 0), 10) || 0;
 const BLACK_TASK_HP_NOTE = "Bosses count for the Licensing Final.";
@@ -22,6 +23,11 @@ export class BossBlitzGame extends Game {
     for (const player of this.players) player.team = 0; // players win or lose together
     this.bossProfiles = this.chooseProfiles(config.bossProfiles);
     this.setup.bossProfiles = this.bossProfiles.map((card) => card.catalogId);
+    // Optional personal encounters, one per stage (engine/boss-encounter.mjs); a stage without one plays as before.
+    this.encounters = this.bossRules.stages.map((_, index) => config.encounters?.[index] ?? null);
+    for (const encounter of this.encounters.filter(Boolean)) { const errors = validateEncounter(encounter, this.data.byId); if (errors.length) throw new Error(`Boss encounter ${encounter.id}: ${errors.join("; ")}`); }
+    if (this.encounters.some(Boolean)) this.setup.encounters = structuredClone(this.encounters);
+    this.encounterState = null;
     this.boss = this.createBoss();
     this.players.push(this.boss);
     this.stageIndex = -1; this.pendingStage = 0; this.bossTurn = null; this.skipRestOfRound = false;
@@ -83,9 +89,58 @@ export class BossBlitzGame extends Game {
     boss.deck = this.rng.shuffle(everyArsenalCard.slice()); boss.discard = []; boss.hand = []; boss.played = [];
     this.stageIndex = index; this.pendingStage = null;
     this.profileResolver = (this.effects.get(profile.catalogId)?.effects ?? []).map((effect) => effect.resolver).find(Boolean) ?? null;
+    this.startEncounter(index);
     if (index === this.bossRules.stages.length - 1) this.styleVictoryEligible = this.players.some((player) => !player.isBoss && player.beltIndex === this.definition.progression.belts.length - 1);
     this.stageLog.push({ stage: stage.id, profile: profile.catalogId, round: this.round, hp });
     this.emit({ type: "boss-stage", stage: stage.id, profile: profile.catalogId, hp });
+  }
+
+  // ---- Personal encounters (engine/boss-encounter.mjs) ---------------------------------
+  encounter() { return this.encounters[this.stageIndex] ?? null; }
+  encounterPhase() { const encounter = this.encounter(); return encounter && this.encounterState ? encounter.phases[this.encounterState.phase] : null; }
+
+  startEncounter(index) {
+    const encounter = this.encounters[index]; const boss = this.boss;
+    this.encounterState = null;
+    if (!encounter) return;
+    // The encounter's own Arsenal families replace the shared Arsenal for this stage.
+    if (encounter.arsenal) { boss.deck = this.rng.shuffle(encounterArsenal(encounter, this.data.byId, []).map((card) => this.cardInstance(card))); boss.discard = []; }
+    this.encounterState = { phase: 0, turns: 0, base: { atk: boss.atk, def: boss.def, speed: boss.speed }, telegraphed: null, active: null };
+    this.emit({ type: "boss-encounter", encounter: encounter.id, title: encounter.title ?? null });
+    this.enterPhase(0);
+  }
+
+  enterPhase(index) {
+    const encounter = this.encounter(); const state = this.encounterState; const boss = this.boss; const phase = encounter.phases[index];
+    state.phase = index; state.turns = 0;
+    Object.assign(boss, { atk: state.base.atk + (phase.attackBonus ?? 0), def: state.base.def + (phase.defenseBonus ?? 0), speed: state.base.speed + (phase.speedBonus ?? 0) });
+    if (phase.arsenalAdd?.length) boss.deck = this.rng.shuffle([...boss.deck, ...phase.arsenalAdd.map((id) => this.cardInstance(this.data.byId.get(id)))]);
+    // A telegraph from the phase before goes back on top of the deck; the new phase announces its own.
+    if (state.telegraphed) { boss.deck.push(state.telegraphed.card); state.telegraphed = null; }
+    this.emit({ type: "boss-phase", encounter: encounter.id, phase: phase.id, name: phase.name, transition: phase.transition ?? null, index });
+    this.telegraph();
+  }
+
+  /** Announce the Boss's next Attack: the first Boss Attack in its deck that fits the intent, set aside until then. */
+  telegraph() {
+    const state = this.encounterState; const boss = this.boss; const phase = this.encounterPhase();
+    if (!state || !phase || boss.defeated || boss.hp <= 0) return;
+    const intent = intentAt(phase, state.turns);
+    const fits = (card) => card.subtype === "Boss Attack" && (!intent.zone || card.zone === intent.zone);
+    let at = boss.deck.findLastIndex(fits); // the deck draws from its end
+    if (at < 0 && boss.discard.length) { boss.deck = this.rng.shuffle([...boss.deck, ...boss.discard.splice(0)]); at = boss.deck.findLastIndex(fits); }
+    if (at < 0) { state.telegraphed = null; return; }
+    const [card] = boss.deck.splice(at, 1);
+    state.telegraphed = { intent, card };
+    this.emit({ type: "boss-intent", intent: intent.id, name: intent.name, telegraph: intent.telegraph, card: card.catalogId, zone: card.zone, power: intent.power ?? 0, target: intent.target ?? null });
+  }
+
+  /** Enter the deepest phase the Boss's HP has reached (phases never go back). */
+  checkEncounterPhase() {
+    const encounter = this.encounter(); const state = this.encounterState; const boss = this.boss;
+    if (!encounter || !state || boss.hp <= 0 || boss.defeated) return;
+    const next = phaseFor(encounter, boss.hp, boss.maxHp, state.phase);
+    if (next > state.phase) this.enterPhase(next);
   }
 
   // ---- Seats -------------------------------------------------------------------------
@@ -122,7 +177,8 @@ export class BossBlitzGame extends Game {
 
   // ---- Boss Turn -------------------------------------------------------------------------
   bossAttacksAllowed() {
-    const stage = this.stage();
+    const stage = this.stage(); const phase = this.encounterPhase();
+    if (phase?.[this.coop ? "coopAttacksPerTurn" : "attacksPerTurn"]) return phase[this.coop ? "coopAttacksPerTurn" : "attacksPerTurn"];
     if (this.coop) return stage.coopAttacksPerTurn;
     const enrage = stage.enrage;
     return enrage?.solo && this.boss.hp <= enrage.hpAtMost ? enrage.attacksPerTurn : stage.attacksPerTurn;
@@ -133,6 +189,9 @@ export class BossBlitzGame extends Game {
     if (!candidates.length) return null;
     if (!this.coop) return candidates[0];
     const lowest = (pool) => { const min = Math.min(...pool.map((player) => player.hp)); return this.rng.pick(pool.filter((player) => player.hp === min)); };
+    const highest = (pool) => { const max = Math.max(...pool.map((player) => player.hp)); return this.rng.pick(pool.filter((player) => player.hp === max)); };
+    // A telegraphed intent may aim its Attack at the healthiest fighter instead.
+    if (attackNumber === 0 && this.encounterState?.telegraphed?.intent.target === "highestHp") return highest(candidates);
     if (attackNumber === 0) return lowest(candidates);
     const others = candidates.filter((player) => player.id !== this.bossTurn.firstTargetId);
     return others.length ? lowest(others) : lowest(candidates);
@@ -187,7 +246,10 @@ export class BossBlitzGame extends Game {
     if (!this.bossTurn) { this.bossTurn = { attacks: 0, firstTargetId: null }; this.beginBossTurn(); if (this.pendingChoice || this.winner !== null) return; }
     if (!boss.defeated && boss.hp > 0 && this.bossTurn.attacks < this.bossAttacksAllowed()) {
       const target = this.bossTarget(this.bossTurn.attacks);
-      const attack = target && this.revealUntilAttack(target);
+      const telegraphed = this.bossTurn.attacks === 0 ? this.encounterState?.telegraphed : null;
+      // The turn's first Attack is the one telegraphed, when there is one; the rest reveal as usual.
+      const attack = target && (telegraphed ? telegraphed.card : this.revealUntilAttack(target));
+      if (telegraphed && attack) { this.encounterState.telegraphed = null; this.encounterState.active = telegraphed; if (telegraphed.intent.power) this.addStatus(boss, { action: "modifyAttackPower", amount: telegraphed.intent.power, duration: "nextAttack", sourceId: "intent" }); }
       if (target && attack) {
         if (this.bossTurn.attacks === 0) this.bossTurn.firstTargetId = target.id;
         this.bossTurn.attacks += 1;
@@ -213,6 +275,7 @@ export class BossBlitzGame extends Game {
     const boss = this.boss;
     boss.discard.push(...boss.played.splice(0));
     this.bossTurn = null;
+    if (this.encounterState) { this.encounterState.active = null; this.encounterState.turns += 1; if (!this.encounterState.telegraphed) this.telegraph(); }
     if (this.winner === null && this.players[this.activePlayer] === boss) this.finishTurn();
   }
 
@@ -227,12 +290,23 @@ export class BossBlitzGame extends Game {
     }
     const result = super.resolveAttack(attacker, defender, card, options);
     if (guardUsed && result) { boss.discard.push(guardUsed); if (boss.guardCard === guardUsed) boss.guardCard = null; }
-    if (result && attacker === boss && result.damage === 0) this.onBossAttackBlocked(defender, result);
+    if (result && attacker === boss && result.damage === 0) this.onBossAttackBlocked(defender, result, card);
+    if (result && defender === boss) this.checkEncounterPhase();
     return result;
   }
 
-  onBossAttackBlocked(defender, result) {
+  onBossAttackBlocked(defender, result, card = null) {
     const boss = this.boss;
+    // Counterplay: blocking a telegraphed Attack can hurt or expose the Boss, as its intent says.
+    const active = this.encounterState?.active;
+    if (active && card && active.card.instanceId === card.instanceId && active.intent.counter) {
+      const { selfDamage = 0, exposeDefense = 0 } = active.intent.counter;
+      if (selfDamage) { boss.hp = Math.max(0, boss.hp - selfDamage); boss.lastDamagedBy = defender.id; }
+      if (exposeDefense) this.addStatus(boss, { action: "modifyDefense", amount: -exposeDefense, duration: "endOfRound", sourceId: "intent" });
+      this.emit({ type: "boss-countered", intent: active.intent.id, by: defender.id, selfDamage, exposeDefense });
+      this.encounterState.active = null;
+      this.checkEncounterPhase();
+    }
     if (this.profileResolver === "boss.profile.blockDefense" && !boss.effectUsage.round.blockDefense) { boss.effectUsage.round.blockDefense = true; this.addStatus(boss, { action: "modifyDefense", amount: 2, duration: "endOfRound", sourceId: "profile" }); }
     if (this.profileResolver === "boss.profile.blockSpeedPenalty" && result.defense) defender.tempSpeed -= 1;
   }
