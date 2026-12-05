@@ -1,31 +1,42 @@
-// The Card Forge (app/card-forge.ts): designs stay in bounds, and share codes round-trip without pictures.
+// The Card Forge (app/card-forge.ts): designs stay on the menu, old free-text designs migrate, share codes round-trip
+// without pictures, and the card on screen is the card the engine builds.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { blankDesign, cleanDesign, decodeDesign, encodeDesign, faceOf } from "../app/card-forge.ts";
+import { blankDesign, cleanDesign, costOf, decodeDesign, encodeDesign, faceOf, FORGE_MENU, rulesOf, specOf } from "../app/card-forge.ts";
+import { buildCustomCard } from "../engine/custom-cards.mjs";
 
 test("a share code round-trips a design, leaving an uploaded picture on the device", () => {
   const design = { ...blankDesign(), name: "Überstunden-Hieb ✦", picture: "data:image/jpeg;base64,AAAA" };
   const code = encodeDesign(design);
-  assert.match(code, /^f1\.[A-Za-z0-9_-]+$/);
+  assert.match(code, /^f2\.[A-Za-z0-9_-]+$/);
   assert.deepEqual(decodeDesign(code), { ...design, picture: null });
   assert.equal(decodeDesign("nonsense"), null);
-  assert.equal(decodeDesign("f1.!!!"), null);
+  assert.equal(decodeDesign("f2.!!!"), null);
 });
 
-test("anything loaded is cleaned: unknown types, long text, too many rail entries and bad cast", () => {
-  const cleaned = cleanDesign({ name: "x".repeat(500), designType: "Spaceship", cost: 99, focus: -4, rail: Array.from({ length: 9 }, () => ({ label: "L".repeat(50), value: "V" })), cast: ["ILL-ALICE", "ILL-NOBODY"], picture: "javascript:alert(1)" });
-  assert.equal(cleaned.name.length, 40);
-  assert.equal(cleaned.designType, "Attack");
-  assert.equal(cleaned.cost, 20);
-  assert.equal(cleaned.focus, 0);
-  assert.equal(cleaned.rail.length, 3);
-  assert.equal(cleaned.rail[0].label.length, 18);
-  assert.deepEqual(cleaned.cast, ["ILL-ALICE"]);
-  assert.equal(cleaned.picture, null);
+test("anything loaded is kept on the menu: ranges, effects for the type, at most two, no repeats", () => {
+  const clean = cleanDesign({ kind: "Defense", zone: "Sideways", power: 99, effects: [{ id: "focus", amount: 1 }, { id: "counter", amount: 9 }, { id: "counter", amount: 1 }, { id: "draw", amount: 1 }, { id: "riposte", amount: 1 }], name: "x".repeat(80), cast: ["ILL-ALICE", "NOPE"] });
+  assert.equal(clean.kind, "Defense");
+  assert.equal(clean.zone, "High");
+  assert.equal(clean.power, FORGE_MENU.kinds.Defense.max);
+  assert.deepEqual(clean.effects, [{ id: "counter", amount: 2 }, { id: "draw", amount: 1 }], "focus is an Attack effect; counter is clamped and kept once; two at most");
+  assert.equal(clean.name.length, 40);
+  assert.deepEqual(clean.cast, ["ILL-ALICE"]);
 });
 
-test("a design renders through the shared card face", () => {
-  const face = faceOf(blankDesign());
-  assert.equal(face.series, "Card Forge");
-  assert.equal(face.rail[0].role, "power");
+test("old free-text designs and f1 links still open, as a plain card with their name, flavor and art", () => {
+  const legacy = { v: 1, name: "Old Idea", designType: "Defense", cost: 20, focus: 9, rail: [{ label: "Guard", value: "4" }, { label: "Zone", value: "Low" }], rules: "Anything at all", flavor: "Back when.", cast: ["ILL-BOB"], foil: true };
+  const code = `f1.${Buffer.from(JSON.stringify(legacy)).toString("base64url")}`;
+  const opened = decodeDesign(code);
+  assert.deepEqual({ ...opened, picture: undefined }, { v: 2, name: "Old Idea", kind: "Defense", zone: "Low", power: 4, effects: [], flavor: "Back when.", cast: ["ILL-BOB"], foil: true, picture: undefined });
+});
+
+test("the card on screen is the card the engine builds: cost and rules text come from the Forge", () => {
+  const design = { ...blankDesign(), power: 4, effects: [{ id: "draw", amount: 2 }] };
+  const face = faceOf(design);
+  const { card } = buildCustomCard(FORGE_MENU, specOf(design));
+  assert.equal(face.fpCost, card.fpCost);
+  assert.equal(face.fpCost, costOf(design));
+  assert.equal(face.rulesText, rulesOf(design));
+  assert.equal(face.rulesText, "If this Hits, draw 2 cards.");
 });

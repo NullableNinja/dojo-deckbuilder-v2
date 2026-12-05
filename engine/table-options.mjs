@@ -6,8 +6,9 @@
  */
 
 import { normaliseExperimentsOption } from "./experiments.mjs";
+import { normaliseCustomCardsOption } from "./custom-cards.mjs";
 
-export const TABLE_OPTION_IDS = Object.freeze(["tempo", "locations", "balancedMarket", "houseRules", "cardPool", "experiments"]);
+export const TABLE_OPTION_IDS = Object.freeze(["tempo", "locations", "balancedMarket", "houseRules", "cardPool", "experiments", "customCards"]);
 
 function optionDefinitions(definition) {
   const declared = Array.isArray(definition?.tableOptions) ? definition.tableOptions : [];
@@ -77,6 +78,9 @@ export function resolveTableOptions(definition, requested = {}) {
   // Experiments (engine/experiments.mjs) are recorded only when some are on, for the same reason.
   const experiments = normaliseExperimentsOption(requested?.experiments);
   if (experiments) options.experiments = experiments;
+  // Custom cards (engine/custom-cards.mjs, the Card Forge's) likewise only when a table brings some.
+  const customCards = normaliseCustomCardsOption(requested?.customCards);
+  if (customCards) options.customCards = customCards;
   return options;
 }
 

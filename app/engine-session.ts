@@ -69,7 +69,7 @@ export type SessionSetup = {
 /** `cardPool`: the Catalog IDs this table plays with (the seated players' collections); null is the full catalog. */
 /** `experiments`: optional v1.7 test packages (engine/experiments.mjs); left out when none are on. */
 /** `printing`: "combat-v3" plays Quick Duel with the Second Printing cards that run (engine/second-printing-game.mjs). */
-export type TableOptions = { tempo?: boolean; locations?: boolean; balancedMarket?: boolean; houseRules?: string[]; cardPool?: string[] | null; experiments?: { modules: string[]; exclude?: string[] }; printing?: "combat-v3" };
+export type TableOptions = { tempo?: boolean; locations?: boolean; balancedMarket?: boolean; houseRules?: string[]; cardPool?: string[] | null; experiments?: { modules: string[]; exclude?: string[] }; customCards?: unknown[]; printing?: "combat-v3" };
 export type Decision = { kind: "action"; action: EngineAction } | { kind: "choice"; optionId: string };
 export type SavedSession = { format: 1; setup: SessionSetup; decisions: Decision[] };
 export type BotPolicy = { chooseAction(game: EngineGame, legal: EngineAction[]): EngineAction; chooseChoice(game: EngineGame, pending: EnginePending): { optionId: string } };

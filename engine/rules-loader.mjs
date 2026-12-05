@@ -26,5 +26,7 @@ export async function loadGameData() {
   ]);
   // Experiments (engine/experiments.mjs) stay inert until a table switches them on.
   const experiments = { registry, cards: experimentalCards, retunes, statusEffects };
-  return { definition, cards: catalog.cards, rules, cardEffects, cardEffectById, comboRequirements, byId, experiments };
+  // The Card Forge menu (engine/custom-cards.mjs) builds a table's custom cards when it brings some.
+  const forge = await readJson("content/card-forge.json");
+  return { definition, cards: catalog.cards, rules, cardEffects, cardEffectById, comboRequirements, byId, experiments, forge };
 }

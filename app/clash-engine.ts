@@ -9,6 +9,7 @@ import experimentRegistry from "../content/experimental/experiments.json" with {
 import experimentalCards from "../content/experimental/experimental-cards.json" with { type: "json" };
 import experimentRetunes from "../content/experimental/retunes.json" with { type: "json" };
 import statusEffects from "../content/experimental/status-effects.json" with { type: "json" };
+import cardForgeMenu from "../content/card-forge.json" with { type: "json" };
 import { Game } from "../engine/core.mjs";
 
 export type EngineCard = { id: string; catalogId: string; name: string; cardType: string; subtype?: string; zone?: string; rulesText?: string | null; stats: Record<string, string>; fpCost?: number | string; focusValue?: number | string; image?: string; instanceId?: string; tags?: string[] };
@@ -28,6 +29,8 @@ export function clashData() {
     byId: new Map(cards.map((card) => [card.catalogId, card])),
     // Experiments (engine/experiments.mjs) stay inert until a table switches them on.
     experiments: { registry: experimentRegistry, cards: experimentalCards, retunes: experimentRetunes, statusEffects },
+    // The Card Forge menu (engine/custom-cards.mjs) builds a table's forged cards when it brings some.
+    forge: cardForgeMenu,
   };
   return cached;
 }

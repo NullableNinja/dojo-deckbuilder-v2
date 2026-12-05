@@ -51,6 +51,7 @@ const REFUSALS: Record<string, { stamp: string; text: () => string }> = {
   "too-short": { stamp: "Not filed", text: () => `Payroll needs at least ${economy.packs.earnRules.eligibility.minimumCompletedRounds} rounds. Play a longer match to earn Merit and tickets.` },
   "no-career": { stamp: "No record", text: () => "This browser is not keeping records, so nothing could be paid." },
   "already-paid": { stamp: "Paid", text: () => "This match has already been paid." },
+  "forge": { stamp: "Test bench", text: () => "Forged cards were on the table, so this match is a test: no Merit, tickets or card stamps." },
 };
 
 /** A number that counts toward its target (rAF); jumps straight there when motion is off. */
@@ -94,7 +95,9 @@ function stampCardName(key: string) {
 
 export function PayrollSlip({ session, motion, startDelay = 450 }: { session: EngineSession; motion?: string; startDelay?: number }) {
   const [payroll] = useState<Payroll | null>(() => recordSessionResult(session));
-  return <PayrollReceipt payroll={payroll} motion={motion} startDelay={startDelay} />;
+  // A match with forged cards is the Card Forge's test bench: say so, rather than the Open Dojo note.
+  const forged = Boolean(session.setup.table?.customCards?.length);
+  return <PayrollReceipt payroll={payroll && forged && !payroll.eligible ? { ...payroll, reason: "forge" } : payroll} motion={motion} startDelay={startDelay} />;
 }
 
 /** The slip for a payroll already filed elsewhere (a Corporate Ladder auto-battle or run commendation). */

@@ -45,7 +45,8 @@ export function matchReceipt(session: EngineSession, { auto = false }: { auto?: 
     mode: setup.mode,
     // A table with a card pool is a career table; without one it is Open Dojo (earns nothing).
     // The Daily Bout and Orientation Day use the full catalog (the same table for everyone) and still pay.
-    table: auto ? "auto-battle" : setup.career || setup.table?.cardPool || PAYING_EVENTS.has(setup.event?.kind ?? "") ? "vs-bots" : "open-dojo",
+    // A table with forged cards (the Card Forge's test bench) never pays: it files as Open Dojo.
+    table: setup.table?.customCards?.length ? "open-dojo" : auto ? "auto-battle" : setup.career || setup.table?.cardPool || PAYING_EVENTS.has(setup.event?.kind ?? "") ? "vs-bots" : "open-dojo",
     played: auto ? {} : cardsPlayed(session, humans[0] ?? 0),
     ...(setup.event?.kind ? { event: setup.event.kind } : {}),
     result: won ? "win" : "loss",

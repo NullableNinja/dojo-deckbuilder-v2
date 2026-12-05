@@ -1,0 +1,24 @@
+{
+  "description": "The Card Forge's menu: what a forged card may be, and how its Focus cost is set. A forged card is built from these pieces only, so the engine can play it (engine/custom-cards.mjs). Effects are the exact shapes printed cards already use with no conditions. Cost = power + baseCost + the sum of each effect's weight x amount, rounded up, at most maxCost; printed Attacks and Defenses price the same way on average.",
+  "kinds": {
+    "Attack": { "stat": "Attack Power", "min": 1, "max": 5, "trigger": "onHit", "triggerLabel": "ON HIT", "timing": "Turn", "verb": "If this Hits" },
+    "Defense": { "stat": "Guard", "min": 1, "max": 5, "trigger": "onBlock", "triggerLabel": "IF THIS BLOCKS", "timing": "Reaction", "verb": "If this Blocks" }
+  },
+  "zones": ["High", "Mid", "Low"],
+  "maxEffects": 2,
+  "baseCost": 1,
+  "maxCost": 9,
+  "focusValue": 1,
+  "effects": [
+    { "id": "draw", "kinds": ["Attack", "Defense"], "label": "Draw cards", "min": 1, "max": 2, "weight": 1, "text": "draw {n} {cards}",
+      "record": { "target": "self", "duration": "immediate", "effect": "core.draw", "action": "draw" } },
+    { "id": "focus", "kinds": ["Attack"], "label": "Gain Focus", "min": 1, "max": 2, "weight": 0.5, "text": "gain {n} Focus",
+      "record": { "target": "self", "duration": "immediate", "effect": "core.gainFocus", "action": "gainFocus" } },
+    { "id": "weaken", "kinds": ["Attack"], "label": "Weaken their next Attack", "min": 1, "max": 2, "weight": 0.5, "negative": true, "text": "the target's next Attack this round gets −{n} Attack Power",
+      "record": { "target": "opponent", "duration": "nextAttack", "resolver": "attack.targetNextAttackPenalty", "effect": "combat.modifyAttackPower", "action": "modifyAttackPower" } },
+    { "id": "counter", "kinds": ["Defense"], "label": "Counter damage", "min": 1, "max": 2, "weight": 1, "text": "deal {n} direct damage to the attacker",
+      "record": { "target": "opponent", "duration": "immediate", "effect": "combat.dealDamage", "action": "dealDamage" } },
+    { "id": "riposte", "kinds": ["Defense"], "label": "Power up your next Attack", "min": 1, "max": 2, "weight": 0.5, "text": "your next Attack against that attacker this round gets +{n} Attack Power",
+      "record": { "target": "self", "duration": "endOfRound", "resolver": "defense.delayedAttackModifier", "effect": "combat.modifyAttackPower", "action": "modifyAttackPower" } }
+  ]
+}

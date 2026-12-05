@@ -2,6 +2,7 @@
 // labelled, the coach and dock wording, damage-preview text, and small visual parts (stat glyphs, the Free-for-All
 // ring). The table (app/quick-duel-table.tsx) and the phone mat (app/phone-mat.tsx) both draw from here. No rules
 // live here: everything reads the engine's state and legal actions.
+import { faceOfDealt } from "./card-forge";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import type { Impact } from "./hit-feedback";
 import { artistUrl, fighterIllustrationUrl } from "./card-art";
@@ -227,6 +228,8 @@ export const isDigitalCard = (card: EngineCard) => (card as { edition?: string }
 /** A card as the mat shows it: the digital face for Second Printing, the printed card image for the First Printing. */
 export function CardPicture({ card, lazy = true }: { card: EngineCard; lazy?: boolean }) {
   if (isDigitalCard(card)) return <CardFace card={card as unknown as FaceCard} size="sm" stampKey={`SP:${card.catalogId}`} />;
+  // A forged card (the Card Forge's test bench) wears the same face it has in the Forge.
+  if ((card as { custom?: boolean }).custom) return <CardFace card={faceOfDealt(card as never) as unknown as FaceCard} size="sm" />;
   const art = artistUrl(card as MatCard);
   return art ? <img src={art} alt="" loading={lazy ? "lazy" : undefined} decoding="async" draggable={false} /> : <NativeCardArt card={card as MatCard} />;
 }

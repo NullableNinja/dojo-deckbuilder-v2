@@ -23,7 +23,8 @@ export function fileMatch(personnel: Personnel, input: { id: string; saved: Save
     if (decision.kind !== "action" || decision.action.playerId !== input.seat || !decision.action.cardId) continue;
     if (decision.action.type !== "play-attack" && decision.action.type !== "play-card") continue;
     const catalogId = decision.action.cardId.split("#")[0];
-    if (!catalogId.startsWith("DDB-STA-")) record.cards[catalogId] = (record.cards[catalogId] ?? 0) + 1;
+    // Starter cards and forged cards (Card Forge test matches) are not favourites to file.
+    if (!catalogId.startsWith("DDB-STA-") && !catalogId.startsWith("FORGE-")) record.cards[catalogId] = (record.cards[catalogId] ?? 0) + 1;
   }
   record.matches += 1;
   if (won) { record.wins += 1; record.fastestWin = record.fastestWin === null ? input.rounds : Math.min(record.fastestWin, input.rounds); }

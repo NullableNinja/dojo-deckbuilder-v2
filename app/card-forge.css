@@ -12,7 +12,6 @@
 .forge-wide { grid-column: 1 / -1; }
 .forge-form :is(input:not([type="checkbox"]), select, textarea) { min-height: 44px; padding: 8px 10px; color: var(--pf-ink); background: var(--pf-surface); border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); font: inherit; font-size: 15px; font-weight: 400; letter-spacing: 0; }
 .forge-form textarea { resize: vertical; line-height: 1.45; }
-.forge-rail-row { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .forge-hint { grid-column: 1 / -1; margin: 0; color: var(--pf-muted); font-size: 13px; }
 .forge-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .forge-chips button { min-height: 44px; padding: 0 12px; color: var(--pf-ink); background: var(--pf-surface); border: 1px solid var(--pf-line-strong); border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
@@ -40,3 +39,23 @@
   .forge-form fieldset { grid-template-columns: 1fr 1fr; }
   .forge-binder ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* The menu: segmented choices, the power slider, effect toggles with steppers, and the cost the Forge sets. */
+.forge-segment { display: flex; gap: 0; border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); overflow: hidden; }
+.forge-segment button { flex: 1; min-height: 44px; color: var(--pf-ink); background: var(--pf-surface); border: 0; border-right: 1px solid var(--pf-line); font: 700 14px/1 var(--pf-sans); cursor: pointer; }
+.forge-segment button:last-child { border-right: 0; }
+.forge-segment button[aria-checked="true"] { color: var(--pf-on-action); background: var(--pf-action); }
+.forge-power span b { font: 400 20px/1 var(--pf-display); }
+.forge-power input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--pf-action); }
+.forge-effects { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.forge-effects li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 4px 4px 0; border-radius: var(--pf-radius-small); }
+.forge-effect-toggle { flex: 1; min-height: 44px; padding: 0 12px; color: var(--pf-ink); background: var(--pf-surface); border: 1.5px dashed var(--pf-line-strong); border-radius: var(--pf-radius-small); font: 700 14px/1.2 var(--pf-sans); text-align: left; cursor: pointer; }
+.forge-effect-toggle[aria-pressed="true"] { color: var(--pf-on-blue); background: var(--pf-blue); border-style: solid; border-color: var(--pf-blue); }
+.forge-effect-toggle:disabled { opacity: .5; cursor: not-allowed; }
+.forge-stepper { display: inline-flex; align-items: center; gap: 6px; }
+.forge-stepper button { width: 44px; height: 44px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); font: 800 20px/1 var(--pf-sans); cursor: pointer; }
+.forge-stepper button:disabled { opacity: .4; cursor: not-allowed; }
+.forge-stepper b { min-width: 1.5em; font: 400 22px/1 var(--pf-display); text-align: center; }
+.forge-cost { margin: 4px 0 0; padding: 10px 12px; background: var(--pf-surface); border-left: 4px solid var(--pf-brass); border-radius: 0 var(--pf-radius-small) var(--pf-radius-small) 0; font-size: 14px; line-height: 1.4; }
+.forge-binder-play { min-height: 44px; margin: 0 0 14px; }
+.forge-page :is(.forge-segment button, .forge-effect-toggle, .forge-stepper button):focus-visible { outline: 3px solid var(--pf-action); outline-offset: 2px; }

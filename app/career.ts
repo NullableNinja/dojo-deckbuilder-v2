@@ -56,7 +56,7 @@ export type Payroll = {
   /** Card stamps reached in this match (content/card-stamps.json). */
   stamps?: StampEarned[];
   eligible: boolean;
-  reason: "unlock-everything" | "open-dojo" | "too-short" | "already-paid" | "no-career" | null;
+  reason: "unlock-everything" | "open-dojo" | "too-short" | "already-paid" | "no-career" | "forge" | null;
   lines: PayrollLine[];
   merit: number; tickets: number; stubs: number;
   levelBefore: number; levelAfter: number;

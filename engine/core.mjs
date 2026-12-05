@@ -3,6 +3,7 @@ import { comboTimingAllows, comboContext, comboEffects, evaluateCombo } from "./
 import { CHARACTER_ABILITIES, ZONE_GRANT_SPENT_ON_ELIGIBLE_ATTACK, characterZoneGrants } from "./character-abilities.mjs";
 import { effectiveDefinition, pooledDecks, resolveTableOptions, tableOption, tableOptionsAreDefault } from "./table-options.mjs";
 import { applyExperiments } from "./experiments.mjs";
+import { applyCustomCards } from "./custom-cards.mjs";
 
 import { Rng } from "./rng.mjs";
 
@@ -216,6 +217,7 @@ export class Game {
     // and experiments (engine/experiments.mjs) can add or retune cards.
     this.tableOptions = resolveTableOptions(data.definition, table);
     data = applyExperiments(data, this.tableOptions.experiments);
+    data = applyCustomCards(data, this.tableOptions.customCards);
     this.data = data;
     this.definition = effectiveDefinition(data.definition, this.tableOptions);
     this.cardPool = this.resolveCardPool(this.tableOptions.cardPool);
