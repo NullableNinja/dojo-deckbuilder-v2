@@ -1,6 +1,6 @@
 # Active task: four fighter sprite packs
 
-Verified checkpoint: all128selected source poses are generated, inspected in light/dark and exported as128PNG/128WebP files. Four32-pose ZIPs passed CRC, member-hash and count checks. One extra Pete critical-impact v1 is held; v2 is current. Read delivery.json and the final project/browser/publication receipts for the remaining publication step. After publication, await the next user-selected character batch.
+Verified checkpoint: all128selected source poses are generated, inspected in light/dark and exported as128PNG/128WebP files. Four32-pose ZIPs passed CRC, member-hash and count checks. One extra Pete critical-impact v1 is held; v2 is current. Publication is verified on main; read publication.json for the artifact commit and download URLs. After publication, await the next user-selected character batch.
 
 User asked to resume the character packs from other chats, then selected **Honorable Trash Panda, Doodle Bopper, Punchline Pete, Sentry Bobby** as the first pass. All 32 named poses per fighter follow the existing fighter manifests (128 total), not the 20-pose Card Forge actor set. `jobs.json` is the authored exact prompt and source-reference ledger. Check it and the actual master/provenance files before generating duplicates.
 

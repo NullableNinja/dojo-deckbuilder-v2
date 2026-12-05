@@ -1,6 +1,6 @@
 {
   "date": "2026-12-04",
-  "priority": "First four fighter sprite packs complete:128 inspected/verified PNGs and128 runtime WebPs,32 per character. Finish publication, then await the next selected character batch.",
+  "priority": "First4fighter sprite packs published on main:128PNG/128WebP,4ZIPs; await next user-selected character batch.",
   "userApproval": "Assume proposed cards are approved for continued development; provide every card for inspection at least once. Do not stop for per-card approval.",
   "sourceComparison": "Use CURRENT NullableNinja/dojo-deckbuilder main, verified b06fb4f9642b3f551b3084c4b4104911b3d67aed,597v2.3. All597original image Git blobs match local originals. Use direct side-by-side current rules/images, not collapsed historical-only reference. All49new candidates have no original counterpart.",
   "governingCurrentRules": "redesign/comparison/current-main/rules.json",
@@ -34,7 +34,7 @@
     "legacyAdapterMetricsOnly": true,
     "currentRuntimeCoverage": "content/editions/second-printing/coverage.json"
   },
-  "nextPriority": "Publish these4 completed packs, then await the next user-selected fighter; unrelated library art/mechanics/canon remain on hold.",
+  "nextPriority": "Await next selected fighter batch. Unrelated library art/mechanics/canon remain on hold.",
   "previousMechanicsPriority": "Every card must have complete playable wording and coherent mechanics; finish working-game behavior before any further image generation.",
   "artResumeAuthorization": {
     "date": "2026-12-03",
@@ -138,7 +138,7 @@
     "groundAnchorY": 1360,
     "style": "Original canonical portrait for each fighter; preserve identity and source-specific material.",
     "sentryBobby": "Limbless training bust; actions via original torso/post/base.",
-    "status": "Complete; publication ready",
+    "status": "Complete and published",
     "date": "2026-12-04",
     "fighters": [
       "honorable-trash-panda",
@@ -153,8 +153,10 @@
     "preview": "redesign/fighter-sprite-packs/pass-1/index.html",
     "handoff": "redesign/handoff/FIGHTER-SPRITE-PASS-1-2026-12-04.md",
     "runtime": "Existing fighter sprite loader auto-discovers the compatible WebP folders. No engine edits by this task.",
-    "publicationStatus": "ready-to-push",
-    "active": false
+    "publicationStatus": "published",
+    "active": false,
+    "artifactCommit": "bb9721f0eb366cba739772dc09b74280faad6199",
+    "publicationReceipt": "redesign/fighter-sprite-packs/pass-1/publication.json"
   },
   "fighterSpritePass": {
     "date": "2026-12-04",
@@ -178,6 +180,10 @@
     "preview": "redesign/fighter-sprite-packs/pass-1/index.html",
     "handoff": "redesign/handoff/FIGHTER-SPRITE-PASS-1-2026-12-04.md",
     "runtime": "Existing fighter sprite loader auto-discovers the compatible WebP folders. No engine edits by this task.",
-    "publicationStatus": "ready-to-push"
+    "publicationStatus": "published",
+    "artifactCommit": "bb9721f0eb366cba739772dc09b74280faad6199",
+    "publicationReceipt": "redesign/fighter-sprite-packs/pass-1/publication.json",
+    "status": "Complete and published",
+    "active": false
   }
 }
