@@ -161,7 +161,7 @@ Each card that runs plays 3 seeded full matches with copies stacked in seat 0's 
 | DDB-WPN-CORE-021 | Extension-Cord Nunchaku | Weapon | 14 · 14 · 31 | — |
 | DDB-WPN-CORE-024 | Folding-Sign Staff | Weapon | 15 · 14 · 32 | — |
 | DDB-WPN-CORE-025 | Frozen Burrito | Weapon | 20 · 23 · 84 | — |
-| DDB-WPN-CORE-027 | Inbox-Divider Gladius | Weapon | 14 · 12 · 28 | — |
+| DDB-WPN-CORE-027 | Inbox-Divider Gladius | Weapon | 14 · 12 · 26 | — |
 | DDB-WPN-CORE-030 | Coat-Hook Swords | Weapon | 15 · 15 · 32 | — |
 | DDB-WPN-CORE-038 | Ribbon-Cutting Scissors | Weapon | 14 · 12 · 33 | — |
 | DDB-WPN-CORE-040 | Pushpin Throwing Kit | Weapon | 10 · 11 · 37 | — |
@@ -610,7 +610,7 @@ Each card that runs plays 3 seeded full matches with copies stacked in seat 0's 
 | DDB-CON-CORE-060 | Water Bottle | Consumable | — | choice operation orderInspectedCards; inspect option upTo, reveal, bind |
 | DDB-CON-CORE-061 | Weighted Vest | Consumable | — | discard option prevalidateEquipment; repair option targetBinding, conditionScale, maximum, unbrokenOnly, equippedOnly, type, naturalWear |
 
-## Operations that never happened (45 cards)
+## Operations that never happened (44 cards)
 
 Read each: a circumstance that did not come up, an option the bot never chose, or a branch the engine never reaches (a bug).
 
@@ -648,7 +648,6 @@ Read each: a circumstance that did not come up, an option the bot never chose, o
 | DDB-WPN-CORE-013 | Staple-Remover Antlers | · removeStatus Stapled |
 | DDB-WPN-CORE-014 | Dojo Mop | onHit removeStatus Wet Floor, onHit draw |
 | DDB-WPN-CORE-019 | Paired Highlighters | onHit applyStatus Laminate, onHit exhaustSource, onHit discard |
-| DDB-WPN-CORE-027 | Inbox-Divider Gladius | afterResolve choice, afterResolve exhaustSource |
 | DDB-WPN-CORE-038 | Ribbon-Cutting Scissors | onAttackDeclared modifyAttackPower, onAttackDeclared exhaustSource, onAttackDeclared discard, onAttackDeclared removeStatus Rush Order |
 | DDB-CON-CORE-008 | Complimentary Fruit Cup | · draw |
 | DDB-CON-CORE-025 | Green Tea | · choice |

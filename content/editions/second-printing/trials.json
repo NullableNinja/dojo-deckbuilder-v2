@@ -4724,11 +4724,7 @@
    "plays": [
     14,
     12,
-    28
-   ],
-   "unexercised": [
-    "afterResolve choice",
-    "afterResolve exhaustSource"
+    26
    ]
   },
   {

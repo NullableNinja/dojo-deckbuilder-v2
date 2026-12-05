@@ -286,7 +286,7 @@ const WINDOWS = {
   onHit: (run) => hit(run),
   onBlock: (run) => (defending(run) && run.ctx.damage === 0 && Boolean(run.ctx.defenseCard)) || ownAttackBlocked(run),
   ownYellAfterOwnAttackBlocked: (run) => ownYell(run) && ownAttackBlocked(run),
-  ownYellAfterOwnKata: (run) => resolvedOwn(run, (card) => card.subtype === "Kata"),
+  ownYellAfterOwnKata: (run) => resolvedOwn(run, (card) => isType(card, "Kata")), // starter Katas included
   ownYellAfterOwnConsumableUsed: (run) => resolvedOwn(run, (card) => card.subtype === "Consumable"),
   ownYellAfterOwnPunch: (run) => attackResolved(run, (card) => card.tags?.includes("Punch")),
   ownYellAfterOwnAttack: (run) => attackResolved(run, () => true),
