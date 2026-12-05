@@ -115,7 +115,7 @@ export class SecondPrintingGame extends Game {
 
   /** Second Printing state, created on first use (the base constructor calls overridden methods before ours runs). */
   sp() {
-    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [], played: {}, hitSinceHide: {}, turnBound: {} };
+    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [], played: {}, hitSinceHide: {}, blockedSinceHide: {}, turnBound: {} };
   }
 
   get statusRules() { return this.data.secondPrinting.rules; }
@@ -200,6 +200,9 @@ export class SecondPrintingGame extends Game {
   hide(player) {
     super.hide(player);
     this.sp().hitSinceHide[player.id] = false;
+    this.sp().blockedSinceHide[player.id] = false;
+    // Effects that last "until Hide" end now, used or not.
+    this.sp().finite = (this.sp().finite ?? []).filter((entry) => !(entry.player === player.id && entry.expires === "thisHide"));
     // "Your next Attack this turn": a bonus no Attack used is gone at the end of the turn.
     const unused = this.sp().turnBound[player.id] ?? 0;
     if (unused) player.nextAttackPower = Math.max(0, player.nextAttackPower - unused);
@@ -287,11 +290,13 @@ export class SecondPrintingGame extends Game {
       // "If an Attack Hit this fighter since your last Hide": a strike that cost the defender HP.
       const landed = [...this.events].reverse().find((entry) => entry.type === "attack");
       if (landed && landed.damage > 0) this.sp().hitSinceHide[landed.defender] = true;
+      if (landed && landed.damage === 0 && landed.defense) this.sp().blockedSinceHide[landed.attacker] = true;
       // "Until you play a High Attack": an actual High Attack card play by that player lifts it.
       const zone = [...this.events].reverse().find((entry) => entry.type === "attack")?.zone;
       if (zone === "High" && !options.reversal) this.liftRestrictions(attacker.id, (entry) => entry.release === "ownActualHighAttackPlayedAfterRegistration");
       // Effects that wait for the strike ("after this strike") land now, in the order they were made.
       for (const effect of this.sp().attack.after.splice(0)) effect();
+      if (!options.reversal && attacker.id === this.activePlayer) this.afterOwnAttackResolves(attacker);
       if (deniedBefore && !options.reversal && attacker.id === this.activePlayer && focus(card) > 0) {
         const { reduction, events: denied } = printedFocusGain(this.sp().ledger, this.statusRules, attacker.id, focus(card), true);
         if (reduction) { attacker.focus = Math.max(0, attacker.focus - reduction); this.telemetry.focusGenerated -= reduction; this.spEmit(denied); }
@@ -301,6 +306,18 @@ export class SecondPrintingGame extends Game {
       this.sp().attack = previous;
       // Cards revealed and reserved for this combat are free again once it is over.
       if (!previous) this.sp().reserved = [];
+    }
+  }
+
+  /** "Until Hide, after one of your Attacks resolves in a different zone from your previous one": fire once, then end. */
+  afterOwnAttackResolves(attacker) {
+    const attacks = attacker.comboFacts?.turnAttacks ?? [];
+    if (attacks.length < 2 || attacks.at(-1).zone === attacks.at(-2).zone) return;
+    const due = (this.sp().finite ?? []).filter((entry) => entry.player === attacker.id && entry.event === "afterOwnAttackResolves");
+    this.sp().finite = this.sp().finite.filter((entry) => !due.includes(entry));
+    for (const entry of due) {
+      const outcome = runOps({ host: this.host(), actorId: attacker.id, sourceId: entry.sourceId, catalogId: entry.catalogId, ctx: { player: attacker, opponent: opponentSeat(this, attacker), attackCard: null }, actionKey: this.sp().action, trigger: "afterOwnAttackResolves" }, entry.ops);
+      if (!outcome.done) this.queueProgramChoice(outcome.continuation);
     }
   }
 
@@ -558,6 +575,9 @@ export class SecondPrintingGame extends Game {
       useLimit: (key) => { game.sp().usage[key] = (game.sp().usage[key] ?? 0) + 1; },
       cards: (id, zone) => seat(id)?.[zone] ?? [],
       attackedThisTurn: (id) => Boolean(seat(id)?.turnStats?.attacked),
+      /** How the strike just finished: its damage, and whether a played Defense Blocked it. */
+      strikeOutcome: () => { const event = [...game.events].reverse().find((entry) => entry.type === "attack"); return event ? { damage: event.damage, blocked: event.damage === 0 && Boolean(event.defense), zone: event.zone } : {}; },
+      blockedSinceOwnHide: (id) => Boolean(game.sp().blockedSinceHide[id]),
       afterStrike: (run, effect) => { if (game.sp().attack) game.sp().attack.after.push(effect); else effect(); },
       sourceInPlay: (run) => { const card = game.findInstance(seat(run.actorId), run.sourceId); return Boolean(card && (seat(run.actorId).equipment.includes(card) || seat(run.actorId).played.includes(card))); },
       discardSource: (run) => { const player = seat(run.actorId); const card = game.findInstance(player, run.sourceId); if (card) { player.equipment = player.equipment.filter((entry) => entry !== card); game.discardCard(player, card); } },
@@ -683,7 +703,7 @@ export class SecondPrintingGame extends Game {
         return false;
       },
       restrictActions: (run, options) => { game.sp().restrictions.push({ player: run.actorId, actions: [...options.actions], expires: options.expires, release: options.releaseEvent ?? null, source: run.catalogId }); },
-      registerFiniteEffect: (run, options, ops) => { game.sp().finite.push({ player: run.actorId, event: options.event, ops: structuredClone(ops), sourceId: run.sourceId, catalogId: run.catalogId }); },
+      registerFiniteEffect: (run, options, ops) => { game.sp().finite.push({ player: run.actorId, event: options.event, expires: options.expires, ops: structuredClone(ops), sourceId: run.sourceId, catalogId: run.catalogId }); },
       moveFromHand: (id, ids, destination) => {
         const player = seat(id);
         for (const instanceId of ids) {
@@ -700,9 +720,10 @@ export class SecondPrintingGame extends Game {
         const player = seat(run.actorId);
         const types = options.types ?? ["Weapon", "Defense Equipment"];
         const target = player.equipment.find((card) => types.includes(card.subtype) && game.sp().items[card.instanceId] && !game.sp().items[card.instanceId].broken);
-        if (!target) return;
+        if (!target) return undefined;
         const state = game.sp().items[target.instanceId];
         game.sp().items[target.instanceId] = Object.freeze({ ...state, condition: Math.min(options.cap ?? 100, state.condition + amount) });
+        return state.condition;
       },
     };
   }

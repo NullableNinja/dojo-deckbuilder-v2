@@ -709,3 +709,55 @@ test("Phase 4 wave 9: an Attack under Stapled that pays to change its zone is no
   assert.notEqual(game.pendingChoice?.kind, "sp-stapled", "no second staple question");
   assert.ok(sent !== false || game.pendingChoice, "the Attack goes ahead");
 });
+
+// ---------- Phase 4 wave 10: after-combat conditions, earlier Blocks, repairs, "until Hide" effects ----------
+
+test("Phase 4 wave 10: Severance Palm's after-combat draw is judged after combat (only when it was Blocked)", () => {
+  const run = (blocked) => {
+    const game = newGame(71);
+    const me = toYell(game);
+    me.hand.push(game.cardInstance(data.cards.find((card) => card.tags?.includes("Junk") || card.subtype === "Junk")));
+    const palm = give(game, me.id, "DDB-ATK-CORE-041");
+    const defender = game.players[1 - me.id];
+    const guard = blocked ? give(game, defender.id, palm.zone === "Low" ? "DDB-STA-CORE-010" : palm.zone === "Mid" ? "DDB-STA-CORE-006" : "DDB-STA-CORE-009") : null;
+    defender.hp = defender.maxHp;
+    const before = me.hand.length;
+    assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: palm.instanceId }));
+    answerAll(game, (pending) => pending.kind === "defense" ? guard?.instanceId ?? "pass" : pending.kind === "reversal" ? "pass" : pending.options.find((option) => /Sever/.test(option.label))?.id);
+    return { blocked: lastAttack(game).damage === 0, drew: me.hand.length - (before - 2) };
+  };
+  const hit = run(false), block = run(true);
+  assert.ok(!hit.blocked && hit.drew === 0, "a Hit draws nothing");
+  if (block.blocked) assert.equal(block.drew, 1, "Blocked: draw 1 after combat");
+});
+
+test("Phase 4 wave 10: a Block of my Attack is remembered until my Hide (Appeal Rejected reads it)", () => {
+  const game = newGame(72);
+  const me = toYell(game);
+  const defender = game.players[1 - me.id];
+  const guard = give(game, defender.id, "DDB-STA-CORE-009");
+  const jab = give(game, me.id, "DDB-STA-CORE-003");
+  attack(game, jab, { defense: guard.instanceId });
+  assert.equal(game.sp().blockedSinceHide[me.id], lastAttack(game).damage === 0 && Boolean(lastAttack(game).defense));
+  const power = (remembered) => { const g = newGame(74); const p = toYell(g); g.sp().blockedSinceHide[p.id] = remembered; attack(g, give(g, p.id, "DDB-ATK-PPR-004")); return lastAttack(g).attack; };
+  assert.equal(power(true) - power(false), 1, "+1 Attack Power after an earlier Block");
+  game.hide(me);
+  assert.equal(game.sp().blockedSinceHide[me.id], false);
+});
+
+test("Phase 4 wave 10: Syncopated Paper Jam fires once when an Attack follows one in another zone, and ends at the Hide", () => {
+  const game = newGame(73);
+  const me = toYell(game);
+  play(game, give(game, me.id, "DDB-KAT-CORE-008"));
+  assert.equal(game.sp().finite.filter((entry) => entry.player === me.id).length, 1, "registered");
+  attack(game, give(game, me.id, "DDB-STA-CORE-003"));
+  attack(game, give(game, me.id, "DDB-STA-CORE-003"));
+  assert.equal(game.sp().finite.filter((entry) => entry.player === me.id).length, 1, "same zone twice: still waiting");
+  const before = me.hand.length;
+  attack(game, give(game, me.id, "DDB-STA-CORE-004"));
+  assert.equal(game.sp().finite.filter((entry) => entry.player === me.id).length, 0, "a different zone: fired and ended");
+  assert.equal(me.hand.length - before, 3 - 1, "drew 3, discarded 1 (the Kick was given and played)");
+  play(game, give(game, me.id, "DDB-KAT-CORE-008"));
+  game.hide(me);
+  assert.equal(game.sp().finite.filter((entry) => entry.player === me.id).length, 0, "unused at the Hide: gone");
+});

@@ -34,6 +34,9 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   blocked this round, Stapled at the strike's zone, and the opponent's statuses before payment. Fixes: a choice that
   waits for its player keeps the strike's zone, damage and role; an Attack under Stapled that paid to change its zone
   is not asked about the staple a second time (it lost the Attack): 121 cards.
+  Wave 10 (2026-12-05): "after combat" draws judge their condition and limit once the strike is over, a Block of
+  your Attack remembered until your Hide, the condition a repair found, an HP cost that names itself, and "until
+  Hide, after your next Attack in a different zone from the previous one" (fires once, ends at the Hide): 126 cards.
   Every dealt card passes its trial.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock

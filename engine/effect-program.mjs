@@ -93,6 +93,8 @@ const CONDITION_FIELDS = {
   activeFighterHitSinceLastOwnHide: ["target", "physicalFighter", "positiveActualStrikeHPLoss"],
   playedPunchKickKataThisYell: [],
   statusRemovedByThisSource: ["value", "operator"],
+  targetBlockedEarlierAttackSinceOwnHide: [],
+  equipmentConditionBeforeRepair: ["operator", "amount"],
 };
 /** Fields a condition must carry exactly as printed (anything else is a different rule). */
 const CONDITION_EXACT = {
@@ -160,6 +162,10 @@ export function conditionsPass(run, conditions = []) {
       case "actualAttackCardsPlayedThisTurn": return compare(host.attacksThisTurn(run.actorId), condition);
       case "fighterHitSinceLastOwnHide": case "activeFighterHitSinceLastOwnHide": return host.hitSinceOwnHide(subject);
       // "If a token was removed": a removal earlier in this card's resolution took at least one stack.
+      // "If this fighter Blocked one of your earlier Attacks since your last Hide".
+      case "targetBlockedEarlierAttackSinceOwnHide": return run.host.blockedSinceOwnHide(run.actorId);
+      // "If its condition was at most N before repair": the condition the repair found.
+      case "equipmentConditionBeforeRepair": return run.bindings?.repairedFrom !== undefined && compare(run.bindings.repairedFrom, { operator: condition.operator, value: condition.amount });
       case "statusRemovedByThisSource": return compare(Object.values(run.bindings?.removed ?? {}).some((byStatus) => Object.values(byStatus).some((stacks) => stacks > 0)), condition);
       case "playedPunchKickKataThisYell": {
         const earlier = host.playedThisTurn(run.actorId, run.sourceId);
@@ -286,7 +292,9 @@ const RESTRICTION_RELEASE = new Set(["ownActualHighAttackPlayedAfterRegistration
 /** Where a selection from hand can send cards. */
 const SELECT_DESTINATIONS = new Set(["Destroyed", "deckTop", "deckBottom", "discard"]);
 /** Finite effects a card can register for later (registerFiniteEffect), by the event that fires them. */
-const FINITE_EVENTS = new Set(["afterNormalHideDraw"]);
+const FINITE_EVENTS = new Set(["afterNormalHideDraw", "afterOwnAttackResolves"]);
+/** The one condition an "after your Attack resolves" effect prints: the previous Attack this Yell, same fighter, other zone. */
+const PREVIOUS_ATTACK_OTHER_ZONE = JSON.stringify([{ kind: "previousAttackSameFighterDifferentZone", scope: "thisYell", includeEarlierPlays: true }]);
 /** Things a play may require to have happened earlier this Yell (requiredPlayConditions). */
 const PLAY_CONDITIONS = new Set(["completedActualAttackThisYell", "completedConsumableUseThisYell"]);
 const COST_FAILURES = new Set(["skipBranch", "rejectWithoutMutation"]);
@@ -342,7 +350,9 @@ const ACTION_RULES = {
   gainFocus: (op, reasons) => { const extra = only(op.options, ["printed"]); if (extra.length) reasons.push(`gainFocus option ${extra.join(", ")}`); if (!Number.isInteger(op.amount)) reasons.push("gainFocus amount"); if ((op.target ?? "self") !== "self") reasons.push(`gainFocus target ${op.target}`); },
   heal: (op, reasons) => { const extra = only(op.options, ["capAtMaxHP", "cappedAtMaxHP", "cannotRevive", "consciousOnly", "maxHP", "nativeEffect", "revive"]); if (op.options?.revive === true) reasons.push("heal revive"); if (extra.length) reasons.push(`heal option ${extra.join(", ")}`); if (!Number.isInteger(op.amount) || op.amount < 0) reasons.push("heal amount"); if ((op.target ?? "self") !== "self") reasons.push(`heal target ${op.target}`); },
   loseHP: (op, reasons) => {
-    const extra = only(op.options, ["damageClass", "damageKind", "bypassArmorGuardBarrier", "bypassProtection", "generatesMomentum", "noMomentum", "noHit", "noMomentumOrHit", "nativeEffect", "cost", "preventable"]);
+    // finishCommittedEffectBeforeKOReplacement: the effect finishes before any K.O. is handled (one fighter a side: it always does).
+    const extra = only(op.options, ["damageClass", "damageKind", "bypassArmorGuardBarrier", "bypassProtection", "generatesMomentum", "noMomentum", "noHit", "noMomentumOrHit", "nativeEffect", "cost", "preventable", "reason", "finishCommittedEffectBeforeKOReplacement"]);
+    if (op.options?.reason !== undefined && op.options.reason !== "cost") reasons.push(`loseHP reason ${op.options.reason}`);
     if (extra.length) reasons.push(`loseHP option ${extra.join(", ")}`);
     if (op.options?.preventable === true) reasons.push("loseHP preventable");
     if (!Number.isInteger(op.amount) || op.amount < 0) reasons.push("loseHP amount");
@@ -351,7 +361,9 @@ const ACTION_RULES = {
   discard: (op, reasons) => cardMove(op, reasons, "discard"),
   bottomDeck: (op, reasons) => cardMove(op, reasons, "bottomDeck"),
   destroyJunk: (op, reasons) => {
-    const extra = only(op.options, ["from", "fromIn", "excludeZones", "optional", "mandatory", "cost", "role", "failure"]);
+    // requireExact: exactly the printed count; rememberAs names the payment for the card's own text (nothing reads it).
+    const extra = only(op.options, ["from", "fromIn", "excludeZones", "optional", "mandatory", "cost", "role", "failure", "requireExact", "rememberAs"]);
+    if (op.options?.requireExact !== undefined && op.options.requireExact !== true) reasons.push("destroyJunk requireExact");
     if (extra.length) reasons.push(`destroyJunk option ${extra.join(", ")}`);
     if (op.options?.failure !== undefined && !COST_FAILURES.has(op.options.failure)) reasons.push(`destroyJunk failure ${op.options.failure}`);
     if (op.options?.excludeZones && op.options.excludeZones.some((zone) => !["Scrap", "Destroyed", "supply"].includes(zone))) reasons.push("destroyJunk excludeZones");
@@ -493,9 +505,10 @@ const ACTION_RULES = {
     if (op.options?.kind === "registerFiniteEffect") {
       const options = op.options;
       if (!FINITE_EVENTS.has(options.event)) { reasons.push(`registerFiniteEffect event ${options.event}`); return; }
-      const extra = only(options, ["kind", "event", "maxTriggers", "expires"]);
+      const extra = only(options, ["kind", "event", "maxTriggers", "expires", "conditions"]);
       if (extra.length) reasons.push(`registerFiniteEffect option ${extra.join(", ")}`);
-      if (options.maxTriggers !== 1 || options.expires !== "thisHideEnd") reasons.push("registerFiniteEffect timing");
+      const timing = options.event === "afterOwnAttackResolves" ? options.expires === "thisHide" && JSON.stringify(options.conditions) === PREVIOUS_ATTACK_OTHER_ZONE : options.expires === "thisHideEnd" && options.conditions === undefined;
+      if (options.maxTriggers !== 1 || !timing) reasons.push("registerFiniteEffect timing");
       return;
     }
     if (op.options?.operation === "returnDiscardToHand") {
@@ -858,6 +871,16 @@ function cardResolverStep(run, task, op) {
 function step(run, task, queue) {
   if (task.t === "spend") { spendLimit(run, task.op); return null; }
   const op = task.op;
+  // "Draw after combat" with a condition or a limit: both are judged once the strike is over (Blocked? Hit?).
+  if (task.t === "op" && !task.checked && op.duration === "afterCombat" && op.action === "draw" && run.ctx.attackCard && (op.conditions?.length || op.limit)) {
+    run.host.afterStrike(run, () => {
+      const later = { ...run, ctx: { ...run.ctx, ...run.host.strikeOutcome() } };
+      if (!conditionsPass(later, op.conditions) || !limitOpen(later, op)) return;
+      run.host.draw(run.actorId, op.amount ?? 1);
+      spendLimit(later, op);
+    });
+    return null;
+  }
   if (task.t === "op" && !task.checked) {
     // A conditional's conditions pick its branch; on any other operation they decide whether it happens at all.
     if (op.action === "conditional") task.branchPass = conditionsPass(run, op.conditions);
@@ -1110,7 +1133,7 @@ function step(run, task, queue) {
       host.settleLook(run.actorId, seen.map((card) => card.instanceId), taken, { destination: "splitTopBottom", top: [].concat(top) });
       break;
     }
-    case "repair": host.repair(run, amount, op.options ?? {}); break;
+    case "repair": { const before = host.repair(run, amount, op.options ?? {}); if (before !== undefined) run.bindings.repairedFrom = before; break; }
     default: throw new Error(`Unsupported action ${op.action}`);
   }
   if (task.t === "op" && op.limit) spendLimit(run, op);
