@@ -89,6 +89,8 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   Wave 25 (2026-12-05): Defenses that trade a normal allowance: Tempo for Guard "instead of its normal benefit" (never
   both), this round's Reversal for Barrier, and a zone stamp giving the next Defense in that zone +2 Guard (starter
   Defenses included): 197 cards.
+  Wave 26 (2026-12-05): riders for "your next Attack this Yell" (+1 first-strike power, Flow, +1 only if it changes
+  zone, any zone but this one), taken by the next Attack as it is declared and gone at the Hide: 201 cards.
   Every dealt card passes its trial.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock

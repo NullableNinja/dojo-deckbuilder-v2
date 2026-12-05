@@ -116,7 +116,7 @@ export class SecondPrintingGame extends Game {
 
   /** Second Printing state, created on first use (the base constructor calls overridden methods before ours runs). */
   sp() {
-    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [], played: {}, hitSinceHide: {}, blockedSinceHide: {}, turnBound: {}, declaredHand: {}, cleansed: {}, discounts: [], blockedAttacks: {}, blockingDefenses: {}, playBonus: {}, deferred: [], guardStamps: [] };
+    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [], played: {}, hitSinceHide: {}, blockedSinceHide: {}, turnBound: {}, declaredHand: {}, cleansed: {}, discounts: [], blockedAttacks: {}, blockingDefenses: {}, playBonus: {}, deferred: [], guardStamps: [], riders: [] };
   }
 
   get statusRules() { return this.data.secondPrinting.rules; }
@@ -236,6 +236,8 @@ export class SecondPrintingGame extends Game {
   hide(player) {
     super.hide(player);
     this.sp().hitSinceHide[player.id] = false;
+    // "Your next Attack this Yell": unused riders end with the turn.
+    this.sp().riders = this.sp().riders.filter((rider) => rider.player !== player.id);
     // A strike that never resolved (cancelled) pays nothing: its held effects end with the turn.
     this.sp().deferred = this.sp().deferred.filter((entry) => entry.player !== player.id);
     this.sp().blockedSinceHide[player.id] = false;
@@ -304,8 +306,29 @@ export class SecondPrintingGame extends Game {
     // "Immediately after declaration": the hand without the Attack, as it is declared.
     this.sp().declaredHand[attacker.id] = attacker.hand.filter((entry) => entry !== card).length;
     const offer = reversal ? null : this.declarationOffers(attacker, defender, card, zone)[0];
+    if (!offer && !reversal) this.takeRiders(attacker, card, zone);
     if (offer) return this.offerChoice({ kind: "sp-declare-use", playerId: attacker.id, prompt: `As you declare: use ${offer.name}?`, itemId: offer.instanceId, args: { defenderId: defender.id, cardId: card.instanceId, zone, strike }, options: [{ id: "use", label: `Use ${offer.name}` }, { id: "skip", label: "Not now" }] });
     return super.declareAttack(attacker, defender, card, zone, reversal, strike);
+  }
+
+  /** The riders the player set up for "your next Attack this Yell" are taken by this Attack (a different card), as declared. */
+  takeRiders(attacker, card, zone) {
+    const riders = this.sp().riders.filter((rider) => rider.player === attacker.id && rider.sourceId !== card.instanceId);
+    if (!riders.length) return;
+    this.sp().riders = this.sp().riders.filter((rider) => !riders.includes(rider));
+    for (const rider of riders) {
+      if (rider.power && rider.unlessZone !== zone) attacker.nextAttackPower += rider.power;
+      if (rider.flow) attacker.nextAttackFlow = true;
+    }
+  }
+
+  /** "Your next Attack this Yell may use any zone except this one": the zones it adds to the next Attack's choices. */
+  attackZoneOptions(player, card, flags = {}) {
+    const options = super.attackZoneOptions(player, card, flags);
+    const rider = this.sp().riders.find((entry) => entry.player === player.id && entry.exceptZone !== undefined && entry.sourceId !== card?.instanceId);
+    if (!rider || flags.reversal) return options;
+    const extra = ["High", "Mid", "Low"].filter((zone) => zone !== rider.exceptZone && !options.some((option) => option.zone === zone)).map((zone) => ({ zone, grant: "sp.zonePermission" }));
+    return [...options, ...extra];
   }
 
   declarationOffers(attacker, defender, card, zone) {
@@ -872,6 +895,7 @@ export class SecondPrintingGame extends Game {
         }
       },
       equipment: (id) => seat(id)?.equipment ?? [],
+      addNextAttackRider: (run, rider) => { game.sp().riders.push({ player: run.actorId, sourceId: run.sourceId, ...rider }); },
       /** Spend Tempo for Guard "instead of its normal benefit": when the normal benefit applies anyway (faster, Tempo
        * unspent), only the difference is added; otherwise the Tempo is spent here. Returns the Guard to add. */
       spendTempoForGuard: (run, guard) => {

@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 197,
-    "blocked": 392,
+    "runs": 201,
+    "blocked": 388,
     "unprogrammed": 16,
     "locked": 41
   },
   "byType": {
     "Attack": {
       "total": 87,
-      "runs": 42,
-      "blocked": 45,
+      "runs": 46,
+      "blocked": 41,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -245,10 +245,6 @@
       "cardsBlocked": 6
     },
     {
-      "piece": "duration nextAttackThisYell",
-      "cardsBlocked": 5
-    },
-    {
       "piece": "choice operation moveCards",
       "cardsBlocked": 5
     },
@@ -286,6 +282,10 @@
     },
     {
       "piece": "limit shared by boss+catalogId",
+      "cardsBlocked": 4
+    },
+    {
+      "piece": "inspect option origin, handler, select, rest",
       "cardsBlocked": 4
     }
   ],
@@ -2110,11 +2110,8 @@
       "catalogId": "DDB-ATK-CORE-007",
       "name": "Swivel-Chair Side Kick",
       "type": "Attack",
-      "status": "blocked",
-      "blockers": [
-        "duration nextAttackThisYell",
-        "resolver nextAttackDifferentZoneSameTarget"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
@@ -2568,11 +2565,8 @@
       "catalogId": "DDB-ATK-CORE-024",
       "name": "Revolving-Door Crescent",
       "type": "Attack",
-      "status": "blocked",
-      "blockers": [
-        "duration nextAttackThisYell",
-        "resolver nextAttackZonePermission"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -3085,11 +3079,8 @@
       "catalogId": "DDB-ATK-CORE-043",
       "name": "Punch-Clock Uppercut",
       "type": "Attack",
-      "status": "blocked",
-      "blockers": [
-        "duration nextAttackThisYell",
-        "resolver nextActualAttackBonus"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -4028,11 +4019,8 @@
       "catalogId": "DDB-ATK-PPR-006",
       "name": "Slip Sweep",
       "type": "Attack",
-      "status": "blocked",
-      "blockers": [
-        "duration nextAttackThisYell",
-        "resolver nextActualAttackFlow"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"

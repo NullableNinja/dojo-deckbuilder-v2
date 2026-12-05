@@ -1336,3 +1336,35 @@ test("Phase 4 wave 25: Last-Bus Sidestep's Tempo trade totals +2 Guard, never th
   assert.equal(extra + normal, 2, "+2 in all, instead of the normal benefit");
   if (!normal) assert.equal(defender.tempo, false, "spent here when the normal benefit would not apply");
 });
+
+// ---------- Phase 4 wave 26: riders for "your next Attack this Yell" ----------
+
+test("Phase 4 wave 26: Punch-Clock's +1 rides on the next Attack; Swivel-Chair's only if that Attack changes zone", () => {
+  const second = (firstId, secondId) => {
+    const game = newGame(251);
+    const me = toYell(game);
+    attack(game, give(game, me.id, firstId));
+    const base = newGame(251);
+    const other = toYell(base);
+    attack(base, give(base, other.id, "DDB-STA-CORE-003"));
+    attack(game, give(game, me.id, secondId));
+    attack(base, give(base, other.id, secondId));
+    return lastAttack(game).attack - lastAttack(base).attack;
+  };
+  assert.equal(second("DDB-ATK-CORE-043", "DDB-STA-CORE-003"), 1, "+1 on the next Attack");
+  assert.equal(second("DDB-ATK-CORE-007", "DDB-STA-CORE-003"), 1, "a High Jab after the Low kick: +1");
+  assert.equal(second("DDB-ATK-CORE-007", "DDB-STA-CORE-004"), 0, "a Low Shin Kick after the Low kick: lost");
+});
+
+test("Phase 4 wave 26: Revolving-Door Crescent lets the next Attack use any zone except the one it used", () => {
+  const game = newGame(252);
+  const me = toYell(game);
+  const crescent = give(game, me.id, "DDB-ATK-CORE-024");
+  assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: crescent.instanceId }));
+  answerAll(game, (pending) => pending.kind === "attack-zone" ? "Mid" : pending.kind === "defense" ? "pass" : undefined);
+  const used = lastAttack(game).zone;
+  const jab = give(game, me.id, "DDB-STA-CORE-003");
+  const zones = game.attackZoneOptions(me, jab).map((option) => option.zone);
+  assert.ok(!zones.includes(used) || jab.zone === used, "not the zone just used (unless the Jab prints it)");
+  assert.ok(zones.length >= 2, "other zones open");
+});

@@ -175,6 +175,19 @@ const COMPOSITIONS = {
   // before your next Initiate gets +2 Guard, then clears it."
   chooseDeniedOrGuardStamp: (op, o) => exactly(o, { denied: { target: "opponent", amount: 1 }, guardStamp: { zone: "currentStrikeZone", guard: 2, expires: "nextInitiate", nextDefenseOnly: true } }) && op.trigger === "onBlock"
     && choose(op, [{ label: "Deny the attacker", effects: [{ action: "applyStatus", target: "opponent", status: "Denied", amount: o.denied.amount }] }, { label: `Stamp this zone: +${o.guardStamp.guard} Guard on your next Defense there`, effects: [{ action: "choice", target: "self", options: { operation: "guardStamp", guard: o.guardStamp.guard } }] }]),
+  // "Your next Attack play this Yell gets +1 first-strike Attack Power" (a rider the next Attack takes, whatever it is).
+  nextActualAttackBonus: (op, o) => op.action === "modifyAttackPower" && op.duration === "nextAttackThisYell" && exactly(o, { firstStrikeOnly: true, excludeSource: true, consumeOnAnyNextAttack: true })
+    && { trigger: op.trigger, action: "choice", target: "self", ...(op.limit ? { limit: op.limit } : {}), ...(op.conditions ? { conditions: op.conditions } : {}), options: { operation: "nextAttackRider", power: op.amount } },
+  // "... to give your next Attack this Yell Flow."
+  nextActualAttackFlow: (op, o) => op.action === "grantFlow" && op.duration === "nextAttackThisYell" && exactly(o, { normalSharedFlowLimit: true, consumeOnAnyNextAttack: true, playerCatalogUnique: true })
+    && { trigger: op.trigger, action: "choice", target: "self", options: { operation: "nextAttackRider", flow: true } },
+  // "Your next Attack this Yell gets +1 first-strike Attack Power if it targets this fighter in a different zone;
+  // otherwise the bonus is lost."
+  nextAttackDifferentZoneSameTarget: (op, o) => op.action === "modifyAttackPower" && op.duration === "nextAttackThisYell" && exactly(o, { firstStrikeOnly: true, sourceZone: o.sourceZone, consumeOnAnyNextAttack: true }) && ["High", "Mid", "Low"].includes(o.sourceZone)
+    && { trigger: op.trigger, action: "choice", target: "self", ...(op.limit ? { limit: op.limit } : {}), options: { operation: "nextAttackRider", power: op.amount, unlessZone: o.sourceZone } },
+  // "Your next Attack this Yell may use any zone except this one."
+  nextAttackZonePermission: (op, o) => op.action === "chooseZone" && op.duration === "nextAttackThisYell" && exactly(o, { excludeSourceDeclaredZone: true, consumeOnAnyNextAttack: true })
+    && { trigger: op.trigger, action: "choice", target: "self", ...(op.limit ? { limit: op.limit } : {}), options: { operation: "nextAttackRider", anyZoneExceptThis: true } },
   // Handlers (options.handler) are read the same way.
   // "Remove Stapled or 1 Paper Cut from your fighter. If a token or stack was actually removed, ..." (the follow-up rides
   // on the option that removed something).

@@ -608,6 +608,7 @@ const ACTION_RULES = {
       for (const mode of modes) for (const effect of mode.effects ?? []) inspectOp(effect, reasons);
       return;
     }
+    if (op.options?.operation === "nextAttackRider") { if (only(op.options, ["operation", "power", "flow", "unlessZone", "anyZoneExceptThis"]).length) reasons.push("nextAttackRider shape"); return; }
     if (op.options?.kind === "spendTempoForGuard") { if (only(op.options, ["kind", "guard"]).length || !Number.isInteger(op.options.guard)) reasons.push("spendTempoForGuard shape"); return; }
     if (op.options?.operation === "spendReversal") { if (only(op.options, ["operation"]).length) reasons.push("spendReversal shape"); return; }
     if (op.options?.operation === "guardStamp") { if (only(op.options, ["operation", "guard"]).length || !Number.isInteger(op.options.guard)) reasons.push("guardStamp shape"); return; }
@@ -1114,6 +1115,12 @@ function step(run, task, queue) {
         // "You may pay X to Y": the cost is asked with "none" allowed, and Y follows only when it is paid.
         const cost = op.options.cost;
         after([{ t: "op", op: { ...cost, options: { ...cost.options, optional: true }, then: [...[].concat(cost.then ?? []), ...[].concat(op.then ?? [])] } }]);
+        break;
+      }
+      // A rider the player's next Attack this Yell takes as it is declared (consumed by that Attack whatever it is).
+      if (op.options?.operation === "nextAttackRider") {
+        const options = op.options;
+        host.addNextAttackRider(run, { power: options.power ?? 0, flow: Boolean(options.flow), unlessZone: options.unlessZone ?? null, exceptZone: options.anyZoneExceptThis ? run.ctx.zone ?? null : undefined });
         break;
       }
       if (op.options?.kind === "spendTempoForGuard") {
