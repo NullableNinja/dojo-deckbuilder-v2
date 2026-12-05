@@ -299,6 +299,12 @@ export class SecondPrintingGame extends Game {
       // Effects that wait for the strike ("after this strike") land now, in the order they were made.
       for (const effect of this.sp().attack.after.splice(0)) effect();
       if (!options.reversal && attacker.id === this.activePlayer) this.afterOwnAttackResolves(attacker);
+      // "After this resolves" on the played Defense: the core runs it for the Attack only, so it runs here, once.
+      const defenseCard = result?.defense;
+      if (defenseCard && this.program(defenseCard)?.some((op) => op.trigger === "afterResolve")) {
+        this.applyCardEffects(defender, defenseCard, "afterResolve", { opponent: attacker, attackCard: card, defenseCard, damage: result.damage, zone: landed?.zone ?? null, role: "defender", blocked: result.damage === 0 });
+        for (const effect of this.sp().attack.after.splice(0)) effect();
+      }
       if (deniedBefore && !options.reversal && attacker.id === this.activePlayer && focus(card) > 0) {
         const { reduction, events: denied } = printedFocusGain(this.sp().ledger, this.statusRules, attacker.id, focus(card), true);
         if (reduction) { attacker.focus = Math.max(0, attacker.focus - reduction); this.telemetry.focusGenerated -= reduction; this.spEmit(denied); }

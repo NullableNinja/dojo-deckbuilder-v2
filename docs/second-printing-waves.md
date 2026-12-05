@@ -42,7 +42,9 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   optional Junk discard to draw, shed Stapled or Wet Floor for Guard, reveal for Guard, choose Guard or Barrier,
   return from the discard, close the Attack window, Focus by the target's Equipment count, and more). Each matches
   only its exact published shape; anything else keeps blocking. Fix: an item that breaks from wear withdraws a
-  "Use it?" offer it could no longer pay for: 143 cards.
+  "Use it?" offer it could no longer pay for; a played Defense's "after this resolves" now runs (the core runs it
+  for the Attack only, so Internal-Mail Block was dealt but did nothing; every running card's trigger was audited
+  against the moments the game fires): 143 cards.
   Every dealt card passes its trial.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock

@@ -810,3 +810,20 @@ test("Phase 4 wave 11: Partition Side Kick gives 2 Barrier and shuts further Att
   assert.ok(!game.getLegalActions(me.id).some((action) => action.type === "play-attack" && action.cardId === jab.instanceId), "no more Attacks this Yell");
   assert.equal(game.statusStacks(me, "Barrier"), 2);
 });
+
+test("Phase 4 wave 11: a Defense's 'after this resolves' runs (Internal-Mail Block takes back another Defense)", () => {
+  const game = newGame(83);
+  const me = toYell(game);
+  const defender = game.players[1 - me.id];
+  const mail = give(game, defender.id, "DDB-DEF-CORE-021");
+  const spare = give(game, defender.id, "DDB-STA-CORE-003");
+  const filed = game.cardInstance(data.byId.get("DDB-STA-CORE-009"));
+  defender.discard.push(filed);
+  const jab = give(game, me.id, mail.zone === "Low" ? "DDB-STA-CORE-004" : mail.zone === "Mid" ? "DDB-STA-CORE-002" : "DDB-STA-CORE-003");
+  assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: jab.instanceId }));
+  answerAll(game, (pending) => pending.kind === "defense" ? mail.instanceId : pending.kind === "reversal" ? "pass"
+    : pending.options.find((option) => /take back/i.test(option.label))?.id ?? (pending.options.some((option) => option.id === spare.instanceId) ? spare.instanceId : pending.options.some((option) => option.id === filed.instanceId) ? filed.instanceId : undefined));
+  assert.ok(!defender.hand.includes(spare), "the Attack was discarded");
+  assert.ok(defender.hand.includes(filed), "the other Defense came back");
+  assert.ok(!defender.hand.includes(mail), "never Internal-Mail Block itself");
+});

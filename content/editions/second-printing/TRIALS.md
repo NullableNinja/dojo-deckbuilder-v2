@@ -40,7 +40,7 @@ Each card that runs plays 3 seeded full matches with copies stacked in seat 0's 
 | DDB-ATK-PPR-001 | Toaster Uppercut | Attack | 6 · 6 · 10 | — |
 | DDB-ATK-PPR-002 | Cold Storage Kick | Attack | 8 · 10 · 12 | — |
 | DDB-ATK-PPR-003 | Laminate Ripper | Attack | 8 · 9 · 16 | — |
-| DDB-ATK-PPR-004 | Appeal Rejected | Attack | 8 · 10 · 18 | — |
+| DDB-ATK-PPR-004 | Appeal Rejected | Attack | 8 · 11 · 18 | — |
 | DDB-ATK-PPR-005 | Sharp Memo | Attack | 9 · 12 · 14 | — |
 | DDB-ATK-PPR-008 | Overnight Delivery Kick | Attack | 8 · 8 · 13 | — |
 | DDB-ATK-PPR-009 | Crumple Zone | Attack | 9 · 13 · 19 | — |
@@ -59,7 +59,7 @@ Each card that runs plays 3 seeded full matches with copies stacked in seat 0's 
 | DDB-DEF-CORE-012 | Two-Forearm Filing | Defense | 6 · 8 · 12 | — |
 | DDB-DEF-CORE-013 | Desk-Sweep Down Block | Defense | 5 · 5 · 24 | — |
 | DDB-DEF-CORE-019 | Duplicate-Receipt Parry | Defense | 5 · 9 · 25 | — |
-| DDB-DEF-CORE-021 | Internal-Mail Block | Defense | 6 · 7 · 12 | — |
+| DDB-DEF-CORE-021 | Internal-Mail Block | Defense | 10 · 8 · 15 | — |
 | DDB-DEF-CORE-023 | Kick-Jam Doorstop | Defense | 5 · 6 · 21 | — |
 | DDB-DEF-CORE-027 | Lunch-Tray Lid | Defense | 11 · 13 · 17 | — |
 | DDB-DEF-CORE-029 | Office-Chair Rollaway | Defense | 12 · 11 · 28 | — |
@@ -71,7 +71,7 @@ Each card that runs plays 3 seeded full matches with copies stacked in seat 0's 
 | DDB-DEF-CORE-042 | Out-of-Office Slip | Defense | 6 · 10 · 21 | — |
 | DDB-DEF-CORE-044 | Step-Back Revision | Defense | 17 · 14 · 25 | — |
 | DDB-DEF-CORE-047 | Stand-Up Reassessment | Defense | 5 · 7 · 26 | — |
-| DDB-DEF-PPR-001 | Pinning Stance | Defense | 15 · 16 · 40 | — |
+| DDB-DEF-PPR-001 | Pinning Stance | Defense | 15 · 19 · 40 | — |
 | DDB-DEF-PPR-002 | File in Triplicate | Defense | 15 · 19 · 33 | — |
 | DDB-DEQ-CORE-008 | Chest Protector | Armor | 8 · 11 · 16 | — |
 | DDB-DEQ-CORE-031 | Padded Gi | Armor | 14 · 10 · 20 | — |
@@ -79,7 +79,7 @@ Each card that runs plays 3 seeded full matches with copies stacked in seat 0's 
 | DDB-KAT-CORE-004 | Capital Expenditure Hearing | Kata | 11 · 15 · 26 | — |
 | DDB-KAT-CORE-005 | Lunchbox Breathing | Kata | 16 · 11 · 33 | — |
 | DDB-KAT-CORE-006 | Water-Cooler Sidestep | Kata | 11 · 19 · 34 | — |
-| DDB-KAT-CORE-008 | Syncopated Paper Jam | Kata | 14 · 15 · 35 | — |
+| DDB-KAT-CORE-008 | Syncopated Paper Jam | Kata | 14 · 20 · 35 | — |
 | DDB-KAT-CORE-014 | Emergency Oxygen Circular | Kata | 11 · 12 · 27 | — |
 | DDB-KAT-CORE-015 | Upwardly Mobile Swallow | Kata | 9 · 7 · 15 | — |
 | DDB-KAT-CORE-018 | Exhibit A: Excellent Posture | Kata | 1 · 2 · 13 | — |
