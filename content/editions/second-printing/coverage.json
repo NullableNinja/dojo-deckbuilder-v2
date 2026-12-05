@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 143,
-    "blocked": 446,
+    "runs": 148,
+    "blocked": 441,
     "unprogrammed": 16,
     "locked": 41
   },
@@ -65,8 +65,8 @@
     },
     "Consumable": {
       "total": 71,
-      "runs": 34,
-      "blocked": 37,
+      "runs": 38,
+      "blocked": 33,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -93,8 +93,8 @@
     },
     "Kata": {
       "total": 70,
-      "runs": 28,
-      "blocked": 42,
+      "runs": 29,
+      "blocked": 41,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -12882,11 +12882,8 @@
       "catalogId": "DDB-KAT-CORE-036",
       "name": "Mall Demonstration Waiver",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "choice kind revealHand",
-        "condition snapshotContainsTypes"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
@@ -18761,7 +18758,6 @@
       "type": "Weapon",
       "status": "blocked",
       "blockers": [
-        "condition statusActuallyRemoved",
         "handler paperfu.removeStatusAndRemember",
         "inspect option origin, handler, select, rest"
       ],
@@ -19322,11 +19318,8 @@
       "catalogId": "DDB-CON-CORE-014",
       "name": "Emergency Burrito",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "condition canNewlyApplyStatus",
-        "conditional option playRequirement"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -20157,8 +20150,7 @@
       "status": "blocked",
       "blockers": [
         "choice shape",
-        "condition chosenMode",
-        "condition statusActuallyRemoved"
+        "condition chosenMode"
       ],
       "needs": {
         "triggers": [
@@ -20258,11 +20250,8 @@
       "catalogId": "DDB-CON-CORE-047",
       "name": "Seaweed Wrap",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "condition statusActuallyRemoved",
-        "removeStatus option bindRemovedCount"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -20514,11 +20503,8 @@
       "catalogId": "DDB-CON-CORE-056",
       "name": "Tiger Balm",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "choice operation chooseMode",
-        "condition removedStackCount"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -20617,9 +20603,7 @@
       "status": "blocked",
       "blockers": [
         "choice operation orderInspectedCards",
-        "condition statusActuallyRemoved",
-        "inspect option upTo, reveal, bind",
-        "removeStatus option bindRemovedCount"
+        "inspect option upTo, reveal, bind"
       ],
       "needs": {
         "triggers": [
@@ -20681,11 +20665,8 @@
       "catalogId": "DDB-CON-CORE-062",
       "name": "Pocket Yoyo",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "condition statusActuallyRemoved",
-        "removeStatus option bindRemovedCount"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",

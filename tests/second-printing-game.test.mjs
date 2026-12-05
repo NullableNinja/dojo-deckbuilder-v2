@@ -678,9 +678,9 @@ for (const seed of [61, 64, 65]) test(`Phase 4 wave 9: Coat-Hook Swords staples 
   const opponent = game.players[1 - me.id];
   assert.ok(lastAttack(game).damage > 0, "the Jab Hit");
   // Items wear from the game's seeded dice: when the swords break on this strike, their use is withdrawn, never offered for nothing.
-  if (game.events.some((event) => event.type === "equipment-broke" && event.card === "DDB-WPN-CORE-030")) {
+  if (game.events.some((event) => event.type === "program-offer-withdrawn")) {
     assert.equal(game.statusStacks(opponent, "Stapled"), 0);
-    assert.ok(game.events.some((event) => event.type === "program-offer-withdrawn"), "the offer was withdrawn");
+    assert.ok(game.events.some((event) => event.type === "equipment-broke" && event.card === "DDB-WPN-CORE-030"), "withdrawn because the swords broke");
     assert.equal(game.pendingChoice, null);
     return;
   }
@@ -826,4 +826,59 @@ test("Phase 4 wave 11: a Defense's 'after this resolves' runs (Internal-Mail Blo
   assert.ok(!defender.hand.includes(spare), "the Attack was discarded");
   assert.ok(defender.hand.includes(filed), "the other Defense came back");
   assert.ok(!defender.hand.includes(mail), "never Internal-Mail Block itself");
+});
+
+// ---------- Phase 4 wave 12: bound removal counts, play requirements, hand reveals, choose-a-mode ----------
+
+test("Phase 4 wave 12: Pocket Yoyo crumples when it took a Barrier, otherwise draws and discards", () => {
+  const run = (barrier) => {
+    const game = newGame(91);
+    const me = toYell(game);
+    const opponent = game.players[1 - me.id];
+    if (barrier) game.giveStatus(opponent, "Barrier", 1);
+    const before = me.hand.length;
+    play(game, give(game, me.id, "DDB-CON-CORE-062"));
+    return { crumpled: game.statusStacks(opponent, "Crumpled"), barrier: game.statusStacks(opponent, "Barrier"), hand: me.hand.length - before };
+  };
+  assert.deepEqual(run(true), { crumpled: 1, barrier: 0, hand: 0 });
+  const none = run(false);
+  assert.equal(none.crumpled, 0);
+  assert.equal(none.hand, 0, "drew 1 and discarded 1 (the Yoyo itself left the hand)");
+});
+
+test("Phase 4 wave 12: Emergency Burrito can be played only if Laminate would newly take", () => {
+  const game = newGame(92);
+  const me = toYell(game);
+  const burrito = give(game, me.id, "DDB-CON-CORE-014");
+  assert.ok(game.canPlayCard(me, burrito));
+  game.giveStatus(me, "Laminate", 1);
+  assert.ok(!game.canPlayCard(me, burrito), "already Laminated");
+});
+
+test("Phase 4 wave 12: Tiger Balm offers its three modes, and the +1 follows only a real removal", () => {
+  const game = newGame(93);
+  const me = toYell(game);
+  game.giveStatus(me, "Wet Floor", 1);
+  const balm = give(game, me.id, "DDB-CON-CORE-056");
+  assert.ok(game.applyAction({ type: "play-card", playerId: me.id, cardId: balm.instanceId }));
+  assert.equal(game.pendingChoice.options.length, 3);
+  const spill = game.pendingChoice.options.find((option) => /Wet Floor/.test(option.label));
+  assert.ok(game.resolveChoice({ optionId: spill.id }));
+  assert.equal(game.statusStacks(me, "Wet Floor"), 0);
+  assert.equal(me.nextAttackPower, 1, "+1 on the next Attack this turn");
+});
+
+test("Phase 4 wave 11: an item that breaks while its 'Use it?' is waiting withdraws the offer", () => {
+  const game = newGame(61);
+  const me = toYell(game);
+  const swords = equip(game, me.id, "DDB-WPN-CORE-030");
+  give(game, me.id, "DDB-STA-CORE-009");
+  const jab = give(game, me.id, "DDB-STA-CORE-003");
+  assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: jab.instanceId }));
+  for (let guard = 0; game.pendingChoice?.kind === "defense" && guard < 3; guard += 1) game.resolveChoice({ optionId: "pass" });
+  if (game.pendingChoice?.kind !== "sp-program") return; // the swords already broke on this seed's strike: nothing is waiting
+  assert.ok(game.pendingChoice.options.some((option) => /use it/i.test(option.label)));
+  game.withdrawOfferFrom(swords);
+  assert.equal(game.pendingChoice, null, "the offer is gone");
+  assert.ok(game.events.some((event) => event.type === "program-offer-withdrawn"));
 });

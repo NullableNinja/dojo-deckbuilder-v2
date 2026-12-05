@@ -707,6 +707,7 @@ export class SecondPrintingGame extends Game {
         }
       },
       equipment: (id) => seat(id)?.equipment ?? [],
+      revealHand: (run, ids) => game.emit({ type: "cards-revealed", player: run.actorId, cards: ids.map((id) => game.cardByInstance(run.actorId, id)?.catalogId ?? id), source: run.catalogId }),
       attackFacts: (id) => seat(id)?.comboFacts?.turnAttacks ?? [],
       blocksThisRound: (id) => seat(id)?.comboFacts?.roundBlocks ?? [],
       /** Whether applying a status now would take (Laminate's reapplication lock refuses it). */

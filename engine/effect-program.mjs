@@ -97,6 +97,10 @@ const CONDITION_FIELDS = {
   statusRemovedByThisSource: ["value", "operator"],
   targetBlockedEarlierAttackSinceOwnHide: [],
   equipmentConditionBeforeRepair: ["operator", "amount"],
+  statusActuallyRemoved: ["target", "status", "value"],
+  removedStackCount: ["value", "operator", "amount"],
+  canNewlyApplyStatus: ["target", "status", "respectReapplicationLock"],
+  snapshotContainsTypes: ["binding", "types"],
   // Written by the compositions (engine/effect-compositions.mjs), never printed directly.
   equipmentCount: ["target", "operator", "value"],
   handLacksType: ["value"],
@@ -107,7 +111,7 @@ const CONDITION_EXACT = {
   currentHPAtMostHalfMax: { compare: "2*currentHP<=maxHP" },
   activeFighterHitSinceLastOwnHide: { physicalFighter: true, positiveActualStrikeHPLoss: true },
 };
-const OPERATORS = new Set([undefined, "==", "eq", "!=", "neq", ">=", "gte", "<=", ">", "<"]);
+const OPERATORS = new Set([undefined, "==", "eq", "!=", "neq", ">=", "gte", "<=", ">", "gt", "<"]);
 
 function inspectCondition(condition, reasons) {
   const fields = CONDITION_FIELDS[condition?.kind];
@@ -125,7 +129,7 @@ function compare(actual, condition, fallback = true) {
     case "!=": case "neq": return actual !== expected;
     case ">=": case "gte": return actual >= expected;
     case "<=": return actual <= expected;
-    case ">": return actual > expected;
+    case ">": case "gt": return actual > expected;
     case "<": return actual < expected;
     default: return actual === expected;
   }
@@ -175,6 +179,12 @@ export function conditionsPass(run, conditions = []) {
       case "equipmentCount": return compare(host.equipment(subject).filter((card) => ["Weapon", "Armor", "Gear"].some((type) => isType(card, type))).length, condition);
       case "handLacksType": return !host.cards(run.actorId, "hand").some((card) => card.instanceId !== run.sourceId && isType(card, condition.value));
       case "discardHasType": return host.cards(run.actorId, "discard").some((card) => (!condition.otherThanSource || card.instanceId !== run.sourceId) && isType(card, condition.value));
+      // "If a stack was removed": the count a removal bound under that name.
+      case "statusActuallyRemoved": return (run.bindings?.removedCounts?.[condition.value] ?? 0) > 0;
+      case "removedStackCount": return compare(run.bindings?.removedCounts?.[condition.value] ?? 0, { operator: condition.operator, value: condition.amount });
+      // "Play only if X can be newly applied": none on the fighter now, and nothing (Laminate's lock) would refuse it.
+      case "canNewlyApplyStatus": return host.statusStacks(subject, condition.status) === 0 && host.statusApplicable(subject, condition.status);
+      case "snapshotContainsTypes": return (condition.types ?? []).every((type) => (run.bindings?.snapshots?.[condition.binding] ?? []).some((card) => isType(card, type)));
       case "statusRemovedByThisSource": return compare(Object.values(run.bindings?.removed ?? {}).some((byStatus) => Object.values(byStatus).some((stacks) => stacks > 0)), condition);
       case "playedPunchKickKataThisYell": {
         const earlier = host.playedThisTurn(run.actorId, run.sourceId);
@@ -350,7 +360,7 @@ const ACTION_RULES = {
   },
   removeStatus: (op, reasons) => {
     // preserveRemainingCounter: the stacks left keep their timer (the ledger never resets it on a removal).
-    const extra = only(op.options, ["requireExact", "explicitRemovalNoTearBonus", "noTearBonus", "explicitRemoval", "noTearDamage", "upTo", "cancelPendingDraw", "preserveRemainingCounter", "cost"]);
+    const extra = only(op.options, ["requireExact", "explicitRemovalNoTearBonus", "noTearBonus", "explicitRemoval", "noTearDamage", "upTo", "cancelPendingDraw", "preserveRemainingCounter", "cost", "bindRemovedCount"]);
     if (extra.length) reasons.push(`removeStatus option ${extra.join(", ")}`);
     if (op.amount !== "all" && (!Number.isInteger(op.amount) || op.amount < 1)) reasons.push("removeStatus amount");
     if (!FIGHTER_TARGETS.has(op.target ?? "self")) reasons.push(`removeStatus target ${op.target}`);
@@ -535,6 +545,16 @@ const ACTION_RULES = {
       inspectOp(op.options.cost, reasons, { cost: true });
       return;
     }
+    if (op.options?.kind === "revealHand") {
+      if (only(op.options, ["kind", "bindSnapshot"]).length || typeof op.options.bindSnapshot !== "string") reasons.push("revealHand shape");
+      return;
+    }
+    if (op.options?.operation === "chooseMode") {
+      const modes = op.options.modes;
+      if (only(op.options, ["operation", "modes"]).length || !Array.isArray(modes) || modes.length < 2 || modes.some((mode) => only(mode, ["id", "effects"]).length)) { reasons.push("chooseMode shape"); return; }
+      for (const mode of modes) for (const effect of mode.effects ?? []) inspectOp(effect, reasons);
+      return;
+    }
     if (op.options?.operation === "topDeckHandAttackAsCost") {
       if (only(op.options, ["operation", "amount"]).length || op.options.amount !== 1) reasons.push("topDeckHandAttackAsCost shape");
       return;
@@ -554,7 +574,8 @@ const ACTION_RULES = {
       return;
     }
     if (options.resolver) { reasons.push(`resolver ${options.resolver}`); return; }
-    const extra = only(options, ["phase", "ordered", "preflightMandatoryCosts", "requireAllMandatoryCostsAndTargetsBeforePlay", "printedFocusAfterSuccessfulCostPreflight", "consumeAllowanceOnLegalPlayOnly", "preflightMandatoryCostsAndSelections", "printedFocusAfterCostsBeforeEffects", "requiredPlayConditions"]);
+    const extra = only(options, ["phase", "ordered", "preflightMandatoryCosts", "requireAllMandatoryCostsAndTargetsBeforePlay", "printedFocusAfterSuccessfulCostPreflight", "consumeAllowanceOnLegalPlayOnly", "preflightMandatoryCostsAndSelections", "printedFocusAfterCostsBeforeEffects", "requiredPlayConditions", "playRequirement"]);
+    if (options.playRequirement !== undefined && (options.playRequirement !== true || op.else)) reasons.push("conditional playRequirement");
     for (const condition of options.requiredPlayConditions ?? []) if (!PLAY_CONDITIONS.has(condition?.kind) || only(condition, ["kind", "target"]).length || (condition.target ?? "self") !== "self") reasons.push(`play condition ${condition?.kind}`);
     if (extra.length) reasons.push(`conditional option ${extra.join(", ")}`);
     if (options.phase && options.phase !== "Yell") reasons.push(`conditional phase ${options.phase}`);
@@ -786,13 +807,15 @@ export function preflightPasses(run, program) {
     if (op.action === "choice" && op.options?.kind === "selectCards" && op.options.role === "cost" && op.options.mandatory) costs.push(op);
     if (op.action === "choice" && op.options?.kind === "atomicCost" && op.options.mandatory) costs.push(op);
     if (op.action === "choice" && op.options?.operation === "topDeckHandAttackAsCost") costs.push(op);
+    // "Play only if ...": the conditional's conditions must hold for the card to be played.
+    if (op.action === "conditional" && op.options?.playRequirement) required.push({ conditions: op.conditions });
     // "Apply X" that must be a legal application before the card may be played (Laminate's reapplication lock).
     if (op.action === "applyStatus" && op.options?.requireLegalApplicationAtPreflight) required.push({ status: op });
     for (const child of [].concat(op.then ?? [])) if (["discard", "bottomDeck", "destroyJunk"].includes(op.action)) collect({ ...child, trigger: run.trigger });
   };
   const required = [];
   program.forEach(collect);
-  return costs.every((op) => payable(run, op)) && required.every((condition) => condition.status ? run.host.statusApplicable(targetId(run, condition.status.target), condition.status.status) : run.host.yellFact(run.actorId, condition.kind));
+  return costs.every((op) => payable(run, op)) && required.every((condition) => condition.conditions ? conditionsPass(run, condition.conditions) : condition.status ? run.host.statusApplicable(targetId(run, condition.status.target), condition.status.status) : run.host.yellFact(run.actorId, condition.kind));
 }
 
 function cardRequest(run, op, candidates, count, prompt) {
@@ -911,6 +934,21 @@ function step(run, task, queue) {
     }
     case "choice": {
       if (op.options?.operation === "returnSourceToSupply") { host.returnSourceToSupply(run); break; }
+      if (op.options?.kind === "revealHand") {
+        const hand = host.cards(run.actorId, "hand").filter((card) => card.instanceId !== run.sourceId);
+        run.bindings.snapshots = { ...(run.bindings.snapshots ?? {}), [op.options.bindSnapshot]: hand.map((card) => ({ catalogId: card.catalogId, designType: card.designType, subtype: card.subtype, cardType: card.cardType, tags: card.tags, stats: card.stats })) };
+        host.revealHand(run, hand.map((card) => card.instanceId));
+        break;
+      }
+      if (op.options?.operation === "chooseMode") {
+        // "Choose one", each mode a list of effects; what follows (op.then) runs after the chosen mode.
+        const modes = op.options.modes.map((mode, index) => ({ index, mode }));
+        const picked = ask(run, task, { kind: "option", actorId: run.actorId, prompt: "Choose one", options: modes.map(({ index, mode }) => ({ index, label: describeOps(mode.effects) })) });
+        if (picked === PENDING) return PENDING;
+        const chosen = modes.find(({ index }) => index === picked) ?? modes[0];
+        after([...chosen.mode.effects.map((child) => ({ t: "op", op: child })), ...[].concat(op.then ?? []).map((child) => ({ t: "op", op: child }))]);
+        break;
+      }
       if (op.options?.operation === "returnDiscardToHand") {
         const options = op.options;
         // otherThanSource: never the card resolving; printedPower: an Attack printing exactly that numeric Power.
@@ -1052,8 +1090,10 @@ function step(run, task, queue) {
       run.bindings.removed = { ...(run.bindings.removed ?? {}), [subject]: { ...(run.bindings.removed?.[subject] ?? {}), [op.status]: host.statusStacks(subject, op.status) } };
       const had = host.statusStacks(subject, op.status);
       host.removeStatus(run, subject, op.status, op.amount ?? "all");
-      // "Remove X: Y" and "remove X, then Y": the follow-up needs something removed.
-      if (op.then && had > 0) after([].concat(op.then).map((child) => ({ t: "op", op: child })));
+      const bound = op.options?.bindRemovedCount;
+      if (bound) run.bindings.removedCounts = { ...(run.bindings.removedCounts ?? {}), [bound]: (run.bindings.removedCounts?.[bound] ?? 0) + had - host.statusStacks(subject, op.status) };
+      // "Remove X: Y" and "remove X, then Y": the follow-up needs something removed, unless it reads the bound count itself.
+      if (op.then && (had > 0 || bound)) after([].concat(op.then).map((child) => ({ t: "op", op: child })));
       break;
     }
     case "draw": if (op.duration === "afterCombat" && run.ctx.attackCard) host.afterStrike(run, () => host.draw(run.actorId, amount)); else host.draw(run.actorId, amount); break;
