@@ -4135,5 +4135,3417 @@
       "blockers": [],
       "behavioralTrials": "not run"
     }
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-051",
+    "name": "Second Opinion Straight",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "Mid",
+    "stats": {
+      "Attack Power": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "do": [
+          {
+            "verb": "chooseOne",
+            "target": "self",
+            "options": [
+              {
+                "verb": "removeStatus",
+                "amount": 1,
+                "target": "self",
+                "status": "Ink Blot"
+              },
+              {
+                "verb": "draw",
+                "amount": 1,
+                "target": "self"
+              }
+            ]
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "The first opinion recommended a different fist.",
+    "tags": [
+      "Punch",
+      "Hand",
+      "Draw"
+    ],
+    "archetypes": [
+      "Status Recovery",
+      "Draw"
+    ],
+    "designIntent": "A second opinion after a successful consultation: either treat your own ink poisoning or take a fresh card.",
+    "weakness": "It must Hit to give either benefit, and only one option is taken.",
+    "example": "Land the straight while carrying 2 Ink Blot: choose to remove 1 of them, or draw 1 instead.",
+    "cost": 4,
+    "text": "On Hit: choose one: remove 1 Ink Blot from yourself; or draw 1 card. Once per turn.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1.5,
+          "conditionFactor": 0.8
+        }
+      ],
+      "total": 3.2,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 2 stat + 0 zone + 1.2 effects = 3.2 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-052",
+    "name": "Partition Side Kick",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "Low",
+    "stats": {
+      "Attack Power": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "afterStrike",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 2,
+            "target": "self",
+            "status": "Barrier"
+          }
+        ]
+      }
+    ],
+    "flavor": "This conversation now has a load-bearing boundary.",
+    "tags": [
+      "Kick",
+      "Leg",
+      "Barrier"
+    ],
+    "archetypes": [
+      "Defensive Aggro",
+      "Fortress"
+    ],
+    "designIntent": "The partition goes up behind the kick: two finite layers of Barrier that cover the opponent’s coming turn.",
+    "weakness": "Barrier absorbs strike damage only, never direct or status damage, and expires at your next-turn Hide.",
+    "example": "After the kick resolves, Hit or Blocked, gain 2 Barrier; the next 2 points of incoming strike damage are absorbed.",
+    "cost": 4,
+    "text": "After this Attack resolves: gain 2 Barrier.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "afterStrike",
+          "base": 2,
+          "conditionFactor": 1
+        }
+      ],
+      "total": 4,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 2 stat + 0 zone + 2 effects = 4 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-053",
+    "name": "Rubber-Band Snap Kick",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "Low",
+    "stats": {
+      "Attack Power": 1
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "handSizeAtLeast",
+            "amount": 4
+          }
+        ],
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 2,
+            "target": "self",
+            "duration": "thisStrike"
+          }
+        ]
+      }
+    ],
+    "flavor": "The office has a strict policy on stored tension.",
+    "tags": [
+      "Kick",
+      "Leg"
+    ],
+    "archetypes": [
+      "Full-Hand Burst",
+      "Kick"
+    ],
+    "designIntent": "Stored tension: with a full desk of options in hand, the rubber band snaps for real.",
+    "weakness": "The hand is counted at declaration, not counting this card; playing it late in a turn usually leaves Power 1.",
+    "example": "With 4 other cards in hand as you declare it, this Low kick strikes at Power 3; with 3, at Power 1.",
+    "cost": 3,
+    "text": "As you play this: if you have 4 or more cards in hand, this strike gets +2 Power.",
+    "costCheck": {
+      "base": 0,
+      "stat": 1,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 0.8
+        }
+      ],
+      "total": 2.6,
+      "marketEquivalent": 3,
+      "arithmetic": "0 base + 1 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+      "printedAcquisitionCost": 3
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-054",
+    "name": "Pivot-Table Backfist",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "High",
+    "stats": {
+      "Attack Power": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "afterStrike",
+        "do": [
+          {
+            "verb": "searchDeck",
+            "amount": 1,
+            "target": "self",
+            "top": 3,
+            "cardType": "Attack"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Move the data until the conclusion hits someone.",
+    "tags": [
+      "Punch",
+      "Hand",
+      "Spin"
+    ],
+    "archetypes": [
+      "Topdeck Control",
+      "Attack Search"
+    ],
+    "designIntent": "The backfist pivots the data: sort the top of your deck and pull out the Attack that will conclude the argument.",
+    "weakness": "The search takes at most one Attack, does not reshuffle and is limited once per turn.",
+    "example": "After combat look at up to three top cards, optionally take one revealed Attack, and put the rest on the bottom in your chosen order.",
+    "provisionalPrices": {
+      "searchDeck": 1.5
+    },
+    "pricingException": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+    "cost": 4,
+    "text": "After this Attack resolves: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "afterStrike",
+          "base": 1.5,
+          "conditionFactor": 1
+        }
+      ],
+      "total": 3.5,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 2 stat + 0 zone + 1.5 effects = 3.5 -> 4",
+      "printedAcquisitionCost": 4,
+      "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+      "provisionalPrices": {
+        "searchDeck": 1.5
+      },
+      "publishedFormulaComplete": false
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-055",
+    "name": "Office-Chair Elbow",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "High",
+    "stats": {
+      "Attack Power": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "afterStrike",
+        "if": [
+          {
+            "is": "hasEquipment",
+            "equipmentType": "Gear",
+            "target": "self"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Crumpled"
+          }
+        ]
+      }
+    ],
+    "flavor": "Ergonomically optimized for the follow-through.",
+    "tags": [
+      "Elbow",
+      "Hand",
+      "Gear",
+      "Crumpled"
+    ],
+    "archetypes": [
+      "Gear Synergy",
+      "Vulnerability Setup"
+    ],
+    "designIntent": "The office chair rolls through the follow-through and leaves a crease for your next attacker, but only if you actually own the furniture.",
+    "weakness": "No equipped Gear means no Crumpled; the crease never boosts this strike.",
+    "example": "With a Gear equipped, after the elbow resolves give 1 Crumpled; your next Hit gains +1 damage from it.",
+    "cost": 3,
+    "text": "After this Attack resolves: if you have an equipped Gear, give the opponent 1 Crumpled.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "afterStrike",
+          "base": 1,
+          "conditionFactor": 0.8
+        }
+      ],
+      "total": 2.8,
+      "marketEquivalent": 3,
+      "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
+      "printedAcquisitionCost": 3
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-056",
+    "name": "Lanyard Hook Kick",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "Low",
+    "stats": {
+      "Attack Power": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Wet Floor"
+          }
+        ]
+      }
+    ],
+    "flavor": "Your badge says visitor. Your ankle says resident.",
+    "tags": [
+      "Kick",
+      "Leg",
+      "Wet Floor"
+    ],
+    "archetypes": [
+      "Spill Setup",
+      "Speed Pressure"
+    ],
+    "designIntent": "The lanyard snags an ankle as the kick is declared, leaving the opponent on a Wet Floor before the strike lands.",
+    "weakness": "Wet Floor never reduces Armor or Guard; a matching Low Defense still answers the kick.",
+    "example": "As this is played, give Wet Floor (Speed −2, Character DEF −1); then resolve the Power-2 kick.",
+    "cost": 3,
+    "text": "As you play this: give the opponent 1 Wet Floor.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1,
+          "conditionFactor": 1
+        }
+      ],
+      "total": 3,
+      "marketEquivalent": 3,
+      "arithmetic": "0 base + 2 stat + 0 zone + 1 effects = 3 -> 3",
+      "printedAcquisitionCost": 3
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-057",
+    "name": "Executive Fly-In",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "High",
+    "stats": {
+      "Attack Power": 4
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "attacksThisTurn",
+            "amount": 2
+          }
+        ],
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisStrike"
+          }
+        ]
+      }
+    ],
+    "flavor": "Arrive late. Make the largest possible entrance.",
+    "tags": [
+      "Punch",
+      "Hand",
+      "Jump"
+    ],
+    "archetypes": [
+      "Finisher",
+      "Combo"
+    ],
+    "designIntent": "An executive arrives late and makes the largest possible entrance: a heavy fly-in that grows when it is not the opener.",
+    "weakness": "Played first, it is an expensive Power 4; a matching High Defense still meets it.",
+    "example": "As your second Attack this turn it strikes at Power 5; as your first, at Power 4.",
+    "cost": 5,
+    "text": "As you play this: if this is your 2nd or later Attack this turn, this strike gets +1 Power.",
+    "costCheck": {
+      "base": 0,
+      "stat": 4,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1,
+          "conditionFactor": 0.8
+        }
+      ],
+      "total": 4.8,
+      "marketEquivalent": 5,
+      "arithmetic": "0 base + 4 stat + 0 zone + 0.8 effects = 4.8 -> 5",
+      "printedAcquisitionCost": 5
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-058",
+    "name": "Letterhead Swan Kick",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "Any",
+    "stats": {
+      "Attack Power": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "afterStrike",
+        "if": [
+          {
+            "is": "attacksThisTurn",
+            "amount": 2
+          }
+        ],
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
+      }
+    ],
+    "flavor": "Elegant branding. Inconvenient landing.",
+    "tags": [
+      "Kick",
+      "Leg"
+    ],
+    "archetypes": [
+      "Zone Flex",
+      "Combo"
+    ],
+    "designIntent": "The elegant swan kick bridges a sequence from any zone, handing a little momentum to whatever lands next.",
+    "weakness": "The bonus needs an earlier Attack this turn and expires at this turn’s Hide if unused.",
+    "example": "As your second Attack, after it resolves your next Attack this turn gets +1 Power on its first strike.",
+    "cost": 3,
+    "text": "After this Attack resolves: if this is your 2nd or later Attack this turn, your next Attack this turn gets +1 Power on its first strike.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0.5,
+      "effects": [
+        {
+          "when": "afterStrike",
+          "base": 0.5,
+          "conditionFactor": 0.8
+        }
+      ],
+      "total": 2.9,
+      "marketEquivalent": 3,
+      "arithmetic": "0 base + 2 stat + 0.5 zone + 0.4 effects = 2.9 -> 3",
+      "printedAcquisitionCost": 3
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-059",
+    "name": "Change-Order Axe Kick",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "High",
+    "stats": {
+      "Attack Power": 4
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Stapled",
+            "zone": "Low"
+          }
+        ]
+      }
+    ],
+    "flavor": "The scope has changed. The heel has not.",
+    "tags": [
+      "Kick",
+      "Leg",
+      "Stapled"
+    ],
+    "archetypes": [
+      "Heavy Hitter",
+      "Stapled"
+    ],
+    "designIntent": "The scope changes on contact: a heavy axe kick that files a change order sending the opponent’s next Attack Low.",
+    "weakness": "It must Hit; Stapled can be removed by the normal discard choice and grants no new zone permission.",
+    "example": "Hit with the Power-4 kick to give Stapled recording Low; their next Attack must be Low or they discard a card to remove it.",
+    "cost": 5,
+    "text": "On Hit: give the opponent 1 Stapled, recording Low.",
+    "costCheck": {
+      "base": 0,
+      "stat": 4,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.8
+        }
+      ],
+      "total": 4.8,
+      "marketEquivalent": 5,
+      "arithmetic": "0 base + 4 stat + 0 zone + 0.8 effects = 4.8 -> 5",
+      "printedAcquisitionCost": 5
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-060",
+    "name": "Do-Not-Disturb Teep",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "Low",
+    "stats": {
+      "Attack Power": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "afterStrike",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Paper Cut"
+          }
+        ]
+      },
+      {
+        "when": "afterStrike",
+        "if": [
+          {
+            "is": "hasEquipment",
+            "equipmentType": "Weapon",
+            "target": "opponent"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Paper Cut"
+          }
+        ]
+      }
+    ],
+    "flavor": "Please leave your aggression outside the room.",
+    "tags": [
+      "Kick",
+      "Leg",
+      "Paper Cut"
+    ],
+    "archetypes": [
+      "Attack Deterrence",
+      "Anti-Weapon"
+    ],
+    "designIntent": "The door sign taxes every following Attack play, twice over for an opponent who walks in armed.",
+    "weakness": "Paper Cut is capped at 2 and only bites when they play an Attack card; the second stack needs an equipped Weapon.",
+    "example": "After the teep resolves, even if Blocked, give 1 Paper Cut; against an equipped Weapon give a second, to the cap of 2.",
+    "cost": 4,
+    "text": "After this Attack resolves: give the opponent 1 Paper Cut. After this Attack resolves: if the opponent has an equipped Weapon, give the opponent 1 Paper Cut.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "afterStrike",
+          "base": 1,
+          "conditionFactor": 1
+        },
+        {
+          "when": "afterStrike",
+          "base": 1,
+          "conditionFactor": 0.8
+        }
+      ],
+      "total": 3.8,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 2 stat + 0 zone + 1.8 effects = 3.8 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-061",
+    "name": "Inbox Blitz",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "Mid",
+    "stats": {
+      "Attack Power": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "attacksThisTurn",
+            "amount": 3
+          }
+        ],
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 2,
+            "target": "self",
+            "duration": "thisStrike"
+          }
+        ]
+      }
+    ],
+    "flavor": "Your inbox has been cleared by force.",
+    "tags": [
+      "Punch",
+      "Hand"
+    ],
+    "archetypes": [
+      "Aggro",
+      "Attack Sequence"
+    ],
+    "designIntent": "A cleared inbox is a weapon: the blitz hits hard as the third message in a burst.",
+    "weakness": "Played first or second it is an ordinary Power-2 punch.",
+    "example": "Play two Attacks, then this one: it strikes at Power 4.",
+    "cost": 4,
+    "text": "As you play this: if this is your 3rd or later Attack this turn, this strike gets +2 Power.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 0.8
+        }
+      ],
+      "total": 3.6,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 2 stat + 0 zone + 1.6 effects = 3.6 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-062",
+    "name": "Three-Gate Tour",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "Any",
+    "stats": {
+      "Attack Power": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "afterStrike",
+        "if": [
+          {
+            "is": "attacksThisTurn",
+            "amount": 3
+          }
+        ],
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Please visit all departments before submitting the complaint.",
+    "tags": [
+      "Punch",
+      "Hand",
+      "Draw"
+    ],
+    "archetypes": [
+      "Zone Combo",
+      "Draw"
+    ],
+    "designIntent": "Visit every department before filing: the third stop on the tour refills your hand.",
+    "weakness": "It needs two earlier Attacks this turn; the draw is limited once per turn across copies.",
+    "example": "Play any two Attacks, then this one in a chosen zone; after it resolves, draw 1.",
+    "cost": 4,
+    "text": "After this Attack resolves: if this is your 3rd or later Attack this turn, draw 1 card. Once per turn.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0.5,
+      "effects": [
+        {
+          "when": "afterStrike",
+          "base": 1,
+          "conditionFactor": 0.8
+        }
+      ],
+      "total": 3.3,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 2 stat + 0.5 zone + 0.8 effects = 3.3 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-063",
+    "name": "Three-Stamp Roundhouse",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "High",
+    "stats": {
+      "Attack Power": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "afterStrike",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Ink Blot"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Denied"
+          }
+        ]
+      }
+    ],
+    "flavor": "Three authorizations. One very official footprint.",
+    "tags": [
+      "Kick",
+      "Leg",
+      "Spin",
+      "Ink Blot",
+      "Denied"
+    ],
+    "archetypes": [
+      "Poison",
+      "Focus Pressure"
+    ],
+    "designIntent": "Three marks from one footprint: the strike, an ink stamp and a REJECTED stamp.",
+    "weakness": "Both statuses are small and cleansable; Denied only trims printed Focus and never cancels a play.",
+    "example": "After the roundhouse resolves, even if Blocked, give 1 Ink Blot and Denied.",
+    "cost": 4,
+    "text": "After this Attack resolves: give the opponent 1 Ink Blot; then give the opponent 1 Denied.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "afterStrike",
+          "base": 2,
+          "conditionFactor": 1
+        }
+      ],
+      "total": 4,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 2 stat + 0 zone + 2 effects = 4 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-064",
+    "name": "Shredder-Vortex Crescent",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "High",
+    "stats": {
+      "Attack Power": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "discard",
+            "amount": 1,
+            "target": "self"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 2,
+            "target": "self",
+            "duration": "thisStrike"
+          }
+        ]
+      }
+    ],
+    "flavor": "The waste stream has become an attack stream.",
+    "tags": [
+      "Kick",
+      "Leg",
+      "Spin"
+    ],
+    "archetypes": [
+      "Discard Engine",
+      "Burst"
+    ],
+    "designIntent": "Feed one sheet into the shredder and the vortex spins harder.",
+    "weakness": "You must discard a card if able; it gives no Bad Habit Focus, so a hand of good cards pays a real price.",
+    "example": "As you declare it, discard 1 card (a Junk is ideal); this strike gets +2 Power and lands at Power 4.",
+    "cost": 4,
+    "text": "As you play this: discard 1 card if able; then this strike gets +2 Power.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 1
+        }
+      ],
+      "total": 4,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 2 stat + 0 zone + 2 effects = 4 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-065",
+    "name": "Paper-Storm Round Kick",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "Mid",
+    "stats": {
+      "Attack Power": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "afterStrike",
+        "do": [
+          {
+            "verb": "discard",
+            "amount": 1,
+            "target": "self"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Scorch"
+          }
+        ]
+      }
+    ],
+    "flavor": "A forecast of scattered forms and localized regret.",
+    "tags": [
+      "Kick",
+      "Leg",
+      "Scorch"
+    ],
+    "archetypes": [
+      "Scorch Pressure",
+      "Discard Engine"
+    ],
+    "designIntent": "Scattered forms become localized heat: throw a card into the storm and the opponent starts to smoulder.",
+    "weakness": "The discard is mandatory if able and gives no Bad Habit Focus; Scorch can be cleansed.",
+    "example": "After combat discard 1 card, then give 1 Scorch; it burns 1 HP at each of the next two Honors.",
+    "cost": 4,
+    "text": "After this Attack resolves: discard 1 card if able; then give the opponent 1 Scorch.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "afterStrike",
+          "base": 1.5,
+          "conditionFactor": 1
+        }
+      ],
+      "total": 3.5,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 2 stat + 0 zone + 1.5 effects = 3.5 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-066",
+    "name": "Three-Copy Round Kick",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "Any",
+    "stats": {
+      "Attack Power": 1
+    },
+    "focusValue": 1,
+    "rarity": "Rare",
+    "abilities": [
+      {
+        "when": "afterStrike",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Paper Cut"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Barrier"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
+      }
+    ],
+    "flavor": "One for you. One for me. One for the incident report.",
+    "tags": [
+      "Kick",
+      "Leg",
+      "Paper Cut",
+      "Barrier"
+    ],
+    "archetypes": [
+      "Toolbox",
+      "Combo"
+    ],
+    "designIntent": "One for you, one for me, one for the incident report: three small copies from a single kick.",
+    "weakness": "Printed Power 1 is easy to Block; each copy is minor and the prepared Power expires this turn.",
+    "example": "After it resolves, give 1 Paper Cut, gain 1 Barrier, and your next Attack this turn gets +1 Power on its first strike.",
+    "cost": 4,
+    "text": "After this Attack resolves: give the opponent 1 Paper Cut; then gain 1 Barrier; then your next Attack this turn gets +1 Power on its first strike.",
+    "costCheck": {
+      "base": 0,
+      "stat": 1,
+      "zone": 0.5,
+      "effects": [
+        {
+          "when": "afterStrike",
+          "base": 2.5,
+          "conditionFactor": 1
+        }
+      ],
+      "total": 4,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 1 stat + 0.5 zone + 2.5 effects = 4 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-067",
+    "name": "Turn-the-Page Side Kick",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "Mid",
+    "stats": {
+      "Attack Power": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "chooseOne",
+            "target": "self",
+            "options": [
+              {
+                "verb": "removeStatus",
+                "amount": 2,
+                "target": "opponent",
+                "status": "Barrier"
+              },
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "opponent",
+                "status": "Laminate"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "flavor": "The relevant coverage is now on the following page.",
+    "tags": [
+      "Kick",
+      "Leg",
+      "Laminate"
+    ],
+    "archetypes": [
+      "Laminate Control",
+      "Anti-Tank"
+    ],
+    "designIntent": "Turn the page before the kick: strip two protective sheets, or sleeve the target so this Hit tears the film.",
+    "weakness": "Only one option; Laminate obeys its reapply lock and Barrier removal does not touch Armor.",
+    "example": "Against 2 Barrier choose to remove both; otherwise choose Laminate, which a Hit tears for +1 damage.",
+    "cost": 5,
+    "text": "As you play this: choose one: remove 2 Barrier from the opponent; or give the opponent 1 Laminate.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2.5,
+          "conditionFactor": 1
+        }
+      ],
+      "total": 4.5,
+      "marketEquivalent": 5,
+      "arithmetic": "0 base + 2 stat + 0 zone + 2.5 effects = 4.5 -> 5",
+      "printedAcquisitionCost": 5
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-068",
+    "name": "Turnstile Side Kick",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "Mid",
+    "stats": {
+      "Attack Power": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "afterStrike",
+        "if": [
+          {
+            "is": "selfHasStatus",
+            "status": "Rush Order",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 2,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
+      }
+    ],
+    "flavor": "Please tap your pass before proceeding through the opponent.",
+    "tags": [
+      "Kick",
+      "Leg"
+    ],
+    "archetypes": [
+      "Speed Engine",
+      "Combo"
+    ],
+    "designIntent": "Tap your pass and the queue goes through: holding Rush Order, the turnstile waves your next Attack in with +2 Power.",
+    "weakness": "Without your own Rush Order after the kick, nothing is prepared; the bonus expires at this turn’s Hide.",
+    "example": "Holding Rush Order, kick at Power 2; your next Attack this turn gets +2 Power on its first strike.",
+    "cost": 3,
+    "text": "After this Attack resolves: if you have 1 or more Rush Order, your next Attack this turn gets +2 Power on its first strike.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "afterStrike",
+          "base": 1,
+          "conditionFactor": 0.8
+        }
+      ],
+      "total": 2.8,
+      "marketEquivalent": 3,
+      "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
+      "printedAcquisitionCost": 3
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-069",
+    "name": "Staple-Lifter Uppercut",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "High",
+    "stats": {
+      "Attack Power": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "removeStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Paper Cut"
+          },
+          {
+            "verb": "removeStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Ink Blot"
+          }
+        ]
+      }
+    ],
+    "flavor": "Please remove all fasteners before raising the objection.",
+    "tags": [
+      "Punch",
+      "Hand"
+    ],
+    "archetypes": [
+      "Cleanse",
+      "Status Recovery"
+    ],
+    "designIntent": "Remove all fasteners before raising the objection: the uppercut lifts out a sharp staple and blots up a stain before your next Attacks.",
+    "weakness": "It removes one Paper Cut and one Ink Blot only; this play’s Paper Cut loss has already happened.",
+    "example": "Carrying 2 Paper Cut and 1 Ink Blot: this play costs 1 HP and spends a stack, then the uppercut removes the other Paper Cut and the Ink Blot.",
+    "cost": 4,
+    "text": "As you play this: remove 1 Paper Cut from yourself; then remove 1 Ink Blot from yourself.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1.2,
+          "conditionFactor": 1
+        }
+      ],
+      "total": 3.2,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 2 stat + 0 zone + 1.2 effects = 3.2 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-070",
+    "name": "Raised-Exception Elbow",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "High",
+    "stats": {
+      "Attack Power": 3
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "targetHasStatus",
+            "status": "Rush Order",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "removeStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Rush Order"
+          }
+        ]
+      }
+    ],
+    "flavor": "I would like to raise one small, extremely pointed exception.",
+    "tags": [
+      "Elbow",
+      "Hand"
+    ],
+    "archetypes": [
+      "Anti-Tempo",
+      "Elbow"
+    ],
+    "designIntent": "A pointed exception against a faster opponent: cancel their Rush Order before it delivers its extra draw.",
+    "weakness": "Against an opponent without Rush Order it is a plain Power-3 elbow.",
+    "example": "Opponent holding Rush Order: remove it as you declare, cancelling its Speed and any pending Initiate draw.",
+    "cost": 4,
+    "text": "As you play this: if the opponent has 1 or more Rush Order, remove 1 Rush Order from the opponent.",
+    "costCheck": {
+      "base": 0,
+      "stat": 3,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1,
+          "conditionFactor": 0.8
+        }
+      ],
+      "total": 3.8,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 3 stat + 0 zone + 0.8 effects = 3.8 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-071",
+    "name": "Caster-Wheel Kick",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "High",
+    "stats": {
+      "Attack Power": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "targetHasStatus",
+            "status": "Wet Floor",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 2,
+            "target": "self",
+            "duration": "thisStrike"
+          }
+        ]
+      }
+    ],
+    "flavor": "Full-circle feedback, delivered by the furniture.",
+    "tags": [
+      "Kick",
+      "Leg",
+      "Spin"
+    ],
+    "archetypes": [
+      "Spill Payoff",
+      "Kick"
+    ],
+    "designIntent": "Caster wheels on a wet floor: the spinning kick gets full rotation against a slipping opponent.",
+    "weakness": "A dry opponent faces only Power 2; Wet Floor expires at their next-turn Hide.",
+    "example": "After another card gives Wet Floor, declare this High kick at Power 4.",
+    "cost": 4,
+    "text": "As you play this: if the opponent has 1 or more Wet Floor, this strike gets +2 Power.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 0.8
+        }
+      ],
+      "total": 3.6,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 2 stat + 0 zone + 1.6 effects = 3.6 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-001",
+    "name": "Toaster Uppercut",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "High",
+    "stats": {
+      "Attack Power": 1
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 2,
+            "target": "opponent",
+            "status": "Scorch"
+          }
+        ]
+      }
+    ],
+    "flavor": "Your appeal has been lightly browned.",
+    "tags": [
+      "Punch",
+      "Hand",
+      "Scorch"
+    ],
+    "archetypes": [
+      "Scorch Supplier",
+      "Burn"
+    ],
+    "designIntent": "The appeal comes back lightly browned: a small uppercut that pops two stacks of heat on contact.",
+    "weakness": "It must Hit at Power 1; Scorch is cleansable and shares one two-Honor timer.",
+    "example": "Hit to give 2 Scorch; the opponent loses 2 HP at each of the next two Honors unless they cleanse it.",
+    "cost": 4,
+    "text": "On Hit: give the opponent 2 Scorch.",
+    "costCheck": {
+      "base": 0,
+      "stat": 1,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 3,
+          "conditionFactor": 0.8
+        }
+      ],
+      "total": 3.4,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 1 stat + 0 zone + 2.4 effects = 3.4 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-002",
+    "name": "Cold Storage Kick",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "Low",
+    "stats": {
+      "Attack Power": 1
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "afterStrike",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Laminate"
+          }
+        ]
+      },
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "targetHasStatus",
+            "status": "Wet Floor",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Your momentum has been placed in the freezer.",
+    "tags": [
+      "Kick",
+      "Leg",
+      "Laminate",
+      "Draw"
+    ],
+    "archetypes": [
+      "Laminate Control",
+      "Spill Payoff"
+    ],
+    "designIntent": "Momentum goes into cold storage: seal the opponent in Laminate, and refill when you catch them on a Wet Floor.",
+    "weakness": "Laminate obeys its reapply lock; the draw needs both a Hit and an existing Wet Floor.",
+    "example": "Hit a fighter on a Wet Floor to draw 1; after the kick resolves give Laminate.",
+    "cost": 4,
+    "text": "After this Attack resolves: give the opponent 1 Laminate. On Hit: if the opponent has 1 or more Wet Floor, draw 1 card. Once per turn.",
+    "costCheck": {
+      "base": 0,
+      "stat": 1,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "afterStrike",
+          "base": 2,
+          "conditionFactor": 1
+        },
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6
+        }
+      ],
+      "total": 3.6,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 1 stat + 0 zone + 2.6 effects = 3.6 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-003",
+    "name": "Laminate Ripper",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "Mid",
+    "stats": {
+      "Attack Power": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "targetHasStatus",
+            "status": "Laminate",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 2,
+            "target": "self",
+            "duration": "thisStrike"
+          }
+        ]
+      }
+    ],
+    "flavor": "Please remove protective film before submitting a fist.",
+    "tags": [
+      "Punch",
+      "Hand"
+    ],
+    "archetypes": [
+      "Laminate Payoff",
+      "Precision"
+    ],
+    "designIntent": "Remove the protective film first: against a sleeved opponent the punch arrives at full strength and tears through.",
+    "weakness": "No Laminate means no bonus; the opponent can cleanse it before you swing.",
+    "example": "Against Laminate, declare at Power 4; a Hit also tears the Laminate for its normal +1 damage.",
+    "cost": 4,
+    "text": "As you play this: if the opponent has 1 or more Laminate, this strike gets +2 Power.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 0.8
+        }
+      ],
+      "total": 3.6,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 2 stat + 0 zone + 1.6 effects = 3.6 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-004",
+    "name": "Appeal Rejected",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "High",
+    "stats": {
+      "Attack Power": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "afterStrike",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Denied"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
+      }
+    ],
+    "flavor": "Your objection has been noted, stamped, and used as padding.",
+    "tags": [
+      "Punch",
+      "Hand",
+      "Denied"
+    ],
+    "archetypes": [
+      "Focus Pressure",
+      "Combo"
+    ],
+    "designIntent": "File the rejection and immediately file again: Denied lands even on a Block and your next Attack comes in stronger.",
+    "weakness": "Denied is capped at one; the prepared Power expires at this turn’s Hide.",
+    "example": "After this resolves, even if Blocked, give Denied and prepare +1 first-strike Power for your next Attack this turn.",
+    "cost": 4,
+    "text": "After this Attack resolves: give the opponent 1 Denied; then your next Attack this turn gets +1 Power on its first strike.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "afterStrike",
+          "base": 1.5,
+          "conditionFactor": 1
+        }
+      ],
+      "total": 3.5,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 2 stat + 0 zone + 1.5 effects = 3.5 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-005",
+    "name": "Sharp Memo",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "Mid",
+    "stats": {
+      "Attack Power": 1
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "afterStrike",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Paper Cut"
+          }
+        ]
+      },
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "firstAttackThisTurn"
+          }
+        ],
+        "do": [
+          {
+            "verb": "discard",
+            "amount": 1,
+            "target": "self"
+          },
+          {
+            "verb": "draw",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "The distribution list now includes your knuckles.",
+    "tags": [
+      "Punch",
+      "Hand",
+      "Paper Cut",
+      "Draw"
+    ],
+    "archetypes": [
+      "Attack Deterrence",
+      "Cycling"
+    ],
+    "designIntent": "A sharp memo seeds the Attack-play tax through any Guard, and an opening Hit lets you filter your hand.",
+    "weakness": "The cycling needs your first Attack this turn to Hit; the discard comes before the draw.",
+    "example": "Open the turn with it and Hit: discard 1, draw 1; after it resolves give 1 Paper Cut either way.",
+    "cost": 3,
+    "text": "After this Attack resolves: give the opponent 1 Paper Cut. On Hit: if this is your first Attack this turn, discard 1 card if able; then draw 1 card. Once per turn.",
+    "costCheck": {
+      "base": 0,
+      "stat": 1,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "afterStrike",
+          "base": 1,
+          "conditionFactor": 1
+        },
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6
+        }
+      ],
+      "total": 2.6,
+      "marketEquivalent": 3,
+      "arithmetic": "0 base + 1 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+      "printedAcquisitionCost": 3
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-006",
+    "name": "Slip Sweep",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "Low",
+    "stats": {
+      "Attack Power": 1
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "chooseOne",
+            "target": "self",
+            "options": [
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "opponent",
+                "status": "Wet Floor"
+              },
+              {
+                "verb": "modifyAttackPower",
+                "amount": 2,
+                "target": "self",
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "flavor": "Physics did most of the work. Payroll took the credit.",
+    "tags": [
+      "Kick",
+      "Leg",
+      "Wet Floor"
+    ],
+    "archetypes": [
+      "Spill Setup",
+      "Tempo"
+    ],
+    "designIntent": "Physics or payroll: spill the floor before the sweep, or bank the slide into your next Attack.",
+    "weakness": "Only one choice; the banked Power expires at this turn’s Hide.",
+    "example": "Choose Wet Floor before the strike, or have your next Attack this turn gain +2 first-strike Power.",
+    "cost": 3,
+    "text": "As you play this: choose one: give the opponent 1 Wet Floor; or your next Attack this turn gets +2 Power on its first strike.",
+    "costCheck": {
+      "base": 0,
+      "stat": 1,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1.5,
+          "conditionFactor": 1
+        }
+      ],
+      "total": 2.5,
+      "marketEquivalent": 3,
+      "arithmetic": "0 base + 1 stat + 0 zone + 1.5 effects = 2.5 -> 3",
+      "printedAcquisitionCost": 3
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-007",
+    "name": "Photocopier Jam",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "Mid",
+    "stats": {
+      "Attack Power": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Denied"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Crumpled"
+          }
+        ]
+      }
+    ],
+    "flavor": "The machine has detected an unauthorized attempt at speed.",
+    "tags": [
+      "Punch",
+      "Hand",
+      "Denied",
+      "Crumpled"
+    ],
+    "archetypes": [
+      "Focus Pressure",
+      "Vulnerability Setup"
+    ],
+    "designIntent": "A successful jam crumples their paperwork and blocks their next printed Focus.",
+    "weakness": "It must Hit; both statuses are small and expire at their next-turn Hide.",
+    "example": "Hit to give Denied and 1 Crumpled; the opponent’s next Hit taken gains +1 damage.",
+    "cost": 4,
+    "text": "On Hit: give the opponent 1 Denied; then give the opponent 1 Crumpled.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 2,
+          "conditionFactor": 0.8
+        }
+      ],
+      "total": 3.6,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 2 stat + 0 zone + 1.6 effects = 3.6 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-008",
+    "name": "Overnight Delivery Kick",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "High",
+    "stats": {
+      "Attack Power": 3
+    },
+    "focusValue": 1,
+    "rarity": "Rare",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "selfHasStatus",
+            "status": "Rush Order",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 2,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Signed for on arrival. Read after impact.",
+    "tags": [
+      "Kick",
+      "Leg",
+      "Draw"
+    ],
+    "archetypes": [
+      "Rush Order Payoff",
+      "Draw"
+    ],
+    "designIntent": "An overnight delivery signed for on arrival: a heavy Rush Order kick that refills two cards on a Hit.",
+    "weakness": "It needs your own Rush Order and a Hit; the draw is limited once per turn across copies.",
+    "example": "Holding Rush Order, Hit with the Power-3 kick to draw 2.",
+    "cost": 5,
+    "text": "On Hit: if you have 1 or more Rush Order, draw 2 cards. Once per turn.",
+    "costCheck": {
+      "base": 0,
+      "stat": 3,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 2,
+          "conditionFactor": 0.6
+        }
+      ],
+      "total": 4.2,
+      "marketEquivalent": 5,
+      "arithmetic": "0 base + 3 stat + 0 zone + 1.2 effects = 4.2 -> 5",
+      "printedAcquisitionCost": 5
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-009",
+    "name": "Crumple Zone",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "Low",
+    "stats": {
+      "Attack Power": 1
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "afterStrike",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 2,
+            "target": "opponent",
+            "status": "Crumpled"
+          }
+        ]
+      }
+    ],
+    "flavor": "Soft paper folds first. Confidence follows.",
+    "tags": [
+      "Kick",
+      "Leg",
+      "Crumpled"
+    ],
+    "archetypes": [
+      "Vulnerability Setup",
+      "Combo"
+    ],
+    "designIntent": "Soft paper folds first: two creases prepared for the next Attack, even if this one is Blocked.",
+    "weakness": "Neither stack boosts this strike; Crumpled is consumed on the next actual Hit and expires at their next-turn Hide.",
+    "example": "After the kick resolves give 2 Crumpled; your next Hit this turn gains +2 damage.",
+    "cost": 3,
+    "text": "After this Attack resolves: give the opponent 2 Crumpled.",
+    "costCheck": {
+      "base": 0,
+      "stat": 1,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "afterStrike",
+          "base": 2,
+          "conditionFactor": 1
+        }
+      ],
+      "total": 3,
+      "marketEquivalent": 3,
+      "arithmetic": "0 base + 1 stat + 0 zone + 2 effects = 3 -> 3",
+      "printedAcquisitionCost": 3
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-010",
+    "name": "Paper Shredder",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "Mid",
+    "stats": {
+      "Attack Power": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "targetHasStatus",
+            "status": "Crumpled",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisStrike"
+          }
+        ]
+      },
+      {
+        "when": "afterStrike",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Paper Cut"
+          }
+        ]
+      }
+    ],
+    "flavor": "Cross-cut, for your administrative safety.",
+    "tags": [
+      "Punch",
+      "Hand",
+      "Paper Cut"
+    ],
+    "archetypes": [
+      "Vulnerability Payoff",
+      "Attack Deterrence"
+    ],
+    "designIntent": "Cross-cut for administrative safety: extra bite against creased paper, then a sharp edge left behind.",
+    "weakness": "The bonus needs existing Crumpled at declaration; Paper Cut is capped at 2.",
+    "example": "Against 1 Crumpled declare at Power 3 (and the Hit adds the Crumpled damage); afterward give 1 Paper Cut.",
+    "cost": 4,
+    "text": "As you play this: if the opponent has 1 or more Crumpled, this strike gets +1 Power. After this Attack resolves: give the opponent 1 Paper Cut.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1,
+          "conditionFactor": 0.8
+        },
+        {
+          "when": "afterStrike",
+          "base": 1,
+          "conditionFactor": 1
+        }
+      ],
+      "total": 3.8,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 2 stat + 0 zone + 1.8 effects = 3.8 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-011",
+    "name": "Footnote Feint",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "Mid",
+    "stats": {
+      "Attack Power": 1
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "handSizeAtLeast",
+            "amount": 4
+          }
+        ],
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisStrike"
+          }
+        ]
+      },
+      {
+        "when": "afterStrike",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Ink Blot"
+          }
+        ]
+      }
+    ],
+    "flavor": "The real argument was hiding below the margin.",
+    "tags": [
+      "Punch",
+      "Hand",
+      "Ink Blot"
+    ],
+    "archetypes": [
+      "Draw Payoff",
+      "Poison"
+    ],
+    "designIntent": "The real argument hides below the margin: a well-stocked hand feints harder, and the footnote leaves ink.",
+    "weakness": "The hand is counted at declaration without this card; Ink Blot decays and can be cleansed.",
+    "example": "With 4 other cards in hand declare at Power 2; after it resolves give 1 Ink Blot either way.",
+    "cost": 3,
+    "text": "As you play this: if you have 4 or more cards in hand, this strike gets +1 Power. After this Attack resolves: give the opponent 1 Ink Blot.",
+    "costCheck": {
+      "base": 0,
+      "stat": 1,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1,
+          "conditionFactor": 0.8
+        },
+        {
+          "when": "afterStrike",
+          "base": 1,
+          "conditionFactor": 1
+        }
+      ],
+      "total": 2.8,
+      "marketEquivalent": 3,
+      "arithmetic": "0 base + 1 stat + 0 zone + 1.8 effects = 2.8 -> 3",
+      "printedAcquisitionCost": 3
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-012",
+    "name": "Recycling Kick",
+    "type": "Technique",
+    "subtype": "Attack",
+    "zone": "Low",
+    "stats": {
+      "Attack Power": 1
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "afterStrike",
+        "do": [
+          {
+            "verb": "destroyJunk",
+            "amount": 1,
+            "target": "self",
+            "from": "discard"
+          }
+        ]
+      }
+    ],
+    "flavor": "Nothing is wasted. Not even the mistake you already filed.",
+    "tags": [
+      "Kick",
+      "Leg",
+      "Deck-Thin"
+    ],
+    "archetypes": [
+      "Deck-Thin",
+      "Recursion"
+    ],
+    "designIntent": "Nothing is wasted: the recycling kick finally clears an old mistake out of the discard pile.",
+    "weakness": "The Junk must already be in your discard; this grants no Bad Habit Focus.",
+    "example": "After combat you may destroy one Junk from your discard; it will never be reshuffled again.",
+    "provisionalPrices": {
+      "destroyJunk": 2
+    },
+    "pricingException": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
+    "cost": 3,
+    "text": "After this Attack resolves: you may destroy up to 1 Junk from your discard.",
+    "costCheck": {
+      "base": 0,
+      "stat": 1,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "afterStrike",
+          "base": 2,
+          "conditionFactor": 1
+        }
+      ],
+      "total": 3,
+      "marketEquivalent": 3,
+      "arithmetic": "0 base + 1 stat + 0 zone + 2 effects = 3 -> 3",
+      "printedAcquisitionCost": 3,
+      "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
+      "provisionalPrices": {
+        "destroyJunk": 2
+      },
+      "publishedFormulaComplete": false
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-001",
+    "name": "Triplicate Parry",
+    "type": "Technique",
+    "subtype": "Defense",
+    "zone": "High",
+    "stats": {
+      "Guard": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "afterStrike",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 2,
+            "target": "self",
+            "status": "Barrier"
+          }
+        ]
+      }
+    ],
+    "flavor": "One copy for you, one for me, one for the incident report.",
+    "tags": [
+      "Guard",
+      "Barrier"
+    ],
+    "archetypes": [
+      "Fortress",
+      "Multi-Attack Defense"
+    ],
+    "designIntent": "One original and two copies: the parry meets this strike and leaves two Barrier layers for the rest of the sequence.",
+    "weakness": "Barrier absorbs strike damage only and expires at your next-turn Hide.",
+    "example": "Defend a High Attack, then gain 2 Barrier whether or not it Blocked; the next 2 strike damage is absorbed.",
+    "cost": 4,
+    "text": "After the Attack resolves: gain 2 Barrier.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "afterStrike",
+          "base": 2,
+          "conditionFactor": 1
+        }
+      ],
+      "total": 4,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 2 stat + 0 zone + 2 effects = 4 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-002",
+    "name": "Return to Sender",
+    "type": "Technique",
+    "subtype": "Defense",
+    "zone": "Mid",
+    "stats": {
+      "Guard": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onBlock",
+        "do": [
+          {
+            "verb": "dealDamage",
+            "amount": 2,
+            "target": "opponent"
+          }
+        ]
+      }
+    ],
+    "flavor": "Delivery attempted. Recipient became the package.",
+    "tags": [
+      "Guard",
+      "Direct Damage"
+    ],
+    "archetypes": [
+      "Counter",
+      "Direct Damage"
+    ],
+    "designIntent": "Delivery attempted: when the Mid Block holds, the attacker receives a 2-damage return parcel.",
+    "weakness": "It must Block outright; direct damage is not a Hit and gives no Momentum.",
+    "example": "Block a Mid strike to make the attacker lose 2 HP directly.",
+    "cost": 4,
+    "text": "On Block: deal 2 direct damage to the opponent.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onBlock",
+          "base": 2,
+          "conditionFactor": 0.8
+        }
+      ],
+      "total": 3.6,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 2 stat + 0 zone + 1.6 effects = 3.6 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-003",
+    "name": "Asset-Register Brace",
+    "type": "Technique",
+    "subtype": "Defense",
+    "zone": "Low",
+    "stats": {
+      "Guard": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "hasEquipment",
+            "equipmentType": "Any",
+            "target": "self"
+          }
+        ],
+        "do": [
+          {
+            "verb": "modifyGuard",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisStrike"
+          }
+        ]
+      },
+      {
+        "when": "onBlock",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Barrier"
+          }
+        ]
+      }
+    ],
+    "flavor": "Every asset must demonstrate its ability to stop a foot.",
+    "tags": [
+      "Equipment",
+      "Barrier"
+    ],
+    "archetypes": [
+      "Equipment",
+      "Fortress"
+    ],
+    "designIntent": "Every registered asset helps stop the foot: permanent Equipment braces the guard, and a Block leaves a Barrier.",
+    "weakness": "Without permanent Equipment it is Guard 2; Barrier expires at your next-turn Hide.",
+    "example": "With an Armor equipped, defend Low at Guard 3; on a Block gain 1 Barrier.",
+    "cost": 4,
+    "text": "As you play this: if you have permanent Equipment, this strike gets +1 Guard. On Block: gain 1 Barrier.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1,
+          "conditionFactor": 0.8
+        },
+        {
+          "when": "onBlock",
+          "base": 1,
+          "conditionFactor": 0.8
+        }
+      ],
+      "total": 3.6,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 2 stat + 0 zone + 1.6 effects = 3.6 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-004",
+    "name": "Bob and Weave",
+    "type": "Technique",
+    "subtype": "Defense",
+    "zone": "High",
+    "stats": {
+      "Guard": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onBlock",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Rush Order"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "The extension cord was not on the approved syllabus.",
+    "tags": [
+      "Dodge",
+      "Rush Order"
+    ],
+    "archetypes": [
+      "Dodge",
+      "Tempo"
+    ],
+    "designIntent": "Slip the punch and come up moving: a clean Block books Rush Order for your next turn.",
+    "weakness": "It must Block; Rush Order’s extra draw comes at your next Initiate and cannot be refreshed.",
+    "example": "Block a High strike to gain Rush Order: +2 Speed and one extra draw at your next Initiate.",
+    "cost": 4,
+    "text": "On Block: gain 1 Rush Order. Once per turn.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onBlock",
+          "base": 1.5,
+          "conditionFactor": 0.8
+        }
+      ],
+      "total": 3.2,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 2 stat + 0 zone + 1.2 effects = 3.2 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-005",
+    "name": "Carbon-Wing Bong Sao",
+    "type": "Technique",
+    "subtype": "Defense",
+    "zone": "High",
+    "stats": {
+      "Guard": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onBlock",
+        "do": [
+          {
+            "verb": "removeStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Ink Blot"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Ink Blot"
+          }
+        ]
+      }
+    ],
+    "flavor": "The wing is temporary. The carbon copy is forever.",
+    "tags": [
+      "Parry",
+      "Ink Blot"
+    ],
+    "archetypes": [
+      "Parry",
+      "Poison"
+    ],
+    "designIntent": "The carbon copy moves the ink: a successful parry lifts one stack off you and files one on the attacker.",
+    "weakness": "It must Block; the transfer is one stack each way.",
+    "example": "Carrying 2 Ink Blot, Block to drop to 1 and give the attacker 1 Ink Blot.",
+    "cost": 4,
+    "text": "On Block: remove 1 Ink Blot from yourself; then give the opponent 1 Ink Blot.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onBlock",
+          "base": 1.6,
+          "conditionFactor": 0.8
+        }
+      ],
+      "total": 3.28,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 2 stat + 0 zone + 1.28 effects = 3.28 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-006",
+    "name": "Last-Bus Sidestep",
+    "type": "Technique",
+    "subtype": "Defense",
+    "zone": "Low",
+    "stats": {
+      "Guard": 1
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "chooseOne",
+            "target": "self",
+            "options": [
+              {
+                "verb": "modifyGuard",
+                "amount": 2,
+                "target": "self",
+                "duration": "thisStrike"
+              },
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "self",
+                "status": "Rush Order"
+              }
+            ]
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "The last bus waits for nobody. Neither does the shin.",
+    "tags": [
+      "Rush Order"
+    ],
+    "archetypes": [
+      "Tempo",
+      "Budget Defense"
+    ],
+    "designIntent": "Catch the last bus or sidestep the shin: a budget Low Defense that buys Guard now or speed tomorrow.",
+    "weakness": "Only one option; Guard 1 alone stops very little.",
+    "example": "Choose Guard 3 against the Low kick, or keep Guard 1 and gain Rush Order for your next turn.",
+    "cost": 4,
+    "text": "As you play this: choose one: this strike gets +2 Guard; or gain 1 Rush Order. Once per turn.",
+    "costCheck": {
+      "base": 0,
+      "stat": 1,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2.5,
+          "conditionFactor": 1
+        }
+      ],
+      "total": 3.5,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 1 stat + 0 zone + 2.5 effects = 3.5 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-007",
+    "name": "Calculated Flinch",
+    "type": "Technique",
+    "subtype": "Defense",
+    "zone": "Any",
+    "stats": {
+      "Guard": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "afterStrike",
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 1,
+            "target": "self"
+          },
+          {
+            "verb": "discard",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "A bruise within tolerance is technically a successful calculation.",
+    "tags": [
+      "Draw"
+    ],
+    "archetypes": [
+      "Cycling",
+      "Risk Defense"
+    ],
+    "designIntent": "A calculated flinch: whatever the strike does, you come out of it with a better-sorted hand.",
+    "weakness": "The discard follows the draw and gives no Bad Habit Focus; the limit is once per turn across copies.",
+    "example": "After the strike resolves in any zone, Blocked or not, draw 1 and then discard 1.",
+    "cost": 4,
+    "text": "After the Attack resolves: draw 1 card; then discard 1 card if able. Once per turn.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0.5,
+      "effects": [
+        {
+          "when": "afterStrike",
+          "base": 1,
+          "conditionFactor": 1
+        }
+      ],
+      "total": 3.5,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 2 stat + 0.5 zone + 1 effects = 3.5 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-008",
+    "name": "Catch-and-File Sweep",
+    "type": "Technique",
+    "subtype": "Defense",
+    "zone": "Low",
+    "stats": {
+      "Guard": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onBlock",
+        "do": [
+          {
+            "verb": "returnFromDiscard",
+            "amount": 1,
+            "target": "self",
+            "cardType": "Attack"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "We have received your leg and opened a corresponding file.",
+    "tags": [
+      "Recovery"
+    ],
+    "archetypes": [
+      "Counter",
+      "Recursion"
+    ],
+    "designIntent": "The leg is received and a file is opened: a Low Block pulls an Attack back from the discard to answer with.",
+    "weakness": "It must Block and needs an Attack already in your discard.",
+    "example": "Block a Low kick, then return a discarded Attack to your hand.",
+    "provisionalPrices": {
+      "returnFromDiscard": 2
+    },
+    "pricingException": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
+    "cost": 4,
+    "text": "On Block: return 1 Attack from your discard to your hand, if able. Once per turn.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onBlock",
+          "base": 2,
+          "conditionFactor": 0.8
+        }
+      ],
+      "total": 3.6,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 2 stat + 0 zone + 1.6 effects = 3.6 -> 4",
+      "printedAcquisitionCost": 4,
+      "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
+      "provisionalPrices": {
+        "returnFromDiscard": 2
+      },
+      "publishedFormulaComplete": false
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-009",
+    "name": "Clipboard Cover",
+    "type": "Technique",
+    "subtype": "Defense",
+    "zone": "High",
+    "stats": {
+      "Guard": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "hasEquipment",
+            "equipmentType": "Weapon",
+            "target": "opponent"
+          }
+        ],
+        "do": [
+          {
+            "verb": "modifyGuard",
+            "amount": 2,
+            "target": "self",
+            "duration": "thisStrike"
+          }
+        ]
+      }
+    ],
+    "flavor": "The weapon has been documented into temporary compliance.",
+    "tags": [
+      "Guard"
+    ],
+    "archetypes": [
+      "Anti-Weapon",
+      "Guard"
+    ],
+    "designIntent": "Document the weapon into compliance: the clipboard braces harder against an armed attacker.",
+    "weakness": "An unarmed attacker faces only Guard 2.",
+    "example": "Against an attacker with a Weapon equipped, defend High at Guard 4.",
+    "cost": 4,
+    "text": "As you play this: if the opponent has an equipped Weapon, this strike gets +2 Guard.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 0.8
+        }
+      ],
+      "total": 3.6,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 2 stat + 0 zone + 1.6 effects = 3.6 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-010",
+    "name": "Crossed-Out X-Block",
+    "type": "Technique",
+    "subtype": "Defense",
+    "zone": "High",
+    "stats": {
+      "Guard": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "discard",
+            "amount": 1,
+            "target": "self"
+          },
+          {
+            "verb": "modifyGuard",
+            "amount": 2,
+            "target": "self",
+            "duration": "thisStrike"
+          }
+        ]
+      }
+    ],
+    "flavor": "The form has two boxes. Both say absolutely not.",
+    "tags": [],
+    "archetypes": [
+      "Heavy Guard",
+      "Hand Cost"
+    ],
+    "designIntent": "Two boxes, both saying absolutely not: discard a card to cross the High lane out at Guard 4.",
+    "weakness": "The discard is mandatory if able and gives no Bad Habit Focus.",
+    "example": "Discard a spare card as you defend High; this strike gets +2 Guard.",
+    "cost": 4,
+    "text": "As you play this: discard 1 card if able; then this strike gets +2 Guard.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 1
+        }
+      ],
+      "total": 4,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 2 stat + 0 zone + 2 effects = 4 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-011",
+    "name": "Do-Not-Enter Stance",
+    "type": "Technique",
+    "subtype": "Defense",
+    "zone": "Mid",
+    "stats": {
+      "Guard": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onBlock",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Stapled",
+            "zone": "Low"
+          }
+        ]
+      }
+    ],
+    "flavor": "This entrance is closed. The other two remain regrettably operational.",
+    "tags": [
+      "Stapled"
+    ],
+    "archetypes": [
+      "Zone Control",
+      "Stapled"
+    ],
+    "designIntent": "This entrance is closed: a Mid Block staples the attacker to the Low lane for their next Attack.",
+    "weakness": "Stapled can be removed by discarding a card and grants no new zone permission.",
+    "example": "Block a Mid strike to give Stapled recording Low.",
+    "cost": 3,
+    "text": "On Block: give the opponent 1 Stapled, recording Low.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onBlock",
+          "base": 1,
+          "conditionFactor": 0.8
+        }
+      ],
+      "total": 2.8,
+      "marketEquivalent": 3,
+      "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
+      "printedAcquisitionCost": 3
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-012",
+    "name": "Two-Forearm Filing",
+    "type": "Technique",
+    "subtype": "Defense",
+    "zone": "Mid",
+    "stats": {
+      "Guard": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "handSizeAtLeast",
+            "amount": 2
+          }
+        ],
+        "do": [
+          {
+            "verb": "modifyGuard",
+            "amount": 2,
+            "target": "self",
+            "duration": "thisStrike"
+          }
+        ]
+      }
+    ],
+    "flavor": "Please submit one supporting document per forearm.",
+    "tags": [],
+    "archetypes": [
+      "Hand Commitment",
+      "Fortress"
+    ],
+    "designIntent": "One supporting document per forearm: holding two more cards in hand proves the guard.",
+    "weakness": "The hand is counted without this card; a nearly empty hand leaves Guard 2.",
+    "example": "With 2 other cards in hand, defend Mid at Guard 4.",
+    "cost": 4,
+    "text": "As you play this: if you have 2 or more cards in hand, this strike gets +2 Guard.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 0.8
+        }
+      ],
+      "total": 3.6,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 2 stat + 0 zone + 1.6 effects = 3.6 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-013",
+    "name": "Desk-Sweep Down Block",
+    "type": "Technique",
+    "subtype": "Defense",
+    "zone": "Low",
+    "stats": {
+      "Guard": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onBlock",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Wet Floor"
+          }
+        ]
+      }
+    ],
+    "flavor": "The backlog has been swept below shin level.",
+    "tags": [
+      "Guard",
+      "Wet Floor"
+    ],
+    "archetypes": [
+      "Spill Setup",
+      "Guard"
+    ],
+    "designIntent": "The backlog is swept below shin level and the attacker is left standing in the spill.",
+    "weakness": "It must Block; Wet Floor never reduces Armor or Guard.",
+    "example": "Block a Low strike to give Wet Floor (Speed −2, Character DEF −1) to the attacker.",
+    "cost": 3,
+    "text": "On Block: give the opponent 1 Wet Floor.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onBlock",
+          "base": 1,
+          "conditionFactor": 0.8
+        }
+      ],
+      "total": 2.8,
+      "marketEquivalent": 3,
+      "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
+      "printedAcquisitionCost": 3
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-014",
+    "name": "Emergency Cubicle",
+    "type": "Technique",
+    "subtype": "Defense",
+    "zone": "Any",
+    "stats": {
+      "Guard": 3
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "hpAtMostHalf"
+          }
+        ],
+        "do": [
+          {
+            "verb": "modifyGuard",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisStrike"
+          }
+        ]
+      }
+    ],
+    "flavor": "Your new office has no doors, benefits, or escape plan.",
+    "tags": [],
+    "archetypes": [
+      "Heavy Guard",
+      "Comeback"
+    ],
+    "designIntent": "A cubicle with no doors or benefits still gets sturdier when the emergency is real.",
+    "weakness": "Above half HP it is only Guard 3.",
+    "example": "At 12 of 25 HP, defend any zone at Guard 4; at 13 HP, at Guard 3.",
+    "cost": 5,
+    "text": "As you play this: if you have half your maximum HP or less, this strike gets +1 Guard.",
+    "costCheck": {
+      "base": 0,
+      "stat": 3,
+      "zone": 0.5,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1,
+          "conditionFactor": 0.6
+        }
+      ],
+      "total": 4.1,
+      "marketEquivalent": 5,
+      "arithmetic": "0 base + 3 stat + 0.5 zone + 0.6 effects = 4.1 -> 5",
+      "printedAcquisitionCost": 5
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-015",
+    "name": "Pivot-Table Evade",
+    "type": "Technique",
+    "subtype": "Defense",
+    "zone": "Mid",
+    "stats": {
+      "Guard": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onBlock",
+        "if": [
+          {
+            "is": "targetHasStatus",
+            "status": "Rush Order",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "removeStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Rush Order"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Rush Order"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "The spreadsheet has pivoted. So has the problem.",
+    "tags": [
+      "Rush Order"
+    ],
+    "archetypes": [
+      "Tempo",
+      "Counter"
+    ],
+    "designIntent": "The spreadsheet pivots: a Block takes the attacker’s Rush Order and books it to you.",
+    "weakness": "It must Block an opponent who holds Rush Order; otherwise it is Guard 2.",
+    "example": "Block a rushing attacker to remove their Rush Order and gain your own.",
+    "cost": 4,
+    "text": "On Block: if the opponent has 1 or more Rush Order, remove 1 Rush Order from the opponent; then gain 1 Rush Order. Once per turn.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onBlock",
+          "base": 2.5,
+          "conditionFactor": 0.6
+        }
+      ],
+      "total": 3.5,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 2 stat + 0 zone + 1.5 effects = 3.5 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-016",
+    "name": "Final-Notice Shell",
+    "type": "Technique",
+    "subtype": "Defense",
+    "zone": "Mid",
+    "stats": {
+      "Guard": 1
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "handSizeAtMost",
+            "amount": 2
+          }
+        ],
+        "do": [
+          {
+            "verb": "modifyGuard",
+            "amount": 2,
+            "target": "self",
+            "duration": "thisStrike"
+          }
+        ]
+      }
+    ],
+    "flavor": "You have exhausted every appeal except curling into a ball.",
+    "tags": [],
+    "archetypes": [
+      "Low-Hand Defense",
+      "Guard"
+    ],
+    "designIntent": "Every appeal is exhausted except curling into a ball: the shell hardens when your hand is nearly empty.",
+    "weakness": "With 3 or more other cards in hand it is Guard 1.",
+    "example": "With 2 or fewer other cards in hand, defend Mid at Guard 3.",
+    "cost": 3,
+    "text": "As you play this: if you have 2 or fewer cards in hand, this strike gets +2 Guard.",
+    "costCheck": {
+      "base": 0,
+      "stat": 1,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 0.8
+        }
+      ],
+      "total": 2.6,
+      "marketEquivalent": 3,
+      "arithmetic": "0 base + 1 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+      "printedAcquisitionCost": 3
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-017",
+    "name": "Folding-Screen Guard",
+    "type": "Technique",
+    "subtype": "Defense",
+    "zone": "High",
+    "stats": {
+      "Guard": 2
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onBlock",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Laminate"
+          }
+        ]
+      }
+    ],
+    "flavor": "Portable privacy. Retractable survival.",
+    "tags": [
+      "Laminate"
+    ],
+    "archetypes": [
+      "Laminate Control",
+      "Fortress"
+    ],
+    "designIntent": "Portable privacy: a High Block snaps the folding screen around the attacker as Laminate.",
+    "weakness": "It must Block; Laminate obeys its reapply lock.",
+    "example": "Block a High strike to give Laminate; their next Attack declaration loses 2 first-strike Power.",
+    "cost": 4,
+    "text": "On Block: give the opponent 1 Laminate.",
+    "costCheck": {
+      "base": 0,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onBlock",
+          "base": 2,
+          "conditionFactor": 0.8
+        }
+      ],
+      "total": 3.6,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 2 stat + 0 zone + 1.6 effects = 3.6 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
   }
 ]

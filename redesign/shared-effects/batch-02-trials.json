@@ -1,0 +1,717 @@
+{
+  "pass": true,
+  "source": "Actual generated Second Printing pack: batches/02-attacks-051-ppr012-defenses-001-017.json",
+  "cards": 50,
+  "seeds": [
+    3,
+    11,
+    29
+  ],
+  "skipped": [],
+  "unexercisedEffects": [
+    {
+      "catalogId": "DDB-ATK-CORE-055",
+      "operations": [
+        "· applyStatus Crumpled"
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-068",
+      "operations": [
+        "· modifyAttackPower"
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-070",
+      "operations": [
+        "· removeStatus Rush Order"
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-071",
+      "operations": [
+        "· modifyAttackPower"
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-002",
+      "operations": [
+        "· draw"
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-003",
+      "operations": [
+        "· modifyAttackPower"
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-008",
+      "operations": [
+        "· draw"
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-010",
+      "operations": [
+        "· modifyAttackPower"
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-014",
+      "operations": [
+        "· modifyGuard"
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-015",
+      "operations": [
+        "· removeStatus Rush Order",
+        "· applyStatus Rush Order"
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-016",
+      "operations": [
+        "· modifyGuard"
+      ]
+    }
+  ],
+  "balanceVerified": false,
+  "results": [
+    {
+      "catalogId": "DDB-ATK-CORE-051",
+      "name": "Second Opinion Straight",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        16,
+        15,
+        14
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-052",
+      "name": "Partition Side Kick",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        14,
+        14,
+        14
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-053",
+      "name": "Rubber-Band Snap Kick",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        11,
+        12,
+        11
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-054",
+      "name": "Pivot-Table Backfist",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        17,
+        19,
+        20
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-055",
+      "name": "Office-Chair Elbow",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        13,
+        17,
+        16
+      ],
+      "unexercised": [
+        "· applyStatus Crumpled"
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-056",
+      "name": "Lanyard Hook Kick",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        9,
+        11,
+        10
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-057",
+      "name": "Executive Fly-In",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        7,
+        7,
+        7
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-058",
+      "name": "Letterhead Swan Kick",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        11,
+        12,
+        11
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-059",
+      "name": "Change-Order Axe Kick",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-060",
+      "name": "Do-Not-Disturb Teep",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        11,
+        12,
+        12
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-061",
+      "name": "Inbox Blitz",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        10,
+        12,
+        12
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-062",
+      "name": "Three-Gate Tour",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        15,
+        16,
+        14
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-063",
+      "name": "Three-Stamp Roundhouse",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        10,
+        11,
+        14
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-064",
+      "name": "Shredder-Vortex Crescent",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        9,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-065",
+      "name": "Paper-Storm Round Kick",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        11,
+        12,
+        12
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-066",
+      "name": "Three-Copy Round Kick",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        10,
+        12,
+        10
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-067",
+      "name": "Turn-the-Page Side Kick",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        13,
+        13,
+        12
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-068",
+      "name": "Turnstile Side Kick",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        14,
+        15,
+        13
+      ],
+      "unexercised": [
+        "· modifyAttackPower"
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-069",
+      "name": "Staple-Lifter Uppercut",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        13,
+        15,
+        16
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-070",
+      "name": "Raised-Exception Elbow",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        10,
+        11,
+        13
+      ],
+      "unexercised": [
+        "· removeStatus Rush Order"
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-071",
+      "name": "Caster-Wheel Kick",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        13,
+        17,
+        16
+      ],
+      "unexercised": [
+        "· modifyAttackPower"
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-001",
+      "name": "Toaster Uppercut",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        16,
+        16,
+        22
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-002",
+      "name": "Cold Storage Kick",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        18,
+        17,
+        17
+      ],
+      "unexercised": [
+        "· draw"
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-003",
+      "name": "Laminate Ripper",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        14,
+        15,
+        13
+      ],
+      "unexercised": [
+        "· modifyAttackPower"
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-004",
+      "name": "Appeal Rejected",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-005",
+      "name": "Sharp Memo",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        18,
+        16,
+        14
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-006",
+      "name": "Slip Sweep",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        10,
+        11,
+        11
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-007",
+      "name": "Photocopier Jam",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        10,
+        12,
+        12
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-008",
+      "name": "Overnight Delivery Kick",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        10,
+        11,
+        13
+      ],
+      "unexercised": [
+        "· draw"
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-009",
+      "name": "Crumple Zone",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        15,
+        15,
+        16
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-010",
+      "name": "Paper Shredder",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        10,
+        12,
+        12
+      ],
+      "unexercised": [
+        "· modifyAttackPower"
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-011",
+      "name": "Footnote Feint",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        10,
+        12,
+        12
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-012",
+      "name": "Recycling Kick",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        18,
+        18,
+        23
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-001",
+      "name": "Triplicate Parry",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        13,
+        9,
+        26
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-002",
+      "name": "Return to Sender",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        10,
+        9,
+        11
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-003",
+      "name": "Asset-Register Brace",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        11,
+        9,
+        15
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-004",
+      "name": "Bob and Weave",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        15,
+        16,
+        18
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-005",
+      "name": "Carbon-Wing Bong Sao",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        16,
+        9,
+        16
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-006",
+      "name": "Last-Bus Sidestep",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        12,
+        17,
+        15
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-007",
+      "name": "Calculated Flinch",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        17,
+        27,
+        34
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-008",
+      "name": "Catch-and-File Sweep",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        12,
+        9,
+        11
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-009",
+      "name": "Clipboard Cover",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        13,
+        9,
+        21
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-010",
+      "name": "Crossed-Out X-Block",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        19,
+        9,
+        18
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-011",
+      "name": "Do-Not-Enter Stance",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        12,
+        15,
+        15
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-012",
+      "name": "Two-Forearm Filing",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        12,
+        12,
+        15
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-013",
+      "name": "Desk-Sweep Down Block",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        9,
+        11,
+        15
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-014",
+      "name": "Emergency Cubicle",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        36,
+        21,
+        27
+      ],
+      "unexercised": [
+        "· modifyGuard"
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-015",
+      "name": "Pivot-Table Evade",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        12,
+        15,
+        15
+      ],
+      "unexercised": [
+        "· removeStatus Rush Order",
+        "· applyStatus Rush Order"
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-016",
+      "name": "Final-Notice Shell",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        11,
+        14,
+        13
+      ],
+      "unexercised": [
+        "· modifyGuard"
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-017",
+      "name": "Folding-Screen Guard",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        13,
+        17,
+        17
+      ]
+    }
+  ]
+}

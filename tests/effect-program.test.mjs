@@ -99,7 +99,8 @@ test("limits are shared per player and catalog entry, per action, turn or round"
 });
 
 test("a labelled choice offers only payable options, pays costs before effects, and waits when unanswered", () => {
-  const program = JSON.parse(readFileSync(new URL("../content/editions/second-printing/effects.json", import.meta.url), "utf8")).programs["DDB-ATK-PPR-001"];
+  // The fixed 2026-12-05 example: DDB-ATK-PPR-001 is rewritten in the live pack (see tests/fixtures/SECOND-PRINTING-REGRESSION.md).
+  const program = JSON.parse(readFileSync(new URL("./fixtures/second-printing-programs-2026-12-05.json", import.meta.url), "utf8")).programs["DDB-ATK-PPR-001"];
   const host = fakeHost();
   // No Scorch on the target: only "Decline" can be taken, so nothing is asked.
   runTrigger(runOf(host, { attackCard: { tags: [] } }), program, "onPlay");
