@@ -1,0 +1,643 @@
+{
+  "pass": true,
+  "source": "Actual generated Second Printing pack: batches/03-defenses-018-ppr003-katas-001-014.json",
+  "cards": 50,
+  "seeds": [
+    3,
+    11,
+    29
+  ],
+  "skipped": [],
+  "unexercisedEffects": [
+    {
+      "catalogId": "DDB-KAT-CORE-003",
+      "operations": [
+        "· modifyAttackPower"
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-008",
+      "operations": [
+        "· draw"
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-009",
+      "operations": [
+        "· draw"
+      ]
+    }
+  ],
+  "balanceVerified": false,
+  "results": [
+    {
+      "catalogId": "DDB-DEF-CORE-018",
+      "name": "Desktop Forearm Frame",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        13,
+        16,
+        17
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-019",
+      "name": "Duplicate-Receipt Parry",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        14,
+        11,
+        12
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-020",
+      "name": "Shrimp Under the Desk",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        15,
+        17,
+        13
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-021",
+      "name": "Internal-Mail Block",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        20,
+        14,
+        32
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-022",
+      "name": "Inspection-Grade Tilt",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        13,
+        7,
+        11
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-023",
+      "name": "Kick-Jam Doorstop",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        13,
+        14,
+        11
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-024",
+      "name": "Knee-High Privacy Screen",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        14,
+        17,
+        16
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-025",
+      "name": "Letter-Opener Block",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        13,
+        13,
+        21
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-026",
+      "name": "Long-Reach Desk Guard",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        13,
+        12,
+        20
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-027",
+      "name": "Lunch-Tray Lid",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        15,
+        13,
+        14
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-028",
+      "name": "Not the Face!",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        10,
+        11,
+        20
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-029",
+      "name": "Office-Chair Rollaway",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        21,
+        18,
+        21
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-030",
+      "name": "Outgoing-Mail Block",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        14,
+        15,
+        19
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-031",
+      "name": "Palm-Receipt Parry",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        14,
+        12,
+        18
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-032",
+      "name": "Rubber-Stamp Parry",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        31,
+        20,
+        34
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-033",
+      "name": "Permit-Pending Posture",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        13,
+        15,
+        18
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-034",
+      "name": "Receipt-Check Guard",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        13,
+        12,
+        15
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-035",
+      "name": "Top-Shelf Rising Block",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        18,
+        15,
+        19
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-036",
+      "name": "Rolling-Chair Retreat",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        25,
+        28,
+        32
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-037",
+      "name": "Quick-Release Guard",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        15,
+        11,
+        17
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-038",
+      "name": "Hands-Up Roll Call",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        14,
+        11,
+        26
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-039",
+      "name": "In-Tray Shell Guard",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        13,
+        12,
+        27
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-040",
+      "name": "Shin-Splint Check",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        14,
+        15,
+        12
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-041",
+      "name": "Liability Shoulder Roll",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        13,
+        15,
+        18
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-042",
+      "name": "Out-of-Office Slip",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        16,
+        15,
+        18
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-043",
+      "name": "Sprawl on the Backlog",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        19,
+        13,
+        13
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-044",
+      "name": "Step-Back Revision",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        23,
+        23,
+        23
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-045",
+      "name": "Expense-Account Wing",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        14,
+        13,
+        17
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-046",
+      "name": "Palm-Up Paperwork",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        16,
+        10,
+        33
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-047",
+      "name": "Stand-Up Reassessment",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        15,
+        12,
+        20
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-048",
+      "name": "Department of No, You",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        20,
+        21,
+        18
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-049",
+      "name": "Two-Handrail Tuck",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        16,
+        13,
+        13
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-050",
+      "name": "Witness-Protection Posture",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        11,
+        11,
+        19
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-PPR-001",
+      "name": "Pinning Stance",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        25,
+        35,
+        27
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-PPR-002",
+      "name": "File in Triplicate",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        25,
+        25,
+        26
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-PPR-003",
+      "name": "Carbon Copy",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        20,
+        11,
+        24
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-001",
+      "name": "Collate and Conquer",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        16,
+        18,
+        26
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-002",
+      "name": "Exit Interview",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        22,
+        23,
+        27
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-003",
+      "name": "Fortress Evacuation Drill",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        23,
+        19,
+        29
+      ],
+      "unexercised": [
+        "· modifyAttackPower"
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-004",
+      "name": "Capital Expenditure Hearing",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        19,
+        18,
+        21
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-005",
+      "name": "Lunchbox Breathing",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        17,
+        19,
+        29
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-006",
+      "name": "Water-Cooler Sidestep",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        13,
+        22,
+        25
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-007",
+      "name": "Bellows in the Breakroom",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        12,
+        13,
+        12
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-008",
+      "name": "Syncopated Paper Jam",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        17,
+        16,
+        31
+      ],
+      "unexercised": [
+        "· draw"
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-009",
+      "name": "Night-Shift Listening Form",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        18,
+        16,
+        22
+      ],
+      "unexercised": [
+        "· draw"
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-010",
+      "name": "Desktop Spring Cleaning",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        25,
+        22,
+        31
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-011",
+      "name": "Last Customer Meditation",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        18,
+        16,
+        31
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-012",
+      "name": "Two-Item Shopping Pilgrimage",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        19,
+        21,
+        28
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-013",
+      "name": "Industrial Coupon Origami",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        18,
+        19,
+        23
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-014",
+      "name": "Emergency Oxygen Circular",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        25,
+        25,
+        33
+      ]
+    }
+  ]
+}

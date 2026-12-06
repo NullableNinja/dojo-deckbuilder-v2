@@ -1470,7 +1470,7 @@
       "source": "redesign/defenses/art/018-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-018.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-018.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-018__desktop-forearm-frame__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1480,7 +1480,7 @@
       "source": "redesign/defenses/art/ddb-def-core-019__art-v2.png",
       "output": "redesign/artwork/DDB-DEF-CORE-019.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-019.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-019__duplicate-receipt-parry__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1490,7 +1490,7 @@
       "source": "redesign/defenses/art/020-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-020.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-020.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-020__shrimp-under-the-desk__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1500,7 +1500,7 @@
       "source": "redesign/defenses/art/021-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-021.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-021.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-021__internal-mail-block__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1510,7 +1510,7 @@
       "source": "redesign/defenses/art/022-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-022.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-022.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-022__inspection-grade-tilt__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1520,7 +1520,7 @@
       "source": "redesign/defenses/art/023-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-023.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-023.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-023__kick-jam-doorstop__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1530,7 +1530,7 @@
       "source": "redesign/defenses/art/024-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-024.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-024.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-024__knee-high-privacy-screen__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1540,7 +1540,7 @@
       "source": "redesign/defenses/art/ddb-def-core-025__art-v2.png",
       "output": "redesign/artwork/DDB-DEF-CORE-025.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-025.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-025__letter-opener-block__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1550,7 +1550,7 @@
       "source": "redesign/defenses/art/026-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-026.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-026.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-026__long-reach-desk-guard__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1560,7 +1560,7 @@
       "source": "redesign/defenses/art/027-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-027.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-027.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-027__lunch-tray-lid__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1570,7 +1570,7 @@
       "source": "redesign/defenses/art/028-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-028.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-028.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-028__not-the-face__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1580,7 +1580,7 @@
       "source": "redesign/defenses/art/029-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-029.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-029.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-029__office-chair-rollaway__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1590,7 +1590,7 @@
       "source": "redesign/defenses/art/030-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-030.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-030.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-030__outgoing-mail-block__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1600,7 +1600,7 @@
       "source": "redesign/defenses/art/031-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-031.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-031.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-031__palm-receipt-parry__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1610,7 +1610,7 @@
       "source": "redesign/defenses/art/032-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-032.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-032.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-032__rubber-stamp-parry__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1620,7 +1620,7 @@
       "source": "redesign/defenses/art/033-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-033.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-033.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-033__permit-pending-posture__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1630,7 +1630,7 @@
       "source": "redesign/defenses/art/ddb-def-core-034__art-v2.png",
       "output": "redesign/artwork/DDB-DEF-CORE-034.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-034.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-034__receipt-check-guard__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1640,7 +1640,7 @@
       "source": "redesign/defenses/art/035-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-035.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-035.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-035__top-shelf-rising-block__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1650,7 +1650,7 @@
       "source": "redesign/defenses/art/036-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-036.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-036.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-036__rolling-chair-retreat__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1660,7 +1660,7 @@
       "source": "redesign/defenses/art/037-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-037.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-037.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-037__quick-release-guard__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1670,7 +1670,7 @@
       "source": "redesign/defenses/art/038-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-038.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-038.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-038__hands-up-roll-call__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1680,7 +1680,7 @@
       "source": "redesign/defenses/art/ddb-def-core-039__art-v2.png",
       "output": "redesign/artwork/DDB-DEF-CORE-039.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-039.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-039__in-tray-shell-guard__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1690,7 +1690,7 @@
       "source": "redesign/defenses/art/040-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-040.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-040.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-040__shin-splint-check__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1700,7 +1700,7 @@
       "source": "redesign/defenses/art/041-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-041.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-041.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-041__liability-shoulder-roll__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1710,7 +1710,7 @@
       "source": "redesign/defenses/art/042-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-042.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-042.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-042__out-of-office-slip__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1720,7 +1720,7 @@
       "source": "redesign/defenses/art/ddb-def-core-043__art-v2.png",
       "output": "redesign/artwork/DDB-DEF-CORE-043.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-043.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-043__sprawl-on-the-backlog__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1730,7 +1730,7 @@
       "source": "redesign/defenses/art/044-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-044.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-044.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-044__step-back-revision__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1740,7 +1740,7 @@
       "source": "redesign/defenses/art/045-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-045.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-045.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-045__expense-account-wing__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1750,7 +1750,7 @@
       "source": "redesign/defenses/art/046-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-046.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-046.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-046__palm-up-paperwork__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1760,7 +1760,7 @@
       "source": "redesign/defenses/art/047-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-047.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-047.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-047__stand-up-reassessment__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1770,7 +1770,7 @@
       "source": "redesign/defenses/art/048-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-048.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-048.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-048__department-of-no-you__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1780,7 +1780,7 @@
       "source": "redesign/defenses/art/049-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-049.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-049.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-049__two-handrail-tuck__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1790,7 +1790,7 @@
       "source": "redesign/defenses/art/050-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-CORE-050.png",
       "imageUrl": "/artwork/DDB-DEF-CORE-050.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-CORE-050__witness-protection-posture__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1800,7 +1800,7 @@
       "source": "redesign/defenses/art/p001-art-v1.png",
       "output": "redesign/artwork/DDB-DEF-PPR-001.png",
       "imageUrl": "/artwork/DDB-DEF-PPR-001.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-PPR-001__pinning-stance__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1810,7 +1810,7 @@
       "source": "redesign/defenses/art/p002-art-v2.png",
       "output": "redesign/artwork/DDB-DEF-PPR-002.png",
       "imageUrl": "/artwork/DDB-DEF-PPR-002.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-PPR-002__file-in-triplicate__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1820,7 +1820,7 @@
       "source": "redesign/defenses/art/p003-art-v2.png",
       "output": "redesign/artwork/DDB-DEF-PPR-003.png",
       "imageUrl": "/artwork/DDB-DEF-PPR-003.png",
-      "cardPng": "defenses/output/rebuilt/DDB-DEF-PPR-003__carbon-copy__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -2080,7 +2080,7 @@
       "source": "redesign/katas/art/collate-conquer-review-v1.png",
       "output": "redesign/artwork/DDB-KAT-CORE-001.png",
       "imageUrl": "/artwork/DDB-KAT-CORE-001.png",
-      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-001__collate-and-conquer__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -2090,7 +2090,7 @@
       "source": "redesign/katas/art/exit-interview-review-v1.png",
       "output": "redesign/artwork/DDB-KAT-CORE-002.png",
       "imageUrl": "/artwork/DDB-KAT-CORE-002.png",
-      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-002__exit-interview__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -2100,7 +2100,7 @@
       "source": "redesign/katas/art/ddb-kat-core-003__art-v2.png",
       "output": "redesign/artwork/DDB-KAT-CORE-003.png",
       "imageUrl": "/artwork/DDB-KAT-CORE-003.png",
-      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-003__fortress-evacuation-drill__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -2110,7 +2110,7 @@
       "source": "redesign/katas/art/ddb-kat-core-004__art-v2.png",
       "output": "redesign/artwork/DDB-KAT-CORE-004.png",
       "imageUrl": "/artwork/DDB-KAT-CORE-004.png",
-      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-004__capital-expenditure-hearing__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -2120,7 +2120,7 @@
       "source": "redesign/katas/art/ddb-kat-core-005__art-v1.png",
       "output": "redesign/artwork/DDB-KAT-CORE-005.png",
       "imageUrl": "/artwork/DDB-KAT-CORE-005.png",
-      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-005__lunchbox-breathing__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -2130,7 +2130,7 @@
       "source": "redesign/katas/art/ddb-kat-core-006__art-v2.png",
       "output": "redesign/artwork/DDB-KAT-CORE-006.png",
       "imageUrl": "/artwork/DDB-KAT-CORE-006.png",
-      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-006__water-cooler-sidestep__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -2140,7 +2140,7 @@
       "source": "redesign/katas/art/ddb-kat-core-007__art-v2.png",
       "output": "redesign/artwork/DDB-KAT-CORE-007.png",
       "imageUrl": "/artwork/DDB-KAT-CORE-007.png",
-      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-007__bellows-in-the-breakroom__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -2150,7 +2150,7 @@
       "source": "redesign/katas/art/ddb-kat-core-008__art-v2.png",
       "output": "redesign/artwork/DDB-KAT-CORE-008.png",
       "imageUrl": "/artwork/DDB-KAT-CORE-008.png",
-      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-008__syncopated-paper-jam__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -2160,7 +2160,7 @@
       "source": "redesign/katas/art/ddb-kat-core-009__art-v2.png",
       "output": "redesign/artwork/DDB-KAT-CORE-009.png",
       "imageUrl": "/artwork/DDB-KAT-CORE-009.png",
-      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-009__night-shift-listening-form__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -2170,7 +2170,7 @@
       "source": "redesign/katas/art/ddb-kat-core-010__art-v2.png",
       "output": "redesign/artwork/DDB-KAT-CORE-010.png",
       "imageUrl": "/artwork/DDB-KAT-CORE-010.png",
-      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-010__desktop-spring-cleaning__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -2180,7 +2180,7 @@
       "source": "redesign/katas/art/ddb-kat-core-011__art-v3.png",
       "output": "redesign/artwork/DDB-KAT-CORE-011.png",
       "imageUrl": "/artwork/DDB-KAT-CORE-011.png",
-      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-011__last-customer-meditation__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -2190,7 +2190,7 @@
       "source": "redesign/katas/art/ddb-kat-core-012__art-v1.png",
       "output": "redesign/artwork/DDB-KAT-CORE-012.png",
       "imageUrl": "/artwork/DDB-KAT-CORE-012.png",
-      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-012__two-item-shopping-pilgrimage__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -2200,7 +2200,7 @@
       "source": "redesign/katas/art/ddb-kat-core-013__art-v1.png",
       "output": "redesign/artwork/DDB-KAT-CORE-013.png",
       "imageUrl": "/artwork/DDB-KAT-CORE-013.png",
-      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-013__industrial-coupon-origami__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -2210,7 +2210,7 @@
       "source": "redesign/katas/art/ddb-kat-core-014__art-v1.png",
       "output": "redesign/artwork/DDB-KAT-CORE-014.png",
       "imageUrl": "/artwork/DDB-KAT-CORE-014.png",
-      "cardPng": "katas/output/rebuilt/DDB-KAT-CORE-014__emergency-oxygen-circular__new.png",
+      "cardPng": null,
       "retained": false
     },
     {

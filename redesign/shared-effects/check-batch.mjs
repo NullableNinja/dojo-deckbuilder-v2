@@ -17,10 +17,11 @@ for(const c of cards){
  assert.equal(c.text,checked.text);assert.equal(actual.rulesText,checked.text);assert.equal(actual.fpCost,c.cost);assert.equal(actual.name,c.name);assert.equal(actual.flavorText,c.flavor);
  assert.equal(c.cost,checked.costCheck.printedAcquisitionCost);
  assert.deepEqual(programs[c.catalogId],checked.effectProgram);
- const value=c.stats[stat[c.subtype]];assert.ok(value>=1&&value<=5,'Printed stat range');
+ const value=c.stats[stat[c.subtype]];
+ if(c.subtype==='Kata'){assert.deepEqual(c.stats,{});assert.ok(c.abilities.length>=1,'A Kata has at least one effect');}else assert.ok(value>=1&&value<=5,'Printed stat range');
  assert.ok(c.cost>=1&&c.cost<=9);
  assert.ok(!/DDB-|handler|resolver/.test(JSON.stringify(c.abilities)));
- checks.push({catalogId:c.catalogId,cost:c.cost,[stat[c.subtype]]:value,nameAndFlavorPreserved:true,printedTextMatchesData:true,engineBlockers:checked.runtime.blockers,provisionalPricing:Boolean(c.pricingException)});
+ checks.push({catalogId:c.catalogId,subtype:c.subtype,cost:c.cost,...(stat[c.subtype]?{[stat[c.subtype]]:value}:{}),nameAndFlavorPreserved:true,printedTextMatchesData:true,engineBlockers:checked.runtime.blockers,provisionalPricing:Boolean(c.pricingException)});
 }
 const report={pass:true,source:file,cards:cards.length,jsonComplete:cards.length,namesAndFlavorPreserved:cards.length,generatedWordingMatches:cards.length,sharedEffectsOnly:cards.length,perCardResolversAdded:0,pricingExceptions:checks.filter(c=>c.provisionalPricing).length,interpreterSupported:checks.filter(c=>!c.engineBlockers.length).length,engineGaps:checks.filter(c=>c.engineBlockers.length),artworkWorkDeferred:true,balanceVerified:false,checks};
 fs.writeFileSync(new URL(`./batch-${number}-checks.json`,import.meta.url),JSON.stringify(report,null,2)+'\n');

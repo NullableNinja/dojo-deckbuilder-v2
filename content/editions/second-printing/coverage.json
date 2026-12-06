@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 275,
-    "blocked": 313,
+    "runs": 289,
+    "blocked": 299,
     "unprogrammed": 17,
     "locked": 41
   },
@@ -72,8 +72,8 @@
     },
     "Defense": {
       "total": 57,
-      "runs": 51,
-      "blocked": 6,
+      "runs": 57,
+      "blocked": 0,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -93,8 +93,8 @@
     },
     "Kata": {
       "total": 70,
-      "runs": 33,
-      "blocked": 37,
+      "runs": 41,
+      "blocked": 29,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -205,10 +205,6 @@
       "cardsBlocked": 6
     },
     {
-      "piece": "inspect choose shape",
-      "cardsBlocked": 6
-    },
-    {
       "piece": "action modifySpeed",
       "cardsBlocked": 6
     },
@@ -219,6 +215,10 @@
     {
       "piece": "selectCards from personalDiscard",
       "cardsBlocked": 6
+    },
+    {
+      "piece": "inspect choose shape",
+      "cardsBlocked": 5
     },
     {
       "piece": "choice operation moveCards",
@@ -234,10 +234,6 @@
     },
     {
       "piece": "chooseZone zones",
-      "cardsBlocked": 5
-    },
-    {
-      "piece": "gainFocus amount",
       "cardsBlocked": 5
     },
     {
@@ -265,7 +261,7 @@
       "cardsBlocked": 4
     },
     {
-      "piece": "choice kind chooseOpponent",
+      "piece": "gainFocus amount",
       "cardsBlocked": 4
     },
     {
@@ -286,6 +282,10 @@
     },
     {
       "piece": "procedure armNextBossAttackPower",
+      "cardsBlocked": 3
+    },
+    {
+      "piece": "modifyAttackPower strike each",
       "cardsBlocked": 3
     }
   ],
@@ -376,109 +376,79 @@
       "runnableAfter": 25
     },
     {
-      "piece": "resolver revealMatchingCostForGuard",
+      "piece": "resolver v3.ignoreNegativeDefenseGuardModifiers",
       "finishes": 1,
       "runnableAfter": 26
     },
     {
-      "piece": "resolver normalReversalCopyPrintedPower",
+      "piece": "resolver v3.preventFirstBoundStatusApplication",
       "finishes": 1,
       "runnableAfter": 27
     },
     {
-      "piece": "resolver guardFromFreeHands",
+      "piece": "choice kind ignoreSpecificArmorContribution",
       "finishes": 1,
       "runnableAfter": 28
     },
     {
-      "piece": "resolver reserveWitnessAgainstNextAttack",
+      "piece": "choice kind storeCardUnderSource",
       "finishes": 1,
       "runnableAfter": 29
     },
     {
-      "piece": "resolver v3.ignoreNegativeDefenseGuardModifiers",
+      "piece": "choice kind improveSharedComboMarketAttempt",
       "finishes": 1,
       "runnableAfter": 30
     },
     {
-      "piece": "resolver v3.preventFirstBoundStatusApplication",
+      "piece": "choice kind prepareTwoAttackZoneSequence",
       "finishes": 1,
       "runnableAfter": 31
     },
     {
-      "piece": "choice kind ignoreSpecificArmorContribution",
+      "piece": "handler paperfu.nextAttackArmorTransform",
       "finishes": 1,
       "runnableAfter": 32
     },
     {
-      "piece": "choice kind storeCardUnderSource",
+      "piece": "inspect option origin, handler, select",
       "finishes": 1,
       "runnableAfter": 33
     },
     {
-      "piece": "choice kind chooseCardType",
+      "piece": "eligibility ownAttackHitTargetStillHasArmor",
       "finishes": 1,
       "runnableAfter": 34
     },
     {
-      "piece": "registerFiniteEffect event afterPlayedDefenseBlocks",
+      "piece": "eligibility ownNormalReversalHit",
       "finishes": 1,
       "runnableAfter": 35
     },
     {
-      "piece": "choice kind improveSharedComboMarketAttempt",
+      "piece": "handler paperfu.attackPlayBudget",
       "finishes": 1,
       "runnableAfter": 36
     },
     {
-      "piece": "choice kind prepareTwoAttackZoneSequence",
+      "piece": "handler paperfu.ignoreGuardComponent",
       "finishes": 1,
       "runnableAfter": 37
     },
     {
-      "piece": "handler paperfu.nextAttackArmorTransform",
+      "piece": "handler paperfu.removeStatusAndRemember",
       "finishes": 1,
       "runnableAfter": 38
     },
     {
-      "piece": "inspect option origin, handler, select",
+      "piece": "duration nextUnarmedAttackThisTurnFirstStrike",
       "finishes": 1,
       "runnableAfter": 39
     },
     {
-      "piece": "eligibility ownAttackHitTargetStillHasArmor",
-      "finishes": 1,
-      "runnableAfter": 40
-    },
-    {
-      "piece": "eligibility ownNormalReversalHit",
-      "finishes": 1,
-      "runnableAfter": 41
-    },
-    {
-      "piece": "handler paperfu.attackPlayBudget",
-      "finishes": 1,
-      "runnableAfter": 42
-    },
-    {
-      "piece": "handler paperfu.ignoreGuardComponent",
-      "finishes": 1,
-      "runnableAfter": 43
-    },
-    {
-      "piece": "handler paperfu.removeStatusAndRemember",
-      "finishes": 1,
-      "runnableAfter": 44
-    },
-    {
-      "piece": "duration nextUnarmedAttackThisTurnFirstStrike",
-      "finishes": 1,
-      "runnableAfter": 45
-    },
-    {
       "piece": "choice operation preventPendingStatusHPLoss",
       "finishes": 1,
-      "runnableAfter": 46
+      "runnableAfter": 40
     }
   ],
   "contractExtensions": [
@@ -512,362 +482,11 @@
     }
   ],
   "resolverShapes": {
-    "zone and target permissions": [
-      {
-        "resolver": "applyStapledAtResolvedZone",
-        "cards": [
-          "DDB-DEF-PPR-001"
-        ]
-      },
-      {
-        "resolver": "location.v3.chooseAttackZone",
-        "cards": [
-          "DDB-LOC-CORE-036"
-        ]
-      },
-      {
-        "resolver": "location.v3.claimZoneMarker",
-        "cards": [
-          "DDB-LOC-CORE-006"
-        ]
-      },
-      {
-        "resolver": "location.v3.simultaneousZoneChoices",
-        "cards": [
-          "DDB-LOC-CORE-011"
-        ]
-      },
-      {
-        "resolver": "location.v3.taxOverequippedBlockedTarget",
-        "cards": [
-          "DDB-LOC-CORE-050"
-        ]
-      },
-      {
-        "resolver": "ultimate.v3.applyStapledAtZone",
-        "cards": [
-          "DDB-CMB-CORE-045"
-        ]
-      },
-      {
-        "resolver": "v3.chooseRecordedZone",
-        "cards": [
-          "DDB-DEQ-CORE-029"
-        ]
-      }
-    ],
-    "deck, hand and selection": [
-      {
-        "resolver": "bottomJunkForGuard",
-        "cards": [
-          "DDB-DEF-CORE-043"
-        ]
-      },
-      {
-        "resolver": "bottomSameTypeDiscardAsRevealedDraw",
-        "cards": [
-          "DDB-DEF-PPR-003"
-        ]
-      },
-      {
-        "resolver": "bottomTwoDrawTwoClearInk",
-        "cards": [
-          "DDB-DEF-CORE-042"
-        ]
-      },
-      {
-        "resolver": "discardAttackRetrieveOtherDefense",
-        "cards": [
-          "DDB-DEF-CORE-021"
-        ]
-      },
-      {
-        "resolver": "discardToCleanseOneStatus",
-        "cards": [
-          "DDB-DEF-CORE-047"
-        ]
-      },
-      {
-        "resolver": "guardFromFreeHands",
-        "cards": [
-          "DDB-DEF-CORE-049"
-        ]
-      },
-      {
-        "resolver": "location.v3.markRevealedHandAttackBet",
-        "cards": [
-          "DDB-LOC-CORE-046"
-        ]
-      },
-      {
-        "resolver": "location.v3.replaceDefenseDiscard",
-        "cards": [
-          "DDB-LOC-CORE-024"
-        ]
-      },
-      {
-        "resolver": "location.v3.reserveHandAttack",
-        "cards": [
-          "DDB-LOC-CORE-052"
-        ]
-      },
-      {
-        "resolver": "location.v3.returnReservedAfterHide",
-        "cards": [
-          "DDB-LOC-CORE-052"
-        ]
-      },
-      {
-        "resolver": "location.v3.revealDistinctHighAndLowDefenses",
-        "cards": [
-          "DDB-LOC-CORE-043"
-        ]
-      },
-      {
-        "resolver": "location.v3.revealHandCards",
-        "cards": [
-          "DDB-LOC-CORE-038"
-        ]
-      },
-      {
-        "resolver": "optionalBottomCardForStatus",
-        "cards": [
-          "DDB-DEF-CORE-029"
-        ]
-      },
-      {
-        "resolver": "optionalDiscardDrawAndBottom",
-        "cards": [
-          "DDB-DEF-CORE-044"
-        ]
-      },
-      {
-        "resolver": "reduceGuardForAfterResolveSelection",
-        "cards": [
-          "DDB-DEF-CORE-024"
-        ]
-      },
-      {
-        "resolver": "reserveKataForNextOwnTurnFocus",
-        "cards": [
-          "DDB-DEF-CORE-046"
-        ]
-      },
-      {
-        "resolver": "reserveOneUntilInitiate",
-        "cards": [
-          "DDB-DEF-CORE-020"
-        ]
-      },
-      {
-        "resolver": "reserveWitnessAgainstNextAttack",
-        "cards": [
-          "DDB-DEF-CORE-050"
-        ]
-      },
-      {
-        "resolver": "revealConsumableForGuard",
-        "cards": [
-          "DDB-DEF-CORE-027"
-        ]
-      },
-      {
-        "resolver": "revealHandNoOtherDefense",
-        "cards": [
-          "DDB-DEF-CORE-038"
-        ]
-      },
-      {
-        "resolver": "revealMatchingCostForGuard",
-        "cards": [
-          "DDB-DEF-CORE-034"
-        ]
-      },
-      {
-        "resolver": "revealTopCostAgainstPrintedPower",
-        "cards": [
-          "DDB-DEF-CORE-022"
-        ]
-      },
-      {
-        "resolver": "topdeckOtherDiscardThenDrawIfZeroFocus",
-        "cards": [
-          "DDB-DEF-CORE-035"
-        ]
-      },
-      {
-        "resolver": "ultimate.v3.atomicHandCosts",
-        "cards": [
-          "DDB-CMB-CORE-049"
-        ]
-      },
-      {
-        "resolver": "ultimate.v3.nextMarketDiscountAndTopdeck",
-        "cards": [
-          "DDB-CMB-CORE-046"
-        ]
-      },
-      {
-        "resolver": "ultimate.v3.optionalTrailAttackBottom",
-        "cards": [
-          "DDB-CMB-PPR-004"
-        ]
-      },
-      {
-        "resolver": "ultimate.v3.playHandAttack",
-        "cards": [
-          "DDB-CMB-CORE-044",
-          "DDB-CMB-CORE-045",
-          "DDB-CMB-CORE-054"
-        ]
-      },
-      {
-        "resolver": "ultimate.v3.reserveDefensesForNextHide",
-        "cards": [
-          "DDB-CMB-CORE-041"
-        ]
-      },
-      {
-        "resolver": "ultimate.v3.revealHandsPowerReplacementKick",
-        "cards": [
-          "DDB-CMB-CORE-050"
-        ]
-      },
-      {
-        "resolver": "ultimate.v3.routeDiscardAttacks",
-        "cards": [
-          "DDB-CMB-CORE-048"
-        ]
-      },
-      {
-        "resolver": "v3.bottomBoundDefenseIfEligible",
-        "cards": [
-          "DDB-RIT-CORE-009"
-        ]
-      },
-      {
-        "resolver": "v3.moveSelectedCard",
-        "cards": [
-          "DDB-DEQ-CORE-025",
-          "DDB-DEQ-CORE-027",
-          "DDB-DEQ-CORE-028",
-          "DDB-DEQ-CORE-033",
-          "DDB-DEQ-CORE-038",
-          "DDB-RIT-CORE-004",
-          "DDB-RIT-CORE-005"
-        ]
-      },
-      {
-        "resolver": "v3.reduceBoundForcedDiscard",
-        "cards": [
-          "DDB-RIT-PPR-003"
-        ]
-      },
-      {
-        "resolver": "v3.replacePendingDiscard",
-        "cards": [
-          "DDB-DEQ-CORE-028"
-        ]
-      },
-      {
-        "resolver": "v3.revealHandCards",
-        "cards": [
-          "DDB-DEQ-CORE-045"
-        ]
-      },
-      {
-        "resolver": "v3.storeHandCard",
-        "cards": [
-          "DDB-DEQ-CORE-018",
-          "DDB-RIT-CORE-007"
-        ]
-      },
-      {
-        "resolver": "v3.storeHandCardsForPowerReduction",
-        "cards": [
-          "DDB-RIT-CORE-003"
-        ]
-      }
-    ],
-    "damage and protection": [
-      {
-        "resolver": "chooseDeniedOrGuardStamp",
-        "cards": [
-          "DDB-DEF-CORE-032"
-        ]
-      },
-      {
-        "resolver": "chooseGuardOrDelayedBarrier",
-        "cards": [
-          "DDB-DEF-PPR-002"
-        ]
-      },
-      {
-        "resolver": "location.v3.prepareNextPlayedDefenseGuard",
-        "cards": [
-          "DDB-LOC-CORE-048"
-        ]
-      },
-      {
-        "resolver": "preventExactFinalDamage",
-        "cards": [
-          "DDB-DEF-CORE-028"
-        ]
-      },
-      {
-        "resolver": "removeGuardBreak",
-        "cards": [
-          "DDB-CON-CORE-016"
-        ]
-      },
-      {
-        "resolver": "removeStapledOrWetFloorForGuard",
-        "cards": [
-          "DDB-DEF-CORE-037"
-        ]
-      },
-      {
-        "resolver": "setSourceAsideForBarrierAndDelayedReturn",
-        "cards": [
-          "DDB-DEF-CORE-036"
-        ]
-      },
-      {
-        "resolver": "v3.commitHitBlockPrediction",
-        "cards": [
-          "DDB-RIT-CORE-011"
-        ]
-      },
-      {
-        "resolver": "v3.drawIfBoundDefenseBlocked",
-        "cards": [
-          "DDB-RIT-CORE-009"
-        ]
-      },
-      {
-        "resolver": "v3.ignoreNegativeDefenseGuardModifiers",
-        "cards": [
-          "DDB-DEQ-CORE-026"
-        ]
-      }
-    ],
     "other": [
       {
         "resolver": "coffeeDebt",
         "cards": [
           "DDB-CON-CORE-001"
-        ]
-      },
-      {
-        "resolver": "holdPermitUntilInitiate",
-        "cards": [
-          "DDB-DEF-CORE-033"
-        ]
-      },
-      {
-        "resolver": "inspectDestroyJunkAndCut",
-        "cards": [
-          "DDB-DEF-CORE-025"
         ]
       },
       {
@@ -993,12 +612,6 @@
         "resolver": "reduceStagger",
         "cards": [
           "DDB-CON-CORE-016"
-        ]
-      },
-      {
-        "resolver": "reflectActualSmallHpLoss",
-        "cards": [
-          "DDB-DEF-CORE-041"
         ]
       },
       {
@@ -1150,78 +763,41 @@
         ]
       }
     ],
-    "equipment choices": [
+    "zone and target permissions": [
       {
-        "resolver": "destroyMatchingArmorForGuard",
+        "resolver": "location.v3.chooseAttackZone",
         "cards": [
-          "DDB-DEF-CORE-039"
+          "DDB-LOC-CORE-036"
         ]
       },
       {
-        "resolver": "location.v3.equipFromHand",
+        "resolver": "location.v3.claimZoneMarker",
         "cards": [
-          "DDB-LOC-CORE-021"
+          "DDB-LOC-CORE-006"
         ]
       },
       {
-        "resolver": "location.v3.ignoreMatchingArmorForStrike",
+        "resolver": "location.v3.simultaneousZoneChoices",
         "cards": [
-          "DDB-LOC-CORE-047"
+          "DDB-LOC-CORE-011"
         ]
       },
       {
-        "resolver": "location.v3.limitMatchingArmorContributors",
+        "resolver": "location.v3.taxOverequippedBlockedTarget",
         "cards": [
-          "DDB-LOC-CORE-034"
+          "DDB-LOC-CORE-050"
         ]
       },
       {
-        "resolver": "location.v3.readyEquipment",
+        "resolver": "ultimate.v3.applyStapledAtZone",
         "cards": [
-          "DDB-LOC-CORE-001",
-          "DDB-LOC-CORE-049"
+          "DDB-CMB-CORE-045"
         ]
       },
       {
-        "resolver": "markEquipmentForNextHit",
+        "resolver": "v3.chooseRecordedZone",
         "cards": [
-          "DDB-CON-CORE-045"
-        ]
-      },
-      {
-        "resolver": "returnEquippedWeaponForGuard",
-        "cards": [
-          "DDB-DEF-CORE-026"
-        ]
-      },
-      {
-        "resolver": "ultimate.v3.dualWeaponDefenseRecovery",
-        "cards": [
-          "DDB-CMB-CORE-051"
-        ]
-      },
-      {
-        "resolver": "ultimate.v3.exhaustTwoHandWeaponAndBrace",
-        "cards": [
-          "DDB-CMB-CORE-043"
-        ]
-      },
-      {
-        "resolver": "ultimate.v3.exhaustWeaponForSerenity",
-        "cards": [
-          "DDB-CMB-CORE-052"
-        ]
-      },
-      {
-        "resolver": "v3.ignoreContributingWeaponAttackBonus",
-        "cards": [
-          "DDB-RIT-CORE-012"
-        ]
-      },
-      {
-        "resolver": "v3.opponentChooseDiscardWeaponOrHand",
-        "cards": [
-          "DDB-DEQ-CORE-024"
+          "DDB-DEQ-CORE-029"
         ]
       }
     ],
@@ -1344,12 +920,6 @@
         ]
       },
       {
-        "resolver": "nextMarketDiscount",
-        "cards": [
-          "DDB-DEF-CORE-045"
-        ]
-      },
-      {
         "resolver": "nextMarketPurchaseDiscount",
         "cards": [
           "DDB-CON-PPR-009"
@@ -1391,6 +961,69 @@
         ]
       }
     ],
+    "equipment choices": [
+      {
+        "resolver": "location.v3.equipFromHand",
+        "cards": [
+          "DDB-LOC-CORE-021"
+        ]
+      },
+      {
+        "resolver": "location.v3.ignoreMatchingArmorForStrike",
+        "cards": [
+          "DDB-LOC-CORE-047"
+        ]
+      },
+      {
+        "resolver": "location.v3.limitMatchingArmorContributors",
+        "cards": [
+          "DDB-LOC-CORE-034"
+        ]
+      },
+      {
+        "resolver": "location.v3.readyEquipment",
+        "cards": [
+          "DDB-LOC-CORE-001",
+          "DDB-LOC-CORE-049"
+        ]
+      },
+      {
+        "resolver": "markEquipmentForNextHit",
+        "cards": [
+          "DDB-CON-CORE-045"
+        ]
+      },
+      {
+        "resolver": "ultimate.v3.dualWeaponDefenseRecovery",
+        "cards": [
+          "DDB-CMB-CORE-051"
+        ]
+      },
+      {
+        "resolver": "ultimate.v3.exhaustTwoHandWeaponAndBrace",
+        "cards": [
+          "DDB-CMB-CORE-043"
+        ]
+      },
+      {
+        "resolver": "ultimate.v3.exhaustWeaponForSerenity",
+        "cards": [
+          "DDB-CMB-CORE-052"
+        ]
+      },
+      {
+        "resolver": "v3.ignoreContributingWeaponAttackBonus",
+        "cards": [
+          "DDB-RIT-CORE-012"
+        ]
+      },
+      {
+        "resolver": "v3.opponentChooseDiscardWeaponOrHand",
+        "cards": [
+          "DDB-DEQ-CORE-024"
+        ]
+      }
+    ],
     "strikes and attacks": [
       {
         "resolver": "location.v3.markEventAttack",
@@ -1424,24 +1057,6 @@
         ]
       },
       {
-        "resolver": "normalReversalCopyPrintedPower",
-        "cards": [
-          "DDB-DEF-CORE-048"
-        ]
-      },
-      {
-        "resolver": "retrievePrintedPowerOneAttack",
-        "cards": [
-          "DDB-DEF-CORE-030"
-        ]
-      },
-      {
-        "resolver": "spendNormalReversalForBarrier",
-        "cards": [
-          "DDB-DEF-CORE-018"
-        ]
-      },
-      {
         "resolver": "ultimate.v3.normalLowReversal",
         "cards": [
           "DDB-CMB-CORE-042"
@@ -1463,6 +1078,169 @@
         "resolver": "v3.capBoundStrikeDamage",
         "cards": [
           "DDB-DEQ-CORE-040"
+        ]
+      }
+    ],
+    "deck, hand and selection": [
+      {
+        "resolver": "location.v3.markRevealedHandAttackBet",
+        "cards": [
+          "DDB-LOC-CORE-046"
+        ]
+      },
+      {
+        "resolver": "location.v3.replaceDefenseDiscard",
+        "cards": [
+          "DDB-LOC-CORE-024"
+        ]
+      },
+      {
+        "resolver": "location.v3.reserveHandAttack",
+        "cards": [
+          "DDB-LOC-CORE-052"
+        ]
+      },
+      {
+        "resolver": "location.v3.returnReservedAfterHide",
+        "cards": [
+          "DDB-LOC-CORE-052"
+        ]
+      },
+      {
+        "resolver": "location.v3.revealDistinctHighAndLowDefenses",
+        "cards": [
+          "DDB-LOC-CORE-043"
+        ]
+      },
+      {
+        "resolver": "location.v3.revealHandCards",
+        "cards": [
+          "DDB-LOC-CORE-038"
+        ]
+      },
+      {
+        "resolver": "ultimate.v3.atomicHandCosts",
+        "cards": [
+          "DDB-CMB-CORE-049"
+        ]
+      },
+      {
+        "resolver": "ultimate.v3.nextMarketDiscountAndTopdeck",
+        "cards": [
+          "DDB-CMB-CORE-046"
+        ]
+      },
+      {
+        "resolver": "ultimate.v3.optionalTrailAttackBottom",
+        "cards": [
+          "DDB-CMB-PPR-004"
+        ]
+      },
+      {
+        "resolver": "ultimate.v3.playHandAttack",
+        "cards": [
+          "DDB-CMB-CORE-044",
+          "DDB-CMB-CORE-045",
+          "DDB-CMB-CORE-054"
+        ]
+      },
+      {
+        "resolver": "ultimate.v3.reserveDefensesForNextHide",
+        "cards": [
+          "DDB-CMB-CORE-041"
+        ]
+      },
+      {
+        "resolver": "ultimate.v3.revealHandsPowerReplacementKick",
+        "cards": [
+          "DDB-CMB-CORE-050"
+        ]
+      },
+      {
+        "resolver": "ultimate.v3.routeDiscardAttacks",
+        "cards": [
+          "DDB-CMB-CORE-048"
+        ]
+      },
+      {
+        "resolver": "v3.bottomBoundDefenseIfEligible",
+        "cards": [
+          "DDB-RIT-CORE-009"
+        ]
+      },
+      {
+        "resolver": "v3.moveSelectedCard",
+        "cards": [
+          "DDB-DEQ-CORE-025",
+          "DDB-DEQ-CORE-027",
+          "DDB-DEQ-CORE-028",
+          "DDB-DEQ-CORE-033",
+          "DDB-DEQ-CORE-038",
+          "DDB-RIT-CORE-004",
+          "DDB-RIT-CORE-005"
+        ]
+      },
+      {
+        "resolver": "v3.reduceBoundForcedDiscard",
+        "cards": [
+          "DDB-RIT-PPR-003"
+        ]
+      },
+      {
+        "resolver": "v3.replacePendingDiscard",
+        "cards": [
+          "DDB-DEQ-CORE-028"
+        ]
+      },
+      {
+        "resolver": "v3.revealHandCards",
+        "cards": [
+          "DDB-DEQ-CORE-045"
+        ]
+      },
+      {
+        "resolver": "v3.storeHandCard",
+        "cards": [
+          "DDB-DEQ-CORE-018",
+          "DDB-RIT-CORE-007"
+        ]
+      },
+      {
+        "resolver": "v3.storeHandCardsForPowerReduction",
+        "cards": [
+          "DDB-RIT-CORE-003"
+        ]
+      }
+    ],
+    "damage and protection": [
+      {
+        "resolver": "location.v3.prepareNextPlayedDefenseGuard",
+        "cards": [
+          "DDB-LOC-CORE-048"
+        ]
+      },
+      {
+        "resolver": "removeGuardBreak",
+        "cards": [
+          "DDB-CON-CORE-016"
+        ]
+      },
+      {
+        "resolver": "v3.commitHitBlockPrediction",
+        "cards": [
+          "DDB-RIT-CORE-011"
+        ]
+      },
+      {
+        "resolver": "v3.drawIfBoundDefenseBlocked",
+        "cards": [
+          "DDB-RIT-CORE-009"
+        ]
+      },
+      {
+        "resolver": "v3.ignoreNegativeDefenseGuardModifiers",
+        "cards": [
+          "DDB-DEQ-CORE-026"
         ]
       }
     ]
@@ -7756,16 +7534,18 @@
           "onBlock"
         ],
         "actions": [
-          "choice"
+          "applyStatus",
+          "conditional"
         ],
         "targets": [
+          "opponent",
           "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Stapled"
+        ],
         "conditions": [],
-        "resolvers": [
-          "spendNormalReversalForBarrier"
-        ]
+        "resolvers": []
       }
     },
     {
@@ -7780,7 +7560,7 @@
         ],
         "actions": [
           "applyStatus",
-          "inspect"
+          "conditional"
         ],
         "targets": [
           "opponent",
@@ -7801,19 +7581,20 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onDefenseDeclared"
+          "afterResolve"
         ],
         "actions": [
-          "choice"
+          "conditional",
+          "removeStatus"
         ],
         "targets": [
           "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Crumpled"
+        ],
         "conditions": [],
-        "resolvers": [
-          "reserveOneUntilInitiate"
-        ]
+        "resolvers": []
       }
     },
     {
@@ -7827,16 +7608,16 @@
           "afterResolve"
         ],
         "actions": [
-          "choice"
+          "choice",
+          "conditional",
+          "discard"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
         "conditions": [],
-        "resolvers": [
-          "discardAttackRetrieveOtherDefense"
-        ]
+        "resolvers": []
       }
     },
     {
@@ -7847,19 +7628,21 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onDefenseDeclared"
+          "afterResolve"
         ],
         "actions": [
-          "choice"
+          "applyStatus",
+          "conditional"
         ],
         "targets": [
+          "opponent",
           "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Wet Floor"
+        ],
         "conditions": [],
-        "resolvers": [
-          "revealTopCostAgainstPrintedPower"
-        ]
+        "resolvers": []
       }
     },
     {
@@ -7883,9 +7666,7 @@
         "statuses": [
           "Crumpled"
         ],
-        "conditions": [
-          "attackTag"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -7900,16 +7681,16 @@
           "onDefenseDeclared"
         ],
         "actions": [
-          "choice"
+          "choice",
+          "draw",
+          "modifyGuard"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
         "conditions": [],
-        "resolvers": [
-          "reduceGuardForAfterResolveSelection"
-        ]
+        "resolvers": []
       }
     },
     {
@@ -7924,7 +7705,7 @@
         ],
         "actions": [
           "applyStatus",
-          "choice"
+          "conditional"
         ],
         "targets": [
           "opponent",
@@ -7934,9 +7715,7 @@
           "Paper Cut"
         ],
         "conditions": [],
-        "resolvers": [
-          "inspectDestroyJunkAndCut"
-        ]
+        "resolvers": []
       }
     },
     {
@@ -7950,16 +7729,17 @@
           "onDefenseDeclared"
         ],
         "actions": [
-          "choice"
+          "conditional",
+          "modifyGuard"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
-        "conditions": [],
-        "resolvers": [
-          "returnEquippedWeaponForGuard"
-        ]
+        "conditions": [
+          "hasEquipment"
+        ],
+        "resolvers": []
       }
     },
     {
@@ -7970,19 +7750,21 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onDefenseDeclared"
+          "onBlock"
         ],
         "actions": [
-          "choice"
+          "applyStatus",
+          "conditional"
         ],
         "targets": [
+          "opponent",
           "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Scorch"
+        ],
         "conditions": [],
-        "resolvers": [
-          "revealConsumableForGuard"
-        ]
+        "resolvers": []
       }
     },
     {
@@ -7993,23 +7775,20 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onBlock",
           "onDefenseDeclared"
         ],
         "actions": [
-          "applyStatus",
-          "choice"
+          "conditional",
+          "modifyGuard"
         ],
         "targets": [
           "self"
         ],
-        "statuses": [
-          "Barrier"
+        "statuses": [],
+        "conditions": [
+          "currentHPAtMostHalfMax"
         ],
-        "conditions": [],
-        "resolvers": [
-          "preventExactFinalDamage"
-        ]
+        "resolvers": []
       }
     },
     {
@@ -8023,7 +7802,9 @@
           "onBlock"
         ],
         "actions": [
-          "choice"
+          "applyStatus",
+          "conditional",
+          "discard"
         ],
         "targets": [
           "self"
@@ -8032,9 +7813,7 @@
           "Rush Order"
         ],
         "conditions": [],
-        "resolvers": [
-          "optionalBottomCardForStatus"
-        ]
+        "resolvers": []
       }
     },
     {
@@ -8048,16 +7827,18 @@
           "onBlock"
         ],
         "actions": [
-          "choice"
+          "applyStatus",
+          "conditional"
         ],
         "targets": [
+          "opponent",
           "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Paper Cut"
+        ],
         "conditions": [],
-        "resolvers": [
-          "retrievePrintedPowerOneAttack"
-        ]
+        "resolvers": []
       }
     },
     {
@@ -8081,9 +7862,7 @@
         "statuses": [
           "Crumpled"
         ],
-        "conditions": [
-          "attackTag"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -8098,17 +7877,18 @@
           "onBlock"
         ],
         "actions": [
-          "choice"
+          "applyStatus",
+          "conditional"
         ],
         "targets": [
           "opponent",
           "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Denied"
+        ],
         "conditions": [],
-        "resolvers": [
-          "chooseDeniedOrGuardStamp"
-        ]
+        "resolvers": []
       }
     },
     {
@@ -8119,37 +7899,33 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve"
+          "onBlock"
         ],
         "actions": [
-          "choice"
+          "conditional",
+          "loseHP"
         ],
         "targets": [
+          "opponent",
           "self"
         ],
         "statuses": [],
         "conditions": [],
-        "resolvers": [
-          "holdPermitUntilInitiate"
-        ]
+        "resolvers": []
       }
     },
     {
       "catalogId": "DDB-DEF-CORE-034",
       "name": "Receipt-Check Guard",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver revealMatchingCostForGuard"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "onBlock",
-          "onDefenseDeclared"
+          "onBlock"
         ],
         "actions": [
           "applyStatus",
-          "choice",
           "conditional"
         ],
         "targets": [
@@ -8160,9 +7936,7 @@
           "Ink Blot"
         ],
         "conditions": [],
-        "resolvers": [
-          "revealMatchingCostForGuard"
-        ]
+        "resolvers": []
       }
     },
     {
@@ -8176,16 +7950,15 @@
           "onBlock"
         ],
         "actions": [
-          "choice"
+          "choice",
+          "conditional"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
         "conditions": [],
-        "resolvers": [
-          "topdeckOtherDiscardThenDrawIfZeroFocus"
-        ]
+        "resolvers": []
       }
     },
     {
@@ -8199,16 +7972,15 @@
           "onBlock"
         ],
         "actions": [
-          "choice"
+          "conditional",
+          "heal"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
         "conditions": [],
-        "resolvers": [
-          "setSourceAsideForBarrierAndDelayedReturn"
-        ]
+        "resolvers": []
       }
     },
     {
@@ -8222,16 +7994,20 @@
           "onDefenseDeclared"
         ],
         "actions": [
-          "choice"
+          "conditional",
+          "modifyGuard",
+          "removeStatus"
         ],
         "targets": [
           "self"
         ],
-        "statuses": [],
-        "conditions": [],
-        "resolvers": [
-          "removeStapledOrWetFloorForGuard"
-        ]
+        "statuses": [
+          "Wet Floor"
+        ],
+        "conditions": [
+          "hasStatus"
+        ],
+        "resolvers": []
       }
     },
     {
@@ -8245,48 +8021,41 @@
           "onDefenseDeclared"
         ],
         "actions": [
-          "choice"
+          "conditional",
+          "modifyGuard"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
-        "conditions": [],
-        "resolvers": [
-          "revealHandNoOtherDefense"
-        ]
+        "conditions": [
+          "handSizeAtDeclaration"
+        ],
+        "resolvers": []
       }
     },
     {
       "catalogId": "DDB-DEF-CORE-039",
       "name": "In-Tray Shell Guard",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "condition paidBoundItemDestruction",
-        "resolver destroyMatchingArmorForGuard"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "onBlock",
           "onDefenseDeclared"
         ],
         "actions": [
-          "applyStatus",
-          "choice",
-          "conditional"
+          "conditional",
+          "modifyGuard"
         ],
         "targets": [
-          "opponent",
           "self"
         ],
-        "statuses": [
-          "Scorch"
+        "statuses": [],
+        "conditions": [
+          "hasEquipment"
         ],
-        "conditions": [],
-        "resolvers": [
-          "destroyMatchingArmorForGuard"
-        ]
+        "resolvers": []
       }
     },
     {
@@ -8310,9 +8079,7 @@
         "statuses": [
           "Paper Cut"
         ],
-        "conditions": [
-          "attackTag"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -8327,16 +8094,16 @@
           "afterResolve"
         ],
         "actions": [
-          "choice"
+          "conditional",
+          "loseHP"
         ],
         "targets": [
+          "opponent",
           "self"
         ],
         "statuses": [],
         "conditions": [],
-        "resolvers": [
-          "reflectActualSmallHpLoss"
-        ]
+        "resolvers": []
       }
     },
     {
@@ -8347,19 +8114,20 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onDefenseDeclared"
+          "afterResolve"
         ],
         "actions": [
-          "choice"
+          "conditional",
+          "removeStatus"
         ],
         "targets": [
           "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Ink Blot"
+        ],
         "conditions": [],
-        "resolvers": [
-          "bottomTwoDrawTwoClearInk"
-        ]
+        "resolvers": []
       }
     },
     {
@@ -8370,27 +8138,18 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onBlock",
           "onDefenseDeclared"
         ],
         "actions": [
-          "applyStatus",
-          "choice",
-          "conditional"
+          "conditional",
+          "destroyJunk"
         ],
         "targets": [
-          "opponent",
           "self"
         ],
-        "statuses": [
-          "Scorch"
-        ],
-        "conditions": [
-          "paidBoundCardCount"
-        ],
-        "resolvers": [
-          "bottomJunkForGuard"
-        ]
+        "statuses": [],
+        "conditions": [],
+        "resolvers": []
       }
     },
     {
@@ -8404,16 +8163,17 @@
           "onDefenseDeclared"
         ],
         "actions": [
-          "choice"
+          "conditional",
+          "removeStatus"
         ],
         "targets": [
           "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Crumpled"
+        ],
         "conditions": [],
-        "resolvers": [
-          "optionalDiscardDrawAndBottom"
-        ]
+        "resolvers": []
       }
     },
     {
@@ -8427,16 +8187,15 @@
           "onBlock"
         ],
         "actions": [
-          "choice"
+          "conditional",
+          "gainFocus"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
         "conditions": [],
-        "resolvers": [
-          "nextMarketDiscount"
-        ]
+        "resolvers": []
       }
     },
     {
@@ -8450,16 +8209,15 @@
           "onBlock"
         ],
         "actions": [
-          "choice"
+          "conditional",
+          "inspect"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
         "conditions": [],
-        "resolvers": [
-          "reserveKataForNextOwnTurnFocus"
-        ]
+        "resolvers": []
       }
     },
     {
@@ -8473,91 +8231,91 @@
           "onBlock"
         ],
         "actions": [
-          "choice"
+          "choice",
+          "removeStatus"
         ],
         "targets": [
           "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Ink Blot",
+          "Scorch"
+        ],
         "conditions": [],
-        "resolvers": [
-          "discardToCleanseOneStatus"
-        ]
+        "resolvers": []
       }
     },
     {
       "catalogId": "DDB-DEF-CORE-048",
       "name": "Department of No, You",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver normalReversalCopyPrintedPower"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onBlock"
         ],
         "actions": [
-          "choice"
+          "applyStatus",
+          "conditional",
+          "loseHP"
         ],
         "targets": [
+          "opponent",
           "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Denied"
+        ],
         "conditions": [],
-        "resolvers": [
-          "normalReversalCopyPrintedPower"
-        ]
+        "resolvers": []
       }
     },
     {
       "catalogId": "DDB-DEF-CORE-049",
       "name": "Two-Handrail Tuck",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver guardFromFreeHands"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "onDefenseDeclared"
+          "onBlock"
         ],
         "actions": [
-          "choice"
+          "conditional",
+          "heal"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
         "conditions": [],
-        "resolvers": [
-          "guardFromFreeHands"
-        ]
+        "resolvers": []
       }
     },
     {
       "catalogId": "DDB-DEF-CORE-050",
       "name": "Witness-Protection Posture",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "resolver reserveWitnessAgainstNextAttack"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "onDefenseDeclared"
+          "afterResolve"
         ],
         "actions": [
-          "choice"
+          "applyStatus",
+          "conditional"
         ],
         "targets": [
+          "opponent",
           "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Laminate"
+        ],
         "conditions": [],
-        "resolvers": [
-          "reserveWitnessAgainstNextAttack"
-        ]
+        "resolvers": []
       }
     },
     {
@@ -8571,7 +8329,8 @@
           "onBlock"
         ],
         "actions": [
-          "choice"
+          "applyStatus",
+          "conditional"
         ],
         "targets": [
           "opponent",
@@ -8581,9 +8340,7 @@
           "Stapled"
         ],
         "conditions": [],
-        "resolvers": [
-          "applyStapledAtResolvedZone"
-        ]
+        "resolvers": []
       }
     },
     {
@@ -8597,43 +8354,40 @@
           "onDefenseDeclared"
         ],
         "actions": [
-          "choice"
+          "applyStatus",
+          "choice",
+          "modifyGuard"
         ],
         "targets": [
           "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Barrier"
+        ],
         "conditions": [],
-        "resolvers": [
-          "chooseGuardOrDelayedBarrier"
-        ]
+        "resolvers": []
       }
     },
     {
       "catalogId": "DDB-DEF-PPR-003",
       "name": "Carbon Copy",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "draw option revealDrawn, bind",
-        "resolver bottomSameTypeDiscardAsRevealedDraw"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "onDefenseDeclared"
+          "onBlock"
         ],
         "actions": [
           "choice",
-          "draw"
+          "conditional"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
         "conditions": [],
-        "resolvers": [
-          "bottomSameTypeDiscardAsRevealedDraw"
-        ]
+        "resolvers": []
       }
     },
     {
@@ -10994,27 +10748,21 @@
       "catalogId": "DDB-KAT-CORE-001",
       "name": "Collate and Conquer",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "choice kind chooseCardType",
-        "inspect choose shape"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
           "choice",
-          "conditional",
           "inspect"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
-        "conditions": [
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -11022,27 +10770,21 @@
       "catalogId": "DDB-KAT-CORE-002",
       "name": "Exit Interview",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "gainFocus amount",
-        "selectCards option excludeSource, bind, snapshotPrintedFocus"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
-          "gainFocus"
+          "destroyJunk"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
-        "conditions": [
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -11050,23 +10792,16 @@
       "catalogId": "DDB-KAT-CORE-003",
       "name": "Fortress Evacuation Drill",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "choice kind chooseOpponent",
-        "duration thisYell",
-        "mode field conditions",
-        "modes option default",
-        "piercing option targetBinding, qualifyingAttackCards, firstStrikeOnly, consumeOnDeclaration"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
           "draw",
-          "piercing"
+          "modifyAttackPower"
         ],
         "targets": [
           "opponent",
@@ -11076,8 +10811,7 @@
           "Crumpled"
         ],
         "conditions": [
-          "hasStatus",
-          "ownTurn"
+          "hasStatus"
         ],
         "resolvers": []
       }
@@ -11094,8 +10828,6 @@
         ],
         "actions": [
           "applyStatus",
-          "bottomDeck",
-          "choice",
           "conditional",
           "gainFocus"
         ],
@@ -11106,9 +10838,7 @@
         "statuses": [
           "Denied"
         ],
-        "conditions": [
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -11123,21 +10853,15 @@
           "onPlay"
         ],
         "actions": [
-          "applyStatus",
           "choice",
-          "conditional",
-          "discard",
-          "draw"
+          "draw",
+          "modifyAttackPower"
         ],
         "targets": [
           "self"
         ],
-        "statuses": [
-          "Barrier"
-        ],
-        "conditions": [
-          "ownTurn"
-        ],
+        "statuses": [],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -11153,19 +10877,17 @@
         ],
         "actions": [
           "applyStatus",
-          "bottomDeck",
-          "conditional",
-          "draw"
+          "conditional"
         ],
         "targets": [
+          "opponent",
           "self"
         ],
         "statuses": [
-          "Rush Order"
+          "Rush Order",
+          "Wet Floor"
         ],
-        "conditions": [
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -11182,8 +10904,7 @@
         "actions": [
           "applyStatus",
           "conditional",
-          "discard",
-          "grantFlow"
+          "modifyAttackPower"
         ],
         "targets": [
           "opponent",
@@ -11192,9 +10913,7 @@
         "statuses": [
           "Scorch"
         ],
-        "conditions": [
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -11209,9 +10928,7 @@
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
-          "discard",
           "draw"
         ],
         "targets": [
@@ -11219,7 +10936,7 @@
         ],
         "statuses": [],
         "conditions": [
-          "ownTurn"
+          "actualAttackCardsPlayedThisTurn"
         ],
         "resolvers": []
       }
@@ -11228,19 +10945,16 @@
       "catalogId": "DDB-KAT-CORE-009",
       "name": "Night-Shift Listening Form",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "registerFiniteEffect event afterPlayedDefenseBlocks"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
-          "discard",
-          "draw"
+          "draw",
+          "modifyAttackPower"
         ],
         "targets": [
           "opponent",
@@ -11250,8 +10964,7 @@
           "Wet Floor"
         ],
         "conditions": [
-          "hasStatus",
-          "ownTurn"
+          "hasStatus"
         ],
         "resolvers": []
       }
@@ -11260,20 +10973,15 @@
       "catalogId": "DDB-KAT-CORE-010",
       "name": "Desktop Spring Cleaning",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "choice kind optional",
-        "destroyJunk option required, preflightBeforePlayAndPrintedFocus"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
           "destroyJunk",
-          "draw",
           "removeStatus"
         ],
         "targets": [
@@ -11282,9 +10990,7 @@
         "statuses": [
           "Ink Blot"
         ],
-        "conditions": [
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -11292,29 +10998,24 @@
       "catalogId": "DDB-KAT-CORE-011",
       "name": "Last Customer Meditation",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "condition currentFocus",
-        "condition paidAcquisitionThisAscend",
-        "registerFiniteEffect event hideBeforeFocusClears"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
-          "conditional",
-          "draw"
+          "applyStatus",
+          "conditional"
         ],
         "targets": [
           "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Rush Order"
+        ],
         "conditions": [
-          "currentFocus",
-          "ownTurn",
-          "paidAcquisitionThisAscend"
+          "handSizeAtDeclaration"
         ],
         "resolvers": []
       }
@@ -11323,30 +11024,22 @@
       "catalogId": "DDB-KAT-CORE-012",
       "name": "Two-Item Shopping Pilgrimage",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "choice kind markMarketCards",
-        "condition allMarkedCardsPurchasedThisAscend",
-        "play condition availableFaceUpMarketInstances",
-        "registerFiniteEffect option clearBindingOnExpiry"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
-          "draw"
+          "gainFocus",
+          "modifyAttackPower"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
-        "conditions": [
-          "availableFaceUpMarketInstances",
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -11354,27 +11047,22 @@
       "catalogId": "DDB-KAT-CORE-013",
       "name": "Industrial Coupon Origami",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "choice kind registerPurchaseModifier",
-        "discard filter excludeSource"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
-          "discard"
+          "discard",
+          "gainFocus"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
-        "conditions": [
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -11390,8 +11078,6 @@
         ],
         "actions": [
           "choice",
-          "conditional",
-          "draw",
           "heal",
           "removeStatus"
         ],
@@ -11401,10 +11087,7 @@
         "statuses": [
           "Scorch"
         ],
-        "conditions": [
-          "fighterHitSinceLastOwnHide",
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },

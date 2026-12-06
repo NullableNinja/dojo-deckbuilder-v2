@@ -7,8 +7,8 @@
   "existing": 62,
   "candidates": 6,
   "retunesIncluded": 6,
-  "completedArtwork": 68,
-  "pendingFreshIllustrations": 0,
+  "completedArtwork": 54,
+  "pendingFreshIllustrations": 14,
   "artifactStatus": "All category designs and illustration files present; render/QA evidence governs readiness",
   "canonical": {
     "remote": "https://github.com/NullableNinja/dojo-deckbuilder.git",
@@ -56,114 +56,169 @@
         "cost": 4,
         "focus": 1,
         "timing": "Yell",
-        "rules": "Once per turn across copies. Look at up to 4 cards from the top of your deck without reshuffling. Choose Attack, Defense or Kata. Reveal up to 2 cards of that kind and put them in your hand. Discard the rest.",
+        "rules": "As you play this: choose one: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order; or look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
         "flavor": "Separate the useful forms from the ones with teeth marks.",
         "tags": [
           "Kata",
-          "Selection",
-          "Discard",
-          "Deck Control"
+          "Selection"
         ],
         "archetypes": [
-          "Specialization",
-          "Cycling"
+          "Selection",
+          "Deck Control"
         ],
-        "triggerLabel": "YELL",
-        "limitLabel": "COLLATE A PAIR / PLAY 1 PER TURN",
+        "triggerLabel": "ON PLAY",
+        "limitLabel": "ONCE / TURN",
         "artFile": "collate-conquer-review-v1.png",
         "artBrief": "The anonymous pale paper form performs a precise two-handed kata between in-trays, gathering two matching packets while letting a mismatched crumpled sheet fall away. Keep its head featureless and the body line easy to read. Distinct sheet shapes carry the sorting instruction without text. Ivory/manila paper, slate-gray joints and strong separated layer shadows.",
         "artCastIds": [
           "ILL-FORM"
         ],
-        "decision": "Specialize enough to collect pairs, or sort a mixed deck toward its next reshuffle.",
-        "weakness": "Equipment and Junk cannot be collected; a depleted deck can miss.",
-        "ruling": "Preserve the approved prototype. Starter cards count by their actual play function. Each inspected card moves once; ordinary discard replacements apply. Inspection never reshuffles. Universal actions are not Kata cards.",
-        "example": "From a five-card hand including this, inspect Attack, Junk, Attack, Defense. Take both Attacks and discard the others; finish with six cards. No draw event occurred.",
+        "decision": "Collate the stack: choose whether the useful form you dig for is an Attack or a Defense.",
+        "weakness": "The search takes at most one card and does not reshuffle; limited once per turn.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Choose Attack, look at the top 3 cards and take one revealed Attack.",
         "effectProgram": [
           {
-            "trigger": "onPlay",
-            "action": "conditional",
+            "action": "choice",
             "target": "self",
-            "conditions": [
+            "options": [
               {
-                "kind": "ownTurn",
-                "value": true
-              }
-            ],
-            "options": {
-              "phase": "Yell",
-              "ordered": true,
-              "preflightMandatoryCosts": true,
-              "requireAllMandatoryCostsAndTargetsBeforePlay": true,
-              "printedFocusAfterSuccessfulCostPreflight": true,
-              "consumeAllowanceOnLegalPlayOnly": true
-            },
-            "then": [
-              {
-                "action": "choice",
-                "target": "self",
-                "options": {
-                  "kind": "chooseCardType",
-                  "values": [
-                    "Attack",
-                    "Defense",
-                    "Kata"
-                  ],
-                  "bind": "chosenType"
-                }
+                "label": "look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order",
+                "costs": [],
+                "effects": [
+                  {
+                    "action": "inspect",
+                    "target": "self",
+                    "amount": 3,
+                    "options": {
+                      "from": "deckTop",
+                      "reshuffle": false,
+                      "choose": {
+                        "max": 1,
+                        "min": 0,
+                        "filter": {
+                          "type": "Attack"
+                        },
+                        "destination": "hand",
+                        "reveal": true,
+                        "countsAsDraw": false
+                      },
+                      "remainder": {
+                        "destination": "deckBottom",
+                        "order": "chosen"
+                      }
+                    }
+                  }
+                ]
               },
               {
-                "action": "inspect",
-                "target": "self",
-                "amount": 4,
-                "options": {
-                  "from": "deckTop",
-                  "reshuffle": false,
-                  "snapshot": true,
-                  "choose": {
-                    "min": 0,
-                    "max": 2,
-                    "filter": {
-                      "typeFromBinding": "chosenType"
-                    },
-                    "reveal": true,
-                    "destination": "hand",
-                    "countsAsDraw": false
-                  },
-                  "remainder": {
-                    "destination": "discard",
-                    "order": "controller"
+                "label": "look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order",
+                "costs": [],
+                "effects": [
+                  {
+                    "action": "inspect",
+                    "target": "self",
+                    "amount": 3,
+                    "options": {
+                      "from": "deckTop",
+                      "reshuffle": false,
+                      "choose": {
+                        "max": 1,
+                        "min": 0,
+                        "filter": {
+                          "type": "Defense"
+                        },
+                        "destination": "hand",
+                        "reveal": true,
+                        "countsAsDraw": false
+                      },
+                      "remainder": {
+                        "destination": "deckBottom",
+                        "order": "chosen"
+                      }
+                    }
                   }
-                }
+                ]
               }
             ],
+            "id": "shared-ability-1",
+            "trigger": "onPlay",
             "limit": {
-              "scope": "player+catalog",
-              "period": "turn",
-              "max": 1,
-              "survivesMovementReadyAndReplay": true
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog"
             }
           }
         ],
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "programStatus": "Authored schema proposal; runtime integration and match balance unverified",
         "runtimeNotes": [
-          "Proposal only. No action, predicate, timing checkpoint or cost transaction in this sidecar is a claim of implemented runtime support.",
-          "Player+catalog play allowance is one per turn across all copies. It survives retrieval, movement, readiness changes and reshuffles; an illegal play consumes nothing.",
-          "Preflight all mandatory payments, required selections, living targets and action restrictions before moving source, paying costs or granting printed Focus. Optional downstream payments are checked only when offered; skip their branch if declined or unaffordable.",
-          "Selection, retrieval, reserve returns, reveals and Equip never count as draw. Actual draw uses ordinary deck exhaustion/reshuffle rules. A discard instruction after drawing discards only cards actually available; a mandatory discard cost must be paid in full.",
-          "Use authoring-contract status caps and expiry. No direct/status HP loss is a strike or a Momentum/Hit event. Preserve bound physical instances, final discard destinations, once-per-round XP, normal Reversal and shared Flow limits.",
-          "Any Equipment movement or retrieval preserves hidden condition and readiness. No Scrap retrieval, automatic repair, durability reset or fresh use allowance is granted.",
-          "choice.chooseCardType and inspect.typeFromBinding require an authoritative selection continuation.",
-          "Unverified schema extensions requiring explicit implementation and tests: choice.chooseCardType; chooseCardType; inspect selection/filter/remainder continuation."
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artMode": "instruction",
-        "artNeedsRevision": false,
+        "artNeedsRevision": true,
         "artReview": "Existing art is a reuse candidate for parent review; no new artwork generated.",
         "parentReviewPending": false,
-        "reviewStatus": "Individually authored urgent snapshot; parent review pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "zone": "—",
+        "rail": [],
+        "fullRail": [],
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "chooseOne",
+                "target": "self",
+                "options": [
+                  {
+                    "verb": "searchDeck",
+                    "amount": 1,
+                    "target": "self",
+                    "top": 3,
+                    "cardType": "Attack"
+                  },
+                  {
+                    "verb": "searchDeck",
+                    "amount": 1,
+                    "target": "self",
+                    "top": 3,
+                    "cardType": "Defense"
+                  }
+                ]
+              }
+            ],
+            "limit": "oncePerTurn"
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/03-defenses-018-ppr003-katas-001-014.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 2,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 2,
+              "conditionFactor": 1,
+              "total": 2
+            }
+          ],
+          "total": 4,
+          "marketEquivalent": 4,
+          "arithmetic": "2 base + 0 stat + 0 zone + 2 effects = 4 -> 4",
+          "printedAcquisitionCost": 4,
+          "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+          "provisionalPrices": {
+            "searchDeck": 1.5
+          },
+          "publishedFormulaComplete": false
+        },
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-001_Advanced_Snack_Accounting.webp",
       "originalImageSha256": "b186854888732dcd44ac9d9bcb436f1ff8a668341a3d0324d7a61041af0c7512",
@@ -171,11 +226,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-001__collate-and-conquer__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-001__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": true,
-      "renderFingerprint": "e4836a8981cac3432d39be6b71a4dff83fd70437db85b09b09cb8b08377ad015",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -205,111 +260,114 @@
         "type": "Kata",
         "name": "Exit Interview",
         "cost": 4,
-        "focus": 0,
+        "focus": 1,
         "timing": "Yell",
-        "rules": "Once per turn across copies. Destroy 1 other card from your hand: gain Focus equal to its printed Focus Value plus 1. A missing or nonnumeric Focus Value counts as 0.",
+        "rules": "As you play this: you may destroy up to 1 Junk from your hand.",
         "flavor": "We wish you every success in a different filing system.",
         "tags": [
           "Kata",
-          "Destroy",
-          "Focus"
+          "Deck-Thin"
         ],
         "archetypes": [
-          "Deck Thinning",
-          "Economy"
+          "Deck-Thin",
+          "Kata"
         ],
-        "triggerLabel": "YELL",
-        "limitLabel": "SEVERANCE PAY / PLAY 1 PER TURN",
+        "triggerLabel": "ON PLAY",
+        "limitLabel": "NO LIMIT",
         "artFile": "exit-interview-review-v1.png",
         "artBrief": "Bob solemnly escorts a worn-out blank form toward an ordinary small shredder, offering it a tiny severance envelope with the other hand. His overly formal bow supplies the joke. Keep Bob’s established red gi, ivory sash and chestnut hair. Tactile warm paper layers, quiet navy/green office-prop accents, strong shadows, no living roster fighter or written labels.",
         "artCastIds": [
           "ILL-BOB"
         ],
-        "decision": "Thin baggage for one Focus or permanently surrender a payer for a larger purchase.",
-        "weakness": "Consumes this card and another without replacing either.",
-        "ruling": "Preserve the approved prototype. Destruction is the mandatory cost, paid before the bonus. It is not discard, breaking or Scrap. No discard ability or Momentum triggers. Read numeric printed Focus, not a modified payout.",
-        "example": "Destroy a Focus-0 Bad Habit from hand and gain 1 bonus Focus. Destroying a Focus-2 card instead gains 3.",
+        "decision": "An exit interview for one Bad Habit: it leaves the filing system for good.",
+        "weakness": "The Junk must already be in hand; this grants no Bad Habit Focus.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Play it with a Bad Habit in hand and destroy it.",
         "effectProgram": [
           {
+            "id": "shared-ability-1",
             "trigger": "onPlay",
             "action": "conditional",
             "target": "self",
-            "conditions": [
-              {
-                "kind": "ownTurn",
-                "value": true
-              }
-            ],
-            "options": {
-              "phase": "Yell",
-              "ordered": true,
-              "preflightMandatoryCosts": true,
-              "requireAllMandatoryCostsAndTargetsBeforePlay": true,
-              "printedFocusAfterSuccessfulCostPreflight": true,
-              "consumeAllowanceOnLegalPlayOnly": true
-            },
             "then": [
               {
-                "action": "choice",
+                "action": "destroyJunk",
                 "target": "self",
+                "amount": 1,
                 "options": {
-                  "kind": "selectCards",
                   "from": "hand",
-                  "excludeSource": true,
-                  "min": 1,
-                  "max": 1,
-                  "destination": "Destroyed",
-                  "bind": "retired",
-                  "snapshotPrintedFocus": true,
-                  "role": "cost",
-                  "mandatory": true,
-                  "preflightBeforePlayAndPrintedFocus": true,
-                  "failure": "rejectWithoutMutation"
-                },
-                "then": [
-                  {
-                    "action": "gainFocus",
-                    "target": "self",
-                    "amount": {
-                      "kind": "printedFocusPlus",
-                      "binding": "retired",
-                      "fallback": 0,
-                      "plus": 1
-                    },
-                    "options": {
-                      "printed": false
-                    }
-                  }
-                ]
+                  "optional": true
+                }
               }
-            ],
-            "limit": {
-              "scope": "player+catalog",
-              "period": "turn",
-              "max": 1,
-              "survivesMovementReadyAndReplay": true
-            }
+            ]
           }
         ],
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "programStatus": "Authored schema proposal; runtime integration and match balance unverified",
         "runtimeNotes": [
-          "Proposal only. No action, predicate, timing checkpoint or cost transaction in this sidecar is a claim of implemented runtime support.",
-          "Player+catalog play allowance is one per turn across all copies. It survives retrieval, movement, readiness changes and reshuffles; an illegal play consumes nothing.",
-          "Preflight all mandatory payments, required selections, living targets and action restrictions before moving source, paying costs or granting printed Focus. Optional downstream payments are checked only when offered; skip their branch if declined or unaffordable.",
-          "Selection, retrieval, reserve returns, reveals and Equip never count as draw. Actual draw uses ordinary deck exhaustion/reshuffle rules. A discard instruction after drawing discards only cards actually available; a mandatory discard cost must be paid in full.",
-          "Use authoring-contract status caps and expiry. No direct/status HP loss is a strike or a Momentum/Hit event. Preserve bound physical instances, final discard destinations, once-per-round XP, normal Reversal and shared Flow limits.",
-          "Any Equipment movement or retrieval preserves hidden condition and readiness. No Scrap retrieval, automatic repair, durability reset or fresh use allowance is granted.",
-          "choice.selectCards destination Destroyed and amount expression printedFocusPlus require implementation; arbitrary hand destruction is not destroyJunk.",
-          "Unverified schema extensions requiring explicit implementation and tests: choice.selectCards; printedFocusPlus; selectCards."
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artMode": "scene",
-        "artNeedsRevision": false,
+        "artNeedsRevision": true,
         "artReview": "Existing art is a reuse candidate for parent review; no new artwork generated.",
         "parentReviewPending": false,
-        "reviewStatus": "Individually authored urgent snapshot; parent review pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "zone": "—",
+        "rail": [
+          {
+            "label": "Effect",
+            "value": "1",
+            "role": "utility"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Effect",
+            "value": "1",
+            "role": "utility"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "destroyJunk",
+                "amount": 1,
+                "target": "self",
+                "from": "hand"
+              }
+            ]
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/03-defenses-018-ppr003-katas-001-014.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 2,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 2,
+              "conditionFactor": 1,
+              "total": 2
+            }
+          ],
+          "total": 4,
+          "marketEquivalent": 4,
+          "arithmetic": "2 base + 0 stat + 0 zone + 2 effects = 4 -> 4",
+          "printedAcquisitionCost": 4,
+          "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
+          "provisionalPrices": {
+            "destroyJunk": 2
+          },
+          "publishedFormulaComplete": false
+        },
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-002_After_Action_Huddle.webp",
       "originalImageSha256": "1466916598706d43d003846bc658f1191d9e7b4eaf24888dfd78d866422d286b",
@@ -317,11 +375,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-002__exit-interview__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-002__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": true,
-      "renderFingerprint": "d7d736b3c849f325b00be902776750b78a5c4066bee839add07cd3f945df39f0",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -350,155 +408,88 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Fortress Evacuation Drill",
-        "cost": 5,
-        "focus": 0,
+        "cost": 4,
+        "focus": 1,
         "timing": "Yell",
-        "rules": "Once per turn across copies. Draw 1 card. Choose an opposing active fighter. The first strikes of your next 2 Attack cards against that fighter this Yell gain Piercing 2. If that fighter has Crumpled when you play this, you may instead draw 2 cards and receive only 1 such Attack permission.",
+        "rules": "As you play this: draw 1 card. Once per turn. As you play this: if the opponent has 1 or more Crumpled, your next Attack this turn gets +2 Power on its first strike.",
         "flavor": "The emergency exit is behind all that confidence.",
         "tags": [
           "Kata",
-          "Draw",
-          "Piercing",
-          "Crumpled Payoff"
+          "Draw"
         ],
         "archetypes": [
-          "Anti Armor",
-          "Vulnerability"
+          "Draw",
+          "Crumpled Payoff"
         ],
-        "triggerLabel": "YELL",
-        "limitLabel": "TWO ARMOR SEAMS / PLAY 1 PER TURN",
+        "triggerLabel": "ON PLAY / ON PLAY",
+        "limitLabel": "ONCE / TURN · NO LIMIT",
         "artFile": "ddb-kat-core-003__art-v2.png",
         "artBrief": "Alice practices a fortress evacuation against the square paper dummy. Two separate narrow armor seams open beside a choice of one or two fresh evacuation sheets. Keep the approved silhouettes, ivory, teal, rust felt and layered paper shadows; no UI or lettering.",
         "artCastIds": [
           "ILL-ALICE",
           "ILL-DUMMY"
         ],
-        "decision": "Trade a second armored opening for a real extra card when vulnerability is already established.",
-        "weakness": "Piercing affects only Armor; both target identity and Yell expiry matter.",
-        "ruling": "Choose the mode before drawing. Snapshot Crumpled without consuming it. Each qualifying actual Attack consumes one permission at declaration even if Blocked; other targets do not consume it. Repeated strikes receive no extra permission.",
-        "example": "Choose a Crumpled fighter and the short evacuation: draw two, then your next Attack against that fighter ignores up to two Armor DEF on its first strike.",
+        "decision": "The evacuation drill finds the exit behind a creased opponent: draw a card, and hit harder through the fold.",
+        "weakness": "The draw is limited once per turn; the bonus needs existing Crumpled.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Against 1 Crumpled, draw 1 and your next Attack gets +2 first-strike Power.",
         "effectProgram": [
           {
+            "id": "shared-ability-1",
             "trigger": "onPlay",
+            "limit": {
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog",
+              "ability": "shared-ability-1"
+            },
             "action": "conditional",
             "target": "self",
-            "conditions": [
-              {
-                "kind": "ownTurn",
-                "value": true
-              }
-            ],
-            "options": {
-              "phase": "Yell",
-              "ordered": true,
-              "preflightMandatoryCosts": true,
-              "requireAllMandatoryCostsAndTargetsBeforePlay": true,
-              "printedFocusAfterSuccessfulCostPreflight": true,
-              "consumeAllowanceOnLegalPlayOnly": true
-            },
             "then": [
               {
-                "action": "choice",
+                "action": "draw",
                 "target": "self",
-                "options": {
-                  "kind": "chooseOpponent",
-                  "activeOnly": true,
-                  "bind": "evacuationTarget"
-                }
-              },
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "id": "shared-ability-2",
+            "trigger": "onPlay",
+            "conditions": [
               {
-                "action": "choice",
-                "target": "self",
-                "options": {
-                  "kind": "modes",
-                  "default": "twoOpenings",
-                  "modes": [
-                    {
-                      "id": "twoOpenings",
-                      "then": [
-                        {
-                          "action": "draw",
-                          "target": "self",
-                          "amount": 1
-                        },
-                        {
-                          "action": "piercing",
-                          "target": "opponent",
-                          "amount": 2,
-                          "duration": "thisYell",
-                          "options": {
-                            "targetBinding": "evacuationTarget",
-                            "qualifyingAttackCards": 2,
-                            "firstStrikeOnly": true,
-                            "consumeOnDeclaration": true
-                          }
-                        }
-                      ]
-                    },
-                    {
-                      "id": "shortEvacuation",
-                      "conditions": [
-                        {
-                          "kind": "hasStatus",
-                          "status": "Crumpled",
-                          "target": "opponent",
-                          "operator": ">=",
-                          "amount": 1,
-                          "targetBinding": "evacuationTarget"
-                        }
-                      ],
-                      "then": [
-                        {
-                          "action": "draw",
-                          "target": "self",
-                          "amount": 2
-                        },
-                        {
-                          "action": "piercing",
-                          "target": "opponent",
-                          "amount": 2,
-                          "duration": "thisYell",
-                          "options": {
-                            "targetBinding": "evacuationTarget",
-                            "qualifyingAttackCards": 1,
-                            "firstStrikeOnly": true,
-                            "consumeOnDeclaration": true
-                          }
-                        }
-                      ]
-                    }
-                  ]
-                }
+                "kind": "hasStatus",
+                "target": "opponent",
+                "status": "Crumpled",
+                "amount": 1,
+                "operator": ">="
               }
             ],
-            "limit": {
-              "scope": "player+catalog",
-              "period": "turn",
-              "max": 1,
-              "survivesMovementReadyAndReplay": true
-            }
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "modifyAttackPower",
+                "target": "self",
+                "amount": 2,
+                "duration": "nextAttackThisTurnFirstStrike"
+              }
+            ]
           }
         ],
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "programStatus": "Authored schema proposal; runtime integration and match balance unverified",
         "runtimeNotes": [
-          "Proposal only. No action, predicate, timing checkpoint or cost transaction in this sidecar is a claim of implemented runtime support.",
-          "Player+catalog play allowance is one per turn across all copies. It survives retrieval, movement, readiness changes and reshuffles; an illegal play consumes nothing.",
-          "Preflight all mandatory payments, required selections, living targets and action restrictions before moving source, paying costs or granting printed Focus. Optional downstream payments are checked only when offered; skip their branch if declined or unaffordable.",
-          "Selection, retrieval, reserve returns, reveals and Equip never count as draw. Actual draw uses ordinary deck exhaustion/reshuffle rules. A discard instruction after drawing discards only cards actually available; a mandatory discard cost must be paid in full.",
-          "Use authoring-contract status caps and expiry. No direct/status HP loss is a strike or a Momentum/Hit event. Preserve bound physical instances, final discard destinations, once-per-round XP, normal Reversal and shared Flow limits.",
-          "Any Equipment movement or retrieval preserves hidden condition and readiness. No Scrap retrieval, automatic repair, durability reset or fresh use allowance is granted.",
-          "Needs a persistent chosen-fighter binding and finite per-Attack Piercing permissions.",
-          "Unverified schema extensions requiring explicit implementation and tests: choice.chooseOpponent; choice.modes; chooseOpponent; modes."
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "supports": [
           "Crumpled"
         ],
         "artMode": "scene",
-        "artNeedsRevision": false,
+        "artNeedsRevision": true,
         "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
         "parentReviewPending": false,
-        "reviewStatus": "Individually authored urgent snapshot; parent review pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "identityFooter": "COMBAT V3 PROPOSAL",
         "mechanicsReviewPending": false,
         "artStatus": "Illustration visually inspected and accepted for this design.",
@@ -506,7 +497,91 @@
         "approvedPrototype": false,
         "artAcceptance": "Viewed against original: Alice's adult face, ivory/iris eyes, stance, costumes, hands and palm contact with the accordion dummy preserved. The dummy retains its open folded-armor seams, clips and small structural foot; broad display stage removed. Exactly two separate fresh ivory sheets and the safety cone remain on clean alpha, with no extra limbs or text.",
         "artSource": "included image_gen reference edit",
-        "artVersion": "ddb-kat-core-003__art-v2.png"
+        "artVersion": "ddb-kat-core-003__art-v2.png",
+        "zone": "—",
+        "rail": [
+          {
+            "label": "Effect",
+            "value": "1",
+            "role": "utility"
+          },
+          {
+            "label": "Next Power",
+            "value": "+2",
+            "role": "utility"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Effect",
+            "value": "1",
+            "role": "utility"
+          },
+          {
+            "label": "Next Power",
+            "value": "+2",
+            "role": "utility"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "draw",
+                "amount": 1,
+                "target": "self"
+              }
+            ],
+            "limit": "oncePerTurn"
+          },
+          {
+            "when": "onPlay",
+            "if": [
+              {
+                "is": "targetHasStatus",
+                "status": "Crumpled",
+                "amount": 1
+              }
+            ],
+            "do": [
+              {
+                "verb": "modifyAttackPower",
+                "amount": 2,
+                "target": "self",
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
+              }
+            ]
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/03-defenses-018-ppr003-katas-001-014.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 2,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 1,
+              "conditionFactor": 1,
+              "total": 1
+            },
+            {
+              "when": "onPlay",
+              "base": 1,
+              "conditionFactor": 0.8,
+              "total": 0.8
+            }
+          ],
+          "total": 3.8,
+          "marketEquivalent": 4,
+          "arithmetic": "2 base + 0 stat + 0 zone + 1.8 effects = 3.8 -> 4",
+          "printedAcquisitionCost": 4
+        },
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-003_Bassai_Dai.webp",
       "originalImageSha256": "0c9e179851ce02fce362d20c6969d641b7878a9111dd623a118dcbb0372a7248",
@@ -514,11 +589,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-003__fortress-evacuation-drill__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-003__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": true,
-      "renderFingerprint": "a83e66f6cf21f4b62f18729d628cabf7e33886697b4b1258de970d8fe034a624",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -547,124 +622,67 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Capital Expenditure Hearing",
-        "cost": 6,
-        "focus": 3,
+        "cost": 4,
+        "focus": 1,
         "timing": "Yell",
-        "rules": "Once per turn across copies. You may bottom-deck 1 Attack from your hand. If you do, gain 2 Focus, apply Denied to an opposing active fighter, and you cannot play Attacks for the rest of this turn.",
+        "rules": "As you play this: give the opponent 1 Denied; then gain 2 Focus. Once per turn.",
         "flavor": "The fist has been reclassified as an investment.",
         "tags": [
           "Kata",
-          "Focus",
-          "Bottom-Deck",
-          "Denied"
+          "Denied",
+          "Focus"
         ],
         "archetypes": [
           "Economy",
-          "Economic Control"
+          "Focus Pressure"
         ],
-        "triggerLabel": "YELL",
-        "limitLabel": "DEFER THE ATTACK BUDGET / PLAY 1 PER TURN",
+        "triggerLabel": "ON PLAY",
+        "limitLabel": "ONCE / TURN",
         "artFile": "ddb-kat-core-004__art-v2.png",
         "artBrief": "Keep Bob and the budget-hearing props; show a deferred red Attack folder and a single blank rejected permit alongside the purchasing packet.",
         "artCastIds": [
           "ILL-BOB"
         ],
-        "decision": "Exchange offense and a hand card for a five-Focus turn contribution and a one-gain economic sanction.",
-        "weakness": "Taking the optional payout closes your remaining on-turn attacks; Denied never cancels a card.",
-        "ruling": "The offense prohibition exists only if the deposit is paid. Earlier Attacks are legal. Denied caps at one and affects the next positive own-turn printed Focus gain, not this card's bonus Focus. Focus clears normally at Hide.",
-        "example": "Play this for printed Focus 3, bottom an Attack, gain 2 bonus Focus and apply Denied. Their next positive printed Focus gain is reduced by one, then Denied ends.",
+        "decision": "The fist is reclassified as an investment: deny their next printed Focus and add 2 to your budget.",
+        "weakness": "Denied is capped at one; the Focus is limited once per turn.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Play it to give Denied and gain 2 Focus for a purchase.",
         "effectProgram": [
           {
+            "id": "shared-ability-1",
             "trigger": "onPlay",
+            "limit": {
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog"
+            },
             "action": "conditional",
             "target": "self",
-            "conditions": [
-              {
-                "kind": "ownTurn",
-                "value": true
-              }
-            ],
-            "options": {
-              "phase": "Yell",
-              "ordered": true,
-              "preflightMandatoryCosts": true,
-              "requireAllMandatoryCostsAndTargetsBeforePlay": true,
-              "printedFocusAfterSuccessfulCostPreflight": true,
-              "consumeAllowanceOnLegalPlayOnly": true
-            },
             "then": [
               {
-                "action": "bottomDeck",
-                "target": "self",
+                "action": "applyStatus",
+                "target": "opponent",
                 "amount": 1,
-                "options": {
-                  "from": "hand",
-                  "controllerChooses": true,
-                  "order": "controller",
-                  "filter": {
-                    "type": "Attack"
-                  },
-                  "role": "cost",
-                  "optional": true,
-                  "failure": "skipBranch"
-                },
-                "then": [
-                  {
-                    "action": "gainFocus",
-                    "target": "self",
-                    "amount": 2,
-                    "options": {
-                      "printed": false
-                    }
-                  },
-                  {
-                    "action": "applyStatus",
-                    "target": "opponent",
-                    "amount": 1,
-                    "status": "Denied",
-                    "options": {
-                      "targetFighter": "chosenActive"
-                    }
-                  },
-                  {
-                    "action": "choice",
-                    "target": "self",
-                    "options": {
-                      "kind": "restrictActions",
-                      "actions": [
-                        "playAttack"
-                      ],
-                      "expires": "thisTurnEnd"
-                    }
-                  }
-                ]
+                "status": "Denied"
+              },
+              {
+                "action": "gainFocus",
+                "target": "self",
+                "amount": 2
               }
-            ],
-            "limit": {
-              "scope": "player+catalog",
-              "period": "turn",
-              "max": 1,
-              "survivesMovementReadyAndReplay": true
-            }
+            ]
           }
         ],
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "programStatus": "Authored schema proposal; runtime integration and match balance unverified",
         "runtimeNotes": [
-          "Proposal only. No action, predicate, timing checkpoint or cost transaction in this sidecar is a claim of implemented runtime support.",
-          "Player+catalog play allowance is one per turn across all copies. It survives retrieval, movement, readiness changes and reshuffles; an illegal play consumes nothing.",
-          "Preflight all mandatory payments, required selections, living targets and action restrictions before moving source, paying costs or granting printed Focus. Optional downstream payments are checked only when offered; skip their branch if declined or unaffordable.",
-          "Selection, retrieval, reserve returns, reveals and Equip never count as draw. Actual draw uses ordinary deck exhaustion/reshuffle rules. A discard instruction after drawing discards only cards actually available; a mandatory discard cost must be paid in full.",
-          "Use authoring-contract status caps and expiry. No direct/status HP loss is a strike or a Momentum/Hit event. Preserve bound physical instances, final discard destinations, once-per-round XP, normal Reversal and shared Flow limits.",
-          "Any Equipment movement or retrieval preserves hidden condition and readiness. No Scrap retrieval, automatic repair, durability reset or fresh use allowance is granted.",
-          "Needs optional atomic payment and a player action restriction through the current turn.",
-          "Unverified schema extensions requiring explicit implementation and tests: choice.restrictActions; restrictActions."
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artMode": "scene",
-        "artNeedsRevision": false,
+        "artNeedsRevision": true,
         "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
         "parentReviewPending": false,
-        "reviewStatus": "Individually authored urgent snapshot; parent review pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "identityFooter": "COMBAT V3 PROPOSAL",
         "mechanicsReviewPending": false,
         "artStatus": "Illustration visually inspected and accepted for this design.",
@@ -672,7 +690,72 @@
         "approvedPrototype": false,
         "artAcceptance": "Viewed against the original: Bob's face, adult proportions, open hand, padded glove in purchasing envelope, brass stamp and three chairs remain intact. The deferred rust folder and one ivory rejected permit with a red bar are clearly added. Matching layered paper/felt style and clean transparent surround; no extra limbs, words, haze or display stage.",
         "artSource": "included image_gen reference edit",
-        "artVersion": "ddb-kat-core-004__art-v2.png"
+        "artVersion": "ddb-kat-core-004__art-v2.png",
+        "zone": "—",
+        "rail": [
+          {
+            "label": "Gain",
+            "value": "Denied",
+            "role": "utility"
+          },
+          {
+            "label": "Effect",
+            "value": "2",
+            "role": "utility"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Gain",
+            "value": "Denied",
+            "role": "utility"
+          },
+          {
+            "label": "Effect",
+            "value": "2",
+            "role": "utility"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "opponent",
+                "status": "Denied"
+              },
+              {
+                "verb": "gainFocus",
+                "amount": 2,
+                "target": "self"
+              }
+            ],
+            "limit": "oncePerTurn"
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/03-defenses-018-ppr003-katas-001-014.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 2,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 2,
+              "conditionFactor": 1,
+              "total": 2
+            }
+          ],
+          "total": 4,
+          "marketEquivalent": 4,
+          "arithmetic": "2 base + 0 stat + 0 zone + 2 effects = 4 -> 4",
+          "printedAcquisitionCost": 4
+        },
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-004_Black_Belt_Budget_Hearing.webp",
       "originalImageSha256": "c7f83e745edb7bff4407c55c7455352debd630840d36a8736c0ec9503343b02e",
@@ -680,11 +763,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-004__capital-expenditure-hearing__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-004__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": true,
-      "renderFingerprint": "fa62a969b0bef1ba3924e53092653db75ff1183c55fc3aa3ceb844d4a4a53355",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -713,134 +796,130 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Lunchbox Breathing",
-        "cost": 3,
+        "cost": 4,
         "focus": 1,
         "timing": "Yell",
-        "rules": "Once per turn across copies. Choose one: draw 2 cards, then discard 1 card; or gain 2 Barrier, to a maximum of 3, and you cannot play Attacks for the rest of this turn.",
+        "rules": "As you play this: choose one: draw 1 card; or your next Attack this turn gets +2 Power on its first strike. Once per turn.",
         "flavor": "Inhale the sandwich. Exhale the meeting.",
         "tags": [
           "Kata",
-          "Draw",
-          "Discard",
-          "Barrier"
+          "Draw"
         ],
         "archetypes": [
-          "Filtering",
-          "Fortress"
+          "Draw",
+          "Setup"
         ],
-        "triggerLabel": "YELL",
-        "limitLabel": "LUNCH OR LUNCHBOX / PLAY 1 PER TURN",
+        "triggerLabel": "ON PLAY",
+        "limitLabel": "ONCE / TURN",
         "artFile": "ddb-kat-core-005__art-v1.png",
         "artBrief": "A featureless paper form sits in a square breathing posture beside a bento box: one open compartment spills two blank cards, the closed lid forms a little shield. Teal felt mat, ivory folds, warm contact shadows, no lettering.",
         "artCastIds": [
           "ILL-FORM"
         ],
-        "decision": "Replace this card through filtering or preserve HP while shopping.",
-        "weakness": "The draw mode adds no net cards; the Barrier mode closes your remaining turn offense.",
-        "ruling": "Choose exactly one mode. Barrier has normal next-turn expiry and does not stop Ink Blot or Scorch. The no-Attack restriction applies even if Barrier is already capped.",
-        "example": "With five cards including this, draw two and discard one to finish with five. Alternatively, Barrier 2 absorbs two later strike damage after caps.",
+        "decision": "Inhale the sandwich, exhale the meeting: a card now or a big breath behind the next Attack.",
+        "weakness": "One option only; the prepared Power expires at this turn’s Hide.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Choose to draw 1, or have your next Attack this turn gain +2 first-strike Power.",
         "effectProgram": [
           {
-            "trigger": "onPlay",
-            "action": "conditional",
+            "action": "choice",
             "target": "self",
-            "conditions": [
+            "options": [
               {
-                "kind": "ownTurn",
-                "value": true
+                "label": "draw 1 card",
+                "costs": [],
+                "effects": [
+                  {
+                    "action": "draw",
+                    "target": "self",
+                    "amount": 1
+                  }
+                ]
+              },
+              {
+                "label": "your next Attack this turn gets +2 Power on its first strike",
+                "costs": [],
+                "effects": [
+                  {
+                    "action": "modifyAttackPower",
+                    "target": "self",
+                    "amount": 2,
+                    "duration": "nextAttackThisTurnFirstStrike"
+                  }
+                ]
               }
             ],
-            "options": {
-              "phase": "Yell",
-              "ordered": true,
-              "preflightMandatoryCosts": true,
-              "requireAllMandatoryCostsAndTargetsBeforePlay": true,
-              "printedFocusAfterSuccessfulCostPreflight": true,
-              "consumeAllowanceOnLegalPlayOnly": true
-            },
-            "then": [
-              {
-                "action": "choice",
-                "target": "self",
-                "options": {
-                  "kind": "modes",
-                  "modes": [
-                    {
-                      "id": "lunch",
-                      "then": [
-                        {
-                          "action": "draw",
-                          "target": "self",
-                          "amount": 2
-                        },
-                        {
-                          "action": "discard",
-                          "target": "self",
-                          "amount": 1,
-                          "options": {
-                            "from": "hand",
-                            "controllerChooses": true,
-                            "filter": {}
-                          }
-                        }
-                      ]
-                    },
-                    {
-                      "id": "lunchbox",
-                      "then": [
-                        {
-                          "action": "applyStatus",
-                          "target": "self",
-                          "amount": 2,
-                          "status": "Barrier",
-                          "options": {
-                            "targetFighter": "chosenActive"
-                          }
-                        },
-                        {
-                          "action": "choice",
-                          "target": "self",
-                          "options": {
-                            "kind": "restrictActions",
-                            "actions": [
-                              "playAttack"
-                            ],
-                            "expires": "thisTurnEnd"
-                          }
-                        }
-                      ]
-                    }
-                  ]
-                }
-              }
-            ],
+            "id": "shared-ability-1",
+            "trigger": "onPlay",
             "limit": {
-              "scope": "player+catalog",
-              "period": "turn",
-              "max": 1,
-              "survivesMovementReadyAndReplay": true
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog"
             }
           }
         ],
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "programStatus": "Authored schema proposal; runtime integration and match balance unverified",
         "runtimeNotes": [
-          "Proposal only. No action, predicate, timing checkpoint or cost transaction in this sidecar is a claim of implemented runtime support.",
-          "Player+catalog play allowance is one per turn across all copies. It survives retrieval, movement, readiness changes and reshuffles; an illegal play consumes nothing.",
-          "Preflight all mandatory payments, required selections, living targets and action restrictions before moving source, paying costs or granting printed Focus. Optional downstream payments are checked only when offered; skip their branch if declined or unaffordable.",
-          "Selection, retrieval, reserve returns, reveals and Equip never count as draw. Actual draw uses ordinary deck exhaustion/reshuffle rules. A discard instruction after drawing discards only cards actually available; a mandatory discard cost must be paid in full.",
-          "Use authoring-contract status caps and expiry. No direct/status HP loss is a strike or a Momentum/Hit event. Preserve bound physical instances, final discard destinations, once-per-round XP, normal Reversal and shared Flow limits.",
-          "Any Equipment movement or retrieval preserves hidden condition and readiness. No Scrap retrieval, automatic repair, durability reset or fresh use allowance is granted.",
-          "Needs mode choice and a current-turn Attack prohibition.",
-          "Unverified schema extensions requiring explicit implementation and tests: choice.modes; choice.restrictActions; modes; restrictActions."
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artMode": "instruction",
-        "artNeedsRevision": false,
+        "artNeedsRevision": true,
         "artReview": "Existing art is a reuse candidate for parent review; no new artwork generated.",
         "parentReviewPending": false,
-        "reviewStatus": "Individually authored urgent snapshot; parent review pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "identityFooter": "COMBAT V3 PROPOSAL",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "zone": "—",
+        "rail": [],
+        "fullRail": [],
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "chooseOne",
+                "target": "self",
+                "options": [
+                  {
+                    "verb": "draw",
+                    "amount": 1,
+                    "target": "self"
+                  },
+                  {
+                    "verb": "modifyAttackPower",
+                    "amount": 2,
+                    "target": "self",
+                    "duration": "thisTurn",
+                    "appliesTo": "nextAttack"
+                  }
+                ]
+              }
+            ],
+            "limit": "oncePerTurn"
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/03-defenses-018-ppr003-katas-001-014.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 2,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 1.5,
+              "conditionFactor": 1,
+              "total": 1.5
+            }
+          ],
+          "total": 3.5,
+          "marketEquivalent": 4,
+          "arithmetic": "2 base + 0 stat + 0 zone + 1.5 effects = 3.5 -> 4",
+          "printedAcquisitionCost": 4
+        },
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-005_Breakroom_Box_Breathing.webp",
       "originalImageSha256": "26097b90aaeb814e1a06afc55c2d75c6c69ab5b4bc0bda39a9cee23cb5db8dac",
@@ -848,11 +927,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-005__lunchbox-breathing__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-005__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": true,
-      "renderFingerprint": "31d603b212c09ad494a8a4be01d5ecd178206a7f6fd7bdd0ee18d38bb5d40c24",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -881,101 +960,68 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Water-Cooler Sidestep",
-        "cost": 2,
+        "cost": 5,
         "focus": 1,
         "timing": "Yell",
-        "rules": "Once per turn across copies. Gain Rush Order (Haste). Draw 1 card, then put 1 card from your hand on the bottom of your deck.",
+        "rules": "As you play this: gain 1 Rush Order; then give the opponent 1 Wet Floor. Once per turn.",
         "flavor": "Make room for the next completely avoidable conversation.",
         "tags": [
           "Kata",
           "Rush Order",
-          "Draw",
-          "Bottom-Deck"
+          "Wet Floor"
         ],
         "archetypes": [
-          "Delayed Draw",
-          "Tempo"
+          "Tempo",
+          "Spill Setup"
         ],
-        "triggerLabel": "YELL",
-        "limitLabel": "RESERVE TOMORROW'S STEP / PLAY 1 PER TURN",
+        "triggerLabel": "ON PLAY",
+        "limitLabel": "ONCE / TURN",
         "artFile": "ddb-kat-core-006__art-v2.png",
         "artBrief": "Keep Alice sidestepping the water cooler; show a reserved fresh sheet waiting on a raised next-step tray, with one used sheet filed underneath.",
         "artCastIds": [
           "ILL-ALICE"
         ],
-        "decision": "Pay a card today for faster current checks and a delayed replacement at the next Initiate.",
-        "weakness": "The immediate draw and deposit are neutral; refreshing an existing Rush Order never earns another queued draw.",
-        "ruling": "Rush Order is a single token. Reapplication refreshes expiry, preserving whether its one Initiate draw was spent. Speed never reorders current initiative or refreshes Tempo. Bottom-decking is not discard.",
-        "example": "Play from five cards, draw one and bottom one: four remain. A fresh Rush Order draws one at your next Initiate and grants +2 Speed while present.",
+        "decision": "Sidestep the spill you just made: you get Rush Order, the opponent gets the wet floor.",
+        "weakness": "Rush Order cannot be refreshed for a second draw; Wet Floor expires at their next-turn Hide.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Play it to gain Rush Order (+2 Speed, an extra Initiate draw) and give Wet Floor.",
         "effectProgram": [
           {
+            "id": "shared-ability-1",
             "trigger": "onPlay",
+            "limit": {
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog"
+            },
             "action": "conditional",
             "target": "self",
-            "conditions": [
-              {
-                "kind": "ownTurn",
-                "value": true
-              }
-            ],
-            "options": {
-              "phase": "Yell",
-              "ordered": true,
-              "preflightMandatoryCosts": true,
-              "requireAllMandatoryCostsAndTargetsBeforePlay": true,
-              "printedFocusAfterSuccessfulCostPreflight": true,
-              "consumeAllowanceOnLegalPlayOnly": true
-            },
             "then": [
               {
                 "action": "applyStatus",
                 "target": "self",
                 "amount": 1,
-                "status": "Rush Order",
-                "options": {
-                  "targetFighter": "chosenActive"
-                }
+                "status": "Rush Order"
               },
               {
-                "action": "draw",
-                "target": "self",
-                "amount": 1
-              },
-              {
-                "action": "bottomDeck",
-                "target": "self",
+                "action": "applyStatus",
+                "target": "opponent",
                 "amount": 1,
-                "options": {
-                  "from": "hand",
-                  "controllerChooses": true,
-                  "order": "controller",
-                  "filter": {}
-                }
+                "status": "Wet Floor"
               }
-            ],
-            "limit": {
-              "scope": "player+catalog",
-              "period": "turn",
-              "max": 1,
-              "survivesMovementReadyAndReplay": true
-            }
+            ]
           }
         ],
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "programStatus": "Authored schema proposal; runtime integration and match balance unverified",
         "runtimeNotes": [
-          "Proposal only. No action, predicate, timing checkpoint or cost transaction in this sidecar is a claim of implemented runtime support.",
-          "Player+catalog play allowance is one per turn across all copies. It survives retrieval, movement, readiness changes and reshuffles; an illegal play consumes nothing.",
-          "Preflight all mandatory payments, required selections, living targets and action restrictions before moving source, paying costs or granting printed Focus. Optional downstream payments are checked only when offered; skip their branch if declined or unaffordable.",
-          "Selection, retrieval, reserve returns, reveals and Equip never count as draw. Actual draw uses ordinary deck exhaustion/reshuffle rules. A discard instruction after drawing discards only cards actually available; a mandatory discard cost must be paid in full.",
-          "Use authoring-contract status caps and expiry. No direct/status HP loss is a strike or a Momentum/Hit event. Preserve bound physical instances, final discard destinations, once-per-round XP, normal Reversal and shared Flow limits.",
-          "Any Equipment movement or retrieval preserves hidden condition and readiness. No Scrap retrieval, automatic repair, durability reset or fresh use allowance is granted."
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artMode": "scene",
-        "artNeedsRevision": false,
+        "artNeedsRevision": true,
         "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
         "parentReviewPending": false,
-        "reviewStatus": "Individually authored urgent snapshot; parent review pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "identityFooter": "COMBAT V3 PROPOSAL",
         "mechanicsReviewPending": false,
         "artStatus": "Illustration visually inspected and accepted for this design.",
@@ -983,7 +1029,73 @@
         "approvedPrototype": false,
         "artAcceptance": "Viewed against the original: Alice's angular adult face, eyes, hair, extended sidestep, hand positions, costume and six-cup pyramid remain intact. Broad teal display mat removed with clean alpha. The small two-level tray clearly has one reserved fresh sheet above and one used sheet beneath; no added character, anatomy drift, text or haze.",
         "artSource": "included image_gen reference edit",
-        "artVersion": "ddb-kat-core-006__art-v2.png"
+        "artVersion": "ddb-kat-core-006__art-v2.png",
+        "zone": "—",
+        "rail": [
+          {
+            "label": "Gain",
+            "value": "Rush Order",
+            "role": "utility"
+          },
+          {
+            "label": "Gain",
+            "value": "Wet Floor",
+            "role": "utility"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Gain",
+            "value": "Rush Order",
+            "role": "utility"
+          },
+          {
+            "label": "Gain",
+            "value": "Wet Floor",
+            "role": "utility"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "self",
+                "status": "Rush Order"
+              },
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "opponent",
+                "status": "Wet Floor"
+              }
+            ],
+            "limit": "oncePerTurn"
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/03-defenses-018-ppr003-katas-001-014.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 2,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 2.5,
+              "conditionFactor": 1,
+              "total": 2.5
+            }
+          ],
+          "total": 4.5,
+          "marketEquivalent": 5,
+          "arithmetic": "2 base + 0 stat + 0 zone + 2.5 effects = 4.5 -> 5",
+          "printedAcquisitionCost": 5
+        },
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-006_Breakroom_Mobility_Drill.webp",
       "originalImageSha256": "8817fea589350b9df1a7d0e42fce111f623bc281b8a90e8d112a2130539780b0",
@@ -991,11 +1103,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-006__water-cooler-sidestep__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-006__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": true,
-      "renderFingerprint": "ad14e727a3b4c81a2359a9a5b6fc3cf66749dfc6fb86c1b6d618f4c7eb253737",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -1025,113 +1137,61 @@
         "type": "Kata",
         "name": "Bellows in the Breakroom",
         "cost": 4,
-        "focus": 0,
+        "focus": 1,
         "timing": "Yell",
-        "rules": "Once per turn across copies. Discard 1 Attack from your hand: apply 2 Scorch to an opposing active fighter and your next Attack this turn gains Flow.",
+        "rules": "As you play this: give the opponent 1 Scorch; then your next Attack this turn gets +1 Power on its first strike.",
         "flavor": "Approved for lungs, not for reheating noodles.",
         "tags": [
           "Kata",
-          "Scorch",
-          "Flow",
-          "Discard"
+          "Scorch"
         ],
         "archetypes": [
-          "Damage Over Time",
-          "Attack Trade"
+          "Scorch",
+          "Setup"
         ],
-        "triggerLabel": "YELL",
-        "limitLabel": "FEED THE BELLOWS / PLAY 1 PER TURN",
+        "triggerLabel": "ON PLAY",
+        "limitLabel": "NO LIMIT",
         "artFile": "ddb-kat-core-007__art-v2.png",
         "artBrief": "Use only the anonymous paper form operating breakroom bellows; feed a red drill sheet into a safe paper furnace and send two warm ember tabs toward an empty target stack.",
         "artCastIds": [
           "ILL-FORM"
         ],
-        "decision": "Burn a spare Attack to seed a two-tick damage engine and fund one later Flow draw.",
-        "weakness": "Costs two hand cards and still needs another actual Attack for Flow; Scorch can be cleansed.",
-        "ruling": "Discard is a cost and the discarded Attack grants no play rewards. Scorch caps at three, refreshes its shared remaining counter to two future Honors, and removes Laminate without tear damage. Flow does not require a Hit.",
-        "example": "Discard an Attack and apply Scorch 2. Your next Attack has Flow, drawing once after resolution if your shared Flow draw is unused. At Honor Scorch deals two direct HP.",
+        "decision": "Bellows in the breakroom: fan up a burn and carry the heat into your next Attack.",
+        "weakness": "Scorch can be cleansed; the prepared Power expires at this turn’s Hide.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Give 1 Scorch, then your next Attack this turn gets +1 first-strike Power.",
         "effectProgram": [
           {
+            "id": "shared-ability-1",
             "trigger": "onPlay",
             "action": "conditional",
             "target": "self",
-            "conditions": [
-              {
-                "kind": "ownTurn",
-                "value": true
-              }
-            ],
-            "options": {
-              "phase": "Yell",
-              "ordered": true,
-              "preflightMandatoryCosts": true,
-              "requireAllMandatoryCostsAndTargetsBeforePlay": true,
-              "printedFocusAfterSuccessfulCostPreflight": true,
-              "consumeAllowanceOnLegalPlayOnly": true
-            },
             "then": [
               {
-                "action": "discard",
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Scorch"
+              },
+              {
+                "action": "modifyAttackPower",
                 "target": "self",
                 "amount": 1,
-                "options": {
-                  "from": "hand",
-                  "controllerChooses": true,
-                  "filter": {
-                    "type": "Attack"
-                  },
-                  "role": "cost",
-                  "mandatory": true,
-                  "preflightBeforePlayAndPrintedFocus": true,
-                  "failure": "rejectWithoutMutation"
-                },
-                "then": [
-                  {
-                    "action": "applyStatus",
-                    "target": "opponent",
-                    "amount": 2,
-                    "status": "Scorch",
-                    "options": {
-                      "targetFighter": "chosenActive"
-                    }
-                  },
-                  {
-                    "action": "grantFlow",
-                    "target": "self",
-                    "amount": 1,
-                    "duration": "thisTurn",
-                    "options": {
-                      "nextAttackOnly": true,
-                      "sharedFlowDrawCap": "player once/turn"
-                    }
-                  }
-                ]
+                "duration": "nextAttackThisTurnFirstStrike"
               }
-            ],
-            "limit": {
-              "scope": "player+catalog",
-              "period": "turn",
-              "max": 1,
-              "survivesMovementReadyAndReplay": true
-            }
+            ]
           }
         ],
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "programStatus": "Authored schema proposal; runtime integration and match balance unverified",
         "runtimeNotes": [
-          "Proposal only. No action, predicate, timing checkpoint or cost transaction in this sidecar is a claim of implemented runtime support.",
-          "Player+catalog play allowance is one per turn across all copies. It survives retrieval, movement, readiness changes and reshuffles; an illegal play consumes nothing.",
-          "Preflight all mandatory payments, required selections, living targets and action restrictions before moving source, paying costs or granting printed Focus. Optional downstream payments are checked only when offered; skip their branch if declined or unaffordable.",
-          "Selection, retrieval, reserve returns, reveals and Equip never count as draw. Actual draw uses ordinary deck exhaustion/reshuffle rules. A discard instruction after drawing discards only cards actually available; a mandatory discard cost must be paid in full.",
-          "Use authoring-contract status caps and expiry. No direct/status HP loss is a strike or a Momentum/Hit event. Preserve bound physical instances, final discard destinations, once-per-round XP, normal Reversal and shared Flow limits.",
-          "Any Equipment movement or retrieval preserves hidden condition and readiness. No Scrap retrieval, automatic repair, durability reset or fresh use allowance is granted.",
-          "Needs Flow preparation scoped to the next actual Attack and the shared Flow allowance."
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artMode": "instruction",
-        "artNeedsRevision": false,
+        "artNeedsRevision": true,
         "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
         "parentReviewPending": false,
-        "reviewStatus": "Individually authored urgent snapshot; parent review pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "identityFooter": "COMBAT V3 PROPOSAL",
         "mechanicsReviewPending": false,
         "artStatus": "Illustration visually inspected and accepted for this design.",
@@ -1139,7 +1199,73 @@
         "approvedPrototype": false,
         "artAcceptance": "Viewed against the original: anonymous faceless paper form, exact bellows grip, stance and limbs, airflow strips and padded target retained. Two warm orange paper tabs replace the single output sheet. A small ivory/rust paper furnace box receives the folded red drill sheet at the stand foot. Clean alpha, no smoke, injury, new characters, stage or text.",
         "artSource": "included image_gen reference edit",
-        "artVersion": "ddb-kat-core-007__art-v2.png"
+        "artVersion": "ddb-kat-core-007__art-v2.png",
+        "zone": "—",
+        "rail": [
+          {
+            "label": "Gain",
+            "value": "Scorch",
+            "role": "utility"
+          },
+          {
+            "label": "Next Power",
+            "value": "+1",
+            "role": "utility"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Gain",
+            "value": "Scorch",
+            "role": "utility"
+          },
+          {
+            "label": "Next Power",
+            "value": "+1",
+            "role": "utility"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "opponent",
+                "status": "Scorch"
+              },
+              {
+                "verb": "modifyAttackPower",
+                "amount": 1,
+                "target": "self",
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
+              }
+            ]
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/03-defenses-018-ppr003-katas-001-014.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 2,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 2,
+              "conditionFactor": 1,
+              "total": 2
+            }
+          ],
+          "total": 4,
+          "marketEquivalent": 4,
+          "arithmetic": "2 base + 0 stat + 0 zone + 2 effects = 4 -> 4",
+          "printedAcquisitionCost": 4
+        },
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-007_Breath_Control.webp",
       "originalImageSha256": "b22ef91fcd47ecc16da7b2ac18c63fe117370d751c59befe4d7ea9dcaaf6d2c2",
@@ -1147,11 +1273,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-007__bellows-in-the-breakroom__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-007__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": true,
-      "renderFingerprint": "5d18ae70812d03e6a786ce52fac0895adda4930c9aaacecefebd5c0f1b6e7577",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -1180,113 +1306,68 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Syncopated Paper Jam",
-        "cost": 5,
-        "focus": 0,
+        "cost": 4,
+        "focus": 1,
         "timing": "Yell",
-        "rules": "Once per turn across copies. Until Hide, after one of your Attack cards resolves against the same fighter as your previous Attack card this Yell but in a different declared zone, draw 3 cards, then discard 1 card. End this effect.",
+        "rules": "As you play this: if you have played at least 2 Attacks this turn, draw 2 cards. Once per turn.",
         "flavor": "The printer has discovered jazz. Facilities is furious.",
         "tags": [
           "Kata",
-          "Draw",
-          "Discard",
-          "Sequence"
+          "Draw"
         ],
         "archetypes": [
-          "Cycling",
-          "Zone Sequence"
+          "Draw",
+          "Sequence"
         ],
-        "triggerLabel": "YELL",
-        "limitLabel": "CHANGE THE RHYTHM / PLAY 1 PER TURN",
+        "triggerLabel": "ON PLAY",
+        "limitLabel": "ONCE / TURN",
         "artFile": "ddb-kat-core-008__art-v2.png",
         "artBrief": "Bob changes from a high to a low practice cue against the same square dummy. Three blank fresh sheets fan out and one falls into an out-tray, showing the change of rhythm. Red, navy, ivory, teal felt and deep soft paper shadows; no text.",
         "artCastIds": [
           "ILL-BOB",
           "ILL-DUMMY"
         ],
-        "decision": "Invest a card before a two-zone sequence to gain two net hand cards when the rhythm lands.",
-        "weakness": "Needs two actual Attack plays against one physical fighter; no reward before the second resolves.",
-        "ruling": "The previous Attack may precede this Kata. Hits are unnecessary. Compare the final declared zones after legal zone changes; repeated strikes are one Attack card. KO replacements are different targets.",
-        "example": "A High Attack preceded this Kata. Resolve a Low Attack against the same fighter: draw three and discard one, then remove the pending reward.",
+        "decision": "The printer discovers jazz mid-sequence: after two Attacks, the jam pays out two cards.",
+        "weakness": "It needs two Attacks already played this turn; limited once per turn.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Play two Attacks, then this Kata to draw 2.",
         "effectProgram": [
           {
+            "id": "shared-ability-1",
             "trigger": "onPlay",
-            "action": "conditional",
-            "target": "self",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "value": true
-              }
-            ],
-            "options": {
-              "phase": "Yell",
-              "ordered": true,
-              "preflightMandatoryCosts": true,
-              "requireAllMandatoryCostsAndTargetsBeforePlay": true,
-              "printedFocusAfterSuccessfulCostPreflight": true,
-              "consumeAllowanceOnLegalPlayOnly": true
-            },
-            "then": [
-              {
-                "action": "choice",
-                "target": "self",
-                "options": {
-                  "kind": "registerFiniteEffect",
-                  "event": "afterOwnAttackResolves",
-                  "conditions": [
-                    {
-                      "kind": "previousAttackSameFighterDifferentZone",
-                      "scope": "thisYell",
-                      "includeEarlierPlays": true
-                    }
-                  ],
-                  "maxTriggers": 1,
-                  "expires": "thisHide"
-                },
-                "then": [
-                  {
-                    "action": "draw",
-                    "target": "self",
-                    "amount": 3
-                  },
-                  {
-                    "action": "discard",
-                    "target": "self",
-                    "amount": 1,
-                    "options": {
-                      "from": "hand",
-                      "controllerChooses": true,
-                      "filter": {}
-                    }
-                  }
-                ]
+                "kind": "actualAttackCardsPlayedThisTurn",
+                "value": 2,
+                "operator": ">="
               }
             ],
             "limit": {
-              "scope": "player+catalog",
-              "period": "turn",
-              "max": 1,
-              "survivesMovementReadyAndReplay": true
-            }
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog"
+            },
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "draw",
+                "target": "self",
+                "amount": 2
+              }
+            ]
           }
         ],
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "programStatus": "Authored schema proposal; runtime integration and match balance unverified",
         "runtimeNotes": [
-          "Proposal only. No action, predicate, timing checkpoint or cost transaction in this sidecar is a claim of implemented runtime support.",
-          "Player+catalog play allowance is one per turn across all copies. It survives retrieval, movement, readiness changes and reshuffles; an illegal play consumes nothing.",
-          "Preflight all mandatory payments, required selections, living targets and action restrictions before moving source, paying costs or granting printed Focus. Optional downstream payments are checked only when offered; skip their branch if declined or unaffordable.",
-          "Selection, retrieval, reserve returns, reveals and Equip never count as draw. Actual draw uses ordinary deck exhaustion/reshuffle rules. A discard instruction after drawing discards only cards actually available; a mandatory discard cost must be paid in full.",
-          "Use authoring-contract status caps and expiry. No direct/status HP loss is a strike or a Momentum/Hit event. Preserve bound physical instances, final discard destinations, once-per-round XP, normal Reversal and shared Flow limits.",
-          "Any Equipment movement or retrieval preserves hidden condition and readiness. No Scrap retrieval, automatic repair, durability reset or fresh use allowance is granted.",
-          "Unsupported history predicate previousAttackSameFighterDifferentZone and delayed afterOwnAttackResolves must be implemented.",
-          "Unverified schema extensions requiring explicit implementation and tests: choice.registerFiniteEffect; previousAttackSameFighterDifferentZone; registerFiniteEffect."
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artMode": "scene",
-        "artNeedsRevision": false,
+        "artNeedsRevision": true,
         "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
         "parentReviewPending": false,
-        "reviewStatus": "Individually authored urgent snapshot; parent review pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "identityFooter": "COMBAT V3 PROPOSAL",
         "mechanicsReviewPending": false,
         "artStatus": "Illustration visually inspected and accepted for this design.",
@@ -1294,7 +1375,62 @@
         "approvedPrototype": false,
         "artAcceptance": "Viewed against the original: Bob's adult face, eye structure, raised palm, low kick, costumes, exact dummy and its two target zones retained. Printer now emits three separate blank ivory sheets, with one crumpled used sheet in a small out-tray. Paper/felt style and genuine transparency match; no extra limbs, broad stage, haze or text.",
         "artSource": "included image_gen reference edit",
-        "artVersion": "ddb-kat-core-008__art-v2.png"
+        "artVersion": "ddb-kat-core-008__art-v2.png",
+        "zone": "—",
+        "rail": [
+          {
+            "label": "Effect",
+            "value": "2",
+            "role": "utility"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Effect",
+            "value": "2",
+            "role": "utility"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onPlay",
+            "if": [
+              {
+                "is": "attacksThisTurn",
+                "amount": 2
+              }
+            ],
+            "do": [
+              {
+                "verb": "draw",
+                "amount": 2,
+                "target": "self"
+              }
+            ],
+            "limit": "oncePerTurn"
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/03-defenses-018-ppr003-katas-001-014.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 2,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 2,
+              "conditionFactor": 0.8,
+              "total": 1.6
+            }
+          ],
+          "total": 3.6,
+          "marketEquivalent": 4,
+          "arithmetic": "2 base + 0 stat + 0 zone + 1.6 effects = 3.6 -> 4",
+          "printedAcquisitionCost": 4
+        },
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-008_Broken_Rhythm_Drill.webp",
       "originalImageSha256": "8797ab7d2671f97296a8ddf02bb6df16d1a99a8bb7f529990bd80564e72a922a",
@@ -1302,11 +1438,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-008__syncopated-paper-jam__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-008__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": true,
-      "renderFingerprint": "631cbec93a3d06b760a94ebb0a67cf855873864960ac6bcbb266cfffd4fdda6f",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -1338,133 +1474,84 @@
         "cost": 4,
         "focus": 1,
         "timing": "Yell",
-        "rules": "Once per turn across copies. Until your next Initiate, after the first strike that a Defense card you actually play Blocks, draw 2 cards, then discard 1 card. If the attacker has Wet Floor at that Block, draw 3 instead. This reward is once per round across copies.",
+        "rules": "As you play this: your next Attack this turn gets +1 Power on its first strike. As you play this: if the opponent has 1 or more Wet Floor, draw 1 card. Once per turn.",
         "flavor": "Listen for the footstep. Then complete the incident report.",
         "tags": [
           "Kata",
-          "Draw",
-          "Block",
-          "Wet Floor Payoff"
+          "Draw"
         ],
         "archetypes": [
-          "Counter",
-          "Off-Turn Draw"
+          "Setup",
+          "Wet Floor Payoff"
         ],
-        "triggerLabel": "YELL",
-        "limitLabel": "LISTEN FOR THE BLOCK / PLAY 1 PER TURN",
+        "triggerLabel": "ON PLAY / ON PLAY",
+        "limitLabel": "NO LIMIT · ONCE / TURN",
         "artFile": "ddb-kat-core-009__art-v2.png",
         "artBrief": "Alice listens beside a night-shift desk. A shield-shaped folder catches one padded incoming cue; three clean sheets wait beside a small glossy floor spill, with one sheet filed away. Ivory, teal, rust paper and felt; no written notation.",
         "artCastIds": [
           "ILL-ALICE"
         ],
-        "decision": "Build a larger off-turn hand by defending, with a further payoff for keeping the attacker off balance.",
-        "weakness": "Practice and passive protection alone cannot earn the reward; the delayed hand may arrive after your turn.",
-        "ruling": "Classify the Block after Barrier. Check Wet Floor at that outcome before post-Block removal. The scheduled reward has a shared round allowance; copies cannot bank several rewards for one round.",
-        "example": "Your played Defense Blocks a Wet Floor attacker: draw three and discard one. You may still use a legal ordinary Reversal, without another Defense.",
+        "decision": "Listen for the footstep: set up the next Attack, and take a card when the opponent is already slipping.",
+        "weakness": "The draw needs existing Wet Floor and is limited once per turn.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Against Wet Floor, draw 1 and your next Attack this turn gets +1 first-strike Power.",
         "effectProgram": [
           {
+            "id": "shared-ability-1",
             "trigger": "onPlay",
             "action": "conditional",
             "target": "self",
-            "conditions": [
-              {
-                "kind": "ownTurn",
-                "value": true
-              }
-            ],
-            "options": {
-              "phase": "Yell",
-              "ordered": true,
-              "preflightMandatoryCosts": true,
-              "requireAllMandatoryCostsAndTargetsBeforePlay": true,
-              "printedFocusAfterSuccessfulCostPreflight": true,
-              "consumeAllowanceOnLegalPlayOnly": true
-            },
             "then": [
               {
-                "action": "choice",
+                "action": "modifyAttackPower",
                 "target": "self",
-                "options": {
-                  "kind": "registerFiniteEffect",
-                  "event": "afterPlayedDefenseBlocks",
-                  "maxTriggers": 1,
-                  "rewardLimit": {
-                    "scope": "player+catalog",
-                    "period": "round",
-                    "max": 1,
-                    "survivesMovementReadyAndReplay": true
-                  },
-                  "expires": "nextOwnInitiate"
-                },
-                "then": [
-                  {
-                    "action": "conditional",
-                    "target": "self",
-                    "conditions": [
-                      {
-                        "kind": "hasStatus",
-                        "status": "Wet Floor",
-                        "target": "opponent",
-                        "operator": ">=",
-                        "amount": 1
-                      }
-                    ],
-                    "then": [
-                      {
-                        "action": "draw",
-                        "target": "self",
-                        "amount": 3
-                      }
-                    ],
-                    "else": [
-                      {
-                        "action": "draw",
-                        "target": "self",
-                        "amount": 2
-                      }
-                    ]
-                  },
-                  {
-                    "action": "discard",
-                    "target": "self",
-                    "amount": 1,
-                    "options": {
-                      "from": "hand",
-                      "controllerChooses": true,
-                      "filter": {}
-                    }
-                  }
-                ]
+                "amount": 1,
+                "duration": "nextAttackThisTurnFirstStrike"
+              }
+            ]
+          },
+          {
+            "id": "shared-ability-2",
+            "trigger": "onPlay",
+            "conditions": [
+              {
+                "kind": "hasStatus",
+                "target": "opponent",
+                "status": "Wet Floor",
+                "amount": 1,
+                "operator": ">="
               }
             ],
             "limit": {
-              "scope": "player+catalog",
-              "period": "turn",
-              "max": 1,
-              "survivesMovementReadyAndReplay": true
-            }
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog",
+              "ability": "shared-ability-2"
+            },
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "draw",
+                "target": "self",
+                "amount": 1
+              }
+            ]
           }
         ],
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "programStatus": "Authored schema proposal; runtime integration and match balance unverified",
         "runtimeNotes": [
-          "Proposal only. No action, predicate, timing checkpoint or cost transaction in this sidecar is a claim of implemented runtime support.",
-          "Player+catalog play allowance is one per turn across all copies. It survives retrieval, movement, readiness changes and reshuffles; an illegal play consumes nothing.",
-          "Preflight all mandatory payments, required selections, living targets and action restrictions before moving source, paying costs or granting printed Focus. Optional downstream payments are checked only when offered; skip their branch if declined or unaffordable.",
-          "Selection, retrieval, reserve returns, reveals and Equip never count as draw. Actual draw uses ordinary deck exhaustion/reshuffle rules. A discard instruction after drawing discards only cards actually available; a mandatory discard cost must be paid in full.",
-          "Use authoring-contract status caps and expiry. No direct/status HP loss is a strike or a Momentum/Hit event. Preserve bound physical instances, final discard destinations, once-per-round XP, normal Reversal and shared Flow limits.",
-          "Any Equipment movement or retrieval preserves hidden condition and readiness. No Scrap retrieval, automatic repair, durability reset or fresh use allowance is granted.",
-          "Needs a delayed real-Defense Block event, attacker snapshot, and a shared reward allowance across all pending copies.",
-          "Unverified schema extensions requiring explicit implementation and tests: choice.registerFiniteEffect; registerFiniteEffect."
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "supports": [
           "Wet Floor"
         ],
         "artMode": "scene",
-        "artNeedsRevision": false,
+        "artNeedsRevision": true,
         "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
         "parentReviewPending": false,
-        "reviewStatus": "Individually authored urgent snapshot; parent review pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "identityFooter": "COMBAT V3 PROPOSAL",
         "mechanicsReviewPending": false,
         "artStatus": "Illustration visually inspected and accepted for this design.",
@@ -1472,7 +1559,91 @@
         "approvedPrototype": false,
         "artAcceptance": "Viewed against the original: Alice's listening hand, raised knee, adult face/eyes, curls and costume are preserved with the same cabinet. Small shield folder intercepts a rust padded cue on the drawer, three fresh sheets sit above and one used sheet is filed inside. A compact blue spill marks the conditional Wet Floor. Clean alpha, no extra limbs, text or stage.",
         "artSource": "included image_gen reference edit",
-        "artVersion": "ddb-kat-core-009__art-v2.png"
+        "artVersion": "ddb-kat-core-009__art-v2.png",
+        "zone": "—",
+        "rail": [
+          {
+            "label": "Next Power",
+            "value": "+1",
+            "role": "utility"
+          },
+          {
+            "label": "Effect",
+            "value": "1",
+            "role": "utility"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Next Power",
+            "value": "+1",
+            "role": "utility"
+          },
+          {
+            "label": "Effect",
+            "value": "1",
+            "role": "utility"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "modifyAttackPower",
+                "amount": 1,
+                "target": "self",
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
+              }
+            ]
+          },
+          {
+            "when": "onPlay",
+            "if": [
+              {
+                "is": "targetHasStatus",
+                "status": "Wet Floor",
+                "amount": 1
+              }
+            ],
+            "do": [
+              {
+                "verb": "draw",
+                "amount": 1,
+                "target": "self"
+              }
+            ],
+            "limit": "oncePerTurn"
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/03-defenses-018-ppr003-katas-001-014.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 2,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 0.5,
+              "conditionFactor": 1,
+              "total": 0.5
+            },
+            {
+              "when": "onPlay",
+              "base": 1,
+              "conditionFactor": 0.8,
+              "total": 0.8
+            }
+          ],
+          "total": 3.3,
+          "marketEquivalent": 4,
+          "arithmetic": "2 base + 0 stat + 0 zone + 1.3 effects = 3.3 -> 4",
+          "printedAcquisitionCost": 4
+        },
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-009_Chinto.webp",
       "originalImageSha256": "9a9168a395856cfe009fb008d0428825dec19f7420644280cb30ad5922493384",
@@ -1480,11 +1651,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-009__night-shift-listening-form__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-009__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": true,
-      "renderFingerprint": "4789b4b646b5c6b77f051c24d2d33abbd5c78d5b089fc6709dc7544c1b5dae72",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -1513,116 +1684,68 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Desktop Spring Cleaning",
-        "cost": 3,
+        "cost": 5,
         "focus": 1,
         "timing": "Yell",
-        "rules": "Once per turn across copies. Destroy 1 Junk from your hand: draw 2 cards. You may then remove 1 Ink Blot from your fighter.",
+        "rules": "As you play this: you may destroy up to 1 Junk from your discard; then remove 1 Ink Blot from yourself.",
         "flavor": "A clear desk is a clear invitation to acquire more problems.",
         "tags": [
           "Kata",
-          "Destroy",
-          "Draw",
-          "Ink Blot Answer"
+          "Deck-Thin"
         ],
         "archetypes": [
-          "Deck Thinning",
-          "Poison Answer"
+          "Deck-Thin",
+          "Ink Blot Answer"
         ],
-        "triggerLabel": "YELL",
-        "limitLabel": "CLEAR THE DESK / PLAY 1 PER TURN",
+        "triggerLabel": "ON PLAY",
+        "limitLabel": "NO LIMIT",
         "artFile": "ddb-kat-core-010__art-v2.png",
         "artBrief": "Bob clears one crumpled Junk sheet into a shredder and receives two clean sheets; a single dark ink bead is wiped from a paper practice mat. Existing red, navy, ivory palette and layered felt shadows; no text.",
         "artCastIds": [
           "ILL-BOB"
         ],
-        "decision": "Thin one dead card while maintaining hand size, and erase part of a poison clock.",
-        "weakness": "Cannot be played without hand Junk; one remaining Ink Blot still ticks at Honor.",
-        "ruling": "Junk destruction is mandatory, checked before play and printed Focus. Destroying is not discarding and gives no Bad Habit discard income. The cleanse is optional and independent of future Honor poison.",
-        "example": "From five cards including this and Junk, destroy the Junk and draw two: five remain. Ink Blot 3 can then fall to 2.",
+        "decision": "A clear desk: shred a Bad Habit from the discard and wipe off an ink stain.",
+        "weakness": "The Junk must already be in the discard; only one Ink Blot is removed.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Destroy a Bad Habit from your discard and remove 1 of your Ink Blot.",
         "effectProgram": [
           {
+            "id": "shared-ability-1",
             "trigger": "onPlay",
             "action": "conditional",
             "target": "self",
-            "conditions": [
-              {
-                "kind": "ownTurn",
-                "value": true
-              }
-            ],
-            "options": {
-              "phase": "Yell",
-              "ordered": true,
-              "preflightMandatoryCosts": true,
-              "requireAllMandatoryCostsAndTargetsBeforePlay": true,
-              "printedFocusAfterSuccessfulCostPreflight": true,
-              "consumeAllowanceOnLegalPlayOnly": true
-            },
             "then": [
               {
                 "action": "destroyJunk",
                 "target": "self",
                 "amount": 1,
                 "options": {
-                  "from": "hand",
-                  "required": true,
-                  "role": "cost",
-                  "mandatory": true,
-                  "preflightBeforePlayAndPrintedFocus": true,
-                  "failure": "rejectWithoutMutation"
-                },
-                "then": [
-                  {
-                    "action": "draw",
-                    "target": "self",
-                    "amount": 2
-                  },
-                  {
-                    "action": "choice",
-                    "target": "self",
-                    "options": {
-                      "kind": "optional"
-                    },
-                    "then": [
-                      {
-                        "action": "removeStatus",
-                        "target": "self",
-                        "amount": 1,
-                        "status": "Ink Blot",
-                        "options": {}
-                      }
-                    ]
-                  }
-                ]
+                  "from": "discard",
+                  "optional": true
+                }
+              },
+              {
+                "action": "removeStatus",
+                "target": "self",
+                "amount": 1,
+                "status": "Ink Blot"
               }
-            ],
-            "limit": {
-              "scope": "player+catalog",
-              "period": "turn",
-              "max": 1,
-              "survivesMovementReadyAndReplay": true
-            }
+            ]
           }
         ],
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "programStatus": "Authored schema proposal; runtime integration and match balance unverified",
         "runtimeNotes": [
-          "Proposal only. No action, predicate, timing checkpoint or cost transaction in this sidecar is a claim of implemented runtime support.",
-          "Player+catalog play allowance is one per turn across all copies. It survives retrieval, movement, readiness changes and reshuffles; an illegal play consumes nothing.",
-          "Preflight all mandatory payments, required selections, living targets and action restrictions before moving source, paying costs or granting printed Focus. Optional downstream payments are checked only when offered; skip their branch if declined or unaffordable.",
-          "Selection, retrieval, reserve returns, reveals and Equip never count as draw. Actual draw uses ordinary deck exhaustion/reshuffle rules. A discard instruction after drawing discards only cards actually available; a mandatory discard cost must be paid in full.",
-          "Use authoring-contract status caps and expiry. No direct/status HP loss is a strike or a Momentum/Hit event. Preserve bound physical instances, final discard destinations, once-per-round XP, normal Reversal and shared Flow limits.",
-          "Any Equipment movement or retrieval preserves hidden condition and readiness. No Scrap retrieval, automatic repair, durability reset or fresh use allowance is granted.",
-          "Unverified schema extensions requiring explicit implementation and tests: choice.optional; optional."
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "answers": [
           "Ink Blot"
         ],
         "artMode": "scene",
-        "artNeedsRevision": false,
+        "artNeedsRevision": true,
         "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
         "parentReviewPending": false,
-        "reviewStatus": "Individually authored urgent snapshot; parent review pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "identityFooter": "COMBAT V3 PROPOSAL",
         "mechanicsReviewPending": false,
         "artStatus": "Illustration visually inspected and accepted for this design.",
@@ -1630,7 +1753,77 @@
         "approvedPrototype": false,
         "artAcceptance": "Viewed against original: Bob's crouch, adult face/eyes, costume, brush grip, two fresh sheets and shredder are preserved. The incoming Junk sheet is visibly crumpled, and a small navy ink bead with a wipe trail sits on a separate ivory paper patch. Matching tactile style, clean alpha and no extra limbs, lettering or display stage.",
         "artSource": "included image_gen reference edit",
-        "artVersion": "ddb-kat-core-010__art-v2.png"
+        "artVersion": "ddb-kat-core-010__art-v2.png",
+        "zone": "—",
+        "rail": [
+          {
+            "label": "Effect",
+            "value": "1",
+            "role": "utility"
+          },
+          {
+            "label": "Effect",
+            "value": "Ink Blot",
+            "role": "utility"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Effect",
+            "value": "1",
+            "role": "utility"
+          },
+          {
+            "label": "Effect",
+            "value": "Ink Blot",
+            "role": "utility"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "destroyJunk",
+                "amount": 1,
+                "target": "self",
+                "from": "discard"
+              },
+              {
+                "verb": "removeStatus",
+                "amount": 1,
+                "target": "self",
+                "status": "Ink Blot"
+              }
+            ]
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/03-defenses-018-ppr003-katas-001-014.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 2,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 2.6,
+              "conditionFactor": 1,
+              "total": 2.6
+            }
+          ],
+          "total": 4.6,
+          "marketEquivalent": 5,
+          "arithmetic": "2 base + 0 stat + 0 zone + 2.6 effects = 4.6 -> 5",
+          "printedAcquisitionCost": 5,
+          "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
+          "provisionalPrices": {
+            "destroyJunk": 2
+          },
+          "publishedFormulaComplete": false
+        },
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-010_Clean_Slate_Drill.webp",
       "originalImageSha256": "c1a090ec718a90315000aa66d165f1574711921c2942abba3ff31f626f59ca9b",
@@ -1661,11 +1854,11 @@
         "proposalStatus": "retune candidate",
         "reviewDisposition": "carry to playtest; not approved"
       },
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": true,
-      "renderFingerprint": "f4fc8ddf9bd898f2f0201e3bf97faf6eea817f25e4a82fca3b21bc86295ebe7a",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -1695,124 +1888,67 @@
         "type": "Kata",
         "name": "Last Customer Meditation",
         "cost": 4,
-        "focus": 2,
+        "focus": 1,
         "timing": "Yell",
-        "rules": "Once per turn across copies. At this Hide, before Focus clears, if you paid at least 1 Focus for an acquisition this Ascend and have exactly 0 Focus left, draw 2 extra cards after the normal Hide hand.",
+        "rules": "As you play this: if you have 1 or fewer cards in hand, gain 1 Rush Order. Once per turn.",
         "flavor": "We close when the till stops screaming.",
         "tags": [
           "Kata",
-          "Focus",
-          "Delayed Draw"
+          "Rush Order"
         ],
         "archetypes": [
-          "Economy",
-          "Delayed Draw"
+          "Low-Hand Combo",
+          "Rush Order"
         ],
-        "triggerLabel": "YELL",
-        "limitLabel": "SPEND THE LAST FOCUS / PLAY 1 PER TURN",
+        "triggerLabel": "ON PLAY",
+        "limitLabel": "ONCE / TURN",
         "artFile": "ddb-kat-core-011__art-v3.png",
         "artBrief": "Alice meditates beside an empty brass payment tray and a closed purchase folder. Two fresh blank sheets wait behind a taller next-hand packet. Ivory and teal paper, rust accents, soft felt shadows; no currency signs or numerals.",
         "artCastIds": [
           "ILL-ALICE"
         ],
-        "decision": "Plan an exact purchasing total to turn today's income into tomorrow's hand advantage.",
-        "weakness": "Leftover Focus or only free acquisitions miss; the reward cannot help this Yell.",
-        "ruling": "The payment check includes a paid Market purchase or paid Combo learning, never merely a reveal. Record eligibility before cleanup clears Focus. Extras are actual draws and can reshuffle normally.",
-        "example": "Pay your last two Focus for an acquisition. At Hide, verify zero before clearing, draw the normal hand, then draw two extras.",
+        "decision": "We close when the till stops screaming: with the hand nearly spent, book the next delivery.",
+        "weakness": "It needs 1 or fewer other cards in hand; Rush Order cannot be refreshed for a second draw.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "With one card left, play it to gain Rush Order and an extra draw at your next Initiate.",
         "effectProgram": [
           {
+            "id": "shared-ability-1",
             "trigger": "onPlay",
-            "action": "conditional",
-            "target": "self",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "value": true
-              }
-            ],
-            "options": {
-              "phase": "Yell",
-              "ordered": true,
-              "preflightMandatoryCosts": true,
-              "requireAllMandatoryCostsAndTargetsBeforePlay": true,
-              "printedFocusAfterSuccessfulCostPreflight": true,
-              "consumeAllowanceOnLegalPlayOnly": true
-            },
-            "then": [
-              {
-                "action": "choice",
-                "target": "self",
-                "options": {
-                  "kind": "registerFiniteEffect",
-                  "event": "hideBeforeFocusClears",
-                  "maxTriggers": 1,
-                  "expires": "thisHideEnd"
-                },
-                "then": [
-                  {
-                    "action": "conditional",
-                    "target": "self",
-                    "conditions": [
-                      {
-                        "kind": "paidAcquisitionThisAscend",
-                        "amount": 1,
-                        "operator": ">="
-                      },
-                      {
-                        "kind": "currentFocus",
-                        "value": 0,
-                        "operator": "=="
-                      }
-                    ],
-                    "then": [
-                      {
-                        "action": "choice",
-                        "target": "self",
-                        "options": {
-                          "kind": "registerFiniteEffect",
-                          "event": "afterNormalHideDraw",
-                          "maxTriggers": 1,
-                          "expires": "thisHideEnd"
-                        },
-                        "then": [
-                          {
-                            "action": "draw",
-                            "target": "self",
-                            "amount": 2
-                          }
-                        ]
-                      }
-                    ],
-                    "else": []
-                  }
-                ]
+                "kind": "handSizeAtDeclaration",
+                "value": 1,
+                "operator": "<="
               }
             ],
             "limit": {
-              "scope": "player+catalog",
-              "period": "turn",
-              "max": 1,
-              "survivesMovementReadyAndReplay": true
-            }
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog"
+            },
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "applyStatus",
+                "target": "self",
+                "amount": 1,
+                "status": "Rush Order"
+              }
+            ]
           }
         ],
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "programStatus": "Authored schema proposal; runtime integration and match balance unverified",
         "runtimeNotes": [
-          "Proposal only. No action, predicate, timing checkpoint or cost transaction in this sidecar is a claim of implemented runtime support.",
-          "Player+catalog play allowance is one per turn across all copies. It survives retrieval, movement, readiness changes and reshuffles; an illegal play consumes nothing.",
-          "Preflight all mandatory payments, required selections, living targets and action restrictions before moving source, paying costs or granting printed Focus. Optional downstream payments are checked only when offered; skip their branch if declined or unaffordable.",
-          "Selection, retrieval, reserve returns, reveals and Equip never count as draw. Actual draw uses ordinary deck exhaustion/reshuffle rules. A discard instruction after drawing discards only cards actually available; a mandatory discard cost must be paid in full.",
-          "Use authoring-contract status caps and expiry. No direct/status HP loss is a strike or a Momentum/Hit event. Preserve bound physical instances, final discard destinations, once-per-round XP, normal Reversal and shared Flow limits.",
-          "Any Equipment movement or retrieval preserves hidden condition and readiness. No Scrap retrieval, automatic repair, durability reset or fresh use allowance is granted.",
-          "Unsupported predicates paidAcquisitionThisAscend/currentFocus and ordered Hide checkpoints need runtime support.",
-          "Unverified schema extensions requiring explicit implementation and tests: choice.registerFiniteEffect; currentFocus; paidAcquisitionThisAscend; registerFiniteEffect."
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artMode": "scene",
-        "artNeedsRevision": false,
+        "artNeedsRevision": true,
         "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
         "parentReviewPending": false,
-        "reviewStatus": "Individually authored urgent snapshot; parent review pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "identityFooter": "COMBAT V3 PROPOSAL",
         "mechanicsReviewPending": false,
         "artStatus": "Illustration visually inspected and accepted for this design.",
@@ -1820,7 +1956,63 @@
         "approvedPrototype": false,
         "artAcceptance": "Viewed against the clean approved Alice reference: adult angular face, white/iris eyes, curly hair, gi, calm crossed legs and two hands preserved in the new pose. Empty brass payment tray, closed folder, thick ready-hand packet and exactly two separate fresh sheets are distinct. Compact transparent cutout, no haze, stage, text or extra limbs. Selected over the earlier versions for closer reference identity and compact 4:3 framing.",
         "artSource": "included image_gen reference edit",
-        "artVersion": "ddb-kat-core-011__art-v3.png"
+        "artVersion": "ddb-kat-core-011__art-v3.png",
+        "zone": "—",
+        "rail": [
+          {
+            "label": "Gain",
+            "value": "Rush Order",
+            "role": "utility"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Gain",
+            "value": "Rush Order",
+            "role": "utility"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onPlay",
+            "if": [
+              {
+                "is": "handSizeAtMost",
+                "amount": 1
+              }
+            ],
+            "do": [
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "self",
+                "status": "Rush Order"
+              }
+            ],
+            "limit": "oncePerTurn"
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/03-defenses-018-ppr003-katas-001-014.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 2,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 1.5,
+              "conditionFactor": 0.8,
+              "total": 1.2
+            }
+          ],
+          "total": 3.2,
+          "marketEquivalent": 4,
+          "arithmetic": "2 base + 0 stat + 0 zone + 1.2 effects = 3.2 -> 4",
+          "printedAcquisitionCost": 4
+        },
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-011_Closing_Time_Concentration.webp",
       "originalImageSha256": "5447bf355cc22d42088dedfbdfda4f31deae16649a1ab01b619de77d2ecbd02c",
@@ -1828,11 +2020,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-011__last-customer-meditation__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-011__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": true,
-      "renderFingerprint": "d016730600d1313ef67e1ce9f80b78fbcea67675fb8dffc1be8d86d1a72d97c5",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -1862,125 +2054,65 @@
         "type": "Kata",
         "name": "Two-Item Shopping Pilgrimage",
         "cost": 3,
-        "focus": 2,
+        "focus": 1,
         "timing": "Yell",
-        "rules": "Once per turn across copies. Mark 2 different face-up Market cards. If you buy both physical cards this Ascend, draw 2 extra cards after this Hide's normal hand. Clear the marks at Hide.",
+        "rules": "As you play this: gain 1 Focus; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
         "flavor": "Bread. Milk. A licensed elbow.",
         "tags": [
           "Kata",
-          "Market",
-          "Delayed Draw"
+          "Focus"
         ],
         "archetypes": [
           "Economy",
-          "Planned Draw"
+          "Setup"
         ],
-        "triggerLabel": "YELL",
-        "limitLabel": "MAKE BOTH STOPS / PLAY 1 PER TURN",
+        "triggerLabel": "ON PLAY",
+        "limitLabel": "ONCE / TURN",
         "artFile": "ddb-kat-core-012__art-v1.png",
         "artBrief": "Bob follows a tiny shopping route linking exactly two distinct blank display folders. Both completed purchase packets open a tray containing two clean sheets. Red, navy, ivory paper, teal felt and separated soft shadows; no labels.",
         "artCastIds": [
           "ILL-BOB"
         ],
-        "decision": "Commit your buying plan before later draws to gain a larger next hand.",
-        "weakness": "Missing either marked card earns nothing; slot refills do not inherit the mark.",
-        "ruling": "Require two existing different Market cards at play legality. Free purchases count here. Combo learning does not. The cards need only be purchased, not retained in discard.",
-        "example": "Mark the leftmost Attack and a center Kata. Buy both, then draw two extra at Hide. A replacement Attack in the leftmost slot is unmarked.",
+        "decision": "Bread, milk, a licensed elbow: one Focus for the shop and +1 for the next Attack.",
+        "weakness": "Both are small; the Focus is limited once per turn.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Gain 1 Focus, then your next Attack this turn gets +1 first-strike Power.",
         "effectProgram": [
           {
+            "id": "shared-ability-1",
             "trigger": "onPlay",
+            "limit": {
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog"
+            },
             "action": "conditional",
             "target": "self",
-            "conditions": [
-              {
-                "kind": "ownTurn",
-                "value": true
-              }
-            ],
-            "options": {
-              "phase": "Yell",
-              "ordered": true,
-              "preflightMandatoryCosts": true,
-              "requireAllMandatoryCostsAndTargetsBeforePlay": true,
-              "printedFocusAfterSuccessfulCostPreflight": true,
-              "consumeAllowanceOnLegalPlayOnly": true,
-              "requiredPlayConditions": [
-                {
-                  "kind": "availableFaceUpMarketInstances",
-                  "amount": 2,
-                  "operator": ">="
-                }
-              ]
-            },
             "then": [
               {
-                "action": "choice",
+                "action": "gainFocus",
                 "target": "self",
-                "options": {
-                  "kind": "markMarketCards",
-                  "min": 2,
-                  "max": 2,
-                  "bind": "pilgrimageCards",
-                  "identity": "physicalInstance"
-                }
+                "amount": 1
               },
               {
-                "action": "choice",
+                "action": "modifyAttackPower",
                 "target": "self",
-                "options": {
-                  "kind": "registerFiniteEffect",
-                  "event": "afterNormalHideDraw",
-                  "maxTriggers": 1,
-                  "expires": "thisHideEnd",
-                  "clearBindingOnExpiry": true
-                },
-                "then": [
-                  {
-                    "action": "conditional",
-                    "target": "self",
-                    "conditions": [
-                      {
-                        "kind": "allMarkedCardsPurchasedThisAscend",
-                        "binding": "pilgrimageCards"
-                      }
-                    ],
-                    "then": [
-                      {
-                        "action": "draw",
-                        "target": "self",
-                        "amount": 2
-                      }
-                    ],
-                    "else": []
-                  }
-                ]
+                "amount": 1,
+                "duration": "nextAttackThisTurnFirstStrike"
               }
-            ],
-            "limit": {
-              "scope": "player+catalog",
-              "period": "turn",
-              "max": 1,
-              "survivesMovementReadyAndReplay": true
-            }
+            ]
           }
         ],
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "programStatus": "Authored schema proposal; runtime integration and match balance unverified",
         "runtimeNotes": [
-          "Proposal only. No action, predicate, timing checkpoint or cost transaction in this sidecar is a claim of implemented runtime support.",
-          "Player+catalog play allowance is one per turn across all copies. It survives retrieval, movement, readiness changes and reshuffles; an illegal play consumes nothing.",
-          "Preflight all mandatory payments, required selections, living targets and action restrictions before moving source, paying costs or granting printed Focus. Optional downstream payments are checked only when offered; skip their branch if declined or unaffordable.",
-          "Selection, retrieval, reserve returns, reveals and Equip never count as draw. Actual draw uses ordinary deck exhaustion/reshuffle rules. A discard instruction after drawing discards only cards actually available; a mandatory discard cost must be paid in full.",
-          "Use authoring-contract status caps and expiry. No direct/status HP loss is a strike or a Momentum/Hit event. Preserve bound physical instances, final discard destinations, once-per-round XP, normal Reversal and shared Flow limits.",
-          "Any Equipment movement or retrieval preserves hidden condition and readiness. No Scrap retrieval, automatic repair, durability reset or fresh use allowance is granted.",
-          "Needs physical Market markings and unsupported predicate allMarkedCardsPurchasedThisAscend.",
-          "Unverified schema extensions requiring explicit implementation and tests: allMarkedCardsPurchasedThisAscend; availableFaceUpMarketInstances; choice.markMarketCards; choice.registerFiniteEffect; markMarketCards; registerFiniteEffect."
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artMode": "scene",
-        "artNeedsRevision": false,
+        "artNeedsRevision": true,
         "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
         "parentReviewPending": false,
-        "reviewStatus": "Individually authored urgent snapshot; parent review pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "identityFooter": "COMBAT V3 PROPOSAL",
         "mechanicsReviewPending": false,
         "artStatus": "Illustration visually inspected and accepted for this design.",
@@ -1988,7 +2120,73 @@
         "approvedPrototype": false,
         "artAcceptance": "Viewed against Bob's approved identity references: adult angular face, iris/white eyes, red/ivory/navy costume and clear two-arm/two-leg walking pose retained. Exactly two blank display folders, two purchase packets, three stepping slips and two fresh sheets are legible. Clean isolated alpha and localized shadows, no words, stage or anatomy defects.",
         "artSource": "included image_gen reference edit",
-        "artVersion": "ddb-kat-core-012__art-v1.png"
+        "artVersion": "ddb-kat-core-012__art-v1.png",
+        "zone": "—",
+        "rail": [
+          {
+            "label": "Effect",
+            "value": "1",
+            "role": "utility"
+          },
+          {
+            "label": "Next Power",
+            "value": "+1",
+            "role": "utility"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Effect",
+            "value": "1",
+            "role": "utility"
+          },
+          {
+            "label": "Next Power",
+            "value": "+1",
+            "role": "utility"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "gainFocus",
+                "amount": 1,
+                "target": "self"
+              },
+              {
+                "verb": "modifyAttackPower",
+                "amount": 1,
+                "target": "self",
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
+              }
+            ],
+            "limit": "oncePerTurn"
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/03-defenses-018-ppr003-katas-001-014.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 2,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 1,
+              "conditionFactor": 1,
+              "total": 1
+            }
+          ],
+          "total": 3,
+          "marketEquivalent": 3,
+          "arithmetic": "2 base + 0 stat + 0 zone + 1 effects = 3 -> 3",
+          "printedAcquisitionCost": 3
+        },
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-012_Compliance_Shopping_List.webp",
       "originalImageSha256": "8277538e6fc8dc21feeff553341912316043b0d7c377cb5ef6ba1788c6fff10f",
@@ -1996,11 +2194,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-012__two-item-shopping-pilgrimage__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-012__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": true,
-      "renderFingerprint": "e022be2b77e8cb85321945018f527b3edde28a6bc5e19ce87ef004326ece8b15",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -2032,46 +2230,36 @@
         "cost": 3,
         "focus": 1,
         "timing": "Yell",
-        "rules": "Once per turn across copies. Discard 1 other card: your next Market purchase this turn with printed cost 7 or more costs 3 less Focus, minimum 1.",
+        "rules": "As you play this: discard 1 card if able; then gain 2 Focus. Once per turn.",
         "flavor": "Fold until the small print becomes load-bearing.",
         "tags": [
           "Kata",
-          "Discard",
-          "Market",
-          "Discount"
+          "Focus"
         ],
         "archetypes": [
-          "Big Purchases",
-          "Economy"
+          "Economy",
+          "Discard"
         ],
-        "triggerLabel": "YELL",
-        "limitLabel": "FOLD A BIG-TICKET COUPON / PLAY 1 PER TURN",
+        "triggerLabel": "ON PLAY",
+        "limitLabel": "ONCE / TURN",
         "artFile": "ddb-kat-core-013__art-v1.png",
         "artBrief": "An enormous blank coupon is folded into a tiny architectural crane lifting a comically heavy office chair. A single discarded sheet acts as its counterweight. Ivory and slate-teal paper with rust seals, tactile creases and felt contact shadows, no letters or frame.",
         "artCastIds": [],
-        "decision": "Trade hand size for an otherwise unreachable expensive engine piece.",
-        "weakness": "No qualifying purchase means the deposited card was wasted; no Combo discount.",
-        "ruling": "Determine eligibility from printed numeric buy cost. Consume the coupon only on the first completed qualifying purchase; unaffordable or declined attempts do not consume it. Expire at turn end.",
-        "example": "Discard a spare guard, then buy a printed-cost-8 Market card for five before other legal purchase modifiers.",
+        "decision": "Fold one card until the small print becomes load-bearing: 2 Focus for the big purchase.",
+        "weakness": "The discard is mandatory if able and gives no Bad Habit Focus.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Discard a Bad Habit or spare card and gain 2 Focus.",
         "effectProgram": [
           {
+            "id": "shared-ability-1",
             "trigger": "onPlay",
+            "limit": {
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog"
+            },
             "action": "conditional",
             "target": "self",
-            "conditions": [
-              {
-                "kind": "ownTurn",
-                "value": true
-              }
-            ],
-            "options": {
-              "phase": "Yell",
-              "ordered": true,
-              "preflightMandatoryCosts": true,
-              "requireAllMandatoryCostsAndTargetsBeforePlay": true,
-              "printedFocusAfterSuccessfulCostPreflight": true,
-              "consumeAllowanceOnLegalPlayOnly": true
-            },
             "then": [
               {
                 "action": "discard",
@@ -2080,57 +2268,27 @@
                 "options": {
                   "from": "hand",
                   "controllerChooses": true,
-                  "filter": {
-                    "excludeSource": true
-                  },
-                  "role": "cost",
-                  "mandatory": true,
-                  "preflightBeforePlayAndPrintedFocus": true,
-                  "failure": "rejectWithoutMutation"
-                },
-                "then": [
-                  {
-                    "action": "choice",
-                    "target": "self",
-                    "options": {
-                      "kind": "registerPurchaseModifier",
-                      "marketOnly": true,
-                      "printedCostMinimum": 7,
-                      "reduction": 3,
-                      "minimumAfterThisReduction": 1,
-                      "qualifyingPurchases": 1,
-                      "consumeOn": "completedPurchase",
-                      "expires": "thisTurnEnd"
-                    }
-                  }
-                ]
+                  "ifAble": true
+                }
+              },
+              {
+                "action": "gainFocus",
+                "target": "self",
+                "amount": 2
               }
-            ],
-            "limit": {
-              "scope": "player+catalog",
-              "period": "turn",
-              "max": 1,
-              "survivesMovementReadyAndReplay": true
-            }
+            ]
           }
         ],
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "programStatus": "Authored schema proposal; runtime integration and match balance unverified",
         "runtimeNotes": [
-          "Proposal only. No action, predicate, timing checkpoint or cost transaction in this sidecar is a claim of implemented runtime support.",
-          "Player+catalog play allowance is one per turn across all copies. It survives retrieval, movement, readiness changes and reshuffles; an illegal play consumes nothing.",
-          "Preflight all mandatory payments, required selections, living targets and action restrictions before moving source, paying costs or granting printed Focus. Optional downstream payments are checked only when offered; skip their branch if declined or unaffordable.",
-          "Selection, retrieval, reserve returns, reveals and Equip never count as draw. Actual draw uses ordinary deck exhaustion/reshuffle rules. A discard instruction after drawing discards only cards actually available; a mandatory discard cost must be paid in full.",
-          "Use authoring-contract status caps and expiry. No direct/status HP loss is a strike or a Momentum/Hit event. Preserve bound physical instances, final discard destinations, once-per-round XP, normal Reversal and shared Flow limits.",
-          "Any Equipment movement or retrieval preserves hidden condition and readiness. No Scrap retrieval, automatic repair, durability reset or fresh use allowance is granted.",
-          "Purchase pricing/consumption is not a native small-DSL action; implement choice.registerPurchaseModifier.",
-          "Unverified schema extensions requiring explicit implementation and tests: choice.registerPurchaseModifier; registerPurchaseModifier."
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artMode": "object",
-        "artNeedsRevision": false,
+        "artNeedsRevision": true,
         "artReview": "Existing art is a reuse candidate for parent review; no new artwork generated.",
         "parentReviewPending": false,
-        "reviewStatus": "Individually authored urgent snapshot; parent review pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "identityFooter": "COMBAT V3 PROPOSAL",
         "mechanicsReviewPending": false,
         "artStatus": "Illustration visually inspected and accepted for this design.",
@@ -2138,7 +2296,71 @@
         "approvedPrototype": false,
         "artAcceptance": "Approved after browser compositing on light and dark backgrounds: clean alpha, localized natural shadows and no visible haze. Object-only folded coupon crane lifts one navy office chair with a rust sling; one discarded crumpled sheet is the counterweight. Tactile paper/felt, no people, lettering or extraneous stage. Initial RGB-preview haze concern was incorrect.",
         "artSource": "included image_gen reference edit",
-        "artVersion": "ddb-kat-core-013__art-v1.png"
+        "artVersion": "ddb-kat-core-013__art-v1.png",
+        "zone": "—",
+        "rail": [
+          {
+            "label": "Effect",
+            "value": "1",
+            "role": "utility"
+          },
+          {
+            "label": "Effect",
+            "value": "2",
+            "role": "utility"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Effect",
+            "value": "1",
+            "role": "utility"
+          },
+          {
+            "label": "Effect",
+            "value": "2",
+            "role": "utility"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "discard",
+                "amount": 1,
+                "target": "self"
+              },
+              {
+                "verb": "gainFocus",
+                "amount": 2,
+                "target": "self"
+              }
+            ],
+            "limit": "oncePerTurn"
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/03-defenses-018-ppr003-katas-001-014.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 2,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 1,
+              "conditionFactor": 1,
+              "total": 1
+            }
+          ],
+          "total": 3,
+          "marketEquivalent": 3,
+          "arithmetic": "2 base + 0 stat + 0 zone + 1 effects = 3 -> 3",
+          "printedAcquisitionCost": 3
+        },
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-013_Coupon_Stack_Stance.webp",
       "originalImageSha256": "3395048cabba06f46e82569f2041ed12901cf9a8c3022879423ecff0b15bdcdf",
@@ -2146,11 +2368,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-013__industrial-coupon-origami__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-013__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": true,
-      "renderFingerprint": "084b2122e89df9fa4c9011558d142e4d8743f8d601cb705367511bafdfd4b00b",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -2179,134 +2401,80 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Emergency Oxygen Circular",
-        "cost": 3,
+        "cost": 4,
         "focus": 1,
         "timing": "Yell",
-        "rules": "Once per turn across copies. Choose one: remove all Scorch from your fighter; or recover 3 HP. If an Attack Hit this fighter since your last Hide, draw 1 card.",
+        "rules": "As you play this: choose one: remove 2 Scorch from yourself; or heal 2 HP. Once per turn.",
         "flavor": "Please breathe before submitting the breathing request.",
         "tags": [
-          "Kata",
-          "Recovery",
-          "Scorch Answer",
-          "Conditional Draw"
+          "Kata"
         ],
         "archetypes": [
           "Recovery",
-          "Burn Answer"
+          "Scorch Answer"
         ],
-        "triggerLabel": "YELL",
-        "limitLabel": "OXYGEN OR RECOVERY / PLAY 1 PER TURN",
+        "triggerLabel": "ON PLAY",
+        "limitLabel": "ONCE / TURN",
         "artFile": "ddb-kat-core-014__art-v1.png",
         "artBrief": "Alice kneels at a wall-mounted emergency bellows, choosing between cooling a singed paper sleeve and filling a soft round breathing cushion. One blank circular flutters overhead. Ivory, teal and rust tactile layers, calm soft shadows; no medical lettering.",
         "artCastIds": [
           "ILL-ALICE"
         ],
-        "decision": "Extinguish a large two-tick burn or restore HP, with a real replacement after an actual Hit.",
-        "weakness": "Cannot both extinguish and heal; poison still needs its own answer.",
-        "ruling": "A fully absorbed strike is a Block. Ink Blot does not reduce healing. Recovery caps at Max HP and never revives; the historical Hit check follows this fighter, not a teammate.",
-        "example": "With Scorch 3, choose to remove it rather than heal three. If this fighter was actually Hit since your last Hide, also draw one.",
+        "decision": "Breathe before submitting the breathing request: put out 2 Scorch or recover 2 HP.",
+        "weakness": "One option; healing is capped by maximum HP and limited once per turn.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Carrying 2 Scorch, choose to remove both; otherwise recover 2 HP.",
         "effectProgram": [
           {
-            "trigger": "onPlay",
-            "action": "conditional",
+            "action": "choice",
             "target": "self",
-            "conditions": [
+            "options": [
               {
-                "kind": "ownTurn",
-                "value": true
-              }
-            ],
-            "options": {
-              "phase": "Yell",
-              "ordered": true,
-              "preflightMandatoryCosts": true,
-              "requireAllMandatoryCostsAndTargetsBeforePlay": true,
-              "printedFocusAfterSuccessfulCostPreflight": true,
-              "consumeAllowanceOnLegalPlayOnly": true
-            },
-            "then": [
-              {
-                "action": "choice",
-                "target": "self",
-                "options": {
-                  "kind": "modes",
-                  "modes": [
-                    {
-                      "id": "extinguish",
-                      "then": [
-                        {
-                          "action": "removeStatus",
-                          "target": "self",
-                          "amount": "all",
-                          "status": "Scorch",
-                          "options": {}
-                        }
-                      ]
-                    },
-                    {
-                      "id": "recover",
-                      "then": [
-                        {
-                          "action": "heal",
-                          "target": "self",
-                          "amount": 3,
-                          "options": {
-                            "capAtMaxHP": true,
-                            "cannotRevive": true
-                          }
-                        }
-                      ]
-                    }
-                  ]
-                }
+                "label": "remove 2 Scorch from yourself",
+                "costs": [],
+                "effects": [
+                  {
+                    "action": "removeStatus",
+                    "target": "self",
+                    "amount": 2,
+                    "status": "Scorch"
+                  }
+                ]
               },
               {
-                "action": "conditional",
-                "target": "self",
-                "conditions": [
+                "label": "heal 2 HP",
+                "costs": [],
+                "effects": [
                   {
-                    "kind": "fighterHitSinceLastOwnHide",
-                    "target": "self"
-                  }
-                ],
-                "then": [
-                  {
-                    "action": "draw",
+                    "action": "heal",
                     "target": "self",
-                    "amount": 1
+                    "amount": 2
                   }
-                ],
-                "else": []
+                ]
               }
             ],
+            "id": "shared-ability-1",
+            "trigger": "onPlay",
             "limit": {
-              "scope": "player+catalog",
-              "period": "turn",
-              "max": 1,
-              "survivesMovementReadyAndReplay": true
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog"
             }
           }
         ],
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "programStatus": "Authored schema proposal; runtime integration and match balance unverified",
         "runtimeNotes": [
-          "Proposal only. No action, predicate, timing checkpoint or cost transaction in this sidecar is a claim of implemented runtime support.",
-          "Player+catalog play allowance is one per turn across all copies. It survives retrieval, movement, readiness changes and reshuffles; an illegal play consumes nothing.",
-          "Preflight all mandatory payments, required selections, living targets and action restrictions before moving source, paying costs or granting printed Focus. Optional downstream payments are checked only when offered; skip their branch if declined or unaffordable.",
-          "Selection, retrieval, reserve returns, reveals and Equip never count as draw. Actual draw uses ordinary deck exhaustion/reshuffle rules. A discard instruction after drawing discards only cards actually available; a mandatory discard cost must be paid in full.",
-          "Use authoring-contract status caps and expiry. No direct/status HP loss is a strike or a Momentum/Hit event. Preserve bound physical instances, final discard destinations, once-per-round XP, normal Reversal and shared Flow limits.",
-          "Any Equipment movement or retrieval preserves hidden condition and readiness. No Scrap retrieval, automatic repair, durability reset or fresh use allowance is granted.",
-          "Unsupported predicate fighterHitSinceLastOwnHide needs actual post-Barrier Hit history.",
-          "Unverified schema extensions requiring explicit implementation and tests: choice.modes; fighterHitSinceLastOwnHide; modes."
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "answers": [
           "Scorch"
         ],
         "artMode": "scene",
-        "artNeedsRevision": false,
+        "artNeedsRevision": true,
         "artReview": "Existing art is a reuse candidate for parent review; no new artwork generated.",
         "parentReviewPending": false,
-        "reviewStatus": "Individually authored urgent snapshot; parent review pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "identityFooter": "COMBAT V3 PROPOSAL",
         "mechanicsReviewPending": false,
         "artStatus": "Illustration visually inspected and accepted for this design.",
@@ -2314,7 +2482,56 @@
         "approvedPrototype": false,
         "artAcceptance": "Viewed against Alice's clean approved reference: angular adult face/eyes, hair, gi and two-arm/two-leg kneeling anatomy preserved. Bellows, detachable singed paper sleeve, two removed ember tabs, breathing cushion and one blank circular communicate the safety choice. Clean isolated alpha, no skin injury, extra limbs, haze, stage or text.",
         "artSource": "included image_gen reference edit",
-        "artVersion": "ddb-kat-core-014__art-v1.png"
+        "artVersion": "ddb-kat-core-014__art-v1.png",
+        "zone": "—",
+        "rail": [],
+        "fullRail": [],
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "chooseOne",
+                "target": "self",
+                "options": [
+                  {
+                    "verb": "removeStatus",
+                    "amount": 2,
+                    "target": "self",
+                    "status": "Scorch"
+                  },
+                  {
+                    "verb": "heal",
+                    "amount": 2,
+                    "target": "self"
+                  }
+                ]
+              }
+            ],
+            "limit": "oncePerTurn"
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/03-defenses-018-ppr003-katas-001-014.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 2,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 1.7,
+              "conditionFactor": 1,
+              "total": 1.7
+            }
+          ],
+          "total": 3.7,
+          "marketEquivalent": 4,
+          "arithmetic": "2 base + 0 stat + 0 zone + 1.7 effects = 3.7 -> 4",
+          "printedAcquisitionCost": 4
+        },
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/katas/DDB-KAT-CORE-014_Emergency_Breathing_Memorandum.webp",
       "originalImageSha256": "fecdaebafb55102157b14f569967e51b99182addc878c8845a773771c0f15e1e",
@@ -2322,11 +2539,11 @@
       "newPng": "output/rebuilt/DDB-KAT-CORE-014__emergency-oxygen-circular__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-CORE-014__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Katas",
-      "pngReady": true,
-      "renderFingerprint": "46d4cbbf02f8e574b04712ea2c562ece964d68253c8e1b2becaae1af068e6e3f",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -11181,7 +11398,7 @@
       "baselineReady": true
     }
   ],
-  "pngReady": 68,
+  "pngReady": 54,
   "jsonOnlyUpdate": true,
   "printExportsDeferred": true
 }

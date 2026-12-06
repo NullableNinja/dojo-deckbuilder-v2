@@ -1871,20 +1871,18 @@
       "lineage": null,
       "fpCost": 4,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Once per turn across copies. Discard 1 Attack from your hand: apply 2 Scorch to an opposing active fighter and your next Attack this turn gains Flow.",
+      "rulesText": "As you play this: give the opponent 1 Scorch; then your next Attack this turn gets +1 Power on its first strike.",
       "flavorText": "Approved for lungs, not for reheating noodles.",
       "tags": [
         "Kata",
-        "Scorch",
-        "Flow",
-        "Discard"
+        "Scorch"
       ],
       "buildPaths": [
-        "Damage Over Time",
-        "Attack Trade"
+        "Scorch",
+        "Setup"
       ],
       "stats": {
         "Value": "—"
@@ -1899,18 +1897,18 @@
         "Subtype": "Kata",
         "Category": "Kata",
         "Focus Cost": 4,
-        "Focus Value": 0,
+        "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Once per turn across copies. Discard 1 Attack from your hand: apply 2 Scorch to an opposing active fighter and your next Attack this turn gains Flow.",
+        "Rules Text": "As you play this: give the opponent 1 Scorch; then your next Attack this turn gets +1 Power on its first strike.",
         "Flavor Text": "Approved for lungs, not for reheating noodles.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Burn a spare Attack to seed a two-tick damage engine and fund one later Flow draw.",
-        "Playtest Focus": "Costs two hand cards and still needs another actual Attack for Flow; Scorch can be cleansed.",
-        "Trigger / Requirement": "YELL",
-        "Limit": "FEED THE BELLOWS / PLAY 1 PER TURN",
+        "Design Purpose": "Bellows in the breakroom: fan up a burn and carry the heat into your next Attack.",
+        "Playtest Focus": "Scorch can be cleansed; the prepared Power expires at this turn’s Hide.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "NO LIMIT",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -4380,41 +4378,40 @@
         "Card Type": "Technique",
         "Subtype": "Kata",
         "Category": "Kata",
-        "Focus Cost": 6,
-        "Focus Value": 3,
+        "Focus Cost": 4,
+        "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Once per turn across copies. You may bottom-deck 1 Attack from your hand. If you do, gain 2 Focus, apply Denied to an opposing active fighter, and you cannot play Attacks for the rest of this turn.",
+        "Rules Text": "As you play this: give the opponent 1 Denied; then gain 2 Focus. Once per turn.",
         "Flavor Text": "The fist has been reclassified as an investment.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Exchange offense and a hand card for a five-Focus turn contribution and a one-gain economic sanction.",
-        "Playtest Focus": "Taking the optional payout closes your remaining on-turn attacks; Denied never cancels a card.",
-        "Trigger / Requirement": "YELL",
-        "Limit": "DEFER THE ATTACK BUDGET / PLAY 1 PER TURN",
+        "Design Purpose": "The fist is reclassified as an investment: deny their next printed Focus and add 2 to your budget.",
+        "Playtest Focus": "Denied is capped at one; the Focus is limited once per turn.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "ONCE / TURN",
         "Value": "—"
       },
       "buildPaths": [
         "Economy",
-        "Economic Control"
+        "Focus Pressure"
       ],
       "rulesVersion": "v2.3",
       "name": "Capital Expenditure Hearing",
       "cardType": "Technique",
       "subtype": "Kata",
       "category": "Kata",
-      "fpCost": 6,
-      "focusValue": 3,
+      "fpCost": 4,
+      "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Once per turn across copies. You may bottom-deck 1 Attack from your hand. If you do, gain 2 Focus, apply Denied to an opposing active fighter, and you cannot play Attacks for the rest of this turn.",
+      "rulesText": "As you play this: give the opponent 1 Denied; then gain 2 Focus. Once per turn.",
       "flavorText": "The fist has been reclassified as an investment.",
       "tags": [
         "Kata",
-        "Focus",
-        "Bottom-Deck",
-        "Denied"
+        "Denied",
+        "Focus"
       ],
       "stats": {
         "Value": "—"
@@ -4568,22 +4565,22 @@
         "Category": "Defense",
         "Focus Cost": 4,
         "Focus Value": 1,
-        "Zone": "High, Mid",
+        "Zone": "Mid",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "Draw and reveal 1 card. If it is a Kata or Consumable, you may put 1 card of that same type from your discard pile on the bottom of your deck.",
+        "Rules Text": "On Block: return 1 Defense from your discard to your hand, if able. Once per turn.",
         "Flavor Text": "The duplicate must match the paperwork, not the person.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Take the workbook's draw-first experiment and let the actual draw determine what can be filed back.",
-        "Playtest Focus": "Narrower coverage and higher cost than the original candidate; recursion needs a matching type still in discard.",
-        "Trigger / Requirement": "AFTER RESOLVING",
-        "Limit": "DRAW FIRST, MATCH THE TYPE",
-        "Guard": "2"
+        "Design Purpose": "The duplicate must match the paperwork: a Block retrieves another Defense from the discard.",
+        "Playtest Focus": "Guard 1 needs help to Block; it needs another Defense already in the discard.",
+        "Trigger / Requirement": "ON BLOCK",
+        "Limit": "ONCE / TURN",
+        "Guard": "1"
       },
       "buildPaths": [
-        "Draw",
-        "Kata-Consumable Recursion"
+        "Defense Recovery",
+        "Guard"
       ],
       "rulesVersion": "v2.3",
       "name": "Carbon Copy",
@@ -4592,16 +4589,15 @@
       "category": "Defense",
       "fpCost": 4,
       "focusValue": 1,
-      "zone": "High, Mid",
+      "zone": "Mid",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "Draw and reveal 1 card. If it is a Kata or Consumable, you may put 1 card of that same type from your discard pile on the bottom of your deck.",
+      "rulesText": "On Block: return 1 Defense from your discard to your hand, if able. Once per turn.",
       "flavorText": "The duplicate must match the paperwork, not the person.",
       "tags": [
-        "Draw",
-        "Kata-Consumable Recursion"
+        "Recovery"
       ],
       "stats": {
-        "Guard": "2"
+        "Guard": "1"
       },
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "deck": "Technique Deck",
@@ -6811,20 +6807,20 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Once per turn across copies. Look at up to 4 cards from the top of your deck without reshuffling. Choose Attack, Defense or Kata. Reveal up to 2 cards of that kind and put them in your hand. Discard the rest.",
+        "Rules Text": "As you play this: choose one: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order; or look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
         "Flavor Text": "Separate the useful forms from the ones with teeth marks.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Specialize enough to collect pairs, or sort a mixed deck toward its next reshuffle.",
-        "Playtest Focus": "Equipment and Junk cannot be collected; a depleted deck can miss.",
-        "Trigger / Requirement": "YELL",
-        "Limit": "COLLATE A PAIR / PLAY 1 PER TURN",
+        "Design Purpose": "Collate the stack: choose whether the useful form you dig for is an Attack or a Defense.",
+        "Playtest Focus": "The search takes at most one card and does not reshuffle; limited once per turn.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "ONCE / TURN",
         "Value": "—"
       },
       "buildPaths": [
-        "Specialization",
-        "Cycling"
+        "Selection",
+        "Deck Control"
       ],
       "rulesVersion": "v2.3",
       "name": "Collate and Conquer",
@@ -6835,13 +6831,11 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Once per turn across copies. Look at up to 4 cards from the top of your deck without reshuffling. Choose Attack, Defense or Kata. Reveal up to 2 cards of that kind and put them in your hand. Discard the rest.",
+      "rulesText": "As you play this: choose one: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order; or look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
       "flavorText": "Separate the useful forms from the ones with teeth marks.",
       "tags": [
         "Kata",
-        "Selection",
-        "Discard",
-        "Deck Control"
+        "Selection"
       ],
       "stats": {
         "Value": "—"
@@ -7956,15 +7950,15 @@
       "focusValue": 1,
       "zone": "Any",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this Blocks, your normal Reversal may use the incoming Attack’s numeric printed Power, capped at 6, instead of its own for its first strike. Keep all other text.",
+      "rulesText": "On Block: deal 1 direct damage to the opponent; then give the opponent 1 Denied.",
       "flavorText": "Your argument has been reassigned to its original department.",
       "tags": [
-        "Counter",
-        "Anti-Heavy Strike"
+        "Direct Damage",
+        "Denied"
       ],
       "buildPaths": [
         "Counter",
-        "Anti-Heavy Strike"
+        "Focus Pressure"
       ],
       "stats": {
         "Guard": "2"
@@ -7982,15 +7976,15 @@
         "Focus Value": 1,
         "Zone": "Any",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this Blocks, your normal Reversal may use the incoming Attack’s numeric printed Power, capped at 6, instead of its own for its first strike. Keep all other text.",
+        "Rules Text": "On Block: deal 1 direct damage to the opponent; then give the opponent 1 Denied.",
         "Flavor Text": "Your argument has been reassigned to its original department.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Copy an opposing numeric Power for your normal counter, accepting the six-Power ceiling.",
-        "Playtest Focus": "Needs a full Block, unused normal Reversal, and your own legal Attack; low printed Power offers little.",
-        "Trigger / Requirement": "IF BLOCKED",
-        "Limit": "BORROW THEIR PRINTED POWER",
+        "Design Purpose": "Department of No, You: the argument is returned to sender along with a rejection stamp.",
+        "Playtest Focus": "It must Block; both payoffs are small.",
+        "Trigger / Requirement": "ON BLOCK",
+        "Limit": "NO LIMIT",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -8241,23 +8235,22 @@
       "category": "Defense",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 5,
       "chiCost": null,
       "focusValue": 1,
       "zone": "Mid",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this Blocks and your normal Reversal is available, you may spend that allowance without attacking to gain 2 Barrier.",
+      "rulesText": "On Block: give the opponent 1 Stapled, recording Mid.",
       "flavorText": "The desk is standing its ground. Management is underneath it.",
       "tags": [
-        "Fortress",
-        "Reversal Trade"
+        "Stapled"
       ],
       "buildPaths": [
         "Fortress",
-        "Reversal Trade"
+        "Stapled"
       ],
       "stats": {
-        "Guard": "2"
+        "Guard": "4"
       },
       "image": "/artwork/DDB-DEF-CORE-018.png",
       "sourceSheet": "Techniques - Defense",
@@ -8268,20 +8261,20 @@
         "Card Type": "Technique",
         "Subtype": "Defense",
         "Category": "Defense",
-        "Focus Cost": 4,
+        "Focus Cost": 5,
         "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this Blocks and your normal Reversal is available, you may spend that allowance without attacking to gain 2 Barrier.",
+        "Rules Text": "On Block: give the opponent 1 Stapled, recording Mid.",
         "Flavor Text": "The desk is standing its ground. Management is underneath it.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Spend your real normal-Reversal allowance on two points of future strike absorption.",
-        "Playtest Focus": "You give up the counterattack. Barrier caps at three and cannot absorb direct or status damage.",
-        "Trigger / Requirement": "IF BLOCKED",
-        "Limit": "SPEND THE COUNTER TO BRACE",
-        "Guard": "2"
+        "Design Purpose": "The desk stands its ground with management underneath: a Guard-4 Mid frame that pins the attacker to the lane it just failed in.",
+        "Playtest Focus": "It must Block; Stapled can be removed by discarding a card and grants no new zone permission.",
+        "Trigger / Requirement": "ON BLOCK",
+        "Limit": "NO LIMIT",
+        "Guard": "4"
       },
       "deck": "Technique Deck",
       "catalogOrder": 137,
@@ -8361,22 +8354,20 @@
       "category": "Kata",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 5,
       "chiCost": null,
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Once per turn across copies. Destroy 1 Junk from your hand: draw 2 cards. You may then remove 1 Ink Blot from your fighter.",
+      "rulesText": "As you play this: you may destroy up to 1 Junk from your discard; then remove 1 Ink Blot from yourself.",
       "flavorText": "A clear desk is a clear invitation to acquire more problems.",
       "tags": [
         "Kata",
-        "Destroy",
-        "Draw",
-        "Ink Blot Answer"
+        "Deck-Thin"
       ],
       "buildPaths": [
-        "Deck Thinning",
-        "Poison Answer"
+        "Deck-Thin",
+        "Ink Blot Answer"
       ],
       "stats": {
         "Value": "—"
@@ -8390,19 +8381,19 @@
         "Card Type": "Technique",
         "Subtype": "Kata",
         "Category": "Kata",
-        "Focus Cost": 3,
+        "Focus Cost": 5,
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Once per turn across copies. Destroy 1 Junk from your hand: draw 2 cards. You may then remove 1 Ink Blot from your fighter.",
+        "Rules Text": "As you play this: you may destroy up to 1 Junk from your discard; then remove 1 Ink Blot from yourself.",
         "Flavor Text": "A clear desk is a clear invitation to acquire more problems.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Thin one dead card while maintaining hand size, and erase part of a poison clock.",
-        "Playtest Focus": "Cannot be played without hand Junk; one remaining Ink Blot still ticks at Honor.",
-        "Trigger / Requirement": "YELL",
-        "Limit": "CLEAR THE DESK / PLAY 1 PER TURN",
+        "Design Purpose": "A clear desk: shred a Bad Habit from the discard and wipe off an ink stain.",
+        "Playtest Focus": "The Junk must already be in the discard; only one Ink Blot is removed.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "NO LIMIT",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -9324,42 +9315,41 @@
         "Card Type": "Technique",
         "Subtype": "Defense",
         "Category": "Defense",
-        "Focus Cost": 3,
+        "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "High",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this Blocks, apply 1 Ink Blot to the attacker. Look at up to 3 cards atop your deck; take up to 1 Defense, then bottom the rest in any order.",
+        "Rules Text": "On Block: give the opponent 2 Ink Blot.",
         "Flavor Text": "The duplicate is valid only if it also knows how to block.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Ink the sender, then file a Defense directly into hand without pretending that selection is draw.",
-        "Playtest Focus": "Guard 1 needs help; the packet can contain no Defense, and selecting a card is not drawing it.",
-        "Trigger / Requirement": "IF BLOCKED",
-        "Limit": "INSPECT THREE COPIES",
-        "Guard": "1"
+        "Design Purpose": "A duplicate receipt for the attacker: a clean High Block files two ink marks, one copy each.",
+        "Playtest Focus": "It must Block; Ink Blot decays at each Honor and can be cleansed.",
+        "Trigger / Requirement": "ON BLOCK",
+        "Limit": "NO LIMIT",
+        "Guard": "2"
       },
       "buildPaths": [
-        "Guard Selection",
-        "Counter"
+        "Poison",
+        "Parry"
       ],
       "rulesVersion": "v2.3",
       "name": "Duplicate-Receipt Parry",
       "cardType": "Technique",
       "subtype": "Defense",
       "category": "Defense",
-      "fpCost": 3,
+      "fpCost": 4,
       "focusValue": 1,
       "zone": "High",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this Blocks, apply 1 Ink Blot to the attacker. Look at up to 3 cards atop your deck; take up to 1 Defense, then bottom the rest in any order.",
+      "rulesText": "On Block: give the opponent 2 Ink Blot.",
       "flavorText": "The duplicate is valid only if it also knows how to block.",
       "tags": [
-        "Guard Selection",
-        "Counter"
+        "Ink Blot"
       ],
       "stats": {
-        "Guard": "1"
+        "Guard": "2"
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
@@ -10275,41 +10265,38 @@
         "Card Type": "Technique",
         "Subtype": "Kata",
         "Category": "Technique",
-        "Focus Cost": 3,
+        "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Once per turn across copies. Choose one: remove all Scorch from your fighter; or recover 3 HP. If an Attack Hit this fighter since your last Hide, draw 1 card.",
+        "Rules Text": "As you play this: choose one: remove 2 Scorch from yourself; or heal 2 HP. Once per turn.",
         "Flavor Text": "Please breathe before submitting the breathing request.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Extinguish a large two-tick burn or restore HP, with a real replacement after an actual Hit.",
-        "Playtest Focus": "Cannot both extinguish and heal; poison still needs its own answer.",
-        "Trigger / Requirement": "YELL",
-        "Limit": "OXYGEN OR RECOVERY / PLAY 1 PER TURN",
+        "Design Purpose": "Breathe before submitting the breathing request: put out 2 Scorch or recover 2 HP.",
+        "Playtest Focus": "One option; healing is capped by maximum HP and limited once per turn.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "ONCE / TURN",
         "Value": "—"
       },
       "buildPaths": [
         "Recovery",
-        "Burn Answer"
+        "Scorch Answer"
       ],
       "rulesVersion": "v2.3",
       "name": "Emergency Oxygen Circular",
       "cardType": "Technique",
       "subtype": "Kata",
       "category": "Technique",
-      "fpCost": 3,
+      "fpCost": 4,
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Once per turn across copies. Choose one: remove all Scorch from your fighter; or recover 3 HP. If an Attack Hit this fighter since your last Hide, draw 1 card.",
+      "rulesText": "As you play this: choose one: remove 2 Scorch from yourself; or heal 2 HP. Once per turn.",
       "flavorText": "Please breathe before submitting the breathing request.",
       "tags": [
-        "Kata",
-        "Recovery",
-        "Scorch Answer",
-        "Conditional Draw"
+        "Kata"
       ],
       "stats": {
         "Value": "—"
@@ -11239,23 +11226,23 @@
         "Subtype": "Kata",
         "Category": "Technique",
         "Focus Cost": 4,
-        "Focus Value": 0,
+        "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Once per turn across copies. Destroy 1 other card from your hand: gain Focus equal to its printed Focus Value plus 1. A missing or nonnumeric Focus Value counts as 0.",
+        "Rules Text": "As you play this: you may destroy up to 1 Junk from your hand.",
         "Flavor Text": "We wish you every success in a different filing system.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Thin baggage for one Focus or permanently surrender a payer for a larger purchase.",
-        "Playtest Focus": "Consumes this card and another without replacing either.",
-        "Trigger / Requirement": "YELL",
-        "Limit": "SEVERANCE PAY / PLAY 1 PER TURN",
+        "Design Purpose": "An exit interview for one Bad Habit: it leaves the filing system for good.",
+        "Playtest Focus": "The Junk must already be in hand; this grants no Bad Habit Focus.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "NO LIMIT",
         "Value": "—"
       },
       "buildPaths": [
-        "Deck Thinning",
-        "Economy"
+        "Deck-Thin",
+        "Kata"
       ],
       "rulesVersion": "v2.3",
       "name": "Exit Interview",
@@ -11263,15 +11250,14 @@
       "subtype": "Kata",
       "category": "Technique",
       "fpCost": 4,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Once per turn across copies. Destroy 1 other card from your hand: gain Focus equal to its printed Focus Value plus 1. A missing or nonnumeric Focus Value counts as 0.",
+      "rulesText": "As you play this: you may destroy up to 1 Junk from your hand.",
       "flavorText": "We wish you every success in a different filing system.",
       "tags": [
         "Kata",
-        "Destroy",
-        "Focus"
+        "Deck-Thin"
       ],
       "stats": {
         "Value": "—"
@@ -11356,20 +11342,19 @@
       "category": "Defense",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 3,
       "chiCost": null,
       "focusValue": 1,
       "zone": "High",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this Blocks, your next Market purchase before your next Hide costs 2 less if it is permanent Equipment, otherwise 1 less. Minimum cost 1.",
+      "rulesText": "On Block: gain 2 Focus. Once per turn.",
       "flavorText": "Majestic wings. Meticulously itemized reimbursement.",
       "tags": [
-        "Economy",
-        "Equipment Support"
+        "Focus"
       ],
       "buildPaths": [
         "Economy",
-        "Equipment Support"
+        "Guard"
       ],
       "stats": {
         "Guard": "2"
@@ -11383,19 +11368,19 @@
         "Card Type": "Technique",
         "Subtype": "Defense",
         "Category": "Defense",
-        "Focus Cost": 4,
+        "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "High",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this Blocks, your next Market purchase before your next Hide costs 2 less if it is permanent Equipment, otherwise 1 less. Minimum cost 1.",
+        "Rules Text": "On Block: gain 2 Focus. Once per turn.",
         "Flavor Text": "Majestic wings. Meticulously itemized reimbursement.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Claim a bigger discount for permanent office hardware than for another technique.",
-        "Playtest Focus": "Needs a Block, buys only one card, and expires at the next Hide.",
-        "Trigger / Requirement": "IF BLOCKED",
-        "Limit": "FILE ONE PURCHASE CLAIM",
+        "Design Purpose": "Itemized reimbursement: a clean High Block banks 2 Focus for your next turn.",
+        "Playtest Focus": "It must Block; the bonus is limited once per turn across copies.",
+        "Trigger / Requirement": "ON BLOCK",
+        "Limit": "ONCE / TURN",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -11778,15 +11763,15 @@
         "Focus Value": 1,
         "Zone": "Any",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "Choose one: +2 Guard for this strike; or gain 2 Barrier after this resolves, to a maximum of 3. The Barrier option does not require a Block.",
+        "Rules Text": "As you play this: choose one: this strike gets +2 Guard; or gain 2 Barrier.",
         "Flavor Text": "One for now. Two for the things that will somehow follow.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Use the original for immediate cover or file two copies for later strikes.",
-        "Playtest Focus": "The future Barrier arrives after damage and absorbs no direct/status HP loss.",
-        "Trigger / Requirement": "BEFORE COMBAT",
-        "Limit": "ORIGINAL NOW OR TWO COPIES",
+        "Design Purpose": "One for now, two for later: brace this strike, or file two Barrier for what follows.",
+        "Playtest Focus": "One option; Barrier expires at your next-turn Hide.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "NO LIMIT",
         "Guard": "1"
       },
       "buildPaths": [
@@ -11802,11 +11787,10 @@
       "focusValue": 1,
       "zone": "Any",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "Choose one: +2 Guard for this strike; or gain 2 Barrier after this resolves, to a maximum of 3. The Barrier option does not require a Block.",
+      "rulesText": "As you play this: choose one: this strike gets +2 Guard; or gain 2 Barrier.",
       "flavorText": "One for now. Two for the things that will somehow follow.",
       "tags": [
-        "Barrier",
-        "Flexible Guard"
+        "Barrier"
       ],
       "stats": {
         "Guard": "1"
@@ -13821,22 +13805,20 @@
       "category": "Kata",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 5,
+      "fpCost": 4,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Once per turn across copies. Draw 1 card. Choose an opposing active fighter. The first strikes of your next 2 Attack cards against that fighter this Yell gain Piercing 2. If that fighter has Crumpled when you play this, you may instead draw 2 cards and receive only 1 such Attack permission.",
+      "rulesText": "As you play this: draw 1 card. Once per turn. As you play this: if the opponent has 1 or more Crumpled, your next Attack this turn gets +2 Power on its first strike.",
       "flavorText": "The emergency exit is behind all that confidence.",
       "tags": [
         "Kata",
-        "Draw",
-        "Piercing",
-        "Crumpled Payoff"
+        "Draw"
       ],
       "buildPaths": [
-        "Anti Armor",
-        "Vulnerability"
+        "Draw",
+        "Crumpled Payoff"
       ],
       "stats": {
         "Value": "—"
@@ -13850,19 +13832,19 @@
         "Card Type": "Technique",
         "Subtype": "Kata",
         "Category": "Kata",
-        "Focus Cost": 5,
-        "Focus Value": 0,
+        "Focus Cost": 4,
+        "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Once per turn across copies. Draw 1 card. Choose an opposing active fighter. The first strikes of your next 2 Attack cards against that fighter this Yell gain Piercing 2. If that fighter has Crumpled when you play this, you may instead draw 2 cards and receive only 1 such Attack permission.",
+        "Rules Text": "As you play this: draw 1 card. Once per turn. As you play this: if the opponent has 1 or more Crumpled, your next Attack this turn gets +2 Power on its first strike.",
         "Flavor Text": "The emergency exit is behind all that confidence.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Trade a second armored opening for a real extra card when vulnerability is already established.",
-        "Playtest Focus": "Piercing affects only Armor; both target identity and Yell expiry matter.",
-        "Trigger / Requirement": "YELL",
-        "Limit": "TWO ARMOR SEAMS / PLAY 1 PER TURN",
+        "Design Purpose": "The evacuation drill finds the exit behind a creased opponent: draw a card, and hit harder through the fold.",
+        "Playtest Focus": "The draw is limited once per turn; the bonus needs existing Crumpled.",
+        "Trigger / Requirement": "ON PLAY / ON PLAY",
+        "Limit": "ONCE / TURN · NO LIMIT",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -14678,20 +14660,17 @@
       "category": "Defense",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 2,
+      "fpCost": 3,
       "chiCost": null,
       "focusValue": 1,
       "zone": "Mid",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "Reveal your hand. If it contains no Defense cards, this gets +2 Guard.",
+      "rulesText": "As you play this: if you have no cards in hand, this strike gets +3 Guard.",
       "flavorText": "Everyone with another defense, raise a hand. Ah. Excellent.",
-      "tags": [
-        "Aggro Defense",
-        "Hand Information"
-      ],
+      "tags": [],
       "buildPaths": [
-        "Aggro Defense",
-        "Hand Information"
+        "Low-Hand Defense",
+        "Guard"
       ],
       "stats": {
         "Guard": "1"
@@ -14705,19 +14684,19 @@
         "Card Type": "Technique",
         "Subtype": "Defense",
         "Category": "Defense",
-        "Focus Cost": 2,
+        "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "Reveal your hand. If it contains no Defense cards, this gets +2 Guard.",
+        "Rules Text": "As you play this: if you have no cards in hand, this strike gets +3 Guard.",
         "Flavor Text": "Everyone with another defense, raise a hand. Ah. Excellent.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Show that an offensive hand has only this one defensive answer.",
-        "Playtest Focus": "Exposes your remaining hand and gains no bonus while another Defense remains.",
-        "Trigger / Requirement": "BEFORE COMBAT",
-        "Limit": "PROVE NO GUARDS ARE LEFT",
+        "Design Purpose": "Everyone with another Defense, raise a hand. Nobody? Excellent: the last card braces at full strength.",
+        "Playtest Focus": "It needs no other cards in hand; otherwise it is Guard 1.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "NO LIMIT",
         "Guard": "1"
       },
       "deck": "Technique Deck",
@@ -15649,23 +15628,20 @@
       "category": "Defense",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 5,
       "chiCost": null,
       "focusValue": 1,
       "zone": "Mid",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "You may destroy 1 equipped Armor protecting Mid for +4 Guard. It contributes no Armor to this strike. If you paid and this Blocks, apply 1 Scorch to the attacker.",
+      "rulesText": "As you play this: if you have an equipped Armor, this strike gets +2 Guard.",
       "flavorText": "The binder has one final argument, and it is structural failure.",
-      "tags": [
-        "Armor Sacrifice",
-        "Anti-Piercing"
-      ],
+      "tags": [],
       "buildPaths": [
-        "Armor Sacrifice",
-        "Anti-Piercing"
+        "Equipment",
+        "Heavy Guard"
       ],
       "stats": {
-        "Guard": "2"
+        "Guard": "3"
       },
       "image": "/artwork/DDB-DEF-CORE-039.png",
       "sourceSheet": "Techniques - Defense",
@@ -15676,20 +15652,20 @@
         "Card Type": "Technique",
         "Subtype": "Defense",
         "Category": "Defense",
-        "Focus Cost": 4,
+        "Focus Cost": 5,
         "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "You may destroy 1 equipped Armor protecting Mid for +4 Guard. It contributes no Armor to this strike. If you paid and this Blocks, apply 1 Scorch to the attacker.",
+        "Rules Text": "As you play this: if you have an equipped Armor, this strike gets +2 Guard.",
         "Flavor Text": "The binder has one final argument, and it is structural failure.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Sacrifice purchased Mid Armor for a one-strike guard and a conditional burn.",
-        "Playtest Focus": "Destroys purchased protection and leaves later strikes exposed; a Guard cap can still answer it.",
-        "Trigger / Requirement": "BEFORE COMBAT",
-        "Limit": "BREAK THE SHELL TO BRACE",
-        "Guard": "2"
+        "Design Purpose": "The binder shell argues structurally: Guard 3, and equipped Armor stiffens it to 5.",
+        "Playtest Focus": "Without equipped Armor it is Guard 3.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "NO LIMIT",
+        "Guard": "3"
       },
       "deck": "Technique Deck",
       "catalogOrder": 260,
@@ -16013,20 +15989,20 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Once per turn across copies. Discard 1 other card: your next Market purchase this turn with printed cost 7 or more costs 3 less Focus, minimum 1.",
+        "Rules Text": "As you play this: discard 1 card if able; then gain 2 Focus. Once per turn.",
         "Flavor Text": "Fold until the small print becomes load-bearing.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Trade hand size for an otherwise unreachable expensive engine piece.",
-        "Playtest Focus": "No qualifying purchase means the deposited card was wasted; no Combo discount.",
-        "Trigger / Requirement": "YELL",
-        "Limit": "FOLD A BIG-TICKET COUPON / PLAY 1 PER TURN",
+        "Design Purpose": "Fold one card until the small print becomes load-bearing: 2 Focus for the big purchase.",
+        "Playtest Focus": "The discard is mandatory if able and gives no Bad Habit Focus.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "ONCE / TURN",
         "Value": "—"
       },
       "buildPaths": [
-        "Big Purchases",
-        "Economy"
+        "Economy",
+        "Discard"
       ],
       "rulesVersion": "v2.3",
       "name": "Industrial Coupon Origami",
@@ -16037,13 +16013,11 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Once per turn across copies. Discard 1 other card: your next Market purchase this turn with printed cost 7 or more costs 3 less Focus, minimum 1.",
+      "rulesText": "As you play this: discard 1 card if able; then gain 2 Focus. Once per turn.",
       "flavorText": "Fold until the small print becomes load-bearing.",
       "tags": [
         "Kata",
-        "Discard",
-        "Market",
-        "Discount"
+        "Focus"
       ],
       "stats": {
         "Value": "—"
@@ -16450,20 +16424,20 @@
         "Focus Value": 1,
         "Zone": "High",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "Reveal the top card of your deck. If its Focus Cost is at least the Attack's printed Power, this gets +2 Guard. Put the revealed card on the bottom of your deck.",
+        "Rules Text": "After the Attack resolves: give the opponent 1 Wet Floor.",
         "Flavor Text": "The angle is acceptable. The supporting budget is under review.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Arrange a credible top card before submitting to a budget-versus-power inspection.",
-        "Playtest Focus": "A cheap or empty top card gives no bonus; neither ATK nor Weapons make the printed comparison larger.",
-        "Trigger / Requirement": "BEFORE COMBAT",
-        "Limit": "COMPARE COST TO POWER",
+        "Design Purpose": "The angle is acceptable: the strike slides off the tilted desk and leaves the attacker on a Wet Floor.",
+        "Playtest Focus": "Wet Floor never reduces Armor or Guard and expires at their next-turn Hide.",
+        "Trigger / Requirement": "AFTER STRIKE",
+        "Limit": "NO LIMIT",
         "Guard": "2"
       },
       "buildPaths": [
-        "Topdeck Planning",
-        "Risk Guard"
+        "Spill Setup",
+        "Guard"
       ],
       "rulesVersion": "v2.3",
       "name": "Inspection-Grade Tilt",
@@ -16474,11 +16448,10 @@
       "focusValue": 1,
       "zone": "High",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "Reveal the top card of your deck. If its Focus Cost is at least the Attack's printed Power, this gets +2 Guard. Put the revealed card on the bottom of your deck.",
+      "rulesText": "After the Attack resolves: give the opponent 1 Wet Floor.",
       "flavorText": "The angle is acceptable. The supporting budget is under review.",
       "tags": [
-        "Topdeck Planning",
-        "Risk Guard"
+        "Wet Floor"
       ],
       "stats": {
         "Guard": "2"
@@ -16676,19 +16649,18 @@
       "category": "Defense",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 5,
       "chiCost": null,
       "focusValue": 1,
       "zone": "Mid",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "After this resolves, you may discard 1 Attack to return 1 other Defense from your discard pile to your hand.",
+      "rulesText": "After the Attack resolves: discard 1 card if able; then return 1 Defense from your discard to your hand, if able. Once per turn.",
       "flavorText": "Your complaint has been forwarded to the defensive department.",
       "tags": [
-        "Guard Recursion",
-        "Hand Trade"
+        "Recovery"
       ],
       "buildPaths": [
-        "Guard Recursion",
+        "Defense Recovery",
         "Hand Trade"
       ],
       "stats": {
@@ -16703,19 +16675,19 @@
         "Card Type": "Technique",
         "Subtype": "Defense",
         "Category": "Defense",
-        "Focus Cost": 3,
+        "Focus Cost": 5,
         "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "After this resolves, you may discard 1 Attack to return 1 other Defense from your discard pile to your hand.",
+        "Rules Text": "After the Attack resolves: discard 1 card if able; then return 1 Defense from your discard to your hand, if able. Once per turn.",
         "Flavor Text": "Your complaint has been forwarded to the defensive department.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Convert an offensive hand card into a specific discarded answer.",
-        "Playtest Focus": "Spends an Attack and cannot recover this Defense itself.",
-        "Trigger / Requirement": "AFTER RESOLVING",
-        "Limit": "EXCHANGE OFFENSE FOR COVER",
+        "Design Purpose": "Forward the complaint to the defensive department: trade a card for a Defense back from the discard.",
+        "Playtest Focus": "The discard is mandatory if able; it needs another Defense already in the discard.",
+        "Trigger / Requirement": "AFTER STRIKE",
+        "Limit": "ONCE / TURN",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -17173,20 +17145,19 @@
       "category": "Defense",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 5,
       "chiCost": null,
       "focusValue": 1,
       "zone": "Low",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this Blocks a Kick, apply 1 Crumpled to the attacker, up to 2 stacks.",
+      "rulesText": "On Block: give the opponent 2 Crumpled.",
       "flavorText": "Please stop feeding feet into the door mechanism.",
       "tags": [
-        "Anti-Kick",
-        "Tempo Control"
+        "Crumpled"
       ],
       "buildPaths": [
-        "Anti-Kick",
-        "Tempo Control"
+        "Vulnerability Setup",
+        "Anti-Kick"
       ],
       "stats": {
         "Guard": "3"
@@ -17200,19 +17171,19 @@
         "Card Type": "Technique",
         "Subtype": "Defense",
         "Category": "Defense",
-        "Focus Cost": 4,
+        "Focus Cost": 5,
         "Focus Value": 1,
         "Zone": "Low",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this Blocks a Kick, apply 1 Crumpled to the attacker, up to 2 stacks.",
+        "Rules Text": "On Block: give the opponent 2 Crumpled.",
         "Flavor Text": "Please stop feeding feet into the door mechanism.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Crease a kicking opponent before committing your normal follow-up.",
-        "Playtest Focus": "The crease requires a Block against a Kick; it adds nothing against a different Attack tag.",
-        "Trigger / Requirement": "IF A KICK IS BLOCKED",
-        "Limit": "USE UP THE TRANSFER",
+        "Design Purpose": "Stop feeding feet into the door: a jammed Low kick comes out with two creases.",
+        "Playtest Focus": "It must Block; Crumpled is consumed on their next actual Hit taken and expires at their next-turn Hide.",
+        "Trigger / Requirement": "ON BLOCK",
+        "Limit": "NO LIMIT",
         "Guard": "3"
       },
       "deck": "Technique Deck",
@@ -17294,20 +17265,19 @@
       "category": "Defense",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 5,
       "chiCost": null,
       "focusValue": 1,
       "zone": "Low",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "You may give this -1 Guard. If you do, after this resolves look at the top 2 cards of your deck; put 1 into your hand and the other on the bottom.",
+      "rulesText": "As you play this: choose one: this strike gets +1 Guard; or draw 1 card. Once per turn.",
       "flavorText": "Privacy ends precisely where curiosity begins.",
       "tags": [
-        "Selection",
-        "Guard Trade"
+        "Draw"
       ],
       "buildPaths": [
         "Selection",
-        "Guard Trade"
+        "Heavy Guard"
       ],
       "stats": {
         "Guard": "3"
@@ -17321,19 +17291,19 @@
         "Card Type": "Technique",
         "Subtype": "Defense",
         "Category": "Defense",
-        "Focus Cost": 4,
+        "Focus Cost": 5,
         "Focus Value": 1,
         "Zone": "Low",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "You may give this -1 Guard. If you do, after this resolves look at the top 2 cards of your deck; put 1 into your hand and the other on the bottom.",
+        "Rules Text": "As you play this: choose one: this strike gets +1 Guard; or draw 1 card. Once per turn.",
         "Flavor Text": "Privacy ends precisely where curiosity begins.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Lower one point of protection to choose a new hand card after combat.",
-        "Playtest Focus": "The inspection can turn a Block into a Hit; an empty deck may yield no card.",
-        "Trigger / Requirement": "BEFORE COMBAT",
-        "Limit": "LOWER THE SCREEN TO LOOK",
+        "Design Purpose": "Privacy ends where curiosity begins: a tall Low screen that you can brace higher, or peek over for a card.",
+        "Playtest Focus": "Only one option; the draw leaves Guard 3.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "ONCE / TURN",
         "Guard": "3"
       },
       "deck": "Technique Deck",
@@ -17895,23 +17865,23 @@
         "Subtype": "Kata",
         "Category": "Kata",
         "Focus Cost": 4,
-        "Focus Value": 2,
+        "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Once per turn across copies. At this Hide, before Focus clears, if you paid at least 1 Focus for an acquisition this Ascend and have exactly 0 Focus left, draw 2 extra cards after the normal Hide hand.",
+        "Rules Text": "As you play this: if you have 1 or fewer cards in hand, gain 1 Rush Order. Once per turn.",
         "Flavor Text": "We close when the till stops screaming.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Plan an exact purchasing total to turn today's income into tomorrow's hand advantage.",
-        "Playtest Focus": "Leftover Focus or only free acquisitions miss; the reward cannot help this Yell.",
-        "Trigger / Requirement": "YELL",
-        "Limit": "SPEND THE LAST FOCUS / PLAY 1 PER TURN",
+        "Design Purpose": "We close when the till stops screaming: with the hand nearly spent, book the next delivery.",
+        "Playtest Focus": "It needs 1 or fewer other cards in hand; Rush Order cannot be refreshed for a second draw.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "ONCE / TURN",
         "Value": "—"
       },
       "buildPaths": [
-        "Economy",
-        "Delayed Draw"
+        "Low-Hand Combo",
+        "Rush Order"
       ],
       "rulesVersion": "v2.3",
       "name": "Last Customer Meditation",
@@ -17919,15 +17889,14 @@
       "subtype": "Kata",
       "category": "Kata",
       "fpCost": 4,
-      "focusValue": 2,
+      "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Once per turn across copies. At this Hide, before Focus clears, if you paid at least 1 Focus for an acquisition this Ascend and have exactly 0 Focus left, draw 2 extra cards after the normal Hide hand.",
+      "rulesText": "As you play this: if you have 1 or fewer cards in hand, gain 1 Rush Order. Once per turn.",
       "flavorText": "We close when the till stops screaming.",
       "tags": [
         "Kata",
-        "Focus",
-        "Delayed Draw"
+        "Rush Order"
       ],
       "stats": {
         "Value": "—"
@@ -18506,14 +18475,14 @@
       "focusValue": 1,
       "zone": "Mid",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this Blocks, inspect up to 3 cards atop your deck. You may destroy 1 Junk among them; if you do, apply 1 Paper Cut to the attacker. Return the rest in their original order.",
+      "rulesText": "On Block: give the opponent 2 Paper Cut.",
       "flavorText": "Some correspondence should never have been opened twice.",
       "tags": [
-        "Junk Thinning",
-        "Parry"
+        "Parry",
+        "Paper Cut"
       ],
       "buildPaths": [
-        "Junk Thinning",
+        "Attack Deterrence",
         "Parry"
       ],
       "stats": {
@@ -18532,15 +18501,15 @@
         "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this Blocks, inspect up to 3 cards atop your deck. You may destroy 1 Junk among them; if you do, apply 1 Paper Cut to the attacker. Return the rest in their original order.",
+        "Rules Text": "On Block: give the opponent 2 Paper Cut.",
         "Flavor Text": "Some correspondence should never have been opened twice.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Turn a discovered Junk destruction into a paper-cut penalty for future Attack plays.",
-        "Playtest Focus": "Needs a Block and Junk in the inspected packet; it neither draws nor rearranges the remaining cards.",
-        "Trigger / Requirement": "IF BLOCKED",
-        "Limit": "TRIM ONE BAD HABIT",
+        "Design Purpose": "Some correspondence should never be opened twice: a Mid Block leaves two paper cuts on the attacker.",
+        "Playtest Focus": "It must Block; Paper Cut is capped at 2 and only bites when they play an Attack card.",
+        "Trigger / Requirement": "ON BLOCK",
+        "Limit": "NO LIMIT",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -18804,14 +18773,13 @@
       "focusValue": 1,
       "zone": "Any",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this strike deals exactly 1 or 2 damage to your fighter, deal the same amount of direct damage to the attacker after it resolves.",
+      "rulesText": "After the Attack resolves: deal 1 direct damage to the opponent.",
       "flavorText": "Responsibility has been distributed according to the bruise.",
       "tags": [
-        "Risk Counter",
         "Direct Damage"
       ],
       "buildPaths": [
-        "Risk Counter",
+        "Counter",
         "Direct Damage"
       ],
       "stats": {
@@ -18830,15 +18798,15 @@
         "Focus Value": 1,
         "Zone": "Any",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this strike deals exactly 1 or 2 damage to your fighter, deal the same amount of direct damage to the attacker after it resolves.",
+        "Rules Text": "After the Attack resolves: deal 1 direct damage to the opponent.",
         "Flavor Text": "Responsibility has been distributed according to the bruise.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Share a controlled glancing Hit instead of requiring a full Block.",
-        "Playtest Focus": "You still take the damage, and heavy Hits or full Blocks return nothing.",
-        "Trigger / Requirement": "AFTER DAMAGE",
-        "Limit": "SHARE A GLANCING LOSS",
+        "Design Purpose": "Responsibility is distributed according to the bruise: the attacker always takes 1 back.",
+        "Playtest Focus": "Direct damage is not a Hit; Guard 2 still has to manage the strike itself.",
+        "Trigger / Requirement": "AFTER STRIKE",
+        "Limit": "NO LIMIT",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -19097,17 +19065,14 @@
       "fpCost": 4,
       "chiCost": null,
       "focusValue": 1,
-      "zone": "High, Mid",
+      "zone": "Mid",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "You may return 1 equipped Weapon to your hand for +1 Guard per Hand it required, to a maximum of +2.",
+      "rulesText": "As you play this: if you have an equipped Weapon, this strike gets +2 Guard.",
       "flavorText": "Reach advantage ends when the ruler returns to its drawer.",
-      "tags": [
-        "Weapon Defense",
-        "Re-equip"
-      ],
+      "tags": [],
       "buildPaths": [
-        "Weapon Defense",
-        "Re-equip"
+        "Weapon Synergy",
+        "Guard"
       ],
       "stats": {
         "Guard": "2"
@@ -19123,17 +19088,17 @@
         "Category": "Defense",
         "Focus Cost": 4,
         "Focus Value": 1,
-        "Zone": "High, Mid",
+        "Zone": "Mid",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "You may return 1 equipped Weapon to your hand for +1 Guard per Hand it required, to a maximum of +2.",
+        "Rules Text": "As you play this: if you have an equipped Weapon, this strike gets +2 Guard.",
         "Flavor Text": "Reach advantage ends when the ruler returns to its drawer.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Pack an offensive tool to buy protection now and an Equip option next turn.",
-        "Playtest Focus": "Loses the Weapon's current passive text and ATK bonus immediately; zero-Hand Weapons give no bonus.",
-        "Trigger / Requirement": "BEFORE COMBAT",
-        "Limit": "PACK ONE LONG TOOL",
+        "Design Purpose": "Reach advantage: an equipped Weapon holds the attacker at arm’s length.",
+        "Playtest Focus": "Without an equipped Weapon it is Guard 2; ordinary item wear still applies.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "NO LIMIT",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -19586,22 +19551,22 @@
         "Category": "Defense",
         "Focus Cost": 4,
         "Focus Value": 1,
-        "Zone": "High, Mid",
+        "Zone": "High",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "Reveal 1 Consumable from your hand for +2 Guard. Keep it in hand; it cannot be played or discarded to pay a cost during this combat.",
+        "Rules Text": "On Block: give the opponent 1 Scorch.",
         "Flavor Text": "Soup of the day: incoming consequences.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Hold back a usable supply as proof that the lid has something to protect.",
-        "Playtest Focus": "Needs a real Consumable in hand and prevents using it as a Reaction during this combat.",
-        "Trigger / Requirement": "BEFORE COMBAT",
-        "Limit": "SHOW YOUR LUNCH",
+        "Design Purpose": "Soup of the day: the tray lid catches the strike and splashes the attacker with something hot.",
+        "Playtest Focus": "It must Block; Scorch is cleansable and shares one two-Honor timer.",
+        "Trigger / Requirement": "ON BLOCK",
+        "Limit": "NO LIMIT",
         "Guard": "2"
       },
       "buildPaths": [
-        "Consumable Support",
-        "Commitment"
+        "Scorch",
+        "Counter"
       ],
       "rulesVersion": "v2.3",
       "name": "Lunch-Tray Lid",
@@ -19610,13 +19575,12 @@
       "category": "Defense",
       "fpCost": 4,
       "focusValue": 1,
-      "zone": "High, Mid",
+      "zone": "High",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "Reveal 1 Consumable from your hand for +2 Guard. Keep it in hand; it cannot be played or discarded to pay a cost during this combat.",
+      "rulesText": "On Block: give the opponent 1 Scorch.",
       "flavorText": "Soup of the day: incoming consequences.",
       "tags": [
-        "Consumable Support",
-        "Commitment"
+        "Scorch"
       ],
       "stats": {
         "Guard": "2"
@@ -19641,41 +19605,39 @@
         "Card Type": "Technique",
         "Subtype": "Kata",
         "Category": "Kata",
-        "Focus Cost": 3,
+        "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Once per turn across copies. Choose one: draw 2 cards, then discard 1 card; or gain 2 Barrier, to a maximum of 3, and you cannot play Attacks for the rest of this turn.",
+        "Rules Text": "As you play this: choose one: draw 1 card; or your next Attack this turn gets +2 Power on its first strike. Once per turn.",
         "Flavor Text": "Inhale the sandwich. Exhale the meeting.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Replace this card through filtering or preserve HP while shopping.",
-        "Playtest Focus": "The draw mode adds no net cards; the Barrier mode closes your remaining turn offense.",
-        "Trigger / Requirement": "YELL",
-        "Limit": "LUNCH OR LUNCHBOX / PLAY 1 PER TURN",
+        "Design Purpose": "Inhale the sandwich, exhale the meeting: a card now or a big breath behind the next Attack.",
+        "Playtest Focus": "One option only; the prepared Power expires at this turn’s Hide.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "ONCE / TURN",
         "Value": "—"
       },
       "buildPaths": [
-        "Filtering",
-        "Fortress"
+        "Draw",
+        "Setup"
       ],
       "rulesVersion": "v2.3",
       "name": "Lunchbox Breathing",
       "cardType": "Technique",
       "subtype": "Kata",
       "category": "Kata",
-      "fpCost": 3,
+      "fpCost": 4,
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Once per turn across copies. Choose one: draw 2 cards, then discard 1 card; or gain 2 Barrier, to a maximum of 3, and you cannot play Attacks for the rest of this turn.",
+      "rulesText": "As you play this: choose one: draw 1 card; or your next Attack this turn gets +2 Power on its first strike. Once per turn.",
       "flavorText": "Inhale the sandwich. Exhale the meeting.",
       "tags": [
         "Kata",
-        "Draw",
-        "Discard",
-        "Barrier"
+        "Draw"
       ],
       "stats": {
         "Value": "—"
@@ -21544,17 +21506,15 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Once per turn across copies. Until your next Initiate, after the first strike that a Defense card you actually play Blocks, draw 2 cards, then discard 1 card. If the attacker has Wet Floor at that Block, draw 3 instead. This reward is once per round across copies.",
+      "rulesText": "As you play this: your next Attack this turn gets +1 Power on its first strike. As you play this: if the opponent has 1 or more Wet Floor, draw 1 card. Once per turn.",
       "flavorText": "Listen for the footstep. Then complete the incident report.",
       "tags": [
         "Kata",
-        "Draw",
-        "Block",
-        "Wet Floor Payoff"
+        "Draw"
       ],
       "buildPaths": [
-        "Counter",
-        "Off-Turn Draw"
+        "Setup",
+        "Wet Floor Payoff"
       ],
       "stats": {
         "Value": "—"
@@ -21572,15 +21532,15 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Once per turn across copies. Until your next Initiate, after the first strike that a Defense card you actually play Blocks, draw 2 cards, then discard 1 card. If the attacker has Wet Floor at that Block, draw 3 instead. This reward is once per round across copies.",
+        "Rules Text": "As you play this: your next Attack this turn gets +1 Power on its first strike. As you play this: if the opponent has 1 or more Wet Floor, draw 1 card. Once per turn.",
         "Flavor Text": "Listen for the footstep. Then complete the incident report.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Build a larger off-turn hand by defending, with a further payoff for keeping the attacker off balance.",
-        "Playtest Focus": "Practice and passive protection alone cannot earn the reward; the delayed hand may arrive after your turn.",
-        "Trigger / Requirement": "YELL",
-        "Limit": "LISTEN FOR THE BLOCK / PLAY 1 PER TURN",
+        "Design Purpose": "Listen for the footstep: set up the next Attack, and take a card when the opponent is already slipping.",
+        "Playtest Focus": "The draw needs existing Wet Floor and is limited once per turn.",
+        "Trigger / Requirement": "ON PLAY / ON PLAY",
+        "Limit": "NO LIMIT · ONCE / TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -21964,20 +21924,17 @@
       "category": "Defense",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 2,
+      "fpCost": 3,
       "chiCost": null,
       "focusValue": 1,
       "zone": "High",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this strike would deal exactly 1 HP damage to you after all other prevention, prevent it. If this Blocks, gain 1 Barrier after the strike.",
+      "rulesText": "As you play this: if you have half your maximum HP or less, this strike gets +2 Guard.",
       "flavorText": "All other complaints may be submitted below the eyebrows.",
-      "tags": [
-        "Chip Prevention",
-        "Budget Guard"
-      ],
+      "tags": [],
       "buildPaths": [
-        "Chip Prevention",
-        "Budget Guard"
+        "Budget Guard",
+        "Comeback"
       ],
       "stats": {
         "Guard": "1"
@@ -21991,19 +21948,19 @@
         "Card Type": "Technique",
         "Subtype": "Defense",
         "Category": "Defense",
-        "Focus Cost": 2,
+        "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "High",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this strike would deal exactly 1 HP damage to you after all other prevention, prevent it. If this Blocks, gain 1 Barrier after the strike.",
+        "Rules Text": "As you play this: if you have half your maximum HP or less, this strike gets +2 Guard.",
         "Flavor Text": "All other complaints may be submitted below the eyebrows.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Catch a final single point and keep one Barrier for the next strike.",
-        "Playtest Focus": "Two or more remaining damage passes through unchanged; only High is covered.",
-        "Trigger / Requirement": "AFTER OTHER PREVENTION",
-        "Limit": "PREVENT THE LAST POINT",
+        "Design Purpose": "Not the face! A cheap High flinch that becomes a real guard once you are badly hurt.",
+        "Playtest Focus": "Above half HP it is only Guard 1.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "NO LIMIT",
         "Guard": "1"
       },
       "deck": "Technique Deck",
@@ -22325,19 +22282,19 @@
         "Card Type": "Technique",
         "Subtype": "Defense",
         "Category": "Technique",
-        "Focus Cost": 3,
+        "Focus Cost": 4,
         "Focus Value": 1,
-        "Zone": "Mid, Low",
+        "Zone": "Low",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this Blocks, you may bottom 1 card from hand to gain Rush Order.",
+        "Rules Text": "On Block: discard 1 card if able; then gain 1 Rush Order. Once per turn.",
         "Flavor Text": "The chair is faster when it is not carrying your entire career.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Bottom a card to trade a successful retreat for a bounded Speed and next-hand advantage.",
-        "Playtest Focus": "Costs access to a card and does not reorder the current round's turns.",
-        "Trigger / Requirement": "IF BLOCKED",
-        "Limit": "LIGHTEN THE CHAIR",
+        "Design Purpose": "The chair rolls faster without your whole career on it: drop a card and roll away with Rush Order.",
+        "Playtest Focus": "It must Block; the discard is mandatory if able and Rush Order cannot be refreshed for a second draw.",
+        "Trigger / Requirement": "ON BLOCK",
+        "Limit": "ONCE / TURN",
         "Guard": "2"
       },
       "buildPaths": [
@@ -22349,15 +22306,14 @@
       "cardType": "Technique",
       "subtype": "Defense",
       "category": "Technique",
-      "fpCost": 3,
+      "fpCost": 4,
       "focusValue": 1,
-      "zone": "Mid, Low",
+      "zone": "Low",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this Blocks, you may bottom 1 card from hand to gain Rush Order.",
+      "rulesText": "On Block: discard 1 card if able; then gain 1 Rush Order. Once per turn.",
       "flavorText": "The chair is faster when it is not carrying your entire career.",
       "tags": [
-        "Tempo",
-        "Hand Cost"
+        "Rush Order"
       ],
       "stats": {
         "Guard": "2"
@@ -22737,20 +22693,17 @@
       "category": "Defense",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 4,
       "chiCost": null,
       "focusValue": 1,
       "zone": "High",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "You may bottom 2 cards from hand in either order to draw 2 cards and remove 1 Ink Blot from yourself.",
+      "rulesText": "After the Attack resolves: remove 2 Ink Blot from yourself.",
       "flavorText": "I was not copied on this punch.",
-      "tags": [
-        "Cycling",
-        "Deck Planning"
-      ],
+      "tags": [],
       "buildPaths": [
-        "Cycling",
-        "Deck Planning"
+        "Status Recovery",
+        "Guard"
       ],
       "stats": {
         "Guard": "2"
@@ -22764,19 +22717,19 @@
         "Card Type": "Technique",
         "Subtype": "Defense",
         "Category": "Defense",
-        "Focus Cost": 3,
+        "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "High",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "You may bottom 2 cards from hand in either order to draw 2 cards and remove 1 Ink Blot from yourself.",
+        "Rules Text": "After the Attack resolves: remove 2 Ink Blot from yourself.",
         "Flavor Text": "I was not copied on this punch.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Exchange two actual hand cards to filter and remove one poison stack.",
-        "Playtest Focus": "Needs two spare hand cards and adds no net cards; if the deck is nearly empty they can come back immediately.",
-        "Trigger / Requirement": "AFTER RESOLVING",
-        "Limit": "FILE TWO, DRAW TWO",
+        "Design Purpose": "I was not copied on this punch, or on the ink: the out-of-office slip clears up to two stains.",
+        "Playtest Focus": "It removes Ink Blot only, after the strike.",
+        "Trigger / Requirement": "AFTER STRIKE",
+        "Limit": "NO LIMIT",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -22858,15 +22811,14 @@
       "focusValue": 1,
       "zone": "High",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this Blocks, you may return 1 Attack with numeric printed Power 1 from your discard pile to your hand.",
+      "rulesText": "On Block: give the opponent 1 Paper Cut.",
       "flavorText": "Your reply has been downgraded to a sharply worded jab.",
       "tags": [
-        "Small-Attack Recursion",
-        "Combo"
+        "Paper Cut"
       ],
       "buildPaths": [
-        "Small-Attack Recursion",
-        "Combo"
+        "Attack Deterrence",
+        "Counter"
       ],
       "stats": {
         "Guard": "2"
@@ -22884,15 +22836,15 @@
         "Focus Value": 1,
         "Zone": "High",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this Blocks, you may return 1 Attack with numeric printed Power 1 from your discard pile to your hand.",
+        "Rules Text": "On Block: give the opponent 1 Paper Cut.",
         "Flavor Text": "Your reply has been downgraded to a sharply worded jab.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Recover a modest combo piece instead of an expensive heavy finisher.",
-        "Playtest Focus": "Requires a real Block and an eligible Power-1 Attack already in discard.",
-        "Trigger / Requirement": "IF BLOCKED",
-        "Limit": "RECOVER ONE SMALL REPLY",
+        "Design Purpose": "Your reply has been downgraded to a sharply worded paper cut.",
+        "Playtest Focus": "It must Block; Paper Cut is capped at 2 and only bites when they play an Attack card.",
+        "Trigger / Requirement": "ON BLOCK",
+        "Limit": "NO LIMIT",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -23390,20 +23342,19 @@
       "category": "Defense",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 3,
       "chiCost": null,
       "focusValue": 1,
       "zone": "High",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this Blocks a Hand Attack, apply 1 Crumpled to the attacker, up to 2 stacks.",
+      "rulesText": "On Block: give the opponent 1 Crumpled.",
       "flavorText": "Thank you for your hand. Your counterargument has a one-page limit.",
       "tags": [
-        "Anti-Guard",
-        "Counter"
+        "Crumpled"
       ],
       "buildPaths": [
-        "Anti-Guard",
-        "Counter"
+        "Vulnerability Setup",
+        "Parry"
       ],
       "stats": {
         "Guard": "2"
@@ -23417,19 +23368,19 @@
         "Card Type": "Technique",
         "Subtype": "Defense",
         "Category": "Defense",
-        "Focus Cost": 4,
+        "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "High",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this Blocks a Hand Attack, apply 1 Crumpled to the attacker, up to 2 stacks.",
+        "Rules Text": "On Block: give the opponent 1 Crumpled.",
         "Flavor Text": "Thank you for your hand. Your counterargument has a one-page limit.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Crease a Hand attacker while preserving the ordinary Reversal rules.",
-        "Playtest Focus": "Only a blocked Hand Attack qualifies; Armor and Character DEF remain fully effective.",
-        "Trigger / Requirement": "IF A HAND ATTACK IS BLOCKED",
-        "Limit": "LIMIT THE REPLY GUARD",
+        "Design Purpose": "Thank you for your hand: a palm-up receipt that leaves a crease in the attacker’s argument.",
+        "Playtest Focus": "It must Block; Crumpled is consumed on their next actual Hit taken.",
+        "Trigger / Requirement": "ON BLOCK",
+        "Limit": "NO LIMIT",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -23447,20 +23398,19 @@
       "category": "Defense",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 4,
       "chiCost": null,
       "focusValue": 1,
       "zone": "Mid",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this Blocks, you may set aside 1 Kata from hand. Return it at your next Initiate. If you play that Kata during that turn, gain 1 extra Focus.",
+      "rulesText": "On Block: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Kata from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
       "flavorText": "Palm up. Forms in. Future training expenditure preapproved.",
       "tags": [
-        "Kata Support",
-        "Hand Planning"
+        "Selection"
       ],
       "buildPaths": [
-        "Kata Support",
-        "Hand Planning"
+        "Kata Search",
+        "Guard"
       ],
       "stats": {
         "Guard": "2"
@@ -23474,19 +23424,19 @@
         "Card Type": "Technique",
         "Subtype": "Defense",
         "Category": "Defense",
-        "Focus Cost": 3,
+        "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this Blocks, you may set aside 1 Kata from hand. Return it at your next Initiate. If you play that Kata during that turn, gain 1 extra Focus.",
+        "Rules Text": "On Block: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Kata from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
         "Flavor Text": "Palm up. Forms in. Future training expenditure preapproved.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Reserve a specific training card and collect its stipend only if actually used next turn.",
-        "Playtest Focus": "The Kata cannot help the current hand; the extra Focus is lost if the card is not played in the designated turn.",
-        "Trigger / Requirement": "IF BLOCKED",
-        "Limit": "RESERVE ONE TRAINING FORM",
+        "Design Purpose": "Palm up, forms in: a Block preapproves your next training form.",
+        "Playtest Focus": "It must Block; the search takes at most one Kata and does not reshuffle.",
+        "Trigger / Requirement": "ON BLOCK",
+        "Limit": "ONCE / TURN",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -24730,39 +24680,38 @@
         "Card Type": "Technique",
         "Subtype": "Defense",
         "Category": "Defense",
-        "Focus Cost": 5,
-        "Focus Value": 0,
-        "Zone": "Mid, Low",
+        "Focus Cost": 6,
+        "Focus Value": 1,
+        "Zone": "Any",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "Keep this in play after it resolves. At your next Initiate, choose: discard it; or destroy it to gain 2 Focus and draw 1 card.",
+        "Rules Text": "On Block: deal 1 direct damage to the opponent.",
         "Flavor Text": "Your permit is pending. Your eventual refund is unusually violent.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Use a strong guard now and decide next turn whether the investment should be retired.",
-        "Playtest Focus": "No printed Focus; destroying a cost-5 card sacrifices future protection.",
-        "Trigger / Requirement": "AFTER RESOLVING",
-        "Limit": "CASH IN THE APPLICATION",
+        "Design Purpose": "The permit is pending and the refund is unusually violent: Guard 4 in any zone, returning 1 damage on a Block.",
+        "Playtest Focus": "It must Block to return damage; direct damage is not a Hit.",
+        "Trigger / Requirement": "ON BLOCK",
+        "Limit": "NO LIMIT",
         "Guard": "4"
       },
       "buildPaths": [
-        "Economy",
-        "Self-Thinning"
+        "Heavy Guard",
+        "Counter"
       ],
       "rulesVersion": "v2.3",
       "name": "Permit-Pending Posture",
       "cardType": "Technique",
       "subtype": "Defense",
       "category": "Defense",
-      "fpCost": 5,
-      "focusValue": 0,
-      "zone": "Mid, Low",
+      "fpCost": 6,
+      "focusValue": 1,
+      "zone": "Any",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "Keep this in play after it resolves. At your next Initiate, choose: discard it; or destroy it to gain 2 Focus and draw 1 card.",
+      "rulesText": "On Block: deal 1 direct damage to the opponent.",
       "flavorText": "Your permit is pending. Your eventual refund is unusually violent.",
       "tags": [
-        "Economy",
-        "Self-Thinning"
+        "Direct Damage"
       ],
       "stats": {
         "Guard": "4"
@@ -25224,19 +25173,19 @@
         "Focus Value": 1,
         "Zone": "Any",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this Blocks, apply Stapled to the attacker, recording this strike's zone. They may discard 1 card before their next Attack declaration to remove it.",
+        "Rules Text": "On Block: give the opponent 1 Stapled, recording this strike's zone.",
         "Flavor Text": "Stay right there. Your zone assignment has been stapled.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Record the zone the opponent just used rather than choosing an arbitrary lock.",
-        "Playtest Focus": "A one-card discard escapes it, a legal same-zone Attack consumes it, and waiting lets it expire.",
-        "Trigger / Requirement": "IF BLOCKED",
-        "Limit": "RECORD THE BLOCKED ZONE",
+        "Design Purpose": "Stay right there: the attacker is stapled to the very zone they just failed in.",
+        "Playtest Focus": "It must Block; Stapled can be removed by discarding a card.",
+        "Trigger / Requirement": "ON BLOCK",
+        "Limit": "NO LIMIT",
         "Guard": "2"
       },
       "buildPaths": [
-        "Counter",
+        "Stapled",
         "Zone Control"
       ],
       "rulesVersion": "v2.3",
@@ -25248,11 +25197,10 @@
       "focusValue": 1,
       "zone": "Any",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this Blocks, apply Stapled to the attacker, recording this strike's zone. They may discard 1 card before their next Attack declaration to remove it.",
+      "rulesText": "On Block: give the opponent 1 Stapled, recording this strike's zone.",
       "flavorText": "Stay right there. Your zone assignment has been stapled.",
       "tags": [
-        "Counter",
-        "Zone Control"
+        "Stapled"
       ],
       "stats": {
         "Guard": "2"
@@ -27152,40 +27100,37 @@
         "Card Type": "Technique",
         "Subtype": "Defense",
         "Category": "Technique",
-        "Focus Cost": 3,
+        "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "Low",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "You may remove Stapled or Wet Floor from your fighter for +2 Guard on this strike.",
+        "Rules Text": "As you play this: if you have 1 or more Wet Floor, remove 1 Wet Floor from yourself; then this strike gets +2 Guard.",
         "Flavor Text": "The safety strap is also the emergency exit.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Turn one of two specific movement problems into useful bracing.",
-        "Playtest Focus": "Only Guard 1 without an eligible condition; does not cleanse other negative statuses.",
-        "Trigger / Requirement": "BEFORE COMBAT",
-        "Limit": "UNFASTEN ONE CONDITION",
+        "Design Purpose": "The safety strap is also the emergency exit: step off your Wet Floor and brace.",
+        "Playtest Focus": "It needs your own Wet Floor at declaration; otherwise it is Guard 1.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "NO LIMIT",
         "Guard": "1"
       },
       "buildPaths": [
         "Status Answer",
-        "Low Guard"
+        "Guard"
       ],
       "rulesVersion": "v2.3",
       "name": "Quick-Release Guard",
       "cardType": "Technique",
       "subtype": "Defense",
       "category": "Technique",
-      "fpCost": 3,
+      "fpCost": 4,
       "focusValue": 1,
       "zone": "Low",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "You may remove Stapled or Wet Floor from your fighter for +2 Guard on this strike.",
+      "rulesText": "As you play this: if you have 1 or more Wet Floor, remove 1 Wet Floor from yourself; then this strike gets +2 Guard.",
       "flavorText": "The safety strap is also the emergency exit.",
-      "tags": [
-        "Status Answer",
-        "Low Guard"
-      ],
+      "tags": [],
       "stats": {
         "Guard": "1"
       },
@@ -27507,20 +27452,20 @@
         "Focus Value": 1,
         "Zone": "Any",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "Reveal 1 other card from hand with the same numeric Focus Cost as the Attack for +2 Guard. Bottom that card after resolution. If you paid and this Blocks, apply 1 Ink Blot to the attacker.",
+        "Rules Text": "On Block: give the opponent 1 Ink Blot.",
         "Flavor Text": "No matching receipt, no enhanced protection.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Use a matching receipt as a real hand commitment, earning poison only if the upgraded guard Blocks.",
-        "Playtest Focus": "Requires an exact numeric cost match and files away the supporting hand card.",
-        "Trigger / Requirement": "BEFORE COMBAT",
-        "Limit": "MATCH THE PURCHASE PRICE",
+        "Design Purpose": "No matching receipt, no enhanced protection, but a Block leaves an ink stamp on the attacker.",
+        "Playtest Focus": "It must Block; Ink Blot decays and can be cleansed.",
+        "Trigger / Requirement": "ON BLOCK",
+        "Limit": "NO LIMIT",
         "Guard": "2"
       },
       "buildPaths": [
-        "Cost Matching",
-        "Hand Cost"
+        "Poison",
+        "Zone Flex"
       ],
       "rulesVersion": "v2.3",
       "name": "Receipt-Check Guard",
@@ -27531,11 +27476,10 @@
       "focusValue": 1,
       "zone": "Any",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "Reveal 1 other card from hand with the same numeric Focus Cost as the Attack for +2 Guard. Bottom that card after resolution. If you paid and this Blocks, apply 1 Ink Blot to the attacker.",
+      "rulesText": "On Block: give the opponent 1 Ink Blot.",
       "flavorText": "No matching receipt, no enhanced protection.",
       "tags": [
-        "Cost Matching",
-        "Hand Cost"
+        "Ink Blot"
       ],
       "stats": {
         "Guard": "2"
@@ -29130,40 +29074,37 @@
         "Card Type": "Technique",
         "Subtype": "Defense",
         "Category": "Defense",
-        "Focus Cost": 3,
+        "Focus Cost": 2,
         "Focus Value": 1,
         "Zone": "Any",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this Blocks, you may set it aside to gain 1 Barrier. Return it to hand after your next Hide draw; it cannot be played before then.",
+        "Rules Text": "On Block: heal 1 HP. Once per turn.",
         "Flavor Text": "Your appointment has been rolled forward to the next hand.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Reserve this physical card for your next hand while taking one immediate Barrier.",
-        "Playtest Focus": "Only Guard 1 and unavailable throughout the current defensive interval and next Yell.",
-        "Trigger / Requirement": "IF BLOCKED",
-        "Limit": "RETURN AFTER THE NEXT REFILL",
+        "Design Purpose": "The appointment rolls forward: a cheap any-zone retreat that patches 1 HP when it holds.",
+        "Playtest Focus": "Guard 1 rarely Blocks alone; healing is limited once per turn.",
+        "Trigger / Requirement": "ON BLOCK",
+        "Limit": "ONCE / TURN",
         "Guard": "1"
       },
       "buildPaths": [
-        "Delayed Recursion",
-        "Guard Retention"
+        "Budget Guard",
+        "Recovery"
       ],
       "rulesVersion": "v2.3",
       "name": "Rolling-Chair Retreat",
       "cardType": "Technique",
       "subtype": "Defense",
       "category": "Defense",
-      "fpCost": 3,
+      "fpCost": 2,
       "focusValue": 1,
       "zone": "Any",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this Blocks, you may set it aside to gain 1 Barrier. Return it to hand after your next Hide draw; it cannot be played before then.",
+      "rulesText": "On Block: heal 1 HP. Once per turn.",
       "flavorText": "Your appointment has been rolled forward to the next hand.",
-      "tags": [
-        "Delayed Recursion",
-        "Guard Retention"
-      ],
+      "tags": [],
       "stats": {
         "Guard": "1"
       },
@@ -29663,20 +29604,19 @@
       "category": "Defense",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 2,
+      "fpCost": 3,
       "chiCost": null,
       "focusValue": 1,
       "zone": "Any",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this Blocks, choose one: apply Denied to the attacker; or mark this zone. Your next Defense against the marked zone before your next Initiate gets +2 Guard, then clears it.",
+      "rulesText": "On Block: give the opponent 1 Denied.",
       "flavorText": "Approved, subject to the next punch arriving in the correct box.",
       "tags": [
-        "Zone Planning",
-        "Guard Chain"
+        "Denied"
       ],
       "buildPaths": [
-        "Zone Planning",
-        "Guard Chain"
+        "Focus Pressure",
+        "Zone Flex"
       ],
       "stats": {
         "Guard": "1"
@@ -29690,19 +29630,19 @@
         "Card Type": "Technique",
         "Subtype": "Defense",
         "Category": "Defense",
-        "Focus Cost": 2,
+        "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "Any",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this Blocks, choose one: apply Denied to the attacker; or mark this zone. Your next Defense against the marked zone before your next Initiate gets +2 Guard, then clears it.",
+        "Rules Text": "On Block: give the opponent 1 Denied.",
         "Flavor Text": "Approved, subject to the next punch arriving in the correct box.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Choose an economic denial or a visible defensive-zone promise after a successful stamp.",
-        "Playtest Focus": "Printed Guard is only one. The economic and future-zone branches are exclusive.",
-        "Trigger / Requirement": "IF BLOCKED",
-        "Limit": "APPROVE ONE NEXT GUARD",
+        "Design Purpose": "Approved, subject to conditions: the rubber stamp blocks in any zone and stamps their next printed Focus DENIED.",
+        "Playtest Focus": "Guard 1 needs help to Block outright; Denied is capped at one.",
+        "Trigger / Requirement": "ON BLOCK",
+        "Limit": "NO LIMIT",
         "Guard": "1"
       },
       "deck": "Technique Deck",
@@ -31165,15 +31105,14 @@
       "focusValue": 1,
       "zone": "Low",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this Blocks a Kick, apply 1 Paper Cut to the attacker, to a maximum of 2 stacks.",
+      "rulesText": "On Block: give the opponent 1 Paper Cut.",
       "flavorText": "The shin guard has been sharpened by repeated expense reports.",
       "tags": [
-        "Anti-Kick",
-        "Status Pressure"
+        "Paper Cut"
       ],
       "buildPaths": [
-        "Anti-Kick",
-        "Status Pressure"
+        "Attack Deterrence",
+        "Anti-Kick"
       ],
       "stats": {
         "Guard": "2"
@@ -31191,15 +31130,15 @@
         "Focus Value": 1,
         "Zone": "Low",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this Blocks a Kick, apply 1 Paper Cut to the attacker, to a maximum of 2 stacks.",
+        "Rules Text": "On Block: give the opponent 1 Paper Cut.",
         "Flavor Text": "The shin guard has been sharpened by repeated expense reports.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Make continued actual Attack plays costly after a clean low check.",
-        "Playtest Focus": "Needs a Kick and a Block; it deals no immediate counter damage.",
-        "Trigger / Requirement": "IF A KICK IS BLOCKED",
-        "Limit": "ONE SHARP EDGE",
+        "Design Purpose": "The shin guard sharpened by expense reports: a Low Block leaves a paper cut.",
+        "Playtest Focus": "It must Block; Paper Cut is capped at 2.",
+        "Trigger / Requirement": "ON BLOCK",
+        "Limit": "NO LIMIT",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -31340,18 +31279,15 @@
       "focusValue": 1,
       "zone": "Low",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "You may set aside 1 card from hand under this and keep this in play. At your next Initiate, return that card to hand, draw 1 card, then discard this.",
+      "rulesText": "After the Attack resolves: remove 1 Crumpled from yourself.",
       "flavorText": "An ergonomic escape from a deeply unergonomic situation.",
-      "tags": [
-        "Hand Planning",
-        "Draw"
-      ],
+      "tags": [],
       "buildPaths": [
-        "Hand Planning",
-        "Draw"
+        "Crumpled Answer",
+        "Guard"
       ],
       "stats": {
-        "Guard": "2"
+        "Guard": "3"
       },
       "image": "/artwork/DDB-DEF-CORE-020.png",
       "sourceSheet": "Techniques - Defense",
@@ -31366,16 +31302,16 @@
         "Focus Value": 1,
         "Zone": "Low",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "You may set aside 1 card from hand under this and keep this in play. At your next Initiate, return that card to hand, draw 1 card, then discard this.",
+        "Rules Text": "After the Attack resolves: remove 1 Crumpled from yourself.",
         "Flavor Text": "An ergonomic escape from a deeply unergonomic situation.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Trade access to one current card for a protected plan and a later draw.",
-        "Playtest Focus": "Only Low coverage; the stored card cannot help the next incoming strike.",
-        "Trigger / Requirement": "AFTER RESOLVING",
-        "Limit": "STORE ONE ESCAPE PLAN",
-        "Guard": "2"
+        "Design Purpose": "Curl up under the desk at Guard 3 and come back out with one crease smoothed.",
+        "Playtest Focus": "Only one Crumpled is removed, after the strike; the Guard has to manage this strike by itself.",
+        "Trigger / Requirement": "AFTER STRIKE",
+        "Limit": "NO LIMIT",
+        "Guard": "3"
       },
       "deck": "Technique Deck",
       "catalogOrder": 520,
@@ -32361,20 +32297,19 @@
       "category": "Defense",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 4,
       "chiCost": null,
       "focusValue": 1,
       "zone": "Low",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "You may bottom up to 2 Junk from hand for +1 Guard each. If you paid at least 1 and this Blocks, apply 1 Scorch to the attacker.",
+      "rulesText": "As you play this: you may destroy up to 1 Junk from your hand.",
       "flavorText": "The Department finally found a use for the backlog: landing on it.",
       "tags": [
-        "Junk Support",
-        "Hand Cost"
+        "Deck-Thin"
       ],
       "buildPaths": [
-        "Junk Support",
-        "Hand Cost"
+        "Deck-Thin",
+        "Guard"
       ],
       "stats": {
         "Guard": "2"
@@ -32388,19 +32323,19 @@
         "Card Type": "Technique",
         "Subtype": "Defense",
         "Category": "Defense",
-        "Focus Cost": 3,
+        "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "Low",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "You may bottom up to 2 Junk from hand for +1 Guard each. If you paid at least 1 and this Blocks, apply 1 Scorch to the attacker.",
+        "Rules Text": "As you play this: you may destroy up to 1 Junk from your hand.",
         "Flavor Text": "The Department finally found a use for the backlog: landing on it.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Pile real Junk under a Low guard and turn a successful stop into a bounded burn.",
-        "Playtest Focus": "Only Low coverage; filing Junk delays it rather than removing it, and costs hand access.",
-        "Trigger / Requirement": "BEFORE COMBAT",
-        "Limit": "TWO LAYERS OF BAD HABITS",
+        "Design Purpose": "The department finally found a use for the backlog: land on one Junk and it is gone for good.",
+        "Playtest Focus": "The Junk must already be in hand; it gives no Bad Habit Focus.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "NO LIMIT",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -32540,20 +32475,17 @@
       "category": "Defense",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 5,
       "chiCost": null,
       "focusValue": 1,
       "zone": "Low",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this Blocks, you may discard 1 card to remove all stacks of one negative status from yourself.",
+      "rulesText": "On Block: choose one: remove 2 Ink Blot from yourself; or remove 2 Scorch from yourself.",
       "flavorText": "The meeting is over. Please take your conditions with you.",
-      "tags": [
-        "Status Cleanse",
-        "Comeback"
-      ],
+      "tags": [],
       "buildPaths": [
         "Status Cleanse",
-        "Comeback"
+        "Heavy Guard"
       ],
       "stats": {
         "Guard": "3"
@@ -32567,19 +32499,19 @@
         "Card Type": "Technique",
         "Subtype": "Defense",
         "Category": "Defense",
-        "Focus Cost": 4,
+        "Focus Cost": 5,
         "Focus Value": 1,
         "Zone": "Low",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this Blocks, you may discard 1 card to remove all stacks of one negative status from yourself.",
+        "Rules Text": "On Block: choose one: remove 2 Ink Blot from yourself; or remove 2 Scorch from yourself.",
         "Flavor Text": "The meeting is over. Please take your conditions with you.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Pay a card to clear one specific negative status after your successful reassessment.",
-        "Playtest Focus": "Needs a Low Block and a discard; it does not heal damage already taken or clear every condition.",
-        "Trigger / Requirement": "IF BLOCKED",
-        "Limit": "DISCARD ONE, CLEAR ONE STATUS",
+        "Design Purpose": "The meeting is over; please take your conditions with you. A heavy Low guard that cleanses on a Block.",
+        "Playtest Focus": "It must Block; one status only, up to 2 stacks.",
+        "Trigger / Requirement": "ON BLOCK",
+        "Limit": "NO LIMIT",
         "Guard": "3"
       },
       "deck": "Technique Deck",
@@ -33084,23 +33016,20 @@
       "category": "Defense",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 2,
+      "fpCost": 5,
       "chiCost": null,
       "focusValue": 1,
       "zone": "Any",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "You may discard 1 card. If you do, draw 2 cards, then put 1 card from your hand on the bottom of your deck.",
+      "rulesText": "As you play this: remove 1 Crumpled from yourself.",
       "flavorText": "Please revise your position one full step away from the impact.",
-      "tags": [
-        "Draw",
-        "Cycling"
-      ],
+      "tags": [],
       "buildPaths": [
-        "Draw",
-        "Cycling"
+        "Crumpled Answer",
+        "Heavy Guard"
       ],
       "stats": {
-        "Guard": "1"
+        "Guard": "3"
       },
       "image": "/artwork/DDB-DEF-CORE-044.png",
       "sourceSheet": "Techniques - Defense",
@@ -33111,20 +33040,20 @@
         "Card Type": "Technique",
         "Subtype": "Defense",
         "Category": "Defense",
-        "Focus Cost": 2,
+        "Focus Cost": 5,
         "Focus Value": 1,
         "Zone": "Any",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "You may discard 1 card. If you do, draw 2 cards, then put 1 card from your hand on the bottom of your deck.",
+        "Rules Text": "As you play this: remove 1 Crumpled from yourself.",
         "Flavor Text": "Please revise your position one full step away from the impact.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Preserve the worklist's cheap cycling role while paying with a real hand card and weak Guard.",
-        "Playtest Focus": "Printed Guard drops from the old 2 to 1; cycling alone does not stop a heavy strike or add net cards.",
-        "Trigger / Requirement": "AFTER RESOLVING",
-        "Limit": "DISCARD, DRAW TWO, REFILE ONE",
-        "Guard": "1"
+        "Design Purpose": "Revise your position one full step away from the impact: Guard 3 in any zone, smoothing a crease before the strike lands.",
+        "Playtest Focus": "Only one Crumpled is removed; Guard 3 has to handle the rest.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "NO LIMIT",
+        "Guard": "3"
       },
       "deck": "Technique Deck",
       "catalogOrder": 549,
@@ -33698,22 +33627,20 @@
       "category": "Kata",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 5,
+      "fpCost": 4,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Once per turn across copies. Until Hide, after one of your Attack cards resolves against the same fighter as your previous Attack card this Yell but in a different declared zone, draw 3 cards, then discard 1 card. End this effect.",
+      "rulesText": "As you play this: if you have played at least 2 Attacks this turn, draw 2 cards. Once per turn.",
       "flavorText": "The printer has discovered jazz. Facilities is furious.",
       "tags": [
         "Kata",
-        "Draw",
-        "Discard",
-        "Sequence"
+        "Draw"
       ],
       "buildPaths": [
-        "Cycling",
-        "Zone Sequence"
+        "Draw",
+        "Sequence"
       ],
       "stats": {
         "Value": "—"
@@ -33727,19 +33654,19 @@
         "Card Type": "Technique",
         "Subtype": "Kata",
         "Category": "Kata",
-        "Focus Cost": 5,
-        "Focus Value": 0,
+        "Focus Cost": 4,
+        "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Once per turn across copies. Until Hide, after one of your Attack cards resolves against the same fighter as your previous Attack card this Yell but in a different declared zone, draw 3 cards, then discard 1 card. End this effect.",
+        "Rules Text": "As you play this: if you have played at least 2 Attacks this turn, draw 2 cards. Once per turn.",
         "Flavor Text": "The printer has discovered jazz. Facilities is furious.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Invest a card before a two-zone sequence to gain two net hand cards when the rhythm lands.",
-        "Playtest Focus": "Needs two actual Attack plays against one physical fighter; no reward before the second resolves.",
-        "Trigger / Requirement": "YELL",
-        "Limit": "CHANGE THE RHYTHM / PLAY 1 PER TURN",
+        "Design Purpose": "The printer discovers jazz mid-sequence: after two Attacks, the jam pays out two cards.",
+        "Playtest Focus": "It needs two Attacks already played this turn; limited once per turn.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "ONCE / TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -35963,20 +35890,19 @@
       "category": "Defense",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 5,
       "chiCost": null,
       "focusValue": 1,
       "zone": "High",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "If this Blocks, put 1 other card from your discard pile on top of your deck. If its printed Focus Value is 0, draw 1 card.",
+      "rulesText": "On Block: return 1 Kata from your discard to your hand, if able. Once per turn.",
       "flavorText": "Some files rise through the organization by hitting the ceiling.",
       "tags": [
-        "Topdeck Recursion",
-        "Zero-Focus Support"
+        "Recovery"
       ],
       "buildPaths": [
-        "Topdeck Recursion",
-        "Zero-Focus Support"
+        "Kata Recovery",
+        "Guard"
       ],
       "stats": {
         "Guard": "2"
@@ -35990,19 +35916,19 @@
         "Card Type": "Technique",
         "Subtype": "Defense",
         "Category": "Defense",
-        "Focus Cost": 3,
+        "Focus Cost": 5,
         "Focus Value": 1,
         "Zone": "High",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "If this Blocks, put 1 other card from your discard pile on top of your deck. If its printed Focus Value is 0, draw 1 card.",
+        "Rules Text": "On Block: return 1 Kata from your discard to your hand, if able. Once per turn.",
         "Flavor Text": "Some files rise through the organization by hitting the ceiling.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Recover any file slowly, or recover a zero-Focus file immediately.",
-        "Playtest Focus": "Needs a Block and a real discarded card; a useful nonzero-Focus card replaces a later draw.",
-        "Trigger / Requirement": "IF BLOCKED",
-        "Limit": "LIFT ONE FILE BACK UP",
+        "Design Purpose": "Some files rise by hitting the ceiling: a rising High Block brings a used Kata back to hand.",
+        "Playtest Focus": "It must Block and needs a Kata already in your discard.",
+        "Trigger / Requirement": "ON BLOCK",
+        "Limit": "ONCE / TURN",
         "Guard": "2"
       },
       "deck": "Technique Deck",
@@ -36620,42 +36546,39 @@
         "Card Type": "Technique",
         "Subtype": "Defense",
         "Category": "Defense",
-        "Focus Cost": 4,
+        "Focus Cost": 3,
         "Focus Value": 1,
-        "Zone": "High, Low",
+        "Zone": "Low",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "This gets +1 Guard for each free Hand, up to +2. If at least 2 Hands are free, it may also defend Mid.",
+        "Rules Text": "On Block: heal 2 HP. Once per turn.",
         "Flavor Text": "Safety requires both hands and a deeply unsatisfying weapon choice.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Leave weapon capacity unused to grip both rails and cover the middle.",
-        "Playtest Focus": "Equipped Weapons or other Hand-using cards reduce both Guard and coverage.",
-        "Trigger / Requirement": "BEFORE COMBAT",
-        "Limit": "FREE HANDS, BETTER COVER",
-        "Guard": "1"
+        "Design Purpose": "Safety requires both handrails: a tucked Low Block that patches you up.",
+        "Playtest Focus": "It must Block; healing is capped by maximum HP and limited once per turn.",
+        "Trigger / Requirement": "ON BLOCK",
+        "Limit": "ONCE / TURN",
+        "Guard": "2"
       },
       "buildPaths": [
-        "Unarmed Support",
-        "Zone Coverage"
+        "Recovery",
+        "Guard"
       ],
       "rulesVersion": "v2.3",
       "name": "Two-Handrail Tuck",
       "cardType": "Technique",
       "subtype": "Defense",
       "category": "Defense",
-      "fpCost": 4,
+      "fpCost": 3,
       "focusValue": 1,
-      "zone": "High, Low",
+      "zone": "Low",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "This gets +1 Guard for each free Hand, up to +2. If at least 2 Hands are free, it may also defend Mid.",
+      "rulesText": "On Block: heal 2 HP. Once per turn.",
       "flavorText": "Safety requires both hands and a deeply unsatisfying weapon choice.",
-      "tags": [
-        "Unarmed Support",
-        "Zone Coverage"
-      ],
+      "tags": [],
       "stats": {
-        "Guard": "1"
+        "Guard": "2"
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
@@ -36677,19 +36600,18 @@
       "lineage": "Paper-Fu Original",
       "fpCost": 3,
       "chiCost": null,
-      "focusValue": 2,
+      "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Once per turn across copies. Mark 2 different face-up Market cards. If you buy both physical cards this Ascend, draw 2 extra cards after this Hide's normal hand. Clear the marks at Hide.",
+      "rulesText": "As you play this: gain 1 Focus; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
       "flavorText": "Bread. Milk. A licensed elbow.",
       "tags": [
         "Kata",
-        "Market",
-        "Delayed Draw"
+        "Focus"
       ],
       "buildPaths": [
         "Economy",
-        "Planned Draw"
+        "Setup"
       ],
       "stats": {
         "Value": "—"
@@ -36704,18 +36626,18 @@
         "Subtype": "Kata",
         "Category": "Technique",
         "Focus Cost": 3,
-        "Focus Value": 2,
+        "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Once per turn across copies. Mark 2 different face-up Market cards. If you buy both physical cards this Ascend, draw 2 extra cards after this Hide's normal hand. Clear the marks at Hide.",
+        "Rules Text": "As you play this: gain 1 Focus; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
         "Flavor Text": "Bread. Milk. A licensed elbow.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Commit your buying plan before later draws to gain a larger next hand.",
-        "Playtest Focus": "Missing either marked card earns nothing; slot refills do not inherit the mark.",
-        "Trigger / Requirement": "YELL",
-        "Limit": "MAKE BOTH STOPS / PLAY 1 PER TURN",
+        "Design Purpose": "Bread, milk, a licensed elbow: one Focus for the shop and +1 for the next Attack.",
+        "Playtest Focus": "Both are small; the Focus is limited once per turn.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "ONCE / TURN",
         "Value": "—"
       },
       "deck": "Technique Deck",
@@ -37756,41 +37678,40 @@
         "Card Type": "Technique",
         "Subtype": "Kata",
         "Category": "Technique",
-        "Focus Cost": 2,
+        "Focus Cost": 5,
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Once per turn across copies. Gain Rush Order (Haste). Draw 1 card, then put 1 card from your hand on the bottom of your deck.",
+        "Rules Text": "As you play this: gain 1 Rush Order; then give the opponent 1 Wet Floor. Once per turn.",
         "Flavor Text": "Make room for the next completely avoidable conversation.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Pay a card today for faster current checks and a delayed replacement at the next Initiate.",
-        "Playtest Focus": "The immediate draw and deposit are neutral; refreshing an existing Rush Order never earns another queued draw.",
-        "Trigger / Requirement": "YELL",
-        "Limit": "RESERVE TOMORROW'S STEP / PLAY 1 PER TURN",
+        "Design Purpose": "Sidestep the spill you just made: you get Rush Order, the opponent gets the wet floor.",
+        "Playtest Focus": "Rush Order cannot be refreshed for a second draw; Wet Floor expires at their next-turn Hide.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "ONCE / TURN",
         "Value": "—"
       },
       "buildPaths": [
-        "Delayed Draw",
-        "Tempo"
+        "Tempo",
+        "Spill Setup"
       ],
       "rulesVersion": "v2.3",
       "name": "Water-Cooler Sidestep",
       "cardType": "Technique",
       "subtype": "Kata",
       "category": "Technique",
-      "fpCost": 2,
+      "fpCost": 5,
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Once per turn across copies. Gain Rush Order (Haste). Draw 1 card, then put 1 card from your hand on the bottom of your deck.",
+      "rulesText": "As you play this: gain 1 Rush Order; then give the opponent 1 Wet Floor. Once per turn.",
       "flavorText": "Make room for the next completely avoidable conversation.",
       "tags": [
         "Kata",
         "Rush Order",
-        "Draw",
-        "Bottom-Deck"
+        "Wet Floor"
       ],
       "stats": {
         "Value": "—"
@@ -38665,22 +38586,22 @@
         "Category": "Technique",
         "Focus Cost": 4,
         "Focus Value": 1,
-        "Zone": "High, Mid",
+        "Zone": "Mid",
         "Timing": "Reaction; protect a legal declared zone",
-        "Rules Text": "You may set aside 1 card from hand. Before your next Initiate, discard it when next attacked for -2 Attack Power on that first strike; otherwise return it to hand at your next Initiate.",
+        "Rules Text": "After the Attack resolves: give the opponent 1 Laminate.",
         "Flavor Text": "The witness saw everything and will be unavailable for comment.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Hide a real hand card as a one-use witness for the next incoming Attack.",
-        "Playtest Focus": "Costs current hand access and is spent automatically even on a weak next Attack.",
-        "Trigger / Requirement": "AFTER RESOLVING",
-        "Limit": "HIDE ONE FUTURE ANSWER",
+        "Design Purpose": "The witness is unavailable for comment: the attacker leaves sealed in Laminate, with a weaker next Attack.",
+        "Playtest Focus": "Laminate obeys its reapply lock and can be torn by a Hit.",
+        "Trigger / Requirement": "AFTER STRIKE",
+        "Limit": "NO LIMIT",
         "Guard": "2"
       },
       "buildPaths": [
-        "Future Guard",
-        "Hand Commitment"
+        "Laminate Control",
+        "Guard"
       ],
       "rulesVersion": "v2.3",
       "name": "Witness-Protection Posture",
@@ -38689,13 +38610,12 @@
       "category": "Technique",
       "fpCost": 4,
       "focusValue": 1,
-      "zone": "High, Mid",
+      "zone": "Mid",
       "timing": "Reaction; protect a legal declared zone",
-      "rulesText": "You may set aside 1 card from hand. Before your next Initiate, discard it when next attacked for -2 Attack Power on that first strike; otherwise return it to hand at your next Initiate.",
+      "rulesText": "After the Attack resolves: give the opponent 1 Laminate.",
       "flavorText": "The witness saw everything and will be unavailable for comment.",
       "tags": [
-        "Future Guard",
-        "Hand Commitment"
+        "Laminate"
       ],
       "stats": {
         "Guard": "2"
