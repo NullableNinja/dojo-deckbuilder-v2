@@ -247,7 +247,7 @@
     position: sticky; bottom: 8px; z-index: calc(var(--layer-floating) + 1); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: end; gap: 4px 6px;
     width: calc(var(--qd-side) - 80px); height: var(--qd-lane-h); margin: calc(-1 * var(--qd-lane-h)) 0 0 68px; padding-bottom: 6px; pointer-events: none;
   }
-  .qd-mat-utilities button { min-width: 0; padding: 0 8px; pointer-events: auto; font-size: 11px; letter-spacing: .04em; }
+  .qd-mat-utilities :is(button, .qd-mat-more) { min-width: 0; padding: 0 8px; pointer-events: auto; font-size: 11px; letter-spacing: .04em; }
   .qd-mat-rules { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .qd-hand-fan-zone {
     grid-area: fan; position: relative; container-type: inline-size; min-width: 0;
@@ -348,7 +348,7 @@
 .playtest-shell--engine.mat-v3 .fighter-panel.living-fighter-card,
 .playtest-shell--engine.mat-v3 .fighter-panel.living-fighter-card.is-enemy { grid-template-rows: 40px minmax(0, 1fr) 40px 34px 24px auto auto !important; }
 .playtest-shell--engine .fighter-ability { max-height: none !important; height: auto !important; min-height: 0 !important; overflow: visible !important; }
-.playtest-shell--engine .fighter-ability span { display: -webkit-box !important; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden !important; font-size: 11.5px; line-height: 1.3; }
+.playtest-shell--engine .fighter-ability span { display: -webkit-box !important; -webkit-line-clamp: 1; line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden !important; font-size: 11.5px; line-height: 1.3; }
 .playtest-shell--engine.mat-v3 .fighter-panel .fighter-ability,
 .playtest-shell--engine.mat-v3 .fighter-panel.is-enemy .fighter-ability { background: rgba(5, 13, 23, .66) !important; }
 .playtest-shell--engine.mat-v3 .fighter-panel .fighter-ability span,
@@ -502,3 +502,15 @@
 .playtest-shell--engine .belt-road li > div small { color: var(--pf-ink-soft); font: 700 10px/1.2 var(--pf-mono); letter-spacing: .06em; text-transform: uppercase; }
 @media (max-width: 560px) { .playtest-shell--engine .belt-road li { grid-template-columns: 14px minmax(0, 1fr); } .playtest-shell--engine .belt-road li > .belt-payout { grid-column: 2; } }
 @media (prefers-reduced-motion: reduce) { .playtest-shell--engine .belt-receipt-stamp { transform: none; } }
+
+/* A calmer desktop mat: the secondary tools in one "More" menu that opens upward; idle zone strip and empty status
+   tray hidden. The fighter's ability reads as one line above (the fighter's name opens the full card). */
+.qd-mat-more { position: relative; }
+.qd-mat-more > summary { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid var(--pf-line-strong); border-radius: 999px; color: var(--pf-ink); background: var(--pf-surface-raised); font: 700 12px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; list-style: none; cursor: pointer; }
+.qd-mat-more > summary::-webkit-details-marker { display: none; }
+.qd-mat-more > summary::after { content: "▴"; font-size: 10px; }
+.qd-mat-more > summary:focus-visible { outline: 3px solid var(--pf-brass); outline-offset: 2px; }
+.qd-mat-more__menu { position: absolute; bottom: calc(100% + 6px); left: 0; z-index: 40; display: grid; gap: 6px; min-width: 170px; padding: 8px; background: var(--pf-surface-raised); border: 1px solid var(--pf-line-strong); border-radius: 10px; box-shadow: var(--pf-shadow-lifted); }
+.qd-mat-more__menu button { width: 100%; justify-content: flex-start; }
+.combat-zone-board.is-idle, .playtest-shell--live .combat-zone-board.is-idle { display: none; }
+.fighter-status-tray:empty { visibility: hidden; }

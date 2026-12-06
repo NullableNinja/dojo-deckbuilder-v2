@@ -5265,7 +5265,7 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
 .playtest-shell.mat-v3 .fighter-panel-art.fighter-card-illustration::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: -6px; height: 12px; z-index: 0; border: 2px solid var(--stage-ink-deep); border-radius: 3px; background: var(--pf-action); box-shadow: 0 5px 0 var(--stage-ink-deep); }
 .playtest-shell.mat-v3 .fighter-panel.is-enemy .fighter-panel-art.fighter-card-illustration::after { background: #5d6672; }
 .playtest-shell.mat-v3 .fighter-panel-art.fighter-card-illustration img {
-  position: relative; z-index: 1; width: 100% !important; height: 100% !important; max-height: none !important; object-fit: contain !important; object-position: center bottom !important; transform-origin: 50% 100%;
+  position: relative; z-index: 1; width: 100% !important; height: 88% !important; align-self: flex-end; margin-top: auto; max-height: none !important; object-fit: contain !important; object-position: center bottom !important; transform-origin: 50% 100%;
   filter: drop-shadow(3px 0 0 #fffaf0) drop-shadow(-3px 0 0 #fffaf0) drop-shadow(0 -3px 0 #fffaf0) drop-shadow(7px 9px 0 rgba(5, 13, 23, .55)) !important;
   animation: pf-standee-idle 3.4s ease-in-out infinite;
 }
@@ -5343,7 +5343,7 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
     grid-template-rows: 40px minmax(110px, 1fr) 40px 34px 24px minmax(0, 46px) 34px !important; gap: 5px !important;
   }
   .playtest-shell.mat-v3 .fighter-ability { overflow: hidden !important; }
-  .playtest-shell.mat-v3 .fighter-ability span { display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .playtest-shell.mat-v3 .fighter-ability span { display: -webkit-box !important; -webkit-line-clamp: 1; line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
 
   /* Hand: the printed cards themselves, fanned on an arc. Overlap is computed from the hand size so any
      hand fits the width; hover/focus lifts a card upright and the selected card stands in front. */
@@ -5614,7 +5614,7 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
 .playtest-shell.mat-v3 .clash-seal span { font-family: var(--pf-label) !important; font-size: 10px !important; letter-spacing: .1em !important; }
 
 /* Zones as targets: head, body, legs. */
-.playtest-shell.mat-v3 .combat-zone-board { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
+.playtest-shell.mat-v3 .combat-zone-board:not(.is-idle) { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
 .playtest-shell.mat-v3 .combat-zone-board > span { display: flex !important; align-items: center !important; justify-content: center !important; gap: 8px !important; min-height: 34px !important; border: 2px solid var(--mat-line-strong) !important; border-radius: 999px !important; color: var(--mat-ink) !important; background: var(--mat-surface) !important; font-family: var(--pf-label) !important; font-size: 13px !important; font-weight: 700 !important; letter-spacing: .08em !important; text-transform: uppercase; box-shadow: none !important; }
 .playtest-shell.mat-v3 .combat-zone-board > span b { display: grid !important; place-items: center !important; width: 22px !important; height: 22px !important; border-radius: 50% !important; color: var(--stage-cream) !important; background: var(--mat-ink-soft) !important; font-family: var(--pf-impact) !important; font-size: 11px !important; }
 .playtest-shell.mat-v3 .combat-zone-board > span::after { color: var(--mat-ink-soft); font-family: var(--pf-mono); font-size: 10px; font-weight: 400; letter-spacing: .04em; text-transform: lowercase; }

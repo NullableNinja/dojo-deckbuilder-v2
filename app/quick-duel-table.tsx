@@ -437,8 +437,9 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
 
     {/* Mat utilities float as small chips beside the hand toggle (wide screens) or after the mat (phones). */}
     <footer className="qd-mat-utilities" aria-label="Quick Duel utilities">
-      <button type="button" onClick={() => setLogOpen(true)}>Fight log</button><button type="button" onClick={() => setDeskView("market")}>Market</button><button type="button" onClick={() => setDeskView("belt")}>Belt ledger</button><button type="button" onClick={onExit}>Leave the mat</button><button type="button" className="qd-sound-toggle" aria-pressed={sound.enabled} title={sound.enabled ? "Sound on (Paper Foley)" : "Sound off"} onClick={() => setFoleySettings({ enabled: !sound.enabled })}><span className="qd-sound-icon" aria-hidden="true">{sound.enabled ? "♪" : "×"}</span><span className="qd-sound-label">{sound.enabled ? "Sound on" : "Sound off"}</span></button>
-      {layout.fits && <button type="button" onClick={() => layout.setLayout("auto")}>Phone layout</button>}
+      <button type="button" onClick={() => setDeskView("market")}>Market</button><button type="button" onClick={onExit}>Leave the mat</button>
+      {/* The rest of the mat's tools fold into one menu, so the hand has room to breathe. */}
+      <details className="qd-mat-more"><summary>More</summary><div className="qd-mat-more__menu"><button type="button" onClick={() => setLogOpen(true)}>Fight log</button><button type="button" onClick={() => setDeskView("belt")}>Belt ledger</button>{layout.fits && <button type="button" onClick={() => layout.setLayout("auto")}>Phone layout</button>}</div></details><button type="button" className="qd-sound-toggle" aria-pressed={sound.enabled} title={sound.enabled ? "Sound on (Paper Foley)" : "Sound off"} onClick={() => setFoleySettings({ enabled: !sound.enabled })}><span className="qd-sound-icon" aria-hidden="true">{sound.enabled ? "♪" : "×"}</span><span className="qd-sound-label">{sound.enabled ? "Sound on" : "Sound off"}</span></button>
       <span className="qd-mat-rules">Rules {game.definition.rulesVersion} · engine</span>
     </footer>
     </>}
@@ -721,7 +722,7 @@ function SeatPanel({ game, seat, label, enemy, vfx, vfxVariant, onInspect, onOpe
       <div className="fighter-xp-meter"><span><b>{seat.xp} XP</b><small>{nextBelt ? `${nextBelt.xp} for ${nextBelt.name}` : "Final certification"}</small></span><i role="progressbar" aria-label={`${fighter.name} Belt progress`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(xpProgress)}><em style={{ width: `${xpProgress}%` }} /></i></div>
       <b className="fighter-focus-seal"><StatGlyph stat="FP" /><span>{seat.focus}</span><small>FOCUS</small></b>
     </div>
-    <div className="fighter-status-tray" aria-label={`${fighter.name} current statuses`}>{statuses.length ? statuses.map((status) => <span key={status}>{status}</span>) : <span>Standing ready</span>}</div>
+    <div className="fighter-status-tray" aria-label={`${fighter.name} current statuses`}>{statuses.map((status) => <span key={status}>{status}</span>)}</div>
     <p className="fighter-ability"><b>Registered ability</b><span>{fighter.rulesText ?? "No additional ability."}</span></p>
     <button type="button" className="fighter-loadout" onClick={onLoadout} aria-haspopup="dialog" aria-label={`${fighter.name} loadout: ${seat.equipment.length} Equipment, see every stat source`}>
       <span className="fighter-loadout__label">Loadout</span>
@@ -768,11 +769,16 @@ function CombatStage({ game, phase, location, selected, incoming, exchange, log,
     </div>
     {/* Always mounted, so screen readers hear each new preview. */}
     <p className="sr-only" role="status" aria-live="polite">{stageLine ? `${selected && preview ? selected.name : "Taking the hit"}. ${previewSentence(stageLine)}` : ""}</p>
-    <div className="combat-zone-board" aria-label="Combat zones">{["High", "Mid", "Low"].map((zone) => <span className={hotZone?.includes(zone) ? "is-hot" : ""} key={zone}><b>{zone.slice(0, 1)}</b>{zone}</span>)}</div>
-    <div className="live-mat-play live-mat-play--stage">
-      <Lane label="Your filed cards" cards={human.played.filter((card) => !human.equipment.includes(card))} onInspect={onInspect} />
-      <Lane label="Opponent filings" cards={computer.played.filter((card) => !computer.equipment.includes(card))} onInspect={onInspect} />
-    </div>
+    {/* The zone strip shows only while a zone is in play; the empty filing lanes stay out of the way. */}
+    <div className={`combat-zone-board${hotZone ? "" : " is-idle"}`} aria-label="Combat zones" aria-hidden={!hotZone}>{["High", "Mid", "Low"].map((zone) => <span className={hotZone?.includes(zone) ? "is-hot" : ""} key={zone}><b>{zone.slice(0, 1)}</b>{zone}</span>)}</div>
+    {(() => {
+      const mine = human.played.filter((card) => !human.equipment.includes(card));
+      const theirs = computer.played.filter((card) => !computer.equipment.includes(card));
+      return mine.length || theirs.length ? <div className="live-mat-play live-mat-play--stage">
+        {mine.length > 0 && <Lane label="Your filed cards" cards={mine} onInspect={onInspect} />}
+        {theirs.length > 0 && <Lane label="Opponent filings" cards={theirs} onInspect={onInspect} />}
+      </div> : null;
+    })()}
     {exchange ? <blockquote className={`impact-readout exchange-receipt is-${exchange.damage > 0 ? "hit" : "block"}`} key={exchange.key}>
       <header><span>{exchange.damage > 0 ? "Impact certified" : "Block certified"}</span><b>{exchange.zone ?? exchange.attackCard?.zone ?? ""} · {exchange.reversal ? "REVERSAL" : "STRIKE"}</b></header>
       <p><strong>{exchange.attackCard?.name ?? "Attack"}</strong>{exchange.defenseCard ? <> met <strong>{exchange.defenseCard.name}</strong></> : <> met standing defense</>}</p>
