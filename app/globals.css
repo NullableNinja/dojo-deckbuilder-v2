@@ -928,8 +928,15 @@
   .settings-accent-preview p { margin: 4px 0 0; color: var(--pf-muted); font-size: 11px; }
   .settings-preview-actions { display: flex; align-items: center; gap: 18px; flex: 0 0 auto; }
   .settings-preview-stamp { border: 2px solid var(--pf-action); padding: 8px; color: var(--pf-action); font-family: var(--pf-mono); font-size: 8px; text-transform: uppercase; transform: rotate(-5deg); }
-  .settings-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-  .settings-columns .settings-section { min-width: 0; }
+  /* Settings in four tabs: You, Look, Play, Your save. Index-divider tabs over one panel. */
+  .settings-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: -2px; }
+  .settings-tabs button { display: grid; gap: 2px; min-height: 56px; padding: 10px 14px; color: var(--pf-ink-soft); background: var(--pf-surface); border: 2px solid var(--pf-line-strong); border-bottom: 0; border-radius: 8px 8px 0 0; text-align: left; cursor: pointer; }
+  .settings-tabs button b { font: 400 20px/1 var(--pf-display); text-transform: uppercase; }
+  .settings-tabs button small { font: 700 10px/1.3 var(--pf-mono); letter-spacing: .06em; text-transform: uppercase; }
+  .settings-tabs button.is-on { position: relative; z-index: 1; color: var(--pf-ink); background: var(--pf-surface-raised); border-top: 5px solid var(--pf-action); }
+  .settings-tabs button:focus-visible { outline: 3px solid var(--pf-blue); outline-offset: -3px; }
+  .settings-panel { display: grid; gap: 22px; min-width: 0; padding: 22px; background: var(--pf-surface-raised); border: 2px solid var(--pf-line-strong); border-radius: 0 0 8px 8px; }
+  .settings-panel > * { min-width: 0; }
   .settings-choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
   .settings-choice { position: relative; min-height: 78px; display: grid; align-content: center; gap: 5px; border: 1px solid var(--pf-line); padding: 13px 35px 13px 14px; color: var(--pf-ink); background: var(--pf-surface); text-align: left; cursor: pointer; }
   .settings-choice:hover, .settings-choice.is-selected { border-color: var(--pf-action); background: var(--pf-surface-raised); }
@@ -1063,7 +1070,10 @@
     .house-grid, .search-result-list { grid-template-columns: repeat(2, 1fr); }
     .search-page-hero { grid-template-columns: 1fr; }
     .lab-hero, .lab-settings { grid-template-columns: 1fr; }
-    .settings-hero, .settings-columns { grid-template-columns: 1fr; }
+    .settings-hero { grid-template-columns: 1fr; }
+    .settings-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 0; }
+    .settings-tabs button { border-bottom: 2px solid var(--pf-line-strong); border-radius: 8px; }
+    .settings-panel { padding: 12px; border-radius: 8px; }
     .settings-profile { grid-template-columns: 1fr; }
     .settings-profile-stats { justify-content: flex-start; }
     .settings-avatar-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }

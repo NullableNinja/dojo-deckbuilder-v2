@@ -3,7 +3,17 @@
 import { EDITIONS, EDITION_IDS, editionName, saveEdition, useEdition } from "./editions";
 import { CardStyleSettings } from "./card-style-settings";
 import { ProfileSave } from "./profile-save";
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from "react";
+
+type SettingsTab = "you" | "look" | "play" | "save";
+const SETTINGS_TABS: { id: SettingsTab; label: string; hint: string }[] = [
+  { id: "you", label: "You", hint: "Name, avatar, record" },
+  { id: "look", label: "Look", hint: "Cards, colour, light" },
+  { id: "play", label: "Play", hint: "Printing, motion, sound" },
+  { id: "save", label: "Your save", hint: "Back up and move" },
+];
+const TAB_KEY = "dojo-deckbuilder-v2:paper-fu-settings-tab";
+const readTab = (): SettingsTab => { try { const saved = window.sessionStorage.getItem(TAB_KEY); return SETTINGS_TABS.some((entry) => entry.id === saved) ? saved as SettingsTab : "you"; } catch { return "you"; } };
 import { AVATAR_IMAGES } from "./avatar-catalog";
 import { economy, walletOf } from "./career";
 import { CareerRecord } from "./career-record";
@@ -48,6 +58,17 @@ function SettingChoice({ label, detail, selected, onClick }: { label: string; de
 export default function SettingsPage({ theme, accent, displayName, avatar, presentationPreferences, onToggleTheme, onAccentChange, onNameChange, onAvatarChange, onPresentationPreferencesChange, onToast, saveCode }: SettingsPageProps) {
   const edition = useEdition();
   const [savedNotice, setSavedNotice] = useState("Profile loaded from this browser.");
+  // One tab at a time instead of eight sections in a row; a #save link opens on "Your save". Remembered for the visit.
+  const [tab, setTab] = useState<SettingsTab>(() => saveCode ? "save" : readTab());
+  const chooseTab = (next: SettingsTab) => { setTab(next); try { window.sessionStorage.setItem(TAB_KEY, next); } catch { /* storage blocked */ } };
+  const moveTab = (event: ReactKeyboardEvent<HTMLButtonElement>, current: SettingsTab) => {
+    const at = SETTINGS_TABS.findIndex((entry) => entry.id === current);
+    const next = event.key === "ArrowRight" ? (at + 1) % SETTINGS_TABS.length : event.key === "ArrowLeft" ? (at - 1 + SETTINGS_TABS.length) % SETTINGS_TABS.length : event.key === "Home" ? 0 : event.key === "End" ? SETTINGS_TABS.length - 1 : -1;
+    if (next < 0) return;
+    event.preventDefault();
+    chooseTab(SETTINGS_TABS[next].id);
+    document.getElementById(`settings-tab-${SETTINGS_TABS[next].id}`)?.focus();
+  };
   const selectedAccent = useMemo(() => ACCENT_OPTIONS.find((option) => option.id === accent) ?? ACCENT_OPTIONS[0], [accent]);
 
   useEffect(() => setSavedNotice("Saved locally · this dojo remembers"), [presentationPreferences]);
@@ -78,59 +99,61 @@ export default function SettingsPage({ theme, accent, displayName, avatar, prese
       <div className="settings-hero-art" aria-hidden="true"><span className="settings-form-number">FORM 00·YOU</span><strong>STYLE<br />AUTHORITY</strong><b>APPROVED</b><i /></div>
     </header>
 
-    <section className="settings-section paper-stack" aria-labelledby="profile-settings-title">
-      <div className="settings-section-heading"><div><span className="eyebrow">00 / Agent identity</span><h2 id="profile-settings-title">File your field agent</h2><p>Give the dojo a name to use sparingly in welcomes, receipts, and the occasional official side-eye. Pick a face while you are here.</p></div><div className="settings-profile-badge"><img src={AVATAR_IMAGES[avatar]} alt="" /><span><small>Current agent</small><strong>{displayName || "Paper-Fu Agent"}</strong></span></div></div>
-      <label className="settings-name-field"><span>Display name</span><input value={displayName} maxLength={36} onChange={(event) => onNameChange(event.target.value)} placeholder="Paper-Fu Agent" /><small>Stored locally. The Department cannot send you a newsletter because it does not know how.</small></label>
-      <div className="settings-avatar-grid" role="radiogroup" aria-label="Choose your Paper-Fu avatar">{AVATAR_OPTIONS.map((option) => <button key={option.id} type="button" className={`settings-avatar-choice${avatar === option.id ? " is-selected" : ""}`} role="radio" aria-checked={avatar === option.id} onClick={() => onAvatarChange(option.id)}><img src={AVATAR_IMAGES[option.id]} alt="" /><span><strong>{option.label}</strong><small>{option.quip}</small></span>{avatar === option.id && <b aria-hidden="true">✓</b>}</button>)}</div>
-    </section>
-
-    <section className="settings-section paper-stack" aria-labelledby="edition-title">
-      <div className="settings-section-heading"><div><span className="eyebrow">Game / Edition</span><h2 id="edition-title">Choose your printing</h2><p>Your new matches use this printing. The Daily Bout, the weekly Incident, Kata Problems and Orientation always use the First Printing, so everyone plays the same table.</p></div></div>
-      <div className="settings-choice-grid">{EDITION_IDS.map((id) => <SettingChoice key={id} label={editionName(id)} detail={EDITIONS[id].blurb} selected={edition === id} onClick={() => { if (edition !== id) { saveEdition(id); onToast({ kind: "stamp", eyebrow: "Game edition", title: `${EDITIONS[id].name} filed`, message: "New matches use this printing.", duration: 2800 }); } }} />)}</div>
-    </section>
-
-    <CardStyleSettings onToast={onToast} />
-    <section className="settings-section paper-stack" aria-labelledby="accent-title">
-      <div className="settings-section-heading"><div><span className="eyebrow">01 / House colors</span><h2 id="accent-title">Pick your accent</h2><p>The accent travels through buttons, stamps, route transitions, progress marks, and the little moments that say “this is yours.” Severity colors still keep their meaning where the interface needs them to.</p></div><div className="settings-current-swatch" style={{ "--settings-swatch": ACCENT_HEX[accent] } as CSSProperties}><i aria-hidden="true" /><span>Current filing<strong>{selectedAccent.label}</strong></span></div></div>
-      <div className="accent-grid" role="radiogroup" aria-label="Website accent color">
-        {ACCENT_OPTIONS.map((option) => <button key={option.id} type="button" className={`accent-choice accent-choice--${option.id}${accent === option.id ? " is-selected" : ""}`} role="radio" aria-checked={accent === option.id} onClick={() => chooseAccent(option.id)}><span className="accent-choice-swatch" aria-hidden="true" /><span className="accent-choice-copy"><strong>{option.label}</strong><small>{option.shortLabel}</small><em>{option.description}</em></span>{accent === option.id && <b className="accent-choice-mark" aria-hidden="true">✓</b>}</button>)}
-      </div>
-      <div className="settings-accent-preview"><div><span className="settings-preview-label">Live preview</span><strong>Stamp your own filing</strong><p>The selected accent shows up here immediately, in both lighting conditions.</p></div><div className="settings-preview-actions"><button type="button" className="button primary" onClick={() => onToast({ kind: "stamp", eyebrow: "Accent preview", title: `${selectedAccent.label} is on the case`, message: "The color has been authorized across the website.", duration: 3200 })}>Test accent</button><span className="settings-preview-stamp">{selectedAccent.shortLabel}</span></div></div>
-    </section>
-
-    <div className="settings-columns">
-      <section className="settings-section paper-stack" aria-labelledby="lighting-title">
-        <div className="settings-section-heading"><div><span className="eyebrow">02 / Lighting department</span><h2 id="lighting-title">Choose the dojo hour</h2><p>Light and dark are both first-class Paper-Fu tables. Pick the one that makes your paperwork look most dangerous.</p></div></div>
+    <div className="settings-tabs" role="tablist" aria-label="Settings">{SETTINGS_TABS.map((entry) => <button key={entry.id} type="button" role="tab" id={`settings-tab-${entry.id}`} aria-selected={tab === entry.id} aria-controls={`settings-panel-${entry.id}`} tabIndex={tab === entry.id ? 0 : -1} className={tab === entry.id ? "is-on" : ""} onClick={() => chooseTab(entry.id)} onKeyDown={(event) => moveTab(event, entry.id)}><b>{entry.label}</b><small>{entry.hint}</small></button>)}</div>
+    <div className="settings-panel" role="tabpanel" id={`settings-panel-${tab}`} aria-labelledby={`settings-tab-${tab}`}>
+    {tab === "you" && <>
+      <section className="settings-section paper-stack" aria-labelledby="profile-settings-title">
+        <div className="settings-section-heading"><div><span className="eyebrow">Agent identity</span><h2 id="profile-settings-title">File your field agent</h2><p>Give the dojo a name to use sparingly in welcomes, receipts, and the occasional official side-eye. Pick a face while you are here.</p></div><div className="settings-profile-badge"><img src={AVATAR_IMAGES[avatar]} alt="" /><span><small>Current agent</small><strong>{displayName || "Paper-Fu Agent"}</strong></span></div></div>
+        <label className="settings-name-field"><span>Display name</span><input value={displayName} maxLength={36} onChange={(event) => onNameChange(event.target.value)} placeholder="Paper-Fu Agent" /><small>Stored locally. The Department cannot send you a newsletter because it does not know how.</small></label>
+        <div className="settings-avatar-grid" role="radiogroup" aria-label="Choose your Paper-Fu avatar">{AVATAR_OPTIONS.map((option) => <button key={option.id} type="button" className={`settings-avatar-choice${avatar === option.id ? " is-selected" : ""}`} role="radio" aria-checked={avatar === option.id} onClick={() => onAvatarChange(option.id)}><img src={AVATAR_IMAGES[option.id]} alt="" /><span><strong>{option.label}</strong><small>{option.quip}</small></span>{avatar === option.id && <b aria-hidden="true">✓</b>}</button>)}</div>
+      </section>
+      <section className="settings-profile paper-stack" aria-labelledby="profile-title"><div><span className="eyebrow">Personal record</span><h2 id="profile-title">Your Paper-Fu profile</h2><p>Your record stays in this browser. No account. No backend. No committee minutes.</p></div><div className="settings-profile-stats settings-record">
+        <button type="button" onClick={() => navigate({ page: "rules" })}><strong>{record.certifiedChapters}<small> / {RULE_CHAPTERS.length}</small></strong><span>rule chapters certified</span><i aria-hidden="true">→</i></button>
+        <button type="button" onClick={() => navigate({ page: "cards" })}><strong>{record.binderCards}</strong><span>cards in the Dojo Binder</span><i aria-hidden="true">→</i></button>
+        <button type="button" onClick={() => navigate({ page: "search" })}><strong>{record.recentSearches}</strong><span>searches on file</span><i aria-hidden="true">→</i></button>
+        {career.state && career.status !== "unavailable" ? <button type="button" onClick={() => navigate({ page: "cards" })}><strong>{economy.levelFor(career.state.merit)}<small> CL · {walletOf(career.state).tickets} tickets</small></strong><span>Clearance Level · {career.state.merit.toLocaleString()} Merit</span><i aria-hidden="true">→</i></button> : <div><strong>OPEN</strong><span>Dojo: the full catalog is on loan</span></div>}
+      </div></section>
+    </>}
+    {tab === "look" && <>
+      <CardStyleSettings onToast={onToast} />
+      <section className="settings-section paper-stack" aria-labelledby="accent-title">
+        <div className="settings-section-heading"><div><span className="eyebrow">House colors</span><h2 id="accent-title">Pick your accent</h2><p>The accent travels through buttons, stamps, route transitions, progress marks, and the little moments that say “this is yours.” Severity colors still keep their meaning where the interface needs them to.</p></div><div className="settings-current-swatch" style={{ "--settings-swatch": ACCENT_HEX[accent] } as CSSProperties}><i aria-hidden="true" /><span>Current filing<strong>{selectedAccent.label}</strong></span></div></div>
+        <div className="accent-grid" role="radiogroup" aria-label="Website accent color">
+          {ACCENT_OPTIONS.map((option) => <button key={option.id} type="button" className={`accent-choice accent-choice--${option.id}${accent === option.id ? " is-selected" : ""}`} role="radio" aria-checked={accent === option.id} onClick={() => chooseAccent(option.id)}><span className="accent-choice-swatch" aria-hidden="true" /><span className="accent-choice-copy"><strong>{option.label}</strong><small>{option.shortLabel}</small><em>{option.description}</em></span>{accent === option.id && <b className="accent-choice-mark" aria-hidden="true">✓</b>}</button>)}
+        </div>
+        <div className="settings-accent-preview"><div><span className="settings-preview-label">Live preview</span><strong>Stamp your own filing</strong><p>The selected accent shows up here immediately, in both lighting conditions.</p></div><div className="settings-preview-actions"><button type="button" className="button primary" onClick={() => onToast({ kind: "stamp", eyebrow: "Accent preview", title: `${selectedAccent.label} is on the case`, message: "The color has been authorized across the website.", duration: 3200 })}>Test accent</button><span className="settings-preview-stamp">{selectedAccent.shortLabel}</span></div></div>
+      </section>
+        <section className="settings-section paper-stack" aria-labelledby="lighting-title">
+        <div className="settings-section-heading"><div><span className="eyebrow">Lighting department</span><h2 id="lighting-title">Choose the dojo hour</h2><p>Light and dark are both first-class Paper-Fu tables. Pick the one that makes your paperwork look most dangerous.</p></div></div>
         <div className="settings-choice-grid settings-choice-grid--theme"><SettingChoice label="Daylight dojo" detail="Paper, pigment, open play" selected={theme === "light"} onClick={() => theme !== "light" && onToggleTheme()} /><SettingChoice label="After-hours dojo" detail="Ink, brass, quiet focus" selected={theme === "dark"} onClick={() => theme !== "dark" && onToggleTheme()} /></div>
       </section>
-
-      <section className="settings-section paper-stack" aria-labelledby="motion-title">
-        <div className="settings-section-heading"><div><span className="eyebrow">03 / Motion protocol</span><h2 id="motion-title">Control the theatrics</h2><p>Keep the meaning, turn down the spectacle. This setting affects the shared interaction language.</p></div></div>
+      <div className="settings-profile-actions"><button type="button" className="button ghost" onClick={resetPreferences}>Restore style defaults</button></div>
+    </>}
+    {tab === "play" && <>
+      <section className="settings-section paper-stack" aria-labelledby="edition-title">
+        <div className="settings-section-heading"><div><span className="eyebrow">Edition</span><h2 id="edition-title">Choose your printing</h2><p>Your new matches use this printing. The Daily Bout, the weekly Incident, Kata Problems and Orientation always use the First Printing, so everyone plays the same table.</p></div></div>
+        <div className="settings-choice-grid">{EDITION_IDS.map((id) => <SettingChoice key={id} label={editionName(id)} detail={EDITIONS[id].blurb} selected={edition === id} onClick={() => { if (edition !== id) { saveEdition(id); onToast({ kind: "stamp", eyebrow: "Game edition", title: `${EDITIONS[id].name} filed`, message: "New matches use this printing.", duration: 2800 }); } }} />)}</div>
+      </section>
+        <section className="settings-section paper-stack" aria-labelledby="motion-title">
+        <div className="settings-section-heading"><div><span className="eyebrow">Motion protocol</span><h2 id="motion-title">Control the theatrics</h2><p>Keep the meaning, turn down the spectacle. This setting affects the shared interaction language.</p></div></div>
         <div className="settings-choice-grid"><SettingChoice label="Full HIYAH!" detail="Shake, burst, and cannon" selected={!presentationPreferences.reducedMotion} onClick={() => onPresentationPreferencesChange({ reducedMotion: false })} /><SettingChoice label="Quiet technique" detail="No motion theatrics" selected={presentationPreferences.reducedMotion} onClick={() => onPresentationPreferencesChange({ reducedMotion: true })} /></div>
       </section>
+      <SoundSettings />
+      <section className="settings-section paper-stack" aria-labelledby="rhythm-title">
+        <div className="settings-section-heading"><div><span className="eyebrow">Interface rhythm</span><h2 id="rhythm-title">Tune the tempo</h2><p>These preferences travel with your profile so the website keeps the same rhythm wherever you go.</p></div></div>
+        <div className="settings-control-grid">
+          <label className="settings-control"><span>Paper density</span><select value={presentationPreferences.density} onChange={(event) => onPresentationPreferencesChange({ density: event.target.value as PresentationPreferences["density"] })}><option value="roomy">Roomy paper</option><option value="tight">Tight filing</option></select><small>How much breathing room the interface keeps between papers.</small></label>
+          <label className="settings-control"><span>Default toast duration</span><select value={presentationPreferences.toastDuration} onChange={(event) => onPresentationPreferencesChange({ toastDuration: event.target.value as PresentationPreferences["toastDuration"] })}><option value="1800">Quick · 1.8 seconds</option><option value="4200">Standard · 4.2 seconds</option><option value="9000">Long · 9 seconds</option></select><small>Hover or focus pauses the timer. Preview notices may use a custom length.</small></label>
+          <label className="settings-control"><span>Impact intensity</span><select value={presentationPreferences.effectIntensity} onChange={(event) => onPresentationPreferencesChange({ effectIntensity: event.target.value as PresentationPreferences["effectIntensity"] })}><option value="quiet">Quiet tap</option><option value="standard">Standard hit</option><option value="high">HIYAH! maximum</option></select><small>Controls the volume of shared interface motion.</small></label>
+          <label className="settings-control"><span>Display typeface</span><select value={presentationPreferences.displayFace} onChange={(event) => onPresentationPreferencesChange({ displayFace: event.target.value as PresentationPreferences["displayFace"] })}><option value="classic">Paper-Fu · Lilita One</option><option value="condensed">Condensed · Barlow</option></select><small>Compare the two heading styles across the public website.</small></label>
+        </div>
+      </section>
+    </>}
+    {tab === "save" && <>
+      <ProfileSave onToast={onToast} initialCode={saveCode} />
+      <CareerRecord onToast={onToast} />
+    </>}
     </div>
-
-    <SoundSettings />
-
-    <section className="settings-section paper-stack" aria-labelledby="rhythm-title">
-      <div className="settings-section-heading"><div><span className="eyebrow">04 / Interface rhythm</span><h2 id="rhythm-title">Tune the tempo</h2><p>These preferences travel with your profile so the website keeps the same rhythm wherever you go.</p></div></div>
-      <div className="settings-control-grid">
-        <label className="settings-control"><span>Paper density</span><select value={presentationPreferences.density} onChange={(event) => onPresentationPreferencesChange({ density: event.target.value as PresentationPreferences["density"] })}><option value="roomy">Roomy paper</option><option value="tight">Tight filing</option></select><small>How much breathing room the interface keeps between papers.</small></label>
-        <label className="settings-control"><span>Default toast duration</span><select value={presentationPreferences.toastDuration} onChange={(event) => onPresentationPreferencesChange({ toastDuration: event.target.value as PresentationPreferences["toastDuration"] })}><option value="1800">Quick · 1.8 seconds</option><option value="4200">Standard · 4.2 seconds</option><option value="9000">Long · 9 seconds</option></select><small>Hover or focus pauses the timer. Preview notices may use a custom length.</small></label>
-        <label className="settings-control"><span>Impact intensity</span><select value={presentationPreferences.effectIntensity} onChange={(event) => onPresentationPreferencesChange({ effectIntensity: event.target.value as PresentationPreferences["effectIntensity"] })}><option value="quiet">Quiet tap</option><option value="standard">Standard hit</option><option value="high">HIYAH! maximum</option></select><small>Controls the volume of shared interface motion.</small></label>
-        <label className="settings-control"><span>Display typeface</span><select value={presentationPreferences.displayFace} onChange={(event) => onPresentationPreferencesChange({ displayFace: event.target.value as PresentationPreferences["displayFace"] })}><option value="classic">Paper-Fu · Lilita One</option><option value="condensed">Condensed · Barlow</option></select><small>Compare the two heading styles across the public website.</small></label>
-      </div>
-    </section>
-
-    <section className="settings-profile paper-stack" aria-labelledby="profile-title"><div><span className="eyebrow">05 / Personal record</span><h2 id="profile-title">Your Paper-Fu profile</h2><p>Your record stays in this browser. No account. No backend. No committee minutes.</p></div><div className="settings-profile-stats settings-record">
-      <button type="button" onClick={() => navigate({ page: "rules" })}><strong>{record.certifiedChapters}<small> / {RULE_CHAPTERS.length}</small></strong><span>rule chapters certified</span><i aria-hidden="true">→</i></button>
-      <button type="button" onClick={() => navigate({ page: "cards" })}><strong>{record.binderCards}</strong><span>cards in the Dojo Binder</span><i aria-hidden="true">→</i></button>
-      <button type="button" onClick={() => navigate({ page: "search" })}><strong>{record.recentSearches}</strong><span>searches on file</span><i aria-hidden="true">→</i></button>
-      {career.state && career.status !== "unavailable" ? <button type="button" onClick={() => navigate({ page: "cards" })}><strong>{economy.levelFor(career.state.merit)}<small> CL · {walletOf(career.state).tickets} tickets</small></strong><span>Clearance Level · {career.state.merit.toLocaleString()} Merit</span><i aria-hidden="true">→</i></button> : <div><strong>OPEN</strong><span>Dojo: the full catalog is on loan</span></div>}
-    </div><div className="settings-profile-actions"><button type="button" className="button ghost" onClick={resetPreferences}>Restore style defaults</button></div></section>
-
-    <ProfileSave onToast={onToast} initialCode={saveCode} />
-    <CareerRecord onToast={onToast} />
   </main>;
 }
 
