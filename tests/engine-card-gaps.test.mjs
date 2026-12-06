@@ -31,9 +31,10 @@ const twoHandSlotArmor = liveCard((card) => card.subtype === "Defense Equipment"
 const chestArmor = liveCard((card) => card.subtype === "Defense Equipment" && card.stats.Slot === "Chest");
 const oneHandedWeapon = liveCard((card) => card.subtype === "Weapon" && card.stats.Hands === "1");
 const twoHandedWeapon = liveCard((card) => card.subtype === "Weapon" && card.stats.Hands === "2");
-// "When your Defense card Blocks: gain 1 Barrier", any zone, no limit.
-const blockBarrierArmor = liveCard((card) => card.subtype === "Defense Equipment" && card.zone === "Any" && programOf(card).some((op) => op.trigger === "onBlock" && !op.limit
-  && (op.conditions ?? []).some((condition) => condition.kind === "strikeRole" && condition.value === "defender")
+// "When your Defense card Blocks: gain 1 Barrier", with no other condition and no limit (the Armor's own zones do not
+// gate its Block abilities).
+const blockBarrierArmor = liveCard((card) => card.subtype === "Defense Equipment" && programOf(card).some((op) => op.trigger === "onBlock" && !op.limit
+  && (op.conditions ?? []).length === 1 && op.conditions[0].kind === "strikeRole" && op.conditions[0].value === "defender"
   && [].concat(op.then ?? []).some((child) => child.action === "applyStatus" && child.target === "self" && child.status === "Barrier")));
 const highJab = starter("Attack", "High");
 const anyGuard = starter("Defense", "Any");

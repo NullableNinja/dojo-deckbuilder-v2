@@ -2,11 +2,16 @@
 // hand and 4 on top of its deck (the card-trials stacking); both seats are the Master bot, so a card is played only
 // when the bot values it. Each seed is played with four fighter pairings (two fighter pairs, each in both seats) so a
 // fighter's seat advantage cancels. The seat-0 win rate per family is compared with an unstacked baseline on the same games.
-// Usage: node redesign/shared-effects/balance-probe.mjs [--seeds=3,11,29,41]
+// Usage: node redesign/shared-effects/balance-probe.mjs [--seeds=3,11,29,41] [--durability]
+// The default game has no item wear and charges permanent prices (balance-probe.json); --durability plays every match
+// under the Durability house rule instead, with wear and Wear prices (balance-probe-durability.json).
 //
 // --lifetime instead measures how long Weapons and Armor last when they never break (the Durability house rule off)
 // and writes lifetime-model.json, the table the permanent prices are derived from (lifetime.mjs, ruling R45):
-// node redesign/shared-effects/balance-probe.mjs --lifetime [--matches=400]
+// node redesign/shared-effects/balance-probe.mjs --lifetime [--matches=10000]
+// 10000 matches, because permanent prices make every-zone Armor a rare buy: at 400 matches its rate moved by a whole
+// Focus between runs (3.5 to 4.5 per point). At 10000 the Weapon and one- and two-zone rates have a standard error of
+// about 0.05 Focus; every-zone Armor, bought least, stays the noisiest (about 0.3).
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {loadGameData} from '../../engine/rules-loader.mjs';
@@ -34,10 +39,13 @@ function playOut(game,steps=STEPS){
 }
 
 function cardProbe(){
+const durability=process.argv.includes('--durability'),table={houseRules:durability?['durability']:[]};
+/** The price the table charges for a card: the one its house rules name, else the printed (permanent) price. */
+const charged=c=>table.houseRules.reduce((cost,rule)=>c.costByHouseRule?.[rule]??cost,c.cost);
 const pairings=[[0,1],[1,0],[2,3],[3,2]],games=seeds.flatMap(seed=>pairings.map(pair=>({seed,pair})));
 const rewritten=read('./cards.json').filter(c=>!c.starterCopies&&c.subtype!=='Junk');
 function play({seed,pair},card){
- const game=new SecondPrintingGame(data,{seed,characters:[fighters[pair[0]],fighters[pair[1]]]});
+ const game=new SecondPrintingGame(data,{seed,characters:[fighters[pair[0]],fighters[pair[1]]],table});
  if(card){const p=game.players[0];for(let i=0;i<4;i++)p.hand.push(game.cardInstance(card));for(let i=0;i<4;i++)p.deck.push(game.cardInstance(card));}
  return playOut(game);
 }
@@ -46,15 +54,15 @@ const baseline=games.map(g=>play(g,null));
 const byFamily={},perCard=[];
 for(const c of rewritten){
  const card=data.byId.get(c.catalogId);if(!card)continue;
- const wins=games.map(g=>play(g,card));perCard.push({catalogId:c.catalogId,subtype:c.subtype,cost:c.cost,seat0WinRate:rate(wins),unfinished:wins.filter(w=>w===null).length});
+ const wins=games.map(g=>play(g,card));perCard.push({catalogId:c.catalogId,subtype:c.subtype,cost:charged(c),seat0WinRate:rate(wins),unfinished:wins.filter(w=>w===null).length});
  (byFamily[c.subtype]??=[]).push(...wins);
 }
 const families=Object.fromEntries(Object.entries(byFamily).map(([k,v])=>[k,{cards:perCard.filter(c=>c.subtype===k).length,matches:v.length,seat0WinRate:rate(v),averageCost:+(perCard.filter(c=>c.subtype===k).reduce((n,c)=>n+c.cost,0)/perCard.filter(c=>c.subtype===k).length).toFixed(2)}]));
-const report={method:'4 copies in hand + 4 on deck for seat 0; Master bot both seats; each seed played with fighters 1v2, 2v1, 3v4 and 4v3; same games as the unstacked baseline. Stacking eight copies also dilutes the deck, which penalises families that do not deal damage, so compare cards within a family (by cost) more than families with each other. A coarse probe, not balance certification.',seeds,pairings,baseline:{matches:baseline.length,seat0WinRate:rate(baseline)},families,perCard};
+const report={method:'4 copies in hand + 4 on deck for seat 0; Master bot both seats; each seed played with fighters 1v2, 2v1, 3v4 and 4v3; same games as the unstacked baseline. Stacking eight copies also dilutes the deck, which penalises families that do not deal damage, so compare cards within a family (by cost) more than families with each other. A coarse probe, not balance certification.',houseRules:table.houseRules,seeds,pairings,baseline:{matches:baseline.length,seat0WinRate:rate(baseline)},families,perCard};
 const byCost={};for(const c of perCard){const k=c.subtype+' cost '+c.cost;(byCost[k]??=[]).push(c.seat0WinRate);}
 report.familyByCost=Object.fromEntries(Object.entries(byCost).sort().map(([k,v])=>[k,{cards:v.length,meanSeat0WinRate:+(v.reduce((n,x)=>n+x,0)/v.length).toFixed(3)}]));
-fs.writeFileSync(new URL('./balance-probe.json',import.meta.url),JSON.stringify(report,null,2)+'\n');
-console.log(JSON.stringify({seeds,baseline:report.baseline,families,familyByCost:report.familyByCost}));
+fs.writeFileSync(new URL(durability?'./balance-probe-durability.json':'./balance-probe.json',import.meta.url),JSON.stringify(report,null,2)+'\n');
+console.log(JSON.stringify({houseRules:table.houseRules,seeds,baseline:report.baseline,families,familyByCost:report.familyByCost}));
 }
 
 // ---------- --lifetime ----------
@@ -79,7 +87,7 @@ class UseTallyGame extends SecondPrintingGame{
 }
 
 function lifetimeProbe(){
- const matches=Number(process.argv.find(a=>a.startsWith('--matches='))?.slice(10)??400);
+ const matches=Number(process.argv.find(a=>a.startsWith('--matches='))?.slice(10)??10000);
  const n=fighters.length,histograms=Object.fromEntries(COVERAGES.map(c=>[c,[]])),rounds=[];
  for(let seed=1;seed<=matches;seed++){
   const game=new UseTallyGame(data,{seed,characters:[fighters[seed%n],fighters[(seed*7+3)%n]]});

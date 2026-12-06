@@ -62,7 +62,7 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "An accordion folder expands its visibly empty front pocket into a protective ivory pleat while a separate crumpled sheet feeds a side slot.",
-      "counterplay": "Flimsy; Barrier absorbs strike damage only and expires at your next-turn Hide.",
+      "counterplay": "With Durability, Flimsy breaks quickly; Barrier absorbs strike damage only and expires at your next-turn Hide.",
       "decision": "The empty compartment expands most convincingly: Mid Armor DEF 1 and a Barrier filed at the start of every Yell.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "At the start of your Yell gain 1 Barrier for their turn.",
@@ -2171,8 +2171,8 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A red badge reel swings a padded blank badge toward a target; its transparent sleeve holds one blue guard sheet as collateral above separate return and discard trays. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "The prepared Power is used by your first Attack and expires at Hide.",
-      "decision": "Your security deposit is on a retractable cord: each turn it snaps back for +2 on the next Attack.",
+      "counterplay": "The prepared Power is used by your first Attack and expires at Hide; Focus Value 0.",
+      "decision": "Your security deposit is on a retractable cord: each turn it snaps back for +2 on the next Attack. The deposit is all it costs: it brings no Focus when you equip it.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Each turn, your first Attack gets +1 (Weapon) and +2 first-strike Power.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -4638,15 +4638,15 @@
       ],
       "printedPowerLabel": null,
       "basePrintedPower": null,
-      "triggerLabel": "WHILE EQUIPPED / START OF YELL",
+      "triggerLabel": "WHILE EQUIPPED / ON EQUIP",
       "limitLabel": "NO LIMIT",
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A huge dragon-headed gavel is held at two grip points above a meeting-paper stack while two plain brass Focus tokens sit in its payment saucer; a tiny clock leans under the weight. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "It occupies both Hands; the prepared Power expires at Hide.",
-      "decision": "The motion carries, and so does the desk: +2 on every Attack and +1 more prepared each turn.",
+      "counterplay": "It occupies both Hands; the extra +1 comes once, when equipped, and expires at Hide; Focus Value 0.",
+      "decision": "The motion carries, and so does the desk: +2 on every Attack, and the gavel comes down with +1 more on the next Attack after you equip it. Board approval takes a while: it brings no Focus when you equip it.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Each turn your first Attack gets +2 (Weapon) and +1 first-strike Power.",
+      "example": "Equip it, then Attack: +2 (Weapon) and +1 first-strike Power; every later Attack gets +2.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -4665,7 +4665,7 @@
         },
         {
           "id": "shared-ability-1",
-          "trigger": "onInitiate",
+          "trigger": "onEquip",
           "action": "conditional",
           "target": "self",
           "then": [
@@ -5396,7 +5396,7 @@
       "statRail": [
         {
           "label": "ATK BONUS",
-          "value": "+2",
+          "value": "+1",
           "role": "power"
         },
         {
@@ -5419,10 +5419,10 @@
         "ILL-FORM"
       ],
       "artBrief": "Two approved paper hands carry an unwieldy bench plank after a successful counter motion; one small teal seat cushion unfolds into a protective tab behind it. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "It occupies both Hands; the crease needs existing Wet Floor.",
-      "decision": "It takes a while to get moving, so does the furniture: +2 on every Attack, and a crease on a slipping opponent.",
+      "counterplay": "It occupies both Hands; it needs existing Wet Floor; the +1 expires at Hide.",
+      "decision": "It takes a while to get moving, so does the furniture: +1 on every Attack, and a slipping opponent gets creased while the bench builds momentum for your next Attack.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Hit an opponent on a Wet Floor: give 1 Crumpled.",
+      "example": "Hit an opponent on a Wet Floor: give 1 Crumpled; your next Attack this turn gets +1 first-strike Power.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -5432,7 +5432,7 @@
           "target": "self",
           "options": {
             "handler": "paperfu.weaponContribution",
-            "amount": 2,
+            "amount": 1,
             "component": "WeaponATK",
             "scope": "whileEquipped",
             "positiveContributionQualifiesForWear": true,
@@ -5459,6 +5459,12 @@
               "target": "opponent",
               "amount": 1,
               "status": "Crumpled"
+            },
+            {
+              "action": "modifyAttackPower",
+              "target": "self",
+              "amount": 1,
+              "duration": "nextAttackThisTurnFirstStrike"
             }
           ]
         }
@@ -5763,10 +5769,10 @@
         "ILL-ALICE"
       ],
       "artBrief": "Alice wears a bubble-wrap gi as two pale protective bubbles unfold from one popped pocket while a spare form drops into discard. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "Flimsy; Barrier absorbs strike damage only.",
-      "decision": "Every pop is a tiny resignation letter: Armor DEF 1 in every zone, and a Block pops up a Barrier.",
+      "counterplay": "With Durability, Flimsy breaks quickly; Low strikes get past it; the Barrier needs a Mid Block and absorbs strike damage only.",
+      "decision": "Every pop is a tiny resignation letter: High and Mid Armor DEF 1 across the wrapped chest, and a Mid Block pops up a Barrier.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Block in any zone to gain 1 Barrier against the next strike.",
+      "example": "Block a Mid strike to gain 1 Barrier against the next strike.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -5778,7 +5784,8 @@
             "handler": "paperfu.armorContribution",
             "amount": 1,
             "zones": [
-              "Any"
+              "High",
+              "Mid"
             ],
             "scope": "whileEquipped",
             "component": "matchingArmorDEF",
@@ -5793,6 +5800,10 @@
             {
               "kind": "strikeRole",
               "value": "defender"
+            },
+            {
+              "kind": "attackZone",
+              "value": "Mid"
             }
           ],
           "action": "conditional",
@@ -5869,8 +5880,8 @@
         "ILL-FORM"
       ],
       "artBrief": "Anonymous paper hands hold a small round buckler whose rim opens a narrow line through two cardboard armor layers toward a waiting red reply form. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "Paper Cut is capped at 2.",
-      "decision": "Small enough to leave room for a pointed reply: sturdy Armor DEF 1 in every zone, and a Block cuts the attacker.",
+      "counterplay": "Low strikes get past it; Paper Cut is capped at 2.",
+      "decision": "Small enough to leave room for a pointed reply: sturdy High and Mid Armor DEF 1, and a Block cuts the attacker.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Block with a Defense card to give the attacker 1 Paper Cut.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -5884,7 +5895,8 @@
             "handler": "paperfu.armorContribution",
             "amount": 1,
             "zones": [
-              "Any"
+              "High",
+              "Mid"
             ],
             "scope": "whileEquipped",
             "component": "matchingArmorDEF",
@@ -6516,8 +6528,8 @@
         "ILL-FORM"
       ],
       "artBrief": "A one-Hand clipboard wall sends a single blank form back through a signature slot as the buyer's next clean form waits behind a closed flap.",
-      "counterplay": "Stapled can be removed by discarding a card.",
-      "decision": "The receipt requires a receipt: Armor DEF 1 everywhere, and a Block staples the attacker to that lane pending paperwork.",
+      "counterplay": "High strikes get past it; Stapled can be removed by discarding a card.",
+      "decision": "The receipt requires a receipt: Mid and Low Armor DEF 1, waist-high in filing boxes, and a Block staples the attacker to that lane pending paperwork.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Block a Low strike with a Defense card to give Stapled recording Low.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -6531,7 +6543,8 @@
             "handler": "paperfu.armorContribution",
             "amount": 1,
             "zones": [
-              "Any"
+              "Mid",
+              "Low"
             ],
             "scope": "whileEquipped",
             "component": "matchingArmorDEF",
@@ -7264,8 +7277,8 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A capped letter opener lifts a clear sleeve from an unopened attack envelope; a blue Defense form slides below a deck as a fresh blank sheet rises. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "It removes your Laminate only, before your first Attack declaration.",
-      "decision": "The cap goes on and the demonstration goes quiet: at the start of your Yell, peel off your Laminate before you declare.",
+      "counterplay": "It removes your Laminate only, before your first Attack declaration; Focus Value 0.",
+      "decision": "The cap goes on and the demonstration goes quiet: at the start of your Yell, peel off your Laminate before you declare. A long-term investment: it brings no Focus when you equip it.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Laminated by their Defense, start your Yell without the −2 first-strike penalty.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -8081,8 +8094,8 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A cardboard chestplate peels away as one complete shipping patch and folds into two pale protective tabs; its empty chest straps are plainly visible. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "Flimsy quality breaks quickly; only Mid strikes.",
-      "decision": "Two-ply confidence, one-ply future: Mid Armor DEF 2 that wears out fast.",
+      "counterplay": "Only Mid strikes; with Durability, Flimsy breaks quickly.",
+      "decision": "Two-ply confidence, one-ply future: Mid Armor DEF 2 that, with Durability, wears out fast.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Equipped, Mid strikes against you meet +2 Armor DEF.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -8167,10 +8180,10 @@
         "ILL-BOB"
       ],
       "artBrief": "Bob leans behind a deliberately flat cardboard silhouette while one blue guard sheet remains visible in his real paper hand; the silhouette takes the practice impact. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "Flimsy; the draw is limited once per turn.",
-      "decision": "The defense is supported by a very flat witness: Armor DEF 1 everywhere, and a Block brings a card.",
+      "counterplay": "With Durability, Flimsy breaks quickly; Low strikes get past it; the draw needs a High Block and is limited once per turn.",
+      "decision": "The defense is supported by a very flat witness: High and Mid Armor DEF 1, and a Block to its printed face (High) brings a card.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Block in any zone to draw 1.",
+      "example": "Block a High strike to draw 1.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -8182,7 +8195,8 @@
             "handler": "paperfu.armorContribution",
             "amount": 1,
             "zones": [
-              "Any"
+              "High",
+              "Mid"
             ],
             "scope": "whileEquipped",
             "component": "matchingArmorDEF",
@@ -8197,6 +8211,10 @@
             {
               "kind": "strikeRole",
               "value": "defender"
+            },
+            {
+              "kind": "attackZone",
+              "value": "High"
             }
           ],
           "limit": {
@@ -9522,10 +9540,10 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "An unplugged charging cable used as a rope dart drags a damp mop ribbon across the lower practice lane. Show a plainly disconnected plug and a water sheen, with no sparks. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "It occupies both Hands; only Low Hits.",
-      "decision": "Unplug the charger or lose your footing: Low Hits wrap the ankle and spill the floor.",
+      "counterplay": "It occupies both Hands; only Low Hits; Stapled can be removed by discarding a card.",
+      "decision": "Unplug the charger or lose your footing: Low Hits wrap the ankle, spill the floor and staple the opponent to the Low lane.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "A Low Hit gives Wet Floor.",
+      "example": "A Low Hit gives Wet Floor and Stapled recording Low.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -9559,6 +9577,15 @@
               "target": "opponent",
               "amount": 1,
               "status": "Wet Floor"
+            },
+            {
+              "action": "applyStatus",
+              "target": "opponent",
+              "amount": 1,
+              "status": "Stapled",
+              "options": {
+                "zone": "Low"
+              }
             }
           ]
         }
@@ -9829,10 +9856,10 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A chipped ivory mug is tipped into a discard tray after a Mid practice impact; exactly two curled paper nick tabs cling to the target cushion, with no bodily injury. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "Only Mid Hits; Scorch can be cleansed.",
-      "decision": "The handle is intact, the relationship is not: a Mid Hit splashes hot coffee for a Scorch.",
+      "counterplay": "Only Mid Hits; Scorch can be cleansed; the +1 expires at Hide.",
+      "decision": "The handle is intact, the relationship is not: a Mid Hit splashes hot coffee for a Scorch, and the caffeine puts +1 on your next Attack.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "A Mid Hit gives 1 Scorch.",
+      "example": "A Mid Hit gives 1 Scorch; your next Attack this turn gets +1 first-strike Power.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -9866,6 +9893,12 @@
               "target": "opponent",
               "amount": 1,
               "status": "Scorch"
+            },
+            {
+              "action": "modifyAttackPower",
+              "target": "self",
+              "amount": 1,
+              "duration": "nextAttackThisTurnFirstStrike"
             }
           ]
         }
@@ -11772,8 +11805,8 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "Two correction rollers taped into one baton reinforce a blue guard sheet with a white strip; a separate partner Weapon is poised above a discard tray beside a clear return path. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "It removes one of your Ink Blot; Honor damage already taken stays taken.",
-      "decision": "To retain the correction, erase the stain: at the start of your Yell, tape over one Ink Blot.",
+      "counterplay": "It removes one of your Ink Blot; Honor damage already taken stays taken; Focus Value 0.",
+      "decision": "To retain the correction, erase the stain: at the start of your Yell, tape over one Ink Blot. A long-term investment: the batons bring no Focus when you equip them.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Carrying 2 Ink Blot after Honor, start your Yell and remove 1.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -14071,9 +14104,9 @@
       "artCastIds": [],
       "artBrief": "One half of an ivory mop lays a small teal puddle under a low paper target while the other half wipes a dry crescent beside a fresh drawn form. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "counterplay": "It occupies both Hands; the draw is limited once per turn.",
-      "decision": "One end creates the incident, the other bills for cleanup: Low Hits spill the floor, and Hits on a wet floor pay a card.",
+      "decision": "One end creates the incident, the other bills for cleanup: every Hit spills the floor, and Hits on a wet floor pay a card.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "A Low Hit gives Wet Floor, and that Wet Floor already satisfies the draw condition, so the same Hit draws 1 (once per turn).",
+      "example": "A Hit gives Wet Floor, and that Wet Floor already satisfies the draw condition, so the same Hit draws 1 (once per turn).",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -14093,12 +14126,6 @@
         {
           "id": "shared-ability-1",
           "trigger": "onHit",
-          "conditions": [
-            {
-              "kind": "attackZone",
-              "value": "Low"
-            }
-          ],
           "action": "conditional",
           "target": "self",
           "then": [
@@ -15908,8 +15935,8 @@
         "ILL-ALICE"
       ],
       "artBrief": "Alice holds a blank green exit-shaped sign in front of an incoming practice glove while her intact chest panel points toward a waiting return tray. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "The Barrier needs half maximum HP or less.",
-      "decision": "Leave calmly, bring the furniture you were wearing: Armor DEF 1 everywhere, and a Block raises a Barrier when the emergency is real.",
+      "counterplay": "Low strikes get past it; the Barrier needs half maximum HP or less.",
+      "decision": "Leave calmly, bring the furniture you were wearing: High and Mid Armor DEF 1, and a Block raises a Barrier when the emergency is real.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "At 12 of 25 HP, Block with a Defense card to gain 1 Barrier.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -15923,7 +15950,8 @@
             "handler": "paperfu.armorContribution",
             "amount": 1,
             "zones": [
-              "Any"
+              "High",
+              "Mid"
             ],
             "scope": "whileEquipped",
             "component": "matchingArmorDEF",
@@ -16516,8 +16544,8 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A soft paper pillow holds one sealed blue guard form inside a single pocket, its folded outer corners forming a modest all-lane protective silhouette. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "Flimsy; healing is limited once per turn.",
-      "decision": "A soft place to put a hard decision: Armor DEF 1 everywhere and 1 HP back at each Hide.",
+      "counterplay": "With Durability, Flimsy breaks quickly; healing is limited once per turn; Focus Value 0.",
+      "decision": "A soft place to put a hard decision: Armor DEF 1 everywhere and 1 HP back at each Hide. Comfort is an investment: it brings no Focus when you equip it.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "End your turn at 20 HP and recover to 21.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -16923,7 +16951,7 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A stiff envelope edge leaves one tiny nick-shaped paper tab on a High target before its empty sleeve slides into discard and a fresh form emerges. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "Flimsy; only High Hits; the draw is limited once per turn.",
+      "counterplay": "With Durability, Flimsy breaks quickly; only High Hits; the draw is limited once per turn.",
       "decision": "The envelope contains your next regrettable decision: High Hits slice a paper cut and bring a card.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "A High Hit gives 1 Paper Cut and draws 1.",
@@ -17415,10 +17443,10 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "An executive foam sword barely dents a practice pad while two unmarked brass budget tokens tumble toward a desk tray; a single intact protective bubble waits nearby. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "The bonus is limited once per turn across copies.",
-      "decision": "A decisive action with strictly symbolic consequences: a Hit earns 1 Focus, once per turn.",
+      "counterplay": "Only the first Attack’s Hit; limited once per turn.",
+      "decision": "A decisive action with strictly symbolic consequences: the first Hit each turn earns 1 Focus.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Hit once this turn to gain 1 Focus.",
+      "example": "Your first Attack this turn Hits: gain 1 Focus.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -17438,6 +17466,12 @@
         {
           "id": "shared-ability-1",
           "trigger": "onHit",
+          "conditions": [
+            {
+              "kind": "firstAttack",
+              "value": true
+            }
+          ],
           "limit": {
             "per": "turn",
             "count": 1,
@@ -17820,8 +17854,8 @@
         "ILL-BOB"
       ],
       "artBrief": "Bob feeds one separate blank receipt behind a round expense-form buckler; two soft bandage curls emerge while dark ink flecks remain on his cuff.",
-      "counterplay": "Limited once per turn.",
-      "decision": "Your bruises are reimbursable with supporting documents: Armor DEF 1 everywhere, and a Block files 1 HP and 1 Focus.",
+      "counterplay": "Low strikes get past it; limited once per turn.",
+      "decision": "Your bruises are reimbursable with supporting documents: High and Mid Armor DEF 1, and a Block files 1 HP and 1 Focus.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Block with a Defense card at 20 HP: recover to 21 and gain 1 Focus for your next turn.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -17835,7 +17869,8 @@
             "handler": "paperfu.armorContribution",
             "amount": 1,
             "zones": [
-              "Any"
+              "High",
+              "Mid"
             ],
             "scope": "whileEquipped",
             "component": "matchingArmorDEF",
@@ -18253,10 +18288,10 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "Two unplugged extension sockets swing on a red cord whose felt sheath rubs against a paper target, making one tiny theatrical friction ember; no electrical spark, wall outlet or real flame. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "It occupies both Hands; Scorch shares one two-Honor timer and can be cleansed.",
-      "decision": "The warranty excludes becoming the circuit: every Hit leaves a Scorch.",
+      "counterplay": "It occupies both Hands; it needs existing Wet Floor; Scorch shares one two-Honor timer and can be cleansed.",
+      "decision": "The warranty excludes becoming the circuit: Hits on an opponent standing on a Wet Floor leave a Scorch.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "A Hit gives 1 Scorch; reapplying refreshes the timer.",
+      "example": "Hit an opponent on a Wet Floor: give 1 Scorch; reapplying refreshes the timer.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -18276,6 +18311,15 @@
         {
           "id": "shared-ability-1",
           "trigger": "onHit",
+          "conditions": [
+            {
+              "kind": "hasStatus",
+              "target": "opponent",
+              "status": "Wet Floor",
+              "amount": 1,
+              "operator": ">="
+            }
+          ],
           "action": "conditional",
           "target": "self",
           "then": [
@@ -19450,15 +19494,15 @@
       ],
       "printedPowerLabel": null,
       "basePrintedPower": null,
-      "triggerLabel": "WHILE EQUIPPED / ON HIT",
-      "limitLabel": "NO LIMIT",
+      "triggerLabel": "WHILE EQUIPPED / ON HIT / ON HIT",
+      "limitLabel": "NO LIMIT · ONCE / TURN",
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A blunt fire-door hatchet catches the seam of one cardboard armor panel, leaving a single ember-shaped paper tab; a Focus token rests in a safety dish and adjacent panels stay intact. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "It needs equipped Armor on the opponent.",
-      "decision": "In an emergency open the cabinet: Hits on an armored opponent leave a Scorch.",
+      "counterplay": "It needs equipped Armor on the opponent; the healing is capped by maximum HP and limited once per turn.",
+      "decision": "In an emergency open the cabinet: Hits on an armored opponent leave a Scorch, and the first-aid kit in the same cabinet patches you up for 1 HP.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Hit an opponent wearing Armor: give 1 Scorch.",
+      "example": "Hit an opponent wearing Armor: give 1 Scorch and recover 1 HP.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -19493,6 +19537,32 @@
               "target": "opponent",
               "amount": 1,
               "status": "Scorch"
+            }
+          ]
+        },
+        {
+          "id": "shared-ability-2",
+          "trigger": "onHit",
+          "conditions": [
+            {
+              "kind": "hasEquipment",
+              "target": "opponent",
+              "value": "Armor"
+            }
+          ],
+          "limit": {
+            "per": "turn",
+            "count": 1,
+            "scope": "playerAndCatalog",
+            "ability": "shared-ability-2"
+          },
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "heal",
+              "target": "self",
+              "amount": 1
             }
           ]
         }
@@ -22324,8 +22394,8 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A foil-wrapped frozen burrito softens on a microwave tray beside two ivory repair patches and one drooping practice arrow, with no medical or poison-suppression symbol. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "Healing is capped by maximum HP and limited once per turn.",
-      "decision": "A blunt instrument until lunch: recover 2 HP at each Hide.",
+      "counterplay": "Healing is capped by maximum HP and limited once per turn; Focus Value 0.",
+      "decision": "A blunt instrument until lunch: recover 2 HP at each Hide. Lunch is an investment: it brings no Focus when you equip it.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "End your turn at 18 HP and recover to 20.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -24832,10 +24902,10 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A broad inbox shovel scoops exactly the lowest blue form from a stacked tray while a gray replacement slides underneath the pile; the two-hand handle dominates the composition. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "It occupies both Hands; only the first Attack’s Hit; the discard gives no Bad Habit Focus.",
-      "decision": "The oldest request is finally addressed with a shovel: the opening Hit cycles a card.",
+      "counterplay": "It occupies both Hands; limited once per turn; the discard gives no Bad Habit Focus.",
+      "decision": "The oldest request is finally addressed with a shovel: a Hit cycles a card, once per turn.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Your first Attack Hits: draw 1, then discard 1.",
+      "example": "An Attack Hits: draw 1, then discard 1.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -24855,12 +24925,6 @@
         {
           "id": "shared-ability-1",
           "trigger": "onHit",
-          "conditions": [
-            {
-              "kind": "firstAttack",
-              "value": true
-            }
-          ],
           "limit": {
             "per": "turn",
             "count": 1,
@@ -24947,10 +25011,10 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A short inbox-divider gladius slides one blue guard sheet into an independent sealed tomorrow tray while a completed teal drill form lies beside its one-hand grip. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "Only the first Attack’s Hit; the search takes at most one Defense and does not reshuffle.",
-      "decision": "Today’s defense moved into tomorrow’s folder: the opening Hit finds a Defense for their turn.",
+      "counterplay": "Limited once per turn; the search takes at most one Defense and does not reshuffle.",
+      "decision": "Today’s defense moved into tomorrow’s folder: a Hit finds a Defense for their turn, once per turn.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Your first Attack Hits: look at the top 3 cards and take a Defense.",
+      "example": "An Attack Hits: look at the top 3 cards and take a Defense.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -24970,12 +25034,6 @@
         {
           "id": "shared-ability-1",
           "trigger": "onHit",
-          "conditions": [
-            {
-              "kind": "firstAttack",
-              "value": true
-            }
-          ],
           "limit": {
             "per": "turn",
             "count": 1,
@@ -25502,10 +25560,10 @@
         "ILL-BOB"
       ],
       "artBrief": "Bob stands in an inflated paper sumo shell with a large teal release valve and one drooping deflated sleeve beside a hand pump.",
-      "counterplay": "Flimsy quality, worn on every strike, breaks quickly.",
-      "decision": "Choose between mobility and being a sofa: Armor DEF 2 in every zone, and a Block inflates a Barrier, in a suit that pops easily.",
+      "counterplay": "High strikes find the head poking out; with Durability, Flimsy breaks quickly.",
+      "decision": "Choose between mobility and being a sofa: Armor DEF 2 from the neck down (Mid and Low), and a Block inflates a Barrier; with Durability, the suit pops easily.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Equipped, every strike meets +2 Armor DEF; Block with a Defense card to gain 1 Barrier.",
+      "example": "Equipped, Mid and Low strikes meet +2 Armor DEF; Block with a Defense card to gain 1 Barrier.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -25517,7 +25575,8 @@
             "handler": "paperfu.armorContribution",
             "amount": 2,
             "zones": [
-              "Any"
+              "Mid",
+              "Low"
             ],
             "scope": "whileEquipped",
             "component": "matchingArmorDEF",
@@ -28785,7 +28844,7 @@
         "ILL-BOB"
       ],
       "artBrief": "Bob pulls loose one of exactly two visible nested hoodie cuffs; one padded Chest layer remains while the detachable sleeve hangs free.",
-      "counterplay": "Flimsy; the Barrier needs a Mid Block.",
+      "counterplay": "With Durability, Flimsy breaks quickly; the Barrier needs a Mid Block.",
       "decision": "There is always another sleeve: Mid Armor DEF 1, and a Mid Block peels out one more layer as Barrier.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Block a Mid strike to gain 1 Barrier.",
@@ -33014,10 +33073,10 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A long mop-handle scraper lifts three thin layers from the lower edge of a cardboard armor panel while a blue Guard form stays untouched; two payment tokens lie beside the two-hand handle. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "It occupies both Hands; only Low Hits.",
-      "decision": "The long reach is included, the deep clean costs extra: a Low Hit leaves the floor wet.",
+      "counterplay": "It occupies both Hands; only Low Hits; the +1 expires at Hide.",
+      "decision": "The long reach is included, the deep clean costs extra: a Low Hit leaves the floor wet, and the reach puts +1 on your next Attack.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "A Low Hit gives Wet Floor.",
+      "example": "A Low Hit gives Wet Floor; your next Attack this turn gets +1 first-strike Power.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -33051,6 +33110,12 @@
               "target": "opponent",
               "amount": 1,
               "status": "Wet Floor"
+            },
+            {
+              "action": "modifyAttackPower",
+              "target": "self",
+              "amount": 1,
+              "duration": "nextAttackThisTurnFirstStrike"
             }
           ]
         }
@@ -34326,8 +34391,8 @@
         "ILL-BOB"
       ],
       "artBrief": "A one-Hand no-soliciting placard admits a padded glove while turning away a single bundle of dark ink subscription slips.",
-      "counterplay": "Denied is capped at one.",
-      "decision": "The punch may enter, the subscription may not: Armor DEF 1 everywhere, and a Block denies their next printed Focus.",
+      "counterplay": "High strikes get past it; Denied is capped at one.",
+      "decision": "The punch may enter, the subscription may not: Mid and Low Armor DEF 1 from the door panel, and a Block denies their next printed Focus.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Block with a Defense card to give Denied.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -34341,7 +34406,8 @@
             "handler": "paperfu.armorContribution",
             "amount": 1,
             "zones": [
-              "Any"
+              "Mid",
+              "Low"
             ],
             "scope": "whileEquipped",
             "component": "matchingArmorDEF",
@@ -35945,10 +36011,10 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "An orange permit puncher stamps two warm rust-colored holes into a blocked paper target before dropping intact into a discard tray. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "Only Low Hits; Scorch can be cleansed.",
-      "decision": "The orange stamp authorizes one controlled escalation: Low Hits leave a Scorch.",
+      "counterplay": "Only Low Hits; Scorch can be cleansed; the +1 expires at Hide.",
+      "decision": "The orange stamp authorizes one controlled escalation: Low Hits leave a Scorch and put +1 on your next Attack.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "A Low Hit gives 1 Scorch.",
+      "example": "A Low Hit gives 1 Scorch; your next Attack this turn gets +1 first-strike Power.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -35982,6 +36048,12 @@
               "target": "opponent",
               "amount": 1,
               "status": "Scorch"
+            },
+            {
+              "action": "modifyAttackPower",
+              "target": "self",
+              "amount": 1,
+              "duration": "nextAttackThisTurnFirstStrike"
             }
           ]
         }
@@ -36807,8 +36879,8 @@
         "ILL-FORM"
       ],
       "artBrief": "An anonymous fighter in a padded gi holds both empty palms open beside a rinse tray washing one dark ink fleck from a cuff.",
-      "counterplay": "The cleanse needs both Hands free of Weapons.",
-      "decision": "The uniform is padded, the curriculum hands-on: Armor DEF 1 everywhere, and empty hands wipe off an Ink Blot each Yell.",
+      "counterplay": "The cleanse needs both Hands free of Weapons; Focus Value 0.",
+      "decision": "The uniform is padded, the curriculum hands-on: Armor DEF 1 everywhere, and empty hands wipe off an Ink Blot each Yell. Tuition is an investment: it brings no Focus when you equip it.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Unarmed, start your Yell and remove 1 Ink Blot.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -37781,7 +37853,7 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A paper-ream scythe scrapes one obsolete blank form into a destruction tray and carries a single navy ink droplet toward a separate practice target. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "Flimsy and two-Handed; only the first Attack’s Hit; the Junk must be in your discard.",
+      "counterplay": "Two-Handed, and with Durability Flimsy breaks quickly; only the first Attack’s Hit; the Junk must be in your discard.",
       "decision": "The sweep is broad, the paper budget is not: the opening Hit reaps one Bad Habit from your discard.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Your first Attack Hits: you may destroy a Bad Habit from your discard.",
@@ -38635,8 +38707,8 @@
         "ILL-BOB"
       ],
       "artBrief": "Bob receives a tiny trophy attached to a one-Hand shield after a padded practice glove bends his guard sheet without knocking him down.",
-      "counterplay": "The healing needs half maximum HP or less; limited once per turn.",
-      "decision": "The committee recognizes your continued attendance: Armor DEF 1 everywhere, and 1 HP back at Hide when you are badly hurt.",
+      "counterplay": "Low strikes get past it; the healing needs half maximum HP or less; limited once per turn.",
+      "decision": "The committee recognizes your continued attendance: High and Mid Armor DEF 1, and 1 HP back at Hide when you are badly hurt.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "At 12 of 25 HP, end your turn and recover to 13.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -38650,7 +38722,8 @@
             "handler": "paperfu.armorContribution",
             "amount": 1,
             "zones": [
-              "Any"
+              "High",
+              "Mid"
             ],
             "scope": "whileEquipped",
             "component": "matchingArmorDEF",
@@ -39813,10 +39886,10 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A petty-cash letter opener sorts one tiny impact receipt into two blank coin-shaped paper tokens while a spare form slides beneath a deck. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "Reimburse needs an actual Hit of 2 or more HP after Guard and Barrier while you are below maximum HP; a Block, a 1-damage Hit or direct damage earns nothing, and it pays once per round. The Focus needs your first Attack to Hit.",
-      "decision": "Petty cash and a reimbursement desk in one letter opener: the opening Hit each turn draws 1 Focus from the tin, and every solid Hit of 2 or more files a 1-HP reimbursement once per round. The +1 edge helps small Attacks qualify.",
+      "counterplay": "Reimburse needs an actual Hit of 2 or more HP after Guard and Barrier while you are below maximum HP; a Block, a 1-damage Hit or direct damage earns nothing, and it pays once per round. The Focus comes once per turn and needs a Hit.",
+      "decision": "Petty cash and a reimbursement desk in one letter opener: the first Hit each turn draws 1 Focus from the tin, and every solid Hit of 2 or more files a 1-HP reimbursement once per round. The +1 edge helps small Attacks qualify.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Equipped, your first Attack of the turn Hits for 2: gain 1 Focus and recover 1 HP. A second qualifying Hit that round recovers nothing more; at full HP Reimburse waits for a Hit that can heal.",
+      "example": "Equipped, an Attack Hits for 2: gain 1 Focus and recover 1 HP. A second qualifying Hit that round recovers nothing more; at full HP Reimburse waits for a Hit that can heal.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -39868,12 +39941,6 @@
         {
           "id": "shared-ability-1",
           "trigger": "onHit",
-          "conditions": [
-            {
-              "kind": "firstAttack",
-              "value": true
-            }
-          ],
           "limit": {
             "per": "turn",
             "count": 1,
@@ -39952,7 +40019,7 @@
         "ILL-ALICE"
       ],
       "artBrief": "A thick telephone-book chest pad opens to a blank elbow silhouette while its wearer places one chosen practice form onto a deck.",
-      "counterplay": "Flimsy; the crease needs a Mid Block.",
+      "counterplay": "With Durability, Flimsy breaks quickly; the crease needs a Mid Block.",
       "decision": "Every number in this book ends in an elbow: Mid Armor DEF 2, and a Mid Block creases the attacker.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Block a Mid strike to give 1 Crumpled.",
@@ -40935,7 +41002,7 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A mechanical pencil with a tiny attached ink reservoir annotates the first blank attack form with one navy droplet while a teal drill sheet slides beneath the deck. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "Flimsy quality wears quickly; it needs existing Ink Blot; limited once per turn.",
+      "counterplay": "With Durability, Flimsy breaks quickly; it needs existing Ink Blot; limited once per turn.",
       "decision": "The eraser is small because the Department is optimistic: Hitting an inked opponent writes you a card.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Hit an opponent with Ink Blot: draw 1.",
@@ -41959,10 +42026,10 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A bright pool noodle bends into two silly creases against an upright cardboard target and falls into a discard bin; no impact wound is shown. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "Flimsy quality breaks quickly under the existing wear rules.",
-      "decision": "The lesson is humility, the attendance excellent: a cheap flimsy +1 that wears out fast.",
+      "counterplay": "Only +1; with Durability, Flimsy breaks quickly.",
+      "decision": "The lesson is humility, the attendance excellent: a cheap flimsy +1 that, with Durability, wears out fast.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Equipped, every Attack gets +1 until the noodle gives out.",
+      "example": "Equipped, every Attack gets +1 (with Durability, until the noodle gives out).",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -42043,10 +42110,10 @@
         "ILL-DUMMY"
       ],
       "artBrief": "A flexible pool-noodle shield bends a High practice arrow down around a desk edge toward a Low target; one-Hand grip is clear.",
-      "counterplay": "Flimsy quality breaks quickly; nothing else.",
+      "counterplay": "Nothing else; with Durability, Flimsy breaks quickly.",
       "decision": "A straight answer is outside the product specifications: a cheap, floppy Armor DEF 1 everywhere.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Equipped, every strike against you meets +1 Armor DEF until it gives out.",
+      "example": "Equipped, every strike against you meets +1 Armor DEF (with Durability, until it gives out).",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -44616,7 +44683,7 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A receipt spindle pins one rejected form at the center of a target; two small future draw sheets are arranged beside its empty discarded base. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "Flimsy; only Mid Hits; Stapled can be removed by discarding a card.",
+      "counterplay": "With Durability, Flimsy breaks quickly; only Mid Hits; Stapled can be removed by discarding a card.",
       "decision": "Please retain the original receipt: Mid Hits spindle the opponent to the Mid lane.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "A Mid Hit gives Stapled recording Mid.",
@@ -44880,7 +44947,7 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A red pen folds a neat correction corner into an opposing blank draft while a teal drill page goes to discard and two future sheets wait for ordering. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "Flimsy; it needs existing Paper Cut, which a Hit does not consume.",
+      "counterplay": "With Durability, Flimsy breaks quickly; it needs existing Paper Cut, which a Hit does not consume.",
       "decision": "The correction grants an appeal and takes your afternoon: Hitting an opponent already marked with a Paper Cut leaves a crease.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Hit an opponent with 1 Paper Cut: give 1 Crumpled.",
@@ -45242,8 +45309,8 @@
         "ILL-BOB"
       ],
       "artBrief": "A reflective paper vest catches one bright commuting arrow and redirects a single smaller arrow toward a waiting practice form.",
-      "counterplay": "It needs Rush Order on the attacker.",
-      "decision": "Your initiative is very visible from here: Armor DEF 1 everywhere, and Blocking a rushing attacker cancels their Rush Order.",
+      "counterplay": "Low strikes get past it; it needs Rush Order on the attacker.",
+      "decision": "Your initiative is very visible from here: High and Mid Armor DEF 1, and Blocking a rushing attacker cancels their Rush Order.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Block an attacker holding Rush Order to remove it and its pending draw.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -45257,7 +45324,8 @@
             "handler": "paperfu.armorContribution",
             "amount": 1,
             "zones": [
-              "Any"
+              "High",
+              "Mid"
             ],
             "scope": "whileEquipped",
             "component": "matchingArmorDEF",
@@ -49135,8 +49203,8 @@
         "ILL-ALICE"
       ],
       "artBrief": "A stern sensei silhouette on a small desk-mounted portrait makes an anonymous fighter straighten a creased practice form beside a discard tray.",
-      "counterplay": "It removes your own Crumpled only.",
-      "decision": "Disappointment has excellent posture: Armor DEF 1 everywhere, and a Block straightens out up to two of your creases.",
+      "counterplay": "Only High strikes meet the stare; it removes your own Crumpled only; Focus Value 0.",
+      "decision": "Disappointment has excellent posture: High Armor DEF 1 at eye level, and a Block straightens out up to two of your creases. The stare is free; it brings no Focus when you equip it.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Carrying 2 Crumpled, Block with a Defense card to remove both.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -49150,7 +49218,7 @@
             "handler": "paperfu.armorContribution",
             "amount": 1,
             "zones": [
-              "Any"
+              "High"
             ],
             "scope": "whileEquipped",
             "component": "matchingArmorDEF",
@@ -53031,8 +53099,8 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A staple remover with antler-like jaws lifts one brass staple from a paper cuff beside a single removable nick tab; the freed paper folds into a small forward wedge. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "It removes only your Stapled token, before your first Attack declaration.",
-      "decision": "Antlers for removing bureaucracy: at the start of your Yell, pull out the staple before you have to choose a lane.",
+      "counterplay": "It removes only your Stapled token, before your first Attack declaration; Focus Value 0.",
+      "decision": "Antlers for removing bureaucracy: at the start of your Yell, pull out the staple before you have to choose a lane. A long-term investment: they bring no Focus when you equip them.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Stapled to Low by their Defense, start your Yell free to attack any zone.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -53661,10 +53729,10 @@
         "ILL-DUMMY"
       ],
       "artBrief": "A cardboard stunt double takes an oversized padded practice glove on a stage while the real fighter feeds one Attack form to a prop bin.",
-      "counterplay": "Flimsy; Barrier absorbs strike damage only.",
-      "decision": "Your big scene has been reassigned: Armor DEF 1 everywhere, and a Block brings in two Barrier stand-ins.",
+      "counterplay": "With Durability, Flimsy breaks quickly; the Barrier needs a High Block and absorbs strike damage only.",
+      "decision": "Your big scene has been reassigned: High Armor DEF 1 for the face-first stunts, and a High Block brings in two Barrier stand-ins.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Block with a Defense card to gain 2 Barrier.",
+      "example": "Block a High strike with a Defense card to gain 2 Barrier.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -53676,7 +53744,7 @@
             "handler": "paperfu.armorContribution",
             "amount": 1,
             "zones": [
-              "Any"
+              "High"
             ],
             "scope": "whileEquipped",
             "component": "matchingArmorDEF",
@@ -53691,6 +53759,10 @@
             {
               "kind": "strikeRole",
               "value": "defender"
+            },
+            {
+              "kind": "attackZone",
+              "value": "High"
             }
           ],
           "action": "conditional",
@@ -54598,10 +54670,10 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A tactical baguette breaks into a tiny comfort slice and a sealed express envelope; its wrapper drops into a discard tray while a spare form slides below a deck. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "Flimsy; healing is capped by maximum HP and limited once per turn.",
-      "decision": "Half for offense, half for the complaint department: a Hit grants a 1-HP snack, once per turn.",
+      "counterplay": "With Durability, Flimsy breaks quickly; only the first Attack’s Hit; healing is capped by maximum HP and limited once per turn.",
+      "decision": "Half for offense, half for the complaint department: the first Hit each turn grants a 1-HP snack.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Hit once this turn to recover 1 HP.",
+      "example": "Your first Attack this turn Hits: recover 1 HP.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -54621,6 +54693,12 @@
         {
           "id": "shared-ability-1",
           "trigger": "onHit",
+          "conditions": [
+            {
+              "kind": "firstAttack",
+              "value": true
+            }
+          ],
           "limit": {
             "per": "turn",
             "count": 1,
@@ -55001,10 +55079,10 @@
         "ILL-FORM"
       ],
       "artBrief": "Two approved paper hands lock the collar of a telescoping desk leg behind one blue guard sheet; a clean sheet and a discarded sheet wait in separate shallow trays. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "It occupies both Hands; only Low Hits.",
-      "decision": "Adjust until the table stops wobbling: Low Hits leave the opponent creased.",
+      "counterplay": "It occupies both Hands; only Low Hits; the +1 expires at Hide.",
+      "decision": "Adjust until the table stops wobbling: Low Hits leave the opponent creased, and the steadier footing puts +1 on your next Attack.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "A Low Hit gives 1 Crumpled.",
+      "example": "A Low Hit gives 1 Crumpled; your next Attack this turn gets +1 first-strike Power.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -55038,6 +55116,12 @@
               "target": "opponent",
               "amount": 1,
               "status": "Crumpled"
+            },
+            {
+              "action": "modifyAttackPower",
+              "target": "self",
+              "amount": 1,
+              "duration": "nextAttackThisTurnFirstStrike"
             }
           ]
         }
@@ -55104,10 +55188,10 @@
         "ILL-FORM"
       ],
       "artBrief": "A telescoping brass presentation pointer extends from a blocked blue practice sheet toward a waiting red counterattack form; its long two-handed grip remains unmistakable. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "It occupies both Hands; only High Hits; Denied is capped at one.",
-      "decision": "The presentation has one final, extremely pointed slide: High Hits with the pointer deny the opponent’s next printed Focus.",
+      "counterplay": "It occupies both Hands; only High Hits; Denied is capped at one; the +1 expires at Hide.",
+      "decision": "The presentation has one final, extremely pointed slide: High Hits deny the opponent’s next printed Focus, and the next slide puts +1 on your next Attack.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "A High Hit gives Denied.",
+      "example": "A High Hit gives Denied; your next Attack this turn gets +1 first-strike Power.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -55141,6 +55225,12 @@
               "target": "opponent",
               "amount": 1,
               "status": "Denied"
+            },
+            {
+              "action": "modifyAttackPower",
+              "target": "self",
+              "amount": 1,
+              "duration": "nextAttackThisTurnFirstStrike"
             }
           ]
         }
@@ -56902,10 +56992,10 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A three-ring binder torso plate has three distinct plain tab shapes and accepts one chosen form while two fresh sheets emerge from its open edge.",
-      "counterplay": "The search needs a Block with a Defense card; at most one card, limited once per turn.",
-      "decision": "Three rings, one actual filing preference: Mid Armor DEF 1, and a Block files an Attack or a Defense into hand.",
+      "counterplay": "The search needs a Mid Block with a Defense card; at most one card, limited once per turn.",
+      "decision": "Three rings, one actual filing preference: Mid Armor DEF 1, and a Mid Block files an Attack or a Defense into hand.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Block with a Defense card, choose Defense, look at the top 3 cards and take one.",
+      "example": "Block a Mid strike with a Defense card, choose Defense, look at the top 3 cards and take one.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -56994,6 +57084,10 @@
             {
               "kind": "strikeRole",
               "value": "defender"
+            },
+            {
+              "kind": "attackZone",
+              "value": "Mid"
             }
           ],
           "limit": {
@@ -58082,7 +58176,7 @@
         "ILL-BOB"
       ],
       "artBrief": "A traffic-cone helmet safely redirects a padded High glove down a broad curved paper merge arrow toward a torso practice pad.",
-      "counterplay": "Flimsy; only High Blocks.",
+      "counterplay": "With Durability, Flimsy breaks quickly; only High Blocks.",
       "decision": "Please merge into the torso in an orderly fashion: a flimsy High Armor DEF 1 that leaves a High attacker slipping.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Block a High strike to give Wet Floor.",
@@ -58192,10 +58286,10 @@
         "ILL-ALICE"
       ],
       "artBrief": "Alice compresses one crumpled practice form behind a corrugated trash-can lid as a single reinforcing puck; the handle occupies one Hand.",
-      "counterplay": "Nothing else.",
-      "decision": "One fighter’s baggage is the other side of a shield: Armor DEF 2 in every zone.",
+      "counterplay": "Low strikes get past it; nothing else.",
+      "decision": "One fighter’s baggage is the other side of a shield: High and Mid Armor DEF 2, held up like a shield.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Equipped, every strike against you meets +2 Armor DEF.",
+      "example": "Equipped, High and Mid strikes against you meet +2 Armor DEF.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -58207,7 +58301,8 @@
             "handler": "paperfu.armorContribution",
             "amount": 2,
             "zones": [
-              "Any"
+              "High",
+              "Mid"
             ],
             "scope": "whileEquipped",
             "component": "matchingArmorDEF",

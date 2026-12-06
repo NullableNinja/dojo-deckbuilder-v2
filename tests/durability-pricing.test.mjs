@@ -5,7 +5,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { COVERAGES, coverageOf, deriveRates, meanUses, meanUsesWithWear, quarter } from "../redesign/shared-effects/lifetime.mjs";
-import { PERMANENT_PRICE_BAND, costByHouseRule, permanentPrice, permanentPriceFindings, wearPrice, wears } from "../redesign/shared-effects/standard.mjs";
+import { PERMANENT_PRICE_BAND, costByHouseRule, equipmentPriceFindings, permanentPrice, validate, wearPrice, wears } from "../redesign/shared-effects/standard.mjs";
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const model = readJson("../redesign/shared-effects/lifetime-model.json");
@@ -17,7 +17,7 @@ test("the lifetime table is reproducible: its rates are recomputed from the stor
   const histograms = Object.fromEntries(COVERAGES.map((coverage) => [coverage, model.histograms[coverage].uses]));
   assert.deepEqual(deriveRates(histograms), model.rates);
   for (const coverage of COVERAGES) assert.equal(model.histograms[coverage].uses.reduce((sum, count) => sum + count, 0), model.histograms[coverage].items);
-  assert.ok(model.method.matches >= 400, "at least 400 seeded matches");
+  assert.ok(model.method.matches >= 10000, "at least 10000 seeded matches (every-zone Armor is a rare buy)");
 });
 
 test("the lifetime arithmetic: an item that never breaks is used at least as often as one that can", () => {
@@ -80,12 +80,29 @@ test("Gear and every non-wearing family keep one price", () => {
 });
 
 test("R45 band findings name the band applied; a card with no known rarity is held to the Rare band", () => {
-  // Every-zone Armor at DEF 5 is far above any band, whatever the repricing step does to the printed cards.
+  // Every-zone Armor at DEF 3 (the most Armor may print) is far above any band, whatever the printed cards cost.
   const anyZoneArmor = wearing.find((card) => card.subtype === "Defense Equipment" && card.zone === "Any");
-  const outOfBand = { ...anyZoneArmor, rarity: "Common", stats: { ...anyZoneArmor.stats, "Armor DEF": 5 } };
-  const findingFor = (card) => permanentPriceFindings(card).find((finding) => finding.startsWith("R45"));
+  const outOfBand = { ...anyZoneArmor, rarity: "Common", stats: { ...anyZoneArmor.stats, "Armor DEF": 3 } };
+  const findingFor = (card) => equipmentPriceFindings(card).find((finding) => finding.startsWith("R45"));
   assert.match(findingFor(outOfBand), new RegExp(`above the ${outOfBand.rarity} band \\(${PERMANENT_PRICE_BAND[outOfBand.rarity]}\\)`));
   assert.match(findingFor({ ...outOfBand, rarity: undefined }), /above the Rare band \(8\)/);
   const inBand = wearing.find((card) => card.cost <= PERMANENT_PRICE_BAND.Common);
   assert.equal(findingFor(inBand), undefined);
+  assert.throws(() => validate(outOfBand), /R45: permanent price \d+ is above the Common band \(7\)/, "the validator refuses it");
+});
+
+test("every printed Weapon and Armor is in its band and passes R21 at both prices", () => {
+  for (const card of wearing) {
+    assert.deepEqual(equipmentPriceFindings(card), [], card.catalogId);
+    assert.ok(card.cost <= PERMANENT_PRICE_BAND[card.rarity], `${card.catalogId}: ${card.rarity} band`);
+  }
+});
+
+test("R21 is read at the Wear price too, unless that price is the minimum 1 or clamped to the permanent price", () => {
+  const priced = (permanent, wear, charged = Math.ceil(wear)) => ({ total: permanent, printedAcquisitionCost: Math.ceil(permanent), byHouseRule: { durability: { total: wear, printedAcquisitionCost: charged } } });
+  const card = wearing.find((entry) => entry.rarity === "Common");
+  assert.deepEqual(equipmentPriceFindings(card, priced(6.5, 4.1)), ["R21: Wear price 4.1 rounds up by 0.9"]);
+  assert.deepEqual(equipmentPriceFindings(card, priced(6.5, 0.1, 1)), [], "the minimum price of 1");
+  assert.deepEqual(equipmentPriceFindings(card, priced(5.5, 6.1, 6)), [], "clamped down to the permanent price");
+  assert.deepEqual(equipmentPriceFindings(card, priced(6.05, 4.5)), ["R21: permanent price 6.05 rounds up by 0.95"]);
 });

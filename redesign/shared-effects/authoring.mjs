@@ -63,7 +63,6 @@ export function buildCards(rows){
   for(const a of card.abilities)if(['Consumable','Reaction Item'].includes(subtype)||a.when==='onEquip')delete a.limit;
   // R45/R46: a Weapon or Armor prints its permanent price as `cost` and its Wear price under costByHouseRule.durability.
   const checked=validate(card);card.cost=checked.costCheck.printedAcquisitionCost;if(wears(card))card.costByHouseRule=costByHouseRule(checked.costCheck);card.text=checked.text;card.costCheck=checked.costCheck;
-  // The permanent price's band (R45) is reported by check-batch.mjs until the repricing step enforces it.
   const lowest=card.costByHouseRule?.durability??card.cost;assert.ok(lowest>=1&&lowest<=9,catalogId);if(stat!==null)assert.ok(stat>=1&&stat<=5,catalogId);
   return card;
  });
@@ -72,5 +71,5 @@ export function buildCards(rows){
 export function writeBatch(file,cards){
  fs.writeFileSync(new URL('./batches/'+file,import.meta.url),JSON.stringify(cards,null,2)+'\n');
  const curve={};for(const c of cards)curve[c.cost]=(curve[c.cost]??0)+1;
- console.log(JSON.stringify({cards:cards.length,curve,runtimeBlocked:cards.map(c=>({id:c.catalogId,reasons:validate(c).runtime.blockers})).filter(c=>c.reasons.length),priceFindings:cards.map(c=>({id:c.catalogId,findings:validate(c).priceFindings})).filter(c=>c.findings.length),pricingExceptions:cards.filter(c=>c.pricingException).map(c=>c.catalogId)}));
+ console.log(JSON.stringify({cards:cards.length,curve,runtimeBlocked:cards.map(c=>({id:c.catalogId,reasons:validate(c).runtime.blockers})).filter(c=>c.reasons.length),pricingExceptions:cards.filter(c=>c.pricingException).map(c=>c.catalogId)}));
 }

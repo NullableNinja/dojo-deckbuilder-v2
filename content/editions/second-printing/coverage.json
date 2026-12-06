@@ -8047,6 +8047,7 @@
           "Barrier"
         ],
         "conditions": [
+          "attackZone",
           "strikeRole"
         ],
         "resolvers": []
@@ -8144,6 +8145,7 @@
         ],
         "statuses": [],
         "conditions": [
+          "attackZone",
           "strikeRole"
         ],
         "resolvers": []
@@ -9027,6 +9029,7 @@
           "Barrier"
         ],
         "conditions": [
+          "attackZone",
           "strikeRole"
         ],
         "resolvers": []
@@ -9076,6 +9079,7 @@
         ],
         "statuses": [],
         "conditions": [
+          "attackZone",
           "strikeRole"
         ],
         "resolvers": []
@@ -14552,7 +14556,8 @@
         "actions": [
           "applyStatus",
           "choice",
-          "conditional"
+          "conditional",
+          "modifyAttackPower"
         ],
         "targets": [
           "opponent",
@@ -14665,7 +14670,8 @@
         "actions": [
           "applyStatus",
           "choice",
-          "conditional"
+          "conditional",
+          "modifyAttackPower"
         ],
         "targets": [
           "opponent",
@@ -14895,7 +14901,6 @@
           "Wet Floor"
         ],
         "conditions": [
-          "attackZone",
           "hasStatus"
         ],
         "resolvers": []
@@ -14909,7 +14914,7 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onInitiate",
+          "onEquip",
           "passive"
         ],
         "actions": [
@@ -14939,7 +14944,8 @@
         "actions": [
           "applyStatus",
           "choice",
-          "conditional"
+          "conditional",
+          "modifyAttackPower"
         ],
         "targets": [
           "opponent",
@@ -14975,9 +14981,7 @@
           "self"
         ],
         "statuses": [],
-        "conditions": [
-          "firstAttack"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -15054,7 +15058,9 @@
           "self"
         ],
         "statuses": [],
-        "conditions": [],
+        "conditions": [
+          "firstAttack"
+        ],
         "resolvers": []
       }
     },
@@ -15079,9 +15085,12 @@
           "self"
         ],
         "statuses": [
-          "Scorch"
+          "Scorch",
+          "Wet Floor"
         ],
-        "conditions": [],
+        "conditions": [
+          "hasStatus"
+        ],
         "resolvers": []
       }
     },
@@ -15229,9 +15238,7 @@
           "self"
         ],
         "statuses": [],
-        "conditions": [
-          "firstAttack"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -15278,7 +15285,8 @@
         "actions": [
           "applyStatus",
           "choice",
-          "conditional"
+          "conditional",
+          "heal"
         ],
         "targets": [
           "opponent",
@@ -15445,7 +15453,8 @@
         "actions": [
           "applyStatus",
           "choice",
-          "conditional"
+          "conditional",
+          "modifyAttackPower"
         ],
         "targets": [
           "opponent",
@@ -15690,7 +15699,8 @@
         "actions": [
           "applyStatus",
           "choice",
-          "conditional"
+          "conditional",
+          "modifyAttackPower"
         ],
         "targets": [
           "opponent",
@@ -15749,7 +15759,8 @@
         "actions": [
           "applyStatus",
           "choice",
-          "conditional"
+          "conditional",
+          "modifyAttackPower"
         ],
         "targets": [
           "opponent",
@@ -15922,6 +15933,7 @@
           "self"
         ],
         "statuses": [
+          "Stapled",
           "Wet Floor"
         ],
         "conditions": [
@@ -16116,7 +16128,9 @@
           "self"
         ],
         "statuses": [],
-        "conditions": [],
+        "conditions": [
+          "firstAttack"
+        ],
         "resolvers": []
       }
     },
@@ -16361,7 +16375,6 @@
         ],
         "statuses": [],
         "conditions": [
-          "firstAttack",
           "missingHP",
           "sourceStrikeHPDamage"
         ],

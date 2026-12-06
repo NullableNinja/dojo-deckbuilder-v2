@@ -8,20 +8,7 @@
     29
   ],
   "skipped": [],
-  "unexercisedEffects": [
-    {
-      "catalogId": "DDB-DEQ-CORE-032",
-      "operations": [
-        "· heal"
-      ]
-    },
-    {
-      "catalogId": "DDB-DEQ-CORE-035",
-      "operations": [
-        "· removeStatus Rush Order"
-      ]
-    }
-  ],
+  "unexercisedEffects": [],
   "balanceVerified": false,
   "results": [
     {
@@ -55,9 +42,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        8,
-        8,
-        8
+        22,
+        21,
+        25
       ]
     },
     {
@@ -91,9 +78,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        8,
-        8,
-        8
+        23,
+        23,
+        26
       ]
     },
     {
@@ -115,12 +102,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        8,
-        8,
-        8
-      ],
-      "unexercised": [
-        "· heal"
+        24,
+        21,
+        26
       ]
     },
     {
@@ -142,9 +126,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        8,
-        8,
-        8
+        27,
+        18,
+        24
       ]
     },
     {
@@ -157,9 +141,6 @@
         8,
         8,
         8
-      ],
-      "unexercised": [
-        "· removeStatus Rush Order"
       ]
     },
     {
@@ -170,7 +151,7 @@
       "reason": "",
       "plays": [
         8,
-        8,
+        9,
         8
       ]
     },
@@ -242,7 +223,7 @@
       "reason": "",
       "plays": [
         8,
-        10,
+        8,
         8
       ]
     },
@@ -265,9 +246,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        8,
-        8,
-        8
+        22,
+        21,
+        25
       ]
     },
     {
@@ -289,7 +270,7 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        14,
+        15,
         8,
         8
       ]
@@ -301,9 +282,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        8,
-        8,
-        10
+        21,
+        23,
+        26
       ]
     },
     {
@@ -313,9 +294,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        8,
-        8,
-        8
+        27,
+        21,
+        24
       ]
     },
     {
@@ -325,9 +306,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        8,
-        8,
-        8
+        19,
+        21,
+        29
       ]
     },
     {
@@ -543,7 +524,7 @@
       "plays": [
         8,
         8,
-        8
+        9
       ]
     },
     {
@@ -565,9 +546,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        8,
-        8,
-        10
+        20,
+        20,
+        28
       ]
     },
     {
@@ -601,9 +582,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        8,
-        8,
-        8
+        22,
+        20,
+        24
       ]
     },
     {

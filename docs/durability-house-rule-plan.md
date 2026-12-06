@@ -1,10 +1,11 @@
 # Durability as a house rule: plan
 
-Status: step 1 (engine option and dual pricing) is built on branch `durability-house-rule`; steps 2 and 3 are not
-started. The engine plays without wear unless a table asks for `houseRules: ["durability"]`, and every Weapon and Armor
-now prints its permanent price with its Wear price beside it. Until step 3 there is no switch in Play setup (the rule is
-marked "planned" in `content/rules.json`, so the app does not offer it yet), and the 12 out-of-band cards in 2.8 A
-print their permanent price as measured (up to 12).
+Status: steps 1 (engine option and dual pricing) and 2 (card repricing and rewrites) are built on branch
+`durability-house-rule`; step 3 (UI) is not started. The engine plays without wear unless a table asks for
+`houseRules: ["durability"]`, and every Weapon and Armor prints its permanent price with its Wear price beside it. The
+lifetime table is frozen after two passes on the repriced pool, every Weapon and Armor is in band and passes R21 at both
+prices (the validator now refuses anything else), and the results are in section 2.13. Until step 3 there is no switch
+in Play setup (the rule is marked "planned" in `content/rules.json`, so the app does not offer it yet).
 
 Owner request (Tommy): "I just decided, durability should be a house rule, not a mandatory thing, so unfortunately this
 means a toggle of some kind (easy) and variable card costs? (More difficult). That means for attack AND defense cards
@@ -463,3 +464,49 @@ Every step finishes with `npm test` and `npm run build` passing.
 8. Old Second Printing saves: replay them with Durability on (recommended)?
 9. Re-derive R39's Quality multipliers from the same probe in a later balance step?
 10. Later, align Gear's ×3 riders with the Equipment rider factors?
+
+### 2.13 Step 2 results (Dec 6)
+
+**Lifetime table.** The plan's 400 matches were too few once permanent prices made every-zone Armor a rare buy (its
+rate read 4.5 at 400 matches, 3.5 at 1,200 and 4.0 at 2,400), so each pass ran 10,000 seeded matches, which is now the
+probe's default.
+
+| Rate | Step 1 | Pass 1 (step 1 pool) | Pass 2 (rewritten pool, frozen) |
+|---|---|---|---|
+| Weapon, per point / rider | 3 / ×2.25 | 3 / ×2.25 | 3.25 / ×2.25 |
+| Armor one zone | 1.25 / ×1.75 | 1.25 / ×1.75 | 1.25 / ×2 |
+| Armor two zones | 2.75 / ×2.5 | 2.5 / ×2.25 | 2.5 / ×2.5 |
+| Armor every zone | 4.25 / ×3 | 4.25 / ×3 | 5 / ×3 |
+
+Pass 2 moved four rates, so by the plan's rule (at most two passes) the pass 2 table is frozen and the cards were
+fitted to it. Three of those moves are small shifts across a rounding line (the Weapon rate went from 3.107 to 3.130
+before rounding to the nearest 0.25). The every-zone rate rests on only 360 items, since few every-zone Armor remain,
+and has a standard error of about 0.3. Matches still last 6.4 rounds.
+
+**Cards.** 37 Weapons and Armor changed rules and 12 more changed only their weakness or example wording (list C); names,
+flavor, IDs, Hands, slots and Quality are unchanged. Changes, in order of preference: spend the slack with a small rider
+(often "+1 on your next Attack"), drop or add a condition, move every-zone Armor to two zones (or one), or print Focus
+Value 0 (R28, −0.5; equipping it gives no Focus), which keeps an ability exactly as it was. Retractable Laser Pointer
+and Paper-Ream Scythe needed a fix at pass 1 and none at pass 2, so they are back to their original rules. The full
+before and after list is in the step 2 commit message.
+
+**Price curves** (118 Weapons and Armor)
+
+| Price | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|
+| Today (origin/main) | 4 | 12 | 43 | 48 | 10 | 1 | |
+| Permanent price (printed) | | 2 | 14 | 18 | 54 | 28 | 2 |
+| Wear price | 4 | 15 | 51 | 42 | 6 | | |
+
+Average Weapon: today 4.52, permanent 6.36, Wear 4.46. Average Armor: today 4.31, permanent 5.08, Wear 3.98. 20 cards
+now have a Wear price different from today's price.
+
+Only 3 of the 16 every-zone Armor stay every-zone (Emotional Support Pillow, Padded Gi, Pool Noodle Shield): at 5 Focus
+per point, any every-zone Armor with a Block rider is above the Common band. Two new zone-only pairs follow the
+existing zone cycles (Forearm Guards and No Soliciting Sign; Kote and Bureaucratic Wall). One older identical pair is
+gone (Mop-Handle Polearm and Charging-Cable Rope Dart now differ); Coat-Hook Swords and Three-Section Tripod Staff are
+still identical.
+
+**Balance probe.** `balance-probe.mjs` (Durability off, the default game) and `balance-probe.mjs --durability` write
+`balance-probe.json` and `balance-probe-durability.json`; the results are in the step 2 commit message.
+

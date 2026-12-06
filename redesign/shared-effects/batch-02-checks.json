@@ -1,7 +1,6 @@
 {
   "pass": true,
   "source": "batches/02-attacks-051-ppr012-defenses-001-017.json",
-  "priceFindings": 0,
   "cards": 50,
   "jsonComplete": 50,
   "namesAndFlavorPreserved": 50,

@@ -271,17 +271,22 @@ export const costByHouseRule=priced=>priced.byHouseRule?Object.fromEntries(Objec
 const lowestPrice=priced=>Math.min(priced.marketEquivalent,...Object.values(priced.byHouseRule??{}).map(entry=>entry.marketEquivalent));
 /** R45 band: a Common Weapon or Armor costs at most 7 and a Rare at most 8 (the Second Printing's other families top out at 6). */
 export const PERMANENT_PRICE_BAND=Object.freeze({Common:7,Rare:8});
-const fractionUnderQuarter=total=>{const fraction=tidy(total-Math.floor(total));return fraction!==0&&fraction<.25?fraction:null;};
+/** R21: the Focus a total leaves on the table when it rounds up by 0.75 or more, or null when it does not. */
+const roundingLoss=total=>{const fraction=tidy(total-Math.floor(total));return fraction!==0&&fraction<.25?tidy(1-fraction):null;};
+/** Whether a price is its own rounded total, rather than the minimum price of 1 or clamped to the permanent price (R46). */
+const chargedAtOwnTotal=priced=>priced.printedAcquisitionCost>1&&priced.printedAcquisitionCost===Math.ceil(priced.total);
 
 /**
- * Pricing findings that step 2 of the Durability plan turns into errors: R21 at the permanent price and the R45 band.
- * Reported, not enforced, while the Weapons and Armor are repriced one card at a time.
+ * What a Weapon or Armor must fix before it prints (the Durability plan, step 2): R21 at its permanent price and at its
+ * Wear price, and the R45 band. The validator refuses any finding; each is fixed in the batch that owns the card.
  */
-export function permanentPriceFindings(card,priced=costCheck(card)){
+export function equipmentPriceFindings(card,priced=costCheck(card)){
  if(!wears(card))return [];
+ const findings=[],wear=priced.byHouseRule.durability,permanentLoss=roundingLoss(priced.total),wearLoss=chargedAtOwnTotal(wear)?roundingLoss(wear.total):null;
  // A rarity above Rare (or none) is held to the Rare band; the finding names the band actually applied.
- const findings=[],fraction=fractionUnderQuarter(priced.total),bandRarity=Object.hasOwn(PERMANENT_PRICE_BAND,card.rarity)?card.rarity:'Rare',band=PERMANENT_PRICE_BAND[bandRarity];
- if(fraction!==null)findings.push(`R21: permanent price ${priced.total} rounds up by ${tidy(1-fraction)}`);
+ const bandRarity=Object.hasOwn(PERMANENT_PRICE_BAND,card.rarity)?card.rarity:'Rare',band=PERMANENT_PRICE_BAND[bandRarity];
+ if(permanentLoss!==null)findings.push(`R21: permanent price ${priced.total} rounds up by ${permanentLoss}`);
+ if(wearLoss!==null)findings.push(`R21: Wear price ${wear.total} rounds up by ${wearLoss}`);
  if(priced.printedAcquisitionCost>band)findings.push(`R45: permanent price ${priced.printedAcquisitionCost} is above the ${bandRarity} band (${band})`);
  return findings;
 }
@@ -353,8 +358,10 @@ export function validate(card){
  }
  const priced=costCheck(card);
  // R21: never leave about 0.75+ Focus on the table to rounding; spend the slack or trim to the lower whole number.
- // A Weapon's or Armor's Wear price is derived (R46), so R21 reads its permanent price, reported for now (permanentPriceFindings).
- if(!card.starterCopies&&!wears(card)&&priced.total!==undefined){const fraction=tidy(priced.total-Math.floor(priced.total));assert.ok(fraction===0||fraction>=.25,'R21: price '+priced.total+' rounds up by '+tidy(1-fraction)+'; spend the slack or trim: '+card.catalogId);}
+ // A Weapon or Armor is held to R21 at both of its prices and to the R45 band (equipmentPriceFindings).
+ if(!card.starterCopies&&!wears(card)&&priced.total!==undefined){const loss=roundingLoss(priced.total);assert.ok(loss===null,'R21: price '+priced.total+' rounds up by '+loss+'; spend the slack or trim: '+card.catalogId);}
+ const findings=equipmentPriceFindings(card,priced);
+ assert.ok(!findings.length,findings.join('; ')+'; spend the slack, trim or rewrite: '+card.catalogId);
  // R46: the Wear price never exceeds the permanent price and is never below 1.
  if(wears(card)){const wear=priced.byHouseRule.durability.printedAcquisitionCost;assert.ok(wear>=1&&wear<=priced.printedAcquisitionCost,'R46: Wear price '+wear+' outside 1..'+priced.printedAcquisitionCost+': '+card.catalogId);}
  // R5: Rush Order and other card draw are never unconditional on a card costing 3 or less.
@@ -367,5 +374,5 @@ export function validate(card){
  }
  if(!card.starterCopies&&lowestPrice(priced)<=3)assert.ok(!card.abilities.some(a=>!drawIsConditional(a,card)&&a.do.some(drawLike)),'R5/R12/R23: unconditional card draw on a cost-3-or-less card: '+card.catalogId);
  const effectProgram=compile(card),blockers=card.subtype==='Junk'?[]:inspectProgram(effectProgram);
- return {text:rulesText(card),effectProgram,costCheck:priced,priceFindings:permanentPriceFindings(card,priced),runtime:{status:card.subtype==='Junk'?'core-rule-only':blockers.length?'blocked':'interpreter-supported',blockers,behavioralTrials:'not run'}};
+ return {text:rulesText(card),effectProgram,costCheck:priced,runtime:{status:card.subtype==='Junk'?'core-rule-only':blockers.length?'blocked':'interpreter-supported',blockers,behavioralTrials:'not run'}};
 }

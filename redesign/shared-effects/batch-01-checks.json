@@ -1,7 +1,6 @@
 {
   "pass": true,
   "source": "batches/01-attacks-001-050.json",
-  "priceFindings": 0,
   "cards": 50,
   "jsonComplete": 50,
   "namesAndFlavorPreserved": 50,

@@ -28,11 +28,8 @@ for(const c of cards){
  if(wears(c)){assert.deepEqual(c.costByHouseRule,costByHouseRule(checked.costCheck));const wear=c.costByHouseRule.durability;assert.ok(wear>=1&&wear<=c.cost);const dealt=editionCards.get(c.catalogId);assert.equal(dealt.fpCost,c.cost);assert.equal(dealt.fpCostByHouseRule?.durability??dealt.fpCost,wear,'Edition pack Wear price');}
  else {assert.ok(c.cost>=1&&c.cost<=9);assert.equal(c.costByHouseRule,undefined,'Only Weapons and Armor print a Wear price');}
  assert.ok(!/DDB-|handler|resolver/.test(JSON.stringify(c.abilities)));
- checks.push({catalogId:c.catalogId,subtype:c.subtype,cost:c.cost,...(stat[c.subtype]?{[stat[c.subtype]]:value}:{}),nameAndFlavorPreserved:true,printedTextMatchesData:true,engineBlockers:checked.runtime.blockers,provisionalPricing:Boolean(c.pricingException),...(c.costByHouseRule?{costByHouseRule:c.costByHouseRule}:{}),...(checked.priceFindings.length?{priceFindings:checked.priceFindings}:{})});
+ checks.push({catalogId:c.catalogId,subtype:c.subtype,cost:c.cost,...(stat[c.subtype]?{[stat[c.subtype]]:value}:{}),nameAndFlavorPreserved:true,printedTextMatchesData:true,engineBlockers:checked.runtime.blockers,provisionalPricing:Boolean(c.pricingException),...(c.costByHouseRule?{costByHouseRule:c.costByHouseRule}:{})});
 }
-// Reported, not enforced, until the Durability repricing step: R21 and the R45 band at the permanent price.
-const priceFindings=checks.filter(c=>c.priceFindings).map(c=>({catalogId:c.catalogId,cost:c.cost,findings:c.priceFindings}));
-for(const {catalogId,findings} of priceFindings)console.log('Permanent price finding '+catalogId+': '+findings.join('; '));
-const report={pass:true,source:file,priceFindings:priceFindings.length,cards:cards.length,jsonComplete:cards.length,namesAndFlavorPreserved:cards.length,generatedWordingMatches:cards.length,sharedEffectsOnly:cards.length,perCardResolversAdded:0,pricingExceptions:checks.filter(c=>c.provisionalPricing).length,interpreterSupported:checks.filter(c=>!c.engineBlockers.length).length,engineGaps:checks.filter(c=>c.engineBlockers.length),artworkWorkDeferred:true,balanceVerified:false,checks};
+const report={pass:true,source:file,cards:cards.length,jsonComplete:cards.length,namesAndFlavorPreserved:cards.length,generatedWordingMatches:cards.length,sharedEffectsOnly:cards.length,perCardResolversAdded:0,pricingExceptions:checks.filter(c=>c.provisionalPricing).length,interpreterSupported:checks.filter(c=>!c.engineBlockers.length).length,engineGaps:checks.filter(c=>c.engineBlockers.length),artworkWorkDeferred:true,balanceVerified:false,checks};
 fs.writeFileSync(new URL(`./batch-${number}-checks.json`,import.meta.url),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({...report,checks:undefined}));

@@ -182,7 +182,8 @@ them; the batch builders cannot produce a card that breaks them.
   Attack picks its own zone (+0.5 stays for Attacks).
 - **R20 Cross-family, continued.** R14's premium also covers Focus gain and Junk removal on a Defense.
 - **R21 Rounding.** A price whose fractional part is under 0.25 would round up by 0.75 or more: spend the slack (a small
-  rider or +1 stat) or trim the card to the lower whole number. The validator refuses such prices.
+  rider or +1 stat) or trim the card to the lower whole number. The validator refuses such prices; a Weapon or Armor is
+  checked at both its permanent price and its Wear price (R45, R46).
 - **R22 Weapons (provisional until a balance run).** Hands and Quality are the inventory's; hidden durability (100) and
   quality wear stay the existing engine rules. Weapon base 1 (it takes a Hand and has durability); two-Handed −0.5. The
   lasting Attack Bonus (+1 to +3 on every Attack while equipped) costs 2 per point; it runs through the shared Weapon
@@ -243,22 +244,27 @@ them; the batch builders cannot produce a card that breaks them.
   damage, and a Hit needs damage left over, so by the time On Hit runs the defender has no Barrier left. An On Hit
   `removeStatus` of opposing Barrier is dead text and the validator refuses it. Use Crumpled (it adds damage before
   Barrier absorbs), a start-of-Yell removal, or an Attack's As you play.
-- **R45 Permanent Equipment price (Durability house rule plan, step 1).** Item wear (Durability) is an optional house
-  rule, off by default, so a Weapon or Armor normally lasts the whole match and prints its permanent price as its cost:
-  base, plus its lasting stat × the permanent rate per point for its coverage, plus its `onHit`/`onBlock` riders × the
-  permanent rider factor for its coverage (Reimburse likewise, scaled from its ×1.5 price), plus every other term as
+- **R45 Permanent Equipment price (Durability house rule plan, steps 1 and 2).** Item wear (Durability) is an optional
+  house rule, off by default, so a Weapon or Armor normally lasts the whole match and prints its permanent price as its
+  cost: base, plus its lasting stat × the permanent rate per point for its coverage, plus its `onHit`/`onBlock` riders ×
+  the permanent rider factor for its coverage (Reimburse likewise, scaled from its ×1.5 price), plus every other term as
   before (start-of-Yell and Hide riders ×3, `onEquip` and once-per-game ×1, Focus Value, cross-family). Quality has no
   effect on it. The rates are never hand-set: `node redesign/shared-effects/balance-probe.mjs --lifetime` measures how
-  often items are used per match when they never break (400 seeded Master matches across the whole roster) and writes
-  `redesign/shared-effects/lifetime-model.json`; `lifetime.mjs` derives the rates from its histograms (today: Weapon 3
-  per point and rider ×2.25; Armor one zone 1.25 and ×1.75, two zones 2.75 and ×2.5, every zone 4.25 and ×3, capped at
-  Gear's ×3). Band: at most 7 for a Common and 8 for a Rare. R21 and R32 are read at this price. Until the repricing
-  step, R21 and the band are reported (`check-batch.mjs`, `checks.json`), not enforced.
+  often items are used per match when they never break (10,000 seeded Master matches across the whole roster; 400 was
+  too few once every-zone Armor became a rare buy) and writes `redesign/shared-effects/lifetime-model.json`;
+  `lifetime.mjs` derives the rates from its histograms. The table is frozen after two passes on the repriced pool
+  (Dec 6): Weapon 3.25 per point and rider ×2.25; Armor one zone 1.25 and ×2, two zones 2.5 and ×2.5, every zone 5 and
+  ×3 (capped at Gear's ×3). Band: at most 7 for a Common and 8 for a Rare. R21 is read at this price and at the Wear
+  price (R46), and the validator refuses a Weapon or Armor that fails either check or the band; R32 is judged at this
+  price. To trim, a Weapon
+  or Armor may print Focus Value 0 (R28, −0.5): it is an investment kept all match, so it may bring no Focus when
+  equipped.
 - **R46 Wear price.** Derived, never authored: the price a table pays under the Durability house rule, printed beside
   the permanent one (`costByHouseRule.durability`; `fpCostByHouseRule` in the edition pack, which the engine charges
   while the rule is on). It is the R22/R27/R33/R39 price, except that Quality's multiplier never prices a stat point
   above the permanent rate (an item never costs more because it can break), clamped to 1..the permanent price. R22,
-  R27, R33 and R39 now define this price. Gear never wears and has one price.
+  R27, R33 and R39 now define this price. R21 applies to it too, except where it is the minimum price of 1 or clamped to
+  the permanent price. Gear never wears and has one price.
 - **Physical tags** (Punch, Hand, Kick, Leg, Elbow, Knee, Palm, Headbutt, Improvised, Unarmed, Jump, Spin, Sweep, Thrust,
   Head, Strike, Push, Guard, Parry, Dodge) are kept: Learned Combos, fighters and engine code read them.
 - **Durations.** Guard and Power modifiers adapt this strike (or the next Attack this turn) only. A longer Guard

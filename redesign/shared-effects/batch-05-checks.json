@@ -1,7 +1,6 @@
 {
   "pass": true,
   "source": "batches/05-weapons-ppr003-001-049.json",
-  "priceFindings": 10,
   "cards": 50,
   "jsonComplete": 50,
   "namesAndFlavorPreserved": 50,
@@ -25,10 +24,7 @@
       "provisionalPricing": false,
       "costByHouseRule": {
         "durability": 5
-      },
-      "priceFindings": [
-        "R21: permanent price 6.175 rounds up by 0.825"
-      ]
+      }
     },
     {
       "catalogId": "DDB-WPN-CORE-001",
@@ -46,7 +42,7 @@
     {
       "catalogId": "DDB-WPN-CORE-002",
       "subtype": "Weapon",
-      "cost": 5,
+      "cost": 6,
       "Attack Bonus": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
@@ -106,10 +102,7 @@
       "provisionalPricing": false,
       "costByHouseRule": {
         "durability": 5
-      },
-      "priceFindings": [
-        "R21: permanent price 6.025 rounds up by 0.975"
-      ]
+      }
     },
     {
       "catalogId": "DDB-WPN-CORE-007",
@@ -213,31 +206,25 @@
       "provisionalPricing": false,
       "costByHouseRule": {
         "durability": 5
-      },
-      "priceFindings": [
-        "R21: permanent price 6.2 rounds up by 0.8"
-      ]
+      }
     },
     {
       "catalogId": "DDB-WPN-CORE-015",
       "subtype": "Weapon",
-      "cost": 8,
+      "cost": 7,
       "Attack Bonus": 2,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
       "provisionalPricing": false,
       "costByHouseRule": {
-        "durability": 6
-      },
-      "priceFindings": [
-        "R45: permanent price 8 is above the Common band (7)"
-      ]
+        "durability": 5
+      }
     },
     {
       "catalogId": "DDB-WPN-CORE-016",
       "subtype": "Weapon",
-      "cost": 5,
+      "cost": 6,
       "Attack Bonus": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
@@ -250,7 +237,7 @@
     {
       "catalogId": "DDB-WPN-CORE-017",
       "subtype": "Weapon",
-      "cost": 5,
+      "cost": 6,
       "Attack Bonus": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
@@ -302,18 +289,15 @@
     {
       "catalogId": "DDB-WPN-CORE-021",
       "subtype": "Weapon",
-      "cost": 7,
+      "cost": 6,
       "Attack Bonus": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
       "provisionalPricing": false,
       "costByHouseRule": {
-        "durability": 5
-      },
-      "priceFindings": [
-        "R21: permanent price 6.2 rounds up by 0.8"
-      ]
+        "durability": 4
+      }
     },
     {
       "catalogId": "DDB-WPN-CORE-022",
@@ -391,10 +375,7 @@
       "provisionalPricing": true,
       "costByHouseRule": {
         "durability": 5
-      },
-      "priceFindings": [
-        "R21: permanent price 6.025 rounds up by 0.975"
-      ]
+      }
     },
     {
       "catalogId": "DDB-WPN-CORE-028",
@@ -420,10 +401,7 @@
       "provisionalPricing": false,
       "costByHouseRule": {
         "durability": 5
-      },
-      "priceFindings": [
-        "R21: permanent price 6.025 rounds up by 0.975"
-      ]
+      }
     },
     {
       "catalogId": "DDB-WPN-CORE-030",
@@ -493,18 +471,15 @@
     {
       "catalogId": "DDB-WPN-CORE-035",
       "subtype": "Weapon",
-      "cost": 8,
-      "Attack Bonus": 2,
+      "cost": 6,
+      "Attack Bonus": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
       "provisionalPricing": false,
       "costByHouseRule": {
-        "durability": 6
-      },
-      "priceFindings": [
-        "R45: permanent price 8 is above the Common band (7)"
-      ]
+        "durability": 4
+      }
     },
     {
       "catalogId": "DDB-WPN-CORE-036",
@@ -613,7 +588,7 @@
     {
       "catalogId": "DDB-WPN-CORE-044",
       "subtype": "Weapon",
-      "cost": 5,
+      "cost": 6,
       "Attack Bonus": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
@@ -647,10 +622,7 @@
       "provisionalPricing": false,
       "costByHouseRule": {
         "durability": 5
-      },
-      "priceFindings": [
-        "R21: permanent price 6.025 rounds up by 0.975"
-      ]
+      }
     },
     {
       "catalogId": "DDB-WPN-CORE-047",
@@ -668,7 +640,7 @@
     {
       "catalogId": "DDB-WPN-CORE-048",
       "subtype": "Weapon",
-      "cost": 4,
+      "cost": 5,
       "Attack Bonus": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
@@ -689,10 +661,7 @@
       "provisionalPricing": false,
       "costByHouseRule": {
         "durability": 5
-      },
-      "priceFindings": [
-        "R21: permanent price 6.2 rounds up by 0.8"
-      ]
+      }
     }
   ]
 }
